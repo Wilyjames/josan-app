@@ -23,6 +23,13 @@ const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
+// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C,
+// « la date en clair ») étendue aux BORNES de la période par le défaut S48
+// (« toute date du Fuhrpark en JJ.MM.AAAA »). Ce banc épinglait les bornes en
+// ISO ; il épingle maintenant la forme que l'homme lit. La clause défendue —
+// « le refus NOMME la période » — n'est pas desserrée : elle est mesurée sur le
+// bon texte, et l'ISO y devient interdit.
+const tag = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso(t)); return `${m[3]}.${m[2]}.${m[1]}`; };
 const JSX = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
 
 beforeEach(() => {
@@ -41,7 +48,8 @@ describe("n°408 — le permis est jugé sur toute la période", () => {
     // Valable à von, périmé avant bis : le refus NOMME la période.
     const mitten = fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(0), iso(5));
     expect(mitten, "expire EN COURS de période : refusé aussi").toMatch(/abgelaufen/i);
-    expect(mitten).toContain(`innerhalb der Periode (${iso(0)} – ${iso(5)})`);
+    expect(mitten).toContain(`innerhalb der Periode (${tag(0)} – ${tag(5)})`);
+    expect(mitten, "n°26c-date : plus aucune date ISO dans un refus").not.toContain(iso(0));
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), null), "période ouverte après expiration : refusé à von").toBeTruthy();
     expect(fuehrerscheinSperrTextFuerZeitraum(null, "Niemand", iso(0), iso(2)), "l'absent, comme le périmé").toBeTruthy();
   });

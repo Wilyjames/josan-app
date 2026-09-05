@@ -18,7 +18,9 @@ export {
   istVoraussetzung, maPlanbar, funktionenVon, nichtPlanbar, laeuftAbListe, dokumenteVon,
   dokumentPruefung, PRUEF_STATUS, PRUEF_LABEL, PRUEF_STICHTAG,
   dokumentFehler, dokumentTypFehler,
-  schulungFehler, schulungenKosten, schulungenAngereichert,
+  // S23 (05.09.2026) — l'argent de la formation s'impute : `ALLGEMEIN` est le
+  // « chantier » de ce qui n'en nomme aucun (le coût général).
+  schulungFehler, schulungenKosten, schulungenAngereichert, ALLGEMEIN,
   urlaubRest, uebertragVerfaelltAm, uebertragGueltig, urlaubFehler,
   kostenKategorieLabel, verteilungLabel, kostenFehler, kostenSumme, kostenNachKategorie, kostenLabel,
   PSA_BESTELL_STATUS, psaStatusLabel, psaStatusInfo, psaArtikelFehler, psaBestellungFehler,

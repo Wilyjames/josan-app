@@ -197,9 +197,28 @@ describe("NOTATION · les champs à leur taille", () => {
       .not.toMatch(/className="inp" type="number"/);
   });
 
-  it("les deux champs « Begründung » portent une étiquette qui ne s'efface pas", () => {
-    const n = (src.match(/aria-label=\{tt\("Begründung"\)\}/g) || []).length;
-    expect(n, "faute (e) : le placeholder disparaît à la frappe").toBe(2);
+  // ------------------------------------------------------------
+  //  05.09.2026 — CE BANC SE RESSERRE, IL NE SE DÉSARME PAS.
+  //
+  //  Il comptait DEUX champs « Begründung » — l'inventaire du jour où il a
+  //  été écrit. La décision n°20 de Wilfrid (« Pünktlichkeit : proposition
+  //  puis décision humaine », ENTSCHEIDUNGEN-26-2026-09-05.md) en amène un
+  //  TROISIÈME : la ligne qui accepte ou refuse un point de note proposé porte
+  //  le même motif obligatoire que la Schuldfrage. Un nombre gravé aurait
+  //  forcé le choix entre rougir sur du travail juste et se désarmer.
+  //
+  //  La règle vraie n'a jamais été « il y en a deux » : c'est « CHACUN d'eux
+  //  porte son étiquette, et sa largeur nommée ». Elle se dit sans compter à
+  //  l'avance — le banc tient pour trois comme pour trente, et rougit au
+  //  premier champ nu.
+  // ------------------------------------------------------------
+  it("CHAQUE champ « Begründung » porte une étiquette qui ne s'efface pas", () => {
+    const platzhalter = (src.match(/placeholder=\{tt\("Begründung"\)\}/g) || []).length;
+    const etiketten = (src.match(/aria-label=\{tt\("Begründung"\)\}/g) || []).length;
+    expect(platzhalter, "l'écran porte au moins les trois motifs connus")
+      .toBeGreaterThanOrEqual(3);
+    expect(etiketten, "faute (e) : le placeholder disparaît à la frappe")
+      .toBe(platzhalter);
   });
 
   it("la largeur du modèle du territoire est NOMMÉE (w-kurz), plus jamais en px", () => {
@@ -214,7 +233,11 @@ describe("NOTATION · les champs à leur taille", () => {
     // avec le vocabulaire de la maison au lieu d'un nombre.
     expect(src, "plus aucune largeur en px dans ce fichier")
       .not.toMatch(/style=\{\{[^}]*(?:min|max)?[Ww]idth:\s*\d/);
+    // 05.09.2026 (décision n°20) — même resserrement qu'au-dessus : la règle
+    // est « AUTANT de largeurs nommées que de champs de motif », jamais un
+    // nombre gravé qui vieillit au premier champ ajouté.
     expect((src.match(/className="inp sm w-kurz"/g) || []).length,
-      "les deux champs « Begründung » portent la largeur nommée").toBe(2);
+      "chaque champ « Begründung » porte la largeur nommée")
+      .toBe((src.match(/placeholder=\{tt\("Begründung"\)\}/g) || []).length);
   });
 });

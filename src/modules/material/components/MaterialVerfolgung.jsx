@@ -663,10 +663,31 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         : tt("Das Stück kommt als defekt ins Lager zurück: der Bestand bleibt, der verfügbare Bestand sinkt — es kann nicht wieder ausgegeben werden."),
       wert: draussen,
       grundLabel: art === "verlust" ? tt("Grund des Verlusts (Pflicht)") : tt("Beschreibung des Schadens (Pflicht)"),
-      okLabel: art === "verlust" ? tt("Verlust buchen") : tt("Schaden buchen") });
+      okLabel: tt("Weiter") });
     if (!a) return;
+    // ============================================================
+    //  05.09.2026, S43 — L'ÉCRAN PROPOSE LE PORTEUR (ordre de Wilfrid).
+    //
+    //  La perte ne nommait personne : le stock était soldé, l'homme restait
+    //  comptable — ou, pire, c'est un AUTRE porteur de la même position que la
+    //  répartition déchargeait (le dernier servi). La ligne SAIT à qui la
+    //  remise a été faite : on le PROPOSE, on ne l'impose pas — une perte
+    //  constatée à l'inventaire ne nomme personne, et le champ se vide.
+    //
+    //  La porte rejuge : un nom qui ne porte rien ici est refusé, une quantité
+    //  supérieure à sa part aussi. L'écran annonce, il ne décide pas.
+    // ============================================================
+    const t = await frage({
+      titel: art === "verlust" ? tt("Material als verloren melden") : tt("Material als beschädigt melden"),
+      text: `${artName(b)} · ${b.baustelle || "—"} · ${a.menge}`,
+      details: tt("Wer hatte das Material? Der Name entlastet diese Person — leer lassen, wenn niemand namentlich zuständig war."),
+      eingabe: { label: tt("Empfänger (optional)"), vorgabe: clean(b.empfaenger) || "" },
+      okLabel: art === "verlust" ? tt("Verlust buchen") : tt("Schaden buchen") });
+    if (!t || !t.ok) return;
     try { await mat.verlustBuchen({ artikelId: b.artikelId, art, baustelle: b.baustelle,
-      menge: a.menge, grund: a.grund, wer, rolle: drole });
+      menge: a.menge, grund: a.grund, wer, rolle: drole,
+      empfaenger: clean(t.text) || null,
+      empfaengerId: normName(clean(t.text)) === normName(b.empfaenger) ? (b.empfaengerId || null) : null });
       toast && toast(art === "verlust"
         ? tt("Verlust gebucht — Bestand abgeschrieben ✓")
         : tt("Schaden gebucht — Stück defekt im Lager, nicht mehr verfügbar ✓")); }
@@ -898,6 +919,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             && b.artikelId === o.artikelId && b.baustelle === o.baustelle)
                             && <span className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
                               🚪 {tt("Empfänger entfernt")}</span>}
+                          {/* 05.09.2026, S77 — LE CHANTIER A DISPARU, LE MATÉRIEL
+                              EST RESTÉ. Même famille que la marque du S33 juste
+                              au-dessus : rien n'a été rebooké, la position attend
+                              une décision. Ce qui change ici est l'ÉCHÉANCE — le
+                              tableau d'impact la chiffre (« radar 7 jours armé …
+                              échéance 21.09 ») : la ligne la porte AVANT d'être en
+                              retard, sinon la relance arriverait le jour où il est
+                              déjà trop tard. Une fois l'échéance passée, c'est le
+                              chip « überfällig » qui parle, et son titre nomme ce
+                              motif-là. Les deux mots sont déjà au catalogue dans
+                              les cinq langues : aucune clef neuve n'entre ici. */}
+                          {o.baustelleEntfallen && !o.ueberfaellig && o.entfallenFrist
+                            && <span className="kf-chip orange">
+                              🚪 {tt("Baustelle gelöscht")} · {tt("Frist")}: {zeit(o.entfallenFrist)}</span>}
                         </div>
                         <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
                           <span><b>{o.menge}</b> {tt("draußen")} · {tt("seit")} {zeit(o.seit)}</span>

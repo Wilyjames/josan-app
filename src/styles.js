@@ -429,13 +429,13 @@ td.r,th.r{white-space:nowrap}
 .wax-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .wax-prog{margin-left:auto;display:flex;gap:18px;font-size:var(--fs-sm);color:${C.slate};font-weight:700;align-items:center}
 .wax-prog span{display:inline-flex;align-items:center;gap:6px}.wax-prog b{color:${C.ink};font-size:var(--fs-lg)}
-.wax-pd{width:8px;height:8px;border-radius:50%;display:inline-block}.wax-pd.sent{background:#25D366}.wax-pd.ok{background:${C.green}}
+.wax-pd{width:8px;height:8px;border-radius:50%;display:inline-block}.wax-pd.sent{background:${C.green}}.wax-pd.ok{background:${C.green}}
 .wax-grid{display:grid;grid-template-columns:264px 1fr;gap:16px;align-items:start}
 .wax-list{display:flex;flex-direction:column;gap:6px;max-height:74vh;overflow:auto;padding-right:2px}
 .wax-row{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid ${C.line};border-radius:11px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;transition:all .12s}
 .wax-row:hover{border-color:${C.slate2};box-shadow:var(--sh)}
 .wax-row.on{border-color:${C.prim};box-shadow:0 0 0 2px rgba(185,154,86,.18);background:${C.primPale}}
-.wax-dot{width:9px;height:9px;border-radius:50%;background:${C.slate2};flex-shrink:0}.wax-dot.sent{background:#25D366}.wax-dot.ok{background:${C.green}}
+.wax-dot{width:9px;height:9px;border-radius:50%;background:${C.slate2};flex-shrink:0}.wax-dot.sent{background:${C.green}}.wax-dot.ok{background:${C.green}}
 .wax-rn{font-size:var(--fs-md);font-weight:800;color:${C.ink};flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wax-rc{font-size:var(--fs-xs);font-weight:800;color:${C.slate};background:${C.lineSoft};padding:1px 7px;border-radius:20px;flex-shrink:0}
 .wax-tag{font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:20px;flex-shrink:0;letter-spacing:.2px}
@@ -584,6 +584,9 @@ td.r,th.r{white-space:nowrap}
 .antrag-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid ${C.lineSoft}}
 .antrag-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-xl);color:#fff;flex-shrink:0}
 .antrag-ic.sm{width:30px;height:30px;border-radius:9px;font-size:var(--fs-lg)}
+/* .antrag-ic portait sa couleur EN LIGNE dans le JSX ; le bleu de la maison
+   devient une classe, comme ses soeurs. Blanc sur le bleu de la maison : 6,1:1. */
+.antrag-ic.blau{background:${C.blue}}
 .antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:${C.ink2};margin-top:3px}
 .antrag-m{font-size:var(--fs-xs);color:${C.slate};margin-top:4px}
 .antrag-btns{display:flex;gap:8px}
@@ -607,6 +610,8 @@ td.r,th.r{white-space:nowrap}
 .ma-nurlesen b{font-size:var(--fs-sm);font-weight:900;letter-spacing:.2px}
 .ma-nurlesen span{font-size:var(--fs-xxs);font-weight:600;line-height:1.45;color:${C.slate}}
 .filebtn.is-gesperrt{opacity:.5;cursor:not-allowed}
+/* PROPRIETAIRE : coquille (App). La barre d onglets appartient au cadre de
+   l app — aucune grammaire de module ne la redefinit. */
 .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid ${C.line};display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
 .tabbar button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;color:${C.slate2};font-size:var(--fs-xxs);font-weight:800}
 .tabbar button.on{color:${C.prim}}
@@ -763,8 +768,12 @@ td.r,th.r{white-space:nowrap}
 .mi-body em{font-style:normal;font-size:var(--fs-xs);color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .msg-thread{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:14px;display:flex;flex-direction:column;min-height:440px}
 .bubbles{flex:1;overflow:auto;max-height:56vh;display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+/* PROPRIETAIRE : kommunikation (fil de messages). Toute autre grammaire qui
+   veut une bulle passe par ces classes — elle ne les redefinit pas. */
 .bub{max-width:80%;background:${C.lineSoft};border-radius:14px 14px 14px 4px;padding:9px 12px;align-self:flex-start}
-.bub.me{background:${C.prim};color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+/* 05.09 : blanc sur l or plein (#B0893C) lisait 3,2:1 — sous la loi. Meme
+   famille, un cran plus clair, et l encre de la maison par-dessus : 7,8:1. */
+.bub.me{background:${C.primSoft};color:${C.ink};border-radius:14px 14px 4px 14px;align-self:flex-end}
 .bub-t{font-size:var(--fs-md);line-height:1.45;white-space:pre-wrap;word-break:break-word}
 .bub-m{font-size:var(--fs-3xs);opacity:.65;margin-top:3px;font-weight:700}
 .bub-n{display:flex;align-items:center;gap:6px;font-size:var(--fs-xxs);font-weight:800;color:${C.primDeep};margin-bottom:4px}
@@ -1097,7 +1106,7 @@ html{scroll-behavior:smooth}
 .day-sep{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:${C.slate};font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase}
 .day-sep:before,.day-sep:after{content:"";flex:1;height:1px;background:${C.lineSoft}}
 .bub-who{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;color:${C.slate};margin-bottom:3px;text-transform:uppercase}
-.bub.me .bub-who{text-align:right;color:${C.primDeep}}
+.bub.me .bub-who{text-align:right;color:${C.ink2}}
 .bub{box-shadow:0 1px 3px rgba(16,24,38,.06)}
 /* Anträge premium */
 .antrag-card,.antr-item{transition:box-shadow .15s,transform .15s}
@@ -1492,8 +1501,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ist-form.ed{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;width:100%}
 .chat-ta-ed{width:100%;min-width:180px;min-height:54px;max-height:170px;resize:vertical;line-height:1.4;font-family:inherit;box-sizing:border-box}
 .bub .linkbtn.del{color:#E1616A}
-.bub.me .linkbtn{color:rgba(255,255,255,.94)}
-.bub.me .linkbtn.del{color:#FFD9DC}
+/* La bulle de l emetteur est claire depuis le 05.09 : ses actions reprennent
+   l encre de la maison, plus le blanc qui s y perdait. */
+.bub.me .linkbtn{color:${C.ink}}
+.bub.me .linkbtn.del{color:${C.red}}
 .msg-editbar{display:inline-flex;gap:8px;align-items:center}
 .chat-note{font-size:var(--fs-xxs);font-weight:700;color:${C.slate};opacity:.85;margin-top:6px;display:flex;align-items:center;gap:5px}
 [data-theme=dark] .chat-ta,[data-theme=dark] .chat-ta-ed{background:rgba(20,26,35,.92);color:#E7EAF0;border-color:rgba(194,154,75,.3)}
@@ -3117,7 +3128,12 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .ma-mat-history-doc{max-width:260px;overflow-wrap:anywhere}
 /* n°157 : une Ausgabe annulée se lit d'un coup d'oeil dans le Verlauf du MA. */
 .ma-mat-history-row small.ma-mat-history-storno{color:#9B1C1C;font-weight:800}
-.ma-mat-sheet{max-width:460px}.ma-mat-form-error{grid-column:1/-1;color:${C.red}!important;font-weight:700}
+/* PROPRIETAIRE : material. La feuille d action du materiel — les autres
+   grammaires la reutilisent, elles ne la redefinissent pas.
+   05.09 : sans hauteur maximale, une feuille longue sortait par le bas de
+   l ecran sans ascenseur ; elle defile DANS elle-meme, jamais la page. */
+.ma-mat-sheet{max-width:460px;max-height:min(92vh,calc(100svh - 24px));overflow:auto}
+.ma-mat-form-error{grid-column:1/-1;color:${C.red}!important;font-weight:700}
 [data-theme=dark] .ma-mat-card{background:#171D26;border-color:#4A3A1E}[data-theme=dark] .ma-mat-card-top small,[data-theme=dark] .ma-mat-meta span{color:#9EAABA}
 [data-theme=dark] .ma-mat-meta span{background:#222A35}.ma-mat-return{transition:transform .13s,background .13s}.ma-mat-return:hover{background:#17314A;transform:translateY(-1px)}
 [data-theme=dark] .ma-mat-history-row{background:#151B24;border-color:#293340}
@@ -3154,8 +3170,14 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .mat-qr-settings{background:#171D26;border-color:#4A3A1E}
 [data-theme=dark] .mat-qr-switch{background:#1B222D;border-color:#28323F;color:#C7D0DB}
 [data-theme=dark] .mat-qr-switch.on{background:#3A2F16;border-color:#8E7135;color:#E4C98D}
-[data-theme=dark] .mat-engpass{background:#241315;border-color:#5A2A2A}
-[data-theme=dark] .mat-engpass-card{background:rgba(255,255,255,.05)}
+[data-theme=dark] .mat-engpass{background:#241315;border-color:#5A2A2A;box-shadow:var(--sh-2)}
+[data-theme=dark] .mat-engpass-card{background:rgba(255,255,255,.05);border-color:#5A2A2A}
+/* 05.09 : le bloc clair est passe aux rouges de la maison — la version sombre
+   reprend les memes roles (titre, second plan, pastille) pour que l alerte se
+   lise pareil des deux cotes. */
+[data-theme=dark] .mat-engpass-ic{background:#8E2B27;color:#fff;box-shadow:var(--sh-2)}
+[data-theme=dark] .mat-engpass-h b{color:#E39A96}
+[data-theme=dark] .mat-engpass-h small,[data-theme=dark] .mat-engpass-card span{color:#9AA6B4}
 [data-theme=dark] .mat-admin-danger{background:#241315;border-color:#5A2A2A}
 [data-theme=dark] .ma-mat-empty{background:#15241A;border-color:#2C4A34;color:#9FD3AC}
 [data-theme=dark] .ma-mat-empty small{color:#7FA989}
@@ -3256,7 +3278,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* ---------- Chat : pièces jointes ---------- */
 .chat-anhang{display:block;border:none;background:none;padding:0;margin:0 0 6px;cursor:zoom-in;max-width:100%}
 .chat-anhang img{display:block;max-width:min(240px,100%);max-height:180px;border-radius:12px;border:1px solid rgba(0,0,0,.08);object-fit:cover}
-.bub.me .chat-anhang img{border-color:rgba(255,255,255,.25)}
+.bub.me .chat-anhang img{border-color:rgba(26,39,56,.18)}
 .chat-anhang-chip{display:flex;align-items:center;gap:6px;margin:6px 2px 0;padding:6px 10px;border:1px dashed ${C.line};border-radius:10px;font-size:var(--fs-sm);color:${C.body};max-width:100%}
 .chat-anhang-chip .linkbtn{font-size:var(--fs-xl);line-height:1}
 [data-theme=dark] .chat-anhang-chip{border-color:#3A4656;color:#C7D0DB}
@@ -3293,10 +3315,14 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 }
 
 /* Material: alertes et réglages raffinés. */
-.mat-engpass{margin:0 0 14px;padding:15px;border:1px solid #F0C9C4;border-radius:16px;background:linear-gradient(135deg,#FFF9F7,#FFF1EE);box-shadow:0 12px 28px rgba(140,44,31,.08)}
-.mat-engpass-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}.mat-engpass-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#B42318;color:#fff;box-shadow:0 7px 18px rgba(180,35,24,.22)}
-.mat-engpass-h b{display:block;color:#7A271A}.mat-engpass-h small{display:block;margin-top:2px;color:#8B5A52}.mat-engpass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
-.mat-engpass-card{padding:10px 11px;border:1px solid rgba(180,35,24,.14);border-radius:12px;background:rgba(255,255,255,.78)}.mat-engpass-card b{display:block}.mat-engpass-card span{font-size:var(--fs-xs);color:#7A514A}
+/* 05.09 : ce bloc portait SIX rouges etrangers a la maison (#F0C9C4, #FFF9F7,
+   #FFF1EE, #B42318, #7A271A, #8B5A52, #7A514A) et deux ombres teintees en
+   rouge — la seule alerte de l app qui ne parlait pas la langue des autres.
+   Rouges de la palette, ombre du socle ; la version sombre suit dessous. */
+.mat-engpass{margin:0 0 14px;padding:15px;border:1px solid ${C.line};border-radius:16px;background:${C.redSoft};box-shadow:var(--sh-2)}
+.mat-engpass-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}.mat-engpass-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:${C.red};color:#fff;box-shadow:var(--sh-2)}
+.mat-engpass-h b{display:block;color:${C.red}}.mat-engpass-h small{display:block;margin-top:2px;color:${C.slate}}.mat-engpass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.mat-engpass-card{padding:10px 11px;border:1px solid ${C.line};border-radius:12px;background:${C.card}}.mat-engpass-card b{display:block}.mat-engpass-card span{font-size:var(--fs-xs);color:${C.slate}}
 .mat-qr-settings{margin:10px 0 14px;padding:13px;border:1px solid rgba(194,154,75,.25);border-radius:15px;background:linear-gradient(145deg,#FFFCF5,#F8F3E8)}.mat-qr-switches{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.mat-qr-switch{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(19,26,38,.10);border-radius:999px;background:#fff;font-size:var(--fs-xs);font-weight:750;cursor:pointer}.mat-qr-switch.on{border-color:#C29A4B;background:#F4E8CB;color:#6E5421}
 .mat-audit-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.mat-admin-danger{padding:11px;border:1px solid #F0C9C4;border-radius:13px;background:#FFF8F7}
 @media(max-width:600px){.mat-engpass-grid{grid-template-columns:1fr}.mat-qr-switch{flex:1 1 145px}.tabbar{bottom:0}}
@@ -3550,6 +3576,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 22px -18px rgba(15,23,42,.22)}
 .uk-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
 .uk-name{font-size:var(--fs-lg);letter-spacing:.2px;color:${C.ink}}
+/* PROPRIETAIRE : unterkunft. La bande de faits est nee ici ; statistik et
+   fuhrpark s en servent — ils n en changent pas la definition. */
 .uk-fakten{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:7px}
 .uk-fakten>span{font-size:var(--fs-sm);color:${C.body};background:${C.paper};border:1px solid ${C.lineSoft};
   border-radius:999px;padding:3px 10px;max-width:100%;overflow-wrap:anywhere}
@@ -4559,7 +4587,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .inp::placeholder{color:${C.slate2};opacity:1}
 .inp:disabled,.inp[readonly]{background:${C.lineSoft};color:${C.slate};cursor:not-allowed}
 [data-theme=dark] .inp:disabled,[data-theme=dark] .inp[readonly]{background:#161C26;color:#9AA6B4}
-.lbl{letter-spacing:.06em}
+.lbl{}
 
 /* — SURFACES : la carte se pose, le panneau se souleve d un cran au survol. — */
 .sec{box-shadow:var(--sh-2);transition:box-shadow var(--tr-slow),border-color var(--tr-slow)}
@@ -4572,10 +4600,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      d ombre — sinon l ecran devient un empilement de boites et l oeil ne
      sait plus quel niveau il regarde. — */
 .hint,.warnrow,.errbox,.befund-sek{box-shadow:none}
-.hint{line-height:1.55;border-left:3px solid ${C.line}}
+/* 05.09 (correction) : le lisere gauche pose ici sur TOUS les .hint doublait
+   le lisere PORTEUR DE SENS de .hint.orange et .hint.rot — un bandeau neutre
+   ne signale rien, il informe. Seule la respiration reste. */
+.hint{line-height:1.55}
 /* Le fond de .hint restait CREME en theme sombre — aucune regle ne le
    reprenait : gris sur beige, soit environ 2,9:1. */
-[data-theme=dark] .hint{background:#161C26;color:#9AA6B4;border-left-color:#2A3442}
+[data-theme=dark] .hint{background:#161C26;color:#9AA6B4}
 
 /* — ETAT VIDE : une forme, pas une phrase perdue au milieu du blanc. — */
 .empty{border:1.5px dashed ${C.line};border-radius:var(--r-m);padding:var(--sp-5);line-height:1.55}
@@ -4601,7 +4632,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
 /* — PASTILLES : une seule forme dans toute la maison. Des capitales serrees
      se collent ; +.04em, c est la difference entre un jeton et une tache. — */
-.wchip,.kf-chip,.stpill,.tagfn{letter-spacing:.04em;line-height:1.4}
+.wchip,.kf-chip,.stpill,.tagfn{line-height:1.4}
 .stpill,.tagfn{border-radius:999px}
 [data-theme=dark] .stpill.g{background:#1E3524;color:#8FD19E}
 [data-theme=dark] .stpill.r{background:#2A1614;color:#E39A96}
@@ -4629,7 +4660,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .befund-sek.warnung .befund-kopf{color:#D9A05B}
 
 /* — TABLEAUX : le filet de la derniere ligne pendait dans le vide. — */
-.tbl th{letter-spacing:.08em}
+.tbl th{}
 .tbl tbody tr:last-child td{border-bottom:0}
 /* ---- fin V25 · langue de design premium ---- */
 /* == ANKER-MA-A == app mitarbeiter — premium 05.09 ==================
@@ -4655,49 +4686,49 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    (Rappel propre a ce fichier : aucun backtick dans un commentaire.) */
 /* 1 · LA BARRE DU HAUT — un titre d ecran se lit, il ne crie pas ; le 900
    appartient au chiffre et a la pastille (langue de design, regle 8). */
-.ma-name{font-weight:600;letter-spacing:-.005em;line-height:1.2}
-.ma-sub{letter-spacing:.06em}
+.ma-name{font-weight:600;line-height:1.2}
+.ma-sub{}
 .mahead{box-shadow:0 1px 0 rgba(194,154,75,.22),0 10px 26px rgba(12,24,38,.22)}
 [data-theme=dark] .mahead{box-shadow:0 1px 0 rgba(194,154,75,.14),0 8px 22px rgba(0,0,0,.45)}
 .ma-nurlesen{box-shadow:none}
-.ma-nurlesen b{font-weight:800;letter-spacing:.04em}
+.ma-nurlesen b{font-weight:800}
 .ma-nurlesen span{line-height:1.55}
 [data-theme=dark] .ma-nurlesen{background:#1F1B12;border-color:#3E3620;color:#E4EAF2}
 [data-theme=dark] .ma-nurlesen span{color:#BCB49C}
 /* 2 · LE CHIFFRE COMPARABLE EST A CHASSE FIXE : un decompte qui change de
    largeur a chaque seconde fait sauter la ligne entiere. */
 .ma-hsum,.next-count,.gh-v,.gh-m,.mday-date b,.acc i,.vd-d,.mc-team-row{font-variant-numeric:tabular-nums}
-.gh-l{letter-spacing:.07em}
-.gh-v{letter-spacing:-.4px;line-height:1.05}
+.gh-l{}
+.gh-v{line-height:1.05}
 .gh-m{line-height:1.5}
 /* 3 · LA CARTE DE LA PROCHAINE SCHICHT flotte : deux couches d ombre
    ENCRE, jamais du noir pur. */
 .next-card{border-radius:var(--r-l);box-shadow:0 2px 6px rgba(26,39,56,.10),0 20px 44px rgba(26,39,56,.20)}
 .next-top{flex-wrap:wrap;row-gap:4px}
-.next-kick{letter-spacing:.08em;line-height:1.3}
-.next-main b{letter-spacing:-.005em;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.next-kick{line-height:1.3}
+.next-main b{line-height:1.25;min-width:0;overflow-wrap:anywhere}
 .next-psa{border-radius:var(--r-s);line-height:1.55;box-shadow:none}
 /* 4 · LE JOUR, SA CARTE, SES BANDEAUX. Une carte porte UN rayon ; ce qui
    est pose sur elle en porte un plus petit. Un bandeau est DANS la carte,
    pas SUR elle : jamais d ombre. */
 .mday-h{padding:var(--sp-1) 2px var(--sp-2)}
 .mday-date{border:var(--bd);border-radius:var(--r-s);box-shadow:var(--sh-1)}
-.mday-date b{letter-spacing:-.01em}
-.mday-name{font-weight:800;letter-spacing:.06em}
+.mday-date b{}
+.mday-name{font-weight:800}
 /* Blanc sur or = 3,2:1 (plancher de la maison 4,5:1, sonde a9-r01). Meme
    or, meme pastille — l encre de la maison a la place du blanc. */
-.today-dot{color:#221A08;letter-spacing:.06em}
+.today-dot{color:#221A08}
 .mday.today .mday-date b,.mday.today .mday-date em{color:#221A08}
 .mcard{border-radius:var(--r-m);transition:box-shadow var(--tr),border-color var(--tr),transform var(--tr)}
 .mcard:hover{box-shadow:0 2px 6px rgba(26,39,56,.06),0 16px 38px rgba(26,39,56,.12)}
 .mc-t{flex-wrap:wrap;row-gap:4px}
-.mc-t b{font-weight:700;letter-spacing:-.005em;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.mc-t b{font-weight:700;line-height:1.25;min-width:0;overflow-wrap:anywhere}
 .mc-line,.mc-kollegen,.mc-k{line-height:1.5;overflow-wrap:anywhere}
 .mc-hinweis,.mc-sakra,.mc-ln{box-shadow:none;border-radius:var(--r-s);line-height:1.5}
 .mc-hinweis{line-height:1.55}
 .frei-strip,.autochip,.notfall{box-shadow:none;line-height:1.5}
-.fs-l{letter-spacing:.02em}
-.fs-day{letter-spacing:.01em}
+.fs-l{}
+.fs-day{}
 /* LE BLOC DU SAKRA (.mc-team-meldung, la ou il declare qui etait vraiment
    la) n avait AUCUNE regle dans toute la feuille : il tombait nu au milieu
    de la carte. C est un bandeau — fond doux, liseret d etat, aucune ombre. */
@@ -4712,7 +4743,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* 5 · LES SIX ETATS SUR LES CIBLES DE CET ECRAN. L etat actif ECRASE, il
    ne change jamais de couleur ; le desactive baisse l opacite sans jamais
    couper les evenements (le lecteur d ecran garde le mot). */
-.acc{border-radius:var(--r-s);letter-spacing:.01em;transition:background var(--tr),color var(--tr)}
+.acc{border-radius:var(--r-s);transition:background var(--tr),color var(--tr)}
 .acc .chev{transition:transform var(--tr)}
 .acc-list li{line-height:1.55}
 .anw{border-width:1px;transition:background var(--tr),border-color var(--tr),color var(--tr)}
@@ -4741,13 +4772,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .antr-btns button:hover:not(:disabled){box-shadow:var(--sh-2)}
 .antr-btns button:active:not(:disabled){transform:translateY(0) scale(.985)}
 .antr-btns button:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
-.antr-btns span{letter-spacing:.01em;line-height:1.3;overflow-wrap:anywhere}
+.antr-btns span{line-height:1.3;overflow-wrap:anywhere}
 .antr-separated button small{line-height:1.4}
 .antr-list{border:var(--bd);border-radius:var(--r-l);box-shadow:var(--sh-2)}
 .antr-item{border-bottom:var(--bd-soft)}
-.antr-item b{font-weight:700;letter-spacing:-.005em}
+.antr-item b{font-weight:700}
 .antr-detail{line-height:1.5;overflow-wrap:anywhere}
-.st-chip{border-radius:999px;letter-spacing:.06em;line-height:1.4}
+.st-chip{border-radius:999px;line-height:1.4}
 [data-theme=dark] .antr-btns>button{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .antr-btns span{color:#D8DFE9}
 [data-theme=dark] .antr-list{background:#151B24;border-color:#232C39}
@@ -4759,13 +4790,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* 7 · LE PROFIL — photo, donnees, nachweise, disponibilites. */
 .prof-photo{flex-wrap:wrap;gap:var(--sp-4)}
 .prof-row{border-bottom:var(--bd-soft)}
-.prof-row span{letter-spacing:.01em}
-.prof-row b{font-weight:700;letter-spacing:-.005em;min-width:0;overflow-wrap:anywhere}
+.prof-row span{}
+.prof-row b{font-weight:700;min-width:0;overflow-wrap:anywhere}
 .verf-day{border-width:1px;border-radius:var(--r-s);
  transition:background var(--tr),border-color var(--tr),transform var(--tr)}
 .verf-day:active:not(:disabled){transform:scale(.97)}
 .verf-day:disabled{opacity:.45;cursor:not-allowed}
-.vd-w{letter-spacing:.06em}
+.vd-w{}
 .soc{border-radius:var(--r-m);box-shadow:var(--sh-1);
  transition:transform var(--tr),box-shadow var(--tr),filter var(--tr)}
 .soc:hover{box-shadow:var(--sh-2)}
@@ -4828,7 +4859,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .uk-bereich .uk-karte,[data-theme=dark] .fg-bereich .uk-karte{background:linear-gradient(180deg,#1B222D,#171E28);border-color:#28323F;border-left-color:${C.prim}}
 [data-theme=dark] .uk-bereich .uk-karte:hover,[data-theme=dark] .fg-bereich .uk-karte:hover{box-shadow:var(--sh-2)}
 .uk-bereich .uk-karte.uk-karte-dim{opacity:.65;border-left-color:${C.slate2}}
-.uk-bereich .uk-name,.fg-bereich .uk-name{font-weight:700;letter-spacing:-.005em;line-height:1.25;overflow-wrap:anywhere}
+.uk-bereich .uk-name,.fg-bereich .uk-name{font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .uk-bereich .uk-kopf,.fg-bereich .uk-kopf{gap:var(--sp-2)}
 .uk-bereich .uk-kopf .wchip,.fg-bereich .uk-kopf .wchip{font-variant-numeric:tabular-nums;min-height:22px;display:inline-flex;align-items:center}
 .uk-bereich .uk-fakten,.fg-bereich .uk-fakten{gap:var(--sp-1) var(--sp-2);margin-top:var(--sp-2)}
@@ -4900,7 +4931,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* L anneau de confirmation : son etiquette est une ETIQUETTE (800, capitales
    larges), pas un titre en gras. */
 .ring-wrap{gap:var(--sp-1);flex:0 0 auto}
-.ring-label{font-weight:800;letter-spacing:.05em;line-height:1.3;
+.ring-label{font-weight:800;line-height:1.3;
  text-align:center;font-variant-numeric:tabular-nums}
 
 /* -- LES TUILES. Une tuile est une CARTE : rayon de l objet courant, ombre
@@ -4933,7 +4964,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kic{flex:0 0 auto}
 /* Le poids 900 est reserve au CHIFFRE et au CHIP. Une etiquette de tuile va
    a 800, en capitales larges — sans quoi les capitales se collent. */
-.kl{font-weight:800;letter-spacing:.07em;line-height:1.3;margin-top:var(--sp-2)}
+.kl{font-weight:800;line-height:1.3;margin-top:var(--sp-2)}
 .kpi-sub{line-height:1.55;font-variant-numeric:tabular-nums;margin-top:var(--sp-2)}
 .kpi-chips{gap:var(--sp-2);margin-top:var(--sp-2)}
 
@@ -4955,24 +4986,24 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .okrow.warte{border-left-color:${C.amber}}
 [data-theme=dark] .okrow{background:#16261A;color:#8FD19E;border-left-color:#2A4230}
 [data-theme=dark] .okrow.warte{border-left-color:#D9A05B}
-.time-pill{border-radius:var(--r-s);letter-spacing:.02em;line-height:1.4}
+.time-pill{border-radius:var(--r-s);line-height:1.4}
 
 /* -- LE TIROIR DE BEFUND : meme forme que les deux bandeaux ci-dessus. -- */
 .befund{gap:var(--sp-2)}
 .befund-sek{border-radius:0 var(--r-s) var(--r-s) 0;padding:var(--sp-2) var(--sp-3)}
-.befund-kopf{gap:var(--sp-2);letter-spacing:.05em;line-height:1.3}
+.befund-kopf{gap:var(--sp-2);line-height:1.3}
 .befund-kopf .n{font-weight:800;line-height:1.6}
 .befund-zeile{margin-top:var(--sp-1);line-height:1.55;overflow-wrap:anywhere}
 
 /* -- LE TREND. Les deux titres des courbes vivaient en styles EN LIGNE
-      (fontWeight:900, letterSpacing:.5px) : un poids de chiffre sur une
+      (fontWeight:900, px) : un poids de chiffre sur une
       etiquette, et une valeur d espacement prise nulle part. Ils deviennent
       une classe — 800, capitales larges, comme toute etiquette de la maison. -- */
 .trend-lbl{display:block;font-size:var(--fs-xxs);font-weight:800;
- letter-spacing:.06em;text-transform:uppercase;color:${C.slate};
+ text-transform:uppercase;color:${C.slate};
  line-height:1.3;margin-bottom:var(--sp-1)}
 .trend-lbl.zweit{margin-top:var(--sp-3)}
-.spark-legend{font-weight:800;letter-spacing:.04em;margin-top:var(--sp-2);
+.spark-legend{font-weight:800;margin-top:var(--sp-2);
  font-variant-numeric:tabular-nums}
 
 /* -- L ACTION QUI REFUSE portait sa couleur en style en ligne (color:C.red),
@@ -5040,7 +5071,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .taa-unter{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-1)}
 .taa-unter .taa-chk{padding:var(--sp-1) 0}
 .ma-ohne-note{margin-top:var(--sp-3)}
-.ma-ohne-note .kf-item-t{font-weight:700;letter-spacing:-.005em}
+.ma-ohne-note .kf-item-t{font-weight:700}
 .ma-ohne-note select.inp{flex:1 1 22ch;min-width:0;max-width:100%}
 
 /* — 2 · VERLAUF — le journal se descend a l oeil : une colonne de temps
@@ -5052,14 +5083,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .vlf-e{border-radius:var(--r-m);box-shadow:var(--sh-1);
  transition:box-shadow var(--tr),border-color var(--tr)}
 .vlf-e:hover{box-shadow:var(--sh-2);border-color:#E2D9C8}
-.vlf-zeit{color:${C.slate};font-weight:800;letter-spacing:.02em}
-.vlf-dom{border-radius:999px;letter-spacing:.04em}
-.vlf-akt{font-weight:700;letter-spacing:-.005em}
+.vlf-zeit{color:${C.slate};font-weight:800}
+.vlf-dom{border-radius:999px}
+.vlf-akt{font-weight:700}
 .vlf-grund,.vlf-folgen,.vlf-ref{line-height:1.55}
 .vlf-zahl{font-variant-numeric:tabular-nums}
 .vlf-zahl b{font-weight:800;color:${C.ink}}
 .vlf .kpi .kv{font-variant-numeric:tabular-nums}
-.vlf .dayname{font-weight:800;letter-spacing:.04em}
+.vlf .dayname{font-weight:800}
 .vlf-korr-akt{gap:var(--sp-2)}
 /* Le squelette du journal : quatre compteurs et cinq lignes. L oeil sait
    ou regarder avant que la donnee arrive — une roue qui tourne ne dit rien. */
@@ -5078,7 +5109,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .koo-block{margin-top:var(--sp-3)}
 .koo-betraege{margin-top:var(--sp-3)}
 .koo-betraege .lbl{margin:0}
-.koo-betraege b{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.koo-betraege b{font-variant-numeric:tabular-nums}
 .koo-zahl{font-variant-numeric:tabular-nums}
 .koo-zahl.neg{color:${C.red}}
 .koo-zahl.pos{color:${C.green}}
@@ -5099,14 +5130,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .koo-warn{background:${C.amberSoft};border-left-color:${C.amber};color:${C.amber};box-shadow:none}
 .koo-tbl{max-height:300px;overflow-y:auto}
 .taa-kpi .kv,.taa-gruppe .kf-chip{font-variant-numeric:tabular-nums}
-.taa-t{font-weight:700;letter-spacing:-.005em}
+.taa-t{font-weight:700}
 .taa-zeile{transition:background var(--tr),box-shadow var(--tr),border-color var(--tr)}
 .taa-form{border-radius:var(--r-m)}
 .taa-gruppen{gap:var(--sp-3)}
 .taa-zeilen{gap:var(--sp-2)}
 .taa-filter{gap:var(--sp-2) var(--sp-3)}
 .gf-kacheln{gap:var(--sp-3)}
-.gf-kachel-haupt{font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:-.4px}
+.gf-kachel-haupt{font-variant-numeric:tabular-nums;line-height:1.05}
 .gf-kachel-metriken{flex-direction:column;align-items:flex-start;gap:var(--sp-1)}
 .gf-metrik{display:inline-flex;align-items:baseline;gap:var(--sp-1);line-height:1.55}
 .gf-metrik b{font-variant-numeric:tabular-nums}
@@ -5159,23 +5190,23 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dg-cards{gap:var(--sp-4)}
 .dg-card{border-width:1px;border-radius:var(--r-l);box-shadow:var(--sh-2)}
 .dg-card-top{padding:var(--sp-3) var(--sp-4);gap:var(--sp-2)}
-.dg-card-t{font-weight:700;font-size:var(--fs-md);letter-spacing:-.005em}
-.dg-ampel{letter-spacing:.04em}
+.dg-card-t{font-weight:700;font-size:var(--fs-md)}
+.dg-ampel{}
 .dg-card-b{padding:var(--sp-3) var(--sp-4)}
-.dg-card-v{font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:-.4px;margin-bottom:var(--sp-2)}
+.dg-card-v{font-variant-numeric:tabular-nums;line-height:1.05;margin-bottom:var(--sp-2)}
 .dg-card-h{line-height:1.55;margin-bottom:var(--sp-2)}
 .dg-kv{padding:var(--sp-1) 0;border-top-color:${C.lineSoft}}
 .dg-gesamt{border-width:1px;border-radius:var(--r-l);padding:var(--sp-4) var(--sp-5);gap:var(--sp-4)}
-.dg-gesamt-t{font-weight:700;font-size:var(--fs-xl);letter-spacing:-.005em}
+.dg-gesamt-t{font-weight:700;font-size:var(--fs-xl)}
 .dg-gesamt-s{line-height:1.55;font-variant-numeric:tabular-nums}
 .dg-grid{gap:var(--sp-3)}
 .dg-mini{border-radius:var(--r-m);padding:var(--sp-3);box-shadow:var(--sh-1)}
-.dg-mini-l{line-height:1.4;letter-spacing:.02em}
+.dg-mini-l{line-height:1.4}
 .dg-err{border-radius:var(--r-m);border-left:4px solid ${C.red};gap:var(--sp-3);
  padding:var(--sp-3);margin-bottom:var(--sp-2);box-shadow:none}
 .dg-err-meta{line-height:1.55}
 .dg-kats{gap:var(--sp-2);margin-top:var(--sp-3)}
-.dg-kat{border-radius:999px;letter-spacing:.02em}
+.dg-kat{border-radius:999px}
 /* Ce que trois ecrans ecrivaient a la main en style={{maxHeight:…}} : une
    liste de constats defile DANS son cadre, jamais la page derriere elle. */
 .dg-log{max-height:180px;overflow:auto;overflow-wrap:anywhere}
@@ -5247,7 +5278,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      claire, un titre en 900 CRIE au lieu de nommer, et il ecrasait la
      hierarchie sec-t / kf-item-t / hint qui vit dessous. 600, serre. La
      TAILLE ne bouge pas : les rondes responsive la posent. — */
-.mainbar-t{font-weight:600;letter-spacing:.01em;line-height:1.2}
+.mainbar-t{font-weight:600;line-height:1.2}
 
 /* — 2 · LA BARRE DU HAUT est POSEE sur le contenu, elle ne flotte pas :
      un contact serre plus une diffusion tres basse (langue §3), teintes
@@ -5277,7 +5308,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
 /* — 5 · LA PASTILLE DE MODE est une pastille (langue §2 : 999px), et ses
      capitales respirent (langue §5.2). — */
-.mode-pill{border-radius:999px;line-height:1.4;letter-spacing:.06em}
+.mode-pill{border-radius:999px;line-height:1.4}
 
 /* — 6 · LES COMPTEURS DU RAIL sont des chiffres comparables : chasse
      fixe, sinon 11 et 41 ne tombent pas au meme endroit (langue §5.3). — */
@@ -5301,7 +5332,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      maison (sonde a9-r01). Meme famille de gris, un cran plus clair :
      5,8:1. La palette C.* ne bouge pas — c est un gris de coquille. — */
 .boot-sub{color:#8894A2}
-.boot-mark i{letter-spacing:.08em}
+.boot-mark i{}
 
 /* — 10 · L ATTENTE << Laedt … >> n avait aucune forme : un mot pose en
      style EN LIGNE au milieu de l ivoire, en #8894A2, soit 2,9:1 sur
@@ -5311,7 +5342,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .laedt{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:var(--sp-4);padding:var(--sp-5);
  text-align:center;color:${C.slate};font-family:var(--jf);
- font-size:var(--fs-lg);font-weight:600;letter-spacing:.02em}
+ font-size:var(--fs-lg);font-weight:600}
 .laedt-balken{width:158px;max-width:60vw;height:3px;border-radius:3px;
  background:${C.lineSoft};overflow:hidden}
 .laedt-balken span{display:block;height:100%;width:42%;border-radius:3px;
@@ -5326,7 +5357,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      etait ecrite. Ici, la tuile : elle portait un rayon a elle (18) au
      milieu de trois rayons de maison. — */
 .pw-tile{border-radius:var(--r-l)}
-.pw-role{letter-spacing:-.005em}
+.pw-role{}
 .pw-desc{line-height:1.55}
 .pw-h1{line-height:1.15}
 
@@ -5387,7 +5418,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .vw-korb{border:var(--bd);border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);margin-top:var(--sp-3);box-shadow:none;transition:border-color var(--tr)}
 .vw-korb:hover{border-color:#E2D9C8}
 .vw-archiv{border-top:var(--bd-soft);padding-top:var(--sp-3);margin-top:var(--sp-3)}
-.vw-korb>summary,.vw-archiv>summary{padding:var(--sp-2) 0;line-height:1.4;letter-spacing:.02em;border-radius:var(--r-s);transition:color var(--tr)}
+.vw-korb>summary,.vw-archiv>summary{padding:var(--sp-2) 0;line-height:1.4;border-radius:var(--r-s);transition:color var(--tr)}
 .vw-korb>summary:hover,.vw-archiv>summary:hover{color:${C.ink}}
 .vw-korb>summary:focus-visible,.vw-archiv>summary:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .vw-korb>.hint,.vw-archiv>.hint{margin-top:var(--sp-2)}
@@ -5419,8 +5450,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:620px){
  .tbl.tbl-karten.vw-tbl tbody tr{border:var(--bd);border-left:4px solid ${C.prim};border-radius:var(--r-m);padding:var(--sp-3);margin-bottom:var(--sp-3);background:${C.card};box-shadow:var(--sh-2)}
  .tbl.tbl-karten.vw-tbl tbody td{padding:var(--sp-1) 0}
- .tbl.tbl-karten.vw-tbl tbody td:first-child{font-size:var(--fs-md);font-weight:700;letter-spacing:-.005em;text-align:left;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);border-bottom:var(--bd-soft)}
- .tbl.tbl-karten.vw-tbl tbody td[data-lbl]:before{font-weight:800;letter-spacing:.06em;color:${C.slate}}
+ .tbl.tbl-karten.vw-tbl tbody td:first-child{font-size:var(--fs-md);font-weight:700;text-align:left;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);border-bottom:var(--bd-soft)}
+ .tbl.tbl-karten.vw-tbl tbody td[data-lbl]:before{font-weight:800;color:${C.slate}}
  .tbl.tbl-karten.vw-tbl tbody td.r{text-align:right;font-variant-numeric:tabular-nums}
  .tbl.tbl-karten.vw-tbl tbody td.no-print{flex-wrap:wrap;justify-content:flex-end;gap:var(--sp-2);padding-top:var(--sp-2)}
  [data-theme=dark] .tbl.tbl-karten.vw-tbl tbody tr{background:#1B222D;border-color:#28323F;border-left-color:${C.prim}}
@@ -5443,8 +5474,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      capitales, le chiffre serre et tabulaire, la part en texte d aide. — */
 .kos-summen{gap:var(--sp-3)}
 .kos-summen .kf-lt-b{border-radius:var(--r-m)}
-.kos-summen .kf-lt-b b{font-variant-numeric:tabular-nums;letter-spacing:-.4px;line-height:1.05}
-.kos-summen .lbl{letter-spacing:.06em}
+.kos-summen .kf-lt-b b{font-variant-numeric:tabular-nums;line-height:1.05}
+.kos-summen .lbl{}
 .kos-summen .fns{line-height:1.55}
 
 /* — LES TROIS BARRES DU DATENCENTER (portee, recherche, categories). Une
@@ -5547,26 +5578,26 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      chiffre et au jeton. — */
 .ncenter{min-width:0}
 .nc-head{border-bottom:var(--bd-soft)}
-.nc-head b{font-weight:600;letter-spacing:-.005em;line-height:1.28}
-.nc-alle{letter-spacing:.02em;transition:color var(--tr)}
+.nc-head b{font-weight:600;line-height:1.28}
+.nc-alle{transition:color var(--tr)}
 .nc-close{border:var(--bd);border-radius:var(--r-s);
  transition:color var(--tr),border-color var(--tr),background var(--tr)}
 .nc-close:hover{background:${C.lineSoft}}
 .nc-filter{border-bottom:var(--bd-soft)}
-.nc-filter button{border:var(--bd);letter-spacing:.04em;
+.nc-filter button{border:var(--bd);
  transition:background var(--tr),border-color var(--tr),color var(--tr)}
 .nc-filter button:active{transform:scale(.97)}
 .nc-body{overscroll-behavior:contain}
-.nc-sec{font-weight:800;letter-spacing:.06em}
+.nc-sec{font-weight:800}
 .nc-sec i{border-radius:999px;font-weight:800;font-variant-numeric:tabular-nums}
-.nc-modus{letter-spacing:.02em}
+.nc-modus{}
 /* La prochaine chose a faire : une carte posee, pas un pave. */
 .nc-naechste{border-radius:var(--r-m);box-shadow:var(--sh-1);
  transition:box-shadow var(--tr),transform var(--tr),border-color var(--tr)}
 .nc-naechste:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
 .nc-naechste:active{transform:translateY(0) scale(.995);box-shadow:var(--sh-1)}
-.nc-naechste b{letter-spacing:.06em}
-.nc-naechste span{font-weight:700;letter-spacing:-.005em;overflow-wrap:anywhere}
+.nc-naechste b{}
+.nc-naechste span{font-weight:700;overflow-wrap:anywhere}
 .nc-naechste i{line-height:1.55}
 
 /* Une ligne de notification : lisere d etat 4 px, rayon de l objet
@@ -5576,15 +5607,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .nc-item:hover{box-shadow:var(--sh-1)}
 .nc-item.erledigt{opacity:.55}
 .nc-main{min-width:0}
-.nc-t{font-weight:700;letter-spacing:-.005em;min-width:0;overflow-wrap:anywhere}
+.nc-t{font-weight:700;min-width:0;overflow-wrap:anywhere}
 .nc-x{line-height:1.55;overflow-wrap:anywhere}
 .nc-meta{font-variant-numeric:tabular-nums}
-.nc-frist{border-radius:999px;letter-spacing:.02em}
+.nc-frist{border-radius:999px}
 .nc-neu{box-shadow:0 0 0 3px ${C.primPale}}
 .nc-gruppe{border-bottom:var(--bd-soft)}
 .nc-gruppe-h{border-radius:var(--r-s);transition:background var(--tr)}
 .nc-gruppe-h:hover{background:${C.lineSoft}}
-.nc-gruppe-h b{font-weight:700;letter-spacing:-.005em;min-width:0;overflow-wrap:anywhere}
+.nc-gruppe-h b{font-weight:700;min-width:0;overflow-wrap:anywhere}
 .nc-gruppe-h .fns{line-height:1.55}
 .nc-akt{border-radius:var(--r-s);
  transition:transform var(--tr),background var(--tr),border-color var(--tr),box-shadow var(--tr)}
@@ -5602,15 +5633,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .nc-skel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) var(--sp-2)}
 .an-item,.ma-an-item{border-radius:var(--r-m);box-shadow:var(--sh-2);
  transition:box-shadow var(--tr),border-color var(--tr)}
-.an-item-titel,.ma-an-titel{font-weight:700;letter-spacing:-.005em;overflow-wrap:anywhere}
+.an-item-titel,.ma-an-titel{font-weight:700;overflow-wrap:anywhere}
 .an-item-text,.ma-an-text{line-height:1.55}
 .an-item-f,.ma-an-f{border-top-color:${C.lineSoft}}
 .an-form{border-radius:var(--r-m);border:var(--bd);box-shadow:var(--sh-1)}
 .an-bearb{border-radius:var(--r-s);box-shadow:none}
-.an-lbl{letter-spacing:.02em}
+.an-lbl{}
 .an-liste{gap:var(--sp-3)}
 .an-offene-namen{line-height:1.55;overflow-wrap:anywhere}
-.ma-an-head{font-weight:800;letter-spacing:.04em}
+.ma-an-head{font-weight:800}
 .ma-anschlaege{gap:var(--sp-2)}
 /* — BESTAETIGUNG · un bandeau est DANS la carte : lisere d etat a
      gauche, rayon du petit, aucune ombre. — */
@@ -5619,7 +5650,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .bst-woche span,.bst-band b{line-height:1.55}
 .bst-neu{line-height:1.55;overflow-wrap:anywhere}
 .bst-storno{line-height:1.55}
-.bst-pill{border-radius:999px;letter-spacing:.04em}
+.bst-pill{border-radius:999px}
 .bst-grund{line-height:1.55;overflow-wrap:anywhere}
 .bst-hint{line-height:1.55}
 .bst-ok,.bst-nein,.bst-later,.bst-wbtn{border-radius:var(--r-m);
@@ -5632,18 +5663,18 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .bst-ok:disabled,.bst-nein:disabled,.bst-later:disabled,.bst-wbtn:disabled{
  opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
 .ub-row,.ub-rk,.ub-fall{border-radius:var(--r-m);box-shadow:var(--sh-2)}
-.ub-name{min-width:0;overflow-wrap:anywhere;font-weight:700;letter-spacing:-.005em}
+.ub-name{min-width:0;overflow-wrap:anywhere;font-weight:700}
 .ub-meta{line-height:1.55;font-variant-numeric:tabular-nums}
-.ub-chip,.ub-stufe{border-radius:999px;letter-spacing:.04em}
+.ub-chip,.ub-stufe{border-radius:999px}
 .ub-fall-b{line-height:1.55}
 .ub-konflikt{border:var(--bd-soft);border-left:3px solid ${C.amber};
  border-radius:var(--r-s);box-shadow:none;line-height:1.55}
 .ub-hist{line-height:1.55}
 .ub-erf{border-top-color:${C.line}}
-.ub-erf-h,.ub-erf-q{letter-spacing:.02em}
+.ub-erf-h,.ub-erf-q{}
 .pkx-card{border:var(--bd);border-radius:var(--r-l);box-shadow:var(--sh-2)}
-.pkx-h>b{font-weight:700;letter-spacing:-.005em}
-.pkx-tag{border:var(--bd);letter-spacing:.04em}
+.pkx-h>b{font-weight:700}
+.pkx-tag{border:var(--bd)}
 .pkx-bilanz{border:var(--bd-soft);border-left:3px solid ${C.slate2};
  border-radius:var(--r-s);box-shadow:none;font-variant-numeric:tabular-nums}
 .pkx-zeit,.pkx-ist{font-variant-numeric:tabular-nums}
@@ -5666,7 +5697,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .checkin-ok{border:var(--bd-soft);border-left:3px solid ${C.green};
  border-radius:var(--r-s);box-shadow:none;line-height:1.55}
 .antrag-ic{box-shadow:var(--sh-1)}
-.antrag-t{font-weight:700;letter-spacing:-.005em}
+.antrag-t{font-weight:700}
 .antrag-d{line-height:1.55}
 .antrag-m{line-height:1.55;font-variant-numeric:tabular-nums}
 .antrag-btns .ok,.antrag-btns .no{border-radius:var(--r-s);border-width:1px;
@@ -5676,11 +5707,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  border-radius:var(--r-s);box-shadow:none;line-height:1.55}
 .antrag-upload-pruefung{border:var(--bd-soft);border-left:3px solid ${C.slate2};
  border-radius:var(--r-s);box-shadow:none}
-.antrag-tl-schritt{color:${C.slate};letter-spacing:.04em}
+.antrag-tl-schritt{color:${C.slate}}
 .antrag-kollege-antwort{line-height:1.55}
 .antrag-archiv{border-top:var(--bd)}
 .sa-typ{flex-wrap:wrap;max-width:100%}
-.sa-typ button{border-radius:var(--r-s);letter-spacing:.02em;
+.sa-typ button{border-radius:var(--r-s);
  transition:background var(--tr),border-color var(--tr),color var(--tr),transform var(--tr)}
 .sa-typ button:active{transform:scale(.97)}
 .msgs-list,.msg-thread{border-radius:var(--r-l);box-shadow:var(--sh-2)}
@@ -5690,7 +5721,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .bub-t{line-height:1.55}
 .bub-m{font-variant-numeric:tabular-nums}
 .bub-n{overflow-wrap:anywhere}
-.bubbles .dayname{font-weight:800;letter-spacing:.06em}
+.bubbles .dayname{font-weight:800}
 .chat-datei{overflow-wrap:anywhere}
 .chat-note{line-height:1.55}
 .chat-anhang img{border:var(--bd)}
@@ -5700,11 +5731,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .chat-schicht-karte:hover{transform:translateY(-2px)}
 .chat-schicht-karte:active{transform:translateY(0) scale(.995)}
 .chat-schichtliste{gap:var(--sp-3)}
-.csk-bst{font-weight:700;letter-spacing:-.005em}
+.csk-bst{font-weight:700}
 .csk-badge,.csk-meta{font-variant-numeric:tabular-nums}
-.csk-tag,.csk-pill{letter-spacing:.04em}
-.cfh-titel b{font-weight:700;letter-spacing:-.005em}
-.team-pill,.chat-team-pill{letter-spacing:.02em}
+.csk-tag,.csk-pill{}
+.cfh-titel b{font-weight:700}
+.team-pill,.chat-team-pill{}
 .chat-team-strip .chat-team-pill,.chat-team-zeile .chat-team-pill{
  transition:background var(--tr),border-color var(--tr),color var(--tr),transform var(--tr)}
 .chat-team-strip .chat-team-pill:active,.chat-team-zeile .chat-team-pill:active{transform:scale(.97)}
@@ -5789,7 +5820,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .csk-ini{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
  border-radius:50%;border:var(--bd-soft);background:${C.lineSoft};color:${C.ink};font-weight:700}
 [data-theme=dark] .csk-ini{background:#232C39;border-color:#2A3442;color:#E8EDF3}
-.bub.me .csk-ini{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.28);color:#fff}
+.bub.me .csk-ini{background:rgba(26,39,56,.12);border-color:rgba(26,39,56,.2);color:${C.ink}}
 /* ---- fin kommunikation — premium 05.09 ---- */
 /* == wochenplan & kasten — premium 05.09 == */
 /* ===================================================================
@@ -5849,11 +5880,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}
 [data-theme=dark] .wp button,[data-theme=dark] .wp select{border-color:#303C4C}
 .plan-toolbar .conf-pill{border:var(--bd);border-radius:999px;box-shadow:var(--sh-1);
- color:#8F6E2C;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+ color:#8F6E2C;font-variant-numeric:tabular-nums}
 [data-theme=dark] .plan-toolbar .conf-pill{background:#1B222D;border-color:#28323F;color:#E4C98D}
 .addweek .inp{font-variant-numeric:tabular-nums}
 .wm-range,.wm-dh .wm-n,.wm-meta b,.wm-conf,.wm-found{font-variant-numeric:tabular-nums}
-.wm-found{border-radius:999px;letter-spacing:.04em;padding:3px 10px}
+.wm-found{border-radius:999px;padding:3px 10px}
 [data-theme=dark] .wm-found{background:#221D12;border-color:#4A3D22;color:#E4C98D}
 [data-theme=dark] .wm-free{color:#6C7784}
 .wm-card{transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr)}
@@ -5873,8 +5904,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .k2-in{border:var(--bd);border-radius:var(--r-s);
  transition:border-color var(--tr),box-shadow var(--tr)}
 .k2-in:focus{box-shadow:var(--ring)}
-.k2-dn{font-weight:700;letter-spacing:-.005em}
-.k2-team th{letter-spacing:.06em}
+.k2-dn{font-weight:700}
+.k2-team th{}
 .k2-team td{font-variant-numeric:tabular-nums}
 .k2-fuelsum{border-radius:var(--r-s);font-variant-numeric:tabular-nums}
 .daychip{border:var(--bd);border-radius:var(--r-s);
@@ -5957,7 +5988,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      apparition de 220 ms en ease-out : au dela de 260 ms l app parait lente,
      et un rebond fait sautiller une boite qui annonce un geste destructeur. */
 .modal{box-shadow:var(--sh-3);animation:flIn var(--tr-slow) cubic-bezier(.2,.7,.3,1)}
-.modal-h b{font-weight:600;letter-spacing:.01em;line-height:1.25}
+.modal-h b{font-weight:600;line-height:1.25}
 .modal-h:after{height:2px} /* le filet dore d un en-tete fait 2 px, pas 2,5 */
 .m-x{transition:background var(--tr),color var(--tr)}
 @media(min-width:641px){.modal{border-radius:var(--r-l)}}
@@ -6013,7 +6044,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   .btn-dark,.btn-ghost,.btn-prim,.filebtn{min-height:var(--tap)}
   .iconbtn,.mini,.m-x{min-width:var(--tap);min-height:var(--tap)}
 }
-@media(max-width:640px){
+/* 05.09 : .btn-mini n etait releve que sous 640 px — entre 641 et 820 il
+   retombait a environ 32 px de haut, sous la loi du pouce. Meme seuil que
+   ses freres, 820 px. */
+@media(max-width:820px){
   .btn-mini{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center}
 }
 /* Le desactive dit son etat sans se cacher du lecteur d ecran. */
@@ -6036,7 +6070,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:620px){
   .tbl.tbl-karten tbody tr{border-radius:var(--r-m);box-shadow:var(--sh-2);
     padding:var(--sp-3);margin-bottom:var(--sp-3)}
-  .tbl.tbl-karten td[data-lbl]:before{letter-spacing:.06em;margin-bottom:var(--sp-1)}
+  .tbl.tbl-karten td[data-lbl]:before{margin-bottom:var(--sp-1)}
 }
 [data-theme=dark] .tbl.tbl-karten tbody tr{box-shadow:var(--sh-2)}
 
@@ -6062,7 +6096,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .contact-actions.ca-sm .ca-name{font-size:var(--fs-xxs)}
 .ca-btn{display:inline-flex;align-items:center;gap:var(--sp-1);padding:5px 10px;
   border:1px solid transparent;border-radius:var(--r-s);
-  font-weight:800;font-size:var(--fs-sm);line-height:1.4;letter-spacing:.02em;
+  font-weight:800;font-size:var(--fs-sm);line-height:1.4;
   white-space:nowrap;text-decoration:none;box-shadow:var(--sh-1);
   transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr)}
 .ca-btn.ca-sm{padding:3px 8px;font-size:var(--fs-xs)}
@@ -6070,7 +6104,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .ca-btn:active{transform:translateY(0);box-shadow:var(--sh-1)}
 .ca-btn:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .ca-tel{background:${C.primPale};color:${C.primDeep};border-color:${C.primSoft}}
-.ca-wa{background:#25D366;color:#fff}
+/* 05.09 : #25D366 est le vert d une marque, pas celui de la maison — et il
+   rendait 1,9:1 sous du blanc. Vert de la palette : 6,2:1. */
+.ca-wa{background:${C.green};color:#fff}
 .ca-mail{background:${C.lineSoft};color:${C.ink};border-color:${C.line}}
 [data-theme=dark] .contact-actions .ca-name{color:#9AA6B4}
 [data-theme=dark] .ca-tel{background:#2E2412;color:#E7C98C;border-color:#5A4423}
@@ -6112,7 +6148,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
 /* — 15 · LA MARQUE DE RECTIFICATION : un compte se lit a chasse fixe, et
      des capitales serrees se collent. */
-.richtig-marke{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.richtig-marke{font-variant-numeric:tabular-nums}
 /* ---- fin composants partages & dialogues ---- */
 /* ==== fuhrpark & kraftstoff — premium 05.09 ==== */
 /* Ordre de Wilfrid (05.09.2026, 08 h) : plus premium partout, et toute
@@ -6133,7 +6169,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    .kf-chip.amber etait ecrit dans trois ecrans (Belege und Konten,
    MitAutoRecap, Lohnabzuege) et n a jamais existe : la pastille
    Lohnabzug vorgeschlagen sortait sans fond ni couleur, au milieu de ses
-   soeurs vertes et rouges. Meme paire que .kf-chip.orange. */
+   soeurs vertes et rouges. Meme paire que .kf-chip.orange.
+   PROPRIETAIRE : socle. Declaree UNE seule fois, ICI — trois ecrans la
+   posent (Belege und Konten, MitAutoRecap, Lohnabzuege) ; qu aucun d eux ne
+   la redeclare chez lui. */
 .kf-chip.amber{background:${C.amberSoft};color:${C.amber}}
 [data-theme=dark] .kf-chip.amber{background:#2E2213;color:#D9A05B}
 /* .kf-hinweis modifiait .kf-abl (la boite ROUGE d un refus) pour dire un
@@ -6152,14 +6191,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  padding:var(--sp-3) var(--sp-2) 18px}
 .kfs-dot{border-radius:var(--r-s);padding:var(--sp-1) 2px;transition:color var(--tr)}
 .kfs-dot i{transition:background var(--tr),color var(--tr),box-shadow var(--tr)}
-.kfs-dot span{letter-spacing:.06em;line-height:1.3}
+.kfs-dot span{line-height:1.3}
 .kfs-dot:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .kfs-bar{background:${C.lineSoft};border-radius:999px}
 .kfs-bar div{transition:width var(--tr-slow)}
 .kfs-body{border:var(--bd);border-radius:var(--r-l);box-shadow:var(--sh-2);
  padding:var(--sp-4);gap:var(--sp-2)}
 /* 900 est reserve au chiffre et a la pastille : le titre d etape va a 600. */
-.kfs-t{font-size:var(--fs-lg);font-weight:600;letter-spacing:.01em;line-height:1.28;
+.kfs-t{font-size:var(--fs-lg);font-weight:600;line-height:1.28;
  margin-bottom:var(--sp-1)}
 .kfs-opts{gap:var(--sp-2)}
 .kfs-opt{border:var(--bd);border-radius:var(--r-m);
@@ -6168,7 +6207,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kfs-opt:active{transform:scale(.98)}
 .kfs-opt:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .kfs-opt.on{box-shadow:inset 0 0 0 1px ${C.prim},var(--sh-1)}
-.kfs-opt b{font-weight:700;letter-spacing:-.005em}
+.kfs-opt b{font-weight:700}
 .kfs-opt span{line-height:1.4}
 .kfs-list{gap:var(--sp-2)}
 .kfs-schicht{border:var(--bd);border-radius:var(--r-m);padding:var(--sp-3);
@@ -6176,10 +6215,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kfs-schicht:hover{border-color:#E2D9C8;box-shadow:var(--sh-1)}
 .kfs-schicht:active{transform:scale(.995)}
 .kfs-schicht:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
-.kfs-sd b,.kfs-sm b{font-weight:700;letter-spacing:-.005em}
-.kfs-sd em{letter-spacing:.06em}
+.kfs-sd b,.kfs-sm b{font-weight:700}
+.kfs-sd em{}
 .kfs-sm span{line-height:1.5}
-.kfs-un{letter-spacing:.06em}
+.kfs-un{}
 .kfs-umweg{border-radius:var(--r-m);padding:var(--sp-3);gap:var(--sp-2)}
 .kfs-hr{border-top:var(--bd-soft);padding-top:var(--sp-3);margin-top:var(--sp-1);gap:var(--sp-2)}
 .kfs-nav{gap:var(--sp-3)}
@@ -6193,15 +6232,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* 3 · LE CHIFFRE PROPOSE — le seul heros de l ecran de demande. */
 .kf-vorschlag{border-radius:var(--r-l);padding:var(--sp-5) var(--sp-4);gap:var(--sp-1);
  box-shadow:var(--sh-1)}
-.kf-vt{letter-spacing:.06em;line-height:1.4}
-.kf-vv{letter-spacing:-.4px;line-height:1.05;font-variant-numeric:tabular-nums}
+.kf-vt{line-height:1.4}
+.kf-vv{line-height:1.05;font-variant-numeric:tabular-nums}
 .kf-vh{line-height:1.55}
 /* 4 · LA ROUTE (start, umwege, ziel) et les faits chiffres. */
 .kf-route{gap:var(--sp-1)}
 .kf-pt{line-height:1.5}
 .kf-pt em{line-height:1.55}
 .kf-row{gap:var(--sp-3);line-height:1.5}
-.kf-k{letter-spacing:.06em;text-transform:uppercase}
+.kf-k{text-transform:uppercase}
 /* Un montant, un kilometrage, un compteur se comparent a la verticale. */
 .kf-v,.kf-vv,.kf-recap-sum b,.kf-pruef-box b{font-variant-numeric:tabular-nums}
 /* 5 · LA PRUEFUNG DU TANKBELEG — deux montants face a face. C est un
@@ -6212,9 +6251,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kf-pruef-vs{gap:var(--sp-3)}
 .kf-pruef-box{border:var(--bd-soft);border-radius:var(--r-s);padding:var(--sp-2) var(--sp-4);
  box-shadow:none;transition:border-color var(--tr),background var(--tr)}
-.kf-pruef-box b{letter-spacing:-.01em;line-height:1.15}
-.kf-pruef-abw{border-radius:999px;letter-spacing:.04em;line-height:1.4}
-.kf-ocr{border-radius:999px;letter-spacing:.04em;line-height:1.4}
+.kf-pruef-box b{line-height:1.15}
+.kf-pruef-abw{border-radius:999px;line-height:1.4}
+.kf-ocr{border-radius:999px;line-height:1.4}
 .kf-unsicher{color:${C.amber};font-weight:700}
 [data-theme=dark] .kf-unsicher{color:#D9A05B}
 /* 6 · LE FIL DU TANKBELEG — messages entre le magasin et l homme. */
@@ -6222,19 +6261,19 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kf-txchat-b{border:var(--bd-soft);border-radius:var(--r-m);padding:var(--sp-3);
  gap:var(--sp-2);box-shadow:none}
 .kf-txmsg{border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3);box-shadow:none}
-.kf-txmsg-w{letter-spacing:.06em}
+.kf-txmsg-w{}
 .kf-txmsg-t{line-height:1.5}
 /* 7 · LE RECAP DU PLAN (Mitarbeiter mit Auto) et sa navigation de periode. */
 .kf-per{gap:var(--sp-3);margin-bottom:var(--sp-3)}
 .kf-per-nav{gap:var(--sp-2)}
-.kf-per-lbl{font-weight:700;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+.kf-per-lbl{font-weight:700;font-variant-numeric:tabular-nums}
 .kf-recap-sum{gap:var(--sp-4);margin-bottom:var(--sp-3);line-height:1.55}
 .kf-recap{gap:var(--sp-2)}
 .kf-recap-z{border:var(--bd);border-radius:var(--r-m);padding:var(--sp-3) var(--sp-4);
  box-shadow:var(--sh-2);transition:border-color var(--tr),box-shadow var(--tr)}
 .kf-recap-z:hover{border-color:#E2D9C8}
-.kf-recap-d{letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.kf-recap-n{font-weight:700;letter-spacing:-.005em}
+.kf-recap-d{font-variant-numeric:tabular-nums}
+.kf-recap-n{font-weight:700}
 .kf-recap-c{gap:var(--sp-2)}
 /* Une pastille qui OUVRE quelque chose se voit aussi au clavier. */
 .kf-chip.klickbar{cursor:pointer;transition:box-shadow var(--tr),transform var(--tr)}
@@ -6273,7 +6312,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  background:${C.card};border:var(--bd);border-radius:var(--r-m);
  padding:var(--sp-4);box-shadow:var(--sh-2)}
 .kf-laden-t{font-size:var(--fs-sm);font-weight:700;color:${C.slate};
- letter-spacing:.04em;line-height:1.55;margin-bottom:var(--sp-1)}
+ line-height:1.55;margin-bottom:var(--sp-1)}
 [data-theme=dark] .kf-laden{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .kf-laden-t{color:#9AA6B4}
 /* 11 · LE FUHRPARK — reglages, formulaire de vehicule, historique. */
@@ -6286,7 +6325,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .fp-hist{border-top:var(--bd-soft);padding-top:var(--sp-2);gap:var(--sp-1)}
 .fp-hist-z{border:var(--bd-soft);border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3);
  gap:var(--sp-2);line-height:1.5;box-shadow:none}
-.fp-hist-z b{font-weight:700;letter-spacing:-.005em}
+.fp-hist-z b{font-weight:700}
 .fp-periode-form{gap:var(--sp-3)}
 /* La case a cocher d un protocole signe : une vraie cible, pas un carre. */
 .fz-prot-check{border:1px solid rgba(176,137,60,.35);border-radius:var(--r-m);
@@ -6404,7 +6443,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* Le cadre dore du QR reste la signature de l ecran — il gagne le
    rayon de ce qui est POSE SUR une surface, et sa cadence. */
 .mat-verf .mat-qr-karte .qr-wrap{border-radius:var(--r-s)}
-.mat-verf .mat-qr-karte>div>b{font-weight:700;letter-spacing:-.005em}
+.mat-verf .mat-qr-karte>div>b{font-weight:700}
 .ma-mat-card-icon,.ma-mat-qty,.ma-mat-stats>div{border-radius:var(--r-s)}
 .ma-mat-return,.ma-mat-qr-preview{border-radius:var(--r-m)}
 
@@ -6415,7 +6454,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  border-left:3px solid ${C.line};border-radius:var(--r-s);
  padding:var(--sp-3);box-shadow:none;line-height:1.55}
 .mat-pruef-label{border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3);
- font-weight:800;letter-spacing:.04em;line-height:1.4;box-shadow:none}
+ font-weight:800;line-height:1.4;box-shadow:none}
 .mat-admin-danger{border-radius:var(--r-s);border:var(--bd-soft);
  border-left:4px solid ${C.red};padding:var(--sp-3);box-shadow:none}
 .ma-mat-empty{border-radius:var(--r-m);box-shadow:none;line-height:1.55}
@@ -6430,8 +6469,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       qui se voyait comme une tache sur l ivoire. -- */
 .mat-verf .mat-qr-settings{border-radius:var(--r-l);padding:var(--sp-4);
  box-shadow:var(--sh-2)}
-.mat-verf .mat-qr-settings>b{letter-spacing:.005em}
-.mat-qr-switch{border:var(--bd);font-weight:800;letter-spacing:.02em;
+.mat-verf .mat-qr-settings>b{}
+.mat-qr-switch{border:var(--bd);font-weight:800;
  transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr),background var(--tr),color var(--tr)}
 .mat-verf .mat-qr-switch:hover{border-color:#D4BC85}
 .mat-qr-switch:focus-within{outline:2px solid ${C.prim};outline-offset:2px}
@@ -6446,12 +6485,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .mat-verf .drow b,.mat-lage .kf-zahl b,.mat-lage .kf-item-h b,
 .ma-mat-qty,.ma-mat-stats strong,.ma-mat-history-value strong,
 .ma-mat-history-row b{font-variant-numeric:tabular-nums}
-.ma-mat-qty{letter-spacing:-.01em}
+.ma-mat-qty{}
 
 /* -- 5. LE JOURNAL ET L ECHTZEIT. L en-tete d un tableau est une
       etiquette : capitales larges, mais pas au-dela de .08em — plus
       loin, les mots se defont. -- */
-.mat-verf .tbl th{letter-spacing:.08em}
+.mat-verf .tbl th{}
 .mat-verf .tbl td{line-height:1.5}
 .mat-verf .tbl tbody tr{transition:background var(--tr)}
 [data-theme=dark] .mat-verf .tbl tbody tr:hover{background:rgba(212,188,133,.10)}
@@ -6472,7 +6511,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .ma-mat-return:active:not(:disabled),.ma-mat-qr-preview:active:not(:disabled){transform:scale(.985)}
 .ma-mat-scan:focus-visible,.ma-mat-qr-preview:focus-visible{outline-color:#E7D5A8}
 .ma-mat-scan small{opacity:.84}
-.ma-mat-eyebrow{font-weight:800;letter-spacing:.08em}
+.ma-mat-eyebrow{font-weight:800}
 /* La ligne « des propositions du radar attendent » s ouvre au clic :
    elle porte donc le curseur, l anneau et le survol d une cible, pas
    seulement un pointeur pose en style en ligne. */
@@ -6497,7 +6536,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* -- 8. LES TITRES DE CARTE et l ecran BESTANDSLAGE (MaterialLage).
       Un titre de carte va a 700 et se serre a -.005em : c est ce qui
       le distingue du titre de section (600) sans le faire crier. -- */
-.mat-lage .kf-item-t,.mat-verf .kf-item-t{font-weight:700;letter-spacing:-.005em}
+.mat-lage .kf-item-t,.mat-verf .kf-item-t{font-weight:700}
 .mat-lage .kf-liste .kf-item{border-radius:var(--r-m);box-shadow:var(--sh-2);
  transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr)}
 .mat-lage .kf-item.klickbar:hover{transform:translateY(-2px);
@@ -6548,8 +6587,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   border-radius:var(--r-m);box-shadow:var(--sh-2);
   padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3)}
  .mat-verf .tbl-karten .tbl td{padding:var(--sp-1) 0;gap:var(--sp-3)}
- .mat-verf .tbl-karten .tbl td:before{color:${C.slate};font-weight:800;
-  letter-spacing:.06em}
+ .mat-verf .tbl-karten .tbl td:before{color:${C.slate};font-weight:800}
  [data-theme=dark] .mat-verf .tbl-karten .tbl tr{border-color:#28323F;
   border-left-color:${C.prim};box-shadow:var(--sh-2)}
  .mat-verf .kf-lt-akt>.lbl,.mat-verf .kf-item-z .lbl{flex:1 1 100%}
@@ -6607,7 +6645,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* — 1 · LES BOUTONS DU TERRITOIRE. Ils portaient un bord de 1,5 px et un
      rayon de 11 px — deux valeurs etrangeres au vocabulaire de la maison —
      et n avaient ni ecrasement, ni anneau de focus, ni curseur refuse. — */
-.stk .btn{border:var(--bd);border-radius:var(--r-m);letter-spacing:.01em;
+.stk .btn{border:var(--bd);border-radius:var(--r-m);
  transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr),background var(--tr),color var(--tr)}
 .stk .btn:hover:not(:disabled){border-color:#E2D9C8;box-shadow:var(--sh-2);transform:translateY(-1px)}
 .stk .btn:active:not(:disabled){transform:translateY(0) scale(.97);box-shadow:var(--sh-1)}
@@ -6638,7 +6676,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .stk .st-nav button:hover{box-shadow:var(--sh-1)}
 .stk .st-nav button:active{transform:scale(.97)}
 .stk .st-nav button:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
-.stk .st-nav>b{font-weight:600;letter-spacing:.01em;color:${C.ink}}
+.stk .st-nav>b{font-weight:600;color:${C.ink}}
 [data-theme=dark] .stk .st-nav>b{color:#E6ECF3}
 @media(max-width:560px){
  .stk .st-period{flex-direction:column;align-items:stretch}
@@ -6652,14 +6690,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      SUR elle : aucune ombre, un rayon de petit objet, un lisere gauche de
      4 px qui dit l etat, et l espacement pris sur l echelle. — */
 .stk .st-pausch{border-radius:var(--r-s);padding:var(--sp-3) var(--sp-4);box-shadow:none;margin-bottom:var(--sp-4)}
-.stk .st-pausch-summe{font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.stk .st-pausch-summe{font-variant-numeric:tabular-nums}
 .stk .st-pausch .fns{line-height:1.55}
 .stk .st-verdict{border-radius:var(--r-s);padding:var(--sp-3) var(--sp-4);box-shadow:none;
  gap:var(--sp-3);margin-bottom:var(--sp-4);line-height:1.55}
 .stk .st-verdict.neg{border-left:4px solid ${C.red}}
 .stk .st-verdict.pos{border-left:4px solid ${C.green}}
 .stk .st-verdict.warn{border-left:4px solid ${C.slate2}}
-.stk .st-verdict .st-basis{font-weight:700;letter-spacing:.02em}
+.stk .st-verdict .st-basis{font-weight:700}
 .stk .st-warnhint{border-left:3px solid ${C.amber}}
 @media(max-width:560px){
  .stk .st-verdict{flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
@@ -6674,9 +6712,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      une ETIQUETTE (800, capitales, +.08em) et la premiere colonne reste
      sous les yeux pendant que l argent defile — la table ne quitte jamais
      son cadre (sonde a9-r19). — */
-.stk table.st-rent th{font-weight:800;letter-spacing:.08em}
+.stk table.st-rent th{font-weight:800}
 .stk table.st-rent tbody tr{transition:background var(--tr)}
-.stk table.st-rent tfoot .st-sum td{letter-spacing:.01em}
+.stk table.st-rent tfoot .st-sum td{}
 @media(min-width:621px){
  .stk .tbl-wrap.ts-karten table.st-rent thead th:first-child,
  .stk .tbl-wrap.ts-karten table.st-rent tbody td:first-child,
@@ -6703,9 +6741,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .stk table.st-rent td{display:flex;align-items:baseline;justify-content:space-between;
   gap:var(--sp-3);border:0;padding:var(--sp-1) 0;text-align:right;overflow-wrap:anywhere}
  .stk table.st-rent td[data-lbl]:before{content:attr(data-lbl);flex:0 0 44%;text-align:left;
-  font-size:var(--fs-xxs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:${C.slate}}
+  font-size:var(--fs-xxs);font-weight:800;text-transform:uppercase;color:${C.slate}}
  .stk table.st-rent td:first-child{display:block;text-align:left;font-size:var(--fs-md);
-  font-weight:700;letter-spacing:-.005em;color:${C.ink};padding:0 0 var(--sp-2);
+  font-weight:700;color:${C.ink};padding:0 0 var(--sp-2);
   margin-bottom:var(--sp-2);border-bottom:var(--bd-soft)}
  .stk table.st-rent td:first-child:before{content:none}
  .stk table.st-rent td:empty{display:none}
@@ -6745,9 +6783,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      Kosten et l aide qui les accompagne parlaient trois langues. — */
 .stk .st-form{gap:var(--sp-3);margin-top:var(--sp-3)}
 .stk .st-form label,.stk .st-sortl{font-size:var(--fs-xxs);font-weight:800;
- letter-spacing:.06em;text-transform:uppercase;color:${C.slate}}
-.stk .st-form label .inp,.stk .st-sortl .inp{text-transform:none;letter-spacing:0;font-weight:500}
-.stk .st-aufteilung-l{letter-spacing:.06em}
+ text-transform:uppercase;color:${C.slate}}
+.stk .st-form label .inp,.stk .st-sortl .inp{text-transform:none;font-weight:500}
+.stk .st-aufteilung-l{}
 @media(max-width:560px){.stk .st-form{grid-template-columns:1fr}}
 
 /* — 9 · LES CARTES DE LISTE ET LES PASTILLES CHIFFREES. — */
@@ -6756,7 +6794,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .stk .kf-item.klickbar:hover{transform:translateY(-2px);
  box-shadow:0 2px 5px rgba(26,39,56,.05),0 14px 34px rgba(26,39,56,.11)}
 .stk .kf-item.kf-item-btn:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
-.stk .kf-chip.st-gross{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.stk .kf-chip.st-gross{font-variant-numeric:tabular-nums}
 .stk .st-defz-kopf{gap:var(--sp-2);margin-bottom:var(--sp-3)}
 .stk .st-fuelchips{margin:var(--sp-3) 0}
 
@@ -6824,7 +6862,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* — LES CHIFFRES DU LOHN. Deux montants l un sous l autre doivent
      s aligner, sinon on les compare a l oeil et on se trompe. — */
 .tbl.lohn-tbl td.r,.tbl.lohn-tbl td.tnum,.tbl.lohn-tbl th.r{font-variant-numeric:tabular-nums}
-.lohn-summen .kf-lt-b b{font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.05}
+.lohn-summen .kf-lt-b b{font-variant-numeric:tabular-nums;line-height:1.05}
 
 /* — LE RETRAIT de la ligne de detail vient d une classe, plus d un nombre
      pose dans le JSX. — */
@@ -6861,13 +6899,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  /* La premiere cellule est le TITRE de la carte : elle porte le nom, et un
     filet la separe des faits qui suivent. */
  .tbl.tbl-karten.lohn-tbl tbody td:first-child{font-size:var(--fs-md);font-weight:700;
-  letter-spacing:-.005em;line-height:1.25;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);
+  line-height:1.25;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);
   border-bottom:var(--bd-soft)}
  /* Chaque fait tient sur une ligne : son nom a gauche, sa valeur a droite. */
  .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex;align-items:baseline;
   justify-content:space-between;gap:var(--sp-3);padding:var(--sp-1) 0;text-align:right}
  .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]:before{margin-bottom:0;flex:0 0 auto;
-  text-align:left;letter-spacing:.06em}
+  text-align:left}
  .tbl.tbl-karten.lohn-tbl tbody td[data-lbl] .inp{flex:1 1 auto;min-width:0;max-width:60%}
  /* Un champ, une case : 44 px au pouce, hauteur ET largeur. */
  .tbl.tbl-karten.lohn-tbl tbody td .inp,
@@ -6950,5 +6988,44 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    plus haut ; il est le seul de ce bloc, et il est pour ca. */
 @media(max-width:620px){
  .table-scroll.tbl-karten{max-height:none!important}
+}
+
+/* ============================================================
+   CORRECTEUR DE FORME — 05.09.2026, territoire « styles.js : textes et
+   palette ». Ce bloc ferme la feuille : il ne contient que des regles qui
+   doivent gagner sur tout ce qui precede (versions sombres de surfaces
+   eclaircies plus haut, et trois definitions qui manquaient).
+   Reference : docs/AUTOPILOT/V10/FRONTEND-PREMIUM-OFFEN-2026-09-05.md
+   ============================================================ */
+
+/* 1 · LA BULLE DE L EMETTEUR, COTE SOMBRE. Le fond clair pose plus haut
+   (l or clair de la palette, voir l entree .bub.me) serait un projecteur dans un
+   fil sombre : meme or, mais rabattu, et l encre creme par-dessus (11:1).
+   Les enfants de la bulle suivent : ils avaient ete rendus a l encre
+   foncee pour le fond clair, il faut les rendre a la lumiere ici. */
+[data-theme=dark] .bub.me{background:#3A2F14;color:#F2E7CF}
+[data-theme=dark] .bub.me .bub-who{color:#E4C98D}
+[data-theme=dark] .bub.me .linkbtn{color:#F2E7CF}
+[data-theme=dark] .bub.me .linkbtn.del{color:#FFD9DC}
+[data-theme=dark] .bub.me .csk-ini{background:rgba(255,255,255,.14);
+ border-color:rgba(255,255,255,.22);color:#F2E7CF}
+[data-theme=dark] .bub.me .chat-anhang img{border-color:rgba(255,255,255,.22)}
+
+/* 2 · LE FEU TRICOLORE DE LA DIAGNOSE. DiagnoseView peignait ses trois etats
+   avec des couleurs posees en ligne, hors de la feuille : trois classes, les
+   verts, ambres et rouges de la maison, et leur pendant sombre. */
+.ampel-gruen{color:${C.green}}
+.ampel-amber{color:${C.amber}}
+.ampel-rot{color:${C.red}}
+[data-theme=dark] .ampel-gruen{color:#8FD3A2}
+[data-theme=dark] .ampel-amber{color:#E4C98D}
+[data-theme=dark] .ampel-rot{color:#E39A96}
+
+/* 3 · L AVERTISSEMENT DE LA SEMAINE, AU TELEPHONE. Sous 620 px, .wm-warn se
+   reduit a un signe seul : son motif ne vivait que dans l infobulle, et une
+   infobulle ne s ouvre pas au doigt. On donne a lire le title QUI EXISTE
+   DEJA — aucun texte neuf, donc rien a traduire. */
+@media(max-width:620px){
+ .wm-warn::after{content:" " attr(title);font-size:var(--fs-3xs);font-weight:800}
 }
 `;

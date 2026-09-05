@@ -257,6 +257,35 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   <span key={m.name}>👷 {m.name}{m.umweg != null ? ` (+${zahl(m.umweg)} km)` : ""}
                     {m.startQuelle === "unterkunft" ? " 🏠" : ""}</span>))}
               </div>
+              {/* ============================================================
+                  05.09.2026 — DÉCISION n°12 DE WILFRID (S47) : « Depuis le
+                  départ réel du conducteur (95,6 km), détour compté ET
+                  AFFICHÉ. »
+
+                  L'écran ne montrait QUE l'économie. Le TRAJET lui-même —
+                  celui qu'on annonce aux hommes et qui remonte à la
+                  FgStatistik — n'était nulle part, et le détour n'existait
+                  qu'en miettes, à côté de chaque nom (« +9,8 km » trois
+                  fois pour UNE seule porte du Lindenweg). Un lecteur qui
+                  additionne ces miettes retrouve le triple comptage que le
+                  module vient précisément d'abandonner.
+
+                  Les deux chiffres se lisent donc ENSEMBLE, sur la ligne du
+                  trajet : le trajet aller-retour, puis ce que le conducteur
+                  fait en plus pour ramasser les autres — une porte, un
+                  détour. L'économie garde sa ligne, en dessous : elle se
+                  DÉDUIT de ces deux-là, elle ne les remplace pas.
+                 ============================================================ */}
+              {v.kmFahrgemeinschaft != null &&
+                <div className="drow">
+                  <span className="w150 dchip">
+                    <span className="wchip blue">{tt("Fahrstrecke")}</span></span>
+                  <span className="grow">{tt("ab Fahrer-Startpunkt")}
+                    {v.umwegGesamt != null
+                      ? ` · ${tt("Umweg")} +${zahl(v.umwegGesamt)} km`
+                      : ""}</span>
+                  <span className="mono dwert">{zahl(v.kmFahrgemeinschaft)} km</span>
+                </div>}
               <div className="drow">
                 <span className="w150 dchip">
                   <span className={"wchip " + (v.kmErsparnis != null ? "green" : "amber")}>{tt("Ersparnis geschätzt")}</span></span>

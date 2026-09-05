@@ -74,10 +74,15 @@ import { diagnoseDaten } from "../sammler.js";
 // (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
 import SystemLupe from "./SystemLupe.jsx";
 
+// 05.09.2026, ronde PREMIUM — LA TEINTE DU FEU EST UNE CLASSE, PLUS UNE
+// COULEUR EN LIGNE. `farbe` reste (bordure, fond doux : deux propriétés que
+// le feu compose avec `soft`), mais tout ce qui n'était QUE `color:` passe par
+// `klasse` : la feuille de style décide, le thème sombre suit, et le JSX ne
+// transporte plus de valeur peinte.
 const AMPEL = {
-  ok: { farbe: C.green, soft: C.greenSoft, ic: "🟢", label: "OK" },
-  warn: { farbe: C.amber, soft: C.amberSoft, ic: "🟠", label: "Achtung" },
-  kritisch: { farbe: C.red, soft: C.redSoft, ic: "🔴", label: "Kritisch" },
+  ok: { farbe: C.green, soft: C.greenSoft, ic: "🟢", label: "OK", klasse: "ampel-gruen" },
+  warn: { farbe: C.amber, soft: C.amberSoft, ic: "🟠", label: "Achtung", klasse: "ampel-amber" },
+  kritisch: { farbe: C.red, soft: C.redSoft, ic: "🔴", label: "Kritisch", klasse: "ampel-rot" },
 };
 const ampel = (s) => AMPEL[s] || AMPEL.ok;
 
@@ -121,10 +126,10 @@ function StatusKarte({ stufe, ic, titel, wert, hint, children }) {
       <div className="dg-card-top" style={{ background: a.soft }}>
         <span className="dg-card-ic">{ic}</span>
         <span className="dg-card-t">{tt(titel)}</span>
-        <span className="dg-ampel" style={{ color: a.farbe }}>{a.ic} {tt(a.label)}</span>
+        <span className={"dg-ampel " + a.klasse}>{a.ic} {tt(a.label)}</span>
       </div>
       <div className="dg-card-b">
-        {wert != null && <div className="dg-card-v" style={{ color: a.farbe }}>{wert}</div>}
+        {wert != null && <div className={"dg-card-v " + a.klasse}>{wert}</div>}
         {hint && <div className="dg-card-h">{tt(hint)}</div>}
         {children}
       </div>
@@ -811,7 +816,7 @@ export default function DiagnoseView(props) {
           <div className="dg-gesamt" style={{ background: gA.soft, borderColor: gA.farbe }}>
             <span className="dg-gesamt-ic">{gA.ic}</span>
             <div>
-              <div className="dg-gesamt-t" style={{ color: gA.farbe }}>{tt(gesamt === STUFE.OK ? "Alles im grünen Bereich" : gesamt === STUFE.WARN ? "Einige Punkte beachten" : "Kritische Punkte vorhanden")}</div>
+              <div className={"dg-gesamt-t " + gA.klasse}>{tt(gesamt === STUFE.OK ? "Alles im grünen Bereich" : gesamt === STUFE.WARN ? "Einige Punkte beachten" : "Kritische Punkte vorhanden")}</div>
               {/* n°172 : le compte dit désormais CE QUI fait le rouge. Sans
                   la part critique, « 0 Fehler · 7 Warnungen » contredisait
                   l'encadré rouge juste au-dessus. */}
@@ -846,7 +851,7 @@ export default function DiagnoseView(props) {
             const a = ampel(k.stufe);
             return (
               <div key={k.key} className="dg-mini" style={{ borderLeftColor: a.farbe }}>
-                <div className="dg-mini-v" style={{ color: a.farbe }}>{k.anzahl}</div>
+                <div className={"dg-mini-v " + a.klasse}>{k.anzahl}</div>
                 <div className="dg-mini-l">{tt(k.label)}</div>
               </div>
             );
@@ -970,6 +975,16 @@ export default function DiagnoseView(props) {
       {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
         sub="Vollständige Momentaufnahme des gesamten Anwendungsstands (Planung, Stammdaten, alle Bereiche) als JSON-Datei — lokal gespeichert, wird nirgendwohin gesendet. Zum Wiederherstellen die Datei einlesen.">
+        {/* ============================================================
+            05.09.2026 — DÉCISION n°24 DE WILFRID (S39, « Backup et droit à
+            l'effacement »). La doctrine est écrite en tête de `lib/backup.js` :
+            une restauration est un RETOUR DANS LE TEMPS, entier et sans
+            filtre ; une purge n'est donc pas annulée, elle SE REJOUE APRÈS.
+            Celui qui restaure doit le savoir AVANT de cliquer — sinon un
+            homme effacé revient et personne ne s'en aperçoit. Une phrase,
+            à l'endroit du geste, dans la langue du lecteur (`tt()`).
+           ============================================================ */}
+        <div className="hint">{tt("Eine Wiederherstellung ist eine Rückkehr in der Zeit: der Stand der Momentaufnahme kommt vollständig zurück, ohne Ausnahme. Eine Löschung auf Verlangen wird dadurch nicht rückgängig gemacht — sie wird danach erneut ausgeführt.")}</div>
         <div className="kf-lt-akt dg-tools">
           {/* 05.09.2026, S100 — LE BOUTON GRISÉ NE DISAIT RIEN. La photo
               parcourt tout le KV : mesuré, l'écran restait muet pendant la
@@ -1067,6 +1082,15 @@ export default function DiagnoseView(props) {
         )}
         <div className="hint dg-teil">
           ⚠ {tt("Die Wiederherstellung überschreibt den aktuellen Stand. Vorher am besten ein frisches Backup herunterladen.")}
+        </div>
+        {/* 05.09.2026 · décision n°24 de Wilfrid (S39, « Backup et droit à
+            l'effacement ») : la doctrine est écrite en tête de `lib/backup.js`
+            — une restauration est un retour dans le temps, une purge se rejoue
+            après. Celui qui appuie ici doit le LIRE, sinon la doctrine ne vit
+            que dans un commentaire. Une phrase, par `tt()` : elle s'adresse à
+            quelqu'un. */}
+        <div className="hint dg-teil">
+          ⏳ {tt("Eine Wiederherstellung ist eine Rückkehr in die Zeit: gelöschte Daten aus der Momentaufnahme sind wieder da. Eine Löschung auf Wunsch muss danach erneut ausgeführt werden.")}
         </div>
       </Sec>
 

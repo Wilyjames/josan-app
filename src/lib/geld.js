@@ -327,8 +327,22 @@ export function buildGeld(data,fin,opts){
       ohneEinsatz:Object.keys(pt).filter(t=>gew(t)>0&&!netVon(t)).length,
       ohneTag:autos.filter(e=>{const t=isoDay(e.date);
         return !t||!Object.prototype.hasOwnProperty.call(pt,t);}).length};});
-  const lohnBy={};const zuBy={};const netBy={};
-  all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;});
+  // ------------------------------------------------------------
+  //  05.09.2026 · DÉCISION 4 — `lohnTeileBy` : L'EURO D'UN EINSATZ, DÉPLIÉ
+  //  PAR LOHNART.
+  //
+  //  « La Statistik agrège comme la paie (par ligne de Lohnart, par mois —
+  //  n°230). » Pour arrondir comme la paie, il faut savoir de QUELLE ligne
+  //  vient chaque euro : `lohnBy` ne rend qu'un total. `lohnTeileBy` porte la
+  //  MATIÈRE — Grundlohn (Lohnart 1000) et chaque Zuschlag avec le numéro que
+  //  sa règle lui donne — sans arrondir : le n°230 dit mot pour mot que les
+  //  euros par Einsatz sont « des détails de calcul, pas des lignes d'argent ».
+  //  L'arrondi est fait UNE fois, par ligne de Lohnart et par mois, chez celui
+  //  qui agrège (`statistik/logic.js#baustellenBasis`).
+  // ------------------------------------------------------------
+  const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};
+  all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;
+    lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur}))};});
   const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
   F.rechnungen.forEach(r=>{if(r.anr)regAnrs.add(clean(r.anr));});
   const anrOffen=(()=>{const m={};valid.forEach(e=>{if(e.anr&&!regAnrs.has(e.anr)){
@@ -339,7 +353,7 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,zuBy,netBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
+  return{all,valid,erloes,lohnBy,zuBy,netBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt};}
 
 // ------------------------------------------------------------
 //  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE

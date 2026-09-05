@@ -46,6 +46,9 @@ import { abschlussPruefung } from "../modules/abschluss/logic.js";
 import { lohnAnomalien } from "../modules/lohn/pruefassistent.js";
 import { sonstigeAntraegeRepository, SONSTIGE_KEY } from "../modules/antraege/repository.js";
 import { materialRepository, MATERIAL_KEY } from "../modules/material/repository.js";
+// 05.09.2026 · S77 — l'ACTE 10 mesure désormais ce que le comptoir a vraiment
+// après une suppression de chantier : l'autorité du stock, pas un comptage.
+import { artikelStand } from "../modules/material/logic.js";
 import { stornoKaskade } from "../modules/material/bestandslage.js";
 import { verlaufListe } from "../lib/verlauf.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
@@ -582,7 +585,26 @@ describe("ACTE 10 · Baustelle supprimée — tout ce qui la nommait, et rien d'
     await baustelleSidecarsLoeschen(plan, { wer: "Disposition", grund: "Kunde abgesagt" });
     const S = await sGet(MATERIAL_KEY, {});
     expect(S.inventar.map((a) => a.id), "le stock reste au Lager").toEqual(["a1"]);
-    expect(S.bewegungen, "mais l'affectation du chantier est partie").toEqual([]);
+    // ------------------------------------------------------------------
+    //  05.09.2026 · S77 — CE BANC SE RESSERRE, IL NE SE DÉSARME PAS.
+    //
+    //  Son sujet — « supprimer un chantier ne vide pas le Lager » — est non
+    //  seulement gardé, il est ÉTENDU : le scénario S77 (« Wenn eine
+    //  Baustelle verschwindet ») exige que les sorties encore dehors
+    //  survivent et arment le radar sept jours (« 3 sorties → Rückgabe
+    //  fällig … échéance 21.09 »), et range « le radar matériel ne s'arme
+    //  pas » parmi ses signatures d'échec. Effacer l'AFFECTATION rendait les
+    //  trois ATWS disponibles au comptoir alors qu'ils sont sur un chantier :
+    //  le Lager n'était pas vidé, il était REMPLI de pièces qu'il n'a pas.
+    //  L'écriture reste donc, MARQUÉE, et le stock ne bouge pas d'un gramme.
+    // ------------------------------------------------------------------
+    expect(S.bewegungen, "une seule ligne, celle qui est encore dehors").toHaveLength(1);
+    expect(S.bewegungen[0], "marquée, jamais rebookée")
+      .toMatchObject({ artikelId: "a1", typ: "ausgabe", menge: 3, baustelleEntfallen: true });
+    expect(S.bewegungen.filter((b) => b.typ === "rueckgabe"),
+      "signature d'échec : le matériel qui « rentre » tout seul").toEqual([]);
+    expect(artikelStand(S.inventar[0], S.bewegungen).imLager,
+      "10 − 3 : le comptoir ne récupère pas ce qui est sur le chantier").toBe(7);
   });
   it("l'AUDIT reste — effacer n'efface pas la preuve d'avoir effacé", async () => {
     const plan = baustellenLoeschplan([woche()], { baustelle: "Kaiserslautern Hbf" });

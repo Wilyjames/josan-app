@@ -26,8 +26,29 @@ export const probe = {
       .map((e) => ({ tag: e.tagName, cls: e.className, texte: (e.innerText || e.value || "").trim().slice(0, 40) }))
       .filter((x) => x.texte));
     o.mesure("s14d_verlauf_filtres", filtres);
-    const nLignes = await page.evaluate(() => document.querySelectorAll("table tbody tr, .kf-item, .drow").length);
+    const nLignes = await page.evaluate(() => document.querySelectorAll(".vlf-e").length);
     o.mesure("s14d_verlauf_n_lignes_total", nLignes);
+
+    // Filtre BEREICH -> 💶 Lohn (le vrai nom de classe des lignes est .vlf-e,
+    // decouvert ici : ni "table tr" ni ".kf-item"/".drow" — l'acte 4 de
+    // s14-zwei-datev-dateien lisait donc TOUJOURS 0 ligne, quel que soit
+    // l'etat reel du Verlauf : defaut d'INSTRUMENT, pas d'app).
+    const filtreLohn = await page.evaluate(() => {
+      const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((o) => /Lohn/i.test(o.textContent || "")));
+      if (!sel) return { ok: false };
+      const opt = [...sel.options].find((o) => /Lohn/i.test(o.textContent || ""));
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, opt.value);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true };
+    });
+    o.mesure("s14d_filtre_lohn", filtreLohn);
+    await o.attendre(1500);
+    const lignesLohn = await page.evaluate(() => [...document.querySelectorAll(".vlf-e")]
+      .map((e) => (e.innerText || "").replace(/\s+/g, " ").trim().slice(0, 200)));
+    o.mesure("s14d_lignes_lohn", lignesLohn.slice(0, 30));
+    const lignesDatev = lignesLohn.filter((t) => /DATEV|Export|Büro/i.test(t));
+    o.mesure("s14d_lignes_datev_dans_lohn", lignesDatev);
     await page.screenshot({ path: "s14d-verlauf-diag.jpeg" }).catch(() => {});
     o.ok(true, "diagnostic termine (voir mesures)");
   },

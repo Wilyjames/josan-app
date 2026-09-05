@@ -153,6 +153,18 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // et les quatorze profils l ont deja, donc la garde ci-dessous tient
       // pour toute liste standard qu on lui donnera.
       anschlaege: ["msgs"],
+      // 05.09.2026 (09 h 05), ORDRE DE WILFRID — LE DIX-NEUVIEME DOMAINE :
+      // « un suivi des Berichte recus, QUI NE PEUVENT ETRE LUS QUE PAR CEUX
+      // QUI ONT LE DROIT DE LIRE LES BERICHTE ». `BERICHT_LESER` etait une
+      // liste gravee a cote de la porte (koordination/logic.js) — la meme
+      // dette que `LN_ENTSCHEIDER_STANDARD` avant la ronde 7 ; elle devient
+      // `berichte_lesen`, reglable par la Geschaeftsfuehrung, avec EXACTEMENT
+      // les trois profils qu elle portait. C est un droit de LIRE dans une
+      // matrice d ECRITURE, et lire un Bericht ECRIT (le « gelesen von … »,
+      // l accuse chez l auteur) : la clause ci-dessous vaut donc telle quelle.
+      // Deux ecrans le rendent — `berichte` pour la Geschaeftsfuehrung,
+      // `koord` pour le Teamleiter, qui n a pas le premier.
+      berichte_lesen: ["berichte", "koord"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -350,8 +362,14 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // qui monte fait AUSSI bouger des droits : cinq profils que les scenarios
     // terrain nomment au Brett (einsatzleiter, material, unterkunft,
     // verwaltung, projektmanager) le recoivent — voir SCHREIB_BEREICHE.
-    expect(BEREICHE.length).toBe(21);
+    // 05.09.2026 (09 h 05), ordre de Wilfrid : + `berichte_lesen` — vingt-deux.
+    // Meme clause, meme retenue : la liste `BERICHT_LESER` (chefin, master,
+    // teamleiter) entre dans la matrice SANS changer d un nom ; ce qui change,
+    // c est que la Geschaeftsfuehrung peut desormais l ouvrir ou la fermer, et
+    // que la porte de lecture des Berichte s y adosse au lieu d une constante.
+    expect(BEREICHE.length).toBe(22);
     expect(BEREICHE).toContain("anschlaege");
+    expect(BEREICHE).toContain("berichte_lesen");
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
     // et les quatorze qui vivaient en listes ecrites en dur au milieu des ecrans
     for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden", "abschluss", "buero", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung", "dateien", "ln", "einsatz_freigabe", "lohn_abzuege", "lohn_export"]) {
@@ -404,7 +422,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     //  ecrit partout, la Geschaeftsfuehrung avec lui, et personne d autre.)
     // 13 h : vingt depuis `lohn` (Freigabe du salaire, superviseur ABC) — meme clause.
     // 05.09.2026, S72 : vingt-et-un depuis `anschlaege` — meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(21);
-    expect(audit.filter((a) => a.schreibt === 21).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 05.09.2026 (09 h 05), ordre de Wilfrid : vingt-deux depuis `berichte_lesen` —
+    // meme clause, et elle tient : le Teamleiter, troisieme lecteur des Berichte,
+    // n en tire qu un domaine de plus, pas la matrice entiere.
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(22);
+    expect(audit.filter((a) => a.schreibt === 22).map((a) => a.profil)).toEqual(["master", "chefin"]);
   });
 });

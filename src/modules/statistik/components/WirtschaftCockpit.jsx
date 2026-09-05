@@ -363,7 +363,7 @@ export default function WirtschaftCockpit({ ctx }) {
               le halo `.tr-fokus` ne bougent pas) ; sous 620 px la feuille le
               replie en cartes — une Baustelle, une carte — et chaque cellule
               porte l'etiquette de sa colonne. */}
-          <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+          <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
             <table className="tbl tbl-karten"><thead><tr>
               <th>{tt("Baustelle")}</th><th className="r">{tt("Erlöse")}</th>
               <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis")}</th>
@@ -392,7 +392,7 @@ export default function WirtschaftCockpit({ ctx }) {
                 </tr>))}
             </tbody></table>
           </div>
-          {!pilot.rows.length && <div className="empty" style={{ marginTop: 8 }}>
+          {!pilot.rows.length && <div className="empty" style={{ marginTop: "var(--sp-2)" }}>
             <span className="empty-ic" aria-hidden="true">🎛</span>
             {tt("Keine Baustelle im Zeitraum.")}</div>}
         </div>
@@ -413,7 +413,7 @@ export default function WirtschaftCockpit({ ctx }) {
           <span className="sec-t">{tt("WIRTSCHAFTS-REGELN")}</span></div>
         <div className="sec-b">
           {!regelForm
-            ? <div className="uk-fakten" style={{ marginTop: 6 }}>
+            ? <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
                 <span>🟢 {tt("Grün ab Marge")}: <b>{prozent(regeln.margeGruen)}</b></span>
                 <span>🟠 {tt("Orange ab Marge")}: <b>{prozent(regeln.margeOrange)}</b></span>
                 <span>📊 {tt("Qualitäts-Schwelle")}: <b>{regeln.qualitaetMin + " %"}</b></span>
@@ -425,7 +425,7 @@ export default function WirtschaftCockpit({ ctx }) {
                 {darfRegeln && <button className="btn-ghost sm no-print" onClick={regelnZuruecksetzen}>↺ {tt("Auf Standard zurücksetzen")}</button>}
                 {!darfRegeln && <span className="fns">{tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.")}</span>}
               </div>
-            : <div className="fgrid no-print" style={{ marginTop: 8 }}>
+            : <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
                 <label>{tt("Grün ab Marge (%)")}
                   <input className="inp" type="number" step="0.5" value={regelForm.margeGruen}
                     onChange={(e) => setRegelForm({ ...regelForm, margeGruen: +e.target.value })} /></label>
@@ -622,7 +622,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             {kennzahlen.map((k) => <span key={k.l}>{k.l}: <b>{k.w}</b></span>)}
           </div>
           {struktur.length > 0 &&
-            <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+            <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
               {/* 04.09.2026, ronde RESPONSIVE — quatre colonnes d'argent en
                   cartes sous 620 px (`karten` + `data-l`), le tableau reste un
                   vrai `<table>` dans son cadre a defilement. Le rouge de
@@ -651,7 +651,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               </tbody></table>
             </div>}
           {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec l'ouvert. */}
-          <div className="uk-fakten" style={{ marginTop: 8 }}>
+          <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
             <span>💰 {tt("Erlöse fakturiert")}: <b>{euro(row.erloes)}</b></span>
             <span>✅ {tt("davon eingegangen")}: <b>{euro(R2(row.erloes - (row.erloesOffen || 0)))}</b></span>
             <span>⏳ {tt("offene Forderungen")}: <b>{euro(row.erloesOffen || 0)}</b></span>
@@ -750,7 +750,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                     ✏ {tt("Vorschlag korrigieren")}</button>}
               </div>}
               {korrForm && korrForm.id === e.id &&
-                <div className="fgrid no-print" style={{ marginTop: 8 }}>
+                <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
                   <label className="f2">{tt("Problem")}
                     <input className="inp" value={korrForm.problem}
                       onChange={(ev) => setKorrForm({ ...korrForm, problem: ev.target.value })} /></label>
@@ -776,7 +776,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             {tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
 
           {neuForm &&
-            <div className="fgrid no-print" style={{ marginTop: 8 }}>
+            <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
               <label className="f2">{tt("Problem")}
                 <input className="inp" value={neuForm.problem} onChange={(e) => setNeuForm({ ...neuForm, problem: e.target.value })} /></label>
               <label className="f2">{tt("Entscheidung / Maßnahme")}
@@ -854,7 +854,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <button className="btn-ghost sm" onClick={() => setMassnahmen([])}>{tt("zurücksetzen")}</button>}
           </div>
           {sim && <>
-            <div className="uk-fakten" style={{ marginTop: 8 }}>
+            <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
               <span>{tt("vorher")}: <b>{euro(sim.vorher.ergebnis)}</b> ({prozent(sim.vorher.marge)})</span>
               <span>→ {tt("nachher")}: <b>{euro(sim.nachher.ergebnis)}</b> ({prozent(sim.nachher.marge)})</span>
               <span className={"wchip " + (STATUS_CHIP[sim.nachher.status] || "slate")}>{tt(STATUS_WORT[sim.nachher.status])}</span>
@@ -864,12 +864,12 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <span className="wchip slate">{i + 1}</span>
                 <span className="grow">{s.label} → {euro(s.ergebnis)} · {prozent(s.marge)} · {tt(STATUS_WORT[s.status])}</span>
               </div>))}
-            <div className="uk-fakten" style={{ marginTop: 6 }}>
+            <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
               <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].join(", ")}</b></span>
               <span className="fns">⚠ {tt("operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen")}</span>
             </div>
           </>}
-          {!sim && <div className="hint" style={{ marginTop: 6 }}>{tt("Maßnahmen hinzufügen — die Simulation rechnet sofort, gespeichert wird nichts.")}</div>}
+          {!sim && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Maßnahmen hinzufügen — die Simulation rechnet sofort, gespeichert wird nichts.")}</div>}
         </div>
       </section>
     </>

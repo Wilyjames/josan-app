@@ -143,7 +143,7 @@ const _datencenterRepositoryRoh = {
     // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
     // de l'app en supprimant cet écran.
     const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm,
-      anschlaege] =
+      anschlaege, koordination] =
       await Promise.all([
         sGet(LN_KEY, {}).catch(() => ({})),
         sGet(FUELREQ_KEY, null).catch(() => null),
@@ -170,13 +170,21 @@ const _datencenterRepositoryRoh = {
         //  `anschlaege/repository.js` importe `dateien/repository.js` — un
         //  import croisé ferait un cycle pour une seule lecture de blob.
         sGet("state:anschlaege", { items: [] }).catch(() => ({ items: [] })),
+        //  05.09.2026 (09 h 05), ordre de Wilfrid — « tout Bericht porte une
+        //  pièce jointe … archivée, jamais détruite ». Elle entre au centre par
+        //  sa source, comme l'Aushang juste au-dessus, et pour la même raison
+        //  de clé littérale : `koordination/repository.js` importe déjà
+        //  `verwaltung/repository.js`, qu'on lit trois lignes plus haut — un
+        //  import croisé ferait un cycle pour une seule lecture de blob.
+        sGet("state:koordination", { berichte: [] }).catch(() => ({ berichte: [] })),
       ]);
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
     return { lnState: ln || {}, fuelreq, fuhrpark, verwaltung,
       antraege: antraege || [], qualis: qualis || [], lohn: lohn || [],
       fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {}, mitarbeiter,
-      anschlaege: (anschlaege && Array.isArray(anschlaege.items) ? anschlaege.items : []) };
+      anschlaege: (anschlaege && Array.isArray(anschlaege.items) ? anschlaege.items : []),
+      berichte: (koordination && Array.isArray(koordination.berichte) ? koordination.berichte : []) };
   },
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).

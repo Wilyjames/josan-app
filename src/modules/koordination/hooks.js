@@ -11,10 +11,22 @@ import { koordinationRepository } from "./repository.js";
 
 const LEER = { todos: [], ziele: [], berichte: [] };
 
-export function useKoordination() {
+// ------------------------------------------------------------
+//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne peuvent
+//  être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
+//
+//  LE HOOK DIT QUI LIT. La porte ne juge pas un appelant qui ne se nomme pas
+//  (voir `kv.uebersicht`) : c'est ici, au bord de l'écran, que le profil de la
+//  session entre dans la lecture. Le `drole` fait partie de la CLÉ de cache —
+//  sans quoi deux profils ouverts côte à côte se partageraient une liste
+//  filtrée pour l'un et pas pour l'autre, ce qui est exactement la fuite que
+//  l'ordre ferme. Les appelants qui ne passent rien gardent le comportement
+//  d'hier : ils lisent des todos et des Ziele, pas une boîte de rapports.
+// ------------------------------------------------------------
+export function useKoordination({ drole = "", akteur = "", schreibRechte = null } = {}) {
   const q = useQuery({
-    queryKey: ["koordination", "uebersicht"],
-    queryFn: () => koordinationRepository.uebersicht(),
+    queryKey: ["koordination", "uebersicht", drole || "", akteur || ""],
+    queryFn: () => koordinationRepository.uebersicht({ drole, akteur, schreibRechte }),
   });
   const daten = q.data || LEER;
 
@@ -51,6 +63,11 @@ export function useKoordination() {
       // ARCHIVABLE ». Ranger n'efface rien, et le retour demande un motif.
       berichtArchivieren: aktion((a) => koordinationRepository.berichtArchivieren(a)),
       berichtWiederherstellen: aktion((a) => koordinationRepository.berichtWiederherstellen(a)),
+      // 05.09.2026 (09 h 05) — le classement de la boîte, l'accusé chez
+      // l'auteur, et la pièce jointe retirée sans être détruite.
+      berichtStatusSetzen: aktion((a) => koordinationRepository.berichtStatusSetzen(a)),
+      berichtGelesen: aktion((a) => koordinationRepository.berichtGelesen(a)),
+      berichtAnlageEntfernen: aktion((a) => koordinationRepository.berichtAnlageEntfernen(a)),
       berichtLoeschen: aktion((a) => koordinationRepository.berichtLoeschen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -248,7 +248,31 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     // relecture ne doit rien inventer qui n'était pas dans le stockage
     // (invariant « aller-retour sans perte »). Une cellule ancienne n'a donc
     // pas de champ `maId` du tout — et se lit par le nom, comme prévu.
-    pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:normFunktion(x[0]||""),gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||"",...(x.length>4?{maId:x[4]||"",abMaId:x[5]||""}:{})}))})),
+    // ============================================================
+    //  05.09.2026 · S02/S03 — LA LIGNE D'EINSATZ QUI PERDAIT SES JOURS.
+    //
+    //  Le remède du 05.09 (S60) a complété `titles` et `days` à SEPT — « la
+    //  relecture rend la forme que la maison promet » — et s'est arrêté aux
+    //  lignes de personnel. Or `b.pers[pi].perDay` est lu de 0 à 6 partout,
+    //  sans un mot : la colonne « GEMELDET ALS » du Wochenplan
+    //  (`p.perDay[d]`), `zeileSichtbarAmTag`, `weekEinsaetze`,
+    //  `weekToRows`. Une ligne relue plus courte que sept — semis, import
+    //  ancien, écriture hors repository, exactement les sources nommées au
+    //  S60 — rendait `perDay[d]` INDÉFINI pour les jours manquants :
+    //    · la ligne DISPARAISSAIT de la table du jour (`zeileSichtbarAmTag`
+    //      d'un `undefined` est faux) ;
+    //    · et l'écriture d'un nom sur ce jour partait dans
+    //      `Object.assign(undefined, patch)` — une exception levée DANS
+    //      l'updater de `setData`. Le nom tapé n'atteignait jamais le
+    //      magasin, et le champ (StabilesFeld, depuis S01) revenait donc VIDE
+    //      au blur : la signature d'échec mesurée en S02/S03.
+    //
+    //  Même règle, même mot : on COMPLÈTE, jamais on ne tronque. La cellule
+    //  ajoutée est celle d'une semaine SANS identifiant (quatre champs) — la
+    //  forme exacte qu'`unpackWeek` restitue pour une cellule ancienne, pour
+    //  que l'aller-retour n'invente rien qui n'était pas stocké.
+    // ============================================================
+    pers:(b.p||[]).map(r=>({perDay:sieben((r||[]).map(x=>({funktion:normFunktion((x&&x[0])||""),gemeldet:(x&&x[1])||"",abgerechnet:(x&&x[2])||"",auto:(x&&x[3])||"",...((x&&x.length>4)?{maId:x[4]||"",abMaId:x[5]||""}:{})})),()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))})),
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}
       m.einheit=a[8]||"";return m;})}))};}

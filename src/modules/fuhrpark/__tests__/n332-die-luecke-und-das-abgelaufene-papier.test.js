@@ -112,9 +112,17 @@ describe("n°332 · UNIT — les quatre états du permis, un par un", () => {
     expect(sp.art).toBe("abgelaufen");
     expect(sp.grund).toBe("Führerschein abgelaufen");
     expect(sp.hinweis).toBe(FAIT_ETABLI);
+    // RESSERRÉ le 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26
+    // §C) : « la maison partout, SAUF LA DATE EN CLAIR — `fuehrerscheinSperrText`
+    // dit “abgelaufen seit 30.06.2026” (quatre portes) ». Ce banc épinglait la
+    // forme MACHINE « (2026-07-31) » ; il épingle maintenant celle que l'homme
+    // lit. La clause qu'il défend — « la date est citée, pas seulement l'état »
+    // — n'est pas desserrée d'un cran : elle gagne l'interdit de l'ISO.
     expect(fuehrerscheinSperrText(fs, MA_NOM, AUJ),
-      "la date du document périmé est citée, pas seulement son état")
-      .toContain("(2026-07-31)");
+      "la date du document périmé est citée EN CLAIR, pas seulement son état")
+      .toContain("seit 31.07.2026");
+    expect(fuehrerscheinSperrText(fs, MA_NOM, AUJ),
+      "et plus jamais en ISO (n°26c-date)").not.toContain("2026-07-31");
   });
 
   it("⑤ LE CŒUR DE L'ÉNONCÉ — absent et expiré ne disent PAS la même chose", () => {
@@ -131,8 +139,11 @@ describe("n°332 · UNIT — les quatre états du permis, un par un", () => {
   it("⑥ LA LIGNE COMPLÈTE NOMME L'HOMME, ET LE PÉRIMÉ DIT DEPUIS QUAND", () => {
     expect(fuehrerscheinSperrText(undefined, MA_NOM, AUJ))
       .toBe(`${MA_NOM} · Kein Führerschein erfasst — ${OU_COMPLETER}`);
+    // RESSERRÉ 05.09.2026 (n°26c-date) : la ligne complète, mot pour mot, dans
+    // la forme que Wilfrid a tranchée — « <Nom> · Führerschein abgelaufen seit
+    // <JJ.MM.AAAA> — <où compléter> ».
     expect(fuehrerscheinSperrText({ nummer: "X", gueltigBis: "2026-07-31" }, MA_NOM, AUJ))
-      .toBe(`${MA_NOM} · Führerschein abgelaufen (2026-07-31) — ${FAIT_ETABLI}`);
+      .toBe(`${MA_NOM} · Führerschein abgelaufen seit 31.07.2026 — ${FAIT_ETABLI}`);
     expect(fuehrerscheinSperrText({ nummer: "X", gueltigBis: "2028-12-31" }, MA_NOM, AUJ))
       .toBeNull();
   });
@@ -154,7 +165,9 @@ describe("n°332 · UNIT — les quatre états du permis, un par un", () => {
     const st = fuehrerscheinStatus(akte, AUJ);
     expect(st.gueltigBis, "lire la date ici rend `undefined`").toBeUndefined();
     expect(st.tage).toBe(-22);
-    expect(fuehrerscheinSperrText(akte, MA_NOM, AUJ)).toContain("(2026-07-31)");
+    // RESSERRÉ 05.09.2026 (n°26c-date) — la fiche porte toujours la date ; ce
+    // qui change est la FORME qu'elle prend en sortant.
+    expect(fuehrerscheinSperrText(akte, MA_NOM, AUJ)).toContain("seit 31.07.2026");
     // et la fonction refuse de mentir si on lui passe le statut par erreur :
     // sans `nummer`, un statut ressemble à un dossier vide, jamais à un périmé
     expect(fuehrerscheinSperrText(st, MA_NOM, AUJ)).toContain("Kein Führerschein erfasst");
@@ -195,7 +208,9 @@ describe("n°332 · KETTE — de l'écran de Zuordnung aux modules qui lisent le
     await posePermis("2026-07-31");
     await expect(fuhrparkRepository.zuordnen({ fahrzeugId: fz.id, mitarbeiterId: MA_ID,
       mitarbeiterName: MA_NOM, akteur: "Fuhrpark-Manager" }))
-      .rejects.toThrow(`${MA_NOM} · Führerschein abgelaufen (2026-07-31) — ${FAIT_ETABLI}`);
+      // RESSERRÉ 05.09.2026 (n°26c-date) : le refus de la PORTE, lu tel quel
+      // dans le toast, cite sa date en clair.
+      .rejects.toThrow(`${MA_NOM} · Führerschein abgelaufen seit 31.07.2026 — ${FAIT_ETABLI}`);
   });
 
   it("⑪ AMONT · VALIDE puis BIENTÔT EXPIRÉ — les deux passent, et la voiture change de main", async () => {
@@ -234,7 +249,9 @@ describe("n°332 · KETTE — de l'écran de Zuordnung aux modules qui lisent le
     await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: fz.id,
       mitarbeiterId: MA_ID, mitarbeiterName: MA_NOM, von: "2026-08-24", bis: "2026-08-28",
       akteur: "Fuhrpark-Manager" }))
-      .rejects.toThrow(`${MA_NOM} · Führerschein abgelaufen (2026-07-31) — ${FAIT_ETABLI}`);
+      // RESSERRÉ 05.09.2026 (n°26c-date) : « exactement comme la porte
+      // immédiate » reste vrai — les deux disent la date en clair.
+      .rejects.toThrow(`${MA_NOM} · Führerschein abgelaufen seit 31.07.2026 — ${FAIT_ETABLI}`);
     const S = await fuhrparkRepository.uebersicht();
     expect(S.zuordnungen.filter((z) => z.fahrzeugId === fz.id)).toHaveLength(0);
   });

@@ -283,8 +283,8 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   return (
     <div className="geld-banner no-print reihe gb-fokus gb-rot gb-saat" id="saat-panel"
       >
-      <b style={{ color: "#A2332F" }}>{tt("🌱 SAAT")}</b>
-      <span className="fns" style={{ color: "#A2332F" }}>
+      <b className="koo-neg">{tt("🌱 SAAT")}</b>
+      <span className="fns koo-neg">
         {tt("Prüfdaten, alle mit Präfix")} {P} {tt("— nur zum Testen, danach löschen.")}
       </span>
       <span className="wchip">{gesaet ? tt("gesät") : tt("nicht gesät")}</span>

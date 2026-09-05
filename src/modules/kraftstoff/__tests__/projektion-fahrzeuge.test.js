@@ -5,6 +5,15 @@
 //  TÜV est expiré — « · ⛔ TÜV » et « TÜV abgelaufen — bitte melden »
 //  (KraftstoffAnfrage.jsx). Il se calcule depuis `f.tuevBis`.
 //
+//  RESSERRÉ LE 05.09.2026 — DÉCISION n°11 DE WILFRID : ce n'est plus un
+//  AVERTISSEMENT, c'est un REFUS (l'étape ④ n'offre plus le véhicule, la porte
+//  du dépôt le rejette). Le contrat que ce banc défend n'en est que plus dur :
+//  sans `tuev_bis` dans la projection, le backend « tables » ne refuserait
+//  RIEN — un véhicule interdit de route se laisserait choisir et payer. Ce qui
+//  change est le NOM de la fonction qui lit le champ : la condition recopiée
+//  `tuevInfo(f.tuevBis)` a laissé la place à la serrure de la maison,
+//  `tuevAnfrageSperre(f)` (fuhrpark/logic.js), qui lit le même `tuevBis`.
+//
 //  Or `tablesFahrzeuge()` ne demandait pas `tuev_bis` à la base et ne le
 //  recopiait pas. Sur le backend « tables », l'avertissement ne pouvait donc
 //  JAMAIS s'afficher : mesuré en production, DA-ERB 550 — expiré depuis
@@ -31,8 +40,15 @@ describe("la projection des véhicules rapporte ce dont l'écran a besoin", () =
     return REPO.slice(i, REPO.indexOf("\n}", i));
   })();
 
-  it("l'écran de demande se sert bien de `tuevBis`", () => {
-    expect(ANFRAGE).toContain("tuevInfo(f.tuevBis)");
+  it("l'écran de demande se sert bien de `tuevBis` — par la serrure de la maison (n°11)", () => {
+    expect(ANFRAGE, "l'étape ④ juge chaque véhicule").toContain("tuevAnfrageSperre(f)");
+    expect(ANFRAGE, "l'étape ⑤ juge celui qui a été choisi").toContain("tuevAnfrageSperre(fahrzeug)");
+    // La serrure LIT `tuevBis` : la chaîne écran → logic → projection tient
+    // bout à bout, et c'est elle que les deux tests suivants prolongent.
+    const LOGIC = readFileSync(join(ICI, "..", "..", "fuhrpark", "logic.js"), "utf8");
+    const i = LOGIC.indexOf("export function tuevSperrGrund");
+    expect(i, "la serrure existe toujours").toBeGreaterThan(-1);
+    expect(LOGIC.slice(i, LOGIC.indexOf("\n}", i))).toContain("tuevBis");
   });
 
   it("…donc la requête demande `tuev_bis` à la base", () => {

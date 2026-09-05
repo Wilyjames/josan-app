@@ -21,6 +21,10 @@ const QUELL_KEYS = ["state:ln", "state:fuelreq", "state:fuhrpark", "state:verwal
   // apparaître le document ICI, sans recharger la page — Wortlaut 24.07 (20),
   // « dynamique et synchrone avec toute l'application ».
   "state:anschlaege",
+  // 05.09.2026 (09 h 05), ordre de Wilfrid : envoyer un Bericht avec sa pièce
+  // jointe doit faire apparaître le document ICI sans recharger la page — même
+  // exigence que l'Aushang, même clé de source.
+  "state:koordination",
   // 02.09.2026 (agents) : la Zuordnung d'une pièce du personnel porte
   // désormais le NOM de l'homme, lu dans ce blob — un nom corrigé doit donc
   // rafraîchir le centre comme n'importe quelle autre source.

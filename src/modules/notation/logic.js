@@ -28,11 +28,64 @@ export const BEWERTUNG_QUELLE = [
   "stellungnahme", "ln_ablehnung", "bestaetigungs_quote", "puenktlichkeit", "manuell",
   "ln_verspaetung", "tankbeleg_fehlt", "dokument_verspaetung",
 ];
+// ============================================================
+//  05.09.2026 — DÉCISION 20 DE WILFRID (S65, « Pünktlichkeit »), CONTRE LA
+//  RECOMMANDATION DE LA SESSION : **PROPOSITION PUIS DÉCISION HUMAINE.**
+//
+//  CE QUI ÉTAIT ÉCRIT, ET QUE CETTE DÉCISION DÉFAIT : `puenktlichkeit`
+//  figurait ici, parmi les composantes « calculées automatiquement, pas la
+//  main humaine », et `puenktlichkeitBuchen` posait son delta À L'INSTANT du
+//  check-in, en cascade de `antraege#checkinBuchen`. Signature d'échec
+//  nommée par S65 : « la note tombe à 96 AVANT toute décision humaine ».
+//
+//  CE QUE WILFRID A TRANCHÉ : le retard mesuré au check-in devient une
+//  PROPOSITION d'événement, en attente d'une décision humaine — le MÊME
+//  mécanisme que la Schuldfrage (décision du 08.08.2026 : « nommer
+//  quelqu'un n'abaisse plus sa note »). La note ne bouge qu'après l'OK ;
+//  l'écran le montre « vorgeschlagen ».
+//
+//  CONSÉQUENCE ICI, ET ELLE EST VOULUE : `puenktlichkeit` quitte
+//  AUTO_QUELLEN. La « note objective » est celle que personne n'a décidée ;
+//  un point qu'un homme a dû accepter n'en est plus une. Il reste dans
+//  BEWERTUNG_QUELLE (c'est toujours une source d'événement) et il compte
+//  dans la note GLOBALE dès qu'il est accepté — exactement comme le malus
+//  de Stellungnahme, qui n'a jamais été « objectif » non plus.
+// ============================================================
 // Composantes OBJECTIVES (calculées automatiquement, pas la main humaine).
 export const AUTO_QUELLEN = [
-  "bestaetigungs_quote", "puenktlichkeit",
+  "bestaetigungs_quote",
   "ln_verspaetung", "tankbeleg_fehlt", "dokument_verspaetung",
 ];
+
+/** Les sources qui ne se posent JAMAIS toutes seules : la machine constate,
+ *  un homme décide. Décision 20 pour `puenktlichkeit` ; la Schuldfrage suit
+ *  le même chemin depuis le 08.08.2026, par sa propre porte. */
+export const VORSCHLAG_QUELLEN = ["puenktlichkeit"];
+
+/** L'état d'une proposition de point de note. */
+export const VORSCHLAG_STATUS = ["vorgeschlagen", "angenommen", "abgelehnt"];
+
+/** null = valide, sinon le motif du refus — convention de la maison
+ *  (`schuldEntscheidungFehler`, `regelnFehler`, `todoFehler`).
+ *
+ *  MÊME ASYMÉTRIE QUE LA SCHULDFRAGE, et pour la même raison : on motive ce
+ *  qui COÛTE, pas ce qui acquitte. Accepter la proposition retire des points
+ *  à un homme — sans un mot, personne ne pourra l'expliquer dans six mois ;
+ *  la refuser ne lui retire rien, elle n'a rien à justifier. */
+export function vorschlagEntscheidungFehler({ entscheidung, begruendung } = {}) {
+  if (!["angenommen", "abgelehnt"].includes(entscheidung)) return "Unbekannte Entscheidung";
+  if (entscheidung === "angenommen" && !clean(begruendung))
+    return "Ohne Begründung wird kein Notenpunkt gebucht";
+  return null;
+}
+
+/** Les propositions encore à trancher (les plus récentes d'abord). */
+export function offeneVorschlaege(vorschlaege, mitarbeiterId = null) {
+  return (vorschlaege || [])
+    .filter((v) => v && v.status === "vorgeschlagen"
+      && (!mitarbeiterId || v.mitarbeiterId === mitarbeiterId))
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+}
 
 // Deltas par défaut (alignés sur app_config du migration P5).
 export const DELTA_STANDARD = {

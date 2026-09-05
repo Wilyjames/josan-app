@@ -297,8 +297,13 @@ export const kostenZuordnen = befehlDefinieren("kostenZuordnen", {
   //  preuve de faute », repository.js:65) — la reprise en masse de l'écran,
   //  qui filtre déjà mois par mois, ne change donc pas de comportement.
   // ------------------------------------------------------------
-  schreiben: ({ kostenId, status, baustelle, akteur, datum, drole }) =>
-    statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur, datum, drole }),
+  // 05.09.2026 · S59 — LA CATÉGORIE VOYAGE AVEC LA DATE. La garde du mois clos
+  // est celle de la PAIE : sans la catégorie, elle retenait aussi les 664,00 €
+  // de Kfz du fourgon (« le verrou de la paie bloque une réimputation de frais
+  // véhicule », signature d'échec du cahier). Transport, rien d'autre : la
+  // règle vit dans `lib/lohn.js#lohnMonatSperrtKosten`.
+  schreiben: ({ kostenId, status, baustelle, akteur, datum, drole, kategorie }) =>
+    statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur, datum, drole, kategorie }),
   auswirkungen: ({ baustelle }) => [
     { was: "rentabilitaet", baustelle: baustelle || null,
       text: baustelle ? `Die Rentabilität von ${baustelle} ändert sich`

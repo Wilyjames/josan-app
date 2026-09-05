@@ -32,6 +32,9 @@ import {
   abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum,
   UEBERSCHNEIDUNG_TEXT,
 } from "../logic.js";
+// 05.09.2026, décision n°15 : le verdict est une porte PURE du module
+// antraege — l'écran ne fait plus que l'appliquer.
+import { ueberschneidungVerdikt } from "../../antraege/logic.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -71,10 +74,24 @@ describe("S25 — la seconde demande sur des jours déjà posés se refuse, avec
     expect(corps, "l'accord interroge la même règle que la saisie bureau")
       .toContain("abwesenheitUeberschneidung(antraege,");
     expect(corps, "sans se refuser à lui-même").toContain("ignoriereId:a.id");
-    expect(corps, "seul un congé DÉJÀ EN VIGUEUR arrête une décision")
-      .toMatch(/if\(k&&k\.inKraft\)\{/);
-    expect(corps, "et le refus nomme la période en conflit")
+    // 05.09.2026 — DÉCISION n°15 DE WILFRID (S36) : « Rückfrage : décision
+    // suspendue, l'homme est interrogé ». Ce n'est plus un refus sec, et la
+    // règle a quitté l'écran pour une porte PURE du module antraege
+    // (`ueberschneidungVerdikt`) — la clause ne se desserre pas d'un cran :
+    // « seul un congé DÉJÀ EN VIGUEUR arrête une décision » est mesuré ici sur
+    // la porte elle-même, jouée, et non plus lue dans un `if` d'écran.
+    expect(corps, "l'écran applique le verdict de la maison, il ne le rejoue pas")
+      .toContain("ueberschneidungVerdikt(status,k)");
+    expect(ueberschneidungVerdikt("genehmigt", { inKraft: true }),
+      "un congé EN VIGUEUR suspend la décision").toEqual({ status: "rueckfrage" });
+    expect(ueberschneidungVerdikt("genehmigt", { inKraft: false }),
+      "une demande encore ouverte n'arrête rien").toBeNull();
+    expect(ueberschneidungVerdikt("abgelehnt", { inKraft: true }),
+      "et un refus n'est jamais bloqué par elle").toBeNull();
+    expect(corps, "et la Rückfrage nomme la période en conflit")
       .toContain("ueberschneidungZeitraum(k)");
+    expect(corps, "l'homme est INTERROGÉ — la demande reste vivante")
+      .toContain("RUECKFRAGE_UEBERSCHNEIDUNG");
     expect(corps, "avec le mot de la maison, traduit").toContain("tt(ueberschneidungWort(k))");
     // La garde ne s'arme QUE pour une approbation neuve : un refus, une mise
     // « in Prüfung » ou un storno ne doivent jamais être bloqués par elle —

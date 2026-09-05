@@ -267,13 +267,27 @@ export function vorschussRest(antrag, schonAbgezogen = []) {
 //   · le statut — dès que la première est accordée ou refusée, une seconde
 //     demande est un nouveau besoin et passe ;
 //   · le motif ET le montant — 300 « Miete » puis 300 « Reifen » passent ;
-//   · le temps — la fenêtre couvre le double clic et le retry réseau, pas la
-//     vie du mois. Le rejeu tardif d'un même brouillon (file hors-ligne) est
-//     couvert autrement, par l'`id` que l'écran porte désormais.
+//   · le temps — la fenêtre est LA JOURNÉE (décision 9 du 05.09 : « un par
+//     jour »), pas la vie du mois : le lendemain, un besoin identique passe.
+//     Le rejeu tardif d'un même brouillon (file hors-ligne) est couvert
+//     autrement, par l'`id` que l'écran porte désormais.
 // ------------------------------------------------------------
-/** La fenêtre du geste répété : large pour un double clic et un retry
- *  réseau, courte devant un vrai second besoin. */
-export const VORSCHUSS_WIEDERHOLUNG_MS = 10 * 60 * 1000;
+/** La fenêtre du geste répété.
+ *
+ *  05.09.2026 — DÉCISION 9 DE WILFRID (ENTSCHEIDUNGEN-26-2026-09-05.md,
+ *  « Fenêtre anti-doublon des Vorschüsse (S10) : UN PAR JOUR »). La borne
+ *  posée par défaut le 05.09 valait dix minutes — le double clic et le retry
+ *  réseau, rien de plus — et le correcteur de S10 l'avait rendue à Wilfrid
+ *  comme une règle d'ARGENT qu'il n'avait pas écrite (10.fix.json, offen ②).
+ *  Il a tranché : la même demande (même homme, même montant, même motif,
+ *  encore à décider) déposée DANS LA MÊME JOURNÉE est le même besoin.
+ *
+ *  Ce qui ne change pas : les trois autres bornes. Dès que la première est
+ *  accordée ou refusée, un second besoin passe le jour même ; un autre
+ *  montant ou un autre motif passe ; un `id` explicite l'emporte toujours
+ *  sur la ressemblance. C'est la FENÊTRE seule qui s'ouvre de dix minutes
+ *  à vingt-quatre heures. */
+export const VORSCHUSS_WIEDERHOLUNG_MS = 24 * 60 * 60 * 1000;
 
 /** Le Vorschuss déjà déposé que `neu` répète, ou `null`.
  *  Fonction pure : `antraege` est la liste du magasin, `jetzt` l'ISO du

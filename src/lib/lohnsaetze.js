@@ -64,7 +64,7 @@
 //     quel que soit l'appelant.
 // ============================================================
 import { sGet, schreibAbsichtMerken } from "./storage.js";
-import { ansichtenVon } from "./roles.js";
+import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
@@ -194,6 +194,38 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   //     La première clé n'a jamais eu ce trou (elle part la première, `sSet`
   //     l'horodate à l'instant de la saisie) : seule la SECONDE dérivait. On
   //     ne réordonne rien — ② protège un salaire — on avance l'horodatage.
+  //  ⑥ LA GARDE DE RÔLE SUR LE BLOB — S35, le résidu (05.09.2026).
+  //
+  //  CE QUI ÉTAIT LAISSÉ OUVERT, mot pour mot (35.fix.json, `offen` ②) :
+  //  « `stammdatenSchreiben` n'a aucune garde de rôle sur le blob : c'est la
+  //  même frontière que la RLS, vue de l'autre côté ». `dokumentRegelSetzen`
+  //  (verwaltung/repository.js) garde le geste de L'ÉCRAN — droit, cloches aux
+  //  nouveaux bloqués, ligne de Verlauf. Mais `app:stammdaten` PORTE
+  //  `dokumentRegel`, et cette porte-ci déposait le blob ENTIER sans regarder
+  //  qui écrivait : passer le régime à `auch_fehlend` par un dépôt de blob
+  //  bloquait la planification et la paie des 66 sans droit, sans cloche et
+  //  sans trace. C'est n°403 : « la porte écran n'est pas la porte réseau ».
+  //
+  //  ON GARDE LE DOMAINE DU CHAMP ÉCRIT, PAS LE BLOB ENTIER. Fermer tout
+  //  `app:stammdaten` à qui n'a pas ce droit casserait des circuits réels
+  //  (baustelleCascade, la restauration d'un backup, la première sauvegarde
+  //  nettoyante du rôle `lohn` — garde-fou ①, « une panne à la place d'une
+  //  faille »). Seul CE champ est gardé, et seulement quand il CHANGE : régler
+  //  un taux, renommer un chantier ou éditer un salarié ne passe pas ici.
+  //
+  //  ET ON REFUSE, ON N'ÉLIDE PAS. Retirer le champ en silence rendrait `true`
+  //  à un appelant dont le geste n'a pas eu lieu — le pire des deux. Le refus
+  //  porte le MÊME texte que la porte de l'écran : une seule phrase pour un
+  //  seul droit. La comparaison part de ce que cette page a lu (`letzterBlob`,
+  //  n°429) ; sans lecture préalable, on relit le magasin UNE fois, et
+  //  seulement dans cette branche — un rôle autorisé ne paie rien.
+  if (!darfDokumentRegel(drole)) {
+    const neuRegel = sd == null ? undefined : sd.dokumentRegel;
+    const alt = letzterBlob !== null ? letzterBlob : await sGet(STAMMDATEN_KEY, null);
+    const altRegel = alt == null ? undefined : alt.dokumentRegel;
+    if ((neuRegel || null) !== (altRegel || null))
+      throw new Error("Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel");
+  }
   schreibAbsichtMerken(STAMMDATEN_KEY);
   if (darfLohnsaetze(drole)) {
     const neu = lohnTeil(sd);

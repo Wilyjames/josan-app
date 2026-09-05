@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, berlinDatum } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 // 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
@@ -156,6 +156,12 @@ import {
   // S22 (05.09.2026) — les paliers d'alerte arrivent de l'écran en texte
   // libre (« 60, 30, 7 ») : UNE seule grammaire, celle de la logic.
   WARNUNG_STANDARD, warnungTageParsen,
+  // S22 (05.09.2026, correcteur « tous les défauts ») — LE BESTANDSSCHUTZ ÉTAIT
+  // ÉCRIT ET N'ÉTAIT PAS BRANCHÉ. `maAblaufFaellig` / `MA_ABLAUF_STICHTAG`
+  // vivaient dans la logic (avec leur récit) sans un seul appelant : la cloche
+  // du porteur partait donc sur CHAQUE palier déjà franchi. C'est exactement le
+  // risque que 22.fix.json ① chiffrait — le rattrapage historique des 66.
+  maAblaufFaellig,
   // S39 (05.09.2026) — la règle « ce type est médical » vit à UN endroit
   // (logic.js) ; la trace de saisie la lit au lieu de comparer une chaîne.
   istMedizinisch,
@@ -173,7 +179,9 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 04.09.2026, ronde 7 — LE DROIT SE LIT, IL NE SE RECOPIE PAS. `darfSchreiben`
 // est la seule autorité de la maison sur « qui écrit où » ; les portes de
 // retour ci-dessous la consultent au lieu de porter leur propre liste en dur.
-import { darfSchreiben, SCHREIB_BEREICHE } from "../../lib/roles.js";
+// S35, le résidu (05.09.2026) : le droit du régime documentaire vit désormais
+// avec les autres, dans la matrice — la porte du blob le lit de là, elle aussi.
+import { darfSchreiben, SCHREIB_BEREICHE, DOKUMENTREGEL_ROLLEN, darfDokumentRegel } from "../../lib/roles.js";
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -1028,6 +1036,11 @@ const kv = {
       // `bisDatum` — même période, deux graphies, une seule vérité.
       bisDatum: s.bis || s.bisDatum || s.von || s.datum || null,
       ablaufAm: s.ablaufAm || null,
+      // 05.09.2026 · S23 — LE CHANTIER QUE LA FORMATION PAIE. Cellule
+      // « 1 240,00 € en coût général, 0,00 € sur B-A2-03 » : sans ce champ,
+      // `schulungenKosten` ne savait rien imputer et rien innocenter. Vide =
+      // coût général (le cas de la Gruppenschulung S23) ; nommé = ce chantier.
+      baustelle: clean(s.baustelle) || null,
       kosten: s.kosten == null || String(s.kosten) === "" ? 0 : +s.kosten,
       // n°72 : le statut de paiement se vérifie — offen tant que personne
       // n'a confirmé le règlement.
@@ -1056,7 +1069,10 @@ const kv = {
       vorher: !alt ? null : wirdBezahlt ? (alt.bezahlt || "offen") : alt.thema,
       nachher: wirdBezahlt ? neu.bezahlt : neu.thema,
       details: { thema: neu.thema, von: neu.von, bis: neu.bis, kosten: neu.kosten,
-        mitarbeiterId: neu.mitarbeiterId || null } });
+        mitarbeiterId: neu.mitarbeiterId || null,
+        // S23 : l'argent qui change de chantier se lit au Verlauf, pas
+        // seulement au Kostenmodell.
+        baustelle: neu.baustelle || null } });
     // 05.09.2026 · S23 — ET ELLE SONNE. Une Schulung ferme des journées à
     // celui qui la subit : il l'apprend maintenant par sa cloche, dans SA
     // langue, au lieu de le découvrir le matin sur un chantier où il n'est
@@ -1600,6 +1616,27 @@ const kv = {
   //  la STUFE (`warnStufe`) — un type réglé [60, 30, 7] émet à J-60, puis à
   //  J-30, puis à J-7, une fois chacun, au lieu d'une seule alerte à J-60.
   //  L'échéance reste dans l'identifiant : la renouveler change la cloche.
+  //
+  //  05.09.2026 · S22 — L'HOMME N'ÉTAIT JAMAIS PRÉVENU QUE SON PAPIER EXPIRE.
+  //  Toute l'escalier (J-60 / J-30 / J-7, puis « abgelaufen ») ne sonnait que
+  //  `dispo:verwaltung`. Or c'est LUI qui doit aller chercher le Bahnarzt, le
+  //  G25 ou le Führerschein : le bureau constate, l'homme agit. Le porteur du
+  //  document reçoit donc la même marche, à la même seconde, sur `ma:<id>` —
+  //  avec le `ziel` de SA Personalakte (`tab: "profil"`, comme
+  //  `datencenter.unterlageAnfordern`), jamais un écran du bureau.
+  //  TROIS RÈGLES, reprises telles quelles de la porte voisine du Datencenter :
+  //   · le TITRE part en ALLEMAND de source et se traduit CHEZ LUI (`tt()` à
+  //     la lecture, `NotificationCenter` l.154) ; le corps voyage en morceaux
+  //     (`textTeile`, n°163) — les mots se traduisent, la date et le nom du
+  //     type se recopient. On n'écrit jamais du roumain figé dans un magasin ;
+  //   · l'identifiant est DÉTERMINISTE et porte la marche
+  //     (`dok-ablauf-ma:<dokId>:<échéance>:<stufe>`) : rejouer la porte cent
+  //     fois ne fait pas cent cloches, et `meldungUnveraendert` rend l'entrée
+  //     d'origine avec son âge réel — la cloche ne rajeunit pas ;
+  //   · la date se lit en ALLEMAND (`berlinDatum`, JJ.MM.AAAA), jamais en ISO
+  //     brut : c'est la même règle que S48 impose aux écrans.
+  //  Un document dont le porteur a été retiré (`maFehlt`) ne fait sonner que
+  //  le bureau : il n'y a personne à prévenir (audit 24.07, pruefeEmpfaenger).
   // ------------------------------------------------------------
   async dokumentAblaufMelden({ mitarbeiter = [], now = new Date() } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
@@ -1616,30 +1653,76 @@ const kv = {
       const alt = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });
       schonDa = new Set((alt || []).map((m) => String(m.id || "")));
     } catch (e) { console.warn("[verwaltung] Ablauf-Meldungen lesen", e); }
+    // S22 — la même lecture, chez le PORTEUR : une liste par homme concerné,
+    // lue une seule fois (pas une par document), et jamais écrite.
+    const maSchonDa = new Map();
+    for (const maId of new Set(liste.map((d) => d.mitarbeiterId).filter(Boolean))) {
+      try {
+        const alt = await notificationsRepository.list({ art: "ma", id: maId });
+        maSchonDa.set(maId, new Set((alt || []).map((m) => String(m.id || ""))));
+      } catch (e) {
+        console.warn("[verwaltung] Ablauf-Meldungen des Mitarbeiters lesen", e);
+        maSchonDa.set(maId, new Set());
+      }
+    }
     const gesendet = [];
+    const anMitarbeiter = [];
     for (const d of liste) {
       const weg = d.status === "abgelaufen";
       const stufe = d.stufe == null ? (weg ? "abgelaufen" : "0") : String(d.stufe);
       const id = `dok-ablauf:${d.id}:${d.ablaufAm || ""}:${stufe}`;
-      if (schonDa.has(id)) continue;           // ce palier a déjà parlé
-      gesendet.push({ id, dokumentId: d.id, stufe });
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
       // change chaque jour rajeunirait l'alerte (réparation du 03.09, R07/A12).
       const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
-      try {
-        await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
-          prioritaet: weg ? "hoch" : "wichtig", id,
-          titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
-          text: weg
-            ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
-            : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
-          ziel: { view: "dokumente" } });
-      } catch (e) { console.warn("[verwaltung] Ablauf-Meldung", e); }
+      if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
+        gesendet.push({ id, dokumentId: d.id, stufe });
+        try {
+          await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
+            prioritaet: weg ? "hoch" : "wichtig", id,
+            titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
+            text: weg
+              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
+              : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
+            ziel: { view: "dokumente" } });
+        } catch (e) { console.warn("[verwaltung] Ablauf-Meldung", e); }
+      }
+      // ---- et le PORTEUR, sur SA cloche (S22) ----
+      // BESTANDSSCHUTZ (S22, 22.fix.json ①) : un palier FRANCHI AVANT le
+      // Stichtag ne réveille personne. Sans lui, le premier chargement d'un
+      // écran Verwaltung ferait sonner d'un coup, sur les téléphones des 66,
+      // chaque marche déjà passée de chaque document — l'identifiant étant
+      // déterministe, tout l'historique partirait ensemble. Le bureau, lui,
+      // garde ses alertes sans changement (sa cloche n'a jamais eu de Stichtag).
+      const faellig = maAblaufFaellig(d.ablaufAm, weg ? 0 : d.stufe);
+      const maId = d.maFehlt || !faellig ? null : d.mitarbeiterId;
+      const maBellId = `dok-ablauf-ma:${d.id}:${d.ablaufAm || ""}:${stufe}`;
+      const maGehabt = (maId && maSchonDa.get(maId)) || null;
+      if (maId && maGehabt && !maGehabt.has(maBellId)) {
+        maGehabt.add(maBellId);
+        anMitarbeiter.push({ id: maBellId, dokumentId: d.id, stufe, an: maId });
+        const datum = d.ablaufAm ? berlinDatum(d.ablaufAm) : "—";
+        try {
+          await notificationsRepository.sende({ an: "ma:" + maId, typ: "dokument_ablauf",
+            prioritaet: weg ? "hoch" : "wichtig", id: maBellId,
+            // ALLEMAND de source — traduit chez le lecteur (n°163, S22).
+            titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
+            text: weg
+              ? `${d.typName || ""} — abgelaufen seit ${datum} · nicht mehr planbar`
+              : `${d.typName || ""} — gültig bis ${datum} · Bitte lade das neue Dokument in deiner Personalakte hoch.`,
+            textTeile: weg
+              ? [{ v: d.typName || "" }, { v: "—" }, { t: "abgelaufen seit" }, { v: datum },
+                { v: "·" }, { t: "nicht mehr planbar" }]
+              : [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },
+                { v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],
+            ziel: { tab: "profil" } });
+        } catch (e) { console.warn("[verwaltung] Ablauf-Meldung an den Mitarbeiter", e); }
+      }
     }
     // Cette porte ne touche PAS `state:verwaltung` : elle lit, elle sonne.
     // C'est ce qui la rend appelable au chargement d'un écran sans qu'un
     // simple regard devienne une écriture.
-    return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet };
+    return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
+      anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter };
   },
 
   /** Les libérations en attente — la file de l'Einsatzleitung. */
@@ -2368,10 +2451,13 @@ export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwalt
  *  cercle que `VERWALTUNG_RUECKWEG_ROLLEN`, augmenté du Teamleiter que le
  *  Wortlaut §14.2 nomme pour les règles d'exploitation. L'Einsatzleitung n'y
  *  est pas : c'est le refus que S35 attend d'elle. */
-export const DOKUMENTREGEL_ROLLEN = ["master", "chefin", "teamleiter", "verwaltung"];
-
-/** Le droit, lisible par l'écran comme par la porte — une seule autorité. */
-export const darfDokumentRegel = (drole) => DOKUMENTREGEL_ROLLEN.includes(clean(drole));
+//  05.09.2026, le résidu de S35 : la liste a DÉMÉNAGÉ dans `lib/roles.js`, sans
+//  changer d'un nom. Raison : la porte du BLOB (`lib/lohnsaetze.js`,
+//  `stammdatenSchreiben`) doit la lire elle aussi — une lib n'importe pas un
+//  module, et deux copies d'une liste de droits divergent toujours. Les deux
+//  noms restent exportés ici : l'écran (App.jsx l.35) et les bancs les lisent
+//  sous cette adresse depuis le 04.09, et un renommage n'apprendrait rien.
+export { DOKUMENTREGEL_ROLLEN, darfDokumentRegel };
 
 /** LA PORTE du régime documentaire. Rend `{stammdaten, geaendert, neuGesperrt}`.
  *

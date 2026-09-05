@@ -47,6 +47,18 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const zahlungen = useMemo(() => qZa.data || [], [qZa.data]);
   const regeln = qR.data || REGELN_STANDARD;
 
+  // ============================================================
+  //  05.09.2026, ronde PREMIUM — LE VIDE QUI RESSEMBLAIT À UN FAIT.
+  //  Tant que les cinq clés n'ont pas abouti, les quatre vues se peignaient
+  //  quand même : « 0 Plätze », « 0,00 € », « keine Unterkünfte » — des
+  //  affirmations, pas une attente. Le squelette du socle (`.skel-karte`) dit
+  //  « ça arrive » sans rien affirmer. AUCUNE donnée ne change : c'est le même
+  //  calcul, seulement montré quand il est vrai.
+  //  (Ce drapeau est distinct de la prop `geladen` de l'Übersicht, qui garde
+  //   l'ÉMISSION des avis — n°316 — et compte cinq sources différentes.)
+  // ============================================================
+  const alleGeladen = qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess;
+
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
   const planEintraege = useMemo(() => {
@@ -95,7 +107,14 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "vertraege" ? "on" : ""} onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
       </div>
 
-      {seg === "uebersicht" &&
+      {!alleGeladen &&
+        <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
+          <div className="skel skel-z lang" />
+          <div className="skel skel-z mittel" />
+          <div className="skel skel-z kurz" />
+        </div>}
+
+      {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}
           // n°316 — le garde du n°266 est chez l'APPELANT : lui seul sait si
@@ -104,20 +123,26 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           // sur du vide. `regeln` en fait partie — `vertragWarnTage` décide la
           // fenêtre d'alarme, donc la liste même que le retrait compare.
           geladen={qU.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess}
+          /* 05.09.2026 · S98 — l'Übersicht ne faisait que LIRE ; la relance
+             168 h s'y répond (`nachfassBestaetigen`). Le geste a besoin de
+             qui parle (Verlauf) et sous quel rôle (garde de la porte), et
+             le toast dit ce qui vient de se passer — les trois mêmes props
+             que les trois autres vues reçoivent déjà. */
+          toast={toast} akteur={akteur} drole={drole}
           oeffneHaus={oeffneHaus} />}
-      {seg === "haeuser" &&
+      {alleGeladen && seg === "haeuser" &&
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen} vertraege={vertraege}
           zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
           toast={toast} akteur={akteur} drole={drole}
           fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} />}
-      {seg === "zuordnungen" &&
+      {alleGeladen && seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} />}
-      {seg === "vertraege" &&
+      {alleGeladen && seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du

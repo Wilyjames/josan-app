@@ -63,6 +63,19 @@ export const KATEGORIEN = [
   //  toute pièce d'un autre service. Rien ici ne touche la santé ni la paie —
   //  la catégorie n'est donc PAS confidentielle.
   { id: "anschlag",    label: "Schwarzes Brett",        ic: "📌", ord: 85, rollen: ["einsatzleiter"] },
+  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tout Bericht porte une pièce
+  //  jointe … archivée, jamais détruite ». Le PDF d'une Lage de semaine passait
+  //  par la porte de fichiers et n'entrait NULLE PART : aucune source du centre
+  //  ne lisait `state:koordination`. Même famille que l'Aushang ci-dessus, même
+  //  remède — le centre AGRÈGE la pièce chez sa source, il ne la recopie pas,
+  //  et une pièce retirée du rapport (archivée) reste ici : c'est le sens même
+  //  de « jamais détruite ».
+  //  `rollen` : les TROIS lecteurs des Berichte (`BERICHT_LESER`). Ce sont
+  //  déjà, mot pour mot, les `ALLES_ROLLEN` juste dessous — la catégorie ne
+  //  s'ajoute donc à la corbeille « nur meine » de personne d'autre, et
+  //  l'Abteilung qui l'a envoyée la retrouve en décochant, comme toute pièce
+  //  d'un autre service. Rien ici ne touche la santé ni la paie.
+  { id: "bericht",     label: "Berichte",               ic: "📥", ord: 88, rollen: ["teamleiter"] },
   { id: "sonstiges",   label: "Sonstiges",              ic: "📎", ord: 99, rollen: [] },
 ];
 
@@ -224,7 +237,10 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   mitarbeiter = [],
   // S62 — `state:anschlaege`.items : les avis du Schwarzes Brett, pour leur
   // pièce jointe (§ 11).
-  anschlaege = [] } = {}) {
+  anschlaege = [],
+  // 05.09.2026 (09 h 05), ordre de Wilfrid — `state:koordination`.berichte :
+  // les rapports remontés, pour LEUR pièce jointe (§ 12).
+  berichte = [] } = {}) {
   const out = [];
   const wochenTitel = (tag, bi) => {
     const w = (weeks || []).find((x) => x && x.tag === tag);
@@ -535,6 +551,45 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       herkunft: { view: "anschlaege", id: a.id },
       startStatus: "neu",
     }));
+  }
+
+  // ------------------------------------------------------------
+  //  (12) BERICHTE — la PIÈCE JOINTE d'un rapport remonté (ordre de Wilfrid
+  //  du 05.09.2026, 09 h 05 : « tout Bericht porte une pièce jointe …
+  //  téléversée par la porte de fichiers, origine “Bericht”, ARCHIVÉE jamais
+  //  détruite »).
+  //
+  //  Le rapport lui-même n'est pas un document : c'est un texte et des
+  //  Kennzahlen, il a ses deux écrans. Ce qui entre ici, c'est le FICHIER —
+  //  le tableau de la semaine, la photo du chantier — et il entre par sa
+  //  source (`state:koordination`), comme tout le reste.
+  //
+  //  ET IL SURVIT À TOUT : au retrait de la pièce du rapport (`archiviert` :
+  //  elle sort de la ligne, elle reste au centre — c'est le sens du mot de
+  //  Wilfrid), et à l'archivage du rapport lui-même. Aucune condition n'est
+  //  posée ici : le centre montre ce qui a existé.
+  //
+  //  Le STATUT DE DÉPART suit celui du rapport : ce qu'un lecteur a déjà
+  //  traité n'arrive pas « neu » dans la corbeille du centre — même règle
+  //  qu'un Leistungsnachweis déjà contrôlé (§1).
+  // ------------------------------------------------------------
+  for (const b of Array.isArray(berichte) ? berichte : []) {
+    if (!b || !b.id) continue;
+    const roh = Array.isArray(b.anlagen) ? b.anlagen : [];
+    const stand = b.archiviert || b.status === "erledigt" ? "bearbeitet"
+      : b.status === "in_bearbeitung" || b.gelesenAm ? "in_bearbeitung" : "neu";
+    for (const a of roh) {
+      if (!a || !a.dateiId) continue;
+      out.push(dok({
+        id: "bericht:" + b.id + ":" + (a.id || a.dateiId), dateiId: a.dateiId,
+        name: a.dateiName || b.titel || "Bericht",
+        kategorie: "bericht", bezug: b.titel || "",
+        datum: a.ts || b.datum || b.createdAt || null,
+        wer: a.von || b.autor || b.abteilung || "",
+        herkunft: { view: "berichte", id: b.id },
+        startStatus: stand,
+      }));
+    }
   }
 
   return out;

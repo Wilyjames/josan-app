@@ -566,7 +566,7 @@ export default function AuthGate() {
   //  change pas, la hauteur passe a 100svh (barre d'URL affichee : 100vh deborde
   //  sur un telephone), et le bandeau « Kein Netz » garde sa place au-dessus.
   const loadingScreen = (txt) => (
-    <div style={{ minHeight: "100svh", background: "radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center", color: "#8894A2", fontFamily: "var(--jf)", fontSize: "var(--fs-lg)", fontWeight: 600, letterSpacing: ".02em" }}>
+    <div style={{ minHeight: "100svh", background: "radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center", color: "#8894A2", fontFamily: "var(--jf)", fontSize: "var(--fs-lg)", fontWeight: 600 }}>
       <NetzBand />
       <span>{txt}</span>
     </div>
@@ -613,7 +613,7 @@ export default function AuthGate() {
     if (zeigen === "netz") return (
       <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>📡</div>
-        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)", letterSpacing: "-.005em" }}>{tt("Keine Verbindung zum Server")}</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div>
         <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
         <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
           <button onClick={() => { setProfile(undefined); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
@@ -628,7 +628,7 @@ export default function AuthGate() {
     if (zeigen === "kein_zugang") return (
       <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>🔒</div>
-        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)", letterSpacing: "-.005em" }}>{tt("Konto noch nicht freigeschaltet")}</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Konto noch nicht freigeschaltet")}</div>
         <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.")}</div>
         {/* 05.09.2026 (verificateur) — loi du pouce : ce bouton etait le seul
             des trois ecrans-portes a n'avoir pas recu son plancher de 44 px. */}

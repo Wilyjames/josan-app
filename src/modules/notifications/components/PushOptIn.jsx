@@ -54,7 +54,7 @@ export default function PushOptIn({ toast }) {
           <span className="st-chip genehmigt">{tt("aktiv")}</span>
           <span className="grow">{tt("Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.")}</span>
         </div>
-        <button className="btn-ghost" style={{ marginTop: 8 }} disabled={busy} onClick={deaktivieren}>
+        <button className="btn-ghost" style={{ marginTop: "var(--sp-2)" }} disabled={busy} onClick={deaktivieren}>
           {busy ? "…" : tt("Benachrichtigungen deaktivieren")}
         </button>
       </div>

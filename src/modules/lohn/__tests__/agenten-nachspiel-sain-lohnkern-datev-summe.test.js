@@ -266,7 +266,16 @@ describe("NACHSPIEL DATEV ①② · la journée de bureau, saisie et validée pa
     expect(avecBuero(lb), "LohnBereich : un seul, la série de PDF").toBe(1);
     // Aucun d'eux ne touche la porte de la paie : le DATEV du chantier ne se
     // fabrique qu'en un endroit, et il lit `resA`, pas ces cartes-là.
-    expect(lb).toContain("datevZeilen(resA, sd)");
+    //
+    // 05.09.2026 · DÉCISION 1 — RESSERRÉ, PAS DÉSARMÉ. La porte reste UNIQUE
+    // et lit toujours `resA` ; elle porte désormais, en troisième argument, la
+    // question de la Freigabe (« une ligne non freigegeben ne sort pas, et le
+    // fichier le dit »). Le banc garde donc les deux faits — la source, et le
+    // fait qu'il n'y en a qu'une — au lieu d'une chaîne figée qui interdisait
+    // à cette porte de recevoir une question.
+    expect(lb).toMatch(/datevZeilen\(resA, sd\b/);
+    expect(lb.match(/datevZeilen\(/g),
+      "le DATEV du chantier se fabrique en UN endroit").toHaveLength(1);
     expect(nt, "l'onglet Nachweis n'exporte aucun DATEV").not.toContain("datevZeilen");
   });
 });

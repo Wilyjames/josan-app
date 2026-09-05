@@ -142,10 +142,17 @@ describe("B) check-in : l'heure réelle alimente la note", () => {
     expect(c.minuten).toBeGreaterThan(30);
     expect(c.stufe).not.toBe("puenktlich");
 
+    // 05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+    // « Ponctualité : proposition puis décision humaine. » Le retard arrive
+    // toujours entier — chiffré, une seule fois, jamais à la hausse — mais il
+    // arrive comme PROPOSITION : la note ne bouge qu'après un OK humain.
     const n = await notationRepository.uebersicht();
-    const puenkt = n.bewertungEreignisse.filter((e) => e.quelle === "puenktlichkeit");
+    const puenkt = n.notenVorschlaege.filter((v) => v.quelle === "puenktlichkeit");
     expect(puenkt, "die Verspätung muss in der Note ankommen").toHaveLength(1);
+    expect(puenkt[0].status).toBe("vorgeschlagen");
     expect(puenkt[0].delta, "ein Verzug darf die Note nicht anheben").toBeLessThanOrEqual(0);
+    expect(n.bewertungEreignisse.filter((e) => e.quelle === "puenktlichkeit"),
+      "…und keine Note ohne menschliche Entscheidung").toHaveLength(0);
   });
 
   it("⑪ le check-in est horodaté par le système — jamais antidaté par le MA", async () => {

@@ -22,6 +22,8 @@ import { notationRepository } from "../repository.js";
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
   objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
+  // 05.09.2026 — décision n°20 : les propositions encore à trancher.
+  offeneVorschlaege,
   notationRegelnMitStandard, antwortQuote, objektiveNoteAusQuoten,
   // 04.09.2026 — R6 : qui peut reprendre un point de note posé à la main.
   darfNoteKorrigieren,
@@ -461,6 +463,56 @@ export async function stellungnahmeLoeschenMitFrage(s, loeschen) {
   return true;
 }
 
+// ------------------------------------------------------------
+//  05.09.2026 — DÉCISION n°20 · UNE LIGNE DE PROPOSITION, ET LA MAIN QUI
+//  TRANCHE.
+//
+//  MÊME FORME QUE `SchuldZeile`, ET C'EST VOULU : c'est le même geste — un
+//  homme décide ce qu'une machine a seulement constaté. Le MOTIF est
+//  obligatoire pour ACCEPTER (accepter retire des points à quelqu'un ; sans
+//  un mot, personne ne pourra l'expliquer dans six mois) et libre pour
+//  REFUSER (refuser ne coûte rien à personne). Même asymétrie que la
+//  Schuldfrage depuis le 08.08.2026, et pour la même raison.
+//
+//  AUCUN MOT ALLEMAND NE SORT DE LA DONNÉE. `v.notiz` est écrit en allemand
+//  par le dépôt (« Check-in: 38 Min. später ») : le rendre tel quel ferait
+//  lire de l'allemand à Kadir (tr) et à Ionuț (ro). La ligne rend donc le
+//  CHIFFRE (« +38′ », le même jeton que la cloche de correction de check-in,
+//  antraege/repository.js) et la SOURCE par sa clef traduite.
+// ------------------------------------------------------------
+export function VorschlagZeile({ v, name, onEntscheiden }) {
+  const [grund, setGrund] = useState("");
+  const delta = +v.delta || 0;
+  const minuten = +v.minutenVerspaetung || 0;
+  return (
+    <div className="kf-item-z st-schuld">
+      <span>👤 <b>{name}</b></span>
+      <span className="kf-chip grau">{tt(quelleLabel(v.quelle))}</span>
+      {/* Le point qui SERAIT posé — jamais celui qui l'est : tant que rien
+          n'est décidé, la note de cet homme n'a pas bougé d'un point. */}
+      <span className={"kf-chip " + (delta > 0 ? "gruen" : "rot")}>
+        {delta > 0 ? "+" + delta : delta}</span>
+      <span className="kf-chip orange" title={tt("Check-in")}>
+        {minuten > 0 ? "+" + minuten + "′" : "0′"}</span>
+      {v.baustelle && <span className="fns">{v.baustelle}</span>}
+      <span className="fns">{tagLbl(v.am || v.createdAt)}</span>
+      <span className="grow" />
+      <span className="no-print st-schuld-akt">
+        <input className="inp sm w-kurz" aria-label={tt("Begründung")}
+          placeholder={tt("Begründung")} value={grund}
+          onChange={(e) => setGrund(e.target.value)} />
+        <button className="btn-ghost sm" disabled={!clean(grund)}
+          title={clean(grund) ? "" : tt("Grund ist Pflicht")}
+          onClick={() => { onEntscheiden("angenommen", grund); setGrund(""); }}>
+          ✓ {tt("Annehmen")}</button>
+        <button className="btn-ghost sm"
+          onClick={() => { onEntscheiden("abgelehnt", grund); setGrund(""); }}>
+          ✕ {tt("Ablehnen")}</button>
+      </span>
+    </div>
+  );
+}
+
 // ============================================================
 //  05.09.2026 — LE SQUELETTE DE LA NOTATION (langue de design premium, §7 :
 //  « un contenu de forme connue charge en squelette, jamais avec une roue
@@ -511,6 +563,10 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   const erledigt = useMemo(() => (no.stellungnahmen || []).filter((s) => s.status === "erledigt"), [no.stellungnahmen]);
   const offeneFragen = useMemo(() => offeneSchuldfragen(no.stellungnahmen, no.bewertungEreignisse),
     [no.stellungnahmen, no.bewertungEreignisse]);
+  // 05.09.2026 — décision n°20 : ce que la machine a constaté et que personne
+  // n'a encore tranché. La règle de tri vit dans `logic.js` (les plus récentes
+  // d'abord) — l'écran ne s'en refait pas une seconde.
+  const offeneVs = useMemo(() => offeneVorschlaege(no.notenVorschlaege), [no.notenVorschlaege]);
   // Le barème réglé par l'entreprise — toujours complété par le standard.
   const regeln = useMemo(() => notationRegelnMitStandard(no.regeln), [no.regeln]);
   const aktionen = useMemo(() => objektivAktionen(regeln), [regeln]);
@@ -564,6 +620,24 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       await no.stellungnahmeAntworten({ id, mitarbeiterId, text, wer: akteur,
         eingegangenAm: clean(eingegangenAm) ? new Date(eingegangenAm).toISOString() : null });
       toast && toast("✓ " + tt("Stellungnahme beantwortet"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 05.09.2026 — décision n°20 : la main qui tranche la proposition. Le refus
+  // de la porte (motif manquant, proposition introuvable, mois clos) remonte
+  // au toast comme partout ailleurs ici — l'écran n'écrit aucune règle qu'il
+  // serait seul à connaître.
+  // 05.09.2026, superviseur des cent — LE HANDLER PORTAIT LE NOM D'UNE AUTRE
+  // PORTE. Il s'appelait `vorschlagEntscheiden` : le nom d'une action du
+  // MAGASIN MATÉRIEL (`materialRepository.vorschlagEntscheiden`), alors qu'il
+  // ouvre `ereignisEntscheiden`. C'est exactement ce que le garde n°147
+  // interdit depuis l'ombrage qui l'a fait naître — « porter le nom oblige à
+  // appeler ». Le garde n'est pas assoupli : le handler prend le nom de la
+  // porte qu'il ouvre vraiment.
+  const ereignisEntscheiden = async (id, entscheidung, begruendung) => {
+    try {
+      await no.ereignisEntscheiden({ id, entscheidung, begruendung, wer: akteur });
+      toast && toast("✓ " + tt(entscheidung === "angenommen"
+        ? "Vorschlag angenommen" : "Vorschlag abgelehnt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 04.09.2026 — R6 : le retour du point posé à la main. Le motif part avec
@@ -641,6 +715,40 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           </div>
         </div>
       </section>
+
+      {/* ============================================================
+          05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ RECO : « Pünktlichkeit
+          — PROPOSITION PUIS DÉCISION HUMAINE ».
+
+          La porte était écrite (repository `puenktlichkeitBuchen` ne pose plus
+          le point, il le PROPOSE ; `ereignisEntscheiden` le tranche), et elle
+          n'avait aucun écran : la proposition dormait dans le magasin, la note
+          ne bougeait plus jamais pour un retard, et « proposition puis
+          décision » se lisait « proposition puis rien ». Ce panneau est la
+          seconde moitié de la décision.
+
+          IL DISPARAÎT QUAND IL N'Y A RIEN À TRANCHER : une section vide sur un
+          écran de travail se lit comme une panne. Les propositions REFUSÉES ne
+          reviennent pas ici — un constat refusé reste au dossier (statut
+          `abgelehnt`), il n'attend plus personne ; les propositions ACCEPTÉES
+          sont devenues des points de note et se reprennent là où les points se
+          reprennent (`NotenPosten`, ↺ Zurücknehmen), jamais deux portes pour
+          le même geste. ============================================================ */}
+      {offeneVs.length > 0 && (
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">⚖</span>
+            <span className="sec-t">{tt("Notenpunkt vorgeschlagen")} ({offeneVs.length})</span>
+            <span className="kf-chip orange st-kopf-chip">{tt("Vorgeschlagen")}</span></div>
+          <div className="sec-b">
+            <div className="kf-liste ganz st-liste">
+              {offeneVs.map((v) => (
+                <VorschlagZeile key={v.id} v={v} name={maName(mitarbeiter, v.mitarbeiterId)}
+                  onEntscheiden={(e, g) => ereignisEntscheiden(v.id, e, g)} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">★</span>

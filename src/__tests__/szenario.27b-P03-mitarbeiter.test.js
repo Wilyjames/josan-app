@@ -211,8 +211,12 @@ describe("C · présence, check-in & absences", () => {
       zuweisungRef: "z2", mitarbeiterId: ANNA.id, startIso: start, baustelle: "Speyer Bf",
     });
     expect(ci.minuten).toBeGreaterThan(30);
+    // 05.09.2026 — décision n°20 de Wilfrid (S65) : « le retard mesuré au
+    // check-in devient une proposition d'événement, la note ne bouge qu'après
+    // un OK humain ». La trace est gardée UNE seule fois, là où elle s'écrit.
     const note = await notationRepository.uebersicht();
-    expect(note.bewertungEreignisse.filter((e) => e.quelle === "puenktlichkeit")).toHaveLength(1);
+    expect(note.notenVorschlaege.filter((v) => v.quelle === "puenktlichkeit")).toHaveLength(1);
+    expect(note.bewertungEreignisse.filter((e) => e.quelle === "puenktlichkeit")).toHaveLength(0);
   });
   it("C3 · ma Schulung est enregistrée avec son Ablaufdatum", async () => {
     await verwaltungRepository.schulungSpeichern({

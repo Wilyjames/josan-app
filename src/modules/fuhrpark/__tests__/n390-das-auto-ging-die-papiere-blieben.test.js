@@ -16,6 +16,16 @@
 // réintroduise : `fahrzeugAnfragen` n'est PAS concerné. Une Anfrage est la
 // demande d'UN Mitarbeiter ({id, maId, maName, grund, status}) : elle ne
 // porte aucun fahrzeugId, donc rien n'y devient orphelin.
+//
+// RESSERRÉ LE 05.09.2026 — S46, voie (a) tranchée : une demande PEUT désormais
+// nommer sa voiture (`fahrzeugId` OPTIONNEL). Ce que ce banc protège n'a pas
+// bougé d'un cheveu — c'est même devenu la DISTINCTION que le champ crée :
+// la demande GÉNÉRALE, celle qui ne nomme aucun véhicule, traverse la cascade
+// intacte. Ce banc mesure donc exactement ce qu'il mesurait, et sa clause
+// gagne la moitié neuve : la demande qui NOMME le véhicule supprimé n'est pas
+// détruite non plus — elle est FERMÉE avec son motif (n°168/n°430), et son
+// lien mort est coupé. C'est l'objet du banc
+// `agenten-phase2-fuhrpark-s46-die-anfrage-nennt-ihr-fahrzeug`.
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { fuhrparkRepository } from "../repository.js";
@@ -72,7 +82,9 @@ describe("n390 — la cascade de suppression d'un véhicule", () => {
   it("ne touche NI les papiers des autres voitures NI les Fahrzeug-Anfragen", async () => {
     const opfer = await autoMitPapieren("P-R12 OPFER");
     const nachbar = await autoMitPapieren("P-R12 NACHBAR");
-    // Une Anfrage ne porte pas de fahrzeugId : la suppression ne peut pas la lire.
+    // Cette Anfrage-ci ne NOMME aucun véhicule : la suppression ne peut pas la
+    // lire, et depuis S46 (05.09.2026) c'est exactement la distinction que le
+    // `fahrzeugId` optionnel a créée — la demande générale reste OUVERTE.
     const a = await fuhrparkRepository.fahrzeugAnfrageStellen({
       maId: "p-ma-2", maName: "P-R12 Bittsteller", grund: "Brauche ein Auto für Montag",
     });
@@ -83,5 +95,7 @@ describe("n390 — la cascade de suppression d'un véhicule", () => {
     expect(u.dokumente.some((x) => x.id === opfer.d.id)).toBe(false);
     expect(u.dokumente.some((x) => x.id === nachbar.d.id)).toBe(true);
     expect(u.fahrzeugAnfragen.some((x) => x.id === a.id)).toBe(true);
+    expect(u.fahrzeugAnfragen.find((x) => x.id === a.id).status,
+      "et elle reste OUVERTE : personne n'a répondu à sa place").toBe("offen");
   });
 });

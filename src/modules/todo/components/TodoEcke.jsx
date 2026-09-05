@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
 // `aufgabeLoeschenMitFrage`.
@@ -33,6 +33,12 @@ import MeineZiele from "../../koordination/components/MeineZiele.jsx";
 // porte refuse (A1), avec la même fonction, pas avec une copie de ses règles.
 import { berichtFehler, berichtPeriode, montagVon, BERICHT_PERIODEN } from "../../koordination/logic.js";
 import BerichtChips from "../../koordination/components/BerichtChips.jsx";
+// 05.09.2026 (09 h 05), ordre de Wilfrid — la pièce jointe d'un Bericht et
+// l'accusé de lecture chez l'auteur : les MÊMES morceaux que la boîte de la
+// GF et du Teamleiter, pas une seconde mise en page pour les mêmes faits.
+import { BerichtGelesenZeile, BerichtAnlagen } from "../../koordination/components/BerichtEingang.jsx";
+import { prepFile, saveFile } from "../../../lib/files.js";
+import { uid } from "../../../lib/format.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
@@ -80,8 +86,11 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 //  fois. Le hint le dit à celui qui saisit, plutôt que de corriger sa date en
 //  silence.
 // ============================================================
-function BerichtBox({ drole, toast }) {
-  const ko = useKoordination();
+function BerichtBox({ drole, toast, akteur = "" }) {
+  // 05.09.2026 (09 h 05) — l'auteur DIT QUI IL EST : la porte lui rend SES
+  // rapports (et ceux de son Abteilung), jamais ceux des autres — c'est la
+  // moitié « l'auteur voit toujours SES Berichte » de l'ordre du matin.
+  const ko = useKoordination({ drole, akteur });
   const [f, setF] = useState(null);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   const senden = async () => {
@@ -95,21 +104,60 @@ function BerichtBox({ drole, toast }) {
       // silence par le défaut du dépôt.
       const fehler = berichtFehler({ abteilung: drole, titel: f.titel, periode, datum });
       if (fehler) throw new Error(fehler);
-      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum });
+      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum,
+        autor: akteur || null,
+        // 05.09.2026 · ORDRE DE WILFRID — « tous les Berichte doivent pouvoir
+        // porter un Anlage ». Le binaire est DÉJÀ dans `file:<id>` (déposé par
+        // la porte de fichiers au moment du choix) : le rapport ne transporte
+        // que sa référence, comme le Leistungsnachweis et l'Aushang.
+        anlagen: f.anlagen || [] });
       toast && toast("✓ " + tt("Bericht an die Leitung gesendet"));
       setF(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  // ------------------------------------------------------------
+  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « accusé visible chez
+  //  l'AUTEUR ». Il envoyait sa Lage dans le vide : rien, sur son écran, ne
+  //  disait qu'elle avait été ouverte. Ses derniers rapports s'affichent
+  //  maintenant sous le formulaire, avec leur état et le « gelesen von … ».
+  //  TROIS, pas toute la série : c'est un accusé de réception, pas une
+  //  archive — celle-ci vit chez ceux qui la rangent.
+  // ------------------------------------------------------------
+  const meine = (ko.berichte || [])
+    .filter((b) => b && (b.abteilung === drole || (akteur && b.autor === akteur)))
+    .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")))
+    .slice(0, 3);
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">📤</span>
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "" })}>＋ {tt("Bericht")}</button>}
+          onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
       </div>
       {f && <div className="sec-b">
-        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} />
+        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />
+      </div>}
+      {!f && !!meine.length && <div className="sec-b">
+        <div className="hint">{tt("Meine Berichte")}</div>
+        <div className="kf-liste" data-testid="meine-berichte">
+          {meine.map((b) => (
+            <div key={b.id} className="kf-item">
+              <div className="kf-item-h"><b className="kf-item-t">📄 {b.titel}</b>
+                <span className="grow" /><BerichtChips b={b} /></div>
+              <BerichtAnlagen b={b} akteur={akteur} drole={drole}
+                onEntfernen={async (a) => {
+                  try {
+                    await ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur, rolle: drole });
+                    // « Archiviert » : le mot que la maison emploie déjà pour
+                    // ce geste — retirer une pièce, c'est la ranger.
+                    toast && toast("✓ " + tt("Archiviert"));
+                  } catch (e) { toast && toast(tt(e.message), "err"); }
+                }} />
+              <BerichtGelesenZeile b={b} />
+            </div>
+          ))}
+        </div>
       </div>}
     </section>
   );
@@ -119,7 +167,7 @@ function BerichtBox({ drole, toast }) {
  *  RENDE (react-dom/server) au lieu de lire son texte source : « le choix de
  *  la période existe » et « il n'y a pas de destinataire » sont des faits
  *  d'écran, ils se mesurent à l'écran. */
-export function BerichtFormular({ f, patch, onSenden, onAbbrechen }) {
+export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
   const vorschau = { periode: f.periode,
     datum: f.periode === "woche" ? montagVon(f.datum) : f.datum };
   const pi = berichtPeriode(vorschau);
@@ -127,6 +175,24 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen }) {
   // son lundi quand on passe à la semaine.
   const waehle = (p) => patch({ periode: p,
     datum: p === "woche" ? (montagVon(f.datum) || montagVon(isoDay(new Date()))) : f.datum });
+  // 05.09.2026 — LA PIÈCE JOINTE passe par la porte de fichiers de la maison
+  // AVANT que le rapport parte : si le binaire ne s'enregistre pas, `saveFile`
+  // le DIT (il relit ce qu'il vient d'écrire) et rien n'est attaché — jamais
+  // une référence vers un fichier qui n'existe pas.
+  const anlageRef = useRef(null);
+  const anlageWaehlen = async (ev) => {
+    const d = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!d) return;
+    try {
+      const pf = await prepFile(d, 1600);
+      const fid = uid();
+      await saveFile(fid, pf);
+      patch({ anlagen: [...(f.anlagen || []),
+        { dateiId: fid, dateiName: pf.name, typ: pf.type || null,
+          groesse: pf.data ? pf.data.length : null }] });
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   return (
     <div className="kf-item blau">
       <div className="kf-item-h">
@@ -134,7 +200,9 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen }) {
             à la répéter — elle dit CE QU'ELLE COUVRE, à droite, en chips. */}
         <b className="kf-item-t">📤 {tt("Bericht")}</b>
         <span className="grow" />
-        <BerichtChips b={vorschau} />
+        {/* `status={false}` : un rapport qu'on est en train d'écrire n'a pas
+            encore d'état — « Neu » y serait un mensonge d'écran. */}
+        <BerichtChips b={vorschau} status={false} />
       </div>
       <div className="fp-form">
         <div>
@@ -170,6 +238,31 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen }) {
       <div className="hint">{f.periode === "woche"
         ? tt("Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.")
         : tt("Tagesbericht: der Tag, über den berichtet wird.")} · {pi.zeitraum}</div>
+      {/* ------------------------------------------------------------
+          05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tous les Berichte doivent
+          pouvoir porter un Anlage (on doit pouvoir uploader un document)
+          lorsqu'un profil envoie un Bericht au GF, à l'Admin ou au Teamleiter ».
+          Le fichier passe par la PORTE DE FICHIERS de la maison
+          (`prepFile` → `saveFile` : compression, plafond de taille, index de
+          sauvegarde) au moment du choix — comme l'Aushang du Schwarzes Brett.
+          Le formulaire ne garde que la RÉFÉRENCE. Plusieurs pièces sont
+          permises : une Lage de semaine s'accompagne souvent d'un tableau ET
+          d'une photo.
+          ------------------------------------------------------------ */}
+      <div className="kf-item-z koo-wrap no-print">
+        {(f.anlagen || []).map((a) => (
+          <span key={a.dateiId} className="kf-chip grau">📎 {a.dateiName}
+            <button className="linkbtn" title={tt("Anhang entfernen")}
+              onClick={() => patch({ anlagen: (f.anlagen || []).filter((x) => x.dateiId !== a.dateiId) })}> ✕</button>
+          </span>
+        ))}
+        <button className="btn-ghost sm" data-testid="bericht-anlage-waehlen"
+          onClick={() => anlageRef.current && anlageRef.current.click()}>
+          📎 {tt("Datei anhängen")}
+        </button>
+        <input ref={anlageRef} type="file" accept="image/*,application/pdf"
+          style={{ display: "none" }} onChange={anlageWaehlen} />
+      </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
         <button className="btn-prim fp-einst-btn" onClick={onSenden}>{tt("Senden")}</button>
         <button className="btn-ghost sm" onClick={onAbbrechen}>{tt("Abbrechen")}</button>
@@ -626,7 +719,10 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       <MeineZiele drole={drole} toast={toast} />
       {/* Audit 23.07 : PRODUCTEUR de Berichte — chaque Abteilung remonte sa
           Lage à la Leitung (vue GF « Berichte » n'avait que le seed démo). */}
-      <BerichtBox drole={drole} toast={toast} />
+      {/* 05.09.2026 — `kontoId` est le NOM de l'auteur au sens de la maison
+          (l'adresse du compte) : il signe son rapport, et la porte lui rend
+          les siens même s'il change d'Abteilung. */}
+      <BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} />
       {/* Wortlaut #22 : TROIS zones — la JOURNÉE (heute + überfällig), les
           Aufgaben MIT FRIST (jusqu'à erledigen), puis le reste (ohne Frist). */}
       {(() => {

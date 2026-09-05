@@ -244,10 +244,18 @@ describe("n247 · KETTE — de la demande acceptée jusqu'au poste de coût", ()
     const z = zeileVon(res, "P-TEST17-STORNO");
     const analyse = defizitAnalyse(z, res.zeilen);
     const kraftstoffPosten = analyse.posten.find((p) => p.key === "kraftstoff");
-    const sonstigePosten = analyse.posten.find((p) => p.key === "sonstige");
     expect(kraftstoffPosten.label).toBe("Kraftstoff");
     expect(kraftstoffPosten.wert).toBe(7.0);   // l'écran disait 0,00 €
-    expect(sonstigePosten.wert).toBe(0);       // l'écran disait 7,00 €
+    // 05.09.2026 · S59 — LA DEFIZIT-ANALYSE EST EN CINQ POSTES (Lohn,
+    // Unterkunft, Kraftstoff, Material, Kfz), ceux du cahier, et leur somme EST
+    // `row.kosten`. « Sonstige Kosten » et « Pauschal-Umlage » ne sont plus des
+    // postes : c'est là que l'euro du carburant se cachait, et il n'y a plus de
+    // sac où le cacher. La clause de ce banc ne se desserre pas — elle se
+    // mesure sur les cinq : l'euro est dans « Kraftstoff », dans AUCUN autre.
+    expect(analyse.posten.map((p) => p.key).sort())
+      .toEqual(["kfz", "kraftstoff", "lohn", "material", "unterkunft"]);
+    for (const p of analyse.posten.filter((p) => p.key !== "kraftstoff"))
+      expect(p.wert, `« ${p.label} » ne porte pas l'euro du carburant`).not.toBe(7.0);
   });
 
   it("AVAL — le CSV descend le même euro dans la colonne Kraftstoff", () => {

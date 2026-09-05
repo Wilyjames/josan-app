@@ -517,3 +517,56 @@ export function tauschImPlan(week, ref, name) {
     snap: { d: r.datum || "", u: D.uhrzeit || "", b: (b.titles || [])[r.tag] || (b.titles || []).find(Boolean) || "",
       t: D.tp || "", f: zelle.funktion || "" } };
 }
+
+// ============================================================
+//  05.09.2026 · DÉCISION 15 (Wilfrid, matin, ~05 h 40) — L'ANTRAG QUI
+//  CHEVAUCHE UNE ABSENCE DÉJÀ EN VIGUEUR N'EST NI ACCORDÉ NI REFUSÉ :
+//  IL RETOURNE À L'HOMME.
+//
+//  MESURÉ (S25, 05.09) : Barbu dépose 14.–18.09, on l'accorde ; il dépose
+//  17.–19.09, on l'accorde AUSSI. L'invariant de fond tenait — `genommen`
+//  reste à 11, jamais 16 : la maison ne débite pas deux fois le même jour —
+//  mais l'écran affichait DEUX lignes vertes pour une seule absence et le
+//  Mitarbeiter recevait « ✅ genehmigt » dans sa langue.
+//
+//  La première réparation (05.09, matin) REFUSAIT l'accord, sèchement. Le
+//  correcteur de S36 avait justement rendu la question à Wilfrid — « refuser
+//  avec motif ? avertir et laisser passer ? renvoyer en Rückfrage ? »
+//  (36.fix.json, offen ②) — et il a tranché, DÉCISION 15 :
+//  « Rückfrage : décision suspendue, l'homme est interrogé. »
+//
+//  POURQUOI CE N'EST PAS UN REFUS. La demande peut être parfaitement
+//  légitime : le premier congé sera peut-être storniert, ou l'homme s'est
+//  trompé de trois jours. Un refus le laisse sans issue (il faut redéposer) ;
+//  la Rückfrage garde la demande VIVANTE, nomme la période en conflit, et
+//  rend la parole à celui qui l'a écrite. C'est exactement ce que le module
+//  fait déjà pour ses propres demandes (`ANTRAG_STATUS` porte `rueckfrage`
+//  depuis le §7, et `antragBearbeiten` y exige une question écrite).
+//
+//  CE QU'ELLE NE JUGE PAS :
+//   · une décision AUTRE que l'accord (refus, mise en examen, storno) — elle
+//     ne crée aucune seconde absence, elle passe ;
+//   · une demande simplement OUVERTE en face (personne n'a tranché) — deux
+//     demandes qui se suspendraient l'une l'autre ne seraient plus
+//     tranchables ni l'une ni l'autre. Seule une absence EN VIGUEUR
+//     (`konflikt.inKraft`) suspend.
+//  Et le doute ne suspend jamais : sans conflit lu, la décision suit son cours.
+// ============================================================
+/** Le mot fixe de la Rückfrage, rendu par `tt()` chez le lecteur. La PÉRIODE
+ *  en conflit se pose à côté par l'appelant (`ueberschneidungZeitraum`) : un
+ *  gabarit ne se traduit pas. */
+export const RUECKFRAGE_UEBERSCHNEIDUNG =
+  "Diese Tage sind schon erfasst — bitte melde dich: welcher Zeitraum gilt?";
+
+/**
+ * Le verdict d'une décision d'Antrag face à ce que le calendrier porte déjà.
+ *   `zielStatus` : le statut que le décideur veut poser ;
+ *   `konflikt`   : ce que rend `abwesenheitUeberschneidung`, ou null.
+ * → null (rien à suspendre) | { status: "rueckfrage" }.
+ * Jamais un refus : la décision 15 ne connaît que la suspension.
+ */
+export function ueberschneidungVerdikt(zielStatus, konflikt) {
+  if (String(zielStatus || "") !== "genehmigt") return null;
+  if (!konflikt || !konflikt.inKraft) return null;
+  return { status: "rueckfrage" };
+}

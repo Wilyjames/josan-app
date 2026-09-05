@@ -431,7 +431,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
         <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setAnsicht(null)}>
           <div className="modal gross">
             <div className="modal-h">
-              <span className="antrag-ic" style={{ background: "#2C6BED" }}>👁</span>
+              <span className="antrag-ic blau">👁</span>
               <b>{ansicht.dok.name}</b>
               <button className="m-x" onClick={() => setAnsicht(null)}>{tt("×")}</button>
             </div>
@@ -464,7 +464,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
         <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setBearbeiten(null)}>
           <div className="modal">
             <div className="modal-h">
-              <span className="antrag-ic" style={{ background: "#2C6BED" }}>✎</span>
+              <span className="antrag-ic blau">✎</span>
               <b>{tt("Dokument bearbeiten")}</b>
               <button className="m-x" onClick={() => setBearbeiten(null)}>{tt("×")}</button>
             </div>

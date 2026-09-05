@@ -40,7 +40,7 @@ import { clean } from "../../lib/format.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -112,6 +112,29 @@ async function monatSperrePruefen(datum, was) {
   catch { return; }
   if (geschlossen)
     throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+}
+
+// ============================================================
+//  05.09.2026 · S42 — D'OÙ VIENT LA MARCHANDISE D'UN TRANSFERT.
+//
+//  Une seule autorité, deux portes. `uebergabeBestaetigen` avait déjà appris
+//  (S42, ce matin) qu'un TRANSFERT part d'une Baustelle et non du comptoir :
+//  son reliquat ne « revient » pas au Lager, il retourne EN LITIGE sur la
+//  Baustelle source. Cette résolution — le champ `vonBaustelle` posé par
+//  `transferBuchen`, à défaut la contre-écriture jumelle des transferts déjà
+//  en base — vivait en ligne DANS cette porte-là. `fehlschlagVerbuchen`, qui
+//  répond à la MÊME question (« où est la marchandise ? ») ne la posait pas.
+//  Deux fabricants d'une même réponse divergent toujours : elle est ici, une
+//  fois, et les deux portes la LISENT.
+//
+//  Rend "" pour tout ce qui n'est pas un transfert — c'est-à-dire pour une
+//  sortie du Lager, dont le reliquat revient bel et bien au Lager (Bloc 21).
+// ============================================================
+function transferQuelle(alt, bewegungen) {
+  if (!alt || alt.quelle !== "transfer") return "";
+  return clean(alt.vonBaustelle)
+    || clean(((bewegungen || []).find((b) => b.transferId && b.transferId === alt.transferId
+      && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle);
 }
 
 // Audit 23.07 : le re-seed est devenu NON destructif — identite = ID (plus le
@@ -509,15 +532,11 @@ const kv = {
     //  Écriture double, net zéro sur le Lager : la contre-écriture retire
     //  le reliquat de B, la contre-sortie le repose sur A.
     // ============================================================
-    const ausTransfer = alt.quelle === "transfer";
     // La Baustelle source : le champ posé au transfert, sinon — pour les
     // transferts déjà en base avant ce jour — la contre-écriture jumelle.
-    const vonBs = ausTransfer
-      ? (clean(alt.vonBaustelle)
-        || clean((S.bewegungen.find((b) => b.transferId && b.transferId === alt.transferId
-          && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle))
-      : "";
-    const strittig = ausTransfer && zurueck > 0 && vonBs;
+    // Une seule autorité, partagée avec `fehlschlagVerbuchen` (cf. l.130).
+    const vonBs = transferQuelle(alt, S.bewegungen);
+    const strittig = zurueck > 0 && !!vonBs;
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: null,
@@ -616,22 +635,72 @@ const kv = {
       fehlgeschlagenVon: clean(wer) || null, fehlgeschlagenTs: ts };
     const kappung = draussen < zahl(alt.menge)
       ? ` (nur ${draussen} von ${zahl(alt.menge)} noch draußen)` : "";
+    // ============================================================
+    //  05.09.2026 · S42 — LE FEHLSCHLAG LAISSE LA MARCHANDISE OÙ SON MOTIF
+    //  LA MET (« Die Übergabe im Regen: A → B und ein Fehlschlag »).
+    //
+    //  Le motif de ce geste est nommé par l'audit ENTSCHEIDUNGEN-OHNE-RUECKWEG
+    //  et par l'écran : « nicht angekommen ». Pour une sortie DU LAGER, il dit
+    //  vrai — la marchandise n'a jamais quitté le comptoir, la contre-écriture
+    //  l'y remet. Pour un TRANSFERT A → B, il dit exactement le contraire :
+    //  ce qui n'est PAS arrivé à B est resté sur A, et n'a jamais vu le Lager.
+    //
+    //  La porte voisine l'a appris ce matin (`uebergabeBestaetigen`, réception
+    //  partielle ou refusée : « deux gilets créés de rien », mesurés 24 → 20
+    //  sur un Lager qui en gardait 24). CELLE-CI ne l'avait pas appris, et
+    //  c'est la porte que la veille automatique des 14 jours appelle SEULE,
+    //  signée « System (automatisch) » : personne n'aurait relu ces pièces.
+    //  Rejoué à la main sur les chiffres du scénario — 6 gilets transférés de
+    //  A vers B, Fehlschlag « nicht angekommen » — le Lager remontait de 6
+    //  pièces qu'il n'avait pas, et A perdait les siennes en silence.
+    //
+    //  MÊME REMÈDE, MÊME FORME, MÊME MOTS que la porte voisine : écriture
+    //  double, net zéro sur le Lager. La contre-écriture solde la position de
+    //  B (elle DIT dans sa `notiz` que la marchandise ne rentre pas au
+    //  comptoir), et une contre-sortie NON RÉPONDUE la repose sur A au nom de
+    //  celui qui l'y portait (`absender`) — donc encore soldable par une
+    //  Rückgabe nominative, un Verlust ou un second Fehlschlag.
+    // ============================================================
+    const vonBs = transferQuelle(alt, S.bewegungen);
     const rueck = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: draussen,
       baustelle: alt.baustelle, wer: clean(wer) || "System", einheitNr: alt.einheitNr || null,
-      zustand: "einsatzbereit", notiz: `Ausgabe fehlgeschlagen — ${clean(grund)}${kappung}`,
+      zustand: "einsatzbereit",
+      notiz: `Ausgabe fehlgeschlagen — ${clean(grund)}${kappung}`
+        + (vonBs ? ` (strittig zurück auf ${vonBs}, nicht ins Lager)` : ""),
       quelle: "fehlschlag", fehlschlagVon: id, ts };
+    const zurueckAufQuelle = vonBs ? {
+      id: uid(), artikelId: alt.artikelId, typ: "ausgabe", menge: draussen,
+      baustelle: vonBs, wer: clean(wer) || "System", einheitNr: alt.einheitNr || null,
+      empfaenger: clean(alt.absender) || clean(alt.wer) || null,
+      empfaengerId: clean(alt.absenderId) || null,
+      uebergabeArt: "depot", zustand: "einsatzbereit",
+      notiz: `Nicht angekommen aus Transfer ${vonBs} → ${clean(alt.baustelle)} — ${clean(grund)}`,
+      quelle: "transfer_strittig", fehlschlagVon: id, transferId: alt.transferId || null,
+      vonBaustelle: vonBs, absender: clean(alt.absender) || null,
+      absenderId: clean(alt.absenderId) || null, ts,
+    } : null;
     const audit = [...S.audit, { id: uid(), aktion: "ausgabe_fehlgeschlagen", zielId: id,
       bewegungId: rueck.id, artikelId: alt.artikelId, baustelle: alt.baustelle,
       menge: alt.menge, wer: clean(wer) || null, grund: clean(grund), ts,
-      vorher: { status: "unterwegs" }, nachher: { status: "Ausgabe fehlgeschlagen" },
-      daten: { ...markiert, rueck: { ...rueck } } }];
+      vorher: { status: "unterwegs" },
+      nachher: { status: "Ausgabe fehlgeschlagen",
+        // S42 : où part la marchandise — au comptoir, ou en litige sur la source.
+        strittigAuf: vonBs || null,
+        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null },
+      daten: { ...markiert, rueck: { ...rueck },
+        strittig: zurueckAufQuelle ? { ...zurueckAufQuelle } : null } }];
     await sSet(MATERIAL_KEY, { ...S,
-      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? markiert : b)), rueck], audit });
+      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? markiert : b)), rueck,
+        ...(zurueckAufQuelle ? [zurueckAufQuelle] : [])], audit });
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
     await logEreignis({ domaene: "material", aktion: "ausgabe_fehlgeschlagen",
       akteur: clean(wer) || "System", grund: clean(grund),
       vorher: "unterwegs", nachher: "Ausgabe fehlgeschlagen", ref: id,
-      details: { artikel: artikel && artikel.name, menge: alt.menge, baustelle: alt.baustelle } });
+      details: { artikel: artikel && artikel.name, menge: alt.menge, baustelle: alt.baustelle,
+        // S42 : la ligne du Verlauf dit AUSSI où la marchandise est restée —
+        // « ins Lager » et « strittig auf A » ne sont pas la même histoire.
+        strittigAuf: vonBs || null,
+        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null } });
     // Q30 (Wilfrid, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
     // — une cloche muette ne fait jamais echouer le geste comptable.
     materialMelden(materialUebergabeFehlgeschlagenNotif({ bewegungId: id,
@@ -669,6 +738,20 @@ const kv = {
     const rueck = S.bewegungen.find((b) => b.quelle === "fehlschlag" && b.fehlschlagVon === id);
     if (!rueck)
       throw new Error("Die Gegenbuchung dieses Fehlschlags ist nicht mehr da — bitte von Hand korrigieren");
+    // 05.09.2026 · S42 — LEVER LE FEHLSCHLAG D'UN TRANSFERT DÉFAIT LES DEUX
+    // ÉCRITURES. Depuis ce matin, le Fehlschlag d'un transfert écrit une
+    // SECONDE ligne : la contre-sortie qui repose la marchandise sur la
+    // Baustelle source. N'en retirer qu'une seule fabriquerait exactement ce
+    // que la correction voulait empêcher — la marchandise comptée deux fois,
+    // à B (redevenue « unterwegs ») ET à A. Elles naissent ensemble, elles
+    // s'en vont ensemble. Une contre-sortie DÉJÀ SOLDÉE (rendue, transférée)
+    // ne se débooke pas davantage que la première : même refus, même motif.
+    const strittigZurueck = S.bewegungen.find((b) => b.quelle === "transfer_strittig"
+      && b.fehlschlagVon === id);
+    if (strittigZurueck && S.bewegungen.some((b) => b.annahmeVon === strittigZurueck.id
+      || b.stornoVon === strittigZurueck.id || b.fehlschlagVon === strittigZurueck.id))
+      throw new Error("Die Gegenbuchung dieses Fehlschlags ist nicht mehr da — bitte von Hand korrigieren");
+    const wegIds = new Set([rueck.id, ...(strittigZurueck ? [strittigZurueck.id] : [])]);
     const ts = new Date().toISOString();
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
     const befreit = { ...alt };
@@ -682,9 +765,10 @@ const kv = {
       menge: rueck.menge, wer: clean(wer) || null, grund: clean(grund), ts,
       vorher: { status: "Ausgabe fehlgeschlagen", fehlgeschlagenVon: alt.fehlgeschlagenVon || null,
         fehlgeschlagenGrund: alt.fehlgeschlagenGrund || null },
-      nachher: { status: "unterwegs" }, daten: { ...befreit } }];
+      nachher: { status: "unterwegs", strittigAuf: strittigZurueck ? strittigZurueck.baustelle : null },
+      daten: { ...befreit } }];
     await sSet(MATERIAL_KEY, { ...S,
-      bewegungen: S.bewegungen.filter((b) => b.id !== rueck.id)
+      bewegungen: S.bewegungen.filter((b) => !wegIds.has(b.id))
         .map((b) => (b.id === id ? befreit : b)), audit });
     await logEreignis({ domaene: "material", aktion: "ausgabe_fehlschlag_aufgehoben",
       akteur: clean(wer) || "Material", grund: clean(grund),
@@ -1374,7 +1458,7 @@ const kv = {
    *  l'autorité que `bewegungBuchen` interroge, l'exclut.
    *  ============================================================ */
   async verlustBuchen({ artikelId, art, baustelle, menge, grund, wer, fotoId, fotoName,
-    rolle, schreibRechte }) {
+    empfaenger, empfaengerId, rolle, schreibRechte }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     if (art !== "verlust" && art !== "schaden") throw new Error("Unbekannte Bewegung");
@@ -1391,10 +1475,40 @@ const kv = {
     const draussen = key ? stand.jeBaustelle[key] : 0;
     if (m > draussen)
       throw new Error("Auf dieser Baustelle liegt nicht so viel");
+    // ============================================================
+    //  05.09.2026, S43 — LE PORTEUR QUE LA PERTE DÉCHARGE (ordre de Wilfrid).
+    //
+    //  La porte ne nommait PERSONNE : `empfaenger: null`, `wer` = le
+    //  gestionnaire qui saisit. Le stock était soldé, la répartition des
+    //  porteurs ne l'était pas — et comme `traegerAnteile` sert du dernier
+    //  servi au premier, la perte de Kowalski déchargeait Müller. Mesuré au
+    //  banc : Kowalski 2 (servi en premier) + Müller 3, Verlust de 2 → « Müller
+    //  3 · Kowalski 0 ». Le stock avait raison, les hommes avaient tort.
+    //
+    //  Le porteur est FACULTATIF — une perte constatée à l'inventaire ne nomme
+    //  personne, et le rejeu retombe alors sur sa règle ordinaire. Nommé, il
+    //  doit porter VRAIMENT, et au moins la quantité déclarée : on ne décharge
+    //  pas un homme d'un matériel qu'un autre détient.
+    //
+    //  DÉCISION n°6 DU 05.09 RESPECTÉE À LA LETTRE : nommer le porteur ne
+    //  déclenche AUCUNE retenue. « Un Verlust se constate, la retenue exige un
+    //  accord écrit hors app. » Cette porte ne touche ni la paie ni une dette.
+    // ============================================================
+    const traeger = clean(empfaenger);
+    if (traeger) {
+      const { anteile } = traegerAnteile(S.bewegungen,
+        { artikelId, baustelle: clean(baustelle), menge: draussen });
+      const seins = anteile.find((t) => normName(t.name) === normName(traeger));
+      if (!seins)
+        throw new Error(`${traeger} hat auf dieser Baustelle nichts von diesem Artikel`);
+      if (m > seins.menge)
+        throw new Error(`Bei ${traeger} sind nur ${seins.menge} gebucht`);
+    }
     const ts = new Date().toISOString();
     const neu = { id: uid(), artikelId, typ: art, menge: m,
       baustelle: clean(baustelle), wer: clean(wer) || null,
-      empfaenger: null, empfaengerId: null, einheitNr: null,
+      empfaenger: traeger || null, empfaengerId: clean(empfaengerId) || null,
+      einheitNr: null,
       zustand: art === "schaden" ? "defekt" : "verloren",
       grund: clean(grund), notiz: (art === "verlust" ? "Verlust — " : "Schaden — ") + clean(grund),
       fotoId: fotoId || null, fotoName: clean(fotoName) || null, ts };
@@ -1408,7 +1522,7 @@ const kv = {
     const artikelNeu = { ...artikel, bestand: bestandNachher };
     const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id,
       artikelId, artikel: artikel.name, baustelle: neu.baustelle, menge: m,
-      wer: neu.wer, grund: clean(grund), ts,
+      wer: neu.wer, empfaenger: neu.empfaenger, grund: clean(grund), ts,
       vorher: { bestand: bestandVorher, draussen, defekt: stand.defekt },
       nachher: { bestand: bestandNachher, draussen: Math.round((draussen - m) * 100) / 100,
         defekt: defektNachher },
@@ -1426,6 +1540,9 @@ const kv = {
       ref: neu.id,
       dateien: fotoId ? [fotoId] : null,
       details: { artikelId, artikel: artikel.name, menge: m, baustelle: neu.baustelle,
+        // S43 : la trace NOMME celui que la perte décharge — sans lui, la ligne
+        // de Verlauf disait ce qui manquait au stock sans dire chez qui.
+        empfaenger: neu.empfaenger,
         einheit: artikel.einheit || "Stück", wert: Math.round((zahl(artikel.preis) || 0) * m * 100) / 100 } });
     // Le radar se déclenche sur le DISPONIBLE, jamais sur le patrimoine —
     // même forme qu'à `bewegungBuchen` (l.347). Sans cela un Schaden, qui ne

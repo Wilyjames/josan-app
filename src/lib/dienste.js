@@ -21,7 +21,7 @@
 //  défaire un fait accompli. Une cloche muette n'annule pas une Schicht.
 // ============================================================
 import { darfSchreiben, DROLE_LABEL } from "./roles.js";
-import { logEreignis, verlaufAkteur } from "./verlauf.js";
+import { logEreignis, verlaufAkteur, zugriffVerweigert } from "./verlauf.js";
 import { konsequenzen } from "./konsequenzen.js";
 import { queryClient } from "../data/queryClient.js";
 import { notificationsRepository } from "../modules/notifications/repository.js";
@@ -34,10 +34,20 @@ export const rechteDienst = {
    *  leurs profils vivent dans roles.js — un seul endroit, réglable. */
   darf: (bereich, drole, overrides) => darfSchreiben(bereich, drole, overrides),
   /** Le refus, en toutes lettres : qui a essayé, et où. Un « nicht erlaubt »
-   *  nu oblige à deviner ce qu'il aurait fallu être. */
-  fehler(bereich, drole, overrides) {
+   *  nu oblige à deviner ce qu'il aurait fallu être.
+   *
+   *  05.09.2026 (S59) — ET LE REFUS SE TRACE. `porte` nomme l'endroit exact
+   *  qui a refusé ; l'appelant qui ne le passe pas laisse le domaine parler
+   *  seul, ce qui reste plus qu'un silence. La trace est POSÉE SANS ÊTRE
+   *  ATTENDUE : cette garde est appelée en plein rendu d'écran comme au fond
+   *  d'un repository, elle doit rester synchrone et ne jamais retarder le
+   *  refus. `zugriffVerweigert` ne jette pas et dé-doublonne à la minute. */
+  fehler(bereich, drole, overrides, porte = null) {
     if (darfSchreiben(bereich, drole, overrides)) return null;
-    return `${DROLE_LABEL[drole] || drole || "Dieses Profil"} darf im Bereich „${bereich}“ nicht schreiben`;
+    const text = `${DROLE_LABEL[drole] || drole || "Dieses Profil"} darf im Bereich „${bereich}“ nicht schreiben`;
+    zugriffVerweigert({ domaene: bereich, porte: porte || `rechteDienst.fehler:${bereich}`,
+      rolle: drole || null, grund: text });
+    return text;
   },
 };
 

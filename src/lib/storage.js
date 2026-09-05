@@ -103,6 +103,59 @@ const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;try{localStorage.setItem("spie
 const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k))return repliKopie(fb);
   try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
 // ============================================================
+//  05.09.2026 · S50 — LA SAISIE COMPOSÉE ENTIÈREMENT HORS LIGNE REPARTAIT
+//  SANS GARDE, ET EFFAÇAIT LE TRAVAIL DES AUTRES.
+//
+//  MESURÉ, banc `agenten-rest-pwa-s50-anfrage-durch-den-tunnel` ② (et avant
+//  lui la sonde jetable du correcteur de S50, dont c'est le relevé) : à 5 h,
+//  le téléphone lit `state:fuelreq` HORS LIGNE (miroir), la Kraftstoff-Anfrage
+//  s'écrit dessus, la file la prend — jusque-là tout est juste. Pendant le
+//  tunnel, le Leitstand enregistre une AUTRE demande. Au retour du réseau, le
+//  rejeu écrase : la demande du bureau disparaît, sans un mot, sans une ligne.
+//
+//  LA CAUSE, EN UNE LIGNE. `ausstandMerken` fait voyager la version LUE avec
+//  la saisie (03.09, « la file porte la version lue ») — mais une lecture
+//  TOMBÉE fait `versionen.delete(key)` (l.197, et c'est juste : la version du
+//  serveur est inconnue). `versionen.get(key)` rend alors `undefined`, aucune
+//  `erw` n'est posée, et `supabase.js` retombe sur l'`upsert` INCONDITIONNEL
+//  (l.242). La garde du 03.09 ne couvrait donc QUE la coupure qui survient
+//  après une lecture réussie — jamais le démarrage à froid sans réseau, qui
+//  est le cas du chantier (S85 : « 5 Uhr morgens, kein Netz im Tunnel »).
+//
+//  CE QU'ON SAIT MALGRÉ TOUT, ET QU'ON JETAIT. Le miroir n'est pas tombé du
+//  ciel : il vient d'une lecture (ou d'une écriture) qui, elle, a réussi, et
+//  qui connaissait sa version. On la garde donc sur le disque, à côté du
+//  miroir qu'elle date. La saisie hors ligne repart alors AVEC l'attente de
+//  l'état sur lequel elle a été composée : le serveur l'accepte si personne
+//  n'a bougé, la REFUSE sinon — et le refus est déjà traité, mot pour mot,
+//  par le chemin de la collision (`ausstandGrundSetzen(key,"kollision")`) :
+//  la saisie reste en file, visible, et attend un geste. Rien ne se perd,
+//  rien n'écrase.
+//
+//  CE QUE ÇA NE FAIT PAS : `versionen` n'est pas rechargé depuis le disque.
+//  Une lecture tombée reste une version INCONNUE pour l'écriture EN LIGNE
+//  suivante (n°428 et la garde `nachKollision` ne bougent pas d'un pouce) ;
+//  le souvenir ne sert qu'à la FILE, c'est-à-dire à ce qui repart plus tard.
+//  Et une clef jamais lue avec succès sur cet appareil n'a rien à opposer :
+//  elle repart comme avant, sans `erw`.
+// ============================================================
+const SPIEGELSTAND=(k)=>"spiegelstand:"+k;
+const spiegelStandMerken=(k,erw)=>{
+  if(SPIEGEL_AUS(k)||!erw||typeof erw!=="object")return;
+  try{localStorage.setItem(SPIEGELSTAND(k),
+    JSON.stringify({da:!!erw.da,v:erw.v==null?null:erw.v}));}catch{/* quota plein → tant pis */}
+};
+/** La version que portait le dernier état LU ou ÉCRIT avec succès sur cet
+ *  appareil — `null` quand cette clef n'a jamais abouti ici. */
+const spiegelStandLesen=(k)=>{
+  if(SPIEGEL_AUS(k))return null;
+  try{const v=localStorage.getItem(SPIEGELSTAND(k));
+    if(v==null)return null;
+    const o=JSON.parse(v);
+    return o&&typeof o==="object"?{da:!!o.da,v:o.v==null?null:o.v}:null;}
+  catch{return null;}
+};
+// ============================================================
 //  DÉMO GLOBALE (Wortlaut 42, Bloc 6.2) : « quand le master la branche,
 //  tout ceux qui se connectent sont automatiquement dans une version démo
 //  et tout ce qu'ils font ne compte pas ». Mécanique : un préfixe demo:
@@ -186,6 +239,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);
     try{const r=await window.storage.get(key,true);
       sitzungWiederDa();       // la lecture est passée : la session est vivante
       versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
+      spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
       nachKollision.delete(key);   // n°428 : l'état est frais, l'écriture rouvre
       if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
       return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
@@ -337,6 +391,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.
       versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+      spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
       spiegel(key,json);ausstandErledigt(key);}
     catch(e){
       // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
@@ -391,7 +446,12 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // C'est la version d'AVANT la coupure qui compte, pas celle qu'une
       // lecture d'apres aurait rafraichie : elle voyage donc avec l'entree.
       ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");
-      const gemerkt=ausstandErwartungMerken(key,versionen.get(key));
+      // S50 (05.09) — À DÉFAUT DE LA VERSION LUE À L'INSTANT, CELLE QUI DATE
+      // LE MIROIR SUR LEQUEL LA SAISIE A ÉTÉ COMPOSÉE. Sans elle, un
+      // démarrage à froid sans réseau produisait une entrée de file SANS
+      // attente — donc un rejeu inconditionnel, qui écrase (en-tête plus
+      // haut, `spiegelStandLesen`).
+      const gemerkt=ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
       // Le refus définitif est ANNONCÉ, après la mise en file : rien n'est
       // perdu, mais l'écran ne dira pas « enregistré » pour un « non » ferme.
@@ -891,7 +951,14 @@ async function ausstandSendenIntern(){
       // pendant la coupure. Mesure : 18 lu, 20 saisi dans le tunnel, 19 accorde
       // au bureau — au retour du reseau, le 19 disparaissait sous le 20.
       // Une entree d'avant ce jour n'a pas d'`erw` : elle repart comme avant.
-      await window.storage.set(key,o[key].json,o[key].erw);
+      const r=await window.storage.set(key,o[key].json,o[key].erw);
+      // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
+      // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
+      // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
+      // rien. Même geste que `sSet` quand l'écriture aboutit (ce chemin-ci ne
+      // passe pas par lui).
+      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+      spiegelStandMerken(key,versionen.get(key));
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
                                // SUIVANTE ne se serait plus dite (trouvé au banc).

@@ -129,8 +129,19 @@ describe("SPEICHER · SOURCE — ce que les deux fichiers disent vraiment", () =
     expect(SUPA_SRC).toMatch(/\.upsert\(\{ key, value, updated_at: jetzt \}\)/);
     // Et la version lue voyage bien AVEC la saisie mise en attente.
     expect(SPEICHER_SRC).toMatch(/erw:\{da:!!erwartung\.da,v:erwartung\.v==null\?null:erwartung\.v\}/);
+    // 05.09.2026 · S50 — LA CLAUSE SE RESSERRE, ELLE NE SE DESARME PAS.
+    // « Posee au moment de la mise en file, jamais relue apres » reste le mot
+    // exact : `versionen.get(key)` est toujours la premiere source, et rien
+    // n'est relu plus tard. Ce qui s'ajoute est un DEUXIEME souvenir pour le
+    // cas que la garde du 03.09 ne couvrait pas — le demarrage a froid sans
+    // reseau, ou aucune lecture n'a jamais rempli `versionen` : la version qui
+    // DATE LE MIROIR sur lequel la saisie a ete composee. Sans elle, l'entree
+    // de file partait sans attente, donc en upsert inconditionnel, et le rejeu
+    // ecrasait le travail du bureau (mesure au tunnel de 5 h).
     expect(SPEICHER_SRC, "posee au moment de la mise en file, jamais relue apres")
-      .toMatch(/const gemerkt=ausstandErwartungMerken\(key,versionen\.get\(key\)\)/);
+      .toMatch(/const gemerkt=ausstandErwartungMerken\(key,versionen\.get\(key\)\|\|spiegelStandLesen\(key\)\)/);
+    expect(SPEICHER_SRC, "et le souvenir du miroir n'est pose que par une lecture ou une ecriture ABOUTIE")
+      .toMatch(/spiegelStandMerken\(key,versionen\.get\(key\)\)/);
   });
 
   it("② la file PROMET pourtant le tunnel, le rechargement et la fermeture de l'app", () => {

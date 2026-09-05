@@ -19,6 +19,8 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
+// S48 (05.09.2026) — une date de validité se lit en allemand, jamais en ISO.
+import { berlinDatum } from "../../../lib/dates.js";
 import { dubletten, vollstaendigkeit, qualitaet, DUBLETTE_SICHER } from "../../dateien/qualitaet.js";
 import { katMeta } from "../logic.js";
 
@@ -172,7 +174,10 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
                   <span className="kf-chip rot">{tt("abgelaufen")}</span>
                 </div>
                 <div className="kf-item-z">
-                  <span className="fns">{tt("gültig bis")} {d.gueltigBis}{clean(d.bezug) ? " · " + clean(d.bezug) : ""}</span>
+                  {/* 05.09.2026 · S48 — MÊME FAMILLE, MÊME REMÈDE que la boîte
+                      de contrôle : la date sortait en ISO brut sous les yeux
+                      de qui juge une échéance. `berlinDatum` (JJ.MM.AAAA). */}
+                  <span className="fns">{tt("gültig bis")} {berlinDatum(d.gueltigBis)}{clean(d.bezug) ? " · " + clean(d.bezug) : ""}</span>
                 </div>
                 {onOeffnen && <div className="kf-lt-akt no-print">
                   <button className="linkbtn" onClick={() => onOeffnen(d.id)}>{tt("ansehen")}</button>

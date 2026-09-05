@@ -453,6 +453,46 @@ export function schulungsSperren(schulungen) {
   return map;
 }
 
+// ------------------------------------------------------------
+//  05.09.2026 · S22 — LE JOUR OÙ L'HOMME A COMMENCÉ À ÊTRE PRÉVENU.
+//
+//  L'alerte d'échéance descend maintenant jusqu'au PORTEUR du document
+//  (`dokumentAblaufMelden`, repository). Sans garde, le premier chargement
+//  d'un écran Verwaltung ferait sonner d'un coup, sur les téléphones des 66
+//  Mitarbeiter réels, CHAQUE palier déjà franchi de CHAQUE document —
+//  l'identifiant étant déterministe, tout le rattrapage historique partirait
+//  ensemble. C'est le risque que le rendu du 05.09 (22.fix.json, `offen` ①)
+//  nommait pour ne rien construire.
+//
+//  Même remède que `PRUEF_STICHTAG` deux cents lignes plus haut, et pour la
+//  même raison : un Bestandsschutz daté. Un palier FRANCHI AVANT le Stichtag
+//  ne réveille personne ; à partir du Stichtag, chaque marche prévient
+//  l'homme le jour où elle est franchie. Le bureau, lui, garde ses alertes
+//  sans changement — sa cloche n'a jamais eu de Stichtag.
+//
+//  Le jour de franchissement se CALCULE, il ne se stocke pas : un palier de
+//  `stufe` jours est franchi à `ablaufAm - stufe` ; « abgelaufen » est franchi
+//  le jour de l'échéance elle-même.
+// ------------------------------------------------------------
+export const MA_ABLAUF_STICHTAG = "2026-09-05";
+
+/** Le jour où ce palier est franchi (ISO), ou null si l'échéance manque. */
+export function warnStufeTag(ablaufAm, stufe) {
+  const iso = String(ablaufAm || "").slice(0, 10);
+  if (!iso) return null;
+  const d = new Date(iso + "T12:00:00");
+  if (isNaN(d)) return null;
+  const n = Number(stufe);
+  if (Number.isFinite(n) && n > 0) d.setDate(d.getDate() - n);
+  return isoDay(d);
+}
+
+/** Cette marche doit-elle réveiller le PORTEUR ? (Bestandsschutz S22.) */
+export function maAblaufFaellig(ablaufAm, stufe, stichtag = MA_ABLAUF_STICHTAG) {
+  const tag = warnStufeTag(ablaufAm, stufe);
+  return !!tag && tag >= String(stichtag || "");
+}
+
 /** Ce Mitarbeiter est-il en formation ce jour-là ? Rend le thème, pour que
  *  l'Einsatzleiter voie POURQUOI il est bloqué — pas seulement qu'il l'est. */
 export function inSchulung(sperren, maId, datum) {
@@ -464,16 +504,67 @@ export function inSchulung(sperren, maId, datum) {
 
 /** Les formations à venir d'un Mitarbeiter — pour son écran et celui de la
  *  Verwaltung. Triées, la plus proche d'abord. */
+//  05.09.2026 · DÉCISION 19 DE WILFRID (ENTSCHEIDUNGEN-26, B/19) —
+//  « Gruppenschulung à venir : ELLE COMPTE POUR TOUTE L'ÉQUIPE NOMMÉE ».
+//
+//  CE QUI ÉTAIT MESURÉ (23.fix.json, `offen` ①) : le filtre `s.mitarbeiterId
+//  === maId` mettait la Gruppenschulung S23 (5 hommes, 21–22.09, 1 240,00 €)
+//  dans les formations à venir de PERSONNE — la tuile « kommend » de l'écran
+//  Schulungen, qui somme cette fonction sur l'équipe, affichait 0.
+//  C'était le TROISIÈME lecteur du n°425 à ignorer « alle » : `schulungsSperren`
+//  et `inSchulung` l'avaient déjà appris, celui-ci non.
+//
+//  LA RÈGLE DE COMPTAGE EST DONC « PAR TÊTE » : la Gruppenschulung entre dans
+//  la liste de CHAQUE homme (comme le verrou du planning entre dans SA
+//  journée), et la tuile qui somme sur l'équipe nommée affiche 5 pour cinq
+//  hommes. Le banc voisin r07-a12 ⑤ (« les siennes seulement ») se RESSERRE en
+//  citant la décision — il ne se désarme pas.
 export function kommendeSchulungen(schulungen, maId, now = new Date()) {
   const heute = isoDay(now);
   return (schulungen || [])
-    .filter((s) => s && s.mitarbeiterId === maId && s.datum
+    // n°425 + décision 19 : la sienne, ET celle qui ne nomme personne.
+    .filter((s) => s && (s.mitarbeiterId ? s.mitarbeiterId === maId : !!maId) && s.datum
       && String(s.bisDatum || s.datum).slice(0, 10) >= heute)
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
 }
 
-export function schulungenKosten(schulungen) {
-  return (schulungen || []).reduce((s, x) => s + (+x.kosten || 0), 0);
+// ------------------------------------------------------------
+//  05.09.2026 · S23 — L'ARGENT DE LA FORMATION N'AVAIT PAS DE CHANTIER.
+//
+//  LA CELLULE DU SCÉNARIO, mot pour mot : « 1 240,00 € en coût général,
+//  0,00 € sur B-A2-03 » (Statistik → Kostenmodell). `schulungenKosten()`
+//  sommait TOUTES les Schulungen sans aucune notion de chantier : la maison ne
+//  pouvait ni imputer une formation payée POUR un chantier, ni prouver qu'une
+//  Gruppenschulung n'en charge aucun. Le rendu du 05.09 (23.fix.json, `offen`
+//  ②) laissait la cellule « structurellement verte, jamais lue » — elle l'était
+//  par ABSENCE de la règle, pas par la règle.
+//
+//  LA RÈGLE POSÉE : une Schulung peut NOMMER un chantier (`baustelle` — le
+//  même vocabulaire que les Kosten du module, où `p.baustelle` porte déjà le
+//  nom du chantier ; deux mots pour la même chose finiraient par diverger).
+//   · `schulungenKosten(liste)` — sans second argument — ne change pas d'un
+//     centime : c'est le total, et les trois bancs qui l'appellent ainsi le
+//     lisent inchangé ;
+//   · `schulungenKosten(liste, "B-A2-03")` ne compte QUE les formations qui
+//     nomment ce chantier — 0,00 € tant qu'aucune ne le nomme ;
+//   · `schulungenKosten(liste, ALLGEMEIN)` compte celles qui n'en nomment
+//     AUCUN — le coût général, là où les 1 240,00 € de S23 se lisent.
+//  Somme des deux côtés = total : aucun euro ne se perd, aucun ne se compte
+//  deux fois (c'est ce que le banc mesure).
+// ------------------------------------------------------------
+/** Le « chantier » des formations qui n'en nomment aucun — le coût général. */
+export const ALLGEMEIN = "__allgemein__";
+
+export function schulungenKosten(schulungen, baustelle = null) {
+  const wo = clean(baustelle) || null;
+  return (schulungen || []).reduce((s, x) => {
+    if (!x) return s;
+    if (wo) {
+      const eigen = clean(x.baustelle) || null;
+      if (wo === ALLGEMEIN ? eigen !== null : eigen !== wo) return s;
+    }
+    return s + (+x.kosten || 0);
+  }, 0);
 }
 /** Schulungen enrichies (maName + status Ablauf) et triées par date décroissante. */
 export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()) {

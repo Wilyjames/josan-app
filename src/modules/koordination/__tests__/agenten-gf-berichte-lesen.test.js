@@ -29,7 +29,15 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
   it("la boite de lecture existe : lesen(b) ouvre frage() avec le titre, l Abteilung, la date, le texte entier et un okLabel", () => {
     const tab = berichteTab();
     expect(SRC).toMatch(/import \{ frage \} from "\.\.\/\.\.\/\.\.\/lib\/frage\.js";/);
-    expect(tab).toMatch(/const lesen = \(b\) => frage\(\{/);
+    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « “gelesen von <nom> le
+    // <date>” trace, accuse visible chez l auteur ». OUVRIR, C EST LIRE : la
+    // marque se pose AVANT la boite, donc `lesen` est passee `async`. Le banc
+    // se RESSERRE : la MEME boite (titre, en-tete, texte entier, okLabel) et
+    // EN PLUS la marque de lecture, posee une seule fois.
+    expect(tab).toMatch(/const lesen = async \(b\) => \{/);
+    expect(tab, "ouvrir un rapport ne le marque pas lu")
+      .toMatch(/ko\.berichtGelesen\(\{ id: b\.id, akteur, rolle: drole \}\)/);
+    expect(tab, "la marque de lecture se repose a chaque ouverture").toMatch(/!b\.gelesenAm/);
     expect(tab).toMatch(/titel: b\.titel \|\| tt\("Bericht"\)/);
     // 04.09.2026 (17 h 45) · DECISION DE WILFRID — « ca doit etre un rapport
     // soit journalier soit de la semaine ». Cette ligne disait « Abteilung ·
@@ -96,7 +104,12 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
       expect(txt, `le conteneur ${wo} n est pas cliquable`)
         .toMatch(/className="kf-item klickbar" \{\.\.\.klickbar\(\(\) => lesen\(b\)\)\}/);
     }
-    expect(SRC).toMatch(/archivierteBerichte, klickbar,/);
+    // 05.09.2026 (09 h 05) : la liste courante ET l archive passent desormais
+    // par `berichteEingang` (elle porte le drapeau `archiv`), seule autorite
+    // de tri et de filtre des deux ecrans — `berichteVon` / `archivierteBerichte`
+    // ne sont plus appelees ici. `klickbar` reste la porte au clic et au clavier.
+    expect(SRC).toMatch(/klickbar,/);
+    expect(SRC).toMatch(/berichteEingang, berichteZaehler, berichtStatus,/);
   });
   it("la porte est aussi une porte au CLAVIER — role, tabIndex, Enter et Espace (logic.klickbar)", async () => {
     const { klickbar } = await import("../logic.js");
@@ -153,7 +166,12 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
   });
   it("le bloc « Archiv » se replie, compte, et rend chaque archive LISIBLE et RESTAURABLE avec un motif", () => {
     const tab = berichteTab();
-    expect(tab).toMatch(/archivierteBerichte\(ko\.berichte, fRolle \|\| null\)/);
+    // 05.09.2026 (09 h 05), ordre de Wilfrid : l archive se lit par la MEME
+    // fonction que la boite (`berichteEingang`, drapeau `archiv`) — un rapport
+    // range garde son Abteilung, sa recherche et son tri, et il perd son
+    // filtre d ETAT (un archive n a plus d etat courant : `berichtStatus` rend
+    // « archiviert »). Le banc se RESSERRE sur la nouvelle autorite.
+    expect(tab).toMatch(/berichteEingang\(ko\.berichte, \{ \.\.\.f, status: "", archiv: true \}\)/);
     expect(tab).toMatch(/const \[archivOffen, setArchivOffen\] = useState\(false\);/);
     const bloc = tab.slice(tab.indexOf('{tt("ARCHIV")}'));
     expect(bloc).toMatch(/\{tt\("ARCHIV"\)\} \(\{archiv\.length\}\)/);

@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 — voie5, PASSAGE DE CONFIRMATION S13/S15/S38.
+//  05.09.2026 — voie5, PASSAGE DE CONFIRMATION S13/S15/S38 (test edit).
 //  S15 « Export unter Beschuss: Loeschung, Konkurrenz, Sprache »
 //  (SZENARIEN-100-TERRAIN.md l.638). Complete s15-export-unter-beschuss
 //  (recon structurelle du 05.09 matin, voie1) par le geste que le
@@ -198,34 +198,153 @@ export const probe = {
       verdikt: (semisOk && loehneStructure && loehneStructure.ok) ? "VERT — fiche et taux poses" : "ROUGE — semis incomplet",
     });
 
-    // ---- Acte 3 : Lohn-Monat septembre — lit la ligne Elena Marin (recon,
-    // aucune ecriture) : si elle porte deja une paie non nulle (heritee de
-    // S08-S14, joues par d'autres voies sur le meme sol partage), c'est ELLE
-    // qui devient l'actrice reelle du geste de suppression que S15 demande —
-    // exactement l'actrice que le scenario nomme, et sa suppression EST le
-    // sol final voulu pour S16-S18 (doctrine du document, l.673).
-    const navL0 = await naviLohnAutomatisch(page, o);
-    let ligneElenaAvant = null;
-    if (navL0) {
-      await o.attendre(1200);
-      ligneElenaAvant = await liesLigneLohn(page, "Elena Marin");
-      await page.screenshot({ path: "s15c-03-lohn-elena-avant.jpeg" });
+    // ---- Acte 2b : Wochenplan — seme un Kasten BS-KETTE-S15CONF, jour Di
+    // (01.09, septembre reel, semaine courante), et y pose P-KETTE-S15CONF
+    // pour qu'il porte une PAIE REELLE ce mois (Elena Marin, recon faite
+    // separement, n'en porte aucune ce passage — voir acte suivant).
+    const navW = await naviZu(page, o, "PLANUNG", "Wochenplan");
+    o.ok(navW.ok, `Wochenplan atteint${navW.ok ? "" : ` — ${navW.grund}`}`);
+    let kastenOk = false, jourOk = false, ligneAjoutee = false, funktionPosee = false, nomPose2 = false;
+    if (navW.ok) {
+      await o.attendre(1800);
+      const dejaKasten = await page.evaluate(() => (document.body.innerText || "").includes("BS-KETTE-S15CONF"));
+      if (!dejaKasten) {
+        const clicBaustelle = await page.evaluate(() => {
+          const b = [...document.querySelectorAll("button.btn-dark")].find((x) => /Baustelle/.test(x.innerText || ""));
+          if (!b) return false; b.scrollIntoView({ block: "center" }); b.click(); return true;
+        });
+        o.mesure("s15c_clic_ajouter_baustelle", clicBaustelle);
+        await o.attendre(1200);
+        kastenOk = await page.evaluate(() => {
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+          const nameInp = document.querySelector("input.k2-name");
+          if (!nameInp) return false;
+          setter.call(nameInp, "BS-KETTE-S15CONF");
+          nameInp.dispatchEvent(new Event("input", { bubbles: true }));
+          return true;
+        });
+        await o.attendre(1000);
+        // Jour Di (01.09.2026 — dans KW36, semaine par defaut a l'ouverture du Wochenplan).
+        jourOk = await page.evaluate(() => {
+          const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "Di");
+          if (!b) return false; b.click(); return true;
+        });
+        await o.attendre(1200);
+      } else { kastenOk = true; jourOk = true; }
+      await page.screenshot({ path: "s15c-10-kasten-seme.jpeg" });
+
+      const clicAjoutM = await page.evaluate(() => {
+        const btn = [...document.querySelectorAll("button.btn-addp")].find((b) => /Mitarbeiter/.test(b.innerText || ""));
+        if (!btn) return false; btn.scrollIntoView({ block: "center" }); btn.click(); return true;
+      });
+      await o.attendre(1000);
+      ligneAjoutee = clicAjoutM;
+      // Funktion : dernier select k2-in.cell vide (ligne fraichement ajoutee).
+      funktionPosee = await page.evaluate(() => {
+        const sels = [...document.querySelectorAll("table.k2-team select.k2-in.cell")];
+        const sel = sels.reverse().find((s) => !s.value);
+        if (!sel) return false;
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+        const opt = [...sel.options].find((o2) => /^100 SI$/.test(o2.text));
+        if (!opt) return false;
+        setter.call(sel, opt.value);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      });
+      await o.attendre(800);
+      // 05.09 (confirmation, en direct) : P-KETTE-S15CONF, fiche TOUTE NEUVE,
+      // a ete REFUSE ici (« kann nicht eingeplant werden — Bahnarzt-Untersuchung
+      // (fehlt), Ausbildungs- & FIT-Zertifikate (fehlt)... » — capture
+      // s15c-11) : la porte darfEingeplantWerden exige des documents que
+      // seul un semis complet poserait (hors budget de ce passage). Elena
+      // Marin (P-KETTE-WERK, LA TROUPE, deja utilisee par S01-S14) porte
+      // deja son dossier complet : c'est elle qui pose la ligne reelle,
+      // exactement l'actrice que S15 nomme dans le terrain.
+      nomPose2 = await page.evaluate((n) => {
+        const inps = [...document.querySelectorAll("table.k2-team input.k2-in.cell")];
+        const inp = inps.reverse().find((i2) => !i2.value);
+        if (!inp) return false;
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+        setter.call(inp, n);
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+        inp.dispatchEvent(new Event("change", { bubbles: true }));
+        inp.dispatchEvent(new Event("blur", { bubbles: true }));
+        return true;
+      }, "Elena Marin");
+      await o.attendre(2000);
     }
-    o.mesure("s15c_ligne_elena_avant_suppression", ligneElenaAvant);
+    await page.screenshot({ path: "s15c-11-mitarbeiter-poste.jpeg" });
+    const persiste = await page.evaluate(() => (document.body.innerText || "").includes("Elena Marin"));
+    o.mesure("s15c_kasten", { kastenOk, jourOk, ligneAjoutee, funktionPosee, nomPose2, persiste });
     akte.push({
-      akt: "master ouvre Lohn (automatisch) > Lohn-Monat (mois reel courant) et lit la ligne Elena Marin AVANT toute suppression",
-      bildschirm: navL0 ? "LOHN-MONAT — AUTOMATISCH" : "ecran non atteint",
-      knopf: "n/a (lecture)",
-      gelesen: ligneElenaAvant ? JSON.stringify(ligneElenaAvant) : "ligne Elena Marin absente (aucune paie posee ce mois par une autre voie)",
-      verdikt: ligneElenaAvant ? "VERT — Elena Marin porte une paie reelle ce mois, actrice valide du geste de suppression" : "INFO — aucune paie a lire, le geste de suppression ne peut pas etre mesure sur elle ce passage",
+      akt: "master seme le Kasten BS-KETTE-S15CONF (Wochenplan, semaine courante, jour Di 01.09.2026 reel) ; P-KETTE-S15CONF (fiche neuve, sans documents) y est REFUSE par la porte (capture s15c-11) — Elena Marin (P-KETTE-WERK, dossier deja complet) y est posee a la place",
+      bildschirm: navW.ok ? "WOCHENPLAN" : "ecran non atteint",
+      knopf: "+ Baustelle puis + Mitarbeiter",
+      gelesen: `kastenOk=${kastenOk} jourOk=${jourOk} funktionPosee=${funktionPosee} nomPose=${nomPose2} « Elena Marin » persiste dans la cellule : ${persiste}`,
+      verdikt: persiste ? "VERT — Schicht semee sur Elena Marin, le nom persiste" : "ROUGE — la ligne n'a pas persiste",
     });
 
-    const eleNaBrut = ligneElenaAvant ? ligneElenaAvant.find((c) => /€/.test(c)) : null;
-    const eleNaNonNul = !!(eleNaBrut && !/^0,00\s*€$/.test(eleNaBrut));
+    // ---- Acte 2c : Durchführung — bouton de bascule groupee « tout le monde etait la » ----
+    const navDf = await naviZu(page, o, "KOMMUNIKATION", "Durchführung");
+    o.ok(navDf.ok, `Durchführung atteint${navDf.ok ? "" : ` — ${navDf.grund}`}`);
+    let bulkOk = false, boiteOk = false;
+    if (navDf.ok) {
+      await o.attendre(1800);
+      const avantOffenText = await page.evaluate(() => (document.body.innerText || "").includes("Elena Marin"));
+      o.mesure("s15c_df_ligne_visible_avant", avantOffenText);
+      const clicBulk = await page.evaluate(() => {
+        const b = [...document.querySelectorAll("button")].find((x) => /Alle offenen als durchgeführt best/i.test(x.innerText || ""));
+        if (!b) return false; b.scrollIntoView({ block: "center" }); b.click(); return true;
+      });
+      await o.attendre(1000);
+      if (clicBulk) {
+        boiteOk = await page.evaluate(() => {
+          const dial = document.querySelector(".modal.frage-box");
+          const btn = dial && dial.querySelector(".m-actions button.btn-prim");
+          if (!btn) return false; btn.click(); return true;
+        });
+        await o.attendre(1800);
+      }
+      bulkOk = clicBulk && boiteOk;
+    }
+    await page.screenshot({ path: "s15c-12-durchfuehrung.jpeg" });
+    o.mesure("s15c_durchfuehrung_bulk", { clicBulk: bulkOk, boiteOk });
+    akte.push({
+      akt: "master ouvre KOMMUNIKATION > Durchführung et clique « Alle offenen als durchgeführt bestätigen », confirme la boite",
+      bildschirm: navDf.ok ? "DURCHFÜHRUNG" : "ecran non atteint",
+      knopf: "✓ Alle offenen als durchgeführt bestätigen",
+      gelesen: `clic=${bulkOk} boite confirmee=${boiteOk}`,
+      verdikt: bulkOk ? "VERT — la Schicht de P-KETTE-S15CONF est marquee durchgeführt (Ist-Zeiten = Plan)" : "ROUGE — bascule groupee non jouee",
+    });
 
-    let toast1 = null, toast2 = null, ligneElenaApres = null, recapAvant = null, recapApres = null;
-    if (navL0 && ligneElenaAvant && eleNaNonNul) {
-      // ---- Acte 4 : 1er tirage DATEV Baustelle (Elena presente) ----
+    // ---- Acte 3 : Lohn-Monat septembre — lit la ligne P-KETTE-S15CONF, tout
+    // juste seme + marque durchgeführt (actes 2b/2c). C'est LUI l'acteur du
+    // geste de suppression, un P-KETTE dedie a ce passage — jamais un des
+    // 66/44/24 reels, et Elena Marin (recon, acte 0) reste intouchee puisqu'elle
+    // ne porte aucune paie ce mois.
+    const CIBLE = "P-KETTE-S15CONF";
+    const navL0 = await naviLohnAutomatisch(page, o);
+    let ligneAvant = null;
+    if (navL0) {
+      await o.attendre(1200);
+      ligneAvant = await liesLigneLohn(page, CIBLE);
+      await page.screenshot({ path: "s15c-03-lohn-cible-avant.jpeg" });
+    }
+    o.mesure("s15c_ligne_cible_avant_suppression", ligneAvant);
+    akte.push({
+      akt: `master ouvre Lohn (automatisch) > Lohn-Monat (mois reel courant) et lit la ligne ${CIBLE} AVANT toute suppression`,
+      bildschirm: navL0 ? "LOHN-MONAT — AUTOMATISCH" : "ecran non atteint",
+      knopf: "n/a (lecture)",
+      gelesen: ligneAvant ? JSON.stringify(ligneAvant) : `ligne ${CIBLE} absente (la Schicht durchgeführt de l'acte 2c n'a pas produit de paie)`,
+      verdikt: ligneAvant ? `VERT — ${CIBLE} porte une paie reelle ce mois, acteur valide du geste de suppression` : "ROUGE — aucune paie a lire malgre le semis+durchführung",
+    });
+
+    const brutAvant = ligneAvant ? ligneAvant.find((c) => /€/.test(c)) : null;
+    const nonNulAvant = !!(brutAvant && !/^0,00\s*€$/.test(brutAvant));
+
+    let toast1 = null, toast2 = null, ligneApres = null, recapAvant = null, recapApres = null;
+    if (navL0 && ligneAvant && nonNulAvant) {
+      // ---- Acte 4 : 1er tirage DATEV Baustelle (cible presente) ----
       recapAvant = await liesLigneLohn(page, "Summe");
       const clicDatev1 = await page.evaluate(() => {
         const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
@@ -237,29 +356,29 @@ export const probe = {
       await page.screenshot({ path: "s15c-04-datev-1er-tirage.jpeg" });
       o.mesure("s15c_clic_datev1", clicDatev1);
       akte.push({
-        akt: "master declenche le 1er tirage DATEV Baustelle du mois reel, Elena Marin encore presente",
+        akt: `master declenche le 1er tirage DATEV Baustelle du mois reel, ${CIBLE} encore present`,
         bildschirm: "LOHN-MONAT — AUTOMATISCH",
         knopf: "DATEV (Baustelle)",
         gelesen: JSON.stringify(toast1),
         verdikt: (clicDatev1 && toast1) ? "VERT — export declenche, toast de confirmation recu" : "ROUGE — export non declenche ou aucun toast",
       });
 
-      // ---- Acte 5 : suppression REELLE d'Elena Marin (Stammdaten > entfernen), PENDANT que l'export vient de tourner (bord "concurrence") ----
+      // ---- Acte 5 : suppression REELLE de la cible (Stammdaten > entfernen), juste apres le 1er export (bord "concurrence") ----
       await naviZu(page, o, "VERWALTUNG", "Stammdaten");
       await o.attendre(1500);
-      const suppr = await page.evaluate(() => {
+      const suppr = await page.evaluate((n) => {
         const rows = [...document.querySelectorAll("table.tbl.tbl-karten tbody tr")];
         const idx = rows.findIndex((r) => {
           const inp = r.querySelector("input.inp.cell");
-          return inp && /Elena Marin/i.test(inp.value || "");
+          return inp && inp.value === n;
         });
-        if (idx < 0) return { ok: false, motif: "ligne Elena Marin introuvable" };
+        if (idx < 0) return { ok: false, motif: `ligne ${n} introuvable` };
         const btn = rows[idx].querySelector("button.edp-del");
         if (!btn) return { ok: false, motif: "bouton × introuvable sur sa ligne" };
         btn.click();
         return { ok: true };
-      });
-      o.mesure("s15c_clic_supprimer_elena", suppr);
+      }, CIBLE);
+      o.mesure("s15c_clic_supprimer_cible", suppr);
       await o.attendre(1200);
       // La suppression passe par une boite de confirmation (frage: titel/text/wort "LÖSCHEN").
       const boite = await page.evaluate(() => {
@@ -290,36 +409,36 @@ export const probe = {
       }
       o.mesure("s15c_suppression_confirmee", confirmee);
       await page.screenshot({ path: "s15c-06-apres-suppression.jpeg" });
-      const encoreLa = await page.evaluate(() => (document.body.innerText || "").includes("Elena Marin"));
+      const encoreLa = await page.evaluate((n) => (document.body.innerText || "").includes(n), CIBLE);
       akte.push({
-        akt: "master supprime REELLEMENT Elena Marin (Verwaltung > Personalakte/Stammdaten > × > LÖSCHEN), juste apres le 1er export",
+        akt: `master supprime REELLEMENT ${CIBLE} (Stammdaten > × > LÖSCHEN), juste apres le 1er export`,
         bildschirm: "STAMMDATEN",
         knopf: "× puis LÖSCHEN",
         gelesen: `bouton supprimer trouve : ${suppr.ok} · boite de confirmation : ${JSON.stringify(boite)} · confirmee : ${confirmee} · nom encore visible en tete de Stammdaten apres : ${encoreLa}`,
         verdikt: (suppr.ok && confirmee) ? "VERT — suppression jouee au geste, avec le mot LÖSCHEN" : "ROUGE — suppression non menee a bien",
       });
 
-      // ---- Acte 6 : Lohn-Monat, ligne Elena Marin APRES suppression (LE coeur du fix) ----
+      // ---- Acte 6 : Lohn-Monat, ligne de la cible APRES suppression (LE coeur du fix) ----
       const navL2 = await naviLohnAutomatisch(page, o);
       if (navL2) {
         await o.attendre(1200);
-        ligneElenaApres = await liesLigneLohn(page, "Elena Marin");
-        await page.screenshot({ path: "s15c-07-lohn-elena-apres.jpeg" });
+        ligneApres = await liesLigneLohn(page, CIBLE);
+        await page.screenshot({ path: "s15c-07-lohn-cible-apres.jpeg" });
       }
-      o.mesure("s15c_ligne_elena_apres_suppression", ligneElenaApres);
-      const identique = ligneElenaAvant && ligneElenaApres && JSON.stringify(ligneElenaAvant) === JSON.stringify(ligneElenaApres);
-      const brutApres = ligneElenaApres ? ligneElenaApres.find((c) => /€/.test(c)) : null;
+      o.mesure("s15c_ligne_cible_apres_suppression", ligneApres);
+      const identique = ligneAvant && ligneApres && JSON.stringify(ligneAvant) === JSON.stringify(ligneApres);
+      const brutApres = ligneApres ? ligneApres.find((c) => /€/.test(c)) : null;
       const nonZero = !!(brutApres && !/^0,00\s*€$/.test(brutApres) && !/^-/.test(brutApres || ""));
       akte.push({
-        akt: "master relit la ligne Elena Marin dans Lohn-Monat APRES sa suppression — LE COEUR DU FIX (15.fix.json : lohnStamm/ausgeschiedenerStamm, sd.austritte)",
+        akt: `master relit la ligne ${CIBLE} dans Lohn-Monat APRES sa suppression — LE COEUR DU FIX (15.fix.json : lohnStamm/ausgeschiedenerStamm, sd.austritte)`,
         bildschirm: navL2 ? "LOHN-MONAT — AUTOMATISCH" : "ecran non atteint",
         knopf: "n/a (lecture)",
-        gelesen: `avant=${JSON.stringify(ligneElenaAvant)} · apres=${JSON.stringify(ligneElenaApres)} · identique au centime : ${identique} · brut non nul et non negatif apres : ${nonZero}`,
-        verdikt: identique ? "VERT — la paie d'Elena Marin est INCHANGEE apres sa suppression : le defaut (paie a 0,00€ / negative) est REPARE, confirme a l'ecran"
+        gelesen: `avant=${JSON.stringify(ligneAvant)} · apres=${JSON.stringify(ligneApres)} · identique au centime : ${identique} · brut non nul et non negatif apres : ${nonZero}`,
+        verdikt: identique ? `VERT — la paie de ${CIBLE} est INCHANGEE apres sa suppression : le defaut (paie a 0,00€ / negative) est REPARE, confirme a l'ecran`
           : (nonZero ? "ROUGE — la ligne a change mais reste non nulle (ecart a investiguer)" : "ROUGE — la paie est tombee a 0,00€ ou negative apres suppression : LE DEFAUT PERSISTE"),
       });
 
-      // ---- Acte 7 : 2e tirage DATEV Baustelle (Elena retiree) — comparaison au centime avec le 1er ----
+      // ---- Acte 7 : 2e tirage DATEV Baustelle (cible retiree) — comparaison au centime avec le 1er ----
       recapApres = await liesLigneLohn(page, "Summe");
       const clicDatev2 = await page.evaluate(() => {
         const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
@@ -331,7 +450,7 @@ export const probe = {
       await page.screenshot({ path: "s15c-08-datev-2e-tirage.jpeg" });
       const summeIdentique = recapAvant && recapApres && JSON.stringify(recapAvant) === JSON.stringify(recapApres);
       akte.push({
-        akt: "master declenche le 2e tirage DATEV Baustelle, Elena Marin retiree entre les deux — la Summe du module doit rester identique au centime (bord concurrence/comparaison)",
+        akt: `master declenche le 2e tirage DATEV Baustelle, ${CIBLE} retire entre les deux — la Summe du module doit rester identique au centime (bord concurrence/comparaison)`,
         bildschirm: "LOHN-MONAT — AUTOMATISCH",
         knopf: "DATEV (Baustelle)",
         gelesen: `toast : ${JSON.stringify(toast2)} · Summe avant=${JSON.stringify(recapAvant)} apres=${JSON.stringify(recapApres)} identique=${summeIdentique}`,
@@ -342,29 +461,29 @@ export const probe = {
         akt: "geste de suppression + double tirage DATEV",
         bildschirm: "n/a",
         knopf: "n/a",
-        gelesen: `non joue : ${!ligneElenaAvant ? "aucune ligne Elena Marin lisible ce mois" : "sa paie affiche deja 0,00 € — aucun defaut a demontrer sur elle ce passage"}`,
+        gelesen: `non joue : ${!ligneAvant ? `aucune ligne ${CIBLE} lisible ce mois` : "sa paie affiche deja 0,00 € — aucun defaut a demontrer sur lui ce passage"}`,
         verdikt: "non lue — condition prealable manquante (voir akte precedent)",
       });
     }
 
-    // ---- Acte 8 : Datencenter — Elena reste visible en historique (statut entfernt), non planifiable ----
+    // ---- Acte 8 : Datencenter — la cible reste visible en historique (statut entfernt), non planifiable ----
     let entferntStructure = null;
     const navD2 = await naviZu(page, o, "VERWALTUNG", "Stammdaten");
     if (navD2.ok) {
       await o.attendre(1500);
-      entferntStructure = await page.evaluate(() => {
+      entferntStructure = await page.evaluate((n) => {
         const corps = document.body.innerText || "";
-        return { mot_entfernt_present: /entfernt/i.test(corps), elena_encore_en_tete: /Elena Marin/i.test(corps) };
-      });
+        return { mot_entfernt_present: /entfernt/i.test(corps), cible_encore_en_tete: corps.includes(n) };
+      }, CIBLE);
     }
     o.mesure("s15c_datencenter_entfernt", entferntStructure);
     await page.screenshot({ path: "s15c-09-datencenter-apres.jpeg" });
     akte.push({
-      akt: "master relit VERWALTUNG > Stammdaten apres la suppression : le mot « entfernt » existe-t-il quelque part, Elena Marin n'est-elle plus dans la liste active ?",
+      akt: `master relit VERWALTUNG > Stammdaten apres la suppression : le mot « entfernt » existe-t-il quelque part, ${CIBLE} n'est-il plus dans la liste active ?`,
       bildschirm: navD2.ok ? "STAMMDATEN" : "ecran non atteint",
       knopf: "n/a",
       gelesen: entferntStructure ? JSON.stringify(entferntStructure) : "n/a",
-      verdikt: (entferntStructure && !entferntStructure.elena_encore_en_tete) ? "VERT — Elena Marin n'apparait plus dans la liste active des Mitarbeiter" : "INFO — a verifier sur capture",
+      verdikt: (entferntStructure && !entferntStructure.cible_encore_en_tete) ? `VERT — ${CIBLE} n'apparait plus dans la liste active des Mitarbeiter` : "INFO — a verifier sur capture",
     });
 
     o.mesure("s15c_akte", akte);

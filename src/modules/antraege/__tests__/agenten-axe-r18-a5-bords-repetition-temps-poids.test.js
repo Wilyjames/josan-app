@@ -233,10 +233,17 @@ describe("R18 · A6 — la double soumission, la double décision, le double poi
     expect(S.checkins.filter((c) => c.zuweisungRef === "z-a6-doppelt")).toHaveLength(1);
     expect(schonEingecheckt(S.checkins, "z-a6-doppelt")).toBe(true);
     // La chaîne qui finit en euros ne compte le retard qu'UNE fois.
+    // 05.09.2026 — décision n°20 de Wilfrid (S65) : ce que le pointage écrit
+    // est désormais une PROPOSITION (« proposition puis décision humaine »).
+    // La clause de ce banc — le rejeu ne compte pas deux fois — ne se
+    // desserre pas : elle se mesure là où l'écriture a lieu.
     const N = await notationRepository.uebersicht();
-    const ev = (N.bewertungEreignisse || [])
-      .filter((e) => e.quelle === "puenktlichkeit" && e.mitarbeiterId === ANNA);
-    expect(ev, "un seul pointage, un seul événement de ponctualité").toHaveLength(1);
+    const ev = (N.notenVorschlaege || [])
+      .filter((v) => v.quelle === "puenktlichkeit" && v.mitarbeiterId === ANNA);
+    expect(ev, "un seul pointage, une seule proposition de ponctualité").toHaveLength(1);
+    expect((N.bewertungEreignisse || [])
+      .filter((e) => e.quelle === "puenktlichkeit" && e.mitarbeiterId === ANNA),
+    "et rien dans la note tant que personne n'a tranché").toHaveLength(0);
     // Et une seule trace au Verlauf.
     expect((await verlaufListe("antraege")).filter((e) => e.aktion === "checkin_gebucht"))
       .toHaveLength(1);

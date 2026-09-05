@@ -23,6 +23,9 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
+// 05.09.2026 · S59 — la serrure de la paie se décrit elle-même : quels postes
+// un mois de paie clos fige (Lohn), et lesquels il laisse passer (Kfz).
+import { lohnMonatSperrtKosten } from "../../lib/lohn.js";
 // 02.09.2026, agents — étalon n°273 : « la porte Statistik déplace l'argent sans
 // tenir de journal ». Cinq écritures faisaient garde → sSet → retour, sans une
 // ligne de Verlauf. `herkunftFelder(akteur)` posé SUR la donnée est un tampon
@@ -109,10 +112,19 @@ export async function rollenWacheGeregelt(drole) {
 /** ② Garde du mois clos. `datum` inconnu ou illisible → la question ne se pose
  *  pas (une date absente n'est pas une preuve de faute — même doctrine que
  *  `durchfuehrung/repository.js:105`). Un magasin illisible ne devient jamais
- *  un refus : on ne bloque pas l'argent sur une panne de lecture. */
-export async function monatsWache(datum) {
+ *  un refus : on ne bloque pas l'argent sur une panne de lecture.
+ *
+ *  05.09.2026 · S59 — DEUX SERRURES DISTINCTES, CHACUNE SUR SON DOMAINE.
+ *  `kosten` (optionnel) = la catégorie du coût, ou la position elle-même. Le
+ *  Monatsabschluss photographie la PAIE : il fige un coût de Lohn, il n'a
+ *  jamais eu autorité sur un leasing, une assurance ou une réparation de
+ *  véhicule. La règle ne s'écrit PAS ici — elle appartient au Lohn
+ *  (`lib/lohn.js#lohnMonatSperrtKosten`), cette porte la demande. Un appelant
+ *  qui ne dit rien du coût retrouve le verrou d'avant, mot pour mot. */
+export async function monatsWache(datum, kosten = null) {
   const monat = String(datum || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return;
+  if (!lohnMonatSperrtKosten(kosten)) return;
   let zu;
   try { zu = await abschlussRepository.istGeschlossen(monat); }
   catch { return; }
@@ -167,7 +179,10 @@ const kv = {
     // Régler une catégorie déplace TOUS ses coûts, y compris ceux d'un mois
     // déjà payé. L'écran nomme la période qu'il affiche (`monat`) : si elle
     // est close, le réglage se refuse au lieu de rejouer la paie en douce.
-    await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null);
+    // 05.09.2026 · S59 — la catégorie RÉGLÉE est justement celle que la
+    // serrure doit peser : régler « leasing » ou « steuern » ne touche à aucun
+    // euro de paie, et le mois de paie clos ne l'interdit plus.
+    await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null, kategorie || null);
     if (!kategorie) throw new Error("Kategorie fehlt");
     if (!KOSTEN_WIRKUNG.includes(wirkung)) throw new Error("Unbekannte Wirkung");
     const S = norm(await sGet(STATISTIK_KEY, null));
@@ -191,7 +206,8 @@ const kv = {
   /** Revenir au standard de la maison pour une catégorie. */
   async kostenmodellZuruecksetzen({ kategorie, akteur, drole, monat }) {
     await rollenWacheGeregelt(drole);
-    await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null);
+    // S59 : même serrure, même question que son jumeau ci-dessus.
+    await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null, kategorie || null);
     const S = norm(await sGet(STATISTIK_KEY, null));
     const vorher = (S.einstellungen.kostenmodell || {})[kategorie] || null;
     const modell = { ...(S.einstellungen.kostenmodell || {}) };
@@ -207,11 +223,14 @@ const kv = {
   // ---------- Décision de Zuordnung d'un Kosten-Item ----------
   //  status : 'bestaetigt' (accepte le Vorschlag) | 'manuell' (réaffecte +
   //  baustelle) | 'abgelehnt' (refuse → pauschal) | 'vorschlag' (réinitialise).
-  async zuordnungSetzen({ kostenId, status, baustelle, akteur, drole, datum }) {
+  async zuordnungSetzen({ kostenId, status, baustelle, akteur, drole, datum, kategorie = null }) {
     await rollenWacheGeregelt(drole);
     // Re-zuordnen, c'est retirer l'argent d'un chantier pour le donner à un
     // autre : sur un mois payé, la rentabilité du bulletin ne bouge plus.
-    await monatsWache(datum);
+    // 05.09.2026 · S59 — …pour un coût de PAIE. La catégorie voyage avec la
+    // décision : sans elle, un frais de véhicule (664,00 € de Kfz) butait sur
+    // une serrure qui n'est pas la sienne.
+    await monatsWache(datum, kategorie);
     if (!kostenId) throw new Error("Kosten-ID fehlt");
     if (!ZUORDNUNG_STATUS.includes(status)) throw new Error("Unbekannter Zuordnungs-Status");
     if (status === "manuell" && !clean(baustelle)) throw new Error("Baustelle für manuelle Zuordnung wählen");
@@ -254,7 +273,7 @@ const kv = {
    *   · chaque position garde sa PROPRE ligne de Verlauf (vorher/nachher),
    *     parce que c'est ligne par ligne qu'on relit une rentabilité — plus
    *     une ligne de récapitulatif qui dit le geste d'ensemble et son motif. */
-  async zuordnungenZuruecksetzen({ kostenIds, akteur, drole, grund, daten = {} }) {
+  async zuordnungenZuruecksetzen({ kostenIds, akteur, drole, grund, daten = {}, kategorien = {} }) {
     await rollenWacheGeregelt(drole);
     if (!clean(grund))
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
@@ -272,7 +291,9 @@ const kv = {
       // Le mois du COÛT — celui que le Monatsabschluss protège. La date vient
       // de l'écran (il l'a sous les yeux) ; sans elle, la question ne se pose
       // pas, comme partout ailleurs dans ce fichier.
-      try { await monatsWache(daten[id] || null); }
+      // S59 : la catégorie voyage à côté de la date — un mois de PAIE clos ne
+      // retient qu'un coût de paie.
+      try { await monatsWache(daten[id] || null, kategorien[id] || null); }
       catch (e) { gesperrt.push({ kostenId: id, grund: String(e.message || e) }); continue; }
       delete zuordnungen[id];
       zurueck.push({ kostenId: id, vorher: zustand(alt) });
@@ -335,7 +356,7 @@ const kv = {
    *  Ce que cette porte NE fait PAS : `manuell` (chaque position voudrait SA
    *  Baustelle — ce n'est pas un geste de masse) ni `vorschlag` (son jumeau
    *  `zuordnungenZuruecksetzen` existe et son banc est vert). */
-  async zuordnungenEntscheiden({ kostenIds, status, akteur, drole, grund, daten = {} }) {
+  async zuordnungenEntscheiden({ kostenIds, status, akteur, drole, grund, daten = {}, kategorien = {} }) {
     await rollenWacheGeregelt(drole);
     if (status !== "bestaetigt" && status !== "abgelehnt")
       throw new Error("Massen-Entscheidung nur für „annehmen“ oder „ablehnen → pauschal“.");
@@ -351,7 +372,8 @@ const kv = {
       const alt = zuordnungen[id] || null;
       // Déjà dans cet état : aucune ligne de journal pour un geste sans effet.
       if (alt && alt.status === status) { unveraendert.push(id); continue; }
-      try { await monatsWache(daten[id] || null); }
+      // S59 : la serrure de la paie ne retient qu'un coût de paie.
+      try { await monatsWache(daten[id] || null, kategorien[id] || null); }
       catch (e) { gesperrt.push({ kostenId: id, grund: String(e.message || e) }); continue; }
       zuordnungen[id] = { status, baustelle: null, ts: new Date().toISOString(), ...herkunftFelder(akteur) };
       entschieden.push({ kostenId: id, vorher: zustand(alt) });
@@ -444,7 +466,12 @@ const kv = {
   async eigeneKostenSpeichern(k) {
     await rollenWacheGeregelt(k && k.drole);
     // Le mois de la position — celui qu'on s'apprête à charger.
-    await monatsWache((k && k.datum) || isoDay(new Date()));
+    // 05.09.2026 · S59 — …et son POSTE. La position PORTE sa catégorie
+    // (`kategorie` / `kategorieFrei`) : on la remet ENTIÈRE à la serrure, qui
+    // ne fige que ce qui est de la paie. Un leasing, une assurance ou une
+    // réparation de véhicule saisis sur un mois de paie clos passent ; une
+    // position de Lohn, non.
+    await monatsWache((k && k.datum) || isoDay(new Date()), k || null);
     const S = norm(await sGet(STATISTIK_KEY, null));
     // 04.09.2026 — « EIGENE KOSTEN » SE CORRIGE (audit §6.6 : « corriger
     // 1 150,00 € frappé pour 1 150,50 € impose de supprimer puis re-saisir :
@@ -459,7 +486,7 @@ const kv = {
     // Le mois de la position TELLE QU'ELLE EST : déplacer une dépense HORS
     // d'un mois clos serait le même trou par l'autre bout.
     const vorhanden = k && k.id ? S.eigeneKosten.find((x) => x.id === k.id) : null;
-    if (vorhanden) await monatsWache(vorhanden.datum);
+    if (vorhanden) await monatsWache(vorhanden.datum, vorhanden);
     // 02.09.2026, agents — « des pourcentages faux échappent à la garde n°84
     // quand la règle vient du modèle » : la porte de saisie juge maintenant sur
     // la règle EFFECTIVE (position > modèle de la catégorie > standard), la même
@@ -527,7 +554,8 @@ const kv = {
     await rollenWacheGeregelt(drole);
     const S = norm(await sGet(STATISTIK_KEY, null));
     const weg = S.eigeneKosten.find((x) => x.id === id) || null;
-    if (weg) await monatsWache(weg.datum);
+    // S59 : la position se remet entière — sa catégorie décide de la serrure.
+    if (weg) await monatsWache(weg.datum, weg);
     // Retire aussi une éventuelle décision de Zuordnung liée (pas d'orphelin).
     const zuordnungen = { ...S.zuordnungen };
     const alteZuordnung = zuordnungen[id] || null;
@@ -569,7 +597,8 @@ const kv = {
     const S = norm(await sGet(STATISTIK_KEY, null));
     const weg = S.papierkorb.find((x) => x.id === id);
     if (!weg) throw new Error("Diese Position liegt nicht im Papierkorb.");
-    await monatsWache(weg.datum);
+    // S59 : même serrure, même question — la catégorie de la position revenue.
+    await monatsWache(weg.datum, weg);
     if (S.eigeneKosten.some((x) => x.id === id)) throw new Error("Diese Position ist bereits da.");
     // On rend la ligne telle qu'elle était — sans les champs de la corbeille.
     const zurueck = { ...weg };

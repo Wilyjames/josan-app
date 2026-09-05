@@ -403,8 +403,8 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
               : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.")}</div>
-            {!offen.length && <div className="hint" style={{ marginTop: 8 }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
-            <div className="kf-liste" style={{ marginTop: 10 }}>
+            {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
+            <div className="kf-liste" style={{ marginTop: "var(--sp-3)" }}>
               {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}
             </div>
             {erledigt.length > 0 && <details className="antrag-archiv"><summary>✓ {tt("Bearbeitet")} ({erledigt.length})</summary>
@@ -424,7 +424,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           <span className="sec-t">{tt("PAPIERKORB")} ({papierkorb.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Gelöschte Anträge werden nicht vernichtet — Betrag, Grund und Dokument bleiben lesbar und lassen sich wiederherstellen.")}</div>
-          <div className="kf-liste" style={{ marginTop: 8 }}>
+          <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
             {papierkorb.map((a) => (
               <PapierkorbKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast}
                 mitarbeiter={mitarbeiter} />
@@ -438,8 +438,8 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({checkins.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.")}</div>
-          {!checkins.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Check-ins.")}</div>}
-          <div className="kf-liste" style={{ marginTop: 8 }}>
+          {!checkins.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Noch keine Check-ins.")}</div>}
+          <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
             {checkins.map((c) => {
               const pi = puenktlichkeitInfo(c.stufe);
               return (

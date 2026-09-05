@@ -17,7 +17,10 @@ import { adressePruefen } from "../../../lib/geo.js";
 import { schaetzeRoute } from "../km.js";
 import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-import { tuevInfo } from "../../fuhrpark/logic.js";
+// DÉCISION n°11 DE WILFRID (05.09.2026) — l'étape ④ ne se contente plus
+// d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
+// la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js";
 
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 
@@ -195,9 +198,30 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const preis = (sd && +sd.preis) || 2;
   const vorschlag = route && route.kmGesamt != null ? betragVorschlag(route.kmGesamt, verbrauch, preis) : null;
 
+  // ============================================================
+  //  DÉCISION n°11 DE WILFRID (05.09.2026) — LE TÜV REFUSE, IL N'AVERTIT PLUS.
+  //
+  //  L'écran disait déjà tout (« ⛔ TÜV abgelaufen — bitte melden », étapes ④
+  //  et ⑤) et laissait partir la demande : l'homme lisait un avertissement,
+  //  cliquait, et la voiture interdite de route entrait dans un dossier
+  //  d'argent. La porte du dépôt refuse maintenant (S44) ; l'écran refuse ICI,
+  //  AVANT le formulaire, comme le tableau d'impact l'exige (« refus visible
+  //  avant le formulaire, motif nommé »). Le mot et la date sont les mêmes des
+  //  deux côtés — une seule règle, deux surfaces.
+  //
+  //  Un véhicule PRIVÉ (`privatFahrzeug`) ou le seul TYPE (aucun `fahrzeugId`)
+  //  ne sont pas jugés : le Fuhrpark ne les connaît pas.
+  // ============================================================
+  //  (Deux `const`, pas de `useMemo` : la fonction est pure et coûte trois
+  //  comparaisons — et le compilateur React refuse une mémoïsation manuelle
+  //  sur `fahrzeug`, qui est lui-même dérivé à chaque rendu.)
+  const tuevSperre = tuevAnfrageSperre(fahrzeug);
+  const tuevSperrZeile = tuevSperre ? tuevAnfrageSperrText(tuevSperre, tt) : null;
+
   const weiter = () => {
     const f = schrittFehler(schritt, entwurf);
     if (f) { setFehler(f); return; }
+    if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
     setSchritt((s) => Math.min(5, s + 1));
   };
   const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); };
@@ -252,6 +276,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     for (let s = 1; s <= 4; s++) {
       const f = schrittFehler(s, entwurf);
       if (f) { setFehler(f); setSchritt(s); return; }
+    }
+    // DÉCISION n°11 : la porte du véhicule, relue À L'ENVOI et pas seulement
+    // au passage de l'étape ④ — un TÜV peut expirer entre le choix et le clic
+    // (même raison que le n°243 pour la Schicht), et un brouillon repris
+    // rentre directement à l'étape ⑤ sans repasser par `weiter()`.
+    if (tuevSperrZeile) {
+      setFehler(tuevSperrZeile);
+      toast && toast(tt("Anfrage blockiert — TÜV abgelaufen"), "err");
+      setSchritt(4);
+      return;
     }
     // Bloc 17 : la porte de CONFIRMATION — pas de Tank-Anfrage pour une
     // Schicht non confirmée (blocage + notification + chemin étape ①).
@@ -524,6 +558,17 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       {schritt === 4 && (
         <div className="kfs-body">
           <div className="kfs-t">{tt("Womit bist du gefahren?")}</div>
+          {/* DÉCISION n°11 (05.09.2026) — LE REFUS EST EN TÊTE DE L'ÉTAPE, pas
+              en note sous la ligne choisie : le tableau d'impact de S44 demande
+              « refus visible AVANT le formulaire, motif nommé ». Même forme et
+              MÊME CLASSE que la ligne du FahrzeugProtokollSheet (S44) : ⛔, le
+              mot, la date — aucune classe neuve, aucune couleur neuve. */}
+          {tuevSperre && (
+            <div className="okrow warte">⛔ <span>
+              <b>{tuevSperre.kennzeichen ? tuevSperre.kennzeichen + " · " : ""}
+                {tt(tuevSperre.wort)} {tuevSperre.datum}</b>
+              {" — " + tt(tuevSperre.hinweis)}</span></div>
+          )}
           <div className="kfs-opts">
             {[["auto", "🚗", "Auto"], ["bus", "🚐", "Bus"]].map(([typ, ic, lbl]) => (
               <button key={typ} className={"kfs-opt" + (entwurf.fahrzeugTyp === typ ? " on" : "")}
@@ -544,16 +589,22 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <div className="kfs-list">
                 <label className="lbl">{tt("Fahrzeug frei wählen")}</label>
                 {passend.map((f) => {
-                  const tuevWeg = tuevInfo(f.tuevBis) && tuevInfo(f.tuevBis).stufe === "abgelaufen";
+                  // DÉCISION n°11 (05.09.2026) — la ligne du véhicule interdit
+                  // reste VISIBLE (il est là, devant l'homme, sur le parking :
+                  // le cacher lui ferait croire à une panne de l'app) mais elle
+                  // n'est plus CHOISISSABLE, et elle dit DEPUIS QUAND. Une
+                  // seule source pour les deux étapes : `tuevAnfrageSperre`.
+                  const fSperre = tuevAnfrageSperre(f);
                   return (
                   <button key={f.id} className={"kfs-schicht" + (entwurf.fahrzeugId === f.id ? " on" : "")}
+                    disabled={!!fSperre}
                     onClick={() => patch({ fahrzeugId: entwurf.fahrzeugId === f.id ? null : f.id })}>
                     <span className="kfs-sm">
-                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{tuevWeg ? tt("· ⛔ TÜV") : ""}</b>
+                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{fSperre ? tt("· ⛔ TÜV") : ""}</b>
                       <span>
                         {f.verbrauch ? `${String(f.verbrauch).replace(".", ",")} l/100 km` : tt("Standard-Verbrauch")}
                         {f.mitarbeiterId === (me && me.id) ? " · ⭐ " + tt("Dir zugeordnet") : ""}
-                        {tuevWeg ? " · " + tt("TÜV abgelaufen — bitte melden") : ""}
+                        {fSperre ? " · " + tt(fSperre.wort) + " " + fSperre.datum + " — " + tt(fSperre.hinweis) : ""}
                       </span>
                     </span>
                     {entwurf.fahrzeugId === f.id && <span className="kfs-check">✓</span>}
@@ -615,10 +666,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                    Il existait à l'étape ④, il disparaissait ici — sur l'écran
                    qui s'intitule pourtant « Alles prüfen & senden », le dernier
                    avant l'engagement. Un avertissement qui ne suit pas la
-                   décision n'avertit que celui qui n'a pas encore décidé. */}
-                {fahrzeug && tuevInfo(fahrzeug.tuevBis)
-                  && tuevInfo(fahrzeug.tuevBis).stufe === "abgelaufen"
-                  ? <b className="kf-tuev-weg"> · ⛔ {tt("TÜV abgelaufen — bitte melden")}</b>
+                   décision n'avertit que celui qui n'a pas encore décidé.
+                   05.09.2026, DÉCISION n°11 : ce n'est plus un avertissement,
+                   c'est un REFUS — il dit donc AUSSI depuis quand, comme les
+                   trois autres portes du TÜV et du permis. */}
+                {tuevSperre
+                  ? <b className="kf-tuev-weg"> · ⛔ {tt(tuevSperre.wort)} {tuevSperre.datum}</b>
                   : null}
               </span>
             </div>
@@ -650,7 +703,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               </button>}
             <input ref={dateiRef} type="file" multiple accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
           </div>
-          <button className="btn-prim" disabled={busy} onClick={senden}>
+          {/* DÉCISION n°11 (05.09.2026) — le refus se VOIT aussi ici, à la
+              dernière ligne avant l'engagement, et le bouton devient inerte :
+              un homme ne doit pas apprendre par un toast ce que l'écran
+              pouvait lui dire avant son clic (même geste que le bouton
+              « Übernahme verbindlich unterschreiben » du sheet S44). */}
+          {tuevSperre && <div className="okrow warte">⛔ <span>{tuevSperrZeile}</span></div>}
+          <button className="btn-prim" disabled={busy || !!tuevSperre} onClick={senden}>
             {busy ? tt("Wird gesendet …") : "⛽ " + tt("Anfrage senden")}
           </button>
         </div>

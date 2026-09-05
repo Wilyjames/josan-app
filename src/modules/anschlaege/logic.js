@@ -369,3 +369,54 @@ export function offeneLeser(anschlag, lesungen, quellen = {}) {
 export function leserId(me) {
   return (me && (me.id || slug(me.name || ""))) || null;
 }
+
+// ------------------------------------------------------------
+//  05.09.2026 — S62, LA CELLULE DU WOCHENPLAN QUI N'EXISTAIT PAS.
+//
+//  Le cahier (SZENARIEN-100-TERRAIN.md l.2409) : « 11 h 05 — Jörg planifie
+//  Ionuț sur P-4103 le Lu 14.09 : le Wochenplan lui rappelle en bandeau
+//  “Unterweisung nicht bestätigt” — mais NE BLOQUE PAS la planification. »
+//  Tableau d'impact : « Wochenplan · bandeau d'avertissement sur Ionuț ·
+//  Kasten P-4103, ligne Ionuț · avertissement affiché, planification
+//  AUTORISÉE ». Signature d'échec nommée : « le bandeau du Wochenplan BLOQUE
+//  la planification (nommer n'est pas condamner) ».
+//
+//  MESURÉ : le mot « Unterweisung » n'existait NULLE PART dans `src/` — ni
+//  bandeau, ni règle, ni fonction. La cellule n'était pas « non lue », elle
+//  était absente : celui qui planifie ne savait pas, à l'endroit où il
+//  planifie, que l'homme n'a pas signé l'avis obligatoire.
+//
+//  AUCUNE RÈGLE NEUVE. Ce que « pas signé » veut dire est déjà écrit et déjà
+//  employé par trois écrans : l'avis me VISE (`sichtbarFuer` + `leserTokens`),
+//  il est ENCORE EN VIGUEUR (`istGueltig`), et ma signature porte sur le texte
+//  D'AUJOURD'HUI (`lesungGueltig`, S72). Une quatrième copie de ces trois
+//  tests aurait divergé au premier correctif ; celle-ci les APPELLE.
+//
+//  ET ELLE NE BLOQUE RIEN : c'est une fonction de LECTURE. Elle rend des
+//  noms, jamais un verdict — la planification ne lui demande pas la
+//  permission, elle lui demande de quoi prévenir.
+// ------------------------------------------------------------
+/** Qui, parmi ces personnes, doit encore signer un Aushang en vigueur ?
+ *
+ *  `personen` : [{ id, name, funktion }] — les gens planifiés sur ce Kasten.
+ *  `istSakra(m)` : reconnaît un Sakra, pour la Zielgruppe dédiée (même
+ *  fonction que celle passée à `anschlagEmpfaenger`).
+ *  @returns [{ id, name, anzahl }] — trié par nom, [] si tout est signé.
+ */
+export function offeneLesebestaetigungen(anschlaege, lesungen, personen = [],
+  { istSakra = () => false, jetzt = new Date() } = {}) {
+  const liste = alleAnschlaege(anschlaege).filter((a) => istGueltig(a, jetzt));
+  if (!liste.length) return [];
+  const out = [];
+  const gesehen = new Set();
+  for (const p of personen || []) {
+    const id = leserId(p);
+    if (!id || gesehen.has(id)) continue;
+    gesehen.add(id);
+    const tokens = leserTokens({ istSakra: !!istSakra(p) });
+    const anzahl = liste.filter((a) => sichtbarFuer(a, tokens)
+      && !hatGueltigGelesen(a, lesungen, id)).length;
+    if (anzahl) out.push({ id, name: (p && p.name) || id, anzahl });
+  }
+  return out.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+}

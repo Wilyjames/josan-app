@@ -1,4 +1,31 @@
 // ============================================================
+//  DOCTRINE — UNE RESTAURATION EST UN RETOUR DANS LE TEMPS, UNE PURGE SE
+//  REJOUE APRÈS (Wilfrid, décision n°24 du 05.09.2026, S39 « Backup et droit
+//  à l'effacement »).
+//
+//  LA QUESTION POSÉE. Un homme demande l'effacement de ses données ; la
+//  maison l'efface. Trois semaines plus tard, une restauration ramène la
+//  photo d'AVANT — et l'homme effacé est de retour. Fallait-il refuser la
+//  restauration, filtrer la photo, ou tenir un registre des purges ?
+//
+//  CE QUI EST TRANCHÉ, ET QUI VAUT POUR TOUT CE FICHIER :
+//   · une restauration REND l'état de la photo, entièrement et sans
+//     exception. Elle ne trie pas, elle ne filtre pas, elle ne « saute »
+//     personne : une photo qui ment sur un point ne vaut plus rien sur
+//     aucun autre, et un état à demi rendu n'est l'état d'aucun jour ;
+//   · une purge n'est donc PAS annulée par une restauration : elle est
+//     ANTÉRIEURE à l'état rendu, comme tout le reste du monde de la photo.
+//     Elle SE REJOUE APRÈS — c'est le geste d'effacement qu'on rejoue, pas
+//     la restauration qu'on ampute ;
+//   · celui qui restaure doit donc SAVOIR qu'il vient de remonter le temps :
+//     l'écran de restauration le rappelle en une phrase (DiagnoseView,
+//     section « Datensicherung »), et cette phrase se lit dans la langue du
+//     lecteur — `tt()` — parce qu'elle s'adresse à quelqu'un, pas au dépôt.
+//
+//  CE QUE CETTE DOCTRINE N'AUTORISE PAS : effacer sans trace. La purge se
+//  rejoue parce qu'elle est un GESTE, tracé au Verlauf comme tout geste ;
+//  sans sa ligne, personne ne saurait quoi rejouer.
+// ============================================================
 //  Sauvegarde & restauration complète du KV (Wortlaut : « restauration »).
 //  Réservé à l'Administrator (cockpit Diagnose). Rassemble TOUT l'état de
 //  l'application (données de planification + tous les sidecars state:*),
@@ -171,6 +198,64 @@ export const VOR_WIEDERHERSTELLUNG_KEY = "backup:vor_wiederherstellung:latest";
  *  Diagnose la rend en bandeau jusqu'à ce qu'une restauration aboutisse.
  *  Elle ne REFUSE rien : c'est une mémoire, pas une garde. */
 export const WIEDERHERSTELLUNG_ABBRUCH_KEY = "backup:wiederherstellung_abbruch";
+// ============================================================
+//  05.09.2026 · DÉCISION n°24 (S39) — LA RESTAURATION EFFAÇAIT LA LIGNE QUI
+//  DIT CE QU'IL FAUT REJOUER.
+//
+//  L'EN-TÊTE DE CE FICHIER POSE LA DOCTRINE, ET ELLE SE MORDAIT LA QUEUE :
+//  « la purge se rejoue parce qu'elle est un GESTE, tracé au Verlauf comme
+//  tout geste ; sans sa ligne, personne ne saurait quoi rejouer » (l.25-27).
+//  Or `state:eventlog` est dans `STATE_KEYS` : la restauration REND le journal
+//  de la photo, donc elle EFFACE toutes les lignes écrites depuis — y compris
+//  la ligne `dokument_endgueltig_geloescht` de la purge qu'elle vient de
+//  défaire. On ressuscitait le document ET on effaçait la preuve qu'il avait
+//  été effacé sur demande. Personne, le lendemain, ne pouvait savoir quoi
+//  rejouer : ni le dossier, ni la date, ni qui l'avait décidé.
+//
+//  CE QUI NE CHANGE PAS, et c'est le cœur de la décision : la restauration
+//  ne trie pas, ne filtre pas, ne « saute » personne. L'état rendu est celui
+//  de la photo, entièrement. On n'ampute pas la restauration — on RETIENT ce
+//  qu'elle défait, et on l'écrit dans la ligne du geste lui-même
+//  (`backup_wiederhergestellt`), qui s'écrit APRÈS le journal restauré et qui
+//  survit donc à l'écrasement. Celui qui relit la restauration lit, sur la
+//  même ligne, ce qu'il doit rejouer.
+//
+//  CE QU'ON RETIENT, ET RIEN D'AUTRE : les effacements DÉFINITIFS — ceux qui
+//  exercent un droit (Art. 17 DSGVO, `dokumentEndgueltigLoeschen`,
+//  verwaltung/repository.js l.694). Une suppression ordinaire va à la
+//  corbeille : la restauration la défait comme elle défait tout le reste du
+//  monde de la photo, et personne n'a de devoir légal à la rejouer. Confondre
+//  les deux noierait la seule liste qui compte.
+// ============================================================
+const EVENTLOG_KEY = "state:eventlog";
+/** Les codes de Verlauf qui exercent un droit à l'effacement — ceux dont le
+ *  rejeu après une restauration est un DEVOIR, pas un choix. Un code neuf
+ *  entre ici ET dans `verlauf/aktionen.js#AKTION_LABEL`, jamais ailleurs. */
+export const LOESCHRECHT_AKTIONEN = ["dokument_endgueltig_geloescht"];
+/** Les effacements définitifs que la photo NE CONNAÎT PAS — donc ceux que la
+ *  restauration est en train de défaire. Pure, sans I/O : le banc l'éprouve
+ *  sans base ni réseau.
+ *  @param jetzt        `state:eventlog` d'aujourd'hui
+ *  @param ausDerPhoto  `keys["state:eventlog"]` de la photo (peut manquer)
+ *  @returns [{ id, ts, aktion, ref, akteur, name }] — jamais le contenu de la
+ *           pièce : la liste dit QUOI rejouer, elle ne ressuscite rien. */
+export function loeschungenNachDerPhoto(jetzt, ausDerPhoto, aktionen = LOESCHRECHT_AKTIONEN) {
+  const codes = new Set(aktionen);
+  // Une photo SANS journal ne connaît rien, une photo au journal vide non
+  // plus : les deux cas tombent au même endroit, sans exception à écrire.
+  const bekannt = new Set((Array.isArray(ausDerPhoto) ? ausDerPhoto : [])
+    .map((e) => e && e.id).filter(Boolean));
+  return (Array.isArray(jetzt) ? jetzt : [])
+    .filter((e) => e && codes.has(e.aktion) && !(e.id && bekannt.has(e.id)))
+    .map((e) => ({
+      id: e.id || null, ts: e.ts || null, aktion: e.aktion,
+      ref: e.ref == null ? null : e.ref,
+      akteur: e.akteur || null,
+      // Le dossier concerné quand la trace le nomme — jamais le nom du fichier
+      // ni son contenu (Art. 9 : le sensible ne remonte pas au Verlauf).
+      name: (e.details && (e.details.mitarbeiter || e.details.name)) || null,
+    }));
+}
 /** 05.09.2026, S13 (« ein geschlossener Monat, den man aufbrechen will ») —
  *  LE GESTE LE PLUS LOURD DE LA PAIE N'AVAIT AUCUN FILET.
  *
@@ -1048,6 +1133,14 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     catch (e) { console.warn("[backup] Schnappschuss vor der Wiederherstellung", e); }
   }
   const keys = obj.keys || {};
+  // Décision n°24 (S39) — CE QUE CETTE RESTAURATION VA DÉFAIRE, retenu AVANT
+  // que le journal de la photo n'écrase celui d'aujourd'hui. La liste voyage
+  // ensuite dans la ligne du geste, écrite après le plan (voir plus bas).
+  // Best effort : une lecture du journal qui tombe ne fait pas tomber une
+  // restauration — mais on le DIT, on ne l'avale pas.
+  let zuWiederholen = [];
+  try { zuWiederholen = loeschungenNachDerPhoto(await sGet(EVENTLOG_KEY, []), keys[EVENTLOG_KEY]); }
+  catch (e) { console.warn("[backup] Löschungen seit der Momentaufnahme nicht lesbar", e); }
   const neuerIndex = Array.isArray(keys["plan:index"]) ? keys["plan:index"] : [];
   // Les semaines d'AUJOURD'HUI qui ne sont pas dans la photo : elles partent.
   const alterIndex = await sGet("plan:index", []);
@@ -1168,7 +1261,14 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   }
   try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
     akteur: String(wer || "").trim() || null,
-    details: { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, erstelltAm: obj.erstelltAm || null, welt: obj.welt || null } }); }
+    details: { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, erstelltAm: obj.erstelltAm || null, welt: obj.welt || null,
+      // Décision n°24 : la restauration a REMIS ces pièces effacées sur
+      // demande, et le journal qui les nommait vient d'être écrasé par celui
+      // de la photo. Cette ligne-ci, écrite après, est la seule qui les porte
+      // encore : elle dit ce qui reste à rejouer. Absente quand il n'y a rien
+      // à rejouer — un champ vide sur toutes les restaurations du monde
+      // rendrait celle qui compte illisible.
+      ...(zuWiederholen.length ? { zuWiederholendeLoeschungen: zuWiederholen } : {}) } }); }
   catch { /* best effort */ }
   // La restauration a ABOUTI : la coupure d'avant n'a plus rien à dire. On ne
   // l'efface QUE si elle existe — une écriture inutile après `plan:index`
@@ -1179,7 +1279,13 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   await wiederherstellungGlocke({
     titel: "Wiederherstellung",
     text: `${n} Schlüssel · ${neuerIndex.length} Wochen`
-      + (obj.erstelltAm ? ` — Stand vom ${new Date(obj.erstelltAm).toLocaleString("de-DE")}` : ""),
+      + (obj.erstelltAm ? ` — Stand vom ${new Date(obj.erstelltAm).toLocaleString("de-DE")}` : "")
+      // Décision n°24 : la chefin apprend au même instant qu'un droit à
+      // l'effacement vient d'être défait, et combien de fois. Le détail est
+      // sur la ligne de Verlauf que la cloche pointe déjà (ziel: verlauf).
+      + (zuWiederholen.length
+        ? ` — ${zuWiederholen.length} Löschung(en) auf Wunsch sind wieder da und müssen erneut ausgeführt werden`
+        : ""),
     prioritaet: "wichtig", typ: "backup_wiederhergestellt", wer,
   });
   return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length };

@@ -286,13 +286,20 @@ describe("⑥ le mois ne se verrouille pas parce qu'on a donné une Aufgabe", ()
     const nach = await holen(t.id);
     expect(todoZusammenfassung([nach]).offen).toBe(1);
     expect(istUeberfaellig(nach, new Date("2026-09-20T12:00:00.000Z"))).toBe(false);
-    // 05.09 — CE QUE CE BANC CONSTATE SANS TRANCHER (rendu dans `offen`) :
-    // `istUeberfaellig` lit `deadline` (22.09) et JAMAIS
-    // `organisationDeadline` (21.09) — la Frist acceptée n'est donc opposable
-    // sur aucun compteur. Le scénario dit « la deadline officielle devient le
-    // 21.09 » ; la maison, elle, garde deux dates distinctes et n'en oppose
-    // qu'une. Décision de fond : elle appartient à Wilfrid, pas à ce banc.
-    expect(istUeberfaellig(nach, new Date("2026-09-21T23:00:00.000Z"))).toBe(false);
+    // 05.09 — LA QUESTION QUE CE BANC AVAIT RENDUE À WILFRID EST TRANCHÉE :
+    // DÉCISION n°22, « Deux Fristen (S64) : L'ACCEPTÉE est opposable aux
+    // compteurs et au tri ». Le banc constatait que `istUeberfaellig` ne lisait
+    // que `deadline` (22.09) et jamais `organisationDeadline` (21.09) — 24 h à
+    // 48 h de retard invisible sur tous les compteurs. La règle vit désormais
+    // en un seul endroit (`massgeblicheFrist`) : tant que l'organisation n'est
+    // que `vorgeschlagen`, la date du demandeur tient ; ACCEPTÉE, les deux
+    // parties ont signé la même date, et c'est elle qui compte.
+    expect(istUeberfaellig(nach, new Date("2026-09-21T23:00:00.000Z")),
+      "la Frist acceptée (21.09) est opposable — décision 22").toBe(true);
     expect(istUeberfaellig(nach, new Date("2026-09-23T12:00:00.000Z"))).toBe(true);
+    // …et tant qu'elle n'est que PROPOSÉE, la date du demandeur tient seule.
+    expect(istUeberfaellig({ ...nach, organisationStatus: "vorgeschlagen" },
+      new Date("2026-09-21T23:00:00.000Z")),
+    "une date que le demandeur n'a pas signée n'oppose rien").toBe(false);
   });
 });

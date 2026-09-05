@@ -41,6 +41,13 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
+// DÉCISION n°11 DE WILFRID (05.09.2026, ENTSCHEIDUNGEN-26) — la porte refuse
+// une demande de carburant qui cite un véhicule sans TÜV valable. La règle vit
+// dans le Fuhrpark (c'est le droit de rouler du VÉHICULE, et l'homme doit lire
+// le même mot aux trois portes) ; ici on la POSE sur la porte. Aucun cycle
+// neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
+// `fuhrpark/logic.js`.
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
 import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken } from "./logic.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
@@ -366,6 +373,66 @@ async function torPruefen(anfrage) {
 }
 
 // ============================================================
+//  DÉCISION n°11 DE WILFRID (05.09.2026) — LA TROISIÈME PORTE DU DÉPÔT :
+//  PAS DE CARBURANT POUR UNE VOITURE QUI N'A PAS LE DROIT DE ROULER.
+//
+//  Le récit (S44, lun. 07.09, 08:02) : « Kowalski dépose une KraftstoffAnfrage
+//  en désignant P-FZ-HAN-JS-207 comme véhicule du trajet. LA PORTE REFUSE et
+//  nomme le manque : le véhicule n'a pas de TÜV valable. Il recommence avec
+//  -412 : accepté. » Signature d'échec du scénario : « la Kraftstoff-Anfrage
+//  passe sur un véhicule sans TÜV ».
+//
+//  ÉTAT MESURÉ LE 05.09 (44.fix.json) : `einreichen` n'avait AUCUNE garde TÜV
+//  — l'écran avertissait deux fois sur la même ligne, le véhicule restait
+//  choisissable et la demande partait. La question a été posée à Wilfrid avec
+//  la doctrine contraire en regard (Q27 : « signaler sans refuser ») ; il a
+//  tranché POUR le refus, en gardant Q27 pour les surfaces comptables.
+//
+//  TROIS CHOSES, DANS CET ORDRE, ET C'EST VOULU :
+//  ① la TRACE (n°158) — un refus est un acte : il se relit, avec le véhicule,
+//    sa date de TÜV et l'homme qui a demandé. Le tableau Verlauf de S44 le
+//    nomme : « refus tracé pour -207 ».
+//  ② la CLOCHE au FUHRPARK, jamais au Mitarbeiter — lui lit le refus en face,
+//    à l'instant ; le Fuhrpark, lui, apprend qu'un homme a essayé de partir
+//    avec une voiture interdite de route, et c'est à lui de la ranger.
+//    (S44, ligne Notifications : « au Fuhrpark + Direction, PAS au
+//    Mitarbeiter ».)
+//  ③ le REFUS, qui porte le Kennzeichen ET la date, en clair.
+//
+//  LE DOUTE NE REFUSE JAMAIS (même règle que `monatsTor` et `torPruefen`) :
+//  pas de véhicule nommé (le type suffit, ou c'est une voiture privée),
+//  véhicule inconnu du parc, magasin illisible → on laisse passer. Bloquer
+//  sur une panne de lecture retiendrait le remboursement de frais réels.
+// ============================================================
+async function tuevTor(anfrage) {
+  const fzId = anfrage && anfrage.fahrzeugId;
+  if (!fzId) return;
+  let fahrzeuge;
+  try {
+    const S = await sGet(FUHRPARK_KEY, null);
+    fahrzeuge = Array.isArray(S) ? S : ((S && S.fahrzeuge) || []);
+  } catch { return; } // magasin illisible : on ne fabrique pas un interdit
+  const f = (fahrzeuge || []).find((x) => x && x.id === fzId);
+  if (!f) return; // véhicule inconnu du parc : rien à juger ici
+  const sperre = tuevAnfrageSperre(f);
+  if (!sperre) return;
+  await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_tuev_abgelehnt",
+    ref: fzId, vorher: null, nachher: "abgelehnt",
+    grund: tuevAnfrageSperrText(sperre),
+    details: { mitarbeiter: clean(anfrage.name) || anfrage.maId || null,
+      fahrzeug: sperre.kennzeichen, tuevBis: f.tuevBis || null,
+      tuevSeit: sperre.datum, tage: sperre.tage,
+      betrag: anfrage.betragVorschlag == null ? null : euro(anfrage.betragVorschlag) } });
+  await melde({ an: "dispo:fuhrpark", typ: "fahrzeug_tuev", prioritaet: "hoch",
+    id: "fz-tuev-anfrage:" + fzId,
+    titel: "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen",
+    text: `${sperre.kennzeichen || "Fahrzeug"} — ${sperre.wort} ${sperre.datum}.`
+      + ` ${clean(anfrage.name) || "Ein Mitarbeiter"} wollte damit fahren.`,
+    ziel: { view: "fzliste" } });
+  throw new Error(tuevAnfrageSperrText(sperre));
+}
+
+// ============================================================
 //  Backend KV — sidecar state:fuelreq (source de lecture partout)
 // ============================================================
 const kv = {
@@ -423,6 +490,11 @@ const kv = {
     // neuf à juger. Ce qui suit ne concerne donc que les demandes NEUVES.
     // Une Besonderheit (`schichtId: null`) se passe de Schicht : rien à juger.
     await torPruefen(anfrage);
+    // DÉCISION n°11 (05.09.2026) : et le VÉHICULE, après la Schicht. Même
+    // place que `torPruefen` — APRÈS l'idempotence : un rejeu d'outbox rend
+    // l'enregistrement existant et n'a rien de neuf à juger ; le refuser
+    // ferait sonner le Fuhrpark une seconde fois pour un geste déjà jugé.
+    await tuevTor(anfrage);
     const neu = {
       id: uid(), status: "eingereicht",
       createdAt: new Date().toISOString(),

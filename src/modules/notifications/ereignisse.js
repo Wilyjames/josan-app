@@ -187,15 +187,34 @@ export function baustelleStorniertNotif(maId, baustelle, status, ziel = {}, grun
   const bs = baustelle || "—";
   const label = stornoLabel(status);
   // Un Ausfall PAYÉ n'est pas une Baustelle stornée : c'est une journée que
-  // la maison paie et où l'homme ne doit pas se déplacer. Les deux titres
-  // sont des clés DÉJÀ traduites dans les cinq langues — la cloche ne gagne
-  // aucun mot muet (n°163 ⑤/⑫).
-  const bezahlt = clean(status) === "Ausfallschicht bezahlt";
+  // la maison paie et où l'homme ne doit pas se déplacer (S17).
+  // ------------------------------------------------------------------
+  //  05.09.2026 · S63 — ET « AUSFALL · UNBEZAHLT » N'EST PAS « STORNIERT »
+  //  NON PLUS.
+  //
+  //  Le S17 avait déjà séparé le PAYÉ du reste (ci-dessus) ; il restait DEUX
+  //  faits sous un seul titre. Le tableau d'impact de S63 les distingue mot
+  //  pour mot — « Wochenplan | statut du jour | `Ausfall` (non payé), pas
+  //  `Storniert` » — et ce n'est pas de la sémantique : `meldungenGruppieren`
+  //  groupe les cloches PAR TITRE. Un jour où le chantier est annulé et un
+  //  jour où l'homme n'est pas venu se rangeaient sous « 2× Baustelle
+  //  storniert », et il ne pouvait plus lire lequel était lequel — alors que
+  //  l'un est une décision du client et l'autre un constat qui le concerne,
+  //  lui, et qui lui coûte une journée.
+  //
+  //  Le titre est donc CELUI DU STATUT (`stornoLabel`, l'autorité déjà en
+  //  place) dès que le statut appartient à la famille Ausfall ; « Baustelle
+  //  storniert » reste au seul `Storniert`, où il dit vrai. Les trois clés
+  //  — « Ausfall · bezahlt », « Ausfall · unbezahlt », « Ausfall ·
+  //  Entscheidung offen » — sont DÉJÀ au catalogue dans les cinq langues :
+  //  la cloche ne gagne aucun mot muet (n°163 ⑤/⑫).
+  // ------------------------------------------------------------------
+  const ausfall = /^Ausfallschicht/i.test(clean(status));
   return {
     an: "ma:" + maId,
     typ: "baustelle_storniert",
     prioritaet: "wichtig",
-    titel: bezahlt ? "Ausfall · bezahlt" : "Baustelle storniert",
+    titel: ausfall ? label : "Baustelle storniert",
     text: `${bs} — ${label}. Dieser Einsatz findet nicht statt.`
       + (g ? ` Grund: ${g}` : ""),
     // Les morceaux, traduits chez le lecteur. `label` sépare les deux hommes

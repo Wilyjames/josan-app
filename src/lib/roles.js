@@ -880,9 +880,72 @@ export const SCHREIB_BEREICHE = {
   lohn: { label: "Lohn-Freigabe", standard: ["master", "chefin", "lohn"] },
   lohn_abzuege: { label: "Lohnabzüge", standard: ["master", "chefin", "lohn"] },
   lohn_export: { label: "Lohn-Export", standard: ["master", "chefin", "lohn"] },
+  // ------------------------------------------------------------
+  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « il doit y avoir un suivi ou
+  //  un systeme de classement des Berichte recus — QUI NE PEUVENT ETRE LUS
+  //  QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
+  //
+  //  CE QUI ETAIT MESURE. `BERICHT_LESER` (koordination/logic.js) portait la
+  //  liste `["chefin","master","teamleiter"]` RECOPIEE a cote de la porte —
+  //  la meme faute que `LN_ENTSCHEIDER_STANDARD` et `EINSATZ_FREIGABE_ROLLEN`
+  //  avant la ronde 7. Trois consequences : (a) la Geschaeftsfuehrung ne
+  //  pouvait ni ouvrir ni fermer ce droit ; (b) `koordinationRepository`
+  //  ne FILTRAIT rien — `uebersicht()` rendait les rapports de toutes les
+  //  Abteilungen a qui appelait ; (c) la PIECE JOINTE d'un Bericht n'avait
+  //  donc aucune garde non plus.
+  //
+  //  LA LISTE EST UNE MESURE, PAS UN ARBITRAGE : elle est EXACTEMENT
+  //  `BERICHT_LESER`, a l'ordre pres (master en tete, comme partout dans
+  //  cette table) — et c'est mot pour mot le « standard master, chefin,
+  //  teamleiter » de l'ordre du 05.09. Personne ne gagne ni ne perd un droit
+  //  ce matin ; ce qui change, c'est que le droit devient LISIBLE, REGLABLE,
+  //  et surtout OPPOSABLE a la porte de lecture.
+  //
+  //  C'est un droit de LIRE dans une table de droits d'ECRITURE, et c'est
+  //  voulu : `SCHREIB_BEREICHE` est la seule matrice que la Geschaeftsfuehrung
+  //  regle a l'ecran (Stammdaten › Schreibrechte) ; un second tableau pour un
+  //  seul domaine serait une deuxieme verite. Et lire un Bericht ECRIT :
+  //  le statut, le « gelesen von … », l'accuse de reception chez l'auteur.
+  //  `unentziehbar("berichte_lesen")` protege du coup master + chefin +
+  //  teamleiter (Q9).
+  // ------------------------------------------------------------
+  berichte_lesen: { label: "Berichte lesen", standard: ["master", "chefin", "teamleiter"] },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
 export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];
+
+// ------------------------------------------------------------
+//  05.09.2026 · S35, LE RÉSIDU — LE RÉGIME DOCUMENTAIRE AVAIT UNE PORTE,
+//  ET LE BLOB QUI LE PORTE N'EN AVAIT AUCUNE.
+//
+//  MESURÉ, et laissé ouvert par le rendu du 04.09 (35.fix.json, `offen` ②) :
+//  « `stammdatenSchreiben` (src/lib/lohnsaetze.js, fichier de la PAIE) n'a
+//  aucune garde de rôle sur le blob ». `dokumentRegelSetzen` garde le geste de
+//  l'écran ; mais `app:stammdaten` PORTE `dokumentRegel`, et quiconque déposait
+//  le blob entier — par un autre écran, par un rejeu, par le réseau — écrivait
+//  le régime sans passer devant elle. C'est n°403 mot pour mot : « la porte
+//  écran n'est pas la porte réseau ».
+//
+//  LA LISTE VIT ICI PARCE QUE DEUX PORTES LA LISENT MAINTENANT : la porte du
+//  régime (`modules/verwaltung/repository.js`, qui la ré-exporte sous son nom
+//  d'hier) et la porte du blob (`lib/lohnsaetze.js`). Une lib ne peut pas
+//  importer un module ; recopier la liste en aurait fait deux, et deux listes
+//  de droits finissent toujours par diverger — la leçon du §14.2.
+//  ELLE NE CHANGE PAS D'UN NOM : c'est EXACTEMENT `DOKUMENTREGEL_ROLLEN` du
+//  04.09, déplacée. Personne ne gagne ni ne perd un droit ce jour.
+//
+//  POURQUOI PAS `DARF_RECHTE_AENDERN` (que la consigne nomme en raccourci) :
+//  il vaut master · chefin · teamleiter, et la Verwaltung en est ABSENTE — or
+//  c'est elle que S35 envoie basculer le régime à 20 h 50, et c'est son métier.
+//  La garder ici rendrait à la Verwaltung le mur que la réparation du 04.09 a
+//  précisément abattu (S35, rouge ③). L'Einsatzleitung, elle, reste dehors :
+//  c'est le refus que le scénario attend d'elle.
+// ------------------------------------------------------------
+export const DOKUMENTREGEL_ROLLEN = ["master", "chefin", "teamleiter", "verwaltung"];
+
+/** Qui décide du régime documentaire (`dokumentRegel`) — écran ET réseau. */
+export const darfDokumentRegel = (drole) =>
+  DOKUMENTREGEL_ROLLEN.includes(String(drole == null ? "" : drole).trim());
 
 /** Liste effective pour un domaine : surcharge si valable, sinon standard. */
 export function schreibRollen(bereich, overrides) {

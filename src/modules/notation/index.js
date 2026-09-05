@@ -7,10 +7,19 @@
 // ============================================================
 export { default as StellungnahmeBereich } from "./components/StellungnahmeBereich.jsx";
 export { default as StellungnahmeBanner } from "./components/StellungnahmeBanner.jsx";
-export { useNotation } from "./hooks.js";
+// 05.09.2026 (ÉCART ABBILDUNG) — L'ÉCRAN DU TÉLÉPHONE : le Mitarbeiter répond
+// lui-même, par une lecture ÉTROITE qui ne charge PAS le magasin des notes
+// chez lui (Wortlaut n°32 / n°205 / S65).
+export { default as MaStellungnahme } from "./components/MaStellungnahme.jsx";
+export { useNotation, useMeineStellungnahmen } from "./hooks.js";
 export { notationRepository, notationBackend, seedeDemoNotation, NOTATION_KEY } from "./repository.js";
 export {
   NOTE_START, BEWERTUNG_QUELLE, AUTO_QUELLEN, DELTA_STANDARD,
+  // 05.09.2026 — décision n°20 de Wilfrid : la ponctualité QUITTE AUTO_QUELLEN
+  // et devient une proposition qu'un homme tranche. Ce qu'un module ne montre
+  // pas à sa porte n'existe pas pour ses voisins — et c'est un banc voisin
+  // (`agenten-axe-r20-t-frontieres`) qui lit cette liste-ci.
+  VORSCHLAG_QUELLEN, VORSCHLAG_STATUS, offeneVorschlaege, vorschlagEntscheidungFehler,
   noteSumme, zuverlaessigkeitWert, objektiveNote, objektiveNoteAusQuoten, antwortQuote,
   NOTE_FARBE, noteStufe100, noteSichtbar, puenktlichkeitDelta,
   STELLUNGNAHME_STATUS, stellungnahmeFehler, offeneStellungnahmen,

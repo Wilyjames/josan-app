@@ -24,6 +24,10 @@ import {
   bewertungKorrekturFehler, bewertungMonat,
   // 05.09.2026 — S65 : la réponse du Mitarbeiter revient DANS l'affaire.
   stellungnahmeAntwortFehler, unbeantwortetVon,
+  // 05.09.2026 — décision n°20 : la ponctualité est une PROPOSITION jugée par
+  // un humain. `vorschlagEntscheiden` (l.409) appelait cette porte de logic.js
+  // sans que la vague coupée en ait posé l'import.
+  vorschlagEntscheidungFehler,
 } from "./logic.js";
 // 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
 // photographié ne se réécrit pas par la bande (règle posée par Wilfrid).
@@ -45,7 +49,11 @@ const uid = () =>
     ? crypto.randomUUID()
     : "no-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { bewertungEreignisse: [], stellungnahmen: [], regeln: null };
+// 05.09.2026 — décision 20 : `notenVorschlaege` est le bac des points de note
+// CONSTATÉS PAR LA MACHINE ET PAS ENCORE DÉCIDÉS. Il vit dans la même clé que
+// les événements — donc il part avec eux dans une sauvegarde, et un magasin
+// d'avant ce jour le rend vide (aucune note existante ne bouge).
+const LEER = { bewertungEreignisse: [], stellungnahmen: [], regeln: null, notenVorschlaege: [] };
 
 // ============================================================
 //  n°204 — LE RETOUR NE REPRENAIT RIEN DE CE QU'IL AVAIT DIT.
@@ -150,6 +158,9 @@ const kv = {
   async uebersicht() {
     const S = norm(await sGet(NOTATION_KEY, null));
     return { bewertungEreignisse: S.bewertungEreignisse, stellungnahmen: S.stellungnahmen,
+      // décision 20 — l'écran doit pouvoir MONTRER « vorgeschlagen » : une
+      // proposition qu'aucun écran ne rend serait une décision jamais prise.
+      notenVorschlaege: S.notenVorschlaege || [],
       regeln: notationRegelnMitStandard(S.regeln), regelnEigen: !!S.regeln };
   },
 
@@ -288,39 +299,172 @@ const kv = {
   //  le verrou du mois et la cloche. Elle ne juge pas — elle retire ce qu'un
   //  fait annulé avait posé, et elle le dit au Verlauf (n°158).
   // ============================================================
+  //  05.09.2026 — DÉCISION n°20 : ELLE RETIRE LES DEUX. Depuis que le retard
+  //  se PROPOSE avant d'être posé, un pointage annulé peut avoir laissé
+  //  derrière lui un point de note (la proposition avait été acceptée) ET/OU
+  //  une proposition encore ouverte. Retirer l'un sans l'autre laisserait
+  //  l'Einsatzleitung devant une question à trancher sur un fait qui n'existe
+  //  plus — la faute exacte que cette porte a été écrite pour éviter.
+  //  `entfernt` compte tout ce qui est retiré ; `punkte`, LES POINTS RENDUS À
+  //  LA NOTE — donc zéro quand rien n'avait encore été décidé.
   async puenktlichkeitStornieren(refId) {
     const ref = typeof refId === "object" && refId ? (refId.refId || refId.checkinId) : refId;
-    if (!ref) return { entfernt: 0, punkte: 0 };
+    if (!ref) return { entfernt: 0, punkte: 0, vorschlaege: 0 };
     const S = norm(await sGet(NOTATION_KEY, null));
     const weg = S.bewertungEreignisse.filter(
       (e) => e && e.quelle === "puenktlichkeit" && e.refId === ref);
-    if (!weg.length) return { entfernt: 0, punkte: 0 };
+    const vorSchlaege = (S.notenVorschlaege || []).filter(
+      (v) => v && v.quelle === "puenktlichkeit" && v.refId === ref);
+    if (!weg.length && !vorSchlaege.length) return { entfernt: 0, punkte: 0, vorschlaege: 0 };
     const bleibt = S.bewertungEreignisse.filter((e) => !weg.includes(e));
-    await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt });
+    const bleibtV = (S.notenVorschlaege || []).filter((v) => !vorSchlaege.includes(v));
+    await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt, notenVorschlaege: bleibtV });
     // §1 : ancien → nouveau. Ce qui change, c'est le TOTAL de points de cet
     // homme — l'état qu'on relira dans six mois pour expliquer sa note.
-    const maId = weg[0].mitarbeiterId;
+    const maId = (weg[0] || vorSchlaege[0]).mitarbeiterId;
     const total = (liste) => liste
       .filter((x) => x.mitarbeiterId === maId)
       .reduce((s, x) => s + (+x.delta || 0), 0);
     const punkte = weg.reduce((s, e) => s + (+e.delta || 0), 0);
     await spure({ aktion: "puenktlichkeit_storniert", ref,
       vorher: String(total(S.bewertungEreignisse)), nachher: String(total(bleibt)),
-      details: { mitarbeiterId: maId, entfernt: weg.length, punkte,
-        notiz: weg[0].notiz || null } });
-    return { entfernt: weg.length, punkte, mitarbeiterId: maId };
+      details: { mitarbeiterId: maId, entfernt: weg.length + vorSchlaege.length, punkte,
+        vorschlaege: vorSchlaege.length,
+        notiz: (weg[0] || vorSchlaege[0]).notiz || null } });
+    // Une question posée sur un fait annulé ne reste pas posée (même règle que
+    // partout dans ce module) : la cloche de chaque proposition retirée tombe.
+    for (const v of vorSchlaege) {
+      try { await notificationsRepository.zurueckziehen("notenvorschlag:" + v.id); }
+      catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
+    }
+    return { entfernt: weg.length + vorSchlaege.length, punkte, mitarbeiterId: maId,
+      vorschlaege: vorSchlaege.length };
   },
 
-  /** Événement de ponctualité déduit d'un check-in (retard en minutes),
-   *  au barème réglé par l'entreprise. */
-  async puenktlichkeitBuchen({ mitarbeiterId, minutenVerspaetung, refId }) {
+  // ============================================================
+  //  05.09.2026 — DÉCISION 20 DE WILFRID (S65), CONTRE LA RECOMMANDATION DE
+  //  LA SESSION : **LE RETARD SE PROPOSE, IL NE SE BOOKE PLUS.**
+  //
+  //  CE QUE CETTE PORTE FAISAIT : appelée en cascade par
+  //  `antraege#checkinBuchen` (l.1218) et `checkinKorrigieren` (l.1294), elle
+  //  écrivait le delta DANS LA NOTE, à l'instant du pointage, sans qu'aucune
+  //  main ne l'ait voulu. Un homme dont le téléphone n'avait pas de réseau
+  //  perdait cinq points avant que quiconque ait pu l'entendre — signature
+  //  d'échec de S65, mot pour mot : « la note tombe à 96 AVANT toute
+  //  décision humaine ».
+  //
+  //  CE QU'ELLE FAIT MAINTENANT : elle écrit une PROPOSITION. Le fait mesuré
+  //  est gardé entier (les minutes, la Schicht, le barème du jour, donc le
+  //  delta qui SERAIT posé), et il attend un OK humain — `ereignisEntscheiden`
+  //  ci-dessous. Tant que personne n'a tranché, la note ne bouge pas d'un
+  //  point : c'est exactement le régime de la Schuldfrage depuis le 08.08.
+  //
+  //  IDEMPOTENTE PAR `refId` : un check-in rejoué (retour de réseau, second
+  //  clic) ne fait pas deux propositions du même retard — la première est
+  //  RÉÉCRITE tant qu'elle est encore ouverte, jamais dupliquée. Une
+  //  proposition DÉJÀ TRANCHÉE, elle, ne se rouvre pas dans le dos de celui
+  //  qui l'a tranchée : la correction du pointage passe par
+  //  `puenktlichkeitStornieren`, qui retire les deux.
+  //
+  //  BONUS COMPRIS. Un pointage à l'heure vaut +1 au barème standard : c'est
+  //  un point de note comme un autre, et il se décide comme les autres. La
+  //  maison ne fait pas descendre une note sans décision et monter sans.
+  // ============================================================
+  async puenktlichkeitBuchen({ mitarbeiterId, minutenVerspaetung, refId, baustelle, am }) {
+    if (!mitarbeiterId) throw new Error("Mitarbeiter fehlt");
     const S = norm(await sGet(NOTATION_KEY, null));
-    return kv.bewertungHinzufuegen({
-      mitarbeiterId, quelle: "puenktlichkeit",
-      delta: puenktlichkeitDelta(minutenVerspaetung, S.regeln),
+    const liste = S.notenVorschlaege || [];
+    const minuten = +minutenVerspaetung || 0;
+    const delta = puenktlichkeitDelta(minutenVerspaetung, S.regeln);
+    const alt = refId ? liste.find((v) => v && v.quelle === "puenktlichkeit" && v.refId === refId) : null;
+    if (alt && alt.status !== "vorgeschlagen") return alt;
+    const neu = {
+      id: (alt && alt.id) || uid(), mitarbeiterId, quelle: "puenktlichkeit",
+      delta, minutenVerspaetung: minuten,
       refTabelle: "checkins", refId: refId || null,
-      notiz: `Check-in: ${(+minutenVerspaetung || 0) <= 0 ? "pünktlich" : (+minutenVerspaetung) + " Min. später"}`,
-    });
+      baustelle: clean(baustelle) || null, am: am || null,
+      notiz: `Check-in: ${minuten <= 0 ? "pünktlich" : minuten + " Min. später"}`,
+      status: "vorgeschlagen", createdAt: (alt && alt.createdAt) || jetzt(),
+      entschiedenAm: null, entschiedenVon: null, begruendung: null, ereignisId: null,
+    };
+    await sSet(NOTATION_KEY, { ...S,
+      notenVorschlaege: alt ? liste.map((v) => (v.id === alt.id ? neu : v)) : [...liste, neu] });
+    // n°158 — une écriture sans trace est une faute, même quand elle ne
+    // change encore aucune note. Ce qui change ici, c'est le NOMBRE de
+    // décisions en attente : c'est l'état qu'on relira.
+    const offenVorher = liste.filter((v) => v && v.status === "vorgeschlagen").length;
+    await spure({ aktion: "notenvorschlag_erstellt", ref: neu.id,
+      vorher: String(offenVorher), nachher: String(alt ? offenVorher : offenVorher + 1),
+      details: { mitarbeiterId, quelle: "puenktlichkeit", delta,
+        minutenVerspaetung: minuten, refId: neu.refId, erneuert: !!alt } });
+    // La décision appartient à l'Einsatzleitung : sans cloche, la proposition
+    // dormirait dans un écran que personne n'a de raison de rouvrir — et
+    // « proposition puis décision » se lirait « proposition puis rien ».
+    // Le Mitarbeiter n'en reçoit AUCUNE (Wortlaut n°32 : la note est interne).
+    try {
+      await notificationsRepository.sende({
+        an: "dispo:einsatzleiter", typ: "notenvorschlag_offen", prioritaet: "wichtig",
+        id: "notenvorschlag:" + neu.id,
+        titel: "Notenpunkt vorgeschlagen",
+        text: `${neu.notiz} — ${delta > 0 ? "+" : ""}${delta} · zu entscheiden.`,
+        ziel: { view: "notation" },
+      });
+    } catch (e) { console.warn("[notation] notification", e); }
+    return neu;
+  },
+
+  // ============================================================
+  //  L'AUTRE MOITIÉ DE LA DÉCISION 20 : LA MAIN QUI TRANCHE.
+  //
+  //  Même forme que `schuldEntscheiden` (08.08.2026) — un motif obligatoire
+  //  pour ce qui COÛTE, rien à justifier pour ce qui acquitte ; l'auteur, la
+  //  date, l'ancien → nouveau au Verlauf. Accepter POSE l'événement par la
+  //  porte normale (`bewertungHinzufuegen`, qui trace son propre ancien →
+  //  nouveau de points) ; refuser n'écrit aucun point et garde la
+  //  proposition, marquée `abgelehnt` : un constat refusé reste un constat,
+  //  on ne l'efface pas de l'histoire.
+  //
+  //  RÉVERSIBLE, comme la Schuldfrage : re-décider un point déjà accepté
+  //  retire l'événement qu'il avait posé (`bewertungZuruecknehmen`) — « une
+  //  note punie pour une faute non établie est pire qu'une note trop douce ».
+  // ============================================================
+  async ereignisEntscheiden({ id, entscheidung, begruendung, wer }) {
+    const fehler = vorschlagEntscheidungFehler({ entscheidung, begruendung });
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const v = (S.notenVorschlaege || []).find((x) => x && x.id === id);
+    if (!v) throw new Error("Vorschlag nicht gefunden");
+    if (v.status === entscheidung) return v;
+    // Un point déjà posé par une acceptation précédente tombe d'abord : sans
+    // cela, accepter puis refuser laisserait le malus debout sans décision.
+    if (v.status === "angenommen" && v.ereignisId)
+      await kv.bewertungZuruecknehmen({ mitarbeiterId: v.mitarbeiterId,
+        quelle: "puenktlichkeit", refId: v.refId });
+    let ereignisId = null;
+    if (entscheidung === "angenommen") {
+      const e = await kv.bewertungHinzufuegen({
+        mitarbeiterId: v.mitarbeiterId, quelle: "puenktlichkeit", delta: v.delta,
+        refTabelle: v.refTabelle || "checkins", refId: v.refId || null,
+        notiz: `${v.notiz} — angenommen: ${clean(begruendung)}`,
+        erstelltVon: wer || null,
+      });
+      ereignisId = (e && e.id) || null;
+    }
+    const S2 = norm(await sGet(NOTATION_KEY, null));
+    const neu = { ...v, status: entscheidung, entschiedenAm: jetzt(),
+      entschiedenVon: wer || null, begruendung: clean(begruendung) || null, ereignisId };
+    await sSet(NOTATION_KEY, { ...S2,
+      notenVorschlaege: (S2.notenVorschlaege || []).map((x) => (x.id === id ? neu : x)) });
+    await spure({ aktion: "notenvorschlag_entschieden", akteur: wer || null, ref: neu.id,
+      vorher: v.status, nachher: entscheidung, grund: neu.begruendung,
+      details: { mitarbeiterId: neu.mitarbeiterId, quelle: neu.quelle,
+        delta: entscheidung === "angenommen" ? neu.delta : 0, refId: neu.refId } });
+    // La question a sa réponse : elle cesse d'être posée (même règle que
+    // partout dans ce module — « une notification qui reste après coup fait
+    // douter de toutes les autres »).
+    try { await notificationsRepository.zurueckziehen("notenvorschlag:" + neu.id); }
+    catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
+    return neu;
   },
 
   // ---------- Stellungnahmen ----------
@@ -516,6 +660,59 @@ const kv = {
       });
     } catch (e) { console.warn("[notation] notification", e); }
     return neu;
+  },
+
+  // ============================================================
+  //  05.09.2026 (ÉCART ABBILDUNG) — « LE MITARBEITER RÉPOND DEPUIS SON
+  //  TÉLÉPHONE, SANS CHARGER LE MAGASIN DES NOTES CHEZ LUI » (n°32 / n°205).
+  //
+  //  CE QUI MANQUAIT. La porte d'écriture existait (`stellungnahmeAntworten`,
+  //  S65) et n'avait qu'UN appelant : `StellungnahmeBereich`, l'écran de la
+  //  DISPOSITION — c'est-à-dire que l'homme dictait sa version à celui-là même
+  //  qui allait le noter, et que la case « Stellungnahme, statut offen →
+  //  erledigt, réponse en pl » du tableau S65 se lisait « côté Mitarbeiter »
+  //  sur un écran qui n'existait pas. Le n°205 avait donné une destination à
+  //  la QUESTION (le formulaire Gespräch) ; la RÉPONSE n'avait toujours pas de
+  //  porte à lui.
+  //
+  //  POURQUOI UNE PORTE DE LECTURE SÉPARÉE, ET PAS `uebersicht()`. Le Wortlaut
+  //  n°32 lui interdit la note — la sienne comme celle des autres — et
+  //  `uebersicht()` rend TOUT : les `bewertungEreignisse` de la maison entière,
+  //  les Schuldfragen, le barème. Le lui envoyer « puisque l'écran n'en
+  //  affichera qu'une part » serait la faute exacte que le n°32 nomme : ce qui
+  //  arrive dans le navigateur d'un homme est ce qu'il possède.
+  //
+  //  CE QUI SORT D'ICI, ET RIEN D'AUTRE : l'affaire où IL est nommé, son
+  //  objet, son chantier, sa date — et SA réponse. JAMAIS `verursacher` (les
+  //  autres noms de l'affaire ne le regardent pas), jamais `schuldfrage`,
+  //  jamais un delta. Le texte de l'affaire (`text`) reste dehors lui aussi :
+  //  il porte le récit de la Disposition sur des tiers.
+  //
+  //  LECTURE PURE — elle n'écrit rien, elle ne prend pas la file d'écriture.
+  // ============================================================
+  async meineStellungnahmen(mitarbeiterId) {
+    const maId = clean(mitarbeiterId);
+    if (!maId) return [];
+    const S = norm(await sGet(NOTATION_KEY, null));
+    return S.stellungnahmen
+      .filter((s) => s && (s.verursacher || []).includes(maId))
+      .map((s) => {
+        const a = ((s.antworten || {})[maId]) || null;
+        return {
+          id: s.id,
+          betreff: s.betreff || "",
+          baustelle: s.baustelle || "",
+          angefragtAm: s.createdAt || null,
+          status: s.status || "offen",
+          // « beantwortet » est la seule chose qu'il ait besoin de savoir de
+          // l'état du dossier : a-t-on encore quelque chose à attendre de lui ?
+          beantwortet: !!(a && clean(a.text)),
+          antwort: a ? { text: a.text, sprache: a.sprache || null,
+            beantwortetAm: a.beantwortetAm || null } : null,
+        };
+      })
+      // La plus récente d'abord : c'est celle qu'on lui réclame.
+      .sort((x, y) => String(y.angefragtAm || "").localeCompare(String(x.angefragtAm || "")));
   },
 
   async stellungnahmeStatus({ id, status, wer }) {
@@ -743,8 +940,18 @@ const _notationRepositoryRoh = {
   // `antraege#checkinKorrigieren`, exposée aussi au hook de l'écran Notation :
   // une porte sans appelant d'écran est un travail mort).
   async puenktlichkeitStornieren(refId) { return kv.puenktlichkeitStornieren(refId); },
+  // 05.09.2026 — décision n°20 : la MAIN qui tranche la proposition. Elle
+  // vivait sur le backend et n'était sur aucune façade : « proposition puis
+  // décision humaine » se serait lu « proposition puis rien », personne
+  // n'ayant de porte pour décider. Même rang que `schuldEntscheiden`.
+  async ereignisEntscheiden(a) { return kv.ereignisEntscheiden(a); },
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeAntworten(a) { return kv.stellungnahmeAntworten(a); },
+  // 05.09.2026 (ÉCART ABBILDUNG) — la LECTURE ÉTROITE du téléphone : ce que
+  // le Mitarbeiter a le droit de voir de son affaire, et pas un champ de plus
+  // (n°32). Déclarée `nurLesen` plus bas : elle n'écrit rien, elle ne doit
+  // donc pas attendre derrière la file d'écriture du magasin.
+  async meineStellungnahmen(maId) { return kv.meineStellungnahmen(maId); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
   async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
   async bewertungLoeschen(a) { return kv.bewertungLoeschen(a); },
@@ -754,7 +961,7 @@ const _notationRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRepositoryRoh, { nurLesen: ["uebersicht"] });
+export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRepositoryRoh, { nurLesen: ["uebersicht", "meineStellungnahmen"] });
 
 // ============================================================
 //  Seed DÉMO — 1 Stellungnahme ouverte (chantier + Verursacher → note

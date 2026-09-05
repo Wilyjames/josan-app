@@ -271,9 +271,14 @@ describe("NACHSPIEL R18/A6 — la garde du pointage, sur des check-ins réels", 
     expect(schonEingecheckt(checkins, `${TAG}:0:${DO}:${ANNA}`)).toBe(false);
     expect(schonEingecheckt(null, checkinRef)).toBe(false);
     // Et la chaîne aval n'a reçu qu'un delta, une seule fois.
-    const { bewertungEreignisse } = await notationRepository.uebersicht();
+    // 05.09.2026 — décision n°20 de Wilfrid (S65) : ce delta est PROPOSÉ, la
+    // note ne bouge qu'après un OK humain. Le rejeu du pointage ne fait
+    // toujours qu'une écriture — c'est la clause de ce banc, et elle tient.
+    const { bewertungEreignisse, notenVorschlaege } = await notationRepository.uebersicht();
+    expect(notenVorschlaege.filter((v) => v.mitarbeiterId === ANNA
+      && v.quelle === "puenktlichkeit")).toHaveLength(1);
     expect(bewertungEreignisse.filter((e) => e.mitarbeiterId === ANNA
-      && e.quelle === "puenktlichkeit")).toHaveLength(1);
+      && e.quelle === "puenktlichkeit")).toHaveLength(0);
     // n°158 : une présence écrite laisse UNE trace, le rejeu n'en ajoute pas.
     const spuren = (await verlaufListe("antraege"))
       .filter((e) => e.aktion === "checkin_gebucht");

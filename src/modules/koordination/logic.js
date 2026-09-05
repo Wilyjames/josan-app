@@ -19,6 +19,10 @@ import { clean, euro } from "../../lib/format.js";
 // l'année ISO du jeudi). On ne le réécrit pas ici : une seconde arithmétique
 // de semaine divergerait de la première au premier Nouvel An à cheval (n°191).
 import { isoWeek } from "../../lib/dates.js";
+// 05.09.2026 (09 h 05) — le droit de LIRE les Berichte est un domaine de la
+// matrice (`berichte_lesen`), plus une liste gravée à côté de la porte.
+// `roles.js` n'importe rien : aucun cycle ne naît de cette ligne.
+import { schreibRollen } from "../../lib/roles.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 export { periodenKey, periodenLabel };
 
@@ -146,22 +150,55 @@ export function todoFehler(t) {
   return null;
 }
 
-/** Est-elle en retard ? (deadline dépassée et pas encore fermée) */
+// ============================================================
+//  05.09.2026 — DÉCISION 22 DE WILFRID (S64, « Zwei Fristen ») :
+//  **L'ACCEPTÉE EST OPPOSABLE AUX COMPTEURS ET AU TRI.**
+//
+//  CE QUI ÉTAIT MESURÉ (rendu S64 du 05.09, champ `offen` ①) : une Aufgabe
+//  porte DEUX dates — celle que le demandeur a écrite (`deadline`, 22.09) et
+//  celle que le porteur a proposée et que le demandeur a ACCEPTÉE
+//  (`organisationDeadline`, 21.09). `istUeberfaellig` et `todosSortiert` ne
+//  lisaient que la première : une Aufgabe engagée au 21.09 n'était comptée
+//  überfällig qu'à partir du 23.09 — 24 h à 48 h de retard invisible, sur
+//  tous les compteurs de KoordCockpit, d'AlleAufgaben et de l'Überwachung.
+//
+//  LA RÈGLE, EN UN SEUL ENDROIT. « Opposable » veut dire : celle sur
+//  laquelle les deux se sont mis d'accord. Tant que l'organisation est
+//  seulement `vorgeschlagen`, le porteur parle tout seul — la date du
+//  demandeur tient. Dès qu'elle est `akzeptiert`, les deux parties ont signé
+//  la même date : c'est elle qui compte, pour le retard comme pour l'ordre
+//  d'affichage. Les DEUX dates restent écrites et affichées (« Organisation:
+//  akzeptiert (21.09.2026) ») — on ne remplace rien, on choisit laquelle est
+//  opposable.
+// ============================================================
+/** La Frist OPPOSABLE d'une Aufgabe : celle du porteur si elle a été
+ *  acceptée, sinon celle du demandeur. Une seule autorité — le retard, le
+ *  tri et la journée de travail lisent tous cette fonction. */
+export function massgeblicheFrist(t) {
+  if (!t) return null;
+  if (t.organisationStatus === "akzeptiert" && t.organisationDeadline)
+    return t.organisationDeadline;
+  return t.deadline || null;
+}
+
+/** Est-elle en retard ? (Frist opposable dépassée et pas encore fermée) */
 export function istUeberfaellig(t, now = new Date()) {
-  if (!t || !t.deadline || !istOffen(t)) return false;
-  return new Date(t.deadline).getTime() < now.getTime();
+  const frist = massgeblicheFrist(t);
+  if (!t || !frist || !istOffen(t)) return false;
+  return new Date(frist).getTime() < now.getTime();
 }
 
 /** Tri d'affichage : ouvertes d'abord, puis priorité décroissante, puis
- *  deadline la plus proche, puis les plus récentes. */
+ *  Frist opposable la plus proche (décision 22), puis les plus récentes. */
 export function todosSortiert(todos) {
   return [...(todos || [])].sort((a, b) => {
     const oa = istOffen(a), ob = istOffen(b);
     if (oa !== ob) return oa ? -1 : 1;
     const pr = prioInfo(b.prioritaet).rang - prioInfo(a.prioritaet).rang;
     if (pr) return pr;
-    const da = a.deadline ? new Date(a.deadline).getTime() : Infinity;
-    const db = b.deadline ? new Date(b.deadline).getTime() : Infinity;
+    const fa = massgeblicheFrist(a), fb = massgeblicheFrist(b);
+    const da = fa ? new Date(fa).getTime() : Infinity;
+    const db = fb ? new Date(fb).getTime() : Infinity;
     if (da !== db) return da - db;
     return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
   });
@@ -251,16 +288,19 @@ export const BEREICHE = ["meine", "tag", "fristen"];
 export function meinArbeitstag(todos, now = new Date()) {
   const heute = isoTag(now);
   const offen = (todos || []).filter((t) => t && istOffen(t));
-  const heutige = offen.filter((t) => t.deadline && isoTag(new Date(t.deadline)) === heute);
+  // Décision 22 : la journée de travail se range sur la Frist OPPOSABLE —
+  // sinon la même Aufgabe serait « heute » ici et « überfällig » à côté.
+  const frist = (t) => massgeblicheFrist(t);
+  const heutige = offen.filter((t) => frist(t) && isoTag(new Date(frist(t))) === heute);
   const spaet = offen.filter((t) => istUeberfaellig(t, now));
-  const ohneFrist = offen.filter((t) => !t.deadline);
+  const ohneFrist = offen.filter((t) => !frist(t));
   return {
     ueberfaellig: todosSortiert(spaet),
     heute: todosSortiert(heutige.filter((t) => !spaet.includes(t))),
     ohneFrist: todosSortiert(ohneFrist),
     // Ce qui reste : ni aujourd'hui, ni en retard, ni sans échéance.
     spaeter: todosSortiert(offen.filter((t) =>
-      t.deadline && !spaet.includes(t) && isoTag(new Date(t.deadline)) > heute)),
+      frist(t) && !spaet.includes(t) && isoTag(new Date(frist(t))) > heute)),
   };
 }
 
@@ -612,11 +652,270 @@ export function letzteBerichte(berichte) {
 //  L'AUTEUR d'une Abteilung n'archive pas non plus son propre rapport : il
 //  l'a remonté, il ne décide pas de ce que la Leitung garde sous les yeux.
 // ------------------------------------------------------------
-/** Les profils qui LISENT les rapports remontés — et donc les rangent. */
+/** Les profils qui LISENT les rapports remontés — et donc les rangent.
+ *  05.09.2026 : ce n'est plus la SOURCE du droit, c'est son reflet — la
+ *  source est `SCHREIB_BEREICHE.berichte_lesen` (roles.js), réglable par la
+ *  Geschäftsführung. La constante reste, à l'identique, parce que les cloches
+ *  (`berichtGemeldetNotifs`) doivent savoir à QUI écrire même là où aucune
+ *  surcharge n'a voyagé jusqu'à elles. */
 export const BERICHT_LESER = ["chefin", "master", "teamleiter"];
-/** Ce profil peut-il archiver / restaurer un rapport ? */
-export function darfBerichtArchivieren(wer) {
-  return BERICHT_LESER.includes(String(wer || ""));
+
+// ------------------------------------------------------------
+//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne peuvent
+//  être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
+//
+//  Le droit vit dans la matrice (`berichte_lesen`, roles.js) : la liste
+//  ci-dessus en était une COPIE gravée, donc irréglable — la faute que la
+//  ronde 7 a retirée à `LN_ENTSCHEIDER_STANDARD` et à
+//  `EINSATZ_FREIGABE_ROLLEN`. Toute question de droit passe désormais par ces
+//  deux fonctions : l'écran et la porte posent la MÊME question à la MÊME
+//  table, jamais deux listes voisines.
+// ------------------------------------------------------------
+/** Les profils qui lisent les rapports remontés, surcharge de la GF comprise. */
+export function berichtLeser(schreibRechte = null) {
+  const l = schreibRollen("berichte_lesen", schreibRechte);
+  return l.length ? l : [...BERICHT_LESER];
+}
+/** Ce profil a-t-il le droit de lire la boîte des Berichte reçus ? */
+export function darfBerichteLesen(drole, schreibRechte = null) {
+  return berichtLeser(schreibRechte).includes(String(drole || ""));
+}
+/** Ce profil peut-il archiver / restaurer un rapport ?
+ *  Ranger ce qu'on a lu fait partie de le lire : c'est le MÊME droit, et
+ *  plus une seconde liste qui divergerait de la première. */
+export function darfBerichtArchivieren(wer, schreibRechte = null) {
+  return darfBerichteLesen(wer, schreibRechte);
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LE CLASSEMENT DES BERICHTE
+//  REÇUS : « il doit y avoir un suivi ou un système de classement ».
+//
+//  CE QUI ÉTAIT MESURÉ. Un Bericht n'avait que DEUX états : dans la liste, ou
+//  `archiviert`. Un lecteur qui en recevait onze ne pouvait donc pas dire
+//  lesquels il avait déjà lus, lesquels il traitait, lesquels étaient clos —
+//  et l'AUTEUR n'apprenait jamais que le sien avait été ouvert. La boîte
+//  d'entrée n'était pas une boîte : c'était un tas.
+//
+//  QUATRE ÉTATS, ET L'ARCHIVE À CÔTÉ. `neu → gelesen → in_bearbeitung →
+//  erledigt` est le cycle du COURRIER ; `archiviert` reste le DRAPEAU
+//  existant (`istArchiviert`), orthogonal — on range ce qui est fini, et le
+//  retour motivé le ramène exactement là où il en était. Les deux notions
+//  dans un seul champ auraient rendu impossible de savoir ce qu'un rapport
+//  archivé était AVANT qu'on le range.
+//
+//  LES ANCIENS RAPPORTS S'OUVRENT COMME AVANT. Wilfrid : « le fond des
+//  Berichte existants ne change pas … avec un statut “gelesen” par défaut
+//  s'ils sont antérieurs ». Un rapport déposé AVANT ce matin ne porte aucun
+//  champ `status` ; `berichtStatus` lui rend donc « gelesen » — et non
+//  « neu », qui ferait sonner comme du courrier du jour onze rapports vieux
+//  d'un mois. Les rapports déposés à partir de maintenant portent
+//  `status: "neu"` écrit par la porte : l'absence du champ EST la signature
+//  de l'ancienneté, elle ne se devine pas à la date.
+// ------------------------------------------------------------
+export const BERICHT_STATUS = ["neu", "gelesen", "in_bearbeitung", "erledigt"];
+//  Les COULEURS sont celles de la maison, pas des couleurs neuves : la palette
+//  est figée (`styles.js`, `.kf-chip.<farbe>`) et n'a pas de « gelb ». « In
+//  Bearbeitung » prend donc l'ORANGE — la teinte que tout le dépôt emploie
+//  déjà pour « en cours, pas fini » (Schulung qui court, Antrag en attente).
+export const BERICHT_STATUS_META = {
+  neu:            { label: "Neu",            ic: "●", farbe: "blau" },
+  gelesen:        { label: "Gelesen",        ic: "👁", farbe: "grau" },
+  in_bearbeitung: { label: "In Bearbeitung", ic: "◐", farbe: "orange" },
+  erledigt:       { label: "Erledigt",       ic: "✓", farbe: "gruen" },
+  archiviert:     { label: "Archiviert",     ic: "🗂", farbe: "grau" },
+};
+/** L'état EFFECTIF d'un rapport — archivé d'abord (le drapeau prime à
+ *  l'affichage), puis le statut saisi, puis « gelesen » pour l'ancien. */
+export function berichtStatus(b) {
+  const x = b || {};
+  if (istArchiviert(x)) return "archiviert";
+  return BERICHT_STATUS.includes(x.status) ? x.status : "gelesen";
+}
+/** Le statut RANGÉ sous l'archive — celui qui revient à la restauration.
+ *  « erledigt, puis archivé » et « neu, puis archivé » ne sont pas la même
+ *  histoire ; l'archive ne doit pas les confondre. */
+export function berichtStatusRoh(b) {
+  const x = b || {};
+  return BERICHT_STATUS.includes(x.status) ? x.status : "gelesen";
+}
+export const berichtStatusMeta = (s) => BERICHT_STATUS_META[s] || BERICHT_STATUS_META.neu;
+/** Un statut proposé est-il un état que la maison sait lire ? Même serrure
+ *  que `TODO_STATUS` / `ZIEL_STATUS` : un état inventé s'écrivait, et l'écran
+ *  l'affichait « offen ». */
+export const istBerichtStatus = (s) => BERICHT_STATUS.includes(String(s || ""));
+
+/** « gelesen von Chefin am 05.09.2026 » — la phrase que l'AUTEUR voit sur son
+ *  propre rapport, et le lecteur sur la ligne de la boîte. "" tant que
+ *  personne ne l'a ouvert : on n'invente pas un accusé de réception. */
+export function berichtGelesenText(b, uebersetze = (s) => s, rolleName = (r) => r) {
+  const x = b || {};
+  if (!x.gelesenAm) return "";
+  const wer = clean(x.gelesenVon) || (x.gelesenRolle ? rolleName(x.gelesenRolle) : "");
+  const iso = String(x.gelesenAm).slice(0, 10);
+  const [y, m, d] = iso.split("-");
+  const tag = d && m ? `${d}.${m}.${y}` : iso;
+  return wer
+    ? `${uebersetze("gelesen von")} ${wer} ${uebersetze("am")} ${tag}`
+    : `${uebersetze("gelesen am")} ${tag}`;
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ANLAGE D'UN BERICHT :
+//  « tous les Berichte doivent pouvoir porter un Anlage (on doit pouvoir
+//  uploader un document) lorsqu'un profil envoie un Bericht au GF, à l'Admin
+//  ou au Teamleiter ».
+//
+//  UNE OU PLUSIEURS. Le Bericht porte `anlagen: [{ id, dateiId, dateiName,
+//  groesse, typ, ts, von }]` — la même forme qu'un Anschlag (`dateiId` +
+//  `dateiName`), en LISTE parce qu'une Lage de semaine s'accompagne souvent
+//  d'un tableau ET d'une photo. Le blob vit dans `file:<id>` (le magasin de
+//  la maison, `lib/files.js`) : le rapport ne transporte que la référence,
+//  exactement comme le Leistungsnachweis et l'Aushang (S62/S72).
+//
+//  ANCIENNE FORME LUE SANS ÊTRE RÉÉCRITE : un rapport qui porterait `dateiId`
+//  nu est rendu comme une pièce unique. Aucun champ n'est réécrit sur le
+//  disque pour ça — lire ne migre pas.
+// ------------------------------------------------------------
+/** Les pièces d'un rapport, forme unique — [] si aucune. */
+export function berichtAnlagen(b) {
+  const x = b || {};
+  const roh = Array.isArray(x.anlagen) ? x.anlagen : [];
+  const out = roh.filter((a) => a && a.dateiId).map((a) => ({
+    id: a.id || a.dateiId,
+    dateiId: a.dateiId,
+    dateiName: clean(a.dateiName) || "Anhang",
+    groesse: Number(a.groesse) > 0 ? Number(a.groesse) : null,
+    typ: clean(a.typ) || null,
+    ts: a.ts || null,
+    von: clean(a.von) || null,
+    archiviert: !!a.archiviert,
+  }));
+  if (!out.length && x.dateiId) {
+    out.push({ id: x.dateiId, dateiId: x.dateiId, dateiName: clean(x.dateiName) || "Anhang",
+      groesse: null, typ: null, ts: x.createdAt || null, von: clean(x.autor) || null,
+      archiviert: false });
+  }
+  return out;
+}
+/** Les pièces ENCORE portées par le rapport. Une pièce retirée est ARCHIVÉE,
+ *  jamais détruite (Wilfrid : « jamais détruite (archiviert) ») — elle reste
+ *  au Datencenter, elle n'est plus au Bericht. */
+export const aktiveAnlagen = (b) => berichtAnlagen(b).filter((a) => !a.archiviert);
+
+/** Un poids lisible — « 248 KB ». Rien plutôt que « 0 B » quand la source ne
+ *  le connaît pas : un chiffre faux est pire qu'un chiffre absent. */
+export function anlageGroesse(bytes) {
+  const n = Number(bytes);
+  if (!(n > 0)) return "";
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** L'AUTEUR retire sa pièce TANT QUE le rapport n'est pas lu (Wilfrid :
+ *  « retirable par l'auteur tant que le Bericht n'est pas lu »). Une fois
+ *  ouvert par la Leitung, la pièce fait partie de ce qui A ÉTÉ LU : la
+ *  retirer réécrirait la lecture de quelqu'un d'autre. */
+export function darfAnlageEntfernen(b, akteur, drole = "") {
+  const x = b || {};
+  if (istArchiviert(x)) return false;
+  if (berichtStatus(x) !== "neu" || x.gelesenAm) return false;
+  const a = clean(akteur);
+  if (a && clean(x.autor) && a === clean(x.autor)) return true;
+  // Un rapport déposé sans nom d'auteur (le formulaire n'exige pas de compte)
+  // appartient à son ABTEILUNG : c'est elle qui l'a remonté.
+  return !!drole && x.abteilung === drole;
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 (09 h 05) — LA PORTE DE LECTURE, CÔTÉ PUR.
+//
+//  Deux règles, et une seule fonction pour que les deux écrans et la porte
+//  ne puissent pas en appliquer trois :
+//   1) qui a `berichte_lesen` voit TOUT ce qui est remonté ;
+//   2) qui ne l'a pas voit SES rapports — ceux qu'il a signés, ou ceux de son
+//      Abteilung. « L'auteur voit toujours SES Berichte » (Wilfrid).
+//  Un profil qui SE NOMME sans droit et sans rapport voit une liste VIDE : ni
+//  la boîte, ni les pièces. C'est le refus par ABSENCE, pas par message
+//  d'erreur — la même doctrine que `sichtbarFuer` au Schwarzes Brett.
+//
+//  ET QUI NE SE NOMME PAS PASSE. C'est la même phrase que la porte du
+//  Datencenter écrit en tête (« un drole vide passe : l'appelant qui ne se
+//  nomme pas n'est pas juge ») et que `kv.uebersicht` reprend mot pour mot.
+//  Deux raisons, toutes deux mesurées : (a) la LISTE QU'ON REÇOIT EST DÉJÀ
+//  GARDÉE — la porte a filtré avant de la rendre ; refiltrer une seconde fois
+//  sans savoir qui lit viderait l'écran de la GF elle-même ; (b) une fonction
+//  pure qui rend « rien » à qui ne pose pas de question ferait du silence la
+//  réponse par défaut, et le silence n'est pas une garde : la frontière est à
+//  la porte et dans la RLS, jamais dans un défaut d'argument.
+// ------------------------------------------------------------
+export function sichtbareBerichte(berichte, { drole = "", akteur = "", schreibRechte = null } = {}) {
+  const liste = (Array.isArray(berichte) ? berichte : []).filter(Boolean);
+  const r = clean(drole);
+  const a = clean(akteur);
+  if (!r && !a) return liste;                      // personne ne se nomme : rien à juger
+  if (darfBerichteLesen(r, schreibRechte)) return liste;
+  return liste.filter((b) => (a && clean(b.autor) === a) || (!!r && b.abteilung === r));
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 (09 h 05) — LA BOÎTE D'ENTRÉE : tri, filtres, recherche.
+//  « tri par date, auteur, Abteilung, type (Tag/Woche/Sonstiges), filtre,
+//  recherche » (Wilfrid).
+//
+//  Fonction PURE et unique : la GF et le Teamleiter lisent la même boîte, et
+//  deux copies auraient divergé au premier correctif — c'est le mot de
+//  `klickbar` deux cents lignes plus haut, pour la même raison.
+//
+//  LE FILTRE DE VISIBILITÉ EST DEDANS, pas à côté : un écran qui trierait
+//  d'abord et filtrerait ensuite finirait un jour par oublier la seconde
+//  moitié. `sichtbareBerichte` est donc la PREMIÈRE chose que cette fonction
+//  fait, sur tous ses chemins.
+// ------------------------------------------------------------
+export const BERICHT_SORTIERUNG = ["datum", "autor", "abteilung", "typ", "status"];
+const suchText = (b) => [b.titel, b.text, b.autor, b.abteilung,
+  ...berichtAnlagen(b).map((a) => a.dateiName)].filter(Boolean).join(" ").toLowerCase();
+
+export function berichteEingang(berichte, { status = "", abteilung = "", periode = "",
+  suche = "", sortierung = "datum", archiv = false, ...sicht } = {}) {
+  const basis = sichtbareBerichte(berichte, sicht)
+    .filter((b) => istArchiviert(b) === !!archiv);
+  const q = String(suche || "").trim().toLowerCase();
+  const gefiltert = basis.filter((b) => {
+    if (status && berichtStatus(b) !== status) return false;
+    if (abteilung && b.abteilung !== abteilung) return false;
+    if (periode && berichtPeriode(b).periode !== periode) return false;
+    if (q && !suchText(b).includes(q)) return false;
+    return true;
+  });
+  const datum = (b) => String(b.datum || b.createdAt || "");
+  const cmp = {
+    // Le plus RÉCENT d'abord — un tri de boîte d'entrée, pas d'annuaire.
+    datum: (a, b) => datum(b).localeCompare(datum(a)),
+    autor: (a, b) => clean(a.autor).localeCompare(clean(b.autor)) || datum(b).localeCompare(datum(a)),
+    abteilung: (a, b) => String(a.abteilung || "").localeCompare(String(b.abteilung || ""))
+      || datum(b).localeCompare(datum(a)),
+    typ: (a, b) => berichtPeriode(a).periode.localeCompare(berichtPeriode(b).periode)
+      || datum(b).localeCompare(datum(a)),
+    // « neu » en tête : la boîte montre d'abord ce que personne n'a ouvert.
+    status: (a, b) => BERICHT_STATUS.indexOf(berichtStatusRoh(a)) - BERICHT_STATUS.indexOf(berichtStatusRoh(b))
+      || datum(b).localeCompare(datum(a)),
+  }[BERICHT_SORTIERUNG.includes(sortierung) ? sortierung : "datum"];
+  return [...gefiltert].sort(cmp);
+}
+
+/** Le compte par état, pour le bandeau de la boîte (« 3 neu · 2 in
+ *  Bearbeitung »). Compte ce que CE lecteur a le droit de voir, jamais tout —
+ *  un compteur qui déborde de sa liste est un mensonge d'écran. */
+export function berichteZaehler(berichte, sicht = {}) {
+  const out = { neu: 0, gelesen: 0, in_bearbeitung: 0, erledigt: 0, archiviert: 0, gesamt: 0 };
+  for (const b of sichtbareBerichte(berichte, sicht)) {
+    const s = berichtStatus(b);
+    if (out[s] != null) out[s] += 1;
+    out.gesamt += 1;
+  }
+  return out;
 }
 
 // ------------------------------------------------------------
@@ -669,8 +968,13 @@ export function klickbar(oeffnen) {
   };
 }
 
-/** Les cloches d'un rapport remonté — une par lecteur (Teamleiter / GF / Admin). */
-export function berichtGemeldetNotifs(b) {
+/** Les cloches d'un rapport remonté — une par lecteur (Teamleiter / GF / Admin).
+ *  05.09.2026 : les DESTINATAIRES se lisent dans la matrice quand l'appelant
+ *  connaît la surcharge de la GF (`berichte_lesen`) — sonner un profil qui n'a
+ *  plus le droit de lire, ou taire celui à qui la GF vient de l'ouvrir, ferait
+ *  de la cloche une seconde liste de droits. Sans surcharge sous la main, la
+ *  constante d'hier répond, à l'identique. */
+export function berichtGemeldetNotifs(b, schreibRechte = null) {
   const x = b || {};
   if (!x.id || !x.abteilung) return [];
   // 04.09.2026 (17 h 45) — LA CLOCHE NOMME LA PÉRIODE. Elle disait
@@ -679,7 +983,7 @@ export function berichtGemeldetNotifs(b) {
   // Un lecteur qui reçoit trois rapports le même jour doit savoir, AVANT
   // d'ouvrir, lequel couvre la journée et lequel couvre la semaine.
   const p = berichtPeriode(x);
-  return BERICHT_LESER.map((r) => ({
+  return berichtLeser(schreibRechte).map((r) => ({
     id: `bericht:${x.id}:${r}`,
     an: "dispo:" + r,
     typ: "bericht_gemeldet",
@@ -689,6 +993,43 @@ export function berichtGemeldetNotifs(b) {
       + ` — ${clean(x.titel) || "Bericht"} — bitte lesen.`,
     ziel: { view: BERICHT_ZIEL[r] || "berichte" },
   }));
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ACCUSÉ DE RÉCEPTION :
+//  « accusé visible chez l'auteur ».
+//
+//  CE QUI ÉTAIT MESURÉ. Le rapport partait vers trois cloches et l'auteur
+//  n'apprenait plus rien : ni qu'on l'avait ouvert, ni quand, ni par qui. Une
+//  Abteilung qui remonte sa Lage chaque lundi ne pouvait pas distinguer « la
+//  Leitung l'a lu » de « personne ne l'a jamais ouvert » — et rappelait donc
+//  au téléphone, ou se taisait.
+//
+//  UNE SEULE CLOCHE, DANS LE SENS DU RETOUR. Elle part vers l'ABTEILUNG qui a
+//  remonté (`dispo:<abteilung>`, le canal de son profil — le même que la
+//  Rückmeldung d'une Aufgabe), pas vers un nom : un rapport signé par un
+//  collègue parti doit rester lisible par son service. Son identifiant est
+//  DÉTERMINISTE et ne porte PAS le lecteur (`bericht:<id>:gelesen`) : le
+//  second lecteur qui l'ouvre ne fait pas sonner une seconde fois — c'est
+//  « lu par la Leitung » que l'auteur attend, pas un compteur de lecteurs.
+// ------------------------------------------------------------
+export function berichtGelesenNotif(b) {
+  const x = b || {};
+  if (!x.id || !x.abteilung || !x.gelesenAm) return null;
+  const p = berichtPeriode(x);
+  const wer = clean(x.gelesenVon) || clean(x.gelesenRolle);
+  return {
+    id: `bericht:${x.id}:gelesen`,
+    an: "dispo:" + x.abteilung,
+    typ: "bericht_gelesen",
+    prioritaet: "info",
+    titel: "Dein Bericht wurde gelesen",
+    text: `${p.label} ${p.zeitraum} — ${clean(x.titel) || "Bericht"}`
+      + (wer ? ` — gelesen von ${wer}.` : " — gelesen."),
+    // L'auteur retrouve SON rapport là où il l'a écrit : « Meine Aufgaben »
+    // (App.jsx l.1724 / l.2795) porte la boîte « BERICHT AN DIE LEITUNG ».
+    ziel: { view: "todos" },
+  };
 }
 
 // ============================================================

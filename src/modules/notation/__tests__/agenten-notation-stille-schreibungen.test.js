@@ -83,15 +83,35 @@ describe("NOTATION · bewertungHinzufuegen — un point posé se dit", () => {
     // `puenktlichkeitBuchen` (antraege, au check-in) et `bewertungEinmalig`
     // (durchfuehrung) passent tous deux par bewertungHinzufuegen : la trace
     // vaut donc pour eux, sans la réécrire trois fois.
-    await notationRepository.puenktlichkeitBuchen({
+    // 05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation : « la
+    // ponctualité devient une PROPOSITION ». Le check-in ne pose donc plus le
+    // point lui-même. La clause de ce banc — AUCUNE écriture muette — ne se
+    // desserre pas d'un cran : le constat a sa trace (`notenvorschlag_erstellt`),
+    // la décision a la sienne, et le point posé garde la sienne.
+    const v = await notationRepository.puenktlichkeitBuchen({
       mitarbeiterId: "m1", minutenVerspaetung: 40, refId: "z1" });
     await notationRepository.bewertungEinmalig({
       mitarbeiterId: "m1", quelle: "dokument_spaet", delta: -2, refId: "d1" });
 
+    const constat = await eintraege("notenvorschlag_erstellt");
+    expect(constat, "le constat de la machine se dit, même sans toucher la note").toHaveLength(1);
+    expect(constat[0].details).toMatchObject({ mitarbeiterId: "m1",
+      quelle: "puenktlichkeit", refId: "z1" });
+    expect(constat[0]).toMatchObject({ vorher: "0", nachher: "1" });
+    // Rien dans la note tant que personne n'a tranché.
+    expect((await eintraege("bewertung_hinzugefuegt")).map((e) => e.details.quelle))
+      .toEqual(["dokument_spaet"]);
+
+    await notationRepository.ereignisEntscheiden({ id: v.id, entscheidung: "angenommen",
+      begruendung: "40 Min. ohne Meldung", wer: "Wilfrid" });
+    const entschieden = await eintraege("notenvorschlag_entschieden");
+    expect(entschieden).toHaveLength(1);
+    expect(entschieden[0]).toMatchObject({ vorher: "vorgeschlagen", nachher: "angenommen" });
+
     const alle = await eintraege("bewertung_hinzugefuegt");
-    expect(alle.map((e) => e.details.quelle)).toEqual(["dokument_spaet", "puenktlichkeit"]);
-    expect(alle[1].details.refTabelle).toBe("checkins");
-    expect(alle[1].details.refId).toBe("z1");
+    expect(alle.map((e) => e.details.quelle)).toEqual(["puenktlichkeit", "dokument_spaet"]);
+    expect(alle[0].details.refTabelle).toBe("checkins");
+    expect(alle[0].details.refId).toBe("z1");
   });
 
   it("un doublon REFUSÉ par `bewertungEinmalig` n'écrit rien — ni note, ni journal", async () => {

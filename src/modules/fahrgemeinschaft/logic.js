@@ -998,6 +998,23 @@ export function fgAnalyse({
           // §4 : une Schicht non confirmée reste une SIMULATION — jamais
           // intégrée définitivement (le repository refuse de la valider).
           simulation: alle.some((p) => p.unbestaetigt),
+          // ============================================================
+          //  05.09.2026 — DÉCISION n°12 DE WILFRID (S47) : « Depuis le
+          //  départ réel du conducteur (95,6 km), détour compté ET
+          //  AFFICHÉ. » Le trajet sortait déjà (`kmFahrgemeinschaft`,
+          //  dans `ersparnis`) ; LE DÉTOUR, LUI, MOURAIT ICI. `gesamtUmweg`
+          //  est le seul chiffre qui dise combien de kilomètres le
+          //  conducteur fait EN PLUS pour ramasser les autres — une porte
+          //  comptée une fois — et l'écran ne pouvait pas l'afficher
+          //  puisque personne ne le lui rendait. Il ne restait que les
+          //  détours PAR TÊTE (`m.umweg`, 9,8 km trois fois pour une seule
+          //  porte) : un lecteur qui les additionne retrouve exactement le
+          //  triple comptage que ② vient de corriger.
+          //  C'est une LECTURE de plus, pas un calcul de plus : la valeur
+          //  est celle qui a servi à `kmFahrgemeinschaft`, jamais recomptée.
+          // ============================================================
+          umwegGesamt: mitfahrer.length && mitfahrer.every((m) => m.umweg != null)
+            ? R1(gesamtUmweg) : null,
           fahrzeugNr, ...ersparnis, score,
           hinweis: restliste.length ? "weiteres Fahrzeug nötig — nicht alle passen hinein" : null,
         });

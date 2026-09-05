@@ -28,7 +28,10 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // seule source qui puisse encore le dire, la fiche ayant disparu.
 import { austrittsDatum } from "../../../lib/stammdaten.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft } from "../../../lib/lohn.js";
+import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm } from "../../../lib/lohn.js";
+// 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
+// dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
@@ -77,6 +80,9 @@ import {
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
   statusMapAlle, csvMonat, csvDatev, csvVerlauf, normLohnKonfig, datevZeilen,
   abzuegeJeMitarbeiter, mitAbzuegen, lohnZeitraum,
+  // 05.09.2026 · DÉCISION 1 — le tri de la Freigabe vit à la porte ; l'écran
+  // lui apporte la question et NOMME ce qui reste dehors avant de partir.
+  freigabeAuswahl,
 } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -411,7 +417,32 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     exportSpur("csv", { modul: "Lohn-Monat", monat: mk, datei, mitarbeiter: resA.rows.length });
     toast && toast(tt("Lohn-CSV exportiert"));
   };
-  const datev = () => {
+  // ============================================================
+  //  05.09.2026 · DÉCISION 1 — LE DATEV NE SORT QUE CE QUI EST FREIGEGEBEN.
+  //
+  //  La QUESTION que l'écran apporte à la porte (`logic.js#freigabeAuswahl`) :
+  //  `state:lohnfreigabe` est la seule autorité, et c'est ici qu'on la lit
+  //  déjà (`freigabenQ`, la même que la colonne « frei » du tableau).
+  //
+  //  ET ON NE LAISSE PERSONNE PARTIR SANS LE SAVOIR. Aucun homme n'a encore
+  //  de ligne de Freigabe (la porte est née le 04.09) : le premier clic
+  //  produirait donc un fichier à en-tête seul. C'est ce que la décision
+  //  demande — « 0 ligne tant que le cadenas tient » — mais un fichier vide
+  //  qui part en silence est la faute que le n°231 a corrigée dans l'autre
+  //  sens. On NOMME le compte avant, et on laisse trancher.
+  // ============================================================
+  const istFreiFuerExport = (name) => istFreigegeben(freigaben, mk, maIdVon(name));
+  const datev = async () => {
+    const auswahl = freigabeAuswahl(resA, istFreiFuerExport);
+    if (auswahl.ohneFreigabe.length) {
+      const ja = await frage({
+        titel: tt("DATEV-Export"),
+        text: tt("Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl."),
+        details: `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
+        okLabel: tt("Datei jetzt erstellen"),
+      });
+      if (!ja) return;
+    }
     // V10 · SENTINELLE S3 (concept 6.3) — la paie au centime, en vivant :
     // au moment où le fichier du Steuerberater se fabrique, la somme des
     // lignes de chaque homme est confrontée à son Brutto (doctrine du
@@ -423,14 +454,18 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // (Rundung). Sommer ici comptait les retenues, donc un constat
       // `lohn_cent` à chaque export pour chaque homme qui a une avance.
       const jeMann = {};
-      for (const z of datevZeilen(resA, sd)) (jeMann[z.name] = jeMann[z.name] || []).push(z);
-      for (const A of resA.rows)
+      for (const z of datevZeilen(resA, sd, { istFrei: istFreiFuerExport })) (jeMann[z.name] = jeMann[z.name] || []).push(z);
+      // Décision 1 : la sentinelle juge le fichier QUI PART. Un homme resté
+      // dehors n'a pas de lignes — le confronter à son Brutto ferait crier
+      // « lohn_cent » à chaque export, pour un écart qui est la règle même.
+      for (const A of auswahl.rows)
         meldeLohnDivergenz({ name: A.name, monat: mk, brutto: A.brutto,
           zeilen: jeMann[A.name] || [], quelle: "csvDatev" });
     } catch { /* témoin */ }
     const datei = lohnDateiname("DATEV_Lohn", "monat", mk);
-    ladeCsv(datei, csvDatev(resA, sd, abschlussSatz));
-    exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei, mitarbeiter: resA.rows.length });
+    ladeCsv(datei, csvDatev(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport }));
+    exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei,
+      mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length });
     toast && toast(tt("DATEV-Export erstellt"));
   };
 
@@ -1386,6 +1421,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             <thead><tr>
               <th>{tt("Aktiv")}</th><th>{tt("Bezeichnung")}</th><th className="r">{tt("Prozent")}</th>
               <th>{tt("Typ")}</th><th className="r">{tt("von")}</th><th className="r">{tt("bis")}</th>
+              <th>{tt("gültig ab")}</th>
               <th className="r">{tt("Lohnart")}</th>
             </tr></thead>
             <tbody>{regeln.map((r, i) => (
@@ -1412,6 +1448,26 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                 <td className="r" data-lbl={tt("bis")}>{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.bis || ""}
                   {...spur(`zr|${r.id || i}|bis`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "bis" })}
                   onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
+                {/* 05.09.2026 · DÉCISION 3 — LA DATE D'EFFET DE LA RÈGLE.
+                    « Champ « gültig ab » par règle ; un mois clos garde ses
+                    valeurs. » Le champ existe des DEUX côtés : l'éditeur
+                    Stammdaten (legacy) et celui-ci écrivent la MÊME règle, et
+                    une date posée d'un côté qui resterait invisible de l'autre
+                    serait pire que pas de date du tout — on la modifierait
+                    sans la voir. Vide = depuis toujours : aucune règle
+                    existante n'en reçoit une, aucun euro déjà payé ne bouge.
+                    Le jugement est à la date de la SCHICHT (lib/lohn.js#
+                    regelGiltAm), pas à celle du jour où l'on ouvre l'écran. */}
+                <td data-lbl={tt("gültig ab")}><DatumFeld className="inp cell" value={gueltigAbVon(r)}
+                  aria-label={tt("gültig ab")}
+                  title={tt("Leer = seit jeher. Eine Schicht wird nach der Regel bewertet, die an ihrem Tag gilt.")}
+                  onChange={(e) => {
+                    journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "gültig ab" },
+                      gueltigAbVon(r), e.target.value);
+                    setRegel(i, { gueltigAb: e.target.value });
+                  }} />
+                  {gueltigAbVon(r) && !regelGiltAm(r, new Date())
+                    && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("noch nicht in Kraft")}</span>}</td>
                 {/* Wortlaut 159 ③ : SAISISSABLE — le Steuerberater posera ses
                     propres numéros. La saisie n'est jamais refusée ; si deux
                     règles portent le même numéro, l'écran le NOMME (n°287). */}

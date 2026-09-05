@@ -110,8 +110,21 @@ describe("R07 · A12 — la date jugee est celle de la SCHICHT (entree 165)", ()
     expect(inSchulung(sperren, "P-A12-ma", "2026-11-02"), "elle vaut pour chacun").toBe("P-A12-Gruppe");
     expect(inSchulung(sperren, "P-A12-quelqu-un-dautre", "2026-11-03")).toBe("P-A12-Gruppe");
     expect(inSchulung(sperren, "P-A12-ma", "2026-10-01"), "la sienne passe d'abord").toBe("P-A12-Eigen");
+    // 05.09.2026 — DÉCISION n°19 DE WILFRID (S23), qui nomme CE BANC : « la
+    // Gruppenschulung compte pour toute l'équipe nommée ; le banc r07-a12
+    // s'adapte ». Elle verrouillait déjà chacun (clauses ci-dessus) et
+    // n'apparaissait pourtant dans la liste « à venir » de personne : un homme
+    // ne pouvait pas lire la formation qui va le bloquer. La clause d'ordre ne
+    // bouge pas d'un mot — la plus proche d'abord.
     const kommend = kommendeSchulungen(u.schulungen, "P-A12-ma", new Date("2026-09-03"));
-    expect(kommend.map((x) => x.thema), "les siennes seulement, la plus proche d'abord").toEqual(["P-A12-Eigen"]);
+    expect(kommend.map((x) => x.thema), "les siennes ET celles de l'équipe, la plus proche d'abord")
+      .toEqual(["P-A12-Eigen", "P-A12-Gruppe"]);
+    // Et ce qui n'est PAS à lui reste dehors : la Schulung d'un autre homme.
+    await verwaltungRepository.schulungSpeichern({ thema: "P-A12-Fremd",
+      mitarbeiterId: "P-A12-quelqu-un-dautre", von: "2026-09-20", bis: "2026-09-20" });
+    const u2 = await verwaltungRepository.uebersicht();
+    expect(kommendeSchulungen(u2.schulungen, "P-A12-ma", new Date("2026-09-03"))
+      .map((x) => x.thema)).toEqual(["P-A12-Eigen", "P-A12-Gruppe"]);
   });
 });
 

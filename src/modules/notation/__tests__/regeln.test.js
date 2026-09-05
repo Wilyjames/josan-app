@@ -91,7 +91,13 @@ describe("le barème, réglé par l'entreprise", () => {
 
   it("le check-in enregistré utilise le barème réglé", async () => {
     await notationRepository.regelnSpeichern({ puenktlichkeit: { starkDelta: -9 } });
-    await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m1", minutenVerspaetung: 40 });
+    // 05.09.2026, décision n°20 de Wilfrid (S65) : le check-in PROPOSE, il ne
+    // book plus. Le barème réglé est lu AU CONSTAT — c'est ce que cette clause
+    // garde — et le même chiffre arrive dans la note quand un homme l'accepte.
+    const v = await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m1", minutenVerspaetung: 40 });
+    expect(v.delta, "le barème du jour est figé dans la proposition").toBe(-9);
+    await notationRepository.ereignisEntscheiden({ id: v.id, entscheidung: "angenommen",
+      begruendung: "40 Min.", wer: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     expect(bewertungEreignisse[0].delta).toBe(-9);
   });

@@ -205,7 +205,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
               try { setDatei(await prepFile(x, 1400)); } catch (err) { toast && toast(tt(err.message), "err"); } }} />
           {datei && <span className="fns">📎 {datei.name}</span>}</label>
       </div>
-      <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+      <div className="kf-lt-akt" style={{ marginTop: "var(--sp-2)" }}>
         {/* S10 — le bouton se ferme PENDANT l'envoi et le dit : « Wird
             gesendet … ». Un écran qui reste offert alors qu'il travaille
             invite au second clic ; c'est ce clic-là qui a fait deux

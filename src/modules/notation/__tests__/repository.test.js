@@ -24,13 +24,35 @@ describe("bewertung", () => {
   it("refuse sans MA", async () => {
     await expect(notationRepository.bewertungHinzufuegen({ delta: -1 })).rejects.toThrow(/Mitarbeiter/);
   });
-  it("check-in en retard → événement puenktlichkeit négatif", async () => {
-    await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m1", minutenVerspaetung: 20, refId: "z1" });
+  // ============================================================
+  //  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+  //  « le retard mesuré au check-in devient une PROPOSITION d'événement, la
+  //  note ne bouge qu'après un OK humain, comme la Schuldfrage ».
+  //  Ces deux clauses épinglaient l'écriture directe. Elles ne se désarment
+  //  pas : elles mesurent maintenant les DEUX temps — rien avant la
+  //  décision, exactement le même delta après.
+  // ============================================================
+  it("check-in en retard → PROPOSITION, puis événement puenktlichkeit négatif", async () => {
+    const v = await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m1", minutenVerspaetung: 20, refId: "z1" });
+    const avant = await notationRepository.uebersicht();
+    expect(v.status, "constaté, pas décidé").toBe("vorgeschlagen");
+    expect(v.delta).toBe(-5);
+    expect(avant.bewertungEreignisse, "la note n'a pas bougé d'un point").toHaveLength(0);
+    expect(avant.notenVorschlaege).toHaveLength(1);
+    await notationRepository.ereignisEntscheiden({ id: v.id, entscheidung: "angenommen",
+      begruendung: "20 Min. ohne Meldung", wer: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
-    expect(objektiveNote(bewertungEreignisse)).toBe(95); // -5
+    expect(zuverlaessigkeitWert(bewertungEreignisse)).toBe(95); // -5
+    // Décision 20 : la ponctualité a quitté AUTO_QUELLEN — un point qu'un
+    // homme a dû accepter n'entre plus dans la note OBJECTIVE.
+    expect(objektiveNote(bewertungEreignisse)).toBe(100);
   });
-  it("check-in pünktlich → +1", async () => {
-    await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m1", minutenVerspaetung: 0 });
+  it("check-in pünktlich → +1, décidé lui aussi", async () => {
+    const v = await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m1", minutenVerspaetung: 0 });
+    expect(v.delta).toBe(1);
+    expect((await notationRepository.uebersicht()).bewertungEreignisse).toHaveLength(0);
+    await notationRepository.ereignisEntscheiden({ id: v.id, entscheidung: "angenommen",
+      begruendung: "pünktlich", wer: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     expect(bewertungEreignisse[0].delta).toBe(1);
   });

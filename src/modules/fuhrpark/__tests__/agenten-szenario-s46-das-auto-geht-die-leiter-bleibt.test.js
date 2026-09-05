@@ -20,10 +20,15 @@
 //  trace lisent la MEME source, donc ce qui est annonce avant est exactement
 //  ce qui est emporte apres. Un ecart entre les deux serait un mensonge signe.
 //
-//  CE QUE CE BANC NE PRETEND PAS : `fahrzeugAnfragen` ne porte aucun
-//  `fahrzeugId` (voir n390) — la « 1 demande de vehicule » du tableau d'impact
-//  n'est donc comptable d'aucun vehicule en particulier. Le banc fige ce fait
-//  au lieu de le contourner ; la question de fond est remontee a Wilfrid.
+//  CE QUE CE BANC NE PRETENDAIT PAS, ET QUI A ETE TRANCHE DEPUIS :
+//  `fahrzeugAnfragen` ne portait aucun `fahrzeugId` (voir n390) — la « 1
+//  demande de vehicule » du tableau d'impact n'etait donc comptable d'aucun
+//  vehicule. La question, remontee a Wilfrid le 05.09 au matin, est
+//  redescendue le meme jour : la demande peut nommer sa voiture, et celle qui
+//  la nomme est comptee (`offeneAnfragen`) puis FERMEE avec le motif
+//  « Fahrzeug entfernt » — jamais detruite. Voir le dernier test de ce
+//  fichier, resserre, et le banc
+//  `agenten-phase2-fuhrpark-s46-die-anfrage-nennt-ihr-fahrzeug`.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
@@ -163,9 +168,24 @@ describe("S46 — annonce et trace ne peuvent plus se contredire", () => {
     expect(fahrzeugKaskadeZeilen(fahrzeugKaskadeUmfang(kopie(), "FZ-NICHT-DA"))).toEqual([]);
   });
 
-  it("la Fahrzeug-Anfrage n'est comptee par AUCUN vehicule (n390) — fait fige, pas contourne", () => {
+  // RESSERRE LE 05.09.2026 — LA QUESTION DE FOND EST REVENUE TRANCHEE. Ce banc
+  // figeait un EMPECHEMENT (« une Anfrage n'a pas de fahrzeugId ») en disant
+  // lui-meme que la question etait remontee a Wilfrid. Elle est redescendue :
+  // voie (a) du rendu 46.fix.json — une demande peut NOMMER son vehicule ;
+  // celle qui le nomme est comptee dans la boite et FERMEE a la suppression.
+  // La clause defendue ici ne se desarme pas, elle se durcit :
+  //  · la demande GENERALE (sans fahrzeugId) reste comptee par AUCUN vehicule
+  //    — c'est ce que le n390 protege, et c'est toute la distinction du champ ;
+  //  · `fahrzeugAnfragen` reste HORS de FAHRZEUG_KASKADE_ARTEN, qui enumere ce
+  //    qui est DETRUIT : une demande d'homme est fermee, jamais effacee
+  //    (n°168/n°430, et le scenario S46 lui-meme : « fermees avec motif, pas
+  //    effacees »). Elle est donc comptee A PART, sous `offeneAnfragen`.
+  // Le geste neuf est mesure en entier par le banc voisin
+  // `agenten-phase2-fuhrpark-s46-die-anfrage-nennt-ihr-fahrzeug`.
+  it("la demande GENERALE n'est comptee par aucun vehicule, et aucune demande n'est DETRUITE", () => {
     const u = fahrzeugKaskadeUmfang(kopie(), "FZ-412");
-    expect(u.fahrzeugAnfragen, "une Anfrage n'a pas de fahrzeugId").toBeUndefined();
+    expect(u.fahrzeugAnfragen, "l'ancienne cle n'existe toujours pas").toBeUndefined();
+    expect(u.offeneAnfragen, "la demande sans fahrzeugId ne compte pour aucun vehicule").toBe(0);
     expect(FAHRZEUG_KASKADE_ARTEN.map((a) => a.schluessel)).not.toContain("fahrzeugAnfragen");
   });
 });

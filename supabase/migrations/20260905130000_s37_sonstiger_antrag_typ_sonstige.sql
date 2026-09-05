@@ -1,0 +1,63 @@
+-- =============================================================================
+--  S37 (05.09.2026) — public.sonstiger_antrag_typ N'AVAIT PAS DE TIROIR POUR
+--  LA DEMANDE LIBRE.
+--
+--  CE QUI A ÉTÉ MESURÉ. Scénario terrain S37 (« Sonstiger Antrag : sechs
+--  Sprachen, ein Funkloch, eine Antwort ») : un Mitarbeiter veut signaler
+--  « Arbeitshose Größe 52 fehlt seit zwei Wochen », photo à l'appui. La sonde
+--  a lu SEPT entrées à l'écran — Kraftstoff, Urlaub, Krankmeldung, Gespräch,
+--  Schicht-Tausch, Vorschuss, Check-in — et AUCUNE ne portait cette demande.
+--  L'homme détournait « Gespräch » : sa demande de pantalon arrivait chez la
+--  Chefin déguisée en entretien d'évaluation.
+--
+--  Le TYPE a été construit le 05.09 au matin, mais dans la famille legacy
+--  `data.antraege` — celle qui porte déjà Urlaub / Krankmeldung / Gespräch.
+--  Pourquoi pas dans la table que le scénario nomme (`sonstige_antraege`) ?
+--  Parce que l'enum qui la contraint n'a que deux valeurs :
+--
+--      supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:94
+--          create type public.sonstiger_antrag_typ as enum ('tausch', 'vorschuss');
+--      … et la colonne `public.sonstige_antraege.typ` s'y contraint (l. 562).
+--
+--  Le correcteur de S37 a rendu la question à Wilfrid (37.fix.json, offen ①) :
+--  « garder le legacy, ou ouvrir l'enum ? ». RÉPONSE : ouvrir l'enum. Ce
+--  fichier fait CELA, et rien d'autre.
+--
+--  CE QU'ELLE FAIT. Elle ajoute la troisième valeur. Le schéma cesse d'être
+--  ce qui empêche la demande libre de vivre où le cahier la nomme.
+--
+--  CE QU'ELLE NE FAIT PAS, ET POURQUOI.
+--   · Elle NE DÉPLACE AUCUNE LIGNE. Zéro `sonstige` existe aujourd'hui dans
+--     `public.sonstige_antraege` (la famille legacy porte tout), donc il n'y a
+--     rien à migrer : ouvrir l'enum est une opération à zéro donnée touchée.
+--     Le déménagement de la famille legacy vers cette table est un chantier
+--     séparé, qui n'est pas décidé.
+--   · Elle NE POSE AUCUNE CONTRAINTE sur `grund`. Une valeur d'enum
+--     fraîchement ajoutée NE PEUT PAS être utilisée dans la même transaction
+--     (PostgreSQL ≥ 12) : un `check (typ <> 'sonstige' or …)` écrit ici
+--     échouerait à l'application. L'obligation du texte (« Bitte dein Anliegen
+--     beschreiben. ») vit à l'écran ; elle descendra à la porte le jour où une
+--     ligne `sonstige` s'écrira réellement dans cette table — dans SA propre
+--     migration, après celle-ci.
+--   · Elle ne touche NI `ANTRAG_TYP` (src/modules/antraege/logic.js:20, qui
+--     est la liste des demandes du module Tausch/Vorschuss et reste à deux),
+--     NI aucune policy, NI aucun grant. L'enum est un contenant : l'ouvrir
+--     n'ouvre aucun droit.
+--
+--  DOUBLE APPLICATION. `add value if not exists` est idempotent par lui-même
+--  (PostgreSQL ≥ 9.6) : rejouée, la migration ne fait rien et ne lève rien.
+--  C'est mesuré, sur un vrai PostgreSQL, par
+--  src/modules/antraege/__tests__/agenten-phase2-antraege-s37-enum-sonstige.test.js
+--  qui applique CE FICHIER DEUX FOIS sous PGlite et interroge l'enum entre les
+--  deux passes.
+--
+--  APPLICATION : par Wilfrid, jamais par un agent. Tant qu'elle n'est pas
+--  appliquée, rien ne casse — la demande libre continue de vivre dans la
+--  famille legacy, exactement comme depuis ce matin.
+-- =============================================================================
+
+alter type public.sonstiger_antrag_typ add value if not exists 'sonstige';
+
+comment on type public.sonstiger_antrag_typ is
+  'Art eines sonstigen Antrags: tausch (Schicht-Tausch), vorschuss (Geld), '
+  'sonstige (freies Anliegen mit Text und optionalem Foto, S37 05.09.2026).';

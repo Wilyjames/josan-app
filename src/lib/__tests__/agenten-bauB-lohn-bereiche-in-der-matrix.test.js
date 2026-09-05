@@ -182,9 +182,14 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // de messagerie lisibles). Ce que cette clause garde ne bouge pas d'un
     // mot : aucun domaine PREEXISTANT n'a change de profil — la boucle
     // ci-dessus le verifie liste par liste, et c'est elle qui porte la preuve.
+    // 05.09.2026 (09 h 05), ordre de Wilfrid — `berichte_lesen` s'ajoute a son
+    // tour : la liste `BERICHT_LESER` (chefin, master, teamleiter) quitte le
+    // milieu de koordination/logic.js pour la matrice, aux memes profils. La
+    // clause gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus
+    // prouve qu'aucun domaine PREEXISTANT n'a change de profil.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72)")
-      .toBe(Object.keys(AVANT).length + NEU.length + 1);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen`")
+      .toBe(Object.keys(AVANT).length + NEU.length + 2);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

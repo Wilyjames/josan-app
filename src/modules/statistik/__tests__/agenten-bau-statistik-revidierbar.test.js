@@ -57,18 +57,46 @@ async function monatSchliessen(monat) {
 
 // ============================================================
 //  ① LE VERROU DU MOIS CLOS — les quatre portes datées le respectent
+//
+//  05.09.2026 · S59 — CE BLOC EST RESSERRÉ, PAS DÉSARMÉ.
+//
+//  Il épinglait, depuis le 04.09, « un mois de paie clos refuse TOUTE écriture
+//  datée de la Statistik ». Le cahier S59 exige DEUX serrures distinctes, et
+//  Wilfrid l'a tranché le 05.09 : « La serrure du Lohn refuse un coût Lohn sur
+//  09/2026 » ET « La serrure du Lohn ne bloque pas un coût Kfz — acceptée,
+//  09/2026 ». Le Monatsabschluss photographie la PAIE ; il n'a jamais eu
+//  autorité sur un leasing, une assurance ou une réparation de véhicule, et sa
+//  phrase de refus renvoie elle-même vers « Lohn · Monatsabschluss ».
+//
+//  Chaque cellule d'origine reste donc là, avec sa force intacte — sur un
+//  poste de PAIE — et gagne sa jumelle : le même geste sur un poste hors paie
+//  passe. Aucune n'a été retirée, aucune n'a été affaiblie ; ce qui a changé,
+//  c'est le DOMAINE de la serrure, et il est nommé à chaque ligne.
 // ============================================================
-describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé", () => {
-  it("eigeneKostenSpeichern refuse une position datée dans le mois clos", async () => {
+/** Le poste de PAIE, tel que la maison le nomme (geld.js#AUSGABE_TYPEN). */
+const LOHN_POSTEN = { kategorie: "frei", kategorieFrei: "Lohn/Gehalt" };
+
+describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé DE PAIE", () => {
+  it("eigeneKostenSpeichern refuse une position de PAIE datée dans le mois clos", async () => {
     await monatSchliessen("2026-08");
     await expect(statistikRepository.eigeneKostenSpeichern({
-      kategorie: "frei", kategorieFrei: "Zaun", bezeichnung: "Miete",
+      ...LOHN_POSTEN, bezeichnung: "Nachzahlung",
       betrag: 900, datum: "2026-08-14", baustelle: "Karlsruhe Gbf",
       verteilungsregel: "direkt", akteur: "Wilfrid",
     })).rejects.toThrow(/abgeschlossen/i);
     // Et rien n'est entré : le refus n'écrit pas à moitié.
     const ue = await statistikRepository.uebersicht();
     expect(ue.eigeneKosten).toHaveLength(0);
+  });
+
+  it("S59 — mais un coût de VÉHICULE du même mois clos passe : deux serrures", async () => {
+    await monatSchliessen("2026-08");
+    const kfz = await statistikRepository.eigeneKostenSpeichern({
+      kategorie: "leasing", bezeichnung: "Reparatur Transporter",
+      betrag: 664, datum: "2026-08-14", baustelle: "Karlsruhe Gbf",
+      verteilungsregel: "direkt", akteur: "Wilfrid",
+    });
+    expect(kfz.betrag, "le verrou de la paie bloquait une réimputation de frais véhicule").toBe(664);
   });
 
   it("le mois OUVERT passe, le mois VOISIN aussi — le verrou ne déborde pas", async () => {
@@ -80,9 +108,9 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé",
     expect(k.betrag).toBe(900);
   });
 
-  it("une position POSÉE avant la clôture ne se déplace plus hors du mois clos", async () => {
+  it("une position de PAIE posée avant la clôture ne se déplace plus hors du mois clos", async () => {
     const k = await statistikRepository.eigeneKostenSpeichern({
-      kategorie: "frei", kategorieFrei: "Zaun", betrag: 900, datum: "2026-08-14",
+      ...LOHN_POSTEN, betrag: 900, datum: "2026-08-14",
       baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "Wilfrid",
     });
     await monatSchliessen("2026-08");
@@ -92,9 +120,9 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé",
     })).rejects.toThrow(/abgeschlossen/i);
   });
 
-  it("eigeneKostenLoeschen refuse dans le mois clos — le montant payé reste", async () => {
+  it("eigeneKostenLoeschen refuse une position de PAIE dans le mois clos — le montant payé reste", async () => {
     const k = await statistikRepository.eigeneKostenSpeichern({
-      kategorie: "frei", kategorieFrei: "Zaun", betrag: 900, datum: "2026-08-14",
+      ...LOHN_POSTEN, betrag: 900, datum: "2026-08-14",
       baustelle: "Karlsruhe Gbf", verteilungsregel: "direkt", akteur: "Wilfrid",
     });
     await monatSchliessen("2026-08");
@@ -115,15 +143,20 @@ describe("① Monatsabschluss — la Statistik ne réécrit plus un mois payé",
     expect(r.status).toBe("bestaetigt");
   });
 
-  it("kostenmodellSetzen refuse quand l'écran est posé sur un mois clos", async () => {
+  it("kostenmodellSetzen refuse un poste de PAIE quand l'écran est posé sur un mois clos", async () => {
     await monatSchliessen("2026-08");
     await expect(statistikRepository.kostenmodellSetzen({
-      kategorie: "material", wirkung: "direkt", akteur: "Wilfrid", monat: "2026-08",
+      kategorie: "Lohn/Gehalt", wirkung: "direkt", akteur: "Wilfrid", monat: "2026-08",
     })).rejects.toThrow(/abgeschlossen/i);
+    // S59 : régler « material » ne déplace aucun euro de paie — le mois de
+    // paie clos ne l'interdit plus (« Material 62,00 €, avant = après »).
+    const mat = await statistikRepository.kostenmodellSetzen({
+      kategorie: "material", wirkung: "direkt", akteur: "Wilfrid", monat: "2026-08" });
+    expect(mat.kostenmodell.material).toBe("direkt");
     // le même geste sur un mois ouvert passe
     const e = await statistikRepository.kostenmodellSetzen({
-      kategorie: "material", wirkung: "direkt", akteur: "Wilfrid", monat: "2026-09" });
-    expect(e.kostenmodell.material).toBe("direkt");
+      kategorie: "material", wirkung: "pauschal_tage", akteur: "Wilfrid", monat: "2026-09" });
+    expect(e.kostenmodell.material).toBe("pauschal_tage");
   });
 
   it("monatsWache : la date illisible et le magasin vide ne deviennent JAMAIS un refus", async () => {
@@ -290,18 +323,31 @@ describe("④ la suppression part à la corbeille et revient avec son motif", ()
       "aucune cloche pour le bureau qui tient le grand livre").toBe(true);
   });
 
-  it("le retour se refuse sur un mois clos, et deux fois de suite", async () => {
+  // 05.09.2026 · S59 — RESSERRÉ. Ce banc jugeait le retour d'une
+  // Fremdleistung ; la serrure de la PAIE n'a jamais eu autorité sur elle.
+  // On garde donc les deux moitiés, chacune sur son domaine : le retour d'une
+  // ligne de PAIE se refuse sur un mois clos, celui d'un poste hors paie
+  // passe — et le « deux fois de suite » reste intact.
+  it("le retour d'une ligne de PAIE se refuse sur un mois clos, et jamais deux fois de suite", async () => {
+    const lohn = await statistikRepository.eigeneKostenSpeichern({
+      ...LOHN_POSTEN, bezeichnung: "Nachzahlung", betrag: 120, datum: "2026-09-02",
+      baustelle: "Güterbahnhof Karlsruhe", verteilungsregel: "direkt", akteur: "Wilfrid" });
     const k = await pose();
-    await statistikRepository.eigeneKostenLoeschen(k.id, "Wilfrid",
-      { drole: "statistiker", grund: "Irrtum" });
+    for (const x of [lohn, k])
+      await statistikRepository.eigeneKostenLoeschen(x.id, "Wilfrid",
+        { drole: "statistiker", grund: "Irrtum" });
     await monatSchliessen("2026-09");
     await expect(statistikRepository.eigeneKostenWiederherstellen({
-      id: k.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" }))
+      id: lohn.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" }))
       .rejects.toThrow(/abgeschlossen/i);
+    // S59 : la Fremdleistung, elle, revient — la paie ne la verrouille pas.
+    const frei = await statistikRepository.eigeneKostenWiederherstellen({
+      id: k.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" });
+    expect(frei.betrag).toBe(480);
     await abschlussRepository.oeffnen({ monat: "2026-09", akteur: "Chefin",
       rolle: "master", grund: "Nachtrag" });
     await statistikRepository.eigeneKostenWiederherstellen({
-      id: k.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" });
+      id: lohn.id, akteur: "Wilfrid", drole: "statistiker", grund: "doch" });
     await expect(statistikRepository.eigeneKostenWiederherstellen({
       id: k.id, akteur: "Wilfrid", drole: "statistiker", grund: "nochmal" }))
       .rejects.toThrow(/Papierkorb/);

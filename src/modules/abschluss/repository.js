@@ -11,7 +11,13 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler } from "./logic.js";
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
-import { logEreignis } from "../../lib/verlauf.js";
+// 05.09.2026 · DÉCISION 10 — la cloche de la clôture compte les fichiers de
+// paie DÉJÀ SORTIS pour ce mois : ils sont dans le journal depuis le n°378
+// (`export_csv`, `export_datev`, `export_pdf`, `export_excel`, chacun avec son
+// mois dans `ref`). On ne tient pas un second registre de ce que le premier
+// sait déjà.
+import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
+import { notificationsRepository } from "../notifications/repository.js";
 // 05.09.2026, S13 : le point de restauration posé AVANT la réouverture d'un
 // mois clos. La règle de la photo (et son chemin de retour) vit dans
 // lib/backup.js, où vivent les trois autres filets automatiques.
@@ -81,6 +87,53 @@ const uid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
     : "ab-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+// ============================================================
+//  05.09.2026 · DÉCISION 10 (les 26 du matin) — LA CLOCHE SONNE À LA CLÔTURE
+//  DU MOIS, ET NULLE PART AILLEURS.
+//
+//  « Chefin + Lohn, à la clôture du mois seulement : “September : 2 Dateien,
+//  7 Personen”. » (ENTSCHEIDUNGEN-26-2026-09-05.md, A/10, sur S14.)
+//
+//  MESURÉ (14.fix.json, `offen` ②) : « AUCUN EXPORT DE PAIE NE SONNE […] ni la
+//  porte chantier ni la porte bureau n'appellent `notificationsRepository`. Et
+//  le texte attendu AGRÈGE deux clics distincts (2 fichiers, 7 personnes) — un
+//  seul clic ne peut pas le produire. » C'est précisément pourquoi la décision
+//  déplace la cloche : le GESTE qui peut dire « septembre : 2 fichiers » n'est
+//  pas l'export, c'est la CLÔTURE — le seul instant où le mois est un tout.
+//
+//  ON NE TIENT PAS DE SECOND REGISTRE. Le n°378 écrit déjà `export_csv` /
+//  `export_datev` / `export_pdf` / `export_excel` au Verlauf, chacun avec son
+//  mois (`ref.monat`, LohnBereich.jsx) : le compte se LIT là. Un dépôt de
+//  fichiers de paie reste une décision non prise (14.fix.json, `offen` ①) —
+//  on ne l'invente pas pour une cloche.
+//
+//  ET ELLE NE PEUT PAS RETENIR LA CLÔTURE. Le journal illisible, le magasin
+//  de notifications plein, l'absence de photo : rien de tout cela n'empêche un
+//  mois de se fermer. Le compte non lu vaut « on n'a pas regardé » — la cloche
+//  se tait alors sur ce qu'elle ne sait pas, elle ne dit pas zéro.
+// ============================================================
+/** Combien de fichiers de paie de CE mois sont déjà sortis, d'après le
+ *  journal. `verlauf` = les entrées du domaine « lohn ». */
+export function exportZaehler(verlauf, monat) {
+  const m = String(monat || "").trim();
+  if (!m) return 0;
+  return (Array.isArray(verlauf) ? verlauf : []).filter((e) => e
+    // n°378 : le code s'écrit `export_<art>` ; les lignes d'avant le 03.09
+    // portent encore « export <art> », et elles comptent tout autant.
+    && /^export[_ ]/.test(String(e.aktion || ""))
+    && e.ref && String(e.ref.monat || "").trim() === m).length;
+}
+
+/** Le texte de la cloche : « 2 Dateien · 7 Personen ». Chaque moitié ne
+ *  paraît que si elle est CONNUE — un « 0 Dateien » affirmerait qu'on a
+ *  regardé, et le journal peut très bien n'avoir pas pu être lu. */
+export function abschlussMeldungText(dateien, personen) {
+  const teile = [];
+  if (dateien != null) teile.push(`${dateien} ${tt(dateien === 1 ? "Datei" : "Dateien")}`);
+  if (personen != null) teile.push(`${personen} ${tt("Personen")}`);
+  return teile.join(" · ");
+}
 
 const kv = {
   async list() { return sGet(ABSCHLUSS_KEY, {}); },
@@ -153,6 +206,26 @@ const kv = {
       grund: neu.notiz || null,
       details: { erzwungen: !!erzwungen, offenBeimSchliessen: (schnappschuss && schnappschuss.offenBeimSchliessen) ?? null },
     });
+    // DÉCISION 10 — la cloche, ici et seulement ici. Deux destinataires nommés
+    // par Wilfrid ; deux ids déterministes, pour qu'un mois refermé remplace
+    // son avis au lieu d'en empiler un second.
+    let dateien = null;
+    try { dateien = exportZaehler(await verlaufListe("lohn"), monat); }
+    catch { /* journal illisible : on se tait sur le compte, on sonne quand même */ }
+    const personen = (neu.schnappschuss && neu.schnappschuss.lohn
+      && neu.schnappschuss.lohn.mitarbeiter != null)
+      ? neu.schnappschuss.lohn.mitarbeiter : null;
+    const text = abschlussMeldungText(dateien, personen);
+    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+      try {
+        await notificationsRepository.sende({
+          an, typ: "lohn_monat_geschlossen", prioritaet: "wichtig",
+          id: `lohn-monat-geschlossen:${monat}:${an}`,
+          titel: `${tt("Lohnmonat geschlossen")} — ${monat}`,
+          text, ziel: { view: "lohn" },
+        });
+      } catch (e) { console.warn("[abschluss] Meldung", e); }
+    }
     try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
     return neu;
   },

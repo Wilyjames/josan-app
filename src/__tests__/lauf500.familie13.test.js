@@ -261,8 +261,31 @@ describe("S309/S310/S311 · Schicht ou Baustelle GELÖSCHT", () => {
     const nach1 = await sGet(MATERIAL_KEY, {});
     await baustelleSidecarsLoeschen(p, { wer: "D", grund: "y" });
     const nach2 = await sGet(MATERIAL_KEY, {});
-    expect(nach1.bewegungen, "l'affectation du chantier est partie").toEqual([]);
+    // ------------------------------------------------------------------
+    //  05.09.2026 · S77 — CE BANC SE RESSERRE, IL NE SE DÉSARME PAS.
+    //
+    //  Son SUJET est l'idempotence (« la 2e suppression ne DOUBLE aucun
+    //  effet ») : il est intact, et il est même mesuré plus finement
+    //  qu'avant. Ce qui change est la valeur d'ARRIVÉE, et elle change sur
+    //  décision du scénario S77 (« Wenn eine Baustelle verschwindet »),
+    //  tableau d'impact : « Material | 3 sorties → Rückgabe fällig, radar
+    //  7 jours armé », signature d'échec : « le radar matériel ne s'arme
+    //  pas ». Une Ausgabe ENCORE DEHORS ne disparaît plus avec le Kasten —
+    //  les deux ATWS sont posés sur un chantier, pas au comptoir. Elle est
+    //  MARQUÉE (`baustelleEntfallen`), le stock ne bouge pas d'un gramme, et
+    //  aucun retour n'est inventé (doctrine de la cascade de l'Austritt,
+    //  S33 : « RIEN ne se rend tout seul »).
+    // ------------------------------------------------------------------
+    expect(nach1.bewegungen.map((b) => b.id),
+      "ce qui est dehors reste dehors — S77").toEqual(["b1"]);
+    expect(nach1.bewegungen[0].baustelleEntfallen, "marquée, jamais rebookée").toBe(true);
+    expect(nach1.bewegungen.filter((b) => b.typ === "rueckgabe"),
+      "signature d'échec : un retour inventé par la machine").toEqual([]);
+    // L'IDEMPOTENCE, le sujet du banc : rien ne double, rien ne se ré-marque.
     expect(nach2.bewegungen).toEqual(nach1.bewegungen);
+    expect(nach2.bewegungen[0].baustelleEntfallenAm,
+      "la date du fait ne se réécrit pas à chaque passage")
+      .toBe(nach1.bewegungen[0].baustelleEntfallenAm);
     expect(nach2.inventar, "l'INVENTAIRE, lui, reste — le stock ne s'évapore pas")
       .toEqual(nach1.inventar);
   });

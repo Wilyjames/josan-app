@@ -222,14 +222,21 @@ describe("③ « uniquement ces trois profils » — pour chaque Abteilung et ch
     const notifs = berichtGemeldetNotifs({ id: "b1", abteilung: "fuhrpark", titel: "T",
       periode: "tag", datum: TAG });
     expect(notifs).toHaveLength(3);
-    expect(notifs.map((n) => n.an)).toEqual(["dispo:chefin", "dispo:master", "dispo:teamleiter"]);
+    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — la liste des lecteurs EST
+    // désormais le domaine `berichte_lesen` de la matrice (réglable par la
+    // GF), et non plus une copie gravée à côté de la porte. Cette table range
+    // `master` en tête partout : c'est du rangement, pas un droit. Le banc se
+    // RESSERRE — il exige toujours EXACTEMENT ces trois adresses et aucune
+    // quatrième, mesurées comme un ENSEMBLE.
+    expect([...notifs.map((n) => n.an)].sort())
+      .toEqual(["dispo:chefin", "dispo:master", "dispo:teamleiter"]);
     for (const autre of KOORD_ROLLEN.filter((r) => !BERICHT_LESER.includes(r))) {
       expect(notifs.some((n) => n.an === "dispo:" + autre),
         `une cloche part chez « ${autre} »`).toBe(false);
     }
     // L'id reste l'ADRESSE du fait : un rapport corrigé remplace sa cloche.
-    expect(notifs.map((n) => n.id))
-      .toEqual(BERICHT_LESER.map((r) => `bericht:b1:${r}`));
+    expect([...notifs.map((n) => n.id)].sort())
+      .toEqual([...BERICHT_LESER].map((r) => `bericht:b1:${r}`).sort());
     // Wilfrid : « Tagesbericht Fuhrpark, 04.09.2026 ».
     expect(notifs[0].text).toBe("Tagesbericht fuhrpark, 04.09.2026 — T — bitte lesen.");
   });
@@ -362,7 +369,16 @@ describe("⑥ Aucun champ de destinataire n'est apparu", () => {
 
   it("le formulaire n'offre aucun destinataire — il signe du profil COURANT", () => {
     const box = berichtBoxQuelle();
-    expect(box).toMatch(/ko\.berichtSpeichern\(\{ abteilung: drole, titel: f\.titel, text: f\.text, periode, datum \}\)/);
+    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tous les Berichte doivent
+    // pouvoir porter un Anlage » et « l'auteur voit toujours SES Berichte ».
+    // Le dépôt porte donc DEUX champs de plus : `autor` (celui qui signe) et
+    // `anlagen` (les références des pièces déjà déposées par la porte de
+    // fichiers). Ce ne sont PAS des destinataires — le banc se RESSERRE : il
+    // exige les cinq champs d'hier, mot pour mot, et vérifie séparément qu'AUCUN
+    // destinataire n'est apparu (les trois clauses ci-dessous).
+    expect(box).toMatch(/ko\.berichtSpeichern\(\{ abteilung: drole, titel: f\.titel, text: f\.text, periode, datum,/);
+    expect(box).toMatch(/autor: akteur \|\| null,/);
+    expect(box).toMatch(/anlagen: f\.anlagen \|\| \[\] \}\)/);
     expect(box, "un <select> permettrait de choisir pour qui, ou pour qui c'est")
       .not.toMatch(/<select/);
     for (const verboten of [/empf(ae|ä)nger/i, /\ban\s*[:=]/i]) {

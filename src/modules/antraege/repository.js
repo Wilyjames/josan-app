@@ -1212,11 +1212,19 @@ const kv = {
       rolle: "mitarbeiter", nachher: neu.stufe,
       ref: { checkinId: neu.id, zuweisungRef: neu.zuweisungRef, baustelle: neu.baustelle },
       details: { am: neu.am, startIso: neu.startIso, minuten: neu.minuten } });
-    // Alimente la composante Pünktlichkeit de la note objective (best-effort).
+    // 05.09.2026 — DÉCISION n°20 DE WILFRID : cette cascade ne POSE plus le
+    // point de note, elle le PROPOSE (`notation#puenktlichkeitBuchen` écrit
+    // désormais un `notenVorschlag`, la note ne bouge qu'après un OK humain).
+    // Rien ne change ici sauf DEUX CHAMPS : le chantier et le jour voyagent
+    // avec la proposition, parce que celui qui la tranchera, trois jours plus
+    // tard, doit lire de QUEL pointage il s'agit — un « −5, à décider » sans
+    // chantier ni date ne se tranche pas, il se reporte. Best-effort inchangé :
+    // une note muette n'annule pas un pointage déjà écrit.
     if (mitarbeiterId) {
       try {
         await notationRepository.puenktlichkeitBuchen({
           mitarbeiterId, minutenVerspaetung: p.minuten, refId: neu.id,
+          baustelle: neu.baustelle, am: neu.am,
         });
       } catch (e) { console.warn("[antraege] puenktlichkeit", e); }
     }
@@ -1286,6 +1294,14 @@ const kv = {
       checkins: S.checkins.map((x) => (x.id === checkinId ? neu : x)) });
     // La NOTE suit le fait : l'ancien point tombe, le nouveau se pose. Le
     // module notation trace les deux mouvements de son côté (n°158).
+    //
+    // 05.09.2026 — DÉCISION n°20 : « l'ancien point » veut désormais dire LES
+    // DEUX — le point posé (si la proposition avait été acceptée) ET la
+    // proposition encore ouverte. `puenktlichkeitStornieren` retire les deux et
+    // retire la cloche de celle qui n'était pas tranchée : sans cela,
+    // l'Einsatzleitung se retrouverait à décider d'un retard qui n'a jamais eu
+    // lieu. `punkteZurueck` ne compte que les points RENDUS À LA NOTE — donc
+    // zéro quand rien n'avait encore été décidé, ce qui est la vérité.
     let punkteZurueck = 0;
     if (c.mitarbeiterId) {
       try {
@@ -1293,6 +1309,7 @@ const kv = {
         punkteZurueck = (r && r.punkte) || 0;
         await notationRepository.puenktlichkeitBuchen({
           mitarbeiterId: c.mitarbeiterId, minutenVerspaetung: p.minuten, refId: checkinId,
+          baustelle: c.baustelle, am: neuIso,
         });
       } catch (e) { console.warn("[antraege] puenktlichkeit", e); }
     }

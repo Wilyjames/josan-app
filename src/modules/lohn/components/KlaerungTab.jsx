@@ -15,9 +15,18 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : « für Lohn freigeben » débloque la
 // clôture du mois entier et partait au premier clic (audit A1-3, § E point 2).
 import { frage } from "../../../lib/frage.js";
+// 05.09.2026 · DÉCISION 26b + S12 bord 4 — le champ de date de la maison pour
+// l'échéance d'un cas, jamais un champ de date natif nu.
+// 05.09.2026, superviseur des cent — LE COMMENTAIRE CITAIT LA BALISE QU'IL
+// INTERDIT. `agenten-datumfeld ③` balaie tout `src/**.jsx` à la recherche
+// d'une balise de date native ; il lit le TEXTE de la source, commentaires
+// compris. La phrase d'origine la nommait entre guillemets et faisait donc
+// rougir le garde sur une ligne qui ne rend rien. Le garde n'est pas désarmé —
+// il est laissé exact : la règle est dite en toutes lettres, sans la citer.
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   lohnKlaerungRepository, LOHN_KLAERUNG_QK, LOHN_KLAERUNG_STATUS,
-  offeneFaelle, klaerungsKandidaten,
+  offeneFaelle, klaerungsKandidaten, istUeberfaellig,
 } from "../klaerung.js";
 
 // La clé Schicht d'un candidat = son futur libellé de cas : un cas déjà
@@ -39,6 +48,10 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   const [fName, setFName] = useState("");
   const [fSchicht, setFSchicht] = useState("");
   const [fGrund, setFGrund] = useState("");
+  // S12, bord 4 — « le cas doit passer `überfällig` sans se fermer tout seul ».
+  // L'échéance est FACULTATIVE : le cahier en pose une (« délai 05.10 »), un cas
+  // ouvert depuis la liste des candidats n'en a pas, et on n'en invente aucune.
+  const [fFrist, setFFrist] = useState("");
   // Saisies par cas (question / décision)
   const [frageFuer, setFrageFuer] = useState(null);
   const [frageTxt, setFrageTxt] = useState("");
@@ -83,11 +96,11 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
       .slice(0, 20);
   }, [einsaetze, monat, q.data]);
 
-  const anlegen = async ({ name, schicht, grund }) => {
+  const anlegen = async ({ name, schicht, grund, frist }) => {
     try {
-      await lohnKlaerungRepository.anlegen({ name, monat, schicht, grund }, akteur);
+      await lohnKlaerungRepository.anlegen({ name, monat, schicht, grund, frist }, akteur);
       toast && toast(tt("Fall angelegt — Klärung erforderlich"));
-      setFName(""); setFSchicht(""); setFGrund("");
+      setFName(""); setFSchicht(""); setFGrund(""); setFFrist("");
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
   };
 
@@ -142,12 +155,18 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                 </select></label>
               <label>{tt("Schicht/Baustelle (optional)")}
                 <input className="inp" value={fSchicht} onChange={(e) => setFSchicht(e.target.value)} /></label>
+              {/* S12, bord 4 : l'échéance de la RÉPONSE. Elle se VOIT (le cas
+                  passe « überfällig »), elle n'agit pas : ni horloge, ni
+                  relance automatique, ni statut qui bouge tout seul — c'est
+                  exactement la signature d'échec que le cahier nomme. */}
+              <label>{tt("Frist")}
+                <DatumFeld className="inp" value={fFrist} onChange={(e) => setFFrist(e.target.value)} /></label>
               <label className="f2">{tt("Grund — warum ist der Fall unklar?")}
                 {/* 04.09 — RÈGLE (3) : un motif est un texte, pas une ligne. */}
                 <textarea className="inp ta" rows={3} value={fGrund}
                   onChange={(e) => setFGrund(e.target.value)} /></label>
               <div className="fakt">
-                <button className="btn-mini" onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund })}>
+                <button className="btn-mini" onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund, frist: fFrist })}>
                   ⚖ {tt("Fall anlegen")}</button>
               </div>
             </div>
@@ -157,15 +176,25 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
           {!faelle.length && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Keine offenen Fälle — nichts zu klären.")}</div>}
           {faelle.map((f) => (
             <div key={f.id} className="uk-karte">
+              {/* 05.09.2026 · DÉCISION 26b — « K-2026-09-014 · Uwe Pfaff ».
+                  Le numéro passe DEVANT le nom parce que c'est par lui qu'on
+                  nomme le cas au téléphone, dans la cloche et au Verlauf
+                  (12.fix.json : « L'app ne porte AUCUN numéro lisible […] il
+                  n'apparaît nulle part à l'écran ni dans la cloche »). Un cas
+                  d'hier qui n'en aurait pas garde son nom nu — la reprise se
+                  fait à la lecture, jamais par une écriture de rattrapage. */}
               <div className="uk-kopf">
+                {f.nummer && <span className="wchip">{f.nummer}</span>}
                 <b className="uk-name">{f.name}</b>
                 <span className={"wchip " + (STATUS_FARBE[f.status] || "")}>{tt(f.status)}</span>
+                {istUeberfaellig(f) && <span className="wchip red">{tt("überfällig")}</span>}
                 <span className="grow" />
                 <span className="klr-zeit">{berlinZeit(f.createdAt)} · {f.von}</span>
               </div>
               <div className="uk-fakten">
                 {f.monat && <span>📆 {monthLabel(f.monat)}</span>}
                 {f.schicht && <span>🚧 {f.schicht}</span>}
+                {f.frist && <span>⏳ {tt("Frist")} {f.frist}</span>}
                 <span>⚖ {f.grund}</span>
               </div>
               {/* Le dialogue vit AU cas — question, réponse, décision (Bloc 13). */}

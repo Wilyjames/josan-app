@@ -8,7 +8,11 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { rueckzahlungsFaelle } from "../logic.js";
+// 05.09.2026 — DÉCISION n°7 DE WILFRID : l'écart d'un Beleg reste au
+// Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
+// de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
+// fois le même argent sur le salaire).
+import { rueckzahlungsFaelle, belegdifferenzFaelle } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
@@ -20,6 +24,14 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
   const faelle = useMemo(
     () => rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),
     [lt.anfragen, weeks, lt.rueckzahlungen, durchfuehrungNicht]);
+  // DÉCISION n°7 (05.09.2026) — S51 : « verse 100,00 € · justifié 87,43 € ·
+  // écart 12,57 € ». L'écart vivait au Kraftstoff-Konto et NULLE PART ici ;
+  // il s'y lit désormais, sans y devenir une seconde créance.
+  const differenzen = useMemo(
+    () => belegdifferenzFaelle({ anfragen: lt.anfragen, bewegungen: lt.bewegungen,
+      lohnabzuege: lt.lohnabzuege }),
+    [lt.anfragen, lt.bewegungen, lt.lohnabzuege]);
+  const offeneDifferenzen = differenzen.filter((d) => d.status === "offen");
 
   // Bloc 17 : « si elle n'est pas remboursée, elle doit être enregistrée
   // comme argent manquant » — la dette part au KONTO carburant du MA
@@ -108,6 +120,46 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
           </div>
         </div>
       </section>
+
+      {/* ============================================================
+          DÉCISION n°7 DE WILFRID (05.09.2026) — L'ÉCART DU BELEG SE LIT ICI
+          AUSSI. Il reste porté au Kraftstoff-Konto (c'est là que l'argent
+          vit, et la retenue de salaire s'y sert) ; cette section le MONTRE,
+          elle ne le réclame pas une seconde fois. D'où l'absence volontaire
+          de bouton : la seule sortie est celle qui existe déjà — la retenue
+          proposée depuis les Salden, plafonnée à la dette du compte.
+          ============================================================ */}
+      {differenzen.length > 0 && <section className="sec">
+        <div className="sec-h"><span className="sec-n">🧾</span>
+          <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie über den Lohnabzug, damit derselbe Betrag nie zweimal einbehalten wird.")}</div>
+          <div className="kf-liste" style={{ marginTop: 8 }}>
+            {differenzen.map((d) => (
+              <div key={d.beleg.id} className={"kf-item " + (d.status === "offen" ? "orange" : "")}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">🧾 {d.maName || d.maId}</b>
+                  <span className="grow" />
+                  <span className="kf-chip rot">{euro(d.betrag)}</span>
+                  <span className="kf-chip grau">{tt(d.grund)}</span>
+                  <span className={"kf-chip " + (d.status === "offen" ? "orange" : "gruen")}>
+                    {tt(d.status === "offen" ? "offen" : "ausgeglichen")}</span>
+                  {d.lohnabzugStatus &&
+                    <span className="kf-chip grau">⚖ {tt("Lohnabzug")} · {tt(d.lohnabzugStatus)}</span>}
+                </div>
+                <div className="kf-item-z">
+                  {/* Deux mots NEUFS plutôt que « belegt », qui existe déjà en
+                      six langues — mais pour un LIT occupé (Unterkunft). Le
+                      réemployer ici ferait lire « occupé 87,43 € ». */}
+                  <span>{tt("ausgezahlt")} {d.gesendet == null ? "—" : euro(d.gesendet)}</span>
+                  <span>{tt("laut Beleg")} {d.belegBetrag == null ? "—" : euro(d.belegBetrag)}</span>
+                  <span>{d.geprueft ? "✓ " + tt("geprüft") : "⏳ " + tt("noch nicht geprüft")}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>}
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⏳</span>

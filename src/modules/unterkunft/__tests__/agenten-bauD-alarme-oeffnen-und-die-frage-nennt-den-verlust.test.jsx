@@ -103,6 +103,15 @@ describe("C-10 · les cinq alertes financières de l'Übersicht mènent à la ma
     expect(restants, "une ligne d'alerte est restée muette").toEqual([]);
     expect((UEBERSICHT.match(/\{\.\.\.drowProps\(/g) || []).length,
       "huit familles de lignes attendues").toBe(8);
+    // 05.09.2026 · S98 — LA NEUVIÈME FAMILLE, ET POURQUOI ELLE N'EST PAS UNE
+    // PORTE. La relance 168 h ajoute deux lignes qui ne MÈNENT nulle part :
+    // elles portent leur propre geste (« ⏰ Noch aktuell ») ou ne disent qu'un
+    // état (« stumm · frei, keine Nachfrage »). Les faire ouvrir la maison
+    // volerait le clic au bouton qu'elles portent. Elles sont donc NOMMÉES
+    // (`drow nachfass`) — la garde ci-dessus garde toute sa force, et une
+    // ligne d'alerte muette qui se glisserait ici rougirait toujours.
+    expect((UEBERSICHT.match(/className="drow nachfass"/g) || []).length,
+      "les deux lignes de la relance 168 h, nommées").toBe(2);
   });
 
   it("`drowProps` ouvre la MAISON désignée, au clic et à Entrée/Espace", () => {

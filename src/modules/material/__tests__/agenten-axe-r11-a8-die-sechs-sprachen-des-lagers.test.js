@@ -101,8 +101,24 @@ function sichtbareSaetze() {
  *  QUI PAIE : `src/i18n*.js` n'est pas la propriété du correcteur. La phrase
  *  part en `i18n_manquant` avec ses cinq traductions. La promesse ② tient :
  *  le jour où la session les pose, ce banc EXIGE qu'elle sorte de la liste. */
+/** 05.09.2026, correcteur « wochenplan, material & cascade » — UNE phrase de
+ *  plus, NOMMÉE ICI, par le même chemin que la précédente.
+ *
+ *  S77 (« Wenn eine Baustelle verschwindet ») exige que le matériel encore
+ *  dehors SURVIVE à la suppression du Kasten et que le radar s'arme sept
+ *  jours (tableau d'impact : « 3 sorties → Rückgabe fällig, radar 7 jours
+ *  armé … échéance 21.09 »). Le radar avait deux motifs — « trop vieux » et
+ *  « Einsatz laut Plan vorbei » — et aucun ne dit CE cas-ci : le matériel
+ *  peut être sorti d'hier, et il n'y a plus de plan à lire, le Kasten est
+ *  supprimé. Or un écran qui alerte doit pouvoir dire POURQUOI
+ *  (`ueberfaelligGrundLabel`, `vorschlagGrundText`) : c'est cette phrase.
+ *
+ *  QUI PAIE : `src/i18n*.js` n'est pas la propriété du correcteur. Elle part
+ *  en `i18n_manquant` avec ses cinq traductions, et la promesse ② tient — le
+ *  jour où la session les pose, ce banc EXIGE qu'elle sorte de la liste. */
   const DETTE_SANS_UEBERSETZUNG = [
     "Der strittige Rücklauf auf der Quell-Baustelle wurde bereits verbucht — diese Annahme lässt sich nicht mehr korrigieren",
+    "Baustelle gelöscht — Rückgabe fällig",
   ];
 
 /** Les VINGT-DEUX phrases payees le 03.09 a 16 h — nommees, pesees ci-dessous. */
@@ -198,8 +214,14 @@ describe("R11 · A8 — les six langues du magasin", () => {
     // grandisse pas EN SILENCE. Elle est nommee, elle est datee, elle part
     // en `i18n_manquant` avec ses cinq langues, et une DEUXIEME phrase non
     // nommee rougirait encore par la promesse ① comme par ce compte-ci.
-    expect(DETTE_SANS_UEBERSETZUNG, "la dette du 04.09 est payee ; celle du 05.09 (S42) est nommee")
-      .toHaveLength(1);
+    // 05.09.2026, correcteur « wochenplan, material & cascade » : UNE DEUXIEME
+    // phrase entre, nommee elle aussi juste au-dessus, avec sa decision (S77 :
+    // « radar 7 jours arme » — le radar recoit un quatrieme motif, et un motif
+    // se DIT). Le compte exact reste le garde : une TROISIEME phrase non
+    // nommee rougirait encore, par la promesse ① comme par ce compte-ci.
+    expect(DETTE_SANS_UEBERSETZUNG,
+      "la dette du 04.09 est payee ; celles du 05.09 (S42, S77) sont nommees")
+      .toHaveLength(2);
     // Et les vingt-deux payees sont bien des LITTERAUX du module, pas des
     // phrases assemblees : `sichtbareSaetze()` ne lit que des chaines entre
     // guillemets doubles, ou une interpolation `${…}` ne peut pas entrer.

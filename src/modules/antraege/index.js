@@ -14,4 +14,7 @@ export {
   schichtStartIso, puenktlichkeit, puenktlichkeitInfo, schonEingecheckt,
   // 11.08 : l'echange qui ECRIT dans le plan — pur, donc testable.
   tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, naechsteFaelligkeit,
+  // 05.09.2026 · decision 15 — l'accord qui chevauche une absence EN VIGUEUR
+  // devient une RUECKFRAGE : la regle est pure, l'ecran la consomme.
+  ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG,
 } from "./logic.js";

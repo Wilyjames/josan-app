@@ -309,7 +309,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             {u.haeufigsteGruende.length > 0 &&
               <div className="sec-b">
                 <div className="hint">{tt("Was am häufigsten fehlt — wenn derselbe Punkt immer wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf.")}</div>
-                <div className="kf-liste" style={{ marginTop: 8 }}>
+                <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
                   {u.haeufigsteGruende.map((g, i) => (
                     <div key={i} className="kf-item-z">
                       <span className="kf-chip grau">{`${g.anzahl}×`}</span>
@@ -338,7 +338,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
               : <>
                 <div className="hint">{tt("Nur die Unterschiede zum Plan. Was gleich geblieben ist, steht hier nicht — es muss auch nicht bestätigt werden.")}</div>
                 {abweichend.map((dz, i) => (
-                  <div key={i} className="kf-item orange" style={{ marginTop: 8 }}>
+                  <div key={i} className="kf-item orange" style={{ marginTop: "var(--sp-2)" }}>
                     <div className="kf-item-h">
                       <b className="kf-item-t">🚧 {dz.baustelle || tt("Schicht")}</b>
                       <span className="grow" />
@@ -384,7 +384,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                   {" · "}{k.von} · {new Date(k.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
                 <div style={{ marginTop: 4 }}>❓ {k.frage}</div>
                 {antwortFuer === k.id
-                  ? <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                  ? <div className="rowbtns no-print" style={{ marginTop: "var(--sp-2)" }}>
                       <textarea className="inp grow" rows={2} placeholder={tt("Antwort — sie bleibt an der Schicht")}
                         value={antwortTxt} onChange={(e) => setAntwortTxt(e.target.value)} />
                       <button className="btn-mini" onClick={async () => {
@@ -395,7 +395,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                       }}>{tt("Antworten")}</button>
                       <button className="linkbtn" onClick={() => setAntwortFuer(null)}>{tt("Abbrechen")}</button>
                     </div>
-                  : <button className="btn-mini no-print" style={{ marginTop: 6 }}
+                  : <button className="btn-mini no-print" style={{ marginTop: "var(--sp-2)" }}
                       onClick={() => { setAntwortFuer(k.id); setAntwortTxt(""); }}>💬 {tt("Antworten")}</button>}
               </div>))}
           </div>
@@ -414,7 +414,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 <div className="fns" style={{ marginTop: 2 }}>⚖ {f.grund}</div>
                 <div style={{ marginTop: 4 }}>❓ {f.frage}</div>
                 {lohnAntwortFuer === f.id
-                  ? <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                  ? <div className="rowbtns no-print" style={{ marginTop: "var(--sp-2)" }}>
                       <textarea className="inp grow" rows={2} placeholder={tt("Antwort — sie bleibt am Fall")}
                         value={lohnAntwortTxt} onChange={(e) => setLohnAntwortTxt(e.target.value)} />
                       <button className="btn-mini" onClick={async () => {
@@ -425,7 +425,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                       }}>{tt("Antworten")}</button>
                       <button className="linkbtn" onClick={() => setLohnAntwortFuer(null)}>{tt("Abbrechen")}</button>
                     </div>
-                  : <button className="btn-mini no-print" style={{ marginTop: 6 }}
+                  : <button className="btn-mini no-print" style={{ marginTop: "var(--sp-2)" }}
                       onClick={() => { setLohnAntwortFuer(f.id); setLohnAntwortTxt(""); }}>💬 {tt("Antworten")}</button>}
               </div>))}
           </div>
@@ -450,13 +450,13 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           {/* Décision 08.08 : les annulées quittent la liste — mais elles se
               disent, sinon la liste passerait pour complète. */}
           {df.abgesagt.length > 0 && (
-            <div className="fns" style={{ marginTop: 6 }}>
+            <div className="fns" style={{ marginTop: "var(--sp-2)" }}>
               🚫 {df.abgesagt.length} {tt("abgesagte Schicht(en) — nicht feststellbar")}
               {": "}{[...new Set(df.abgesagt.map((z) => z.name))].join(", ")}
             </div>
           )}
           {darf && df.bilanz.offen > 0 &&
-            <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+            <div className="kf-lt-akt no-print" style={{ marginTop: "var(--sp-2)" }}>
               <button className="bst-ok" disabled={df.busy} onClick={alleBestaetigen}>
                 {/* §5.2 : le compte annonce ce qui sera VRAIMENT fait — les
                     Schichten d'un mois clos en sont exclues, promettre 22 et

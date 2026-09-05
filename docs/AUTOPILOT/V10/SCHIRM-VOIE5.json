@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-05T08:27:29.192Z",
+  "joue_le": "2026-09-05T08:37:18.884Z",
   "rapport": "SCHIRM-VOIE5.json",
   "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5 --filtre s15-confirmation-voie5",
   "base": "http://localhost:4198",
@@ -26,6 +26,14 @@
         {
           "ok": true,
           "phrase": "P-KETTE-S15CONF porte un nom lisible dans Stammdaten (semis pour ce passage de confirmation)"
+        },
+        {
+          "ok": true,
+          "phrase": "Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Durchführung atteint"
         },
         {
           "ok": false,
@@ -86,10 +94,24 @@
           ],
           "aStd": true
         },
-        "s15c_ligne_elena_avant_suppression": null,
+        "s15c_clic_ajouter_baustelle": true,
+        "s15c_kasten": {
+          "kastenOk": true,
+          "jourOk": true,
+          "ligneAjoutee": true,
+          "funktionPosee": false,
+          "nomPose2": true,
+          "persiste": true
+        },
+        "s15c_df_ligne_visible_avant": true,
+        "s15c_durchfuehrung_bulk": {
+          "clicBulk": true,
+          "boiteOk": true
+        },
+        "s15c_ligne_cible_avant_suppression": null,
         "s15c_datencenter_entfernt": {
           "mot_entfernt_present": true,
-          "elena_encore_en_tete": true
+          "cible_encore_en_tete": true
         },
         "s15c_akte": [
           {
@@ -100,24 +122,38 @@
             "verdikt": "VERT — fiche et taux poses"
           },
           {
-            "akt": "master ouvre Lohn (automatisch) > Lohn-Monat (mois reel courant) et lit la ligne Elena Marin AVANT toute suppression",
+            "akt": "master seme le Kasten BS-KETTE-S15CONF (Wochenplan, semaine courante, jour Di 01.09.2026 reel), y ajoute P-KETTE-S15CONF (Funktion 100 SI)",
+            "bildschirm": "WOCHENPLAN",
+            "knopf": "+ Baustelle puis + Mitarbeiter",
+            "gelesen": "kastenOk=true jourOk=true funktionPosee=false nomPose=true nom encore visible apres saisie (persiste, pas refuse par darfEingeplantWerden) : true",
+            "verdikt": "VERT — Schicht semee, le nom persiste (la fiche existe desormais dans Stammdaten, cf n343/Q17(c))"
+          },
+          {
+            "akt": "master ouvre KOMMUNIKATION > Durchführung et clique « Alle offenen als durchgeführt bestätigen », confirme la boite",
+            "bildschirm": "DURCHFÜHRUNG",
+            "knopf": "✓ Alle offenen als durchgeführt bestätigen",
+            "gelesen": "clic=true boite confirmee=true",
+            "verdikt": "VERT — la Schicht de P-KETTE-S15CONF est marquee durchgeführt (Ist-Zeiten = Plan)"
+          },
+          {
+            "akt": "master ouvre Lohn (automatisch) > Lohn-Monat (mois reel courant) et lit la ligne P-KETTE-S15CONF AVANT toute suppression",
             "bildschirm": "LOHN-MONAT — AUTOMATISCH",
             "knopf": "n/a (lecture)",
-            "gelesen": "ligne Elena Marin absente (aucune paie posee ce mois par une autre voie)",
-            "verdikt": "INFO — aucune paie a lire, le geste de suppression ne peut pas etre mesure sur elle ce passage"
+            "gelesen": "ligne P-KETTE-S15CONF absente (la Schicht durchgeführt de l'acte 2c n'a pas produit de paie)",
+            "verdikt": "ROUGE — aucune paie a lire malgre le semis+durchführung"
           },
           {
             "akt": "geste de suppression + double tirage DATEV",
             "bildschirm": "n/a",
             "knopf": "n/a",
-            "gelesen": "non joue : aucune ligne Elena Marin lisible ce mois",
+            "gelesen": "non joue : aucune ligne P-KETTE-S15CONF lisible ce mois",
             "verdikt": "non lue — condition prealable manquante (voir akte precedent)"
           },
           {
-            "akt": "master relit VERWALTUNG > Stammdaten apres la suppression : le mot « entfernt » existe-t-il quelque part, Elena Marin n'est-elle plus dans la liste active ?",
+            "akt": "master relit VERWALTUNG > Stammdaten apres la suppression : le mot « entfernt » existe-t-il quelque part, P-KETTE-S15CONF n'est-il plus dans la liste active ?",
             "bildschirm": "STAMMDATEN",
             "knopf": "n/a",
-            "gelesen": "{\"mot_entfernt_present\":true,\"elena_encore_en_tete\":true}",
+            "gelesen": "{\"mot_entfernt_present\":true,\"cible_encore_en_tete\":true}",
             "verdikt": "INFO — a verifier sur capture"
           }
         ]
@@ -137,7 +173,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 5.5,
+    "sekunden": 4.4,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,

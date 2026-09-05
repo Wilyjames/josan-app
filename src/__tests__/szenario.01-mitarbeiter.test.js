@@ -277,9 +277,15 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
     expect(zaehlt(0) && zaehlt(1) && zaehlt(3), "lundi, mardi, jeudi comptent").toBe(true);
     expect(zaehlt(2), "mercredi ne compte JAMAIS").toBe(false);
 
+    // 05.09.2026 — décision n°20 de Wilfrid (S65) : le retard mesuré au
+    // check-in est PROPOSÉ, pas posé ; la note ne bouge qu'après un OK humain.
+    // La clause de ce scénario — une seule fois — se mesure là où l'écriture
+    // a lieu, et rien n'entre dans la note sans décision.
     const note = await notationRepository.uebersicht();
-    const puenkt = note.bewertungEreignisse.filter((e) => e.quelle === "puenktlichkeit");
+    const puenkt = note.notenVorschlaege.filter((v) => v.quelle === "puenktlichkeit");
     expect(puenkt, "le retard noté une seule fois").toHaveLength(1);
+    expect(note.bewertungEreignisse.filter((e) => e.quelle === "puenktlichkeit"),
+      "…et rien dans la note sans décision humaine").toHaveLength(0);
 
     ks = await kraftstoffRepository.uebersicht(ANNA.id);
     expect(ks.saldo, "la dette reste −12 € après toute la journée").toBe(-12);

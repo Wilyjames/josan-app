@@ -28,7 +28,18 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const EMETTEUR_OBJEKT = ["logEreignis", "spure"];   // aktion: "…" dans l'objet
+// 05.09.2026 — LA CINQUIÈME PORTE : `statusKorrigieren`. Même leçon que celle
+// de `spur` en tête de ce fichier, sur une autre enveloppe. Les deux gestes du
+// retour de la cloche (`markUngelesen`, `quittungZuruecknehmen`,
+// notifications/repository.js l.541 / l.552) ne posent PAS l'entrée eux-mêmes :
+// ils passent le code à l'enveloppe commune, qui appelle `spure({aktion})` avec
+// une VARIABLE (l.527). Le balayage ne voyait donc à cet endroit que le repli
+// littéral `notification_status_korrigiert`, et déclarait MORTS deux codes
+// vivants — le banc exigeait alors de les ranger parmi les « historiques »,
+// c'est-à-dire de mentir sur du code qui tourne. La porte est nommée, pas
+// désarmée : le balayage lit le `aktion:` de l'appel, comme pour les deux
+// autres émetteurs à objet.
+const EMETTEUR_OBJEKT = ["logEreignis", "spure", "statusKorrigieren"];   // aktion: "…" dans l'objet
 /** Nom de la porte → rang (0-based) de l'argument qui porte le code. */
 const EMETTEUR_POSITION = {
   journal: 0,
@@ -37,6 +48,17 @@ const EMETTEUR_POSITION = {
   pauseSpur: 1,   // pauseSpur(clé, aktion, ref)
   kaskadeVerweigern: 0, // 04.09 (ronde ABC) : baustelleCascade.js — kaskadeVerweigern(aktion, …)
   freigabeSpur: 0,      // 04.09 (ronde ABC) : lohn/repository.js — freigabeSpur(aktion, rec, extra)
+  // 05.09.2026 (ÉCART ABBILDUNG) — LA SIXIÈME PORTE : `klaerungSpur`.
+  // `lohn/klaerung.js` posait ses huit codes par une enveloppe qui s'appelait
+  // `spur(aktion, f, extra)` — le MÊME nom que la porte de frappe libre du
+  // legacy, mais le code au PREMIER rang et non au second. Le balayage lisait
+  // donc le second argument (`f`, une variable) et n'y récoltait aucune
+  // chaîne : les huit codes de la Klärung étaient INVISIBLES à ce banc, donc
+  // jamais réclamés dans AKTION_LABEL, donc rendus à l'écran Verlauf par le
+  // repli brut `code.replace(/_/g," ")` — de l'allemand hors tt(), pour les
+  // six langues. Le nom propre les rend visibles d'un coup. Même remède que
+  // `freigabeSpur` pour lohn/repository.js.
+  klaerungSpur: 0,      // 05.09 : lohn/klaerung.js — klaerungSpur(aktion, f, extra)
 };
 
 /** Les commentaires portent des mots comme « journal (`grund`) » : on les

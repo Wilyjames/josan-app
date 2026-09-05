@@ -20,7 +20,9 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
-import { logEreignis } from "../../lib/verlauf.js";
+// 05.09.2026 (S59) — la garde de rôle de ce module trace ses REFUS, comme
+// toutes celles de la maison : `zugriffVerweigert` (lib/verlauf.js).
+import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 // 04.09.2026 — LE RETOUR : voir le bloc « TOUTE DÉCISION TRANCHÉE RESTE
@@ -87,6 +89,129 @@ export const verworfeneFaelle = (liste) => (liste || []).filter((f) => f.verworf
 // ============================================================
 export const offeneFaelleImMonat = (liste, monat) =>
   offeneFaelle(liste).filter((f) => !monat || f.monat === monat);
+
+// ============================================================
+//  05.09.2026 — DÉCISION 26b DE WILFRID : UN CAS A UN NUMÉRO LISIBLE.
+//
+//  MESURÉ (12.fix.json, question 2) : « L'app ne porte AUCUN numéro lisible :
+//  l'id d'un cas est un crypto.randomUUID (rid()), et il n'apparaît nulle part
+//  à l'écran ni dans la cloche. » Le cahier S12 nomme le cas « K-2026-09-014 »
+//  du début à la fin — au téléphone, dans la cloche, dans le Verlauf — et la
+//  maison ne savait dire qu'un UUID que personne ne lit à voix haute.
+//
+//  LA FORME : « K-AAAA-MM-NNN » — compteur PAR MOIS DE PAIE, trois chiffres.
+//  C'est le mois du cas qui compte, pas celui de sa saisie : un cas de
+//  septembre ouvert le 2 octobre est un cas de septembre. Un cas SANS mois
+//  (le module en accepte : `monat` est facultatif) prend le mois de sa
+//  naissance — il faut bien un compteur, et inventer un mois de paie qu'il
+//  n'a pas serait pire que dater son ouverture.
+//
+//  JAMAIS DEUX FOIS LE MÊME. Le numéro est posé À LA NAISSANCE et ne bouge
+//  plus. Les cas ouverts AVANT cette décision n'en ont pas : ils le
+//  reçoivent À LA LECTURE (`nummeriert`, appelée par `liste()`), dans l'ordre
+//  de leur naissance, APRÈS le plus haut numéro déjà pris dans leur mois —
+//  jamais devant, sinon la reprise volerait le numéro d'un cas vivant. La
+//  fonction est PURE et déterministe : la même liste rend les mêmes numéros,
+//  et la première écriture qui suit les fige dans le magasin.
+// ============================================================
+const NUMMER_RE = /^K-(\d{4}-\d{2})-(\d{3,})$/;
+
+/** « K-2026-09-014 » — la forme, en un seul endroit. */
+export const fallNummerText = (monat, lauf) =>
+  `K-${monat}-${String(Math.max(1, Number(lauf) || 1)).padStart(3, "0")}`;
+
+/** Le mois qui porte le compteur d'un cas : son mois de paie, sinon celui de
+ *  sa naissance, sinon un mois nul — jamais une chaîne libre. */
+export const nummerMonat = (f) => {
+  const m = clean(f && f.monat);
+  if (/^\d{4}-\d{2}$/.test(m)) return m;
+  const c = String((f && f.createdAt) || "").slice(0, 7);
+  return /^\d{4}-\d{2}$/.test(c) ? c : "0000-00";
+};
+
+const nummerLauf = (n) => {
+  const m = NUMMER_RE.exec(clean(n));
+  return m ? Number(m[2]) : 0;
+};
+
+/** La liste, chaque cas portant son numéro — l'ORDRE d'entrée est conservé.
+ *  Pure : elle n'écrit rien, elle rend une nouvelle liste. */
+export function nummeriert(liste) {
+  const arr = Array.isArray(liste) ? liste : [];
+  // ① les numéros DÉJÀ posés sont intangibles : ils fixent le plancher.
+  const hoechste = new Map();
+  for (const f of arr) {
+    const lauf = nummerLauf(f && f.nummer);
+    if (!lauf) continue;
+    const m = NUMMER_RE.exec(clean(f.nummer))[1];
+    hoechste.set(m, Math.max(hoechste.get(m) || 0, lauf));
+  }
+  // ② les autres reçoivent le suivant, dans l'ordre de naissance (à défaut
+  //    d'horodatage, l'ordre du magasin — stable, et le seul dont on dispose).
+  const ohne = arr
+    .map((f, i) => ({ f, i }))
+    .filter(({ f }) => f && !nummerLauf(f.nummer))
+    .sort((a, b) => String((a.f && a.f.createdAt) || "").localeCompare(
+      String((b.f && b.f.createdAt) || "")) || a.i - b.i);
+  const zuteilung = new Map();
+  for (const { f, i } of ohne) {
+    const m = nummerMonat(f);
+    const lauf = (hoechste.get(m) || 0) + 1;
+    hoechste.set(m, lauf);
+    zuteilung.set(i, fallNummerText(m, lauf));
+  }
+  return arr.map((f, i) => (zuteilung.has(i) ? { ...f, nummer: zuteilung.get(i) } : f));
+}
+
+/** Le numéro qu'un cas NEUF de ce mois recevra, la liste courante étant celle-ci. */
+export const naechsteNummer = (liste, monat) => {
+  const m = /^\d{4}-\d{2}$/.test(clean(monat)) ? clean(monat) : "0000-00";
+  let hoch = 0;
+  for (const f of nummeriert(liste)) {
+    const mm = NUMMER_RE.exec(clean(f && f.nummer));
+    if (mm && mm[1] === m) hoch = Math.max(hoch, Number(mm[2]));
+  }
+  return fallNummerText(m, hoch + 1);
+};
+
+// ============================================================
+//  05.09.2026 — S12, BORD 4 : « LE CAS DOIT PASSER `ueberfaellig` SANS SE
+//  FERMER TOUT SEUL ».
+//
+//  MESURÉ (12.fix.json, question 3) : « Un cas n'a AUCUN champ de délai […]
+//  le bord 4 est donc INJOUABLE : la moitié rassurante tient (rien ne se
+//  ferme seul), la moitié utile manque. » Le cahier pose une échéance à
+//  l'ouverture (« délai 05.10 ») et avance l'horloge au 06.10.
+//
+//  LE DÉLAI EST UNE DONNÉE, `ueberfaellig` EST UNE LECTURE. Il n'y a ici NI
+//  horloge, NI tâche de fond, NI cloche de relance : le cahier demande qu'un
+//  cas en retard SE VOIE, pas qu'il agisse. Écrire une relance automatique
+//  serait trancher une règle de conduite (« au bout de combien de temps
+//  relance-t-on l'Einsatzleitung ? ») que Wilfrid n'a pas tranchée — et un
+//  statut qui bougerait tout seul est exactement la signature d'échec nommée
+//  par le cahier (« le cas se ferme seul à l'échéance »).
+//
+//  Un cas LIBÉRÉ ou ÉCARTÉ n'est plus en retard : il n'attend plus rien.
+// ============================================================
+/** Le jour d'aujourd'hui en « YYYY-MM-DD », ou la valeur passée par le banc. */
+const heuteIso = (heute) => {
+  if (heute instanceof Date) return isNaN(heute) ? "" : isoDay(heute);
+  const s = clean(heute);
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  return isoDay(new Date());
+};
+
+/** Ce cas a-t-il dépassé son échéance ? Sans échéance : jamais. */
+export const istUeberfaellig = (f, heute = null) => {
+  const frist = clean(f && f.frist);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(frist)) return false;
+  if (!f || f.verworfen || f.status === FREI) return false;
+  return frist < heuteIso(heute);
+};
+
+/** Les cas en retard — même autorité unique que `offeneFaelle`. */
+export const ueberfaelligeFaelle = (liste, heute = null) =>
+  offeneFaelle(liste).filter((f) => istUeberfaellig(f, heute));
 
 // ============================================================
 //  03.09.2026 — WILFRID TRANCHE (Q1) : UN EINSATZ DONT LA DATE EST
@@ -185,15 +310,35 @@ const rid = () =>
 
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK }); } catch { /* hors React */ } };
 const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[lohnklaerung]", e); } };
+/** 05.09.2026 (26b) — « K-2026-09-014 · <titre> ». Un cas sans numéro (il n'en
+ *  existe plus, mais une donnée d'hier peut passer) garde son titre nu. */
+const nummerVorne = (f, titel) =>
+  (f && clean(f.nummer) ? `${clean(f.nummer)} · ${titel}` : titel);
 // 04.09.2026 — la trace porte désormais le MOTIF. `logEreignis` a toujours eu
 // son champ `grund` (lib/verlauf.js:113) ; ce module ne le remplissait jamais,
 // donc la seule décision qui EXIGE un motif — la reprise ci-dessous — l'aurait
 // écrit nulle part. Les six appels historiques passent `undefined` : rien ne
 // bouge pour eux.
-const spur = (aktion, f, extra = {}) =>
+//
+// 05.09.2026 (ABBILDUNG) — LE NOM DE CETTE PORTE A CHANGÉ, ET C'EST LE
+// CORRECTIF. Elle portait le nom de la porte de FRAPPE LIBRE du legacy — celle
+// dont la liste d'arguments est clé, aktion, ref — mais elle porte son code au
+// PREMIER rang, pas au second. Le balayage de K-1676
+// (verlauf/__tests__/aktionen-balayage.js,
+// table EMETTEUR_POSITION) lisait donc le second argument, `f`, et n'y trouvait
+// aucune chaîne : les huit codes de ce module étaient INVISIBLES au banc, donc
+// jamais réclamés dans AKTION_LABEL, donc rendus à l'écran Verlauf par le repli
+// brut « lohnklaerung beantwortet », hors tt(), dans les six langues. Un nom
+// propre (`klaerungSpur: 0` dans la table) rend les huit visibles d'un coup —
+// même remède que `freigabeSpur` pour lohn/repository.js.
+//
+// 05.09.2026 (26b) — la trace porte le NUMÉRO du cas : c'est par lui qu'on le
+// nomme au téléphone, il doit donc se retrouver dans le journal.
+const klaerungSpur = (aktion, f, extra = {}) =>
   logEreignis({ domaene: "lohn", aktion, akteur: extra.akteur,
     ref: f.id, vorher: extra.vorher, nachher: f.status, grund: extra.grund,
-    details: { name: f.name, monat: f.monat, schicht: f.schicht, ...extra.details } });
+    details: { nummer: f.nummer || null, name: f.name, monat: f.monat,
+      schicht: f.schicht, ...extra.details } });
 
 // ============================================================
 //  05.09.2026 (S12) — LE MOIS SE LIBÉRAIT SANS QUE PERSONNE LE SACHE.
@@ -228,7 +373,7 @@ const monatFreigeraeumt = async (liste, f, akteur) => {
   if (offeneFaelleImMonat(liste, monat).length) return false;
   const titel = `${tt("Alle Lohn-Klärungen erledigt")} — ${monat}`;
   const text = `${tt("Kein Fall hält den Monatsabschluss mehr auf.")} `
-    + `${tt("Zuletzt")}: ${f.name}`;
+    + `${tt("Zuletzt")}: ${nummerVorne(f, f.name)}`;
   await logEreignis({
     domaene: "lohn", aktion: "abschluss_klaerungen_erledigt", akteur: akteur || null,
     ref: monat, vorher: "offen: 1", nachher: "offen: 0",
@@ -262,11 +407,26 @@ const monatFreigeraeumt = async (liste, f, akteur) => {
 //     photographié rouvrirait les chiffres par la bande. On refuse en le
 //     disant, et on nomme la sortie — rouvrir le mois d'abord.
 // ============================================================
-const rolleFehler = (rolle, schreibRechte) => (!rolle
-  ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
-  : !darfSchreiben("abschluss", rolle, schreibRechte)
-  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
-  : null);
+//
+//  05.09.2026 (S59) — ET LE REFUS LAISSE UNE TRACE. La maison journalisait les
+//  écritures, jamais les refus : un droit retiré mordait en silence. La garde
+//  rend toujours la MÊME phrase à l'appelant — rien ne change pour lui — et
+//  écrit en plus une ligne `zugriff_verweigert` qui nomme le domaine, la
+//  PORTE exacte, le rôle et le motif. Dé-doublonnée à la minute
+//  (lib/verlauf.js) : trois clics de suite sur un bouton refusé sont un fait,
+//  pas trois. La trace ne peut pas faire échouer le refus.
+const rolleFehler = async (rolle, schreibRechte, porte) => {
+  const text = !rolle
+    ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
+    : !darfSchreiben("abschluss", rolle, schreibRechte)
+    ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+    : null;
+  if (text) {
+    await zugriffVerweigert({ domaene: "abschluss", porte: porte || "lohnklaerung",
+      rolle: rolle || null, grund: text });
+  }
+  return text;
+};
 
 const monatVerriegelt = async (monat) => {
   if (!clean(monat)) return null;
@@ -275,26 +435,42 @@ const monatVerriegelt = async (monat) => {
 };
 
 const _roh = {
+  /** 05.09.2026 (26b) — LA REPRISE SE FAIT ICI, À LA LECTURE. Tous les
+   *  lecteurs du module passent par cette porte (l'écran, la clôture du mois,
+   *  et les huit méthodes ci-dessous) : un cas ouvert avant la décision sort
+   *  donc numéroté partout, du premier coup, sans migration ni écriture de
+   *  rattrapage. La première écriture qui suit fige les numéros dans le
+   *  magasin, puisqu'elle repart de cette liste-ci. */
   async liste() {
     const l = await sGet(LOHN_KLAERUNG_KEY, []);
-    return Array.isArray(l) ? l : [];
+    return nummeriert(Array.isArray(l) ? l : []);
   },
 
-  /** Le Lohnmanager ouvre le cas — « Klärung erforderlich ». */
-  async anlegen({ name, monat, schicht, grund }, akteur) {
+  /** Le Lohnmanager ouvre le cas — « Klärung erforderlich ».
+   *
+   *  `frist` (S12, bord 4) : l'échéance de la réponse, « YYYY-MM-DD »,
+   *  FACULTATIVE — le cahier en pose une (« délai 05.10 »), un cas ouvert
+   *  depuis la liste des candidats n'en a pas, et on n'en invente aucune. */
+  async anlegen({ name, monat, schicht, grund, frist }, akteur) {
     if (!clean(name)) throw new Error("Mitarbeiter ist Pflicht");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
+    const alt = await _roh.liste();
     const f = { id: rid(), name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
+      // Le numéro naît AVEC le cas — jamais recalculé ensuite.
+      nummer: naechsteNummer(alt, clean(monat) || isoDay(new Date()).slice(0, 7)),
+      // Une échéance illisible n'est pas une échéance : on n'en garde aucune
+      // plutôt qu'une fausse (même règle que `lib/dates.js#dayDate`).
+      frist: /^\d{4}-\d{2}-\d{2}$/.test(clean(frist)) ? clean(frist) : "",
       status: "Klärung erforderlich",
       frage: null, frageTs: null,
       antwort: null, antwortVon: null, antwortTs: null,
       entscheidung: null, geklaertVon: null, geklaertTs: null,
       freigegebenVon: null, freigabeTs: null,
       von: akteur || "Lohn", createdAt: new Date().toISOString() };
-    const alt = await _roh.liste();
     await sSet(LOHN_KLAERUNG_KEY, [...alt, f]);
-    await spur("lohnklaerung_angelegt", f, { akteur: f.von, details: { grund: f.grund } });
+    await klaerungSpur("lohnklaerung_angelegt", f,
+      { akteur: f.von, details: { grund: f.grund, frist: f.frist || null } });
     invalidiere();
     return f;
   },
@@ -309,9 +485,15 @@ const _roh = {
     const neu = { ...f, frage: clean(frage), frageTs: new Date().toISOString(),
       status: "Frage gesendet" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
-    await spur("lohnklaerung_gefragt", neu, { akteur, vorher: f.status, details: { frage: neu.frage } });
+    await klaerungSpur("lohnklaerung_gefragt", neu, { akteur, vorher: f.status, details: { frage: neu.frage } });
     await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "wichtig",
-      titel: "Lohn-Klärung: " + neu.name + (neu.schicht ? " · " + neu.schicht : ""),
+      // 05.09.2026 (26b) — LE NUMÉRO EN TÊTE DE LA CLOCHE. C'est par lui que le
+      // cas se nomme au téléphone : l'Einsatzleitung doit pouvoir répondre
+      // « K-2026-09-014 » sans lire un UUID. Le numéro n'est pas un mot : il
+      // reste identique dans les six langues, devant un titre qui, lui, se
+      // traduit chez le lecteur (`tt()`).
+      titel: nummerVorne(neu, "Lohn-Klärung: " + neu.name
+        + (neu.schicht ? " · " + neu.schicht : "")),
       text: neu.frage, ziel: { view: "plan" } });
     invalidiere();
     return neu;
@@ -327,9 +509,9 @@ const _roh = {
     const neu = { ...f, antwort: clean(antwort), antwortVon: akteur || "Einsatzleitung",
       antwortTs: new Date().toISOString(), status: "Antwort erhalten" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
-    await spur("lohnklaerung_beantwortet", neu, { akteur: neu.antwortVon, vorher: f.status, details: { antwort: neu.antwort } });
+    await klaerungSpur("lohnklaerung_beantwortet", neu, { akteur: neu.antwortVon, vorher: f.status, details: { antwort: neu.antwort } });
     await melde({ an: "dispo:lohn", typ: "lohn_klaerung", prioritaet: "normal",
-      titel: "Antwort der Einsatzleitung — " + neu.name,
+      titel: nummerVorne(neu, "Antwort der Einsatzleitung — " + neu.name),
       text: neu.antwort, ziel: { view: "lohn" } });
     invalidiere();
     return neu;
@@ -347,7 +529,7 @@ const _roh = {
       geklaertVon: akteur || "Lohn", geklaertTs: new Date().toISOString(),
       status: "geklärt" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
-    await spur("lohnklaerung_geklaert", neu, { akteur: neu.geklaertVon, vorher: f.status, details: { entscheidung: neu.entscheidung } });
+    await klaerungSpur("lohnklaerung_geklaert", neu, { akteur: neu.geklaertVon, vorher: f.status, details: { entscheidung: neu.entscheidung } });
     invalidiere();
     return neu;
   },
@@ -362,7 +544,7 @@ const _roh = {
       freigabeTs: new Date().toISOString(), status: FREI };
     const liste = alt.map((x) => (x.id === id ? neu : x));
     await sSet(LOHN_KLAERUNG_KEY, liste);
-    await spur("lohnklaerung_freigegeben", neu, { akteur: neu.freigegebenVon, vorher: f.status });
+    await klaerungSpur("lohnklaerung_freigegeben", neu, { akteur: neu.freigegebenVon, vorher: f.status });
     // 05.09.2026 (S12) — LE DERNIER CAS LIBÉRÉ NE PRÉVENAIT PERSONNE.
     await monatFreigeraeumt(liste, neu, neu.freigegebenVon);
     invalidiere();
@@ -374,7 +556,7 @@ const _roh = {
    *  Rien n'est effacé : la Freigabe reprise laisse son auteur, son heure et
    *  son motif au dossier, et une ligne au Verlauf. */
   async freigabeZuruecknehmen(id, grund, akteur, rolle = null, schreibRechte = null) {
-    const rf = rolleFehler(rolle, schreibRechte);
+    const rf = await rolleFehler(rolle, schreibRechte, "lohnklaerung.freigabeZuruecknehmen");
     if (rf) throw new Error(rf);
     if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
     const alt = await _roh.liste();
@@ -390,7 +572,7 @@ const _roh = {
       freigabeZurueckVon: akteur || "Lohn", freigabeZurueckTs: jetzt,
       freigabeZurueckGrund: clean(grund) };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
-    await spur("lohnklaerung_freigabe_zurueckgenommen", neu,
+    await klaerungSpur("lohnklaerung_freigabe_zurueckgenommen", neu,
       { akteur: neu.freigabeZurueckVon, vorher: FREI, grund: neu.freigabeZurueckGrund,
         details: { freigegebenVon: f.freigegebenVon || null, freigabeTs: f.freigabeTs || null } });
     // La cloche part au bureau de paie : c'est lui qui butera sur la clôture
@@ -399,7 +581,7 @@ const _roh = {
     // le même cas ne fait pas sonner deux cloches.
     await melde({ an: "dispo:lohn", typ: "lohn_klaerung", prioritaet: "wichtig",
       id: `lohnklaerung-freigabe-zurueck:${f.id}`,
-      titel: tt("Entscheidung zurückgenommen") + " — " + neu.name,
+      titel: nummerVorne(neu, tt("Entscheidung zurückgenommen") + " — " + neu.name),
       text: neu.freigabeZurueckGrund, ziel: { view: "lohn" } });
     invalidiere();
     return neu;
@@ -432,7 +614,7 @@ const _roh = {
   //  reprise de Freigabe juste au-dessus.
   // ============================================================
   async fallVerwerfen(id, grund, akteur, rolle = null, schreibRechte = null) {
-    const rf = rolleFehler(rolle, schreibRechte);
+    const rf = await rolleFehler(rolle, schreibRechte, "lohnklaerung.fallVerwerfen");
     if (rf) throw new Error(rf);
     if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
     const alt = await _roh.liste();
@@ -447,7 +629,7 @@ const _roh = {
       verworfenTs: jetzt, verwerfGrund: clean(grund) };
     const listeNachVerwerfen = alt.map((x) => (x.id === id ? neu : x));
     await sSet(LOHN_KLAERUNG_KEY, listeNachVerwerfen);
-    await spur("lohnklaerung_verworfen", neu,
+    await klaerungSpur("lohnklaerung_verworfen", neu,
       { akteur: neu.verworfenVon, vorher: f.status, grund: neu.verwerfGrund });
     // 05.09.2026 (S12) — écarter le DERNIER cas libère le mois exactement comme
     // le libérer : `offeneFaelle` ne fait pas la différence, la cloche non plus.
@@ -457,7 +639,7 @@ const _roh = {
     // qu'une fois (notifications/repository.js:270).
     await melde({ an: "dispo:einsatzleiter", typ: "lohn_klaerung", prioritaet: "normal",
       id: `lohnklaerung-verworfen:${f.id}`,
-      titel: tt("Fall verworfen") + " — " + neu.name,
+      titel: nummerVorne(neu, tt("Fall verworfen") + " — " + neu.name),
       text: neu.verwerfGrund, ziel: { view: "plan" } });
     invalidiere();
     return neu;
@@ -466,7 +648,7 @@ const _roh = {
   /** Le retour : un cas écarté par erreur reprend sa place dans la file — et
    *  retient de nouveau le mois, ce qui est tout l'enjeu. */
   async verwerfenZuruecknehmen(id, akteur, rolle = null, schreibRechte = null) {
-    const rf = rolleFehler(rolle, schreibRechte);
+    const rf = await rolleFehler(rolle, schreibRechte, "lohnklaerung.verwerfenZuruecknehmen");
     if (rf) throw new Error(rf);
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
@@ -477,7 +659,7 @@ const _roh = {
     const neu = { ...f, verworfen: false,
       verwerfenZurueckVon: akteur || "Lohn", verwerfenZurueckTs: new Date().toISOString() };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
-    await spur("lohnklaerung_verwerfen_zurueckgenommen", neu,
+    await klaerungSpur("lohnklaerung_verwerfen_zurueckgenommen", neu,
       { akteur: neu.verwerfenZurueckVon, vorher: "verworfen" });
     invalidiere();
     return neu;

@@ -92,13 +92,20 @@ describe("R20 · A2 — UN CHIFFRE SUIVI DE BOUT EN BOUT", () => {
       mitarbeiterId: MA, quelle: "manuell", delta: -20, notiz: "Einschaetzung Teamleiter",
     });
     const eig = ereignisseVon(MA);
-    expect(objektiveNote(eig, 100), "l'objectif ne compte QUE les sources auto").toBe(71);
+    // 05.09.2026 — DECISION n°20 DE WILFRID (S65), ≠ recommandation : la
+    // ponctualite « quitte AUTO_QUELLEN », elle devient une proposition qu'un
+    // homme accepte. La clause d'etalon ne se desserre pas : l'objectif ne
+    // compte QUE ce que personne n'a decide — donc la quote de confirmation
+    // (-13) et elle seule ; le -16 de ponctualite et le -20 humain restent
+    // entiers dans la note GLOBALE, qui, elle, ne bouge pas d'un point.
+    expect(objektiveNote(eig, 100), "l'objectif ne compte QUE les sources auto").toBe(87);
     expect(zuverlaessigkeitWert(eig, 100), "le global compte tout").toBe(51);
     const n = notationFuerMa(eig, MA, 100);
-    expect(n.objektiv).toBe(71);
+    expect(n.objektiv).toBe(87);
     expect(n.gesamt).toBe(51);
     for (const q of Object.keys(n.posten))
-      if (q === "manuell") expect(AUTO_QUELLEN.includes(q)).toBe(false);
+      if (q === "manuell" || q === "puenktlichkeit")
+        expect(AUTO_QUELLEN.includes(q)).toBe(false);
   });
 
   it("un homme SANS AUCUN FAIT n'a pas de note — une note vide se dit, elle ne s'invente pas (A5)", () => {

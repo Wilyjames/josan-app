@@ -9,6 +9,9 @@ import { logEreignis } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
+// S77 (05.09.2026) : « ce qui est encore dehors » se compte avec l'autorite du
+// module Materiel, jamais avec une seconde arithmetique recopiee ici.
+import { MAT_ABGANG, mengeZahl } from "../modules/material/logic.js";
 import { BACKUP_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
 import { planungRepository } from "../data/repositories/planung.js";
 // n°370 : la porte du blob ne laisse plus passer les champs de paie.
@@ -361,17 +364,94 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // Material/QR : inventaire conserve, mais toutes les affectations, retours et
   // decisions radar du chantier disparaissent. Cela remet automatiquement les
   // quantites concernees au Lager dans tous les calculs derives.
+  // ============================================================
+  //  05.09.2026 · S77 — « CE QUI EST DEHORS NE RENTRE PAS PARCE QU'ON A
+  //  SUPPRIME LE KASTEN » (« Wenn eine Baustelle verschwindet »).
+  //
+  //  CE QUE LA LIGNE CI-DESSUS FAISAIT, et son commentaire le disait tout
+  //  haut : « cela remet automatiquement les quantites concernees au Lager
+  //  dans tous les calculs derives ». Effacer les mouvements d'un chantier,
+  //  c'est effacer la SORTIE ; l'article redevient donc disponible au
+  //  comptoir. Trois casques, trois gilets et un groupe electrogene
+  //  physiquement poses sur un chantier annule redevenaient, d'un clic,
+  //  du stock que le radar du Mindestbestand compte, que la valeur du stock
+  //  compte, et que le magasin peut ressortir demain a quelqu'un d'autre.
+  //  Le tableau d'impact de S77 attend l'INVERSE, mot pour mot : « Material |
+  //  3 sorties -> `Rückgabe fällig`, radar 7 jours arme | 3 lignes, echeance
+  //  21.09 » — et il range « le radar materiel ne s'arme pas » parmi ses
+  //  signatures d'echec.
+  //
+  //  LA DOCTRINE EXISTE DEJA DANS LA MAISON, ecrite le 05.09 pour la cascade
+  //  de l'Austritt (S33, `material/repository.js#mitarbeiterEntfernt`) :
+  //  « RIEN ne se rend tout seul » — les sorties encore dehors sont MARQUEES,
+  //  le stock ne bouge pas d'un gramme, aucun mouvement de retour n'est cree,
+  //  et une DECISION humaine reste a prendre (Rückgabe, Fehlschlag, Verlust).
+  //  Un homme qui part et un chantier qui disparait posent la meme question ;
+  //  ils recoivent ici la meme reponse.
+  //
+  //  CE QUI RESTE, EXACTEMENT : une POSITION (article x Baustelle) dont le
+  //  net est encore > 0. Tout le reste part avec le chantier comme avant —
+  //  une position soldee n'a plus d'objet, et une ligne sans `typ` (les
+  //  sidecars anciens) n'est pas une sortie. On garde la position ENTIERE,
+  //  sorties ET decharges : n'en garder qu'une moitie fausserait le net que
+  //  `artikelStand` recalcule, et le radar mentirait dans l'autre sens.
+  //
+  //  Wortlaut 40 (« suppression manuelle = TOUT est exclu ») n'est pas
+  //  contredit : rien de ce qui APPARTIENT au chantier ne survit. Ce qui
+  //  survit est ce qui appartient au LAGER et se trouve dehors — une dette
+  //  materielle, pas une donnee de chantier.
+  // ============================================================
   const material = lese("state:material", {});
-  const matBew = (material.bewegungen || []).filter((x) => {
-    const del = istBaustelle(x.baustelle, plan); if (del) removed.push(x); return !del;
-  });
-  const matRueck = (material.rueckgaben || []).filter((x) => {
-    const del = istBaustelle(x.baustelle, plan); if (del) removed.push(x); return !del;
-  });
+  const entfallenAm = new Date().toISOString();
+  const posKey = (x) => `${clean(x && x.artikelId)}|${norm(x && x.baustelle)}`;
+  const netto = new Map();
+  for (const b of material.bewegungen || []) {
+    if (!b || !istBaustelle(b.baustelle, plan)) continue;
+    const t = clean(b.typ);
+    if (t !== "ausgabe" && !MAT_ABGANG.has(t)) continue;
+    const k = posKey(b);
+    netto.set(k, (netto.get(k) || 0) + (MAT_ABGANG.has(t) ? -1 : 1) * (mengeZahl(b.menge) || 0));
+  }
+  // Le seuil est celui des centimes de piece que la maison arrondit partout
+  // (`Math.round(x * 100) / 100`) : un net de 0 ne doit pas survivre a une
+  // addition de decimales.
+  const nochDraussen = new Set([...netto.entries()]
+    .filter(([, v]) => Math.round(v * 100) / 100 > 0).map(([k]) => k));
+  const bleibtDraussen = (x) => {
+    const t = clean(x && x.typ);
+    return (t === "ausgabe" || MAT_ABGANG.has(t)) && nochDraussen.has(posKey(x));
+  };
+  const matBew = (material.bewegungen || []).map((x) => {
+    if (!istBaustelle(x.baustelle, plan)) return x;
+    if (!bleibtDraussen(x)) { removed.push(x); return null; }
+    // Marquee, jamais rebookee : l'ecran et le radar lisent ce drapeau, le
+    // stock ne bouge pas.
+    //
+    // LA DATE NE SE REECRIT PAS. C'est elle qui arme le radar sept jours
+    // (`offeneRueckgaben`) : une seconde cascade sur le meme plan — un
+    // double clic, un rejeu apres coupure — repousserait l'echeance d'autant,
+    // et la relance de la Rückgabe reculerait a chaque tentative. La premiere
+    // marque est la bonne : c'est ce jour-la que le chantier a disparu.
+    return { ...x, baustelleEntfallen: true,
+      baustelleEntfallenAm: clean(x.baustelleEntfallenAm) || entfallenAm,
+      baustelleEntfallenGrund: clean(x.baustelleEntfallenGrund) || clean(grund) || null };
+  }).filter(Boolean);
+  // La Rückgabe deja soumise a la Prüfung d'une position qui reste dehors
+  // reste elle aussi : sans elle, la position paraitrait entierement non
+  // reclamee alors qu'une photo attend une Freigabe.
+  const matRueck = (material.rueckgaben || []).map((x) => {
+    if (!istBaustelle(x.baustelle, plan)) return x;
+    if (!nochDraussen.has(posKey(x))) { removed.push(x); return null; }
+    return { ...x, baustelleEntfallen: true,
+      baustelleEntfallenAm: clean(x.baustelleEntfallenAm) || entfallenAm };
+  }).filter(Boolean);
   // Les anciens audits de Ausgabe/Rueckgabe alimentent aussi Material-Verlauf.
   // Ils doivent donc partir avec le chantier ; l'acte de suppression reste
   // documente dans BAUSTELLE_DELETE_AUDIT_KEY, separe du Verlauf operationnel.
+  // S77 : SAUF ceux d'une position encore dehors — le magasinier qui doit
+  // reclamer trois casques a besoin de lire d'ou ils sortent et quand.
   const matAudit = (material.audit || []).filter((x) => {
+    if (nochDraussen.has(posKey(x))) return true;
     const del = hatBaustellenFeld(x, plan); if (del) removed.push(x); return !del;
   });
   // Clés déterministes « typ|artikelId|baustelleNorm » → comparaison EXACTE du segment.

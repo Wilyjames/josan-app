@@ -15,8 +15,15 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés et leur avertissement.
   bettKonflikte, bettWarnungText,
   // 05.09.2026 · S53 — la même tête dans DEUX maisons les mêmes nuits.
-  hausKonflikte, hausWarnungText } from "./logic.js";
+  hausKonflikte, hausWarnungText,
+  // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
+  // porte ne fait que l'appliquer et sonner.
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
+// 05.09.2026 · S98 — la relance 168 h a sa garde À LA PORTE. Six profils
+// ouvrent l'écran Unterkunft (DISPO_ALLOW), cinq seulement écrivent le
+// domaine (SCHREIB_BEREICHE) : la matrice, jamais une liste en dur.
+import { darfSchreiben } from "../../lib/roles.js";
 // 04.09.2026, constructeur R6 — le verrou du mois clos. L'audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
@@ -539,6 +546,56 @@ const _roh = {
     return nb;
   },
 
+  /* ============================================================
+   *  05.09.2026 · S98 — LA RÉPONSE À LA RELANCE 168 h.
+   *
+   *  Le terrain, 14.09 à 10:00 : « la cloche 168 h de l'Unterkunft
+   *  (relance d'occupation) doit être armée pour B3 et B4, pas pour
+   *  B1/B2 ». La règle est dans `logic.js` ; ici vit le GESTE qui y
+   *  répond — « oui, encore d'actualité » — sans lequel la même question
+   *  reviendrait tous les sept jours à l'identique et on apprendrait à ne
+   *  plus la lire (c'est exactement ce que le n°315 reproche à un avis
+   *  qui survit à son fait).
+   *
+   *  CE QUE CE GESTE N'EST PAS : une fin de séjour. Règle 15 — on
+   *  demande, on ne décide pas. Il n'écrit qu'une DATE DE REGARD
+   *  (`nachgefasstAm`) : ni les nuits, ni la capacité, ni un euro de
+   *  loyer ne bougent. C'est pourquoi il ne passe PAS par
+   *  `monatSperrePruefen` : un mois clos interdit de changer ce qui est
+   *  payé, jamais de regarder ce qui est en cours.
+   *
+   *  LA GARDE DE RÔLE EST ICI. L'écran de l'Übersicht s'ouvre à six
+   *  profils (`DISPO_ALLOW`) ; le domaine `unterkunft` de
+   *  SCHREIB_BEREICHE n'en nomme que cinq. Un appelant qui ne dit pas son
+   *  rôle (les bancs, les cascades internes) n'est pas refusé — on ne
+   *  fabrique pas un refus à partir d'une absence de donnée, comme
+   *  `monatSperrePruefen` juste au-dessus.
+   * ============================================================ */
+  async nachfassBestaetigen(id, belegungId, { akteur = null, rolle = "", schreibRechte } = {}) {
+    const r = clean(rolle);
+    if (r && !darfSchreiben("unterkunft", r, schreibRechte))
+      throw new Error("Nur die Unterkunft darf eine Belegung nachfassen.");
+    const alt = await _roh.liste();
+    const u = alt.find((x) => x.id === id);
+    const b = u && (u.belegungen || []).find((x) => x.id === belegungId);
+    if (!b) throw new Error("Belegung nicht gefunden.");
+    const nb = { ...b, nachgefasstAm: heuteIso() };
+    const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
+    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
+    // n°158, « kein Akt ohne Spur » : avant → après de l'ÉCHÉANCE, parce
+    // que c'est elle que le geste déplace — la date de regard n'est que le
+    // moyen. `nachfass_bestaetigt` est déclaré dans AKTION_LABEL.
+    await logEreignis({ domaene: "unterkunft", aktion: "nachfass_bestaetigt", akteur, ref: id,
+      vorher: nachfassFaelligAm(b) || "—", nachher: nachfassFaelligAm(nb),
+      grund: `Belegung weiterhin aktuell — nächste Nachfrage nach ${NACHFASS_STUNDEN} h`,
+      details: { haus: u.name, wer: b.name || b.maId, bett: clean(b.bett) || null,
+        von: b.von, bis: b.bis || "offen" } });
+    // §11.1 — l'émetteur retire, avec l'id qu'il avait utilisé.
+    await zieheNachfassZurueck(id, belegungId);
+    invalidiere();
+    return nb;
+  },
+
   // ------------------------------------------------------------
   //  05.09.2026, scénario S33 (« Der Austritt ») — LE LIT SE LIBÈRE À LA
   //  DATE, ET LE LOYER S'ARRÊTE À LA DATE.
@@ -796,6 +853,73 @@ async function raeumeHausDoppelt(alleNeu, unterkunftId, belegungId, alteZwilling
       { ausserHaus: z.unterkunftId, ausser: z.belegungId }).length)
       await zieheHausDoppeltZurueck(z.unterkunftId, z.belegungId);
   }
+}
+
+/* ============================================================
+ *  05.09.2026 · S98 — LA RELANCE 168 h : UNE SEULE AUTORITÉ POUR SON ID,
+ *  SON DESTINATAIRE ET SA PHRASE.
+ *
+ *  Cellule mesurée du tableau d'impact : « Unterkunft (cloche) | relance
+ *  168 h armée pour B3/B4 seulement | UnterkunftUebersicht | 2 armées,
+ *  B1/B2 muets ». La RÈGLE (qui est armé, quand ça échoit) vit dans
+ *  `logic.js#nachfassLage` et n'est pas réécrite ici. Ce bloc-ci ne fait
+ *  que trois choses, et les trois se lisent au même endroit : à qui la
+ *  question s'adresse, sous quel id, et avec quels mots.
+ *
+ *  POURQUOI L'ID EST ICI ET PAS À L'ÉCRAN. C'est la leçon du n°318 : la
+ *  sentinelle qui BALAIE et la porte qui RETIRE doivent composer le MÊME
+ *  id, sinon la cloche survit à sa réponse. L'écran (`UnterkunftUebersicht`)
+ *  et la porte (`nachfassBestaetigen`) appellent tous deux ces fonctions ;
+ *  aucun des deux ne construit une chaîne à la main.
+ *
+ *  UN SEUL DESTINATAIRE. La question « ce lit est-il encore d'actualité ? »
+ *  n'a qu'une réponse possible et un seul métier pour la donner : celui qui
+ *  peut déplacer quelqu'un. Élargir ferait sonner deux profils pour un
+ *  geste qu'un seul peut faire — le contraire du §39.
+ * ============================================================ */
+export const UNTERKUNFT_NACHFASS_EMPFAENGER = ["unterkunft"];
+export const UK_NACHFASS_PRAEFIX = "uk-nachfass:";
+export const UK_NACHFASS_TYP = "unterkunft_nachfass";
+
+/** L'id déterministe de la question, par destinataire ET par occupation :
+ *  rejouer le balayage REMPLACE l'avis (règle 19), il ne l'empile pas. */
+export function nachfassGlockenId(drole, unterkunftId, belegungId) {
+  return `${UK_NACHFASS_PRAEFIX}${drole}:${unterkunftId}:${belegungId}`;
+}
+
+/** CE QUI DOIT SONNER AUJOURD'HUI, et rien d'autre. `armée` (l'échéance
+ *  court) ne sonne pas : seule `fällig` (les 168 h sont écoulées) devient
+ *  une cloche. Un lit VIDE n'a pas d'occupation, donc pas de ligne ici —
+ *  c'est « B1/B2 muets », obtenu par la règle et non par une exception. */
+export function nachfassGlocken(unterkuenfte = [], datum = new Date()) {
+  const lot = [], sollIds = [];
+  for (const u of unterkuenfte || []) {
+    if (!u || !u.id) continue;
+    for (const z of nachfassLage(u, datum).scharf) {
+      if (!z.faellig) continue;
+      const wo = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
+      for (const drole of UNTERKUNFT_NACHFASS_EMPFAENGER) {
+        const id = nachfassGlockenId(drole, u.id, z.belegungId);
+        sollIds.push(id);
+        lot.push({ id, an: "dispo:" + drole, typ: UK_NACHFASS_TYP, prioritaet: "info",
+          // Titre en allemand, traduit chez le lecteur par `tt()` (n°23).
+          titel: `Noch aktuell? ${z.bett || "ohne Bett"} · ${u.name}`,
+          text: `${z.wer} · ${z.von} → ${z.bis || "offen"} — ${wo}. `
+            + `Seit ${NACHFASS_STUNDEN} h nicht mehr nachgefragt (fällig seit ${z.faelligAm}).`,
+          ziel: { view: "unterkunft" } });
+      }
+    }
+  }
+  return { lot, sollIds };
+}
+
+/** La question a sa réponse : elle se retire, avec l'id qu'elle avait.
+ *  Best-effort — une cloche qui échoue ne fait jamais échouer le geste. */
+async function zieheNachfassZurueck(unterkunftId, belegungId) {
+  if (!unterkunftId || !belegungId) return;
+  for (const drole of UNTERKUNFT_NACHFASS_EMPFAENGER)
+    try { await notificationsRepository.zurueckziehen(nachfassGlockenId(drole, unterkunftId, belegungId)); }
+    catch (e) { console.warn("[unterkunft] Nachfass-Meldung zurückziehen", e); }
 }
 
 /** Le pendant de l'annonce : la même cloche, retirée. L'id est déterministe

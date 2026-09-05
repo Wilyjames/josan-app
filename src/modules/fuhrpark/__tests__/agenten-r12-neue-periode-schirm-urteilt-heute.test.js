@@ -45,6 +45,9 @@ const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
+// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (« la date en clair »),
+// étendue aux bornes de période par le défaut S48 du Fuhrpark.
+const tag = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso(t)); return `${m[3]}.${m[2]}.${m[1]}`; };
 const JSX = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
 
 beforeEach(() => {
@@ -82,12 +85,13 @@ describe("R12/A5 — l'écran juge le permis sur la période demandée, comme le
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toMatch(/abgelaufen/i);
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).not.toContain("innerhalb der Periode");
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(0), iso(5)))
-      .toContain(`innerhalb der Periode (${iso(0)} – ${iso(5)})`);
+      .toContain(`innerhalb der Periode (${tag(0)} – ${tag(5)})`);
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), null), "période ouverte").toBeTruthy();
-    // Le nom de l'homme reste en tête, la date du document entre parenthèses
-    // (gabarit n°332 : nommer l'homme ET la date).
+    // Le nom de l'homme reste en tête, la date du document derrière « seit »
+    // (gabarit n°332 : nommer l'homme ET la date ; forme n°26c-date).
     expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toMatch(/^Vollzeit · /);
-    expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toContain(`(${iso(1)})`);
+    expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).toContain(`seit ${tag(1)}`);
+    expect(fuehrerscheinSperrTextFuerZeitraum(fs, "Vollzeit", iso(4), iso(9))).not.toContain(iso(1));
   });
 
   it("③ LE TORT QUI MORD — un historique passé, permis expiré depuis : le dépôt accepte, l'écran ne doit plus refuser", async () => {

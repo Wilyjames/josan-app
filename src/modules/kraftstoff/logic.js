@@ -1315,3 +1315,85 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
   }
   return out.sort((x, y) => y.betrag - x.betrag);
 }
+
+// ============================================================
+//  DÉCISION n°7 DE WILFRID (05.09.2026, ENTSCHEIDUNGEN-26, A) — « Écart de
+//  12,57 € sur un Beleg (S51) : GARDER LE KRAFTSTOFF-KONTO, L'AFFICHER AUSSI
+//  DANS RÜCKZAHLUNGEN. »
+//
+//  LE RÉCIT (S51) : 100,00 € versés, 87,43 € justifiés au ticket, 12,57 €
+//  d'écart. Le scénario veut lire cet écart dans l'écran Rückzahlungen, au
+//  statut `offen`.
+//
+//  CE QUI ÉTAIT MESURÉ LE 05.09 (51.fix.json, `offen` ①) : l'app porte l'écart
+//  sur l'AUTRE canal — une `bewegung` « korrektur » au Kraftstoff-Konto du
+//  Mitarbeiter, datée, visible chez lui (MeineAnfragen) et chez le
+//  gestionnaire (Salden). L'argent n'est donc PAS encaissé en silence ; il
+//  n'apparaît simplement pas là où le scénario le cherche.
+//  `rueckzahlungsFaelle` (juste au-dessus) ne détecte que les cas du PLAN
+//  (Schicht storniert / Ausfall / homme non planifié) et réclame alors la
+//  TOTALITÉ versée, jamais l'écart.
+//
+//  LE DANGER QUE CETTE FONCTION ÉVITE, ET C'EST TOUTE SA FORME. Câbler
+//  `belegPruefen → rueckzahlungAnfordern` ferait exister la même dette DEUX
+//  fois : `lohnabzugVorschlagen` lit déjà `schuldVon(bewegungen)`
+//  (repository.js) et `rueckzahlungErledigen({ art: "mit Lohn aufgerechnet" })`
+//  est un SECOND chemin vers la paie — l'homme serait retenu deux fois sur son
+//  salaire pour un seul écart. Wilfrid a tranché « garder le Konto ET
+//  l'afficher » : ces cas sont donc DÉRIVÉS, jamais écrits. Rien n'entre dans
+//  `state:fuelreq.rueckzahlungen`, aucune porte neuve ne s'ouvre vers la paie,
+//  et l'écran n'a pas de bouton qui réclamerait une seconde fois. Ce qui
+//  change est ce qu'on VOIT.
+//
+//  LE STATUT SE LIT SUR LE COMPTE, PAS SUR UN DRAPEAU : tant que le
+//  Kraftstoff-Konto de l'homme est débiteur, l'écart est `offen` ; quand la
+//  retenue confirmée l'a remis à zéro (`lohnabzugBestaetigen`) ou qu'il a
+//  rendu l'argent, il est `ausgeglichen`. Un statut stocké aurait pu mentir ;
+//  celui-ci ne le peut pas.
+// ============================================================
+export const BELEGDIFFERENZ_GRUND = "Belegdifferenz";
+
+/** La dette (positive) d'un homme à son Kraftstoff-Konto ; 0 s'il ne doit
+ *  rien. Même lecture que `schuldVon` du dépôt — dérivée des bewegungen (§2.3),
+ *  jamais un solde stocké. */
+export function kontoSchuld(bewegungen, maId) {
+  const s = saldoAus((bewegungen || []).filter((b) => b && b.maId === maId));
+  return s < 0 ? rund2(-s) : 0;
+}
+
+/** Les écarts de Beleg portés au Kraftstoff-Konto, tels que l'écran
+ *  Rückzahlungen doit les MONTRER (décision n°7). Dérivé, jamais stocké.
+ *  `anfragen` = celles du Leitstand (le Beleg y est déjà joint). */
+export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzuege = [] } = {}) {
+  const out = [];
+  for (const a of anfragen || []) {
+    const b = a && a.beleg;
+    if (!b || b.geloescht) continue;
+    // La MÊME formule que `belegPruefen` : le montant déjà porté au compte si
+    // le contrôle est passé, sinon l'écart du dépôt (`belegEinreichen` le
+    // booke aussitôt). Seul un MANQUE compte — un Beleg plus élevé que
+    // l'avance n'est pas une dette de l'homme.
+    const verbucht = b.verbuchtDifferenz != null
+      ? +b.verbuchtDifferenz
+      : Math.min(belegDifferenz(b.belegBetrag, b.betragGesendet), 0);
+    if (!(verbucht < 0)) continue;
+    const schuld = kontoSchuld(bewegungen, a.maId);
+    const abzug = (lohnabzuege || [])
+      .filter((l) => l && l.maId === a.maId && l.status !== "abgelehnt" && l.status !== "storniert")
+      .sort((x, y) => String(y.createdAt || "").localeCompare(String(x.createdAt || "")))[0] || null;
+    out.push({
+      anfrage: a, beleg: b,
+      maId: a.maId || null, maName: a.name || a.maId || null,
+      betrag: rund2(-verbucht), grund: BELEGDIFFERENZ_GRUND,
+      // Les deux chiffres du scénario, côte à côte : sans eux « 12,57 € » ne
+      // veut rien dire à celui qui lit.
+      gesendet: b.betragGesendet == null ? null : rund2(b.betragGesendet),
+      belegBetrag: b.belegBetrag == null ? null : rund2(b.belegBetrag),
+      geprueft: b.status === "geprueft",
+      status: schuld > 0 ? "offen" : "ausgeglichen",
+      kontoSchuld: schuld,
+      lohnabzugStatus: abzug ? abzug.status : null,
+    });
+  }
+  return out.sort((x, y) => y.betrag - x.betrag);
+}

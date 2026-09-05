@@ -40,7 +40,7 @@ export default function DokumentWaehler({
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onSchliessen && onSchliessen()}>
       <div className="modal mittel">
         <div className="modal-h">
-          <span className="antrag-ic" style={{ background: "#2C6BED" }}>🗄</span>
+          <span className="antrag-ic blau">🗄</span>
           <b>{titel || tt("Aus dem Datencenter wählen")}</b>
           <button className="m-x" onClick={() => onSchliessen && onSchliessen()}>{tt("×")}</button>
         </div>

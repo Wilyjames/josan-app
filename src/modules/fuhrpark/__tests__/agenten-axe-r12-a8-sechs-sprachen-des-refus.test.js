@@ -29,6 +29,11 @@ import {
 
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
+// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C) :
+// « la date en clair », `fuehrerscheinSperrText` dit « abgelaufen seit
+// 30.06.2026 ». La clause de ⑥ (« la date ne se traduit pas — elle se cite »)
+// est inchangée ; ce qui change est la forme citée.
+const tagDe = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag(t)); return `${m[3]}.${m[2]}.${m[1]}`; };
 
 /** Une chaine allemande est-elle traduite dans les cinq langues ? */
 const fehlendeSprachen = (s) =>
@@ -153,7 +158,8 @@ describe("R12 · A8 — les etiquettes du lieu parlent les six langues", () => {
 
   it("⑥ le refus PORTE SA DATE, et la date ne se traduit pas — elle se cite", () => {
     const txt = fuehrerscheinSperrText({ nummer: "x", gueltigBis: tag(-30) }, "Anna");
-    expect(txt, "n°332 : la date est dans le refus").toContain(tag(-30));
+    expect(txt, "n°332 + n°26c-date : la date EN CLAIR est dans le refus").toContain(tagDe(-30));
+    expect(txt, "n°26c-date : et jamais en ISO").not.toContain(tag(-30));
     expect(txt, "n°333 : et le refus dit LEQUEL des deux").toMatch(/abgelaufen/);
     // La phrase entiere est composee : ce qui doit se traduire, ce sont ses
     // MORCEAUX FIXES — ils sont couverts par ⑤. Le nom et la date, non.

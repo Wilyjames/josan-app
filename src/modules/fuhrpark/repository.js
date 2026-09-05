@@ -38,8 +38,13 @@ import {
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
-  fahrzeugKaskadeUmfang,
+  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen,
 } from "./logic.js";
+
+/** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
+ *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
+ *  Mitarbeiter, le journal et l'écran doivent lire le MÊME mot. */
+export const FZ_ANFRAGE_FAHRZEUG_ENTFERNT = "Fahrzeug entfernt";
 import { notificationsRepository } from "../notifications/repository.js";
 
 // Émission cloche best-effort (même pattern que le module material).
@@ -60,6 +65,47 @@ async function spure(e) {
     const { logEreignis } = await import("../../lib/verlauf.js");
     await logEreignis({ domaene: "fuhrpark", ...e });
   } catch (err) { console.warn("[fuhrpark] Verlauf", err); }
+}
+
+// ============================================================
+//  05.09.2026 · S45 — « LE DROIT RETIRÉ AGIT SUR LA SESSION VIVANTE,
+//  ÉCRAN **ET** RÉSEAU ». La cellule « Rollen & droits » du scénario, mot
+//  pour mot : « Wilfrid, en master, retire à Silke Adam le droit d'écriture
+//  `fuhrpark` PENDANT SA SESSION VIVANTE. Adam, sans se reconnecter, voit le
+//  bouton disparaître et le refus s'afficher AU RÉSEAU AUSSI. » Valeur
+//  attendue : « bouton absent + refus serveur ».
+//
+//  ÉTAT MESURÉ (45.fix.json, `offen` ②, laissé ouvert le 05.09 au matin) :
+//  dans tout ce dépôt, `darfSchreiben("fuhrpark", …)` n'était appelé QU'UNE
+//  fois — dans `protokollWiderrufen`. Ni `speichern`, ni `zuordnen`, ni
+//  `zuordnungPeriodeSpeichern`, ni `fuehrerscheinSetzen` ne regardaient le
+//  rôle : le refus au RÉSEAU n'existait pas, seul l'écran cachait le bouton.
+//  C'est n°403 mot pour mot — « la porte écran n'est pas la porte réseau ».
+//
+//  POURQUOI PAS LE MODÈLE EXACT DE `protokollWiderrufen`. Celui-là refuse dès
+//  que `rolle` est ABSENT. Ces quatre portes-ci comptent trente et quelques
+//  appelants — App.jsx, hooks.js, SaatPanel.jsx, une vingtaine de bancs, les
+//  semis — qui ne passent aucun rôle : la garde stricte d'un bloc les
+//  refuserait tous, et ce n'est pas une faute de droit, c'est une machine qui
+//  n'a personne à nommer. On reprend donc EXACTEMENT le modèle que la maison
+//  a posé la veille pour la même famille de défaut (S71,
+//  `kraftstoff/repository.js#entscheidungsRechtFehler`, 05.09 au matin) :
+//
+//    LE DOUTE NE REFUSE JAMAIS — un appel SANS rôle passe comme avant.
+//    CE QUI EST REFUSÉ, C'EST UN RÔLE NOMMÉ à qui la maison a retiré le
+//    domaine `fuhrpark`.
+//
+//  C'est précisément le geste de S45 : la session d'Adam PORTE son rôle
+//  (`FuhrparkBereich` le reçoit en `drole` et le passe désormais aux quatre
+//  portes avec la surcharge `SCHREIBRECHTE` des Stammdaten) ; le retrait mord
+//  donc sur sa session vivante, sans reconnexion. `protokollWiderrufen` garde
+//  sa garde stricte : révoquer un PV signé est un acte de Fuhrpark-Manager,
+//  jamais un geste de machine.
+// ============================================================
+function fuhrparkRechtFehler(rolle, schreibRechte) {
+  if (rolle == null || String(rolle).trim() === "") return null;
+  return darfSchreiben("fuhrpark", clean(rolle), schreibRechte) ? null
+    : "Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen";
 }
 
 export const FUHRPARK_KEY = "state:fuhrpark";
@@ -143,6 +189,12 @@ const kv = {
   /** Ajout / édition d'un véhicule (validation logic.js — Kennzeichen
    *  unique). La Zuordnung a sa propre action (historisée). */
   async speichern(fahrzeug) {
+    // S45 (05.09.2026) — le droit AVANT le magasin. `rolle`/`schreibRechte`
+    // voyagent DANS l'objet : le hook `useFuhrpark` n'emballe qu'un seul
+    // argument, et `felder` (juste dessous) recopie champ par champ — rien de
+    // ce qui sert au droit n'entre dans la fiche du véhicule.
+    const rf = fuhrparkRechtFehler(fahrzeug && fahrzeug.rolle, fahrzeug && fahrzeug.schreibRechte);
+    if (rf) throw new Error(rf);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const fehler = fahrzeugFehler(fahrzeug, S.fahrzeuge);
     if (fehler) throw new Error(fehler);
@@ -186,7 +238,12 @@ const kv = {
   /** Zuordnung véhicule ↔ MA — HISTORISÉE (miroir du trigger serveur) :
    *  la période ouverte est close, une nouvelle s'ouvre si un MA est
    *  nommé ; mitarbeiterId null = véhicule freigegeben. */
-  async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId }) {
+  async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId,
+                   rolle = null, schreibRechte = null }) {
+    // S45 (05.09.2026) — le droit AVANT le magasin : c'est la porte que le
+    // scénario fait jouer à Adam une fois son droit retiré.
+    const rf = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
     if (!f) throw new Error("Fahrzeug nicht gefunden");
@@ -269,7 +326,12 @@ const kv = {
    *  saisis explicitement (les conducteurs changent vite). bis vide = nouvelle
    *  période ouverte (= conducteur courant) → met à jour mitarbeiterId ; bis fixé
    *  = période bornée ajoutée à l'historique sans toucher le courant. */
-  async zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis, akteur, grund }) {
+  async zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis, akteur, grund,
+                                    rolle = null, schreibRechte = null }) {
+    // S45 (05.09.2026) — la Zuordnung PAR PÉRIODE garde le même droit que la
+    // Zuordnung immédiate : ce sont les deux moitiés du même geste.
+    const rfP = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfP) throw new Error(rfP);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     // 02.09.2026, agents — « Deux Zuordnungen concurrentes sur le même véhicule
     // le même jour, sans refus ni motif » : ce dépôt ne vérifiait QUE le permis,
@@ -564,11 +626,40 @@ const kv = {
     // ils ne peuvent donc plus se contredire.
     const geloescht = { kennzeichen: fz.kennzeichen || null, fahrzeuge: 1,
       ...fahrzeugKaskadeUmfang(S, id) };
+    // 05.09.2026 · S46 — LES DEMANDES QUI NOMMAIENT CETTE VOITURE-LÀ. Elles ne
+    // partent PAS à la corbeille avec les papiers : une demande est un cri
+    // d'homme, et la doctrine n°168/n°430 — que ce dépôt cite quinze lignes
+    // plus bas — dit qu'on ne l'efface pas, qu'on le FERME et qu'on le NOMME.
+    // Le scénario S46 l'écrit d'ailleurs lui-même pour l'autre demande de la
+    // même journée : « fermées avec motif, PAS effacées ». La ligne reste
+    // lisible, son lien mort est coupé (aucun orphelin), et son auteur apprend
+    // pourquoi elle se ferme au lieu d'attendre une réponse à jamais.
+    const zuSchliessen = offeneFahrzeugAnfragen(S, id);
+    const jetztIso = new Date().toISOString();
+    const geschlossen = new Set(zuSchliessen.map((a) => a.id));
     await sSet(FUHRPARK_KEY,{...S,fahrzeuge:S.fahrzeuge.filter((f)=>f.id!==id),
       zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id),
       kfzKosten:S.kfzKosten.filter((k)=>k.fahrzeugId!==id),versicherungen:(S.versicherungen||[]).filter((v)=>v.fahrzeugId!==id),
       dokumente:(S.dokumente||[]).filter((d)=>d.fahrzeugId!==id),
-      protokolle:(S.protokolle||[]).filter((p)=>p.fahrzeugId!==id)});
+      protokolle:(S.protokolle||[]).filter((p)=>p.fahrzeugId!==id),
+      fahrzeugAnfragen:(S.fahrzeugAnfragen||[]).map((a)=>(a && geschlossen.has(a.id)
+        ? { ...a, status: "erledigt", antwort: FZ_ANFRAGE_FAHRZEUG_ENTFERNT,
+            fahrzeugId: null, kennzeichen: a.kennzeichen || fz.kennzeichen || null,
+            erledigtAm: jetztIso }
+        : a))});
+    for (const a of zuSchliessen) {
+      await spure({ aktion: "fahrzeug_anfrage_erledigt", ref: a.id,
+        akteur: (typeof akteur === "string" ? akteur : null) || null,
+        vorher: a.status || "offen", nachher: "erledigt",
+        grund: FZ_ANFRAGE_FAHRZEUG_ENTFERNT,
+        details: { maId: a.maId || null, maName: a.maName || null, grund: a.grund || null,
+          antwort: FZ_ANFRAGE_FAHRZEUG_ENTFERNT, kennzeichen: fz.kennzeichen || null,
+          erledigtAm: jetztIso } });
+      if (a.maId) fpMelden({ an: "ma:" + a.maId, typ: "fz_anfrage", prioritaet: "normal",
+        id: "fz-anfrage:" + a.id, titel: "Fahrzeug-Anfrage beantwortet",
+        text: `${fz.kennzeichen || "Das Fahrzeug"} — ${FZ_ANFRAGE_FAHRZEUG_ENTFERNT}`,
+        ziel: { tab: "profil" } });
+    }
     try {
       const { logEreignis } = await import("../../lib/verlauf.js");
       await logEreignis({ domaene: "fuhrpark", aktion: "fahrzeug_geloescht",
@@ -636,6 +727,13 @@ const kv = {
 
   // ---------- Wortlaut 23.07 : Führerschein-DB ----------
   async fuehrerscheinSetzen(maId, daten) {
+    // S45 (05.09.2026) — le droit AVANT le magasin. Ce champ est le VERROU de
+    // tout le module (`zuordnen`, la période et la remise des clés refusent
+    // sur lui) : le laisser sans garde, c'était laisser rouvrir les trois
+    // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
+    // recopie champ par champ — le droit n'entre pas dans le dossier.
+    const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
+    if (rf) throw new Error(rf);
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fuehrerscheine || {})[maId] || {};
@@ -701,11 +799,20 @@ const kv = {
   },
 
   // ---------- Wortlaut 23.07 (10) : FAHRZEUG-ANFRAGE du Mitarbeiter ----------
-  async fahrzeugAnfrageStellen({ maId, maName, grund }) {
+  //  05.09.2026 · S46 — `fahrzeugId` OPTIONNEL. La demande d'un véhicule EN
+  //  GÉNÉRAL (« brauche ein Auto für Montag ») ne le porte pas et ne change
+  //  pas d'un cheveu ; celle qui VISE une voiture (« Ersatz für ce
+  //  fourgon-là ») le porte, entre dans le décompte de sa suppression et se
+  //  ferme avec elle. Un id inconnu du parc est ignoré plutôt que refusé :
+  //  une demande est un cri d'homme, elle ne se perd pas sur une faute de
+  //  référence — mais elle ne s'accroche pas non plus à un fantôme.
+  async fahrzeugAnfrageStellen({ maId, maName, grund, fahrzeugId = null }) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const fz = fahrzeugId ? S.fahrzeuge.find((f) => f.id === fahrzeugId) : null;
     const neu = { id: uid(), maId: maId || null, maName: clean(maName), grund: clean(grund),
+      fahrzeugId: fz ? fz.id : null, kennzeichen: fz ? (fz.kennzeichen || null) : null,
       status: "offen", createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: [...(S.fahrzeugAnfragen || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158) : la demande de véhicule
@@ -714,10 +821,14 @@ const kv = {
     // seule la réponse (fahrzeugAnfrageErledigen) aurait pu se lire.
     await spure({ aktion: "fahrzeug_anfrage_gestellt", ref: neu.id, akteur: neu.maName,
       vorher: null, nachher: "offen", grund: neu.grund,
-      details: { maId: neu.maId, maName: neu.maName, grund: neu.grund } });
+      details: { maId: neu.maId, maName: neu.maName, grund: neu.grund,
+        // S46 : le véhicule VISÉ se relit — sinon on ne saurait pas, après
+        // coup, pourquoi la demande a été fermée le jour de sa suppression.
+        fahrzeugId: neu.fahrzeugId, kennzeichen: neu.kennzeichen } });
     fpMelden({ an: "dispo:fuhrpark", typ: "fz_anfrage", prioritaet: "hoch",
       id: "fz-anfrage:" + neu.id, titel: "Fahrzeug-Anfrage",
-      text: `${neu.maName} — ${neu.grund.slice(0, 90)}`, ziel: { view: "fzprotokoll" } });
+      text: (neu.kennzeichen ? neu.kennzeichen + " · " : "")
+        + `${neu.maName} — ${neu.grund.slice(0, 90)}`, ziel: { view: "fzprotokoll" } });
     return neu;
   },
   async fahrzeugAnfrageErledigen({ id, antwort }) {

@@ -171,6 +171,70 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
 }
 
 // ============================================================
+//  05.09.2026 (S59) — « 1 REFUS TRACÉ » : LA MAISON JOURNALISAIT LES
+//  ÉCRITURES, JAMAIS LES REFUS.
+//
+//  MESURÉ (FEHLER-GESEHEN, S59) : le droit `kosten` retiré à un statisticien
+//  fait bien refuser la porte — et il ne reste RIEN. Le cahier attend « refus
+//  serveur tracé » ; le journal, lui, n'a jamais eu d'entrée pour un acte qui
+//  N'A PAS eu lieu. Un droit retiré était donc invisible après coup : on
+//  savait qu'il avait été retiré (`rechte_geaendert`), jamais qu'il avait
+//  effectivement mordu, ni où, ni sur qui.
+//
+//  UN REFUS EST UN FAIT. Il entre au Verlauf comme les autres, avec ce que la
+//  garde connaît : le DOMAINE (`domaene`), la PORTE exacte qui a refusé
+//  (`ref`/`details.porte`), le RÔLE qui essayait, et le MOTIF — la phrase
+//  même qui est rendue à l'appelant.
+//
+//  SANS DOUBLON PAR REJEU. Un écran qui se re-rend, une sonde qui rejoue, un
+//  bouton cliqué trois fois de suite : c'est le MÊME fait. La clé est donc
+//  DÉTERMINISTE À LA MINUTE — domaine · porte · rôle · minute — et deux
+//  gardes la lisent : un cache de session (le cas courant, sans I/O) et le
+//  journal lui-même (le rechargement de page, qui vide le cache mais pas le
+//  journal). Le grain d'une minute est un choix : plus fin, un double-clic
+//  écrirait deux fois ; plus large, un refus réel de 14 h 02 se perdrait
+//  derrière celui de 14 h 00.
+//
+//  Best-effort, comme toute trace : un refus reste un refus même si le
+//  journal est plein. La garde ne dépend jamais de sa trace.
+// ============================================================
+export const ZUGRIFF_VERWEIGERT = "zugriff_verweigert";
+
+/** La clé du refus, à la MINUTE. Deux refus identiques dans la même minute
+ *  sont le même fait ; la minute suivante en est un nouveau. */
+export function zugriffSchluessel({ domaene, porte, rolle } = {}, jetzt = new Date()) {
+  let minute;
+  try { minute = new Date(jetzt).toISOString().slice(0, 16); } catch { minute = "?"; }
+  return ["zugriff", domaene || "?", porte || "?", rolle || "?", minute].join("|");
+}
+
+// Le cache de session : borné, pour qu'une application ouverte une journée ne
+// garde pas une clé par minute et par porte jusqu'au soir.
+const ZUGRIFF_GESEHEN = new Set();
+const ZUGRIFF_GESEHEN_MAX = 400;
+
+/** Écrit UN refus au Verlauf. Rend l'entrée, ou `null` si le même refus est
+ *  déjà écrit pour cette minute. Ne jette jamais. */
+export async function zugriffVerweigert(
+  { domaene, porte, rolle, grund } = {}, jetzt = new Date()) {
+  try {
+    const schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
+    if (ZUGRIFF_GESEHEN.has(schluessel)) return null;
+    const log = await sGet(EVENTLOG_KEY, []);
+    const schon = (Array.isArray(log) ? log : []).some((e) =>
+      e && e.aktion === ZUGRIFF_VERWEIGERT && e.details && e.details.schluessel === schluessel);
+    if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear();
+    ZUGRIFF_GESEHEN.add(schluessel);
+    if (schon) return null;
+    return await logEreignis({
+      domaene: domaene || "app", aktion: "zugriff_verweigert",
+      rolle: rolle || null, ref: porte || null, grund: grund || null,
+      details: { domaene: domaene || null, porte: porte || null, rolle: rolle || null, schluessel },
+    });
+  } catch (e) { console.warn("[zugriff_verweigert]", e); return null; }
+}
+
+// ============================================================
 //  15.08 · DÉFAUT n°160 — UNE RECTIFICATION QUI NE QUITTE PAS LE JOURNAL.
 //
 //  TEST 6, clause 5, mesurée en production : l'entrée « Erfolgreich →

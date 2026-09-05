@@ -22,7 +22,7 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -516,9 +516,17 @@ export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, mona
 // ============================================================
 //  6) Noms des Zuschläge actifs (colonnes d'export/tableau).
 // ============================================================
-export function zuschlagNamen(sd) {
+/** 05.09.2026 · DÉCISION 3 — `monat` (« YYYY-MM ») restreint la liste aux
+ *  règles EN VIGUEUR ce mois-là : une règle datée du 01.10 n'ouvre pas une
+ *  colonne vide dans le tableau de septembre. Sans `monat`, la liste reste
+ *  celle d'avant, mot pour mot — aucun appelant existant ne change. */
+export function zuschlagNamen(sd, monat = null) {
   const regeln = (sd && sd.zuschlaege && sd.zuschlaege.regeln) || ZUSCHLAG_DEF.regeln;
-  return [...new Set((regeln || []).filter((r) => r.aktiv).map((r) => r.name))];
+  const p = String(monat || "").split("-");
+  const ende = (+p[0] && +p[1]) ? new Date(+p[0], +p[1], 0) : null;
+  return [...new Set((regeln || [])
+    .filter((r) => r.aktiv && (!ende || regelGiltAm(r, ende)))
+    .map((r) => r.name))];
 }
 
 // ============================================================
@@ -938,15 +946,85 @@ export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag
 // 03.09 (midi) : la constante vit dans src/lib/lohnarten.js — re-exportee ici pour les lecteurs du module.
 export { ABZUG_LOHNARTEN };
 
+// ============================================================
+//  05.09.2026 · DÉCISION 1 (les 26 du matin) — LE DATEV NE SORT QUE CE QUI
+//  EST FREIGEGEBEN, ET LE FICHIER LE DIT.
+//
+//  « Filtrer sur la Freigabe : une ligne non freigegeben ne sort pas, et le
+//  fichier le dit. » (ENTSCHEIDUNGEN-26-2026-09-05.md, A/1, sur S24/S30.)
+//
+//  MESURÉ (24.fix.json, `offen` ①) : « `csvDatev(resA, sd, abschlussSatz)`
+//  (LohnBereich.jsx l.433, appelé par le bouton DATEV l.414) exporte TOUTES
+//  les lignes de `resA.rows` — il ne lit ni `state:lohnfreigabe`, ni
+//  `lohnSperren`, ni les Klärungen ouvertes. Un homme au Schein périmé, dont
+//  la Freigabe vient d'être refusée, sort quand même dans le fichier du
+//  Steuerberater. » Le cahier S24 attend l'inverse, au compte : « 0 ligne à
+//  09 h 06, 1 ligne à 11 h 52 ».
+//
+//  LA PORTE NE DEVINE PAS. `istFrei` est une QUESTION que l'appelant apporte
+//  — l'écran la construit depuis `state:lohnfreigabe` (`istFreigegeben`), qui
+//  est l'autorité et vit dans `lohn/repository.js`. Sans elle, le fichier est
+//  celui d'avant, ligne pour ligne : aucun banc, aucune porte legacy, aucun
+//  import ne change de comportement du seul fait de cette décision. Une porte
+//  qui irait LIRE le magasin elle-même rendrait `datevZeilen` impure et
+//  asynchrone — et c'est une fonction que six bancs appellent nue.
+//
+//  ET LE FICHIER LE DIT — deux colonnes, après les cinq du n°231, pour la
+//  même raison qu'elles : « il bookait 759,91 € pour un mois clos à 709,29 €,
+//  précisément unbemerkt ». Un fichier AMPUTÉ qui ne dit pas qu'il l'est fait
+//  déclarer un mois court sans que personne le voie. `FreigabeGeprueft` dit
+//  que la question a été posée ; `OhneFreigabe` dit COMBIEN d'hommes sont
+//  restés dehors.
+//
+//  ELLES N'APPARAISSENT QUE SI LA QUESTION A ÉTÉ POSÉE, et c'est la forme la
+//  plus honnête des deux : une colonne toujours présente et vide se lit « j'ai
+//  vérifié, personne ne manque » aussi bien que « je n'ai pas regardé ». Leur
+//  ABSENCE dit exactement une chose — ce fichier n'a pas été filtré — et leur
+//  présence exactement l'autre. C'est aussi ce qui laisse l'en-tête d'avant
+//  INTACT, à l'octet près, pour toutes les portes qui ne posent pas la
+//  question : les cinq colonnes du n°231 restent les cinq dernières (banc
+//  n231), et le DATEV du Büro garde le MÊME en-tête que celui du chantier
+//  (« que le comptable lise les deux pareil », Wortlaut n°143 / banc n238).
+//
+//  CE QUI RESTE DEHORS, ET C'EST DÉLIBÉRÉ : `csvMonat` (le CSV du mois) garde
+//  toutes ses lignes. Filtrer les siennes obligerait à RECALCULER sa ligne
+//  « Summe » sur les seuls hommes retenus — un montant neuf, jamais décidé.
+// ============================================================
+/** Les deux colonnes de Freigabe, dans l'ordre de `freigabeFelder`. */
+export const FREIGABE_SPALTEN = "FreigabeGeprueft;OhneFreigabe";
+
+/** Le tri de la décision 1 : les lignes qui ont le droit de sortir, et les
+ *  noms restés dehors. `istFrei(name, zeile)` — absente, rien n'est filtré. */
+export function freigabeAuswahl(res, istFrei) {
+  const alle = (res && res.rows) || [];
+  const gefiltert = typeof istFrei === "function";
+  if (!gefiltert) return { rows: alle, ohneFreigabe: [], gefiltert: false };
+  const rows = []; const ohneFreigabe = [];
+  for (const A of alle) {
+    if (istFrei(A && A.name, A)) rows.push(A);
+    else ohneFreigabe.push((A && A.name) || "");
+  }
+  return { rows, ohneFreigabe, gefiltert: true };
+}
+
+/** Les deux champs, dans l'ordre de `FREIGABE_SPALTEN`. Vides quand la
+ *  question n'a pas été posée — jamais un « 0 » qui prétendrait l'avoir été.
+ *  (Dans le CSV, ce cas-là n'écrit AUCUNE colonne : voir `csvDatev`.) */
+export function freigabeFelder(auswahl) {
+  return auswahl && auswahl.gefiltert ? `ja;${auswahl.ohneFreigabe.length}` : ";";
+}
+
 // n°292 (Wortlaut 159) : `let laNext = 8100` A DISPARU. Il donnait le numéro
 // à l'ORDRE D'APPARITION DANS CET EXPORT — mesuré le 20.08 : désactiver le
 // Nachtzuschlag faisait glisser le Sonntagszuschlag de 8101 à 8100. Le numéro
 // vit maintenant dans la règle (`lohnart`) ; cette porte le LIT.
-export function datevZeilen(res, sd) {
+export function datevZeilen(res, sd, { istFrei = null } = {}) {
   const laFor = (z) => (z && z.lohnart != null ? z.lohnart
     : (lohnartFuerZuschlagName(sd, z && z.name) ?? ZUSCHLAG_LOHNART_BASIS));
   const zeilen = [];
-  for (const A of res.rows) {
+  // Décision 1 (05.09) : ce qui n'est pas freigegeben ne descend pas dans le
+  // fichier. Sans question posée, `auswahl.rows === res.rows`.
+  for (const A of freigabeAuswahl(res, istFrei).rows) {
     // S15 : sans la fiche, `pnr` retombait sur le NOM et la Steuerklasse sur
     // du vide — le 2e tirage changeait la clé sous laquelle le Steuerberater
     // range l'homme, et il en aurait ouvert un second. `lohnStamm` lit la
@@ -1035,7 +1113,7 @@ export function datevZeilen(res, sd) {
   return zeilen;
 }
 
-export function csvDatev(res, sd, abschluss) {
+export function csvDatev(res, sd, abschluss, { istFrei = null } = {}) {
   // « Le retour chariot et la formule passent dans le fichier comptable »
   // (02.09.2026, agents) : la classe neutralisée oubliait \r, et rien ne
   // désamorçait un champ commençant par « = ». csvText fait les deux.
@@ -1044,11 +1122,16 @@ export function csvDatev(res, sd, abschluss) {
   // à quel Brutto, et de combien ces lignes s'en écartent. Sans cela, il
   // bookait 759,91 € pour un mois clos à 709,29 € — précisément « unbemerkt ».
   const vm = vermerkFelder(abschlussVermerk(abschluss, res));
+  // Décision 1 (05.09) : et il dit combien d'hommes sont restés dehors — mais
+  // seulement quand la question a été posée. Sinon, pas de colonne du tout :
+  // l'en-tête reste celui d'avant, à l'octet près.
+  const auswahl = freigabeAuswahl(res, istFrei);
+  const fg = auswahl.gefiltert ? ";" + freigabeFelder(auswahl) : "";
   let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"
-    + VERMERK_SPALTEN + "\n";
-  for (const z of datevZeilen(res, sd)) {
+    + VERMERK_SPALTEN + (auswahl.gefiltert ? ";" + FREIGABE_SPALTEN : "") + "\n";
+  for (const z of datevZeilen(res, sd, { istFrei })) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart, esc(z.bezeichnung),
-      z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + "\n";
+      z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + fg + "\n";
   }
   return out;
 }

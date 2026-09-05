@@ -5,6 +5,60 @@ import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie } from "./funktionen.js";
 import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
 
+// ============================================================
+//  05.09.2026 · S59 — DEUX SERRURES QUI NE SE CONFONDENT PAS.
+//
+//  MESURÉ (S59, tableau d'impact, deux lignes voisines) :
+//   · « La serrure du Lohn refuse un coût Lohn sur 09/2026 » — attendu ;
+//   · « La serrure du Lohn NE BLOQUE PAS un coût Kfz » — et c'est là qu'elle
+//     mordait quand même. `monatsWache(datum)` (statistik/repository.js) ne
+//     regardait QUE la date : un mois de paie clos gelait TOUTE la file de
+//     Kosten-Zuordnung — les 664,00 € de Kfz du fourgon comme les 3 640,00 €
+//     de salaires. Le Monatsabschluss photographie la PAIE (son refus renvoie
+//     mot pour mot vers « Lohn · Monatsabschluss ») ; il n'a jamais eu
+//     autorité sur un leasing, une assurance ou une réparation de véhicule.
+//     Signature d'échec nommée par le cahier : « le verrou de la paie bloque
+//     une réimputation de frais véhicule ».
+//
+//  LA RÈGLE VIT ICI, du côté du Lohn, parce que c'est la serrure du Lohn qui
+//  se décrit — pas la Statistik qui devine ce que le Lohn protège. La porte
+//  voisine la DEMANDE, elle ne la recopie pas (même geste que `maPlanbar`,
+//  demandé par `lohn/repository.js#dokumentSperre`).
+//
+//  PRUDENCE, dans ce sens-là et pas dans l'autre : un coût dont l'appelant ne
+//  dit RIEN reste sous la serrure (`null` → verrouillé), exactement comme
+//  avant cette date. Seul un coût NOMMÉ, et nommé hors paie, passe.
+// ============================================================
+/** Les postes que la clôture du mois de paie fige. « lohn » est le nom de la
+ *  maison pour le poste de salaire (statistik/logic.js#POSTEN, defizitAnalyse
+ *  des 5 postes de S59) ; les trois autres sont les noms qu'un import ou une
+ *  saisie libre peut porter pour la même chose. */
+export const LOHN_KOSTEN_KATEGORIEN = ["lohn", "gehalt", "lohn_gehalt", "personal"];
+
+/** La catégorie telle que la serrure la lit : minuscules, sans espace ni
+ *  ponctuation de séparation — « Lohn/Gehalt » (geld.js#AUSGABE_TYPEN) et
+ *  `lohn_gehalt` sont le même poste. */
+const katSchluessel = (x) => clean(x).toLowerCase().replace(/[\s/&.-]+/g, "_");
+
+/** Un coût est-il un coût de PAIE ? `kosten` : la catégorie en clair, ou la
+ *  position elle-même ({kategorie, kategorieFrei}). */
+export function istLohnKosten(kosten) {
+  if (kosten == null) return false;
+  const k = typeof kosten === "string" ? { kategorie: kosten } : kosten;
+  const kandidaten = [k.kategorie, k.kategorieFrei].map(katSchluessel).filter(Boolean);
+  return kandidaten.some((c) => LOHN_KOSTEN_KATEGORIEN.includes(c));
+}
+
+/** LA QUESTION QUE POSE LA PORTE : ce mois de paie clos ferme-t-il CE coût ?
+ *  Sans catégorie connue → oui (on ne relâche pas une serrure sur une
+ *  ignorance). Avec une catégorie hors paie → non : le Kfz passe. */
+export function lohnMonatSperrtKosten(kosten) {
+  if (kosten == null) return true;
+  const k = typeof kosten === "string" ? { kategorie: kosten } : kosten;
+  if (!clean(k.kategorie) && !clean(k.kategorieFrei)) return true;
+  return istLohnKosten(k);
+}
+
 // ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
 export function statusWirkung(st){st=clean(st);
   if(st==="Storniert")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Storniert"};
@@ -65,6 +119,116 @@ export const ZUSCHLAG_DEF={regeln:[
  feiertage:["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-05-14","2026-05-25","2026-10-03","2026-12-25","2026-12-26"]};
 export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiertag:"Feiertage",immer:"Immer"};
 // ============================================================
+//  05.09.2026 · DÉCISION 3 (les 26 du matin) — UNE RÈGLE DE ZUSCHLAG PORTE
+//  SA DATE D'EFFET.
+//
+//  « Champ « gültig ab » par règle — chantier ; un mois clos garde ses
+//  valeurs. » (ENTSCHEIDUNGEN-26-2026-09-05.md, A/3, sur S13.)
+//
+//  MESURE D'AVANT (S13, terrain du 05.10 à 10:00, rendu 13.fix.json) : la
+//  chefin passe le Nachtzuschlag de 25 % à 30 % « à partir du 01.10 ». Rien
+//  dans `{id,name,proz,typ,von,bis,tage,aktiv,lohnart}` ne portait une date :
+//  `zuschlaegeFuer` appliquait donc la règle D'AUJOURD'HUI à N'IMPORTE QUELLE
+//  date passée. SEPTEMBRE — déjà payé, déjà exporté en DATEV, déjà CLOS — se
+//  recalculait à 30 % à la première relecture, parce que `state:lohnabschluss`
+//  est un verrou d'ÉCRITURE, pas un gel de VALEURS, et que le Lohn-Monat se
+//  recalcule à la lecture. Sur le seul exemple du scénario : 10 h de nuit à
+//  14,00 €/h font 35,00 € à 25 % et 42,00 € à 30 % — +7,00 € par homme et par
+//  mois rétrospectif. C'est la signature d'échec centrale de S13
+//  (« septembre recalculé à 30 % »).
+//
+//  LA RÈGLE, EN UNE PHRASE : une Schicht est jugée par la règle en vigueur À
+//  SA DATE. Le champ est OPTIONNEL et vide veut dire « depuis toujours » —
+//  c'est la migration de forme voulue par la décision : les règles existantes
+//  restent SANS date et ne changent donc pas d'un centime. Aucune valeur par
+//  défaut n'est posée dans `ZUSCHLAG_DEF` ni dans `normSd` : poser une date
+//  sur les quatre règles de la maison ferait exactement le contraire.
+//
+//  UNE DATE ILLISIBLE N'EST PAS UNE DATE. Une règle DATÉE dont la Schicht ne
+//  sait pas dire son jour ne s'applique pas : on ne devine pas de quel côté
+//  d'une frontière d'argent tombe une Schicht sans date. Les règles SANS date
+//  gardent le comportement d'avant, mot pour mot (`typ:"nacht"` et `"immer"`
+//  majorent déjà une Schicht non datée ; `tag`/`feiertag` ne le pouvaient pas).
+// ============================================================
+/** La date d'effet d'une règle, normalisée : `""` (depuis toujours) ou
+ *  `"YYYY-MM-DD"`. Tout le reste — un mois seul, une graphie allemande, un
+ *  espace — vaut « depuis toujours » : un champ que l'on ne sait pas lire ne
+ *  doit jamais retirer de l'argent en silence. */
+export const gueltigAbVon=(r)=>{const s=clean((r&&r.gueltigAb)||"");
+  return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
+/** Cette règle vaut-elle CE jour-là ? Sans date d'effet : toujours. */
+export function regelGiltAm(r,date){
+  const ab=gueltigAbVon(r);
+  if(!ab)return true;
+  const d=revDate(date);const tag=d?isoDay(d):"";
+  if(!tag)return false;                       // datée + jour illisible = pas d'argent deviné
+  return tag>=ab;}
+// ------------------------------------------------------------
+//  05.09.2026 (fin de la décision 3) — DEUX VERSIONS D'UNE MÊME RÈGLE NE SE
+//  CUMULENT PAS : LA PLUS RÉCENTE EN VIGUEUR GAGNE.
+//
+//  CE QUI MANQUAIT ENCORE, et sans quoi le champ était INUTILISABLE. Le
+//  terrain de S13 est « le Nachtzuschlag passe de 25 % à 30 % à partir du
+//  01.10 ». Avec la seule date d'effet, les deux gestes possibles étaient tous
+//  les deux faux :
+//   · DATER LA RÈGLE EXISTANTE (30 %, gültig ab 01.10) — septembre perd alors
+//     son Nachtzuschlag ENTIER : la règle n'est pas encore en vigueur. Pas
+//     « garde ses valeurs » : les efface.
+//   · AJOUTER UNE SECONDE RÈGLE (30 %, gültig ab 01.10) à côté de l'ancienne
+//     (25 %, sans date) — en octobre les DEUX sont en vigueur et s'ajoutent :
+//     55 %. Les règles « s'additionnent » (Nacht + Sonntag), c'est écrit à
+//     l'écran, et c'est vrai de deux règles DIFFÉRENTES ; deux versions de la
+//     MÊME règle ne sont pas deux majorations.
+//
+//  LE NOM EST L'IDENTITÉ, la maison le dit déjà partout : `zuschlagNamen`
+//  dédoublonne par nom, `lohnartFuerZuschlagName` retrouve un numéro par nom,
+//  et le Lohn-Monat range les euros sous le nom du Zuschlag. Deux règles de
+//  même nom sont donc deux VERSIONS d'un même Zuschlag ; à une date donnée,
+//  celle qui vaut est la dernière entrée en vigueur.
+//
+//  ET RIEN NE CHANGE POUR QUI N'A PAS DE DATE. La sélection ne s'applique
+//  qu'aux groupes de même nom dont AU MOINS UNE version porte un « gültig
+//  ab ». Aucune configuration d'aujourd'hui n'en porte (le champ est né ce
+//  matin) : à cet instant, cette fonction ne retire pas une seule règle, donc
+//  pas un seul centime. Elle n'a d'effet qu'à partir du geste qui la demande.
+// ------------------------------------------------------------
+/** Les INDEX de `regeln` qu'il faut laisser de côté à cette date : inactives
+ *  mises à part, ce sont les règles pas encore en vigueur et les versions
+ *  périmées d'un nom qui en a de plus récentes.
+ *
+ *  On rend des INDEX, pas une liste filtrée : le rang d'une règle décide
+ *  encore du numéro de Lohnart par défaut (n°292 — « désactiver le
+ *  Nachtzuschlag faisait glisser le Sonntagszuschlag de 8101 à 8100 »). Filtrer
+ *  le tableau rejouerait ce défaut à chaque date. */
+export function zuschlagAusserKraftAm(regeln,date){
+  const alle=Array.isArray(regeln)?regeln:[];
+  const raus=new Set();
+  // ① les noms dont au moins une version est DATÉE : eux seuls sont soumis à
+  //    la sélection de version.
+  const datiert=new Set();
+  alle.forEach((r)=>{if(r&&r.aktiv&&gueltigAbVon(r))datiert.add(String(r.name||""));});
+  // ② la plus récente en vigueur, par nom.
+  const beste=new Map();
+  alle.forEach((r,i)=>{
+    if(!r||!r.aktiv)return;
+    if(!regelGiltAm(r,date)){raus.add(i);return;}
+    const n=String(r.name||"");
+    if(!datiert.has(n))return;
+    const ab=gueltigAbVon(r);
+    const b=beste.get(n);
+    if(!b||ab>b.ab){if(b)raus.add(b.i);beste.set(n,{i,ab});}
+    else raus.add(i);});
+  return raus;}
+/** Les règles EN VIGUEUR à cette date — actives, déjà entrées en vigueur, et
+ *  sans version plus récente du même nom. La seule porte de lecture des
+ *  règles : les écrans qui listent des colonnes de Zuschlag pour un mois donné
+ *  la posent, comme `zuschlaegeFuer`. */
+export function zuschlagRegelnAm(sd,date){
+  const Z=(sd&&sd.zuschlaege)||ZUSCHLAG_DEF;
+  const alle=(Z.regeln)||[];
+  const raus=zuschlagAusserKraftAm(alle,date);
+  return alle.filter((r,i)=>r&&r.aktiv&&!raus.has(i));}
+// ============================================================
 //  n°292 · WORTLAUT 159 — LE NUMÉRO DE LOHNART VIT DANS LA RÈGLE.
 //
 //  Wilfrid, 20.08 : « il faut des numero fixe et saisissable » · « le numero
@@ -86,6 +250,12 @@ export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiert
 //  ni une désactivation, ni une suppression, ni un changement d'ordre.
 // ============================================================
 export const ZUSCHLAG_LOHNART_BASIS=8100;
+/** 05.09.2026 · DÉCISION 4 — le numéro de la ligne de GRUNDLOHN Baustelle.
+ *  Il était écrit en littéral `1000` dans le seul export DATEV
+ *  (`modules/lohn/logic.js#datevZeilen`) ; depuis que la Statistik agrège
+ *  « comme la paie, par ligne de Lohnart », deux fichiers nomment la même
+ *  ligne — donc elle a UN domicile, ici, avec les autres numéros. */
+export const LOHNART_GRUNDLOHN=1000;
 //  Les quatre règles de la maison portent leur numéro par leur IDENTITÉ, pas
 //  par leur place : une config d'avant le n°292 n'a pas de champ `lohnart`,
 //  et retomber sur « 8100 + rang » ferait glisser les numéros à la première
@@ -188,11 +358,16 @@ export function zuschlaegeFuer(sd,e,date,rate){
   const base=revDate(date);
   const res=[];
   const REGELN=Z.regeln||[];
+  // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
+  // celle du jour où quelqu'un ouvre l'écran — et deux versions d'un même nom
+  // ne se cumulent pas. C'est ce qui laisse un mois clos à ses valeurs.
+  const ausserKraft=zuschlagAusserKraftAm(REGELN,base);
   // n°292 : le rang sert au DÉFAUT du numéro, jamais à le recalculer — on
   // parcourt donc la liste avec sa position, et `lohnartFuerRegel` tranche.
   for(let ri=0;ri<REGELN.length;ri++){
     const r=REGELN[ri];
     if(!r.aktiv||!(+r.proz))continue;
+    if(ausserKraft.has(ri))continue;
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
     let m=0;

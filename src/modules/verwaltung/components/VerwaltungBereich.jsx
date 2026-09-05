@@ -35,7 +35,7 @@ import {
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
   dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel,
-  schulungenAngereichert, schulungenKosten, kommendeSchulungen,
+  schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
@@ -263,10 +263,20 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
                 gris-bleu froid sur l'ivoire de la maison se voit comme une
                 tache. Même intention, même geste, une teinte de la palette —
                 la règle vit dans styles.js (`.vw-ma-zeile.on`), et la cellule
-                collante du nom la suit. */}
+                collante du nom la suit.
+                05.09.2026, ronde PREMIUM — ET LA LIGNE N'ÉTAIT ATTEIGNABLE QU'À
+                LA SOURIS. Elle ouvre le dossier d'un homme : c'est un bouton, et
+                un bouton se déclenche aussi au clavier. Même geste, trois
+                entrées (clic, Entrée, Espace) ; l'Espace ne fait plus défiler la
+                page quand la ligne a le focus. */}
             {zeilen.map(({ ma, jeTyp }) => (
               <tr key={ma.id} className={"vw-ma-zeile" + (ma.id === maId ? " on" : "")}
-                onClick={() => setMaId(ma.id)} title={tt("Unterlagenkasten öffnen")}>
+                role="button" tabIndex={0}
+                onClick={() => setMaId(ma.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setMaId(ma.id); }
+                }}
+                title={tt("Unterlagenkasten öffnen")}>
                 {/* 04.09 (22 h 40), Wilfrid : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
                 <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
@@ -760,12 +770,19 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
 // ============================================================
 //  2) SCHULUNGEN
 // ============================================================
-function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
+function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle = "", darfRueckweg = false }) {
   const [form, setForm] = useState(null);
   const korb = vw.schulungenPapierkorb || [];
   const list = useMemo(() => schulungenAngereichert(vw.schulungen, mitarbeiter, new Date()),
     [vw.schulungen, mitarbeiter]);
   const summe = schulungenKosten(vw.schulungen);
+  // 05.09.2026 · S23 — LA CELLULE « 1 240,00 € EN COÛT GÉNÉRAL, 0,00 € SUR
+  // B-A2-03 » SE LIT ENFIN. Le total seul ne disait pas OÙ l'argent tombe :
+  // une formation payée POUR un chantier et une Gruppenschulung de maison
+  // s'additionnaient dans le même chiffre. Les deux parts se somment au total,
+  // toujours — c'est ce que le banc de S23 mesure.
+  const allgemein = schulungenKosten(vw.schulungen, ALLGEMEIN);
+  const jeBaustelle = summe - allgemein;
   // §72 — combien de formations restent DEVANT nous. kommendeSchulungen()
   // existait, testee, et n etait appelee par personne (inventaire 08.08) :
   // l ecran montrait tout le passe et l avenir melanges, sans jamais dire
@@ -807,7 +824,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
           {kommend} {tt("kommend")}</span>}
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", kosten: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
+          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
       </div>
       <div className="sec-b">
         {/* n°72 : une Schulung est une PÉRIODE von–bis (pas une Bescheinigung
@@ -815,6 +832,12 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
              Kosten portent un statut de paiement et vont au Statistiker. */}
         <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
           {tt("Kosten gesamt")}: {euro(summe)} · {tt("fließt in die Statistik (Statistiker, Gewinn je Baustelle)")}
+        </div>
+        {/* S23 — l'imputation, à côté du total : une Gruppenschulung de maison
+            ne charge aucun chantier, et cela se LIT au lieu de se supposer. */}
+        <div className="conf-pill" data-testid="schulung-kosten-verteilung"
+          style={{ display: "inline-block", marginBottom: 10, marginLeft: 8 }}>
+          {tt("davon allgemein")}: {euro(allgemein)} · {tt("davon Baustellen")}: {euro(jeBaustelle)}
         </div>
         <div className="hint">{tt("Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.")}</div>
         {form && (
@@ -833,6 +856,18 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
                 <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
+              {/* S23 — QUI PAIE LA FORMATION. Vide = coût général (le cas de
+                  la Gruppenschulung du scénario) ; nommé = ce chantier porte
+                  les euros. Un chantier disparu se dit, il ne se maquille pas
+                  (n°218, même geste qu'au tableau des Kosten). */}
+              <label className="lbl">{tt("Baustelle (leer = allgemeine Kosten)")}
+                <select className="inp" data-testid="schulung-baustelle" value={form.baustelle || ""}
+                  onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+                  <option value="">{tt("— allgemeine Kosten —")}</option>
+                  {form.baustelle && !baustellen.includes(form.baustelle) &&
+                    <option value={form.baustelle}>{form.baustelle} · {tt("nicht mehr vorhanden")}</option>}
+                  {baustellen.map((b) => <option key={b} value={b}>{b}</option>)}
+                </select></label>
               <label className="lbl">{tt("Bezahlt?")}
                 <select className="inp" value={form.bezahlt || "offen"} onChange={(e) => setForm({ ...form, bezahlt: e.target.value })}>
                   <option value="offen">{tt("offen — noch nicht bezahlt")}</option>
@@ -874,7 +909,11 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
                   <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
                   <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}</td>
                   <td data-lbl={tt("Status")}><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
-                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(s.kosten)}</td>
+                  {/* S23 — l'imputation se lit DANS la cellule d'argent : une
+                      huitième colonne ne tiendrait pas dans 360 px. */}
+                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(s.kosten)}
+                    <span className="kf-item-g"> · {s.baustelle
+                      ? "🏗 " + s.baustelle : tt("allgemein")}</span></td>
                   <td data-lbl={tt("Bezahlt")}>{s.bezahlt === "bezahlt"
                     ? <span className="kf-chip gruen">✓ {tt("bezahlt")}</span>
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
@@ -2057,7 +2096,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   );
 
   switch (view) {
-    case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
+    case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "urlaubverw":   return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;

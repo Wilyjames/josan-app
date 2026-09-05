@@ -93,7 +93,11 @@ describe("① Le coin todo — monte pour les quatorze profils", () => {
 // ============================================================
 describe("② Le formulaire « Bericht an die Leitung » — rendu pour tous, signe du profil", () => {
   it("`BerichtBox` est monte dans TodoEcke SANS condition de role : aucun profil n en est prive", () => {
-    expect(TODOECKE).toMatch(/<BerichtBox drole=\{drole\} toast=\{toast\} \/>/);
+    // 05.09.2026 (09 h 05), ordre de Wilfrid : la boite porte en plus l AUTEUR
+    // (`akteur`) — « l auteur voit toujours SES Berichte » et « accuse visible
+    // chez l auteur » demandent tous deux de savoir QUI ecrit. Le banc se
+    // RESSERRE : le montage reste SANS condition de role, et il signe.
+    expect(TODOECKE).toMatch(/<BerichtBox drole=\{drole\} toast=\{toast\} akteur=\{kontoId \|\| ""\} \/>/);
     // Aucun `drole === …` ni `.includes(drole)` ne garde ce montage.
     const i = TODOECKE.indexOf("<BerichtBox");
     const zeile = TODOECKE.slice(TODOECKE.lastIndexOf("\n", i), TODOECKE.indexOf("\n", i));
@@ -187,17 +191,35 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
     expect(DISPO_ALLOW.teamleiter).not.toContain("berichte");
     expect(DISPO_ALLOW.teamleiter).toContain("koord");
     // Le bloc existe, et il est MONTE dans le cockpit (pas seulement ecrit).
-    expect(TLBEREICH).toMatch(/function BerichteBlock\(\{ ko, toast, akteur \}\)/);
+    // 05.09.2026 (09 h 05), ordre de Wilfrid : le bloc porte en plus le PROFIL
+    // qui lit (`drole`, qui retombe sur `akteur` — App.jsx passe le profil sous
+    // ce nom depuis toujours), parce que la lecture est desormais gardee par
+    // `berichte_lesen` et que « gelesen von … » doit nommer quelqu un. Le banc
+    // se RESSERRE : il exige les trois arguments d hier ET le quatrieme.
+    expect(TLBEREICH).toMatch(/function BerichteBlock\(\{ ko, toast, akteur, drole = akteur \}\)/);
     expect(TLBEREICH, "le bloc des Berichte n est monte nulle part")
       .toMatch(/<BerichteBlock ko=\{ko\} toast=\{toast\} akteur=\{akteur\} \/>/);
-    // Il lit par les MEMES fonctions que la GF.
-    expect(TLBEREICH).toMatch(/berichteVon, letzteBerichte, archivierteBerichte, klickbar,/);
+    // Il lit par les MEMES fonctions que la GF — et depuis le 05.09 la liste
+    // courante ET l archive passent toutes deux par `berichteEingang` (elle
+    // porte le drapeau `archiv`), la seule autorite de tri et de filtre des
+    // deux ecrans. `klickbar` reste la porte au clic et au clavier.
+    expect(TLBEREICH).toMatch(/letzteBerichte, klickbar,/);
+    expect(TLBEREICH).toMatch(/berichteEingang, berichteZaehler, berichtStatus,/);
   });
 
   it("la MEME boite de lecture que la GF : titre, Abteilung, date, texte entier, okLabel « Schließen »", () => {
     const bloc = TLBEREICH.slice(TLBEREICH.indexOf("function BerichteBlock("),
       TLBEREICH.indexOf("function KoordCockpit("));
-    expect(bloc).toMatch(/const lesen = \(b\) => frage\(\{/);
+    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « “gelesen von <nom> le
+    // <date>” trace, accuse visible chez l auteur ». OUVRIR, C EST LIRE : la
+    // lecture pose la marque AVANT d ouvrir la boite, donc `lesen` est passee
+    // `async`. Le banc se RESSERRE — il exige toujours la MEME boite (titre,
+    // en-tete, texte entier, okLabel), et EN PLUS la marque de lecture.
+    expect(bloc).toMatch(/const lesen = async \(b\) => \{/);
+    expect(bloc, "ouvrir un rapport ne le marque pas lu")
+      .toMatch(/ko\.berichtGelesen\(\{ id: b\.id, akteur, rolle: drole \}\)/);
+    expect(bloc, "la marque de lecture se repose a chaque ouverture")
+      .toMatch(/!b\.gelesenAm/);
     expect(bloc).toMatch(/titel: b\.titel \|\| tt\("Bericht"\)/);
     // 04.09.2026 (17 h 45) · DECISION DE WILFRID — « ca doit etre un rapport
     // soit journalier soit de la semaine ». L en-tete « Abteilung · date »
@@ -295,8 +317,26 @@ describe("⑤ La cloche — « au Teamleiter, a la Geschaeftsfuehrung ou a l Adm
   });
 
   it("l id est DETERMINISTE et l Abteilung n est pas devinee : sans id ni Abteilung, aucune cloche", () => {
-    expect(berichtGemeldetNotifs({ id: "b1", abteilung: "lohn", titel: "T", periode: "woche", datum: "2026-09-04" })
-      .map((n) => n.id)).toEqual(LESER.map((r) => `bericht:b1:${r}`));
+    // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte ne peuvent etre
+    // lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ». La liste des
+    // destinataires ne vit plus a cote de la porte : elle EST le domaine
+    // `berichte_lesen` de la matrice, reglable par la Geschaeftsfuehrung. Le
+    // banc se RESSERRE au lieu de se desarmer : il exige toujours les MEMES
+    // TROIS adresses, une par lecteur — mais il les lit desormais a la source
+    // du droit, et non a une copie gravee. L ORDRE de la matrice met `master`
+    // en tete (comme toute la table `SCHREIB_BEREICHE`) : c est un detail de
+    // rangement, pas un droit ; on mesure donc l ENSEMBLE, et separement que
+    // personne n a ete gagne ni perdu (`BERICHT_LESER` a l identique, ci-dessus).
+    const ids = berichtGemeldetNotifs({ id: "b1", abteilung: "lohn", titel: "T", periode: "woche", datum: "2026-09-04" })
+      .map((n) => n.id);
+    expect(ids).toHaveLength(LESER.length);
+    expect([...ids].sort()).toEqual([...LESER].map((r) => `bericht:b1:${r}`).sort());
+    // …et la surcharge de la GF est OPPOSABLE a la cloche : ouvrir le droit a
+    // un profil de plus lui envoie le rapport, sans qu aucune liste voisine
+    // n ait a etre retouchee.
+    expect(berichtGemeldetNotifs({ id: "b1", abteilung: "lohn", titel: "T", periode: "woche", datum: "2026-09-04" },
+      { berichte_lesen: ["chefin", "lohn"] }).map((n) => n.an).sort())
+      .toEqual(["dispo:chefin", "dispo:lohn", "dispo:master"]);
     expect(berichtGemeldetNotifs({ abteilung: "lohn", titel: "T" })).toEqual([]);
     expect(berichtGemeldetNotifs({ id: "b1", titel: "T" })).toEqual([]);
     expect(berichtGemeldetNotifs(null)).toEqual([]);

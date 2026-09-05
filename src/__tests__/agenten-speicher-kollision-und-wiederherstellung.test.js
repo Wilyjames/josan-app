@@ -61,6 +61,31 @@ const BACKUP_SRC = readFileSync(new URL("../lib/backup.js", import.meta.url), "u
 const WA = "state:wa";
 const LOHN = "state:lohn";
 
+// ------------------------------------------------------------
+//  05.09.2026 — L'ISOLATION QUI MANQUAIT (rouge trouvé au banc de la phase
+//  VERT, et déjà rouge à HEAD : il n'apparaît QUE quand le fichier est joué
+//  en entier).
+//
+//  `src/supabase.js` installe `window.storage` À SON ÉVALUATION (l.327, juste
+//  après « ✅ Supabase — Mode Team »). Ce banc, lui, POSE son propre magasin
+//  par `vi.stubGlobal("window", …)` : c'est toute sa méthode. Or une porte
+//  jouée plus haut dans ce fichier — la restauration, qui passe par
+//  `notifications/repository.js` et son `await import("../../supabase.js")`
+//  (l.974) — faisait évaluer le vrai module EN COURS DE FICHIER. Le client
+//  réel écrasait alors le stub, et les écritures du test SUIVANT partaient
+//  vers un serveur qui n'existe pas : « permission denied for table
+//  app_state », prise pour une session morte, saisie mise en file, second
+//  incrément jamais posé (⒞, mesuré à `{n:1}` au lieu de `{n:2}`).
+//
+//  On empêche l'ÉVALUATION du vrai module ; on ne touche à aucune clause. Le
+//  banc mesure `storage.js` contre le magasin que `supabase.js` DÉCRIT — ce
+//  stub-ci, cité ligne par ligne ci-dessous — et jamais la bibliothèque.
+// ------------------------------------------------------------
+vi.mock("../supabase.js", () => ({
+  supabase: null, IST_STAGING: false, UMGEBUNG: "test",
+  sitzungOertlichSchliessen: () => {},
+}));
+
 /** LE MAGASIN, tel que `supabase.js` le sert. `zustand` porte les quatre
  *  faits qu'un chantier produit vraiment : le tunnel, le refus definitif du
  *  serveur (partout, ou — depuis le 03.09 — sur UNE seule cle : `verweigertAuf`,

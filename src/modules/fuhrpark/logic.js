@@ -48,8 +48,13 @@ export function tuevInfo(tuevBis, now = new Date()) {
 // ---------- Sperre bei abgelaufenem TÜV (289) ----------
 //  Wortlaut : « le système bloque-t-il l'utilisation d'un Fahrzeug dont le TÜV
 //  est expiré ? ». Un TÜV dépassé = interdiction légale de rouler → on BLOQUE
-//  l'affectation (Zuordnung) et on avertit à la sélection dans la Kraftstoff-
-//  Anfrage. Retour : message de blocage (tt) ou null si OK.
+//  l'affectation (Zuordnung). Retour : message de blocage (tt) ou null si OK.
+//
+//  05.09.2026 — CETTE PHRASE DISAIT AUSSI « et on AVERTIT à la sélection dans
+//  la Kraftstoff-Anfrage ». Wilfrid a tranché l'inverse (décision n°11) : la
+//  demande de carburant est REFUSÉE, pas avertie. La règle neuve est plus bas
+//  (`tuevAnfrageSperre`) ; la serrure ci-dessous, elle, ne bouge pas d'un
+//  caractère — le banc n°331 l'épingle mot pour mot et elle est traduite ×6.
 export function fahrzeugNutzungssperre(fahrzeug, now = new Date()) {
   const t = tuevInfo(fahrzeug && fahrzeug.tuevBis, now);
   if (t && t.stufe === "abgelaufen")
@@ -127,6 +132,56 @@ export function tuevSperrGrund(fahrzeug, now = new Date()) {
   if (!t || t.stufe !== "abgelaufen") return null;
   return { wort: TUEV_SEIT_WORT, datum: tuevDatumLabel(fahrzeug.tuevBis),
     hinweis: TUEV_SPERR_HINWEIS, tage: t.tage };
+}
+
+// ---------- DÉCISION n°11 DE WILFRID (05.09.2026) — LE CARBURANT NE SE
+//            DEMANDE PAS POUR UNE VOITURE QUI N'A PAS LE DROIT DE ROULER ----
+//  ENTSCHEIDUNGEN-26, ligne 11 : « Kraftstoff-Anfrage sur véhicule sans TÜV
+//  (S44/S50) → REFUSER la demande à la porte, avec motif. ≠ reco — Q27
+//  (“signaler sans refuser”) reste vraie pour les surfaces comptables, mais
+//  une Anfrage de carburant sur un véhicule sans TÜV est rejetée. »
+//
+//  CE QUI ÉTAIT ÉCRIT ICI, ET QUI NE TIENT PLUS. L'en-tête de
+//  `fahrzeugNutzungssperre` disait, depuis le 289 : « on BLOQUE l'affectation
+//  (Zuordnung) et ON AVERTIT à la sélection dans la Kraftstoff-Anfrage ». Le
+//  rendu S44 du 05.09 (44.fix.json, `offen` ①) a posé la question à Wilfrid
+//  avec les deux textes en regard — le cahier veut un refus, la doctrine
+//  écrite un avertissement — et il a tranché POUR LE REFUS. La ligne du 289
+//  est corrigée juste au-dessus ; ce bloc est la règle neuve.
+//
+//  ELLE VIT ICI, PAS DANS `kraftstoff/logic.js`, pour deux raisons : (a) c'est
+//  une règle du VÉHICULE (son droit de rouler), au même rang que la serrure et
+//  que le refus de l'Übernahme, et un homme doit lire le même mot aux trois
+//  portes ; (b) `fuhrpark/logic.js` importe déjà `kraftstoff/logic.js` (l.15) —
+//  l'inverse fabriquerait un cycle d'imports, et un `export const` en TDZ.
+//
+//  Q27 N'EST PAS DÉFAITE : `fahrzeugAuswahlLabel` (Kfz-Kosten, Versicherung,
+//  Ereignisse) continue de MARQUER sans refuser. Ce qui refuse, c'est la
+//  surface qui met quelqu'un au volant — et payer un plein, c'est rouler.
+export const TUEV_ANFRAGE_HINWEIS = "Kraftstoff-Anfrage nicht möglich";
+
+/** null si le véhicule peut porter une demande de carburant ; sinon les
+ *  pièces du refus, séparées (même contrat que `tuevSperrGrund` : les mots
+ *  sont des clés `tt()`, la date reste une date, le Kennzeichen une donnée). */
+export function tuevAnfrageSperre(fahrzeug, now = new Date()) {
+  const sp = tuevSperrGrund(fahrzeug, now);
+  if (!sp) return null;
+  return { kennzeichen: clean(fahrzeug && fahrzeug.kennzeichen) || null,
+    wort: sp.wort, datum: sp.datum, hinweis: TUEV_ANFRAGE_HINWEIS, tage: sp.tage };
+}
+
+/** La ligne du refus, composée : « P-FZ-HAN-JS-207 · TÜV abgelaufen seit
+ *  31.08.2026 — Kraftstoff-Anfrage nicht möglich ».
+ *  `uebersetzen` = `tt` (injecté, comme `fahrzeugKaskadeText`) : SANS lui on
+ *  rend l'allemand — c'est ce que la PORTE lève, et l'écran qui l'attrape le
+ *  passe par `tt()` comme tous les refus du magasin. AVEC lui, les deux mots
+ *  fixes sont traduits et la date, elle, ne se traduit jamais : elle se cite
+ *  (même règle que le banc `agenten-axe-r12-a8` ⑥ pour le permis). */
+export function tuevAnfrageSperrText(sperre, uebersetzen) {
+  if (!sperre) return null;
+  const t = typeof uebersetzen === "function" ? uebersetzen : (s) => s;
+  return (sperre.kennzeichen ? sperre.kennzeichen + " · " : "")
+    + t(sperre.wort) + " " + sperre.datum + " — " + t(sperre.hinweis);
 }
 
 /** n°418 (K-0263, mesuré en production le 29.08) — un véhicule WERKSTATT se
@@ -726,19 +781,39 @@ export function fuehrerscheinSperrGrund(fsAkte, now = new Date()) {
     grund: sp.grund, hinweis: sp.hinweis };
 }
 
-/** Le motif COMPLET en une ligne allemande : « <Nom> · <motif> (<date>) —
- *  <où compléter> ». Prend la FICHE (ce que les trois portes du repository
- *  ont sous la main) et rend `null` quand rien ne s'oppose.
- *  S48 : ici la date reste ISO, et c'est délibéré — ce texte est celui que le
- *  DÉPÔT lève (`repository.js` l.213, 289, 345, 768), pas celui que l'écran
- *  compose, et deux bancs verts de la nuit du 02.09 le citent tel quel
- *  (`agenten-axe-r12-a8` ⑥, `agenten-r12-neue-periode` ②). L'écran, lui,
- *  passe désormais par `fuehrerscheinSperrGrund`. */
+/** Le motif COMPLET en une ligne allemande : « <Nom> · Führerschein abgelaufen
+ *  seit <JJ.MM.AAAA> — <où compléter> ». Prend la FICHE (ce que les quatre
+ *  portes du repository ont sous la main) et rend `null` quand rien ne s'oppose.
+ *
+ *  DÉCISION DE WILFRID DU 05.09.2026, n°26c-date (ENTSCHEIDUNGEN-26 §C) —
+ *  « La maison partout, SAUF LA DATE EN CLAIR : `fuehrerscheinSperrText` dit
+ *  “abgelaufen seit 30.06.2026” (quatre portes) ».
+ *
+ *  CE QUI ÉTAIT ÉCRIT ICI, ET POURQUOI ÇA NE TIENT PLUS. Ce commentaire disait
+ *  « ici la date reste ISO, et c'est délibéré — ce texte est celui que le DÉPÔT
+ *  lève, pas celui que l'écran compose ». C'était vrai du mécanisme et faux de
+ *  l'usage : ces quatre `throw` remontent tels quels au toast (`catch (e) →
+ *  toast(tt(e.message))`, FuhrparkBereich.jsx), donc l'homme LIT ce texte. Le
+ *  scénario S45 le nommait déjà (« abgelaufen seit 30.06.2026 ») et le S48
+ *  avait corrigé la même famille sur l'écran (`fuehrerscheinSperrGrund`) en
+ *  laissant le dépôt derrière. Les deux refus que le même homme lit sur le même
+ *  écran parlent enfin la même langue.
+ *
+ *  Le mot est `FS_SEIT_WORT`, celui de l'écran — aucune clé neuve. Sans date au
+ *  dossier (« Kein Führerschein erfasst »), on retombe sur le motif nu : une
+ *  date inventée mentirait plus qu'un blanc. */
 export function fuehrerscheinSperrText(fsAkte, name, now = new Date()) {
   const sp = fuehrerscheinSperre(fuehrerscheinStatus(fsAkte, now));
   if (!sp) return null;
-  const seit = sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis ? ` (${fsAkte.gueltigBis})` : "";
-  return (clean(name) ? clean(name) + " · " : "") + sp.grund + seit + " — " + sp.hinweis;
+  return (clean(name) ? clean(name) + " · " : "") + fsSperrKopf(sp, fsAkte) + " — " + sp.hinweis;
+}
+
+/** « Führerschein abgelaufen seit 30.06.2026 », ou le motif nu quand la fiche
+ *  ne porte pas de date. Une seule composition pour les quatre portes. */
+function fsSperrKopf(sp, fsAkte) {
+  const datum = sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis
+    ? fuehrerscheinDatumLabel(fsAkte.gueltigBis) : "";
+  return datum ? `${FS_SEIT_WORT} ${datum}` : sp.grund;
 }
 
 /** n°408 (K-0263, mesuré en production le 29.08) — « Neue Periode » jugeait
@@ -750,10 +825,14 @@ export function fuehrerscheinSperrText(fsAkte, name, now = new Date()) {
 export function fuehrerscheinSperrTextFuerZeitraum(fsAkte, name, von, bis) {
   const t = fuehrerscheinSperreFuerZeitraum(fsAkte, von, bis);
   if (!t) return null;
-  const seit = t.sperre.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis ? ` (${fsAkte.gueltigBis})` : "";
-  const kopf = (clean(name) ? clean(name) + " · " : "") + t.sperre.grund + seit + " — " + t.sperre.hinweis;
+  // 05.09.2026, n°26c-date + S48 : la MÊME date en clair que les trois autres
+  // portes, et les bornes de la période avec — un refus qui cite « 2026-09-10 »
+  // à un homme qui a saisi « 10.09.2026 » l'oblige à traduire de tête.
+  const kopf = (clean(name) ? clean(name) + " · " : "")
+    + fsSperrKopf(t.sperre, fsAkte) + " — " + t.sperre.hinweis;
   return t.imZeitraum
-    ? kopf + ` — innerhalb der Periode (${String(von).slice(0, 10)} – ${String(bis).slice(0, 10)})`
+    ? kopf + ` — innerhalb der Periode (${fuehrerscheinDatumLabel(String(von).slice(0, 10))}`
+      + ` – ${fuehrerscheinDatumLabel(String(bis).slice(0, 10))})`
     : kopf;
 }
 
@@ -938,15 +1017,53 @@ export const FAHRZEUG_KASKADE_ARTEN = [
   { schluessel: "versicherungen", ein: "Versicherung", mehr: "Versicherungen" },
 ];
 
+// ------------------------------------------------------------
+//  05.09.2026 · S46, LE RÉSIDU RENDU LE MATIN — « LA 1 DEMANDE DE VÉHICULE
+//  N'ÉTAIT RATTACHABLE À AUCUN VÉHICULE ».
+//
+//  Le tableau d'impact du scénario veut que la boîte annonce « 1 protocole,
+//  2 documents, 1 DEMANDE DE VÉHICULE ouverte ». Le rendu du 05.09 (46.fix
+//  .json, `offen` ①) a mesuré l'empêchement : une Fahrzeug-Anfrage s'écrivait
+//  `{ id, maId, maName, grund, status, createdAt }` — ZÉRO `fahrzeugId`.
+//  C'était la demande d'UN véhicule en général, jamais d'un véhicule donné :
+//  la boîte annonçait 2 postes sur 3 et ne pouvait pas annoncer le troisième
+//  sans mentir. Deux voies avaient été laissées à Wilfrid ; c'est la (a) —
+//  « ajouter un fahrzeugId OPTIONNEL à la Fahrzeug-Anfrage quand elle vise un
+//  véhicule précis, et alors la compter et la fermer à la suppression ».
+//
+//  ELLE EST COMPTÉE À PART, ET C'EST TOUTE LA DIFFÉRENCE. `FAHRZEUG_KASKADE_
+//  ARTEN` énumère ce qui est DÉTRUIT ; une demande d'homme, non. La doctrine
+//  de la maison — n°168/n°430, citée par ce dépôt lui-même dans
+//  `mitarbeiterEntfernt` — dit « on n'EFFACE pas les faits, on les FERME et
+//  on les NOMME », et le scénario S46 l'écrit noir sur blanc deux lignes plus
+//  haut, pour l'autre demande de la même journée : « Les demandes ouvertes
+//  liées au véhicule sont FERMÉES AVEC MOTIF, PAS EFFACÉES ». La suppression
+//  les ferme donc, avec « Fahrzeug entfernt », et prévient leur auteur : rien
+//  ne pend plus à un `fahrzeugId` mort (« aucun orphelin ») et personne
+//  n'attend en silence une réponse qui ne viendra jamais.
+//
+//  Une demande SANS `fahrzeugId` — la demande générale, celle que le banc
+//  n°390 protège — n'est comptée par AUCUN véhicule et ne bouge pas d'un
+//  cheveu : c'est exactement la distinction que ce champ crée.
+// ------------------------------------------------------------
+/** Les demandes de véhicule OUVERTES qui nomment ce véhicule-là. */
+export function offeneFahrzeugAnfragen(bestand, fahrzeugId) {
+  return ((bestand && bestand.fahrzeugAnfragen) || [])
+    .filter((a) => a && a.fahrzeugId === fahrzeugId && (a.status || "offen") === "offen");
+}
+
 /** Ce que la suppression de `fahrzeugId` emporte, collection par collection.
  *  `bestand` = l'état Fuhrpark (ou l'aperçu du hook) ; les clés absentes valent 0.
- *  Le filtre est le MÊME que celui de la cascade : `x.fahrzeugId === id`. */
+ *  Le filtre est le MÊME que celui de la cascade : `x.fahrzeugId === id`.
+ *  `offeneAnfragen` vit à côté des artes : elles ne sont pas détruites, elles
+ *  sont FERMÉES — la boîte le dit dans sa propre phrase. */
 export function fahrzeugKaskadeUmfang(bestand, fahrzeugId) {
   const b = bestand || {};
   const zaehle = (arr) => (Array.isArray(arr) ? arr : [])
     .filter((x) => x && x.fahrzeugId === fahrzeugId).length;
   const umfang = {};
   for (const art of FAHRZEUG_KASKADE_ARTEN) umfang[art.schluessel] = zaehle(b[art.schluessel]);
+  umfang.offeneAnfragen = offeneFahrzeugAnfragen(b, fahrzeugId).length;
   return umfang;
 }
 
@@ -966,10 +1083,22 @@ export function fahrzeugKaskadeZeilen(umfang) {
 export function fahrzeugKaskadeText(umfang, uebersetzen) {
   const t = typeof uebersetzen === "function" ? uebersetzen : (s) => s;
   const zeilen = fahrzeugKaskadeZeilen(umfang);
-  if (!zeilen.length) return t("Es hängt nichts weiter an diesem Fahrzeug.");
+  // S46 (05.09.2026) — la SECONDE phrase, et pas un poste de la première :
+  // une demande d'homme n'est pas détruite, elle est fermée. Mélanger les deux
+  // dans « Mit gelöscht werden … » ferait annoncer une destruction qui n'a pas
+  // lieu — le contraire même de ce que la boîte doit à celui qui décide.
+  const offen = +((umfang || {}).offeneAnfragen) || 0;
+  const anfragenSatz = offen
+    ? " " + offen + " " + t(offen === 1 ? "offene Fahrzeug-Anfrage" : "offene Fahrzeug-Anfragen")
+      + " " + t("wird mit dem Grund „Fahrzeug entfernt“ geschlossen.")
+    : "";
+  if (!zeilen.length)
+    return offen
+      ? t("Es wird nichts weiter gelöscht.") + anfragenSatz
+      : t("Es hängt nichts weiter an diesem Fahrzeug.");
   const teile = zeilen.map((z) => z.anzahl + " " + t(z.anzahl === 1 ? z.ein : z.mehr));
   const liste = teile.length > 1
     ? teile.slice(0, -1).join(", ") + " " + t("und") + " " + teile[teile.length - 1]
     : teile[0];
-  return t("Mit gelöscht werden:") + " " + liste + ".";
+  return t("Mit gelöscht werden:") + " " + liste + "." + anfragenSatz;
 }

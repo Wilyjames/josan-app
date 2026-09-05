@@ -109,14 +109,18 @@ describe("S48 · UNIT — « Führerschein abgelaufen seit <date> »", () => {
     expect(fuehrerscheinSperrGrund(SCHEIN_BRAUN, new Date("2026-09-10T05:20:00")).datum).toBe("09.09.2026");
   });
 
-  it("⑥ la SERRURE et les phrases du DÉPÔT n'ont pas bougé (bancs voisins verts)", () => {
+  it("⑥ la SERRURE n'a pas bougé — et le DÉPÔT parle enfin comme l'écran", () => {
     const sp = fuehrerscheinSperre(fuehrerscheinStatus(SCHEIN_BRAUN, PARKPLATZ));
     expect(sp.grund).toBe("Führerschein abgelaufen");
     expect(sp.hinweis).toBe("Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.");
-    // n°332 : le texte du dépôt cite toujours la date entre parenthèses, ISO —
-    // `agenten-axe-r12-a8` ⑥ le pointe ainsi et doit rester vert.
+    // RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26
+    // §C). Le S48 avait corrigé l'ÉCRAN et laissé le DÉPÔT en ISO, en le disant
+    // ici. Wilfrid a tranché l'autre moitié : les quatre portes du dépôt disent
+    // « abgelaufen seit <JJ.MM.AAAA> ». Le S48 est donc entier, et le même
+    // homme lit la même date sur les deux surfaces.
     const txt = fuehrerscheinSperrText(SCHEIN_BRAUN, "Kai Braun", PARKPLATZ);
-    expect(txt).toContain("(2026-09-09)");
+    expect(txt).toContain("Führerschein abgelaufen seit 09.09.2026");
+    expect(txt, "n°26c-date : plus aucune date machine dans un refus").not.toContain("2026-09-09");
     expect(txt.startsWith("Kai Braun · ")).toBe(true);
     // Les deux disent le même fait : jamais l'un sans l'autre.
     expect(!!fuehrerscheinSperrGrund(SCHEIN_BRAUN, PARKPLATZ)).toBe(!!txt);

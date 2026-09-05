@@ -36,21 +36,50 @@ describe("Anträge — dépôt & traitement", () => {
   });
 });
 
-describe("Check-in → Pünktlichkeit (note)", () => {
-  it("horodate côté serveur (ignore un antidatage) et écrit un événement de note", async () => {
+// ============================================================
+//  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+//  « Ponctualité : PROPOSITION puis décision humaine. Le retard mesuré au
+//  check-in devient une proposition d'événement, la note ne bouge qu'après
+//  un OK humain, comme la Schuldfrage. »
+//
+//  Ces deux clauses épinglaient la cascade directe check-in → note. Elles ne
+//  se désarment pas : elles mesurent maintenant que le check-in PROPOSE le
+//  même delta, que la note reste intacte tant que personne n'a tranché, et
+//  que l'OK humain pose exactement le point qui était proposé.
+// ============================================================
+describe("Check-in → Pünktlichkeit (proposition, puis décision)", () => {
+  it("horodate côté serveur (ignore un antidatage) et PROPOSE un événement de note", async () => {
     const start = new Date(Date.now() - 30 * 60000).toISOString(); // Schicht a commencé il y a 30 min
     const c = await sonstigeAntraegeRepository.checkinBuchen({ zuweisungRef: "z1", mitarbeiterId: "m1", startIso: start, baustelle: "BÜP" });
     expect(c.stufe).toBe("spaet");
     expect(new Date(c.am).getTime()).toBeGreaterThan(Date.now() - 60000); // am = maintenant
-    // La note objective de m1 a baissé (puenktlichkeit -5).
+    const u = await notationRepository.uebersicht();
+    // Rien dans la note : décision 20.
+    expect(u.bewertungEreignisse.filter((e) => e.mitarbeiterId === "m1")).toHaveLength(0);
+    const vor = u.notenVorschlaege.filter((v) => v.mitarbeiterId === "m1"
+      && v.quelle === "puenktlichkeit");
+    expect(vor).toHaveLength(1);
+    expect(vor[0].status).toBe("vorgeschlagen");
+    expect(vor[0].delta).toBe(-5);
+    // …et l'OK humain pose le point, au chiffre proposé.
+    await notationRepository.ereignisEntscheiden({ id: vor[0].id,
+      entscheidung: "angenommen", begruendung: "30 Min. ohne Meldung", wer: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     const evt = bewertungEreignisse.filter((e) => e.mitarbeiterId === "m1" && e.quelle === "puenktlichkeit");
     expect(evt).toHaveLength(1);
-    expect(objektiveNote(bewertungEreignisse.filter((e) => e.mitarbeiterId === "m1"))).toBe(95);
+    expect(evt[0].delta).toBe(-5);
+    // La ponctualité a quitté AUTO_QUELLEN : elle ne pèse plus sur l'OBJECTIF.
+    expect(objektiveNote(bewertungEreignisse.filter((e) => e.mitarbeiterId === "m1"))).toBe(100);
   });
-  it("check-in pünktlich → +1 sur la note", async () => {
+  it("check-in pünktlich → +1 proposé, +1 une fois décidé", async () => {
     const start = new Date(Date.now() + 5 * 60000).toISOString(); // je pointe 5 min avant
     await sonstigeAntraegeRepository.checkinBuchen({ zuweisungRef: "z2", mitarbeiterId: "m2", startIso: start });
+    const u = await notationRepository.uebersicht();
+    const v = u.notenVorschlaege.find((x) => x.mitarbeiterId === "m2");
+    expect(v.delta).toBe(1);
+    expect(u.bewertungEreignisse.find((e) => e.mitarbeiterId === "m2")).toBeUndefined();
+    await notationRepository.ereignisEntscheiden({ id: v.id, entscheidung: "angenommen",
+      begruendung: "pünktlich", wer: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     expect(bewertungEreignisse.find((e) => e.mitarbeiterId === "m2").delta).toBe(1);
   });

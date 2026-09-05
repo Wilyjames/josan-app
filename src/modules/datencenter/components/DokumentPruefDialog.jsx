@@ -33,6 +33,8 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
+// S48 (05.09.2026) — une date de validité se lit en allemand, jamais en ISO.
+import { berlinDatum } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
 // `traegerVon` vit dans `logic.js` : c'est une règle SUR LES DOCUMENTS (qui
 // porte cette pièce), pas un morceau d'écran — et le banc doit pouvoir
@@ -93,7 +95,7 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
       <div className="modal">
         <div className="modal-h">
-          <span className="antrag-ic" style={{ background: "#2C6BED" }}>🔍</span>
+          <span className="antrag-ic blau">🔍</span>
           <b>{tt("Dokument prüfen")}</b>
           <button className="m-x" onClick={() => onClose && onClose()}>{tt("×")}</button>
         </div>
@@ -104,9 +106,15 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
           </div>
           {clean(dok.bezug) &&
             <div className="drow fns"><span className="w150">{tt("Zuordnung")}</span><span>{clean(dok.bezug)}</span></div>}
-          {/* La validité est LUE — elle appartient à la Personalakte. */}
+          {/* La validité est LUE — elle appartient à la Personalakte.
+              05.09.2026 · S48 — ET ELLE SE LIT EN ALLEMAND. Elle sortait en
+              ISO brut (« 2026-09-09 ») : c'est le défaut que le mesureur du
+              04.09 a payé d'un faux rouge sur les Führerscheine, et que
+              48.fix.json ② nommait comme restant ICI. `berlinDatum` est la
+              même autorité que tout le dépôt (JJ.MM.AAAA, fuseau Berlin) —
+              aucun second format ne naît de cette réparation. */}
           <div className="drow fns"><span className="w150">{tt("gültig bis")}</span>
-            <span data-testid="pruef-gueltig">{dok.gueltigBis || tt("ohne Ablaufdatum")}</span></div>
+            <span data-testid="pruef-gueltig">{dok.gueltigBis ? berlinDatum(dok.gueltigBis) : tt("ohne Ablaufdatum")}</span></div>
           <div className="drow fns"><span className="w150">{tt("Stand")}</span>
             <span className={"wchip " + bearbMeta(dok.bearbStatus || "neu").chip}>
               {bearbMeta(dok.bearbStatus || "neu").ic} {tt(bearbMeta(dok.bearbStatus || "neu").label)}</span></div>

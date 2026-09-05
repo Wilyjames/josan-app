@@ -44,6 +44,11 @@ export const AKTION_LABEL = {
   anfrage_abgelehnt: "Anfrage abgelehnt",
   anfrage_angenommen: "Anfrage angenommen",
   anfrage_eingereicht: "Anfrage eingereicht",
+  // 05.09.2026 — DÉCISION n°11 de Wilfrid (S44) : une Kraftstoff-Anfrage qui
+  // cite un véhicule sans TÜV valable est REFUSÉE à la porte. Le refus est un
+  // acte : il se relit avec le véhicule et sa date (`kraftstoff/repository.js`
+  // #tuevTor). Banc k1676 : chaque code émis par un dépôt a son libellé.
+  anfrage_tuev_abgelehnt: "Anfrage abgelehnt — TÜV abgelaufen",
   angelegt: "Angelegt",
   annahme_abgelehnt: "Annahme abgelehnt",
   annahme_teilweise: "Teilweise angenommen",
@@ -76,6 +81,12 @@ export const AKTION_LABEL = {
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
   bericht_archiviert: "Bericht archiviert",
   bericht_wiederhergestellt: "Bericht wiederhergestellt",
+  // 05.09 (09 h 05), ordre de Wilfrid : la BOITE des Berichte recus se classe
+  // (neu -> gelesen -> in Bearbeitung -> erledigt), et sa piece jointe se
+  // retire sans etre detruite. Sans ces deux codes, le journal aurait affiche
+  // l identifiant brut a la place d une phrase (n°336).
+  bericht_status: "Bericht-Status geändert",
+  bericht_anlage_archiviert: "Bericht-Anhang archiviert",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",
@@ -122,6 +133,12 @@ export const AKTION_LABEL = {
   bewertung_zurueckgenommen: "Bewertung zurückgenommen",
   bewertungsregeln_geaendert: "Bewertungsregeln geändert",
   bewertungsregeln_zurueckgesetzt: "Bewertungsregeln zurückgesetzt",
+  // 05.09.2026 — décision n°20 de Wilfrid (« Ponctualité : proposition puis
+  // décision humaine »). `notation/repository.js` écrit sous ces deux codes ;
+  // la vague coupée avait posé les écritures et pas leurs libellés — le
+  // journal rendait le jeton brut, hors tt(), pour les six langues.
+  notenvorschlag_entschieden: "Notenpunkt entschieden",
+  notenvorschlag_erstellt: "Notenpunkt vorgeschlagen",
   buero_erfasst: "Bürostunden erfasst",
   buero_geloescht: "Bürostunden gelöscht",
   buero_geprueft: "Bürostunden geprüft",
@@ -245,6 +262,32 @@ export const AKTION_LABEL = {
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
   lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen",
+  // ============================================================
+  //  05.09.2026 (ÉCART ABBILDUNG) — LES HUIT CODES DE LA KLÄRUNG PARLAIENT
+  //  ALLEMAND BRUT, DANS LES SIX LANGUES.
+  //
+  //  `lohn/klaerung.js` écrit au journal universel depuis toujours, par une
+  //  enveloppe qui portait le nom `spur` — celui de la porte de FRAPPE LIBRE
+  //  du legacy, qui met son code au SECOND rang. Le balayage de K-1676 lisait
+  //  donc le second argument (un objet, pas une chaîne) et ne récoltait RIEN :
+  //  ces huit codes-là étaient invisibles au banc ② qui exige un libellé par
+  //  code, et l'écran Verlauf les rendait par son repli brut
+  //  (`code.replace(/_/g," ")` → « lohnklaerung beantwortet ») — hors tt(),
+  //  donc identique chez Kadir (tr) et Ionuț (ro). L'enveloppe s'appelle
+  //  maintenant `klaerungSpur` et le balayage la connaît ; voici leurs mots.
+  //
+  //  AUCUNE PHRASE ALLEMANDE NEUVE N'ENTRE AU DÉPÔT : les huit libellés sont
+  //  des clefs que la maison porte DÉJÀ dans les cinq autres langues — un mot
+  //  neuf ici, ce serait un mot allemand résiduel chez le lecteur turc demain.
+  // ============================================================
+  lohnklaerung_angelegt: "Fall angelegt — Klärung erforderlich",
+  lohnklaerung_beantwortet: "Fall beantwortet",
+  lohnklaerung_freigabe_zurueckgenommen: "Entscheidung zurückgenommen",
+  lohnklaerung_freigegeben: "Lohn freigegeben",
+  lohnklaerung_gefragt: "Klärung angefragt",
+  lohnklaerung_geklaert: "Fall als entschieden markiert",
+  lohnklaerung_verworfen: "Fall verworfen",
+  lohnklaerung_verwerfen_zurueckgenommen: "Fall wieder geöffnet",
   material_dashboard_zurueckgesetzt: "Material-Übersicht zurückgesetzt",
   medizinisch_geoeffnet: "Medizinische Akte geöffnet",
   mitarbeiter_angelegt: "Mitarbeiter angelegt",
@@ -258,6 +301,13 @@ export const AKTION_LABEL = {
   notification_erinnerung: "Erinnerung gesendet",
   notification_geaendert: "Mitteilung geändert",
   notification_gesendet: "Mitteilung gesendet",
+  // 05.09.2026, banc k1676 (« CHAQUE code émis par le dépôt a son libellé
+  // allemand ») — `markUngelesen` et `quittungZuruecknehmen` (notifications/
+  // repository.js l.541 / l.552) écrivent au Verlauf sous deux codes que ce
+  // dictionnaire ignorait : le journal affichait le jeton brut, illisible et
+  // intraduisible (un lecteur turc lisait `notification_ungelesen`).
+  notification_quittung_zurueckgenommen: "Empfangsbestätigung zurückgenommen",
+  notification_ungelesen: "Mitteilung wieder als ungelesen markiert",
   notification_zurueckgezogen: "Mitteilung zurückgezogen",
   notifications_alle_gelesen: "Alle Mitteilungen gelesen",
   notifications_gesendet: "Mitteilungen gesendet",
@@ -371,6 +421,13 @@ export const AKTION_LABEL = {
   whatsapp_rueckmeldung_validiert: "WhatsApp-Rückmeldung bestätigt",
   whatsapp_rueckmeldung_verworfen: "WhatsApp-Rückmeldung verworfen",
   wirtschaftregeln_geaendert: "Wirtschaftsregeln geändert",
+  // 05.09.2026 — code neuf de la décision n°25 de Wilfrid (« semaine courante
+  // absente du plan : la CRÉER et y sauter », App.jsx l.828). Il est émis
+  // depuis ce matin et n'avait pas encore son mot : l'écran Verlauf le rendait
+  // par son repli brut « woche angelegt », hors tt(), pour les six langues —
+  // et le banc K-1676 ② rougissait. Le libellé est une clef que la maison
+  // porte déjà dans les cinq autres langues ; aucun mot neuf n'entre ici.
+  woche_angelegt: "Woche angelegt",
   woche_bestaetigt: "Woche bestätigt",
   woche_kopiert: "Woche kopiert",
   zahlung_erfasst: "Zahlung erfasst",
@@ -631,6 +688,10 @@ export const AKTION_LABEL = {
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
   material_schaden: "Material beschädigt gemeldet",
   material_verlust: "Material als verloren gemeldet",
+  // S98 (05.09.2026) — la relance 168 h a sa RÉPONSE : « oui, encore
+  // d'actualité ». Elle ne clôt aucun séjour (règle 15) ; elle repousse
+  // l'échéance de la prochaine question, et cela se relit.
+  nachfass_bestaetigt: "Belegung nachgefasst — weiterhin aktuell",
   psa_artikel_wiederhergestellt: "PSA-Artikel wiederhergestellt",
   psa_bestellung_wiederhergestellt: "PSA-Bestellung wiederhergestellt",
   puenktlichkeit_storniert: "Pünktlichkeitsnote storniert",

@@ -36,16 +36,30 @@ describe("note objective (composantes auto seulement)", () => {
     { quelle: "manuell", delta: -30 },     // ignoré par la note objective
     { quelle: "stellungnahme", delta: -5 },// ignoré par la note objective
   ];
-  it("n'agrège que bestaetigungs_quote + puenktlichkeit", () => {
-    expect(objektiveNote(ev)).toBe(95);
-    expect(zuverlaessigkeitWert(ev)).toBe(60);
+  // ============================================================
+  //  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+  //  « Ponctualité : PROPOSITION puis décision humaine. `puenktlichkeit`
+  //  quitte AUTO_QUELLEN. »
+  //
+  //  Ce banc épinglait l'inverse : le point de ponctualité était compté
+  //  comme OBJECTIF, donc posé sans que personne n'ait rien décidé. Il ne
+  //  se désarme pas — il se resserre : la ponctualité ne compte plus dans
+  //  la note objective, elle compte TOUJOURS dans la note globale une fois
+  //  acceptée, et les deux clauses sont mesurées ici.
+  // ============================================================
+  it("n'agrège que les sources que PERSONNE ne décide (la ponctualité n'en est plus une)", () => {
+    expect(objektiveNote(ev)).toBe(98);        // -2 de bestaetigungs_quote, et lui seul
+    expect(zuverlaessigkeitWert(ev)).toBe(60); // la note GLOBALE, elle, n'a pas bougé
   });
   it("AUTO_QUELLEN documentées (note de fiabilité enrichie)", () => {
     // Composantes objectives : quotes historiques + termintreue LN / Tankbelege / documents.
+    // La ponctualité en est SORTIE le 05.09 (décision 20) : un point qu'un
+    // homme a dû accepter n'est plus une mesure de la machine.
     expect(AUTO_QUELLEN).toEqual([
-      "bestaetigungs_quote", "puenktlichkeit",
+      "bestaetigungs_quote",
       "ln_verspaetung", "tankbeleg_fehlt", "dokument_verspaetung",
     ]);
+    expect(AUTO_QUELLEN).not.toContain("puenktlichkeit");
   });
 });
 
@@ -130,8 +144,16 @@ describe("verursacherEreignis & récap MA", () => {
     ];
     const n = notationFuerMa(ev, "m1");
     expect(n.gesamt).toBe(NOTE_START - 9);
-    expect(n.objektiv).toBe(NOTE_START - 4);
+    // Décision 20 (05.09) : la ponctualité acceptée pèse toujours sur la note
+    // GLOBALE (les -4 sont dans les -9 ci-dessus) mais elle n'est plus
+    // OBJECTIVE — cet homme n'a aucune source auto, donc pas de note objective.
+    expect(n.objektiv).toBeNull();
     expect(n.stellungnahmen).toBe(1);
+    // …et la clause d'origine tient toujours pour ce qui reste objectif :
+    const m = notationFuerMa([...ev,
+      { mitarbeiterId: "m1", quelle: "bestaetigungs_quote", delta: -4 }], "m1");
+    expect(m.objektiv).toBe(NOTE_START - 4);
+    expect(m.gesamt).toBe(NOTE_START - 13);
   });
   it("MA sans événement → null", () => {
     expect(notationFuerMa([], "x").gesamt).toBeNull();

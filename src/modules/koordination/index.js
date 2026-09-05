@@ -20,6 +20,8 @@ export {
   KOORD_ROLLEN,
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
+  // 05.09.2026 — décision 22 : la Frist ACCEPTÉE est l'opposable.
+  massgeblicheFrist,
   todosSortiert, todosFiltern, todosNachRolle, todoZusammenfassung, ueberwachung,
   ZIEL_STATUS, zielStatusInfo, zielFehler, zieleDerPeriode, zielFortschritt,
   // 04.09.2026 (19 h 55 / 20 h 00) — le cycle de suivi : qui melde, qui prüft.
@@ -30,6 +32,15 @@ export {
   // 04.09.2026 — l'archive d'un rapport, ses lecteurs, et leurs cloches.
   istArchiviert, archivierteBerichte, BERICHT_LESER, BERICHT_ZIEL,
   darfBerichtArchivieren, berichtGemeldetNotifs,
+  // 05.09.2026 (09 h 05), ordre de Wilfrid — LA BOÎTE DES BERICHTE REÇUS :
+  // le droit qui la garde, son classement, l'accusé de réception et la
+  // pièce jointe (archivée, jamais détruite).
+  darfBerichteLesen, berichtLeser, sichtbareBerichte,
+  BERICHT_STATUS, BERICHT_STATUS_META, BERICHT_SORTIERUNG,
+  berichtStatus, berichtStatusRoh, berichtStatusMeta, istBerichtStatus,
+  berichtGelesenText, berichtGelesenNotif,
+  berichteEingang, berichteZaehler,
+  berichtAnlagen, aktiveAnlagen, anlageGroesse, darfAnlageEntfernen,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
   eskalationen, periodenKey, periodenLabel,
   // 05.09.2026 · S74 — l'alarme qui nomme son objet, et l'escalade des

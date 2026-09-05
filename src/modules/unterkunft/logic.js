@@ -205,6 +205,88 @@ export function bettKonfliktSatz(bett, konflikte = []) {
     + k.map((x) => `${x.von || "?"}–${x.bis || tt("offen")} · ${x.wer || "—"}`).join(" · ");
 }
 
+// ============================================================
+//  05.09.2026 · S98 — LA RELANCE 168 h : UN LIT OCCUPÉ SE REDEMANDE, UN LIT
+//  VIDE SE TAIT.
+//
+//  Cellule mesurée du tableau d'impact de S98 (« Dasselbe Bett, derselbe
+//  Antrag », 14.09 à 10:00) :
+//      « Unterkunft (cloche) | relance 168 h armée pour B3/B4 seulement
+//        | UnterkunftUebersicht | 2 armées, B1/B2 muets »
+//  et la signature d'échec nommée par le même scénario : « la cloche 168 h
+//  armée pour un lit vide ». Le mesureur a rendu la cellule NON LUE — pour
+//  une raison simple, trouvée en la cherchant : LE MÉCANISME N'EXISTAIT
+//  NULLE PART. Ni ici, ni au dépôt, ni à l'écran. Rien à lire.
+//
+//  CE QUE LA RELANCE EST. Une occupation n'a pas de fin dans la moitié des
+//  cas (`bis` vide : « offen » — Wortlaut 45, on saisit ce qu'on sait). Un
+//  lit ainsi pris se paie tous les mois et personne ne repasse devant : le
+//  §13 chiffre déjà ce Leerstand-là en euros. La relance est le regard qui
+//  manquait — 168 h (une semaine pleine) après le dernier regard porté sur
+//  ce séjour, on redemande : « encore d'actualité ? ». Ce n'est PAS une
+//  fin de séjour automatique (règle 15 : on alerte, on ne décide pas) ;
+//  c'est une question, et `nachfassBestaetigen` (dépôt) est sa réponse.
+//
+//  DEUX RÈGLES, ET RIEN D'AUTRE :
+//   ① ARMÉE = le lit est OCCUPÉ ce jour-là (`deckt`). Un lit vide n'a pas
+//      de séjour, donc pas d'échéance, donc pas un mot : c'est exactement
+//      « B1/B2 muets ». On ne se rattrape pas sur `plaetze` — la capacité
+//      dit combien de lits existent, jamais lequel est pris.
+//   ② L'ÉCHÉANCE se compte depuis le DERNIER REGARD : `nachgefasstAm` s'il
+//      existe, sinon `von`. Sans cela une relance confirmée le lundi
+//      resonnerait le lundi suivant à l'identique, puis toutes les
+//      lectures d'écran, et on aurait construit une cloche qu'on apprend à
+//      ne plus lire.
+//
+//  168 h EN JOURS, JAMAIS EN MILLISECONDES. `dates.js` (l.235) porte la
+//  leçon apprise en S49 : « une semaine ne dure pas toujours 168 h — au
+//  changement d'heure d'octobre elle en dure 169 ». Sur des ISO de jour,
+//  `setDate(+7)` traverse le 25.10 sans reculer d'une heure ; l'arithmétique
+//  en `86400000 × 7` proposerait un dimanche pour un lundi.
+// ============================================================
+/** La fenêtre de la relance, en heures — le nom que le scénario lui donne. */
+export const NACHFASS_STUNDEN = 168;
+/** La même fenêtre en jours : c'est l'unité dans laquelle on la CALCULE. */
+export const NACHFASS_TAGE = NACHFASS_STUNDEN / 24;
+
+/** Le jour où la relance échoit pour UNE occupation. Rend "" quand il n'y a
+ *  rien à compter — un séjour sans début n'est pas un séjour. */
+export function nachfassFaelligAm(b) {
+  const basis = tag((b && b.nachgefasstAm) || (b && b.von));
+  if (!basis) return "";
+  const d = new Date(basis + "T00:00:00");
+  d.setDate(d.getDate() + NACHFASS_TAGE);
+  return isoDay(d);
+}
+
+/** L'ÉTAT DE LA RELANCE POUR UNE MAISON, à une date.
+ *  `scharf` : une ligne par occupation VIVANTE ce jour-là (lit nommé ou non).
+ *  `stumm`  : les lits de la maison que personne n'occupe — nommés, parce que
+ *             « B1/B2 muets » est une lecture, pas une absence de lecture. */
+export function nachfassLage(u, datum = new Date()) {
+  const heute = tag(datum) || heuteIso();
+  const scharf = [];
+  const belegteBetten = new Set();
+  for (const b of (u && u.belegungen) || []) {
+    if (!b || !deckt(b, heute)) continue;
+    const bett = clean(b.bett) || "";
+    if (bett) belegteBetten.add(bett);
+    const faelligAm = nachfassFaelligAm(b);
+    scharf.push({ belegungId: b.id, bett, wer: b.name || b.maId || "—",
+      von: b.von, bis: b.bis || "", faelligAm,
+      // « fällig » = les 168 h sont écoulées ; jusque-là l'échéance est
+      // ARMÉE et compte, sans sonner. Deux états, deux mots.
+      faellig: !!faelligAm && heute >= faelligAm,
+      tageBisFaellig: faelligAm
+        ? Math.round((new Date(faelligAm + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000)
+        : null });
+  }
+  scharf.sort((a, b) => String(a.faelligAm).localeCompare(String(b.faelligAm))
+    || String(a.bett).localeCompare(String(b.bett)));
+  const stumm = bettenListe(u).filter((n) => !belegteBetten.has(n));
+  return { scharf, stumm };
+}
+
 // ------------------------------------------------------------
 //  AUDIT G05 — COMBIEN DE TÊTES DORMENT ICI CE SOIR : UNE SEULE RÉPONSE.
 //

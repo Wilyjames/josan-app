@@ -53,7 +53,13 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   aufgabePoseur, darfAufgabeMelden, darfAufgabePruefen,
   // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
   // l archive d un rapport (qui a le droit, et ce que l archive change).
-  berichtGemeldetNotifs, darfBerichtArchivieren } from "./logic.js";
+  berichtGemeldetNotifs, darfBerichtArchivieren,
+  // 05.09.2026 (09 h 05), ORDRE DE WILFRID - LA BOITE DES BERICHTE RECUS :
+  // le droit de lecture (`berichte_lesen`), le classement (neu -> gelesen ->
+  // in Bearbeitung -> erledigt), l accuse de reception chez l auteur et la
+  // piece jointe. La porte ne recopie AUCUNE de ces regles : elle les lit.
+  darfBerichteLesen, sichtbareBerichte, istBerichtStatus, berichtStatusRoh,
+  berichtAnlagen, darfAnlageEntfernen, berichtGelesenNotif } from "./logic.js";
 // 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
@@ -113,9 +119,34 @@ const norm = (s) => ({ ...LEER, ...(s || {}) });
 const jetzt = () => new Date().toISOString();
 
 const kv = {
-  async uebersicht() {
+  // ------------------------------------------------------------
+  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne
+  //  peuvent être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
+  //
+  //  CE QUI ÉTAIT MESURÉ : cette lecture rendait la TOTALITÉ des rapports de
+  //  toutes les Abteilungen à qui l'appelait — le droit ne vivait qu'aux deux
+  //  écrans qui les affichent (`DISPO_ALLOW`), et le masquage d'écran n'est
+  //  pas une frontière (TEST 2 du 13.08, n°403). Un profil kraftstoff qui
+  //  ouvrait sa Todo-Ecke recevait dans le même paquet la Lage de la paie.
+  //
+  //  LA RÈGLE, ET SA LIMITE ASSUMÉE. Qui SE NOMME est jugé : `drole` renseigné
+  //  → `sichtbareBerichte` (le droit `berichte_lesen`, sinon SES rapports et
+  //  ceux de son Abteilung). Un appelant qui ne se nomme pas passe comme avant
+  //  — c'est mot pour mot la doctrine que le Datencenter écrit déjà en tête de
+  //  sa porte (« un drole vide passe : l'appelant qui ne se nomme pas n'est pas
+  //  juge »), et la seule qui ne casse pas les semis, les bancs et les cinq
+  //  écrans qui lisent ce magasin pour ses TODOS. La frontière réseau, elle,
+  //  se ferme par RLS, jamais par un défaut d'argument.
+  //
+  //  LES TODOS ET LES ZIELE NE BOUGENT PAS : ils ont leur propre routage
+  //  (`todosNachRolle`, `zieleDerPeriode`) et leurs propres bancs ; un filtre
+  //  de plus ici volerait à un profil ses propres tâches.
+  // ------------------------------------------------------------
+  async uebersicht({ drole = "", akteur = "", schreibRechte = null } = {}) {
     const S = norm(await sGet(KOORD_KEY, null));
-    return { todos: S.todos, ziele: S.ziele, berichte: S.berichte };
+    const wer = clean(drole);
+    return { todos: S.todos, ziele: S.ziele,
+      berichte: wer ? sichtbareBerichte(S.berichte, { drole: wer, akteur, schreibRechte }) : S.berichte };
   },
 
   // ---------- TODOS ----------
@@ -854,7 +885,37 @@ const kv = {
       autor: b.autor || null,
     };
     const alt = b.id && S.berichte.find((x) => x.id === b.id);
-    const neu = alt ? { ...alt, ...felder } : { id: b.id || uid(), ...felder, createdAt: jetzt() };
+    // ------------------------------------------------------------
+    //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ANLAGE, ET LE STATUT.
+    //
+    //  ① LA PIÈCE JOINTE. Le rapport ne transporte que la RÉFÉRENCE
+    //    (`dateiId` + nom + type + poids) : le binaire vit dans `file:<id>`,
+    //    déposé par la porte de fichiers (`lib/files.js#saveFile`), comme le
+    //    Leistungsnachweis et l'Aushang. La forme est normalisée ICI — un
+    //    écran qui enverrait une pièce sans `dateiId` n'écrit pas une ligne
+    //    vide dans la liste.
+    //    UNE ÉDITION QUI NE NOMME PAS `anlagen` NE LES EFFACE PAS : c'est la
+    //    règle du module (`todoSpeichern`, « ce que l'appelant ne NOMME pas est
+    //    conservé »), et un formulaire de correction de titre ne doit pas
+    //    emporter le PDF de la semaine.
+    //    ET RIEN N'EST DÉTRUIT : une pièce retirée porte `archiviert: true`
+    //    (voir `berichtAnlageEntfernen`), elle reste au Datencenter.
+    //
+    //  ② LE STATUT DE DÉPART. Un rapport qui NAÎT est « neu » — c'est du
+    //    courrier que personne n'a ouvert. Une CORRECTION garde le statut
+    //    atteint : re-poster un rapport déjà traité ne le renvoie pas dans la
+    //    pile du lundi. Les rapports d'AVANT ce matin ne portent aucun champ
+    //    `status` et se lisent « gelesen » (`berichtStatus`, logic.js) : leur
+    //    absence de champ EST la signature de leur ancienneté, et cette porte
+    //    ne la réécrit pas.
+    // ------------------------------------------------------------
+    const anlagenRoh = b.anlagen !== undefined
+      ? berichtAnlagen({ anlagen: b.anlagen })
+      : (alt ? berichtAnlagen(alt) : berichtAnlagen({ anlagen: [], dateiId: b.dateiId, dateiName: b.dateiName }));
+    const anlagen = anlagenRoh.map((a) => ({ ...a, ts: a.ts || jetzt(), von: a.von || felder.autor || null }));
+    const neu = alt
+      ? { ...alt, ...felder, anlagen }
+      : { id: b.id || uid(), ...felder, anlagen, status: "neu", createdAt: jetzt() };
     await sSet(KOORD_KEY, {
       ...S,
       berichte: alt ? S.berichte.map((x) => x.id === neu.id ? neu : x) : [...S.berichte, neu],
@@ -877,7 +938,11 @@ const kv = {
       vorher: alt ? (alt.titel || null) : null, nachher: neu.titel || null,
       details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
         periode: neu.periode || null, datum: neu.datum || null,
-        autor: neu.autor || null, kennzahlen: kz } });
+        autor: neu.autor || null, kennzahlen: kz,
+        // 05.09.2026 : le journal COMPTE les pièces jointes (il ne recopie pas
+        // leurs noms — la pièce vit au Datencenter). Un rapport qui perd son
+        // PDF d'une correction à l'autre se lit alors dans le Verlauf.
+        anlagen: (neu.anlagen || []).filter((a) => a && !a.archiviert).length } });
     // 04.09.2026 (14 h 25) — WILFRID : un Bericht remonte « au Teamleiter, a
     // la Geschaeftsfuehrung ou a l Admin ». La trace disait au JOURNAL qu un
     // rapport etait arrive ; personne n en etait AVERTI. Les trois cloches
@@ -895,8 +960,11 @@ const kv = {
   //  (`berichteVon` / `letzteBerichte`, logic.js) pour le bloc « Archiv ».
   //  C est le geste REVERSIBLE que la suppression n est pas — d ou l absence
   //  de question de danger a l ecran, et la porte de retour ci-dessous.
-  async berichtArchivieren({ id, akteur = null, rolle = null } = {}) {
-    if (!darfBerichtArchivieren(rolle)) throw new Error("Keine Berechtigung");
+  //  05.09.2026 : le droit se lit dans la matrice (`berichte_lesen`) — ranger
+  //  ce qu'on a lu fait partie de le lire. `schreibRechte` porte la surcharge
+  //  de la GF quand l'écran la connaît ; sans elle, le standard répond.
+  async berichtArchivieren({ id, akteur = null, rolle = null, schreibRechte = null } = {}) {
+    if (!darfBerichtArchivieren(rolle, schreibRechte)) throw new Error("Keine Berechtigung");
     const S = norm(await sGet(KOORD_KEY, null));
     const b = S.berichte.find((x) => x.id === id);
     if (!b) throw new Error("Bericht nicht gefunden");
@@ -917,8 +985,8 @@ const kv = {
   //  Le retour. Le MOTIF est obligatoire : une decision qui se defait doit
   //  dire pourquoi, sinon le journal montre un aller-retour que rien
   //  n explique (meme doctrine que `todoOrganisationZurueckziehen`).
-  async berichtWiederherstellen({ id, grund = "", akteur = null, rolle = null } = {}) {
-    if (!darfBerichtArchivieren(rolle)) throw new Error("Keine Berechtigung");
+  async berichtWiederherstellen({ id, grund = "", akteur = null, rolle = null, schreibRechte = null } = {}) {
+    if (!darfBerichtArchivieren(rolle, schreibRechte)) throw new Error("Keine Berechtigung");
     const g = clean(grund);
     if (!g) throw new Error("Grund ist Pflicht");
     const S = norm(await sGet(KOORD_KEY, null));
@@ -932,6 +1000,98 @@ const kv = {
       vorher: "archiviert", nachher: "aktiv", grund: g,
       details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
         grund: g } });
+    return neu;
+  },
+
+  // ============================================================
+  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LE CLASSEMENT DE LA BOÎTE :
+  //  « neu → gelesen → in Bearbeitung → erledigt / archiviert … “gelesen von
+  //  <nom> le <date>” tracé, accusé visible chez l'auteur ».
+  //
+  //  UNE SEULE PORTE POUR LES QUATRE ÉTATS, et pas quatre verbes : le jour où
+  //  un cinquième état naît, il n'y a rien à rebrancher. Trois choses s'y font
+  //  ensemble, parce qu'elles ne peuvent pas se faire à moitié :
+  //   ① LE DROIT — `berichte_lesen` (la matrice), pas la liste gravée d'hier ;
+  //   ② LE « GELESEN VON … » — apposé à la PREMIÈRE ouverture, jamais réécrit
+  //     ensuite : « qui l'a ouvert le premier » est un fait, et le second
+  //     lecteur ne l'efface pas. Il porte le NOM dans « qui » et le PROFIL
+  //     dans sa colonne (n°159) ;
+  //   ③ L'ACCUSÉ chez l'auteur — une cloche, une seule, au moment où le
+  //     rapport cesse d'être du courrier non ouvert.
+  //
+  //  UN NO-OP N'EST PAS UN ACTE (Q20) : re-marquer « gelesen » un rapport déjà
+  //  lu ne trace rien et ne sonne rien. Sans cette garde, un écran qui marque
+  //  la lecture à l'ouverture ferait une ligne de Verlauf par regard.
+  // ============================================================
+  async berichtStatusSetzen({ id, status, akteur = null, rolle = null, schreibRechte = null } = {}) {
+    if (!darfBerichteLesen(rolle, schreibRechte)) throw new Error("Keine Berechtigung");
+    if (!istBerichtStatus(status)) throw new Error("Unbekannter Status");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const b = S.berichte.find((x) => x.id === id);
+    if (!b) throw new Error("Bericht nicht gefunden");
+    const vorher = berichtStatusRoh(b);
+    // Le premier regard laisse sa marque, quel que soit l'état visé : passer
+    // un rapport « neu » directement à « erledigt », c'est l'avoir lu.
+    const erstesMal = !b.gelesenAm;
+    if (vorher === status && !erstesMal) return b;
+    const neu = { ...b, status,
+      ...(erstesMal ? { gelesenAm: jetzt(), gelesenVon: clean(akteur) || null,
+        gelesenRolle: clean(rolle) || null } : {}) };
+    await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "bericht_status", ref: id,
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher, nachher: status,
+      details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
+        periode: neu.periode || null, datum: neu.datum || null,
+        gelesenAm: neu.gelesenAm || null } });
+    // L'ACCUSÉ ne part qu'à la première ouverture — l'auteur veut savoir que
+    // la Leitung l'a lu, pas suivre le rangement interne de sa boîte.
+    if (erstesMal) await melde(berichtGelesenNotif(neu));
+    return neu;
+  },
+
+  /** Le geste le plus courant, nommé : ouvrir le courrier. Idempotent — un
+   *  rapport déjà ouvert ne redevient pas neuf et ne re-sonne pas. */
+  async berichtGelesen({ id, akteur = null, rolle = null, schreibRechte = null } = {}) {
+    if (!darfBerichteLesen(rolle, schreibRechte)) throw new Error("Keine Berechtigung");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const b = S.berichte.find((x) => x.id === id);
+    if (!b) throw new Error("Bericht nicht gefunden");
+    if (b.gelesenAm) return b;
+    return kv.berichtStatusSetzen({ id, status: "gelesen", akteur, rolle, schreibRechte });
+  },
+
+  // ------------------------------------------------------------
+  //  05.09.2026 · WILFRID — « retirable par l'auteur tant que le Bericht
+  //  n'est pas lu ; ARCHIVÉE, jamais détruite ».
+  //
+  //  La pièce garde son `dateiId` : le binaire reste dans `file:<id>` et la
+  //  ligne reste au Datencenter, sous le drapeau `archiviert`. C'est le même
+  //  geste que le retrait d'un Aushang (S72), et pour la même raison — un
+  //  document qui a existé dans une décision ne s'efface pas de l'histoire.
+  //  Le DROIT est celui de la logique (`darfAnlageEntfernen`) : l'auteur, ou
+  //  son Abteilung quand le rapport n'est pas signé, et seulement tant que
+  //  personne ne l'a ouvert.
+  // ------------------------------------------------------------
+  async berichtAnlageEntfernen({ id, anlageId, akteur = null, rolle = null } = {}) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const b = S.berichte.find((x) => x.id === id);
+    if (!b) throw new Error("Bericht nicht gefunden");
+    if (!darfAnlageEntfernen(b, akteur, rolle)) throw new Error("Keine Berechtigung");
+    const liste = berichtAnlagen(b);
+    const treffer = liste.find((a) => a.id === anlageId || a.dateiId === anlageId);
+    if (!treffer) throw new Error("Anhang nicht gefunden");
+    if (treffer.archiviert) return b;
+    const anlagen = liste.map((a) => (a === treffer
+      ? { ...a, archiviert: true, archiviertAm: jetzt(), archiviertVon: clean(akteur) || clean(rolle) || null }
+      : a));
+    const neu = { ...b, anlagen };
+    await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "bericht_anlage_archiviert", ref: id,
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: treffer.dateiName || "Anhang", nachher: null,
+      details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
+        dateiId: treffer.dateiId, dateiName: treffer.dateiName } });
     return neu;
   },
 
@@ -954,7 +1114,10 @@ const kv = {
 //  Façade (miroir tables best-effort plus tard, comme les autres modules)
 // ============================================================
 const _koordinationRepositoryRoh = {
-  async uebersicht() { return kv.uebersicht(); },
+  // 05.09.2026 — la lecture porte désormais QUI lit (voir `kv.uebersicht`) :
+  // sans argument elle rend tout, comme hier ; avec un `drole`, elle applique
+  // le droit `berichte_lesen` aux rapports remontés.
+  async uebersicht(a) { return kv.uebersicht(a); },
   async todoSpeichern(a) { return kv.todoSpeichern(a); },
   async todoStatus(a) { return kv.todoStatus(a); },
   async todoOrganisation(a) { return kv.todoOrganisation(a); },
@@ -973,6 +1136,11 @@ const _koordinationRepositoryRoh = {
   // 04.09.2026 (14 h 32) — l archive d un rapport, et son retour.
   async berichtArchivieren(a) { return kv.berichtArchivieren(a); },
   async berichtWiederherstellen(a) { return kv.berichtWiederherstellen(a); },
+  // 05.09.2026 (09 h 05) — la boîte des Berichte reçus : le classement, son
+  // accusé chez l'auteur, et la pièce jointe qu'on retire sans la détruire.
+  async berichtStatusSetzen(a) { return kv.berichtStatusSetzen(a); },
+  async berichtGelesen(a) { return kv.berichtGelesen(a); },
+  async berichtAnlageEntfernen(a) { return kv.berichtAnlageEntfernen(a); },
   async berichtLoeschen(id) { return kv.berichtLoeschen(id); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

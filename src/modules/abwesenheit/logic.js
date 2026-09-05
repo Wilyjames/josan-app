@@ -178,6 +178,15 @@ export function antragStatusMeldung(status) {
     in_pruefung: { zeichen: "⏳", label: "in Prüfung" },
     storniert:   { zeichen: "↩", label: "storniert" },
     eingereicht: { zeichen: "🔁", label: "wieder offen" },
+    // 05.09.2026 · DÉCISION 15 — un SIXIÈME état est né ce matin (« Rückfrage :
+    // décision suspendue, l'homme est interrogé »), et il arrive chez le
+    // Mitarbeiter par ce chemin-ci. Il y arrivait SANS libellé : `M[status]`
+    // ne le connaissait pas, le repli rendait le mot-machine, et l'homme
+    // lisait « ℹ Urlaub — rueckfrage ». C'est très exactement le n°219 que ce
+    // bloc répare — un acte annonce SON nom — reproduit sur l'état neuf. La
+    // clef « Rückfrage » existe déjà dans les cinq langues (src/i18n.auto.js) :
+    // aucune traduction n'est créée ici, une était simplement non appelée.
+    rueckfrage:  { zeichen: "❓", label: "Rückfrage" },
   };
   return M[status] || { zeichen: "ℹ", label: String(status || "") };
 }

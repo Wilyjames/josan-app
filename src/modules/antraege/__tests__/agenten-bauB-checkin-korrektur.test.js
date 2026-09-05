@@ -50,6 +50,9 @@ const beimMa = async () => notificationsRepository.list({ art: "ma", id: ANNA.id
 const punkte = async () => (await notationRepository.uebersicht()).bewertungEreignisse
   .filter((e) => e.mitarbeiterId === ANNA.id)
   .reduce((s, e) => s + (+e.delta || 0), 0);
+// 05.09.2026, décision n°20 : ce que le pointage écrit est une PROPOSITION.
+const vorschlaege = async () => (await notationRepository.uebersicht()).notenVorschlaege
+  .filter((v) => v.mitarbeiterId === ANNA.id && v.quelle === "puenktlichkeit");
 
 const zu = () => abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
 const auf = () => abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur Check-in",
@@ -73,19 +76,46 @@ async function spaetEingecheckt() {
 }
 
 describe("DIGNITÉ — un check-in faux se corrige, et la note suit", () => {
+  // ============================================================
+  //  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation : « le
+  //  retard mesuré au check-in devient une PROPOSITION d'événement, la note
+  //  ne bouge qu'après un OK humain ». La cascade de la correction n'a pas
+  //  changé de nature — elle retire ce que le faux pointage avait laissé —
+  //  mais ce qu'il laisse est désormais une proposition OUVERTE, et non plus
+  //  un point déjà posé. Les deux cas sont mesurés ci-dessous : le retard
+  //  seulement proposé, et le retard qu'un homme avait accepté.
+  // ============================================================
   it("l'heure change, le retard tombe, et l'ANCIEN point de note est repris", async () => {
     const c = await spaetEingecheckt();
     expect(c.minuten, "25 minutes de retard au pointage").toBe(25);
-    const malus = await punkte();
-    expect(malus, "…et un malus sur sa note").toBeLessThan(0);
+    const vor = await vorschlaege();
+    expect(vor, "…et un malus PROPOSÉ sur sa note").toHaveLength(1);
+    expect(vor[0].delta).toBeLessThan(0);
+    expect(await punkte(), "rien de posé sans décision humaine").toBe(0);
 
     const neu = await sonstigeAntraegeRepository.checkinKorrigieren({
       checkinId: c.id, amNeu: ECHT, grund: MOTIF, ...EL });
     expect(neu.am).toBe(ECHT);
     expect(neu.minuten, "arrivé à l'heure : plus de retard").toBe(0);
     expect(neu.stufe).toBe("puenktlich");
-    expect(await punkte(),
-      "l'ancien point est RETIRÉ avant que le nouveau ne soit posé — sinon la correction punirait")
+    const nach = await vorschlaege();
+    expect(nach, "une seule proposition — l'ancienne a été retirée, pas doublée").toHaveLength(1);
+    expect(nach[0].delta,
+      "l'ancien constat est RETIRÉ avant que le nouveau ne soit posé — sinon la correction punirait")
+      .toBeGreaterThan(vor[0].delta);
+  });
+
+  it("le retard DÉJÀ ACCEPTÉ est rendu, lui aussi — points et question", async () => {
+    const c = await spaetEingecheckt();
+    const [v] = await vorschlaege();
+    await notationRepository.ereignisEntscheiden({ id: v.id, entscheidung: "angenommen",
+      begruendung: "25 Min. ohne Meldung", wer: "Frau Weber" });
+    const malus = await punkte();
+    expect(malus, "décidé : le point est sur sa note").toBeLessThan(0);
+
+    await sonstigeAntraegeRepository.checkinKorrigieren({
+      checkinId: c.id, amNeu: ECHT, grund: MOTIF, ...EL });
+    expect(await punkte(), "le point posé pour un retard qui n'a pas eu lieu remonte")
       .toBeGreaterThan(malus);
   });
 
@@ -145,9 +175,15 @@ describe("DIGNITÉ — un check-in faux se corrige, et la note suit", () => {
     expect(e.details.amNeu).toBe(ECHT);
 
     // …et le module notation trace SON mouvement de son côté.
+    // 05.09.2026, décision n°20 : le retard n'était encore que PROPOSÉ, donc
+    // aucun point n'était posé — le total ne remonte pas, il n'était pas
+    // descendu. Ce que la trace doit dire, et qu'elle dit : la question posée
+    // sur un fait annulé a été retirée.
     const n = (await verlaufListe("notation")).find((x) => x.aktion === "puenktlichkeit_storniert");
     expect(n, "le point de note retiré se relit dans le journal de la note").toBeTruthy();
-    expect(+n.nachher, "le total de points remonte").toBeGreaterThan(+n.vorher);
+    expect(+n.nachher, "le total de points ne descend pas").toBeGreaterThanOrEqual(+n.vorher);
+    expect(n.details.vorschlaege, "la proposition ouverte est retirée avec le fait").toBe(1);
+    expect(n.details.entfernt).toBe(1);
 
     const glocke = (await beimMa()).find((x) => x.typ === "checkin_korrigiert");
     expect(glocke, "c'est SA note qui bouge — il l'apprend").toBeTruthy();
@@ -171,8 +207,15 @@ describe("CASCADE — puenktlichkeitStornieren ne touche QUE le point du check-i
     const vorher = await punkte();
 
     const r = await notationRepository.puenktlichkeitStornieren(c.id);
+    // 05.09.2026, décision n°20 : ce que le pointage avait laissé est une
+    // PROPOSITION ouverte — elle part avec le fait, et la note ne bouge donc
+    // pas (`punkte` = 0). La clause gardée ici ne change pas : le malus posé à
+    // la main sur le MÊME homme n'est pas une affaire de pointage.
     expect(r.entfernt).toBe(1);
+    expect(r.vorschlaege, "c'est la question ouverte qui est retirée").toBe(1);
+    expect(r.punkte, "rien n'avait été posé, rien n'est rendu").toBe(0);
     expect(await punkte(), "seul le point du check-in est repris").toBe(vorher - r.punkte);
+    expect(await vorschlaege(), "et la question ne reste pas posée").toHaveLength(0);
 
     const rest = (await notationRepository.uebersicht()).bewertungEreignisse;
     expect(rest.some((e) => e.quelle === "manuell"),

@@ -1013,7 +1013,13 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         {offeneAnfragen.map((a) => (
           <div key={a.id} className="kf-item orange">
             <div className="kf-item-h"><b className="kf-item-t">🙋 {a.maName}</b>
-              <span className="grow" /><span className="kf-chip grau">📅 {dateLabel(new Date(a.createdAt))}</span>
+              <span className="grow" />
+              {/* S46 (05.09.2026) — la demande peut désormais NOMMER sa
+                  voiture ; celui qui répond doit voir laquelle, sinon le
+                  champ ne servirait qu'à la cascade. Sans lien nommé, rien
+                  ne s'affiche : c'est la demande d'un véhicule en général. */}
+              {a.kennzeichen && <span className="kf-chip grau">🚗 {a.kennzeichen}</span>}
+              <span className="kf-chip grau">📅 {dateLabel(new Date(a.createdAt))}</span>
               <button className="btn-prim fp-einst-btn no-print" onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button></div>
             <div className="kf-item-g">{a.grund}</div>
           </div>
@@ -1801,7 +1807,30 @@ function KfzKostenTab({ fp, toast }) {
 export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole = "" }) {
   // Surcharge des droits d'écriture décidée par la direction (Wortlaut).
   const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null;
-  const fp = useFuhrpark();
+  const fpRoh = useFuhrpark();
+  // ============================================================
+  //  05.09.2026 · S45 — LE DROIT VOYAGE JUSQU'À LA PORTE, PAS SEULEMENT
+  //  JUSQU'AU BOUTON. Le `<fieldset disabled>` plus bas cache les commandes ;
+  //  il ne remplace pas un magasin qui refuse (n°403 : « la porte écran n'est
+  //  pas la porte réseau »). Les quatre portes d'écriture du dépôt demandent
+  //  désormais le droit (`repository.js#fuhrparkRechtFehler`) ; elles ne
+  //  peuvent refuser que ce qu'elles REÇOIVENT — d'où cette injection, en un
+  //  seul endroit plutôt qu'à trente sites d'appel.
+  //  Le rôle vient de la session VIVANTE, et la surcharge du tableau
+  //  SCHREIBRECHTE des Stammdaten voyage avec : le retrait mord sans
+  //  reconnexion, ce que la cellule « Rollen & droits » de S45 exige mot pour
+  //  mot. Même geste que `useLeitstand` du module Kraftstoff après S71.
+  // ============================================================
+  const fp = useMemo(() => {
+    const recht = { rolle: drole, schreibRechte };
+    return {
+      ...fpRoh,
+      speichern: (f) => fpRoh.speichern({ ...f, ...recht }),
+      zuordnen: (a) => fpRoh.zuordnen({ ...a, ...recht }),
+      zuordnenPeriode: (a) => fpRoh.zuordnenPeriode({ ...a, ...recht }),
+      fuehrerscheinSetzen: (a) => fpRoh.fuehrerscheinSetzen({ ...a, ...recht }),
+    };
+  }, [fpRoh, drole, schreibRechte]);
   const ma = mitarbeiter || [];
   // 05.09.2026, vague PREMIUM — squelette plutot qu une phrase seule au
   // milieu du blanc : l ecran garde sa forme pendant que le parc arrive.

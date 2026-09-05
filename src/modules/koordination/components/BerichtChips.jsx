@@ -21,12 +21,25 @@
 //  `dim` : dans le bloc ARCHIV, tout est gris — ce qui est rangé ne réclame
 //  plus l'œil. Le texte, lui, ne change pas d'un iota.
 // ============================================================
+//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LE CLASSEMENT SE VOIT SUR LA
+//  LIGNE. « neu → gelesen → in Bearbeitung → erledigt » : un lecteur qui
+//  reçoit onze rapports doit voir, SANS OUVRIR, lesquels il n'a pas ouverts.
+//  Le chip d'état rejoint donc la paire période/temps — au même endroit, par
+//  la même autorité (`berichtStatus` + `BERICHT_STATUS_META`, logic.js), pour
+//  les cinq listes qui portent déjà ce composant.
+//  `status={false}` pour le formulaire d'envoi : un rapport qu'on est en train
+//  d'écrire n'a pas encore d'état, et « Neu » y serait un mensonge.
+// ============================================================
 import { tt } from "../../../i18n.js";
-import { berichtPeriode } from "../logic.js";
+import { berichtPeriode, berichtStatus, berichtStatusMeta } from "../logic.js";
 
-export default function BerichtChips({ b, dim = false }) {
+export default function BerichtChips({ b, dim = false, status = true }) {
   const p = berichtPeriode(b);
+  const s = berichtStatus(b);
+  const sm = berichtStatusMeta(s);
   return (<>
+    {status && <span className={"kf-chip " + (dim ? "grau" : sm.farbe)} data-testid="bericht-status">
+      {sm.ic} {tt(sm.label)}</span>}
     <span className={"kf-chip " + (dim ? "grau" : p.farbe)}>{p.ic} {tt(p.label)}</span>
     <span className={"kf-chip " + (dim ? "grau" : "blau")}>{p.zeitraum}</span>
   </>);

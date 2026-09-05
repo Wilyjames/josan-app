@@ -1610,7 +1610,12 @@ export function seitFuerMenge(ausgaben = [], menge = 0) {
 /** Motif d'un « überfällig » — UNE seule formulation pour tous les écrans.
  *  Un écran qui dit « überfällig » doit pouvoir dire POURQUOI : depuis le
  *  Wortlaut 160 la réponse n'est plus unique, donc elle se lit ici. */
-export const RUECKGABE_GRUND = { alter: "alter", einsatz: "einsatz", beides: "beides" };
+export const RUECKGABE_GRUND = { alter: "alter", einsatz: "einsatz", beides: "beides",
+  // 05.09.2026 · S77 — le quatrième motif : LA BAUSTELLE N'EXISTE PLUS. Ce
+  // n'est ni « trop vieux » (le matériel peut être sorti d'hier) ni « Einsatz
+  // laut Plan vorbei » (il n'y a plus de plan à lire — le Kasten est
+  // supprimé) : c'est un fait de cascade, et le radar doit pouvoir le NOMMER.
+  entfallen: "entfallen" };
 
 /** n°308 — LE MOTIF QUE LA RELANCE DE LA DISPOSITION AFFICHE.
  *
@@ -1633,12 +1638,18 @@ export function vorschlagGrundText(grund, ende = null) {
   const beendet = "Einsatz laut Plan beendet"
     + (ende ? " (" + String(ende).slice(0, 10) + ")" : "");
   const alt = `seit über ${RADAR_TAGE} Tagen draußen`;
+  // S77 : la Baustelle supprimée se dit avec SA date d'échéance, jamais avec
+  // le mot « laut Plan » — il n'y a plus de plan.
+  if (grund === RUECKGABE_GRUND.entfallen)
+    return "Baustelle gelöscht — Rückgabe fällig"
+      + (ende ? " (" + String(ende).slice(0, 10) + ")" : "");
   if (grund === RUECKGABE_GRUND.beides) return `${beendet} · ${alt}`;
   if (grund === RUECKGABE_GRUND.alter) return `${alt} (Einsatz läuft noch)`;
   return beendet;
 }
 
 export function ueberfaelligGrundLabel(grund) {
+  if (grund === RUECKGABE_GRUND.entfallen) return "Baustelle gelöscht — Rückgabe fällig";
   if (grund === RUECKGABE_GRUND.beides) return "letzter Stand älter als 7 Tage · Einsatz laut Plan vorbei";
   if (grund === RUECKGABE_GRUND.alter) return "letzter Stand älter als 7 Tage";
   if (grund === RUECKGABE_GRUND.einsatz) return "Einsatz laut Plan vorbei";
@@ -1684,13 +1695,45 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
       // jour trop tôt chaque automne. Jours CALENDAIRES de Berlin, frontière
       // inchangée (n°305 ⑤) — voir `aelterAlsTage` en tête de fichier.
       const zuLangeDraussen = !!seit && aelterAlsTage(seit, now, RADAR_TAGE);
+      // ------------------------------------------------------------------
+      //  05.09.2026 · S77 — LE CHANTIER SUPPRIMÉ ARME LE RADAR SEPT JOURS.
+      //
+      //  Depuis ce matin, la cascade de suppression d'un Kasten ne fait plus
+      //  disparaître le matériel encore dehors : elle le MARQUE
+      //  (`baustelleEntfallen`, `baustelleEntfallenAm` — lib/baustelleCascade.js).
+      //  Le radar, lui, ne savait rien lire de ce drapeau, et les deux règles
+      //  d'hier ne suffisent pas à ce cas : `einsatzVorbei` lit le PLAN, et le
+      //  Kasten n'y est plus (`baustelleEnde` rend `null`) ; `zuLangeDraussen`
+      //  compte depuis la SORTIE, qui peut dater d'hier. Une position pouvait
+      //  donc rester dehors sans chantier et sans une seule alerte.
+      //
+      //  Le tableau d'impact S77 chiffre l'échéance : chantier supprimé le
+      //  14.09, radar « 7 jours » armé, échéance 21.09. C'est donc
+      //  `entfallenAm + RADAR_TAGE`, en jours CALENDAIRES de Berlin comme
+      //  partout ici (n°305 ⑤), et la position devient `überfällig` une fois
+      //  cette date passée — pas avant : le magasin doit avoir le temps
+      //  d'aller chercher ses casques.
+      //
+      //  UNION, JAMAIS REMPLACEMENT (Wortlaut 160) : une position déjà
+      //  `überfällig` pour une autre raison le reste, et son motif compose.
+      //  On lit la date la PLUS ANCIENNE des marques de la position — deux
+      //  cascades sur le même article ne repoussent pas l'échéance.
+      // ------------------------------------------------------------------
+      const entfallenAm = ausg.map((b) => clean(b.baustelleEntfallenAm))
+        .filter(Boolean).sort()[0] || null;
+      const entfallenFrist = entfallenAm ? berlinPlusTage(entfallenAm, RADAR_TAGE) : null;
+      const entfallenFaellig = !!entfallenAm && aelterAlsTage(entfallenAm, now, RADAR_TAGE);
       out.push({ artikelId: a.id, name: a.name, code: matArtikelCode(a),
         baustelle, menge, inPruefung, seit, ende: ende ? ende.toISOString() : null,
         einsatzVorbei, zuLangeDraussen,
-        ueberfaellig: einsatzVorbei || zuLangeDraussen,
+        // S77 : le fait, sa date, son échéance — l'écran n'a rien à recalculer.
+        baustelleEntfallen: !!entfallenAm, entfallenAm,
+        entfallenFrist: entfallenFrist ? entfallenFrist.toISOString() : null,
+        ueberfaellig: einsatzVorbei || zuLangeDraussen || entfallenFaellig,
         grund: einsatzVorbei
           ? (zuLangeDraussen ? RUECKGABE_GRUND.beides : RUECKGABE_GRUND.einsatz)
-          : (zuLangeDraussen ? RUECKGABE_GRUND.alter : null) });
+          : (zuLangeDraussen ? RUECKGABE_GRUND.alter
+            : (entfallenFaellig ? RUECKGABE_GRUND.entfallen : null)) });
     }
   }
   return out.sort((x, y) => (y.ueberfaellig - x.ueberfaellig) || String(x.seit || "").localeCompare(String(y.seit || "")));
@@ -1857,13 +1900,40 @@ function verteilungRejeu(aufBs, { bewegungen = [], jeId = new Map(), istAusgesch
   for (const b of aufBs) {
     if (raus(b)) continue;
     const m = mengeZahl(b.menge) || 0;
-    if (b.typ !== "rueckgabe") {
+    if (!MAT_ABGANG.has(b.typ)) {
       const wer = clean(b.empfaenger);
       if (!wer) continue;
       const k = wer.toLowerCase();
       saldo.set(k, r2((saldo.get(k) || 0) + m));
       // Chronologique : la dernière écriture vue est la plus récente.
       if (b.typ === "ausgabe") letzteJe.set(k, b);
+      continue;
+    }
+    // ------------------------------------------------------------------
+    //  05.09.2026, S43 — LE VERLUST ET LE SCHADEN DÉCHARGENT, ILS NE SERVENT PAS.
+    //
+    //  Ce rejeu ne connaissait que deux gestes : « sortir » (tout ce qui n'est
+    //  pas une Rückgabe) et « rendre ». Depuis le 04.09 il en existe deux
+    //  autres, `verlust` et `schaden`, que `MAT_ABGANG` et `artikelStand`
+    //  comptent DÉJÀ comme des soldes — mais ici ils tombaient dans la branche
+    //  « sortir » : un `empfaenger` posé sur une perte AURAIT AJOUTÉ la
+    //  marchandise perdue au solde de l'homme qui venait de la perdre.
+    //
+    //  Mesuré au banc, deux porteurs sur la même position (Kowalski 2 servi en
+    //  premier, Müller 3 servi ensuite, Verlust de 2) : la somme des soldes
+    //  valait 5 pour une position qui en tient 3, et la répartition rendait
+    //  « Müller 3 · Kowalski 0 » — c'est-à-dire qu'elle déchargeait le dernier
+    //  servi, quel que soit celui qui avait réellement perdu. L'invariant du
+    //  n°295 (« la somme des soldes vaut ce qui est dehors ») ne tenait pas
+    //  pour ces deux types-là.
+    //
+    //  RÈGLE, ET C'EST CELLE DES RÜCKGABEN, PAS UNE NOUVELLE : une perte
+    //  décharge d'abord CELUI QU'ELLE NOMME (`empfaenger`, posé depuis
+    //  aujourd'hui par `verlustBuchen`) ; sans nom, les porteurs du dernier
+    //  servi au premier — exactement `entlasten`.
+    // ------------------------------------------------------------------
+    if (b.typ !== "rueckgabe") {
+      entlasten(b, clean(b.empfaenger).toLowerCase(), m);
       continue;
     }
     // ① la contre-écriture d'une remise écartée s'écarte avec elle. Le lien

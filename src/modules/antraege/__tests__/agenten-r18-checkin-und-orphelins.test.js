@@ -95,9 +95,14 @@ describe("R18 · A6 — deux fois le même pointage", () => {
   it("…et la note ne reçoit pas deux fois le delta d'un seul pointage", async () => {
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
     await repo.checkinBuchen({ zuweisungRef: "z-doppelt", mitarbeiterId: "m1", startIso: start() });
-    const { bewertungEreignisse } = await notationRepository.uebersicht();
+    // 05.09.2026 — décision n°20 de Wilfrid (S65) : le pointage PROPOSE, il ne
+    // book plus. La clause tient au même endroit : un seul pointage, une seule
+    // écriture — et zéro point dans la note avant l'OK humain.
+    const { bewertungEreignisse, notenVorschlaege } = await notationRepository.uebersicht();
+    expect(notenVorschlaege.filter((v) =>
+      v.mitarbeiterId === "m1" && v.quelle === "puenktlichkeit")).toHaveLength(1);
     expect(bewertungEreignisse.filter((e) =>
-      e.mitarbeiterId === "m1" && e.quelle === "puenktlichkeit")).toHaveLength(1);
+      e.mitarbeiterId === "m1" && e.quelle === "puenktlichkeit")).toHaveLength(0);
   });
 
   it("la garde qui existe déjà est celle que le magasin consulte", () => {

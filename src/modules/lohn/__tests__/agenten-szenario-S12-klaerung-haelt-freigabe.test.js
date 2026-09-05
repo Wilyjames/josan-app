@@ -81,9 +81,23 @@ describe("S12 ① — le rouge du mesureur : le bouton de soumission", () => {
   it("FAUX ROUGE · le bouton EXISTE dans la carte « Fall anlegen », et il appelle `anlegen`", () => {
     const src = lies("src/modules/lohn/components/KlaerungTab.jsx");
     // La rangée d'actions de la grille de formulaire (.fgrid > .fakt) et son
-    // unique bouton, qui passe les TROIS champs du formulaire au dépôt.
+    // unique bouton, qui passe les champs du formulaire au dépôt.
     expect(src).toContain('<div className="fakt">');
-    expect(src).toContain("anlegen({ name: fName, schicht: fSchicht, grund: fGrund })");
+    // 05.09.2026 — CE BANC SE RESSERRE, IL NE SE DÉSARME PAS.
+    //
+    // Il citait l'appel MOT POUR MOT, avec ses TROIS champs. S12 bord 4 (« le
+    // cas doit passer `überfällig` sans se fermer tout seul ») en a ajouté un
+    // QUATRIÈME — `frist`, l'échéance de la réponse — et la citation gravée
+    // rougissait donc sur du travail juste. Ce que ce banc défend n'a jamais
+    // été le nombre de champs : c'est que le bouton EXISTE et qu'il passe au
+    // dépôt les champs DU FORMULAIRE, jamais des constantes d'écran. On le dit
+    // donc champ par champ, et le banc rougit encore si l'un d'eux est perdu
+    // en route — ce qui était le rouge d'origine.
+    const appel = /anlegen\(\{([^}]*)\}\)/.exec(src.slice(src.indexOf('<div className="fakt">')));
+    expect(appel, "le bouton de soumission appelle `anlegen`").toBeTruthy();
+    for (const feld of ["name: fName", "schicht: fSchicht", "grund: fGrund", "frist: fFrist"]) {
+      expect(appel[1], `« ${feld} » part du formulaire au dépôt`).toContain(feld);
+    }
   });
 
   it("POURQUOI LA SONDE S'EST PERDUE · trois libellés identiques sur un écran", () => {

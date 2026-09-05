@@ -49,6 +49,11 @@ import {
 // au lieu d'etre recopiee ici. Meme geste que dans le banc a5-a6, qui avait
 // rougi une heure plus tot pour la meme raison.
 const tag = (t) => isoDay(new Date(Date.now() + t * 86400000));
+// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C) :
+// le refus des quatre portes cite sa date EN CLAIR (« abgelaufen seit
+// 30.06.2026 »). La clause (170) que ⑫ défend — « le refus PORTE SA DATE » —
+// n'est pas desserrée : elle se mesure sur la forme que l'homme lit.
+const tagDe = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag(t)); return `${m[3]}.${m[2]}.${m[1]}`; };
 const WORTLAUT = readFileSync("docs/ANFORDERUNGEN-WORTLAUT.md", "utf8");
 /** La clause VERBATIM : on la retrouve a la source, on ne la recopie pas. */
 const klausel = (marke) => {
@@ -234,7 +239,8 @@ describe("R12 · A15 — ses clauses du Wortlaut, une par une, relues VERBATIM",
       await fuhrparkRepository.zuordnen({ fahrzeugId: "F1", mitarbeiterId: "MA-ALT",
         mitarbeiterName: "Alt", akteur: "Fuhrpark-Manager" });
     } catch (e) { message = e.message; }
-    expect(message, "n°332 : le refus cite la date du document").toContain(tag(-30));
+    expect(message, "n°332 + n°26c-date : le refus cite la date du document EN CLAIR").toContain(tagDe(-30));
+    expect(message, "n°26c-date : et plus jamais en ISO").not.toContain(tag(-30));
     expect(message, "et il NOMME l'homme").toContain("Alt");
     expect(message, "et il dit LEQUEL des deux (n°333)").toMatch(/abgelaufen/);
   });

@@ -8,7 +8,7 @@
 //  Les rappels d'écran partent en notifications à id DÉTERMINISTE :
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
@@ -20,11 +20,16 @@ import { C } from "../../../styles.js";
 // affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
 import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
-import { UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
+import { unterkunftRepository,
+  UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
   // n°318 — la liste des destinataires de l'avis de capacité : c'est
   // `pruefeKapazitaet` qui la possède, et le balayage doit composer les MÊMES
   // ids que l'émetteur, sinon il ne retrouve pas ce qu'il cherche à retirer.
-  UNTERKUNFT_KAPAZITAET_EMPFAENGER } from "../repository.js";
+  UNTERKUNFT_KAPAZITAET_EMPFAENGER,
+  // 05.09.2026 · S98 — la relance 168 h : l'id, le destinataire et la phrase
+  // appartiennent au dépôt (même leçon que le n°318). Cet écran ne compose
+  // aucune chaîne : il APPELLE l'autorité et balaie ce qu'elle nomme.
+  nachfassGlocken, UK_NACHFASS_PRAEFIX, UK_NACHFASS_TYP } from "../repository.js";
 import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   kapazitaetsBilanz, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, unterkunftStatus,
@@ -34,7 +39,9 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   // §13 — l occupation en pourcentage (inventaire 08.08 : jamais appelee).
   sollIstLeerstand, kostenProNacht, belegungSagen,
   // n°256 — le total du KPI des échéances, écrit une seule fois.
-  fristenImBlick } from "../logic.js";
+  fristenImBlick,
+  // 05.09.2026 · S98 — « armée pour B3/B4 seulement, B1/B2 muets ».
+  nachfassLage, NACHFASS_STUNDEN } from "../logic.js";
 
 // ============================================================
 //  n°316 — LA MARQUE DE CET ÉMETTEUR : le préfixe de ses ids et les types
@@ -53,6 +60,10 @@ const UK_VERTRAG_TYPEN = ["unterkunft_vertrag_ablauf", "unterkunft_kuendigungsfr
 // charge que sa SORTIE — voir le bloc n°318 plus bas.
 const UK_KAP_PRAEFIX = "uk-kap:";
 const UK_KAP_TYPEN = ["unterkunft_kapazitaet_unzureichend"];
+// 05.09.2026 · S98 — la quatrième famille. Le préfixe et le type viennent du
+// dépôt, jamais d'une chaîne recopiée : l'émetteur (ici), le retrait (ici) et
+// la porte qui répond (`nachfassBestaetigen`) doivent nommer le MÊME id.
+const UK_NACHFASS_TYPEN = [UK_NACHFASS_TYP];
 
 // ============================================================
 //  04.09.2026 · RÈGLE (2) DE WILFRID — « toute tuile qui résume un objet
@@ -119,7 +130,12 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   vertraege = [], zahlungen = [], regeln = {}, baustellen = [], geladen = false,
   // C-10 — la porte. L'écran ne sait pas naviguer : il rend la ligne
   // ouvrable et laisse le cockpit (UnterkunftBereich) décider où ça mène.
-  oeffneHaus = null }) {
+  oeffneHaus = null,
+  // 05.09.2026 · S98 — la relance 168 h se RÉPOND ici. Le geste a besoin de
+  // savoir QUI parle (Verlauf) et sous quel rôle (garde de la porte) ; le
+  // toast dit ce qui s'est passé. Sans ces trois-là, le panneau ne serait
+  // qu'une lecture de plus.
+  toast = null, akteur = "Unterkunft", drole = "unterkunft" }) {
   /** La ligne d'alerte devient une porte — seulement si elle porte un id
    *  et si quelqu'un sait l'ouvrir. Sans les deux, elle reste du texte :
    *  un `role="button"` qui ne fait rien est pire que pas de bouton. */
@@ -226,6 +242,46 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   const rueckstaende = useMemo(() => unterkuenfte
     .map((u) => ({ u, stand: zahlungsStand(u, monat, zahlungen, vertraege) }))
     .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat, zahlungen, vertraege]);
+
+  // ============================================================
+  //  05.09.2026 · S98 — LA RELANCE 168 h, LÀ OÙ LE SCÉNARIO LA LIT.
+  //
+  //  Tableau d'impact, ligne « Unterkunft (cloche) » : « relance 168 h armée
+  //  pour B3/B4 seulement · où on le lit : UnterkunftUebersicht · valeur
+  //  attendue : 2 armées, B1/B2 muets ». Le mesureur a rendu la cellule NON
+  //  LUE : il n'y avait rien à lire — ni panneau, ni chiffre, ni mot.
+  //
+  //  DEUX ÉTATS, DEUX MOTS, et c'est tout le sujet de la cellule :
+  //   · ARMÉE  — le lit est occupé, l'échéance court. Elle se COMPTE, elle
+  //     ne sonne pas. C'est ce que le scénario appelle « armée ».
+  //   · MUET   — le lit n'a pas d'occupation ce jour-là. On le NOMME quand
+  //     même : « B1/B2 muets » est une lecture, pas une absence de lecture ;
+  //     un panneau qui tait les lits vides ne prouve pas qu'ils se taisent.
+  //  La règle est celle du dépôt (`nachfassLage`), jamais un second calcul.
+  // ============================================================
+  const nachfass = useMemo(() => unterkuenfte
+    .map((u) => ({ u, lage: nachfassLage(u, tag) }))
+    .filter((x) => x.lage.scharf.length > 0 || x.lage.stumm.length > 0),
+  [unterkuenfte, tag]);
+  const nachfassZahl = useMemo(
+    () => nachfass.reduce((s, x) => s + x.lage.scharf.length, 0), [nachfass]);
+  const nachfassFaellig = useMemo(
+    () => nachfass.reduce((s, x) => s + x.lage.scharf.filter((z) => z.faellig).length, 0),
+    [nachfass]);
+  // Le geste en cours : un bouton qui reste cliquable pendant son écriture
+  // en écrit deux (la leçon du double tap de S98, côté Antrag).
+  const [nachfassLaeuft, setNachfassLaeuft] = useState("");
+  const nachfassen = async (hausId, z) => {
+    if (nachfassLaeuft) return;
+    setNachfassLaeuft(z.belegungId);
+    try {
+      await unterkunftRepository.nachfassBestaetigen(hausId, z.belegungId,
+        { akteur, rolle: drole });
+      toast && toast("✓ " + tt("Belegung nachgefasst — weiterhin aktuell"));
+    } catch (e) {
+      toast && toast(e.message, "err");
+    } finally { setNachfassLaeuft(""); }
+  };
 
   // §5D — les échéances de la clé sœur : Fällig aujourd'hui, Überfällig.
   const faelligkeiten = useMemo(() => (zahlungen || [])
@@ -415,8 +471,23 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
         kapSoll.push(`uk-kap:${drole}:${u.id}`);
     }
+    // ============================================================
+    //  05.09.2026 · S98 — LA QUATRIÈME FAMILLE : LA RELANCE 168 h.
+    //
+    //  Elle entre par la MÊME porte que les trois autres — un lot, puis un
+    //  balayage — parce que c'est la seule façon dont l'avis peut MOURIR
+    //  quand son fait meurt (n°315, n°316). Ce qui sonne, c'est ce que
+    //  `nachfassGlocken` nomme : les occupations dont les 168 h sont
+    //  écoulées. Un lit vide n'a pas d'occupation, donc pas d'id, donc pas
+    //  un mot : « B1/B2 muets » sort de la règle, sans clause pour lui.
+    //
+    //  Et le geste qui répond (`nachfassBestaetigen`) retire l'avis par le
+    //  même id : la question ne se repose qu'à la prochaine échéance.
+    // ============================================================
+    const nachfassLot = nachfassGlocken(unterkuenfte, tag);
     (async () => {
       if (lot.length) await notificationsRepository.sendeAlle(lot);
+      if (nachfassLot.lot.length) await notificationsRepository.sendeAlle(nachfassLot.lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Les deux
       // familles se balaient SÉPARÉMENT : un contrat qui s'achève ne dit rien
       // d'un loyer impayé, et un préfixe commun emporterait les deux.
@@ -428,6 +499,10 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       // ne repassait. Même garde de source (`geladen`), même préfixe-signature.
       await notificationsRepository.raeumeAuf({ praefix: UK_KAP_PRAEFIX,
         typen: UK_KAP_TYPEN, sollIds: kapSoll });
+      // S98 — la quatrième : ce qui n'échoit plus (séjour clos, relance
+      // confirmée, maison partie) n'a plus d'id dans le soll et s'en va.
+      await notificationsRepository.raeumeAuf({ praefix: UK_NACHFASS_PRAEFIX,
+        typen: UK_NACHFASS_TYPEN, sollIds: nachfassLot.sollIds });
     })().catch((e) => console.warn("[unterkunft] uebersicht", e));
     // n°318 — `zuordnungen` entre dans les dépendances : le soll de capacité
     // les lit. Sans elles, une Zuordnung close ne réveillait le balayage que
@@ -638,6 +713,61 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               </div>))}
           </div>
         </section>}
+      {/* ============================================================
+          05.09.2026 · S98 — « relance 168 h armée pour B3/B4 seulement ·
+          où on le lit : UnterkunftUebersicht · 2 armées, B1/B2 muets ».
+
+          LE PANNEAU DIT LES DEUX MOITIÉS DE LA CELLULE, pas une seule :
+          les occupations dont l'échéance court (ARMÉE), et les lits que
+          personne n'occupe (MUET, nommés un par un). Un panneau qui ne
+          montrerait que les armées laisserait le lecteur conclure du
+          silence — et « B1/B2 muets » ne se prouve pas par une absence.
+
+          RÈGLE 15, ENCORE : le bouton ne clôt rien. Il répond « oui,
+          encore d'actualité » et repousse la question de 168 h ; la
+          décision de libérer un lit reste un autre geste, sur un autre
+          écran, avec son motif.
+         ============================================================ */}
+      {nachfass.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">⏰</span>
+            <span className="sec-t">{tt("BELEGUNG NACHFASSEN")} ({nachfassZahl})</span>
+            <span className="grow" />
+            {nachfassFaellig > 0 &&
+              <span className="wchip amber">{nachfassFaellig} {tt("fällig")}</span>}</div>
+          <div className="sec-b">
+            <div className="hint">{tt("Alle")} {NACHFASS_STUNDEN} {tt("Stunden wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts.")}</div>
+            {nachfass.map(({ u, lage }) => (
+              <div key={"nf" + u.id}>
+                {lage.scharf.map((z) => (
+                  // S98 — ces lignes-ci NE SONT PAS des alertes qui ouvrent une
+                  // maison : elles portent leur propre geste (« Noch aktuell »)
+                  // ou ne disent qu'un état. La seconde classe les nomme, pour
+                  // que la garde « aucune ligne d'alerte muette » (banc C-10)
+                  // garde toute sa force sans les compter avec les huit autres.
+                  <div key={"nf" + u.id + z.belegungId} className="drow nachfass">
+                    <span className="w150"><span className={"wchip " + (z.faellig ? "amber" : "blue")}>
+                      {z.faellig ? tt("fällig") : tt("scharf")}</span></span>
+                    <span className="grow"><b>{u.name}</b>{" "}
+                      <span className="fns">{z.bett || tt("ohne Bett")} · {z.wer} · {z.von} → {z.bis || tt("offen")}</span></span>
+                    <span className="mono b">{z.faellig
+                      ? `${tt("seit")} ${z.faelligAm}`
+                      : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
+                    <button className="btn-ghost" disabled={nachfassLaeuft === z.belegungId}
+                      onClick={() => nachfassen(u.id, z)}>
+                      ⏰ {tt("Noch aktuell")}</button>
+                  </div>))}
+                {lage.stumm.length > 0 &&
+                  <div className="drow nachfass">
+                    <span className="w150"><span className="wchip slate">{tt("stumm")}</span></span>
+                    <span className="grow"><b>{u.name}</b>{" "}
+                      <span className="fns">{lage.stumm.join(" · ")} — {tt("frei, keine Nachfrage")}</span></span>
+                    <span className="mono b">{lage.stumm.length}</span>
+                  </div>}
+              </div>))}
+          </div>
+        </section>}
+
       {/* 05.09.2026, langue de design §7 — L'ETAT VIDE A UNE FORME. Un parc
           sans maison rendait une page blanche avec une phrase grise au milieu.
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien

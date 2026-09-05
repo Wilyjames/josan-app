@@ -226,6 +226,11 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
       .reduce((s, a) => s + betragDerAnfrage(a), 0);
     const res = rentabilitaetJeBaustelle({
       einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
+      // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
+      // PAIE : par ligne de Lohnart, par mois (n°230). `lohnTeileBy` porte la
+      // matière ; sans lui, la Statistik n'aurait plus les lignes sur
+      // lesquelles s'aligner et retomberait sur un seul arrondi par mois.
+      lohnTeile: geld.lohnTeileBy,
       kostenPositionen: expandRecurring(st.alleKosten), decisions: st.zuordnungen,
       // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
       einstellungen: st.einstellungen,
@@ -299,7 +304,10 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
       // pas encore la date jusqu'à la porte — la garde se pose donc ici, avec
       // EXACTEMENT la même question que le repository (`monatsWache`), et une
       // seule autorité : `abschlussRepository.istGeschlossen`.
-      await monatsWache(kp.datum);
+      // 05.09.2026 · S59 — …et c'est la serrure de la PAIE : elle fige un coût
+      // de Lohn, elle laisse passer un coût Kfz. La catégorie accompagne donc
+      // la date, ici comme à la porte.
+      await monatsWache(kp.datum, kp.kategorie || null);
       // 04.09.2026, ronde ABC — LA DATE VOYAGE AVEC LA COMMANDE. La commande
       // §14.1 transporte `datum` et `drole` jusqu'à la porte depuis la ronde 7
       // (befehle.metier.js, ⑧) ; cet écran, lui, ne les donnait qu'à moitié :
@@ -308,7 +316,8 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
       // mois clos était le `monatsWache(kp.datum)` posé une ligne plus haut.
       // Même fonction, même autorité — mais elle vit désormais des DEUX côtés.
       const { auswirkungen, ergebnis } = await kostenZuordnen({
-        kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole, datum: kp.datum });
+        kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole, datum: kp.datum,
+        kategorie: kp.kategorie || null });
       const r = auswirkungen.find((a) => a.was === "rentabilitaet");
       // Le `Zurücksetzen` n'a pas de RPC serveur : sous bascule tables, le
       // serveur garde la décision que l'app vient de défaire. On le DIT à
@@ -333,10 +342,11 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     let uebernommen = 0; const gesperrt = [];
     try {
       for (const kp of offen) {
-        try { await monatsWache(kp.datum); }
+        // S59 : la serrure de la paie ne retient qu'un coût de paie.
+        try { await monatsWache(kp.datum, kp.kategorie || null); }
         catch { gesperrt.push(kp); continue; }
         await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
-          akteur: akteurName(drole), drole, datum: kp.datum });
+          akteur: akteurName(drole), drole, datum: kp.datum, kategorie: kp.kategorie || null });
         uebernommen++;
       }
       toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
@@ -374,10 +384,13 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     if (!a || !a.ok) return;
     setBusy(true);
     try {
-      const daten = {}; for (const kp of erledigt) daten[kp.id] = kp.datum || null;
+      // S59 : la catégorie voyage à côté de la date — la serrure du Lohn ne
+      // retient qu'un coût de paie, jamais un frais de véhicule.
+      const daten = {}; const kategorien = {};
+      for (const kp of erledigt) { daten[kp.id] = kp.datum || null; kategorien[kp.id] = kp.kategorie || null; }
       const r = await statistikRepository.zuordnungenZuruecksetzen({
         kostenIds: erledigt.map((kp) => kp.id), akteur: akteurName(drole), drole,
-        grund: a.text, daten });
+        grund: a.text, daten, kategorien });
       const gesperrt = (r.gesperrt || []).length;
       toast && toast(tt("Zuordnungen zurückgesetzt") + ` (${(r.zurueck || []).length})`
         + (gesperrt ? ` · ⚠ ${gesperrt} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
@@ -407,10 +420,13 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     if (!a || (ablehnen && !a.ok)) return;
     setBusy(true);
     try {
-      const daten = {}; for (const kp of lot) daten[kp.id] = kp.datum || null;
+      // S59 : même paire — la date dit le mois, la catégorie dit à quelle
+      // serrure ce coût répond.
+      const daten = {}; const kategorien = {};
+      for (const kp of lot) { daten[kp.id] = kp.datum || null; kategorien[kp.id] = kp.kategorie || null; }
       const r = await statistikRepository.zuordnungenEntscheiden({
         kostenIds: lot.map((kp) => kp.id), status, akteur: akteurName(drole), drole,
-        grund: ablehnen ? a.text : "", daten });
+        grund: ablehnen ? a.text : "", daten, kategorien });
       const gesperrt = (r.gesperrt || []).length;
       toast && toast((ablehnen ? tt("Kosten abgelehnt → Pauschal-Umlage") : tt("Zuordnungen übernommen"))
         + ` (${(r.entschieden || []).length})`

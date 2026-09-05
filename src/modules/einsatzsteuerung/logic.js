@@ -1516,6 +1516,124 @@ export const zeileSichtbarAmTag = (zelle, frischGeoeffnet = false) =>
     || (zelle && (clean(zelle.gemeldet) || clean(zelle.abgerechnet) || clean(zelle.funktion))));
 
 // ============================================================
+//  05.09.2026 · S33 — LA BRANCHE WOCHENPLAN DE LA CASCADE DE L'AUSTRITT.
+//
+//  CE QUE LE SCÉNARIO EXIGE (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md, S33,
+//  tableau d'impact, verbatim) :
+//
+//    | Wochenplan | trois cases vidées, les autres intactes |
+//      Kasten B-A2-03, KW40 | Lu/Ma/Me vides ; Do/Fr des autres inchangés |
+//
+//  et, au Verlauf : « une entrée par conséquence, jamais une seule ligne
+//  fourre-tout … `aus_schicht_entfernt` ×3 ».
+//
+//  CE QUE LE CORRECTEUR DE S33 A RENDU EN `offen`, mot pour mot
+//  (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/33.fix.json) :
+//
+//    « la branche WOCHENPLAN … n'existe toujours pas. Le plan vit dans
+//      l'etat de App.jsx … et non dans un repository de module : y toucher
+//      demande une porte propre cote einsatzsteuerung, pas un Edit dans le
+//      composant. C'est le prochain morceau de S33. »
+//
+//  VOICI CETTE PORTE. Elle est PURE : elle ne mute rien, elle ne lit aucun
+//  magasin, elle RÉPOND. L'écran applique et trace — comme `zellenEntscheidung`
+//  répond pour la pose d'un nom et laisse `setP` écrire.
+//
+//  LES TROIS RÈGLES, ET AUCUNE N'EST NOUVELLE :
+//
+//   ① LE PASSÉ NE S'EFFACE PAS. « 62,50 h déjà travaillées en septembre »
+//      doivent survivre au départ — S33 le dit, et S34 en fait tout son
+//      sujet (« la ligne orpheline garde son nom et son montant »). Seules
+//      les cases APRÈS le Stichtag partent. C'est exactement la doctrine de
+//      la branche Unterkunft, écrite le même jour : « le lit se libère À LA
+//      DATE ». Le jour du départ lui-même reste à l'homme : il l'a travaillé.
+//
+//   ② LE POSTE RESTE OUVERT, la personne s'en va. La `funktion` de la case
+//      n'est pas effacée : l'Einsatzleitung doit VOIR ce qu'il y a à
+//      repourvoir. C'est mot pour mot ce que `dupB` fait déjà quand la porte
+//      écarte un nom (App.jsx : « la duplication ne doit pas effacer le
+//      travail à faire, seulement le nom que la porte refuse »).
+//
+//   ③ LA COLONNE `abgerechnet` NE SE TOUCHE PAS. C'est la personne
+//      FACTURÉE, un fait d'argent déjà arrêté (`weekEinsaetze` : « abgerechnet
+//      prime sur gemeldet »). Un départ ne réécrit pas une facture. Elle est
+//      RAPPORTÉE (`abgerechnet`) pour que l'écran puisse la montrer, jamais
+//      vidée.
+//
+//  L'IDENTITÉ SE LIT PAR L'IDENTIFIANT D'ABORD (`maId`), le nom ensuite
+//  (`gleicherName`, n°319/320) : chez deux homonymes, le départ de l'un ne
+//  doit pas vider les cases de l'autre.
+// ============================================================
+/** Le libellé du motif — un seul mot pour un seul fait, cité par la trace
+ *  et par la cellule vidée. */
+export const AUSTRITT_PLAN_GRUND = "Mitarbeiter wurde aus dem Datencenter entfernt";
+
+/** Ce qu'un Austritt emporte au Wochenplan, et ce qu'il laisse.
+ *
+ *  `weeks`      les semaines DÉPLIÉES (forme `unpackWeek`).
+ *  `name`/`maId` la personne qui part — l'identifiant prime.
+ *  `stichtag`   jour du départ, `YYYY-MM-DD` ; les cases de CE jour et
+ *               d'avant restent. Sans lui, RIEN n'est retiré : on ne vide
+ *               pas un plan sur une date qu'on ne connaît pas.
+ *  `gesperrt`   `(isoTag) => bool` — un mois clos ne se touche jamais.
+ *
+ *  Rendu : `{ entfernen, behalten, gesperrt }`, chaque entrée nommant sa
+ *  semaine, son Kasten, son jour, sa ligne, sa Baustelle et sa fonction —
+ *  de quoi écrire UNE ligne de Verlauf par conséquence. */
+export function austrittSchichten(weeks, { name = "", maId = "", stichtag = "",
+  gesperrt = () => false } = {}) {
+  const out = { entfernen: [], behalten: [], gesperrt: [] };
+  const id = clean(maId);
+  const nm = clean(name);
+  const tag0 = String(stichtag || "").slice(0, 10);
+  if ((!id && !nm) || !/^\d{4}-\d{2}-\d{2}$/.test(tag0)) return out;
+  for (const w of weeks || []) {
+    if (!w || !Array.isArray(w.blocks)) continue;
+    w.blocks.forEach((b, block) => {
+      if (!b || !Array.isArray(b.pers)) return;
+      b.pers.forEach((p, pi) => {
+        const perDay = (p && p.perDay) || [];
+        for (let tag = 0; tag < perDay.length; tag++) {
+          const z = perDay[tag];
+          if (!z) continue;
+          // L'identifiant tranche ; le nom ne sert QUE si la case n'en porte
+          // aucun (les cellules écrites avant que `maId` n'existe).
+          const zid = clean(z.maId);
+          const seins = id && zid ? zid === id : (!zid && nm && gleicherName(z.gemeldet, nm));
+          if (!seins || !clean(z.gemeldet)) continue;
+          const d = dayDateVon(w.monday, tag);
+          const datum = d ? new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+            .toISOString().slice(0, 10) : "";
+          const eintrag = { weekTag: w.tag || "", block, tag, pi, datum,
+            baustelle: clean((b.titles || [])[tag]) || clean((b.titles || []).find(Boolean)) || "—",
+            funktion: clean(z.funktion) || null, name: clean(z.gemeldet),
+            // ③ la personne facturée est RAPPORTÉE, jamais effacée.
+            abgerechnet: clean(z.abgerechnet) || null };
+          if (!datum || datum <= tag0) { out.behalten.push(eintrag); continue; }
+          if (gesperrt(datum)) { out.gesperrt.push(eintrag); continue; }
+          out.entfernen.push(eintrag);
+        }
+      });
+    });
+  }
+  return out;
+}
+
+/** Applique UNE conséquence à la semaine dépliée (mutation en place, à
+ *  l'intérieur de l'updater de l'écran). Le poste reste ouvert : seuls le
+ *  nom, son identifiant et la case « mit Auto » partent — la `funktion` et
+ *  la colonne `abgerechnet` restent. Rendu : `true` si quelque chose a
+ *  vraiment changé (l'écran ne trace pas un non-geste). */
+export function austrittZelleLeeren(week, { block, tag, pi }) {
+  const z = week && week.blocks && week.blocks[block]
+    && week.blocks[block].pers && week.blocks[block].pers[pi]
+    && week.blocks[block].pers[pi].perDay && week.blocks[block].pers[pi].perDay[tag];
+  if (!z || !clean(z.gemeldet)) return false;
+  z.gemeldet = ""; z.maId = ""; z.auto = "";
+  return true;
+}
+
+// ============================================================
 //  E3 · U3.1 — LE FALL, ET SA CLÉ QUI NE SE DÉDOUBLE PAS.
 //
 //  Contrat : « DERIVED STABLE KEY (fall:<art>:<baustelle>:<datum>) —

@@ -37,14 +37,24 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   KOORD_ROLLEN, TODO_PRIO,
   gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
-  berichteVon, letzteBerichte, prioInfo,
-  // 04.09.2026 (14 h 32) — l'archive des rapports (Wilfrid).
-  archivierteBerichte, klickbar,
+  letzteBerichte, prioInfo,
+  // 04.09.2026 (14 h 32) — l'archive des rapports (Wilfrid). 05.09 : la liste
+  // courante ET l'archive passent toutes deux par `berichteEingang` (elle
+  // porte le drapeau `archiv`), donc `berichteVon` / `archivierteBerichte`
+  // ne sont plus appelées ICI — elles restent la source de `letzteBerichte`.
+  klickbar,
   // 04.09.2026 (17 h 45) — « un rapport soit journalier soit de la semaine » :
   // ce que COUVRE un rapport, lu par la seule autorité de la maison.
   berichtPeriode,
+  // 05.09.2026 (09 h 05), ordre de Wilfrid — LA BOÎTE DES BERICHTE REÇUS :
+  // elle se classe, se trie, se filtre et se cherche. Le tri et le filtre
+  // vivent dans la logique (`berichteEingang`), l'écran ne fait que porter
+  // les choix — sinon la GF et le Teamleiter trieraient chacun à sa façon.
+  berichteEingang, berichteZaehler, berichtStatus,
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
+import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
+  from "./BerichtEingang.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -458,12 +468,27 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 // période et sa date sont des faits d'écran ; ils se mesurent à l'écran, pas
 // dans le texte du fichier. Ses données arrivent par `ko`, donc le rendu ne
 // demande aucun magasin.
-export function BerichteTab({ ko, toast, akteur = "chefin" }) {
-  const [fRolle, setFRolle] = useState("");
-  const liste = useMemo(() => berichteVon(ko.berichte, fRolle || null), [ko.berichte, fRolle]);
+// `drole` retombe sur `akteur` : App.jsx passe le PROFIL sous ce nom depuis
+// toujours (`akteur={drole}`, l.2789) et les portes d'archive le lisent déjà
+// ainsi. On nomme la chose sans rien casser de l'appelant.
+export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur }) {
+  // ------------------------------------------------------------
+  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « la boîte des Berichte reçus
+  //  se classe : tri, filtre, recherche ».
+  //
+  //  L'écran ne portait qu'UN filtre (l'Abteilung) et aucun tri : onze
+  //  rapports arrivaient dans l'ordre de leur date, sans qu'on puisse isoler
+  //  ce qu'on n'avait pas ouvert. Les quatre choix voyagent maintenant dans un
+  //  seul état, et c'est `berichteEingang` (logic.js) qui filtre et trie —
+  //  l'écran du Teamleiter pose exactement la même question à la même
+  //  fonction.
+  // ------------------------------------------------------------
+  const [f, setF] = useState({ status: "", abteilung: "", sortierung: "datum", suche: "" });
+  const liste = useMemo(() => berichteEingang(ko.berichte, { ...f, archiv: false }), [ko.berichte, f]);
+  const zaehler = useMemo(() => berichteZaehler(ko.berichte), [ko.berichte]);
   const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
   // 04.09.2026 (14 h 32) — l'ARCHIVE : ce qui a été rangé, jamais effacé.
-  const archiv = useMemo(() => archivierteBerichte(ko.berichte, fRolle || null), [ko.berichte, fRolle]);
+  const archiv = useMemo(() => berichteEingang(ko.berichte, { ...f, status: "", archiv: true }), [ko.berichte, f]);
   const [archivOffen, setArchivOffen] = useState(false);
 
   // ------------------------------------------------------------
@@ -495,12 +520,36 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
   //  PÉRIODE et le temps couvert, par l'autorité unique (`berichtPeriode`).
   // ------------------------------------------------------------
   const kopf = (b) => { const p = berichtPeriode(b); return `${rolleLabel(b.abteilung)} · ${tt(p.label)} · ${p.zeitraum}`; };
-  const lesen = (b) => frage({
-    titel: b.titel || tt("Bericht"),
-    text: kopf(b),
-    details: lesenText(b),
-    okLabel: tt("Schließen"),
-  });
+  // ------------------------------------------------------------
+  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « gelesen von <nom> le <date>
+  //  tracé, accusé visible chez l'auteur ». OUVRIR, C'EST LIRE : le rapport
+  //  passe de « neu » à « gelesen » au moment où la boîte s'ouvre, et l'auteur
+  //  reçoit son accusé. On ne demande pas au lecteur de cliquer un second
+  //  bouton pour déclarer qu'il vient de lire — il l'a fait.
+  //  La marque est POSÉE UNE FOIS (`berichtGelesen` est idempotent) : rouvrir
+  //  ne trace rien, ne re-sonne pas, et ne réécrit pas le premier lecteur.
+  //  Best-effort : un droit refusé ou une porte muette n'empêche jamais la
+  //  LECTURE — c'est l'écriture qui est gardée, pas le regard.
+  // ------------------------------------------------------------
+  const lesen = async (b) => {
+    if (ko.berichtGelesen && !b.gelesenAm) {
+      try { await ko.berichtGelesen({ id: b.id, akteur, rolle: drole }); }
+      catch { /* la lecture ne dépend pas de sa marque */ }
+    }
+    return frage({
+      titel: b.titel || tt("Bericht"),
+      text: kopf(b),
+      details: lesenText(b),
+      okLabel: tt("Schließen"),
+    });
+  };
+  /** Le classement d'un rapport lu : « in Bearbeitung », « erledigt »… */
+  const setzeStatus = async (b, status) => {
+    try {
+      await ko.berichtStatusSetzen({ id: b.id, status, akteur, rolle: drole });
+      toast && toast("✓ " + tt("Bericht-Status geändert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
 
   // ------------------------------------------------------------
   //  04.09.2026 (13 h 30) · RÈGLE DE WILFRID — « avant d'effacer quelque
@@ -587,12 +636,13 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
         <div className="sec-h"><span className="sec-n">🗂</span>
           <span className="sec-t">{tt("ALLE BERICHTE")}</span>
           <span className="grow" />
-          <select className="inp no-print gf-filter" value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
-            <option value="">{tt("alle Abteilungen")}</option>
-            {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-          </select>
         </div>
         <div className="sec-b">
+          {/* 05.09.2026 — le classement de la boîte : état, Abteilung, tri,
+              recherche, et le compte par état. Un seul composant, partagé avec
+              le cockpit du Teamleiter (BerichtEingang.jsx). */}
+          <BerichtFilterLeiste f={f} setF={setF} abteilungen={KOORD_ROLLEN}
+            rolleLabel={rolleLabel} zaehler={zaehler} />
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium, §7) :
               bord tireté, icône estompée, texte centré. Le mot ne bouge pas. */}
           {!liste.length &&
@@ -615,8 +665,14 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
                     {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}</b></span>)}
                   </div>
                 )}
+                {/* 05.09.2026 — LA PIÈCE JOINTE et L'ACCUSÉ. Le PDF de la Lage
+                    s'ouvre depuis la ligne ; « gelesen von … » dit qui l'a
+                    ouvert le premier, et l'auteur voit la même phrase. */}
+                <BerichtAnlagen b={b} />
+                <BerichtGelesenZeile b={b} />
                 <div className="kf-lt-akt no-print">
                   <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                  <BerichtStatusAktionen b={b} aktuell={berichtStatus(b)} onStatus={setzeStatus} />
                   {/* 🗂 Archivieren — REVERSIBLE, donc sans question de danger :
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
@@ -696,7 +752,10 @@ function CockpitSkelett() {
 //  Écran — routage par la prop `view`
 // ============================================================
 export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {} }) {
-  const ko = useKoordination();
+  // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : `berichte_lesen` garde la
+  // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
+  // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
+  const ko = useKoordination({ drole: akteur, akteur });
   const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [] });
   if (ko.laedt) return <CockpitSkelett />;
 
