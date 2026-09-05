@@ -1,0 +1,760 @@
+<section class="profil" id="p-unterkunft">
+<h2>🏠 UNTERKUNFT</h2>
+<p class="lead">Depuis la décision du 08.08 (Wilfrid, citée <code>src/lib/roles.js:8-12</code>), Unterkunft n'est plus un écran partagé entre Einsatzleitung/Verwaltung/Fuhrpark : c'est un <b>métier</b> à part entière, satellite d'exploitation de l'Einsatzleitung. Sa fiche de poste, verbatim (<code>roles.js:66</code>) : « Unterkünfte · Belegung &amp; Kapazität · Verträge &amp; Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten ». Son icône 🏠 (<code>roles.js:38</code>), son label « Unterkunft » (<code>roles.js:19</code>). Son menu complet (<code>DISPO_ALLOW.unterkunft</code>, <code>roles.js:194</code>) : <b>unterkunft</b>, <b>fahrgemeinschaft</b> (en lecture — <code>roles.js:192-193</code> : « le départ d'un covoiturage part de l'hébergement actif »), <b>plan</b> (Wochenplan, lecture seule), <b>quartal</b>, <b>bilanz</b> (Wochenbilanz — mais seulement le socle à 5 blocs, jamais le bloc 04 argent : <code>BILANZ_SOCKEL</code>, <code>roles.js:607</code>), <b>monat</b>, <b>postfach</b> (Baustellen-Postfach, lecture), <b>datencenter</b> (lecture), <b>abwesenheiten</b> (un absent libère un lit), <b>msgs</b> (deux sujets seulement : « allgemein » et « problem » — <code>roles.js:644</code>), <b>todos</b>, <b>konto</b>, <b>showroom</b>. Écran d'accueil (<code>DROLE_START.unterkunft</code>, <code>roles.js:319</code>) : la vue <b>unterkunft</b> elle-même — quatre onglets internes (<code>UnterkunftBereich.jsx:92-95</code>) : 📊 <b>Übersicht</b>, 🏠 <b>Unterkünfte</b>, 🏗 <b>Baustellen</b>, 📄 <b>Verträge &amp; Zahlungen</b>. Appareil : web/mobile Disposition comme les treize autres profils, six langues au sélecteur (aucune langue par défaut propre au profil). PIN de démo vide par défaut (<code>ROLLEN_DEF.unterkunft=""</code>, <code>roles.js:7</code>).</p>
+
+<h3>Une journée ordinaire</h3>
+<p>07 h 40 — connexion : l'app pose directement sur <b>Übersicht</b> (<code>startAnsicht</code>, <code>roles.js:319</code>), qui affiche la capacité totale, le loyer du mois (<code>unterkunftImpakt</code>, <code>logic.js:741</code>), les logements vides et les contrats qui expirent sous <code>vertragWarnTage</code> jours (réglé dans l'onglet Verträge, 60 jours par défaut, <code>UnterkunftVertraege.jsx:340</code>). 07 h 45 — un clic sur une carte « Leer-Kosten » ouvre directement l'onglet <b>Unterkünfte</b> sur la maison concernée (<code>oeffneHaus</code>, <code>UnterkunftBereich.jsx:35-36</code>). 08 h 10 — une nouvelle équipe de quatre arrive lundi sur le chantier de Karlsruhe : elle ouvre la carte « Monteurwohnung Rheinhafen », clique <b>+ einquartieren</b> quatre fois, choisit un lit nommé (B1…Bn, <code>bettenListe</code>, <code>logic.js:58</code>) pour chacun. 08 h 25 — la maison prévient d'elle-même : B2 est déjà pris ces nuits-là par quelqu'un d'un autre séjour — un bandeau rouge apparaît sur la ligne, une cloche « Bett doppelt belegt » part au profil Unterkunft, le séjour est écrit quand même (règle 15 : alerte, jamais blocage — <code>repository.js:220-253</code>). 09 h 00 — passage à l'onglet <b>Baustellen</b> : le tableau des besoins dit que Speyer Bf n'a plus de logement couvert pour trois têtes ; une <b>Zuordnung</b> est créée (chantier ↔ maison, nombre de personnes, période). 10 h 30 — cloche entrante : « Zahlung löschen » n'est pas d'ici, mais « Fälligkeit » du contrat de la Pension Bahnblick approche — l'onglet <b>Verträge &amp; Zahlungen</b> montre l'échéancier, un acompte de 900 € est saisi. 14 h 00 — un Mitarbeiter signale depuis SON écran (Profil › Meine Unterkunft › ⚠ Problem melden) que le chauffage est en panne ; la cloche « Unterkunft-Problem » arrive au profil Unterkunft (et à Verwaltung, Einsatzleitung). 16 h 00 — un contrat vient d'être clôturé par erreur trois jours plus tôt : il est rouvert avec un motif, le loyer du mois redevient dû. 17 h 00 — dernier coup d'œil à l'Übersicht : le taux d'occupation global est vérifié avant de fermer.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="unterkunft-anlegen">
+<h4>Unterkünfte › + (Unterkunft anlegen)</h4>
+<dl>
+<dt>Quand</dt><dd>La maison loue un nouveau logement (pension, appartement, container de chantier) pour y placer une équipe.</dd>
+<dt>Avant</dt><dd>Domaine d'écriture <code>unterkunft</code> (<code>SCHREIB_BEREICHE.unterkunft</code>, standard <code>["master","chefin","einsatzleiter","verwaltung","unterkunft"]</code>, <code>roles.js:783</code>) ; sinon le bouton ne s'affiche pas du tout — l'écran se lit toujours, l'action s'efface (<code>darfIchSchreiben</code>, <code>UnterkunftHaeuser.jsx:178,600-628</code>). Le nom est Pflicht.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, formulaire de création (nom, type, adresse, Baustelle, km, places, €/Monat, contrat von/bis, contact, propriétaire, remarques, lits nommés).</li>
+<li>Bouton « anlegen » (aucune boîte <code>frage()</code> pour la création — pas de confirmation, l'écriture est directe).</li>
+<li>Porte <code>unterkunftRepository.anlegen(daten, akteur)</code> (<code>repository.js:69-95</code>).</li>
+<li>Vérifie <code>unterkunftFehler(u)</code> : nom Pflicht, places &gt; 0 si renseignées, coûts ≥ 0 (<code>logic.js:728-733</code>).</li>
+<li>Écrit dans <code>state:unterkunft</code> — la nouvelle maison, <code>belegungen: []</code>, <code>zahlungen: []</code>.</li>
+<li>Trace : <code>domaene:"unterkunft", aktion:"angelegt"</code> → AKTION_LABEL « Angelegt » (<code>aktionen.js:41</code>).</li>
+<li>Aucune cloche à la création (silencieux — pas d'occupant encore concerné).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien d'immédiat — la maison existe mais n'occupe personne. Elle apparaît dans le sélecteur de logement de l'onglet Baustellen (Zuordnungen) et dans le calcul du besoin (<code>bedarfJeBaustelle</code>).</dd>
+<dt>Et ensuite</dt><dd>Ouvre la voie à <b>belegen</b> (occuper) et à <b>Vertrag anlegen</b> (contrat) ; la maison entre dans le calcul de la Statistik (loyers, Konzept 07.08 note 07.08 §7A, <code>UnterkunftBereich.jsx:7</code>).</dd>
+<dt>Bords</dt><dd>Un double clic crée deux maisons distinctes (aucun id déterministe à la création, <code>rid()</code>, <code>repository.js:47-50</code>) — pas de garde anti-doublon ici. Hors ligne : la mutation part par la file du compte (<code>storage.js</code>) et s'envoie au retour du réseau.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:69-95</code>, <code>src/modules/unterkunft/logic.js:728-733</code>, <code>src/modules/unterkunft/components/UnterkunftHaeuser.jsx:206-212</code>, <code>src/lib/roles.js:783</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-aendern">
+<h4>Unterkünfte › ✏️ Ändern</h4>
+<dl>
+<dt>Quand</dt><dd>Une adresse est fausse, une distance change, le loyer est révisé — corriger sans perdre l'historique (n°176, <code>UnterkunftHaeuser.jsx:56-78</code> : « un logement ne se corrigeait jamais »).</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code> (mêmes cinq profils que ci-dessus). Le bouton ne s'affiche pas sans le droit.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, carte de la maison, ✏️ Ändern — ouvre le même jeu de champs que la création.</li>
+<li>Porte <code>unterkunftRepository.aendern(id, patch, akteur)</code> (<code>repository.js:97-118</code>).</li>
+<li>Revalide <code>unterkunftFehler</code> sur l'objet fusionné ; préserve <code>belegungen</code> et <code>zahlungen</code>.</li>
+<li>Écrit le patch, trace <code>aktion:"geaendert"</code> → « Geändert » (<code>aktionen.js:192</code>), <code>details.felder</code> = liste des champs touchés.</li>
+<li>Après écriture : recalcule <code>kapazitaetsBilanz</code> — si la maison n'est plus en débordement, retire silencieusement l'alerte « Kapazität überschritten » (n°315, <code>repository.js:108-116</code>) ; ne pose jamais d'alerte nouvelle depuis ce chemin.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Statistiker/Projektmanager : les loyers recalculés remontent (invalidation croisée <code>["unterkunft"]</code> + <code>["statistik"]</code>, <code>repository.js:52-61</code>). Si la capacité relevée efface un débordement, la cloche « Kapazität überschritten » disparaît chez Unterkunft et Einsatzleitung sans qu'ils l'aient demandé.</dd>
+<dt>Et ensuite</dt><dd>Le km recalculé (bouton 🌍 juste à côté, <code>UnterkunftHaeuser.jsx:586-592</code>) nourrit <code>maBedarfStufe</code> et donc les propositions de covoiturage chez le profil Fahrgemeinschaft.</dd>
+<dt>Bords</dt><dd>Aucune confirmation à l'écriture (pas de <code>frage()</code>) — un clic écrit directement. Mois clos : ce geste-ci ne consulte PAS <code>monatSperrePruefen</code> (seuls les gestes d'argent le font) — modifier une adresse reste possible même sur un mois payé.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:97-118</code>, <code>src/modules/unterkunft/components/UnterkunftHaeuser.jsx:56-78,586-590</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-loeschen">
+<h4>Unterkünfte › 🗑 Löschen</h4>
+<dl>
+<dt>Quand</dt><dd>Un logement n'est plus loué du tout — bail rendu, container reparti.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Le geste n'a AUCUN Papierkorb (contrairement à Fahrgemeinschaft) — la boîte de confirmation le dit noir sur blanc : « Dieser Schritt ist unwiderruflich: die Unterkunft kommt nicht in den Papierkorb. » (<code>UnterkunftHaeuser.jsx:628-644</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, carte de la maison, 🗑 Löschen.</li>
+<li>Boîte <code>frage()</code> — titre exact « Unterkunft wirklich löschen? » (<code>UnterkunftHaeuser.jsx:629</code>), mot à taper « LÖSCHEN », un champ Grund Pflicht, détail exact : « Zuordnungen dieser Unterkunft gehen mit. Verträge &amp; Zahlungen bleiben lesbar — sie sind Buchhaltung. »</li>
+<li>Porte <code>unterkunftRepository.loeschen(id, akteur, grund)</code> (<code>repository.js:142-211</code>).</li>
+<li>Cascade documentée (n°125) : les <b>Zuordnungen</b> de la maison sont SUPPRIMÉES ; les <b>Verträge</b> et <b>Zahlungen</b> restent — « ein Vertrag wird nie gelöscht » (règle 13).</li>
+<li>Trace <code>aktion:"geloescht"</code> → « Gelöscht » (<code>aktionen.js:193</code>), avec le compte de ce qui part (belegungen, vertraege, zuordnungen, zahlungen — comptés, pas effacés pour les deux derniers sauf zuordnungen).</li>
+<li>Retire les cloches devenues sans objet : « Kapazität überschritten » (<code>zieheKapazitaetZurueck</code>), « Belegung ohne Mitarbeiter-Konto » pour chaque occupation emportée, « Zweimal Miete für denselben Kopf » des deux côtés (S53).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Verwaltung/Einsatzleitung : plus rien dans le sélecteur de logement ; les employés qui y dormaient perdent leur carte « MEINE UNTERKUNFT » côté Mitarbeiter.</dd>
+<dt>Et ensuite</dt><dd>La Statistik ne compte plus ce loyer ; le Fahrgemeinschaft-Profil perd cette adresse comme point de départ potentiel (<code>startpunktVon</code>, <code>fahrgemeinschaft/logic.js:551</code>).</dd>
+<dt>Bords</dt><dd>Irréversible — aucune reprise possible, contrairement à tous les autres gestes du module (freigeben, beenden, zahlungLoeschen…) qui ont tous un retour motivé. Sans le mot exact « LÖSCHEN » tapé, le bouton OK reste inerte.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:120-211</code>, <code>src/modules/unterkunft/components/UnterkunftHaeuser.jsx:625-660</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-einquartieren">
+<h4>Unterkünfte › + einquartieren (loger une équipe)</h4>
+<dl>
+<dt>Quand</dt><dd>Un salarié (ou un nom libre) part sur un chantier lundi et doit dormir dans une maison de l'entreprise pour la semaine.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code> — c'est le SEUL des six gestes de cette carte qui, historiquement, passait déjà par la matrice (via la commande <code>unterkunftZuordnen</code>) — les cinq autres appelaient le repository en direct jusqu'à la correction du 03.09 (<code>UnterkunftHaeuser.jsx:153-172</code>). Champ « von » (Beginn) Pflicht.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, carte de la maison, + einquartieren — nom (libre, matché à un Mitarbeiter connu par <code>gleicherName</code>), von/bis, lit (select parmi <code>bettenListe(u)</code>).</li>
+<li>Commande <code>unterkunftZuordnen</code> (<code>befehle.metier.js:165-203</code>) — <code>rechte.fehler("unterkunft", drole)</code>, puis <code>pruefen</code> (unterkunftId, nom ou maId, von tous requis).</li>
+<li>Porte <code>unterkunftRepository.belegen(id, {maId, name, von, bis, bett}, akteur)</code> (<code>repository.js:214-313</code>).</li>
+<li>Calcule <code>bettKonflikte</code> (même lit, mêmes nuits, dans CETTE maison) et <code>hausKonflikte</code> (même personne, mêmes nuits, dans une AUTRE maison — S53) — les deux sont des AVERTISSEMENTS, jamais un refus (règle 15 confirmée par Wilfrid le 04.09).</li>
+<li>Écrit la Belegung dans <code>state:unterkunft</code>. Trace <code>aktion:"belegt"</code> → « Belegt » (<code>aktionen.js:104</code>) ; si conflit de lit, une <b>deuxième</b> ligne <code>aktion:"bett_doppelt_belegt"</code> → « Bett doppelt belegt (Hinweis) » (<code>aktionen.js:605</code>) ; si conflit de maison, <code>aktion:"haus_doppelt_belegt"</code> (pas de libellé dédié — repli littéral « haus doppelt belegt »).</li>
+<li>Cloches : si <code>maId</code> connu, « Unterkunft zugewiesen » au Mitarbeiter (<code>typ:"unterkunft_zugewiesen"</code>, priorité wichtig, avec l'adresse) ; sinon « Belegung ohne Mitarbeiter-Konto » à trois profils (<code>UNTERKUNFT_BELEGUNG_EMPFAENGER=["unterkunft","verwaltung","einsatzleiter"]</code>, <code>repository.js:1353</code>) ; en cas de conflit de lit, « Bett doppelt belegt: &lt;maison&gt; » (wichtig) au profil Unterkunft ; en cas de conflit de maison, « Zweimal Miete für denselben Kopf: &lt;nom&gt; » (wichtig) au profil Unterkunft (S53, <code>repository.js:753-770</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa carte « MEINE UNTERKUNFT » se remplir (adresse, période, contact) dans son Profil. Si aucun compte n'a pu être joint, l'écran affiche un toast rouge « bett doppelt » ou « haus doppelt » à celui qui vient de saisir — S98 : « le même toast pour deux gestes opposés » a été corrigé pour que l'auteur du geste voie lui-même l'avertissement, pas seulement le Verlauf.</dd>
+<dt>Et ensuite</dt><dd>La colonne 🏠 de l'Einsatztabelle (App.jsx) lit cette Belegung ; le profil Fahrgemeinschaft peut proposer cette maison comme point de départ du covoiturage (<code>startpunktVon</code>, préférée à l'adresse privée).</dd>
+<dt>Bords</dt><dd>Un lit déjà pris n'est jamais refusé — le séjour s'écrit quand même. Une personne déjà logée ailleurs les mêmes nuits n'est pas non plus refusée — deux loyers coexistent, signalés. Nom libre sans compte : silence permanent tant que personne ne comble le lien (la cloche « ohne Konto » ne s'éteint QUE si l'occupation disparaît entièrement — n°359).</dd>
+<dt>Sources</dt><dd><code>src/lib/befehle.metier.js:165-203</code>, <code>src/modules/unterkunft/repository.js:213-313</code>, <code>src/modules/unterkunft/logic.js:86-153</code>, <code>src/modules/unterkunft/components/UnterkunftHaeuser.jsx:206-260</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-belegung-datum">
+<h4>Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour)</h4>
+<dl>
+<dt>Quand</dt><dd>Un salarié change de chambre, prolonge son séjour, ou une date saisie était fausse.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code> — les champs de date restent LISIBLES sans le droit (texte), et deviennent des <code>&lt;input type=date&gt;</code> éditables seulement avec le droit (correction du 04.09 : « quatre écritures qui passaient sous le garde »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, tableau des Belegungen de la carte, champ von ou bis, onBlur.</li>
+<li>Porte <code>unterkunftRepository.belegungAendern(id, belegungId, patch, akteur)</code> (<code>repository.js:321-383</code>).</li>
+<li>Refuse si <code>von</code> vide, ou si <code>bis &lt; von</code> (« Ende liegt vor dem Beginn »).</li>
+<li>Recalcule les MÊMES conflits que <code>belegen</code> (lit, maison) — même règle 15.</li>
+<li>Trace <code>aktion:"belegung_geaendert"</code> → « Belegung geändert » (<code>aktionen.js:105</code>), avant/après = période et lit.</li>
+<li>Si le chevauchement disparaît (séjour raccourci), les cloches de conflit s'éteignent DES DEUX CÔTÉS (celle qu'on modifie et son jumeau — S53, <code>raeumeHausDoppelt</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de neuf n'est envoyé au Mitarbeiter pour un simple ajustement de dates (contrairement à <code>belegen</code>) — c'est une correction, pas une nouvelle affectation.</dd>
+<dt>Et ensuite</dt><dd>Modifie directement le calcul du Leerstand et des coûts par tête (<code>kapazitaetsBilanz</code>, <code>kostenJeKopf</code>) vus par le Statistiker.</dd>
+<dt>Bords</dt><dd>La cloche « Belegung ohne Mitarbeiter-Konto » NE s'éteint JAMAIS par ce chemin (n°359, « seule une occupation qui disparaît fait taire la cloche ») : raccourcir ou déplacer un séjour ne prévient toujours pas la personne.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:315-383</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-auszieht-heute">
+<h4>Unterkünfte › ↩ auszieht heute (freigeben)</h4>
+<dl>
+<dt>Quand</dt><dd>Un employé quitte le logement — chantier fini, mutation.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. La Belegung doit avoir un <code>bis</code> vide (encore ouverte).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, ligne de la Belegung, bouton ↩ « auszieht heute » — aucune boîte de confirmation.</li>
+<li>Porte <code>unterkunftRepository.freigeben(id, belegungId, bis, akteur)</code> (<code>repository.js:485-512</code>), <code>bis</code> par défaut = aujourd'hui.</li>
+<li>Refuse si <code>ende &lt; von</code> de la Belegung (« Ende liegt vor dem Beginn »).</li>
+<li>Trace <code>aktion:"freigegeben"</code> → « Freigegeben » (<code>aktionen.js:189</code>), avant = « offen », après = la date.</li>
+<li>Si le départ éteint un chevauchement de maison (S53), retire la cloche correspondante.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le lit redevient libre pour la capacité (<code>kapazitaetsBilanz</code>) ; aucune cloche n'est envoyée au Mitarbeiter pour ce geste précis.</dd>
+<dt>Et ensuite</dt><dd>Libère le lit pour un nouvel « einquartieren » ; le loyer proraté s'arrête au jour du départ (<code>naechteImMonat</code>).</dd>
+<dt>Bords</dt><dd>La cloche « Belegung ohne Mitarbeiter-Konto », si elle existait, SURVIT (n°359 — clore un séjour ne prévient pas rétroactivement la personne).</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:480-512</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-auszug-zuruecknehmen">
+<h4>Unterkünfte › ↺ Auszug zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Le départ a été enregistré par erreur — l'homme dort encore là.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. La Belegung doit être close (<code>bis</code> non vide) ; sinon geste idempotent, aucune trace (<code>repository.js:528</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, ligne de la Belegung close, bouton ↺.</li>
+<li>Boîte <code>frage()</code> — titre exact « Auszug zurücknehmen — warum? (Pflicht) » (<code>UnterkunftHaeuser.jsx:524</code>), Grund Pflicht.</li>
+<li>Porte <code>unterkunftRepository.belegungWiederOeffnen(id, belegungId, grund, akteur)</code> (<code>repository.js:523-540</code>).</li>
+<li>Verrou du mois clos : le mois de l'ancien <code>bis</code> ne doit pas être fermé (« Auszug zurücknehmen nicht mehr möglich »).</li>
+<li>Trace <code>aktion:"belegung_wieder_geoeffnet"</code> → « Belegung wieder geöffnet » (<code>aktionen.js:397</code>), motif obligatoire dans le Verlauf.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le lit redevient occupé pour la capacité — un tiers qui aurait pris ce lit entretemps recevrait un avertissement de conflit au prochain geste.</dd>
+<dt>Et ensuite</dt><dd>Rallume le loyer proraté du mois pour cette occupation.</dd>
+<dt>Bords</dt><dd>Refus si le mois du terme effacé est clos (« Erst den Monatsabschluss öffnen »).</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:514-540</code>, <code>src/modules/unterkunft/components/UnterkunftHaeuser.jsx:518-533</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-zahlung-erfassen-legacy">
+<h4>Unterkünfte › 💶 Zahlung erfassen (encaissement rapide)</h4>
+<dl>
+<dt>Quand</dt><dd>Un loyer (ou le solde d'un loyer) vient d'être payé par virement/espèces et doit être pointé sur-le-champ, depuis la carte de la maison.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Le montant proposé n'est plus le loyer entier mais le RESTE du mois (<code>restMieteFuerMonat</code>, correction S54 — « ne plus jamais reproposer le loyer entier sur un mois déjà réglé »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, carte, 💶 Zahlung erfassen — mois pré-rempli, montant = reste dû.</li>
+<li>Porte <code>unterkunftZahlungRepository.erfassen(id, {betrag, bezahltAm, notiz}, akteur)</code> — l'encaissement passe désormais par la porte qui COMPTE (l'échéance §5D), plus par le legacy <code>zahlungErfassen</code> de la maison (S54).</li>
+<li>Le paiement S'AJOUTE au montant déjà versé — jamais un remplacement (« un acompte fait un Teilbezahlt »).</li>
+<li>Trace <code>aktion:"zahlung_erfasst"</code> → « Zahlung erfasst » (<code>aktionen.js:359</code> zone).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Verwaltung : le statut de l'échéance passe à « Bezahlt » ou « Teilbezahlt » dans l'échéancier de l'onglet Verträge.</dd>
+<dt>Et ensuite</dt><dd>Nourrit directement <code>zahlungsStand</code>/<code>zahlungStatus</code> — les KPI de l'Übersicht.</dd>
+<dt>Bords</dt><dd>Aucun garde de mois clos sur CET encaissement précis (l'ajout d'argent reste possible ; c'est sa SUPPRESSION ou sa CORRECTION qui sont verrouillées sur mois clos).</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/components/UnterkunftHaeuser.jsx:588-601</code>, <code>src/modules/unterkunft/repository.js:1170-1186</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-zahlung-loeschen-legacy">
+<h4>Unterkünfte › × (Zahlung löschen, legacy)</h4>
+<dl>
+<dt>Quand</dt><dd>Une ligne de paiement a été saisie par erreur sur la carte de la maison.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Motif Pflicht — « eine kassierte Miete verschwindet nie stumm » (<code>repository.js:468</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkünfte, carte, badge de paiement, ×.</li>
+<li>Boîte <code>frage()</code> — titre exact « Zahlung löschen — warum? (Pflicht, bleibt im Verlauf) » (<code>UnterkunftHaeuser.jsx:567</code>).</li>
+<li>Porte <code>unterkunftRepository.zahlungLoeschen(id, zahlungId, akteur, grund)</code> (<code>repository.js:463-478</code>).</li>
+<li>Verrou du mois clos sur le mois de la Zahlung.</li>
+<li>Trace <code>aktion:"zahlung_geloescht"</code> → « Zahlung gelöscht » (<code>aktionen.js:360</code>), <code>vorher</code> = montant + date.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Verwaltung : le loyer du mois redevient (partiellement) dû dans le Zahlungsstand.</dd>
+<dt>Et ensuite</dt><dd>Le Verlauf garde le montant effacé — rien n'est perdu du chiffre, seule l'écriture disparaît.</dd>
+<dt>Bords</dt><dd>Refus si le mois est clos ; refus si aucun motif.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:454-478</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-zuordnung-anlegen">
+<h4>Baustellen › + Zuordnung anlegen</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier a besoin de N têtes logées dans une maison précise, sur une période — la décision de répartition Baustelle↔Unterkunft.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Baustelle, von, geplant (≥0) Pflicht ; si des parts manuelles (<code>anteilProzent</code>) existent déjà pour la maison, leur somme doit rester exactement 100 % (Q24, <code>anteilSummeFehler</code>, <code>logic.js:1352</code>) — sinon refus.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Baustellen, formulaire (unterkunftId, baustelle, von/bis, geplant, tatsächlich).</li>
+<li>Porte <code>unterkunftZuordnungRepository.anlegen(daten, akteur)</code> (<code>repository.js:846-876</code>).</li>
+<li><code>zuordnungFehler</code> (baustelle, von, bis≥von, geplant≥0), puis <code>anteilSummeFehler</code> si des parts manuelles coexistent.</li>
+<li>Écrit dans <code>state:unterkunft_zuordnungen</code>. Trace <code>aktion:"zuordnung_angelegt"</code> → « Zuordnung angelegt » (<code>aktionen.js:424</code>).</li>
+<li>Vérifie la capacité (<code>pruefeKapazitaet</code>) — si dépassée, cloche « Kapazität überschritten: &lt;maison&gt; » à <code>UNTERKUNFT_KAPAZITAET_EMPFAENGER=["unterkunft","einsatzleiter"]</code> (priorité warnung).</li>
+<li>Cloche « Unterkunft zugeordnet: &lt;baustelle&gt; » à <code>UNTERKUNFT_ZUORDNUNG_EMPFAENGER=["unterkunft","einsatzleiter"]</code> (info).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Einsatzleitung : la couverture du besoin change dans son propre tableau des besoins par chantier.</dd>
+<dt>Et ensuite</dt><dd>Nourrit <code>aufteilungJeBaustelle</code> — la répartition du loyer entre chantiers vue par le Statistiker/Projektmanager.</dd>
+<dt>Bords</dt><dd>Dépasser la capacité N'EST PAS refusé — alerte seulement (règle 15).</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:840-876</code>, <code>src/modules/unterkunft/logic.js:1336-1364</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-zuordnung-beenden">
+<h4>Baustellen › ⏹ Zuordnung beenden</h4>
+<dl>
+<dt>Quand</dt><dd>Le chantier n'a plus besoin de cette maison (fin de mission, effectif retiré).</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Motif Pflicht (règle du 04.09, audit A2-19).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Baustellen, ligne de la Zuordnung, ⏹.</li>
+<li>Boîte <code>frage()</code> — titre exact « Zuordnung beenden? » (<code>UnterkunftZuordnungen.jsx:83</code>), détail : « Eine beendete Zuordnung trägt keinen Anteil der Miete mehr — die Baustelle zahlt nichts mehr für dieses Haus, das Haus steht in der Statistik leer. »</li>
+<li>Porte <code>unterkunftZuordnungRepository.beenden(id, bis, akteur, grund)</code> (<code>repository.js:901-931</code>).</li>
+<li>Garde la même règle que <code>zuordnungFehler</code> (fin ≥ début) ; conserve <code>beendetVorherBis</code> pour le retour.</li>
+<li>Trace <code>aktion:"zuordnung_beendet"</code> → « Zuordnung beendet » (<code>aktionen.js:425</code>).</li>
+<li>Recalcule la capacité — ce chemin ne peut que RETIRER du bilan, jamais poser d'alerte neuve.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Statistiker : le chantier cesse instantanément de porter sa part de loyer ; le Leerstand de la maison augmente.</dd>
+<dt>Et ensuite</dt><dd>Se voit dans la liste « Beendete Zuordnungen » de l'écran, avec son ↺.</dd>
+<dt>Bords</dt><dd>Réversible via « wieder öffnen ». Argent réel : une clôture sur la mauvaise carte déplace silencieusement des euros d'un chantier vers le compte général si non corrigée.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:900-931</code>, <code>src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:64-91</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-zuordnung-wieder-oeffnen">
+<h4>Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)</h4>
+<dl>
+<dt>Quand</dt><dd>Une clôture était une erreur, ou le besoin renaît sur cette même maison.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Motif Pflicht ; mois du terme effacé non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Baustellen, section « Beendete Zuordnungen ».</li>
+<li>Boîte <code>frage()</code> — titre exact « Zuordnung wieder öffnen — warum? (Pflicht) » (<code>UnterkunftZuordnungen.jsx:100</code>).</li>
+<li>Porte <code>unterkunftZuordnungRepository.wiederOeffnen(id, grund, akteur)</code> (<code>repository.js:955-990</code>).</li>
+<li>Restaure le <code>bis</code> exact d'avant la clôture (<code>beendetVorherBis</code>) — ne réécrit pas l'histoire.</li>
+<li>Revalide <code>anteilSummeFehler</code> — rouvrir ne peut pas faire dépasser 100 % à la maison.</li>
+<li>Trace <code>aktion:"zuordnung_wieder_geoeffnet"</code> → « Zuordnung wieder geöffnet » (<code>aktionen.js:621</code>).</li>
+<li>Cloche « Unterkunft-Zuordnung wieder offen: &lt;baustelle&gt; » (wichtig) aux mêmes deux profils.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le chantier recommence à porter sa part de loyer ; la capacité peut redevenir en débordement (seul chemin qui recrée cette alerte hors <code>anlegen</code>/<code>aendern</code>).</dd>
+<dt>Et ensuite</dt><dd>Le message de succès nomme l'effet exact : « die Baustelle trägt ihren Anteil wieder ».</dd>
+<dt>Bords</dt><dd>Refus si le mois est clos ; refus si la somme des parts dépasserait 100 %.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:933-990</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-vertrag-anlegen">
+<h4>Verträge › + Vertrag anlegen</h4>
+<dl>
+<dt>Quand</dt><dd>Un bail est signé avec un propriétaire pour une maison déjà créée.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Vertragsbeginn Pflicht, montant ≥ 0.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Verträge, formulaire (partenaire, von/bis, betrag, nebenkosten, kaution, zyklus, Kündigungsfrist).</li>
+<li>Porte <code>unterkunftVertragRepository.anlegen(daten, akteur)</code> (<code>repository.js:1005-1024</code>).</li>
+<li><code>vertragFehler</code> : début Pflicht, fin ≥ début, montant ≥ 0.</li>
+<li>Trace <code>aktion:"vertrag_angelegt"</code> → « Vertrag angelegt » (<code>aktionen.js:341</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le loyer affiché sur la carte de la maison (Unterkünfte) devient celui du CONTRAT, pas le champ libre <code>kostenMonat</code> (n°100/n°253 : « le contrat fait foi »).</dd>
+<dt>Et ensuite</dt><dd>Permet « Zahlungsplan erzeugen » (générer l'échéancier) et détermine <code>vertragsHinweis</code> (les alertes d'expiration de l'Übersicht).</dd>
+<dt>Bords</dt><dd>Aucune limite au nombre de contrats par maison — l'écran n'empêche pas d'en créer un deuxième qui se chevauche.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:995-1024</code>, <code>src/modules/unterkunft/logic.js:1365-1371</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-vertrag-beenden">
+<h4>Verträge › ⏹ Vertrag beenden</h4>
+<dl>
+<dt>Quand</dt><dd>Le bail se termine — préavis donné, logement rendu.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. « Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar » (règle 13).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Verträge, boîte <code>frage()</code> — titre exact « Vertrag beenden? » (<code>UnterkunftVertraege.jsx:56</code>).</li>
+<li>Porte <code>unterkunftVertragRepository.beenden(id, bis, akteur, grund)</code> (<code>repository.js:1091-1119</code>).</li>
+<li><code>status:"Beendet"</code>, garde <code>beendetVorherBis</code>. Trace <code>aktion:"vertrag_beendet"</code> → « Vertrag beendet » (<code>aktionen.js:342</code>).</li>
+<li>Cloche « Unterkunft-Vertrag beendet » (info) à <code>UNTERKUNFT_VERTRAG_EMPFAENGER=["unterkunft","verwaltung"]</code>, nommant le contrat (jamais l'UUID nu — n°328).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le loyer mensuel affiché retombe à 0 pour les mois suivants (<code>monatsKostenAm</code>) — c'est le TERME qui fait autorité sur le montant depuis le n°253.</dd>
+<dt>Et ensuite</dt><dd>La maison peut apparaître comme « Leer-Kosten » nulle dans l'Übersicht si aucun autre contrat ne couvre.</dd>
+<dt>Bords</dt><dd>Une fin antérieure au début du contrat est refusée (garde ajoutée le 03.09, R13/A5) — sinon la dette déjà planifiée s'évaporait silencieusement.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:1091-1119</code>, <code>src/modules/unterkunft/components/UnterkunftVertraege.jsx:50-70</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-vertrag-wieder-oeffnen">
+<h4>Verträge › ↺ Vertrag wieder öffnen</h4>
+<dl>
+<dt>Quand</dt><dd>Un contrat a été clôturé par erreur — le loyer dû retombait à 0 sans raison.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Motif Pflicht ; mois du terme effacé non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Verträge, boîte <code>frage()</code> — titre exact « Vertrag wieder öffnen — warum? (Pflicht) » (<code>UnterkunftVertraege.jsx:157</code>).</li>
+<li>Porte <code>unterkunftVertragRepository.wiederOeffnen(id, grund, akteur)</code> (<code>repository.js:1060-1089</code>).</li>
+<li><code>status</code> redevient « Aktiv », <code>bis</code> restauré depuis <code>beendetVorherBis</code>.</li>
+<li>Trace <code>aktion:"vertrag_wieder_geoeffnet"</code> → « Vertrag wieder geöffnet » (<code>aktionen.js:588</code>).</li>
+<li>Cloche « Unterkunft-Vertrag wieder geöffnet » (wichtig) aux mêmes deux profils.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le loyer mensuel redevient dû immédiatement pour la Statistik/Verwaltung.</dd>
+<dt>Et ensuite</dt><dd>Rien de spécial — le contrat reprend sa vie normale (échéancier, encaissements).</dd>
+<dt>Bords</dt><dd>Refus si le mois du <code>bis</code> effacé est clos.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:1042-1089</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-zahlung-korrigieren">
+<h4>Verträge › Gezahlten Betrag korrigieren</h4>
+<dl>
+<dt>Quand</dt><dd>Un montant encaissé a été mal saisi (1.500 € tapé au lieu de 150 €).</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Motif Pflicht — « ein Euro ändert sich nie stumm ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Verträge, échéancier, boîte <code>frage()</code> — titre « Gezahlten Betrag korrigieren » (<code>UnterkunftVertraege.jsx:123</code>) puis « Warum wird der Betrag korrigiert? (Pflicht) » (<code>:133</code>).</li>
+<li>Porte <code>unterkunftZahlungRepository.korrigieren(id, patch, grund, akteur)</code> (<code>repository.js:1217-1246</code>).</li>
+<li>Corrige UNIQUEMENT <code>betragIst</code>, <code>bezahltAm</code>, <code>monat</code> — jamais le Soll (qui vient du contrat).</li>
+<li>Verrou du mois clos sur l'ancien ET le nouveau mois si changé.</li>
+<li>Trace <code>aktion:"zahlung_korrigiert"</code> → « Zahlung korrigiert » (<code>aktionen.js:590</code>), avant/après chiffrés.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Verwaltung : le Zahlungsstand de la maison reflète immédiatement le bon montant.</dd>
+<dt>Et ensuite</dt><dd>Aucune notification — c'est une correction technique, pas un fait nouveau.</dd>
+<dt>Bords</dt><dd>Non-geste silencieux si rien ne change réellement (aucune trace posée).</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:1200-1246</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-faelligkeit-loeschen">
+<h4>Verträge › 🗑 Fälligkeit löschen</h4>
+<dl>
+<dt>Quand</dt><dd>Une échéance a été générée ou saisie par erreur.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. Motif Pflicht.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Verträge, échéancier, boîte <code>frage()</code> — titre « Fälligkeit löschen — warum? (Pflicht) » (<code>UnterkunftVertraege.jsx:145</code>).</li>
+<li>Porte <code>unterkunftZahlungRepository.loeschen(id, akteur, grund)</code> (<code>repository.js:1255-1269</code>).</li>
+<li>Verrou du mois clos, trace <code>aktion:"zahlung_geloescht"</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'échéance disparaît de l'échéancier — une dette qui disparaît.</dd>
+<dt>Et ensuite</dt><dd>Un nouveau plan peut être régénéré (id déterministe <code>uz:&lt;vertragId&gt;:&lt;monat&gt;</code>, jamais de doublon).</dd>
+<dt>Bords</dt><dd>Refus si le mois est clos.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:1248-1269</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-regeln">
+<h4>Verträge › Regeln einstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Ajuster les seuils du module — à quelle distance un chantier a « besoin » d'un logement, le seuil de sous-occupation qui déclenche une alerte, le nombre de jours avant un contrat qui fait alerter.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>. <code>bedarfAbStufe</code> ∈ {fern, mittel}, <code>warnAuslastung</code> ∈ ]0,1], <code>vertragWarnTage</code> &gt; 0.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Verträge, panneau Regeln.</li>
+<li>Porte <code>unterkunftRegelnRepository.setzen(patch, akteur)</code> (<code>repository.js:1277-1296</code>).</li>
+<li>Trace <code>aktion:"regeln_geaendert"</code> → « Regeln geändert » (<code>aktionen.js:281</code>), JSON avant/après.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Tout le module recalcule instantanément : l'Übersicht, les alertes de contrat, le tableau des besoins par chantier.</dd>
+<dt>Et ensuite</dt><dd>Rien n'est notifié — c'est un réglage silencieux, effet immédiat sur les prochains calculs.</dd>
+<dt>Bords</dt><dd>Refus si une valeur sort de sa plage.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:1274-1296</code>, <code>src/modules/unterkunft/components/UnterkunftVertraege.jsx:160-175,335-360</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-schwarzes-brett">
+<h4>Mitteilungen › Schwarzes Brett — Veröffentlichen</h4>
+<dl>
+<dt>Quand</dt><dd>Une information logement doit atteindre toute la maison — le plan des lits d'un nouveau logement, par exemple (scénario S72 cité par le code).</dd>
+<dt>Avant</dt><dd>Domaine dédié <code>anschlaege</code> (distinct de « msgs ») — <b>Unterkunft EST dans la liste standard</b> (<code>SCHREIB_BEREICHE.anschlaege.standard</code>, <code>roles.js:845-846</code> : « unterkunft — S72 : Hanna y ajoute le plan des lits »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Mitteilungen (vue <code>msgs</code>), section Schwarzes Brett, champ Titel + bouton Veröffentlichen.</li>
+<li>Le droit est vérifié par <code>darfSchreiben("anschlaege", drole)</code> — indépendant du nombre de sujets de messagerie lus (correction du 05.09 : publier n'était PAS un droit propre avant cette date, c'était un effet de bord de <code>allTopics</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Tous les profils qui ouvrent Mitteilungen voient l'Aushang.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/lib/roles.js:813-846</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="unterkunft-msgs">
+<h4>Mitteilungen › fils « Allgemein » et « Problem »</h4>
+<dl>
+<dt>Quand</dt><dd>Un échange direct avec un salarié ou un autre profil au sujet d'un logement.</dd>
+<dt>Avant</dt><dd><code>ROLE_TOPICS.unterkunft=["allgemein","problem"]</code> (<code>roles.js:644</code>) — deux fils seulement, JAMAIS le fil « lohn » (paie), « kraftstoff », « material » ni « ln ».</dd>
+<dt>Étapes</dt><dd><ol><li>Écran Mitteilungen, sélection du fil, saisie, envoi — mécanique commune à tous les profils.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le destinataire reçoit le message dans son propre fil, filtré à ses sujets à lui.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Avant le 03.09, un profil comme celui-ci lisait par erreur les SIX fils (dont la paie de chaque salarié) faute d'être nommé dans la table — corrigé (n°307-ère).</dd>
+<dt>Sources</dt><dd><code>src/lib/roles.js:621-645</code>.</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Éditer l'Einsatztabelle</b> (Wochenplan) : il la voit (<code>plan</code> ∈ STATS_BASE) mais <code>DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"]</code> ne le cite pas (<code>roles.js:546</code>) — les champs restent en lecture seule.</li>
+<li><b>Écrire dans le Baustellen-Postfach / Dateien</b> : il voit <code>postfach</code>/<code>datencenter</code> (STATS_BASE) mais n'est pas dans <code>SCHREIB_BEREICHE.dateien.standard</code> — le commentaire du 03.09 le nomme explicitement : « les cinq profils qui VOIENT le Postfach sans y écrire … unterkunft … n'y entrent pas » (<code>roles.js:807-809</code>).</li>
+<li><b>Lire le bloc 04 (argent) de la Wochenbilanz</b> : <code>BILANZ_SECS.unterkunft = BILANZ_SOCKEL</code> = <code>["01","02","03","05","09"]</code> (<code>roles.js:607</code>) — jamais le bloc carburant/argent.</li>
+<li><b>Décider seul un Nachtrag, une paie, un carburant</b> : aucun de ces domaines (<code>nachtrag</code>, <code>lohn</code>, <code>kraftstoff</code>) ne le liste.</li>
+<li><b>Toucher au Fuhrpark ou à la Fahrgemeinschaft</b> : il VOIT <code>fahrgemeinschaft</code> (menu) mais n'a pas de domaine d'écriture dessus — <code>SCHREIB_BEREICHE.fahrgemeinschaft.standard</code> ne le cite pas (<code>roles.js:784</code> : master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft).</li>
+<li><b>Changer les Schreibrechte de qui que ce soit</b> : <code>DARF_RECHTE_AENDERN=["master","chefin","teamleiter"]</code> (<code>roles.js:885</code>) — Unterkunft n'y figure pas.</li>
+<li><b>Lire le Diagnose système</b> : réservé à l'Administrator, hors matrice.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table><tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Mitarbeiter</td><td>Cloche « Unterkunft zugewiesen » (adresse + période) quand il l'einquartiert</td><td>« Problem melden » (chauffage, clés, place) depuis SON écran Profil › Meine Unterkunft</td><td>Cloche <code>typ:"unterkunft_zugewiesen"</code> / <code>unterkunft_problem</code>, vue <code>unterkunft</code></td></tr>
+<tr><td>Einsatzleitung</td><td>Cloches Kapazität, Zuordnung, Belegung ohne Konto (co-destinataire sur presque tout)</td><td>Le besoin par chantier (planEintraege issu du Wochenplan qu'elle édite)</td><td>Cloches partagées + lecture croisée <code>plan</code></td></tr>
+<tr><td>Verwaltung</td><td>Cloches Zahlung, Vertrag, Belegung ohne Konto</td><td>Co-écriture sur le domaine <code>unterkunft</code> (elle tient aussi les contrats)</td><td>Domaine partagé <code>SCHREIB_BEREICHE.unterkunft</code></td></tr>
+<tr><td>Fahrgemeinschaft</td><td>Rien directement — mais ses maisons servent de point de départ (<code>startpunktVon</code>)</td><td>Rien directement</td><td>Lecture croisée du menu <code>unterkunft</code></td></tr>
+<tr><td>Statistiker / Projektmanager</td><td>Aucune cloche directe</td><td>Aucune</td><td>Invalidation de requête <code>["statistik"]</code> à chaque écriture — les loyers/répartitions se recalculent</td></tr>
+<tr><td>Geschäftsführung / Master</td><td>Aucune cloche directe</td><td>Verrou du Monatsabschluss (mois clos) qui bloque ses gestes d'argent</td><td>Porte <code>abschlussRepository.istGeschlossen</code></td></tr>
+</table>
+</section>
+
+<section class="profil" id="p-fahrgemeinschaft">
+<h2>🚗 FAHRGEMEINSCHAFT</h2>
+<p class="lead">Deuxième satellite d'exploitation de l'Einsatzleitung depuis le 08.08 (<code>roles.js:195-198</code>). Fiche de poste (<code>roles.js:67</code>) : « Fahrgemeinschaften vorschlagen &amp; bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen) ». Icône 🚗 (<code>roles.js:38</code>). Menu complet (<code>DISPO_ALLOW.fahrgemeinschaft</code>, <code>roles.js:199</code>) : <b>fahrgemeinschaft</b>, <b>unterkunft</b> (lecture — le point de départ), <b>plan</b>, <b>quartal</b>, <b>bilanz</b> (socle seul, jamais le bloc argent), <b>monat</b>, <b>postfach</b>, <b>datencenter</b>, <b>fzliste</b> et <b>fzzuord</b> (Fahrzeugliste et Zuordnung Auto↔MA, en LECTURE — <code>FUHRPARK_SCHREIBT</code> ne le cite pas), <b>abwesenheiten</b>, <b>msgs</b> (deux sujets : allgemein, problem — <code>roles.js:644</code>), <b>todos</b>, <b>konto</b>, <b>showroom</b>. Écran d'accueil (<code>DROLE_START.fahrgemeinschaft</code>, <code>roles.js:320</code>) : la vue <b>fahrgemeinschaft</b> elle-même — cinq onglets internes (<code>FahrgemeinschaftBereich.jsx:2-9</code>) : ① <b>Vorschläge</b>, ② <b>Fahrten</b>, ③ <b>Nicht optimiert</b>, ④ <b>Probleme</b>, ⑤ <b>Statistik</b>. Module géré « à deux mains » avec le Fuhrpark (véhicules) et l'Einsatzleitung (planning) — la file sérialisée du magasin <code>state:fahrgemeinschaften</code> empêche que deux profils s'écrasent.</p>
+
+<h3>Une journée ordinaire</h3>
+<p>07 h 00 — connexion, atterrit sur <b>Vorschläge</b> pour le jour même. L'écran confronte d'abord automatiquement les Fahrgemeinschaften confirmées d'hier au plan d'aujourd'hui (<code>aktualitaetPruefen</code>, à l'ouverture) — un trajet dont le conducteur n'a finalement pas de Schicht ce jour passe en « Problem ». 07 h 10 — choix du chantier « Speyer Bf » dans le sélecteur, clic « Analyse aktualisieren ✓ » : l'app calcule qui pourrait covoiturer (même Baustelle, adresses proches, horaires compatibles ±60 min) et affiche 2 propositions avec économie chiffrée (km, litres, €). 07 h 15 — « Bestätigen » sur la première, un formulaire demande le Treffpunkt et l'heure de départ ; validé, le conducteur et les deux passagers reçoivent chacun une cloche « Fahrgemeinschaft bestätigt » avec le point de rencontre (jamais l'adresse privée de l'autre). 07 h 40 — la Durchführung du matin constate qu'un des conducteurs prévus n'a pas honoré sa Schicht : la porte <code>fahrerAusgefallen</code> (appelée par le module Durchführung, pas par ce profil) marque le trajet « Fahrer fehlt » et sonne « Fahrer fehlt — Schicht nicht durchgeführt » au profil Fahrgemeinschaft. 08 h 00 — 🔁 « Fahrer wechseln » : un remplaçant est choisi, son permis est revérifié pour LA date du trajet, tous les intéressés sont reprévenus. 09 h 30 — onglet <b>Fahrten</b> : une Fahrt manuelle est créée pour Karlsruhe avec un deuxième véhicule — motif exigé car un premier roule déjà vers ce chantier ce jour-là (Bloc 25). 11 h 00 — une Fahrt saisie sur la mauvaise date est supprimée puis restaurée depuis le <b>Papierkorb</b> avec son motif. 14 h 00 — onglet <b>Probleme</b> : une adresse mal saisie est « geklärt ». 16 h 30 — onglet <b>Statistik</b> : comparaison estimé/réel de la semaine, ajustement du seuil « Umweg-Grenze (km) » dans les Regeln.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="fg-analyse">
+<h4>Vorschläge › Analyse aktualisieren (calcul des propositions)</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque matin (ou après un changement de plan), pour un chantier donné : qui pourrait partager une voiture aujourd'hui.</dd>
+<dt>Avant</dt><dd>Lecture seule — l'analyse est un CALCUL, pas une écriture métier soumise à <code>darfSchreiben</code> ; mais son résultat (<code>speichern</code>) écrit dans <code>state:fahrgemeinschaft_vorschlaege</code>, et l'écran n'affiche le bouton qu'à qui a le menu <code>fahrgemeinschaft</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Vorschläge, sélection du chantier, bouton « Analyse aktualisieren ✓ ».</li>
+<li><code>fgAnalyse({datum, baustelle, mitarbeiter, unterkuenfte, fuehrerscheine, zuordnungen, fahrzeuge, fahrten, regeln, dist, sperreFn, fruehereFahrgemeinschaften})</code> (<code>logic.js:716</code>) — croise le plan du jour, le point de départ de chacun (Unterkunft &gt; domicile — <code>startpunktVon</code>, <code>logic.js:551</code>), les permis valides à LA date, la flotte disponible.</li>
+<li>Écrit via <code>fgVorschlagRepository.speichern({datum, baustelle, vorschlaege}, akteur)</code> (<code>repository.js:520-556</code>) — remplace TOUS les Vorschläge de ce jour × chantier (id déterministe <code>fgv:&lt;datum&gt;:&lt;baustelle&gt;:&lt;fahrer&gt;</code>, un refresh remplace, n'empile pas).</li>
+<li>Trace <code>aktion:"vorschlaege_berechnet"</code> → « Vorschläge berechnet » (<code>aktionen.js:346</code>).</li>
+<li>Cloche « Fahrgemeinschaft möglich: &lt;chantier&gt; » (info) à <code>FG_VORSCHLAG_EMPFAENGER=["fahrgemeinschaft","einsatzleiter"]</code>, avec l'économie km du premier Vorschlag.</li>
+<li>Les adresses non géolocalisables produisent un problème « Adresse prüfen » nominatif, notifié à la Verwaltung (<code>ziel:{view:"stamm"}</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Einsatzleitung : les mêmes propositions apparaissent dans son propre onglet.</dd>
+<dt>Et ensuite</dt><dd>Ouvre la voie à <b>Bestätigen</b> ou <b>Ablehnen</b> sur chaque proposition.</dd>
+<dt>Bords</dt><dd>Un chantier sans besoin ce jour-là ne produit rien (« nichts mehr offen », liste vide qui nettoie l'ancien calcul).</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/logic.js:716-1020</code>, <code>src/modules/fahrgemeinschaft/repository.js:520-556</code>, <code>src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:105-135</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-bestaetigen">
+<h4>Vorschläge › ✓ Bestätigen</h4>
+<dl>
+<dt>Quand</dt><dd>Une proposition calculée convient — le covoiturage devient réel.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code> (<code>rechte.fehler("fahrgemeinschaft", drole)</code>). Les Schichten concernées doivent être CONFIRMÉES (§4 : « unbestätigte Schichten font des SIMULATIONS — jamais intégrées définitivement ») ; le véhicule choisi doit pouvoir rouler (TÜV, pas au garage) ; le Vorschlag ne doit pas être périmé depuis son calcul (<code>fgAktualitaet</code>) ; ni le conducteur ni un passager ne doit déjà être dans une AUTRE Fahrgemeinschaft confirmée du même jour (règles 9/10, <code>pruefeKollision</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Vorschläge, carte de la proposition, ✓ Bestätigen — un mini-formulaire demande Treffpunkt et heure de départ.</li>
+<li>Commande <code>fahrgemeinschaftBestaetigen</code> (<code>befehle.metier.js:99-113</code>) → porte <code>fahrgemeinschaftenRepository.bestaetigen(daten, akteur)</code> (<code>repository.js:583-628</code>).</li>
+<li><code>fgFehler</code>, refus si simulation, <code>fahrzeugPruefen</code>, <code>fgAktualitaet</code> si le plan est fourni, <code>pruefeKollision</code>.</li>
+<li>Écrit dans <code>state:fahrgemeinschaften</code>, <code>status:"Bestätigt"</code> — retire les adresses privées (§12 : ne transporte QUE le Treffpunkt).</li>
+<li>Le Vorschlag source est retiré de la file des propositions (<code>fgVorschlagRepository.entfernen</code>).</li>
+<li>Trace <code>aktion:"bestaetigt"</code> → « Bestätigt » (<code>aktionen.js:110</code>).</li>
+<li>Cloche « Fahrgemeinschaft bestätigt — du fährst » (wichtig) au conducteur, « Fahrgemeinschaft bestätigt » (wichtig) à chaque passager (véhicule/Treffpunkt), « Fahrgemeinschaft bestätigt » (info) aux profils <code>FG_BESTAETIGUNG_EMPFAENGER=["fahrgemeinschaft","einsatzleiter"]</code>, et au Fuhrpark si un véhicule de service est engagé.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter (conducteur ou passager) voit sa carte « MEINE FAHRGEMEINSCHAFT » se remplir dans son Profil, avec un bouton « Ich komme » à confirmer.</dd>
+<dt>Et ensuite</dt><dd>Invalide <code>["fahrgemeinschaft"]</code> ET <code>["kraftstoff"]</code> — les Tank-Anfragen du jour se recalculent (moins de trajets individuels).</dd>
+<dt>Bords</dt><dd>Refus si un Vorschlag périmé (plan a changé), refus de collision (déjà dans une autre FG confirmée ce jour), refus si véhicule au garage/TÜV expiré, refus si le conducteur n'a pas de permis valide au dossier pour CE jour précis.</dd>
+<dt>Sources</dt><dd><code>src/lib/befehle.metier.js:97-113</code>, <code>src/modules/fahrgemeinschaft/repository.js:577-628</code>, <code>src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:137-146</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-ablehnen">
+<h4>Vorschläge › ✗ Ablehnen</h4>
+<dl>
+<dt>Quand</dt><dd>Une proposition ne convient pas (mauvaise combinaison, refus des personnes).</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Motif Pflicht — « sonst wird derselbe Vorschlag morgen wieder gemacht ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Vorschläge, ✗ Ablehnen — boîte <code>frage()</code>, titre exact « Grund der Ablehnung? (Pflicht — bleibt dokumentiert) » (<code>FgVorschlaege.jsx:156</code>).</li>
+<li>Commande <code>fahrgemeinschaftAblehnen</code> (<code>befehle.metier.js:344-359</code>) → porte <code>fahrgemeinschaftenRepository.ablehnen(daten, grund, akteur)</code> (<code>repository.js:631-647</code>).</li>
+<li>Écrit <code>status:"Abgelehnt"</code>, retire le Vorschlag source.</li>
+<li>Trace <code>aktion:"abgelehnt"</code> → « Abgelehnt » (<code>aktionen.js:33</code>).</li>
+<li>Cloche « Fahrgemeinschaft abgelehnt: &lt;chantier&gt; » (info) à <code>FG_ABLEHNUNG_EMPFAENGER=["fahrgemeinschaft","einsatzleiter"]</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Personne n'est notifié côté Mitarbeiter — un refus n'a jamais informé le salarié (aucune notification n'était attendue).</dd>
+<dt>Et ensuite</dt><dd>Une nouvelle analyse peut proposer une autre combinaison.</dd>
+<dt>Bords</dt><dd><b>Écart documentation/code</b> : la commande <code>fahrgemeinschaftAblehnen</code> déclare elle-même <code>meldungen: OHNE("aucune : personne n'attendait ce covoiturage")</code> (<code>befehle.metier.js:357</code>) — mais le REPOSITORY, lui, envoie bien une cloche aux profils Fahrgemeinschaft/Einsatzleitung (ajout du n°56, postérieur à ce commentaire). L'app fait donc plus que ce que la commande documente.</dd>
+<dt>Sources</dt><dd><code>src/lib/befehle.metier.js:344-359</code>, <code>src/modules/fahrgemeinschaft/repository.js:630-647</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-bestaetigung-aufheben">
+<h4>Vorschläge › ↩ Bestätigung zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Une confirmation posée sur le mauvais jour ou le mauvais équipage doit être défaite.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Le trajet doit être au statut « Bestätigt ». Motif Pflicht. Mois non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Vorschläge, carte confirmée, ↩ « Bestätigung zurücknehmen » — boîte <code>frage()</code> titre « Bestätigung zurücknehmen — warum? (Pflicht) » (<code>mitGrund</code>, <code>FgVorschlaege.jsx:395-400</code>).</li>
+<li>Porte <code>fahrgemeinschaftenRepository.bestaetigungAufheben(id, grund, akteur)</code> (<code>repository.js:692-712</code>).</li>
+<li>Statut redescend à « Änderung erforderlich » (jamais « Vorschlag ») — libère conducteur et passagers pour les règles 9/10.</li>
+<li>Trace <code>aktion:"bestaetigung_aufgehoben"</code> → « Bestätigung aufgehoben » (<code>aktionen.js:398</code>).</li>
+<li>Prévient tous les participants (« Fahrgemeinschaft zurückgenommen »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Conducteur et passagers reçoivent la cloche d'annulation ; ils redeviennent disponibles pour un autre équipage le même jour.</dd>
+<dt>Et ensuite</dt><dd>Peut être suivie d'un « wieder aktivieren » (statusSetzen → Bestätigt) qui rejoue les règles 9/10.</dd>
+<dt>Bords</dt><dd>Refus si le trajet n'est pas « Bestätigt » ; refus si le mois est clos.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:671-712</code>, <code>src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:394-401</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-ablehnung-aufheben">
+<h4>Vorschläge › ↩ Ablehnung aufheben</h4>
+<dl>
+<dt>Quand</dt><dd>Un refus était une erreur, ou le terrain a changé d'avis.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Le trajet doit être « Abgelehnt ». Motif Pflicht.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Boîte <code>frage()</code> — titre « Ablehnung aufheben — warum? (Pflicht) » (<code>FgVorschlaege.jsx:403-407</code>).</li>
+<li>Porte <code>fahrgemeinschaftenRepository.ablehnungAufheben(id, grund, akteur)</code> (<code>repository.js:722-743</code>).</li>
+<li>Rejoue <code>pruefeKollision</code> AVANT d'écrire « Bestätigt » — le monde a pu changer depuis le refus.</li>
+<li>Trace <code>aktion:"ablehnung_aufgehoben"</code> → « Ablehnung aufgehoben » (<code>aktionen.js:394</code>).</li>
+<li>Cloche « Fahrgemeinschaft doch bestätigt » à tous les participants.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le conducteur et les passagers apprennent que le trajet redevient réel.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Refus si un des participants est entretemps déjà dans une autre FG confirmée le même jour (collision) ; refus si le trajet n'est pas « Abgelehnt » ; refus si mois clos.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:714-743</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-fahrer-wechseln">
+<h4>Vorschläge › 🔁 Fahrer wechseln</h4>
+<dl>
+<dt>Quand</dt><dd>Le conducteur d'un équipage confirmé doit changer — sans dissoudre le groupe.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Statut « Bestätigt » ou « Änderung erforderlich ». Nom du nouveau conducteur Pflicht, motif Pflicht. Permis VALIDE au dossier POUR LA DATE du trajet (Wortlaut 170/Q16) — refuse un permis absent ou périmé.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Vorschläge, carte, 🔁 Fahrer wechseln — boîte « Neuer Fahrer? (Name aus der Stammliste) » (<code>FgVorschlaege.jsx:424</code>), puis « Warum wechselt der Fahrer? (Pflicht) ».</li>
+<li>Porte <code>fahrgemeinschaftenRepository.fahrerWechseln(id, {fahrerId, fahrerName, fuehrerscheine}, grund, akteur)</code> (<code>repository.js:756-778</code>).</li>
+<li><code>fuehrerscheinPruefen(fahrerId, fuehrerscheine, fg.datum)</code> — refuse « Kein Fahrer mit abgelaufenem Führerschein » ou « Kein Fahrer ohne Führerschein im Dossier » (n°347).</li>
+<li>Si « Bestätigt » : rejoue <code>pruefeKollision</code> — le nouveau conducteur ne peut pas déjà rouler ailleurs ce jour.</li>
+<li>Trace <code>aktion:"fahrer_gewechselt"</code> → « Fahrer gewechselt » (<code>aktionen.js:403</code>).</li>
+<li>Cloche « Neuer Fahrer » à tous les participants (ancien nom → nouveau nom dans le Verlauf).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'ancien conducteur n'est plus averti spécifiquement de son retrait ; le nouveau et les passagers reçoivent la cloche.</dd>
+<dt>Et ensuite</dt><dd>Efface le fait « Fahrer fehlt » posé par une cascade automatique (Durchführung ou Mitarbeiter-Sortie) — c'est le SEUL geste qui remet un conducteur.</dd>
+<dt>Bords</dt><dd>Refus catégorique sans permis valide au dossier — pas d'alerte, un vrai blocage (contrairement à la règle 15 du logement).</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:745-778</code>, <code>src/modules/fahrgemeinschaft/logic.js:605-643</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-treffpunkt-aendern">
+<h4>Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit)</h4>
+<dl>
+<dt>Quand</dt><dd>Le point de rencontre ou l'heure de départ change, sans changer d'équipage.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Statut « Bestätigt ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Deux boîtes <code>frage()</code> successives — « Neuer Treffpunkt? » puis « Neue Abfahrtszeit? » (<code>FgVorschlaege.jsx:451-462</code>).</li>
+<li>Porte <code>fahrgemeinschaftenRepository.aendern(id, {treffpunkt, abfahrtZeit}, akteur)</code> (<code>repository.js:651-669</code>).</li>
+<li>Trace <code>aktion:"geaendert"</code> → « Geändert » (<code>aktionen.js:192</code>), avant/après = conducteur · heure · Treffpunkt.</li>
+<li>Cloche « Fahrgemeinschaft geändert » à conducteur + passagers.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Tous les participants voient le nouveau Treffpunkt/heure sur leur carte « MEINE FAHRGEMEINSCHAFT ».</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Si le véhicule change via ce même <code>aendern</code>, <code>fahrzeugPruefen</code> est revérifié.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:649-669</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-problem-melden-vorschlaege">
+<h4>Vorschläge › ⚠ Problem melden</h4>
+<dl>
+<dt>Quand</dt><dd>Un souci concret sur un trajet confirmé (mauvaise adresse, personne bloquée…).</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Statut « Bestätigt ». Description Pflicht.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Boîte <code>frage()</code> — titre « Was ist das Problem? (Pflicht) » (<code>FgVorschlaege.jsx:467</code>).</li>
+<li>Deux écritures : <code>fgProblemRepository.melden({fgId, typ:"sonstiges", text}, akteur)</code> ET <code>fahrgemeinschaftenRepository.statusSetzen(fgId, "Problem", akteur, text)</code>.</li>
+<li>Trace <code>aktion:"problem_gemeldet"</code> → « Problem gemeldet » (<code>aktionen.js:258</code>) + <code>aktion:"status_gesetzt"</code> → « Status gesetzt » (<code>aktionen.js:305</code>).</li>
+<li>Cloche « Fahrgemeinschaft-Problem » (warnung) à <code>FG_PROBLEM_EMPFAENGER=["fahrgemeinschaft","einsatzleiter"]</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le trajet bascule visuellement en rouge (statut Problem) partout où il s'affiche.</dd>
+<dt>Et ensuite</dt><dd>Apparaît dans l'onglet Probleme, à traiter par <b>Klären</b>.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:465-476</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-durchgefuehrt">
+<h4>Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Le trajet a réellement eu lieu — l'économie estimée devient une économie CONFIRMÉE pour la Statistik.</dd>
+<dt>Avant</dt><dd>Statut « Bestätigt ». Le statut de la Schicht du jour est vérifié : une Ausfallschicht ou un Storno interdit de marquer « durchgeführt » (§15, règle 16 : « ohne gefahrene Fahrt keine reale Ersparnis »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton ✓ durchgeführt (sans boîte de motif) → <code>fahrgemeinschaftenRepository.durchgefuehrtSetzen(id, true, akteur, {schichtStatus})</code> (<code>repository.js:959-975</code>).</li>
+<li>Trace <code>aktion:"durchgefuehrt"</code> → « Durchgeführt » (<code>aktionen.js:147</code>).</li>
+<li>Le retour ↩ « Durchführung zurücknehmen » EXIGE un motif (correction R6 du 04.09) → <code>durchgefuehrtSetzen(id, false, ...)</code>, trace <code>aktion:"durchfuehrung_zurueckgenommen"</code> → « Durchführung zurückgenommen » (<code>aktionen.js:146</code>), et pose un problème « sonstiges » nommant le motif.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Statistiker : la ligne « Ersparnis geschätzt » (slate) devient « Ersparnis real » (vert) dans FgStatistik — et inversement au retour.</dd>
+<dt>Et ensuite</dt><dd>Nourrit <code>fgStatistik</code> — estimé vs confirmé de la semaine (onglet Statistik).</dd>
+<dt>Bords</dt><dd>Refus catégorique si la Schicht du jour est « Ausfall » ou « Storno » — aucune économie réelle ne peut être déclarée sur un trajet qui n'a pas eu lieu.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:958-975</code>, <code>src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:383-444</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-fahrt-anlegen">
+<h4>Fahrten › + Fahrt anlegen (manuelle)</h4>
+<dl>
+<dt>Quand</dt><dd>Un trajet est organisé directement, sans passer par l'analyse (départ atypique, urgence).</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Datum, Baustelle, Fahrer Pflicht. Permis valide pour le conducteur choisi, à la date. Véhicule choisi apte à rouler. Si un AUTRE véhicule dessert déjà cette Baustelle ce jour-là : motif « Mehrfahrzeug » Pflicht (Bloc 25) — message exact : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht » (<code>repository.js:61-62</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Fahrten, formulaire (baustelle, abfahrtOrt/Zeit, zielOrt, fahrer, fahrzeug, plätze, mehrfahrzeugGrund).</li>
+<li>Porte <code>fahrgemeinschaftRepository.anlegen(daten, akteur)</code> (<code>repository.js:81-111</code>).</li>
+<li><code>fahrtFehler</code>, <code>fahrzeugPruefen</code>, <code>fuehrerscheinPruefen</code>, contrôle du deuxième véhicule.</li>
+<li>Trace <code>aktion:"fahrt_angelegt"</code> → « Fahrt angelegt » (<code>aktionen.js:161</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Apparaît dans le tableau du jour, disponible pour « Einsteigen ».</dd>
+<dt>Et ensuite</dt><dd>Compte dans <code>schonUnterwegs</code> pour le prochain Fahrt du même chantier/jour.</dd>
+<dt>Bords</dt><dd>Aucune notification à la création — silencieux jusqu'à un embarquement.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:75-111</code>, <code>src/modules/fahrgemeinschaft/logic.js:112-118</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-fahrt-loeschen">
+<h4>Fahrten › 🗑 Fahrt löschen</h4>
+<dl>
+<dt>Quand</dt><dd>Une Fahrt manuelle est erronée ou n'a plus lieu d'être.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Boîte <code>frage()</code> — titre « Fahrt wirklich löschen? » (<code>FahrgemeinschaftBereich.jsx:386</code>).</li>
+<li>Porte <code>fahrgemeinschaftRepository.loeschen(id, akteur, grund)</code> (<code>repository.js:160-197</code>).</li>
+<li>La Fahrt part dans une VRAIE corbeille (<code>state:fahrgemeinschaft_papierkorb</code>) — jamais un simple <code>filter</code> sec (règle du 04.09 : « une Fahrt EST une preuve »), avec <code>geloescht:true</code>, <code>deletedAt</code>, auteur, motif.</li>
+<li>Trace <code>aktion:"fahrt_geloescht"</code> → « Fahrt gelöscht » (<code>aktionen.js:163</code>), <code>ref</code> = id de la Fahrt.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Disparaît du tableau du jour ; réapparaît dans l'onglet Fahrten › Papierkorb.</dd>
+<dt>Et ensuite</dt><dd>Peut être restaurée via <b>Fahrt wiederherstellen</b>.</dd>
+<dt>Bords</dt><dd>Contrairement à Unterkunft (aucune corbeille), Fahrgemeinschaft a un vrai Papierkorb — asymétrie assumée entre les deux modules nés le même mois.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:160-197</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-fahrt-wiederherstellen">
+<h4>Fahrten › Papierkorb › ↩ Wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Une Fahrt supprimée doit revenir — conducteur, passagers et véhicule compris.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Motif Pflicht. La Fahrt ne doit pas déjà exister (id) ; le mois du jour de la Fahrt ne doit pas être clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Fahrten › Papierkorb, boîte <code>frage()</code> — titre « Fahrt wiederherstellen — warum? » (<code>FahrgemeinschaftBereich.jsx:77</code>), détail : « Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern. »</li>
+<li>Porte <code>fahrgemeinschaftRepository.wiederherstellen(id, akteur, grund)</code> (<code>repository.js:263-285</code>).</li>
+<li>Trace <code>aktion:"fahrt_wiederhergestellt"</code> → « Fahrt wiederhergestellt » (<code>aktionen.js:611</code>), <code>vorher</code>="gelöscht", <code>nachher</code>="aktiv".</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Fahrt réapparaît telle quelle dans le tableau du jour.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Refus si le mois est clos (« la Statistik a compté ce mois-là sans cette Fahrt »).</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:246-285</code>, <code>src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:73-88</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-einsteigen">
+<h4>Fahrten › Einsteigen</h4>
+<dl>
+<dt>Quand</dt><dd>Ajouter un passager à une Fahrt manuelle.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. La personne ne doit pas déjà être à bord (« Sitzt schon in diesem Auto », n°321) ; une place libre doit exister (« Kein freier Platz — Auto ist voll »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Fahrten, sélection d'un nom, Einsteigen.</li>
+<li>Porte <code>fahrgemeinschaftRepository.einsteigen(id, {maId, name}, akteur)</code> (<code>repository.js:199-218</code>).</li>
+<li>Trace <code>aktion:"eingestiegen"</code> → « In die Fahrgemeinschaft eingestiegen » (<code>aktionen.js:153</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune cloche spécifique à ce geste (contrairement au FG traitées §23b).</dd>
+<dt>Et ensuite</dt><dd>Diminue <code>freiePlaetze(f)</code> pour la suite.</dd>
+<dt>Bords</dt><dd>Refus catégorique si complet — c'est le SEUL vrai blocage (non une alerte) du module Fahrgemeinschaft sur la capacité : « une place promise qui n'existe pas laisse un homme au bord de la route ».</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:199-218</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-aussteigen">
+<h4>Fahrten › Aussteigen</h4>
+<dl>
+<dt>Quand</dt><dd>Retirer un passager d'une Fahrt manuelle.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. La personne doit être effectivement à bord (« Sitzt nicht in diesem Auto », symétrique du n°321).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Porte <code>fahrgemeinschaftRepository.aussteigen(id, maIdOderName, akteur)</code> (<code>repository.js:220-244</code>).</li>
+<li>Trace <code>aktion:"ausgestiegen"</code> → « Aus der Fahrgemeinschaft ausgestiegen » (<code>aktionen.js:90</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de spécifique.</dd>
+<dt>Et ensuite</dt><dd>Libère une place.</dd>
+<dt>Bords</dt><dd>Refuse et ne trace RIEN si la personne n'était pas à bord — évite une ligne de Verlauf mensongère (« pas de fait, pas d'écriture »).</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:220-244</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-nicht-optimiert">
+<h4>Nicht optimiert › doublons, voitures vides, conflit Kraftstoff (lecture + relance)</h4>
+<dl>
+<dt>Quand</dt><dd>Repérer les trajets à fusionner (deux conducteurs vers le même chantier), les places vides, et les demandes de carburant qui contredisent un covoiturage confirmé.</dd>
+<dt>Avant</dt><dd>Lecture pour tous ceux qui voient le menu <code>fahrgemeinschaft</code> ; une action de relance carburant écrit une cloche (<code>FgNichtOptimiert.jsx:23</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Nicht optimiert : <code>zusammenlegungsVorschlaege</code>, <code>leerfahrten</code>, <code>doppelFahrer</code>, <code>kraftstoffKonflikte</code> (toutes des fonctions PURES de <code>logic.js</code>, aucune écriture).</li>
+<li>Si un conflit carburant est détecté, un bouton envoie une cloche « Kraftstoff-Anfragen prüfen » (warnung) — pas de porte métier dédiée, appel direct à <code>notificationsRepository</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Kraftstoff-Manager : la relance concernant une Tank-Anfrage qui contredit une FG confirmée.</dd>
+<dt>Et ensuite</dt><dd>Mène généralement vers <b>Fahrt löschen</b> (fusion) ou une nouvelle <b>Analyse</b>.</dd>
+<dt>Bords</dt><dd>Purement indicatif — aucun garde-fou, aucune écriture sur les Fahrten elles-mêmes depuis cet écran.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/logic.js:42-111,1200-1228</code>, <code>src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:1-30</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-problem-klaeren">
+<h4>Probleme › Klären</h4>
+<dl>
+<dt>Quand</dt><dd>Un cas ouvert (conducteur absent, véhicule indisponible, adresse à vérifier…) trouve sa solution.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Solution (texte) Pflicht.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Boîte <code>frage()</code> — titre « Wie wurde es gelöst? (bleibt im Verlauf) » (<code>FgProbleme.jsx:28</code>).</li>
+<li>Porte <code>fgProblemRepository.geklaert(id, akteur, grund)</code> (<code>repository.js:1235-1244</code>).</li>
+<li>Trace <code>aktion:"problem_geklaert"</code> → « Problem geklärt » (<code>aktionen.js:257</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le cas quitte la liste « offen » pour « geklärt » — aucune cloche.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:1209-1244</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-problem-wieder-oeffnen">
+<h4>Probleme › ↺ Wieder öffnen</h4>
+<dl>
+<dt>Quand</dt><dd>Un cas clarifié trop vite, ou qui revient.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Motif Pflicht.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Boîte <code>frage()</code> — titre « Warum ist der Fall wieder offen? (Pflicht) » (<code>FgProbleme.jsx:39</code>).</li>
+<li>Porte <code>fgProblemRepository.wiederOeffnen(id, grund, akteur)</code> (<code>repository.js:1255-1274</code>).</li>
+<li>Trace <code>aktion:"problem_wieder_geoeffnet"</code> → « Problem wieder geöffnet » (<code>aktionen.js:419</code>).</li>
+<li>Cloche « Fahrgemeinschaft-Problem wieder offen » (warnung) aux deux profils <code>FG_PROBLEM_EMPFAENGER</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Retour dans la file « offen » — visible immédiatement aux deux profils responsables.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Idempotent, sans trace, si déjà « offen ».</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:1246-1274</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fg-regeln">
+<h4>Statistik › Regeln einstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Ajuster les seuils de l'analyse : tolérance horaire, détour maximal (km/min), distance de départ, consommation, prix du carburant, minimum de passagers pour qu'un covoiturage soit proposé.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code>. Chaque valeur positive (sauf le prix carburant, ≥0).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Statistik, panneau Regeln.</li>
+<li>Porte <code>fgRegelnRepository.setzen(patch, akteur)</code> (<code>repository.js:1157-1176</code>).</li>
+<li>Trace <code>aktion:"regeln_geaendert"</code> → « Regeln geändert » (<code>aktionen.js:281</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le prochain calcul d'Analyse (§ Vorschläge) utilise les nouveaux seuils.</dd>
+<dt>Et ensuite</dt><dd>Change directement <code>ersparnisRechnen</code> et la sélection des candidats au covoiturage.</dd>
+<dt>Bords</dt><dd>Refus si une valeur positive est ≤0.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:1154-1176</code>, <code>src/modules/fahrgemeinschaft/components/FgStatistik.jsx:51-63</code>.</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Modifier le Fuhrpark</b> (ajouter un véhicule, changer son statut, éditer une Zuordnung Auto↔MA) : il VOIT <code>fzliste</code>/<code>fzzuord</code> (menu) mais <code>FUHRPARK_SCHREIBT=["master","chefin","fuhrpark"]</code> (<code>roles.js:678</code>) ne le cite pas.</li>
+<li><b>Publier au Schwarzes Brett</b> : <code>SCHREIB_BEREICHE.anschlaege.standard</code> ne le liste PAS — le commentaire du 05.09 le nomme explicitement parmi « les six autres profils … n'apparaissent au Brett dans aucun scénario » (<code>roles.js:840-842</code>). C'est une ASYMÉTRIE avec Unterkunft, qui lui, le peut.</li>
+<li><b>Éditer l'Einsatztabelle</b> : lecture seule, comme Unterkunft (<code>DISPO_PLAN_SCHREIBT</code>, <code>roles.js:546</code>).</li>
+<li><b>Écrire dans le Baustellen-Postfach / Dateien</b> : cité explicitement absent de <code>SCHREIB_BEREICHE.dateien.standard</code> (<code>roles.js:807-809</code>).</li>
+<li><b>Lire le bloc 04 (argent) de la Wochenbilanz</b> : <code>BILANZ_SECS.fahrgemeinschaft = BILANZ_SOCKEL</code> (<code>roles.js:608</code>) — jamais le carburant/argent, alors même que le module calcule des économies en euros pour son PROPRE domaine.</li>
+<li><b>Forcer un conducteur sans permis</b> : refus catégorique (pas une alerte) partout où le module vérifie le permis — la seule vraie porte fermée du module, à la différence de la règle 15 de l'Unterkunft.</li>
+<li><b>Changer les Schreibrechte de qui que ce soit</b> : absent de <code>DARF_RECHTE_AENDERN</code>.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table><tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Mitarbeiter (conducteur/passager)</td><td>Cloche de confirmation avec Treffpunkt/heure ; cloche de changement ; cloche « Fahrer fehlt » (indirecte)</td><td>« Ich komme » (empfangBestaetigen), refus motivé, « Problem melden » depuis SON écran Profil</td><td>Cloches <code>ma:&lt;maId&gt;</code>, vue <code>plan</code> côté MA</td></tr>
+<tr><td>Einsatzleitung</td><td>Co-destinataire de presque toutes les cloches du module (Vorschlag, Bestätigung, Ablehnung, Storno, Problem)</td><td>Le plan (Schichten confirmées) sans lequel aucune analyse n'est possible ; les Stornos de Schicht qui dissolvent une FG</td><td>Cloches partagées + lecture croisée du Wochenplan</td></tr>
+<tr><td>Fuhrpark</td><td>Cloche si un véhicule de service est engagé dans une FG confirmée ; cloche « Fahrzeug-Problem » (§14)</td><td>La flotte disponible et son état (TÜV, Werkstatt) en lecture</td><td>Cloche <code>dispo:fuhrpark</code> + import direct de <code>fahrzeugNutzungssperre</code></td></tr>
+<tr><td>Unterkunft</td><td>Rien directement</td><td>L'adresse des maisons comme point de départ préféré à l'adresse privée (<code>startpunktVon</code>)</td><td>Lecture croisée <code>UNTERKUNFT_QK</code></td></tr>
+<tr><td>Verwaltung</td><td>Cloche « Adresse prüfen » nominative quand une adresse ne se géolocalise pas</td><td>Rien directement</td><td>Cloche <code>dispo:verwaltung</code>, vue <code>stamm</code></td></tr>
+<tr><td>Kraftstoff</td><td>Rien directement</td><td>Rien directement — mais un conflit détecté (FG confirmée ET Tank-Anfrage individuelle le même jour) relance le Kraftstoff-Manager depuis Nicht optimiert</td><td>Invalidation croisée <code>["kraftstoff"]</code> + relance manuelle</td></tr>
+<tr><td>Statistiker</td><td>Aucune cloche directe</td><td>Aucune</td><td>Les Fahrgemeinschaften « durchgeführt » nourrissent l'économie réelle comptée ailleurs</td></tr>
+</table>
+</section>

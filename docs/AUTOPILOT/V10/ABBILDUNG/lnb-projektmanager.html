@@ -1,0 +1,759 @@
+<section class="profil" id="p-lnb">
+<h2>LN-Management — le tampon entre le Sakra et la facture</h2>
+<p class="lead">Le profil <code>lnb</code> (<code>DROLE_LABEL.lnb="LN-Management"</code>, roles.js:19 ; icône ✅, roles.js:38 ; fiche « Leistungsnachweise prüfen &amp; verwalten », roles.js:64) est celui qui décide si un chantier est prouvé — donc facturable. Il ouvre l'app sur l'écran <b>Leistungsnachweise</b> (<code>DROLE_START.lnb="ln"</code>, roles.js:328) et son menu (<code>DISPO_ALLOW.lnb</code>, roles.js:261) tient en onze vues, réparties sous quatre en-têtes du tiroir (App.jsx:1713-1748) : <b>PLANUNG</b> → Wochenplan (lecture), Wochen-Übersicht, Wochenbilanz, Baustellen-Postfach, Datencenter, <u>Leistungsnachweise</u> (App.jsx:1718) ; <b>VERWALTUNG</b> → Speicher (App.jsx:1736, gestion des fichiers reçus au long cours) ; <b>KOMMUNIKATION</b> → Mitteilungen (App.jsx:1719) ; <b>MEINE AUFGABEN</b> → Meine Aufgaben (App.jsx:1724) ; <b>TEAM</b> → Mein Konto, Showroom (App.jsx:1748). Sa Wochenbilanz est bridée au « plus petit découpage » de la matrice, plus les deux blocs qui sont son métier (07 et 08 — les listes de manque), jamais le bloc 04 qui porte l'argent carburant (<code>BILANZ_SECS.lnb</code>, roles.js:613). Sa messagerie ne porte qu'un seul fil (<code>ROLE_TOPICS.lnb=["ln"]</code>, roles.js:645) — il ne lit ni la paie, ni le carburant, ni les sujets généraux/problèmes. Poste Disposition (bureau), écran en langue réglable (<code>activeLocale()</code>, Konto) ; les messages que la porte fabrique pour la coordination interne restent volontairement en allemand quelle que soit sa langue (<code>ttFor("de", …)</code>, managementRepository.js:132-134) — seul ce qui part vers le Sakra suit SA langue à lui.</p>
+<h3>Une journée ordinaire</h3>
+<p>08:05 — Kemal (LN-Management) ouvre l'app : elle atterrit directement sur <b>Leistungsnachweise</b> (roles.js:328). La bannière lui dit combien de Baustellen-Tage sont « ohne LN », toutes semaines confondues, pas seulement celle affichée (<code>lnFehltGesamt</code>, LnManagementView.jsx:102-103 — le n°110(b) corrigé). 08:10 — il ouvre la vue « Nach Baustellenbox » : trois cartons rouges « OHNE LN ». Sur Speyer Bf, aucun fichier n'est encore arrivé → il clique <b>📨 LN anfordern</b> (anfrageRepository.anfordern, anfrageRepository.js:40-75) ; le Sakra Franck reçoit une cloche <code>ln_angefordert</code> sur son Konto. 09:40 — Franck a déposé son PDF depuis son Konto (côté Mitarbeiter, hors de ce profil) : Kemal reçoit à son tour la cloche <code>ln-eingereicht:&lt;key&gt;</code> (repository.js:320-333, doctrine S-081/S-082 — « le clic ouvre PRÉCISÉMENT le Nachweis »). 09:45 — il ouvre le PDF (<code>oeffnen</code>, LnManagementView.jsx:238-245), puis <b>✓ Akzeptieren</b> : le haken tombe sur le chantier, Franck est prévenu. 10:20 — sur Karlsruhe Gbf, le LN mentionne 6 hommes alors que 5 étaient planifiés : Kemal <b>refuse</b> avec le motif « Unvollständig » ; c'est le PREMIER refus, et depuis le 05.09 (S06) il déclenche déjà une proposition ouverte à la Koordination et deux cloches (Einsatzleitung + Projektmanager) — sans attendre un deuxième refus. 11:00 — un Tankbeleg扫photographié arrive du Kraftstoff sans chantier désigné : il l'attribue au bon Baustellenkasten avec une note. 14:00 — une Rechnung importée matche 1:1 un chantier : il clique <b>✓ Bestätigen &amp; RE setzen</b>, ce qui sonne aussitôt deux cloches — Geschäftsführung ET Projektmanager (S16, rechnungRepository.js:47) — parce que l'argent qui change de chantier concerne celui qui tient le Soll du projet. 16:30 — il envoie une question à l'Einsatzleitung sur une Schicht douteuse via <b>Klärung</b> ; elle atterrit sur SON écran « Durchführung », pas sur « Leistungsnachweise » (klaerung.js:79-88). 17:00 — dans le Sakra-Kanal, il épingle une annonce de rappel de délai pour tous les Sakras de la maison.</p>
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="lnb-liste-travail">
+<h4>Leistungsnachweise › Liste de travail (« Nach Baustellenbox » / « Nach Tag »)</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque ouverture de l'écran, ou après une décision — c'est l'écran d'accueil du profil.</dd>
+<dt>Avant</dt><dd>Aucun droit particulier requis pour VOIR (la vue <code>ln</code> appartient à son menu, roles.js:261) ; deux angles sont proposés — par jour (<code>lnManagementListe</code>, management.js:96-238) ou par Baustellenbox / Leistungszeitraum entier (<code>lnBaustellenboxen</code>, management.js:387-485). Le bouton « Nach Tag » bascule l'un vers l'autre (LnManagementView.jsx:935).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Leistungsnachweise → aucune question, lecture directe.</li>
+<li>Porte lue : aucune écriture — <code>lnManagementListe(week, lnState, stammdaten)</code> ou <code>lnBaustellenboxen(...)</code> (management.js:96, 387) reconstruisent la liste depuis le plan + <code>state:ln</code>.</li>
+<li>Ce qu'elle vérifie : pour chaque Baustelle-Tag/Box, si le haken plan est posé, si un rec <code>state:ln</code> existe, et à horodatage égal entre un dépôt et une confirmation de Zeitraum, c'est la Prüfung la plus récente qui l'emporte (règle n°50/S67, management.js:150-172) — sauf un refus DU JOUR, qui garde toujours la main (garde stricte « &gt; »).</li>
+<li>Rang de tri : Prüfung en attente (0), rejets à relancer (1), LN manquant (2), RE manquant (3), complet (5), non zählend (6) — <code>rangOf</code>/tri de boxe (management.js:82-89, 479-483).</li>
+<li>Bannière « X Schichten ohne LN » : <code>lnFehltGesamt</code> (logic.js:58-70) balaie TOUTES les semaines, pas seulement celle affichée (n°110b).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien ne change pour personne — c'est une lecture.</dd>
+<dt>Et ensuite</dt><dd>Chaque ligne ouvre les gestes ci-dessous : Akzeptieren, Ablehnen, Re-Zuordnen, LN anfordern, Sakra anschreiben.</dd>
+<dt>Bords</dt><dd>Un chantier storniert ne réclame plus rien (règle n°116/n°508-509 : seul Storniert exempte, un Ausfallschicht payé ou non reste dû, management.js:174-178). Un doublon de Baustellenbox (même index bi réutilisé une autre semaine) fait lever le drapeau « verdachtFalschZugeordnet » plutôt que de mélanger deux chantiers (management.js:205-225).</dd>
+<dt>Sources</dt><dd>src/modules/ln/management.js:96-238, 387-485 ; src/modules/ln/logic.js:58-70 ; src/modules/ln/components/LnManagementView.jsx:83, 102-106, 935</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-ouvrir-avant-decider">
+<h4>Leistungsnachweise › Ouvrir le fichier avant de pouvoir décider</h4>
+<dl>
+<dt>Quand</dt><dd>Un LN vient d'arriver (« eingereicht ») et Kemal veut l'accepter ou le refuser.</dd>
+<dt>Avant</dt><dd>Verrou technique, pas un droit : <code>entscheidungGesperrt(e, gelesen)</code> (management.js:278) exige que TOUS les fichiers du Nachweis (un LN peut porter plusieurs PDF, Wortlaut §57) aient été ouverts au moins une fois. Tant que non, les boutons ✓/✕ restent grisés (<code>mussOeffnen</code>, LnManagementView.jsx:247, disabled sur les deux boutons, LnManagementView.jsx:454-455).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Clic sur le fichier → <code>oeffnen(e,d)</code> télécharge le binaire (<code>getFile</code>/<code>downloadDataUrl</code>) et marque ce fileId comme lu (LnManagementView.jsx:238-245).</li>
+<li>Un Nachweis de trois PDF n'est « lu » qu'une fois les trois ouverts — le juger sur la première page n'est pas le juger (commentaire S-084, logic.js/LnManagementView.jsx:216-236).</li>
+<li>Un Nachweis CORRIGÉ (redéposé après refus) porte de nouveaux fileId : il se relit — le marquage est par FICHIER, jamais par ligne.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est un état d'écran local à la session de Kemal, pas une écriture au magasin.</dd>
+<dt>Et ensuite</dt><dd>Débloque Akzeptieren et Ablehnen ci-dessous.</dd>
+<dt>Bords</dt><dd>Fichier introuvable (supprimé) : toast d'erreur, rien ne se marque lu. Rafraîchissement de page : le marquage « lu » est en mémoire (pas persisté) — un F5 remet le verrou, par prudence (mieux qu'une décision prise sans relire).</dd>
+<dt>Sources</dt><dd>src/modules/ln/management.js:265-278 ; src/modules/ln/components/LnManagementView.jsx:216-247</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-akzeptieren">
+<h4>Leistungsnachweise › ✓ Akzeptieren</h4>
+<dl>
+<dt>Quand</dt><dd>Le PDF du Sakra correspond au chantier, aux dates, à l'équipe — le LN est bon.</dd>
+<dt>Avant</dt><dd>Le fichier doit avoir été ouvert (verrou ci-dessus). Aucun domaine SCHREIB_BEREICHE ne borne CE geste précisément (l'écriture du haken passe par <code>updateWeek</code>, réservée en théorie à <code>DISPO_PLAN_SCHREIBT</code>, roles.js:546, mais le hook du LN-Manager l'appelle pour son propre domaine sans que la matrice l'y range nommément).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Leistungsnachweise → bouton « ✓ Akzeptieren » (LnManagementView.jsx:454).</li>
+<li><code>frage({titel:"Nachweis akzeptieren?", text:lnGegenstand(e), details:["Der Haken wird auf der Baustelle gesetzt…","Die Entscheidung kann später mit einem Grund zurückgenommen werden."], gefahr:true, okLabel:"Ja, akzeptieren"})</code> — nomme la Baustelle, la PÉRIODE réellement couverte (pas seulement le jour cliqué) et l'auteur (LnManagementView.jsx:257-282, §F).</li>
+<li>Porte <code>lnManagementRepository.akzeptieren({key, rec, akteur, baustelle, wer})</code> (managementRepository.js:226-239) : écrit <code>st:"geprueft"</code>, <code>pruefer</code>, <code>pruefTs</code> sur le rec <code>state:ln</code> ; retire un éventuel drapeau « verdachtFalschZugeordnet ».</li>
+<li>Le hook pose le haken LN sur le plan (<code>updateWeek</code>, hors de ce fichier).</li>
+<li>Trace : <code>logEreignis({aktion:"ln_akzeptiert", ref:key, details:{baustelle,wer}})</code> → Verlauf, libellé « Leistungsnachweis akzeptiert » (aktionen.js:213).</li>
+<li>Cloche : aucune n'est explicitement émise ICI (contrairement à ablehnen) — la porte se contente d'écrire.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Sakra : le haken LN apparaît sur son Konto, son entrée bascule à « akzeptiert » (badge vert, logic.js:91-96). Chez la GF/Statistiker : le chantier devient « facturable ». Chez le Projektmanager : le Ist du projet compte désormais cette prestation.</dd>
+<dt>Et ensuite</dt><dd>Rend le chantier éligible au Rapprochement Rechnung (RE) et, via le module Nachtrag, à la détection d'écarts (heures, matériel).</dd>
+<dt>Bords</dt><dd>Double clic : idempotent, le rec est simplement réécrit avec un nouveau <code>pruefTs</code>. Un LN accepté N'EST PAS irréversible — voir « Akzeptanz zurücknehmen » ci-dessous. Mois clos : ce geste-ci ne pose PAS de verrou de mois (contrairement à la reprise) — la porte d'acceptation initiale ne le vérifie pas.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:226-239 ; src/modules/ln/components/LnManagementView.jsx:250-282, 454 ; src/modules/verlauf/aktionen.js:213</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-ablehnen">
+<h4>Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)</h4>
+<dl>
+<dt>Quand</dt><dd>Le LN déposé est illisible, incomplet, mal daté, mal chantier — sept motifs standardisés.</dd>
+<dt>Avant</dt><dd>Fichier ouvert (verrou). Un motif de la liste fermée est toujours choisi (le <code>&lt;select&gt;</code> a un défaut) ; une note libre est exigée SI aucune n'est déjà écrite dans le panneau.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → « ✕ Ablehnen » ouvre le panneau inline (<code>ablehnenStart</code>, LnManagementView.jsx:283).</li>
+<li><code>frage({titel:"Nachweis ablehnen?", text:lnGegenstand(e), details:["Ablehnungsgrund: …", "Der Sakra wird benachrichtigt…"], gefahr:true, okLabel:"Ja, ablehnen", eingabe:{label:"Notiz an den Sakra…", pflicht:true}})</code> (LnManagementView.jsx:292-308).</li>
+<li>Porte <code>lnManagementRepository.ablehnen({key, rec, grundId, note, akteur, maId, sprache})</code> (managementRepository.js:371-447) : écrit <code>st:"abgelehnt"</code>, incrémente <code>anzahlAblehnungen</code> (compteur qui SURVIT à un redépôt — S-085, repository.js:92-111).</li>
+<li>Trace : <code>ln_abgelehnt</code> (Verlauf, « Leistungsnachweis abgelehnt », aktionen.js:212).</li>
+<li>Cloche 1 : au Sakra (<code>ma:&lt;maId&gt;</code>, typ <code>ln_abgelehnt</code>, prioritaet « wichtig ») dans SA langue (managementRepository.js:420-428).</li>
+<li>Cloche 2, à partir du 2ᵉ refus (<code>LN_ESKALATION_SCHWELLE=2</code>, managementRepository.js:35) : <code>dispo:teamleiter</code>, typ <code>ln_eskalation</code>, prioritaet « kritisch » (managementRepository.js:431-438).</li>
+<li><b>Depuis le 05.09 (S06)</b>, DÈS LE PREMIER refus : <code>lnAblehnungEskalieren</code> (managementRepository.js:177-216) envoie deux cloches supplémentaires <code>dispo:einsatzleiter</code> et <code>dispo:projektmanager</code> (typ <code>ln_abgelehnt_eskalation</code>) ET pose une entrée OUVERTE sur la Koordination (<code>koordinationRepository.todoSpeichern</code>, quelle « auto_vorschlag », besitzerRolle « einsatzleiter ») — une PROPOSITION, jamais une décision automatique.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Sakra : cloche « Leistungsnachweis abgelehnt » + motif traduit dans SA langue, avec le champ pour redéposer. Chez le Teamleiter (dès le 2ᵉ refus) : « LN 2× abgelehnt — Eskalation », priorité critique, motif en allemand (langue du bureau). Chez l'Einsatzleitung et le Projektmanager (dès le 1ᵉʳ refus) : une carte de Koordination ouverte « LN abgelehnt: &lt;chantier&gt; ».</dd>
+<dt>Et ensuite</dt><dd>Réveille la Koordination (module koordination) — quelqu'un doit trancher ce qui a causé l'écart. Le Sakra redéposera via son Konto (source (a) — hors profil).</dd>
+<dt>Bords</dt><dd>Une entrée Koordination est DÉTERMINISTE (<code>id:"ln-abgelehnt:"+key</code>) : re-refuser met à jour la même entrée, jamais un doublon ; et si la Koordination l'a déjà close, elle ne se rouvre pas toute seule (managementRepository.js:165-170). Escalade/Koordination best-effort : leur échec n'annule jamais le refus déjà écrit.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:147-216, 371-447 ; src/modules/ln/repository.js:92-111 ; src/modules/ln/components/LnManagementView.jsx:283-310, 544</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-akzeptanz-zurueck">
+<h4>Leistungsnachweise › Akzeptanz zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Un LN accepté trop vite (mauvais chantier, page manquante découverte après coup) doit repasser en examen.</dd>
+<dt>Avant</dt><dd>Droit : profil dans <code>lnEntscheider(schreibRechte)</code>, aujourd'hui = <code>SCHREIB_BEREICHE.ln.standard = ["master","chefin","lnb"]</code> (roles.js:735 ; managementRepository.js:122-134). Refus exact si un autre profil essaie : « Nur Administrator, Geschäftsführung, LN-Management dürfen diese Entscheidung zurücknehmen ». Le mois de la Schicht ne doit pas être clos (<code>lnMonatVerriegelt</code>, managementRepository.js:140-145 — « Der Monat … ist geschlossen. Monat wieder öffnen. »). Le LN doit être actuellement « geprueft », sinon « Dieser LN ist nicht akzeptiert ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → panneau de reprise, motif obligatoire (« Grund ist Pflicht » si vide).</li>
+<li>Porte <code>akzeptanzZuruecknehmen({key, rec, grund, rolle, schreibRechte, monat, maId, sprache})</code> (managementRepository.js:265-301).</li>
+<li>Vérifie rôle → vérifie mois → repose <code>st:"hochgeladen"</code> (redevient « à prüfen »), efface <code>pruefer</code>/<code>pruefTs</code>, écrit <code>akzeptanzZurueck:{von,ts,grund,warPruefer,warPruefTs}</code>.</li>
+<li>Trace : <code>ln_akzeptanz_zurueckgenommen</code> (Verlauf, « Annahme des Leistungsnachweises zurückgenommen », aktionen.js:415).</li>
+<li>Cloche au Sakra : <code>ma:&lt;maId&gt;</code>, typ <code>ln_akzeptanz_zurueck</code>, « Entscheidung zurückgenommen », dans SA langue.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Sakra voit son document redevenir « à examiner » avec le motif de la reprise. Rien n'est effacé pour lui — le fichier et l'historique restent.</dd>
+<dt>Et ensuite</dt><dd>Repasse par Akzeptieren ou Ablehnen.</dd>
+<dt>Bords</dt><dd>Mois clos → refus explicite avec le mot exact « Monat wieder öffnen » (renvoie vers l'Abschluss). Rôle non habilité → refus nommé avec la liste des profils qui le peuvent.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:104-135, 240-301 ; src/lib/roles.js:735</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-entkoppeln">
+<h4>Leistungsnachweise › Entkoppeln (le chantier a disparu)</h4>
+<dl>
+<dt>Quand</dt><dd>Un LN accepté couvrait un chantier depuis annulé/replanifié — le document est BON, c'est le chantier qui n'existe plus. Aucune faute du Sakra.</dd>
+<dt>Avant</dt><dd>Même trilogie que la reprise : rôle <code>lnEntscheider</code>, mois non clos, LN actuellement « geprueft ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → panneau « Entkoppeln » (motif séparé du panneau de reprise — deux états distincts, LnManagementView.jsx:120-124).</li>
+<li>Porte <code>entkoppeln({key, rec, grund, rolle, schreibRechte, monat, maId, sprache})</code> (managementRepository.js:329-367).</li>
+<li>Repose <code>st:"hochgeladen"</code>, écrit <code>entkoppelt:{von,ts,grund,warPruefer,warPruefTs,warBaustelle}</code> — <code>anzahlAblehnungen</code> N'EST PAS touché (ce n'est pas un rejet, il ne doit jamais nourrir l'escalade).</li>
+<li>Trace : <code>ln_entkoppelt</code> (Verlauf, « Leistungsnachweis entkoppelt », aktionen.js:614).</li>
+<li>Cloche au Sakra, prioritaet « normal », titre « Baustelle entfallen — Nachweis wird neu zugeordnet » — les mots ne l'accusent pas.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Sakra reçoit un ton neutre, différent du refus : son travail attend juste une nouvelle affectation.</dd>
+<dt>Et ensuite</dt><dd>Réoriente naturellement vers « Neu zuordnen » (le document juste va sur le bon chantier).</dd>
+<dt>Bords</dt><dd>Identique à la reprise pour le mois/rôle. La distinction avec « Akzeptanz zurücknehmen » est fine mais réelle : ici personne n'est en tort.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:303-367</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-neu-zuordnen">
+<h4>Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)</h4>
+<dl>
+<dt>Quand</dt><dd>Le LN est juste mais mal accroché — le Sakra l'a déposé sur le mauvais jour/chantier.</dd>
+<dt>Avant</dt><dd>Aucun rôle spécial requis pour cette porte précise (elle n'appelle pas <code>lnRolleFehler</code>) ; en revanche elle demande DEUX verrous de mois — celui du jour de départ ET celui du jour d'arrivée (S99, ajouté le 05.09 : « une réaffectation touche deux jours »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → « ↔ » ouvre le panneau, cible choisie parmi <code>reZuordnungZiele(week, e, lnState, stammdaten)</code> (management.js:744-753, les autres Baustellen-Tage zählenden de la même semaine).</li>
+<li>Porte <code>neuZuordnen({vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle, monat, zielMonat})</code> (managementRepository.js:475-500).</li>
+<li>Si mois de départ OU d'arrivée clos → refus (n°99, « la doute ne refuse jamais » : un mois inconnu, lui, laisse passer).</li>
+<li>Supprime le rec de <code>vonKey</code>, le recrée à <code>zielKey</code> avec <code>st</code> conservé si « digital »/« whatsapp », sinon repassé « hochgeladen » ; marque <code>umgehaengtVon</code>, <code>umgehaengtAm</code>.</li>
+<li>Trace : <code>ln_neu_zugeordnet</code> (Verlauf, aktionen.js:220).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le haken LN décoché sur l'ancien jour, coché sur le nouveau (via le hook <code>updateWeek</code>) — visible côté Disposition sur le plan.</dd>
+<dt>Et ensuite</dt><dd>Le document arrive « à prüfen » sur sa nouvelle case — retour à Akzeptieren/Ablehnen.</dd>
+<dt>Bords</dt><dd>Cible identique à la source : opération neutre, rendue « unveraendert:true » sans écriture.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:449-500 ; src/modules/ln/management.js:744-753</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-box-akzeptieren">
+<h4>Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)</h4>
+<dl>
+<dt>Quand</dt><dd>Le LN couvre TOUTE la période d'un chantier (Wortlaut : « chaque Baustellenbox doit avoir un LN zugeordnet, et un LN peut avoir un Leistungszeitraum »), pas un jour isolé.</dd>
+<dt>Avant</dt><dd>Un LN a déjà été UPLOADÉ pour cette box (<code>boxHatUpload</code>, LnManagementView.jsx:325 : au moins un jour « eingereicht » ou « abgelehnt ») — sans dépôt, rien à proposer (règle n°61).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran vue « Nach Baustellenbox » → « ✓ Vorschlag akzeptieren » (LnManagementView.jsx:725).</li>
+<li>Porte <code>boxAkzeptieren({tag, bi, von, bis, vonD, bisD, tage, baustelle, akteur, lnId})</code> (managementRepository.js:506-518).</li>
+<li>Écrit le rec de box <code>${tag}|${bi}|box</code> (<code>boxKey</code>, management.js:369) : <code>typ:"vorschlag"</code>, <code>bestaetigt:true</code>, la liste des jours couverts.</li>
+<li>Le hook coche le haken LN sur TOUS les jours zählenden du span — un seul geste, une semaine entière de justificatifs cochés d'un coup.</li>
+<li>Trace : <code>ln_zeitraum_akzeptiert</code> (Verlauf, aktionen.js:221).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque jour de la Baustellenbox bascule « akzeptiert » d'un coup côté plan et côté Sakra.</dd>
+<dt>Et ensuite</dt><dd>Rend éligible tout le span au rapprochement Rechnung.</dd>
+<dt>Bords</dt><dd>Reprise possible via « Zuordnung zurücknehmen » ci-dessous (une confirmation posée trop large se retire sans détruire le rec).</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:501-518 ; src/modules/ln/management.js:355-369 ; src/modules/ln/components/LnManagementView.jsx:323-325, 725</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-box-manuell">
+<h4>Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)</h4>
+<dl>
+<dt>Quand</dt><dd>La proposition automatique de période ne colle pas (le Sakra a couvert plus ou moins large) — le LN-Manager corrige lui-même von/bis.</dd>
+<dt>Avant</dt><dd>Idem — un dépôt doit exister sur la box.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → panneau « Manuell zuordnen » (jour Von/Bis choisis parmi les jours actifs de la semaine).</li>
+<li>Porte <code>boxManuellZuordnen({tag, bi, von, bis, vonD, bisD, tage, baustelle, baustelleId, akteur, lnId})</code> (managementRepository.js:520-535).</li>
+<li>Écrit <code>typ:"manuell"</code>, <code>bestaetigt:true</code> d'emblée (contrairement au Vorschlag qui n'était QUE proposé, ici c'est déjà une confirmation).</li>
+<li>Trace : <code>ln_zeitraum_manuell</code> (Verlauf, « Zeitraum des Leistungsnachweises von Hand gesetzt », aktionen.js:222).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Idem au Vorschlag accepté — les jours choisis se cochent.</dd>
+<dt>Et ensuite</dt><dd>Idem.</dd>
+<dt>Bords</dt><dd>Identique au Vorschlag pour la reprise.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:520-535</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-zeitraum-multi">
+<h4>Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)</h4>
+<dl>
+<dt>Quand</dt><dd>Un même LN couvre plusieurs Baustellen du même client sur un span de dates (Wortlaut §86), ou une A-Nummer entière (§139 — « la clé universelle du chantier »).</dd>
+<dt>Avant</dt><dd>La liste des chantiers concernés est calculée par <code>boxenImZeitraum</code> (management.js:583-596) ou <code>boxenNachAnr</code> (management.js:621-642), voire <code>boxenGleicherBaustelle</code> qui traverse TOUTES les semaines pour un même nom+A-Nummer (management.js:919-953, décision du 24.07 : les deux critères ensemble).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → sélection du mode (« manuell / zeitraum / anr », <code>modus</code>, LnManagementView.jsx:1153) puis choix des chantiers cochés.</li>
+<li>Porte <code>zeitraumAlleZuordnen({tag, von, bis, boxRecs, baustellen, anzahlTage, akteur, anr})</code> (managementRepository.js:537-554) — écrit EN UNE PASSE tous les rec de box couverts.</li>
+<li>Trace unique : <code>ln_zeitraum_alle</code> ou, si par A-Nummer, <code>ln_anr_zugeordnet</code> (aktionen.js:220-223), nommant TOUS les chantiers touchés — jamais un lot muet.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Plusieurs chantiers basculent « akzeptiert » simultanément — visibles chantier par chantier côté plan.</dd>
+<dt>Et ensuite</dt><dd>Accélère le rapprochement de tous les chantiers du même client sur la période.</dd>
+<dt>Bords</dt><dd>Un chantier hors du span (jour non zählend, ou hors A-Nummer) n'est jamais inclus — <code>gedeckteTage</code> filtre précisément.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:537-554 ; src/modules/ln/management.js:583-642, 919-953</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-box-zuordnung-aufheben">
+<h4>Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Zeitraum confirmé sur la mauvaise box couvrait une semaine entière de prestations « justifiées » à tort — avant le 04.09, la SEULE sortie était de réaffecter à un AUTRE chantier ; maintenant on peut simplement dire « ce LN ne couvre pas cette période ».</dd>
+<dt>Avant</dt><dd>Même trilogie : rôle <code>lnEntscheider</code>, mois non clos, la box doit être actuellement confirmée (« Für diese Baustelle ist kein Leistungszeitraum bestätigt » sinon).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → panneau de reprise de la box, motif obligatoire.</li>
+<li>Porte <code>boxZuordnungAufheben({tag, bi, grund, akteur, rolle, schreibRechte, monat})</code> (managementRepository.js:576-599).</li>
+<li>Remet <code>bestaetigt:false</code>, <code>tage:[]</code>, garde <code>zuordnungZurueck:{von,ts,grund,warTage,warVon,warBis,warAkteur}</code> — le rec reste, rien n'est détruit.</li>
+<li>Le hook décoche le haken LN sur tous les jours qui l'avaient reçu.</li>
+<li>Trace : <code>ln_zeitraum_aufgehoben</code> (Verlauf, aktionen.js:576).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les jours redeviennent « ohne LN » sur le plan et chez le Sakra concerné.</dd>
+<dt>Et ensuite</dt><dd>Repasse par Vorschlag akzeptieren / Manuell zuordnen / Neu zuordnen (box).</dd>
+<dt>Bords</dt><dd>Mois clos → refus. Box jamais confirmée → refus explicite.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:556-599</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-box-neu-zuordnen">
+<h4>Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box</h4>
+<dl>
+<dt>Quand</dt><dd>Un LN de Zeitraum entier a été confirmé sur le mauvais chantier — il faut le déplacer d'un coup vers le bon.</dd>
+<dt>Avant</dt><dd>Deux mois demandés (comme neuZuordnen jour à jour, S99) : celui d'où le LN part et celui où il arrive.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → sélection de la box cible.</li>
+<li>Porte <code>boxNeuZuordnen({vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle, monat, zielMonat})</code> (managementRepository.js:601-629).</li>
+<li>Déplace le rec entier (<code>typ:"manuell"</code>, <code>bestaetigt:true</code>), marque <code>umgehaengtVon</code>/<code>umgehaengtAm</code>.</li>
+<li>Trace : <code>ln_neu_zugeordnet</code> avec <code>art:"box"</code> dans les détails (managementRepository.js:626-627).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Une semaine de haken décochés d'un côté, recochés de l'autre — un seul geste.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Box de départ = box d'arrivée → opération neutre, aucune écriture.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:601-629</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-ln-hochladen">
+<h4>Leistungsnachweise › Uploader lui-même un LN (3ᵉ source)</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier n'a jamais reçu de dépôt du Sakra ni du Mitarbeiter — Kemal possède le document par un autre canal (WhatsApp, mail, papier scanné) et le dépose LUI-MÊME (Wortlaut : « soit le LN manager peut lui-même l'upload et le zuordnen »).</dd>
+<dt>Avant</dt><dd>Aucun droit distinct — c'est son écran, sa fonction.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → sélecteur de fichier sur une case « ohne LN » ou une box.</li>
+<li>Porte <code>lnHochladen({key, fileId, fname, akteur, baustelle, von, bis, tage})</code> (managementRepository.js:631-651).</li>
+<li>Écrit <code>st:"hochgeladen"</code>, <code>quelle:"ln_manager"</code> (distinct de « sakra », traçable — logic.js:109-117, <code>LN_QUELLE_META</code>).</li>
+<li>Trace : <code>ln_hochgeladen</code> (Verlauf, « LN vom LN-Management hochgeladen », aktionen.js:878/management.js).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Sakra voit un LN « fourni par LN-Management » sur son Konto (chip Quelle) — pas le sien, mais valable.</dd>
+<dt>Et ensuite</dt><dd>Reste « à prüfen/zuordnen » — passe ensuite par boxManuellZuordnen/boxAkzeptieren pour poser le Zeitraum.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:630-651 ; src/modules/ln/logic.js:99-117</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-als-erhalten">
+<h4>Leistungsnachweise › « per WhatsApp / analog erhalten »</h4>
+<dl>
+<dt>Quand</dt><dd>Le LN est arrivé HORS de l'app (photo WhatsApp, papier) et Kemal le marque comme reçu sans forcément joindre de fichier.</dd>
+<dt>Avant</dt><dd>—</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → « Als erhalten markieren ».</li>
+<li>Porte <code>alsErhalten({key, rec, akteur, baustelle, wer})</code> (managementRepository.js:653-664).</li>
+<li>Écrit <code>st:"whatsapp"</code> — statut qui se mappe déjà en « akzeptiert » côté lecture (<code>mapStatus</code>, logic.js:130-132).</li>
+<li>Trace : <code>ln_erhalten</code> (Verlauf, « LN als erhalten markiert »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le chantier passe directement « akzeptiert » — pas d'étape de Prüfung supplémentaire côté Sakra.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Contrairement à « akzeptieren », ce geste ne pose ni <code>pruefer</code> formel de contrôle du fichier ni verrou de lecture.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:653-664</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-sakra-anschreiben">
+<h4>Leistungsnachweise › Écrire au Sakra / Relancer tous les manquants</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier attend son LN : Kemal écrit directement au(x) Sakra(s), ou déclenche une relance groupée sur toute la liste « ohne LN ».</dd>
+<dt>Avant</dt><dd>Wortlaut §114 : le message va au(x) Sakra(s) de l'équipe du Schicht ; à TOUTE l'équipe SEULEMENT si elle n'a aucun Sakra (<code>sakraZiele</code>, management.js:280-288). Le bouton affiche « Niemand ist für diese Baustelle eingeplant » si personne n'est identifiable (LnManagementView.jsx:463).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → « Sakra anschreiben » (mono-chantier, panneau texte) ou « ⏰ Fehlende anmahnen » (LnManagementView.jsx:949, relance TOUTE la liste ouverte d'un coup).</li>
+<li>Envoi via le chat legacy (<code>sendMitteilung</code>/<code>baueMitteilungen</code>, hooks.js:668-708) — PAS le Sakra-Kanal (canal de groupe, distinct).</li>
+<li>Trace : <code>sakra_angeschrieben</code>, avec le détail EXACT des destinataires réellement atteints — jamais un simple compteur (n°198/n°199, hooks.js:679-707 : « le nombre n'était même pas affiché… un auditeur lisait "Sakra angeschrieben" tout court »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le(s) Sakra(s) reçoivent un message dans leur fil de chat habituel.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>« Fehlende anmahnen » : si personne n'est trouvable (nom absent des Stammdaten), rien n'est tracé pour ce cas — la trace ne nomme que ce qui a réellement produit un message.</dd>
+<dt>Sources</dt><dd>src/modules/ln/management.js:240-288 ; src/modules/ln/hooks.js:668-708 ; src/modules/ln/components/LnManagementView.jsx:322-330, 463, 949</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-ln-anfordern">
+<h4>Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi)</h4>
+<dl>
+<dt>Quand</dt><dd>Au-delà d'un simple message : une réclamation ANFRAGE à part entière, visible côté Mitarbeiter à côté de ses autres Anträge, et qui se referme automatiquement.</dd>
+<dt>Avant</dt><dd>—</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → « 📨 LN anfordern » (ou « Erneut erinnern » si déjà ouverte, LnManagementView.jsx:733).</li>
+<li>Porte <code>lnAnfrageRepository.anfordern({key, tag, bi, titel, anr, von, bis, empfaenger, wer, ganzesTeam})</code> (anfrageRepository.js:40-75).</li>
+<li>Une réclamation OUVERTE sur la même box est RELANCÉE (compteur <code>mahnungen++</code>) plutôt que dupliquée.</li>
+<li>Cloche par destinataire : <code>ma:&lt;id&gt;</code>, typ <code>ln_angefordert</code>, id déterministe <code>"ln-anfrage:"+id</code> — une relance REMPLACE l'ancienne dans la cloche, prioritaet « kritisch » à partir de la 1ʳᵉ relance.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit la réclamation dans SES Anträge, onglet « ln ».</dd>
+<dt>Et ensuite</dt><dd>Se ferme automatiquement dès que le LN arrive (<code>erledigen({key, grund:"eingereicht"})</code>, anfrageRepository.js:78-91) — on ne relance jamais qui a déjà rendu.</dd>
+<dt>Bords</dt><dd>Réclamer deux fois de suite = une seule entrée, un compteur qui monte, jamais un doublon (anfrageRepository.js:44-57).</dd>
+<dt>Sources</dt><dd>src/modules/ln/anfrageRepository.js:33-107 ; src/modules/ln/components/LnManagementView.jsx:184-185, 733</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-datei-loeschen">
+<h4>Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)</h4>
+<dl>
+<dt>Quand</dt><dd>Un fichier joint est erroné (double dépôt, mauvaise page).</dd>
+<dt>Avant</dt><dd>Depuis le 04.09, ce geste est GARDÉ par une question — avant, un seul clic suffisait à faire disparaître une preuve facturable sans confirmation (audit SZENARIEN-100, l.97).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → 🗑 → <code>dateiLoeschenFragen(e)</code> : <code>frage({gefahr:true, titel:"Datei löschen?", details:"Die Datei wandert in den Papierkorb… und kann wiederhergestellt werden.", eingabe:{label:"Grund (Pflicht)", pflicht:true}})</code> (LnManagementView.jsx:140-150).</li>
+<li>Porte <code>dateiLoeschen({key, rec, akteur, baustelle, art:"ln", grund})</code> (managementRepository.js:690-705) : le fileId du rec est mis à <code>null</code> (le lecteur perd la pièce), MAIS le binaire n'est jamais purgé — il est noté dans <code>dateiPapierkorb:{fileId,fname,von,ts,grund}</code>.</li>
+<li>Trace : <code>datei_geloescht</code> (Verlauf).</li>
+<li>Retour possible : <code>dateiWiederherstellen({key, rec, akteur, baustelle})</code> (managementRepository.js:709-722) raccroche le fileId, écrit <code>dateiWiederhergestellt:{von,ts}</code> et trace <code>datei_wiederhergestellt</code> (aktionen.js:570).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune notification directe au Sakra pour ce geste précis (contrairement au refus).</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Aucun fileId sur le rec (déjà supprimé) → rien à mettre à la corbeille, la porte le tolère silencieusement.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:665-722 ; src/modules/ln/components/LnManagementView.jsx:133-150</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-klaerung-fragen">
+<h4>Klärung › Poser une question à l'Einsatzleitung</h4>
+<dl>
+<dt>Quand</dt><dd>Un LN pose une question de terrain que seule l'Einsatzleitung peut trancher (effectif divergent, procès-verbal de retard…) — Cahier §3/§4.</dd>
+<dt>Avant</dt><dd>Une <code>ref</code> précise (weekTag/bi/tag — la Schicht exacte) et une question non vide.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Leistungsnachweise → « ? » lien « Frage an die Einsatzleitung » (title exact, LnManagementView.jsx:493), possibilité de joindre des fichiers (Cahier §4 : « joindre des fichiers » — corrigé le 06.08, le câblage était mort avant).</li>
+<li>Porte <code>klaerungRepository.fragen({ref, baustelle, frage, dateien}, akteur)</code> (klaerung.js:44-91).</li>
+<li>Crée l'entrée <code>status:"offen"</code> dans <code>state:lnklaerung</code>.</li>
+<li>Trace : <code>klaerung_gefragt</code> (Verlauf, aktionen.js:204).</li>
+<li>Cloche : <code>dispo:einsatzleiter</code>, typ <code>ln_klaerung</code>, <b>ziel:{view:"durchfuehrung", …}</b> — PAS « ln » (n°52 : la vue « ln » n'appartient pas à l'allow de l'Einsatzleitung ; le fil de réponse vit dans son propre écran « Durchführung »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Einsatzleitung reçoit la question sur SON écran Durchführung, avec un bouton « Öffnen » qui l'y mène directement.</dd>
+<dt>Et ensuite</dt><dd>Attend une réponse (fonction suivante).</dd>
+<dt>Bords</dt><dd>Sans <code>ref</code> complète → « Schicht-Bezug fehlt ». Sans texte → « Die Frage ist Pflicht ».</dd>
+<dt>Sources</dt><dd>src/modules/ln/klaerung.js:1-91 ; src/modules/ln/components/LnManagementView.jsx:152-163, 493</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-klaerung-reponse-cloture">
+<h4>Klärung › Lire la réponse et clore par une décision</h4>
+<dl>
+<dt>Quand</dt><dd>L'Einsatzleitung a répondu (depuis SON écran, hors ce profil) ; Kemal referme le fil par une décision documentée.</dd>
+<dt>Avant</dt><dd>Une réponse doit exister (statut « beantwortet ») pour clore avec sens, mais la porte n'impose pas cette séquence techniquement.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Réponse reçue : cloche <code>dispo:lnb</code>, typ <code>ln_klaerung</code>, ziel <code>{view:"ln", weekTag,bi,tag}</code> (klaerung.js:108-111) — CETTE fois, la cloche mène bien vers l'écran de Kemal.</li>
+<li>Écran → lit la réponse, saisit sa décision, « Klärung abschließen ».</li>
+<li>Porte <code>klaerungRepository.abschliessen(id, entscheidung, akteur)</code> (klaerung.js:117-131) : <code>status:"abgeschlossen"</code>, <code>entschiedenVon</code>, <code>abschlussTs</code>.</li>
+<li>Trace : <code>klaerung_abgeschlossen</code> (Verlauf, aktionen.js:202).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>AUCUNE cloche n'est émise à la clôture — la décision reste au Verlauf et sur le fil, sans réveiller qui que ce soit d'autre. Le Sakra ne voit ce fil dans aucun écran Mitarbeiter ; seule une décision qui rouvre ENSUITE le LN (Akzeptanz zurücknehmen, Entkoppeln) l'atteindra, via LEUR propre cloche.</dd>
+<dt>Et ensuite</dt><dd>Peut motiver une reprise de décision LN (les deux gestes ci-dessus).</dd>
+<dt>Bords</dt><dd>Entscheidung vide → « Die Entscheidung ist Pflicht ». Id inconnu → « Klärung nicht gefunden ».</dd>
+<dt>Sources</dt><dd>src/modules/ln/klaerung.js:93-131</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-sakra-kanal">
+<h4>Sakra-Kanal › Message de groupe / annonce épinglée</h4>
+<dl>
+<dt>Quand</dt><dd>Kemal veut parler à TOUS les Sakras/BÜP de l'entreprise d'un coup (rappel de délai, consigne générale) — Wortlaut §14.</dd>
+<dt>Avant</dt><dd>Le canal réunit tous ceux qui « portent » un LN (<code>traegtLn</code> — Sakra ET BÜP/HBÜP, pas seulement <code>isSakraFn</code>, correction n°94) plus les rôles Dispo membres : <code>lnb</code>, <code>chefin</code>, <code>teamleiter</code>, <code>einsatzleiter</code>, <code>master</code> (<code>KANAL_ROLLEN</code>, kanal.js:25-33).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → composant SakraKanal, champ texte, Ctrl/⌘+Entrée pour envoyer (SakraKanal.jsx:44-57).</li>
+<li>Porte <code>kanalRepository.senden({text, vonName, vonRolle, vonId, an, dateien, schichtRef, baustelleRef})</code> (kanalRepository.js:26-52) — destinataire ciblé possible, pièce jointe, rattachement à une Schicht (typ « bericht ») ou à une Baustelle.</li>
+<li>Trace : <code>sakra_bericht</code> ou <code>sakra_nachricht</code> selon le type (aktionen.js:288-289).</li>
+<li>Épingler une annonce (« 📌 » toggle, SakraKanal.jsx:60, 138-139) : <code>kanalRepository.pinnen({id, on})</code> (kanalRepository.js:55-70).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque Sakra/BÜP voit le fil de groupe, filtré : les messages du groupe entier + ceux qui LE visent + les siens (<code>nachrichtenFuerLeser</code>, kanal.js:139-150).</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Aucun texte ET aucune pièce jointe → renvoyé <code>leer:true</code>, rien n'est écrit (kanalRepository.js:34-36).</dd>
+<dt>Sources</dt><dd>src/modules/ln/kanal.js:1-170 ; src/modules/ln/kanalRepository.js:1-127 ; src/modules/ln/components/SakraKanal.jsx</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-rechnung-abgleich">
+<h4>Rechnung › Bestätigen &amp; RE setzen / Ablehnen / Wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Une facture (Rechnungsausgang) matche 1:1 un chantier — Kemal la confirme, ou refuse la proposition automatique si elle est fausse.</dd>
+<dt>Avant</dt><dd>Le rapprochement automatique (<code>rechnungAbgleich</code>, rechnung.js:131-236) classe chaque chantier : « zugeordnet » (déjà attribué), « vorschlag » (1 candidat sûr), « manuell » (Storno/avoir/Sammel/plusieurs candidats), « abgelehnt » ou « offen ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran RechnungAbgleich → « ✓ Bestätigen &amp; RE setzen » (RechnungAbgleich.jsx:319).</li>
+<li>Porte <code>rechnungRepository.bestaetigen({key, nr, betrag, akteur, baustelle, manuell, zrVon, zrBis})</code> (rechnungRepository.js:75-104) — écrit l'AUDIT (<code>state:rechnungzuordnung</code>), le hook pose <code>rechnr</code> + le haken RE à part (côté <code>updateWeek</code>).</li>
+<li>Trace : <code>rechnung_zugeordnet</code> ou <code>rechnung_manuell_zugeordnet</code> (Verlauf, aktionen.js:279).</li>
+<li><b>S16 (05.09)</b> : cloche à DEUX profils — <code>dispo:chefin</code> ET <code>dispo:projektmanager</code>, typ <code>rechnung_zugeordnet</code>, id déterministe <code>"rechnung-zugeordnet:"+drole+":"+key+":"+nr</code> (rechnungRepository.js:47-69) — l'argent qui change de chantier concerne celle qui tranche (GF) ET celui qui tient le Soll (Projektmanager, n°108).</li>
+<li>« ✕ Vorschlag ablehnen » (RechnungAbgleich.jsx:321) → <code>ablehnen({key,nr,betrag,akteur,baustelle})</code> (rechnungRepository.js:141-156) : marque <code>abgelehnt:true</code>, N'ATTRIBUE RIEN — trace <code>rechnung_vorschlag_abgelehnt</code>.</li>
+<li>« ↩ Wieder als Vorschlag » → <code>vorschlagWiederherstellen({key,akteur,baustelle})</code> (rechnungRepository.js:158-170) retire la trace de refus.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Geschäftsführung ET le Projektmanager reçoivent chacun une cloche « Rechnung einer Baustelle zugeordnet » vers leur Postfach.</dd>
+<dt>Et ensuite</dt><dd>Le chantier passe « facturé » dans le module Projekte (Ist du projet) et dans les statistiques.</dd>
+<dt>Bords</dt><dd>Sans numéro de facture → aucune cloche n'est émise (une saisie manuelle sans numéro reste possible mais silencieuse pour ce canal-là, rechnungRepository.js:49-51).</dd>
+<dt>Sources</dt><dd>src/modules/ln/rechnung.js:1-236 ; src/modules/ln/rechnungRepository.js:1-188 ; src/modules/ln/components/RechnungAbgleich.jsx:319-321</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-rechnung-manuel-zeitraum-anr">
+<h4>Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben</h4>
+<dl>
+<dt>Quand</dt><dd>Aucun rapprochement automatique n'est possible (Sammelrechnung, plusieurs candidats) — Kemal choisit lui-même la Rechnungs-Nr (toujours reprise du registre, JAMAIS saisie à la main, Wortlaut §90) et l'attribue à un chantier, une période, ou une A-Nummer.</dd>
+<dt>Avant</dt><dd>La ligne choisie vient de <code>ausgangNummern(rechnreg)</code> (rechnung.js:340-346, storno exclus).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → « € Rechnung zuordnen … » ouvre le sélecteur (RechnungAbgleich.jsx:372, 394, 439), avec 3 modes (manuel / Zeitraum / A-Nummer).</li>
+<li>Zeitraum (§88) : porte <code>rechnungRepository.zeitraumZuordnen({keys, nr, betrag, von, bis, akteur, baustellen, anr})</code> (rechnungRepository.js:106-135) — la même Rechnungs-Nr à TOUTES les Baustellen dont un jour tombe dans la période ; UNE cloche pour le lot, nommant les chantiers touchés.</li>
+<li>Trace : <code>rechnung_zeitraum_zugeordnet</code> ou <code>rechnung_anr_zugeordnet</code>.</li>
+<li>« ✕ Zuordnung aufheben » (RechnungAbgleich.jsx:395, 426) → <code>aufheben({key, akteur, baustelle})</code> (rechnungRepository.js:172-181) : retire l'audit, le hook retire <code>rechnr</code>+RE.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Idem à la confirmation simple, cloches GF+Projektmanager à chaque lot posé.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Sans numéro ni chantiers → aucune écriture (rechnungRepository.js:112).</dd>
+<dt>Sources</dt><dd>src/modules/ln/rechnung.js:337-346 ; src/modules/ln/rechnungRepository.js:106-181 ; src/modules/ln/components/RechnungAbgleich.jsx:372-458</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-tankbeleg">
+<h4>Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen</h4>
+<dl>
+<dt>Quand</dt><dd>Les tickets carburant transmis par le Kraftstoff arrivent sans chantier — Kemal les attribue à un Baustellenkasten (Wortlaut §94 : « plusieurs Tankbelege → un même Kasten, avec note explicative »), parfois sur plusieurs Kästen d'un coup (§131/§139).</dd>
+<dt>Avant</dt><dd>Le ticket doit exister dans <code>state:fuelreq.belege</code> (déposé côté Kraftstoff, hors ce profil).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → section « TANKBELEGE (vom Kraftstoff übergeben) » (LnManagementView.jsx:1063).</li>
+<li>Porte <code>tankbelegZuordnen({belegId, baustelleKey, baustelle, note, akteur})</code> (managementRepository.js:779-791) — geste HUMAIN, vaut immédiatement (pas de libération).</li>
+<li>Multi-cibles : <code>tankbelegMehrfachZuordnen({belegId, ziele, note, modus, anr, zrVon, zrBis, akteur})</code> (managementRepository.js:793-813).</li>
+<li>Une proposition MACHINE (auto) doit être VALIDÉE par un humain avant de compter dans un chiffre (Wortlaut 25.07 : « tout ce qui se fait automatiquement doit toujours être freigegeben par l'homme ») → <code>tankbelegZuordnungFreigeben({belegId, akteur})</code> (managementRepository.js:746-762) ou refusée → <code>tankbelegZuordnungVerwerfen</code> (managementRepository.js:764-777, l'attribution disparaît, on ne garde pas une proposition rejetée).</li>
+<li>Suppression du fichier joint (le beleg garde son historique) : <code>tankbelegDateiLoeschen({belegId, dateiId, akteur})</code> (managementRepository.js:724-737).</li>
+<li>Trace : <code>tankbeleg_zugeordnet</code>/<code>tankbeleg_zeitraum_zugeordnet</code>/<code>tankbeleg_anr_zugeordnet</code>/<code>tankbeleg_aufgehoben</code> (Verlauf).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Statistiker retrouve ce coût carburant rattaché au bon chantier dans sa Kosten-Zuordnung. Aucune cloche directe n'est envoyée pour ce geste.</dd>
+<dt>Et ensuite</dt><dd>Alimente la rentabilité par chantier (module Statistik).</dd>
+<dt>Bords</dt><dd>Un beleg/baustelle absent → l'appel rend simplement la liste inchangée, sans erreur.</dd>
+<dt>Sources</dt><dd>src/modules/ln/managementRepository.js:724-824 ; src/modules/ln/components/LnManagementView.jsx:1063</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-postfach-dokument">
+<h4>Baustellen-Postfach › Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié)</h4>
+<dl>
+<dt>Quand</dt><dd>Depuis le dossier complet d'UNE Baustelle (regroupant tout — LN, Rechnung, Tankbelege, matériel, photos, Ereignisse), Kemal peut aussi déposer directement une pièce, sans repasser par l'écran Leistungsnachweise.</dd>
+<dt>Avant</dt><dd>Droit posé en dur (pas encore dans SCHREIB_BEREICHE) : <code>DARF_LN</code> et <code>DARF_RECH</code> = <code>["master","chefin","teamleiter","lnb"]</code>, <code>DARF_TANK</code> = <code>[…,"kraftstoff","lnb"]</code> (BaustellenPostfach.jsx:62-64) — <code>lnb</code> peut donc ajouter un LN, une Rechnung ET un Tankbeleg depuis ce dossier. En revanche <code>DARF_FOTO = ["master","chefin","teamleiter","einsatzleiter"]</code> (ligne 70) : <b>le LN-Management ne peut PAS ajouter/retirer de photo de chantier</b>, seulement la regarder.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Baustellen-Postfach → panneau « Dokument hinzufügen » (BaustellenPostfach.jsx:927), onglets « ✅ Leistungsnachweis / 🧾 Rechnung / ⛽ Tankbeleg » filtrés par <code>canLn</code>/<code>canRech</code>/<code>canTank</code> (lignes 296-301).</li>
+<li>Einsatzzeitraum paramétrable (von→bis, jours actifs du Kasten).</li>
+<li>Chaque ajout appelle le VRAI moteur de Zuordnung déjà décrit ci-dessus (LN-Management, Rechnung, Tankbeleg) — le Postfach n'est qu'un point d'entrée unifié, pas un magasin séparé.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Identique aux portes sous-jacentes déjà décrites.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/dateien/components/BaustellenPostfach.jsx:60-70, 109-129, 296-301, 927-1024</dd>
+</dl>
+</article>
+
+<article class="fn" id="lnb-sakra-qualitaet">
+<h4>Leistungsnachweise › Sakra-Qualität (taux de rejet, lecture)</h4>
+<dl>
+<dt>Quand</dt><dd>Kemal veut savoir quels Sakras déposent des LN systématiquement rejetés.</dd>
+<dt>Avant</dt><dd>Lecture seule.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → section « ★ SAKRA-QUALITÄT — ABLEHNQUOTE (ALLE WOCHEN) » (LnManagementView.jsx:1002).</li>
+<li>Calcul <code>sakraQualitaet(data, lnState)</code> (management.js:783-807) : lit la MÊME liste que les autres écrans (n°96, un défaut corrigé le 12.08 après une mesure en production où un LN accepté comptait encore 100 % de rejet).</li>
+<li>Rend, par Sakra : total, accepté, refusé, en attente, taux de rejet et taux de livraison.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — écran interne au LN-Management. L'en-tête dit « Grundlage für die spätere Zuverlässigkeitsnote » : ce chiffre nourrit ensuite la notation d'une personne ailleurs dans l'app.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/ln/management.js:755-807 ; src/modules/ln/components/LnManagementView.jsx:1002</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Éditer la Einsatztabelle (le plan)</b> : <code>DISPO_PLAN_SCHREIBT</code> ne cite pas <code>lnb</code> (roles.js:546) — il voit le Wochenplan (via STATS_BASE) en lecture seule, comme le carburant voit sa colonne dédiée, lui n'a même pas ça : son écriture passe exclusivement par ses propres portes LN/Rechnung/Tankbeleg.</li>
+<li><b>Trancher un Nachtrag</b> : <code>SCHREIB_BEREICHE.nachtrag_entscheiden = ["master","chefin"]</code> (roles.js:716) — seule la Geschäftsführung dit « oui » ou « non » à un avenant, jamais le LN-Management.</li>
+<li><b>Ajouter/retirer une photo de chantier</b> : <code>DARF_FOTO</code> ne le liste pas (BaustellenPostfach.jsx:70) — le propriétaire déclaré de cette catégorie au Datencenter est l'Einsatzleitung.</li>
+<li><b>Publier un Aushang au Schwarzes Brett</b> : <code>SCHREIB_BEREICHE.anschlaege.standard</code> ne cite pas <code>lnb</code> (roles.js:846) — le mot exact à l'écran serait « Diese Rolle darf keine Aushänge verwalten » (anschlaege/repository.js:63).</li>
+<li><b>Voir le carburant, la paie des autres, ou les blocs Statistik réservés</b> : sa Wochenbilanz s'arrête au socle + 07/08 (roles.js:613), sa messagerie ne porte que le fil « ln » (roles.js:645).</li>
+<li><b>Diagnostiquer/administrer</b> : <code>diagnose</code> reste exclusif à l'Administrator (roles.js:141-144), absent de son menu.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table><tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Mitarbeiter / Sakra</td><td>Réclamations de LN, refus motivés + reprises, questions du Sakra-Kanal</td><td>Les LN déposés (source (a)), les corrections après refus</td><td>Cloches <code>ma:&lt;id&gt;</code> (typ <code>ln_angefordert</code>, <code>ln_abgelehnt</code>, <code>ln_akzeptanz_zurueck</code>, <code>ln_entkoppelt</code>) + Sakra-Kanal</td></tr>
+<tr><td>Einsatzleitung</td><td>Questions de Klärung ; escalade dès le 1ᵉʳ refus (S06)</td><td>Réponses de Klärung ; le procès-verbal derrière un écart</td><td>Cloches <code>dispo:einsatzleiter</code> (<code>ln_klaerung</code>, <code>ln_abgelehnt_eskalation</code>), écran « Durchführung »</td></tr>
+<tr><td>Teamleiter</td><td>Escalade dès le 2ᵉ refus du même LN</td><td>—</td><td>Cloche <code>dispo:teamleiter</code> (<code>ln_eskalation</code>, prioritaet « kritisch »)</td></tr>
+<tr><td>Geschäftsführung</td><td>Facture confirmée sur un chantier (S16)</td><td>Décisions Nachtrag (indirect, via Projektmanager)</td><td>Cloche <code>dispo:chefin</code> (<code>rechnung_zugeordnet</code>)</td></tr>
+<tr><td>Projektmanager</td><td>Facture confirmée (S16) ; escalade dès le 1ᵉʳ refus (S06)</td><td>Nachtrag genehmigt → « abrechenbar » (Ist du LN rejoint la facturation)</td><td>Cloches <code>dispo:projektmanager</code> (<code>rechnung_zugeordnet</code>, <code>ln_abgelehnt_eskalation</code>, <code>nachtrag_abrechenbar</code>)</td></tr>
+<tr><td>Kraftstoff</td><td>—</td><td>Les Tankbelege transmis (fichier + montant) à attribuer aux chantiers</td><td>Sidecar <code>state:fuelreq</code> lu depuis l'écran Tankbelege</td></tr>
+<tr><td>Koordination (Teamleiter/GF)</td><td>Une proposition ouverte à chaque refus de LN (S06)</td><td>—</td><td><code>koordinationRepository.todoSpeichern</code>, quelle « auto_vorschlag »</td></tr>
+</table>
+</section>
+
+<section class="profil" id="p-projektmanager">
+<h2>Projektmanager — le cadre contractuel, du Soll au Nachtrag</h2>
+<p class="lead">Le profil <code>projektmanager</code> (<code>DROLE_LABEL="Projektmanager"</code>, roles.js:19 ; icône 📐, roles.js:38 ; fiche « Projekte je Kunde/Projekt-Nr · Budget &amp; Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren », roles.js:65) est le plus récent des profils Dispo (« n°108 : le profil qui porte Projekte &amp; Nachträge », roles.js:6). Il ouvre l'app directement sur <b>Projekte &amp; Nachträge</b> (<code>DROLE_START.projektmanager="projekte"</code>, roles.js:322) et son menu (roles.js:264) tient en six vues sous quatre en-têtes du tiroir : <b>PROJEKTMANAGEMENT</b> → Projekte &amp; Nachträge (App.jsx:1745) ; <b>PLANUNG</b> → Wochenplan (lecture), Wochen-Übersicht, Wochenbilanz, Baustellen-Postfach (lecture), Datencenter (App.jsx:1718) ; <b>STATISTIK</b> → Rentabilität je Baustelle SEULE des quatre vues du bloc (App.jsx:1713 ; pas Kosten-Zuordnung, Kostenmodell ni Défizit-Analyse) ; <b>KOMMUNIKATION</b> → Mitteilungen ; <b>MEINE AUFGABEN</b> ; <b>TEAM</b> → Konto, Showroom. Sa Wochenbilanz reste au socle le plus étroit — aucun bloc argent (04), aucune liste de manque (06/07/08) — <code>BILANZ_SECS.projektmanager=[...BILANZ_SOCKEL]</code> (roles.js:614). Sa messagerie porte les deux fils « allgemein »/« problem », comme l'Einsatzleitung (roles.js:645). Poste Disposition (bureau), langue réglable.</p>
+<h3>Une journée ordinaire</h3>
+<p>08:30 — Lena (Projektmanager) ouvre l'app : elle atterrit sur <b>Projekte &amp; Nachträge</b> (roles.js:322). L'écran étage 1 liste ses projets en cartes ; sous chacune, un hint bleu signale des Baustellen du même client vues dans le plan mais pas encore rattachées (<code>baustellenVorschlaegeFuerProjekt</code>, logic.js:71-84). 09:00 — elle ouvre « DB-Netz-Rahmenvertrag-2026 » : le Soll dit 100 h à 30 €/h pour le code « 100 SI », le Ist (calculé depuis le plan, KW par KW) dit 108 h — le module lui montre un CANDIDAT « Funktion 100: 108 h geleistet, 100 h vereinbart, 8 h × 30 € = 240 € ». 09:15 — elle clique <b>⚖ Als Nachtrag erfassen</b> : l'avenant N-004 naît « erfasst ». 09:30 — elle le fait passer « zur Prüfung », relit, puis « einreichen » : la Geschäftsführung ET le Statistiker sont prévenus qu'une recette EN ATTENTE existe désormais (n°56). 11:00 — elle exporte le PDF du Nachtrag pour l'envoyer au client (gabarit premium navy/or, tous les numéros — Kunde, Projekt-Nr, Share-ID, SAP, A-Nummern). 13:30 — le client a répondu par mail : la GF (elle seule, §9.3) fait passer N-004 « genehmigt » depuis son propre écran ; Lena reçoit aussitôt deux cloches — « Nachtrag entschieden » et, parce que c'est un « oui », « Nachtrag abrechenbar » — le montant entre désormais dans le cadre contractuel du projet (budgetStand, n°114) ET devient visible au LN-Management pour la facturation. 15:00 — sur le Schwarzes Brett, elle publie un Aushang « Livraison de matériel retardée — chantier Kaiserslautern » ciblé sur les Sakras concernés.</p>
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="pm-projekt-anlegen">
+<h4>Projekte › Neues Projekt (créer une Maßnahme)</h4>
+<dl>
+<dt>Quand</dt><dd>Un nouveau contrat démarre — un client, un numéro de projet (ou au minimum un titre).</dd>
+<dt>Avant</dt><dd>Droit : domaine <code>nachtrag</code> de <code>SCHREIB_BEREICHE</code> = <code>["master","chefin","teamleiter","projektmanager"]</code> (roles.js:715) — c'est le SEUL domaine réglé de la matrice pour tout l'écran Projekte (§14.2, ProjekteBereich.jsx:138-140 : « deux droits distincts, tous deux dans la matrice »). Titre OU Projekt-Nr obligatoire.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran étage 1 → « ➕ Neues Projekt » (ProjekteBereich.jsx:410-412, visible seulement si <code>darfSchreiben</code>).</li>
+<li>Formulaire : Titel, Kunde, Projekt-Nr, Share-ID/SAP (Projets Fahrwegdienst), A-Nummern, période, budget.</li>
+<li>Porte <code>projekteRepository.anlegen(felder, akteur)</code> (repository.js:34-56) : crée l'objet avec Soll détaillé vide (<code>preise</code>, <code>sollStunden</code>, <code>sollMaterial</code>, <code>sollPersonal</code>) — « tout est einstellbar » (n°108).</li>
+<li>Trace : <code>projekt_angelegt</code> (Verlauf, « Projekt angelegt », aktionen.js:259).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien immédiatement — le projet est vide de Ist tant qu'aucun Einsatz du plan ne le rejoint.</dd>
+<dt>Et ensuite</dt><dd>Ouvre la voie à « Baustellen übernehmen » et au réglage du Soll.</dd>
+<dt>Bords</dt><dd>Ni titre ni Projekt-Nr → « Titel oder Projekt-Nr angeben ».</dd>
+<dt>Sources</dt><dd>src/modules/projekte/repository.js:30-56 ; src/lib/roles.js:715 ; src/modules/projekte/components/ProjekteBereich.jsx:138-140, 410-419</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-baustellen-uebernehmen">
+<h4>Projekte › Baustellen übernehmen (rattacher les numéros du plan)</h4>
+<dl>
+<dt>Quand</dt><dd>Le projet existe, mais ses chantiers vivent encore dans le plan sans être formellement rattachés — « zéro double saisie » (logic.js:6-8).</dd>
+<dt>Avant</dt><dd>Droit <code>nachtrag</code> (même domaine que ci-dessus).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → deux sources de suggestion : les numéros VUS dans le plan sans AUCUN projet (<code>unbekannteNummern</code>, logic.js:479-494, hint « Nummern im Plan OHNE Projekt », ProjekteBereich.jsx:512) et les Baustellen du MÊME client déjà repérées mais pas encore dans CE projet (<code>baustellenVorschlaegeFuerProjekt</code>, logic.js:74-84, hint ligne 716).</li>
+<li>Clic « übernehmen » → <code>projekteRepository.aendern(id, patch, akteur)</code> (repository.js:58-69) ajoute le numéro/nom aux listes du projet (<code>anrs</code>, <code>pnr</code>, <code>baustellen</code>).</li>
+<li>Trace : <code>projekt_geaendert</code>, liste des champs touchés (Verlauf, aktionen.js:260).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien pour les autres profils — c'est un rattachement interne.</dd>
+<dt>Et ensuite</dt><dd>Le Ist du projet (<code>projektIst</code>) commence à compter les Einsätze de ce chantier.</dd>
+<dt>Bords</dt><dd>« Rien ne se fait automatiquement » (n°34, cité en commentaire) — c'est TOUJOURS un clic humain qui rattache, jamais une fusion silencieuse.</dd>
+<dt>Sources</dt><dd>src/modules/projekte/logic.js:58-84, 403-494 ; src/modules/projekte/components/ProjekteBereich.jsx:512, 716</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-projekt-bearbeiten">
+<h4>Projekte › Soll, Budget, Preise, Ist-Korrektur</h4>
+<dl>
+<dt>Quand</dt><dd>Elle règle heure par heure, code par code, ce qui a été VENDU (Soll) contre le prix de vente (<code>preise</code>, sinon repli sur le catalogue du client) ; et peut corriger à la main un chiffre du Ist quand le plan ne reflète pas la réalité terrain (n°109).</dd>
+<dt>Avant</dt><dd>Droit <code>nachtrag</code>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → formulaire projet ouvert, champs Budget/Soll-Stunden par code/Soll-Material.</li>
+<li>Porte <code>projekteRepository.aendern(id, patch, akteur)</code> (repository.js:58-69), même porte que « übernehmen », patch générique.</li>
+<li>Le Ist se recalcule à la lecture (<code>projektIst</code>, logic.js:93-214, classé KW/mois/année) puis se laisse corriger par code via <code>projekt.istKorrektur</code> — une valeur saisie REMPLACE celle du plan pour CE code (<code>mitIstKorrektur</code>, logic.js:216-249) ; champ vidé = retour automatique.</li>
+<li>Le budget affiché suit <code>budgetStand</code> (logic.js:280-291) — DEPUIS le 13.08, il inclut les Nachträge GENEHMIGT (n°114 : « le cadre n'augmentait jamais »), jamais un avenant en attente.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement — ce sont les chiffres de SON propre écran qui évoluent.</dd>
+<dt>Et ensuite</dt><dd>Nourrit <code>nachtragKandidaten</code> (les écarts détectés) et <code>budgetHinweis</code> (l'alerte de pilotage, séparée des candidats depuis le n°116).</dd>
+<dt>Bords</dt><dd>Un projet à 80 % de son budget ET 80 % de ses heures n'est PAS un Nachtrag — juste une alerte de pilotage (« BUDGET-SCHWELLE ERREICHT »), jamais un bouton « Als Nachtrag erfassen » (n°116, décision de Wilfrid : « garder l'alerte, hors de la liste des candidats »).</dd>
+<dt>Sources</dt><dd>src/modules/projekte/logic.js:93-395 ; src/modules/projekte/repository.js:58-69</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-katalog-preis">
+<h4>Projekte › Kundenkatalog — prix de vente par code, par client</h4>
+<dl>
+<dt>Quand</dt><dd>Un client a un tarif standard par fonction (SIPO, ATWS…) qui sert de DÉFAUT à chaque nouveau projet de ce client.</dd>
+<dt>Avant</dt><dd>Droit <code>nachtrag</code>. Un nom de client non vide.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → panneau Katalog, sélection du client, saisie du prix par code.</li>
+<li>Porte <code>projekteRepository.katalogSetzen(kunde, code, preis, akteur)</code> (repository.js:119-131) — prix vidé = entrée supprimée du catalogue.</li>
+<li>Trace : <code>katalog_preis</code> (Verlauf).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien immédiatement.</dd>
+<dt>Et ensuite</dt><dd><code>preisVon(projekt, katalogKunde, code)</code> (logic.js:51-56) applique ce tarif à tout projet du client qui ne fixe pas son propre prix pour ce code.</dd>
+<dt>Bords</dt><dd>Aucun tarif ni au projet ni au catalogue → le candidat sort avec la MENGE seule, sans € inventé (logic.js:55).</dd>
+<dt>Sources</dt><dd>src/modules/projekte/repository.js:118-131 ; src/modules/projekte/logic.js:49-56</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-projekt-loeschen">
+<h4>Projekte › Projekt löschen (avec ses Nachträge)</h4>
+<dl>
+<dt>Quand</dt><dd>Un projet créé par erreur, ou définitivement clos et à retirer de la liste.</dd>
+<dt>Avant</dt><dd>Droit <code>nachtrag</code>. Motif OBLIGATOIRE (« Grund angeben — die Löschung wird protokolliert »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → bouton suppression → <code>frage({titel:"Projekt wirklich löschen?", text:nomme, gefahr:true})</code> (ProjekteBereich.jsx:305-306).</li>
+<li>Porte <code>projekteRepository.loeschen(id, akteur, grund)</code> (repository.js:96-116).</li>
+<li><b>Cascade</b> : TOUS les Nachträge de CE projet partent AVEC lui — « un avenant n'existe QUE par son projet » (n°126, à distinguer d'un contrat de logement qui survit à son objet loué).</li>
+<li>Trace : <code>projekt_geloescht</code>, avec le nombre de Nachträge emportés (Verlauf, <code>details:{nachtraege:weg}</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune cloche — un projet disparu ne prévient personne activement, seul le Verlauf garde la trace.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Motif vide → refus. Le montant des Nachträge emportés, lui, ne se perd pas : la ligne de Verlauf de chaque Nachtrag genehmigt garde sa somme et sa date.</dd>
+<dt>Sources</dt><dd>src/modules/projekte/repository.js:71-116 ; src/modules/projekte/components/ProjekteBereich.jsx:305-306</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-nachtrag-candidat">
+<h4>Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la machine)</h4>
+<dl>
+<dt>Quand</dt><dd>Le module compare en continu le Ist au Soll et signale HUIT familles d'écarts : heures au-delà du Soll, fonction hors devis, matériel au-delà du prévu, hors Zeitraum, Ausfallschicht bezahlt (« ça coupe toujours », n°108), plus les 4 détections de <code>nachtragErkennen</code> (véhicule en plus, hébergement en plus, changement client, prestation hors contrat).</dd>
+<dt>Avant</dt><dd>Droit <code>nachtrag</code>. « La machine détecte, l'homme décide » (règle n°34) — RIEN n'est créé automatiquement.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → carte candidat, bouton <b>⚖ Als Nachtrag erfassen</b> (ProjekteBereich.jsx:922).</li>
+<li>Calcul source : <code>nachtragKandidaten({projekt, ist, katalogKunde, vorhandene})</code> (logic.js:293-347) — chaque candidat porte une <code>ref</code> déterministe qui EMPÊCHE le doublon (un candidat déjà erfasst ne réapparaît pas).</li>
+<li>Porte <code>projekteRepository.nachtragErfassen({projektId, ref, typ, betreff, menge, einheit, betrag, begruendung, dateien}, akteur)</code> (repository.js:136-155) : numéro auto <code>N-001</code>, <code>N-002</code>… (<code>naechsteNachtragNr</code>, logic.js:397-401), statut initial « erfasst ».</li>
+<li>Trace : <code>nachtrag_erfasst</code> (Verlauf, aktionen.js:237).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien encore — un Nachtrag « erfasst » est un brouillon interne, non visible ailleurs.</dd>
+<dt>Et ensuite</dt><dd>Passe par le circuit ci-dessous (Prüfung → Eingereicht → décision GF).</dd>
+<dt>Bords</dt><dd>Un Nachtrag peut aussi naître « frei » (librement saisi, sans candidat machine) — même porte, <code>ref:null</code>.</dd>
+<dt>Sources</dt><dd>src/modules/projekte/nachtrag.js:22-124 ; src/modules/projekte/logic.js:293-401 ; src/modules/projekte/repository.js:133-155</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-nachtrag-circuit">
+<h4>Nachträge › Faire avancer le circuit (Prüfung → Eingereicht)</h4>
+<dl>
+<dt>Quand</dt><dd>Elle relit le candidat erfasst, éventuellement le corrige, puis le fait passer par sa propre Prüfung avant de le soumettre au client.</dd>
+<dt>Avant</dt><dd>Droit <code>nachtrag</code>. Chemin STRICT : <code>erfasst→pruefung→eingereicht→genehmigt/abgelehnt→abgerechnet</code> (<code>NACHTRAG_UEBERGANG</code>, nachtrag.js:139-146) — aucun saut direct autorisé.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → boutons de transition, libellés <code>AKTION_LABEL</code> (ProjekteBereich.jsx:42) : « zur Prüfung geben », « einreichen ».</li>
+<li>Porte <code>projekteRepository.nachtragStatus(id, status, akteur, notiz, {istGf})</code> (repository.js:157-215) → <code>nachtragUebergangFehler(alt, status, {istGf})</code> (nachtrag.js:149-159) refuse tout pas hors circuit avec le mot exact : « von "&lt;X&gt;" direkt nach "&lt;Y&gt;" ist nicht vorgesehen ».</li>
+<li>Passage « eingereicht » : cloche à DEUX profils qui n'étaient PAS prévenus avant le n°56 — <code>dispo:chefin</code> ET <code>dispo:statistiker</code> (une recette EN ATTENTE change SA prévision, repository.js:24, 192-196).</li>
+<li>Trace dynamique : <code>nachtrag_pruefung</code>/<code>nachtrag_eingereicht</code> → libellé « Nachtrag: pruefung »/« Nachtrag: eingereicht » (préfixe dynamique, aktionen.js:684, 699-714).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>GF et Statistiker reçoivent « Nachtrag eingereicht: N-004 · &lt;betreff&gt; · &lt;montant&gt; » vers l'écran Projekte.</dd>
+<dt>Et ensuite</dt><dd>Attend la décision de la Geschäftsführung (fonction suivante).</dd>
+<dt>Bords</dt><dd>Statut inconnu → « Unbekannter Status ». Retour arrière possible : « pruefung » peut revenir à « erfasst », « eingereicht » peut revenir à « pruefung » — un refus ne s'efface pas, il se retravaille (« abgelehnt→pruefung »).</dd>
+<dt>Sources</dt><dd>src/modules/projekte/nachtrag.js:126-159 ; src/modules/projekte/repository.js:156-215 ; src/modules/verlauf/aktionen.js:668-688</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-nachtrag-decision">
+<h4>Nachträge › La décision du client — ce que le Projektmanager voit sans pouvoir trancher</h4>
+<dl>
+<dt>Quand</dt><dd>Le client a répondu (accord ou refus) — Lena en reçoit la nouvelle mais ne l'inscrit jamais elle-même.</dd>
+<dt>Avant</dt><dd>« nur die Geschäftsführung entscheidet über einen Nachtrag » (§9.3, nachtrag.js:15, 156-157) — <code>SCHREIB_BEREICHE.nachtrag_entscheiden=["master","chefin"]</code> (roles.js:716) ; côté écran, <code>darfEntscheiden = rechteDienst.darf("nachtrag_entscheiden", drole)</code> (ProjekteBereich.jsx:143) vaut FAUX pour elle — les boutons « genehmigt (Kunde) »/« abgelehnt (Kunde) » ne lui sont même pas proposés (filtre ligne 979).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>La GF décide depuis SON écran (frage « Bist du sicher? », ProjekteBereich.jsx:360-376, avec le mot « endgültig » réservé au SEUL statut « abgerechnet »).</li>
+<li>Porte <code>nachtragStatus(id, "genehmigt"|"abgelehnt", akteur, notiz, {istGf:true})</code> côté GF.</li>
+<li>Cloche à Lena : <code>dispo:projektmanager</code>, typ <code>nachtrag_entschieden</code>, « Nachtrag N-004 genehmigt », prioritaet « wichtig » si genehmigt, « info » si abgelehnt (repository.js:197-201).</li>
+<li>Si « genehmigt » : SECONDE cloche, <code>nachtrag_abrechenbar</code>, adressée à ELLE ET au LN-Management — « … vom Kunden angenommen » (S-099, repository.js:202-212, « le côté facturation doit l'apprendre aussi »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez elle : deux cloches successives sur un même Nachtrag genehmigt. Chez le LN-Management : la nouvelle « abrechenbar » lui ouvre la voie de la facturation.</dd>
+<dt>Et ensuite</dt><dd>Le montant genehmigt élargit désormais le cadre du budget (n°114) et compte dans <code>forecast</code> comme recette SÛRE (<code>nachtragErloesCt</code>, nachtrag.js:186-191).</dd>
+<dt>Bords</dt><dd>Un Nachtrag genehmigt et non facturé après 7 jours (moitié du seuil normal) remonte dans <code>nachtragUebersicht.liegenGeblieben</code> — « vom Kunden genehmigt, seit X Tagen nicht abgerechnet » (nachtrag.js:264-286, S-099).</dd>
+<dt>Sources</dt><dd>src/modules/projekte/nachtrag.js:126-293 ; src/modules/projekte/repository.js:156-215 ; src/modules/projekte/components/ProjekteBereich.jsx:137-143, 360-376, 979</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-nachtrag-abrechnen">
+<h4>Nachträge › Abrechnet (dernière étape, définitive)</h4>
+<dl>
+<dt>Quand</dt><dd>La facture correspondant au Nachtrag genehmigt est effectivement partie/reçue — la ligne se ferme.</dd>
+<dt>Avant</dt><dd>Droit <code>nachtrag</code> (Lena peut faire ce pas, contrairement à « genehmigt »/« abgelehnt ») ; statut de départ « genehmigt » uniquement (<code>NACHTRAG_UEBERGANG.genehmigt=["abgerechnet"]</code>, nachtrag.js:143).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → bouton « abgerechnet », <code>frage({titel:"Bist du sicher?", details:"Dieser Schritt ist endgültig…", gefahr:true})</code> (ProjekteBereich.jsx:365, 372).</li>
+<li>Porte <code>nachtragStatus(id, "abgerechnet", akteur, notiz)</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Nachtrag sort de « liegenGeblieben » — sa somme reste comptée comme genehmigt (<code>nachtragErloesCt</code> compte genehmigt ET abgerechnet, nachtrag.js:189-190).</dd>
+<dt>Et ensuite</dt><dd><code>NACHTRAG_UEBERGANG.abgerechnet=[]</code> — plus AUCUN retour possible, c'est le seul statut terminal du circuit.</dd>
+<dt>Bords</dt><dd>C'est le SEUL des trois boutons de décision (genehmigt/abgelehnt/abgerechnet) à porter le mot d'irréversibilité — les deux autres restent réversibles (nachtrag.js:141-144).</dd>
+<dt>Sources</dt><dd>src/modules/projekte/nachtrag.js:139-159 ; src/modules/projekte/components/ProjekteBereich.jsx:340-376</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-pdf-export">
+<h4>Projekte / Nachträge › Export PDF</h4>
+<dl>
+<dt>Quand</dt><dd>Un Nachtrag ou l'état du projet doivent partir chez le client ou en interne, sous forme de document.</dd>
+<dt>Avant</dt><dd>Aucun droit d'écriture requis — c'est une lecture mise en forme.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → bouton PDF (par Nachtrag, ou pour tout le projet).</li>
+<li>Nachtrag : <code>nachtragDokument({projekt, nachtrag})</code> (export.js:14-47) — gabarit premium navy/or, TOUS les numéros du n°107 (Kunde, Projekt-Nr, Share-ID, SAP, A-Nummern) « la Rechnung s'appuie dessus sans chercher ».</li>
+<li>Projet : <code>projektDokument({projekt, ist, budget, ansicht})</code> (export.js:50-83) — Soll/Ist par KW, mois ou année, budget/verbraucht/rest.</li>
+<li>Rendu via <code>erzeugePremiumPdf</code> (ProjekteBereich.jsx:384-398).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien dans l'app — le fichier sort de la maison (téléchargement local).</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Échec de génération → toast d'erreur (« Export fehlgeschlagen »), rien n'est écrit dans les données.</dd>
+<dt>Sources</dt><dd>src/modules/projekte/export.js:1-83 ; src/modules/projekte/components/ProjekteBereich.jsx:384-398</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-aushang-veroeffentlichen">
+<h4>Schwarzes Brett › Veröffentlichen (publier un Aushang)</h4>
+<dl>
+<dt>Quand</dt><dd>Elle veut prévenir toute la maison, ou un groupe ciblé (Sakras, Mitarbeiter, Disposition) — S92, « Lena publie un Anschlag ».</dd>
+<dt>Avant</dt><dd>Droit : <code>SCHREIB_BEREICHE.anschlaege.standard</code> l'inclut explicitement depuis le 05.09 (roles.js:846, scénario S92 nommé en toutes lettres dans le commentaire) — <code>darfVerwalten={darfSchreiben("anschlaege",drole,brettRechte)}</code> (App.jsx:7560).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran SchwarzesBrett → formulaire titre/texte/Zielgruppe/date de fin/pièce jointe.</li>
+<li>Porte <code>anschlaegeRepository.erstellen({titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle, schreibRechte})</code> (anschlaege/repository.js:71-111) — <code>rollenSperre</code> revérifie le droit CÔTÉ SERVEUR, pas seulement à l'écran (anschlaege/repository.js:59-64, correction S72).</li>
+<li>Titre ET texte vides → rendu <code>{leer:true}</code>, rien n'est écrit.</li>
+<li>Cloche : <code>anschlagEmpfaenger</code> calcule les destinataires exacts (logic.js:67-89) — un ou plusieurs groupes, jamais « allTopics ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les Mitarbeiter/Dispo visés voient l'avis sur leur Schwarzes Brett, avec obligation de « gelesen und verstanden ».</dd>
+<dt>Et ensuite</dt><dd>Ouvre la voie au suivi des lectures (fonction suivante).</dd>
+<dt>Bords</dt><dd>Rôle refusé (par exemple un Statistiker) → « Diese Rolle darf keine Aushänge verwalten » (anschlaege/repository.js:63).</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:813-846 ; src/modules/anschlaege/repository.js:34-111 ; src/modules/anschlaege/logic.js:62-89 ; src/legacy/App.jsx:7554-7560</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-aushang-suivi">
+<h4>Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern</h4>
+<dl>
+<dt>Quand</dt><dd>Une faute de date à corriger, un avis à retirer, une signature posée par erreur à effacer, des retardataires à relancer.</dd>
+<dt>Avant</dt><dd>Même droit que la publication (<code>rollenSperre</code>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li><b>Ändern</b> (motif Pflicht) : <code>anschlaegeRepository.aendern(...)</code> (repository.js:143-214) — les signatures RESTENT (elles datent un fait vrai), mais si le FOND (titre/texte) change, <code>inhaltGeaendertAm</code> se pose et les signatures ANTÉRIEURES cessent d'être COMPTÉES comme lues pour le texte d'aujourd'hui (S72, logic.js:216-235) sans être détruites.</li>
+<li><b>Löschen</b> : <code>frage({titel:"Diesen Anschlag löschen?"})</code> (SchwarzesBrett.jsx:145-146) → <code>anschlaegeRepository.loeschen(...)</code> (repository.js:251-307) : l'avis part, ses signatures RESTENT, sa pièce jointe passe « archiviert » au Datencenter (jamais détruite, S72).</li>
+<li><b>Lesung zurücknehmen</b> : <code>frage({titel:"Lesebestätigung zurücknehmen?"})</code> (SchwarzesBrett.jsx:81-82) → <code>lesungZuruecknehmen({id,leserId,grund})</code> (repository.js:226-244) — une signature fausse est pire qu'une absence de preuve.</li>
+<li><b>Erinnern</b> : bouton « 🔔 Erinnern » (SchwarzesBrett.jsx:422) sur <code>offeneLeser(anschlag)</code> (logic.js:351-366) — NOMME les retardataires, ne se contente jamais d'un ratio « 2/6 » (R7, 04.09).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Une modification de fond fait retomber le compteur de lecture (ex. « 1/6 → 0/6 ») sans effacer les signatures d'avant.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Motif vide sur Ändern → « Ohne Begründung ist keine Änderung möglich ». Deux enregistrements identiques de la même correction ne remettent le compteur à zéro qu'UNE fois (S72, bord 1).</dd>
+<dt>Sources</dt><dd>src/modules/anschlaege/repository.js:113-325 ; src/modules/anschlaege/logic.js:188-366 ; src/modules/anschlaege/components/SchwarzesBrett.jsx:81-422</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-postfach-lecture">
+<h4>Baustellen-Postfach › Consulter (sans écrire)</h4>
+<dl>
+<dt>Quand</dt><dd>Elle veut voir le dossier complet d'un chantier — LN, Rechnung, Tankbelege, photos, matériel, Ereignisse — sans intention d'y toucher.</dd>
+<dt>Avant</dt><dd>Vue <code>postfach</code> incluse dans STATS_BASE (roles.js:135, 264), donc accessible à tous les profils Dispo en lecture. En ÉCRITURE, en revanche : elle n'apparaît dans AUCUNE des quatre listes <code>DARF_LN</code>/<code>DARF_RECH</code>/<code>DARF_TANK</code>/<code>DARF_FOTO</code> (BaustellenPostfach.jsx:62-70) — le commentaire du 03.09 la nomme explicitement parmi « les cinq profils qui VOIENT le Postfach sans y écrire aujourd'hui (statistiker, material, projektmanager, unterkunft, fahrgemeinschaft) » (roles.js:807-809).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Baustellen-Postfach → sélection du Kasten → volets LN (<code>postfachLn</code>, dateien/logic.js:187-222), Kraftstoff (<code>postfachKraftstoff</code>, lignes 224-265), Material, Ereignisse, Team — tout en lecture.</li>
+<li>Le panneau « Dokument hinzufügen » ne s'affiche même pas pour elle (<code>canLn/canRech/canTank/canFoto</code> tous faux → <code>if (!canLn && !canRech && !canTank && !canFoto) return null;</code>, BaustellenPostfach.jsx:296).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est une lecture pure.</dd>
+<dt>Et ensuite</dt><dd>Peut nourrir sa décision d'ouvrir un Nachtrag (par exemple si une Rechnung déjà rapprochée révèle un montant inattendu) — mais AUCUNE écriture ne part d'ici.</dd>
+<dt>Bords</dt><dd>La Geschäftsführung peut l'ajouter à <code>DARF_LN</code>/etc. « d'un clic » (roles.js:809) — mais ce n'est PAS encore le cas aujourd'hui.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:135, 264, 785-809 ; src/modules/dateien/components/BaustellenPostfach.jsx:60-70, 296 ; src/modules/dateien/logic.js:139-359</dd>
+</dl>
+</article>
+
+<article class="fn" id="pm-rentabilitaet">
+<h4>Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker)</h4>
+<dl>
+<dt>Quand</dt><dd>Elle veut voir la rentabilité chiffrée d'un chantier — le SEUL écran du bloc STATISTIK qu'elle porte (les trois autres, Kosten-Zuordnung/Kostenmodell/Défizit-Analyse, appartiennent au Statistiker seul).</dd>
+<dt>Avant</dt><dd>Vue <code>rentab</code> dans son menu (roles.js:264).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran → Rentabilität je Baustelle, lecture des coûts consolidés (Lohn/Kraftstoff/Material/Kosten) rapprochés au chiffre d'affaires du chantier.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture seule, module partagé avec le Statistiker (dont c'est le métier premier).</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Elle ne voit PAS les blocs 04 (Auto/Kraftstoff, l'argent) ni 06/07/08 de la Wochenbilanz (roles.js:614) — cet écran-ci est sa seule fenêtre chiffrée sur la rentabilité.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:203, 264 ; App.jsx:1713</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Trancher un Nachtrag lui-même</b> (« genehmigt »/« abgelehnt ») : <code>SCHREIB_BEREICHE.nachtrag_entscheiden=["master","chefin"]</code> (roles.js:716) — « nur die Geschäftsführung entscheidet über einen Nachtrag » (nachtrag.js:15). Les boutons ne s'affichent même pas dans son écran (ProjekteBereich.jsx:979).</li>
+<li><b>Écrire dans le Baustellen-Postfach</b> (LN, Rechnung, Tankbeleg, photo) : absente des quatre listes <code>DARF_*</code> (BaustellenPostfach.jsx:62-70) — elle voit tout, ne peut rien y déposer.</li>
+<li><b>Éditer la Einsatztabelle</b> : absente de <code>DISPO_PLAN_SCHREIBT</code> (roles.js:546).</li>
+<li><b>Éditer le Material</b> : absente de <code>MATERIAL_SCHREIBT</code> (roles.js:554) — sa vue « material » n'est même pas dans son menu (roles.js:264).</li>
+<li><b>Voir Kosten-Zuordnung, Kostenmodell, Défizit-Analyse</b> (les trois autres écrans du Statistiker) : absents de son menu (roles.js:264) — seule <code>rentab</code> lui est ouverte.</li>
+<li><b>Diagnostiquer/administrer</b> : <code>diagnose</code> réservé à l'Administrator (roles.js:141-144).</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table><tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Geschäftsführung</td><td>Nachtrag mis « eingereicht » (avec le Statistiker)</td><td>Décision genehmigt/abgelehnt sur ses Nachträge</td><td>Cloches <code>dispo:chefin</code>/<code>dispo:projektmanager</code> (<code>nachtrag_eingereicht</code>, <code>nachtrag_entschieden</code>)</td></tr>
+<tr><td>Statistiker</td><td>—</td><td>Nachtrag eingereicht (une recette EN ATTENTE change SA prévision, n°56)</td><td>Cloche <code>dispo:statistiker</code> (<code>nachtrag_eingereicht</code>)</td></tr>
+<tr><td>LN-Management</td><td>—</td><td>Rechnung confirmée sur un de SES chantiers (S16) ; Nachtrag genehmigt → « abrechenbar » (S-099)</td><td>Cloches <code>dispo:projektmanager</code> (<code>rechnung_zugeordnet</code>, <code>nachtrag_abrechenbar</code>) ; ln_abgelehnt_eskalation dès le 1ᵉʳ refus (S06)</td></tr>
+<tr><td>Mitarbeiter / Sakra</td><td>Aushänge ciblés (Schwarzes Brett)</td><td>Accusés « gelesen und verstanden »</td><td>Schwarzes Brett + <code>state:anschlag_lesungen</code></td></tr>
+<tr><td>Einsatzleitung</td><td>—</td><td>Escalade dès le 1ᵉʳ refus d'un LN qui touche un de SES chantiers (S06)</td><td>Cloche <code>dispo:projektmanager</code> (<code>ln_abgelehnt_eskalation</code>)</td></tr>
+</table>
+</section>

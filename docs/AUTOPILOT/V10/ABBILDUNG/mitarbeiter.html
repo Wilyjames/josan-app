@@ -1,0 +1,711 @@
+<section class="profil" id="p-mitarbeiter">
+<h2>Le Mitarbeiter — l'app du téléphone</h2>
+<p class="lead">Le Mitarbeiter n'est PAS un profil de la matrice <code>DISPO_ALLOW</code> (<code>src/lib/roles.js</code> l.136-264) : il n'a ni <code>drole</code>, ni menu, ni <code>DROLE_START</code>. C'est un compte <code>profiles.role==="mitarbeiter"</code> (distinct du champ <code>drole</code> des quatorze profils Disposition) relié à une fiche <code>mitarbeiter_id</code> — <code>src/legacy/App.jsx:608-617</code> le route directement vers l'écran <code>MA(...)</code> (<code>App.jsx:11644</code>), en contournant <code>startAnsicht()</code>. Son premier écran est toujours l'onglet <b>Plan</b> (<code>const[tab,setTab]=useState("plan")</code>, <code>App.jsx:11645</code>) — jamais un choix de vue d'accueil par métier, puisqu'il n'a qu'un seul métier : le sien. Sa barre du bas porte exactement SIX onglets, ni plus ni moins (<code>App.jsx:11876</code>) : <b>Plan</b>, <b>Stunden</b>, <b>Chat</b>, <b>Material</b>, <b>Anträge</b>, <b>Profil</b> — badgés en rouge sur Chat (messages Disposition non lus, <code>dispoUnread</code>, l.11674) et sur Material (matériel encore chez lui, <code>maMatOffen</code>, l.11677). Il n'existe aujourd'hui NI onglet « Daten » ni onglet « Bericht » séparés — la Personalakte (Nachweise, bulletins de paie) et le compte-rendu de Schicht (LN, Problem melden) vivent respectivement dans <b>Profil</b> et <b>Plan</b>. Sa langue (<code>me.sprache</code>, six langues : DE/FR/EN/TR/PL/RO) se choisit à l'écran de connexion (<code>src/AuthGate.jsx:164-165,659</code>) et se change à tout moment dans l'en-tête (<code>App.jsx:11787-11791</code>) ou dans Profil (l.13176-13178). Son appareil est un téléphone de chantier, souvent hors couverture : toute l'app est pensée pour ça — file d'attente locale (<code>src/lib/storage.js</code>), brouillons persistants (<code>localStorage</code>), squelettes de chargement plutôt que des messages d'état faux.</p>
+
+<h3>Une journée ordinaire</h3>
+<p>04:52 — Fatih se réveille malade, dans le tunnel du RER, sans réseau. Il ouvre l'app (l'appareil se souvient de son rôle depuis sa dernière session — <code>profilNotausgang</code>, <code>AuthGate.jsx:306-314</code> — et le laisse entrer sans attendre le serveur), va dans l'onglet <b>Anträge</b> puis appuie « 🤒 Krankmeldung », joint une photo de son certificat, et envoie. Le geste écrit dans <code>src/lib/storage.js#sSet</code> (l.307 sq.) : hors ligne, l'écriture part dans la file locale (<code>ausstandMerken</code>) au lieu du serveur, l'écran affiche quand même « Krankmeldung gesendet — gute Besserung! » (<code>App.jsx:11765</code>), et le bandeau <b>OfflineLeiste</b> annoncera « 1 wartet ». 07:41, le métro ressort en surface : la file se vide seule (<code>ausstandSenden</code>) et la demande, horodatée 04:52 (pas 07:41 — <code>App.jsx:11723-11724</code>), part vers <code>dispo:einsatzleiter</code>. 07:50 — l'Einsatzleitung voit la cloche « Neu: Krankmeldung » et réorganise le plan ; Fatih apparaît « abwesend » sur sa carte de Schicht dès qu'elle confirme. Pendant ce temps, Meike (une autre salariée) ouvre son Plan à 06:55 : la carte « NÄCHSTE SCHICHT · HEUTE » l'attend avec le Treffpunkt et le lien Maps, elle confirme sa Schicht du bout du pouce (✓, tri-état), coche sa PSA, puis à 15:10 déclare son Ist-Zeit (13:00 planifié, 13:40 réel — l'écart « +0:40 » s'affiche en clair). En fin de journée, Timo scanne le QR d'un cône de signalisation pour le rapporter au Lager, tandis qu'Alina dépose une demande « ⛽ Kraftstoff » en cinq étapes pour la Fahrt du lendemain, et Hasan répond « ✓ Ich tausche mit dir » à un collègue qui lui propose un Schichttausch — la Disposition tranchera ensuite.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="mitarbeiter-schicht-bestaetigen">
+<h4>Plan › Schicht bestätigen / unsicher / ablehnen</h4>
+<dl>
+<dt>Quand</dt><dd>Une nouvelle Schicht apparaît dans son Plan (assignation ou changement) et attend sa réponse — le tri-état ✓/?/✕ affiché sur chaque carte de Schicht (<code>SchichtBestaetigung</code>, <code>App.jsx:12489</code>).</dd>
+<dt>Avant</dt><dd>Il doit répondre pour LUI-MÊME — la règle du repository refuse toute Schicht dont <code>einsatz.name</code> ne correspond pas au demandeur (<code>src/modules/bestaetigung/befehle.js:96-99</code>). Passé la fin de la Schicht, le geste lui est retiré : « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung. » (<code>App.jsx:12328</code>, règle <code>selbstAntwortErlaubt</code>, <code>src/modules/bestaetigung/logic.js:83-88</code>, cahier §2/§3.4). Un refus exige un motif Pflicht (boîte de la maison, <code>App.jsx:12840-12844</code>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Onglet Plan → carte de la Schicht → bouton ✓, ? ou ✕ (<code>App.jsx:12489</code>, <code>antworte()</code> l.12330-12348).</li>
+<li>Un refus ouvre <code>frage({titel:"Schicht ablehnen?"})</code> — le motif est Pflicht, sinon le bouton reste fermé (l.12840-12845).</li>
+<li>La porte <code>bestaetigungRepository.antwort()</code> (<code>src/modules/bestaetigung/repository.js:108-163</code>) vérifie <code>ablehnungGrundFehler</code>, écrit la clé <code>state:conf2</code> (l.147) sous <code>schichten[schichtKey]</code>.</li>
+<li>Trace : <code>schicht_bestaetigt</code> / <code>schicht_abgelehnt</code> / <code>schicht_pendeln</code> (<code>repository.js:156-161</code>) — AKTION_LABEL « Bestätigt » (<code>src/modules/verlauf/aktionen.js:110</code>).</li>
+<li>Cloche : <code>zuweisungStatusNotif</code> vers l'Einsatzleitung (<code>bestaetigung/repository.js:283</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez la Disposition : le board Unbestätigt et la mosaïque du Wochenplan passent au vert (bestätigt) ou au rouge (abgelehnt) ; un refus déclenche une recherche de remplaçant. Chez le Mitarbeiter : la barre du bas de l'écran (<code>cbar</code>) affiche « ✓ Plan bestätigt » ou compte les Schichten dues.</dd>
+<dt>Et ensuite</dt><dd>Une confirmation ouvre la porte à la Kraftstoff-Anfrage pour cette Schicht (<code>bestaetigungFehlt</code>, voir fonction « Kraftstoff-Anfrage »). Une confirmation posée ici alimente aussi le tableau de bord Statistik (bestätigt-Quote, note de fiabilité, module <code>notation</code>).</dd>
+<dt>Bords</dt><dd>Double clic : verrou synchrone <code>bstLaufend</code> (<code>App.jsx:12305,12332-12334</code>) — le second clic dans le même tick est ignoré. Hors ligne : la réponse part en file (<code>storage.js#sSet</code>) et se rejoue au retour réseau. Session expirée : <code>istSitzungTot</code> renvoie à l'écran de connexion avec le message « Deine Sitzung ist abgelaufen » (<code>AuthGate.jsx:253,277</code>). Vue empruntée (Disposition qui regarde par ses yeux) : le tri-état est inerte (<code>nurLesen</code>, l.12197,12489) — voir <code>maAnsichtSchreibrecht</code>.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12330-12360,12489,12840-12845</code> · <code>src/modules/bestaetigung/repository.js:108-163</code> · <code>src/modules/bestaetigung/logic.js:83-88</code> · <code>src/modules/bestaetigung/befehle.js:78-165</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-ganze-woche">
+<h4>Plan › Ganze Woche bestätigen</h4>
+<dl>
+<dt>Quand</dt><dd>Toutes les Schichten dues de la semaine sont encore ouvertes et non passées — le bandeau <code>GanzeWocheLeiste</code> propose un seul geste pour tout confirmer (<code>App.jsx:12450-12451</code>).</dd>
+<dt>Avant</dt><dd>Aucune des Schichten « dues » ne doit être rétroactive (déjà passée) : la porte de la semaine relit désormais la même règle que la porte unitaire (<code>rueckwirkendeFaellige</code>, <code>src/modules/bestaetigung/befehle.js:159-166</code>) — « nachträglich bestätigt nur die Einsatzleitung. »</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « Wochenplan bestätigen (N) » (<code>App.jsx:12650</code>) → <code>wocheOk()</code> (l.12352-12360).</li>
+<li>Porte <code>bestaetigungRepository.wocheBestaetigen()</code> (<code>src/modules/bestaetigung/repository.js:176-201</code>) : écrit chaque Schicht due comme « bestaetigt », consigne quelles Schichten étaient couvertes à cet instant (<code>gedeckt.schluessel</code>, l.190-194 — une confirmation ne signe jamais pour une Schicht ajoutée le lendemain).</li>
+<li>Trace : <code>woche_bestaetigt</code> (l.196-199) — AKTION_LABEL « Woche bestätigt » (<code>verlauf/aktionen.js:357</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le compte « bestätigte Minuten » utilisé par la paie bouge d'un coup (<code>wochenWirkung</code>, <code>befehle.js:63-73</code>). La Disposition voit toute la semaine du salarié passer au vert.</dd>
+<dt>Et ensuite</dt><dd>C'est cette clé qui « ouvre la porte de la paie » (commentaire <code>befehle.js:64</code>) — les heures ne comptent pour le Lohn qu'une fois confirmées.</dd>
+<dt>Bords</dt><dd>Verrou synchrone <code>bstLaufend.current.has("woche")</code> (<code>App.jsx:12354-12356</code>) contre le triple clic. Aucune Schicht due : le bouton disparaît, remplacé par la liste nommée des jours « nicht bestätigbar » (l.12640-12654). Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12352-12360,12450-12451,12640-12654</code> · <code>src/modules/bestaetigung/repository.js:176-201</code> · <code>src/modules/bestaetigung/befehle.js:143-166</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-ist-zeit">
+<h4>Plan › Ist-Zeit erfassen (et sa correction après clôture)</h4>
+<dl>
+<dt>Quand</dt><dd>Une Schicht passée (aujourd'hui ou avant) dont l'heure réelle a différé de l'heure planifiée — bouton « Zeiten erfassen » sous chaque carte (<code>App.jsx:12587-12595</code>).</dd>
+<dt>Avant</dt><dd>Le format doit être HH:MM valide (<code>parseHM</code>). Si le mois de paie est déjà clos (<code>abschlussRepository.istGeschlossen</code>), la saisie directe est refusée — mais PAS bloquée sans recours.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Carte de Schicht → « Zeiten erfassen » → deux champs von/bis → « speichern » (<code>saveIst()</code>, <code>App.jsx:12245-12274</code>).</li>
+<li>Mois ouvert : écrit <code>state:ist[e.id]</code> (l.12273) — statut « ok » (auto-confirmé) si l'écart ≤ tolérance (<code>istToleranz</code>, défaut 15 min), sinon « offen » (à valider par l'Einsatzleitung).</li>
+<li>Mois clos : la boîte <code>frage({titel:"Monat abgeschlossen — Korrektur anfragen?"})</code> exige un motif Pflicht, puis <code>lohnKlaerungRepository.anlegen()</code> ouvre un cas au nom du salarié (l.12262-12270) et une cloche <code>lohn_klaerung</code> part à <code>dispo:lohn</code> — la donnée de septembre n'est JAMAIS modifiée en silence.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Sur mois ouvert : l'Einsatzleitung voit la Schicht passer « wird geprüft » si l'écart dépasse la tolérance. Sur mois clos : la Lohnbuchhaltung reçoit une Klärung nommée, avec l'heure demandée et le motif — jamais une correction silencieuse de sa paie déjà versée.</dd>
+<dt>Et ensuite</dt><dd>L'Ist-Zeit confirmée nourrit <code>MaStunden</code> (son propre Verlauf d'heures) et, via le Lohn, la fiche de paie du mois.</dd>
+<dt>Bords</dt><dd>Une lecture d'Abschluss ratée (réseau) ne bloque jamais la saisie ordinaire — « on ne refuse jamais sur une ignorance » (commentaire l.12251-12252) : le verrou de clôture reste posé plus loin, côté paie. Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12245-12274,12569-12596</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-ln">
+<h4>Plan › Leistungsnachweis hochladen / digital erfasst / entfernen</h4>
+<dl>
+<dt>Quand</dt><dd>Après une Schicht réellement effectuée (<code>geplanteSchicht(e)</code>), pour la personne qui en répond — le Sakra de la Schicht, ou toute l'équipe s'il n'y a pas de Sakra (<code>darfLn</code>, <code>App.jsx:12532-12535</code>). Le grand bandeau rouge « LEISTUNGSNACHWEIS FEHLT » le rappelle en haut de l'onglet Plan tant qu'il manque (<code>MaGrosseWarnung</code>, <code>App.jsx:11624-11642</code>, <code>lnFehltFuerMa</code>).</dd>
+<dt>Avant</dt><dd>Il faut être le Sakra de la Schicht (ou faire partie d'une équipe sans Sakra désigné). Une Schicht storniert ou non effectuée ne montre plus le bloc LN (<code>geplanteSchicht(e)</code> — correctif n°184, l.12538-12550, jadis on réclamait un LN pour un jour annulé).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Carte de Schicht → « hochladen » ouvre un formulaire (Baustelle, A-Nummer, Leistungszeitraum von/bis) → sélection du fichier (<code>App.jsx:12566,12673-12688</code>).</li>
+<li><code>upLn()</code> (l.12210-12224) applique le justificatif à TOUS les jours où ce salarié a travaillé sur cette Baustelle dans la période — écrit <code>state:ln[lnKey(...)]</code> pour chacun.</li>
+<li>Alternative sans pièce : « digital erfasst ✓ » (l.12567) — statut <code>st:"digital"</code>.</li>
+<li>Suppression : bouton « entfernen », protégé par <code>frage({gefahr:true,wort:"LÖSCHEN"})</code> — fichier définitivement effacé (l.12559-12564).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le LN-Management (profil <code>lnb</code>) le voit apparaître « hochgeladen ✓ » à vérifier ; une fois « geprüft », la pastille verte remonte côté Mitarbeiter et disparaît du grand bandeau rouge. Une réclamation de LN par la maison (Sakra absent, oubli) apparaît côté salarié dans l'onglet Anträge (<code>lnAnfragen</code>, <code>App.jsx:12955-12958,12996-13005</code>).</dd>
+<dt>Et ensuite</dt><dd>Après contrôle, le LN alimente automatiquement la Baustelle et le Baustellen-Postfach (commentaire l.12684) — c'est la pièce qui commande la facturation du chantier.</dd>
+<dt>Bords</dt><dd>Le droit de déposer le LN se déplace exactement avec le Sakra — un changement de Sakra retire le bouton à l'ancien (règle n°322). Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:11624-11642,12210-12224,12532-12568,12673-12688</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-anwesenheit">
+<h4>Plan › Anwesenheit melden (unterwegs / vor Ort / Feierabend)</h4>
+<dl>
+<dt>Quand</dt><dd>Le jour même d'une Schicht en cours — trois boutons apparaissent sous la carte du jour (<code>App.jsx:12505-12510</code>).</dd>
+<dt>Avant</dt><dd>Uniquement pour <code>isToday</code> — la carte de la Schicht du jour, jamais une Schicht future ou passée.</dd>
+<dt>Etapes</dt><dd><ol><li>🚗 « unterwegs » / 🟢 « vor Ort » / 🏁 « Feierabend » → écrit <code>anwesen[e.id]={st,ts,name}</code> directement en état local, sans confirmation supplémentaire.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Disposition (panneau de contrôle temps réel) voit qui est en route, sur site, ou reparti — la même clé <code>anwesen</code> qu'utilise le Sakra pour signaler son équipe (fonction suivante).</dd>
+<dt>Et ensuite</dt><dd>Sert de base au constat « Durchführung » de la Schicht côté Disposition.</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte (<code>gesperrt</code>, l.12508).</dd>
+<dt>Sources</dt><dd><code>App.jsx:12505-12510</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-sakra-team">
+<h4>Plan › Team melden (Sakra)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Sakra d'une Schicht du jour signale la présence réelle de CHAQUE coéquipier — « Bloc 7 : le Sakra doit pouvoir signaler les présences et absences réelles de toute son équipe » (<code>App.jsx:12512-12516,12518-12531</code>).</dd>
+<dt>Avant</dt><dd>Seulement si <code>isToday && sak && gleicherName(sak.name,name)</code> — il faut être le Sakra désigné de cette Schicht précise, et l'équipe doit compter au moins un autre membre.</dd>
+<dt>Etapes</dt><dd><ol><li>Section « ⭐ Team melden (Sakra) » liste chaque coéquipier → 🟢 anwesend / 🔴 abwesend → écrit <code>anwesen[k2.id]={st,ts,name,von:"sakra"}</code> (même clé que l'auto-déclaration, marquée <code>von:"sakra"</code>).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Disposition voit la présence de toute l'équipe, déclarée par le Sakra plutôt que par chacun.</dd>
+<dt>Et ensuite</dt><dd>Alimente le même panneau de contrôle que la fonction précédente ; une absence déclarée « abwesend » peut être reprise dans une Krankmeldung ou une Ausfallschicht côté Disposition.</dd>
+<dt>Bords</dt><dd>Le droit se perd si le Sakra change (même garde <code>gleicherName</code> qu'ailleurs). Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12512-12531</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-problem-melden">
+<h4>Plan › Problem auf dieser Baustelle melden</h4>
+<dl>
+<dt>Quand</dt><dd>Un incident au chantier (matériel défectueux, accès bloqué, collègue absent) — bouton « ⚠ Problem auf dieser Baustelle melden » sous chaque Schicht du jour effective (<code>App.jsx:12597</code>).</dd>
+<dt>Avant</dt><dd>Uniquement pour une Schicht qui a réellement lieu (<code>geplanteSchicht(e)</code>).</dd>
+<dt>Etapes</dt><dd><ol><li>Bouton → modal texte libre (<code>prob/ptxt</code>, l.12689-12699) → « Jetzt melden » → <code>sendProblem()</code> (l.12363-12368).</li>
+<li>Écrit un message <code>topic:"problem"</code> dans <code>state:msgs</code> avec préfixe « ⚠ PROBLEM · Baustelle · Jour: texte », <code>from:"ma"</code>.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le fil « Disposition » du chat côté Mitarbeiter le montre envoyé ; côté Disposition, le message arrive dans le thème « Problem » (<code>TOPICS.problem</code>, <code>roles.js:622</code>) — « Einsatzleitung & Cockpit sind informiert » (toast l.12368).</dd>
+<dt>Et ensuite</dt><dd>Rejoint le même canal que les messages Disposition ordinaires (fonction Chat › Disposition-Chat).</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte, motif Pflicht implicite (champ vide → bouton inactif via <code>!t</code>, l.12364).</dd>
+<dt>Sources</dt><dd><code>App.jsx:12363-12368,12597,12689-12699</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-kann-nicht">
+<h4>Plan › « Kann nicht — Einsatzleitung informieren » (Absage)</h4>
+<dl>
+<dt>Quand</dt><dd>Le salarié sait qu'il ne pourra pas assurer une Schicht à venir — bouton distinct du refus tri-état, à côté de « Problem melden » (<code>App.jsx:12598-12607</code>).</dd>
+<dt>Avant</dt><dd>Motif Pflicht (« Warum kannst du nicht? » — le champ ferme le bouton OK tant qu'il est vide).</dd>
+<dt>Etapes</dt><dd><ol><li>Bouton → <code>frage({titel:"Kann nicht — Einsatzleitung informieren"})</code> → motif → « Absagen ».</li>
+<li>Écrit un message <code>topic:"allgemein"</code> préfixé « ✋ ABSAGE · Baustelle · Jour: motif ».</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Toast côté salarié : « Absage gemeldet — die Einsatzleitung plant um. » L'Einsatzleitung voit le message dans son fil et doit replanifier.</dd>
+<dt>Et ensuite</dt><dd>Contrairement au refus tri-état (fonction « Schicht bestätigen »), ce geste ne change PAS le statut de la Schicht dans <code>state:conf2</code> — c'est une alerte texte, pas une écriture de Bestätigung.</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12598-12607</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-psa">
+<h4>Plan › PSA & Kleidung — case « vollständig »</h4>
+<dl>
+<dt>Quand</dt><dd>Avant une Schicht, sous le volet dépliable « 🦺 PSA & Kleidung » qui liste l'équipement requis par fonction (<code>psaFor(...)</code>, <code>App.jsx:12609-12614</code>).</dd>
+<dt>Avant</dt><dd>Aucune condition — coche libre, une fois par Schicht (<code>e.id</code>).</dd>
+<dt>Etapes</dt><dd><ol><li>Case à cocher « PSA vollständig — hiermit bestätigt » → écrit <code>psaq[e.id]={ts,name}</code>.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Sert de trace interne (pas de cloche dédiée relevée dans ce composant) — attestation que l'équipement a été vérifié avant le départ.</dd>
+<dt>Et ensuite</dt><dd>Fait partie des « Bloc 2 » traces de sécurité de la maison (PSA/Sicherheit affichés côte à côte, l.12615-12617).</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12609-12617</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-notfall">
+<h4>Plan › Notfall (112, GF anrufen, Standort senden)</h4>
+<dl>
+<dt>Quand</dt><dd>Section fixe en bas du Plan, toujours visible : « 🚨 Notfall » (<code>App.jsx:12656-12671</code>).</dd>
+<dt>Avant</dt><dd>Aucune — même sous verrou <code>nurLesen</code>, les numéros restent composables (seul le « 📍 Meinen Standort senden » est désarmé, car il enverrait la position du navigateur du VISITEUR sous le nom du salarié — n°303).</dd>
+<dt>Etapes</dt><dd><ol><li>Lien direct <code>tel:112</code>, et <code>tel:+ChefTel</code> (Geschäftsführung).</li>
+<li>« 📍 Meinen Standort senden » → géolocalisation navigateur → message <code>topic:"problem"</code> « 🚨 NOTFALL-STANDORT von NOM: lien Google Maps » envoyé à la Disposition.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Disposition reçoit un message « problem » avec un lien Maps cliquable localisant le salarié.</dd>
+<dt>Et ensuite</dt><dd>Rejoint le même fil « Disposition » que les autres messages.</dd>
+<dt>Bords</dt><dd>Pas de GPS disponible → toast « Kein GPS verfügbar ». Vue empruntée : le bouton d'envoi de position est désarmé (ce serait la position du navigateur de la Disposition, pas celle du salarié).</dd>
+<dt>Sources</dt><dd><code>App.jsx:12656-12671</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-wecker">
+<h4>Plan › Wecker laden (.ics) & Browser-Erinnerung</h4>
+<dl>
+<dt>Quand</dt><dd>En haut du Plan, deux boutons permanents : « ⏰ Wecker laden (.ics) » et « 🔕/🔔 Browser-Erinnerung » (<code>App.jsx:12430-12435</code>).</dd>
+<dt>Avant</dt><dd>Aucune ; la Browser-Erinnerung demande la permission navigateur <code>Notification.requestPermission()</code>.</dd>
+<dt>Etapes</dt><dd><ol><li>« Wecker laden » télécharge un fichier .ics (rappels à 3 jours, 1 jour, 2h avant chaque Schicht) — <code>buildICS(name,data,hinweise)</code>, aucune écriture serveur.</li>
+<li>« Browser-Erinnerung » → <code>askNotif()</code> (l.12380-12383) → permission navigateur, purement locale.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — ces deux gestes ne touchent aucun magasin partagé.</dd>
+<dt>Et ensuite</dt><dd>Aucune chaîne — fonctionnalité isolée du téléphone.</dd>
+<dt>Bords</dt><dd>Vue empruntée : la demande de permission navigateur est désarmée (n°303 — ce serait la permission du navigateur du VISITEUR).</dd>
+<dt>Sources</dt><dd><code>App.jsx:12380-12383,12430-12435</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-stunden">
+<h4>Stunden › Verlauf & Urlaubskonto (lecture seule)</h4>
+<dl>
+<dt>Quand</dt><dd>Onglet « Stunden » — consultation des heures nettes travaillées, par jour/semaine/mois, et du solde de congés.</dd>
+<dt>Avant</dt><dd>Aucune écriture n'existe sur cet écran : c'est un miroir. La correction d'une heure se fait depuis le Plan (fonction « Ist-Zeit erfassen »), la reprise d'un congé depuis la Verwaltung.</dd>
+<dt>Etapes</dt><dd><ol><li>Trois segments Tag/Woche/Monat lisent <code>allEinsaetze(data)</code> filtré sur son nom (<code>App.jsx:12704-12862</code>) — n°320/321 : la clé de recherche est désormais l'octet exact du nom, après deux défauts mesurés où une espace de trop rendait « 0 Einsätze ».</li>
+<li>Le bloc « URLAUB & STUNDENKONTO » lit le compte de la Verwaltung (<code>vwMa.urlaubKonto</code>) — jamais recalculé localement (n°73 : « le suivi de congés est géré depuis le PROFIL ADMINISTRATIF »).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — pur affichage.</dd>
+<dt>Et ensuite</dt><dd>Aucune chaîne d'écriture ; source de vérité = Verwaltung + Bestätigung.</dd>
+<dt>Bords</dt><dd>Sans droit de congé au contrat : « Resturlaub verfügbar » affiche « — » plutôt qu'un solde négatif inventé (n°215).</dd>
+<dt>Sources</dt><dd><code>App.jsx:12704-12862</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-chat-schicht">
+<h4>Chat › Team-Chat par Schicht (groupe et privé)</h4>
+<dl>
+<dt>Quand</dt><dd>Onglet Chat, segment « 👥 Schichten » — un chat de groupe PAR BAUSTELLE (tous les jours d'affilée réunis), et un message privé possible avec chaque coéquipier planifié dessus (<code>src/modules/chat/components/MaChatSchichten.jsx:49-193</code>).</dd>
+<dt>Avant</dt><dd>Il faut être planifié sur cette Baustelle. Un chat archivé (chantier terminé) reste lisible mais devient muet.</dd>
+<dt>Etapes</dt><dd><ol><li>Carte de la Baustelle → <code>oeffneGruppe()</code> résout la conversation par <code>chatRepository.schichtKonvId(s)</code> (l.102-108).</li>
+<li>Écriture d'un message : textarea → ➤ → <code>konv.senden()</code> avec <code>sendeSchluessel</code> stable (idempotence R16, l.271-298) — pièce jointe optionnelle (photo, PDF).</li>
+<li>Message privé : « ✉ » sur un coéquipier → <code>oeffneDirekt()</code> crée/ouvre le fil privé (l.109-126).</li>
+<li>Appel/WhatsApp direct via <code>ContactActions</code> quand un numéro est connu (l.332-335,361-364).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque coéquipier voit le message dans le même fil de groupe, en temps réel ; un message privé n'est visible que par les deux personnes.</dd>
+<dt>Et ensuite</dt><dd>Aucune remontée vers la Disposition — c'est un canal horizontal entre collègues, distinct du fil « Disposition » ci-dessous.</dd>
+<dt>Bords</dt><dd>Édition/suppression : fenêtre de 30 minutes (<code>darfBearbeiten</code>, R6) — une bulle supprimée reste visible marquée « Gelöscht », jamais effacée sans trace. Refus (archivé, vue empruntée) : le brouillon reste, un mot dit pourquoi (R16 ②). Hors ligne : l'envoi échoue silencieusement côté réseau, avertit via <code>console.warn</code> — aucune garde de file dédiée relevée ici (contrairement aux Anträge).</dd>
+<dt>Sources</dt><dd><code>src/modules/chat/components/MaChatSchichten.jsx:49-478</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-chat-dispo">
+<h4>Chat › Disposition-Chat (par thème)</h4>
+<dl>
+<dt>Quand</dt><dd>Segment « Disposition » de l'onglet Chat — canal vertical vers la maison, classé par thème (Allgemein/Problem/Lohn/Kraftstoff/Material/LN) (<code>App.jsx:12868-12936</code>).</dd>
+<dt>Avant</dt><dd>Aucune ; le thème choisi détermine QUI répond (« Lohn → Lohnbüro · Kraftstoff → Kraftstoff-Verantwortlicher · Material → Materialverwaltung · Allgemein/Problem → Einsatzleitung », hint l.12933).</dd>
+<dt>Etapes</dt><dd><ol><li>Sélecteur de thème + textarea → ➤ → <code>sendDispo()</code> (l.12888-12891) écrit dans <code>state:msgs</code>, <code>from:"ma"</code>, <code>rm:true</code>.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil Dispo concerné le voit dans son propre fil de messagerie (module notifications, thème filtré par <code>ROLE_TOPICS</code>, <code>roles.js:643-645</code>).</dd>
+<dt>Et ensuite</dt><dd>Alimente les mêmes threads que les envois automatiques (Problem melden, Absage, Notfall) — un seul magasin <code>state:msgs</code>.</dd>
+<dt>Bords</dt><dd>Édition/suppression limitées à 30 minutes (<code>frisch</code>, l.12908). Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12868-12936</code> · <code>src/lib/roles.js:622,643-645</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-schwarzes-brett">
+<h4>Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »</h4>
+<dl>
+<dt>Quand</dt><dd>Bandeau <code>MaAnschlaege</code> en tête de l'onglet Chat pour toute annonce ciblant ce salarié (<code>App.jsx:12902</code> ; <code>src/modules/anschlaege/components/MaAnschlaege.jsx</code>).</dd>
+<dt>Avant</dt><dd>La signature n'est possible que dans sa PROPRE vue (<code>quittiert</code>, désarmé sous <code>viewAs</code>). Un texte modifié après signature invalide la lecture (<code>lesungGueltig</code>) et rouvre le bouton.</dd>
+<dt>Etapes</dt><dd><ol><li>« gelesen & verstanden ✓ » → <code>an.alsGelesen(a.id)</code> (l.140-ish).</li>
+<li>Retrait : « ↩ » → <code>frage({titel:"Lesebestätigung zurücknehmen?",eingabe:{pflicht:true}})</code> → <code>an.lesungZuruecknehmen(a.id,null,motif)</code> (l.33-42).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Disposition (Teamleiter, Verwaltung, etc.) voit le compteur « qui a lu / qui n'a pas lu » se mettre à jour à l'écran source (<code>SchwarzesBrett.jsx</code>), et une colonne « Wer hat nicht gelesen » côté Verwaltung.</dd>
+<dt>Et ensuite</dt><dd>Aucune chaîne supplémentaire — c'est une signature terminale, tracée au Verlauf.</dd>
+<dt>Bords</dt><dd>Un changement de FOND après signature (<code>inhaltGeaendertAm</code>) fait réapparaître « ✎ Bitte erneut lesen » — la signature ne compte plus (S72). Vue empruntée : ni signature ni retrait ne sont proposés.</dd>
+<dt>Sources</dt><dd><code>src/modules/anschlaege/components/MaAnschlaege.jsx:1-140</code> · <code>App.jsx:12902</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-kraftstoff-anfrage">
+<h4>Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes)</h4>
+<dl>
+<dt>Quand</dt><dd>Le salarié a besoin de carburant pour une Schicht (ou une « Besonderheit » : Material abholen, autre motif) — bouton « ⛽ Kraftstoff » de l'onglet Anträge (<code>App.jsx:12982</code>) → <code>KraftstoffBereich</code> → segment « + Neue Anfrage » (<code>src/modules/kraftstoff/components/KraftstoffBereich.jsx:18-41</code>) → <code>KraftstoffAnfrage</code> (Stepper, <code>src/modules/kraftstoff/components/KraftstoffAnfrage.jsx</code>).</dd>
+<dt>Avant</dt><dd>Une demande liée à une Schicht exige que cette Schicht soit déjà CONFIRMÉE (<code>bestaetigungFehlt</code>, l.211-216, 258-267) — sinon blocage avec bouton « ✅ Zur Bestätigung — Meine Schichten » qui ramène directement sur la carte à confirmer (n°243). Les adresses (départ, arrivée, chaque détour) doivent être des adresses allemandes réelles, vérifiées en ligne (Nominatim/Photon, <code>adressePruefen</code>) — une adresse introuvable bloque l'envoi (n°76/n°140), sauf hors ligne où le serveur revérifiera.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>① Schicht ou Besonderheit (Material abholen / autre motif, texte Pflicht).</li>
+<li>② Startadresse + Ziel-Adresse (préremplies depuis le profil / la Baustelle).</li>
+<li>③ Umwege (détours) — chacun exige adresse ET motif.</li>
+<li>④ Fahrzeug — Auto/Bus, choix LIBRE dans le Fuhrpark (pas forcément le véhicule qui lui est attribué), ou véhicule privé, + aller-retour ou aller simple.</li>
+<li>⑤ Récapitulatif — km estimés (OpenRouteService via <code>schaetzeRoute</code>), montant « Vorschlag » indicatif, pièces jointes (10 max) → « ⛽ Anfrage senden » → <code>kraftstoff.einreichen(...)</code>.</li>
+<li>Porte <code>src/modules/kraftstoff/repository.js:407-455</code> : refuse sans destinataire identifiable (l.413-414), déduplique par <code>clientRequestId</code> (l.416-419, brouillon persistant en <code>localStorage</code>, S50), écrit <code>status:"eingereicht"</code>.</li>
+<li>Trace : <code>anfrage_eingereicht</code> (l.448-453) — AKTION_LABEL « Anfrage eingereicht » (<code>verlauf/aktionen.js:40</code>).</li>
+<li>Cloche : <code>dispo:kraftstoff</code>, typ <code>kraftstoff_anfrage</code>, priorité « wichtig » (l.436-441).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil Kraftstoff (menu <code>fuel</code>) voit apparaître la nouvelle demande avec son montant Vorschlag ; s'il l'accepte, une Transaktion et un versement se créent — le solde du salarié bouge dans <code>MeineAnfragen</code>.</dd>
+<dt>Et ensuite</dt><dd>Une fois acceptée, elle attend un Tankbeleg (fonction suivante). Une Besonderheit ou une Schicht mal confirmée bloque toute la chaîne dès le dépôt.</dd>
+<dt>Bords</dt><dd>Le brouillon (adresses, choix, pièces) est persistant en <code>localStorage</code> — fermer l'app et revenir reprend exactement où on en était, et un renvoi du même brouillon ne crée jamais deux demandes (clé <code>clientRequestId</code>, S50). Hors ligne : la demande part sans km calculés (« Berechnung folgt (offline eingereicht) ») — le serveur/l'humain revérifie l'adresse plus tard. Vue empruntée : le segment « + Neue Anfrage » est totalement désarmé, seule « Meine Anfragen » (lecture) reste.</dd>
+<dt>Sources</dt><dd><code>src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1-677</code> · <code>src/modules/kraftstoff/repository.js:407-455</code> · <code>App.jsx:12965-12971,12982</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-kraftstoff-beleg">
+<h4>Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen</h4>
+<dl>
+<dt>Quand</dt><dd>Une demande acceptée et payée attend son justificatif — widget « 🧾 Tankbeleg fehlt » dans <code>MeineAnfragen</code> (<code>src/modules/kraftstoff/components/MeineAnfragen.jsx:32-178</code>), et le grand bandeau rouge « TANKBELEG FEHLT » en haut du Plan tant qu'il manque (<code>App.jsx:11639-11640</code>).</dd>
+<dt>Avant</dt><dd>Un Beleg déjà « eingereicht » ne peut être redéposé (une seconde pièce du même plein passe par « ➕ Beleg nachreichen », <code>MeineAnfragen.jsx:195-290</code>, correctif n°249).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Photo(s)/PDF du ticket (multiples) → OCR local en arrière-plan (<code>erkenneDateien</code>) propose un montant « Erkannt » — SA saisie fait toujours foi, l'OCR n'est qu'un Vorschlag (Wortlaut 17.07).</li>
+<li>Montant réel tapé, Baustelles servies cochées, km au compteur, « Beleg senden » → <code>belegEinreichen()</code>.</li>
+<li>Porte <code>src/modules/kraftstoff/repository.js:460-559</code> : si le montant du Beleg est inférieur au montant versé, la différence négative devient une DETTE inscrite au compte du salarié (<code>bewegungen</code>, l.508-511) dans le MÊME geste que le dépôt.</li>
+<li>Trace : <code>tankbeleg_eingereicht</code> (l.551-558). Cloches : au salarié si différence (<code>tankbeleg_differenz</code>, l.536-540), au Kraftstoff-Manager pour prüfen (l.541-545). La relance « Tankbeleg fehlt » se retire d'elle-même (l.533-534).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Kraftstoff-Manager voit le Beleg avec les tickets OCR détaillés et les champs « unsicher » signalés pour vérification manuelle.</dd>
+<dt>Et ensuite</dt><dd>Une différence négative rejoint le solde du salarié (<code>saldo</code>, visible dans <code>MeineAnfragen</code>) et peut donner lieu à un <code>Lohnabzug</code> côté paie.</dd>
+<dt>Bords</dt><dd>Chaque Transaction porte aussi un chat dédié (<code>TransaktionsChat</code>) pour discuter directement avec le Kraftstoff-Manager. Vue empruntée : les deux dépôts (nouveau Beleg, nachreichen) sont désarmés — seuls solde et historique restent lus.</dd>
+<dt>Sources</dt><dd><code>src/modules/kraftstoff/components/MeineAnfragen.jsx:32-290</code> · <code>src/modules/kraftstoff/repository.js:460-559</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-urlaub">
+<h4>Anträge › 🏖 Urlaub beantragen</h4>
+<dl>
+<dt>Quand</dt><dd>Bouton « 🏖 Urlaub » de l'onglet Anträge (<code>App.jsx:12984</code>) → <code>AntragModal typ="urlaub"</code> (l.13331-13373).</dd>
+<dt>Avant</dt><dd>Une date « Von » Pflicht. Une même période ne peut pas chevaucher une absence déjà posée — garde S25 dans <code>submit()</code> : « un jour ne compte jamais deux fois » (<code>abwesenheitUeberschneidung</code>, <code>App.jsx:12698-12700</code>) refuse AVANT toute écriture, avec la période en conflit nommée.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Modal : Art (Urlaub/Unbezahlt frei/Fortbildung/Sonstiges), dates, remarque, document optionnel — un modèle officiel imprimable est téléchargeable (l.13332-13361).</li>
+<li>« Senden » → <code>submit("urlaub",payload)</code> (<code>App.jsx:11683-11766</code>) écrit dans <code>antraege</code> avec <code>status:"eingereicht"</code>.</li>
+<li>Trace : <code>antrag_eingereicht</code> (l.11732-11735) — AKTION_LABEL « Antrag eingereicht » (<code>verlauf/aktionen.js:45</code>).</li>
+<li>Cloches : <code>dispo:verwaltung</code>, <code>dispo:lohn</code>, <code>dispo:teamleiter</code>, <code>dispo:chefin</code> — priorité « wichtig » (<code>ANTRAG_ZIELE.urlaub</code>, l.11743-11746, n°96 : « la Verwaltung tient le Konto, le Lohn paie »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les quatre profils reçoivent une cloche « Neu: Urlaubsantrag » ; la Verwaltung décide depuis son écran Urlaub-Verwaltung.</dd>
+<dt>Et ensuite</dt><dd>Une fois accepté, le jour apparaît « abwesend » dans le Plan et déduit le solde de congés lu dans l'onglet Stunden.</dd>
+<dt>Bords</dt><dd>Double clic : identité stable du brouillon (<code>entwurfRef</code>, <code>App.jsx:13280-13309</code>) — un second envoi du même formulaire ne crée pas une seconde demande. Hors ligne : la demande part en file, horodatée au moment du geste (S37), pas à l'arrivée réseau. Vue empruntée : bouton inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:11683-11766,12698-12700,12984,13331-13373</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-krank">
+<h4>Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung)</h4>
+<dl>
+<dt>Quand</dt><dd>Bouton « 🤒 Krankmeldung » (<code>App.jsx:12985</code>) → <code>AntragModal typ="krank"</code> (l.13374-13384) — le scénario canonique de l'arrêt maladie déposé tôt le matin, hors ligne.</dd>
+<dt>Avant</dt><dd>Date « Krank von » Pflicht. Même garde de chevauchement que l'Urlaub (S25).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Dates von/bis (« voraussichtlich »), photo/PDF de l'AU-Bescheinigung (peut être ajoutée plus tard), remarque optionnelle.</li>
+<li>« Senden » → <code>submit("krank",...)</code> — priorité « kritisch » (<code>App.jsx:11759</code>, seul type d'Antrag à ce niveau).</li>
+<li>Trace <code>antrag_eingereicht</code> ; cloche UNIQUEMENT <code>dispo:einsatzleiter</code> (<code>ANTRAG_ZIELE.krank</code>, l.11743) — « il faut remplacer quelqu'un le matin même » (commentaire l.11737-11739).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Einsatzleitung reçoit la cloche la plus urgente de l'app et réorganise le plan ; le salarié apparaît « abwesend » dès confirmation. Le toast dit « Krankmeldung gesendet — gute Besserung! » (l.11765).</dd>
+<dt>Et ensuite</dt><dd>Libère éventuellement une place en Unterkunft/Fahrgemeinschaft ce jour-là (lu côté Unterkunft/Fahrgemeinschaft comme absence).</dd>
+<dt>Bords</dt><dd>C'est le cas d'école du dépôt hors ligne (voir « Une journée ordinaire ») : horodaté au geste réel (S37), déposé même sans réseau, envoyé automatiquement au retour de couverture — l'AU peut être jointe plus tard en modifiant l'Antrag. Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:11683-11766,12985,13374-13384</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-gespraech">
+<h4>Anträge › 💬 Gespräch anfragen</h4>
+<dl>
+<dt>Quand</dt><dd>Bouton « 💬 Gespräch » (<code>App.jsx:12986</code>) → <code>AntragModal typ="gespraech"</code> (l.13385-13387) — demande d'entretien avec la Disposition.</dd>
+<dt>Avant</dt><dd>Aucune condition de forme spécifique relevée (champ texte libre).</dd>
+<dt>Etapes</dt><dd><ol><li>Texte « Thema / Wunschtermin » → « Senden » → <code>submit("gespraech",...)</code> → cloche repli sur <code>dispo:verwaltung</code> (<code>ANTRAG_ZIELE</code> n'a pas d'entrée dédiée « gespraech », donc le repli générique s'applique, l.11756).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Verwaltung reçoit la demande dans son écran Anträge.</dd>
+<dt>Et ensuite</dt><dd>Aucune suite automatisée — c'est à la Disposition de fixer le rendez-vous hors app.</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12986,13385-13387</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-sonstige">
+<h4>Anträge › 📝 Sonstiger Antrag</h4>
+<dl>
+<dt>Quand</dt><dd>« Tout le reste » — le huitième bouton de la grille, ajouté le 05.09.2026 (S37) : « il me manque un pantalon de travail depuis deux semaines » (<code>App.jsx:12991-12992</code>, <code>AntragModal typ="sonstige"</code>, l.13392-13402).</dd>
+<dt>Avant</dt><dd>Le texte de l'Anliegen est Pflicht — sans lui, ni le destinataire, ni le journal, ni la cloche n'auraient de contenu (l.13295-13296).</dd>
+<dt>Etapes</dt><dd><ol><li>Texte libre + photo/document optionnel → « Senden » → <code>submit("sonstige",...)</code> avec <code>grund</code> = le texte tapé.</li>
+<li>Cloche ciblée : UNIQUEMENT <code>dispo:teamleiter</code> (<code>ANTRAG_ZIELE.sonstige</code>, l.11748-11751) — « la Chefin en secours de décision. On ne diffuse pas une demande de pantalon à quatre bureaux » (commentaire).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Teamleiter voit la demande avec le texte exact de l'homme dans le corps de la cloche (pas juste un titre générique).</dd>
+<dt>Et ensuite</dt><dd>Sa réponse — même un refus motivé — se lit dans « Meine Anträge » côté salarié.</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:11748-11751,12991-12992,13295-13296,13392-13402</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-tausch">
+<h4>Anträge › 🔄 Schicht-Tausch beantragen</h4>
+<dl>
+<dt>Quand</dt><dd>Bouton « 🔄 Schicht-Tausch » (« Eigener Bereich », <code>App.jsx:12993</code>) → <code>MaSonstigeAntraege ansicht="tausch"</code> (<code>src/modules/antraege/components/MaSonstigeAntraege.jsx:230-284</code>) — un module SÉPARÉ de l'AntragModal générique.</dd>
+<dt>Avant</dt><dd>Grund ou Schicht choisie exigé (<code>antragFehler</code>). Une même Schicht ne peut porter qu'UN échange en cours — une seconde demande sur la même case est refusée au dépôt (<code>antraege/repository.js:255-276</code>). Une Schicht qui n'a pas lieu (storno) ne peut pas être échangée (<code>schichtFindetStatt</code>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Choisit sa Schicht dans la semaine +, optionnellement, un collègue nommé (« Tausch mit ») + motif/document.</li>
+<li>« Antrag senden » → <code>sa.antragStellen()</code> (l.150-152) → porte <code>src/modules/antraege/repository.js:215-320</code>.</li>
+<li>Si un collègue est nommé : <code>status:"kollege"</code> — la demande part D'ABORD chez LUI (« on n'échange pas la Schicht de quelqu'un sans son accord », l.283-286), cloche <code>tausch_anfrage</code> (l.320).</li>
+<li>Sans collègue nommé (« — egal — ») : <code>status:"beantragt"</code>, part directement à la Disposition.</li>
+<li>Trace : <code>antrag_gestellt</code> (l.297-299) — AKTION_LABEL « Antrag eingereicht » ; cloches à <code>dispo:verwaltung</code> systématiquement (l.311).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le collègue nommé voit la demande dans SA section « 🙋 TAUSCH-ANFRAGEN AN MICH » (fonction suivante). La Disposition (Einsatzleitung) tranche ensuite si le collègue a dit oui.</dd>
+<dt>Et ensuite</dt><dd>Sur accord du collègue → cloche <code>tausch_entscheiden</code> à <code>dispo:einsatzleiter</code> (<code>repository.js:368</code>). Sur genehmigt final → <code>tausch_umsetzen</code> puis <code>tausch_umgesetzt</code> notifie le salarié quand le plan est effectivement réécrit.</dd>
+<dt>Bords</dt><dd>Double clic : deux serrures — <code>sendetRef</code> synchrone et identité stable du brouillon (<code>entwurfRef</code>, S10, l.79-101). Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>src/modules/antraege/components/MaSonstigeAntraege.jsx:70-224,277-284</code> · <code>src/modules/antraege/repository.js:215-320,338-380</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-tausch-antwort">
+<h4>Anträge › Répondre à une demande de Tausch d'un collègue</h4>
+<dl>
+<dt>Quand</dt><dd>Section « 🙋 TAUSCH-ANFRAGEN AN MICH » — un collègue a nommé ce salarié pour échanger SA Schicht à lui (<code>MaSonstigeAntraege.jsx:291-320</code>).</dd>
+<dt>Avant</dt><dd>« C'est TA Schicht qui changerait — sans ta Zusage rien ne se passe » (hint l.295) : aucune écriture n'a lieu sans ce geste. Un refus exige un motif Pflicht.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ✓ Ich tausche mit dir » ou « ✕ Geht bei mir nicht » (motif via <code>frage</code> si refus, l.240-258) → <code>sa.tauschKollegeAntwort()</code> → <code>antraege/repository.js:338-380</code>.</li>
+<li>Trace : <code>tausch_kollege_ja</code> / <code>tausch_kollege_nein</code> (l.355). Cloche au demandeur (<code>tausch_kollege</code>, l.360), puis — si oui — cloche <code>tausch_entscheiden</code> à <code>dispo:einsatzleiter</code> (l.368) qui doit encore trancher.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le demandeur reçoit « Zusage gesendet — die Einsatzleitung entscheidet jetzt » ou une Absage motivée. L'Einsatzleitung ne voit la demande qu'APRÈS l'accord du collègue.</dd>
+<dt>Et ensuite</dt><dd>Décision finale de l'Einsatzleitung → réécriture du plan (<code>tausch_umsetzen</code>/<code>tausch_umgesetzt</code>).</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>src/modules/antraege/components/MaSonstigeAntraege.jsx:240-320</code> · <code>src/modules/antraege/repository.js:338-380</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-vorschuss">
+<h4>Anträge › 💶 Vorschuss beantragen</h4>
+<dl>
+<dt>Quand</dt><dd>Bouton « 💶 Vorschuss » (« Eigener Bereich », <code>App.jsx:12994</code>) → <code>MaSonstigeAntraege ansicht="vorschuss"</code> — même module que le Tausch, formulaire dédié (<code>MaSonstigeAntraege.jsx:322-328</code>).</dd>
+<dt>Avant</dt><dd>Montant Pflicht. Un double envoi RAPIDE du même montant/motif dans les mêmes minutes est reconnu et refusé silencieusement (<code>wiederholterVorschuss</code>, <code>antraege/repository.js:237-254</code>, S10 — « Hasan dépose 300 € Miete deux fois, une seule ligne compte »).</dd>
+<dt>Etapes</dt><dd><ol><li>Montant € + motif + document optionnel → « Antrag senden » → <code>sa.antragStellen()</code>, <code>typ:"vorschuss"</code>.</li>
+<li>Cloche : <code>dispo:verwaltung</code> ET <code>dispo:lohn</code> (n°114 : « le Vorschuss retombe AUSSI chez le Lohn », <code>repository.js:311-314</code>).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les deux profils voient « Neuer Vorschuss-Antrag — NOM — montant € ». Sur accord, une écriture de retenue peut se poser au compte de paie (<code>vorschuss_abgezogen</code>).</dd>
+<dt>Et ensuite</dt><dd>Sa retenue éventuelle apparaît dans les futurs bulletins (Lohnabzüge).</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12994</code> · <code>src/modules/antraege/components/MaSonstigeAntraege.jsx:75-224,322-328</code> · <code>src/modules/antraege/repository.js:237-254,311-314</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-checkin">
+<h4>Anträge › 📍 Check-in « Ich bin vor Ort »</h4>
+<dl>
+<dt>Quand</dt><dd>Bouton « 📍 Check-in » (<code>App.jsx:12995</code>) → <code>MaSonstigeAntraege ansicht="checkin"</code> — liste des Schichten de la semaine, une par une (<code>MaSonstigeAntraege.jsx:24-68</code>).</dd>
+<dt>Avant</dt><dd>Uniquement pour une Schicht qui a réellement lieu (<code>schichtFindetStatt</code>) et pas déjà pointée (<code>schonEingecheckt</code>).</dd>
+<dt>Etapes</dt><dd><ol><li>« 📍 Ich bin vor Ort » → <code>sa.checkinBuchen()</code> → porte <code>antraege/repository.js:1177</code> — horodate au SERVEUR, jamais antidaté (commentaire l.1229).</li>
+<li>Calcule l'écart de ponctualité (<code>puenktlichkeitInfo</code>) — la carte affiche la minute d'avance/retard.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Alimente une note objective de ponctualité (module <code>notation</code>) — visible côté Disposition dans les composantes de fiabilité.</dd>
+<dt>Et ensuite</dt><dd>Contribue au score de fiabilité utilisé par le module Notation (bestätigt-Quote/Pünktlichkeit).</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte — « le Check-in dit “je suis SUR PLACE”, un fait de présence que seule sa présence peut créer » (commentaire l.226-228).</dd>
+<dt>Sources</dt><dd><code>App.jsx:12995</code> · <code>src/modules/antraege/components/MaSonstigeAntraege.jsx:24-68,269-275</code> · <code>src/modules/antraege/repository.js:1177-1229</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-material-qr">
+<h4>Material › QR-Code scannen & mitnehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Prendre du matériel au Lager pour un chantier — bouton « 📷 QR-Code scannen » en tête de l'onglet Material (<code>src/modules/material/components/MaterialMaBereich.jsx:139-143</code>), ou lien direct <code>?mat=&lt;id&gt;</code> ouvert par l'appareil photo natif du téléphone.</dd>
+<dt>Avant</dt><dd>L'unité scannée ne doit pas être déjà « dehors » chez quelqu'un d'autre (<code>einheitFehler</code>) ; la Baustelle doit exister dans sa planification (sauf saisie libre).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Scan → <code>MaterialScan</code> reconnaît l'article et son unité → ouvre <code>MaMaterialSheet</code> → « ➡ Mitnehmen (auf die Baustelle) » → choix Baustelle, quantité, zustand, note.</li>
+<li>« ✓ Mitnehmen » → <code>mat.bewegungBuchen({typ:"ausgabe",...})</code> (<code>MaterialMaBereich.jsx:403-414</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil Material voit le stock du Lager diminuer et le matériel apparaître affecté à ce salarié/cette Baustelle dans <code>matverfolgung</code>.</dd>
+<dt>Et ensuite</dt><dd>L'article rejoint « NOCH BEI MIR » — visible tant qu'il n'est pas rendu ; s'ajoute au badge rouge de l'onglet Material dans la barre du bas (<code>maMatOffen</code>).</dd>
+<dt>Bords</dt><dd>Refus nommé si l'unité est déjà dehors : « … sie ist bei jemand anderem ». Vue empruntée : le bouton scan et toute prise sont désarmés.</dd>
+<dt>Sources</dt><dd><code>src/modules/material/components/MaterialMaBereich.jsx:139-143,403-486</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-material-zurueck">
+<h4>Material › Zurückbringen (ins Lager) — Foto Pflicht</h4>
+<dl>
+<dt>Quand</dt><dd>Matériel encore chez lui, section « NOCH BEI MIR » → « ↩ Ins Lager zurückbringen » ou rescan du même QR (<code>MaterialMaBereich.jsx:229-256</code>).</dd>
+<dt>Avant</dt><dd>Une photo du matériel rendu est Pflicht (« Foto der Rückgabe ist Pflicht », l.416). La quantité ne peut dépasser ce qui lui est encore attribué moins ce qui est déjà en cours de vérification (<code>rueckMax</code>).</dd>
+<dt>Etapes</dt><dd><ol><li>Quantité, photo obligatoire, zustand, note → « ✓ Zur Prüfung senden » → <code>mat.rueckgabeEinreichen()</code> (l.420-422).</li>
+<li>Le stock du Lager n'est PAS mis à jour immédiatement — « erst nach der Freigabe durch den Material-Manager » (hint l.503).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil Material voit une Rückgabe « in Prüfung » avec la photo à valider, avant de créditer le stock.</dd>
+<dt>Et ensuite</dt><dd>Sur acceptation, la ligne quitte définitivement « NOCH BEI MIR » et rejoint « MEIN VERLAUF » du salarié (traçabilité personnelle).</dd>
+<dt>Bords</dt><dd>Pas de photo → bouton bloqué avec message « ohne Foto kann die Rückgabe nicht geprüft werden ». Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>src/modules/material/components/MaterialMaBereich.jsx:415-427,489-520</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-material-uebergabe">
+<h4>Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Lager a livré du matériel directement sur chantier (sans passage physique par le salarié) — section « ÜBERGABE AM EINSATZORT BESTÄTIGEN » (<code>MaterialMaBereich.jsx:144-178</code>).</dd>
+<dt>Avant</dt><dd>La photo du lieu de dépose (si fournie) doit avoir été ouverte avant de pouvoir confirmer (<code>fotoGeprueft</code>, l.216-217) — « prüfe zuerst » ; un refus complet exige un motif dans « Zustand / Besonderheiten » (n°291).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Trois issues : « ✓ Alles annehmen », « ◐ Nur teilweise … » (quantité acceptée saisie), « ✗ Ablehnen » (motif Pflicht) → <code>mat.uebergabeBestaetigen()</code>.</li>
+<li>Le plafond de quantité acceptable est celui qui est ENCORE dehors (<code>uebergabeUnterwegsMenge</code>) — pas la quantité d'origine (n°312).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Lager voit le sort réel de sa livraison — le refus ou le reliquat repart automatiquement au stock.</dd>
+<dt>Et ensuite</dt><dd>Une acceptation totale/partielle alimente « NOCH BEI MIR » à hauteur de ce qui a été réellement pris.</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>src/modules/material/components/MaterialMaBereich.jsx:144-260</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-foto">
+<h4>Profil › Profilfoto ändern / entfernen</h4>
+<dl>
+<dt>Quand</dt><dd>Section « ☺ PROFILFOTO » (<code>App.jsx:13062-13074</code>).</dd>
+<dt>Avant</dt><dd>Aucune ; suppression protégée par confirmation irréversible.</dd>
+<dt>Etapes</dt><dd><ol><li>« Foto ändern » → compression locale (<code>compressImage</code>) → <code>sSet("foto:"+me.id,...)</code>.</li>
+<li>« 🗑 Foto entfernen » → <code>frage({gefahr:true})</code> → suppression.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>« Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition » (hint l.13074).</dd>
+<dt>Et ensuite</dt><dd>Apparaît dans <code>Avatar</code> partout (chat, listes Dispo, Showroom).</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:13062-13074</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-lohnabrechnung">
+<h4>Profil › Lohnabrechnungen herunterladen</h4>
+<dl>
+<dt>Quand</dt><dd>Section « ≡ MEINE LOHNABRECHNUNGEN » — liste ses bulletins déposés par la Disposition (<code>App.jsx:13084-13088</code>).</dd>
+<dt>Avant</dt><dd>Lecture pure ; aucune écriture.</dd>
+<dt>Etapes</dt><dd><ol><li>« Herunterladen » → <code>down(l)</code> → <code>getFile</code> puis <code>downloadDataUrl</code>.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est un accès en lecture aux fichiers déposés par la Lohnbuchhaltung.</dd>
+<dt>Et ensuite</dt><dd>Aucune chaîne.</dd>
+<dt>Bords</dt><dd>Aucun bulletin déposé → « Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit. »</dd>
+<dt>Sources</dt><dd><code>App.jsx:13053-13055,13084-13088</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-meine-daten">
+<h4>Profil › Meine Daten — Startpunkt (adresse) & Telefon</h4>
+<dl>
+<dt>Quand</dt><dd>Section « ☰ MEINE DATEN » (<code>App.jsx:13089-13158</code>) — c'est la seule adresse que le salarié pilote lui-même, base du calcul carburant.</dd>
+<dt>Avant</dt><dd>Aucune validation d'adresse à cet écran (contrairement à la Kraftstoff-Anfrage) — écriture directe des Stammdaten.</dd>
+<dt>Etapes</dt><dd><ol><li>Champ « Startpunkt / Adresse » ou « Telefon » → <code>onBlur</code> → <code>updMe({start|tel})</code> (l.13153-13158) → écrit <code>data.stammdaten.mitarbeiter</code>.</li>
+<li>Le bloc « Meine Angaben » (<code>meineAngaben</code>, l.13097-13152) affiche ses propres lacunes (Nachweise manquants, heures, congés) — « ni score ni rang » (U1.5, D3).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>« landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung) » (hint l.13089).</dd>
+<dt>Et ensuite</dt><dd>Nouvelle adresse = nouvelle base pour la prochaine Kraftstoff-Anfrage (préremplissage étape ②).</dd>
+<dt>Bords</dt><dd>Vue empruntée : champs en lecture seule.</dd>
+<dt>Sources</dt><dd><code>App.jsx:13089-13158</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-nachweise">
+<h4>Profil › Nachweise (Sehtest, Tauglichkeit …) — réponse à un document demandé</h4>
+<dl>
+<dt>Quand</dt><dd>Section « 🎓 MEINE NACHWEISE » (<code>App.jsx:13159-13174</code>) — y compris quand la Disposition a explicitement réclamé une pièce sur le point d'expirer (<code>datencenterRepository.unterlageAnfordern</code>, <code>src/modules/datencenter/repository.js:239-267</code>) : la cloche « Dokument läuft ab — bitte neues Dokument hochladen » (priorité « wichtig ») ouvre son onglet <code>profil</code> (<code>ziel:{tab:"profil"}</code>, l.256).</dd>
+<dt>Avant</dt><dd>Une désignation Pflicht.</dd>
+<dt>Etapes</dt><dd><ol><li>« Bezeichnung » + date d'expiration optionnelle + fichier optionnel → « Speichern » → <code>addQuali()</code> (<code>App.jsx:13039-13045</code>) → ajoute une entrée <code>qualis</code>.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Verwaltung est « automatiquement avertie 30 jours avant l'échéance » (hint l.13160) ; la réclamation initiale se retire d'elle-même une fois la pièce déposée (même famille que le retrait « Tankbeleg fehlt »).</dd>
+<dt>Et ensuite</dt><dd>Alimente la Personalakte tenue par la Verwaltung (Datencenter, catégorie médicale/formation).</dd>
+<dt>Bords</dt><dd>Suppression sans confirmation supplémentaire relevée (bouton « × »). Vue empruntée : inerte. NB — l'app aujourd'hui ne fait PAS apparaître d'onglet « Daten » séparé pour la Personalakte : elle vit entièrement ici, dans Profil.</dd>
+<dt>Sources</dt><dd><code>App.jsx:13039-13045,13159-13174</code> · <code>src/modules/datencenter/repository.js:239-267</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-sprache-notfall">
+<h4>Profil › Sprache, Geburtstag & Notfallkontakt</h4>
+<dl>
+<dt>Quand</dt><dd>Section « 🌐 SPRACHE, GEBURTSTAG & NOTFALLKONTAKT » (<code>App.jsx:13175-13186</code>) — six langues (DE/FR/EN/TR/PL/RO).</dd>
+<dt>Avant</dt><dd>Aucune.</dd>
+<dt>Etapes</dt><dd><ol><li>Sélecteur de langue → applique <code>tt()</code> immédiatement (<code>updMe({sprache})</code>).</li>
+<li>Geburtstag, Notfallkontakt (Name+Telefon) → <code>onBlur</code> → <code>updMe(...)</code>.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>« Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall » (hint l.13186). L'anniversaire déclenche un message automatique 🎂 le jour J (<code>App.jsx:11774-11780</code>).</dd>
+<dt>Et ensuite</dt><dd>La langue choisie s'applique à TOUT le reste de l'app (toasts, boîtes de dialogue, i18n.js).</dd>
+<dt>Bords</dt><dd>Vue empruntée : champs inertes.</dd>
+<dt>Sources</dt><dd><code>App.jsx:11774-11780,13175-13186</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-verfuegbarkeit">
+<h4>Profil › Meine Verfügbarkeit — 21 prochains jours</h4>
+<dl>
+<dt>Quand</dt><dd>Section « 📅 MEINE VERFÜGBARKEIT » (<code>App.jsx:13187-13197</code>) — grille de 21 jours, cyclable au tap.</dd>
+<dt>Avant</dt><dd>Aucune.</dd>
+<dt>Etapes</dt><dd><ol><li>Tap sur un jour → <code>cycVerf(iso)</code> (l.13028-13032) fait tourner : libre → ✚ « möchte gern arbeiten » → ✕ « nicht verfügbar » → libre.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>« Die Disposition sieht das live bei la planification » (hint l.13188) — utilisé par l'Einsatzleitung pour placer des Schichten.</dd>
+<dt>Et ensuite</dt><dd>N'annule jamais une Schicht déjà planifiée — « Kein Ersatz für einen Urlaubsantrag! » (hint l.13197).</dd>
+<dt>Bords</dt><dd>Vue empruntée : inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:13028-13032,13187-13197</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-push">
+<h4>Profil › Benachrichtigungen (Push)</h4>
+<dl>
+<dt>Quand</dt><dd>Section « 🔔 BENACHRICHTIGUNGEN », masquée sous vue empruntée (<code>!viewAs</code>, <code>App.jsx:13198-13200</code>) — <code>PushOptIn</code> active les notifications même app fermée.</dd>
+<dt>Avant</dt><dd>Permission navigateur/OS.</dd>
+<dt>Etapes</dt><dd><ol><li>Active le composant <code>PushOptIn</code> qui enregistre l'appareil pour les Schicht-Zuweisungen, changements, rappels.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de direct — c'est l'infrastructure qui livrera les futures notifications Dispo→MA.</dd>
+<dt>Et ensuite</dt><dd>Toute cloche <code>notificationsRepository.sende({an:"ma:..."})</code> émise ailleurs dans l'app peut désormais réveiller le téléphone.</dd>
+<dt>Bords</dt><dd>N'apparaît jamais sous vue empruntée — ce serait la permission du navigateur du visiteur (même famille que « Wecker »/« Passwort »).</dd>
+<dt>Sources</dt><dd><code>App.jsx:13198-13200</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-passwort">
+<h4>Profil › Passwort ändern</h4>
+<dl>
+<dt>Quand</dt><dd>Section « ✱ Passwort ändern », masquée sous vue empruntée (<code>App.jsx:13201-13206</code>).</dd>
+<dt>Avant</dt><dd>Minimum 6 caractères, les deux saisies doivent correspondre.</dd>
+<dt>Etapes</dt><dd><ol><li>Nouveau mot de passe ×2 → « Passwort speichern » → <code>supabase.auth.updateUser({password})</code> (<code>savePassword()</code>, l.13056-13060).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — changement de login personnel.</dd>
+<dt>Et ensuite</dt><dd>Prend effet à la prochaine connexion.</dd>
+<dt>Bords</dt><dd>Erreur serveur → toast du message brut. N'apparaît jamais sous vue empruntée (ce serait changer le mot de passe du salarié depuis les yeux d'un autre).</dd>
+<dt>Sources</dt><dd><code>App.jsx:13056-13060,13201-13206</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-fahrzeug">
+<h4>Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen</h4>
+<dl>
+<dt>Quand</dt><dd>Panneau « 🚗 MEIN FAHRZEUG » dans l'onglet Profil (<code>App.jsx:12126-12190</code>) — véhicule attribué, ou scan du QR collé sur le véhicule quand le Fuhrpark-Manager n'est pas là (deep-link <code>?fz=&lt;id&gt;</code>, Wortlaut 23.07).</dd>
+<dt>Avant</dt><dd>« Panne melden » exige une description Pflicht.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« 📝 Rückgabe / Protokoll » → <code>FahrzeugProtokollSheet</code> — Übernahme/Rückgabe signés sur le téléphone, en self-service (<code>selbst</code>, l.12187-12188).</li>
+<li>« ⚠ Panne melden » → <code>frage({eingabe:{pflicht:true}})</code> → <code>fp.panneMelden()</code> (l.12141-12151).</li>
+<li>« 🙋 Fahrzeug anfragen » → même mécanisme → <code>fp.fahrzeugAnfrageStellen()</code> (l.12153-12162).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Fuhrpark voit la panne (avec estimation des coûts à faire ensuite) et la demande de véhicule à traiter.</dd>
+<dt>Et ensuite</dt><dd>Une panne déclarée peut geler le véhicule côté Fuhrpark (TÜV/Wartung) ; une demande acceptée réassigne <code>mitarbeiterId</code>.</dd>
+<dt>Bords</dt><dd>Sans véhicule attribué : seul « 🙋 Fahrzeug anfragen » est proposé. Vue empruntée : tout est désarmé — « le protocole se SIGNE au nom du salarié » (commentaire l.12129-12131).</dd>
+<dt>Sources</dt><dd><code>App.jsx:12126-12190</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-unterkunft">
+<h4>Profil › Meine Unterkunft — Problem melden</h4>
+<dl>
+<dt>Quand</dt><dd>Panneau « 🏠 MEINE UNTERKUNFT » (<code>App.jsx:11943-12000</code>) — lecture de son lit actuel (adresse, période, contact), et signalement de problème (chauffage, clés, place, propreté).</dd>
+<dt>Avant</dt><dd>Motif Pflicht.</dd>
+<dt>Etapes</dt><dd><ol><li>« ⚠ Problem melden » → <code>frage({eingabe:{pflicht:true}})</code> → <code>unterkunftProblemMelden()</code> (l.11951-11968) → écrit sous son nom.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Toast nommant EXACTEMENT qui a été prévenu (<code>UNTERKUNFT_PROBLEM_EMPFAENGER</code>) — Verwaltung et Einsatzleitung (n°53).</dd>
+<dt>Et ensuite</dt><dd>Traité par le profil Unterkunft (module dédié depuis le 08.08.2026).</dd>
+<dt>Bords</dt><dd>Sans logement attribué : « Aktuell ist dir keine Unterkunft zugeordnet » — le bouton Problem melden reste disponible quand même. Vue empruntée : inerte. AUCUN chiffre d'argent (loyer, contrat) n'est jamais montré ici — c'est une doctrine explicite (§10).</dd>
+<dt>Sources</dt><dd><code>App.jsx:11943-12000</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-fahrgemeinschaft">
+<h4>Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht / Problem</h4>
+<dl>
+<dt>Quand</dt><dd>Panneau « 🚗 MEINE FAHRGEMEINSCHAFT » (<code>App.jsx:12006-12124</code>) — avec qui, quand, où on se retrouve, jamais les adresses privées des autres (§12).</dd>
+<dt>Avant</dt><dd>Chaque refus/retrait exige un motif Pflicht ; « Doch nicht mitfahren » n'apparaît que si la porte <code>empfangZurueckziehen</code> existe côté module.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ✓ Ich komme » → <code>fahrgemeinschaftenRepository.empfangBestaetigen()</code> (§22, l.12066-12071).</li>
+<li>« ↩ Doch nicht mitfahren » → motif Pflicht → <code>empfangZurueckziehen()</code> (l.12088-12100) — « le fahrer erfährt sofort ».</li>
+<li>« ✗ Kann nicht mitfahren » (passager) → motif Pflicht → <code>fgProblemRepository.melden()</code> + <code>fahrgemeinschaftenRepository.statusSetzen(f.id,"Problem",...)</code> (l.12103-12119) — « die Schicht selbst bleibt bestehen » (§13).</li>
+<li>« ⚠ Problem melden » (général) → même mécanisme (l.12021-12038,12101-12102).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Toast nommant les destinataires exacts (<code>FG_PROBLEM_EMPFAENGER</code>) ; le conducteur et l'Einsatzleitung/Fahrgemeinschaft-Manager voient le statut « Problem » et réorganisent.</dd>
+<dt>Et ensuite</dt><dd>Un refus de covoiturage ne touche JAMAIS la Schicht elle-même — deux décisions séparées.</dd>
+<dt>Bords</dt><dd>Vue empruntée : tout inerte.</dd>
+<dt>Sources</dt><dd><code>App.jsx:12006-12124</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-cloche">
+<h4>Cloche › Bestätigen/Ablehnen directement depuis la notification</h4>
+<dl>
+<dt>Quand</dt><dd>La cloche <code>NotificationBell</code> de l'en-tête (<code>App.jsx:11799-11867</code>) porte parfois deux boutons directs, sans passer par le Plan.</dd>
+<dt>Avant</dt><dd>Même règle que le tri-état du Plan : Schicht déjà passée → refus « nachträglich bestätigt nur die Einsatzleitung » (l.11827-11829) ; un refus exige un motif via la boîte de la maison, pas le prompt système (l.11838-11847).</dd>
+<dt>Etapes</dt><dd><ol><li>Bouton direct sur la notification → <code>onEntscheidung()</code> résout la Schicht ciblée par <code>ziel</code> → même porte <code>bestaetigungRepository.antwort()</code> que le Plan (l.11848-11852).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Identique à la fonction « Schicht bestätigen » — c'est le MÊME acte, un raccourci d'accès.</dd>
+<dt>Et ensuite</dt><dd>Identique.</dd>
+<dt>Bords</dt><dd>La cloche n'accuse lecture que si c'est LUI qui la lit — <code>maAnsichtLesequittung(viewAs)</code> (<code>roles.js:407-410</code>) : sous vue empruntée, aucune quittance n'est signée par des yeux étrangers, mais les actes Bestätigen/Ablehnen restent (question de droit distincte de la lecture, n°302).</dd>
+<dt>Sources</dt><dd><code>App.jsx:11799-11867</code> · <code>src/lib/roles.js:404-410</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-connexion">
+<h4>Connexion & langue — écran de départ</h4>
+<dl>
+<dt>Quand</dt><dd>Avant tout, à chaque ouverture d'un navigateur/appareil non authentifié — <code>AuthGate</code> (<code>src/AuthGate.jsx:137-736</code>).</dd>
+<dt>Avant</dt><dd>Un compte doit exister (e-mail/mot de passe) et porter <code>profiles.role==="mitarbeiter"</code> relié à une fiche.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Sélecteur de langue (six langues, l.659) → e-mail/mot de passe → <code>supabase.auth</code>.</li>
+<li>Le rôle est lu depuis <code>profiles</code> (l.316) — pour un Mitarbeiter, l'app route directement vers <code>MA()</code> (<code>App.jsx:608-617</code>), aucun choix de menu.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est privé à la session.</dd>
+<dt>Et ensuite</dt><dd>Ouvre directement sur l'onglet Plan de <code>MA()</code>.</dd>
+<dt>Bords</dt><dd>Jeton expiré (1h) sans renouvellement → déconnexion SUBIE, distinguée d'une déconnexion voulue (« Deine Sitzung ist abgelaufen » plutôt qu'un écran d'accueil muet, n°338/n°339, l.246-278). Session morte détectée en pleine saisie (401 répétés) → même message, sans perdre la saisie en cours (l.271-278). Coupure réseau à la lecture du profil : si l'appareil se souvient déjà du rôle de ce compte (session précédente), il laisse entrer hors ligne plutôt que de bloquer sur « Lädt … » indéfiniment (S57, <code>profilNotausgang</code>, l.292-314).</dd>
+<dt>Sources</dt><dd><code>src/AuthGate.jsx:137-336,659</code> · <code>App.jsx:608-617</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-erstlogin">
+<h4>FirstLogin — premier démarrage (assistant de bienvenue)</h4>
+<dl>
+<dt>Quand</dt><dd>Fiche neuve, jamais paramétrée (<code>me.setupOk</code> absent) — s'ouvre au-dessus de toute l'app (<code>App.jsx:13212-13259</code>, monté à l.11932).</dd>
+<dt>Avant</dt><dd>Ne s'ouvre PAS sous vue empruntée — « sous des yeux étrangers il ne s'ouvre pas, sinon la visite consommerait son premier démarrage à sa place » (commentaire l.11929-11931).</dd>
+<dt>Etapes</dt><dd><ol><li>Étape 1 : langue + anniversaire. Étape 2 : contact d'urgence. « Los geht's! » → <code>patch({sprache,notfallName,notfallTel,geburtstag,setupOk:true})</code> (l.13218-13223).</li>
+<li>« Später einrichten » saute directement à l'app avec la langue seule enregistrée.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de neuf — ce sont les mêmes champs que Profil, remplis une première fois.</dd>
+<dt>Et ensuite</dt><dd>Ne réapparaît jamais une fois <code>setupOk:true</code>.</dd>
+<dt>Bords</dt><dd>Peut être entièrement sauté.</dd>
+<dt>Sources</dt><dd><code>App.jsx:11929-11932,13212-13259</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-sans-fiche">
+<h4>Compte sans fiche — « Kein Mitarbeiter-Datensatz »</h4>
+<dl>
+<dt>Quand</dt><dd>Un compte <code>profiles.role==="mitarbeiter"</code> existe, mais AUCUNE fiche <code>Stammdaten.mitarbeiter</code> ne lui correspond (<code>App.jsx:1490-1500</code>, <code>maStartZiel</code>, <code>src/lib/profil-laden.js:128</code>).</dd>
+<dt>Avant</dt><dd>N/A — c'est un état terminal, pas un droit.</dd>
+<dt>Etapes</dt><dd><ol><li>L'app affiche un écran fixe : « Kein Mitarbeiter-Datensatz — Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. » avec l'e-mail du compte et un seul bouton « Abmelden » (l.1493-1500).</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — aucune donnée n'existe pour ce compte tant qu'une fiche n'est pas rattachée côté Verwaltung.</dd>
+<dt>Et ensuite</dt><dd>Dès qu'une fiche est rattachée par la Disposition, le prochain passage des données pose la session normalement — « sans qu'on recharge la page » (commentaire l.611-613).</dd>
+<dt>Bords</dt><dd>Aucun autre écran n'est accessible depuis là — impasse volontaire, sans montrer les affaires de personne.</dd>
+<dt>Sources</dt><dd><code>App.jsx:1490-1500,608-617</code> · <code>src/lib/roles.js:330-344</code> (doctrine KEIN_PROFIL, cousine côté Dispo)</dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-hors-ligne">
+<h4>Hors ligne — la file d'attente qui ne perd rien</h4>
+<dl>
+<dt>Quand</dt><dd>Transversal à toute écriture de l'app — chaque bouton de dépôt (Antrag, Bestätigung, Ist-Zeit, Kraftstoff, Chat) passe par <code>sSet()</code> (<code>src/lib/storage.js:307 sq.</code>) ; le bandeau <code>OfflineLeiste</code> (<code>src/components/OfflineLeiste.jsx</code>) en rend compte.</dd>
+<dt>Avant</dt><dd>Aucune condition — c'est automatique et invisible tant que rien n'est en attente.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écriture pendant une coupure : mise en file locale (<code>ausstandMerken</code>), l'écran affiche quand même « gespeichert »/« gesendet » — l'écran garde la saisie visible.</li>
+<li>Retour réseau : la file se vide seule (<code>ausstandSenden</code>).</li>
+<li>Exception : un refus DÉFINITIF (session morte 401, droits refusés 403) n'est PAS rejoué automatiquement — il attend un « OK » explicite au bandeau (« Prüfen & senden », <code>ausstandBestaetigen</code>) pour ne pas écraser silencieusement une décision prise entretemps par quelqu'un d'autre (n°404).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien avant l'arrivée réelle de l'écriture — la Disposition ne voit la Krankmeldung/Bestätigung qu'au moment où la file se vide, mais avec l'horodatage du geste réel, pas de l'arrivée.</dd>
+<dt>Et ensuite</dt><dd>Chaque fonction d'écriture documentée ci-dessus en bénéficie automatiquement.</dd>
+<dt>Bords</dt><dd>Deux comptes sur le même appareil (tablette de chantier partagée) : ce qui est en file au nom du premier compte ne part JAMAIS depuis la session du second — le bandeau le nomme et s'arrête là (S86). Un fichier binaire (photo, PDF) ne peut PAS attendre en file — hors ligne, son envoi échoue franchement plutôt que de faire semblant (n°416). En vue empruntée : les boutons d'envoi de la file (« Prüfen & senden », « Jetzt senden ») sont désarmés — ils enverraient la file de ce compte depuis des yeux étrangers.</dd>
+<dt>Sources</dt><dd><code>src/lib/storage.js:307-533</code> · <code>src/components/OfflineLeiste.jsx:1-90</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="mitarbeiter-neue-version">
+<h4>Neue Version — le bandeau de mise à jour</h4>
+<dl>
+<dt>Quand</dt><dd>Un déploiement de l'app arrive pendant que le Mitarbeiter travaille — bandeau monté globalement (<code>NeueVersionBanner</code>, <code>App.jsx:1523</code>, <code>src/modules/pwa/components/NeueVersionBanner.jsx</code>).</dd>
+<dt>Avant</dt><dd>Aucune ; « Später » le retire jusqu'au prochain chargement.</dd>
+<dt>Etapes</dt><dd><ol><li>Version détectée → bandeau « angeboten » → si une saisie est en cours (champ au focus, DOM ou écran déclaré), l'acceptation devient « vorgemerkt » et attend la fin de la saisie avant de recharger — pour ne jamais couper une Krankmeldung en cours de frappe.</li></ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien.</dd>
+<dt>Et ensuite</dt><dd>La page recharge une fois le Service Worker réellement en place.</dd>
+<dt>Bords</dt><dd>Ne bloque jamais l'usage de l'app — « c'est un bandeau, pas une porte » (commentaire).</dd>
+<dt>Sources</dt><dd><code>App.jsx:1523</code> · <code>src/modules/pwa/components/NeueVersionBanner.jsx:1-60</code></dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Répondre lui-même à une Stellungnahme.</b> Aujourd'hui l'app ne fait PAS cela : <code>StellungnahmeBereich</code> (<code>src/modules/notation/components/StellungnahmeBereich.jsx</code>) n'est monté QUE côté Disposition (<code>App.jsx:2763</code>, <code>view==="notation"</code>) et n'apparaît nulle part dans <code>MA()</code>. C'est l'Einsatzleitung ou le Teamleiter qui TRANSCRIT la réponse orale/écrite du salarié dans <code>no.stellungnahmeAntworten({wer:akteur,eingegangenAm})</code> (<code>StellungnahmeBereich.jsx:562-568</code>) — l'heure de saisie de l'homme (le train, le hors-ligne) est conservée, mais c'est toujours la Disposition qui pose le geste, jamais le salarié depuis son propre écran.</li>
+<li><b>Confirmer ou refuser lui-même une Schicht déjà passée.</b> Le mot exact : « Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung. » (<code>App.jsx:12328,11828</code>, règle <code>selbstAntwortErlaubt</code>).</li>
+<li><b>Muter le Plan/l'Einsatztabelle.</b> <code>DISPO_PLAN_SCHREIBT</code> (<code>roles.js:546</code>) réserve l'écriture du plan à master/chefin/teamleiter/einsatzleiter — le Mitarbeiter n'y figure même pas puisqu'il n'a pas de <code>drole</code>.</li>
+<li><b>Voir la moindre trace d'argent sur son Unterkunft ou sa Fahrgemeinschaft.</b> Doctrine explicite (§10, §12) : loyers, contrats, coûts internes n'apparaissent jamais dans <code>MaUnterkunftPanel</code>/<code>MaFahrgemeinschaftPanel</code>.</li>
+<li><b>Agir « en son nom » depuis une vue empruntée par un supérieur.</b> Quand la Disposition regarde son écran (<code>viewAs</code>), TOUT contrôle d'écriture est masqué ou inerte, avec le mot <code>MA_ANSICHT_SPERRWORT</code> — « Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert. » (<code>roles.js:445-451</code>, n°303/Wortlaut 162). Seule la procuration NOMMÉE de l'Einsatzleitung (le <code>stellvertretend</code> de la Bestätigung, <code>befehle.js:96-140</code>) reste un acte réel — depuis SON écran, sous SON nom, jamais depuis les yeux empruntés.</li>
+<li><b>Choisir son profil d'accueil.</b> Il n'y a rien à choisir : <code>DROLE_START</code> et le sélecteur multi-profils (<code>ViewSwitch</code>) n'existent que pour les comptes Disposition — le Mitarbeiter est routé directement (<code>App.jsx:608-617</code>).</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Einsatzleitung</td><td>Krankmeldung, Tausch, Problem melden, Absage, Notfall-Standort, réponses de Bestätigung</td><td>Assignations de Schicht, Tausch-Entscheidungen, réponses aux Anträge, vue empruntée « Mitarbeiter-Ansicht »</td><td><code>notificationsRepository.sende({an:"dispo:einsatzleiter",...})</code>, <code>state:msgs</code>, <code>viewAsMa</code></td></tr>
+<tr><td>Teamleiter</td><td>Sonstiger Antrag, Tausch-Anfrage (copie), messages Allgemein/Problem, coordonne les Anschläge qu'il signe</td><td>Décisions sur ses Anträge, Aushänge (Schwarzes Brett)</td><td><code>an:"dispo:teamleiter"</code>, <code>state:msgs</code></td></tr>
+<tr><td>Kraftstoff</td><td>Kraftstoff-Anfrage, Tankbeleg, chat par transaction</td><td>Acceptation/refus de sa demande, montant libéré, relance « Tankbeleg fehlt »</td><td><code>an:"dispo:kraftstoff"</code>, module <code>kraftstoff</code></td></tr>
+<tr><td>Fuhrpark</td><td>Panne melden, Fahrzeug anfragen, protocole Übernahme/Rückgabe</td><td>Attribution/retrait de véhicule</td><td>module <code>fuhrpark</code> (via <code>useFuhrpark</code>)</td></tr>
+<tr><td>Material</td><td>Scan QR (mitnehmen/zurückbringen), confirmation d'Übergabe</td><td>Livraisons directes au chantier, réclamations de retour</td><td>module <code>material</code> (<code>bewegungBuchen</code>, <code>rueckgabeEinreichen</code>)</td></tr>
+<tr><td>Lohnbuchhaltung</td><td>Urlaub/Vorschuss (copie), Ist-Zeit après clôture (Lohnklärung)</td><td>Bulletins de paie (Profil), décisions Vorschuss</td><td><code>an:"dispo:lohn"</code>, <code>lohnKlaerungRepository</code></td></tr>
+<tr><td>Verwaltung</td><td>Urlaub, Vorschuss, Gespräch, Sonstiger (repli), Problem Unterkunft, Nachweise</td><td>Réclamation de document (<code>unterlage_angefordert</code>), suivi du congé (Konto lu depuis Stunden)</td><td><code>an:"dispo:verwaltung"</code>, <code>datencenterRepository</code></td></tr>
+<tr><td>LN-Management</td><td>Leistungsnachweis (upload/digital)</td><td>Réclamations de LN manquant</td><td><code>state:ln</code>, <code>lnAnfrageRepository</code></td></tr>
+<tr><td>Unterkunft</td><td>Problem melden (logement)</td><td>Affectation de lit, période</td><td><code>unterkunftRepository</code></td></tr>
+<tr><td>Fahrgemeinschaft</td><td>Ich komme, Doch nicht, Kann nicht, Problem melden</td><td>Proposition/confirmation de covoiturage, Treffpunkt</td><td><code>fahrgemeinschaftenRepository</code>, <code>fgProblemRepository</code></td></tr>
+<tr><td>Statistiker / Projektmanager</td><td>—</td><td>—</td><td>Aucune interaction directe relevée dans <code>MA()</code></td></tr>
+<tr><td>Geschäftsführung</td><td>Vorschuss/Urlaub (copie), Notfall (appel direct <code>chefTel</code>)</td><td>Vue empruntée « Mitarbeiter-Ansicht », droit de trancher en secours partout</td><td><code>an:"dispo:chefin"</code>, <code>tel:</code></td></tr>
+<tr><td>Collègues Mitarbeiter</td><td>Message de groupe/privé par Schicht, demande/réponse de Tausch</td><td>Idem, en miroir</td><td><code>chatRepository</code>, <code>antraege/repository.js</code></td></tr>
+</table>
+</section>
