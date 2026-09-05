@@ -42,7 +42,8 @@ import {
   anzeigeName, backupName, verlaufEintrag, eventlogAnhaengen, drapeauLesen,
   zustandBauen, sqlText, schreibSperrePruefen, schreibenSteht,
   keyVerdikt, leerWert, allesPlan, GARDEN, LEEREN, HAUS, OFFEN,
-  ZEUGEN, ERWARTET, FAMILIEN, BACKUP_PRAEFIX,
+  ZEUGEN, MESSZEUGEN, ERWARTET, FAMILIEN, BACKUP_PRAEFIX,
+  tiefeScheibe, fusion, messzeugenMarker,
   STAMMDATEN_KEY, LOHNSAETZE_KEY, FUHRPARK_KEY, MATERIAL_KEY,
   UNTERKUNFT_KEY, VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY, DISPOPROFILES_KEY,
 } from "../../scripts/v10/balayage/reset-september.mjs";
@@ -69,6 +70,10 @@ const welt = () => ({
     funktionen: ["150 SA", "Bahnerder"], pausenregel: { ab6h: 30 }, zielStunden: 40,
     mitarbeiter: [
       { id: MA_ECHT, name: "Alain Pierre Nguemnang" },
+      // 05.09 : « P-R01-VOLLZEIT » est devenu un TÉMOIN DE MESURE (MESSZEUGEN,
+      // gardé par l'outil réel). Le banc le garde comme témoin de campagne de
+      // SON monde miniature : il passe sa propre liste nommée (ZEUGEN_BANC),
+      // et c'est exactement la règle éprouvée — la liste décide, pas le nom.
       { id: MA_ZEUGE, name: "P-R01-VOLLZEIT" },
     ],
     kunden: ["InfraGo", "Contest GmbH"],
@@ -119,7 +124,8 @@ const welt = () => ({
  *  d'autre que son propre refus. */
 const ERW_BANC = { mitarbeiter: 1, kunden: 2, fahrzeuge: 1, material: 1, dokumenttypen: 1,
   unterkuenfte: 0, baustellenAdr: 1, dispoprofiles: 1 };
-const plane = (w = welt(), opt = {}) => bereinige(w, { erwartet: ERW_BANC, ...opt });
+const ZEUGEN_BANC = { ...ZEUGEN, mitarbeiter: ["P-R01-VOLLZEIT"] };
+const plane = (w = welt(), opt = {}) => bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC, ...opt });
 
 // ============================================================
 describe("① la marque est un PRÉFIXE — « Contest GmbH » n'est le témoin de personne", () => {
@@ -177,7 +183,7 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
     // inconnue est montrée à l'opérateur, pas emportée en silence.
     const w = welt();
     w.stammdaten.mitarbeiter.push({ id: "ma-x", name: "T99-COHORTE-INCONNUE" });
-    const p = bereinige(w, { erwartet: { ...ERW_BANC, mitarbeiter: 2 } });
+    const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: { ...ERW_BANC, mitarbeiter: 2 } });
     expect(p.familien.mitarbeiter.entfernt.map((m) => m.name)).toEqual(["P-R01-VOLLZEIT"]);
     expect(p.familien.mitarbeiter.markiertOhneListe).toEqual(["T99-COHORTE-INCONNUE"]);
     expect(p.abweichungen).toEqual([]);
@@ -195,7 +201,7 @@ describe("② on retire par LISTE NOMMÉE, jamais par ressemblance", () => {
   it("un nom de la liste ABSENT de la base est dit « non trouvé », pas inventé", () => {
     const w = welt();
     w.stammdaten.mitarbeiter = [{ id: MA_ECHT, name: "Alain Pierre Nguemnang" }];
-    const p = bereinige(w, { erwartet: ERW_BANC });
+    const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC });
     expect(p.familien.mitarbeiter.entfernt).toEqual([]);
     expect(p.familien.mitarbeiter.fehlend).toContain("P-R01-VOLLZEIT");
   });
@@ -258,7 +264,7 @@ describe("②bis les deux carnets — l'adresse de chantier et l'accès Disposit
   it("un accès de campagne HORS liste nommée reste, et il est signalé", () => {
     const w = welt();
     w.dispoprofiles["p-rolle-inconnu@josan-test.invalid"] = { drole: "x" };
-    const p = bereinige(w, { erwartet: { ...ERW_BANC, dispoprofiles: 2 } });
+    const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: { ...ERW_BANC, dispoprofiles: 2 } });
     expect(p.familien.dispoprofiles.entfernt).toEqual(["p-rolle-lohn@josan-test.invalid"]);
     expect(p.familien.dispoprofiles.markiertOhneListe).toEqual(["p-rolle-inconnu@josan-test.invalid"]);
     expect(p.abweichungen).toEqual([]);
@@ -323,7 +329,7 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
     // Et l'objet lu n'est pas muté : `bereinige` est pure.
     const w = welt();
     const avant = JSON.stringify(w);
-    bereinige(w, { erwartet: ERW_BANC });
+    bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC });
     expect(JSON.stringify(w)).toBe(avant);
   });
 
@@ -346,7 +352,7 @@ describe("③ ce qui pointe vers un témoin part avec lui — et rien d'autre", 
     w.qualis = [{ id: "q2", maId: MA_ECHT }];
     w.stammdaten.baustellenAdr = { "Ludwigshafen Hbf": "Bahnhofstr. 1" };
     w.dispoprofiles = { "wilfried_r@yahoo.fr": { drole: "master" } };
-    const p = bereinige(w, { erwartet: ERW_BANC });
+    const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: ERW_BANC });
     expect(p.neu).toEqual({});
     expect(p.waisen).toEqual({});
     expect(p.abweichungen).toEqual([]);
@@ -366,9 +372,15 @@ describe("④ les comptes de Wilfrid sont une CONDITION d'écriture", () => {
   it("la liste nommée et les nombres attendus sont ceux du 04.09.2026", () => {
     // 04.09 23 h : 67 → 66 (deux fiches « Neuer Mitarbeiter » vides supprimees a la main par Wilfrid, 77 → 75, moins 9 temoins)
     // 04.09 23 h 05 : les deux carnets entrent dans la liste nommée (« oui, les deux doivent partir »).
-    expect(ERWARTET).toEqual({ mitarbeiter: 66, kunden: 8, fahrzeuge: 44, material: 24,
+    // 05.09 : les 9 témoins de mesure RESTENT (décision de Wilfrid) — 66 + 9 = 75,
+    // ZEUGEN.mitarbeiter est vide, MESSZEUGEN les nomme, et chacun porte la marque.
+    expect(ERWARTET).toEqual({ mitarbeiter: 75, kunden: 8, fahrzeuge: 44, material: 24,
       dokumenttypen: 6, unterkuenfte: 0, baustellenAdr: 0, dispoprofiles: 8 });
-    expect(ZEUGEN.mitarbeiter).toHaveLength(9);
+    expect(ZEUGEN.mitarbeiter).toEqual([]);
+    expect(MESSZEUGEN).toHaveLength(9);
+    for (const n of MESSZEUGEN) expect(istZeuge(n), n).toBe(true);
+    expect(MESSZEUGEN).toContain("P-R01-VOLLZEIT");
+    expect(MESSZEUGEN).toContain("T4-MA-STORNO");
     expect(ZEUGEN.fahrzeuge).toHaveLength(4);
     expect(ZEUGEN.material).toHaveLength(3);
     expect(ZEUGEN.unterkuenfte).toHaveLength(5);
@@ -383,7 +395,7 @@ describe("④ les comptes de Wilfrid sont une CONDITION d'écriture", () => {
 
   it("un seul écart (66 au lieu de 67) suffit à nommer la divergence", () => {
     const w = welt();
-    const p = bereinige(w, { erwartet: { ...ERW_BANC, mitarbeiter: 2 } });
+    const p = bereinige(w, { zeugen: ZEUGEN_BANC, erwartet: { ...ERW_BANC, mitarbeiter: 2 } });
     expect(p.abweichungen).toHaveLength(1);
     expect(p.abweichungen[0]).toMatch(/mitarbeiter : 1 apres le geste, 2 attendu \(ecart -1\)/);
   });
@@ -484,6 +496,47 @@ describe("⑥ --alles : la maison reste, tout le reste est vidé, l'inconnu bloq
     // LES RÉGLAGES — pas même réécrits : on ne touche pas ce qu'on garde.
     expect(sweep.neu["app:ui"]).toBeUndefined();
     expect(sweep.neu["state:lohnkonfig"]).toBeUndefined();
+  });
+
+  // 05.09 — LES TÉMOINS DE MESURE RESTENT, JUSQUE DANS LES CLEFS VIDÉES.
+  it("la tranche d'un témoin de mesure survit au balayage ; le reste est vidé", () => {
+    const w = welt();
+    const MZ = "ma-mess-1";
+    w.stammdaten.mitarbeiter.push({ id: MZ, name: "P-R01-GERING36" });   // un MESSZEUGE, hors ZEUGEN_BANC
+    w.lohnsaetze.loehne[MZ] = { std: "16,50" };
+    const p = plane(w, { erwartet: { ...ERW_BANC, mitarbeiter: 2 } });
+    expect(p.familien.mitarbeiter.behalten.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang", "P-R01-GERING36"]);
+    const sweep = allesPlan({ plan: p, zustand: w, schluessel: [
+      zeile(STAMMDATEN_KEY, w.stammdaten), zeile(LOHNSAETZE_KEY, w.lohnsaetze),
+      zeile("state:msgs", [{ id: "m1", an: MZ, text: "témoin" }, { id: "m2", an: MA_ECHT, text: "réel" }]),
+      zeile("state:ist", { "2026-08-03": { [MZ]: 8, [MA_ECHT]: 8 }, "2026-08-04": { [MA_ECHT]: 8 } }),
+      zeile("plan:week:03.08-09.08.26", { kaesten: [{ id: "k1", einsaetze: [{ ma: MZ }, { ma: MA_ECHT }] }, { id: "k2", einsaetze: [{ ma: MA_ECHT }] }] }),
+      zeile("state:hinweise", { a: 1 }),
+      zeile("file:blob-1", "data:..."),
+    ] });
+    expect(sweep.offen).toEqual([]);
+    // Le mois de paie, les Ist-Zeiten, le plan : SEULE la part du témoin reste.
+    expect(sweep.neu["state:msgs"]).toEqual([{ id: "m1", an: MZ, text: "témoin" }]);
+    expect(sweep.neu["state:ist"]).toEqual({ "2026-08-03": { [MZ]: 8 } });
+    expect(sweep.neu["plan:week:03.08-09.08.26"]).toEqual({ kaesten: [{ id: "k1", einsaetze: [{ ma: MZ }] }] });
+    // Ce qui ne le nomme pas est vidé comme avant ; un blob n'est jamais découpé.
+    expect(sweep.neu["state:hinweise"]).toEqual({});
+    expect(sweep.neu["file:blob-1"]).toBeNull();
+    // Son taux reste dans la clef mixte, avec celui du réel.
+    expect(Object.keys(sweep.neu[LOHNSAETZE_KEY] ? sweep.neu[LOHNSAETZE_KEY].loehne : w.lohnsaetze.loehne).sort()).toEqual([MA_ECHT, MZ].sort());
+    // Sans témoin de mesure dans la maison, le marqueur est nul et rien ne change.
+    expect(messzeugenMarker([{ id: "x", name: "Quelqu'un" }])).toBeNull();
+  });
+
+  it("tiefeScheibe et fusion : la coupe garde ce qui nomme, la fusion n'écrase rien", () => {
+    const marker = messzeugenMarker([{ id: "abc1234", name: "P-R01-GERING36" }]);
+    expect(tiefeScheibe([{ id: 1, wer: "abc1234" }, { id: 2, wer: "zzz" }, "P-R01-GERING36", "autre"], marker))
+      .toEqual([{ id: 1, wer: "abc1234" }, "P-R01-GERING36"]);
+    expect(tiefeScheibe({ a: { wer: "zzz" }, b: { wer: "abc1234", n: 3 }, c: 5 }, marker)).toEqual({ b: { wer: "abc1234", n: 3 }, c: 5 });
+    expect(tiefeScheibe({ a: { wer: "zzz" } }, marker)).toBeUndefined();
+    expect(fusion([{ id: 1, v: "alt" }], [{ id: 1, v: "neu" }, { id: 2 }])).toEqual([{ id: 1, v: "alt" }, { id: 2 }]);
+    expect(fusion({ x: 1, l: [1], o: { a: 1 } }, { x: 2, y: 3, l: [2], o: { b: 2 } })).toEqual({ x: 1, y: 3, l: [1, 2], o: { a: 1, b: 2 } });
+    expect(fusion([], undefined)).toEqual([]);
   });
 
   it("une clef que la table ne connaît pas ARRÊTE le geste", () => {

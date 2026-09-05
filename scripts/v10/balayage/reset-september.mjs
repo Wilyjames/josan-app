@@ -183,13 +183,25 @@ export const SAISIE_KEYS = ["plan:index", "state:msgs", "state:antraege", "state
 //  (docs/AUTOPILOT/V10/RESET-SEPTEMBER.md § « Ce qui PART — nommément »,
 //   RESET-SEPTEMBER-INVENTAR.md §4.3). Écrite en dur parce qu'elle a été LUE.
 // ------------------------------------------------------------
+/** LES TÉMOINS DE MESURE — 05.09.2026, décision de Wilfrid (« restaurer les 9
+ *  témoins, définitivement »). Le 04.09 à 22 h 24 le geste les a emportés
+ *  (ils étaient les 9 de `ZEUGEN.mitarbeiter`) ; à 03 h 28 le ticket de la
+ *  Porte rendait 27 sondes rouges sur 61, 25 pour cette seule cause — toutes
+ *  les sondes Lohn de la V10 lisent ces neuf fiches, leurs taux, leur mois
+ *  d'août (sol canonique `schirm/semis-soll.mjs`). Ce sont des INSTRUMENTS DE
+ *  MESURE, préfixés `P-`/`T<n>-`, jamais des données : ils sont GARDÉS — par
+ *  le tri par liste (ils ne sont plus nommés ci-dessous) ET par le balayage
+ *  complet (`allesPlan` garde, dans chaque clef vidée, la tranche qui les
+ *  nomme — `tiefeScheibe`). `zeugen-wiederherstellen.mjs` les a remis. */
+export const MESSZEUGEN = [
+  "P-R01-BUERO", "P-R01-GERING36", "P-R01-TEILZEIT80", "P-R01-TZ80-OHNE-Z",
+  "P-R01-VOLLZEIT", "P-R01-WERKSTUDENT", "T14-MA-B", "T14-MA-C", "T4-MA-STORNO",
+];
+
 export const ZEUGEN = {
-  /** 9 sur 76 — les six semis `P-R01-*` du dossier R01 et les trois de la
-   *  cohorte de juillet, celle-là même que le premier filtre avait manquée. */
-  mitarbeiter: [
-    "P-R01-BUERO", "P-R01-GERING36", "P-R01-TEILZEIT80", "P-R01-TZ80-OHNE-Z",
-    "P-R01-VOLLZEIT", "P-R01-WERKSTUDENT", "T14-MA-B", "T14-MA-C", "T4-MA-STORNO",
-  ],
+  /** 0 sur 75 depuis le 05.09 — les six semis `P-R01-*` du dossier R01 et les
+   *  trois de la cohorte de juillet sont devenus `MESSZEUGEN` : ils RESTENT. */
+  mitarbeiter: [],
   /** Aucun. Les 8 clients sont la maison — y compris « DB InfraGO (Demo) »,
    *  que Wilfrid a gardé (il porte son origine dans son nom, pas la marque). */
   kunden: [],
@@ -251,7 +263,8 @@ export const ZEUGEN = {
  *   · `baustellenAdr` : 1 entrée, `T12-C`, mesurée le 04.09 — attendu 0 ;
  *   · `dispoprofiles` : 15 accès, dont 7 de campagne — attendu 8. */
 export const ERWARTET = {
-  mitarbeiter: 66, kunden: 8, fahrzeuge: 44,
+  // 05.09 : 66 réels + les 9 témoins de mesure (MESSZEUGEN) = 75.
+  mitarbeiter: 75, kunden: 8, fahrzeuge: 44,
   material: 24, dokumenttypen: 6, unterkuenfte: 0,
   baustellenAdr: 0, dispoprofiles: 8,
 };
@@ -854,6 +867,11 @@ export function allesPlan({ schluessel = [], plan, zustand = {} }) {
   // plus de porteur.
   const fotoIds = new Set(((plan && plan.familien.mitarbeiter.behalten) || [])
     .map((m) => m && m.id).filter(Boolean));
+  // 05.09 — LES TÉMOINS DE MESURE RESTENT, jusque dans les clefs vidées : la
+  // tranche qui les nomme (leurs Ist-Zeiten, mois de paie, Nachweise, cas de
+  // Klärung…) est gardée par-dessus la forme vide. Les blobs (`file:`) ne se
+  // découpent pas : un témoin y est nommé par la clef, pas par le contenu.
+  const marker = messzeugenMarker((plan && plan.familien.mitarbeiter.behalten) || []);
   const zeilen = [], offen = [];
   const neu = { ...(plan ? plan.neu : {}) };
 
@@ -864,9 +882,12 @@ export function allesPlan({ schluessel = [], plan, zustand = {} }) {
     if (verdikt === GARDEN) { zeilen.push(zeile); continue; }
     if (verdikt === LEEREN) {
       const leer = leerWert(key, wert);
+      const scheibe = marker && !key.startsWith("file:") ? tiefeScheibe(wert, marker) : undefined;
+      const ziel = scheibe === undefined ? leer : fusion(leer, scheibe);
+      if (scheibe !== undefined) zeile.grund += " — tranche des temoins de mesure gardee";
       // On ne réécrit pas ce qui est DÉJÀ vide : une écriture inutile est une
       // fenêtre de collision pour rien, et le bilan mentirait sur son travail.
-      if (JSON.stringify(wert) !== JSON.stringify(leer)) neu[key] = leer;
+      if (JSON.stringify(wert) !== JSON.stringify(ziel)) neu[key] = ziel;
       zeilen.push(zeile);
       continue;
     }
@@ -879,7 +900,13 @@ export function allesPlan({ schluessel = [], plan, zustand = {} }) {
     for (const [f, v] of Object.entries(alsObjekt(basis))) {
       const fv = tabelle[f];
       if (fv === HAUS) { felder[f] = HAUS; continue; }
-      if (fv === LEEREN) { felder[f] = LEEREN; kopie[f] = Array.isArray(v) ? [] : (v && typeof v === "object" ? {} : null); continue; }
+      if (fv === LEEREN) {
+        felder[f] = LEEREN;
+        const leer = Array.isArray(v) ? [] : (v && typeof v === "object" ? {} : null);
+        const scheibe = marker && v && typeof v === "object" ? tiefeScheibe(v, marker) : undefined;
+        kopie[f] = scheibe === undefined ? leer : fusion(leer, scheibe);   // 05.09 : la tranche des témoins reste
+        continue;
+      }
       felder[f] = OFFEN; offen.push(`${key}.${f}`);
     }
     zeile.felder = felder;
@@ -916,6 +943,78 @@ export function eventlogAnhaengen(log, eintrag, max = EVENTLOG_MAX) {
   const alle = [...(Array.isArray(log) ? log : []), eintrag];
   const neu = alle.slice(-max);
   return { neu, ueberlauf: alle.slice(0, alle.length - neu.length) };
+}
+
+// ------------------------------------------------------------
+//  LA TRANCHE DES TÉMOINS DE MESURE (05.09) — ce que le balayage GARDE dans
+//  une clef qu'il vide, et ce que `zeugen-wiederherstellen.mjs` remet.
+//   · `tiefeScheibe` : une liste garde les éléments qui nomment un témoin,
+//     chacun recoupé ; un objet est gardé s'il nomme un témoin — ses scalaires
+//     tels quels, ses enfants recoupés (un enfant vide après coupe est retiré).
+//   · `fusion` : ce que la base porte reste ; la tranche s'y AJOUTE (listes
+//     dédoublonnées par `id`, objets récursifs, deux scalaires → l'actuel gagne).
+//   · `messzeugenMarker` : « ce texte nomme-t-il un témoin ? » — par
+//     identifiant (sûr) ou par nom (`P-R01-*`, `T<n>-MA-*` sont uniques).
+// ------------------------------------------------------------
+export function tiefeScheibe(wert, marker) {
+  if (Array.isArray(wert)) {
+    const out = [];
+    for (const e of wert) {
+      if (e && typeof e === "object") { const s = tiefeScheibe(e, marker); if (s !== undefined) out.push(s); }
+      else if (marker(e)) out.push(e);
+    }
+    return out.length ? out : undefined;
+  }
+  if (wert && typeof wert === "object") {
+    if (!marker(wert)) return undefined;
+    const out = {};
+    // Un objet INDEXÉ par identifiant (`loehne[id]`, `ist[jour][id]`) : seules
+    // les entrées du témoin restent, entières. Un ENREGISTREMENT (aucune clef
+    // ne nomme un témoin) : ses scalaires tels quels, ses enfants recoupés.
+    if (Object.keys(wert).some(marker)) {
+      for (const [k, v] of Object.entries(wert)) {
+        if (!marker(k)) continue;
+        const s = v && typeof v === "object" ? tiefeScheibe(v, marker) : v;
+        out[k] = s === undefined ? v : s;
+      }
+      return out;
+    }
+    for (const [k, v] of Object.entries(wert)) {
+      if (v && typeof v === "object") { const s = tiefeScheibe(v, marker); if (s !== undefined) out[k] = s; }
+      else out[k] = v;
+    }
+    return out;
+  }
+  return marker(wert) ? wert : undefined;
+}
+export function fusion(aktuell, scheibe) {
+  if (scheibe === undefined) return aktuell;
+  if (Array.isArray(aktuell) || Array.isArray(scheibe)) {
+    const A = alsListe(aktuell), S = alsListe(scheibe);
+    const marke = (e) => (e && typeof e === "object" && e.id != null ? "id:" + e.id : "j:" + JSON.stringify(e));
+    const da = new Set(A.map(marke));
+    const out = [...A];
+    for (const e of S) { const m = marke(e); if (!da.has(m)) { da.add(m); out.push(e); } }
+    return out;
+  }
+  if (aktuell && typeof aktuell === "object" && scheibe && typeof scheibe === "object") {
+    const out = { ...aktuell };
+    for (const [k, v] of Object.entries(scheibe)) {
+      if (!(k in out) || out[k] == null) out[k] = v;
+      else if (Array.isArray(out[k]) || Array.isArray(v) || (typeof out[k] === "object" && typeof v === "object")) out[k] = fusion(out[k], v);
+    }
+    return out;
+  }
+  return aktuell == null ? scheibe : aktuell;
+}
+/** Le marqueur des témoins de mesure présents dans une liste de fiches ;
+ *  `null` s'il n'y en a aucun (le balayage vide alors comme avant). */
+export function messzeugenMarker(mitarbeiter, namen = MESSZEUGEN) {
+  const soll = nameSet(namen);
+  const fiches = alsListe(mitarbeiter).filter((m) => m && soll.has(norm(m.name)));
+  const tokens = [...new Set(fiches.flatMap((m) => [m.id, m.name]).filter((s) => s && String(s).length >= 4))];
+  if (!tokens.length) return null;
+  return (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s != null && tokens.some((t) => s.includes(t)); };
 }
 
 /** Le nom de la sauvegarde d'une clef : `backup:reset-september:<clef>:<ts>`. */

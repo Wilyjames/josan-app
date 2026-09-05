@@ -54,9 +54,11 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
 import {
-  ZEUGEN, BACKUP_PRAEFIX, familieTrennen, verlaufEintrag, eventlogAnhaengen, sqlText,
+  MESSZEUGEN, BACKUP_PRAEFIX, familieTrennen, verlaufEintrag, eventlogAnhaengen, sqlText,
+  tiefeScheibe, fusion,
   STAMMDATEN_KEY, LOHNSAETZE_KEY, FUHRPARK_KEY, VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY,
 } from "./reset-september.mjs";
+export { tiefeScheibe, fusion };
 
 const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
@@ -99,7 +101,7 @@ export function aeltesteJeClef(backups) {
 // ------------------------------------------------------------
 //  LES TÉMOINS — par la liste nommée, dans la sauvegarde des Stammdaten.
 // ------------------------------------------------------------
-export function zeugenFinden(stammdatenBackup, zeugen = ZEUGEN.mitarbeiter) {
+export function zeugenFinden(stammdatenBackup, zeugen = MESSZEUGEN) {
   const sd = alsObjekt(stammdatenBackup);
   const t = familieTrennen("mitarbeiter", sd.mitarbeiter, zeugen);
   const gefunden = t.entfernt;                // nommés ET marqués — les témoins
@@ -115,68 +117,16 @@ const markerVon = ({ ids, namen }) => {
   return (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s != null && tokens.some((t) => s.includes(t)); };
 };
 
-// ------------------------------------------------------------
-//  LA COUPE PROFONDE — la tranche d'une valeur qui nomme un témoin.
-//   · une liste garde les éléments qui nomment un témoin, chacun recoupé ;
-//   · un objet est gardé s'il nomme un témoin : ses scalaires tels quels,
-//     ses enfants recoupés (un enfant vide après coupe est retiré) ;
-//   · un objet indexé par identifiant (clefs = ids de témoin) garde ces entrées.
-// ------------------------------------------------------------
-export function tiefeScheibe(wert, marker) {
-  if (Array.isArray(wert)) {
-    const out = [];
-    for (const e of wert) {
-      if (e && typeof e === "object") { const s = tiefeScheibe(e, marker); if (s !== undefined) out.push(s); }
-      else if (marker(e)) out.push(e);
-    }
-    return out.length ? out : undefined;
-  }
-  if (wert && typeof wert === "object") {
-    if (!marker(wert)) return undefined;
-    const out = {};
-    for (const [k, v] of Object.entries(wert)) {
-      if (v && typeof v === "object") { const s = tiefeScheibe(v, marker); if (s !== undefined) out[k] = s; }
-      else out[k] = v;
-    }
-    return out;
-  }
-  return marker(wert) ? wert : undefined;
-}
-
-// ------------------------------------------------------------
-//  LA FUSION — ce que la base porte aujourd'hui reste ; la tranche s'y ajoute.
-//   · listes : union, dédoublonnée par `id` quand il existe, sinon par texte ;
-//   · objets : entrée absente → ajoutée ; deux listes → union ; deux objets →
-//     récursif ; deux scalaires → l'actuel gagne.
-// ------------------------------------------------------------
-export function fusion(aktuell, scheibe) {
-  if (scheibe === undefined) return aktuell;
-  if (Array.isArray(aktuell) || Array.isArray(scheibe)) {
-    const A = alsListe(aktuell), S = alsListe(scheibe);
-    const marke = (e) => (e && typeof e === "object" && e.id != null ? "id:" + e.id : "j:" + JSON.stringify(e));
-    const da = new Set(A.map(marke));
-    const out = [...A];
-    for (const e of S) { const m = marke(e); if (!da.has(m)) { da.add(m); out.push(e); } }
-    return out;
-  }
-  if (aktuell && typeof aktuell === "object" && scheibe && typeof scheibe === "object") {
-    const out = { ...aktuell };
-    for (const [k, v] of Object.entries(scheibe)) {
-      if (!(k in out) || out[k] == null) out[k] = v;
-      else if (Array.isArray(out[k]) || Array.isArray(v) || (typeof out[k] === "object" && typeof v === "object")) out[k] = fusion(out[k], v);
-      // deux scalaires : l'actuel gagne
-    }
-    return out;
-  }
-  return aktuell == null ? scheibe : aktuell;
-}
+// La coupe profonde (`tiefeScheibe`) et la fusion (`fusion`) vivent dans
+// reset-september.mjs depuis le 05.09 : le balayage s'en sert pour GARDER la
+// même tranche que cet outil REMET — une seule définition, deux gestes.
 
 // ------------------------------------------------------------
 //  LE PLAN — pur, sans I/O : c'est lui que le banc éprouve.
 //  `backups` : { clef: { wert } } (les plus anciennes) ; `aktuell` : { clef: wert }
 //  Rend { zeugen, neu: { clef: valeurComplète }, zeilen: [{ clef, was }], warnungen }.
 // ------------------------------------------------------------
-export function plan({ backups, aktuell, zeugen = ZEUGEN.mitarbeiter }) {
+export function plan({ backups, aktuell, zeugen = MESSZEUGEN }) {
   const warnungen = [];
   const sdB = backups[STAMMDATEN_KEY] && backups[STAMMDATEN_KEY].wert;
   if (!sdB) throw new Error(`aucune sauvegarde de ${STAMMDATEN_KEY} — rien ne peut être restauré sans elle`);
@@ -356,7 +306,7 @@ const main = async () => {
   const aktuell = {}; for (const k of Object.keys(backups)) if (gelesen[k]) aktuell[k] = jsonOderNull(gelesen[k].value);
 
   const P = plan({ backups, aktuell });
-  console.log(`\n── TEMOINS reconnus dans la sauvegarde des Stammdaten : ${P.zeugen.gefunden.length}/${ZEUGEN.mitarbeiter.length}`);
+  console.log(`\n── TEMOINS reconnus dans la sauvegarde des Stammdaten : ${P.zeugen.gefunden.length}/${MESSZEUGEN.length}`);
   for (const m of P.zeugen.gefunden) console.log(`   · ${m.name}  (${m.id})`);
   for (const w of P.warnungen) console.log(`   ! ${w}`);
   console.log(`\n── CLEFS A REECRIRE : ${P.zeilen.length}`);
