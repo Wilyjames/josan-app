@@ -127,6 +127,18 @@ export const ROLLEN_Q13 = [
     was: "Fahrgemeinschaft (Q13) — les trois memes + la flotte en lecture" },
   { drole: "projektmanager", mail: "p-rolle-projektmanager@josan-test.invalid", neu: true,
     was: "Projektmanager (Q13) — plan+mitarbeiter+rentabilitaet, aucun cout deplace" },
+  // 05.09.2026 (20 h) — ORDRE DE WILFRID : « tu crees les vrais profils qu il faut » pour
+  // confirmer les corrections a l ecran. Les QUATRE profils Dispo qui n avaient encore
+  // aucun compte de mesure : la matrice DISPO_ALLOW en compte quatorze, la campagne
+  // n en jouait que dix. Meme coffre, meme mot de passe, meme prefixe.
+  { drole: "teamleiter", mail: "p-rolle-teamleiter@josan-test.invalid", neu: true,
+    was: "Teamleiter — Koordination, Ziele, Aufgaben, Berichte, Eskalationen ; decide l Urlaub (n96)" },
+  { drole: "material", mail: "p-rolle-material@josan-test.invalid", neu: true,
+    was: "Material — Lager, QR, Ausgabe, Rueckgabe, Verlust, Schaden ; un seul droit material (decision 17)" },
+  { drole: "statistiker", mail: "p-rolle-statistiker@josan-test.invalid", neu: true,
+    was: "Statistiker — la rentabilite sans les noms ; ni plan ni paie nominative" },
+  { drole: "lnb", mail: "p-rolle-lnb@josan-test.invalid", neu: true,
+    was: "LN-Management — les Leistungsnachweise, la Rechnung rattachee, jamais le Tankgeld" },
 ];
 
 /** Les comptes de ROLE, tous ensemble : les sept de la campagne et les trois
