@@ -1,0 +1,56 @@
+# Les 26 décisions du 05.09.2026 (matin, ~05 h 40)
+
+Questions laissées à Wilfrid par les correcteurs des deux vagues de scénarios terrain (04→05.09 et remesure du 05.09), posées en QCM avec les chiffres, tranchées en bloc. « (reco) » = la recommandation de la session a été suivie ; « ≠ reco » = Wilfrid a tranché autrement — c'est sa règle qui vaut.
+
+## A. Argent
+
+| # | Sujet | Décision |
+|---|---|---|
+| 1 | DATEV et Freigabe (S24/S30) | **Filtrer sur la Freigabe** : une ligne non freigegeben ne sort pas, et le fichier le dit. (reco) |
+| 2 | Lohnart 2000 unique au DATEV (S30) | **Une ligne**, doctrine n°113 tient ; le cahier se corrige. (reco) |
+| 3 | Règle de Zuschlag sans date (S13) | **Champ « gültig ab » par règle** — chantier ; un mois clos garde ses valeurs. (reco) |
+| 4 | Arrondi Statistik ≠ paie (S09) | **La Statistik agrège comme la paie** (par ligne de Lohnart, par mois — n°230). (reco) |
+| 5 | Position de la pause (S09) | **La durée seule**, prorata ; le cahier se corrige. (reco) |
+| 6 | Retenue pour matériel perdu (S43) | **Non** — pas de retenue automatique ; un Verlust se constate, la retenue exige un accord écrit hors app. (reco) |
+| 7 | Écart de 12,57 € sur un Beleg (S51) | **Garder le Kraftstoff-Konto, l'afficher aussi dans Rückzahlungen.** (reco) |
+| 8 | Départs d'avant le registre (S15) | **Non**, le registre des Austritte vaut à partir du 04.09 ; on ne rejoue pas les DATEV passés. (reco) |
+| 9 | Fenêtre anti-doublon des Vorschüsse (S10) | **Un par jour** (VORSCHUSS_WIEDERHOLUNG_MS → 24 h). (reco) |
+| 10 | Cloche à l'export de paie (S14) | **Chefin + Lohn, à la clôture du mois seulement** : « September : 2 Dateien, 7 Personen ». (reco) |
+| 11 | Kraftstoff-Anfrage sur véhicule sans TÜV (S44/S50) | **REFUSER la demande à la porte, avec motif.** ≠ reco — Q27 (« signaler sans refuser ») reste vraie pour les surfaces comptables, mais une Anfrage de carburant sur un véhicule sans TÜV est rejetée. |
+| 12 | Trajet annoncé d'une Fahrgemeinschaft (S47) | **Depuis le départ réel du conducteur** (95,6 km), détour compté et affiché. (reco) |
+
+## B. Règles de fond et droits
+
+| # | Sujet | Décision |
+|---|---|---|
+| 13 | Régime documentaire `auch_fehlend` | **GARDER `auch_fehlend`.** ≠ reco — un dossier incomplet bloque planification et paie ; les documents des 66 vont être chargés. Conséquence pour l'instrument : les sondes Lohn qui supposent `nur_abgelaufen` (lohn-a1, absenzen, buerolohn) doivent donner à leurs témoins les documents Pflicht, ou se déclarer SANS MESURE avec le motif. |
+| 14 | Qui décide un Urlaub (S25/S36) | **n°96 tient** : GF ou Teamleiter (master en secours) ; l'Einsatzleitung ne décide que la Krankmeldung. (reco) |
+| 15 | Antrag qui chevauche un congé approuvé (S36) | **Rückfrage** : décision suspendue, l'homme est interrogé. (reco) |
+| 16 | Réouverture d'un mois clos (S13) | **La matrice** (master, chefin, lohn), réglable par la GF. (reco) |
+| 17 | S83 — droit « colonne Material du plan » | **Non**, un seul droit `material` ; le cahier se corrige. (reco) |
+| 18 | Pièce d'un Aushang retiré par material/unterkunft/projektmanager (S72) | **Non** — seul « Dateien & Postfach » archive ; le retrait est tracé. (reco) |
+| 19 | Gruppenschulung « à venir » (S23) | **Elle compte pour toute l'équipe nommée** ; le banc r07-a12 s'adapte. (reco) |
+| 20 | Ponctualité (S65) | **Proposition puis décision humaine.** ≠ reco — `puenktlichkeit` quitte AUTO_QUELLEN : le retard mesuré au check-in devient une proposition d'événement, la note ne bouge qu'après un OK humain, comme la Schuldfrage. |
+| 21 | Richtigstellung (S18) | **Garder les deux** : « Was ist richtig ? » facultatif, journal corrigeable à tout âge. (reco) |
+| 22 | Deux Fristen (S64) | **L'acceptée** est opposable aux compteurs et au tri. (reco) |
+| 23 | Cloches dans la langue de l'homme (S45/S47) | **Oui, mais après cette phase** — chantier de maison (titre + texte par clefs, traduits à la lecture). (reco) |
+| 24 | Backup et droit à l'effacement (S39) | **L'accepter et l'écrire** : une restauration est un retour dans le temps, la purge se rejoue après. (reco) |
+| 25 | Semaine courante absente du plan (S99/S100) | **Créer la semaine courante et y sauter.** (reco) |
+
+## C. Vocabulaire du cahier ≠ maison
+
+| # | Sujet | Décision |
+|---|---|---|
+| 26a | Statuts `beantragt → genehmigt → abgezogen`, `beantragt` après la Zusage (S10, S28/S29) | **La maison** ; le cahier se corrige, aucun code ne bouge. (reco) |
+| 26b | Numéro de cas lisible « K-2026-09-014 » (S12) | **Oui, construire** : compteur par mois, champ neuf, reprise des cas existants. (reco) |
+| 26c | « abgelaufen seit 30.06.2026 » (S45), « vorläufig » (S12), alias `lohnklaerung_freigegeben` (S24), « Rest 15 → 10 » (S25) | **La maison partout, sauf la date en clair** : `fuehrerscheinSperrText` dit « abgelaufen seit 30.06.2026 » (quatre portes) ; le reste se corrige dans le cahier. (reco) |
+
+## D. Gestes de Wilfrid (le classifieur les refuse à la session)
+
+27. `node scripts/v10/balayage/zeugen-wiederherstellen.mjs --sol --anwenden` — taux canoniques des témoins R01, salissure « 150 SA » retirée de P-R01-GERING36.
+28. `npx supabase functions deploy admin-accounts` — la fonction répond 401 au master (S32).
+29. Une soirée où la base d'exploitation est libérée pour les gestes globaux jamais joués : Demo globale, Werksreset, restauration de photo (S15, S39, S90–S96, S100).
+
+## Ce qui en découle pour la session
+
+Câblage à faire (par territoires disjoints, après le déploiement de la nuit) : 1, 3, 4, 7, 9, 10, 11, 15, 19, 20, 22, 25, 26b, 26c-date ; corrections du cahier SZENARIEN-100-TERRAIN.md : 2, 5, 14, 16, 17, 26a, 26c ; doctrine à écrire : 24 ; instrument : 13 (sondes Lohn et documents Pflicht des témoins) ; plus tard : 23.
