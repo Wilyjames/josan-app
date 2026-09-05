@@ -12611,7 +12611,7 @@ export default {
     "Bearbeitungsstand": "İşlem durumu",
     "Notiz zur Prüfung": "Kontrol notu",
     "Notiz und Stand gehören zusammen: sie sagen dem nächsten Kollegen, warum diese Datei noch offen ist. Die Datei selbst und ihre Akte bleiben unverändert.": "Not ve durum birlikte gider: bir sonraki meslektaşa bu dosyanın neden hâlâ açık olduğunu söyler. Dosyanın kendisi ve kaydı değişmez.",
-    "Dokument anfordern": "Belge iste",
+    "Dokument anfordern": "Belge talep et",
     "Fahrer fehlt": "Sürücü eksik",
     "Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.": "Alıcı veri merkezinden kaldırıldı. Hiçbir şey otomatik olarak geri alınmadı.",
     "Empfänger entfernt": "Alıcı kaldırıldı",
