@@ -54,3 +54,14 @@ Questions laissées à Wilfrid par les correcteurs des deux vagues de scénarios
 ## Ce qui en découle pour la session
 
 Câblage à faire (par territoires disjoints, après le déploiement de la nuit) : 1, 3, 4, 7, 9, 10, 11, 15, 19, 20, 22, 25, 26b, 26c-date ; corrections du cahier SZENARIEN-100-TERRAIN.md : 2, 5, 14, 16, 17, 26a, 26c ; doctrine à écrire : 24 ; instrument : 13 (sondes Lohn et documents Pflicht des témoins) ; plus tard : 23.
+
+## Les quatre décisions du 05.09 (16 h), suite de la phase 2
+
+| # | Sujet | Décision |
+|---|---|---|
+| 27 | Les quatre autres portes d'export de la paie (CSV du mois, PDF, Excel, Verlauf-MA) — S24 | **Filtrer sur la Freigabe ET recalculer la ligne « Summe »** sur les seuls hommes retenus ; le fichier porte la mention « teilweise — N von M freigegeben ». Le DATEV (décision 1) reste filtré de la même façon. |
+| 28 | Aucun dépôt des fichiers de paie sortis — S14 | **Construire le dépôt** : chaque export s'enregistre comme pièce (mois, type, auteur, horodatage, empreinte) dans le Datencenter ; un second export du même mois **remplace** le premier et le dit. La cloche compte alors ce que la maison garde, plus ce que le journal a vu partir. |
+| 29 | La cloche de clôture compte 7 personnes, le Büro a sa propre clôture — S14 / décision 10 | **Deux cloches séparées** : une à la clôture chantier, une à la clôture Büro, chacune avec son compte. Aucune fusion, aucun geste lié. |
+| 30 | `lohnartKollisionen` crie « Nummer doppelt vergeben » sur deux versions datées d'une même règle — décision 3 | **Ne comparer que les règles qui se chevauchent dans le temps** : deux versions datées ne sont pas un doublon ; le jeton ambre ne paraît que si deux règles actives le même jour portent le même numéro. |
+
+Restent quatre chantiers, sans décision à prendre : S77 (les pièces d'un chantier supprimé passent `archiviert` au Datencenter), la cloche `material` de la cascade (aujourd'hui purgée dans la même passe), l'atomicité de la cascade en cas de coupure réseau, et S62 (« Erinnern » vers le bureau — une signature de bureau se range sous `d:<slug>`, pas `ma:<id>`).
