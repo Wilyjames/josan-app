@@ -65,3 +65,9 @@ Câblage à faire (par territoires disjoints, après le déploiement de la nuit)
 | 30 | `lohnartKollisionen` crie « Nummer doppelt vergeben » sur deux versions datées d'une même règle — décision 3 | **Ne comparer que les règles qui se chevauchent dans le temps** : deux versions datées ne sont pas un doublon ; le jeton ambre ne paraît que si deux règles actives le même jour portent le même numéro. |
 
 Restent quatre chantiers, sans décision à prendre : S77 (les pièces d'un chantier supprimé passent `archiviert` au Datencenter), la cloche `material` de la cascade (aujourd'hui purgée dans la même passe), l'atomicité de la cascade en cas de coupure réseau, et S62 (« Erinnern » vers le bureau — une signature de bureau se range sous `d:<slug>`, pas `ma:<id>`).
+
+## Décision 31 du 05.09 (23 h 20) — le VMA
+
+| # | Sujet | Décision |
+|---|---|---|
+| 31 | VMA (Verpflegungsmehraufwand, 14 € par jour à partir de 8 h nettes en déplacement) — Befund LNS-005 du test allégé : imprimé sur six Nachweise dans « Lohnkosten-Gesamt », versé par aucune porte | **B — Josan ne paie pas le VMA.** Le Nachweis ne l'affiche plus comme un montant versé : il reste une ligne d'information (« VMA — Hinweis, nicht ausgezahlt »), exclue de « Lohnkosten-Gesamt ». Un **réglage** `vma.modus` existe dans les Konditionen de la paie (défaut `hinweis` = B ; `auszahlung` = A : Lohnart steuerfrei, DATEV, Auszahlung, Statistik), avec « gültig ab », trace et cloche — un mois clos garde son régime ; rien ne change sans un geste humain de la GF ou du Lohn. |
