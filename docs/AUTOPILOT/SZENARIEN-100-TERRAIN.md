@@ -3181,9 +3181,9 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Le terrain** :
   - Lundi 07.09.2026, 08:00 — Silke (material) travaille dans `MaterialLage` sur le Lager `P-LAGER-HANAU` ; elle prépare l'Ausgabe de `P-MAT-ATWS-07` à Andrei pour la nuit.
   - 08:05 — dans le Wochenplan, Silke modifie la colonne Material de la case Andrei/07.09 (c'est le seul champ que la règle standard lui ouvre).
-  - 08:12 — Tobias (teamleiter), depuis un autre navigateur, ouvre les droits réglables et **retire à material le droit d'écriture sur le Wochenplan**. Il ne touche pas au droit sur le Lager.
+  - 08:12 — Tobias (teamleiter), depuis un autre navigateur, ouvre les droits réglables et **retire à material le droit d'écriture**. Il n'y a qu'une case à décocher — le domaine `material` — et elle porte les deux surfaces (05.09 — décision n° 17).
   - 08:13 — Silke, **sans recharger**, retente une écriture dans la colonne Material du plan : elle doit être **refusée sur la session vivante**, avec motif, et l'écran doit passer en lecture seule pour cette colonne — pas au prochain F5, **maintenant**.
-  - 08:14 — elle écrit sur le Lager : cela doit **passer** (le droit retiré était borné au plan).
+  - 08:14 — elle écrit sur le Lager : cela doit être **refusé** aussi, avec motif — il n'y a qu'un seul droit `material`, et son retrait ferme le Lager ET la colonne Material du plan (05.09 — décision n° 17).
   - 08:16 — elle fait F5 : même verdict, mêmes deux comportements.
   - 08:20 — Andrei, à 5 h de route de là, tient son téléphone sous la pluie et voit la Schicht : rien de ce ballet de droits ne doit changer sa ligne.
   - 08:30 — Tobias rend le droit ; Silke réécrit dans le plan, cela repasse. L'aller-retour est la preuve.
@@ -3194,7 +3194,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | Rôles & droits | override enregistré puis retiré | écran droits réglables | material ∉ écriture plan à 08:12, ∈ à 08:30 |
 | Anmeldung/sessions | la session vivante de Silke applique la nouvelle règle | son onglet, sans F5 | refus à 08:13, sans rechargement |
 | Wochenplan | écriture refusée à 08:13, acceptée à 08:31 | Einsatzplanung, case Andrei/07.09 | valeur du plan inchangée entre 08:13 et 08:30 |
-| Material | Ausgabe et Lager restent ouverts | `MaterialLage`, `P-LAGER-HANAU` | écriture 08:14 acceptée |
+| Material | Lager fermé AUSSI — un seul droit `material` ferme les deux surfaces | portes du magasin, `P-LAGER-HANAU` | écriture 08:14 refusée avec motif (05.09 — décision n° 17) |
 | Fuhrpark | **inchangé, et c'est la preuve** — droit voisin non touché | `FuhrparkBereich` | droits fuhrpark identiques |
 | Notifications | une cloche « Recht geändert » chez master et chefin | cloche | 2 cloches, 08:12 et 08:30 |
 | Chat | **inchangé** — aucun message auto | centre de messages | 0 |
@@ -3202,7 +3202,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 | PWA | l'écran d'Andrei ne bouge pas | téléphone Andrei | Schicht 07.09 identique |
 
 - **Les bords joués** : droit retiré en cours de session vivante ; deux navigateurs simultanés ; F5 après le retrait ; aller-retour (retrait puis restitution) comme preuve différentielle.
-- **Signatures d'échec** : Silke qui écrit encore dans le plan à 08:13 parce que la règle n'est relue qu'au chargement ; un bouton grisé sans motif (une panne déguisée en règle) ; le retrait qui ferme aussi le Lager (règle trop large) ; aucune ligne de Verlauf sur le refus.
+- **Signatures d'échec** : Silke qui écrit encore dans le plan à 08:13 parce que la règle n'est relue qu'au chargement ; un bouton grisé sans motif (une panne déguisée en règle) ; le retrait qui laisserait le Lager ouvert — deux droits là où la maison n'en a qu'un (05.09 — décision n° 17) ; aucune ligne de Verlauf sur le refus.
 - **Sol** : un override de droit posé puis retiré, une ligne de Material sur le Lager. Rendu : override supprimé, mouvement de Lager annulé par une Rückgabe.
 - **Joué par** : machine — `src/lib/roles.js` (`SCHREIB_BEREICHE`, `DARF_RECHTE_AENDERN`) ; SCHIRM — deux navigateurs, profils teamleiter et material, `MaterialLage` + Einsatzplanung.
 

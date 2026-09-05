@@ -101,8 +101,14 @@ export const antragOffen = (status) => !ANTRAG_ERLEDIGT.includes(String(status |
 //  une seule autorité pour « quelle heure il est chez nous ».
 // ------------------------------------------------------------
 /** Le jour de BERLIN d'un horodatage (ou d'une date) — `AAAA-MM-JJ`, ou
- *  null si ce n'est pas un instant lisible. */
-function berlinTag(datumIso) {
+ *  null si ce n'est pas un instant lisible.
+ *
+ *  05.09.2026 — EXPORTÉ, sans changer d'un mot. La décision 9 (« un
+ *  Vorschuss par jour ») compte elle aussi en jours de BERLIN, et sa garde
+ *  vit dans `timeline.js` : la recopier là-bas aurait donné deux lectures du
+ *  même jour, donc, tôt ou tard, deux vérités entre minuit et 02 h. Un seul
+ *  juge du temps pour tout le module. */
+export function berlinTag(datumIso) {
   const d = datumIso instanceof Date ? datumIso : new Date(String(datumIso || "").trim());
   if (Number.isNaN(d.getTime())) return null;
   // n°170 — ON N'INVENTE PAS DE JOUR. L'entrée doit déjà en nommer un :
@@ -114,6 +120,18 @@ function berlinTag(datumIso) {
     year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
   const w = (t) => (teile.find((p) => p.type === t) || {}).value;
   return `${w("year")}-${w("month")}-${w("day")}`;
+}
+
+/** L'heure MURALE de Berlin d'un horodatage — `HH:MM`, ou "" si ce n'est pas
+ *  un instant lisible. Même autorité et même fuseau que `berlinTag` : un
+ *  refus qui NOMME l'heure du premier Vorschuss (décision 9) doit dire
+ *  l'heure que le Mitarbeiter a vue sur SA montre, jamais celle d'UTC ni
+ *  celle du navigateur de qui lit. */
+export function berlinUhr(datumIso) {
+  const d = datumIso instanceof Date ? datumIso : new Date(String(datumIso || "").trim());
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("de-DE", { timeZone: BERLIN_TZ,
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
 }
 
 /** n°115 : LE 15 QUI COUPE. Un Vorschuss accordé jusqu'au 15 inclus part

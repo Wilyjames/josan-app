@@ -69,8 +69,19 @@ describe("S25 — la seconde demande sur des jours déjà posés se refuse, avec
   it("③ l'ACCORD consulte la porte avant d'écrire, et ne refuse que l'EN VIGUEUR", () => {
     const i = APP.indexOf("const setStatus=async(id,status,grund)=>{");
     expect(i, "la décision des Anträge (Urlaub/Krank) doit exister").toBeGreaterThan(0);
-    // Le corps jusqu'à l'écriture : la garde doit tomber AVANT `setAntraege`.
-    const corps = APP.slice(i, APP.indexOf("const ok=await setAntraege(", i));
+    // Le corps jusqu'à l'écriture : la garde doit tomber AVANT elle.
+    // 05.09.2026 · S36, TROISIÈME OUVERTURE — LA BORNE A BOUGÉ, ET IL FAUT LE
+    // DIRE. Cette clause coupait le corps à `const ok=await setAntraege(` ;
+    // l'écriture ne part plus de l'écran mais de la PORTE (bilan des cent,
+    // 5.4 point 7 : la garde d'écran lit l'état React, deux postes à trois
+    // secondes d'écart la franchissent tous les deux). Une borne introuvable
+    // rend `indexOf` négatif et fait lire à ce banc TOUTE la queue du fichier :
+    // il serait resté vert sans plus rien mesurer d'ici. On coupe donc à la
+    // porte, et ⑦ mesure qu'elle est bien là.
+    const bis = APP.indexOf("const tor=await abwesenheitTor.entscheiden(", i);
+    expect(bis, "l'accord doit passer par la porte — sinon ce banc ne mesure plus rien")
+      .toBeGreaterThan(i);
+    const corps = APP.slice(i, bis);
     expect(corps, "l'accord interroge la même règle que la saisie bureau")
       .toContain("abwesenheitUeberschneidung(antraege,");
     expect(corps, "sans se refuser à lui-même").toContain("ignoriereId:a.id");
@@ -102,7 +113,15 @@ describe("S25 — la seconde demande sur des jours déjà posés se refuse, avec
   it("④ le DÉPÔT DU TÉLÉPHONE la consulte AVANT le fichier, le journal et la cloche", () => {
     const i = APP.indexOf("const submit=async(typ,payload)=>{");
     expect(i, "le dépôt du Mitarbeiter (coquille mobile) doit exister").toBeGreaterThan(0);
-    const corps = APP.slice(i, APP.indexOf("const antragId=\"a\"+Date.now();", i));
+    // 05.09.2026 · S36, 3e ouverture — LA BORNE ÉTAIT DÉJÀ MORTE, ET PERSONNE
+    // NE LE VOYAIT. Elle coupait à `const antragId="a"+Date.now();` ; S37 a
+    // réécrit cette ligne le matin même (`payload.entwurfId||("a"+…)`), donc
+    // `indexOf` rendait -1 et ce banc lisait toute la queue du fichier — vert,
+    // et sans plus rien mesurer d'ICI. On coupe à la porte, qui existe.
+    const bis = APP.indexOf("const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});", i);
+    expect(bis, "le dépôt doit passer par la porte — sinon ce banc ne mesure plus rien")
+      .toBeGreaterThan(i);
+    const corps = APP.slice(i, bis);
     expect(corps, "la porte du chevauchement se pose sur le dépôt du téléphone")
       .toContain("abwesenheitUeberschneidung(antraege,");
     expect(corps, "et le refus nomme la période").toContain("ueberschneidungZeitraum(konflikt)");
@@ -128,5 +147,27 @@ describe("S25 — la seconde demande sur des jours déjà posés se refuse, avec
     expect(abwesenheitUeberschneidung([BARBU],
       { ...ZWEITER, name: "Yusuf Demir" }),
     "les jours d'un autre ne sont pas les siens").toBeNull();
+  });
+
+  it("⑦ les DEUX gardes de S25 ont maintenant leur porte — l'écran ne tranche plus seul", () => {
+    // Bilan des cent, 5.4 point 7 : les gardes ③ et ④ lisent l'état REACT du
+    // poste qui agit. Elles restent — elles préviennent tôt, avant le fichier
+    // joint, avant le journal, avant la cloche — mais le dernier mot est à la
+    // porte, qui relit le magasin juste avant d'écrire. Les deux écritures
+    // concurrentes sont jouées dans son propre banc
+    // (abwesenheit/__tests__/agenten-szenario-s36-die-tuer-liest-vor-dem-schreiben).
+    expect(APP, "le monolithe importe la porte")
+      .toContain('import { abwesenheitTor } from "../modules/abwesenheit/repository.js"');
+    const stellen = [...APP.matchAll(/abwesenheitTor\.(erfassen|entscheiden)\(/g)].map((m) => m[1]);
+    expect(stellen.filter((x) => x === "erfassen").length,
+      "saisie bureau (S36) ET dépôt du Mitarbeiter (S25)").toBe(2);
+    expect(stellen.filter((x) => x === "entscheiden").length,
+      "et l'accord du décideur (décision 15)").toBe(1);
+    // Le verdict reste PUR : la porte ne réécrit pas la décision 15 chez elle.
+    const TOR = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+    expect(TOR, "la porte emprunte le verdict de la maison")
+      .toContain('import { ueberschneidungVerdikt } from "../antraege/logic.js"');
+    expect(TOR, "et la règle du chevauchement reste celle du module")
+      .toContain("abwesenheitUeberschneidung(frisch");
   });
 });

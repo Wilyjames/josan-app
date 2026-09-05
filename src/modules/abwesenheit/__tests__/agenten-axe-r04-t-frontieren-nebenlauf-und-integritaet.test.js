@@ -189,9 +189,18 @@ describe("R04 · transversal — les cinq frontières, chacune des deux côtés"
     // l'Urlaub — sa porte le refuse par son propre motif. Les Urlaub/Krank
     // vivent dans `state:antraege`, « qui n'a pas de repository »
     // (src/legacy/App.jsx l.873) : ils naissent dans l'écran, par
-    // `setAntraege`/`spiegelSchreiben`. La frontière R18↔R04 n'a donc AUCUNE
-    // porte testable en machine côté naissance — c'est un fait de la carte,
-    // pas une lacune de ce banc, et il est nommé ici pour qu'on le sache.
+    // `setAntraege`/`spiegelSchreiben`. La frontière R18↔R04 n'avait donc
+    // AUCUNE porte testable en machine côté naissance.
+    //
+    // 05.09.2026 · S36, TROISIÈME OUVERTURE — CETTE PHRASE EST PÉRIMÉE, ET
+    // C'EST LE BILAN DES CENT QUI L'A FAIT (5.4, point 7 : la garde du
+    // chevauchement est une garde d'ÉCRAN, la garde définitive vit dans une
+    // porte de repository). `state:antraege` a maintenant SA porte —
+    // `abwesenheitTor` (modules/abwesenheit/repository.js) : elle relit l'état
+    // des absences juste avant d'écrire, elle refuse ou suspend, et elle passe
+    // la plume à `setAntraege`, qui reste l'unique écrivain. On la NOMME ici
+    // pour que la carte cesse de mentir ; ce qu'elle tient est joué chez elle
+    // (agenten-szenario-s36-die-tuer-liest-vor-dem-schreiben).
     await expect(sonstigeAntraegeRepository.antragStellen({
       id: "F-R18", typ: "urlaub", name: MA.name, mitarbeiterId: MA.id,
       von: "2026-06-01", bis: "2026-06-05", grund: "Sommerurlaub" }))

@@ -23,7 +23,10 @@ import { abschlussRepository } from "../abschluss/repository.js";
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
   // 05.09.2026 · S10 — le geste répété reconnu sans `id` (voir timeline.js).
-  wiederholterVorschuss } from "./timeline.js";
+  wiederholterVorschuss,
+  // 05.09.2026 · décision 9 — « un Vorschuss par jour », jugé à CETTE porte
+  // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
+  offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
@@ -252,6 +255,27 @@ const kv = {
       const schonVor = wiederholterVorschuss(S.antraege, a, jetzt());
       if (schonVor) return schonVor;
     }
+    // ------------------------------------------------------------
+    //  05.09.2026 — DÉCISION 9 DE WILFRID, ENFIN À LA PORTE : « UN PAR JOUR ».
+    //
+    //  Le bilan des 100 l'a mesuré (§ 5, point 6) : la fenêtre de 24 h posée
+    //  au matin ne juge que les appelants SANS `id`, et l'écran du
+    //  Mitarbeiter en porte un depuis S10. La décision de Wilfrid vivait donc
+    //  dans une constante que la seule porte d'entrée réelle ne consultait
+    //  jamais — un second Vorschuss identique déposé deux heures plus tard
+    //  passait encore, avec ses deux accords et ses deux coupes possibles.
+    //
+    //  La garde vient AU-DESSUS du brouillon, pas à sa place : l'identifiant
+    //  garde exactement son rôle (le double clic et le retry rendent la
+    //  demande déjà déposée, deux lignes plus haut) ; ce qui change, c'est
+    //  qu'un identifiant NEUF ne dispense plus de la règle du jour.
+    //
+    //  Et ce refus PARLE : il nomme le Vorschuss du jour — son montant, son
+    //  heure de Berlin — et propose de le MODIFIER. Un « non » muet aurait
+    //  envoyé le Mitarbeiter recliquer ; celui-ci lui dit où est son argent.
+    // ------------------------------------------------------------
+    const heuteSchon = offenerVorschussAmTag(S.antraege, a, jetzt());
+    if (heuteSchon) throw new Error(vorschussHeuteSchonText(heuteSchon));
     // ------------------------------------------------------------
     //  03.09.2026 — DEUX DEMANDES CROISÉES SUR LA MÊME SCHICHT.
     //

@@ -122,10 +122,21 @@ describe("S36 — un jour ne compte jamais deux fois, et le refus nomme sa péri
       { ignoriereId: "a-1" })).toBeNull();
   });
 
+  // 05.09.2026 · S36, TROISIÈME OUVERTURE — CE BANC SE RESSERRE, IL NE SE
+  // DÉSARME PAS. Le bilan des cent (5.4, point 7) a rendu à Wilfrid ce que
+  // cette clause ⑧ ne pouvait pas voir : la garde qu'elle mesure lit l'état
+  // REACT du poste qui saisit, et deux postes à trois secondes d'écart la
+  // franchissent tous les deux. Décision de la session, sur mandat : la garde
+  // définitive descend dans la PORTE, avec relecture-avant-écriture.
+  // Ce que ⑧ tenait, elle le tient toujours — l'écran prévient TÔT, avant la
+  // décision immédiate. Deux bornes seulement ont bougé : la saisie ATTEND
+  // désormais (`async`), et l'écriture ne part plus d'ici mais de la porte.
+  // ⑨ mesure la moitié neuve : sans elle, ⑧ resterait verte sur un écran qui
+  // décide seul.
   it("⑧ la saisie bureau consulte la porte AVANT d'écrire, et nomme la période", () => {
-    const i = APP.indexOf("const telErfassen=()=>{");
-    expect(i, "la saisie bureau (n°103) doit exister").toBeGreaterThan(0);
-    const corps = APP.slice(i, APP.indexOf("setAntraege([...antraege,neu]);", i));
+    const i = APP.indexOf("const telErfassen=async()=>{");
+    expect(i, "la saisie bureau (n°103) doit exister, et elle attend son verdict").toBeGreaterThan(0);
+    const corps = APP.slice(i, APP.indexOf("const tor=await abwesenheitTor.erfassen(", i));
     expect(corps, "la porte du chevauchement se pose avant toute écriture")
       .toContain("abwesenheitUeberschneidung(antraege,");
     expect(corps, "un chevauchement arrête la saisie").toMatch(/if\(konflikt\)\{/);
@@ -138,5 +149,26 @@ describe("S36 — un jour ne compte jamais deux fois, et le refus nomme sa péri
       .toBeLessThan(corps.indexOf("const sofort=darfEntscheiden(teTyp);"));
     // Et l'écran importe la règle, il n'en réécrit pas une seconde.
     expect(APP).toContain("abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from \"../modules/abwesenheit/logic.js\"");
+  });
+
+  it("⑨ … mais l'écran ne décide plus SEUL — la garde définitive est dans la porte", () => {
+    // Bilan des cent, 5.4 point 7 : « la garde définitive vit dans une porte
+    // de repository ». Elle relit l'état des absences juste avant d'écrire ;
+    // ce que le rendu ne pouvait pas savoir, elle le sait. Son propre banc
+    // joue les deux écritures concurrentes :
+    // agenten-szenario-s36-die-tuer-liest-vor-dem-schreiben.
+    expect(APP, "le monolithe importe la porte")
+      .toContain('import { abwesenheitTor } from "../modules/abwesenheit/repository.js"');
+    const i = APP.indexOf("const telErfassen=async()=>{");
+    const suite = APP.slice(i, APP.indexOf("const sees=(a)=>{", i));
+    expect(suite, "la saisie bureau écrit PAR la porte, plus jamais à côté d'elle")
+      .toContain("const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});");
+    expect(suite, "et un conflit né dans l'intervalle nomme sa période")
+      .toContain("ueberschneidungZeitraum(tor.konflikt)");
+    // n°119 : la trace et les effets attendent le verdict de l'écriture.
+    expect(suite.indexOf("if(tor.konflikt)")).toBeLessThan(suite.indexOf("logEreignis("));
+    // L'écriture ne part plus de l'écran : une seconde plume rouvrirait le trou.
+    expect(suite, "l'écran ne pose plus la liste lui-même")
+      .not.toContain("setAntraege([...antraege,neu]);");
   });
 });

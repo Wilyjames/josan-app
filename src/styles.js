@@ -2577,6 +2577,23 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-cal-b{align-self:flex-end;margin-top:auto;font-size:var(--fs-xxs);font-weight:900;background:${C.prim};color:#221A08;border-radius:999px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .td-org{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#E7EEF6;border-radius:10px;padding:8px 10px;margin-top:2px}
 .td-org .inp{width:auto;flex:0 0 auto}
+/* 05.09 — LE DETAIL D UNE AUFGABE (Wilfrid : « ca doit s ouvrir pour qu on voie
+   le detail de tout ce qui a ete ecrit »). L en-tete devient le bouton qui
+   deplie : il en porte le curseur et l anneau de focus, sans changer sa forme. */
+.td-karte-h{cursor:pointer;border-radius:var(--r-s)}
+.td-karte-h:focus-visible{outline:none;box-shadow:var(--ring)}
+.td-karte-caret{flex:0 0 auto;color:${C.slate2};font-size:var(--fs-md);line-height:1;padding-left:2px}
+.td-detail{margin-top:var(--sp-2);border-top:1px solid ${C.lineSoft};padding-top:var(--sp-2);display:flex;flex-direction:column;gap:var(--sp-2)}
+.td-detail-dl{display:grid;grid-template-columns:max-content 1fr;gap:3px var(--sp-3);margin:0;font-size:var(--fs-sm)}
+.td-detail-dl dt{color:${C.slate};font-size:var(--fs-xs);font-weight:800;padding-top:1px}
+.td-detail-dl dd{margin:0;color:${C.body};min-width:0;overflow-wrap:anywhere}
+.td-detail-text{white-space:pre-wrap}
+.td-detail-sub ul{margin:3px 0 0;padding-left:18px;font-size:var(--fs-sm);color:${C.body}}
+.td-detail-sub li{margin:2px 0}
+@media(max-width:620px){.td-detail-dl{grid-template-columns:1fr}.td-detail-dl dd{margin-bottom:var(--sp-1)}}
+[data-theme=dark] .td-detail{border-top-color:#2A3442}
+[data-theme=dark] .td-detail-dl dt{color:#9AA6B4}
+[data-theme=dark] .td-detail-dl dd,[data-theme=dark] .td-detail-sub ul{color:#E4EAF2}
 .td-thread{margin-top:6px;border-top:1px dashed ${C.line};padding-top:7px;display:flex;flex-direction:column;gap:5px}
 .td-msg{font-size:var(--fs-sm);color:${C.body}}
 .td-msg-in{display:flex;gap:7px}

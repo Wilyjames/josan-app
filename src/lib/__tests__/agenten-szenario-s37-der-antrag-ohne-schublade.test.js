@@ -147,7 +147,17 @@ describe("S37 · le trou de réseau ne fabrique ni deux demandes ni une fausse h
     // `...payload` ne doit PAS réécrire `erstellt` avec un `undefined` :
     // les deux champs de transport sortent du payload avant l'étalement.
     expect(APP).toMatch(/delete payload\.entwurfId;delete payload\.erstellt;/);
-    expect(APP).toMatch(/erstellt:erstelltIso,\.\.\.payload\}\]\);/);
+    // 05.09.2026 · S36, TROISIÈME OUVERTURE — LA LIGNE A CHANGÉ DE MAIN, PAS
+    // DE SENS. Le bilan des cent (5.4, point 7) a fait descendre la garde du
+    // chevauchement de l'ÉCRAN dans une PORTE (`abwesenheitTor`, module
+    // abwesenheit) : le dépôt ne pose plus la liste lui-même, il construit
+    // l'objet et le passe à la porte, qui relit le magasin avant d'écrire.
+    // Ce que ⑫ mesure — `erstellt` vient du GESTE, et `...payload` ne le
+    // réécrit pas avec un `undefined` — est inchangé. La borne suit le code ;
+    // elle ne se desserre pas d'un cran, et elle nomme sa nouvelle sortie.
+    expect(APP).toMatch(/erstellt:erstelltIso,\.\.\.payload\};/);
+    expect(APP, "et c'est CET objet-là qui part à la porte")
+      .toMatch(/const tor=await abwesenheitTor\.erfassen\(\{neu,schreibe:setAntraege\}\);/);
   });
 
   it("⑬ le second clic ne passe pas — et le verrou se ROUVRE si le dépôt est refusé", () => {

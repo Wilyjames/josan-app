@@ -24,7 +24,7 @@
 //  montant/motif, `id` explicite) sont à S10, elles n'ont pas bougé, elles ne
 //  sont pas rejouées ici. On mesure la borne DU TEMPS, et elle seule.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { wiederholterVorschuss, VORSCHUSS_WIEDERHOLUNG_MS } from "../timeline.js";
 
@@ -112,30 +112,155 @@ describe("DÉCISION 9 — la fenêtre anti-doublon d'un Vorschuss est LA JOURNÉ
   });
 
   // ------------------------------------------------------------
-  //  LA PORTÉE, MESURÉE ET DITE — ce banc ne signe pas plus que ce qui est.
+  //  LA PORTÉE — ELLE ÉTAIT NULLE, ELLE EST DEVENUE LA RÈGLE.
   //
-  //  La fenêtre élargie n'est consultée que pour un appelant SANS `id` : la
-  //  doctrine S10 pose que « deux id différents sont deux dépôts, et c'est à
-  //  l'id — pas à la ressemblance — de trancher quand on l'a »
-  //  (antraege/repository.js, `antragStellen`). Or l'écran du Mitarbeiter
-  //  porte désormais l'id de son brouillon et en forge un NEUF après chaque
-  //  envoi réussi (MaSonstigeAntraege.jsx : `entwurfRef.current = uid()`).
-  //  CONSÉQUENCE : depuis cet écran-là, un second dépôt identique deux heures
-  //  plus tard passe — la journée de la décision 9 ne le retient pas.
+  //  CE QUE CE BANC DISAIT AU MATIN DU 05.09, et qui était vrai : la fenêtre
+  //  élargie n'était consultée que pour un appelant SANS `id`, la doctrine
+  //  S10 posant que « deux id différents sont deux dépôts ». Or l'écran du
+  //  Mitarbeiter porte l'id de son brouillon et en forge un NEUF après chaque
+  //  envoi réussi (`entwurfRef.current = uid()`). La décision de Wilfrid ne
+  //  retenait donc PERSONNE : le bilan des 100 l'a écrit noir sur blanc
+  //  (SZENARIEN-100-BILANZ-FINAL, § 5, point 6 — « un second Vorschuss
+  //  identique déposé deux heures plus tard passe encore »).
   //
-  //  Ce n'est PAS un vert déguisé : la décision de Wilfrid nomme la CONSTANTE
-  //  (« VORSCHUSS_WIEDERHOLUNG_MS → 24 h ») et elle est posée. Faire céder la
-  //  borne de l'`id` serait une seconde décision d'argent — et elle rendrait
-  //  SILENCIEUX le refus d'un second besoin réel. Elle revient à Wilfrid ; ce
-  //  banc tient la limite visible jusque-là, pour que personne ne croie la
-  //  règle plus large qu'elle n'est.
+  //  CE QUI A ÉTÉ TRANCHÉ DEPUIS : « un par jour » veut dire un par HOMME et
+  //  par JOUR CIVIL DE BERLIN, quel que soit l'appelant. La garde est passée
+  //  du brouillon à la PORTE (`antragStellen` → `offenerVorschussAmTag`), et
+  //  elle vient AU-DESSUS de l'`id` sans le remplacer : le rejeu d'un même
+  //  brouillon rend toujours la demande déjà déposée, un identifiant NEUF ne
+  //  dispense plus de la règle du jour.
+  //
+  //  Ce banc-ci mesure donc désormais la PORTE, pas seulement la constante.
   // ------------------------------------------------------------
-  it("PORTÉE — la fenêtre ne juge que les appelants sans `id`, et l'écran du MA en porte un", () => {
+  it("la garde du jour est à la PORTE — elle ne dépend plus de l'absence d'`id`", () => {
     const repo = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+    // La garde de ressemblance de S10 garde SA place et SA condition : elle
+    // rend la demande déjà déposée sans lever de refus (le retry d'un vieil
+    // appelant n'est pas une faute).
     expect(repo, "la garde de ressemblance reste sous condition d'absence d'id")
-      .toMatch(/if \(!\(a && a\.id\)\) \{\s*\n\s*const schonVor = wiederholterVorschuss/);
+      .toMatch(/if \(!\(a && a\.id\)\) \{\s*\r?\n\s*const schonVor = wiederholterVorschuss/);
+    // …et la règle du JOUR, elle, est appelée sans aucune condition d'id.
+    expect(repo, "la règle du jour juge tous les appelants")
+      .toMatch(/const heuteSchon = offenerVorschussAmTag\(S\.antraege, a, jetzt\(\)\);\s*\r?\n\s*if \(heuteSchon\) throw new Error/);
     const ecran = readFileSync(new URL("../components/MaSonstigeAntraege.jsx", import.meta.url), "utf8");
-    expect(ecran, "et l'écran nomme son brouillon…").toContain("id: entwurfRef.current");
+    expect(ecran, "et l'écran nomme toujours son brouillon…").toContain("id: entwurfRef.current");
     expect(ecran, "…puis en forge un neuf après l'envoi").toContain("entwurfRef.current = uid()");
+  });
+});
+
+// ============================================================
+//  LA PORTE, JOUÉE — les quatre gestes du terrain.
+//
+//  Les clauses ci-dessus mesurent la RÈGLE ; celles-ci mesurent la MAISON.
+//  C'est par `antragStellen` que l'argent entre, et c'est là que la décision
+//  9 devait descendre. L'horloge est POSÉE (n°170 ⑧) : un banc qui juge des
+//  jours civils ne peut pas dépendre du jour où on le lance.
+// ============================================================
+const MELDUNGEN = [];
+vi.mock("../../notifications/repository.js", async (orig) => {
+  const echt = await orig();
+  return { ...echt, notificationsRepository: { ...echt.notificationsRepository,
+    sende: async (n) => { MELDUNGEN.push(n); return n; }, zurueckziehen: async () => {} } };
+});
+const { MEM, setDemo } = await import("../../../lib/storage.js");
+const { sonstigeAntraegeRepository: repo } = await import("../repository.js");
+
+// Berlin est en CEST (UTC+2) le 9 septembre : 17:40 Z = 19:40 au mur, le
+// geste exact du terrain S10.
+const BERLIN_1940 = "2026-09-09T17:40:00.000Z";
+const HASAN = { typ: "vorschuss", mitarbeiterId: "ma-hasan",
+  name: "P-E9 Hasan", betrag: 300, grund: "Miete" };
+const um = (iso) => vi.setSystemTime(new Date(iso));
+
+describe("DÉCISION 9 À LA PORTE — un Vorschuss par homme et par jour de Berlin", () => {
+  beforeAll(() => { vi.useFakeTimers(); });
+  afterAll(() => { vi.useRealTimers(); });
+  beforeEach(() => { setDemo(true); MELDUNGEN.length = 0;
+    for (const k of Object.keys(MEM)) delete MEM[k]; um(BERLIN_1940); });
+
+  it("deux dépôts à deux heures d'écart le même jour : UN SEUL survit, et le refus NOMME le premier", async () => {
+    const erste = await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+    um("2026-09-09T19:40:00.000Z");                 // 21:40 au mur, même jour
+    // L'écran forge un brouillon NEUF après chaque envoi réussi : c'est
+    // exactement ce que le bilan des 100 avait mesuré comme passant encore.
+    const message = await repo.antragStellen({ ...HASAN, id: "entwurf-2" })
+      .then(() => "", (e) => e.message);
+    expect(message, "le second dépôt du jour est refusé").not.toBe("");
+    expect(message, "et il nomme le montant déjà demandé").toContain("300,00");
+    expect(message, "et l'heure de Berlin, celle que Hasan a vue").toContain("19:40");
+    expect(message, "et la sortie : modifier le premier").toContain("ändern");
+    const { antraege } = await repo.uebersicht();
+    expect(antraege, "une seule ligne chez la gestion").toHaveLength(1);
+    expect(antraege[0].id).toBe(erste.id);
+    // Et le décideur n'est sonné qu'une fois : un refus n'est pas un dépôt.
+    expect(MELDUNGEN.filter((n) => n.typ === "antrag_neu" && n.an === "dispo:lohn"))
+      .toHaveLength(1);
+  });
+
+  it("un autre MONTANT, un autre MOTIF : c'est le JOUR qui est plein, pas la ressemblance", async () => {
+    await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+    um("2026-09-09T19:40:00.000Z");
+    await expect(repo.antragStellen({ ...HASAN, id: "e-2", betrag: 150 })).rejects.toThrow();
+    await expect(repo.antragStellen({ ...HASAN, id: "e-3", grund: "Reifen" })).rejects.toThrow();
+    expect((await repo.uebersicht()).antraege).toHaveLength(1);
+  });
+
+  it("LE LENDEMAIN, le besoin passe — et le jour qui compte est celui de BERLIN", async () => {
+    await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+    // 22:30 Z le 9 septembre, c'est 00:30 le 10 au mur de Berlin : moins de
+    // cinq heures après le premier dépôt, et pourtant un AUTRE jour. Si la
+    // garde comptait en heures glissantes, ou sur le jour de Greenwich, elle
+    // refuserait ici — et « un par jour » deviendrait « un par 24 heures ».
+    um("2026-09-09T22:30:00.000Z");
+    const zweite = await repo.antragStellen({ ...HASAN, id: "entwurf-2" });
+    expect(zweite.id).toBe("entwurf-2");
+    expect((await repo.uebersicht()).antraege).toHaveLength(2);
+  });
+
+  it("APRÈS UNE DÉCISION, le geste redevient possible le jour même", async () => {
+    for (const status of ["genehmigt", "abgelehnt"]) {
+      setDemo(true);
+      for (const k of Object.keys(MEM)) delete MEM[k];
+      um(BERLIN_1940);
+      const a = await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+      await repo.antragBearbeiten({ id: a.id, status, notiz: "kein Budget",
+        bearbeitetVon: "Frau Josan", darfEntscheiden: true });
+      um("2026-09-09T19:40:00.000Z");
+      const neu = await repo.antragStellen({ ...HASAN, id: "entwurf-2" });
+      expect(neu.id, `après ${status}, le besoin peut renaître`).toBe("entwurf-2");
+      expect((await repo.uebersicht()).antraege).toHaveLength(2);
+    }
+  });
+
+  it("LE DOUBLE CLIC ne produit jamais un refus — il rend la demande déjà déposée", async () => {
+    // Avec le brouillon, la serrure de S10 : deux envois du MÊME id.
+    const a = await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+    const b = await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+    expect(b.id, "l'homme garde son « ✓ Antrag gesendet »").toBe(a.id);
+    // Et sans brouillon — l'appelant d'avant S10 — la ressemblance tient le
+    // même rôle : elle rend, elle ne refuse pas.
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    const c = await repo.antragStellen({ ...HASAN });
+    const d = await repo.antragStellen({ ...HASAN });
+    expect(d.id).toBe(c.id);
+    expect((await repo.uebersicht()).antraege).toHaveLength(1);
+  });
+
+  it("un AUTRE homme n'est jamais retenu par le Vorschuss de Hasan", async () => {
+    await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+    um("2026-09-09T19:40:00.000Z");
+    const marek = await repo.antragStellen({ ...HASAN, id: "entwurf-2",
+      mitarbeiterId: "ma-marek", name: "P-E9 Marek" });
+    expect(marek.mitarbeiterId).toBe("ma-marek");
+    expect((await repo.uebersicht()).antraege).toHaveLength(2);
+  });
+
+  it("un Tausch n'entre pas dans cette règle — il a la sienne", async () => {
+    await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
+    um("2026-09-09T19:40:00.000Z");
+    const t = await repo.antragStellen({ typ: "tausch", mitarbeiterId: "ma-hasan",
+      name: "P-E9 Hasan", grund: "Arzttermin" });
+    expect(t.typ).toBe("tausch");
+    expect((await repo.uebersicht()).antraege).toHaveLength(2);
   });
 });

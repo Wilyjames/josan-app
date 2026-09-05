@@ -331,11 +331,24 @@ describe("R18 · A12 — la date passée, l'examen qui traîne, et sa relance", 
 //  A14 — LE POIDS
 // ------------------------------------------------------------
 describe("R18 · A14 — une saison de demandes, la liste du décideur sous charge", () => {
+  // 05.09.2026 — LA SAISON A CHANGÉ D'ÉQUIPE, PAS DE MESURE. Ce banc pèse la
+  // FILE D'ÉCRITURE : deux cent quarante dépôts, rien de perdu, rien de
+  // doublé, le compteur juste. Il les faisait tous porter par Anna — ce qui,
+  // depuis la décision 9 de Wilfrid (« un Vorschuss par jour », désormais
+  // jugée à la porte `antragStellen`), voudrait dire cent vingt avances au
+  // MÊME homme le MÊME jour : la maison les refuse maintenant, et c'est
+  // exactement ce qu'elle doit faire. Chaque Vorschuss part donc d'un homme à
+  // lui ; les Tausch restent à Anna, qui n'a jamais eu cette limite. La
+  // charge, le rejeu et le compteur sont mesurés à l'identique — seule la
+  // fiction du fixture est réparée.
+  const saisonMa = (i) => (i % 2 ? { mitarbeiterId: "p-a14-saison-" + i, name: "Saison " + i }
+    : { mitarbeiterId: ANNA, name: "Anna Muster" });
+
   it("240 demandes déposées : rien ne se perd, rien ne double, et le compteur dit vrai", async () => {
     const N = 240;
     for (let i = 0; i < N; i++)
-      await repo.antragStellen({ id: "sa-saison-" + i, mitarbeiterId: ANNA,
-        name: "Anna Muster", typ: i % 2 ? "vorschuss" : "tausch",
+      await repo.antragStellen({ id: "sa-saison-" + i, ...saisonMa(i),
+        typ: i % 2 ? "vorschuss" : "tausch",
         betrag: i % 2 ? 10 + i : null, zielMitarbeiterId: i % 2 ? null : BODO,
         grund: "Saison " + i });
     const A = (await repo.uebersicht()).antraege;
@@ -344,10 +357,12 @@ describe("R18 · A14 — une saison de demandes, la liste du décideur sous char
     // Le décideur les voit toutes, et toutes attendent un geste.
     expect(offeneAnzahl(A, "einsatzleiter")).toBe(N);
 
-    // Et le rejeu de TOUTE la saison n'en crée pas une seule de plus.
+    // Et le rejeu de TOUTE la saison n'en crée pas une seule de plus — la
+    // garde du jour ne s'interpose pas devant un rejeu : l'identité affirmée
+    // est jugée AVANT elle, et elle rend la demande déjà déposée.
     for (let i = 0; i < 20; i++)
-      await repo.antragStellen({ id: "sa-saison-" + i, mitarbeiterId: ANNA,
-        name: "Anna Muster", typ: i % 2 ? "vorschuss" : "tausch",
+      await repo.antragStellen({ id: "sa-saison-" + i, ...saisonMa(i),
+        typ: i % 2 ? "vorschuss" : "tausch",
         betrag: i % 2 ? 10 + i : null, zielMitarbeiterId: i % 2 ? null : BODO,
         grund: "Saison " + i });
     expect((await repo.uebersicht()).antraege).toHaveLength(N);

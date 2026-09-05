@@ -407,10 +407,18 @@ describe("NACHSPIEL R18/A5-A12 — les bords du magasin, joués par le magasin",
     expect(gm.abzugFaellig).toBe("2026-08-15");
   });
 
+  // 05.09.2026 — LE COMPTEUR SE MESURE SUR DEUX HOMMES, ET C'EST PLUS JUSTE.
+  // Ce banc-ci pèse le COMPTEUR du décideur, pas la règle du doublon : il
+  // demandait deux avances à Anna le même jour, ce que la décision 9 de
+  // Wilfrid (« un Vorschuss par jour », jugée à la porte depuis le 05.09)
+  // refuse désormais. Bodo dépose la seconde. Ce qui est mesuré ne bouge pas
+  // d'un chiffre : une demande accordée attend encore la coupe et reste
+  // comptée, une demande refusée avec son motif sort du compte.
   it("⑤g le compteur du décideur voit tout ce qui attend quelqu'un", async () => {
     await planungRepository.writeWeek(TAG, woche(""));
     const a = await repo.antragStellen(vorschuss({ id: "sa-zaehler-1" }));
-    await repo.antragStellen(vorschuss({ id: "sa-zaehler-2" }));
+    await repo.antragStellen(vorschuss({ id: "sa-zaehler-2",
+      mitarbeiterId: BODO, name: "Bodo Beispiel" }));
     // Une demande accordée ATTEND encore la coupe : elle reste ouverte.
     await repo.antragBearbeiten({ id: a.id, status: "genehmigt",
       bearbeitetVon: "Verwaltung", darfEntscheiden: true });

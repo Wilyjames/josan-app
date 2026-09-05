@@ -316,6 +316,20 @@ texte. **Mais aucun banc ne porte le nom de S83, et son `.fix.json` n'existe
 pas** : à trancher par Wilfrid — écrire le correctif, ou déclarer le rouge
 périmé.
 
+> **RÉGLÉ le 05.09 (phase 6).** Wilfrid a tranché par la **décision n° 17** : un
+> seul droit `material`, qui ferme le Lager **et** la colonne Material du plan —
+> le rouge de S83 perd sa prémisse et est **périmé**. Le banc qui porte son
+> numéro existe désormais
+> (`src/modules/verwaltung/__tests__/agenten-szenario-s83-ein-recht-das-mitten-in-der-sitzung-faellt.test.js`,
+> 25 mesures) et son rendu aussi
+> (`docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/83.fix.json`). Le banc
+> **resserre** l'ancien attendu au lieu de le désarmer : là où le 04.09 attendait
+> « le Lager reste ouvert », il exige le refus, motif nommé, aux quatre portes
+> gardées du magasin. Une découverte à retenir : la « preuve centrale » du 04.09
+> — lire « nur lesen » à 08:13 — **n'était pas différentielle** (ce bandeau
+> dépend du domaine `plan`, pas de `material`, et était déjà affiché à 08:05).
+> Le mécanisme reste vrai ; c'est l'instrument qui lisait le mauvais repère.
+
 ### 5.4 Les questions d'argent rendues à Wilfrid, non tranchées ici
 
 Elles viennent des rendus de la phase 2 et restent entières :
@@ -333,12 +347,22 @@ Elles viennent des rendus de la phase 2 et restent entières :
    clôture. Les fondre suppose une décision non prise.
 5. **Aucun dépôt des fichiers de paie sortis** — la cloche compte ce que le
    journal a vu partir, pas ce que la maison a gardé.
-6. **Décision 9, sa portée réelle** — la fenêtre de 24 h ne juge que les
-   appelants **sans `id`**, et l'écran du Mitarbeiter en porte un. Un second
-   Vorschuss identique déposé deux heures plus tard passe encore.
-7. **S36, troisième ouverture** — la garde du chevauchement est une garde
-   d'ÉCRAN ; deux postes à trois secondes d'écart peuvent la franchir tous les
-   deux. La garde définitive vit dans une porte de repository.
+6. ~~**Décision 9, sa portée réelle**~~ — **RÉGLÉ le 05.09 (phase 6).** La règle
+   n'était pas trop étroite, elle était **inappliquée** : la fenêtre de 24 h ne
+   se consultait que sous `if (!(a && a.id))`, et l'écran du Mitarbeiter porte un
+   id de brouillon. La garde vit désormais **à la porte** `antragStellen`
+   (`modules/antraege/repository.js:277`), par homme et par **jour civil de
+   Berlin** (`offenerVorschussAmTag`, `timeline.js:364`), quel que soit
+   l'appelant. Le rejeu par `id` est jugé EN PREMIER : un double clic rend
+   toujours la demande déjà déposée, il ne produit jamais de refus.
+7. ~~**S36, troisième ouverture**~~ — **RÉGLÉ le 05.09 (phase 6).** La garde du
+   chevauchement descend de l'écran dans une **porte** :
+   `modules/abwesenheit/repository.js#abwesenheitTor`, sérialisée sur
+   `state:antraege`, qui **relit le magasin** (`sGet`) juste avant d'écrire et
+   n'écrit jamais elle-même (`setAntraege` reste l'unique plume, n° 213). Aucune
+   règle neuve : elle appelle `abwesenheitUeberschneidung` et
+   `ueberschneidungVerdikt` (décision 15). L'écran garde son avertissement
+   précoce ; il perd le dernier mot.
 8. **S51, l'écart de 12,57 €** — il vit sur le Kraftstoff-Konto et est
    **affiché** dans les Rückzahlungen (décision 7) ; ouvrir une vraie ligne de
    Rückzahlung ferait exister la même dette deux fois.
@@ -364,3 +388,10 @@ sont verts. Trois migrations attendent un geste de Wilfrid. Un scénario — la
 caméra — n'a jamais été joué et ne le sera pas.
 
 *Établi à blanc, sans écran, le 05.09.2026.*
+
+> **Suite du soir — phase 6 (05.09).** Trois des points laissés ouverts ci-dessus
+> sont soldés, et le sont **dans le code, jamais dans la mesure** : S83 (§ 5.3,
+> rouge périmé par la décision n° 17, banc nominatif écrit), la décision 9
+> (§ 5.4 · 6, garde portée à la porte `antragStellen`) et S36 (§ 5.4 · 7, porte
+> `abwesenheitTor` qui relit avant d'écrire). Le détail, les mesures et ce qui
+> reste ouvert : `docs/AUTOPILOT/V10/PHASE6-BILAN-2026-09-05.md`.

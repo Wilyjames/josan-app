@@ -19,7 +19,10 @@
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
 // n°69 : une SEULE définition de « ce qui attend encore un geste ».
-import { antragOffen } from "./logic.js";
+// 05.09.2026 — et l'autorité du TEMPS DE LA MAISON pour ce module : le jour
+// et l'heure de Berlin se lisent là où `abzugFaelligkeit` les lit déjà
+// (logic.js), jamais dans une seconde lecture recopiée ici.
+import { antragOffen, berlinTag, berlinUhr } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -312,6 +315,87 @@ export function wiederholterVorschuss(antraege, neu, jetzt = new Date().toISOStr
     if (!Number.isFinite(alt) || !Number.isFinite(t)) return false;
     return t - alt >= 0 && t - alt <= VORSCHUSS_WIEDERHOLUNG_MS;
   }) || null;
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 — DÉCISION 9, SA PORTÉE RÉELLE : « UN PAR JOUR », À LA PORTE.
+//
+//  CE QUE LE BILAN DES 100 A MESURÉ (SZENARIEN-100-BILANZ-FINAL, § 5, point
+//  6) : la fenêtre ci-dessus ne juge QUE les appelants sans identifiant. Or
+//  l'écran du Mitarbeiter en porte un depuis S10 — le brouillon nomme le
+//  sien, et il en forge un NEUF après chaque envoi réussi. Depuis cet
+//  écran-là, un second Vorschuss déposé deux heures plus tard passait donc
+//  encore. La constante disait vingt-quatre heures ; la maison, elle, ne les
+//  appliquait à personne. Une règle d'argent qui ne juge pas l'écran par
+//  lequel l'argent est demandé n'est pas une règle.
+//
+//  LA RÈGLE, DÉSORMAIS : « un par jour » se compte par HOMME et par JOUR
+//  CIVIL DE BERLIN, quel que soit l'appelant et quel que soit le montant.
+//  Tant qu'un Vorschuss du jour attend encore une décision, le second est
+//  REFUSÉ — et le refus NOMME le premier (son montant, son heure) et dit
+//  quoi faire à la place : le MODIFIER. C'est la seule réponse honnête,
+//  parce que « je me suis trompé de montant » est justement le cas d'usage
+//  qu'un refus muet transformerait en deux dettes.
+//
+//  CE QU'ELLE NE PREND PAS — chaque borne protège une demande légitime :
+//   · un Vorschuss DÉCIDÉ (`genehmigt`, `abgelehnt`, `abgezogen`) ou tombé
+//     (`entfallen`) ne bloque rien : le besoin peut renaître le jour même.
+//     C'est aussi pourquoi `antragOffen` ne peut pas servir ici — il compte
+//     `genehmigt` comme ouvert (il attend la COUPE, plus la décision) ;
+//   · le lendemain à Berlin, tout repart : « un par jour », pas « un par
+//     mois » — et le jour est celui de l'entreprise, pas celui de Greenwich
+//     (même autorité que l'échéance du 15, logic.js) ;
+//   · le rejeu du même brouillon (`id`) est jugé AVANT elle : un double clic
+//     n'est pas un second besoin, il doit rendre la demande déjà déposée et
+//     surtout pas un refus ;
+//   · le doute ne refuse jamais (n°245) : sans homme nommé, sans jour
+//     lisible, on ne rapproche rien.
+// ------------------------------------------------------------
+/** Les statuts d'un Vorschuss que PERSONNE n'a encore tranché.
+ *  `pruefung` en est : « quelqu'un le regarde » n'est pas « quelqu'un a
+ *  décidé », et deux demandes en examen le même jour sont exactement le
+ *  doublon que la décision 9 refuse. */
+export const VORSCHUSS_UNENTSCHIEDEN = ["beantragt", "pruefung", "rueckfrage"];
+
+/** Le Vorschuss du MÊME homme, du MÊME jour de Berlin, encore à décider —
+ *  ou `null`. Fonction pure : `antraege` est la liste du magasin, `jetzt`
+ *  l'ISO du dépôt en cours. Ne juge QUE le Vorschuss : un Tausch a sa
+ *  propre règle (une Schicht ne porte qu'un échange en cours). */
+export function offenerVorschussAmTag(antraege, neu, jetzt = new Date().toISOString()) {
+  if (!neu || neu.typ !== "vorschuss") return null;
+  const maId = clean(neu.mitarbeiterId);
+  if (!maId) return null;                       // sans homme nommé, on ne rapproche rien
+  const tag = berlinTag(jetzt);
+  if (!tag) return null;                        // sans jour lisible, la demande passe
+  return (antraege || []).find((x) => {
+    if (!x || x.geloescht || x.typ !== "vorschuss") return false;
+    // Le dépôt en cours ne se bloque jamais lui-même : l'appelant peut très
+    // bien passer une liste qui le contient déjà (rejeu par `id`).
+    if (neu.id && x.id === neu.id) return false;
+    if (!VORSCHUSS_UNENTSCHIEDEN.includes(String(x.status || ""))) return false;
+    if (clean(x.mitarbeiterId) !== maId) return false;
+    // Une date illisible rend `null`, jamais le jour du jour : elle ne prouve
+    // rien, donc elle ne refuse rien (n°245).
+    return berlinTag(x.createdAt) === tag;
+  }) || null;
+}
+
+/** Le mot fixe du refus, rendu par `tt()` chez le lecteur. Ce qui NOMME le
+ *  premier Vorschuss (montant, heure) se pose à côté par
+ *  `vorschussHeuteSchonText` : un gabarit ne se traduit pas. */
+export const VORSCHUSS_HEUTE_SCHON =
+  "Heute läuft schon ein Vorschuss-Antrag — bitte diesen ändern statt einen zweiten zu stellen";
+
+/** Le refus complet : le mot fixe, puis le premier Vorschuss nommé entre
+ *  parenthèses — son montant et son heure de Berlin. La parenthèse survit à
+ *  la traduction (`tt`, i18n.js : « TITEL (3) » traduit le titre et garde
+ *  l'ajout), et sans elle le Mitarbeiter ne saurait pas QUOI modifier. */
+export function vorschussHeuteSchonText(alt) {
+  const teile = [];
+  if (alt && alt.betrag != null && Number.isFinite(+alt.betrag)) teile.push(euro(alt.betrag));
+  const uhr = berlinUhr(alt && alt.createdAt);
+  if (uhr) teile.push(`um ${uhr} Uhr`);
+  return teile.length ? `${VORSCHUSS_HEUTE_SCHON} (${teile.join(" ")})` : VORSCHUSS_HEUTE_SCHON;
 }
 
 /**

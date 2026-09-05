@@ -166,6 +166,31 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // passent chacun par `tt()` : il n'y a plus de littéral allemand à traduire
   // dans ce dépôt-ci. La liste reste, vide — tout motif NEUF sans traduction
   // rougit ici sur-le-champ.
+  // 05.09.2026 (décision 9, sa portée réelle) — UN MOTIF NEUF, ET SA DETTE
+  // NOMMÉE, par le mécanisme que ce banc a lui-même établi le 03.09. Le bilan
+  // des 100 a mesuré que « un Vorschuss par jour » ne jugeait que les
+  // appelants sans `id` — donc personne, l'écran du Mitarbeiter en portant un
+  // (§ 5, point 6). La garde vit désormais à la porte `antragStellen`, par
+  // homme et par jour civil de Berlin, et son refus est VISIBLE par le
+  // Mitarbeiter (`toast(tt(e.message))`) : il entre donc dans le champ de ce
+  // garde. Sa traduction vit dans `src/i18n.auto.js`, HORS de la propriété du
+  // correcteur (interdit d'écriture) : les cinq traductions sont rendues à la
+  // session (i18n_manquant). Même régime que toutes les dettes précédentes,
+  // payées depuis : la liste ne peut que RÉTRÉCIR, et cette phrase-ci DOIT en
+  // sortir le jour où elle est payée.
+  //
+  // 05.09.2026, PHASE 6 — DETTE PAYÉE, PLACE FERMÉE. Les cinq traductions du
+  // refus de la décision 9 sont posées dans `src/i18n.auto.js` (fr, en, tr,
+  // pl, ro). La phrase QUITTE donc la liste le jour même, comme le régime
+  // ci-dessus l'exige : une dette qui reste inscrite après paiement n'est plus
+  // une dette, c'est un droit de tirage — une place libre où un motif neuf
+  // pourrait se ranger demain sans faire rougir personne. La liste redevient
+  // VIDE : tout motif du magasin sans ses cinq traductions rougit ici
+  // sur-le-champ, celui-ci compris s'il perdait les siennes.
+  //
+  // Ce qui NOMME le premier Vorschuss (« (300,00 € um 19:40 Uhr) ») n'est pas
+  // une phrase mais un gabarit : il se colle en parenthèse, et `tt()` traduit
+  // le titre en la gardant telle quelle (i18n.js : « TITEL (3) »).
   const OHNE_UEBERSETZUNG = [];
 
   it("LA LOI DU REFUS EN SIX LANGUES : les motifs du magasin sont traduits — sauf la dette NOMMÉE, ni une phrase de plus", () => {

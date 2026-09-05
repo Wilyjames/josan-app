@@ -417,6 +417,66 @@ export async function aufgabeLoeschenMitFrage(t, loeschen) {
 }
 
 // ============================================================
+//  Le DÉTAIL d'une tâche — tout ce qui a été écrit pour elle.
+//
+//  05.09.2026 · WILFRID : « quand on clique sur les Aufgaben qui sont
+//  zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de TOUT ce qui a été
+//  écrit pour l'Aufgabe ».
+//
+//  Exporté, et séparé de la carte, pour une raison de mesure : la maison rend
+//  ses composants en STATIQUE au banc (`renderToStaticMarkup`) — un état qui
+//  ne s'atteint qu'après un clic ne se mesurerait pas. Ici l'état ouvert EST
+//  un composant : le banc le rend directement.
+//
+//  RIEN N'EST INVENTÉ : chaque ligne ne paraît que si le magasin la porte ;
+//  une tâche nue le DIT au lieu de laisser un trou. Les sous-tâches (Bloc 26)
+//  n'avaient jusqu'ici aucune surface — elles se LISENT ici, elles ne se
+//  cochent pas : cocher serait une écriture que personne n'a demandée.
+// ============================================================
+export function AufgabeDetail({ t, td, wer, toast }) {
+  const st = statusInfo(t.status);
+  const q = quelleInfo(t.quelle);
+  const ueber = istUeberfaellig(t);
+  const wrap = async (fn, ok) => {
+    try { await fn(); toast && toast("✓ " + tt(ok)); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  return (
+    <div className="td-detail">
+      <dl className="td-detail-dl">
+        {t.beschreibung
+          ? (<><dt>{tt("Beschreibung")}</dt><dd className="td-detail-text">{t.beschreibung}</dd></>)
+          : (<><dt>{tt("Beschreibung")}</dt><dd className="fns">{tt("Keine Beschreibung hinterlegt.")}</dd></>)}
+        {t.zugewiesenVon && (<><dt>{tt("Zugewiesen von")}</dt><dd>{rolleLabel(t.zugewiesenVon)}</dd></>)}
+        {t.gesetztVon && t.gesetztVon !== t.zugewiesenVon && (<><dt>{tt("Gesetzt von")}</dt><dd>{rolleLabel(t.gesetztVon)}</dd></>)}
+        {(t.besitzerName || t.besitzerRolle) && (<><dt>{tt("Zuständig")}</dt><dd>{t.besitzerName || rolleLabel(t.besitzerRolle)}</dd></>)}
+        <dt>{tt("Priorität")}</dt><dd>{tt(prioInfo(t.prioritaet).label)}</dd>
+        <dt>{tt("Status")}</dt><dd>{tt(st.label)}{ueber ? " · ⏰ " + tt("überfällig") : ""}</dd>
+        {t.deadline && (<><dt>{tt("Frist")}</dt><dd>{tagLbl(t.deadline)}</dd></>)}
+        {/* Décision 22 : c'est l'échéance ACCEPTÉE qui est opposable — les deux
+            sont montrées, pour qu'on voie laquelle compte. */}
+        {t.organisationStatus && (<><dt>{tt("Organisation")}</dt>
+          <dd>{tt(t.organisationStatus)}{t.organisationDeadline ? " · " + tagLbl(t.organisationDeadline) : ""}
+            {t.organisationStatus === "akzeptiert" && t.organisationDeadline
+              ? <span className="fns"> — {tt("gilt für die Frist")}</span> : null}</dd></>)}
+        {t.nachbesserung && (<><dt>{tt("Nachzubessern")}</dt><dd className="td-detail-text">{t.nachbesserung}</dd></>)}
+        {Array.isArray(t.mitwirkende) && t.mitwirkende.length > 0 &&
+          (<><dt>{tt("Mitwirkende")}</dt><dd>{t.mitwirkende.map((m) => (m && (m.name || rolleLabel(m.rolle))) || m).filter(Boolean).join(" · ")}</dd></>)}
+        {t.vorschlagKey && (<><dt>{tt("Quelle")}</dt><dd className="fns">{tt(q.label)} · {t.vorschlagKey}</dd></>)}
+        {t.updatedAt && (<><dt>{tt("Zuletzt geändert")}</dt><dd>{tagLbl(t.updatedAt)}</dd></>)}
+      </dl>
+      {Array.isArray(t.unteraufgaben) && t.unteraufgaben.length > 0 && (
+        <div className="td-detail-sub">
+          <span className="fns">{tt("Teilaufgaben")}</span>
+          <ul>{t.unteraufgaben.map((u, i) => (
+            <li key={(u && u.id) || i}>{(u && u.erledigt) ? "☑ " : "☐ "}{(u && (u.titel || u.text)) || String(u)}</li>))}</ul>
+        </div>)}
+      <Nachrichten t={t} wer={wer && wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />
+    </div>
+  );
+}
+
+// ============================================================
 //  Carte d'une tâche
 // ============================================================
 /** La carte d'une tâche, côté PORTEUR. Exportée depuis le 04.09 (20 h 00) pour
@@ -426,6 +486,24 @@ export async function aufgabeLoeschenMitFrage(t, loeschen) {
 export function AufgabeKarte({ t, td, wer, toast }) {
   const [orgDeadline, setOrgDeadline] = useState(t.organisationDeadline ? isoDay(new Date(t.organisationDeadline)) : (t.deadline ? isoDay(new Date(t.deadline)) : ""));
   const [threadOpen, setThreadOpen] = useState(false);
+  // ============================================================
+  //  05.09.2026 · WILFRID — « quand on clique sur les Aufgaben qui sont
+  //  zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de TOUT ce qui a
+  //  été écrit pour l'Aufgabe ».
+  //
+  //  Ce que la carte montrait : le titre, deux chips, une ligne de méta, la
+  //  description. Ce qu'elle taisait : qui a donné la tâche et quand, les
+  //  co-porteurs, les sous-tâches (elles vivent dans le magasin depuis le
+  //  Bloc 26 et n'avaient AUCUNE surface), les deux échéances côte à côte —
+  //  celle du demandeur et celle qui a été acceptée (décision 22) —, le motif
+  //  de renvoi, et le fil des messages qu'il fallait aller chercher.
+  //
+  //  Le détail s'OUVRE, il ne remplace rien : tout ce qui était visible le
+  //  reste, et l'en-tête devient le bouton qui déplie. Les messages s'ouvrent
+  //  avec le détail (c'est « tout ce qui a été écrit »), et le bouton
+  //  « Nachrichten » continue de fonctionner seul pour qui ne veut que le fil.
+  // ============================================================
+  const [detailOffen, setDetailOffen] = useState(false);
   const st = statusInfo(t.status);
   const q = quelleInfo(t.quelle);
   const ueber = istUeberfaellig(t);
@@ -437,12 +515,16 @@ export function AufgabeKarte({ t, td, wer, toast }) {
   const anzahlMsg = (t.nachrichten || []).length;
   return (
     <div className={"kf-item " + st.farbe}>
-      <div className="kf-item-h">
+      <div className="kf-item-h td-karte-h" role="button" tabIndex={0}
+        aria-expanded={detailOffen} aria-label={tt("Details")}
+        onClick={() => setDetailOffen((o) => !o)}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailOffen((o) => !o); } }}>
         <b className="kf-item-t">{q.ic} {t.titel}</b>
         <span className="grow" />
         <span className={"kf-chip " + prioInfo(t.prioritaet).farbe}>{tt(prioInfo(t.prioritaet).label)}</span>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
         {ueber && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+        <span className="td-karte-caret" aria-hidden="true">{detailOffen ? "▾" : "›"}</span>
       </div>
       <div className="kf-item-z">
         <span>{q.ic} {tt(q.label)}{t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""}</span>
@@ -451,6 +533,9 @@ export function AufgabeKarte({ t, td, wer, toast }) {
           <span>🗂 {tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>}
       </div>
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
+
+      {detailOffen && <AufgabeDetail t={t} td={td} wer={wer} toast={toast} />}
+
 
       {/* 04.09.2026 (20 h 00) · WILFRID — « le même cycle de suivi » pour une
           Aufgabe. La tâche est REVENUE : celui qui l'a donnée l'a jugée
@@ -500,7 +585,8 @@ export function AufgabeKarte({ t, td, wer, toast }) {
         {t.quelle === "selbst" &&
           <button className="linkbtn" onClick={() => aufgabeLoeschenMitFrage(t, () => wrap(() => td.todoLoeschen(t.id), "Aufgabe gelöscht"))}>🗑</button>}
       </div>
-      {threadOpen && <Nachrichten t={t} wer={wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />}
+      {/* Le fil seul, pour qui n'ouvre pas le détail — jamais deux fois. */}
+      {threadOpen && !detailOffen && <Nachrichten t={t} wer={wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />}
     </div>
   );
 }

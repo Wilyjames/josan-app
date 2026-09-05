@@ -103,6 +103,12 @@ import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications, zuweisungIstNeuAufDerZelle } from "../modules/notifications/repository.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js";
+// 05.09.2026 · S36, TROISIÈME OUVERTURE (bilan des cent, 5.4 point 7) : la
+// garde du chevauchement était une garde d'ÉCRAN — deux postes à trois
+// secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
+// dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
+// L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
+import { abwesenheitTor } from "../modules/abwesenheit/repository.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
@@ -7313,7 +7319,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const[teVon,setTeVon]=useState("");
   const[teBis,setTeBis]=useState("");
   const[teNotiz,setTeNotiz]=useState("");
-  const telErfassen=()=>{
+  const telErfassen=async()=>{
     if(!teName||!teVon){toast(tt("Mitarbeiter und Datum wählen"),"err");return;}
     // 05.09.2026 · S36 — UN JOUR NE COMPTE JAMAIS DEUX FOIS. La saisie bureau
     // écrivait sans regarder ce qui est déjà posé : le même congé, déjà
@@ -7333,7 +7339,19 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       erstellt:jetzt,von:teVon,bis:teBis||teVon,
       detail:teNotiz?basis+" · "+teNotiz:basis,quelle:"buero",
       ...(sofort?{entschieden:jetzt}:{})};
-    setAntraege([...antraege,neu]);
+    // 05.09.2026 · S36, 3e ouverture — LA GARDE DÉFINITIVE EST DANS LA PORTE.
+    // Le `if` ci-dessus prévient TÔT, sur la liste du rendu ; entre ce rendu et
+    // cette ligne, un autre poste a pu poser les mêmes jours. La porte relit
+    // l'état des absences JUSTE AVANT d'écrire, écrit la liste FRAÎCHE (celle
+    // de l'autre poste survit), et nomme la période si le conflit est né dans
+    // l'intervalle. `setAntraege` reste l'unique écrivain — la porte le lui
+    // passe (n°213, n°119 : on attend le verdict avant tout effet).
+    const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});
+    if(tor.konflikt){
+      toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
+      return;
+    }
+    if(!tor.ok)return;   // l'écriture n'a pas tenu — spiegelSchreiben l'a déjà dit
     logEreignis({domaene:"antraege",aktion:"antrag_telefonisch",nachher:neu.status,
       ref:{antragId:neu.id,typ:neu.typ,name:neu.name,von:neu.von,bis:neu.bis},
       grund:basis}).catch(e=>console.warn("[antraege] Verlauf",e));
@@ -7415,7 +7433,19 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
         toast(frage,"warn");
         return setStatus(id,v.status,frage);}
     }
-    const ok=await setAntraege(antraege.map(x=>x.id===id?{...x,status,...(grund?{grund}:{}),entschieden:new Date().toISOString()}:x));
+    // 05.09.2026 · S36, 3e ouverture — LA GARDE DÉFINITIVE EST DANS LA PORTE.
+    // Le bloc ci-dessus lit la liste du RENDU : entre ce rendu et cette ligne,
+    // l'autre poste a pu accorder les mêmes jours, et l'accord passait. La
+    // porte relit l'état des absences JUSTE AVANT d'écrire, applique le MÊME
+    // verdict pur (`ueberschneidungVerdikt`, décision 15) et écrit la liste
+    // FRAÎCHE. Ce que l'écran ne pouvait pas savoir, elle le sait.
+    const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege});
+    if(tor.rueckfrage){
+      const frage=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt))
+        +" · "+tt(RUECKFRAGE_UEBERSCHNEIDUNG);
+      toast(frage,"warn");
+      return setStatus(id,tor.verdikt.status,frage);}
+    const ok=tor.ok;
     if(!ok)return;   // le refus a déjà été dit, et il a été dit franchement
     // ============================================================
     //  02.09.2026, agents — « L'écran promet "Tage zurückgebucht" AVANT de
@@ -11995,8 +12025,22 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       const erstelltIso=payload.erstellt||new Date().toISOString();
       delete payload.entwurfId;delete payload.erstellt;
       if(antraege.some(x=>x&&x.id===antragId)){setModal(null);return;}
-      setAntraege([...antraege,{id:antragId,typ,name,status:"eingereicht",
-        erstellt:erstelltIso,...payload}]);
+      // 05.09.2026 · S36, 3e ouverture — LA GARDE DÉFINITIVE EST DANS LA PORTE.
+      // La garde du haut prévient TÔT (avant le fichier, le journal, la cloche),
+      // sur la liste du rendu. La porte, elle, relit l'état des absences JUSTE
+      // AVANT d'écrire : le dépôt qui arrive trois secondes après un autre ne
+      // fabrique plus une seconde absence sur les mêmes jours, et le rejeu du
+      // même brouillon (S37) ne fabrique rien non plus.
+      // CE QU'ELLE NE RATTRAPE PAS, et il faut le lire : la pièce jointe est
+      // déjà écrite quelques lignes plus haut. Un conflit né DANS l'intervalle
+      // laisse donc un fichier sans demande — la garde du haut, elle, tombe
+      // avant `saveFile`. C'est le prix de la relecture tardive, pas un oubli.
+      const neu={id:antragId,typ,name,status:"eingereicht",erstellt:erstelltIso,...payload};
+      const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});
+      // n°124 : le refus se lit là où le geste a eu lieu — le modal reste OUVERT.
+      if(tor.konflikt)
+        return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
+      if(!tor.ok||tor.doppelt){setModal(null);return;}
       setModal(null);
       // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
