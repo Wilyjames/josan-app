@@ -44,7 +44,9 @@ describe("n°117 · un seul bandeau dit l'état du réseau", () => {
   });
 
   it("④ celui qui reste est monté, une seule fois", () => {
-    const n = (APP.match(/<OfflineLeiste\s*\/?>/g) || []).length;
+    // 05.09 : le bandeau reçoit `nurLesen` (vue empruntée, a9-r06) — un attribut
+    // ne fait pas un second bandeau.
+    const n = (APP.match(/<OfflineLeiste(\s[^>]*)?\/?>/g) || []).length;
     expect(n, "deux bandeaux, c'est exactement le défaut qu'on corrige").toBe(1);
   });
 

@@ -15,8 +15,15 @@ import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstehendeFremdeKonten, aufSchreiben, modus } from "../lib/storage.js";
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js";
 
-export default function OfflineLeiste() {
+// 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
+// l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
+// les deux boutons du garage (« Prüfen & senden », « Jetzt senden ») non plus :
+// ils enverraient la file de CE compte depuis des yeux étrangers. Désarmer
+// n'est pas cacher : le bandeau dit toujours ce qui attend (lib/roles.js,
+// `maAnsichtSchreibrecht`, même mot que l'écran emprunté).
+export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
   const [offen, setOffen] = useState(0);
@@ -41,6 +48,37 @@ export default function OfflineLeiste() {
   // ============================================================
   const [fremd, setFremd] = useState([]);
   const [busy, setBusy] = useState(false);
+  // ============================================================
+  //  05.09.2026 · S41 — LE GESTE PARTAIT, ET PERSONNE NE DISAIT QU'IL AVAIT
+  //  ÉCHOUÉ.
+  //
+  //  MESURÉ à l'écran le 04.09, pendant une Ausgabe de matériel : le bandeau
+  //  annonce « 1 wartet auf dein OK (die Sitzung war abgelaufen …) », la
+  //  personne clique « Prüfen & senden » — et l'app la renvoie à « Profil
+  //  wählen ». Après reconnexion, le Bestand n'avait pas bougé et RIEN,
+  //  nulle part, n'avait dit que l'envoi n'était pas parti.
+  //
+  //  LA CAUSE — famille (ii), une valeur que personne ne lit.
+  //  `ausstandSendenIntern` (storage.js l. 906) NE JETTE PAS sur une session
+  //  morte : il appelle `sitzungTotMelden()`, s'arrête, et rend un résultat
+  //  parfaitement normal `{gesendet: 0, offen: 1, zurueckgehalten: 1}`. Le
+  //  `catch` de ce fichier n'était donc jamais atteint, et le chemin heureux
+  //  se contentait de `setOffen(r.offen)` — un chiffre qui ne bouge pas est
+  //  la façon la plus discrète de rater un envoi. La reconfirmation du
+  //  n°404-suite est un GESTE : un geste qui échoue doit le dire.
+  //
+  //  LA PHRASE EST CELLE QUI EXISTE DÉJÀ, mot pour mot, dans les six langues
+  //  et dans le module voisin qui a résolu le même silence (n°410-suite,
+  //  `VerwaltungBereich` l. 465 : « Nicht gesendet — die Sitzung war
+  //  abgelaufen. Die Eingabe wartet im Banner auf dein OK. »). Deux écrans,
+  //  un seul mot pour un seul fait.
+  //
+  //  ÉTROIT EXPRÈS : le drapeau ne se lève qu'après un GESTE de la personne,
+  //  jamais sur le rejeu automatique — un tunnel qui dure n'est pas un échec,
+  //  il repart seul, et le bandeau le dit déjà autrement. Il retombe dès que
+  //  la file bouge, pour ne pas survivre au fait qu'il raconte.
+  // ============================================================
+  const [nichtGesendet, setNichtGesendet] = useState(false);
 
   useEffect(() => {
     if (modus() !== "team") return undefined;
@@ -50,6 +88,9 @@ export default function OfflineLeiste() {
       // Une lecture ratée ne doit pas faire disparaître le bandeau : on garde
       // ce qu'on a déjà su, plutôt que d'annoncer « rien » par ignorance.
       try { setFremd(ausstehendeFremdeKonten()); } catch { /* file illisible */ }
+      // S41 : le mot de l'échec ne survit pas au fait. Dès que la file est
+      // vide, ce qui n'était pas parti est parti — la phrase n'a plus d'objet.
+      if (!ausstehendeSchreibungen().length) setNichtGesendet(false);
     };
     zaehlen();
     // n°166 — la file de la session PRÉCÉDENTE. `online` est un événement de
@@ -81,7 +122,11 @@ export default function OfflineLeiste() {
 
   const senden = async () => {
     setBusy(true);
-    try { const r = await ausstandSenden(); setOffen(r.offen); }
+    // S41 : `zurueckgehalten > 0` est le SEUL échec que ce mot décrit — une
+    // saisie que le serveur a refusée et qui ne repartira plus seule. Un
+    // simple tunnel rend `gesendet: 0` lui aussi, et n'est pas un échec :
+    // il repart tout seul, et le bandeau le dit déjà (« Kein Netz »).
+    try { const r = await ausstandSenden(); setOffen(r.offen); setNichtGesendet(r.zurueckgehalten > 0); }
     catch { /* toujours coupé — le bandeau reste */ }
     setBusy(false);
   };
@@ -94,6 +139,11 @@ export default function OfflineLeiste() {
       const r = await ausstandSenden();
       setOffen(r.offen);
       setWartend(ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung).length);
+      // S41 : la personne a RELU et dit oui. Si le serveur retient encore,
+      // elle doit l'apprendre ici — pas le découvrir à un chiffre qui n'a
+      // pas bougé, ni sur l'écran de choix de profil où la session morte
+      // vient de la renvoyer.
+      setNichtGesendet(r.zurueckgehalten > 0);
     } catch { /* toujours coupé — le bandeau reste */ }
     setBusy(false);
   };
@@ -126,6 +176,13 @@ export default function OfflineLeiste() {
         <span className="off-wartend">
           <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {tt("(die Sitzung war abgelaufen, als du sie eingegeben hast)")}
         </span>}
+      {/* S41 : le geste a échoué, et il le dit ici — le même mot que le
+          module Verwaltung emploie pour le même fait (n°410-suite). La classe
+          est celle du voisin : rien de neuf à styler pour dire une vérité. */}
+      {nichtGesendet &&
+        <span className="off-wartend" role="alert">
+          ⛔ <b>{tt("Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.")}</b>
+        </span>}
       {fremd.map((f) => (
         <span key={f.konto} className="off-fremd">
           <b>{f.anzahl}</b> {f.anzahl === 1
@@ -133,10 +190,10 @@ export default function OfflineLeiste() {
             : tt("Einträge sind auf einem anderen Konto geparkt")} — {tt("sie gehen erst mit dessen nächster Anmeldung raus.")}
         </span>))}
       {online && wartend > 0 &&
-        <button className="off-btn" disabled={busy} onClick={bestaetigen}>
+        <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={bestaetigen}>
           {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
       {online && offen > 0 &&
-        <button className="off-btn" disabled={busy} onClick={senden}>
+        <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={senden}>
           {busy ? tt("Wird gesendet …") : tt("Jetzt senden")}</button>}
     </div>
   );

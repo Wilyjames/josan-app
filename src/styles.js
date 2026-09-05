@@ -75,6 +75,9 @@ input,select,textarea{font-family:inherit}
 .sm{padding:9px 13px;font-size:var(--fs-sm)}
 .linkbtn{background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-sm);padding:0}
 .linkbtn.mt{margin-top:10px}
+/* 05.09 : ✎ / 🗑 dans l'en-tête d'une fiche (Dokumente & Scheine) mesuraient
+   15 × 51 px au pouce (a9-r07, loi L2 : 44 px). La cible grandit, la ligne non. */
+.kf-item-h .linkbtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-10px 0;padding:0 4px}
 .iconbtn{background:${C.shell3};border:none;color:#B9C2CC;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center}
 .mini{background:${C.shell3};border:none;color:#C6CDD6;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-lg)}
 .mini.danger{color:#E3A0A0}.mini:hover{background:#2A3140}
@@ -3919,7 +3922,10 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .wax-tagst.st-abgelehnt{color:${C.red};border-color:${C.red}}
 .wax-tagst.st-offen{opacity:.65}
 .fuss-warte{margin:6px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);background:color-mix(in srgb,${C.amber} 18%,transparent);color:${C.amber}}
-.fuss-warte-halt{color:${C.red}}
+/* 05.09 : « verweigert — wartet auf dein OK » est une ATTENTE, pas une faute :
+   ambre, comme tout ce qui attend un geste (a9-r22 : aucune boîte rouge sur
+   l'écran du rapprochement — le module signale, il ne tranche pas). */
+.fuss-warte-halt{color:${C.amber}}
 .fuss-fremd{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--slate) 16%,transparent);opacity:.9}
 .fuss-konto{font-family:var(--jf-mono);font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---- 04.09.2026 (05 h 40), session — classes rendues par les constructeurs de la ronde 7 (css_manquant) ---- */

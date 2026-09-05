@@ -40,9 +40,18 @@ const CHERCHE_PRUEFUNG = () => {
     .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
     .map((e) => ({ t: (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 40) }))
     .filter((x) => x.t);
-  const cible = [...document.querySelectorAll("button, [role=button]")]
-    .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
-    .find((e) => /pr[üu]fung/i.test(e.innerText || "") || /🔍/.test(e.innerText || ""));
+  // 05.09 : depuis S68 (nuit des 100 scenarios) CHAQUE ligne du Datencenter porte
+  // un bouton « 🔍 Prüfen » (DokumentPruefDialog) — la loupe seule ne designe
+  // plus le rapprochement. Le panneau, c'est la SECTION dont le titre est
+  // « PRÜFUNG » (DokumentPruefung.jsx) ; on ouvre son onglet « Dubletten » s'il
+  // existe, sinon son premier onglet.
+  const sichtbar = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const sektion = [...document.querySelectorAll("section.sec")]
+    .find((s) => /^pr[üu]fung$/i.test(((s.querySelector(".sec-t") || {}).innerText || "").replace(/\s+/g, " ").trim()));
+  const onglets = sektion ? [...sektion.querySelectorAll(".sec-h button")].filter(sichtbar) : [];
+  const cible = onglets.find((e) => /dubletten/i.test(e.innerText || "")) || onglets[0]
+    || [...document.querySelectorAll("button, [role=button]")].filter(sichtbar)
+      .find((e) => /pr[üu]fung/i.test(e.innerText || "") && !/pr[üu]fen/i.test(e.innerText || ""));
   if (cible) { cible.scrollIntoView({ block: "center" }); cible.click(); }
   return { ouvert: !!cible, libelle: cible ? (cible.innerText || "").replace(/\s+/g, " ").trim() : null,
     boutons_lus: vus.slice(0, 40) };

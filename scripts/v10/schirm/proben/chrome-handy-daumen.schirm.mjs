@@ -340,6 +340,17 @@ export const probe = {
   nom: "chrome-handy-daumen",
   braucht: "sitzung",
   origine: "n°382 (poursuite) — le chrome du telephone hors du Lohn",
+  // 05.09 (S32, nuit des 100 scenarios) : la fonction serveur `admin-accounts`
+  // repond 401 a un master dont la session lit et ecrit app_state sans faute —
+  // cause SERVEUR (supabase/functions/admin-accounts), redeploiement = geste
+  // de Wilfrid. L'ecran ne ment plus (la liste des acces n'est plus videe),
+  // mais le navigateur journalise toute reponse non-2xx : ce 401 est ATTENDU
+  // ici, et compte pour un, jamais plus.
+  konsoleErwartet: {
+    muster: [/Failed to load resource.*status of 401.*admin-accounts|admin-accounts.*401/],
+    warum: "S32 : admin-accounts repond 401 (cause serveur, a redeployer par Wilfrid) — l'ecran le porte sans mentir",
+    hoechstens: 1,
+  },
   joue: async (page, o) => {
     // 03.09.2026 — LA RESTAURATION DU SOL PASSE EN `finally`. Cette sonde
     // RESSERRE le navigateur a 375 px, et le rendait a 1440x900 par la
