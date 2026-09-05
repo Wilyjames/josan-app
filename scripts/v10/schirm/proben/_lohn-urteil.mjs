@@ -135,7 +135,9 @@ export function jugeKatalogZelle(cellule, grundlohn, libelleFonction) {
       motif: `taux explicite « ${cellule.valeur} » — l'app rend le libellé « ${cellule.title} », comme promis (App.jsx n°133)`,
     };
   }
-  const m = String(cellule.title || "").match(/([\d,]+)\s*€\s*([+−])\s*([\d,]+)\s*€\s*=\s*([\d,]+)\s*€\/h/);
+  // 05.09 : le title nomme ses parts (« 18 € geerbt + 0 € Ausgangswert = 18 €/h »,
+  // « … eigen … ») — un mot entre le montant et le signe ne change rien aux nombres.
+  const m = String(cellule.title || "").match(/([\d,]+)\s*€(?:\s*\p{L}+)?\s*([+−])\s*([\d,]+)\s*€(?:\s*\p{L}+)?\s*=\s*([\d,]+)\s*€\/h/u);
   if (!m) return { code: cellule.code, ok: false, genre: "heritee", motif: `title illisible: "${cellule.title}"` };
   const nb = (s) => Number(String(s).replace(",", "."));
   const base = nb(m[1]);

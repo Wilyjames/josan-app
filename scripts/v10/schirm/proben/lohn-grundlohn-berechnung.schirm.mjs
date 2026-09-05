@@ -126,7 +126,12 @@ const zahl = (t) => {
 //  ROUGE un écran juste. Une seule lecture, ici, rend les TROIS nombres et le
 //  signe ; les deux branches (semis neuf / déjà posé) s'en servent.
 // ------------------------------------------------------------
-const ZERLEGUNG = /(-?[\d.,]+)\s*€\s*([+−-])\s*([\d.,]+)\s*€\s*=\s*(-?[\d.,]+)\s*€\/h/;
+// 05.09 (nuit des 100 scenarios, Q15 « la provenance visible ») : le title
+// NOMME chaque part — « 15 € geerbt + 3,5 € eigen = 18,5 €/h », ou
+// « … + 0 € Ausgangswert … » pour une part qui vient du catalogue. Un mot
+// entre le montant et le signe ne change ni les trois nombres ni le signe :
+// la lecture les tolere, sans les exiger.
+const ZERLEGUNG = /(-?[\d.,]+)\s*€(?:\s*\p{L}+)?\s*([+−-])\s*([\d.,]+)\s*€(?:\s*\p{L}+)?\s*=\s*(-?[\d.,]+)\s*€\/h/u;
 function zerlegungLesen(title) {
   const m = ZERLEGUNG.exec(String(title ?? ""));
   if (!m) return null;

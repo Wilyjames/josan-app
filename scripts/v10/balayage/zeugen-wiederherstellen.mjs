@@ -333,13 +333,44 @@ async function schluesselAnlegen(jeton, ref, key, value) {
 
 const main = async () => {
   const a = process.argv.slice(2);
-  const inconnu = a.find((x) => !["--anwenden", "--pruefen", "--wochen"].includes(x));
-  if (inconnu) throw new Error(`drapeau inconnu « ${inconnu} » — cet outil n'accepte que --pruefen (defaut), --wochen (lecture : la forme des semaines) ou --anwenden`);
+  const inconnu = a.find((x) => !["--anwenden", "--pruefen", "--wochen", "--sol"].includes(x));
+  if (inconnu) throw new Error(`drapeau inconnu « ${inconnu} » — cet outil n'accepte que --pruefen (defaut), --wochen (lecture : la forme des semaines), --sol (le sol canonique des taux) ou --anwenden`);
   const anwenden = a.includes("--anwenden");
   const wochen = a.includes("--wochen");
+  const sol = a.includes("--sol");
   const jeton = jetonLesen(), ref = refLesen();
   console.log(`projet ${ref.slice(0, 4)}… · mode ${anwenden ? "--ANWENDEN (la base sera ECRITE)" : "--pruefen (aucune ecriture)"}`);
   console.log("TEMOINS DE MESURE · RESTAURATION — decision de Wilfrid du 05.09.2026 : les 9 reviennent, et restent.");
+
+  // --sol : LE SOL CANONIQUE DES TAUX (schirm/semis-soll.mjs, n°431). La photo
+  // du 04.09 19 h 30 a fige une SALISSURE d'instrument (une sonde coupee par
+  // la Porte abattue a 3003 s n'avait pas rendu son sol : « 150 SA »: 1 sur
+  // P-R01-GERING36, temoin d'heritage pur) et la restauration l'a remise telle
+  // quelle. Ici : le Grundlohn de chaque temoin R01 revient a GRUNDLOHN_SOLL,
+  // et GERING36 ne porte AUCUN taux explicite par code. Rien d'autre ne bouge.
+  if (sol) {
+    const { GRUNDLOHN_SOLL } = await import("../schirm/semis-soll.mjs");
+    const g = await schluesselLesen(jeton, ref, [STAMMDATEN_KEY, LOHNSAETZE_KEY]);
+    const sd = alsObjekt(jsonOderNull(g[STAMMDATEN_KEY] && g[STAMMDATEN_KEY].value));
+    const ls = alsObjekt(jsonOderNull(g[LOHNSAETZE_KEY] && g[LOHNSAETZE_KEY].value));
+    const loehne = { ...alsObjekt(ls.loehne) };
+    const zeilen = [];
+    for (const m of alsListe(sd.mitarbeiter)) {
+      if (!m || !(m.name in GRUNDLOHN_SOLL)) continue;
+      const alt = alsObjekt(loehne[m.id]);
+      const neu = m.name === "P-R01-GERING36" ? { std: Number(GRUNDLOHN_SOLL[m.name]) } : { ...alt, std: Number(GRUNDLOHN_SOLL[m.name]) };
+      if (JSON.stringify(alt) !== JSON.stringify(neu)) { loehne[m.id] = neu; zeilen.push(`${m.name} : ${JSON.stringify(alt)} → ${JSON.stringify(neu)}`); }
+    }
+    console.log(`\n── SOL CANONIQUE DES TAUX : ${zeilen.length} temoin(s) a remettre`);
+    for (const z of zeilen) console.log("   ± " + z);
+    if (!zeilen.length || !anwenden) { console.log(anwenden ? "rien a ecrire." : "\n--pruefen : rien n'a ete ecrit. Relancer avec --sol --anwenden pour appliquer."); return; }
+    schreibenErlaubt = true;
+    const ts = new Date().toISOString().replace(/[:.]/g, "-");
+    await schluesselAnlegen(jeton, ref, `${MEIN_PRAEFIX}:${LOHNSAETZE_KEY}:sol:${ts}`, g[LOHNSAETZE_KEY].value);
+    await schluesselSchreiben(jeton, ref, LOHNSAETZE_KEY, JSON.stringify({ ...ls, loehne }), g[LOHNSAETZE_KEY].version);
+    console.log(`FAIT : ${LOHNSAETZE_KEY} reecrite (sauvegarde ${MEIN_PRAEFIX}:${LOHNSAETZE_KEY}:sol:${ts}).`);
+    return;
+  }
 
   const alle = await backupsLesen(jeton, ref);
   const backups = aeltesteJeClef(alle);
