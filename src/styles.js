@@ -2227,6 +2227,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-item.blau{border-left-color:${C.blue}}
 .kf-item-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .kf-item-t{font-size:var(--fs-md);min-width:0;overflow-wrap:anywhere} /* F2 */
+/* 05.09 (20 h 30) — URGENCE DE WILFRID : « Eskalation et Radar, les Öffnen ne sont pas alignes ». La liste
+   partage .kf-item-h (flex-wrap:wrap) : un titre long renvoyait le bouton a la ligne, tantot a droite, tantot
+   dessous. Sous .esk-liste l en-tete ne se plie plus : le titre se plie DANS sa colonne, le bouton reste dans
+   la sienne, a droite, a la meme largeur minimale sur chaque ligne. Les autres listes ne bougent pas. */
+.esk-liste .kf-item-h{flex-wrap:nowrap;align-items:center}
+.esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
+.esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
 .kf-item-g{font-size:var(--fs-sm);color:${C.slate};font-style:italic}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:${C.body}}

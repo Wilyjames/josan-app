@@ -357,7 +357,7 @@ function KoordCockpit({ ko, kz, istErreichbar, goto, toast, akteur }) {
           <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({esk.length})</span></div>
         <div className="sec-b">
           {!esk.length && <div className="okrow">✓ <span>{tt("Keine Eskalation — alles im grünen Bereich.")}</span></div>}
-          <div className="kf-liste">
+          <div className="kf-liste esk-liste">
             {esk.map((e, i) => (
               <div key={i} className={"kf-item " + e.schwere}>
                 <div className="kf-item-h">
