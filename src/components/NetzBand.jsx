@@ -69,8 +69,8 @@ export default function NetzBand() {
       style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 9800,
         background: "#334155", color: "#fff", padding: "8px 14px",
         display: "flex", gap: 8, alignItems: "center", justifyContent: "center",
-        flexWrap: "wrap", fontSize: 14, lineHeight: 1.4,
-        fontFamily: "var(--jf, system-ui, sans-serif)" }}>
+        flexWrap: "wrap", fontSize: "var(--fs-md, 13px)", lineHeight: 1.4,
+        fontFamily: "inherit" }}>
       <b style={{ fontWeight: 900 }}>{tt("Kein Netz")}</b>
       <span>{tt("Du siehst zuletzt geladene Daten.")}</span>
     </div>

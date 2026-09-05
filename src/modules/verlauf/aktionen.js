@@ -539,6 +539,10 @@ export const AKTION_LABEL = {
   //  l'historique ressuscité).
   // ----------------------------------------------------------
   anschlag_geaendert: "Aushang geändert",
+  // 05.09 — S35 (régime documentaire) et S68 (demande au porteur) : les deux
+  // codes sont nés dans la nuit des 100 scénarios, K-1676 ② les a réclamés.
+  dokumentregel_geaendert: "Dokumentregel geändert",
+  unterlage_angefordert: "Unterlage angefordert",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",

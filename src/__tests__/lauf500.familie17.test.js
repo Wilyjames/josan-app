@@ -101,7 +101,9 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   it("les dix-neuf domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","kosten","entscheidung","lohn","lohn_abzuege","lohn_export"]);
+    // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
+    // est un DROIT réglable, plus un effet de bord d'`allTopics` ; 21 domaines.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","lohn","lohn_abzuege","lohn_export"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

@@ -1,98 +1,58 @@
 {
-  "joue_le": "2026-09-04T17:19:12.868Z",
+  "joue_le": "2026-09-04T23:57:18.543Z",
   "mode": "DEPLOY",
   "etapes": [
     {
-      "nom": "P1 eslint (137 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
+      "nom": "P1 eslint (328 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
       "ok": true,
       "exit": 0,
-      "duree_s": 70,
+      "duree_s": 91,
       "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
     },
     {
       "nom": "P2 vitest (suite complète)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 212,
-      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  1196 passed (1196)\n      Tests  15844 passed (15844)\n   Start at  19:20:25\n   Duration  209.40s (transform 34.95s, setup 0ms, import 406.61s, tests 131.87s, environment 199ms)",
-      "bilanz": "Tests 15844 passed (15844)"
-    },
-    {
-      "nom": "P3 build",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 4,
-      "queue": "> josan-app@0.0.0 build\n> vite build && node scripts/sw-version.mjs\nvite v8.1.4 building client environment for production...\n\u001b[2K\rtransforming...✓ 815 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                     9.71 kB │ gzip:   3.49 kB\ndist/assets/pdf.worker.min-CHFwMXne.mjs         1,262.39 kB\ndist/assets/pdf.worker.min-C8Ts8bNu.js              0.06 kB │ gzip:   0.08 kB\ndist/assets/typeof-B5XbjTb1.js                      0.27 kB │ gzip:   0.16 kB\ndist/assets/kontakt-BjrIVMlX.js                     0.29 kB │ gzip:   0.19 kB\ndist/assets/baustellen-adresse-CMGpjStV.js          0.34 kB │ gzip:   0.23 kB\n  … 96 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/lohn/components/LohnBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/lohn/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/todo/components/TodoEcke.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/components/TeamleiterBereich.jsx, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/koordination/components/TeamleiterBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/koordination/components/GfCockpit.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/koordination/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/notation/components/StellungnahmeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/notation/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/diagnose/components/DiagnoseView.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/diagnose/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/antraege/components/SonstigeAntraegeBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/antraege/components/MaSonstigeAntraege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk."
-    },
-    {
-      "nom": "P4 l'Œil (matrice vs référentiel)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 9,
-      "queue": "OEIL: sol PROPRE — vite preview 18688 sur http://localhost:4173.\n  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
-    },
-    {
-      "nom": "P5 SCHIRM (ticket local)",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 1349,
-      "queue": "  fenetre : REELLE (non headless) — le coffre colle au clavier depuis le presse-papiers de Windows, que Chrome headless ne lit pas (collage mesure a 0 signe, 03.09)\n  profil : connexion DANS LA FENETRE (coffre) — couloir « PORTE-P5 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)\n  profil : porte « Profil wählen » rencontree — clic sur « Administrator » RENDU\n  profil : apres connexion, l'ecran dit « angemeldet » — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-PORTE-P5\n  profil : session VIVANTE a l'ECRAN (etat « angemeldet » apres 0 s sur 150 s accordees) — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : le jeton du disque dit « absent » — aucune cle sb-<ref>-auth-token portant un access_token non vide [n°379 : il ne decide rien]\n  vert  a9-r01-lohn-monat-themen  41/41 assertions\n  vert  a9-r02-ln-oeil  15/15 assertions\n  vert  a9-r04-abwesenheiten-oeil  15/15 assertions\n  vert  a9-r06-ma-ansicht-serrure  12/12 assertions\n  vert  a9-r07-dokumente-matrix  14/14 assertions\n  … 52 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n  vert  m8-k0358-clause28-loeschbestaetigung  13/13 assertions\n  vert  m8-k1541-n429-stammdaten-verwaltung  10/10 assertions\n  vert  m9-k0336-convergence-ecriture-echouee  16/16 assertions · 1 refus attendus absorbes\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P5.json\nSCHIRM: quota de sortie — 73 chargement(s) de l'app pour ce tour (61 sonde(s) ont charge, 1 pour la page de garde) — soit ~584/jour au battement de 180 min du couloir A, plus un tour par build neuf.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
-    },
-    {
-      "nom": "P6a deploy-guard",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 0,
-      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
-    },
-    {
-      "nom": "P6b wrangler deploy",
-      "ok": true,
-      "exit": 0,
-      "duree_s": 33,
-      "queue": " ⛅️ wrangler 4.129.0\n────────────────────\n🌀 Building list of assets...\n✨ Read 97 files from the assets directory C:\\Users\\wilfr\\josan-app\\dist\n🌀 Starting asset upload...\n🌀 Found 32 new or modified static assets to upload. Proceeding with upload...\n+ /assets/dienste--JKZGzWt.js\n+ /assets/hooks-BIpuGL4Z.js\n+ /assets/backendFlag-B4_ynAet.js\n+ /assets/MaterialLage-BCrpieM3.js\n+ /index.html\n+ /sw.js\n  … 24 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n+ /assets/repository-ZyYs0y9J.js\n+ /assets/schichtTor-DWQ-YIsz.js\nUploaded 11 of 32 assets\nUploaded 21 of 32 assets\nUploaded 32 of 32 assets\n✨ Success! Uploaded 32 files (63 already uploaded) (5.90 sec)\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (15.70 sec)\nDeployed josan-app triggers (7.01 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: ed11a4e3-2c99-4bec-87b5-71a04e22d65c"
-    },
-    {
-      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
       "ok": false,
       "exit": 1,
-      "duree_s": 1437,
-      "queue": "  profil : porte « Profil wählen » rencontree — clic sur « Administrator » RENDU\n  profil : C:\\Users\\wilfr\\JosanV10\\profil\n  profil : session VIVANTE a l'ECRAN (etat « angemeldet » apres 4.4 s sur 150 s accordees) — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : le jeton du disque dit « vivant » (jusqu'au 2026-09-04T18:47:13.000Z) — jeton encore valide [n°379 : il ne decide rien]\n  vert  a9-r01-lohn-monat-themen  41/41 assertions\n  vert  a9-r02-ln-oeil  15/15 assertions\n  vert  a9-r04-abwesenheiten-oeil  15/15 assertions\n  vert  a9-r06-ma-ansicht-serrure  12/12 assertions\n  vert  a9-r07-dokumente-matrix  14/14 assertions\n  vert  a9-r08-wochenplan-oeil  14/14 assertions\n  vert  a9-r09-unbestaetigt-board  11/11 assertions\n  vert  a9-r10-durchfuehrung-oeil  12/12 assertions\n  … 51 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n  vert  m8-k0358-clause28-loeschbestaetigung  13/13 assertions\n  vert  m8-k1541-n429-stammdaten-verwaltung  10/10 assertions\n  vert  m9-k0336-convergence-ecriture-echouee  16/16 assertions · 1 refus attendus absorbes\n  vert  netzwerk-ohne-sitzung  26/26 assertions · 169 refus attendus absorbes\nSCHIRM: ROUGE (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-PORTE-P7.json\nSCHIRM: quota de sortie — 73 chargement(s) de l'app pour ce tour (61 sonde(s) ont charge, 1 pour la page de garde) — soit ~584/jour au battement de 180 min du couloir A, plus un tour par build neuf.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.\nWarning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided."
+      "duree_s": 459,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n ❯ src/__tests__/design.schrift-einheitlich.test.js (8 tests | 2 failed) 105ms\n     × aucun module ne redéclare une pile de polices à la main 12ms\n     × aucun écran ne pose une taille hors de l'échelle 86ms\n ❯ src/__tests__/design.klassen-existieren.test.js (1 test | 1 failed) 195ms\n     × aucun écran n'utilise une classe qui n'a jamais été définie 192ms\n ❯ src/__tests__/n163-die-glocke-spricht-die-sprache-des-lesers.test.js (12 tests | 1 failed) 209ms\n     × ⑫ la DETTE est nommée — et aucun titre muet NOUVEAU ne peut s'ajouter 192ms\n ❯ src/modules/chat/__tests__/agenten-axe-r16-a8-langues-argent-et-frontieres.test.js (19 tests | 1 failed) 88ms\n     × les deux ecrans du Schwarzes Brett aussi — le meme garde, sur toute la surface du lieu 14ms\n ❯ src/__tests__/interaktion.notif-ziele-existent.test.js (4 tests | 1 failed) 32ms\n     × aucun `ziel: { tab: … }` ne désigne un onglet inexistant 17ms\n  … 622 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n+ [\n+   \"dokumentregel_geaendert\",\n+   \"unterlage_angefordert\",\n+ ]\n ❯ src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js:41:55\n     39|   it(\"② CHAQUE code émis par le dépôt a son libellé allemand\", () => {\n     40|     const ohne = BALAYAGE.codes.filter((c) => !AKTION_LABEL[c]);\n     41|     expect(ohne, `sans libellé : ${ohne.join(\", \")}`).toEqual([]);\n       |                                                       ^\n     42|   });\n     43|\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯",
+      "rote_bancs": [
+        "src/__tests__/design.klassen-existieren.test.js",
+        "src/__tests__/design.schrift-einheitlich.test.js",
+        "src/__tests__/i18n.coverage.test.js",
+        "src/__tests__/i18n.logik.test.js",
+        "src/__tests__/interaktion.notif-ziele-existent.test.js",
+        "src/__tests__/interaktion.planbar-regel.test.js",
+        "src/__tests__/lauf500.familie17.test.js",
+        "src/__tests__/n163-die-glocke-spricht-die-sprache-des-lesers.test.js",
+        "src/__tests__/szenario.13-mitarbeiter-untereinander.test.js",
+        "src/modules/chat/__tests__/agenten-axe-r16-a8-langues-argent-et-frontieres.test.js",
+        "src/modules/notifications/__tests__/agenten-bauD-glocke-brett-chat-fragen.test.js",
+        "src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js"
+      ],
+      "rote_bancs_mit_prozess": [
+        "src/__tests__/i18n.logik.test.js",
+        "src/__tests__/interaktion.planbar-regel.test.js"
+      ],
+      "bilanz": "Tests 21 failed | 16366 passed (16387)",
+      "reprise": {
+        "motif": "l'arbre a bouge pendant la mesure (1 fichier(s))",
+        "verdict_apres": "ROUGE",
+        "attribution": "UNSICHER",
+        "gewandert": [
+          "scripts/v10/schirm/proben/_s100v3-confirm-gemeinsam.mjs"
+        ],
+        "attribution_grund": "l'arbre avait bouge pendant le PREMIER lancer, mais il s'est tenu tranquille pendant la reprise : le verdict du second lancer ne s'explique donc pas par le mouvement du sol (K-1744)"
+      }
     }
   ],
   "verdict": "ROUGE",
   "p4_boden": {
     "eigen": false,
-    "grund": "P4 ne prend plus de sol (K-1803) : l'Œil monte le sien sur un port libre et l'abat dans son finally — le serveur que la Porte montait sur 4173 n'etait plus repris par personne depuis K-1741"
+    "grund": "P4 pas atteinte a ce lauf (marche anterieure rouge, ou marche sautee) — aucun sol n'a ete pris"
   },
   "perimeter": {
     "anker": "035690e5122bd9835b66ff18d1bed28c60783966",
-    "dateien": 155
+    "dateien": 477
   },
-  "p5_profil": {
-    "couloir": "PORTE-P5",
-    "chemin": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-PORTE-P5",
-    "ohne_sitzung": true
-  },
-  "schirm_befund": [
-    {
-      "marche": "P5",
-      "attribution": "SUR",
-      "rapport": "SCHIRM-PORTE-P5.json",
-      "mode": "LOKAL",
-      "joue_le": "2026-09-04T17:24:08.919Z",
-      "gespielt": 61,
-      "uebersprungen": []
-    },
-    {
-      "marche": "P7",
-      "attribution": "SUR",
-      "rapport": "SCHIRM-PORTE-P7.json",
-      "mode": "PRODUKTION",
-      "joue_le": "2026-09-04T17:47:11.381Z",
-      "gespielt": 61,
-      "uebersprungen": []
-    }
-  ],
   "commit_gruen": "035690e5122bd9835b66ff18d1bed28c60783966"
 }

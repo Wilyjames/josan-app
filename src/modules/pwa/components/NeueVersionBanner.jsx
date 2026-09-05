@@ -101,7 +101,7 @@ export default function NeueVersionBanner({ nav = null, fenster = null }) {
         boxShadow: "0 10px 30px rgba(0,0,0,.28)", font: "600 13px/1.45 system-ui,sans-serif",
       }}
     >
-      <span style={{ fontSize: 16 }} aria-hidden="true">⬆</span>
+      <span style={{ fontSize: "var(--fs-xl)" }} aria-hidden="true">⬆</span>
       <span style={{ flex: "1 1 220px" }}>
         {tt("Neue Version verfügbar")}
         <span style={{ display: "block", fontWeight: 400, opacity: 0.8 }}>

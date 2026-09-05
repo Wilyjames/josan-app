@@ -2225,9 +2225,10 @@ export async function dokumentRegelSetzen(regel, {
   try {
     const S = await kv.uebersicht();
     const mitarbeiter = (sd.mitarbeiter || []);
-    const args = [mitarbeiter, S.maDokumente, S.dokumentTypen, S.maFunktionen, jetzt];
-    const vorId = new Set(nichtPlanbar(...args, sd).map((x) => x.id));
-    neuGesperrt = nichtPlanbar(...args, sdNeu).filter((x) => !vorId.has(x.id));
+    // Le réglage se passe EN CLAIR (interaktion.planbar-regel compte les
+    // arguments de chaque appel) : d'abord l'ancien, puis le nouveau.
+    const vorId = new Set(nichtPlanbar(mitarbeiter, S.maDokumente, S.dokumentTypen, S.maFunktionen, jetzt, sd).map((x) => x.id));
+    neuGesperrt = nichtPlanbar(mitarbeiter, S.maDokumente, S.dokumentTypen, S.maFunktionen, jetzt, sdNeu).filter((x) => !vorId.has(x.id));
   } catch (err) { console.warn("[verwaltung] Dokumentregel — wer neu gesperrt ist", err); }
   for (const m of neuGesperrt) {
     try {
@@ -2240,7 +2241,9 @@ export async function dokumentRegelSetzen(regel, {
         id: "nicht-planbar:" + neu + ":" + m.id,
         titel: "Nicht planbar — Nachweis fehlt",
         text: (m.gruende || []).map((g) => g.typName).filter(Boolean).join(", "),
-        ziel: { tab: "konto" } });
+        // « profil » : l'onglet Mitarbeiter qui porte sa Personalakte et ses
+        // Nachweise — « konto » n'existe pas (interaktion.notif-ziele-existent).
+        ziel: { tab: "profil" } });
     } catch (err) { console.warn("[verwaltung] Glocke nicht_planbar", err); }
   }
   await spure({ aktion: "dokumentregel_geaendert", ref: "dokumentregel",

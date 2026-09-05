@@ -342,7 +342,10 @@ describe("Szenario 13C — entre Mitarbeiter : les cloisons", () => {
     // ⑥ les annonces ciblées suivent leur audience
     const { anschlag } = await anschlaegeRepository.erstellen({
       titel: "Nur für Sakras", text: "LN-Regel", zielgruppe: ["sakra"],
-      von: "LN-Management", vonRolle: "lnb",
+      // 05.09 (S72) : le Brett est un droit (SCHREIB_BEREICHE.anschlaege) et
+      // « lnb » n'y figure pas — l'Einsatzleitung publie, le banc mesure
+      // toujours la même chose : l'audience, pas l'auteur.
+      von: "Einsatzleitung", vonRolle: "einsatzleiter",
     });
     const store = await anschlaegeRepository.list();
     const fuerSakra = anschlaegeFuer(store, leserTokens({ istSakra: true }));

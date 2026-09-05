@@ -32,17 +32,38 @@ async function roleOuAdmin(page, o, cle, roleLabel) {
   return { role: `Administrator (substitue ${roleLabel} — tuile absente)`, tuiles: r.tuiles };
 }
 
+// Scope AU PANNEAU MONATSABSCHLUSS (.sec dont .sec-t contient le titre) —
+// une lecture sur `document.querySelectorAll("*")` non scopee attrapait le
+// <style>{CSS}</style> injecte par AuthGate.jsx (textContent d'un <style>
+// contient le mot « offen » dans un commentaire CSS non lie) : defaut
+// d'INSTRUMENT du premier passage, corrige ici, jamais un defaut d'app.
+async function panneauMonatsabschlussTexte(page) {
+  return page.evaluate(() => {
+    const titres = [...document.querySelectorAll(".sec-t")];
+    const t = titres.find((e) => /MONATSABSCHLUSS/i.test(e.textContent || ""));
+    const sec = t && t.closest("section.sec");
+    return sec ? (sec.innerText || "").replace(/\s+/g, " ").trim().slice(0, 400) : null;
+  });
+}
+
 async function lireEtatMois(page) {
   return page.evaluate(() => {
-    const el = [...document.querySelectorAll("*")].find((e) => /abgeschlossen|geschlossen|offen/i.test(e.textContent || "") && e.children.length < 3);
-    return el ? (el.textContent || "").trim().slice(0, 200) : null;
+    const titres = [...document.querySelectorAll(".sec-t")];
+    const t = titres.find((e) => /MONATSABSCHLUSS/i.test(e.textContent || ""));
+    const sec = t && t.closest("section.sec");
+    const chip = sec && sec.querySelector(".sec-h .wchip");
+    return chip ? (chip.textContent || "").trim().slice(0, 120) : (sec ? "panneau present, aucun chip d'etat (mois clos sans chip ?)" : null);
   });
 }
 
 async function lireBoutonReouverture(page) {
-  return page.evaluate(() => [...document.querySelectorAll("button")]
-    .map((b) => (b.innerText || "").trim())
-    .find((t) => /wieder ?[öo]ffnen|erneut ?[öo]ffnen/i.test(t)) || null);
+  return page.evaluate(() => {
+    const titres = [...document.querySelectorAll(".sec-t")];
+    const t = titres.find((e) => /MONATSABSCHLUSS/i.test(e.textContent || ""));
+    const sec = t && t.closest("section.sec");
+    const btns = sec ? [...sec.querySelectorAll("button")] : [];
+    return btns.map((b) => (b.innerText || "").trim()).find((s) => /wieder ?[öo]ffnen|erneut ?[öo]ffnen/i.test(s)) || null;
+  });
 }
 
 export const probe = {
@@ -70,7 +91,7 @@ export const probe = {
       // Pas d'assertion sur la PRESENCE du bouton ici : le droit `abschluss`
       // n'est pas elargi par cette correction (schreibRechte standard =
       // master/chefin/lohn seuls, roles.js). Le fait est SEULEMENT constate.
-      o.mesure("s79c_teamleiter_corps_extrait", (await corpsTexte(page)).slice(0, 400));
+      o.mesure("s79c_teamleiter_panneau_texte", await panneauMonatsabschlussTexte(page));
     }
 
     // ---- (2) TEMOIN — meme ecran, sous Administrator (porte `abschluss`

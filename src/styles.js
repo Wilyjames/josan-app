@@ -2188,6 +2188,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .off-leiste{position:sticky;top:0;z-index:9800;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
   padding:7px 14px;color:#fff;font-size:var(--fs-sm);line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 .off-leiste b{font-weight:900;letter-spacing:.01em}
+.off-alt{opacity:.92}
 .off-punkt{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.92);flex:none;
   animation:offPuls 1.6s ease-in-out infinite}
 @keyframes offPuls{0%,100%{opacity:1}50%{opacity:.35}}

@@ -46,13 +46,31 @@ export const probe = {
     const navBest = await naviZu(page, o, "KOMMUNIKATION", "Bestätigungen");
     o.ok(navBest.ok, `${cle} : ecran « KOMMUNIKATION > Bestätigungen » atteint sous ${rEl.role}${navBest.ok ? "" : ` — ${navBest.grund}`}`);
 
-    // ---- LE CONTROLE OFFLINE REEL — meme geste que le 04.09.
+    // ---- DIAGNOSTIC D'INSTRUMENT (voie4, avant le controle) — CDP
+    // Network.emulateNetworkConditions(offline) dispatche-t-il vraiment
+    // l'evenement DOM 'offline', et navigator.onLine bascule-t-il, SANS
+    // reload (sur le document deja charge) ? Necessaire pour trancher si
+    // un bandeau absent est un defaut d'app ou une limite de l'instrument.
     await naviZu(page, o, "PLANUNG", "Wochenplan");
+    await page.evaluate(() => { window.__s85diag = { onLineAvant: navigator.onLine, offlineEvt: false, onLineApresEvt: null };
+      window.addEventListener("offline", () => { window.__s85diag.offlineEvt = true; window.__s85diag.onLineApresEvt = navigator.onLine; }, { once: true }); });
+    await page.setOfflineMode(true);
+    await new Promise((r) => setTimeout(r, 1500));
+    const diagSansReload = await page.evaluate(() => window.__s85diag).catch(() => null);
+    o.mesure(`${cle}_diag_instrument_sans_reload`, diagSansReload);
+    await page.setOfflineMode(false);
+    await new Promise((r) => setTimeout(r, 300));
+
+    // ---- LE CONTROLE OFFLINE REEL — meme geste que le 04.09.
     await page.setOfflineMode(true);
     o.mesure(`${cle}_offline_pose`, true);
     let etatOffline = null;
     try {
       await page.reload({ waitUntil: "domcontentloaded", timeout: 20000 }).catch(() => {});
+      // RE-APPLICATION — un reload peut faire naitre un nouveau contexte de
+      // rendu ; on repose l'emulation offline dessus, au cas ou elle ne
+      // suivait pas seule (diagnostic d'instrument, jamais une invention).
+      await page.setOfflineMode(true).catch(() => {});
       // DIAGNOSTIC — timeline de navigator.onLine apres le reload (le CDP
       // Network.emulateNetworkConditions(offline) peut mettre un instant a
       // se re-appliquer a un nouveau contexte de rendu issu du reload).
