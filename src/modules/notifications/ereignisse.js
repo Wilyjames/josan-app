@@ -679,6 +679,53 @@ export function materialBestandNiedrigNotif({ id, name, bestand, mindest } = {})
   };
 }
 
+// ------------------------------------------------------------
+//  05.09.2026 · KONF2 · S43 — LE RADAR SONNAIT AU GESTE, ET PERSONNE NE
+//  REPASSAIT DEVANT LE FAIT.
+//
+//  MESURÉ À L'ÉCRAN (S43.confirm.json, 22 h 12, Administrator) : plancher
+//  franchi depuis 21 h 21 sur `P-ART-ROTLICHT` — Gesamt 3 · Draußen 0 ·
+//  Defekt 3 ⇒ Verfügbar 0, Mindestbestand 2 —, table rouge, puce
+//  NACHBESTELLEN allumée… et AUCUN avis matériel dans le panneau (11 avis,
+//  tous d'autres domaines). La cause n'est pas le calcul : c'est que cette
+//  famille-là n'avait qu'un émetteur, LE GESTE (`meldeNiedrigenBestand`,
+//  material/repository.js), et une sentinelle qui ne faisait que la RETIRER
+//  (`MaterialWaechter`, n°268). Trois conséquences, toutes vérifiables :
+//   · le fait peut naître SANS mouvement — on relève le Mindestbestand, on
+//     accepte une Rückgabe `defekt` — et rien ne sonne ;
+//   · l'avis, une fois parti (retrait, ménage, remplacement), ne revient
+//     JAMAIS de lui-même, quel que soit l'état du stock ;
+//   · à Verfügbar 0 l'alarme devient INATTEIGNABLE : l'Ausgabe est refusée
+//     à la porte (« Nicht genug verfügbar »), et sans rien dehors il n'y a
+//     plus ni Verlust ni Schaden ni Rückgabe à passer. Le seul état où
+//     l'alerte compte vraiment est le seul où plus aucun geste ne peut la
+//     poser.
+//
+//  La maison a déjà la réponse pour la famille voisine : `rueckgabeFaellig`
+//  est POSÉE et RETIRÉE par la même sentinelle — « une seule autorité décide
+//  de l'émission ET de la survie » (MaterialWaechter l.97-98). Cette fabrique
+//  donne la même chose au radar : la liste des avis dus MAINTENANT, dont les
+//  ids sont exactement le `sollIds` du balayage. Deux listes qui ne peuvent
+//  plus diverger, parce que c'est la même.
+//
+//  Le module Material n'entre pas ici (même frontière que
+//  `rueckgabeFaelligNotifikationen`) : l'appelant fournit le DISPONIBLE par
+//  `verfuegbarVon` — `artikelStand(a, bewegungen).imLager`, la règle du
+//  module —, jamais le patrimoine. Un disponible illisible (null, NaN) ne
+//  sonne pas : l'absence de donnée n'est pas une preuve de pénurie.
+// ------------------------------------------------------------
+export function bestandNiedrigNotifikationen(artikel = [], verfuegbarVon = () => null) {
+  const out = [];
+  for (const a of artikel || []) {
+    if (!a || a.mindest == null) continue;
+    const verfuegbar = verfuegbarVon(a);
+    if (verfuegbar == null || Number.isNaN(Number(verfuegbar))) continue;
+    if (!(Number(verfuegbar) < Number(a.mindest))) continue;
+    out.push(materialBestandNiedrigNotif({ ...a, bestand: verfuegbar }));
+  }
+  return out;
+}
+
 /** Rückgabe ist nach Einsatzende fällig: gezielt an den letzten Empfänger. */
 export function materialRueckgabeFaelligNotif(maId, { artikel, menge, baustelle } = {}) {
   return {

@@ -1,0 +1,87 @@
+{
+  "nr": "S38",
+  "titre": "Die Matrix wird geregelt : wer bestätigt STELLVERTRETEND — CONFIRMATION KONF2 VAGUE 2 (voie3, apres correcteur)",
+  "verdikt": "ROUGE",
+  "motif": "Cette passe confirme, ou tente de confirmer, les QUATRE lignes repariert[] du CORRECTEUR (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S38.fix.json, ecrit 22h11 en reponse au ROUGE de la premiere confirmation KONF2) — un defaut neuf trouve en creusant la ligne (5) de 38.fix.json (l'origine) : `tauschAnwenden` (App.jsx) ecrivait la confirmation du Schichttausch SANS `stellvertretend`/`erfasst_von`, laissant le Verlauf porter le nom du salarie au lieu de celui qui a reellement clique. Les quatre lignes partagent TOUTES le meme geste d'ecran : approuver un Antrag Schichttausch cible puis cliquer « Tausch jetzt im Plan eintragen » sous un profil Teamleiter, avant puis apres l'octroi du domaine bestaetigung — et lire ensuite Verlauf + Personalakte/Bestaetigungen. CE GESTE N'A PAS PU ETRE CONSTRUIT CE SOIR : l'obstacle est nomme precisement ci-dessous, et ce n'est ni un defaut de l'app ni une ligne fausse — c'est une precondition d'INSTRUMENT (deux comptes Mitarbeiter connectables) non atteinte dans le budget. AUCUNE des quatre lignes n'est donc VERTE ni demontee : le ROUGE porte sur une COUVERTURE NULLE de ce tour, jamais sur une valeur fausse lue.",
+  "sonde": null,
+  "akte": [
+    {
+      "akt": "Recon prealable — VERWALTUNG > Stammdaten, relecture de la case Teamleiter sur le domaine « Bestätigungen (stellvertretend) », laissee GRANTEE par le tour precedent",
+      "bildschirm": "Stammdaten — SCHREIBRECHTE",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Administrator=true(disabled) · Geschäftsführung=true(disabled) · Teamleiter=true(actif) · Einsatzleitung=true(actif) · les 10 autres roles=false — etat inchange depuis le tour precedent",
+      "verdikt": "VERT (constat) — confirme que le reglage du premier tour tient toujours ; n'a pas ete touche ce tour (aucun octroi/retrait n'a ete effectue, la construction a echoue avant d'y arriver)"
+    },
+    {
+      "akt": "Recherche d'un temoin DEJA planbar sur PLANUNG > Wochenplan (Kasten B-A2-04) pour reduire le cout du semis — sept candidats tentes tour a tour, toast lu EN ENTIER a chaque fois",
+      "bildschirm": "Wochenplan — Kasten B-A2-04, detail du jour",
+      "knopf": "+ Mitarbeiter → saisie du nom → blur, pour chacun des 7 candidats",
+      "gelesen": "Daniel Frei : « kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » (le nom exact ne correspond plus a une fiche — pas le motif auch_fehlend suppose au tour precedent) ; P-KETTE-MA2-V5 (temoin de voie5) : ACCEPTE, aucun refus — seul candidat sur 7 a passer",
+      "verdikt": "VERT (constat d'instrument) — P-KETTE-MA2-V5 est reellement planifiable ce soir et reste pose sur cette ligne (residu, voir gesaet) ; corrige au passage une lecture du tour precedent qui attribuait a Daniel Frei le motif auch_fehlend alors que le toast dit une autre cause"
+    },
+    {
+      "akt": "Lecture du code source de tauschAnwenden/tauschAntwortFehler (src/legacy/App.jsx l.1994-2019, l.2550-2650) pour verifier la precondition reelle de la porte",
+      "bildschirm": "n/a (lecture de code, pas un ecran) — cite pour justifier pourquoi le semis a vise DIRECTEMENT le tausch plutot qu'un Kasten neuf",
+      "knopf": "n/a",
+      "gelesen": "tauschAnwenden n'appelle JAMAIS darfEingeplantWerden/maPlanbar — seuls des refus de type « deja planifie ce jour » ou « deja decompte » existent. La precondition auch_fehlend qui a bloque le tour precedent ne s'applique donc PAS au cote « collegue receveur » d'un tausch, seulement a un placement neuf via Wochenplan",
+      "verdikt": "kein Bildschirm — lecture de code, versee au dossier pour expliquer la strategie retenue, ne compte ni vert ni rouge"
+    },
+    {
+      "akt": "Tentative de reset de mot de passe pour A (P-KETTE-MA2-V5, deja invite par voie5) et B (P-KETTE-MA2-V4, deja invite par voie4) — VERWALTUNG > Stammdaten > onglet Zugänge",
+      "bildschirm": "Stammdaten — recherche de la ligne d'identite/acces de chaque temoin",
+      "knopf": "recherche d'un bouton Reset/zurücksetzen/🔑 sur la ligne du temoin",
+      "gelesen": "chaque nom N'APPARAIT, sur toute la page, QUE dans une ligne de reglage de paie (« ± Zusätze — Funktions-Zusätze dieses Mitarbeiters einstellen », Geringfügig/Teilzeit/Vollzeit) — jamais dans une ligne portant un bouton Reset/Passwort/🔑. Deux fiches (V5 apparait deux fois — homonymie deja notee au tour precedent) trouvees, zero controle d'acces trouve pour l'une ou l'autre",
+      "verdikt": "ROUGE d'INSTRUMENT — l'onglet Zugänge (ou vit le controle d'acces) n'a pas ete localise ce soir malgre plusieurs strategies (table.tbl scopee, page entiere, clic explicite sur « Zugänge », largissement du texte de bouton) ; sans mot de passe pour AUCUN des deux temoins, aucune des quatre lignes du correcteur n'a pu etre construite"
+    },
+    {
+      "akt": "Tentative alternative — creation d'un temoin B neuf (P-KETTE-S38-V3B) via + Mitarbeiter > Einladen (evite le probleme de reset sur un compte deja actif)",
+      "bildschirm": "Stammdaten — ligne « Neuer Mitarbeiter »",
+      "knopf": "+ Mitarbeiter → remplissage nom+e-mail → Einladen",
+      "gelesen": "fiche creee et remplie avec succes ; le clic « Einladen » part reellement (requete admin-accounts observee) mais le SERVEUR repond 400 (erreur console : « Failed to load resource: the server responded with a status of 400 () @ …supabase.co/functions/v1/admin-accounts ») — aucun bouton Reset n'apparait ensuite",
+      "verdikt": "SANS MESURE ponctuel sur ce sous-geste — plausible quota d'invitations e-mail epuise apres une nuit a cinq voies ; ce n'est pas un defaut de l'app confirme (aucune preuve que l'appel serait refuse hors charge), c'est une ressource externe indisponible cette nuit"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Ligne repariert (1) du correcteur — tauschAnwenden ecrit desormais `stellvertretend:true` et `erfasst_von:<nom du profil qui clique>` au magasin bestaetigungRepository (au lieu d'un appel nu qui laissait `akteur:<nom du salarie>` au Verlauf)",
+      "wo": "Verlauf (wer hat was getan), et VERWALTUNG > Dokumente & Scheine/Personalakte du repreneur, onglet Bestätigungen, colonne « wer hat bestätigt », APRES un « Tausch jetzt im Plan eintragen » reel",
+      "erwartet": "Verlauf : akteur = le profil qui a clique (ex. Teamleiter) ; ref.name = le salarie repreneur. Colonne « wer hat bestätigt » : STELLVERTRETEND + le nom du clique-eur, jamais celui du salarie",
+      "gelesen": "aucun Schichttausch n'a ete applique ce soir (precondition de connexion des deux temoins non atteinte) — rien a lire sur cette surface",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne repariert (2) du correcteur — akteurPerson(verlaufAkteur()) est la SEULE source de l'auteur au call-site ; un role seul (« Einsatzleitung », un objet, un id de profil) ne devient jamais un akteur",
+      "wo": "Verlauf, ligne de la confirmation stellvertretend par tausch",
+      "erwartet": "akteur au Verlauf = un NOM DE PERSONNE reel, jamais un mot de role ni un objet",
+      "gelesen": "aucune ligne de ce type produite ce soir — precondition non atteinte",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne repariert (3) — LIGNE (5) DE 38.fix.json (l'origine), enfin JOUEE : tauschAntwortFehler lit la surcharge du domaine bestaetigung reglee dans Stammdaten (refuse le Teamleiter sans le droit, accepte apres octroi, refuse a nouveau apres retrait)",
+      "wo": "SonstigeAntraegeBereich — carte du tausch « genehmigt », bouton « 🔄 Tausch jetzt im Plan eintragen », avant puis apres l'octroi du domaine, sous profil Teamleiter",
+      "erwartet": "SANS le droit : toast/erreur exacte « Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen. » ; AVEC le droit : application reelle, toast « ✓ Tausch im Plan eingetragen »",
+      "gelesen": "le bouton n'a jamais ete atteint : aucun Antrag Schichttausch n'a pu etre cree (aucun des deux temoins n'a pu se connecter)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne repariert (4) — la porte (tauschAntwortFehler, App.jsx l.2596) et le magasin (l.2629-2633) recoivent DESORMAIS la MEME declaration (stellvertretend:true, erfasstVon coherent) — plus de porte plus stricte que ce qu'elle protege",
+      "wo": "meme geste que la ligne (3) — un seul clic reel suffit a lire les deux faces (le refus AVANT, l'ecriture correcte APRES)",
+      "erwartet": "le refus et l'acceptation portent la MEME logique cote porte et cote magasin — aucune incoherence observable a l'ecran entre les deux moments",
+      "gelesen": "non joue — meme obstacle que ci-dessus",
+      "ecran_manquant": false
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s38-s39-s40-konf2-voie3-vague2.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json"
+  ],
+  "gesaet": [
+    "PLANUNG > Wochenplan, Kasten B-A2-04 (semaine courante) : le temoin PARTAGE P-KETTE-MA2-V5 (deja seme par voie5) a ete AJOUTE sur une ligne de position supplementaire lors du balayage de sept candidats (recherche d'un temoin deja planifiable). Residu inoffensif — aucun nom retire par la suite (le candidat a reussi, donc non nettoye par la logique de la sonde) ; troupe partagee, non rendue par doctrine.",
+      "AUCUN mot de passe n'a ete obtenu ni pour P-KETTE-MA2-V5 (A) ni pour P-KETTE-MA2-V4 (B) : aucune connexion n'a ete tentee sous leur nom, aucun etat de ces comptes n'a ete modifie.",
+    "Une fiche « P-KETTE-S38-V3B » a ete creee et son invitation envoyee (requete reseau reelle vers admin-accounts) MAIS LE SERVEUR A REFUSE (400) : la fiche existe dans Stammdaten sans compte de connexion actif. A nettoyer ou reutiliser par la prochaine vague — ne PAS re-inviter tant que le motif du 400 n'est pas eclairci (quota probable).",
+    "Le domaine bestaetigung (Teamleiter) n'a PAS ete touche ce tour : il reste dans l'etat laisse par le tour precedent (GRANTE)."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie3 (Sonnet, mesureur — confirmation KONF2 vague 2, apres correcteur), 2026-09-05/06 nuit — 6 laufs SCHIRM successifs, aucun rejeu du scenario complet",
+  "notes": "Doctrine tenue : aucun des 66/44/24 reels touche comme acteur d'ecriture ; aucune Globale Demo ; aucun Werksreset ; aucune restauration globale. Ce tour visait a confirmer un defaut REELLEMENT REPARE cette nuit (la procuration du Schichttausch, trouvee et fermee par le correcteur en creusant le ROUGE du tour precedent) — la reparation elle-meme est solide (banc dedie, 15 tests verts, cite dans S38.fix.json KONF2), mais je n'ai pas reussi a batir CE SOIR la situation d'ecran minimale qui la declenche (deux Mitarbeiter connectables, l'un demandeur d'un tausch, l'autre destinataire). DEUX obstacles distincts, tous deux nommes precisement : (1) le controle Reset/Passwort d'un compte DEJA actif n'a pas ete localise dans Stammdaten malgre quatre strategies de recherche differentes (peut-etre un onglet non trouve, peut-etre un etat de compte qui masque ce controle une fois « Eingel. ») ; (2) une invitation neuve echoue au serveur (400), plausiblement un quota d'e-mails d'invitation epuise apres cinq voies actives toute la soiree sur les memes types de temoins. RECOMMANDATION PRECISE POUR LA PROCHAINE VAGUE : soit un mesureur qui sait ou vit exactement le controle Reset sur un compte deja actif rejoue ce lot en quelques minutes, soit Wilfrid autorise une methode alternative (ex. lien de connexion direct, ou un compte de test dedie et STABLE pour ce genre de handshake, plutot qu'un nouveau P-KETTE-MA2-V<n> par voie chaque fois). Le defaut source (S38, ligne repariert du correcteur) n'est PAS remis en cause par ce ROUGE : il reste demontre au banc, seule sa CONFIRMATION VISUELLE reste due."
+}

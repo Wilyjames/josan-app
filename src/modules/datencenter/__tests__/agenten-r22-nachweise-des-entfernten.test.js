@@ -155,7 +155,12 @@ describe("R22 · A12 — un document du centre porte une date", () => {
 // ------------------------------------------------------------
 describe("R22 · A10 — le retrait atteint TOUTES les tables qui portent l'homme", () => {
   it("le geste de retrait ne touche aujourd'hui qu'une table (état constaté)", () => {
-    const i = VERWALTUNG_REPO.indexOf("async mitarbeiterEntfernt(mitarbeiterId, akteur)");
+    // 05.09.2026, confirmation KONF2 (S33) : la cascade a pris un TROISIÈME
+    // argument facultatif (le nom du partant — sans lui, une Ausgabe saisie
+    // au nom libre restait dehors sans marque). La citation s'arrête donc
+    // AVANT la parenthèse fermante ; le corps mesuré, lui, est le même.
+    const i = VERWALTUNG_REPO.indexOf("async mitarbeiterEntfernt(mitarbeiterId, akteur");
+    expect(i, "la porte de la cascade est bien à sa place").toBeGreaterThan(-1);
     const korps = VERWALTUNG_REPO.slice(i, VERWALTUNG_REPO.indexOf("\n  },", i));
     expect(korps).toContain("VERWALTUNG_KEY");
     expect(korps).toContain('archiviertGrund: "mitarbeiter_entfernt"');

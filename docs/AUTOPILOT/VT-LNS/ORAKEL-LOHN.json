@@ -112,11 +112,17 @@
     "freigabe_felder": "ja;2",
     "summe_gefiltert": { "mitarbeiter": 1, "brutto": 2877.8, "abzuege": 40, "auszahlung": 2837.8 },
     "abzug_zeilen": {
-      "_": "Cahier §9 : DEUX lignes 2000 distinctes sur NW01, avec DEUX motifs — jamais fondues (S52). Une SEULE position garde le libellé historique (n°113) : ce n'est pas une fusion, c'est une ligne par retenue.",
-      "NW01": [{ "betrag": -300, "bezeichnung": "Vorschuss · Vorschuss August" },
-               { "betrag": -25, "bezeichnung": "Kraftstoff · Tankbeleg-Differenz KW37" }],
+      "_": "06.09.2026 — CORRIGÉ PAR LA DÉCISION 2 DE WILFRID (V10/ENTSCHEIDUNGEN-26-2026-09-05.md) : « Lohnart 2000 unique au DATEV — UNE ligne, doctrine n°113 tient ; LE CAHIER SE CORRIGE. » L'oracle portait la lecture du cahier S52 (deux lignes 2000 sur NW01, deux motifs) ; une décision prime le cahier, et c'est cette entrée-ci qui devait bouger, pas le fichier comptable. Le FICHIER garde une ligne 2000 par homme et par mois, portant la SOMME, sous le libellé stable du n°113. Le DÉTAIL des décisions n'est pas perdu : il est dans `abzug_positionen` ci-dessous et se lit à l'ÉCRAN (colonne Abzüge du Lohn-Monat, `abzugPositionen` posé par `mitAbzuegen`).",
+      "NW01": [{ "betrag": -325, "bezeichnung": "Abzuege (Vorschuss/Kraftstoff)" }],
       "NW02": [{ "betrag": -200, "bezeichnung": "Abzuege (Vorschuss/Kraftstoff)" }],
       "NW03": [{ "betrag": -40, "bezeichnung": "Abzuege (Vorschuss/Kraftstoff)" }]
+    },
+    "abzug_positionen": {
+      "_": "Ce que le fichier ne montre plus et que l'écran montre : les décisions une par une, chacune sous le motif écrit à la porte qui l'a prise. Montants POSITIFS (une retenue), comme les pose `abzuegeJeMitarbeiter`. C'est ici que l'homme qui conteste UNE des deux retenues lit laquelle.",
+      "NW01": [{ "betrag": 300, "bezeichnung": "Vorschuss · Vorschuss August" },
+               { "betrag": 25, "bezeichnung": "Kraftstoff · Tankbeleg-Differenz KW37" }],
+      "NW02": [{ "betrag": 200, "bezeichnung": "Vorschuss · Vorschuss August" }],
+      "NW03": [{ "betrag": 40, "bezeichnung": "Kraftstoff · Rückzahlung Kraftstoff KW38" }]
     },
     "depot": {
       "typ": "DATEV", "herkunft": "Lohn-Export", "schluessel": "2026-09|DATEV|",

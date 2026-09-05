@@ -478,11 +478,15 @@ describe("§11.F · le VMA : la quantité du Nachweis, et ce qu'il y a en face",
     }
   });
 
-  it("en face, il n'y a rien à comparer : la paie ne porte aucun VMA (BEFUND LNS-005)", () => {
-    // Le §11.F demande « même quantité entre Lohn et Nachweis ». Le défaut est
-    // déjà épinglé et gardé par un `it.fails` dans
-    // src/__tests__/vt-lns/welt/vt-lns-orakel.test.js — on ne le redéclare pas
-    // ici : on montre ce que le §11.F ne peut donc PAS mesurer.
+  it("régime « hinweis » (le défaut) : rien ne sort par la paie, et le document ne le compte plus (BEFUND LNS-005)", () => {
+    // 05.09.2026 — LE BEFUND EST FERMÉ PAR UN CHOIX (ordre de Wilfrid,
+    // 23 h 15). Le §11.F demande « même quantité entre Lohn et Nachweis » ;
+    // sous le régime PAR DÉFAUT de la maison — « nur Hinweis » — la réponse
+    // est ZÉRO des deux côtés : la paie ne verse rien, et « Lohnkosten-
+    // Gesamt » ne compte plus les 910,00 € que personne ne versait. Le
+    // régime « auszahlung » est mesuré sur le MÊME monde par
+    // `src/__tests__/vt-lns/welt/vt-lns-orakel.test.js` et par
+    // `src/modules/lohn/__tests__/agenten-lns-005-vma-modus-*.test.js`.
     const annonce = E2(MONATE.reduce((s, monat) => s + DATENSATZ.mitarbeiter
       .reduce((t, m) => t + dok(m.id, "baustelle", monat).lohnkosten.vma, 0), 0));
     expect(annonce).toBe(910);
@@ -494,9 +498,13 @@ describe("§11.F · le VMA : la quantité du Nachweis, et ce qu'il y a en face",
         expect(zeile(monat, m.id).brutto, `${m.id} ${monat} : le VMA n'entre pas au Brutto`)
           .toBe(zeile(monat, m.id).brutto);
     }
-    // Le Gesamt du document, lui, l'ajoute — c'est là qu'il vit, et là seul.
+    // Et le Gesamt du document ne l'ajoute PLUS : la ligne s'imprime comme
+    // information, le total reste ce que la fiche de paie verse.
     const n = dok("nw01", "baustelle", "2026-09");
-    expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen + n.lohnkosten.vma));
+    expect(n.lohnkosten.vma, "la ligne s'imprime toujours").toBe(182);
+    expect(n.lohnkosten.vmaHinweis).toBe(true);
+    expect(n.lohnkosten.vmaAusgezahlt).toBe(0);
+    expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen));
   });
 });
 
@@ -635,7 +643,7 @@ describe("le Mitarbeiter-Verlauf de `export.js` n'est PAS le Stundenzettel", () 
 //  LES BEFUNDE
 // ============================================================
 describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
-  it.fails("BEFUND LNS-002 (revu depuis §11.A) — le Nachweis paie un code dont le taux explicite vaut 0", () => {
+  it("BEFUND LNS-002 (revu depuis §11.A) — le Nachweis paie un code dont le taux explicite vaut 0", () => {
     // Déjà décrit dans BEFUNDE.jsonl (banc welt/vt-lns-orakel). Vu d'ici :
     // la décomposition du §11.A ne se referme pas pour NW03, parce que le
     // Stundenzettel compose « Grundlohn + Zusatz » là où `rateFor` répond 0.
@@ -648,26 +656,35 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
     }
   });
 
-  it("…et l'écart est exactement les heures du code 400, au taux que le Nachweis lui invente", () => {
+  it("…et le code 400 ne porte plus un euro : le taux explicite DIT le total, et il vaut zéro", () => {
+    // RESSERRÉ (BEFUND LNS-002, réparé le 05.09 au soir). Ce banc mesurait
+    // l'écart — 126,00 € en septembre, 378,01 € en octobre, dont un centime de
+    // LNS-004 — et le taux que le Stundenzettel INVENTAIT pour le code 400
+    // (Grundlohn + Zusatz, là où la paie répond 0). Il mesure aujourd'hui ce
+    // qui a remplacé cet écart : plus rien.
     expect(rateFor(W.sd, "nw03", "400 ATWS B"), "la paie : aucun taux").toBe(0);
-    for (const [monat, ecart, code400, rest] of
-      [["2026-09", 126, 126, 0], ["2026-10", 378.01, 378, 0.01]]) {
+    for (const monat of MONATE) {
       const n = dok("nw03", "baustelle", monat);
       const A = zeile(monat, "nw03");
-      expect(E2(n.lohnkosten.stdUndZulagen - A.brutto), `NW03 ${monat}`).toBe(ecart);
+      expect(E2(n.lohnkosten.stdUndZulagen - A.brutto), `NW03 ${monat} · écart`).toBe(0);
+      // Les HEURES restent documentées au damier — c'est l'argent qui ne suit pas.
       const std = n.zaehler.funktionen["400"];
-      const satz = Number(W.sd.loehne.nw03.std) + n.lohnkosten.funktionen["400"].zusatz;
-      expect(E2(std * satz), "le Nachweis : Grundlohn + Zusatz, sur les mêmes heures")
-        .toBe(code400);
-      // Le reste, quand il y en a, est le centime de LNS-004 : le Grundlohn du
-      // Stundenzettel se calcule sur les MINUTES exactes, les lignes de code
-      // sur des heures déjà arrondies.
-      expect(E2(ecart - code400), `NW03 ${monat} · reste d'arrondi`).toBe(rest);
+      expect(std, `NW03 ${monat} · les heures du 400 sont là`).toBeGreaterThan(0);
+      const ligne = n.lohnkosten.funktionen["400"];
+      expect(ligne.stunden, `NW03 ${monat} · la ligne du code`).toBe(std);
+      expect(ligne.zusatz, "aucun Zusatz ne se pose sur un taux explicite").toBe(0);
+      expect(ligne.summe, "…donc aucun euro sur cette ligne").toBe(0);
+      // Et le Grundlohn ne les rattrape pas non plus par la bande : le reste de
+      // la ligne de Lohnart, ce sont les heures des AUTRES codes.
+      expect(E2(n.lohnkosten.grundlohn.summe
+        - E2(Object.values(n.lohnkosten.kategorien).reduce((s, k) => s + k.summe, 0))),
+      `NW03 ${monat} · Grundlohn des Einsätze`)
+        .not.toBe(E2(n.lohnkosten.grundlohn.stunden * n.lohnkosten.grundlohn.satz));
       expect(A.ohneSatz, "et le compteur de la paie la nomme").toBeGreaterThan(0);
     }
   });
 
-  it.fails("BEFUND LNS-004 (revu depuis §11.A) — le centime de NW02 en octobre", () => {
+  it("BEFUND LNS-004 (revu depuis §11.A) — le centime de NW02 en octobre", () => {
     const n = dok("nw02", "baustelle", "2026-10");
     const A = zeile("2026-10", "nw02");
     const katSum = E2(Object.values(n.lohnkosten.kategorien).reduce((s, k) => s + k.summe, 0));
@@ -675,13 +692,19 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
     expect(E2(n.lohnkosten.grundlohn.summe - katSum + fktSum)).toBe(A.grund);
   });
 
-  it("…et voici où il naît : 119,58 h × 0,80 € arrondies pour elles-mêmes", () => {
+  it("…et voici où il naissait : la ligne de code se calcule sur les MINUTES, plus sur l'heure imprimée", () => {
+    // RESSERRÉ (BEFUND LNS-004, réparé le 05.09 au soir). Ce banc gardait le
+    // centime : 3.367,54 € imprimés contre 3.367,55 € versés, nés d'une ligne
+    // de code arrondie sur des HEURES elles-mêmes déjà arrondies (119,58 ×
+    // 0,80 = 95,66). Le n°65 l'avait pourtant tranché pour les majorations —
+    // « l'argent se calcule une seule fois, sur la vraie durée » : la ligne de
+    // code suit enfin la même règle, et le centime revient au bon document.
     const n = dok("nw02", "baustelle", "2026-10");
     const x = n.lohnkosten.funktionen["225"];
-    expect([x.stunden, x.zusatz]).toEqual([119.58, 0.8]);
-    expect(x.summe, "arrondi de la LIGNE de code").toBe(95.66);
-    expect(E2(119.58 * 0.8), "…alors que la paie garde l'exact jusqu'au mois").toBe(95.66);
-    expect(n.lohnkosten.stdUndZulagen).toBe(3367.54);
+    expect([x.stunden, x.zusatz], "l'heure IMPRIMÉE et le Zusatz").toEqual([119.58, 0.8]);
+    expect(x.summe, "l'euro, lui, vient des minutes exactes").toBe(95.67);
+    expect(E2(119.58 * 0.8), "…et non de l'heure arrondie de la colonne").toBe(95.66);
+    expect(n.lohnkosten.stdUndZulagen).toBe(3367.55);
     expect(zeile("2026-10", "nw02").brutto).toBe(3367.55);
   });
 });
@@ -743,7 +766,7 @@ describe("§12 · une règle FZ relayée (décision 3) — LOHN ↔ NACHWEIS", (
       expect(rZeile("2026-09", m.id).brutto).toBe(zeile("2026-09", m.id).brutto);
   });
 
-  it.fails("BEFUND LNS-N02 — le Nachweis imprime et paie le taux FZ d'une version périmée", () => {
+  it("BEFUND LNS-N02 — le Nachweis imprime et paie le taux FZ d'une version périmée", () => {
     // `nachweisSaetze` → `prozAusRegeln` prend la PREMIÈRE règle active du
     // type, sans jamais regarder `gueltigAb` : la porte de la paie, elle,
     // juge à la date de la Schicht (`zuschlagAusserKraftAm`, décision 3).
@@ -755,31 +778,48 @@ describe("§12 · une règle FZ relayée (décision 3) — LOHN ↔ NACHWEIS", (
     }
   });
 
-  it("…et voici la mesure : le document annonce l'ancien pourcentage et le montant qui va avec", () => {
-    expect(nachweisSaetze(R.sd).fz, "le Nachweis reste sur la version périmée").toBe(R.altProz);
+  it("…et le mois d'AVANT le relais garde son propre taux : un mois clos ne se réécrit pas", () => {
+    // RESSERRÉ (BEFUND LNS-N02, réparé le 05.09 au soir). Ce banc mesurait
+    // l'écart — étiquette « FZ - 125% » et 114,19 € de moins que la paie sur
+    // deux feuilles du même mois. Il mesure aujourd'hui les deux faces de la
+    // décision 3 : octobre imprime et paie la nouvelle version, SEPTEMBRE reste
+    // sur l'ancienne, et le fichier du Steuerberater dit la même chose que le
+    // document remis au Mitarbeiter.
+    expect(nachweisSaetze(R.sd).fz, "le taux du jour est celui de la version en vigueur")
+      .toBe(R.neuProz);
+    expect(nachweisSaetze(R.sd, "2026-09").fz, "septembre garde le sien").toBe(R.altProz);
+    expect(nachweisSaetze(R.sd, "2026-10").fz, "octobre porte le nouveau").toBe(R.neuProz);
     let ecart = 0;
     for (const maId of ["nw01", "nw03"]) {
       const n = rDok(maId, "2026-10");
       const A = rZeile("2026-10", maId);
       const d = nachweisVorlageDaten(n);
-      // L'étiquette IMPRIMÉE porte l'ancien taux…
+      // L'étiquette IMPRIMÉE porte le taux qui a payé ces heures-là…
       expect(d.lohnkosten.zeilen.find((z) => z.label.startsWith("FZ - ")).label)
-        .toBe(`FZ - ${R.altProz}%`);
-      // …et les HEURES, elles, sont bien celles de la nouvelle règle : le
-      // document mélange la fenêtre datée et le pourcentage périmé.
+        .toBe(`FZ - ${R.neuProz}%`);
+      // …et une seule version a couru sur ce mois : elle est nommée, avec ses
+      // heures et son euro.
+      expect(n.lohnkosten.zuschlaege.fz.versionen.map((v) => v.prozent)).toEqual([R.neuProz]);
       expect(E2(n.lohnkosten.zuschlaege.fz.stunden)).toBe(E2(A.zuschlaege.Feiertagszuschlag.h));
       expect(n.lohnkosten.zuschlaege.fz.summe)
-        .toBe(E2(zeile("2026-10", maId).zuschlaege.Feiertagszuschlag.eur));
+        .toBe(E2(A.zuschlaege.Feiertagszuschlag.eur));
+      // …et il n'est plus celui d'avant le relais : la version a bien changé.
+      expect(n.lohnkosten.zuschlaege.fz.summe)
+        .not.toBe(E2(zeile("2026-10", maId).zuschlaege.Feiertagszuschlag.eur));
       ecart = E2(ecart + (A.zuschlaege.Feiertagszuschlag.eur - n.lohnkosten.zuschlaege.fz.summe));
     }
-    expect(ecart, "l'écart total entre les deux documents officiels").toBeGreaterThan(0);
-    // Le DATEV, lui, suit la paie : c'est le Stundenzettel qui reste seul.
+    expect(ecart, "plus un centime entre les deux documents officiels").toBe(0);
+    // Le DATEV et le Stundenzettel disent enfin le même euro.
     const dz = datevZeilen(R.monat["2026-10"], R.sd).filter((z) => z.lohnart === 8102);
     expect(dz).toHaveLength(2);
     for (const z of dz) {
       const maId = DATENSATZ.mitarbeiter.find((m) => z.name.startsWith(m.id.toUpperCase())).id;
       expect(z.betrag).toBe(E2(rZeile("2026-10", maId).zuschlaege.Feiertagszuschlag.eur));
-      expect(z.betrag).not.toBe(rDok(maId, "2026-10").lohnkosten.zuschlaege.fz.summe);
+      expect(z.betrag).toBe(rDok(maId, "2026-10").lohnkosten.zuschlaege.fz.summe);
     }
+    // Septembre, lui, n'a pas bougé d'un centime — ni en heures ni en euros.
+    for (const m of DATENSATZ.mitarbeiter)
+      expect(rDok(m.id, "2026-09").lohnkosten.stdUndZulagen)
+        .toBe(dok(m.id, "baustelle", "2026-09").lohnkosten.stdUndZulagen);
   });
 });

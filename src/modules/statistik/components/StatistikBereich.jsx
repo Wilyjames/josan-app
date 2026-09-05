@@ -823,13 +823,19 @@ export function RentabilitaetTab({ ctx, goto }) {
           tabelleBlock({
             titel: tt("RENTABILITÄT JE BAUSTELLE"),
             kopf,
-            ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r"],
+            // BEFUND LNS-008 : onze colonnes, onze alignements, onze cellules
+            // au pied. Le n°77 avait remis « Material » dans l'en-tête et dans
+            // les lignes, jamais dans le total — et tout s'y décalait d'un cran
+            // à partir de cette colonne, sur la seule ligne qu'on lit pour
+            // VÉRIFIER le tableau.
+            ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r"],
             zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
               exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
               exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
               prozent(r.marge)]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
-              exEuro(summeRow.kraftstoff), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
+              exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
+              exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
               exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
@@ -850,12 +856,15 @@ export function RentabilitaetTab({ ctx, goto }) {
         blaetter: [{
           name: tt("Rentabilität"),
           titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
-          kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
-          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 10],
+          // BEFUND LNS-008 : le format et les largeurs comptaient dix colonnes
+          // pour onze, comme le pied. Les trois se lisent ensemble.
+          kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
+          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 10],
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
             r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
-            summeRow.sonstige, summeRow.pauschalUmlage, summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
+            summeRow.material, summeRow.sonstige, summeRow.pauschalUmlage,
+            summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
         }],
       });
       ctx.toast && ctx.toast(tt("Excel exportiert"));

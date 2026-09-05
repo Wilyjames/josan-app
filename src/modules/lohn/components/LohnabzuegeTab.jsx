@@ -21,7 +21,7 @@ import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
 // n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
-import { abzugStand } from "../../antraege/logic.js";
+import { abzugStand, abzugFaelligkeit } from "../../antraege/logic.js";
 import { berechneLohnMonat } from "../logic.js";
 // 04.09 (R01 · A9) — « 39 OFFEN » a ete lu a 3,62:1 par la sonde ; l'encre
 // lisible et son calcul sont dans `../farben.js`.
@@ -331,7 +331,23 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         // matrice réglée dans Stammdaten, sinon un droit retiré à l'écran reste
         // entier au dépôt (bord (2) : « le refus doit exister aussi côté porte »).
         rolle: drole || null, schreibRechte,
-        verfuegbar: verfuegbarFuer(a.name, a.abzugFaellig || a.entschiedenAm || a.createdAt) });
+        // ============================================================
+        //  06.09.2026 · S52 — LE PLAFOND SE CALCULE SUR LE MOIS QUI VA
+        //  RECEVOIR LA COUPE, PAS SUR CELUI DE L'ACCORD.
+        //
+        //  L'écran passait `a.entschiedenAm` BRUT en repli (« 2026-09-20… »
+        //  → mois 2026-09), pendant que la porte, elle, calcule son mois par
+        //  `abzugFaelligkeit` (n°115 : accordé après le 15 → salaire du 15 du
+        //  mois SUIVANT, donc 2026-10). Sur un Vorschuss accordé après le 15
+        //  et dépourvu d'`abzugFaellig` — les demandes antérieures au champ —
+        //  le plafond était donc pris sur le Brutto d'un AUTRE mois que celui
+        //  qui allait porter la retenue : trop bas, il écrêtait une coupe qui
+        //  passait ; trop haut, il en laissait passer une que le mois ne
+        //  portait pas. Même fonction que la porte : un seul mois pour un
+        //  seul euro.
+        // ============================================================
+        verfuegbar: verfuegbarFuer(a.name, a.abzugFaellig
+          || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt)) });
       setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
       // et la Verwaltung, pas seulement dans cet onglet.
@@ -351,17 +367,24 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   //
   //  La porte vit dans `antraege/repository.js#abzugStornieren` : elle retire
   //  la ligne de `abzuege`, la conserve dans `abzugStornos`, rouvre l'accord et
-  //  reporte l'échéance au 15 suivant. Elle exige le rôle (domaine
-  //  « abschluss »), un motif, refuse un mois de paie clos, trace et sonne.
+  //  reporte l'échéance au 15 suivant. Elle exige le rôle, un motif, refuse un
+  //  mois de paie clos, trace et sonne.
   //  L'appel passe par le repository — le même chemin que `abziehen` juste
   //  au-dessus : deux écritures voisines de cet écran ne prennent pas deux
   //  routes différentes vers le même dépôt.
+  //
+  //  05.09.2026 · S30 (confirmation KONF2) — …ET ELLES NE NOMMENT PAS DEUX
+  //  DROITS DIFFÉRENTS. Le domaine de cette porte était « abschluss » ; c'est
+  //  désormais `lohn_abzuege` (⑨ du dépôt), celui-là même que `abziehen` nomme
+  //  douze lignes plus haut. Et l'appel porte enfin `schreibRechte` (⑩) : sans
+  //  lui, la porte jugeait contre la liste GRAVÉE, un droit retiré dans
+  //  Stammdaten faisait disparaître le bouton et laissait la porte ouverte.
   // ============================================================
   const stornieren = async (a, i) => {
     setBusyId(a.id);
     try {
       await sonstigeAntraegeRepository.abzugStornieren({ id: a.id, abzugIndex: i,
-        grund: stoGrund, akteur: bearbeiter, rolle: drole || null });
+        grund: stoGrund, akteur: bearbeiter, rolle: drole || null, schreibRechte });
       setStoFuer(null); setStoGrund("");
       queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
@@ -484,8 +507,26 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                           n'offrir le bouton que sur `abgezogen` aurait enfermé
                           les coupes partielles — celles-là mêmes qu'on se
                           trompe le plus souvent à poser. On lit donc `abzuege`,
-                          la ligne que la paie additionne, pas le statut. */}
-                      {darfZurueck && (Array.isArray(a.abzuege) ? a.abzuege : []).map((z, i) => (
+                          la ligne que la paie additionne, pas le statut.
+
+                          05.09.2026 · S30 (confirmation KONF2) — LE ↩ PASSE SUR
+                          LE DROIT DE LA COUPE. Il se gardait avec `darfZurueck`
+                          (`abschluss`, la serrure du MOIS) pendant que les trois
+                          boutons qui coupent, DOUZE LIGNES PLUS HAUT et sur la
+                          MÊME carte, se gardent avec `darfAbzug`
+                          (`lohn_abzuege`). Retirer `lohn_abzuege` à la
+                          Lohnbuchhaltung fermait donc la coupe et laissait le ↩
+                          armé : on ne pouvait plus POSER la retenue, on pouvait
+                          encore la DÉFAIRE. Les deux listes standard étant
+                          identiques ([master, chefin, lohn]), personne ne gagne
+                          ni ne perd un droit par défaut — seul l'interrupteur
+                          change, et c'est désormais le même pour l'aller et le
+                          retour du même argent (dépôt : ⑨). Et le refus se LIT,
+                          il nomme le domaine : un bouton qui disparaît sans un
+                          mot oblige à deviner. */}
+                      {!darfAbzug && (Array.isArray(a.abzuege) ? a.abzuege : []).length > 0 &&
+                        <span className="kf-bew-n" data-recht="lohn_abzuege">{rechtText}</span>}
+                      {darfAbzug && (Array.isArray(a.abzuege) ? a.abzuege : []).map((z, i) => (
                         <span key={i} style={{ display: "block", marginTop: 4 }}>
                           {stoFuer !== a.id || stoIndex !== i
                             ? <button className="btn-ghost sm" disabled={busyId === a.id}

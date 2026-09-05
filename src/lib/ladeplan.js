@@ -125,6 +125,68 @@ export function laufendeWocheFehlt(weeks, heute = today0(), idx = []) {
   return { tag, monday: m.toISOString(), blocks: [] };
 }
 
+// ============================================================
+//  06.09.2026 · S61 (confirmation KONF2) — LA SEMAINE AFFICHÉE DÉRIVAIT.
+//
+//  CE QUI A ÉTÉ MESURÉ À L'ÉCRAN. Le mesureur de la voie 5 sème un Kasten
+//  `P-KETTE-S61-KONF2` (lundi de la semaine suivante), le confirme présent
+//  juste après le geste — capture à l'appui — puis change de profil
+//  (Administrator → Einsatzleitung → Teamleiter) et la fiche du Kasten
+//  n'est plus dans KOMMUNIKATION › Mitteilungen. Trois fois. Son constat,
+//  écrit dans le motif : « la position de semaine affichée n'est pas
+//  recalculée depuis la date du jour à chaque page mais PERSISTÉE — et
+//  “Profil wechseln” la fait dériver de façon imprévisible. »
+//
+//  IL A RAISON, ET LE DÉFAUT EST ICI, PAS DANS LE CHAT. `wi` (App.jsx)
+//  est un INDEX dans `data.weeks` ; il naît une fois au chargement et
+//  survit à tous les démontages de l'écran Dispo (« Profil wechseln » ne
+//  remonte que la coquille : `zurProfilwahl` ne touche pas `wi`). Or
+//  `data.weeks` CHANGE DE LONGUEUR sous lui, et deux chemins le recalaient
+//  à l'aveugle :
+//   ① le rafraîchissement `plan:index` / complet (filet de 120 s,
+//     `visibilitychange` — donc à CHAQUE retour au premier plan, c'est-à-dire
+//     entre deux captures d'une sonde) relit l'index ENTIER, alors que le
+//     démarrage n'avait chargé qu'une FENÊTRE (`wochenFenster`, −240 j).
+//     Toutes les archives antérieures s'insèrent DEVANT la semaine affichée,
+//     et l'ancien `setWi(i => min(i, n−1))` gardait le MÊME NUMÉRO : l'écran
+//     glissait de N semaines en arrière sans un mot ;
+//   ② une semaine encore inconnue arrivant par le temps réel était glissée
+//     dans l'ordre des lundis sans toucher à `wi` — un cran de dérive par
+//     semaine créée ailleurs (et la décision 25 en crée).
+//
+//  La règle était DÉJÀ écrite en tête de ce fichier (« la semaine affichée
+//  se ré-ancre par TAG, jamais par index numérique ») et DÉJÀ tenue par la
+//  vague d'hydratation. Elle n'avait simplement pas d'autorité unique : les
+//  deux autres chemins l'ignoraient. La voici, avec le bord que la décision
+//  25 impose — quand le TAG a disparu pour de bon, on ne retombe pas sur un
+//  numéro voisin : on retourne à la semaine d'AUJOURD'HUI.
+// ============================================================
+/** L'index de la semaine à afficher après que `weeks` a changé.
+ *  `vorher[i]` donne le TAG que l'homme regardait ; on le retrouve dans
+ *  `nachher`. S'il a disparu : la semaine qui contient `heute` (mêmes
+ *  bornes que `weekIndexForDate`), et en dernier recours seulement,
+ *  l'ancien numéro borné. */
+export function wocheNeuVerankern(vorher, nachher, i, heute = today0()) {
+  const neu = Array.isArray(nachher) ? nachher.filter(Boolean) : [];
+  if (!neu.length) return 0;
+  const alt = Array.isArray(vorher) ? vorher[i] : null;
+  const tag = alt && alt.tag != null ? alt.tag : null;
+  if (tag != null) {
+    const j = neu.findIndex((w) => w.tag === tag);
+    if (j >= 0) return j;
+  }
+  const t = revDate(heute);
+  if (t && !isNaN(t)) {
+    const ms = t.getTime();
+    const j = neu.findIndex((w) => {
+      const mo = revDate(w.monday);
+      return mo && !isNaN(mo) && ms >= mo.getTime() && ms < mo.getTime() + 7 * 86400000;
+    });
+    if (j >= 0) return j;
+  }
+  return Math.max(0, Math.min(Number.isInteger(i) ? i : 0, neu.length - 1));
+}
+
 /** Le tag glissé à SA place dans l'index, sans toucher au reste. L'ordre de
  *  `plan:index` fait foi pour `ordneNachIndex` : un tag ajouté à la fin
  *  ferait apparaître la semaine courante après les archives lointaines. */

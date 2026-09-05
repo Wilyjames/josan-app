@@ -10,7 +10,12 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, berlinDatum } from "../../lib/dates.js";
+// S24 (CONFIRMATION KONF2, 05.09.2026) — la PHRASE du motif vit à côté de la
+// RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
+// lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
+// pur (aucun magasin, aucun réseau).
+import { tt } from "../../i18n.js";
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
 import { einTagEineKategorie } from "../lohn/nachweis.js";
 
@@ -234,6 +239,50 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
   }
   return { planbar: gruende.length === 0, gruende };
 }
+
+// ============================================================
+//  05.09.2026 · S24 (CONFIRMATION KONF2) — QUATRE ÉCRANS RECOPIAIENT LA MÊME
+//  PHRASE, ET TROIS D'ENTRE EUX DISAIENT MOINS QUE LA PORTE.
+//
+//  `maPlanbar` rend un `gruende[]` structuré ({typName, fehlt|pruef|ablaufAm}).
+//  Quatre lecteurs le remettaient en phrase, chacun à sa façon :
+//    · la porte de la paie  (lohn/repository.js `lohnSperrGrundText`) — type,
+//      état, ET la date : la seule complète, depuis le 05.09 ;
+//    · le bandeau du Lohn-Monat (LohnBereich.jsx) — réparé à 21 h, il appelle
+//      désormais la porte ;
+//    · « WER IST NICHT PLANBAR » (VerwaltungBereich.jsx) — type + état, SANS
+//      DATE : `« Ausbildungs- & FIT-Zertifikate (abgelaufen) »`, mot pour mot
+//      ce que la mesure terrain du 05.09 a LU à l'écran (24.json, acte 2) ;
+//    · le Lohn-Monat HÉRITÉ (legacy/App.jsx, refus de la case « abgerechnet »)
+//      — LE TYPE SEUL : `« ⛔ … : Bahnarzt-Untersuchung »`. Ni « fehlt », ni
+//      « abgelaufen », ni la date, ni le mot du contrôle. Le pire des quatre,
+//      et c'est un REFUS : celui qui le lit ne peut pas savoir si le papier
+//      manque, s'il est périmé, ou s'il attend seulement un contrôle — donc
+//      pas quoi faire pour débloquer la paie de cet homme.
+//
+//  DOCTRINE S35, mot pour mot : « le motif dit le type ET DEPUIS QUAND ». Elle
+//  a été câblée dans `gruende` (l'`ablaufAm` y voyage depuis le 04.09) ; trois
+//  écrans sur quatre jetaient l'information au moment de l'écrire.
+//
+//  Une phrase recopiée est une phrase qui divergera (leçon n°321, n°393 : la
+//  clé se fabrique à un seul endroit). Elle se fabrique donc ICI, à côté de la
+//  règle, et les quatre lecteurs l'appellent.
+// ============================================================
+/** Le motif d'UN document, tel que tout écran et toute porte le nomment : le
+ *  type, son état, et la DATE quand l'exemplaire est périmé. */
+export const sperrGrundText = (g) => {
+  const typ = clean(g && g.typName) || tt("Dokument");
+  if (g && g.fehlt) return `${typ} (${tt("fehlt")})`;
+  // « ungueltig » est un CODE de la base, pas une phrase : `PRUEF_LABEL`.
+  if (g && g.pruef) return `${typ} (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})`;
+  const bis = g && g.ablaufAm ? " " + berlinDatum(g.ablaufAm) : "";
+  return `${typ} (${tt("abgelaufen")}${bis})`;
+};
+
+/** Tous les motifs d'un homme, dans l'ordre où `maPlanbar` les rend.
+ *  `trenner` : « · » pour une liste d'écran, « , » pour une phrase de refus. */
+export const sperrGruendeText = (gruende, trenner = " · ") =>
+  (gruende || []).map(sperrGrundText).join(trenner);
 
 /** funktionen effectives d'un MA (mapping Verwaltung en priorité, sinon champ MA). */
 export function funktionenVon(ma, maFunktionen) {

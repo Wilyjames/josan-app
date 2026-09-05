@@ -1,0 +1,390 @@
+{
+  "joue_le": "2026-09-05T21:18:50.188Z",
+  "rapport": "SCHIRM-KONF2-VOIE2-MESUREUR2C.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s20-schicht",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s20-schicht-auf-der-monatsgrenze",
+      "origine": "SZENARIEN-100-TERRAIN.md #S20, lot voie2 S19-S21 (remesure 05.09, joue au geste)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S20 : session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : role Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : troupe P-KETTE reperee dans Stammdaten ([\"Ali Demir\",\"Marek Nowak\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : role Einsatzleitung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : PLANUNG > Wochenplan atteint (Einsatzleitung)"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : geste de creation de Kasten JOUE (button.wm-slot « ＋ BAUSTELLE ») — le Kasten neuf s'ouvre ; le remplissage des champs (BS-KETTE-NACHT, 30.09 21:00 -> 01.10 05:00, pause 30, Ali+Marek) reste a mener (voir s20_non_joue)"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : retour Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : VERWALTUNG > Lohn-Monat (menu direct — App.jsx#LohnMonatView) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 (menu) : une barre des mois « ‹ | span.mp-l | › » est rendue (lu: [{\"i\":0,\"gewaehlt\":\"September 2026\",\"schluessel\":null,\"pfeile\":[{\"pfeil\":\"‹\",\"fuehrtZu\":null,\"gesperrt\":false},{\"pfeil\":\"›\",\"fuehrtZu\":null,\"gesperrt\":false}]}])"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 (menu) : la barre nomme le mois choisi (lu: « September 2026 »)"
+        },
+        {
+          "ok": false,
+          "phrase": "S20 (menu) : le libelle porte sa CLE en title — AAAA-MM, celle des exports (lu: null)"
+        },
+        {
+          "ok": false,
+          "phrase": "S20 (menu) : chaque fleche QUI MENE quelque part porte le mois ou elle mene (2 ouverte(s), 2 sans nom — lu: [{\"pfeil\":\"‹\",\"fuehrtZu\":null,\"gesperrt\":false},{\"pfeil\":\"›\",\"fuehrtZu\":null,\"gesperrt\":false}])"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : VERWALTUNG > Lohn (automatisch) (le MODULE, LohnBereich.jsx) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : l'onglet « Lohn-Monat » du module est un .seg2 button (lu: {\"gefunden\":true,\"schonAn\":true})"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 (modul) : une barre des mois « ‹ | span.mp-l | › » est rendue (lu: [{\"i\":0,\"gewaehlt\":\"Februar 2027\",\"schluessel\":\"2027-02\",\"pfeile\":[{\"pfeil\":\"‹\",\"fuehrtZu\":\"Januar 2027\",\"gesperrt\":false},{\"pfeil\":\"›\",\"fuehrtZu\":null,\"gesperrt\":true}]}])"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 (modul) : la barre nomme le mois choisi (lu: « Februar 2027 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 (modul) : le libelle porte sa CLE en title — AAAA-MM, celle des exports (lu: \"2027-02\")"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 (modul) : chaque fleche QUI MENE quelque part porte le mois ou elle mene (1 ouverte(s), 0 sans nom — lu: [{\"pfeil\":\"‹\",\"fuehrtZu\":\"Januar 2027\",\"gesperrt\":false},{\"pfeil\":\"›\",\"fuehrtZu\":null,\"gesperrt\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : PLANUNG > Kraftstoff atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : FUHRPARK > Fahrten je Fahrzeug atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S20 : UNTERKUNFT & FAHRTEN > Fahrgemeinschaft atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+        }
+      ],
+      "mesures": {
+        "s20_troupe_stammdaten": [
+          "Ali Demir",
+          "Marek Nowak"
+        ],
+        "s20_tuiles_profil": [
+          "👑Administrator",
+          "Administrator",
+          "📊StatistikerRentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+          "Statistiker",
+          "📦Materialwirtschaftnur Material je Woche",
+          "Materialwirtschaft",
+          "✅LN-ManagementLeistungsnachweise prüfen & verwalten",
+          "LN-Management",
+          "🚐FuhrparkFahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+          "Fuhrpark",
+          "⛽KraftstoffKraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+          "Kraftstoff",
+          "💶LohnbuchhaltungLohnabrechnungen & Stundenlöhne",
+          "Lohnbuchhaltung",
+          "💼Geschäftsführungvoller Zugriff (wie Master)",
+          "Geschäftsführung",
+          "🎯TeamleiterKoordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+          "Teamleiter",
+          "🧭EinsatzleitungCockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+          "Einsatzleitung",
+          "🏠UnterkunftUnterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+          "Unterkunft",
+          "🚗FahrgemeinschaftFahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+          "Fahrgemeinschaft",
+          "📐ProjektmanagerProjekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+          "Projektmanager",
+          "🪪VerwaltungMitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
+          "Verwaltung"
+        ],
+        "s20_wochenplan_boutons": [
+          "✕",
+          "STEUERUNG",
+          "Cockpit",
+          "Monat & Statistik",
+          "PLANUNG",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Material-QR",
+          "Notation & Stellungnahme",
+          "KOMMUNIKATION 6",
+          "WhatsApp",
+          "Bestätigungen 3",
+          "Durchführung",
+          "Mitteilungen",
+          "Anträge 3",
+          "Abwesenheiten",
+          "MEINE AUFGABEN",
+          "Meine Aufgaben",
+          "UNTERKUNFT & FAHRTEN",
+          "Unterkunft",
+          "Fahrgemeinschaft",
+          "FUHRPARK",
+          "Fahrzeugliste",
+          "Auto ↔ Mitarbeiter",
+          "Übergabe-Protokolle",
+          "Fahrzeugpostfach",
+          "Führerscheine",
+          "ADAC",
+          "TÜV & Wartung",
+          "Ereignisse",
+          "Fahrten je Fahrzeug",
+          "VERWALTUNG",
+          "Lohn (automatisch)",
+          "TEAM",
+          "Mein Konto",
+          "Showroom",
+          "🌙"
+        ],
+        "s20_chemins_creation_kasten": [
+          {
+            "sel": "button.wm-slot",
+            "i": 0,
+            "texte": "＋ BAUSTELLE",
+            "gesperrt": false
+          },
+          {
+            "sel": "button.wm-add",
+            "i": 0,
+            "texte": "+ Schicht",
+            "gesperrt": false
+          },
+          {
+            "sel": "button.wm-add",
+            "i": 1,
+            "texte": "+ Schicht",
+            "gesperrt": false
+          },
+          {
+            "sel": "button.wm-add",
+            "i": 2,
+            "texte": "+ Schicht",
+            "gesperrt": false
+          },
+          {
+            "sel": "button.wm-add",
+            "i": 3,
+            "texte": "+ Schicht",
+            "gesperrt": false
+          },
+          {
+            "sel": "button.wm-add",
+            "i": 4,
+            "texte": "+ Schicht",
+            "gesperrt": false
+          },
+          {
+            "sel": "button.wm-add",
+            "i": 5,
+            "texte": "+ Schicht",
+            "gesperrt": false
+          },
+          {
+            "sel": "button.btn-dark",
+            "i": 0,
+            "texte": "Baustelle",
+            "gesperrt": false
+          }
+        ],
+        "s20_apres_clic_kasten": {
+          "clique": true,
+          "chemin": {
+            "sel": "button.wm-slot",
+            "i": 0,
+            "texte": "＋ BAUSTELLE",
+            "gesperrt": false
+          },
+          "extrait": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (au"
+        },
+        "s20_monatsleisten_menu": [
+          {
+            "i": 0,
+            "gewaehlt": "September 2026",
+            "schluessel": null,
+            "pfeile": [
+              {
+                "pfeil": "‹",
+                "fuehrtZu": null,
+                "gesperrt": false
+              },
+              {
+                "pfeil": "›",
+                "fuehrtZu": null,
+                "gesperrt": false
+              }
+            ]
+          }
+        ],
+        "s20_ligne_ali_septembre_courant": [],
+        "s20_monat_nach_rechts": {
+          "i": 0,
+          "gewaehlt": "Dezember 2026",
+          "schluessel": null,
+          "pfeile": [
+            {
+              "pfeil": "‹",
+              "fuehrtZu": null,
+              "gesperrt": false
+            },
+            {
+              "pfeil": "›",
+              "fuehrtZu": null,
+              "gesperrt": false
+            }
+          ]
+        },
+        "s20_ligne_ali_folgemonat": [],
+        "s20_onglet_lohn_monat_modul": {
+          "gefunden": true,
+          "schonAn": true
+        },
+        "s20_monatsleisten_modul": [
+          {
+            "i": 0,
+            "gewaehlt": "Februar 2027",
+            "schluessel": "2027-02",
+            "pfeile": [
+              {
+                "pfeil": "‹",
+                "fuehrtZu": "Januar 2027",
+                "gesperrt": false
+              },
+              {
+                "pfeil": "›",
+                "fuehrtZu": null,
+                "gesperrt": true
+              }
+            ]
+          }
+        ],
+        "s20_stumme_pfeile_modul": {
+          "anzahl": 1,
+          "grund": "fleche gesperrt : aucun mois voisin dans la liste, donc aucun mois a nommer. La nommer demanderait « Vorheriger Monat »/« Nachster Monat » au dictionnaire (absentes des cinq langues) — dette nommee dans S20.fix.json (i18n_manquant), PAS un rouge d'ecran.",
+          "pfeile": [
+            {
+              "pfeil": "›",
+              "fuehrtZu": null,
+              "gesperrt": true
+            }
+          ]
+        },
+        "s20_kraftstoff_TB_present": false,
+        "s20_kraftstoff_extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 50 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 49 Notation & St",
+        "s20_fuhrpark_HJS412_present": false,
+        "s20_fuhrpark_extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 50 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 49 Notation & St",
+        "s20_fg_2026_0907_nord_present": false,
+        "s20_fg_extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 50 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 49 Notation & St",
+        "s20_non_joue": [
+          "Beleg hors ligne (62,00 €) et Ist corrige de Marek (+0:20) via la file PWA — exige de couper le reseau du navigateur (CDP) puis de le restaurer, non tente dans ce lot.",
+          "repartition exacte 57,75 €/92,81 € : suppose une Schicht DURCHGEFUEHRT de bord de mois, pas seulement planifiee — le geste de creation (2) n'a pas ete mene jusqu'a la Durchfuehrung dans le temps imparti.",
+          "septembre deja clos (S13) et refus d'ecriture sur mois clos : l'etat de cloture de septembre n'a pas ete verifie/joue a ce passage."
+        ]
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+      ],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.9,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T22:14:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:13:40.455Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

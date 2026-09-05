@@ -1,0 +1,70 @@
+{
+  "nr": "S59",
+  "rolle": "korrektor",
+  "datum": "2026-09-06",
+  "grundlage": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S59.confirm.json (ROUGE, voie5, sonde scripts/v10/schirm/proben/s59-60-61-konf2-voie5.schirm.mjs) + docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/59.fix.json (les 2 lignes repariert[] de la vague)",
+  "diagnose": "LE MESUREUR AVAIT RAISON, ET SA CAUSE ETAIT LA BONNE. Le banc de la vague (modules/statistik/__tests__/agenten-szenario-s59-entzogenes-recht.test.js) est VERT ce soir encore — 9 mesures : KostenInventar desarme ses selecteurs QUAND ON LUI PASSE la matrice reglee, et rollenWacheGeregelt refuse les quatre portes d'argent en la lisant lui-meme dans app:stammdaten. Le cablage etait juste ; il ne servait a rien, parce que la valeur n'arrivait jamais. Deux defauts vivaient ENTRE les deux bancs : l'hote qui n'envoie pas (App.jsx), et l'ecran qui ne reprend pas son mot quand la porte refuse (KostenInventar). La PORTE, elle, n'avait rien a reparer : elle refusait deja, et la sonde ne pouvait pas le lire.",
+  "repariert": [
+    {
+      "was": "LE FIL DES SCHREIBRECHTE S'ARRETAIT A L'HOTE — ligne 1 du ROUGE, mot pour mot (« les 9 <select class=\"ki-wahl\"> restent TOUS actifs, disabled=false »). App.jsx monte <StatistikBereich>, SEUL hote du composant dans toute l'app (1 seule occurrence), sans schreibRechte — a la difference de ses deux voisins du meme bloc, UnbestaetigtBoard et DispoChatFaeden, qui la recoivent dans la graphie exacte. La prop retombait donc sur son defaut null, darfSchreiben(\"kosten\", drole, null) sur la liste GRAVEE (roles.js: master, chefin, statistiker), et la matrice de Stammdaten etait DECORATIVE sur les quatre ecrans de la Statistik (statzuord, rentab, statkosten, defizit) : Wilfrid pouvait decocher ce qu'il voulait, l'ecran ne le savait pas. StatistikBereich distribuait deja la prop a ses quatre enfants (KostenInventar l.1697, ZuordnungTab l.1699, KostenTab l.1708, RechnungZeitraumVorschlag l.936) — personne ne la lui donnait.",
+      "wo": "src/legacy/App.jsx:2941-2955 — le montage porte desormais schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}, meme expression que ses deux voisins",
+      "beweis": "src/__tests__/agenten-konf2-S59-der-faden-der-schreibrechte.test.js ① et ② — ① le montage porte drole ET la matrice, il n'y a QU'UN hote (1 occurrence de <StatistikBereich), et la maison n'a qu'une graphie pour lire cette matrice (>= 3 montages la partagent). ② l'expression d'App.jsx est evaluee par le banc : elle rend la surcharge quand Wilfrid l'a posee, null sinon, et ne jette sur aucune forme de data ; puis le composant est RENDU avec ce qu'elle produit — avec l'ancienne valeur (null) les selecteurs sont armes et le chip « ↺ » present, avec la nouvelle ils sont tous disabled et le chip a disparu, les 297,00 EUR restant lisibles (retirer le droit d'ECRIRE n'aveugle pas)."
+    },
+    {
+      "was": "UN REFUS DE LA PORTE LAISSAIT LE MAUVAIS MOT SUR LA LISTE — ligne 2 du ROUGE, et la raison pour laquelle elle etait ILLISIBLE. Le <select> du Kosten-Inventar est CONTROLE (value={gestellt}), mais le navigateur peint le choix de l'homme AVANT que React reponde. Quand la porte refuse — droit retire, ou mois clos — le magasin ne bouge pas, gestellt ne bouge pas, React ne voit aucun changement de value et ne repeint RIEN : la liste montrait « Umsatz-Pauschale » pendant que la maison comptait toujours « Tage-Pauschale ». Le toast d'erreur passe et s'efface ; le mensonge restait jusqu'au rechargement. C'est EXACTEMENT ce que le mesureur a lu (« valeurApres = pauschal_umsatz, l'ecriture a persiste ») — sauf qu'elle n'avait pas persiste : seul l'ecran mentait. L'auteur avait deja ecrit ce geste six lignes plus haut pour le « non » du dialogue, avec la raison exacte ; il manquait au refus, qui vient d'ailleurs mais se lit pareil. aufStandard, plus bas, part d'un BOUTON : il n'affiche aucun choix, il n'a rien a reprendre — il n'est pas touche.",
+      "wo": "src/modules/statistik/components/KostenInventar.jsx:81-100 — le catch de `aendern` repose `if (feld) feld.value = gestellt;` AVANT de dire l'erreur",
+      "beweis": "src/__tests__/agenten-konf2-S59-der-faden-der-schreibrechte.test.js ③ et ④ — ③ le catch repose la valeur du magasin sur le champ, et dans cet ordre (reprendre le mot, puis nommer le refus) ; le « non » du dialogue garde le sien (2 occurrences exactement, deux refus, un seul geste) ; aufStandard ne porte aucun `feld`. ④ la porte refuse le geste force et NOMME le profil (« Keine Schreibrechte für Kosten: Statistiker »), ZERO ecriture derriere (kostenmodell.kfz undefined, 0 ligne de Verlauf), et le droit rendu le MEME geste passe — session vivante, aucune reconnexion."
+    }
+  ],
+  "falsche_rote": [
+    {
+      "was": "ligne 2 — le critere du TOAST de la sonde ne pouvait JAMAIS etre vrai",
+      "wo": "scripts/v10/schirm/proben/s59-60-61-konf2-voie5.schirm.mjs, `refusToast`",
+      "gelesen": "regex /kein Recht|nicht berechtigt|keine Berechtigung|verweigert|fehlgeschlagen|Fehler|error/i",
+      "erwartet": "le refus de la maison s'ecrit « Keine Schreibrechte für Kosten: <Label> » (repository.js:69, via DROLE_LABEL) — AUCUN de ces sept mots n'y figure. Meme si la porte avait refuse ET que l'ecran l'avait dit, la sonde aurait lu ROUGE.",
+      "geste": "AUCUNE retouche de la sonde : elle appartient a voie5 et son propre en-tete avertit qu'un fichier de ce dossier peut etre reecrit en plein cours par une autre voie. Le correctif ② rend `revertConfirme` VRAI (valeurApres === original), donc la sonde EXISTANTE lira VERT sans etre touchee. Le mot a ajouter a la regex pour les autres scenarios : /Schreibrechte/."
+    },
+    {
+      "was": "ligne 1 — `nbResetChips=0` n'est pas une preuve du retrait",
+      "wo": "meme sonde, et aussi le banc de la vague (agenten-szenario-s59-entzogenes-recht.test.js, `expect(waehrend).not.toContain(\"ki-reset\")`)",
+      "gelesen": "nbResetChips=0 pendant le retrait, lu comme la moitie de l'attendu",
+      "erwartet": "le chip « ↺ Standard » n'est rendu QUE sur une ligne hors standard (`!z.istStandard && darf`). Le banc de la vague posait `{ material: \"direkt\" }` — or KOSTENMODELL_STANDARD.material VAUT « direkt » : la ligne etait AU STANDARD, aucun chip n'a jamais existe, et son `not.toContain` passait A VIDE. Zero chip ne dit rien du droit ; il dit qu'on n'a rien regle.",
+      "geste": "le banc neuf pose `{ material: \"pauschal_umsatz\" }` : la ligne SORT du standard, le chip existe AVANT, sa disparition PENDANT devient une mesure. Le banc de la vague n'est pas touche (il reste vert, il est seulement vide sur ce point)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "« 1 refus trace » : la maison tient un livre des ECRITURES (doctrine n158), pas des ABWEISUNGEN. Aucun repository n'ecrit de ligne de Verlauf quand une garde de role refuse — le banc ④ le mesure a l'envers et le confirme : apres un refus, verlaufListe(\"statistik\") rend 0 ligne. La cellule dure de S59 est tenue (bouton desarme + porte fermee + 0 ecriture) ; la TRACE du refus manque, et l'introduire est une doctrine de maison, pas une reparation a cette porte.",
+      "zahlen": "0 ligne de Verlauf sur 4 portes d'argent refusees (kostenmodellSetzen, kostenmodellZuruecksetzen, zuordnungSetzen, eigeneKostenSpeichern) ; aucune des 26 decisions du 05.09 ni des 31 du 03.09 ne tranche ce point",
+      "frage_an_wilfrid": "Un essai d'ecriture REFUSE (role sans droit, ou mois clos) doit-il laisser sa propre ligne au Verlauf — dans TOUS les modules, ou dans aucun ?"
+    }
+  ],
+  "geschlossen_seit_der_welle": [
+    {
+      "was": "offen #1 de 59.fix.json (« DEUX SERRURES ») — REPONDU DANS LE CODE, jamais confirme a l'ecran",
+      "wo": "src/lib/lohn.js:58 lohnMonatSperrtKosten + src/modules/statistik/repository.js:127 monatsWache(datum, kosten)",
+      "gelesen": "le verrou du mois clos ne se pose plus que sur les couts LOHN-NAHE ; une categorie hors paie (kfz, leasing, steuern, material) passe. Une categorie inconnue ou absente reste fermee — on ne relache pas une serrure sur une ignorance.",
+      "vermerk": "c'est la cellule S59 « la serrure du Lohn refuse un cout Lohn sur 09/2026 » ET « ne bloque PAS un cout Kfz » — elle merite sa propre ligne a l'ecran au prochain passage ; elle n'est dans aucun repariert[] confirme."
+    },
+    {
+      "was": "offen #2 de 59.fix.json (« CINQ POSTES ») — REPONDU DANS LE CODE, jamais confirme a l'ecran",
+      "wo": "src/modules/statistik/logic.js:1344 POSTEN + defizitAnalyse:1430",
+      "gelesen": "POSTEN = lohn, unterkunft, kraftstoff, material, kfz (+ sonstige) — exactement les cinq postes que S59 demande, chacun avec ses `quellen` nommees. Unterkunft (800,00 EUR) et Kfz (664,00 EUR) ont leur propre eimer.",
+      "vermerk": "meme remarque : a lire a l'ecran de la Defizit-Analyse au prochain passage."
+    },
+    {
+      "was": "offen #4 de 59.fix.json (« Kein echtes Statistiker-Konto ») — CLOS PAR LE SOL",
+      "gelesen": "les 14 profils p-rolle-<role>@josan-test.invalid ont ete crees a 20 h ; la sonde KONF2 a bien bascule (`profilWechseln(page, o, \"Statistiker\")` a rendu ok) et joue une vraie session Statistiker. La question ne se pose plus."
+    }
+  ],
+  "fichiers": [
+    "src/legacy/App.jsx",
+    "src/modules/statistik/components/KostenInventar.jsx",
+    "src/__tests__/agenten-konf2-S59-der-faden-der-schreibrechte.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/__tests__/agenten-konf2-S59-der-faden-der-schreibrechte.test.js --no-file-parallelism -> 12 mesures vertes (1 rouge au premier jet, qui a trouve le chip « ↺ » vide du banc de la vague — corrige dans le fixture, cf. falsche_rote #2). npx vitest run src/modules/statistik --no-file-parallelism -> 50 fichiers, 612 mesures vertes (dont les 9 du banc de la vague, intactes). Les huit bancs voisins des droits et de la coque d'App.jsx (rollen-schreibrechte-ohne-schirm, r06-das-entzogene-recht, s31-recht-entzogen-bei-lebender-sitzung, hundert-s06-s13-s35-s60-vier-tueren-von-app-jsx, audit.menues, app-boot-in-einer-welle, reparatur-app-worte-des-journals, vt-lns-statistik-gesten) -> 149 mesures vertes. Les six bancs KONF2 voisins (S38, S20, S41, S15, s61, r22-stammdaten) -> 91 mesures vertes. npx eslint sur les trois fichiers : aucune remarque. Fins de ligne preservees : App.jsx LF+BOM (14545 LF, 0 CRLF), KostenInventar.jsx CRLF (254 CRLF, 0 LF nu).",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "LE BUILD SERVI EST EN RETARD SUR CES DEUX CORRECTIFS. dist/ a ete recompile a 00:53 le 06.09 (dist/index.html et dist/assets/*), et mes trois ecritures sont posterieures (01:10-01:20). Tant que personne ne recompile, une nouvelle passe de sonde relira EXACTEMENT le meme ROUGE — ce n'est pas une regression, c'est un binaire d'hier. La consigne « NE RECOMPILE PAS, sers dist/ tel quel » vaut pour un dist a jour ; celui-la ne l'est plus.\n\nPOURQUOI LE MESUREUR A VU UNE ECRITURE QUI N'A PAS EU LIEU. Sa lecture « valeur persistee, la porte reseau ne l'a pas refusee » est vraie a l'ecran et fausse au magasin. Deux choses la rendaient inevitable : (a) la porte refusait DEJA, mais elle le dit par un message que la regex de la sonde ne pouvait pas reconnaitre ; (b) le <select> gardait le mot force parce que React ne repeint pas une `value` qui n'a pas change. Le correctif ② ferme (b) — et du meme coup rend la sonde EXISTANTE capable de lire VERT par son second critere (`revertConfirme`), sans qu'on touche a un fichier de voie5.\n\nCE QUE JE N'AI PAS TOUCHE. La porte (rollenWacheGeregelt, monatsWache, les onze appels) : elle etait juste, ses 9 mesures sont vertes, aucune ligne n'a bouge. La sonde de voie5 : ressource partagee, en cours de route. Le banc de la vague : il reste vert ; sa seule faiblesse (le `not.toContain(\"ki-reset\")` a vide) est mesuree, dite, et fermee par le banc neuf plutot que corrigee chez le voisin.\n\nDEUX LIGNES QUI ATTENDENT UN ECRAN. Les deux serrures et les cinq postes (offen #1 et #2 de la vague) ont ete construits dans le code le 05.09, APRES l'ecriture de 59.fix.json : ils ne figurent dans aucun repariert[] et n'ont donc jamais ete confirmes a l'ecran. Ils sont ranges dans geschlossen_seit_der_welle avec leur emplacement exact, pour qu'une prochaine passe les joue au lieu de les redecouvrir."
+}

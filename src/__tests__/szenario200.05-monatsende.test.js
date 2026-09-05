@@ -188,10 +188,47 @@ describe("⑤ le Stundenzettel de Daniel — août 2026", () => {
     expect(r.lohnkosten.grundlohn.summe).toBe(0);
   });
 
-  it("159 · le total final additionne heures, primes et VMA — sans rien oublier", () => {
+  // ============================================================
+  //  06.09.2026 — RESSERRÉ (BEFUND LNS-005 · décision 31 de Wilfrid).
+  //
+  //  CE BANC ÉPINGLAIT LA RÈGLE D'AVANT : `gesamt = stdUndZulagen + vma`,
+  //  toujours. C'est précisément ce que le défaut LNS-005 a mis au jour —
+  //  910,00 € de Verpflegungsmehraufwand annoncés dans « Lohnkosten-Gesamt »
+  //  de six documents officiels, et versés par AUCUNE porte : ni Lohn-Monat,
+  //  ni DATEV, ni CSV. Wilfrid a tranché (décision 31, lecture B) : le VMA est
+  //  une LIGNE D'INFORMATION du Stundenzettel, hors du total, tant que le
+  //  régime `hinweis` court — et un réglage `auszahlung` daté, réservé à qui
+  //  tient les taux, le fait entrer dans la paie ET dans le total.
+  //
+  //  Le banc ne se désarme pas : il exige maintenant les DEUX régimes, et la
+  //  ligne du VMA doit rester IMPRIMÉE dans les deux — un total qui la
+  //  laisserait dehors en la faisant aussi disparaître de la feuille serait
+  //  un autre défaut, pas une réparation.
+  // ============================================================
+  it("159 · le total final additionne heures et primes, plus le VMA seulement quand il est VERSÉ", () => {
     const r = n();
+    // ① la règle, telle qu'elle est écrite : le total compte le VMA PAYÉ.
     expect(r.lohnkosten.gesamt).toBe(
-      Math.round((r.lohnkosten.stdUndZulagen + r.lohnkosten.vma) * 100) / 100);
+      Math.round((r.lohnkosten.stdUndZulagen + r.lohnkosten.vmaAusgezahlt) * 100) / 100);
+    // ② régime de la maison (« hinweis », le défaut) : rien n'est versé, donc
+    //    le total est celui des heures et des primes — 720,00 €, pas 790,00 €.
+    expect(r.lohnkosten.vmaModus).toBe("hinweis");
+    expect(r.lohnkosten.vmaAusgezahlt).toBe(0);
+    expect(r.lohnkosten.gesamt).toBe(r.lohnkosten.stdUndZulagen);
+    // ③ … et la ligne est quand même IMPRIMÉE, avec la mention qui dit
+    //    pourquoi elle n'entre dans aucun total : 5 journées × 14,00 €.
+    expect(r.lohnkosten.vma).toBe(70);
+    expect(r.lohnkosten.vmaTage).toBe(5);
+    expect(r.lohnkosten.vmaHinweis, "le document DIT que ce montant n'est pas versé").toBe(true);
+    // ④ l'autre régime, mesuré et non supposé : versé, le VMA entre dans le
+    //    total — la même feuille passe de 720,00 € à 790,00 €.
+    const sdGezahlt = normSd({ ...SD, vma: { ...(SD.vma || {}), modus: "auszahlung" } });
+    const gezahlt = nachweisMonat({ monat: "2026-08", name: "Daniel Hebinger", sd: sdGezahlt,
+      einsaetze: eins(semaine({ name: "Daniel Hebinger" })) });
+    expect(gezahlt.lohnkosten.vmaAusgezahlt).toBe(70);
+    expect(gezahlt.lohnkosten.gesamt).toBe(
+      Math.round((gezahlt.lohnkosten.stdUndZulagen + gezahlt.lohnkosten.vma) * 100) / 100);
+    expect(gezahlt.lohnkosten.gesamt - r.lohnkosten.gesamt).toBe(70);
   });
 });
 

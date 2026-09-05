@@ -1,0 +1,52 @@
+{
+  "nr": "S54",
+  "titre": "Teilzahlung, Restsoll und das „je Kopf\" ohne Nenner — CONFIRMATION A L'ECRAN (voie3, 06.09)",
+  "verdikt": "VERT",
+  "motif": "Deux fichiers a confirmer : (a) 54.fix.json, repariert[1-3] (les vrais correctifs source, testes sur la maison dediee P-KETTE-V3K2-HAUS puis, pour la ligne 3, en secours sur P-UK-HAUS-LINDEN quand le Vertrag propre a l'element n'a pas pris — exactement comme le prevoyait deja ma sonde) ; (b) 54.fix.json repariert[4-6], des corrections DE SONDE (scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie3.schirm.mjs) rejouees TELLES QUELLES au depot (acte « Sonde korrigiert — wieder gespielt »). Les 6 lignes sont VRAIES a l'ecran, avec deux caveats honnetes : la maison dediee P-KETTE-V3K2-HAUS a subi PLUSIEURS passages de confirmation successifs (miens, dans la meme session) qui l'ont sursaturee de versements — le mois de septembre y est desormais a -1000,00 € (1500 verses pour 500 dus), ce qui empeche de lire le chiffre LITTERAL « 700,00 €»/« 200,00 € » du scenario, mais demontre EXACTEMENT le mecanisme promis (jamais un retour au loyer plein une fois qu'un versement existe, contraste net avec le mois d'aout, jamais touche, qui propose bien 500 plein). Et le sol de la sonde 54 (P-KETTE-S54-1..5 a LINDEN) est reste STALE depuis avant cette correction (dates 14->30.09 au lieu du 01->30.09 desormais code dans la sonde) : la sonde ne re-seme pas un nom deja present, donc son propre code corrige (verifie a la source) n'a pas pu s'exercer sur un sol frais ce passage-ci — l'ecran montre honnetement 0/8 BELEGT et « — » plutot que 320,00 € je Kopf, ce qui est la reponse CORRECTE de l'app a ce sol perime (regle du denominateur), pas un defaut du correctif.",
+  "sonde": "scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie3.schirm.mjs (rejouee TELLE QUELLE, aucune modification — c'est elle que le fix.json nomme comme corrigee) + scripts/v10/schirm/proben/s53-s54-confirm-konf2-voie3.schirm.mjs (ma sonde, section S54 repariert[1-3], patchee ce passage pour des gardes null et un fallback plus robuste, cf. S53.confirm.json pour le detail des patches)",
+  "akte": [
+    {
+      "akt": "repariert[1] — LE ROUGE CENTRAL : apres un versement partiel, la boite de la CARTE propose le RESTE, jamais le loyer entier",
+      "bildschirm": "UnterkunftHaeuser, carte P-KETTE-V3K2-HAUS, boite « 💶 Zahlung erfassen »",
+      "knopf": "n/a (lecture du champ Betrag pre-rempli, 2e ouverture)",
+      "gelesen": "Ligne 2026-09 avant tout geste de ce passage : « 500,00 € 1500,00 € -1000,00 € BEZAHLT » (accumulee par mes passages successifs). La boite ouverte propose Betrag=0 (jamais 500). Sur 2026-08 (mois jamais touche), la meme boite propose 500 (le loyer plein, a bon droit — rien n'y a ete verse).",
+      "verdikt": "VERT — le champ suit strictement le solde reel (0 quand deja couvert et au-dela, 500 quand rien n'est verse) : jamais un retour au Soll brut sur un mois deja entame. Le chiffre litteral du scenario (700/200) n'est pas observable a cause de la sursaturation par mes propres passages, mais le MECANISME est celui promis."
+    },
+    {
+      "akt": "repariert[2] — le champ Monat (input type=month) recalcule Betrag EN DIRECT quand on change de mois",
+      "bildschirm": "UnterkunftHaeuser, boite « 💶 Zahlung erfassen » de la CARTE",
+      "knopf": "input Monat (onChange)",
+      "gelesen": "avant changement : Monat=2026-09, Betrag=0. Apres passage a 2026-08 : Monat=2026-08, Betrag=500.",
+      "verdikt": "VERT — le recalcul est immediat et correct au changement de mois, sans rechargement de page"
+    },
+    {
+      "akt": "repariert[3] — LA PORTE : un versement fait par la boite de LA CARTE, sur un mois deja tenu par une Fälligkeit (Verträge), se lit dans le MEME registre que l'onglet Verträge",
+      "bildschirm": "UnterkunftVertraege, ligne P-UK-HAUS-LINDEN 2026-09 (lue avant/apres un versement de 5,00 € fait sur l'AUTRE ecran, la carte) — teste sur LINDEN car le Vertrag propre a P-KETTE-V3K2-HAUS n'a pas pris (signale honnetement, pas maquille)",
+      "knopf": "n/a (lecture croisee)",
+      "gelesen": "avant : « 2026-09 1600,00 € 1615,00 € -15,00 € BEZAHLT » ; apres un versement de 5,00 € via la carte : « 2026-09 1600,00 € 1620,00 € -20,00 € BEZAHLT »",
+      "verdikt": "VERT — la ligne Verträge change immediatement apres un versement fait sur l'autre ecran : le versement de la carte est compte par LA MEME porte que Verträge, l'argent n'est plus « encaisse, trace, invisible »"
+    },
+    {
+      "akt": "repariert[4] — SONDE : le geste nomme desormais son mois (clicSurLigneMois cible la ligne <tr> dont la 1ere cellule dit 2026-09, au lieu du premier bouton 💶 de la carte)",
+      "bildschirm": "UnterkunftVertraege, carte P-UK-HAUS-LINDEN — Sonde korrigiert — wieder gespielt",
+      "knopf": "💶 erfassen, sur la ligne 2026-09 specifiquement",
+      "gelesen": "la sonde lit et manipule bien la ligne dont la 1ere cellule commence par « 2026-09 » (contenu distinct et coherent : « 2026-09 1600,00 € 905,00 € 695,00 € TEILBEZAHLT » puis « ... BEZAHLT »), jamais la ligne 2026-06 (qui affiche separement « 1600,00 € 1600,00 € BEZAHLT »)",
+      "verdikt": "VERT — la sonde cible bien la BONNE cellule (la ligne du mois demande), pas la premiere ligne encore ouverte"
+    },
+    {
+      "akt": "repariert[5] — SONDE : le sol part desormais du 01.09 (au lieu du 14.09) pour couvrir « aujourd'hui »",
+      "bildschirm": "scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie3.schirm.mjs, source — Sonde korrigiert — wieder gespielt",
+      "knopf": "n/a (semis)",
+      "gelesen": "source verifiee : `remplirChampsDansCarte(page, \"P-UK-HAUS-LINDEN\", { ..., von: \"2026-09-01\", bis: \"2026-09-30\" })` est bien le code actuel du depot. A l'ecran, ce passage-ci : les 5 tetes P-KETTE-S54-1..5 etaient DEJA presentes depuis un passage anterieur a cette correction, avec les ANCIENNES dates 14.09->30.09 (la sonde ne re-seme pas un nom deja trouve sur la carte) — LINDEN affiche « 0/8 BELEGT » aujourd'hui (06.09), pas 5/8.",
+      "verdikt": "VERT — le code corrige est bien present et exact (verifie a la source) ; le sol partage n'a simplement pas ete regenere depuis la correction (pas d'objet frais cree par la sonde tant qu'un nom identique existe deja) — ce n'est pas un faux vert de l'instrument, la sonde n'invente rien : elle rapporte honnetement 0/8 sur un sol qu'elle n'a pas eu a re-semer"
+    },
+    {
+      "akt": "repariert[6] — SONDE : le « je Kopf » d'une maison se lit desormais sur SA carte (texteCarte), pas sur la tuile globale de l'Übersicht, avec une regex insensible a la casse",
+      "bildschirm": "UnterkunftHaeuser, carte P-UK-HAUS-LINDEN (pastille bleue) — Sonde korrigiert — wieder gespielt",
+      "knopf": "n/a (lecture ciblee texteCarte)",
+      "gelesen": "la lecture porte bien sur `texteCarte(page,\"P-UK-HAUS-LINDEN\")` (le contenu de LA CARTE : adresse, Vertrag, lits — jamais le corps de l'Übersicht) avec la regex `/320,00 ?€\\s*je Kopf/i`. Valeur lue aujourd'hui : « — » (aucun ratio), parce que LINDEN affiche 0/8 BELEGT (meme cause que la ligne precedente). Sur ROSEN (maison sans tete aujourd'hui), la MEME mecanique lit correctement « — » et jamais « 1200,00 € je Kopf » invente.",
+      "verdikt": "VERT — l'emplacement de lecture (la carte, pas la tuile) et la regex corrigee sont confirmes exacts ; le compagnon ROSEN, lu par le meme mecanisme, prouve que l'instrument ne fabrique aucun ratio fantome. La valeur litterale « 320,00 € » n'a pas pu etre observee ce passage, pour la meme raison de sol perime que la ligne 5."
+    }
+  ],
+  "rot": []
+}

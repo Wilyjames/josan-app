@@ -11,7 +11,8 @@ import { clean } from "../../../lib/format.js";
 import { useMaterial } from "../hooks.js";
 import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
 import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
-  BESTAND_NIEDRIG_PRAEFIX, hinfaelligeUebernommenIds, uebernommenId,
+  BESTAND_NIEDRIG_PRAEFIX, bestandNiedrigNotifikationen,
+  hinfaelligeUebernommenIds, uebernommenId,
   hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js";
@@ -63,13 +64,36 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     const porteurs = offen.map((o) => ({ o, t: traegerVon(o, o.menge).filter((x) => x && x.id && (x.menge || 0) > 0) }));
     const uebernommenSoll = porteurs.flatMap(({ o, t }) => t.map((x) => uebernommenId(x.id, o)).filter(Boolean));
     const traegerMitBestand = [...new Set(porteurs.flatMap(({ t }) => t.map((x) => x.id)))];
-    // Le stock est repassé au-dessus du Mindestbestand → « bitte nachbestellen »
-    // n'a plus d'objet. `artikelStand().imLager` est la règle du module, celle
-    // que le producteur lit déjà avant d'alerter.
-    const bestandSoll = (mat.inventar || [])
-      .filter((a) => a && a.mindest != null
-        && Number(artikelStand(a, mat.bewegungen).imLager) < Number(a.mindest))
-      .map((a) => BESTAND_NIEDRIG_PRAEFIX + a.id);
+    // ------------------------------------------------------------
+    //  05.09.2026 · KONF2 · S43 — LA SENTINELLE BALAYAIT UNE FAMILLE QU'ELLE
+    //  NE POSAIT PAS.
+    //
+    //  Elle savait dire « le stock est repassé au-dessus du Mindestbestand,
+    //  cet avis n'a plus d'objet » (n°268) et ne savait pas dire l'inverse :
+    //  seul LE GESTE (`meldeNiedrigenBestand`) posait l'avis. Mesuré à
+    //  l'écran le 05.09 à 22 h 12 (S43.confirm.json) : plancher franchi
+    //  depuis 21 h 21 sur `P-ART-ROTLICHT` (Verfügbar 0 < Mindest 2), table
+    //  rouge, puce NACHBESTELLEN allumée, et pas un avis matériel dans le
+    //  panneau. Aucun geste ne pouvait plus le poser — à Verfügbar 0
+    //  l'Ausgabe est refusée à la porte et il n'y a rien dehors à perdre, à
+    //  casser ni à rendre. L'alarme était inatteignable dans le seul état où
+    //  elle compte.
+    //
+    //  Elle repasse déjà devant ce fait à chaque rendu : elle le POSE
+    //  maintenant, exactement comme elle pose `rueckgabeFaellig` — l'ÉMISSION
+    //  et la SURVIE dans la même main (l.97-98 ci-dessous). La fabrique est
+    //  celle du module Notifications (`bestandNiedrigNotifikationen`), la
+    //  même que le geste emprunte, et le `sollIds` du balayage n'est plus une
+    //  seconde liste : ce sont les ids de ce qu'on vient d'écrire. Deux
+    //  listes qui ne peuvent plus diverger, parce que c'est la même.
+    //  L'id est déterministe (`material-bestand:<artId>`) : ré-émettre
+    //  REMPLACE, et une ré-émission à l'identique n'écrit rien du tout
+    //  (`meldungUnveraendert`) — ouvrir une page ne fait donc ni doublon ni
+    //  ligne de Verlauf.
+    // ------------------------------------------------------------
+    const bestandNotifs = bestandNiedrigNotifikationen(mat.inventar,
+      (a) => artikelStand(a, mat.bewegungen).imLager);
+    const bestandSoll = bestandNotifs.map((n) => n.id);
     // n°269 — « Material geplant » : les chantiers qui ont encore un besoin
     // ouvert. `null` (et non `[]`) tant que le PLAN n'est pas lisible : un
     // `weeks` vide ne se distingue pas de « plus rien à préparer », et le
@@ -80,8 +104,12 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
         { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben: mat.rueckgaben })
         .map(materialGeplantId).filter(Boolean)
       : null;
+    // S43 — le radar entre dans la signature AVEC SON TEXTE, comme la famille
+    // voisine : l'id ne change pas quand le disponible tombe de 1 à 0, et le
+    // garde de signature aurait alors avalé la mise à jour du chiffre.
     const signatur = [notifs.map((n) => n.id + "|" + n.text).join(";"),
-      uebernommenSoll.join(","), traegerMitBestand.join(","), bestandSoll.join(","),
+      uebernommenSoll.join(","), traegerMitBestand.join(","),
+      bestandNotifs.map((n) => n.id + "|" + n.text).join(";"),
       geplantSoll === null ? "?" : geplantSoll.join(",")].join("#");
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
@@ -89,7 +117,11 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     // Un LOT, pas une boucle : une seule lecture de la liste pour tout le
     // paquet (avant, chaque tour relisait l'état complet des notifications).
     (async () => {
-      if (notifs.length) await notificationsRepository.sendeAlle(notifs);
+      // UN SEUL LOT pour les deux familles (n°266 : une lecture, une écriture
+      // au plus). Le garde du haut (`inventar` vide ⇒ on sort) vaut aussi pour
+      // celle-ci : on ne pose jamais un radar sur un magasin pas encore lu.
+      const lot = [...notifs, ...bestandNotifs];
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Ce que la
       // règle émettrait MAINTENANT est la seule liste légitime : le reste de sa
       // famille (une position rentrée, un porteur qui a rendu sa part, un

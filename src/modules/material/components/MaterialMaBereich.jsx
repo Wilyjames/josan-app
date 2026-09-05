@@ -20,7 +20,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -130,6 +130,29 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   // l'inviter à refuser, et un refus rembourse la quantité une seconde fois.
   const uebergaben = useMemo(()=>bewegungen.filter((b)=>uebergabeNochUnterwegs(b, bewegungen)
     && (b.empfaengerId===maId||clean(b.empfaenger).toLowerCase()===clean(maName).toLowerCase())),[bewegungen,maId,maName]);
+
+  // ============================================================
+  //  05.09.2026 · S42, PASSAGE DE CONFIRMATION — « Es geht zurück ins Lager. »
+  //
+  //  La feuille du REFUS COMPLET promettait le comptoir à tout le monde.
+  //  Depuis la correction de ce matin, un refus qui porte sur un TRANSFERT
+  //  ne rend rien au comptoir : la marchandise n'y était plus, elle reste
+  //  EN LITIGE sur la Baustelle source, au nom de celui qui l'y portait
+  //  (`uebergabeBestaetigen`, `zurueckAufQuelle`). L'homme qui refuse sous
+  //  la pluie lisait donc, à la seconde du geste, une destination fausse.
+  //
+  //  Pour une sortie DU LAGER la phrase reste vraie (Bloc 21) et sort telle
+  //  quelle : `transferQuelle` rend "". Même autorité que la porte et que
+  //  l'écran Dispo (MaterialVerfolgung, `wohinStrittig`) — une question,
+  //  une réponse. Aucune clef `tt()` neuve : « Transfer », « Ausgabe in
+  //  Prüfung » et « Quelle » ont déjà leurs cinq traductions.
+  // ============================================================
+  const wohinStrittig = (b) => {
+    const von = transferQuelle(b, bewegungen);
+    if (!von) return "";
+    return `⚠ ${tt("Transfer")}: ${von} → ${clean(b && b.baustelle) || "—"}`
+      + `\n${tt("Ausgabe in Prüfung")} · ${tt("Quelle")}: ${von}`;
+  };
 
   useEffect(() => {
     if (!openId || !inventar.length) return;
@@ -244,7 +267,18 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   const d=uebergabeDetails[b.id]||{};
                   try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                     await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
-                    toast&&toast(tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
+                    // 06.09.2026 · S42, 2e CONFIRMATION — LA TEILANNAHME N'A PAS
+                    // DE FEUILLE : ce toast est LA SEULE phrase que l'homme lit
+                    // sur le reliquat. « der Rest geht zurück » ne dit pas OÙ, et
+                    // pour un TRANSFERT c'est faux — le reliquat ne rentre pas au
+                    // comptoir, il reste EN LITIGE sur la Baustelle source
+                    // (`uebergabeBestaetigen`, `zurueckAufQuelle`). Même autorité
+                    // et même forme que le toast du Fehlschlag côté Dispo
+                    // (MaterialVerfolgung, l.~1345). Sortie DU LAGER : inchangé.
+                    const strittigAuf=transferQuelle(b, bewegungen);
+                    toast&&toast(strittigAuf
+                      ?`${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
+                      :tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
               <button className="btn-ghost sm" disabled={nurLesen}
                 title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}
                 onClick={async()=>{
@@ -260,11 +294,24 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 // proposait « OK, löschen » sous une corbeille rouge — le geste
                 // affiché n'était pas le geste demandé. Voir « ✓ Alles annehmen »
                 // trois lignes plus haut, qui le fait bien depuis toujours.
+                // S42 (confirmation) : un refus de TRANSFERT ne rend rien au
+                // comptoir — le `details` nomme la Baustelle où la marchandise
+                // reste, et sous quel état on l'y retrouvera. Le `titel` et le
+                // `okLabel` ne bougent pas d'une lettre (n°145 ④ les mesure
+                // collés l'un à l'autre) : seule la DESTINATION était fausse.
                 if(!await frage({titel:tt("Material wirklich KOMPLETT ablehnen?"),gefahr:false,
-                  okLabel:tt("Ja, komplett ablehnen"),details:tt("Es geht zurück ins Lager.")}))return;
+                  okLabel:tt("Ja, komplett ablehnen"),details:wohinStrittig(b)||tt("Es geht zurück ins Lager.")}))return;
                 try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"abgelehnt"});
-                  toast&&toast(tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}}}>✗ {tt("Ablehnen")}</button>
+                  // 06.09.2026 · S42, 2e CONFIRMATION — LA FEUILLE DIT OÙ, LE
+                  // TOAST NE LE DISAIT PAS. La feuille du refus nomme A depuis
+                  // le 05.09 (l.292) ; la phrase qui CONFIRME le geste, elle,
+                  // annonçait encore « Material geht zurück » — sans destination,
+                  // et c'est celle qui reste à l'écran une fois la boîte fermée.
+                  const strittigAuf=transferQuelle(b, bewegungen);
+                  toast&&toast(strittigAuf
+                    ?`${tt("Ablehnen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
+                    :tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}}}>✗ {tt("Ablehnen")}</button>
             </div>
           </article>;})}</div></div></section>}
 

@@ -80,8 +80,12 @@ describe("Bloc 15b — la structure du template, section par section", () => {
     const krank = d.lohnkosten.zeilen.find((z) => z.label === "Krank");
     expect(krank.total).toBe(8);
     expect(krank.summe).toBe(0);
-    expect(d.lohnkosten.gesamt, "Lohnkosten-Gesamt = Std.+Zulagen + VMA")
-      .toBe(Math.round((d.lohnkosten.stdUndZulagen + d.lohnkosten.vma) * 100) / 100);
+    // 05.09.2026 · BEFUND LNS-005 — le total ne compte que le VMA VERSÉ. En
+    // régime « hinweis » (le défaut), la ligne s'imprime et l'étiquette le
+    // dit ; le Gesamt, lui, reste ce que la fiche de paie porte.
+    expect(d.lohnkosten.gesamt, "Lohnkosten-Gesamt = Std.+Zulagen + VMA versé")
+      .toBe(Math.round((d.lohnkosten.stdUndZulagen + d.lohnkosten.vmaAusgezahlt) * 100) / 100);
+    expect(d.lohnkosten.vmaHinweis).toBe(true);
   });
 
   it("⑤ l'AZK complet (Bloc 12) et les contrôles du générateur traversent", () => {

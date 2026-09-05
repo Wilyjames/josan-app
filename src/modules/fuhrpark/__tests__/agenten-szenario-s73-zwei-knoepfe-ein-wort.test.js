@@ -36,7 +36,18 @@ const iForm = ECRAN.indexOf("function FahrzeugFormular");
 const iTab = ECRAN.indexOf("function FahrzeuglisteTab");
 const BLOC_EINST = ECRAN.slice(iEinst, iForm);
 const BLOC_FORM = ECRAN.slice(iForm, iTab);
-const BLOC_TAB = ECRAN.slice(iTab, iTab + 6000);
+// 06.09.2026 · S45, seconde confirmation KONF2 — DÉFAUT D'INSTRUMENT, corrigé
+// dans le banc et dit. Ce découpage-ci n'était PAS « à sa frontière réelle »
+// comme ses deux voisins : c'était une fenêtre de 6000 signes comptés depuis
+// le début de la fonction. `<FahrzeugFormular` vivait au signe 5699 — à 300
+// d'un rouge. Une phrase ajoutée plus haut dans la MÊME fonction (ici le
+// `catch` qui donne enfin une voix au refus de suppression) poussait le repère
+// au-delà du mur et faisait rougir un banc dont l'objet — l'ORDRE des deux
+// blocs — n'avait pas bougé d'un iota. Le bloc se découpe désormais comme les
+// autres, à la fonction suivante : 14 257 signes au lieu de 6 000, la
+// frontière est celle du langage et plus celle d'un nombre rond.
+const iNachTab = ECRAN.indexOf("\nfunction ", iTab + 10);
+const BLOC_TAB = ECRAN.slice(iTab, iNachTab > -1 ? iNachTab : undefined);
 
 /** Tous les libellés de bouton d'un bloc, tels que l'écran les rend. */
 const knopfTexte = (src) =>
@@ -47,6 +58,9 @@ describe("S73 · Fuhrpark — le bouton nomme sa tâche (n°145)", () => {
     expect(iEinst, "VerbrauchEinstellungen").toBeGreaterThan(-1);
     expect(iForm, "FahrzeugFormular").toBeGreaterThan(-1);
     expect(iTab, "FahrzeuglisteTab").toBeGreaterThan(-1);
+    // Le banc dit maintenant OÙ s'arrête le troisième bloc, au lieu de le
+    // supposer : sans cette ligne, un découpage faux se lisait comme un défaut.
+    expect(iNachTab, "la fonction qui suit FahrzeuglisteTab borne le bloc").toBeGreaterThan(iTab);
     expect(BLOC_EINST).toContain("EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)");
     expect(BLOC_FORM).toContain("Fahrzeug hinzufügen");
   });

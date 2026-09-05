@@ -54,15 +54,20 @@ let W = null;
 
 /** Le Lohn-Monat COMPLET d'un mois, tel que l'écran de la paie le construit :
  *  les Einsätze, les catégories payées, puis les retenues. */
-async function lohnMonat(monat) {
+/** `sd` (05.09.2026, BEFUND LNS-005) : le MÊME monde relu sous un autre régime
+ *  de paie. Rien n'est rebâti — mêmes Schichten, mêmes Anträge, mêmes
+ *  retenues : seule la règle change, et c'est exactement ce qu'un réglage doit
+ *  pouvoir faire. Sans argument, les Stammdaten du monde, comme avant. */
+async function lohnMonat(monat, sd = null) {
+  const SD = sd || W.sd;
   const kats = new Map();
   for (const m of DATENSATZ.mitarbeiter) {
-    const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
+    const ma = SD.mitarbeiter.find((x) => x.id === m.id);
     kats.set(ma.name, kategorienAusDaten({ monat, ma, antraege: W.antraege,
       schulungen: W.schulungen, einsaetze: W.einsaetze,
-      feiertage: W.sd.zuschlaege.feiertage }));
+      feiertage: SD.zuschlaege.feiertage }));
   }
-  const res = berechneLohnMonat({ einsaetze: W.einsaetze, sd: W.sd, konfig: W.konfig,
+  const res = berechneLohnMonat({ einsaetze: W.einsaetze, sd: SD, konfig: W.konfig,
     ist: W.ist, monat, kategorienJeMa: kats });
   const kraftstoff = await kraftstoffRepository.lohnabzuege(monat);
   return mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: W.sonstige, kraftstoff, monat }));
@@ -71,16 +76,23 @@ const zeile = (res, id) => res.rows.find((A) => A.maId === id);
 
 /** Le Nachweis CHANTIER d'un homme et d'un mois, avec son Vormonat AZK
  *  chaîné (le NEU de septembre EST le Vormonat d'octobre). */
-function nachweisKette(maId) {
-  const ma = W.sd.mitarbeiter.find((x) => x.id === maId);
+/** `sd` / `vmaAus` — BEFUND LNS-005 : le même document sous un autre régime,
+ *  et sa ligne VMA LUE DE LA PAIE (`vmaAus[monat]` = l'euro de la ligne du
+ *  mois pour cet homme). Le document ne la recalcule alors pas : il recopie
+ *  ce que la fiche verse, ce qui est la seule façon de tenir « Lohn →
+ *  Nachweis : identique » par construction. */
+function nachweisKette(maId, sd = null, vmaAus = null) {
+  const SD = sd || W.sd;
+  const ma = SD.mitarbeiter.find((x) => x.id === maId);
   let vormonat = ((W.merk[azkMerkKey(maId, "2026-09")] || {}).azkVormonat) || 0;
   const out = {};
   for (const monat of MONATE) {
     const kategorien = kategorienAusDaten({ monat, ma, antraege: W.antraege,
       schulungen: W.schulungen, einsaetze: W.einsaetze,
-      feiertage: W.sd.zuschlaege.feiertage });
-    const nw = nachweisMonat({ monat, name: ma.name, sd: W.sd, einsaetze: W.einsaetze,
-      kategorien, azkVormonat: vormonat, ist: W.ist });
+      feiertage: SD.zuschlaege.feiertage });
+    const nw = nachweisMonat({ monat, name: ma.name, sd: SD, einsaetze: W.einsaetze,
+      kategorien, azkVormonat: vormonat, ist: W.ist,
+      vmaAusLohn: vmaAus ? vmaAus[monat] : null });
     out[monat] = nw;
     vormonat = nw.azk.neu;
   }
@@ -152,18 +164,31 @@ describe("① Lohn · le Lohn de CHANTIER par homme est celui du cahier §8, au 
     expect(B.katJe.krank.summe).toBe(128);
   });
 
-  it("les Abzüge réduisent l'AUSZAHLUNG et jamais les Lohnkosten — deux lignes 2000 pour NW01", () => {
+  it("les Abzüge réduisent l'AUSZAHLUNG et jamais les Lohnkosten — une ligne 2000, deux motifs à l'écran", () => {
     const sept = W.monat["2026-09"];
     expect(zeile(sept, "nw01").abzuege).toBe(325);
     expect(zeile(sept, "nw01").auszahlung).toBe(ORAKEL.auszahlung.NW01["2026-09"]);
     expect(zeile(sept, "nw02").abzuege).toBe(200);
     expect(zeile(sept, "nw03").abzuege).toBe(40);
-    // DEUX lignes de Lohnart 2000, deux motifs distincts (S52).
+    // 06.09.2026 — RESSERRÉ PAR LA DÉCISION 2 DE WILFRID (« Lohnart 2000
+    // unique au DATEV — une ligne, doctrine n°113 tient ; le cahier se
+    // corrige »). Ce pas exigeait les DEUX lignes 2000 décrites par le cahier
+    // S52 ; la décision tranche pour le FICHIER, qui garde sa ligne unique et
+    // sa somme. Ce que S52 protège — savoir laquelle des deux retenues on
+    // conteste — est mesuré juste en dessous, là où il vit désormais : sur la
+    // ligne du mois, donc à l'écran du Lohn-Monat.
     const z2000 = datevZeilen(sept, W.sd).filter((z) => z.lohnart === 2000 && z.name.startsWith("NW01"));
-    expect(z2000).toHaveLength(2);
-    expect(z2000.map((z) => z.betrag).sort((a, b) => a - b)).toEqual([-300, -25]);
-    expect(z2000.map((z) => z.bezeichnung).join(" | ")).toMatch(/Vorschuss/);
-    expect(z2000.map((z) => z.bezeichnung).join(" | ")).toMatch(/Kraftstoff/);
+    expect(z2000, "décision 2 : une ligne par homme et par mois").toHaveLength(1);
+    expect(z2000[0].betrag).toBe(-325);
+    expect(z2000[0].bezeichnung).toBe("Abzuege (Vorschuss/Kraftstoff)");
+    // Le détail des deux décisions, avec leurs deux motifs — 300,00 € de
+    // Vorschuss et 25,00 € de carburant, jamais fondus l'un dans l'autre.
+    const pos = zeile(sept, "nw01").abzugPositionen;
+    expect(pos, "deux décisions distinctes").toHaveLength(2);
+    expect(pos.map((p) => E2(p.betrag)).sort((a, b) => a - b)).toEqual([25, 300]);
+    expect(pos.map((p) => p.bezeichnung).join(" | ")).toMatch(/Vorschuss/);
+    expect(pos.map((p) => p.bezeichnung).join(" | ")).toMatch(/Kraftstoff/);
+    expect(E2(pos.reduce((s, p) => s + p.betrag, 0))).toBe(325);
   });
 
   it("la somme du fichier DATEV EST l'euro versé — pour les six lignes du monde", () => {
@@ -287,7 +312,11 @@ describe("② Nachweis · les cases du gabarit sont remplies, et le taux FZ se L
     expect(e.uhrzeit, "…et le plan disait autre chose").toBe("06:00-14:00");
   });
 
-  it("quatre des six Nachweise disent EXACTEMENT le Brutto de la paie", () => {
+  it("les SIX Nachweise disent EXACTEMENT le Brutto de la paie", () => {
+    // RESSERRÉ le 05.09 au soir : ce banc nommait les trois documents qui
+    // tombaient juste et laissait les trois autres à leurs BEFUNDE (LNS-002 et
+    // LNS-004). Les deux défauts réparés, il n'y a plus de liste à tenir — le
+    // critère ① du §20 vaut pour les six, ou il ne vaut pour aucun.
     const gleich = [];
     for (const m of DATENSATZ.mitarbeiter) {
       const kette = nachweisKette(m.id);
@@ -296,7 +325,8 @@ describe("② Nachweis · les cases du gabarit sont remplies, et le taux FZ se L
           gleich.push(`${m.id}|${monat}`);
       }
     }
-    expect(gleich.sort()).toEqual(["nw01|2026-09", "nw01|2026-10", "nw02|2026-09"]);
+    expect(gleich.sort()).toEqual(["nw01|2026-09", "nw01|2026-10", "nw02|2026-09",
+      "nw02|2026-10", "nw03|2026-09", "nw03|2026-10"]);
   });
 });
 
@@ -338,9 +368,16 @@ describe("③ Statistik · le Lohn de chantier arrive AU CENTIME, agrégé et an
       expect(E2(z.material), `${b.name} material`).toBe(o.material);
       expect(E2(z.kosten), `${b.name} kosten`).toBe(o.kosten);
     }
-    expect(E2(r.summe.kosten), "24.100 € de Kosten (cahier §14)").toBe(24100);
+    // RESSERRÉ (BEFUND LNS-009, réparé le 05.09 au soir). Le cahier §14 chiffre
+    // 24.100 € parce qu'il porte au chantier l'AVANCE de carburant libérée ;
+    // depuis la réparation, le chantier porte le Tankbeleg CONTRÔLÉ et les
+    // 65,00 € non dépensés sont rentrés en caisse par la Lohnart 2000. Le banc
+    // garde le nombre du cahier À CÔTÉ de celui qui l'a remplacé : l'écart est
+    // nommé, il n'est pas effacé.
+    expect(E2(r.summe.kosten), "24.100 € du cahier §14 − 65,00 € rendus").toBe(24035);
+    expect(E2(r.summe.kosten + 65), "…et les 65,00 € se retrouvent au centime").toBe(24100);
     expect(E2(r.summe.lohn)).toBe(18000);
-    expect(E2(r.summe.kraftstoff)).toBe(1800);
+    expect(E2(r.summe.kraftstoff), "l'avance 1.800,00 € moins 65,00 € rendus").toBe(1735);
     expect(E2(r.summe.material)).toBe(1600);
     expect(E2(r.summe.unterkunft)).toBe(1700);
     expect(r.summe.pauschalUmlage, "rien ne part en pauschal : tout est direct").toBe(0);
@@ -376,13 +413,16 @@ describe("③ Statistik · le Lohn de chantier arrive AU CENTIME, agrégé et an
       baustelle: baustelleName("NW-B03"), wirkung: "direkt", eigen: true };
     const mit = rentabilitaet([extra]);
     const nach = mit.zeilen.find((x) => x.baustelle === baustelleName("NW-B03"));
-    expect(E2(nach.kosten)).toBe(9900);
+    // RESSERRÉ (BEFUND LNS-009, réparé le 05.09 au soir) : 6.900 € du cahier
+    // moins les 40,00 € du Tankbeleg contrôlé de NW03, plus les 3.000 €.
+    expect(E2(nach.kosten)).toBe(9860);
     expect(nach.gewinn, "après : déficitaire").toBeLessThan(0);
-    expect(E2(nach.gewinn)).toBe(E2(nach.erloes - 9900));
+    expect(E2(nach.gewinn)).toBe(E2(nach.erloes - 9860));
     expect(mit.summe.defizitaer).toBe(1);
     // …et la position temporaire n'a rien laissé dans le monde.
     const encore = W.rent.zeilen.find((x) => x.baustelle === baustelleName("NW-B03"));
-    expect(E2(encore.kosten), "la simulation ne touche pas les vraies données").toBe(6900);
+    expect(E2(encore.kosten), "la simulation ne touche pas les vraies données").toBe(6860);
+    expect(E2(encore.kosten + 40), "les 40,00 € que LNS-009 a rendus à la caisse").toBe(6900);
   });
 });
 
@@ -414,7 +454,7 @@ beforeAll(async () => {
 //  Vert tant que le défaut est là ; rouge le jour où quelqu'un le répare.
 // ============================================================
 describe("BEFUNDE — ce que le monde a mis au jour", () => {
-  it.fails("BEFUND LNS-001 — l'Erlös d'une Rechnung se disperse au centime dans la Statistik", () => {
+  it("BEFUND LNS-001 — l'Erlös d'une Rechnung se disperse au centime dans la Statistik", () => {
     const bs = baustellenBasis({ einsaetze: W.geld.all, lohnBy: W.geld.lohnBy, fuelBy: {},
       erloes: W.geld.erloes, lohnTeile: W.geld.lohnTeileBy, periode: "jahr", ankerIso: ANKER });
     // `baustellenBasis` arrondit la part de CHAQUE Einsatz : la somme des parts
@@ -423,15 +463,23 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
       expect(bs.get(b.name).erloesCt, b.name).toBe(ct(ORAKEL.erloes_soll[b.key]));
   });
 
-  it("…et voici l'écart, mesuré : 41.000,07 € rendus pour 41.000,00 € facturés", () => {
+  it("…et les sept centimes nés de rien sont refermés : 41.000,00 € des deux côtés", () => {
+    // RESSERRÉ (BEFUND LNS-001, réparé le 05.09 au soir). Ce banc gardait
+    // l'écart mesuré — 41.000,07 € rendus pour 41.000,00 € facturés, B01 +0,02,
+    // B02 −0,02, B03 +0,07 — né d'un arrondi par Einsatz sur une répartition
+    // qui est un prorata de MINUTES. Il garde maintenant la promesse qui l'a
+    // remplacé : la somme des parts EST le montant réparti, chantier par
+    // chantier et au total.
     const bs = baustellenBasis({ einsaetze: W.geld.all, lohnBy: W.geld.lohnBy, fuelBy: {},
       erloes: W.geld.erloes, lohnTeile: W.geld.lohnTeileBy, periode: "jahr", ankerIso: ANKER });
     const total = [...bs.values()].reduce((s, r) => s + r.erloesCt, 0);
     expect(total).toBe(ct(ORAKEL.statistik.summe.erloes));
-    expect(total - ct(41000), "sept centimes nés de rien").toBe(7);
+    expect(total - ct(41000), "plus un centime né de rien").toBe(0);
+    for (const b of DATENSATZ.baustellen)
+      expect(bs.get(b.name).erloesCt, b.name).toBe(ct(ORAKEL.erloes_soll[b.key]));
   });
 
-  it.fails("BEFUND LNS-002 — le Nachweis ignore un taux EXPLICITE par fonction", () => {
+  it("BEFUND LNS-002 — le Nachweis ignore un taux EXPLICITE par fonction", () => {
     // La paie lit `rateFor`, qui donne la priorité à `l["400 ATWS B"] = 0` ;
     // le Nachweis compose sur `lohnRec.std` et paie des heures que personne
     // ne verse. Attendu : les deux documents disent le même euro.
@@ -441,15 +489,23 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
         .toBe(zeile(W.monat[monat], "nw03").brutto);
   });
 
-  it("…et voici l'écart, mesuré : 126,00 € en septembre, 378,01 € en octobre", () => {
+  it("…et l'écart de 126,00 € / 378,01 € est refermé : le document dit le Brutto de l'oracle", () => {
+    // RESSERRÉ (BEFUND LNS-002, réparé le 05.09 au soir). Ce banc gardait
+    // l'écart mesuré — 126,00 € en septembre, 378,01 € en octobre, imprimés sur
+    // le Stundenzettel et versés par personne. Il garde maintenant la valeur
+    // qui l'a remplacé, et elle vient de l'oracle : ce n'est pas seulement que
+    // les deux documents s'accordent, c'est qu'ils s'accordent sur le nombre du
+    // cahier.
     const kette = nachweisKette("nw03");
-    expect(E2(kette["2026-09"].lohnkosten.stdUndZulagen - zeile(W.monat["2026-09"], "nw03").brutto))
-      .toBe(126);
-    expect(E2(kette["2026-10"].lohnkosten.stdUndZulagen - zeile(W.monat["2026-10"], "nw03").brutto))
-      .toBe(378.01);
+    for (const monat of MONATE) {
+      expect(E2(kette[monat].lohnkosten.stdUndZulagen - zeile(W.monat[monat], "nw03").brutto),
+        `NW03 ${monat} · écart`).toBe(0);
+      expect(E2(kette[monat].lohnkosten.stdUndZulagen), `NW03 ${monat} · oracle`)
+        .toBe(ORAKEL.lohn_brut_je_mitarbeiter.NW03[monat]);
+    }
   });
 
-  it.fails("BEFUND LNS-003 — le contrôle n° 3 du Nachweis crie sur une chaîne AZK juste", () => {
+  it("BEFUND LNS-003 — le contrôle n° 3 du Nachweis crie sur une chaîne AZK juste", () => {
     for (const m of DATENSATZ.mitarbeiter) {
       const kette = nachweisKette(m.id);
       for (const monat of MONATE)
@@ -457,65 +513,158 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
     }
   });
 
-  it("…et la chaîne est pourtant juste au centième — c'est le flottant qui ment", () => {
+  it("…et le compte se tient au centième LÀ OÙ IL NAÎT, plus seulement chez son lecteur", () => {
+    // RESSERRÉ (BEFUND LNS-003, réparé le 05.09 au soir). Ce banc gardait le
+    // brut du flottant — 53,05000000000001 — qui faisait rendre FALSE au
+    // contrôle n° 3 sur une chaîne juste. La borne vit désormais dans
+    // `azkMonat` : le NEU d'un mois EST le Vormonat du suivant, et toute la
+    // chaîne hérite du centième.
     const nw = nachweisKette("nw01")["2026-10"];
-    expect(nw.kontrollen.azkKette).toBe(false);
+    expect(nw.kontrollen.azkKette).toBe(true);
     const a = nw.azk;
-    expect(E2(a.neu), "arrondie, la chaîne se referme").toBe(E2(a.vormonat + a.aufbau - a.abbau));
-    expect(a.neu === E2(a.vormonat + a.aufbau - a.abbau), "…mais brute, non").toBe(false);
+    expect(a.neu, "le compte NAÎT au centième").toBe(E2(a.neu));
+    expect(a.neu).toBe(E2(a.vormonat + a.aufbau - a.abbau));
+    for (const m of DATENSATZ.mitarbeiter) {
+      const kette = nachweisKette(m.id);
+      for (const monat of MONATE) {
+        const x = kette[monat].azk;
+        for (const [k, v] of Object.entries({ aufbau: x.aufbau, abbau: x.abbau, neu: x.neu }))
+          expect(v, `${m.id} ${monat} · ${k}`).toBe(E2(v));
+      }
+    }
   });
 
-  it.fails("BEFUND LNS-004 — le Stundenzettel de NW02 en octobre perd un centime", () => {
+  it("BEFUND LNS-004 — le Stundenzettel de NW02 en octobre perd un centime", () => {
     expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen))
       .toBe(zeile(W.monat["2026-10"], "nw02").brutto);
   });
 
-  it("…et voici le centime : 3.367,54 € imprimés contre 3.367,55 € versés", () => {
-    expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen)).toBe(3367.54);
+  it("…et le centime est revenu au bon document : 3.367,55 € des deux côtés", () => {
+    // RESSERRÉ (BEFUND LNS-004, réparé le 05.09 au soir) : 3.367,54 € imprimés
+    // contre 3.367,55 € versés — l'écart naissait d'une ligne de code arrondie
+    // sur des heures elles-mêmes déjà arrondies.
+    expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen)).toBe(3367.55);
     expect(zeile(W.monat["2026-10"], "nw02").brutto).toBe(3367.55);
+    expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen))
+      .toBe(ORAKEL.lohn_brut_je_mitarbeiter.NW02["2026-10"]);
   });
 
-  it.fails("BEFUND LNS-005 — le VMA ne sort par aucune porte de la paie", () => {
-    // Attendu : ce que le Stundenzettel annonce, une porte de sortie le porte.
-    const vmaNachweis = E2(MONATE.reduce((s, monat) => s
-      + DATENSATZ.mitarbeiter.reduce((t, m) => t + nachweisKette(m.id)[monat].lohnkosten.vma, 0), 0));
-    const vmaDatev = E2(MONATE.reduce((s, monat) => s
-      + datevZeilen(W.monat[monat], W.sd)
-        .filter((z) => /VMA|Verpflegung/i.test(String(z.bezeichnung || "")))
-        .reduce((t, z) => t + z.betrag, 0), 0));
-    expect(vmaDatev, "910,00 € annoncés au Mitarbeiter").toBe(vmaNachweis);
-  });
-
-  it("…et voici la mesure : 910,00 € au Nachweis, 0,00 € au DATEV et au CSV", () => {
+  // ============================================================
+  //  BEFUND LNS-005 — RÉPARÉ PAR UN CHOIX (ordre de Wilfrid, 05.09, 23 h 15 :
+  //  « programme de telle sorte qu'on puisse choisir soit A soit B »).
+  //
+  //  CE QUI ÉTAIT MESURÉ : 910,00 € de Verpflegungsmehraufwand imprimés dans
+  //  « Lohnkosten-Gesamt » de six documents officiels, et versés par AUCUNE
+  //  porte — ni Lohn-Monat, ni DATEV, ni CSV. Les deux lectures étant l'une et
+  //  l'autre légitimes (cahier VT-LNS §8 · cahier des 150 S039), la maison a
+  //  désormais un RÉGLAGE, et le défaut est l'argent d'aujourd'hui.
+  // ============================================================
+  it("BEFUND LNS-005 — RÉPARÉ · régime par défaut « hinweis » : le VMA n'est dans AUCUN total de la paie, ni dans Lohnkosten-Gesamt", () => {
+    for (const monat of MONATE) {
+      // ① la paie : aucune ligne, aucun euro, aucune colonne.
+      expect(datevZeilen(W.monat[monat], W.sd)
+        .some((z) => /VMA|Verpflegung/i.test(String(z.bezeichnung || "")))).toBe(false);
+      expect(csvMonat(W.monat[monat], W.sd)).not.toMatch(/VMA/i);
+      for (const A of W.monat[monat].rows) {
+        expect(A.vma, `${A.maId} ${monat} : pas de ligne VMA`).toBe(0);
+        expect(A.auszahlung, "Auszahlung = Brutto − Abzüge, comme avant")
+          .toBe(E2(A.brutto - A.abzuege));
+      }
+      // ② le document : la ligne s'imprime toujours, le TOTAL ne la compte plus.
+      for (const m of DATENSATZ.mitarbeiter) {
+        const n = nachweisKette(m.id)[monat];
+        expect(n.lohnkosten.vmaHinweis, `${m.id} ${monat}`).toBe(true);
+        expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen));
+      }
+    }
+    // …et ce que la ligne imprime reste la mesure du cahier : 910,00 €.
     const vmaNachweis = E2(MONATE.reduce((s, monat) => s
       + DATENSATZ.mitarbeiter.reduce((t, m) => t + nachweisKette(m.id)[monat].lohnkosten.vma, 0), 0));
     expect(vmaNachweis).toBe(910);
-    for (const monat of MONATE) {
-      expect(datevZeilen(W.monat[monat], W.sd).some((z) => /VMA|Verpflegung/i.test(String(z.bezeichnung || "")))).toBe(false);
-      expect(csvMonat(W.monat[monat], W.sd)).not.toMatch(/VMA/i);
-    }
   });
 
-  it.fails("BEFUND LNS-006 — la règle « abwesend_mit_stunden » est DORMANTE : personne n'écrit son champ", () => {
+  it("BEFUND LNS-005 · l'AUTRE choix — « auszahlung » : +434,00 € en 09 et +476,00 € en 10, et le Nachweis dit la paie", async () => {
+    // LE MÊME MONDE, une seule case changée. NW01 182/224 · NW02 238/238 ·
+    // NW03 14/14 (cahier §4 : la Schicht de 7,5 h n'ouvre aucun VMA, celle de
+    // 9 h en ouvre un — 8 h NETTES est le discriminant).
+    const sdA = { ...W.sd, vma: { ...(W.sd.vma || {}), modus: "auszahlung", satz: 14, schwelle: 8 } };
+    const erwartet = { "2026-09": { nw01: 182, nw02: 238, nw03: 14 },
+      "2026-10": { nw01: 224, nw02: 238, nw03: 14 } };
+    const vmaJeMa = { nw01: {}, nw02: {}, nw03: {} };
+    for (const monat of MONATE) {
+      const res = await lohnMonat(monat, sdA);
+      let zuwachs = 0;
+      for (const m of DATENSATZ.mitarbeiter) {
+        const A = zeile(res, m.id);
+        const alt = zeile(W.monat[monat], m.id);
+        vmaJeMa[m.id][monat] = A.vma;
+        // ① la ligne de Lohnart existe, avec ses jours et son numéro.
+        expect(A.vma, `${m.id} ${monat}`).toBe(erwartet[monat][m.id]);
+        expect(A.vmaTage).toBe(erwartet[monat][m.id] / 14);
+        // ② le Brutto ne bouge pas d'un centime — le VMA est steuerfrei.
+        expect(A.brutto, "le VMA ne monte pas le brut imposable").toBe(alt.brutto);
+        // ③ l'Auszahlung, elle, le porte : Brutto + VMA − Abzüge.
+        expect(A.auszahlung).toBe(E2(alt.auszahlung + erwartet[monat][m.id]));
+        expect(A.auszahlung).toBe(E2(A.brutto + A.vma - A.abzuege));
+        zuwachs = E2(zuwachs + (A.auszahlung - alt.auszahlung));
+      }
+      expect(zuwachs, `Auszahlung du mois ${monat}`)
+        .toBe(monat === "2026-09" ? 434 : 476);
+      // ④ le DATEV et le CSV la portent, cohérents avec la ligne du mois.
+      const dz = datevZeilen(res, sdA).filter((z) => /VMA|Verpflegung/i.test(String(z.bezeichnung || "")));
+      expect(dz).toHaveLength(3);
+      expect(E2(dz.reduce((s, z) => s + z.betrag, 0)))
+        .toBe(monat === "2026-09" ? 434 : 476);
+      expect(new Set(dz.map((z) => z.lohnart))).toEqual(new Set([1005]));
+      expect(csvMonat(res, sdA)).toMatch(/VMA/);
+      // ⑤ le Nachweis LIT la paie — et son Gesamt EST la paie, au centime :
+      //    c'est le critère ① du §20 tenu dans les DEUX régimes.
+      for (const m of DATENSATZ.mitarbeiter) {
+        const A = zeile(res, m.id);
+        const n = nachweisKette(m.id, sdA, vmaJeMa[m.id])[monat];
+        expect(n.lohnkosten.vmaHinweis, `${m.id} ${monat}`).toBe(false);
+        expect(n.lohnkosten.vma).toBe(A.vma);
+        expect(n.lohnkosten.gesamt).toBe(E2(n.lohnkosten.stdUndZulagen + A.vma));
+      }
+    }
+    // Les deux mois ensemble : les 910,00 € du Befund, versés cette fois.
+    expect(E2(434 + 476)).toBe(910);
+  });
+
+  it("BEFUND LNS-006 — RÉPARÉ · la règle « abwesend_mit_stunden » mord enfin", () => {
     // Le cahier §10 pose l'anomalie de NW02 : Krankmeldung approuvée ET 9 h
     // travaillées le 17.09. Le Prüfassistent a la règle qu'il faut (④,
-    // sévérité « hoch », donc bloquante) — mais elle lit `z.abwesend`, un
-    // champ que `lohnZeilenAus`, son unique producteur, ne pose JAMAIS.
-    // Attendu : l'anomalie remonte.
+    // sévérité « hoch », donc bloquante) — mais elle lisait `z.abwesend`, un
+    // champ que `lohnZeilenAus`, son unique producteur, ne posait JAMAIS.
+    // Le champ est désormais construit à la source, sur les JOURNÉES de
+    // catégorie gardées par `berechneLohnMonat` (`katTage`).
     const anomalien = lohnAnomalien(lohnZeilenAus({ res: W.monat["2026-09"], sd: W.sd }),
       null, "2026-09-30");
     expect((anomalien || []).map((a) => a.typ)).toContain("abwesend_mit_stunden");
   });
 
-  it("…et voici pourquoi : le champ `abwesend` n'existe sur aucune ligne produite", () => {
+  it("…et l'anomalie NOMME l'homme, le jour et sa sévérité bloquante", () => {
     const zeilen = lohnZeilenAus({ res: W.monat["2026-09"], sd: W.sd });
     expect(zeilen).toHaveLength(3);
-    for (const z of zeilen) expect(z.abwesend, `${z.name}`).toBeUndefined();
-    // Le fait, lui, est bien là : le 17.09 porte à la fois un Krank approuvé
-    // et des heures — c'est exactement ce que la règle devrait voir.
+    // Le fait était là depuis toujours : le 17.09 porte à la fois un Krank
+    // approuvé et des heures — c'est exactement ce que la règle doit voir.
     const krank = W.antraege.find((a) => a.typ === "krank" && a.name.startsWith("NW02"));
     expect(krank.status).toBe("genehmigt");
     const zeileNW02 = zeilen.find((z) => z.maId === "nw02");
     expect(zeileNW02.schichten.some((s) => s.datum === krank.von && +s.stunden > 0)).toBe(true);
+    // ① le champ existe, et il ne s'allume que là où les deux se rencontrent.
+    expect(zeileNW02.abwesend, "NW02 : Krank et des heures le même jour").toBe(true);
+    expect(zeileNW02.abwesendTage).toEqual([krank.von]);
+    for (const z of zeilen.filter((x) => x.maId !== "nw02"))
+      expect(z.abwesend, `${z.name} : un Urlaub et une Schicht d'AUTRES jours`).toBe(false);
+    // ② l'anomalie porte le nom de l'homme, la date, et bloque la clôture.
+    const a = lohnAnomalien(zeilen, null, "2026-09-30")
+      .find((x) => x.typ === "abwesend_mit_stunden");
+    expect(a.name).toBe(zeileNW02.name);
+    expect(a.schwere, "sévérité « hoch » = bloquante").toBe("hoch");
+    expect(a.text).toContain(krank.von);
+    expect(a.ziel, "on atterrit là où la correction se fait").toEqual({ view: "abwesenheiten" });
+    expect(lohnBlocker(W.monat["2026-09"], lohnAnomalien(zeilen, null, "2026-09-30"))
+      .namen, "le bloqueur le nomme").toContain(zeileNW02.name);
   });
 });

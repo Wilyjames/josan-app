@@ -1,0 +1,118 @@
+{
+  "joue_le": "2026-09-05T23:39:58.552Z",
+  "rapport": "SCHIRM-KONF2-VOIE1.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1 --filtre s47-konf2-voie1",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s47-konf2-voie1",
+      "origine": "KONF2 voie1 — SZENARIEN-100-LAUF/2026-09-05/47.fix.json repariert[0..2] (ordre de Wilfrid, 05.09 19h30/19h50)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "s47c : session connectee"
+        },
+        {
+          "ok": false,
+          "phrase": "s47c : Administrator actif au depart"
+        },
+        {
+          "ok": false,
+          "phrase": "s47c : role Einsatzleitung actif — bouton « Profil wechseln » introuvable"
+        },
+        {
+          "ok": false,
+          "phrase": "s47c : Wochenplan atteint — groupe « PLANUNG » absent du menu"
+        },
+        {
+          "ok": true,
+          "phrase": "s47 : session connectee"
+        },
+        {
+          "ok": false,
+          "phrase": "s47 : Administrator actif au depart"
+        },
+        {
+          "ok": false,
+          "phrase": "s47 : Wochenplan atteint — groupe « PLANUNG » absent du menu"
+        },
+        {
+          "ok": false,
+          "phrase": "s47 : role Fahrgemeinschaft actif — bouton « Profil wechseln » introuvable"
+        },
+        {
+          "ok": false,
+          "phrase": "s47 : ecran Fahrgemeinschaft atteint — groupe « UNTERKUNFT & FAHRTEN » absent du menu"
+        }
+      ],
+      "mesures": {
+        "s47k_recuperation_langue_clic_administrator": true,
+        "s47k_recuperation_langue_clic_deutsch": false,
+        "s47k_acte_1": "seed (idempotent) + geste central : s47-voie4-confirm.schirm.mjs — repariert[0], decision #12 (95,6 km)",
+        "a9_diag_profil_bascule_absente": true,
+        "s47k_acte_2": "Sonde korrigiert — wieder gespielt : s47-vorschlag-plan-voie3.schirm.mjs — repariert[1] (chantier choisi) + repariert[2] (panneau « und warum »)"
+      },
+      "console_erreurs": [],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 6.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T23:48:59.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T22:48:04.131Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -99,7 +99,30 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   // tous les deux. L'état ne sert qu'à le DIRE à l'écran.
   const sendetRef = useRef(false);
   const [sendet, setSendet] = useState(false);
-  const patch = (p) => setF((x) => ({ ...x, ...p }));
+  // ============================================================
+  //  05.09.2026 (soir) · S10, CONFIRMATION À L'ÉCRAN — LE REFUS QUI PASSAIT
+  //  TROP VITE POUR ÊTRE LU.
+  //
+  //  MESURÉ (S10.confirm.json, repariert[0]) : un Vorschuss déposé depuis cet
+  //  écran, le verrou d'envoi confirmé actif — et ZÉRO ligne des deux côtés,
+  //  ni chez l'homme ni chez la gestion. La porte avait raison : la décision 9
+  //  de Wilfrid (« un Vorschuss par homme et par jour ») refusait le dépôt,
+  //  parce qu'un premier Vorschuss du même homme, du même jour, attendait
+  //  encore une décision. Le refus est NOMMÉ (montant, heure de Berlin) — mais
+  //  il ne vivait que dans un toast qui s'efface tout seul.
+  //
+  //  Un « non » qu'on ne peut plus relire est, pour celui qui est devant
+  //  l'écran, exactement un « non » qui n'a pas été dit : le formulaire reste
+  //  rempli, le bouton redevient offert, et rien n'explique pourquoi son
+  //  argent n'est nulle part. C'est ce qui a fait chercher un défaut là où il
+  //  n'y en avait pas.
+  //
+  //  LE REFUS RESTE DONC AFFICHÉ, sous le bouton, jusqu'à ce que la personne
+  //  change quelque chose ou renvoie. Aucun mot neuf : c'est la phrase du
+  //  magasin, celle-là même que le toast portait.
+  // ============================================================
+  const [absage, setAbsage] = useState("");
+  const patch = (p) => { setAbsage(""); setF((x) => ({ ...x, ...p })); };
   const kollegen = (mitarbeiter || []).filter((m) => m.id !== me.id);
 
   // 11.08 — LA SCHICHT QU'ON VEUT ÉCHANGER, ENFIN NOMMÉE.
@@ -137,6 +160,8 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
     if (sendetRef.current) return;
     sendetRef.current = true;
     setSendet(true);
+    // Le refus d'AVANT ne commente pas l'envoi d'APRÈS.
+    setAbsage("");
     try {
       let dateiId = null, fname = null;
       if (datei) { dateiId = uid(); await saveFile(dateiId, datei); fname = datei.name; }
@@ -154,7 +179,13 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
       // Le brouillon est parti : le suivant est quelqu'un d'autre.
       entwurfRef.current = uid();
       setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    } catch (e) {
+      // S10 (soir) : le refus est DIT deux fois — une qui passe (le toast) et
+      // une qui reste (sous le bouton). C'est celle qui reste qu'on peut lire.
+      const satz = tt(e.message);
+      setAbsage(satz);
+      toast && toast(satz, "err");
+    }
     finally { sendetRef.current = false; setSendet(false); }
   };
   // n°244, balayage de famille — MÊME DÉFAUT (ii), MÊME ÉCRAN : la règle dit
@@ -219,6 +250,13 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
             s'écrit plus en dur dans le JSX, et elle suit le thème sombre. */}
         {fehler && <span className="fns neg">{tt(fehler)}</span>}
       </div>
+      {/* S10 (soir) — LE REFUS QUI RESTE. `fehler` ci-dessus est la règle de
+          FORME, jugée avant le clic ; celui-ci est le « non » du MAGASIN,
+          rendu après l'aller-retour (décision 9 : un Vorschuss par jour ;
+          une Schicht qui porte déjà un échange ; un jour qui n'a pas lieu).
+          Deux natures, deux places — et celle-ci survit au toast. */}
+      {absage && <div className="fns neg" data-testid="antrag-absage" role="alert"
+        style={{ marginTop: "var(--sp-1)" }}>{absage}</div>}
     </div>
   );
 }

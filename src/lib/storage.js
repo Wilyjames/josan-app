@@ -233,6 +233,34 @@ export const KOLLISION_MELDUNG =
 export const schreibFehlerText=(e)=>istKollision(e)
   ? KOLLISION_MELDUNG : (e && e.message) || "Speichern fehlgeschlagen";
 
+// ============================================================
+//  05.09.2026 (soir) · S10 — LA SAISIE QUI ATTEND SON TOUR N'EST PAS UNE
+//  SAISIE QUI N'EXISTE PAS.
+//
+//  La file P8 promet trois choses : survivre au tunnel, au rechargement et à
+//  la fermeture. Elle tenait la première ; les deux autres s'arrêtaient au
+//  disque — la valeur était bien là, mais `sGet` ne la regardait jamais, et
+//  une lecture réussie servait l'état d'AVANT. Au retour de page, la cellule
+//  redevenait vide sous les yeux de celui qui venait de la remplir, puis se
+//  remplissait toute seule quelques secondes plus tard, au rejeu.
+//
+//  TROIS BORNES, et chacune protège quelqu'un :
+//   · une entrée RETENUE (session morte, collision, refus — `HALTEGRUENDE`)
+//     n'est PAS servie : elle attend un geste humain, et ce geste se prend
+//     devant l'état RÉEL du serveur, pas devant sa propre saisie (n°404) ;
+//   · une entrée signée d'un AUTRE compte n'est jamais servie à celui-ci
+//     (R24/A10⑧ — le téléphone qui passe de main en main) ;
+//   · un contenu illisible ne remplace rien : le doute ne sert jamais.
+// ============================================================
+/** La valeur encore en file pour cette clé, ou `null`. */
+function ausstandWert(key){
+  const e=ausstandLesen()[key];
+  if(!e||typeof e.json!=="string")return null;
+  if(HALTEGRUENDE.has(e.grund))return null;
+  if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
+  return e.json;
+}
+
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
@@ -241,6 +269,15 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);
       versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
       spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
       nachKollision.delete(key);   // n°428 : l'état est frais, l'écriture rouvre
+      // 05.09.2026 (soir) · S10 — CE QUI ATTEND ENCORE DE PARTIR EST CE QUE
+      // LA PERSONNE DOIT REVOIR. Sans cette ligne, la moitié de la promesse
+      // P8 restait due : la frappe n'était plus PERDUE (elle est en file), et
+      // pourtant l'écran la faisait disparaître au rechargement — le serveur
+      // porte encore l'état d'AVANT, et il le sert avec l'aplomb du frais.
+      // Le rejeu la remettrait quelques secondes plus tard ; entre les deux,
+      // on aurait montré à quelqu'un que sa saisie n'existe pas.
+      const wartend=ausstandWert(key);
+      if(wartend!=null)return withFallback(JSON.parse(wartend),fb);
       if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
       return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
     }catch(e){ // hors ligne / réseau : dernier état connu
@@ -839,6 +876,59 @@ function ausstandErledigt(key){
   ausstandSchreiben(n);
 }
 
+// ============================================================
+//  05.09.2026 · S10 (confirmation KONF2) — LE DERNIER SOUFFLE N'ÉCRIT PAS
+//  SUR LE RÉSEAU : IL DÉPOSE.
+//
+//  MESURÉ À L'ÉCRAN, trois lauf de suite (S10.confirm.json, repariert[1]) :
+//  un nom posé sur une cellule vide du Kasten « BS-KETTE-NORD », Tab, puis
+//  rechargement IMMÉDIAT — le nom n'est nulle part au retour. La file du
+//  matin (src/lib/schreibfile.js) VIDAIT pourtant bien : `pagehide` →
+//  `spuelen()` → `writeWeek` → `sSet`. Elle vidait dans le vide.
+//
+//  LA CAUSE, ET ELLE EST DE NATURE. `sSet` en mode équipe attend l'hôte —
+//  `await window.storage.set …` : une requête RÉSEAU. Une requête lancée
+//  PENDANT `pagehide` meurt avec le document — le navigateur détruit la page
+//  sans l'attendre, la promesse n'est jamais reprise, et le `catch` qui met
+//  en file (P8, « hors ligne — mis en attente ») n'est pas atteint non plus.
+//  Le dernier souffle empruntait donc le SEUL chemin qu'un dernier souffle
+//  ne peut pas prendre. Rien n'était perdu par la faute du réseau : c'est la
+//  page qui partait avant lui.
+//
+//  LE REMÈDE EXISTE DÉJÀ DANS CETTE MAISON : on ne tente pas le réseau, ON
+//  DÉPOSE. `localStorage` est SYNCHRONE — il est écrit avant que la page ne
+//  meure, par construction. La saisie entre dans la file P8 exactement comme
+//  un tunnel l'y met, la version lue voyage avec elle (n°404 / 03.09), et
+//  `ausstandBeimStart()` la renvoie au chargement suivant. Le miroir garde
+//  ce que la personne vient de taper : elle le REVOIT au rechargement au
+//  lieu de le chercher.
+//
+//  ET SI LA PAGE SURVIT (arrière-plan, démontage d'écran) ? L'écriture
+//  réseau part quand même juste après ; quand elle aboutit, `ausstandErledigt`
+//  retire l'entrée — le dépôt ne fait jamais doublon.
+//
+//  CE QUE ÇA NE FAIT PAS : ni binaire (n°416 — un PDF n'attend pas), ni
+//  démo, ni mode local (là, `sSet` écrit `localStorage` en synchrone : le
+//  dernier souffle n'a jamais rien perdu).
+// ============================================================
+/** Déposer MAINTENANT, sans réseau et sans `await`, ce qu'une page qui s'en
+ *  va n'aura pas le temps d'envoyer. Rendu : `true` si le disque a pris. */
+export function schreibungVormerken(rohKey,val){
+  if(DEMO||!istTeamModus())return false;
+  const key=echteKey(rohKey);
+  if(SPIEGEL_AUS(key))return false;          // n°416 : un binaire n'attend pas
+  let json;
+  try{json=JSON.stringify(val);}catch{return false;}
+  // n°428 — une clé que le serveur a refusée et que rien n'a relue depuis ne
+  // repart pas toute seule : elle attend un geste (`ausstandBestaetigen`),
+  // exactement comme dans `sSet`. On la GARDE, on ne l'arme pas.
+  const grund=(nachKollision.has(key)&&!versionen.has(key))?"kollision":"netz";
+  const gemerkt=ausstandMerken(key,json,grund);
+  ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));
+  spiegel(key,json);   // l'écran retrouve au retour ce qui vient d'être tapé
+  return gemerkt;
+}
+
 /** Ce qui attend encore d'être envoyé — pour le dire à l'utilisateur. */
 export function ausstehendeSchreibungen(){
   // R24/A10⑧ : le bandeau compte ce qui attend POUR LE COMPTE CONNECTÉ. Ce qui
@@ -871,7 +961,11 @@ export async function ausstandSenden(){
   if(versandLaeuft){
     const r=await versandLaeuft.catch(()=>null);
     return{gesendet:0,offen:r?r.offen:ausstehendeSchreibungen().length,
-      zurueckgehalten:r?r.zurueckgehalten:0,fremd:r?r.fremd||0:0,schonUnterwegs:true};
+      // S41 (KONF2) : celui qui se greffe sur un envoi en cours n'a rien envoyé,
+      // mais il hérite du RÉSULTAT de cet envoi — y compris de ce qui l'a coupé.
+      // Un geste humain plié dans un rejeu mort doit l'apprendre comme les autres.
+      zurueckgehalten:r?r.zurueckgehalten:0,fremd:r?r.fremd||0:0,
+      abbruchGrund:r?r.abbruchGrund||null:null,schonUnterwegs:true};
   }
   versandLaeuft=ausstandSendenIntern();
   try{return await versandLaeuft;}finally{versandLaeuft=null;}
@@ -971,7 +1065,30 @@ async function ausstandSendenIntern(){
       // après reconnexion.
       // Ronde ABC : l'arret est RETENU, pas trace ici — tracer dans la boucle
       // remettrait `state:eventlog` dans la file qu'on vide (en-tete plus haut).
-      if(istSitzungTot(e)){sitzungTotMelden();abbruch={grund:"sitzung_tot",key};break;}
+      // ============================================================
+      //  05.09.2026 · S41 (confirmation KONF2, ROUGE sur `repariert[3]`) —
+      //  CE QUE LA SESSION VIENT DE REFUSER NE REPART PAS SEUL NON PLUS.
+      //
+      //  `sSet` gare la saisie avec sa cause (`ausstandMerken(key,json,
+      //  tot?"sitzung":…)`, plus haut) : c'est la règle du n°404. CE chemin-ci
+      //  — le REJEU — ne la tenait pas. Conséquence, sur le geste même que S41
+      //  raconte : la personne clique « Prüfen & senden », `ausstandBestaetigen`
+      //  met la file à « bestaetigt », le rejeu part, la session est TOUJOURS
+      //  morte — et la clef restait « bestaetigt ». Donc : plus de
+      //  `wartetAufBestaetigung`, plus de bouton « Prüfen & senden », plus la
+      //  ligne « 1 wartet auf dein OK » — et un rejeu AUTOMATIQUE au prochain
+      //  `online` contre une session morte, ce que le n°339 interdit nommément
+      //  (« marteler une session morte »). Le mot du bandeau promet en outre
+      //  « Die Eingabe wartet im Banner auf dein OK » : sans ce regarage, la
+      //  promesse était fausse au moment même où elle s'affichait.
+      //
+      //  La règle vaut des DEUX côtés de la porte : une saisie qu'une session
+      //  morte a refusée attend un geste. Elle est donc REGARÉE ici, avec la
+      //  même cause (« sitzung », déjà dans `HALTEGRUENDE`), et comptée comme
+      //  retenue — parce qu'elle l'est.
+      // ============================================================
+      if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");zurueckgehalten++;
+        abbruch={grund:"sitzung_tot",key};break;}
       // 03.09.2026, agents — QUELQU'UN A ECRIT PENDANT LA COUPURE. Le serveur
       // refuse notre saisie : la rejouer sans condition serait le defaut n°428
       // en differe. Elle reste dans la file (rien n'est perdu), elle porte
@@ -993,7 +1110,23 @@ async function ausstandSendenIntern(){
   // Le garde `gesendet>0` fait toute la difference entre une coupure (le rejeu
   // avait commence) et un tunnel qui dure (il n'a jamais commence).
   if(!abbruch&&netzFehler&&gesendet>0)abbruch={grund:"netz",key:netzFehler};
-  const ergebnis={gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten,fremd};
+  // ============================================================
+  //  05.09.2026 · S41 (confirmation KONF2) — LE MOTIF DE L'ARRÊT SORT AUSSI
+  //  PAR LA PORTE, il ne va plus SEULEMENT au journal.
+  //
+  //  `zurueckgehalten` mélange deux faits que l'appelant doit distinguer :
+  //  ce qui était DÉJÀ garé et n'a même pas été tenté ce tour-ci (le
+  //  `continue` de `HALTEGRUENDE`, plus haut) et ce que CE rejeu vient de
+  //  retenir. Un bandeau qui lit le compte dit donc « ton geste a échoué »
+  //  pour une saisie garée hier et jamais touchée — l'alarme criait sur un
+  //  fait qui n'avait pas eu lieu — et se taisait, elle, quand la session
+  //  mourait pendant le geste (rien n'incrémentait le compte sur ce chemin).
+  //  `abbruchGrund` ne parle QUE de ce rejeu-ci : `sitzung_tot`, `kollision`,
+  //  `netz`, ou `null` quand rien ne l'a coupé. Il est déjà calculé et déjà
+  //  écrit au Verlauf ci-dessous — il n'est ni nouveau ni cher.
+  // ============================================================
+  const ergebnis={gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten,fremd,
+    abbruchGrund:abbruch?abbruch.grund:null};
   // Ronde ABC, règle ① : la file est DÉJÀ dans son état final quand la ligne
   // s'écrit. Elle raconte un fait accompli, elle n'y participe pas.
   if(abbruch)await ausstandAbbruchSpur(abbruch,ergebnis);

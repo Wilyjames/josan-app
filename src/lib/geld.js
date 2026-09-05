@@ -3,7 +3,7 @@ import { clean, euro } from "./format.js";
 // calendrier à un Einsatz, qui ne porte qu'un INDEX de jour (0..6) et le lundi de
 // sa semaine. Deux fabricants d'une même date finissent toujours par diverger.
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
-import { lohnVoll, maByName } from "./lohn.js";
+import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz } from "./lohn.js";
 import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
@@ -340,9 +340,18 @@ export function buildGeld(data,fin,opts){
   //  L'arrondi est fait UNE fois, par ligne de Lohnart et par mois, chez celui
   //  qui agrège (`statistik/logic.js#baustellenBasis`).
   // ------------------------------------------------------------
+  //  05.09.2026 · BEFUND LNS-005 — ET LE VMA, quand la maison le VERSE. Le
+  //  Verpflegungsmehraufwand est un coût de main-d'œuvre du chantier (cahier
+  //  §8, ligne « Lohnkosten-VMA » du gabarit) : dès qu'il devient une ligne de
+  //  paie, il doit se retrouver dans les Lohnkosten de la Baustelle, sous SON
+  //  numéro de Lohnart et avec son arrondi à lui. En régime « hinweis » il
+  //  vaut 0 et rien ne change — pas un centime de Rentabilität ne bouge.
   const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};
   all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;
-    lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur}))};});
+    const vmaR=vmaRegelAm(sd,e.date);
+    const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn)?vmaTagesSatz(L.net,vmaR):0;
+    lohnTeileBy[e.id]={grund:L.grund,zu:((L.zu&&L.zu.list)||[]).map(z=>({lohnart:z.lohnart,name:z.name,eur:z.eur})),
+      vma:vmaEur,vmaLohnart:vmaR.lohnart};});
   const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
   F.rechnungen.forEach(r=>{if(r.anr)regAnrs.add(clean(r.anr));});
   const anrOffen=(()=>{const m={};valid.forEach(e=>{if(e.anr&&!regAnrs.has(e.anr)){

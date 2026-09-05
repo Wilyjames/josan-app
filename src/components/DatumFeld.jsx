@@ -47,6 +47,18 @@ function ausIso(iso) {
 // refuse au lint. Le banc la juge par le rendu, comme l'œil la voit.
 function datumAnzeige(iso) {
   const d = ausIso(iso);
+  // 05.09.2026 · S23 (confirmation KONF2) — CE CALQUE PEINT « Datum wählen »
+  // PAR-DESSUS UNE VALEUR QU'IL PORTE. Le champ natif peut tenir une année à
+  // CINQ chiffres (« 61005-02-20 » : la frappe ISO sur un clavier allemand
+  // donne jour 20, mois 02, année 61005) ; `ausIso` la rejette, et l'œil lit
+  // alors un champ VIDE là où quelque chose est saisi. Le dépôt, lui, ne part
+  // plus : la porte des absences refuse la forme et le modal nomme la valeur
+  // (abwesenheit/logic.js · abwesenheitDatumFehler). CE QUE LE CALQUE DOIT
+  // MONTRER dans ce cas — l'invitation, la valeur brute, ou une marque —
+  // appartient à Wilfrid : le banc voisin exige aujourd'hui l'invitation en
+  // toutes lettres (src/__tests__/agenten-datumfeld.test.jsx, « une valeur
+  // illisible retombe sur l'invitation »), et on ne désarme pas un garde
+  // pour une question de forme. Rendu en `offen` avec ses chiffres.
   if (!d) return tt("Datum wählen");
   try {
     return d.toLocaleDateString(activeLocale(), {

@@ -88,6 +88,12 @@ describe("S20 · ① le geste qui cree une Schicht est un vrai bouton", () => {
 
 describe("S20 · ② la barre des mois du Lohn-Monat se nomme elle-meme", () => {
   it("chaque fleche porte le mois OU ELLE MENE (title + aria-label)", () => {
+    // 05.09.2026, CONFIRMATION KONF2 — CE BANC N'A PAS BOUGE, ET IL AVAIT
+    // RAISON : la barre du MODULE etait deja nommee. Le ROUGE de la
+    // confirmation venait de la barre JUMELLE (App.jsx#LohnMonatView,
+    // l'entree de menu « Lohn-Monat »), qui ne l'etait pas. Le banc voisin
+    // `agenten-konf2-S20-die-monatsleiste-die-niemand-nannte` tient les
+    // trois barres du depot d'un seul tenant.
     expect(LOHN, "la fleche gauche doit nommer le mois precedent")
       .toContain("aria-label={mi > 0 ? monthLabel(monate[mi - 1]) : undefined}");
     expect(LOHN, "la fleche droite doit nommer le mois suivant")

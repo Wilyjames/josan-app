@@ -345,8 +345,14 @@ describe("② NW01 · le Nachweis maximal — chaque case nommée du cahier §4"
     const d = nachweisVorlageDaten(dok("nw01", "baustelle", "2026-09"));
     const alles = JSON.stringify([d.damier, d.lohnkosten.zeilen, d.tabelle.spalten]);
     expect(alles).not.toMatch(/Abzug|Vorschuss|Auszahlung/i);
+    // 05.09.2026 · BEFUND LNS-005 — le Gesamt reste un BRUT (aucune retenue ne
+    // le touche), mais il ne compte plus le VMA que la paie ne verse pas :
+    // sous le régime par défaut « nur Hinweis », la ligne s'imprime et sort du
+    // total. Le régime « auszahlung » la ferait rentrer, et la paie la
+    // porterait alors aussi (banc `vt-lns-orakel`, cas « auszahlung »).
     expect(d.lohnkosten.gesamt, "le Gesamt du document est un BRUT")
-      .toBe(E2(d.lohnkosten.stdUndZulagen + d.lohnkosten.vma));
+      .toBe(E2(d.lohnkosten.stdUndZulagen + d.lohnkosten.vmaAusgezahlt));
+    expect(d.lohnkosten.vmaHinweis).toBe(true);
   });
 });
 
@@ -589,7 +595,14 @@ describe("⑤ deux Nachweise, deux chaînes AZK — et elles ne se touchent pas"
     for (const m of DATENSATZ.mitarbeiter) {
       for (const monat of MONATE) {
         const b = dok(m.id, "baustelle", monat), o = dok(m.id, "buero", monat);
-        expect(b.lohnkosten.stdUndZulagen).toBe(ORAKEL.nachweis_stdUndZulagen[m.id.toUpperCase()][monat]);
+        // BEFUNDE LNS-002 et LNS-004, réparés le 05.09 au soir : ce banc lisait
+        // `nachweis_stdUndZulagen`, c'est-à-dire ce que le Stundenzettel
+        // IMPRIMAIT — trois de ses six valeurs étaient la mesure du défaut
+        // (3.367,54 · 3.003,80 · 3.286,61) et non la cible du cahier. Il se
+        // resserre sur le seul attendu du §20 ① : le document dit le BRUTTO que
+        // la paie verse, et rien d'autre.
+        expect(b.lohnkosten.stdUndZulagen, `${m.id} ${monat} · Lohn → Nachweis`)
+          .toBe(ORAKEL.lohn_brut_je_mitarbeiter[m.id.toUpperCase()][monat]);
         expect(E2(o.lohnkosten.stdUndZulagen), `${m.id} ${monat} Büro`)
           .toBe(ORAKEL.buero_lohn[monat][m.id.toUpperCase()]);
         expect(o.lohnkosten.vma, "le bureau n'ouvre aucun VMA").toBe(0);
@@ -604,7 +617,7 @@ describe("⑤ deux Nachweise, deux chaînes AZK — et elles ne se touchent pas"
 //  LES BEFUNDE — l'attendu est GARDÉ, le banc se déclare `it.fails`.
 // ============================================================
 describe("BEFUNDE — ce que les douze feuilles ont mis au jour", () => {
-  it.fails("BEFUND LNS-N01 — « Ges. Lohn » recopie « Grundlohn » : le troisième compteur de l'en-tête ne totalise rien", () => {
+  it("BEFUND LNS-N01 — « Ges. Lohn » recopie « Grundlohn » : le troisième compteur de l'en-tête ne totalise rien", () => {
     // docs/VORLAGE-NACHWEIS.md §1 décrit trois compteurs en heures — Grundlohn,
     // Zus. Lohnk., Ges. Lohn (total) — et son §5 en donne la règle, mot pour
     // mot : « `Ges. Lohn (Stunden)` = Grundlohn-Stunden + Zus.-Stunden ».
@@ -617,27 +630,40 @@ describe("BEFUNDE — ce que les douze feuilles ont mis au jour", () => {
     }
   });
 
-  it("…et voici la mesure : douze fois la même valeur deux fois, et 8 h perdues chez le Teilzeit", () => {
+  it("…et voici ce que la troisième case dit maintenant, et les 8 h qu'elle nomme chez le Teilzeit", () => {
+    // RESSERRÉ (BEFUND LNS-N01, réparé le 05.09 au soir) : ce banc mesurait la
+    // COPIE — « douze fois la même valeur deux fois ». Il mesure désormais le
+    // contraire : dès qu'un document porte des heures à Zulage, la troisième
+    // case DIFFÈRE de la première, et elle est la somme des deux qui la
+    // précèdent (docs/VORLAGE-NACHWEIS.md §5).
     for (const n of alleDoks())
-      expect(n.kopf.gesLohnStunden, `${n.kopf.mitarbeiter} ${n.bereich} ${n.kopf.monat}`)
-        .toBe(n.kopf.grundlohnStunden);
+      expect(n.kopf.gesLohnStunden === n.kopf.grundlohnStunden,
+        `${n.kopf.mitarbeiter} ${n.bereich} ${n.kopf.monat}`)
+        .toBe(n.kopf.zusLohnkStunden === 0);
     const nw01 = dok("nw01", "baustelle", "2026-09");
     expect([nw01.kopf.grundlohnStunden, nw01.kopf.zusLohnkStunden, nw01.kopf.gesLohnStunden])
-      .toEqual([183, 40.5, 183]);
+      .toEqual([183, 40.5, 223.5]);
     // LA SECONDE FACE, celle qui se lit sur le papier : le Krank d'un Teilzeit
     // est DOCUMENTÉ et non payé (n°64/n°104). Le damier et la ligne « Gesamt »
-    // du tableau journalier comptent donc 190,5 h — pendant que l'en-tête du
-    // MÊME feuillet annonce « Ges. Lohn 182,5 Stunden ». Huit heures d'écart
-    // sur une page remise au Mitarbeiter, et rien ne les nomme.
+    // du tableau journalier comptent 190,5 h là où le premier compteur — les
+    // heures PAYÉES — en annonce 182,5. Ces huit heures-là restent hors du
+    // Grundlohn : c'est la règle, pas un défaut. Ce qui était un défaut, c'est
+    // que la troisième case les taise en recopiant la première.
     const nw03 = dok("nw03", "baustelle", "2026-09");
-    expect(nw03.kopf.gesLohnStunden).toBe(182.5);
+    expect(nw03.kopf.grundlohnStunden).toBe(182.5);
     expect(nw03.kontrollen.summeZeilen).toBe(190.5);
     expect(nw03.zaehler.kategorien.krank).toBe(8);
     expect(nw03.lohnkosten.kategorien.krank.bezahlt).toBe(false);
-    expect(E2(nw03.kontrollen.summeZeilen - nw03.kopf.gesLohnStunden)).toBe(8);
-    // La ligne « Gesamt » du gabarit, elle, porte bien les 190,5 h.
+    expect(E2(nw03.kontrollen.summeZeilen - nw03.kopf.grundlohnStunden)).toBe(8);
+    // 151,5 h à Zulage — les 7,5 h du code 400 n'y sont plus : son taux est
+    // EXPLICITE, il dit déjà le total, et aucun Zusatz ne se pose par-dessus
+    // (BEFUND LNS-002). 182,5 + 151,5 = 334.
+    expect([nw03.kopf.zusLohnkStunden, nw03.kopf.gesLohnStunden]).toEqual([151.5, 334]);
+    // La ligne « Gesamt » du gabarit porte les 190,5 h, et la case de l'en-tête
+    // porte enfin son propre total.
     const d = nachweisVorlageDaten(nw03);
     expect(d.tabelle.gesamt[6]).toBe(190.5);
-    expect(d.kopf.zaehlerRechts[2]).toEqual({ label: "Ges. Lohn", wert: 182.5, einheit: "Stunden" });
+    expect(d.kopf.zaehlerRechts[2])
+      .toEqual({ label: "Ges. Lohn", wert: nw03.kopf.gesLohnStunden, einheit: "Stunden" });
   });
 });

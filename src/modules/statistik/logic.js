@@ -30,8 +30,14 @@ import { clean } from "../../lib/format.js";
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
 import { LOHNART_GRUNDLOHN } from "../../lib/lohn.js";
+// BEFUND LNS-005 : le numéro du VMA vient de la table des Lohnarten de la
+// maison — cette porte le LIT, elle ne le décide pas (n°292).
+import { VMA_LOHNART } from "../../lib/lohnarten.js";
+// BEFUND LNS-007 : le nom lisible d'une catégorie vit dans SA table (une seule
+// autorité, déjà partagée par l'inventaire et l'écran de Zuordnung).
+import { KAT_LABEL } from "./kostenKategorien.js";
 
-import { activeLocale } from "../../i18n.js";
+import { activeLocale, tt } from "../../i18n.js";
 // ---------- Arrondi au centime (agrégats en centimes entiers) ----------
 // « Un montant infini passe la porte de saisie et contamine tout le tableau »
 // (02.09.2026, agents) : +"1e400" vaut Infinity, et Infinity − Infinity vaut
@@ -281,16 +287,41 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
     ...alle.map(modellSchluessel)])];
   return kats.map((kat) => {
     const pos = alle.filter((kp) => modellSchluessel(kp) === kat);
-    const wirkung = modell[kat] || "pauschal_tage";
+    // Ce que le RÉGLAGE de la catégorie dit — c'est lui que le sélecteur pose.
+    const modellWirkung = modell[kat] || "pauschal_tage";
+    // ------------------------------------------------------------
+    //  05.09.2026 · BEFUND LNS-010 — L'INVENTAIRE ANNONÇAIT « PAUSCHAL »
+    //  CE QUE LE MOTEUR METTAIT EN DIRECT.
+    //
+    //  Le panneau rendait la règle de la CATÉGORIE sans jamais appliquer la
+    //  priorité de `wirkungFuer` (« une position qui NOMME sa Baustelle a été
+    //  rattachée par un humain, le plus précis gagne »). Mesuré sur le monde
+    //  VT-LNS : 4.500,00 € (Kraftstoff 1.800 · Unterkunft 1.700 ·
+    //  Fremdleistung 1.000) annoncés « Pauschal auf alle Baustellen (nach
+    //  Einsatztagen) » alors que les treize positions partent en direct et que
+    //  la Pauschal-Umlage vaut 0,00 €. Le compteur prévu pour avertir
+    //  (`eigeneRegel`) ne regardait que `kp.wirkung` et affichait 0.
+    //
+    //  Le n°85 a déjà imposé à ce panneau de compter les MÊMES EUROS que le
+    //  moteur ; il lui manquait de nommer la MÊME RÈGLE. `wirkung` dit donc
+    //  désormais ce qui va réellement arriver aux euros de la catégorie, et
+    //  `eigeneRegel` compte celles qui échappent au réglage — quelle qu'en
+    //  soit la raison (règle propre, ou Baustelle nommée).
+    // ------------------------------------------------------------
+    const effektiv = [...new Set(pos.map((kp) => wirkungFuer(kp, modell)))];
     return {
       kategorie: kat,
-      wirkung,
-      istStandard: wirkung === (KOSTENMODELL_STANDARD[kat] || "pauschal_tage"),
+      // Unanimes : c'est CE qui arrive. Mêlées : le réglage reste la seule
+      // chose vraie de toute la ligne, et `gemischt` le dit.
+      wirkung: effektiv.length === 1 ? effektiv[0] : modellWirkung,
+      modellWirkung,
+      gemischt: effektiv.length > 1,
+      istStandard: modellWirkung === (KOSTENMODELL_STANDARD[kat] || "pauschal_tage"),
       anzahl: pos.length,
       summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, satzBasis), 0)),
-      // Celles qui portent leur propre règle échappent au modèle : il faut le dire,
-      // sinon on croit régler quelque chose qui ne bougera pas.
-      eigeneRegel: pos.filter((kp) => kp.wirkung && KOSTEN_WIRKUNG.includes(kp.wirkung)).length,
+      // Celles qui échappent au modèle : il faut le dire, sinon on croit régler
+      // quelque chose qui ne bougera pas.
+      eigeneRegel: pos.filter((kp) => wirkungFuer(kp, modell) !== modellWirkung).length,
     };
   }).sort((a, b) => b.summe - a.summe || a.kategorie.localeCompare(b.kategorie));
 }
@@ -461,6 +492,59 @@ export const KRAFTSTOFF_MODUS_WORT = {
   woche: "Kraftstoff: je Woche, gemittelt",
 };
 
+// ------------------------------------------------------------
+//  05.09.2026 · BEFUND LNS-001 — L'ERLÖS D'UNE RECHNUNG SE DISPERSAIT
+//  AU CENTIME.
+//
+//  `baustellenBasis` faisait `row.erloesCt += ct(erloes[e.id])` : la part de
+//  CHAQUE Einsatz était arrondie, alors que la répartition d'une facture est
+//  un prorata de MINUTES (`buildGeld#alloc` : `betrag * e.net / tot`). Mesuré
+//  sur le monde VT-LNS : 41.000,00 € facturés par trois Rechnungen ressortaient
+//  à 41.000,07 € (B01 +0,02 · B02 −0,02 · B03 +0,07). C'est exactement ce que
+//  la décision 4 a fermé du côté du Lohn (arrondi par ligne, jamais par
+//  Schicht — n°230) et qui restait ouvert du côté de l'Erlös.
+//
+//  LA MÉTHODE, NOMMÉE : LES PLUS GRANDS RESTES. On somme les parts EXACTES,
+//  on arrondit le total UNE fois, on donne à chacun son plancher de centimes,
+//  puis les centimes qui manquent (ou qui dépassent) vont aux plus grands
+//  restes — à égalité de reste, à la PLUS GRANDE PART, et à égalité de part,
+//  à la DERNIÈRE. C'est la règle que le n°76 applique déjà au résidu de la
+//  Pauschal-Umlage (« le résidu va à la plus grosse part »), écrite ici une
+//  fois pour toutes et testée.
+//
+//  LA PROMESSE : la somme des parts EST le montant réparti, toujours — même
+//  quand une Sammelrechnung couvre plusieurs chantiers, où un arrondi par
+//  chantier perdrait encore des centimes.
+// ------------------------------------------------------------
+/** Répartit des montants EXACTS (en euros) en centimes entiers dont la somme
+ *  vaut le total arrondi UNE fois. Retour : un tableau de centimes, dans
+ *  l'ordre d'entrée. */
+export function groessteResteCt(werteEur = []) {
+  const werte = (werteEur || []).map((x) => +x || 0);
+  if (!werte.length) return [];
+  const zielCt = ct(werte.reduce((s, x) => s + x, 0));
+  // 1e-6 centime : un total exact (18.000,000000000004) ne doit pas fabriquer
+  // un reste de 0,99999 qu'il faudrait ensuite lui rendre.
+  const teile = werte.map((eur, i) => {
+    const exakt = eur * 100;
+    const boden = Math.floor(exakt + 1e-6);
+    return { i, eur, boden, rest: exakt - boden };
+  });
+  const out = teile.map((t) => t.boden);
+  let rest = zielCt - teile.reduce((s, t) => s + t.boden, 0);
+  if (!rest) return out;
+  const schritt = rest > 0 ? 1 : -1;
+  // Du plus grand reste au plus petit ; à égalité, la plus grande part, puis
+  // la dernière. Un centime À RENDRE se reprend dans l'autre sens.
+  const ordre = [...teile].sort((a, b) => (b.rest - a.rest) || (b.eur - a.eur) || (b.i - a.i));
+  if (schritt < 0) ordre.reverse();
+  for (let k = 0; rest !== 0; k++) {
+    out[ordre[k % ordre.length].i] += schritt;
+    rest -= schritt;
+  }
+  return out;
+}
+
 /** Agrège les Einsätze d'une période par Baustelle : Lohn, Kraftstoff
  *  (Schicht), Erlös + méta (kunde, anzahl, tage). `maps` = buildGeld
  *  ({ lohnBy, fuelBy, erloes }) keyed par einsatz.id. */
@@ -518,6 +602,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
         lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0,
         unterkunftCt: 0,
         erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set(), _lohnLinien: new Map(),
+        _erloesEur: 0,
       });
     }
     return bs.get(key);
@@ -577,11 +662,18 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     if (teile) {
       lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund);
       for (const z of (teile.zu || [])) lohnLinie(row, lohnMonat, z.lohnart || LOHNART_GRUNDLOHN, z.eur);
+      // BEFUND LNS-005 : le VMA versé est un coût de main-d'œuvre du chantier,
+      // et il entre ici comme toute autre ligne de Lohnart — un arrondi par
+      // (mois, Lohnart), jamais par Schicht. À 0 en régime « hinweis » :
+      // `lohnLinie` écarte alors la ligne, et la Rentabilität ne bouge pas.
+      lohnLinie(row, lohnMonat, teile.vmaLohnart || VMA_LOHNART, teile.vma);
     } else {
       lohnLinie(row, lohnMonat, "GRUND", lohnBy[e.id]);
     }
     if (!(echt && echt.has(row.baustelle))) row.kraftstoffCt += ct(fuelBy[e.id]);
-    row.erloesCt += ct(erloes[e.id]);
+    // BEFUND LNS-001 : la part EXACTE de l'Einsatz s'accumule, elle ne
+    // s'arrondit pas ici. L'arrondi tombe une seule fois, plus bas.
+    row._erloesEur += +erloes[e.id] || 0;
     if (e.wirk && e.wirk.zaehlt) {
       row.anzahl += 1;
       row._tage.add(`${e.baustelle}|${e.wi}|${e.tag}`);
@@ -594,6 +686,10 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     for (const eur of row._lohnLinien.values()) lohnCt += ct(eur);
     row.lohnCt = lohnCt;
   }
+  // BEFUND LNS-001 : et l'Erlös se répartit AU CENTIME, une seule fois.
+  const zeilen = [...bs.values()];
+  const teile = groessteResteCt(zeilen.map((r) => r._erloesEur));
+  zeilen.forEach((r, i) => { r.erloesCt = teile[i] || 0; });
   return bs;
 }
 
@@ -614,7 +710,8 @@ export function positionBetragCt(kp, satzBasis = {}) {
 const leereZeile = (key) => ({ baustelle: key, kunde: "", anr: "",
   lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0,
   unterkunftCt: 0,
-  erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set(), _lohnLinien: new Map() });
+  erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set(), _lohnLinien: new Map(),
+  _erloesEur: 0 });
 
 // ------------------------------------------------------------
 //  DÉFAUT n°247 — LA GARDE ANTI-DOUBLE-COMPTE A VIDÉ LA COLONNE,
@@ -687,14 +784,43 @@ export function kostenSpalte(kategorie) {
 //  Un seul écran change de vocabulaire, celui que le cahier décrit.
 // ------------------------------------------------------------
 
+// ------------------------------------------------------------
+//  05.09.2026 · BEFUND LNS-007 — LE POSTE « KFZ » ÉTAIT LE SAC DE TOUT
+//  CE QUI N'AVAIT PAS DE COLONNE.
+//
+//  `defizitPosten` rendait « kfz » pour tout ce qui n'était ni material, ni
+//  kraftstoff, ni unterkunft. Mesuré sur le monde VT-LNS : 3.000,00 € de
+//  Fremdleistung (sous-traitance) font basculer B03, et le Statistiker lit
+//  « Kfz liegt 1300 % über dem Median — Senkung um 3.250,00 € » sur un
+//  chantier où pas un euro de véhicule n'existe. Celui qui suit le libellé
+//  s'adresse à la mauvaise Abteilung.
+//
+//  DÉCISION DE WILFRID (05.09, 22 h) : « les Eigene Kosten gardent leur
+//  catégorie (fremdleistung, verwaltung, ausbildung…) dans l'analyse — cinq
+//  postes du cahier S59 + « Sonstige » nommés par catégorie, jamais fondus
+//  dans Kfz. » Les cinq postes de S59 ne perdent donc rien : « Kfz » se
+//  resserre sur le PARC (c'est ce que le mot dit), un sixième poste porte le
+//  reste sous son nom, et chaque poste NOMME les catégories qui le
+//  remplissent (`quellen`, via `bucheKostenPosition`). La somme des postes
+//  reste `row.kosten`, au centime, et la Rentabilität ne bouge pas d'un mot :
+//  sa colonne « Sonstige » porte toujours Unterkunft + Kfz + Sonstige.
+// ------------------------------------------------------------
+
+/** Les catégories du PARC — celles que le poste « Kfz » nomme vraiment : la
+ *  Kfz-Steuer et son assurance, le leasing d'un véhicule, et les événements
+ *  du Fuhrpark (`sammler.js#kostenAusEreignissen` les écrit sous `steuern`). */
+export const KFZ_KATEGORIEN = ["steuern", "leasing", "kfz", "fuhrpark"];
+
 /** Le POSTE de la Defizit-Analyse qui reçoit une catégorie de coût.
  *  Une seule autorité : les trois sites de ventilation passent par
  *  `bucheKostenPosition`, aucun ne redérive. */
 export function defizitPosten(kategorie) {
-  if (kategorie === "material") return "material";
-  if (kategorie === "kraftstoff") return "kraftstoff";
-  if (kategorie === "unterkunft") return "unterkunft";
-  return "kfz";
+  const k = clean(kategorie);
+  if (k === "material") return "material";
+  if (k === "kraftstoff") return "kraftstoff";
+  if (k === "unterkunft") return "unterkunft";
+  if (KFZ_KATEGORIEN.includes(k)) return "kfz";
+  return "sonstige";
 }
 
 /** Porte unique d'écriture d'une position de coût sur une ligne de
@@ -705,8 +831,17 @@ export function defizitPosten(kategorie) {
 export function bucheKostenPosition(zeile, kategorie, betragCt) {
   if (!zeile) return;
   zeile[kostenSpalte(kategorie)] += betragCt;
-  if (defizitPosten(kategorie) === "unterkunft")
+  const posten = defizitPosten(kategorie);
+  if (posten === "unterkunft")
     zeile.unterkunftCt = (zeile.unterkunftCt || 0) + betragCt;
+  if (posten === "kfz")
+    zeile.kfzCt = (zeile.kfzCt || 0) + betragCt;
+  // BEFUND LNS-007 : le chemin de RETOUR du poste vers ce qui le remplit.
+  // La catégorie voyage avec l'euro — sans nom d'homme, sans bezeichnung :
+  // la ligne de chantier reste un agrégat anonyme (cahier §13).
+  if (!zeile._katCt) zeile._katCt = new Map();
+  const kat = clean(kategorie) || "frei";
+  zeile._katCt.set(kat, (zeile._katCt.get(kat) || 0) + betragCt);
 }
 
 export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
@@ -1063,13 +1198,24 @@ export function rentabilitaetJeBaustelle({
     // part de « Sonstige » qui vient du logement ; Kfz porte le reste de
     // « Sonstige » et la Pauschal-Umlage. Somme des cinq = `kosten`, exacte.
     const unterkunftCt = r.unterkunftCt || 0;
-    const kfzCt = (r.sonstigeCt - unterkunftCt) + r.pauschalCt;
+    // LNS-007 : le PARC (et la Pauschal-Umlage, qui est du carburant de
+    // Besondere Fahrt et des frais de parc répartis) d'un côté ; de l'autre,
+    // ce qui reste de « Sonstige » sous son propre nom.
+    const kfzCt = (r.kfzCt || 0) + r.pauschalCt;
+    const sonstigeRestCt = r.sonstigeCt - unterkunftCt - (r.kfzCt || 0);
     return {
       baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
       lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt),
       material: eur2(r.materialCt), sonstige: eur2(r.sonstigeCt),
       pauschalUmlage: eur2(r.pauschalCt),
       unterkunft: eur2(unterkunftCt), kfz: eur2(kfzCt),
+      sonstigeRest: eur2(sonstigeRestCt),
+      // LNS-007 : ce que le poste doit pouvoir NOMMER. Trié par poids, sans
+      // un nom d'homme ni une bezeichnung — la catégorie et son euro.
+      kategorien: [...(r._katCt || new Map())].map(([kategorie, ctBetrag]) => ({
+        kategorie, label: KAT_LABEL[kategorie] || kategorie,
+        posten: defizitPosten(kategorie), betrag: eur2(ctBetrag),
+      })).sort((a, b) => b.betrag - a.betrag || a.kategorie.localeCompare(b.kategorie)),
       kosten: eur2(kostenCt), erloes: eur2(r.erloesCt),
       gewinn: eur2(gewinnCt),
       marge: r.erloesCt > 0 ? Math.round((gewinnCt / r.erloesCt) * 1000) / 10 : null,
@@ -1097,7 +1243,7 @@ export function rentabilitaetJeBaustelle({
       anzahl: r.anzahl, tage: r.tage,
       _ct: { lohn: r.lohnCt, kraftstoff: r.kraftstoffCt, material: r.materialCt,
         sonstige: r.sonstigeCt, pauschal: r.pauschalCt, kosten: kostenCt,
-        unterkunft: unterkunftCt, kfz: kfzCt,
+        unterkunft: unterkunftCt, kfz: kfzCt, sonstigeRest: sonstigeRestCt,
         erloes: r.erloesCt, gewinn: gewinnCt },
     };
   });
@@ -1109,9 +1255,10 @@ export function rentabilitaetJeBaustelle({
     material: s.material + r._ct.material, sonstige: s.sonstige + r._ct.sonstige,
     pauschalUmlage: s.pauschalUmlage + r._ct.pauschal, kosten: s.kosten + r._ct.kosten,
     unterkunft: s.unterkunft + r._ct.unterkunft, kfz: s.kfz + r._ct.kfz,
+    sonstigeRest: s.sonstigeRest + r._ct.sonstigeRest,
     erloes: s.erloes + r._ct.erloes, gewinn: s.gewinn + r._ct.gewinn,
   }), { lohn: 0, kraftstoff: 0, material: 0, sonstige: 0, pauschalUmlage: 0, kosten: 0,
-    unterkunft: 0, kfz: 0, erloes: 0, gewinn: 0 });
+    unterkunft: 0, kfz: 0, sonstigeRest: 0, erloes: 0, gewinn: 0 });
 
   return {
     zeilen,
@@ -1120,6 +1267,7 @@ export function rentabilitaetJeBaustelle({
       material: eur2(summe.material), sonstige: eur2(summe.sonstige),
       pauschalUmlage: eur2(summe.pauschalUmlage), kosten: eur2(summe.kosten),
       unterkunft: eur2(summe.unterkunft), kfz: eur2(summe.kfz),
+      sonstigeRest: eur2(summe.sonstigeRest),
       erloes: eur2(summe.erloes), gewinn: eur2(summe.gewinn),
       marge: summe.erloes > 0 ? Math.round((summe.gewinn / summe.erloes) * 1000) / 10 : null,
       anzahlBaustellen: zeilen.length,
@@ -1188,12 +1336,18 @@ export function median(werte) {
 // « Lohn 3 640,00 € · Unterkunft 800,00 € · Kraftstoff 214,20 € ·
 //   Material 62,00 € · Kfz 664,00 € ». Leur somme EST `row.kosten` : rien ne
 // se perd entre la Rentabilität et la Defizit-Analyse, seuls les mots changent.
+// BEFUND LNS-007 (05.09, décision de Wilfrid) : les cinq du cahier, PLUS
+// « Sonstige » — le poste qui porte ce qui n'est ni parc, ni logement, ni
+// carburant, ni matériel, et que « Kfz » avalait en silence. `feld` nomme la
+// colonne de la ligne quand elle ne porte pas le nom du poste : `sonstige` est
+// déjà pris par la colonne de la Rentabilität (qui, elle, ne bouge pas).
 export const POSTEN = [
   { key: "lohn", label: "Lohn" },
   { key: "unterkunft", label: "Unterkunft" },
   { key: "kraftstoff", label: "Kraftstoff" },
   { key: "material", label: "Material" },
   { key: "kfz", label: "Kfz" },
+  { key: "sonstige", label: "Sonstige", feld: "sonstigeRest" },
 ];
 
 /**
@@ -1269,14 +1423,22 @@ export function defizitAnalyse(row, alle = []) {
   const vergleichAlle = (alle || []).filter((r) => r.baustelle !== row.baustelle);
   const basis = vergleich.length ? vergleich : vergleichAlle;
 
+  // BEFUND LNS-007 : les catégories que la ligne porte, rangées sous leur
+  // poste. Une ligne d'un appelant ancien n'en porte aucune : le poste reste
+  // alors muet sur ses sources, il ne ment pas.
+  const kategorien = Array.isArray(row.kategorien) ? row.kategorien : [];
   const posten = POSTEN.map((p) => {
-    const wert = +row[p.key] || 0;
-    const med = median(basis.map((r) => +r[p.key] || 0));
+    const feld = p.feld || p.key;
+    const wert = +row[feld] || 0;
+    const med = median(basis.map((r) => +r[feld] || 0));
     const anteil = row.kosten > 0 ? Math.round((wert / row.kosten) * 1000) / 10 : 0;
     return {
       key: p.key, label: p.label, wert, median: rund2(med),
       anteil, ueberMedian: rund2(wert - med),
       abweichungProz: med > 0 ? Math.round(((wert - med) / med) * 1000) / 10 : null,
+      // Le chemin de retour : QUI remplit ce poste, du plus lourd au plus léger.
+      quellen: kategorien.filter((k) => k && k.posten === p.key && k.betrag)
+        .map((k) => ({ kategorie: k.kategorie, label: k.label, betrag: k.betrag })),
     };
   }).sort((a, b) => b.wert - a.wert);
 
@@ -1294,10 +1456,17 @@ export function defizitAnalyse(row, alle = []) {
 
   // Levier 2 : postes au-dessus de la médiane comparable (le plus fort d'abord).
   posten.filter((p) => p.ueberMedian > 0.5 && p.median > 0).forEach((p) => {
+    // LNS-007 : le levier NOMME ce qui pèse le plus dans le poste. « Kfz liegt
+    // 1300 % über dem Median » envoyait à la mauvaise Abteilung tant que la
+    // Fremdleistung restait anonyme.
+    const top = p.quellen && p.quellen[0];
     massnahmen.push({
       hebel: `posten_${p.key}`,
-      text: `${p.label} liegt ${p.abweichungProz != null ? p.abweichungProz + " % " : ""}über dem Median (${eurStr(p.median)}) vergleichbarer Baustellen — Senkung um ${eurStr(p.ueberMedian)} bringt näher zum Break-even.`,
+      text: `${p.label} liegt ${p.abweichungProz != null ? p.abweichungProz + " % " : ""}über dem Median (${eurStr(p.median)}) vergleichbarer Baustellen — Senkung um ${eurStr(p.ueberMedian)} bringt näher zum Break-even.`
+        + (top ? ` ${tt("Größter Anteil")}: ${top.label} (${eurStr(top.betrag)}).` : ""),
       betrag: p.ueberMedian,
+      quelle: top ? top.kategorie : null,
+      quellen: p.quellen || [],
     });
   });
 

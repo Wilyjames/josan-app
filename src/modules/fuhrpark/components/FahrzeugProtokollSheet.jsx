@@ -11,6 +11,7 @@ import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { saveFile } from "../../../lib/files.js";
 import { fzDeepLink } from "../../../lib/qr.js";
+import { dateLabel } from "../../../lib/dates.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
 import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund } from "../logic.js";
@@ -33,6 +34,18 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   const [schaeden, setSchaeden] = useState(false);
   const [unterschrift, setUnterschrift] = useState(null);
   const [busy, setBusy] = useState(false);
+  // 05.09.2026, S11 (confirmation KONF2) — LE REFUS QUE PERSONNE NE LISAIT,
+  // DEUXIÈME PORTE. La même faute que le formulaire du véhicule (repariert[1],
+  // confirmée VERTE à l'écran le même jour) vivait ici, sur le geste le plus
+  // lourd du module : `protokollFehler` refuse en NOMMANT sa raison — « Zustand
+  // des Fahrzeugs ist Pflicht », « Die Übernahme von Schäden/Strafen muss
+  // bestätigt werden », « Kilometerstand kann nicht zurückgehen (zuletzt N km) »
+  // — et le sheet envoyait tout cela dans un TOAST qui s'efface. L'homme (ou le
+  // mesureur) signe au doigt, appuie sur le bouton contraignant, la fenêtre
+  // reste ouverte et RIEN ne dit pourquoi : trois lauf de la sonde KONF2 ont
+  // buté là, « cause non élucidée ». Doctrine n°83 : ce qui refuse une saisie
+  // paraît à l'endroit même où on l'a saisie, et il y reste jusqu'à correction.
+  const [fehler, setFehler] = useState("");
 
   const ma = maVorgabe || (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(maName).toLowerCase()) || null;
   const fsAkte = (fp.fuehrerscheine || {})[ma?.id];   // la fiche porte la DATE
@@ -51,6 +64,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
     if (laeuft.current) return;
     laeuft.current = true;
     setBusy(true);
+    setFehler("");
     try {
       if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht");
       const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now();
@@ -60,7 +74,13 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
         selbstAbholung: selbst, unterschriftId, wer, rolle });
       toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben")));
       onClose && onClose();
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    } catch (e) {
+      // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais
+      // il PARLE : le motif de la porte s'écrit sous le formulaire. Le toast
+      // demeure : il alerte, il ne remplace pas l'écrit.
+      setFehler(tt(e && e.message ? e.message : "Nicht gespeichert"));
+      toast && toast(tt(e.message), "err");
+    }
     finally { laeuft.current = false; setBusy(false); }
   };
 
@@ -75,10 +95,12 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <div className="fns">{tt("Übergabe und Rückgabe finden im BETRIEB statt. Das Protokoll wird in der App ausgefüllt und auf dem Telefon unterschrieben.")}</div>
           </div>
           <div className="seg2" style={{ margin: "8px 0" }}>
-            <button className={art === "uebernahme" ? "on" : ""} onClick={() => setArt("uebernahme")}>➡ {tt("Übernahme")}</button>
-            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => setArt("rueckgabe")}>↩ {tt("Rückgabe")}</button>
+            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>➡ {tt("Übernahme")}</button>
+            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>↩ {tt("Rückgabe")}</button>
           </div>
-          <div className="fp-form">
+          {/* Corriger un champ efface le motif : il ne survit pas à sa réparation. */}
+          <div className="fp-form" onInput={() => { if (fehler) setFehler(""); }}
+            onChange={() => { if (fehler) setFehler(""); }}>
             {/* S44 — LE REFUS À L'ENTRÉE, AVEC SA DATE. Le QR du pare-brise
                 mène ici : c'est la première ligne que l'homme lit, avant le
                 kilométrage et avant la signature. « seit » et le conseil
@@ -109,8 +131,17 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                     {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
               );
             })()}
+            {/* S11 (05.09.2026, KONF2) — LE PLANCHER DU COMPTEUR SE LIT AVANT
+                DE SIGNER. `protokollFehler` exige la monotonie du compteur
+                (02.09 : « il pouvait RECULER de 162 000 km ») ; le sheet, lui,
+                ne montrait NULLE PART le dernier relevé — on tapait un nombre,
+                on signait au doigt, et le refus tombait après. Le PV révoqué
+                ne compte plus (letztesProtokoll). */}
             <label className="lbl">{tt("Kilometerstand")} *
-              <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} /></label>
+              <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} />
+              {letzte && Number(letzte.km) >= 0 && (
+                <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}</span>
+              )}</label>
             <label className="lbl">{tt("Tankstand")}
               <select className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
                 {TANKSTAND.map((tk) => <option key={tk} value={tk}>{tk}</option>)}</select></label>
@@ -137,6 +168,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               <span className="lbl" style={{ display: "block" }}>{tt("Unterschrift")} *</span>
               <SignaturPad onChange={setUnterschrift} />
             </div>
+            {/* S11 : le motif du refus, écrit ici, et il y reste jusqu'à la correction. */}
+            {fehler && <div className="hint rot fp-form-fehler" style={{ gridColumn: "1 / -1" }}>✕ {fehler}</div>}
             <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
               <button className="btn-prim" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)} onClick={speichern}>
                 ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>

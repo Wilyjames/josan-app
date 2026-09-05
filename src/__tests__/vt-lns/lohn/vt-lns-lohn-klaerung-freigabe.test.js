@@ -339,19 +339,21 @@ describe("③ Freigabe · accordée, refusée, reprise, re-donnée", () => {
 });
 
 // ============================================================
-//  BEFUND — l'attendu est GARDÉ, le banc se déclare `it.fails`.
-//  Vert tant que le défaut est là ; rouge le jour où quelqu'un le répare.
+//  BEFUND LNS-L01 — RÉPARÉ le 05.09 au soir. L'assertion de l'attendu n'a pas
+//  bougé d'un mot ; c'est le `.fails` qui est tombé. Les deux bancs voisins,
+//  qui épinglaient l'ancien comportement, se RESSERRENT : ils mesurent
+//  désormais le verrou dans les deux sens, et nomment ce qui reste ouvert.
 // ============================================================
 describe("BEFUNDE — ce que la Freigabe a mis au jour", () => {
-  it.fails("BEFUND LNS-L01 — la Freigabe ne regarde pas les Klärungen ouvertes", async () => {
+  it("BEFUND LNS-L01 — RÉPARÉ · une Klärung ouverte BLOQUE la Freigabe", async () => {
     // Le cahier §10 pose l'ordre : « détecter → créer Klärung → recevoir
     // correction → recalculer → libérer ». L'écran du Lohn le dit mot pour mot
     // (« Lohn-Freigabe wartet auf Klärung … erst wenn der Fall für Lohn
-    // freigegeben ist, ist dieser Punkt bezahlbar ») — et le bouton reste vif.
-    // La porte, elle, ne pose que trois questions : le rôle, le mois clos, les
-    // documents. C'est EXACTEMENT la faute que la décision S24 a fermée pour
-    // les documents le 05.09 (« Un texte rouge n'est pas un verrou ») et qui
-    // reste ouverte pour le cas de Klärung.
+    // freigegeben ist, ist dieser Punkt bezahlbar ») — et le bouton restait
+    // vif. La porte ne posait que trois questions : le rôle, le mois clos, les
+    // documents. C'était EXACTEMENT la faute que la décision S24 a fermée pour
+    // les documents le 05.09 (« Un texte rouge n'est pas un verrou ») et
+    // qu'elle avait laissée ouverte pour le cas de Klärung.
     // Attendu : la porte refuse tant qu'un cas du mois est ouvert.
     const fall = fallVon("nw03");
     await alsAkteur(AKTEURE.lohn, () => lohnKlaerungRepository.freigabeZuruecknehmen(
@@ -362,25 +364,49 @@ describe("BEFUNDE — ce que la Freigabe a mis au jour", () => {
       akteur: AKTEURE.lohn.name, drole: "lohn" }))).rejects.toThrow(/Klärung/);
   });
 
-  it("…et voici la mesure : le cas est rouvert, la paie part quand même", async () => {
+  it("…et le refus NOMME le cas — puis le geste refusé ne laisse rien derrière lui", async () => {
     const offen = offeneFaelleImMonat(await lohnKlaerungRepository.liste(), "2026-09");
     expect(offen, "un cas de septembre attend de nouveau").toHaveLength(1);
     expect(offen[0].nummer).toBe("K-2026-09-003");
     expect(offen[0].status).toBe("geklärt");
-    // La Freigabe a bel et bien été accordée par le `it.fails` ci-dessus.
+    // Le motif porte le numéro de la décision 26b — celui qu'on dit au
+    // téléphone — et le nom de l'homme dont le cas parle.
+    const sperre = await lohnRepository.klaerungSperre({ monat: "2026-09" });
+    expect(sperre).toContain("K-2026-09-003");
+    expect(sperre).toContain(DATENSATZ.mitarbeiter[2].name);
+    // Ni ligne de Freigabe, ni verrou, ni cloche : rien n'a eu lieu.
     expect(istFreigegeben(await lohnRepository.freigaben(), "2026-09", "nw03"),
-      "l'argent est arrêté et parti, le cas est ouvert").toBe(true);
+      "l'argent n'est pas parti").toBe(false);
     expect(await lohnRepository.freigabeSperre({ monat: "2026-09", mitarbeiterId: "nw03" }))
-      .toBe(ORAKEL_LOHN.freigabe.sperre);
-    // La cloche du Mitarbeiter est partie, elle aussi.
+      .toBeNull();
     expect((await notificationsRepository.meldungenVomTyp(["lohn_freigabe"]))
-      .some((n) => n.id === "lohn-freigabe:2026-09|nw03")).toBe(true);
+      .some((n) => n.id === "lohn-freigabe:2026-09|nw03"), "et aucune cloche").toBe(false);
+    // Octobre, lui, n'a aucun cas : la serrure est par MOIS, elle ne déborde pas.
+    expect(await lohnRepository.klaerungSperre({ monat: "2026-10" })).toBeNull();
   });
 
-  it("…et le même trou laisse passer le bloqueur du Prüfassistent", async () => {
-    // La règle du Prüfassistent qui compte les Schichten sans taux
-    // (`lohnBlocker.ohneSatz`) est le second garde-fou du même geste : le
-    // Monatsabschluss la lit (abschluss/logic.js), la Freigabe non. On la
+  it("…et le cas refermé LIBÈRE la paie : le §10 dans les deux sens", async () => {
+    const fall = fallVon("nw03");
+    await alsAkteur(AKTEURE.lohn, () =>
+      lohnKlaerungRepository.freigeben(fall.id, AKTEURE.lohn.name));
+    expect(offeneFaelleImMonat(await lohnKlaerungRepository.liste(), "2026-09"),
+      "plus rien ne retient le mois").toHaveLength(0);
+    expect(await lohnRepository.klaerungSperre({ monat: "2026-09" })).toBeNull();
+    const rec = await alsAkteur(AKTEURE.lohn, () => lohnRepository.freigeben({
+      monat: "2026-09", mitarbeiterId: "nw03", name: DATENSATZ.mitarbeiter[2].name,
+      akteur: AKTEURE.lohn.name, drole: "lohn" }));
+    expect(rec.status).toBe(FREIGEGEBEN);
+    expect(await lohnRepository.freigabeSperre({ monat: "2026-09", mitarbeiterId: "nw03" }))
+      .toBe(ORAKEL_LOHN.freigabe.sperre);
+    expect((await notificationsRepository.meldungenVomTyp(["lohn_freigabe"]))
+      .some((n) => n.id === "lohn-freigabe:2026-09|nw03"), "…et la cloche part alors").toBe(true);
+  });
+
+  it("…mais le bloqueur du Prüfassistent, lui, ne passe TOUJOURS pas cette porte", async () => {
+    // Le trou de la Klärung est refermé (LNS-L01). Celui-ci reste ouvert et le
+    // banc le garde à vue : la règle du Prüfassistent qui compte les Schichten
+    // sans taux (`lohnBlocker.ohneSatz`) est le second garde-fou du même geste ;
+    // le Monatsabschluss la lit (abschluss/logic.js), la Freigabe non. On la
     // remet en évidence en reposant le taux à 0 par sa porte d'origine.
     const sd0 = stammdatenBauen();          // le monde de départ : satz 400 = 0
     await alsAkteur(AKTEURE.master, () => stammdatenSchreiben(sd0, {
@@ -393,5 +419,8 @@ describe("BEFUNDE — ce que la Freigabe a mis au jour", () => {
     expect(bl.gesamt, "le Prüfassistent crie").toBeGreaterThan(0);
     // …et la ligne libérée plus haut l'est restée : personne n'est revenu dessus.
     expect(istFreigegeben(await lohnRepository.freigaben(), "2026-09", "nw03")).toBe(true);
+    // Aucune Klärung neuve ne s'est ouverte toute seule : la porte ne rattrape
+    // pas ce qu'un autre garde-fou voit — c'est mesuré, pas supposé.
+    expect(await lohnRepository.klaerungSperre({ monat: "2026-09" })).toBeNull();
   });
 });

@@ -130,6 +130,59 @@ export function normName(s) {
   return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+// ============================================================
+//  05.09.2026 · S33, CONFIRMATION KONF2 — QUI EST « EINGEPLANT » SUR CE
+//  CHANTIER : une seule autorité, au lieu d'une lecture écrite en clair.
+//
+//  La liste vivait dans `MaterialVerfolgung` (bloc 20, `geplanteAuf`) et ne
+//  lisait QUE le texte de la cellule (`abgerechnet` || `gemeldet`). Or une
+//  cellule du plan porte AUSSI l'identifiant de l'homme (`maId` / `abMaId`,
+//  `woche.js` l.275) — et c'est LUI qui fait foi partout ailleurs
+//  (`personDerZelle`, einsatzsteuerung/logic.js : « le repli sur le nom
+//  rendrait un homonyme »). Ici, l'identifiant n'était pas même regardé.
+//
+//  CE QUE CE SILENCE COÛTE — mesuré à l'écran le 05.09 (KONF2, voie 1,
+//  troisième construction) : un homme RÉELLEMENT planifié sur la Baustelle
+//  retombait dans le groupe « Andere (Grund Pflicht) ». Deux conséquences,
+//  pas une :
+//    · l'écran réclame un Grund pour une sortie parfaitement normale — le
+//      mesureur n'a jamais pu poser la précondition du scénario ;
+//    · surtout, l'`<option>` porte alors l'orthographe DU PLAN, que
+//      `MaterialAktionSheet` cherche ensuite dans les Stammdaten pour en
+//      tirer `empfaengerId`. Il ne la trouve pas → `empfaengerId` reste
+//      `null` → l'Ausgabe est écrite au nom de PERSONNE : pas de cloche au
+//      destinataire, et la marque du S33 (`mitarbeiterEntfernt`) ne peut
+//      plus jamais la voir.
+//
+//  Le nom rendu est donc celui des STAMMDATEN dès que l'identifiant de la
+//  cellule désigne quelqu'un — c'est exactement le nom que la liste des
+//  `<option>` compare, et celui qui rattache l'Ausgabe à un homme.
+// ============================================================
+export function geplanteNamenAuf(weeks, baustelle, mitarbeiter = []) {
+  if (!normName(baustelle)) return [];
+  const nachId = new Map((mitarbeiter || [])
+    .filter((m) => m && clean(m.id)).map((m) => [String(clean(m.id)), m]));
+  const s = new Set();
+  for (const w of weeks || []) {
+    for (const b of (w && w.blocks) || []) {
+      if (!(((b && b.titles) || []).some((t) => normName(t) === normName(baustelle)))) continue;
+      for (const p of (b && b.pers) || []) {
+        for (const pd of (p && p.perDay) || []) {
+          if (!pd) continue;
+          // Même ordre que `NAMENSFELDER` (einsatzsteuerung) : abgerechnet d'abord.
+          const feld = clean(pd.abgerechnet) ? "abgerechnet" : (clean(pd.gemeldet) ? "gemeldet" : "");
+          if (!feld) continue;
+          const id = clean(feld === "abgerechnet" ? pd.abMaId : pd.maId);
+          const ma = id ? nachId.get(String(id)) : null;
+          const n = clean(ma && ma.name) || clean(pd[feld]);
+          if (n) s.add(n);
+        }
+      }
+    }
+  }
+  return [...s].sort((a, b) => a.localeCompare(b, "de"));
+}
+
 // Catégories d'articles du Lager (matériel de CHANTIER — pas de PSA/Kleidung,
 // qui relèvent de la Verwaltung ; pas de carburant, qui relève de Kraftstoff).
 // 23.07 : + catégories BÜRO (2e Lager « Büro & Firmen-Inventar » — ordis,
@@ -1184,6 +1237,33 @@ export function uebergabeNochUnterwegs(bewegung, bewegungen = []) {
 }
 
 // ============================================================
+//  05.09.2026 · S42, PASSAGE DE CONFIRMATION — D'OÙ VIENT LA MARCHANDISE.
+//
+//  La question a UNE réponse et elle vivait DEUX FOIS : une fois dans
+//  `repository.js` (fonction locale `transferQuelle`, posée ce matin pour
+//  `uebergabeBestaetigen` et `fehlschlagVerbuchen`), et pas du tout à
+//  l'écran — qui continuait donc à PROMETTRE « das Material kehrt ins Lager
+//  zurück » sur des portes dont la réponse était devenue « strittig zurück
+//  auf A ». Deux fabricants d'une même réponse divergent toujours : elle est
+//  écrite UNE FOIS, ici, en amont, et les portes COMME les feuilles de
+//  confirmation la lisent.
+//
+//  Rend "" pour tout ce qui n'est pas un transfert — c'est-à-dire pour une
+//  sortie DU LAGER, dont le reliquat revient bel et bien au Lager (Bloc 21),
+//  et dont les phrases d'écran restent donc vraies, mot pour mot.
+//
+//  Deux sources, dans cet ordre : le champ `vonBaustelle` que `transferBuchen`
+//  pose sur l'écriture d'arrivée ; à défaut (transferts déjà en base avant la
+//  correction de ce matin), la contre-écriture jumelle du même `transferId`.
+// ============================================================
+export function transferQuelle(bewegung, bewegungen = []) {
+  if (!bewegung || bewegung.quelle !== "transfer") return "";
+  return clean(bewegung.vonBaustelle)
+    || clean(((bewegungen || []).find((b) => b.transferId && b.transferId === bewegung.transferId
+      && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle);
+}
+
+// ============================================================
 //  Bloc 22 : les Übergaben JAMAIS répondues — candidates au retour
 //  AUTOMATIQUE au Lager (« nicht geliefert / fehlgeschlagen »). Pure.
 //  n°311 : « jamais répondue » ne suffit pas — la veille rembourse le
@@ -1737,6 +1817,37 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
     }
   }
   return out.sort((x, y) => (y.ueberfaellig - x.ueberfaellig) || String(x.seit || "").localeCompare(String(y.seit || "")));
+}
+
+// ============================================================
+//  05.09.2026 · S33, CONFIRMATION KONF2 (2ᵉ passe) — LE CHIP DU DÉPART
+//  DEVIENT UNE AUTORITÉ, AU LIEU D'UNE RÈGLE ÉCRITE EN CLAIR DANS L'ÉCRAN.
+//
+//  La condition du chip « 🚪 Empfänger entfernt » vivait inline dans
+//  `MaterialVerfolgung` — un `some()` sur `austrittOffen && artikelId &&
+//  baustelle`. Deux conséquences, la même famille que le bloc 20 réparé ce
+//  matin (`geplanteNamenAuf`) :
+//    · aucun banc ne pouvait mesurer CE QUE L'ÉCRAN LIT — il ne pouvait que
+//      réécrire la règle à côté, et une règle recopiée diverge au premier
+//      champ ajouté (n°97) ;
+//    · elle ne regardait pas si la marque valait encore. Une Ausgabe marquée
+//      puis STORNIERT ou verbuchée FEHLGESCHLAGEN n'est plus dehors : le
+//      chip continuait pourtant de l'annoncer, sur une position que tient
+//      peut-être un collègue resté dans la maison.
+//
+//  La porte (`materialRepository.mitarbeiterEntfernt`) ne pose plus la marque
+//  sur ce qui est déjà rentré ; ici on refuse de la LIRE quand elle a été
+//  annulée depuis. Les deux bouts de la chaîne, jamais un seul.
+// ============================================================
+/** Le couple article+chantier porte-t-il encore une sortie marquée par le
+ *  départ d'un Empfänger ? C'est la question EXACTE que pose le chip
+ *  « 🚪 Empfänger entfernt » de `MaterialVerfolgung`. */
+export function empfaengerEntferntAuf(bewegungen, { artikelId = "", baustelle = "" } = {}) {
+  if (!artikelId) return false;
+  return (bewegungen || []).some((b) => b && b.austrittOffen
+    && b.artikelId === artikelId
+    && (clean(b.baustelle) || "—") === (clean(baustelle) || "—")
+    && !b.storniert && !b.fehlgeschlagen);
 }
 
 /** Bilan global du suivi (KPIs). */

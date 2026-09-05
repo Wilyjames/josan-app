@@ -198,14 +198,22 @@ describe("S41 ORDRE — le motif et la serrure, terme pour terme", () => {
 //  ÉCRAN — le bandeau dit l'échec du geste (second silence de S41)
 // ============================================================
 describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () => {
-  it("⑧ les DEUX gestes lisent `zurueckgehalten` — la valeur que personne ne lisait", () => {
+  // 05.09 · CONFIRMATION KONF2 — CE BANC ÉPINGLAIT LA MAUVAISE VALEUR.
+  // `zurueckgehalten` compte AUSSI ce que le rejeu a sauté sans le tenter, et
+  // ne compte PAS (avant KONF2) la mort de session survenue pendant le rejeu :
+  // le mot criait sur un fait absent et se taisait sur le sien. Ce que les
+  // deux gestes doivent lire, c'est le motif de l'arrêt de CE rejeu-ci.
+  // Détail et preuve d'exécution : `agenten-konf2-S41-…`.
+  it("⑧ les DEUX gestes lisent le MOTIF de l'arrêt — le fait que la phrase nomme", () => {
     for (const nom of ["const senden = async () => {", "const bestaetigen = async () => {"]) {
       const i = LEISTE.indexOf(nom);
       expect(i, nom).toBeGreaterThan(0);
       const bloc = LEISTE.slice(i, i + 900);
       expect(bloc, "geste muet sur son propre échec : " + nom)
-        .toContain("setNichtGesendet(r.zurueckgehalten > 0)");
+        .toContain("setNichtGesendet(sitzungTotBeimGeste(r))");
     }
+    expect(LEISTE, "et le motif est celui d'une session morte, pas un compte")
+      .toContain('const sitzungTotBeimGeste = (r) => r.abbruchGrund === "sitzung_tot"');
   });
 
   it("⑨ le mot est CELUI DU VOISIN — un fait, un seul mot dans la maison", () => {

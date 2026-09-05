@@ -106,10 +106,16 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     periode: "monat", ankerIso: ANKER,
   });
 
-  it("④ CINQ POSTES, LES CINQ DU CAHIER, ET LEUR SOMME EST LE COÛT", () => {
+  it("④ LES CINQ POSTES DU CAHIER + SONSTIGE, ET LEUR SOMME EST LE COÛT", () => {
     const res = RES();
     const row = res.zeilen.find((z) => z.baustelle === BAU);
-    expect(POSTEN.map((p) => p.key)).toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz"]);
+    // 05.09.2026 · BEFUND LNS-007 — LE BANC SE RESSERRE, IL NE SE DESSERRE PAS.
+    // Les cinq postes de S59 sont tous là, aux mêmes euros ; « Kfz » se
+    // resserre sur le PARC et un sixième poste porte, sous son propre nom, ce
+    // que le sac de Kfz avalait (fremdleistung, verwaltung, ausbildung…).
+    // La promesse de S59 — « leur somme EST le coût » — vaut sur les six.
+    expect(POSTEN.map((p) => p.key))
+      .toEqual(["lohn", "unterkunft", "kraftstoff", "material", "kfz", "sonstige"]);
     expect(row.lohn).toBe(3640);
     expect(row.unterkunft, "les 800,00 € du logement tombaient dans « Sonstige »").toBe(800);
     expect(row.kraftstoff).toBe(214.2);
@@ -118,20 +124,28 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     expect(row.kosten).toBe(5380.2);
     expect(row.erloes).toBe(4100);
     expect(row.gewinn, "« −1 280,20 €, 5 postes »").toBe(-1280.2);
+    expect(row.sonstigeRest, "ce chantier n'a rien hors des cinq du cahier").toBe(0);
     // RIEN NE SE PERD entre la Rentabilität et la Defizit-Analyse.
-    const somme = POSTEN.reduce((s, p) => s + Math.round((+row[p.key] || 0) * 100), 0);
+    const somme = POSTEN.reduce((s, p) => s + Math.round((+row[p.feld || p.key] || 0) * 100), 0);
     expect(eur2(somme)).toBe(row.kosten);
   });
 
-  it("⑤ l'écran du déficit NOMME les cinq postes, avec leurs euros", () => {
+  it("⑤ l'écran du déficit NOMME les postes, avec leurs euros", () => {
     const res = RES();
     const row = res.zeilen.find((z) => z.baustelle === BAU);
     const a = defizitAnalyse(row, res.zeilen);
     expect(a.fehlbetrag).toBe(1280.2);
     const je = Object.fromEntries(a.posten.map((p) => [p.key, p.wert]));
-    expect(je).toEqual({ lohn: 3640, unterkunft: 800, kraftstoff: 214.2, material: 62, kfz: 664 });
+    expect(je).toEqual({ lohn: 3640, unterkunft: 800, kraftstoff: 214.2, material: 62,
+      kfz: 664, sonstige: 0 });
     expect(a.posten.map((p) => p.label))
-      .toEqual(["Lohn", "Unterkunft", "Kfz", "Kraftstoff", "Material"]); // triés par montant
+      .toEqual(["Lohn", "Unterkunft", "Kfz", "Kraftstoff", "Material", "Sonstige"]); // triés par montant
+    // LNS-007 : chaque poste NOMME ce qui le remplit — le chemin de retour du
+    // poste vers la position. Le Lohn, lui, ne vient d'aucune catégorie.
+    const quellen = (k) => a.posten.find((p) => p.key === k).quellen.map((q) => q.label);
+    expect(quellen("kfz")).toEqual(["Leasing & Miete"]);
+    expect(quellen("unterkunft")).toEqual(["Unterkunft & Miete"]);
+    expect(quellen("lohn")).toEqual([]);
   });
 
   it("⑥ la Rentabilität, elle, garde Sonstige et Pauschal-Umlage au centime", () => {
@@ -149,8 +163,12 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     expect(defizitPosten("material")).toBe("material");
     expect(defizitPosten("kraftstoff")).toBe("kraftstoff");
     expect(defizitPosten("unterkunft")).toBe("unterkunft");
-    for (const k of ["leasing", "steuern", "verwaltung", "frei", undefined])
-      expect(defizitPosten(k), "tout le reste de « Sonstige » se lit sous Kfz").toBe("kfz");
+    // BEFUND LNS-007 : « Kfz » est le poste du PARC, pas le sac de tout ce qui
+    // n'a pas de colonne. Ce qui reste garde son nom.
+    for (const k of ["leasing", "steuern"])
+      expect(defizitPosten(k), "le parc se lit sous Kfz").toBe("kfz");
+    for (const k of ["fremdleistung", "verwaltung", "ausbildung", "psa_kleidung", "frei", undefined])
+      expect(defizitPosten(k), "et le reste sous son propre nom").toBe("sonstige");
   });
 });
 

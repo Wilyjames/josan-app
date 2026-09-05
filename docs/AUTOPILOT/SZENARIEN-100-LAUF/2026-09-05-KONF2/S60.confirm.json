@@ -1,0 +1,36 @@
+{
+  "nr": "S60",
+  "titre": "Die ganze Woche KW38: vom Lager bis zur Bilanz",
+  "role": "MESUREUR (Sonnet), voie5 — PASSAGE DE CONFIRMATION KONF2 (ordre de Wilfrid 19h50 : confirmer les correctifs a l'ecran, pas rejouer le scenario)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S60.fix.json — 3 lignes repariert[] (woche.js: unpackWeek/emptyBlock ; woche.js: blockDays lu par le Cockpit ; App.jsx: WeekPicker aria-label)",
+  "verdikt": "VERT",
+  "motif": "Les TROIS lignes repariert[] de S60.fix.json ont ete rejouees, chacune au geste minimal qui la declenche, sur le build servi (dist compile 18:59, commit 6844bfc5) : (1) plus aucun TypeError « Cannot read properties of undefined (reading 'uhrzeit') » a la navigation PLANUNG > Baustellen-Postfach sous Teamleiter (point exact du crash d'origine) — 0 erreur console capturee sur toute la visite ; (2) le shell (barre laterale, « Profil wechseln », 16 groupes de menu) repond ENCORE juste apres, confirme par une navigation reelle supplementaire (STATISTIK > Rentabilität je Baustelle) qui reussit — la garde posee dans blockDays/Cockpit tient ; (3) les deux chevrons du WeekPicker portent desormais aria-label/title lisibles (« Vorherige Woche », « Nächste Woche »), et un clic CIBLE PAR CE NOM (jamais un texte « › » nu) avance la semaine d'EXACTEMENT un cran, lu sur le libelle du <select> lui-meme (« KW 36 · 31.08-06.09.26 » -> « KW 37 · 07.09-13.09.26 »). Rejoue une seconde fois (deux passages Chrome distincts, le meme soir) avec un resultat identique aux trois lignes. Aucune ecriture : passage de confirmation en lecture + navigation seule, aucun objet seme ni touche pour ce scenario.",
+  "akte": [
+    {
+      "akt": "Vue empruntee Teamleiter, navigation PLANUNG > Baustellen-Postfach — le point exact ou l'app entiere s'ecrasait avant le correctif",
+      "bildschirm": "PLANUNG > Baustellen-Postfach",
+      "knopf": "entree de menu « Baustellen-Postfach » (navigation seule)",
+      "gelesen": "ecranAtteint=true ; erreursConsoleTotal=0 ; aucune erreur ne mentionne « uhrzeit » (erreursUhrzeit=[])",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Verification que le shell (menu, « Profil wechseln ») repond encore juste apres avoir visite le point de crash, plus une navigation reelle supplementaire",
+      "bildschirm": "shell (barre laterale) puis STATISTIK > Rentabilität je Baustelle",
+      "knopf": "bouton « Profil wechseln » + groupes de menu (.side-grp-h)",
+      "gelesen": "profilWechselnPresent=true ; groupesPresents=16 ; navigationSuivanteReussie=true",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture des attributs aria-label/title des chevrons de semaine, puis clic sur le chevron « Nächste Woche » cible PAR CE NOM, lecture du libelle du <select> semaine avant/apres",
+      "bildschirm": "Wochenplan (WeekPicker)",
+      "knopf": "boutons ‹ / › nommes + <select> de semaine",
+      "gelesen": "prevAccessible=true (aria-label/title « Vorherige Woche ») ; nextAccessible=true (« Nächste Woche ») ; avant=« KW 36 · 31.08-06.09.26 » ; apres le clic=« KW 37 · 07.09-13.09.26 » — avance exactement d'une semaine",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "gesaet": [],
+  "sonde": "scripts/v10/schirm/proben/s59-60-61-konf2-voie5.schirm.mjs",
+  "sol": "Aucune ecriture : passage de confirmation en lecture + navigation seule. Aucun objet P-* touche ni seme pour ce scenario.",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-05 (nuit), session nee dans la fenetre par le coffre DPAPI (K-1715 §2, couloir s100k2-voie5 sans session copiee), build local dist du 05.09 18:59 (commit 6844bfc5), port 4198"
+}

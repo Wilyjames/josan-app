@@ -43,8 +43,13 @@ export function useFuhrpark() {
       // 03.09.2026, R12/A13 — le hook n'avait qu'un id a offrir et la trace de
       // suppression restait anonyme. Il accepte desormais { id, akteur } sans
       // casser l'appel court `loeschen(id)`.
+      // 06.09.2026, S45/KONF2 — le hook DEPLIAIT l'objet en deux champs et
+      // jetait tout le reste : le { rolle, schreibRechte } que l'ecran injecte
+      // mourait ICI, deux lignes avant la porte. L'objet complet part
+      // desormais en troisieme argument ; l'appel court `loeschen(id)` reste
+      // mot pour mot ce qu'il etait.
       loeschen: aktion((a) => (a && typeof a === "object")
-        ? fuhrparkRepository.loeschen(a.id, a.akteur)
+        ? fuhrparkRepository.loeschen(a.id, a.akteur, a)
         : fuhrparkRepository.loeschen(a)),
       zuordnen: aktion((a) => fuhrparkRepository.zuordnen(a)),
       zuordnenPeriode: aktion((a) => fuhrparkRepository.zuordnungPeriodeSpeichern(a)),

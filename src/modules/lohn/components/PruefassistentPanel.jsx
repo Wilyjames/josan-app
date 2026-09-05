@@ -152,10 +152,15 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                     <span className="grow" />
                     <span className="kf-chip rot">{tt("Null-Euro-Schicht")}: {z.n}</span>
                   </div>
+                  {/* 05.09.2026 · S08 (KONF2) — LE NOM PART AVEC LA PORTE.
+                      La destination menait a l'ecran des Stundenlöhne et y
+                      abandonnait le Lohnbuero devant 66 lignes : le nom etait
+                      la (`z.name`) et ne montait pas. Meme forme que les
+                      regles ⑨/⑩, qui portent deja `lohnSeg` ET `name`. */}
                   {onZiel
                     ? <button type="button" className="kf-item-z kf-item-z-klick"
                       title={tt("Zur Stelle springen")}
-                      onClick={() => onZiel({ view: "loehne" })}>
+                      onClick={() => onZiel({ view: "loehne", name: z.name })}>
                       {inhalt}
                       <span className="grow" />
                       <span className="kf-spring no-print" aria-hidden="true">›</span>

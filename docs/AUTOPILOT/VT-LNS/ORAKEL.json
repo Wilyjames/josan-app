@@ -101,11 +101,11 @@
   },
 
   "statistik": {
-    "_": "Cahier §15. Kosten et Ergebnis tombent AU CENTIME sur la table du cahier ; l'Erlös porte, lui, la dérive de LNS-001.",
-    "NW-B01": { "erloes": 18000.02, "kosten": 9000.0, "lohn": 8000.0, "kraftstoff": 500.0, "material": 300.0, "sonstige": 200.0, "gewinn": 9000.02, "marge": 50.0 },
-    "NW-B02": { "erloes": 13999.98, "kosten": 8200.0, "lohn": 6000.0, "kraftstoff": 700.0, "material": 500.0, "sonstige": 1000.0, "gewinn": 5799.98, "marge": 41.4 },
-    "NW-B03": { "erloes": 9000.07, "kosten": 6900.0, "lohn": 4000.0, "kraftstoff": 600.0, "material": 800.0, "sonstige": 1500.0, "gewinn": 2100.07, "marge": 23.3 },
-    "summe": { "lohn": 18000.0, "kraftstoff": 1800.0, "material": 1600.0, "sonstige": 2700.0, "unterkunft": 1700.0, "kfz": 1000.0, "pauschalUmlage": 0, "kosten": 24100.0, "erloes": 41000.07, "gewinn": 16900.07 }
+    "_": "Cahier §15, APRÈS les réparations du 05.09 (22 h). Trois Befunde ont déplacé ces chiffres, et chacun est nommé : LNS-001 — l'Erlös d'une Rechnung se répartit désormais au centime près (18.000,00 / 14.000,00 / 9.000,00 = 41.000,00, les 7 centimes sont refermés) ; LNS-009 — le chantier porte le Tankbeleg CONTRÔLÉ et non l'avance (Kraftstoff 475,00 pour B01 et 560,00 pour B03 au lieu de 500,00 et 600,00 : les 65,00 € sont rentrés en caisse par la Lohnart 2000) ; LNS-007 — le poste « Kfz » de la Defizit-Analyse se resserre sur le parc, ce qui n'en est pas se lit sous « Sonstige » (d'où kfz 0,00 et sonstigeRest 1.000,00 ici). Les valeurs MESURÉES AVANT réparation sont conservées dans VT-LNS-BILANZ-2026-09-05.md §1 et §3. L'écart au cahier §14/§15 est nommé en abweichungen A4.",
+    "NW-B01": { "erloes": 18000.0, "kosten": 8975.0, "lohn": 8000.0, "kraftstoff": 475.0, "material": 300.0, "sonstige": 200.0, "gewinn": 9025.0, "marge": 50.1 },
+    "NW-B02": { "erloes": 14000.0, "kosten": 8200.0, "lohn": 6000.0, "kraftstoff": 700.0, "material": 500.0, "sonstige": 1000.0, "gewinn": 5800.0, "marge": 41.4 },
+    "NW-B03": { "erloes": 9000.0, "kosten": 6860.0, "lohn": 4000.0, "kraftstoff": 560.0, "material": 800.0, "sonstige": 1500.0, "gewinn": 2140.0, "marge": 23.8 },
+    "summe": { "lohn": 18000.0, "kraftstoff": 1735.0, "material": 1600.0, "sonstige": 2700.0, "unterkunft": 1700.0, "kfz": 0, "sonstigeRest": 1000.0, "pauschalUmlage": 0, "kosten": 24035.0, "erloes": 41000.0, "gewinn": 16965.0 }
   },
 
   "erloes_soll": { "NW-B01": 18000.0, "NW-B02": 14000.0, "NW-B03": 9000.0, "summe": 41000.0 },
@@ -120,10 +120,10 @@
     },
     {
       "id": "A2",
-      "was": "L'Erlös rendu par la Statistik n'est pas celui des trois Rechnungen : 41.000,07 € au lieu de 41.000,00 €.",
+      "was": "L'Erlös rendu par la Statistik n'était pas celui des trois Rechnungen : 41.000,07 € au lieu de 41.000,00 €.",
       "regel": "Cahier §20, « Erlös → Baustelle : correct ».",
-      "aufloesung": "Défaut de l'application — BEFUND LNS-001. L'oracle porte la valeur DÉRIVÉE (18.000,02 / 13.999,98 / 9.000,07), et le banc garde l'attendu 18.000,00 / 14.000,00 / 9.000,00 dans un `it.fails`.",
-      "abweichung_eur": 0.07
+      "aufloesung": "RÉPARÉ le 05.09 (22 h) — BEFUND LNS-001. `baustellenBasis` répartit la facture par la méthode des PLUS GRANDS RESTES (`groessteResteCt`) : les parts exactes s'additionnent, l'arrondi tombe une seule fois, et le reste va à la plus grande part. L'oracle porte donc 18.000,00 / 14.000,00 / 9.000,00 — la valeur dérivée EST l'attendu, et le banc a perdu son `it.fails`.",
+      "abweichung_eur": 0.0
     },
     {
       "id": "A3",
@@ -131,6 +131,13 @@
       "regel": "Doctrine de la maison : « le VMA vit à côté, il n'entre pas dans le Brutto ». Mais il ne sort par AUCUNE porte.",
       "aufloesung": "BEFUND LNS-005. L'oracle porte le VMA séparément (`vma`) et ne l'additionne à aucun Brutto.",
       "abweichung_eur": 910.0
+    },
+    {
+      "id": "A4",
+      "was": "Le cahier §14 chiffre le Kraftstoff à 1.800,00 € (donc Kosten 6.100,00 € et 24.100,00 €, marges 50,00 / 41,43 / 23,33 %). Depuis la réparation de LNS-009, le chantier porte le Tankbeleg CONTRÔLÉ : 1.735,00 € (Kosten 6.035,00 € et 24.035,00 €, marges 50,14 / 41,43 / 23,78 %).",
+      "regel": "Deux lectures légitimes du même monde. (a) Le cahier §9 libère 100,00 € d'avance à NW01 et à NW03 : si le chantier porte l'AVANCE, ses Kosten sont ceux du §14. (b) Décision de Wilfrid (05.09, 22 h) sur LNS-009 : « quand un Beleg est contrôlé, c'est le montant CONTRÔLÉ qui descend au chantier » — NW01 n'a dépensé que 75,00 € et NW03 que 60,00 €, et les 65,00 € de différence sont rentrés en caisse par la Lohnart 2000 du même mois. Les porter au chantier serait les compter deux fois.",
+      "aufloesung": "La règle (b) l'emporte : c'est l'ordre de correction du 05.09. L'oracle porte donc 1.735,00 € et les chiffres qui en découlent ; les valeurs du cahier restent lisibles ici et dans le bilan. Ce qui reste à trancher pour Wilfrid : corriger les nombres du cahier §14/§15, ou changer la graine du monde pour que l'avance soit entièrement dépensée.",
+      "abweichung_eur": 65.0
     }
   ],
 

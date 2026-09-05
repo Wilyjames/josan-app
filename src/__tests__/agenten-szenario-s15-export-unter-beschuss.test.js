@@ -58,6 +58,7 @@ import {
 } from "../modules/lohn/logic.js";
 import { mitarbeiterEntfernen, austrittsDatum, ausgeschiedenerStamm, verwaisteLohnsaetze } from "../lib/stammdaten.js";
 import { lohnStamm, statusWirkung } from "../lib/lohn.js";
+import { zuschlaegeErlaubt } from "../lib/vertrag.js";
 import { namensSchluessel } from "../lib/format.js";
 
 const MONAT = "2026-09";
@@ -220,13 +221,27 @@ describe("S15 ③ 09:05 — Irina compare l'ancien et le nouveau fichier", () =>
 });
 
 describe("S15 ④ le bord que la réparation ne doit PAS ouvrir", () => {
+  // 05.09.2026, CONFIRMATION KONF2 — FAUX VERT NOMMÉ ET REMPLACÉ. Cette
+  // mesure disait « minijob », et « minijob » N'EXISTE PAS dans
+  // `VERTRAGSARTEN` (lib/vertrag.js l.20-29) : les deux contrats « ohne
+  // Zuschläge » de la maison s'appellent `teilzeit_80_oz` et
+  // `teilzeit_100_oz`. `vertragsart("minijob")` rend `null`, donc
+  // `zuschlaegeErlaubt` rend TRUE — « Sans contrat réglé : OUI ». Elle
+  // mesurait la survie d'une CHAÎNE DE CARACTÈRES au registre des départs,
+  // jamais la suppression d'une majoration : elle serait restée VERTE avec
+  // l'ancienne règle. Le contrat est désormais un contrat RÉEL, et la clause
+  // est lue là où elle sert. L'euro, lui, se mesure sur une Ausfall-bezahlt
+  // de nuit — agenten-konf2-S15-die-freigabe-verlor-den-ausgeschiedenen ⑥.
   it("un contrat « ohne Zuschläge » le reste après le départ", () => {
     const sd = SD();
-    sd.mitarbeiter[0].vertrag = "minijob";
+    sd.mitarbeiter[0].vertrag = "teilzeit_100_oz";
+    expect(zuschlaegeErlaubt(sd.mitarbeiter[0])).toBe(false);
     const nach = mitarbeiterEntfernen(sd, idxElena(sd), "2026-09-30");
     const st = lohnStamm(nach, ELENA);
     expect(st.ausgeschieden).toBe(true);
-    expect(st.ma.vertrag).toBe("minijob");
+    expect(st.ma.vertrag).toBe("teilzeit_100_oz");
+    // LA CLAUSE, pas seulement son nom : c'est elle que la porte interroge.
+    expect(zuschlaegeErlaubt(st.ma)).toBe(false);
   });
 
   it("un nom que personne ne porte — ni vivant ni parti — ne paie rien", () => {

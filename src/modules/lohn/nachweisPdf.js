@@ -22,7 +22,7 @@
 //  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
 //  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
-import { nachweisVorlageDaten } from "./nachweisVorlage.js";
+import { nachweisVorlageDaten, vmaLabel } from "./nachweisVorlage.js";
 
 const hex = (h) => {
   const m = String(h || "").replace("#", "");
@@ -192,7 +192,13 @@ function zeichneSeite(doc, autoTable, d) {
     ...lz.slice(azkStart).map((z) => [z.label, fh(z.total),
       z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
     ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)],
-    ["Lohnkosten-VMA", "", "", eu(d.lohnkosten.vma)],
+    // 05.09.2026 · BEFUND LNS-005 — LA GRILLE NE BOUGE PAS, L'ÉTIQUETTE DIT
+    // LA VÉRITÉ. Même ligne, même place, mêmes quatre cellules ; en régime
+    // « hinweis » elle s'annonce comme une INFORMATION, et « Lohnkosten-
+    // Gesamt » (calculé par `nachweis.js`) ne la compte plus. Le document
+    // remis au Mitarbeiter cesse ainsi d'annoncer un montant que sa fiche de
+    // paie ne verse pas — 910,00 € sur six documents du monde VT-LNS.
+    [vmaLabel(d.lohnkosten), "", "", eu(d.lohnkosten.vma)],
     ["Lohnkosten-Gesamt", "", "", eu(d.lohnkosten.gesamt)],
   ];
   const farbeVon = (label) => {

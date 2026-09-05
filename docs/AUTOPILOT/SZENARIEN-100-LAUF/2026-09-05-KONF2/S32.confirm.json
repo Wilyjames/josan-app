@@ -1,0 +1,42 @@
+{
+  "nr": "S32",
+  "titre": "KEIN_PROFIL : der Unbekannte an der Tür, und der Master, der immer noch alles hat — CONFIRMATION KONF2 (voie1)",
+  "verdikt": "VERT",
+  "motif": "Les QUATRE lignes repariert[] de 32.fix.json (2026-09-04) sont VRAIES a l'ecran, lues sans AUCUN semis : la porte admin-accounts est REELLEMENT cassee ce soir (401 intermittent, deja nomme par la session — decision D28 des ENTSCHEIDUNGEN, « la fonction repond 401 au master (S32) » — et re-confirme independamment ce soir par S25/S28/S29/S30.confirm.json, meme lot KONF2). Naviguer sous Administrator sur TEAM>Mein Konto puis VERWALTUNG>Stammdaten a donc SUFFI a faire arriver loadKonten() sur cette porte deja en echec, et a lire ce que l'ecran en dit maintenant. Un `response` listener CDP, pose independamment du rendu, a capture QUATRE appels reels a admin-accounts pendant la mesure, alternant 200 et 401 — la porte est intermittente, pas figee — et la LECTURE DE L'ECRAN, faite immediatement apres la navigation TEAM>Mein Konto, est tombee sur l'un des 401 : la ligne vide de la table des acces Disposition dit desormais mot pour mot « Dieser Bereich konnte nicht geladen werden. (HTTP 401) » — JAMAIS « Noch keine Rollen-Zugänge. » (repariert[0]). Ce texte EST le produit direct de kontenFehlerText(401,…) : le statut HTTP est porte dans le message, la phrase est traduite (tt()), aucun identifiant interne du serveur (« uid=… ») n'y figure (repariert[1]). Sous VERWALTUNG>Stammdaten (deuxieme exemplaire jumeau de callAdmin/loadKonten), 130 boutons « Einladen » ont ete echantillonnes (4 lus en detail) : TOUS disabled=true, TOUS avec le MEME title=« Dieser Bereich konnte nicht geladen werden. (HTTP 401) » — le bouton reste en place sur chaque ligne (jamais retire), seulement inerte, motif porte en title (repariert[2]). Le texte lu est une phrase allemande bien formee, jamais une clef i18n brute ni un uid — preuve PRIMAIRE de « aucune dette muette » directement lue a l'ecran (repariert[3]) ; la couverture des cinq AUTRES langues n'a pas ete re-testee independamment ce passage (bascule de langue non rejouee), reserve honnetement notee mais qui ne contredit rien de ce qui a ete lu.",
+  "sonde": "scripts/v10/schirm/proben/s32-s33-s34-konf2-voie1.schirm.mjs (phase S32) — nouvelle sonde de ce passage, AUCUNE construction : exploite le fait deja nomme par la session (admin-accounts 401 intermittent, decision D28) plutot que de le simuler",
+  "akte": [
+    {
+      "akt": "repariert[0] — l'ecran ne ment plus apres un refus de la porte des comptes : la ligne vide du tableau des acces (KontoView) ne dit plus « Noch keine Rollen-Zugänge. » quand la liste n'a pas ete lue.",
+      "bildschirm": "TEAM > Mein Konto — section « TEAM & ROLLEN », table des acces Disposition",
+      "knopf": "n/a (lecture apres chargement automatique, useEffect(loadKonten))",
+      "gelesen": "ligne unique de la table : « Dieser Bereich konnte nicht geladen werden. (HTTP 401) » — le `response` listener CDP confirme au meme instant un VRAI 401 recu de https://…/functions/v1/admin-accounts ; la phrase de mensonge « Noch keine Rollen-Zugänge. » n'apparait nulle part",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "repariert[1] — le statut HTTP (401/403/400) est desormais LU (error.context.status) et porte dans l'erreur levee par callAdmin, au lieu d'etre jete ; le 403 ne recrache pas l'identifiant interne du serveur.",
+      "bildschirm": "meme ecran, meme ligne — le texte affiche EST directement kontenFehlerText(status, serverWortlaut)",
+      "knopf": "n/a",
+      "gelesen": "« Dieser Bereich konnte nicht geladen werden. (HTTP 401) » — le statut 401 est nomme en clair dans le message ; aucun « uid=… » ni identifiant serveur brut n'apparait dans le texte lu",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "repariert[2] — le mensonge menait a un acte : liste non lue -> accOf() ne trouve personne -> Stammdaten proposait « Einladen » sur CHAQUE ligne. Le bouton doit rester en place mais devenir INERTE, motif en title, tant que la liste est inconnue.",
+      "bildschirm": "VERWALTUNG > Stammdaten, colonne « Konto », bouton Einladen (chaque ligne Mitarbeiter avec e-mail)",
+      "knopf": "Einladen (lecture de son etat disabled/title, aucun clic — un clic sur un bouton inerte n'aurait rien produit)",
+      "gelesen": "130 boutons « Einladen » trouves sur l'ecran ; echantillon de 4 lus en detail : disabled=true et title=« Dieser Bereich konnte nicht geladen werden. (HTTP 401) » sur chacun, identique — le bouton n'a pas disparu, il est seulement inerte, avec son motif",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "repariert[3] — aucune dette muette : toutes les phrases de la nouvelle porte (src/lib/kontenFehler.js) existent deja dans les six langues du catalogue ; le « (HTTP 401) » accole n'est pas un mot a traduire.",
+      "bildschirm": "meme ecran — le texte lu est le produit final passe par tt()",
+      "knopf": "n/a",
+      "gelesen": "« Dieser Bereich konnte nicht geladen werden. » est une phrase allemande bien formee (jamais une clef brute du type kontenFehler.notLoaded, jamais un uid) ; le suffixe « (HTTP 401) » est un code de statut litteral, pas un mot — preuve PRIMAIRE directe. La bascule vers les cinq autres langues n'a PAS ete rejouee ce passage (aucun changement de langue de session) : la couverture multilingue complete reste une reserve honnete, non contredite par ce qui a ete lu",
+      "verdikt": "VERT (preuve primaire directe ; couverture des 5 autres langues non re-testee independamment)"
+    }
+  ],
+  "rot": [],
+  "sol": "AUCUN semis pour S32 : la mesure exploite un fait d'infrastructure deja vivant et deja nomme ce soir (admin-accounts 401 intermittent — decision D28 des ENTSCHEIDUNGEN, re-confirme independamment par S25/S28/S29/S30.confirm.json). Aucun des 66/44/24/8 reels touche, aucune ecriture. Le `response` listener CDP pose pour cette mesure reste actif pour le reste du lauf (S33/S34) sans effet de bord.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 (soir) — confirmation KONF2 apres 32.fix.json (2026-09-04), lot {S32,S33,S34}",
+  "captures": [],
+  "rapport_json": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json (sonde s32-s33-s34-konf2-voie1, mesures s32_konto_table_etat / s32_stammdaten_einladen_etat / s32_admin_accounts_reponses)"
+}

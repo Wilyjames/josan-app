@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
-import { kontrolleRepository, kontrollKey, kontrollStatus } from "../kontrolle.js";
+import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten } from "../kontrolle.js";
 // S05 (05.09.2026) — la règle du motif d'absence vit en logique pure : cet
 // écran n'est pas la seule porte de `state:anwesen` (le SAKRA écrit aussi).
 import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut } from "../logic.js";
@@ -55,6 +55,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   }, [wochenTag, nachladen]);
 
   const gruppen = useMemo(() => praesenzVergleich(week, { ist, anwesen }), [week, ist, anwesen]);
+  // S04, passage de confirmation (05.09.2026) — CE QUE LE FILTRE A ÉCARTÉ.
+  // `praesenzVergleich` ne voit que les postes NOMMÉS ; une Schicht dont
+  // aucun poste ne porte de nom disparaît sans un mot, et l'écran disait
+  // alors « Keine zählenden Schichten » d'une semaine qui en portait une.
+  const unbesetzt = useMemo(() => unbesetzteSchichten(week), [week]);
   // Le jour RÉEL d'un groupe (le magasin ne connaît que l'index du jour).
   const gruppenDatum = (g) => isoDay(dayDate(week && week.monday, g.tag));
   const monatZu = (m) => !!(abschluesse && abschluesse[m] && abschluesse[m].status === "geschlossen");
@@ -170,10 +175,33 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     // n'existait pas.
     const k = await korrekturKontext({ schichtDatum: gruppenDatum(g), rolle: drole, notiz: grund });
     if (k && !k.erlaubt) { toast && toast(k.fehler.join(" · "), "err"); return false; }
+    // ============================================================
+    //  05.09.2026 · KONF2, 2ᵉ passe · S05 — LE JOURNAL DISAIT « abwesend »
+    //  TOUT NU, À LA MINUTE OÙ L'ÉCRAN DISAIT « abwesend · Krank (AU) ».
+    //
+    //  Défaut NÉ de la correction de 20 h 34 : elle a rouvert le chemin du
+    //  mois clos — la phrase du §5.2 DEVIENT le motif du dossier — mais
+    //  l'appelant compose `vorher`/`nachher` AVANT d'appeler cette porte,
+    //  donc avant que la phrase n'existe. Sur un mois clos, `grund` vaut
+    //  encore "" à cet instant : `praesenzWortlaut("abwesend", "")` rend
+    //  « abwesend », et c'est cela qui partait dans la colonne « nachher »
+    //  du Verlauf, pendant que `state:anwesen` et la ligne de l'écran, eux,
+    //  portaient bien le motif. Le champ `grund` de l'entrée le portait
+    //  aussi — mais un auditeur lit l'AVANT → APRÈS, et l'après mentait par
+    //  omission : très exactement ce que S05 interdit (« le Verlauf doit
+    //  garder les DEUX états : avant `unentschuldigt`, après `krank` »).
+    //  Deux lecteurs du même fait, un seul servi — la formule de la maison.
+    //
+    //  Réparé À LA PORTE, sans toucher `praesenzWortlaut` ni la règle : le
+    //  libellé d'APRÈS peut être une FONCTION de la phrase que cette porte
+    //  vient d'exiger. Le contrat des appelants ne bouge pas — une chaîne
+    //  reste une chaîne (les Ist-Zeiten, l'autre appelant, sont intactes).
+    // ============================================================
+    const nachher = typeof was.nachher === "function" ? was.nachher(grund) : was.nachher;
     try {
       await logEreignis({ domaene: "durchfuehrung",
         aktion: k ? "korrektur_" + k.art : "praesenz_" + was.feld,
-        akteur: akteur || null, vorher: was.vorher, nachher: was.nachher,
+        akteur: akteur || null, vorher: was.vorher, nachher,
         grund,
         ref: { tag: week.tag, bi: g.bi, d: g.tag, schichtDatum: gruppenDatum(g),
           baustelle: g.baustelle || null, name: was.person || null },
@@ -201,7 +229,21 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     {geschlosseneMonate.length > 0 &&
       <div className="hint">🔒 {tt("Abgeschlossener Monat")}: {geschlosseneMonate.map(monthLabel).join(" · ")}.
         {" "}{tt("Eine Änderung der Präsenz-Kontrolle ist dann eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt.")}</div>}
-    {!gruppen.length && <div className="hint">{tt("Keine zählenden Schichten in dieser Woche.")}</div>}
+    {/* S04 (05.09.2026) — LE FILTRE MUET DIT ENFIN SON MOTIF. « Keine
+        zählenden Schichten » ne se dit plus que lorsque c'est VRAI : une
+        Schicht dont aucun poste n'est nommé est nommée, avec son chantier,
+        son jour, son horaire et le nombre de postes qui attendent — c'est
+        elle qui explique la carte absente, et elle seule dit quoi faire. */}
+    {!gruppen.length && !unbesetzt.length
+      && <div className="hint">{tt("Keine zählenden Schichten in dieser Woche.")}</div>}
+    {unbesetzt.length > 0 && (
+      // La phrase est COMPOSÉE de clefs qui existent déjà dans les six langues
+      // (`Schicht`, `ohne Namen`, `Wochenplan`, `Gemeldet als`, `Name …`, `×`) :
+      // aucune clef neuve n'entre ici, donc rien n'attend une traduction — et
+      // la ligne se lit en turc et en roumain le jour où elle paraît.
+      <div className="hint">⚠ {`${tt("Schicht")} ${tt("ohne Namen")} — ${tt("Wochenplan")} › ${tt("Gemeldet als")}: `
+        + unbesetzt.map((u) => `${u.baustelle} · ${tt(DAYS_S[u.tag])}`
+          + `${u.uhrzeit ? " " + u.uhrzeit : ""} · ${u.posten}${tt("×")} ${tt("Name …")}`).join(" · ")}</div>)}
     {gruppen.map((g) => {
       const kl = klaerungenVon(g.bi, g.tag);
       const e = (elk || {})[kontrollKey(week.tag, g.bi, g.tag)] || null;
@@ -300,17 +342,53 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               if (!a.ok) return;
               grund = a.text.trim();
             }
-            const fehler = praesenzGrundFehler(s, grund);
-            if (fehler) { toast && toast(tt(fehler), "warn"); return; }
+            // ============================================================
+            //  05.09.2026 · KONF2, S05 — L'ORDRE DES DEUX PORTES.
+            //
+            //  La garde du motif tombait AVANT que la question du mois clos
+            //  ne soit posée. Sur un mois en Abschluss, `frage()` est sauté
+            //  ici EXPRÈS — c'est `korrekturFreigabe` qui interroge, §5.2 —
+            //  si bien que `grund` restait vide, que `praesenzGrundFehler`
+            //  refusait le geste, et que PLUS PERSONNE ne pouvait écrire
+            //  « abwesend » sur un mois clos. Le n°239 et la décision 16 de
+            //  Wilfrid disent l'inverse : un mois clos SE corrige, avec un
+            //  motif et un nom. Pire encore, le `return grund || true` posé
+            //  le matin même n'était jamais atteint depuis cette porte — du
+            //  code mort derrière un refus, et c'est très exactement le
+            //  « kein Bildschirm » que la confirmation a rendu sur elle.
+            //
+            //  La règle ne bouge PAS d'un mot et reste appelée avant toute
+            //  écriture du magasin ; elle se relit APRÈS la porte, quand le
+            //  motif que la porte vient d'exiger est enfin là. Une porte ne
+            //  refuse pas une réponse qu'elle n'a pas encore demandée.
+            // ============================================================
+            if (!zuMon) {
+              const fehler = praesenzGrundFehler(s, grund);
+              if (fehler) { toast && toast(tt(fehler), "warn"); return; }
+            }
             const aktion = praesenzAktion({ vorherStatus, vorherGrund, status: s, grund });
             if (!aktion) return;   // rien ne bouge : pas de clic à archiver
             const frei = await korrekturFreigabe(g, { feld: "anwesenheit", person: p.name,
               text: tt("Anwesenheit"),
               vorher: praesenzWortlaut(vorherStatus, vorherGrund),
-              nachher: praesenzWortlaut(s, grund) });
+              // Mois OUVERT : `grund` est déjà là — la boîte du dessus vient de
+              // l'exiger — et la porte rend `true` sans jamais appeler ceci.
+              // Mois CLOS : `grund` est encore vide à cette ligne, et la seule
+              // phrase qui existe est celle que la porte est en train de
+              // demander. L'APRÈS du journal se compose donc AVEC elle.
+              nachher: (phrase) => praesenzWortlaut(s, grund || phrase) });
             if (!frei) return;
             // Le mois clos exige SA phrase : elle devient le motif du dossier.
             if (zuMon && typeof frei === "string") grund = frei;
+            // …et la MÊME règle la juge. Un motif blanc arraché au §5.2 ne
+            // vaut pas mieux qu'un motif blanc arraché ici : la maison ne
+            // demande pas deux poids selon la porte par laquelle le fait
+            // entre. C'est le second appel de la garde, celui que l'ordre
+            // d'avant rendait impossible.
+            if (zuMon) {
+              const fehler = praesenzGrundFehler(s, grund);
+              if (fehler) { toast && toast(tt(fehler), "warn"); return; }
+            }
             setAnwesen({ ...anwesen,
               [pk]: { st: s, ts: new Date().toISOString(), name: akteur || drole,
                 grund: grund || null } });

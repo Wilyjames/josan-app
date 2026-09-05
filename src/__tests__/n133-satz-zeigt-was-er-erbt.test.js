@@ -61,9 +61,56 @@ describe("n°133 · le champ vide dit ce qu'il hérite", () => {
     // phrase a traduire », c'est-a-dire sans phrase MUETTE) tient toujours. Les
     // trous acceptes entre les membres ne peuvent pas sortir du gabarit : ils
     // s'arretent au premier accent grave.
-    expect(BLOC).toMatch(/\$\{eurKurz\(Number\(L\.std\)\)\} €[^`]*\$\{zu<0\?"−":"\+"\} \$\{eurKurz\(Math\.abs\(zu\)\)\} €[^`]*= \$\{eurKurz\(erbt\)\} €\/h/);
+    //
+    // 05.09.2026 (21 h, KONF2 · S08) — SECONDE ADAPTATION, MEME REGLE. Le
+    // title lit maintenant `satzHerkunft` SEULE (il recomposait le taux a la
+    // main : `rateFor` pour le total, `zusatzFuer` pour une moitie, `L.std`
+    // pour l'autre) et rend le TOTAL D'ABORD, sa composition ensuite — mot
+    // pour mot la phrase de la cellule soeur du Lohn-Monat. Les quatre membres
+    // restent mesures, au caractere pres et dans l'ordre ; seul l'ordre du
+    // gabarit a change, jamais la promesse. Les deux membres vivent dans deux
+    // litteraux joints par `+(h.zusatz?…)` : on mesure chacun, puis leur ordre.
+    const somme = BLOC.match(/\$\{eurKurz\(h\.satz\)\} €\/h[^`]*\$\{eurKurz\(h\.grund\)\} €/);
+    const zusatz = BLOC.match(/\$\{h\.zusatz<0\?"−":"\+"\} \$\{eurKurz\(Math\.abs\(h\.zusatz\)\)\} €/);
+    expect(somme, "le total et le Grundlohn hérité ne se lisent plus dans le title").toBeTruthy();
+    expect(zusatz, "le Zusatz signé ne se lit plus dans le title").toBeTruthy();
+    expect(BLOC.indexOf(zusatz[0]), "le Zusatz doit suivre le Grundlohn, pas le précéder")
+      .toBeGreaterThan(BLOC.indexOf(somme[0]));
     expect(BLOC, "un Zusatz négatif s'écrit avec un vrai signe moins")
-      .toMatch(/zu<0\?"−":"\+"/);
+      .toMatch(/h\.zusatz<0\?"−":"\+"/);
+  });
+
+  // ============================================================
+  //  05.09.2026 (21 h) · KONF2 · S08 — CE QUE LA CONFIRMATION A LU, ET QUE
+  //  CE BANC NE GARDAIT PAS.
+  //
+  //  Le mesureur a lu les QUATORZE `title` de la ligne d'un Mitarbeiter :
+  //  « 100 SI », « 150 SA », … « 325 BUEP », … « 425 WS HFE » — les libelles
+  //  BRUTS. Le gabarit ci-dessus etait vert pendant ce temps : il mesure la
+  //  branche COMPOSEE, jamais celle qui retombe sur `f`. Or elle retombait sur
+  //  `f` dans DEUX cas sur trois — un taux explicite, et l'absence de
+  //  Grundlohn — sans jamais les distinguer. Le n°133 dit « un champ vide qui
+  //  herite doit dire de quoi » ; son revers appartient a la meme regle : une
+  //  case qui porte un chiffre FIXE doit dire qu'il est fixe.
+  // ============================================================
+  it("⑪ un taux EXPLICITE se NOMME — il ne retombe plus sur le libellé brut", () => {
+    expect(BLOC).toMatch(/h\.art==="fest"\?`\$\{eurKurz\(h\.satz\)\} €\/h · \$\{tt\("fest"\)\}`/);
+    // Seule l'absence de Grundlohn garde le libellé brut : il n'y a rien à dire.
+    expect(BLOC).toMatch(/const titel=h\.art==="kein_satz"\?f/);
+  });
+
+  it("⑫ un Zusatz NUL ne nomme AUCUN barème — pas de « + 0 € Ausgangswert »", () => {
+    // La moitié « Zusatz » est CONDITIONNELLE : sans Zusatz, la phrase s'arrête
+    // au Grundlohn hérité au lieu d'inventer un barème qui vaudrait zéro.
+    expect(BLOC).toMatch(/\+\(h\.zusatz\?` /);
+    expect(BLOC).toMatch(/:""\);/);
+  });
+
+  it("⑬ une seule autorité : le title n'additionne plus rien lui-même", () => {
+    expect(BLOC).toContain("const h=satzHerkunft(sd,m.id,f);");
+    expect(BLOC, "le title recomposait le Zusatz de son côté").not.toContain("zusatzFuer(f,L,sd)");
+    expect(BLOC, "le title lisait `L.std` au lieu du `grund` de l'autorité")
+      .not.toContain("eurKurz(Number(L.std))");
   });
 });
 

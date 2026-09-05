@@ -181,9 +181,17 @@ describe("PORTE — une coupe de Vorschuss écrite sur la paie se stornie", () =
 
   it("SANS DROIT, SANS MOTIF, MOIS CLOS — les trois refus", async () => {
     const id = await abgezogen();
+    // 05.09.2026 · S30 (confirmation KONF2) — LE REFUS NOMME LE DROIT. Cette
+    // porte disait « Nur die Lohnbuchhaltung storniert einen Lohnabzug » : dit
+    // à la Lohnbuchhaltung à qui l'on VIENT de retirer `lohn_abzuege`, la
+    // phrase lui apprenait qu'elle devrait être ce qu'elle est déjà (signature
+    // d'échec de S19). Elle vient désormais de `rechtEntzogenText`, comme la
+    // porte d'ALLER. L'attente ne s'affaiblit pas, elle se DURCIT : on exigeait
+    // le nom du MÉTIER, on exige maintenant la clef du DROIT — celle qu'on lit
+    // au tableau des SCHREIBRECHTE — et l'einsatzleiter reste refusé.
     await expect(sonstigeAntraegeRepository.abzugStornieren({
       id, grund: MOTIF, akteur: "Dispo", rolle: "einsatzleiter" }))
-      .rejects.toThrow(/Nur die Lohnbuchhaltung/);
+      .rejects.toThrow(/lohn_abzuege/);
     await expect(sonstigeAntraegeRepository.abzugStornieren({
       id, grund: " ", akteur: "Irina Lohn", rolle: "lohn" }))
       .rejects.toThrow(/Grund/);

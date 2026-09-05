@@ -1,0 +1,40 @@
+{
+  "nr": "S11",
+  "verdikt": "ROUGE",
+  "sonde": "scripts/v10/schirm/proben/s10-11-12-konf2-voie4.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/11.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[1] — LE FORMULAIRE D'AJOUT DE VEHICULE (FahrzeugFormular) montrait ses refus dans un toast qui s'efface. Situation minimale construite : FUHRPARK > Fahrzeugliste > « ＋ Fahrzeug hinzufügen », formulaire VIDE, clic direct sur « Fahrzeug speichern » — AUCUN vehicule cree, le refus lui-meme est le test minimal.",
+      "bildschirm": "FUHRPARK > Fahrzeugliste > formulaire d'ajout (FahrzeugFormular)",
+      "knopf": "Fahrzeug speichern",
+      "gelesen": "Motif lu AU FORMULAIRE, classe .fp-form-fehler : « ✕ Kennzeichen ist Pflicht ». Le formulaire reste ouvert (input Kennzeichen toujours present, placeholder GG-JS 123). Reproduit A L'IDENTIQUE sur les deux lauf de cette sonde (05.09, 17h36 et 17h46).",
+      "verdikt": "VERT — le motif de refus s'ecrit au formulaire et le formulaire ne se ferme plus sur un refus, exactement ce que la ligne promet"
+    },
+    {
+      "akt": "repariert[0] — protokollWiderrufen passait par un emballage a UN SEUL argument, perdant motif/signataire/{rolle,schreibRechte} — le Fuhrpark-Manager se voyait refuser la revocation d'un PV qu'il avait lui-meme le droit de signer. Situation minimale construite : sous p-rolle-fuhrpark, FUHRPARK > Übergabe-Protokolle, signature d'un Protokoll d'Übernahme sur un vehicule reel (DA-AB 1070) avec un temoin comme Mitarbeiter (P-R01-VOLLZEIT, jamais un des 66 reels — le champ Mitarbeiter du sheet est un texte libre non valide, mais le bouton de signature se desactive si le nom ne resout personne de connu), puis tentative de « ↩ Widerrufen ».",
+      "bildschirm": "FUHRPARK > Übergabe-Protokolle > FahrzeugProtokollSheet (formulaire Übernahme) puis ÜBERGABE/RÜCKGABE — PROTOKOLLE (tableau)",
+      "knopf": "✓ Übernahme verbindlich unterschreiben — clique (non disabled) a chaque lauf, mais le protocole cree n'a pu etre RETROUVE dans le tableau ensuite",
+      "gelesen": "Trois tentatives (05.09, 17h36, 17h46, 17h56), memes champs (km=12345, Zustand=marqueur P-KETTE-S11 horodate, checkboxes cochees, signature tracee au canvas). Sur les deux derniers lauf le bouton de signature EST cliquable (pas de blocage visible), mais une recherche NON PLAFONNEE du corps de page ensuite (« 12345 » a cote de « P-R01-VOLLZEIT ») ne retrouve JAMAIS les deux ensemble dans le tableau ÜBERGABE/RÜCKGABE — PROTOKOLLE (46 vehicules, tableau plus bas dans la page). La preparation elle-meme echoue donc a produire un PV signe VERIFIABLE a l'ecran ; le geste repare (le widerruf) n'a par consequent JAMAIS ete atteint dans aucun des trois lauf.",
+      "verdikt": "ROUGE (precondition) — le protocole de test n'a pas pu etre confirme cree, le widerruf lui-meme reste NON TESTE"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Un Protokoll d'Übernahme signe par un role autorise (fuhrpark) doit apparaitre, verifiable, dans le tableau ÜBERGABE/RÜCKGABE — PROTOKOLLE, prealable indispensable pour tester le widerruf",
+      "wo": "FUHRPARK > Übergabe-Protokolle",
+      "erwartet": "une ligne fraiche km=12345 portant le temoin P-R01-VOLLZEIT",
+      "gelesen": "absente des trois tentatives (le bouton de signature est pourtant clique sans etre disabled)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Le role p-rolle-fuhrpark doit pouvoir revoquer un Protokoll qu'il a lui-meme signe (le defaut repare par repariert[0])",
+      "wo": "FUHRPARK > Übergabe-Protokolle",
+      "erwartet": "succes du widerruf, chip « widerrufen », aucun refus « Nur der Fuhrpark darf … »",
+      "gelesen": "non tente — la precondition (protocole verifiable) n'a jamais ete atteinte",
+      "ecran_manquant": false
+    }
+  ],
+  "notes": "repariert[1] (le motif de refus au formulaire) est mesure REPARE, deux fois de suite, sans ambiguite. repariert[0] (protokollWiderrufen) reste NON CONFIRME : la CAUSE precise de l'echec de preparation n'a pas ete elucidee dans le temps du lot — deux hypotheses restent ouvertes et non departagees : (a) le protocole EST cree mais ma lecture (recherche du couple « 12345 »+temoin dans le corps de page) rate sa position reelle dans un tableau de 46 vehicules ; (b) le formulaire refuse silencieusement la creation pour une raison que je n'ai pas identifiee (aucun toast d'erreur capture). Aucun des 66 Mitarbeiter reels n'a ete acteur d'une ecriture — le seul nom pose dans le champ Mitarbeiter du sheet est celui du temoin P-R01-VOLLZEIT, deja utilise ailleurs dans la campagne comme conducteur de reference. Le vehicule reel DA-AB 1070 (deja assigne a ce meme temoin avant mon geste, visible dans la liste) n'a subi aucun changement d'assignation persistant que je puisse confirmer."
+}

@@ -31,7 +31,12 @@ import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
 // DÉCISION 29 : le compteur de fichiers et le texte de la cloche vivent chez
 // la clôture du chantier — le bureau les EMPRUNTE avec son canal, il n'en
 // écrit pas une seconde version. Deux comptes, une seule arithmétique.
-import { exportZaehler, abschlussMeldungText } from "../abschluss/repository.js";
+import { abschlussMeldungText } from "../abschluss/repository.js";
+// 05.09.2026 · BEFUND LNS-L02 — la cloche du bureau compte, elle aussi, ce que
+// la maison GARDE (décision 28) en plus de ce que le journal a vu partir. Le
+// dépôt tient les deux moitiés et sait les réunir sans compter deux fois le
+// même fichier ; le bureau lui pose la question avec SON canal.
+import { lohnExportRepository, glockenDateien } from "../dateien/lohnexport.js";
 // 04.09.2026 — le verrou de la Freigabe par salarié : voir `eintragen`.
 import { lohnRepository } from "./repository.js";
 // Q14 — « Le verrou du Büro se pose sans aucun contrôle de droit »
@@ -539,9 +544,13 @@ const _roh = {
     //  ET ELLE NE PEUT PAS RETENIR LA CLÔTURE : le mois est déjà écrit
     //  au-dessus. Un magasin de notifications plein ne défait pas un verrou.
     // ============================================================
+    // BEFUND LNS-L02 — les DEUX moitiés de la décision 28, réunies : les
+    // pièces de bureau que la maison garde pour ce mois, et les départs que le
+    // journal a vus. Le même fichier des deux côtés ne compte qu'une fois.
     let dateien = null;
-    try { dateien = exportZaehler(await verlaufListe("lohn"), monat, "buero"); }
-    catch { /* journal illisible : on se tait sur le compte, on sonne quand même */ }
+    try { dateien = glockenDateien(await lohnExportRepository.liste(),
+      await verlaufListe("lohn"), monat, "buero"); }
+    catch { /* dépôt ou journal illisible : on se tait sur le compte, on sonne quand même */ }
     const personen = (foto && foto.lohn && foto.lohn.mitarbeiter != null)
       ? foto.lohn.mitarbeiter : null;
     const meldung = abschlussMeldungText(dateien, personen);

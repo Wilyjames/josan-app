@@ -50,6 +50,9 @@ import {
   fahrerOptionLabel, FS_KLASSEN,
   // 05.09.2026, S48 — la date du permis se LIT (« 09.09.2026 »), pas l'ISO.
   fuehrerscheinDatumLabel,
+  // 05.09.2026 au soir, S45 KONF2 — le MOT et la DATE du refus, pris à la
+  // source unique du dépôt : décision 26c, « abgelaufen seit 30.06.2026 ».
+  fuehrerscheinSperrTeile,
   fahrzeugWarnung,
   fahrzeugAuswahlLabel,
   // 05.09.2026, S46 — l'emport CHIFFRÉ de la suppression (boîte + trace).
@@ -78,6 +81,14 @@ const LEERES_FORMULAR = {
   verbrauch: "", tuevBis: "", status: "verfuegbar", notiz: "",
   adac: false, adacNummer: "", adacBis: "", // Wortlaut 23.07 : ADAC-Schutz
 };
+
+// 05.09.2026, S46/KONF2 — AU BOUT DE COMBIEN L'ATTENTE SE DIT. Le mesureur a
+// sondé 8,8 s avant de rendre « cause non élucidée » ; une écriture réseau
+// normale de cette maison revient bien en deçà (les Zuordnungen du même
+// passage sont revenues sous la seconde). 6 s : assez long pour ne pas
+// alarmer un réseau lent, assez court pour qu'un homme — et une sonde —
+// lisent la phrase AVANT de conclure au silence.
+const ANTWORT_FRIST_MS = 6000;
 
 // ============================================================
 //  ① Panneau Einstellungen — Verbrauch Auto & Bus (cahier §1)
@@ -188,10 +199,52 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   // L'ENDROIT MÊME OÙ ON L'A SAISIE, et il y reste tant que rien n'a changé.
   // Le toast demeure (il alerte) ; le motif, lui, s'écrit au formulaire.
   const [fehler, setFehler] = useState("");
+  // ============================================================
+  //  05.09.2026 (soir), S46/KONF2 — L'ATTENTE QUI NE DIT RIEN.
+  //
+  //  TROIS passages de mesure, le MÊME jour, sur CE formulaire, ont rendu la
+  //  même phrase — et aucun n'a pu nommer la cause :
+  //   · S73 (matin) : « Kennzeichen et date TÜV saisis et relus corrects,
+  //     Speichern cliqué — mais le véhicule N'A PAS PERSISTÉ. Le message de
+  //     refus éventuel n'a pas été capturé : cause exacte non isolée. »
+  //   · S44 (04 h) : DEUX sondes de rattrapage écrites pour la seule création
+  //     d'un véhicule (`s44-retry-creation-207`, `s44-creation-precise`).
+  //   · S46/KONF2 (21 h 08, SCHIRM-KONF2-VOIE5.json, mesures `s46_*`) :
+  //     `formEncoreOuvert:true`, `erreurForm:null`, plaque absente de la liste
+  //     — après 8,8 s d'attente active. Trois tentatives, zéro mot à l'écran,
+  //     zéro erreur console (`console_erreurs: 0`).
+  //
+  //  CE QUE LA PORTE DIT, ELLE : rien à lui reprocher. Le banc
+  //  `agenten-konf2-s46-die-tuer-die-nicht-antwortet` rejoue la charge EXACTE
+  //  de ce formulaire — injection { rolle, schreibRechte } de S45 comprise —
+  //  et le véhicule est créé, ou refusé EN SE NOMMANT. La porte répond.
+  //
+  //  CE QUI MANQUAIT EST DONC ICI : entre le clic et la réponse, l'écran
+  //  n'avait AUCUN état lisible. `busy` grisait le bouton, et c'est tout. Si le
+  //  magasin ne répond jamais — une écriture réseau n'a pas d'échéance
+  //  (`lib/storage.js#sSet` attend `window.storage.set` sans délai, et
+  //  `sSeriell` range la suivante DERRIÈRE elle) — la promesse reste pendante,
+  //  `schliessen()` n'arrive pas, le `catch` non plus : le formulaire se fige
+  //  SANS UN MOT. C'est le n°83 d'un cran plus loin : ce qui refuse une saisie
+  //  se dit là où on l'a saisie — ET CE QUI NE RÉPOND PAS AUSSI.
+  //
+  //  Deux écrits, jamais un mensonge sur l'issue :
+  //   · pendant l'envoi, le formulaire DIT qu'il envoie ;
+  //   · passé le délai, il dit que le magasin N'A PAS ENCORE répondu et que la
+  //     saisie reste — il ne dit pas « échoué » : il ne le sait pas.
+  //  Le bouton, lui, ne change pas de mot (S73, n°145 : un seul « Fahrzeug
+  //  speichern » dans l'écran, et les sondes le visent par ce mot-là).
+  // ============================================================
+  const [wartet, setWartet] = useState(false);
+  const wartUhr = useRef(null);
+  useEffect(() => () => { if (wartUhr.current) clearTimeout(wartUhr.current); }, []);
   const patch = (p) => { setFehler(""); setF((x) => ({ ...x, ...p })); };
   const tuSpeichern = async () => {
     setBusy(true);
     setFehler("");
+    setWartet(false);
+    if (wartUhr.current) clearTimeout(wartUhr.current);
+    wartUhr.current = setTimeout(() => setWartet(true), ANTWORT_FRIST_MS);
     try {
       await speichern({
         ...f,
@@ -207,6 +260,10 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       setFehler(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert"));
       toast && toast(tt(e.message), "err");
     }
+    // La réponse est là (bonne ou mauvaise) : l'attente s'éteint AVANT que le
+    // bouton se rende, sinon un envoi lent laisserait sa phrase derrière lui.
+    if (wartUhr.current) { clearTimeout(wartUhr.current); wartUhr.current = null; }
+    setWartet(false);
     setBusy(false);
   };
   return (
@@ -255,12 +312,43 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       </div>
       {/* S11 : le motif du refus, écrit ici, et il y reste jusqu'à la correction. */}
       {fehler && <div className="hint rot fp-form-fehler">✕ {fehler}</div>}
+      {/* S46/KONF2 : l'envoi a une VOIX, et le silence a une fin nommée.
+          Deux lignes distinctes du motif de refus — un refus et une attente
+          ne sont pas la même nouvelle, et un mesureur doit pouvoir les
+          distinguer d'un seul regard (`.fp-form-warte`, `.fp-form-stumm`). */}
+      {busy && !wartet && <div className="hint fp-form-warte" role="status">⏳ {tt("Wird gespeichert …")}</div>}
+      {busy && wartet && <div className="hint rot fp-form-stumm" role="status">
+        ⏳ {tt("Der Speicher hat noch nicht geantwortet. Deine Eingabe bleibt stehen — nichts ist verloren.")}</div>}
+      {/* ============================================================
+          06.09.2026, S46/KONF2 — LA SORTIE DE SECOURS DU SILENCE.
+          Trouvée en REPRENANT le ROUGE de confirmation, à la lecture de ce
+          bloc : la phrase ci-dessus promet « nichts ist verloren », et l'écran
+          la CONTREDISAIT dans la même carte. Les DEUX boutons portaient
+          `disabled={busy}` — « Abbrechen » compris. Une écriture qui ne revient
+          jamais laisse `busy` vrai POUR TOUJOURS (lib/storage.js#sSet attend
+          `window.storage.set` sans échéance, et `sSeriell` range la suivante
+          derrière elle) : l'homme lit « ta saisie reste » devant deux boutons
+          morts, et sa seule issue est de recharger la page — le seul geste qui,
+          lui, perd VRAIMENT la saisie. La promesse était juste ; la porte de
+          sortie manquait.
+          Passé la Frist, la carte REND LA MAIN. « Abbrechen » revit : il ne
+          coupe rien — l'écriture partie continue son chemin et son toast
+          viendra — il rend l'écran à l'homme. Et la ligne ci-dessous dit ce que
+          fermer COÛTE, et où la vérité se lira. On ne troque pas un mensonge
+          contre un autre : l'écran ne prétend ni que c'est perdu, ni que c'est
+          arrivé — il nomme le seul endroit qui le saura, la liste.
+          ============================================================ */}
+      {busy && wartet && <div className="hint fp-form-stumm-weg">
+        {tt("Du kannst trotzdem schließen — die Felder sind dann fort, und ob die Schreibung ankommt, sagt dir erst die Liste.")}</div>}
       <div className="kf-lt-akt no-print">
         {/* 05.09.2026, S73 — n°145 (voir VerbrauchEinstellungen) : le bouton
             qui enregistre LE VÉHICULE le dit, et ne se confond plus avec le
             « Speichern » des réglages de Verbrauch posé plus haut. */}
         <button className="btn-prim fp-einst-btn" disabled={busy} onClick={tuSpeichern}>{tt("Fahrzeug speichern")}</button>
-        <button className="btn-ghost sm" disabled={busy} onClick={schliessen}>{tt("Abbrechen")}</button>
+        {/* S46/KONF2 : `busy && !wartet` et non `busy`. Tant que la réponse peut
+            encore venir vite, on ne laisse pas partir au milieu d'un envoi ;
+            passé la Frist, l'homme n'est plus l'otage d'une promesse pendante. */}
+        <button className="btn-ghost sm" disabled={busy && !wartet} onClick={schliessen}>{tt("Abbrechen")}</button>
       </div>
     </div>
   );
@@ -289,7 +377,20 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     // 03.09.2026, R12/A13 — la corbeille signait « System » : l'akteur du
     // profil courant part avec le geste (n°129, la suppression NOMME son objet
     // ET son auteur ; la facade repository.loeschen(id, akteur) le porte).
-    await fp.loeschen({ id: f.id, akteur });toast&&toast(tt("Fahrzeug gelöscht"));};
+    // 06.09.2026 · S45, SECONDE CONFIRMATION KONF2 — LE GESTE LE PLUS
+    // DESTRUCTEUR DE CET ÉCRAN ÉTAIT LE SEUL SANS BOUCHE. Ces deux lignes
+    // n'avaient AUCUN `catch` : la promesse rejetée du dépôt partait dans le
+    // vide, et l'homme voyait la boîte se fermer sans un mot — ni « c'est
+    // fait », ni « on te l'a refusé ». Tant que la porte réseau laissait tout
+    // passer, le trou ne se voyait pas ; du jour où elle refuse (le droit
+    // `fuhrpark` retiré en session vivante, cellule « Rollen & droits » de
+    // S45), un refus MUET aurait été pire que pas de porte du tout — l'homme
+    // aurait cru la voiture effacée. Le motif du dépôt est celui qu'on lit :
+    // même geste que `tuZuordnen` douze cartes plus bas.
+    try {
+      await fp.loeschen({ id: f.id, akteur });
+      toast && toast(tt("Fahrzeug gelöscht"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }};
 
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
   // Les chiffres viennent des sources OFFICIELLES du Fuhrpark : Ereignisse
@@ -544,14 +645,28 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
    *  et ressortirait en allemand (A8 : les motifs de refus dans les six
    *  langues). C'est pourquoi l'écran ne réutilise pas le texte tout fait du
    *  dépôt et se contente de sa DÉCISION. */
+  /** 05.09.2026 au soir · S45, CONFIRMATION KONF2 — L'ÉCRAN DISAIT ENCORE
+   *  L'ANCIENNE PHRASE. La décision de Wilfrid n°26c (ENTSCHEIDUNGEN-26 §C)
+   *  fixe la valeur attendue de S45 : « Führerschein abgelaufen SEIT
+   *  30.06.2026 ». Le dépôt l'a reçue le 05.09 au matin
+   *  (`fuehrerscheinSperrText`, quatre portes) ; CET écran, lui, recomposait
+   *  la sienne à la main et rendait « Führerschein abgelaufen (30.06.2026) ».
+   *  Ce n'est pas un détail de forme : ces quatre lignes refusent AVANT
+   *  l'aller-retour (`fsRefus` court avant `zuordnen`), donc le texte du dépôt
+   *  n'atteint JAMAIS l'homme sur ce chemin — la décision était câblée là où
+   *  personne ne la lit. Le mesureur KONF2 a lu la phrase à parenthèses à
+   *  l'écran et l'a classée « doctrine non tranchée » : elle l'était.
+   *  Le mot et la date viennent désormais de la source unique du dépôt
+   *  (`fuehrerscheinSperrTeile`) — et l'écran garde sa règle : on traduit le
+   *  MOT, jamais la phrase composée (A8, les six langues), et jamais la date. */
   const fsMelden = (mitarbeiterId, sp, zeitraum) => {
     const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
     const akte = akteVon(mitarbeiterId);
     // S48 : l'ISO n'est pas une date pour un homme — même formateur que S44.
-    const seit = sp.art === "abgelaufen" && akte && akte.gueltigBis
-      ? ` (${fuehrerscheinDatumLabel(akte.gueltigBis)})` : "";
+    const { wort, datum } = fuehrerscheinSperrTeile(sp, akte);
+    const kopf = tt(wort) + (datum ? " " + datum : "");
     const nach = zeitraum ? " — " + tt("innerhalb der Periode") + ` (${zeitraum})` : "";
-    toast && toast((m ? m.name + " · " : "") + tt(sp.grund) + seit + " — " + tt(sp.hinweis) + nach, "err");
+    toast && toast((m ? m.name + " · " : "") + kopf + " — " + tt(sp.hinweis) + nach, "err");
     return true;
   };
   const fsRefus = (mitarbeiterId) => {
@@ -1812,7 +1927,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   //  05.09.2026 · S45 — LE DROIT VOYAGE JUSQU'À LA PORTE, PAS SEULEMENT
   //  JUSQU'AU BOUTON. Le `<fieldset disabled>` plus bas cache les commandes ;
   //  il ne remplace pas un magasin qui refuse (n°403 : « la porte écran n'est
-  //  pas la porte réseau »). Les quatre portes d'écriture du dépôt demandent
+  //  pas la porte réseau »). Les SEPT portes d'écriture du dépôt demandent
   //  désormais le droit (`repository.js#fuhrparkRechtFehler`) ; elles ne
   //  peuvent refuser que ce qu'elles REÇOIVENT — d'où cette injection, en un
   //  seul endroit plutôt qu'à trente sites d'appel.
@@ -1829,6 +1944,22 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       zuordnen: (a) => fpRoh.zuordnen({ ...a, ...recht }),
       zuordnenPeriode: (a) => fpRoh.zuordnenPeriode({ ...a, ...recht }),
       fuehrerscheinSetzen: (a) => fpRoh.fuehrerscheinSetzen({ ...a, ...recht }),
+      // 05.09 au soir (S45, KONF2) : les deux gestes qui DÉFONT la Zuordnung —
+      // ✎ déplacer les bornes, 🗑 effacer la période — partaient sans droit
+      // alors que celui qui la CRÉE en demandait un. Le ✎ et le 🗑 sont douze
+      // lignes sous le select, dans la MÊME carte (ZuordnungKarte) : l'écran
+      // les cachait, le réseau les laissait passer.
+      periodeBearbeiten: (a) => fpRoh.periodeBearbeiten({ ...a, ...recht }),
+      periodeLoeschen: (a) => fpRoh.periodeLoeschen({ ...a, ...recht }),
+      // 06.09 · S45, SECONDE CONFIRMATION KONF2 — LA PLUS GRANDE DES PORTES DU
+      // RETOUR. Effacer UNE période demandait le droit depuis hier soir ;
+      // effacer LA VOITURE — et avec elle TOUTES ses périodes, ses événements,
+      // ses coûts, ses assurances, ses documents et ses procès-verbaux — n'en
+      // demandait toujours aucun. Le bouton Löschen de la FahrzeugKarte est le
+      // geste le plus destructeur de cet écran, et c'était le seul qui partait
+      // nu. La forme courte `loeschen(id)` du hook reste intacte : on
+      // n'enveloppe que l'objet, jamais la chaîne.
+      loeschen: (a) => fpRoh.loeschen(a && typeof a === "object" ? { ...a, ...recht } : a),
     };
   }, [fpRoh, drole, schreibRechte]);
   const ma = mitarbeiter || [];

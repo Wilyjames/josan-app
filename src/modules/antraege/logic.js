@@ -247,6 +247,35 @@ export function sichtbarTyp(drole, typ) {
   return SICHTBAR_ALLE.includes(drole) || kannBearbeiten(drole, typ);
 }
 
+// ------------------------------------------------------------
+//  06.09.2026 · S30 — ⑬ LA DEMANDE DE CE SOIR ÉTAIT TOUT EN BAS.
+//
+//  Le magasin AJOUTE (`[...S.antraege, neu]`, repository.js) : la liste
+//  brute est donc dans l'ordre du plus ANCIEN. Trois lectures de ce module
+//  la retournaient déjà — `antraegeVon` (la liste du Mitarbeiter, ci-dessous),
+//  `papierkorb` (par `deletedAt`) et les `checkins` de l'écran Dispo. UNE ne
+//  la retournait pas : celle du DÉCIDEUR (SonstigeAntraegeBereich, `offen` et
+//  `erledigt`), c'est-à-dire précisément le panneau dont le n°69 dit qu'il est
+//  « l'endroit où l'on vient voir ce qu'il reste à faire ».
+//
+//  Conséquence mesurée le 05.09 au soir, à l'écran de la Geschäftsführung
+//  (S30.confirm.json) : un Vorschuss de 300,00 € déposé à l'instant, annoncé
+//  par une cloche, se rangeait DERRIÈRE toutes les demandes des semaines
+//  précédentes — et le chip « ⏳ N liegen zu lange », lui, tient déjà la
+//  charge de faire remonter ce qui dort. Le neuf n'a personne pour le
+//  signaler ; c'est lui qu'on cherche.
+//
+//  Une seule autorité pour « l'ordre d'une liste de demandes », ici, plutôt
+//  qu'un `sort` recopié dans chaque écran — sinon deux listes de la même
+//  maison classent le même homme différemment.
+// ------------------------------------------------------------
+/** Les demandes, la plus RÉCEMMENT déposée en tête. Copie : jamais de tri
+ *  en place sur la liste du magasin. */
+export function nachEingangAbsteigend(antraege) {
+  return [...(antraege || [])].sort((a, b) =>
+    String((b && b.createdAt) || "").localeCompare(String((a && a.createdAt) || "")));
+}
+
 /** Anträge visibles pour un profil (visibilité n°96 ; décision à part). */
 export function antraegeFuer(antraege, drole) {
   return (antraege || []).filter((a) => sichtbarTyp(drole, a.typ));
@@ -279,11 +308,12 @@ export function antragFehler(a) {
   return null;
 }
 
-/** Anträge d'un MA (les siens), plus récents d'abord. */
+/** Anträge d'un MA (les siens), plus récents d'abord — même autorité d'ordre
+ *  que la liste du décideur (⑬) : le demandeur et celui qui décide voient la
+ *  même demande à la même place. */
 export function antraegeVon(antraege, mitarbeiterId) {
-  return (antraege || [])
-    .filter((a) => a.mitarbeiterId === mitarbeiterId)
-    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+  return nachEingangAbsteigend((antraege || [])
+    .filter((a) => a.mitarbeiterId === mitarbeiterId));
 }
 
 /** Compteur d'Anträge ouverts (badge Dispo).

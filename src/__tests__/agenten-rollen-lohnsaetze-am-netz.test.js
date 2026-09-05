@@ -188,8 +188,28 @@ describe("ROLLEN · garde-fou du banc — on mesure bien les vraies sources", ()
     expect(mitRecht(Q15, "lohnsatz.write")).toEqual([]);
   });
 
-  it("SAIN — les trois champs déménagés par le n°370 sont bien les taux nominatifs", () => {
-    expect(LOHN_FELDER).toEqual(["loehne", "zuschlaege", "funktionsZusaetze"]);
+  // 06.09.2026 — RESSERRÉ (BEFUND LNS-005 · décision 31 de Wilfrid). Ce banc
+  // épinglait TROIS noms et les trois du n°370 seulement. Le régime du
+  // Verpflegungsmehraufwand — `{modus, satz, schwelle, gueltigAb}` — est entré
+  // derrière la même serrure : il décide si 14,00 € par jour se VERSENT ou
+  // s'impriment seulement, donc c'est un réglage de PAIE. Le laisser dans le
+  // blob `app:stammdaten` aurait donné au rôle `verwaltung`, qui n'a aucun
+  // droit sur la paie, le pouvoir d'ouvrir un versement.
+  //
+  // Le banc ne se DÉSARME pas, il se resserre : les trois noms du n°370 sont
+  // toujours exigés un par un, la liste reste close (aucun quatrième nom autre
+  // que `vma`), et les deux mesures qui comptent — « rien n'atteint ce
+  // navigateur » (l.266) et « la porte du blob se referme » (l.289) — bouclent
+  // sur `LOHN_FELDER` : elles couvrent donc `vma` d'office, sans une ligne de
+  // plus. Un champ ajouté ici sans droit associé ferait rougir celle-ci.
+  it("SAIN — les champs déménagés par le n°370 sont les taux nominatifs, et le VMA les a rejoints", () => {
+    for (const f of ["loehne", "zuschlaege", "funktionsZusaetze"])
+      expect(LOHN_FELDER, `${f} : déménagé par le n°370, il ne revient jamais au blob`).toContain(f);
+    expect(LOHN_FELDER).toEqual(["loehne", "zuschlaege", "funktionsZusaetze", "vma"]);
+    // Et le quatrième vit bien sous le MÊME droit que les trois autres : la
+    // porte du régime refuse tout rôle qui ne tient pas les taux.
+    expect(darfLohnsaetze("verwaltung")).toBe(false);
+    expect(darfLohnsaetze("lohn")).toBe(true);
   });
 });
 

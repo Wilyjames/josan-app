@@ -54,6 +54,25 @@ function methodesDeclarees(nomRepo) {
     for (const nom of m[1].split(",")) { const n = nom.trim(); if (n) noms.add(n); }
   // `seriellesRepository(KEY, objetBrut)` réexpose les clés de l'objet brut,
   // toutes couvertes par les passes ci-dessus.
+  //
+  // 06.09.2026 — LA MÉTHODE ABRÉGÉE **SYNCHRONE** ÉTAIT UN ANGLE MORT.
+  // Les quatre passes ci-dessus lisent `async nom(`, `nom: async (`, `nom: (`
+  // et les lignes d'identifiants. Aucune ne lit `nom(a, b) {` — la forme d'une
+  // méthode qui doit rester SYNCHRONE. `planungRepository.vormerkenWeek` en
+  // est une, et elle est synchrone À DESSEIN : c'est le dernier souffle de la
+  // page, où une écriture différée n'atterrit jamais. Le banc criait donc au
+  // fantôme sur une méthode parfaitement valable — l'outil se trompait, pas le
+  // code, exactement comme pour les propriétés abrégées juste au-dessus.
+  //
+  // Ce n'est pas un assouplissement, c'est le contraire : jusqu'ici TOUTE
+  // méthode synchrone abrégée était hors du périmètre, donc une faute de
+  // frappe sur l'une d'elles passait sans un mot. Elles y entrent. Les
+  // mots-clés du langage sont écartés nommément : `if (…) {` a la même forme
+  // qu'une méthode et n'en est pas une.
+  const MOTS_CLES = new Set(["if", "for", "while", "switch", "catch", "function",
+    "return", "do", "else", "try", "with"]);
+  for (const m of def.s.matchAll(/^\s*(\w+)\s*\([^()]*\)\s*\{/gm))
+    if (!MOTS_CLES.has(m[1])) noms.add(m[1]);
   return noms;
 }
 
@@ -82,6 +101,20 @@ describe("aucune méthode de repository n'est appelée dans le vide", () => {
     // fichiers en parallèle) il dépassait les 5 s par défaut et échouait au
     // hasard. Un banc qui clignote finit par masquer un vrai défaut.
   }, 30000);
+
+  // 06.09.2026 — LA PASSE NEUVE A DES DENTS, ET ON LE MESURE.
+  it("le cas nommé : une méthode SYNCHRONE abrégée est vue, une inventée reste un fantôme", () => {
+    const vues = methodesDeclarees("planungRepository");
+    // `vormerkenWeek(tag, week) {` — synchrone à dessein (dernier souffle de
+    // la page). Elle EXISTE et l'écran l'appelle : elle doit être vue.
+    expect(vues, "la forme `nom(a, b) {` doit entrer dans le périmètre mesuré")
+      .toContain("vormerkenWeek");
+    // Et une voisine `async`, pour prouver qu'on n'a rien perdu en chemin.
+    expect(vues).toContain("listWeeks");
+    // Le garde n'est pas devenu complaisant : un nom qui n'existe nulle part
+    // dans le fichier du repository reste un fantôme.
+    expect(vues).not.toContain("vormerkenWoche");
+  });
 
   it("le cas nommé : le Lohn lit bien les Anträge (n°114)", () => {
     const tab = TOUS.find(({ f }) => f.endsWith("LohnabzuegeTab.jsx"));

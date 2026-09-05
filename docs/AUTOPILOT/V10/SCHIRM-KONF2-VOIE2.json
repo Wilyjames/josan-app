@@ -1,0 +1,299 @@
+{
+  "joue_le": "2026-09-05T23:08:27.238Z",
+  "rapport": "SCHIRM-KONF2-VOIE2.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s50-51-52-konf2-voie2",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s50-51-52-konf2-voie2",
+      "origine": "PASSAGE DE CONFIRMATION KONF2 (Wilfrid, 05.09 19h30/19h50) — S50/S51/S52, repariert[] uniquement de 50/51/52.fix.json (2026-09-05)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "session p-rolle-mitarbeiter vivante (2e contexte)"
+        },
+        {
+          "ok": true,
+          "phrase": "k2_grant : role « Kraftstoff » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "k2_s52 : role « Kraftstoff » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "PLANUNG > Baustellen-Postfach atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "PLANUNG > Datencenter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "k2_s52b : role « Kraftstoff » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator atteint VERWALTUNG > Lohn (automatisch)"
+        },
+        {
+          "ok": true,
+          "phrase": "Passage de confirmation KONF2 S50/S51/S52 termine — voir konf2_akte/konf2_rot pour le detail cellule par cellule (S52 repariert[3], la sonde d'instrument, est rejouee a part : --filtre s52-rueckzahlung-lohnart2000-voie3)"
+        }
+      ],
+      "mesures": {
+        "k2_avant_lindenweg": 9,
+        "k2_nav_antraege_tabbar": {
+          "ok": true
+        },
+        "k2_nav_kraftstoff": {
+          "ok": true
+        },
+        "k2_schicht_dispo": null,
+        "k2_etape2": 1,
+        "k2_etape3": 1,
+        "k2_etape4": 1,
+        "k2_etape_apres_reprise_f5": 1,
+        "k2_double_clic_send": {
+          "trouve": true,
+          "disabled_avant_1er_clic": false,
+          "disabled_entre_les_deux_clics": false,
+          "disabled_apres_2e_clic": false
+        },
+        "k2_nav_fuel_grant": {
+          "ok": true,
+          "aktiv": "Kraftstoff 9",
+          "gewollt": "Kraftstoff"
+        },
+        "k2_leitstand_anfragen_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 9 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 9 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kraftstoff ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 29 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: P-R01-VOLLZEIT → Belege & Konten ⛽ Anfragen9 🧾 Belege & Konten1 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (9 offen) 8,13 € bisher diesen Monat 40,65 € hochgerechnet auf den Monat imp-da-ab-1070 teuerstes Fahrzeug · 8,13 € Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. P-R01-VOLLZEIT EINGEREICHT 00:17 ⭐ Besonderheit: „P-KETTE-S50-KONF2-VOIE2 — confirmation, Testfahrt Kraftstoff“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto · DA-AB 1070 · DA-AB 1070 ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 00:26 ⭐ Besonderheit: „P-KETTE-S50-KONF2-VOIE2 — confirmation, Testfahrt Kraftstoff“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto · DA-AB 1070 · DA-AB 1070 ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 00:34 ⭐ Besonderheit: „P-KETTE-S50-KONF2-VOIE2 — confirmation, Testfahrt Kraftstoff“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto · DA-AB 1070 · DA-AB 1070 ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 00:38 ⭐ Besonderheit: „P-KETTE-S50-KONF2-VOIE2 — confirmation, Testfahrt Kraftstoff“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto · DA-AB 1070 · DA-AB 1070 ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 00:42 ⭐ Besonderheit: „P-KETTE-S50-KONF2-VOIE2 — confirmation, Testfahrt Kraftstoff“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 3015",
+        "k2_grant_clic_annehmen": {
+          "ok": true,
+          "candidatsExamines": 21,
+          "candidatsTotal": 52
+        },
+        "k2_grant_clic_send": true,
+        "k2_grant_corps_apres": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 9 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 9 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kraftstoff ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 29 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: P-R01-VOLLZEIT → Belege & Konten ⛽ Anfragen9 🧾 Bel",
+        "k2_granted": true,
+        "k2_s51_second_depot": {
+          "clicNachreichen": false,
+          "inputNachTrouve": true
+        },
+        "k2_s52_depots_vorschuss": [
+          {
+            "ok": true,
+            "entV": {
+              "ok": true
+            },
+            "rempli": {
+              "montantTrouve": true,
+              "motifTrouve": true
+            },
+            "clicSend": true
+          }
+        ],
+        "k2_nav_fuel_admin": {
+          "ok": true,
+          "aktiv": "Kraftstoff 8",
+          "gewollt": "Kraftstoff"
+        },
+        "k2_leitstand_corps_avant": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 06.09.2026, 01:10 ✕ Verwerfen Abmelden Kraftstoff ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 29 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: P-R01-VOLLZEIT, P-R01-VOLLZEIT → Belege & Konten ⛽ Anfragen8 🧾 Belege & Konten2 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (8 offen) 16,26 € bisher diesen Monat 81,30 € hochgerechnet auf den Monat imp-da-ab-1070 teuerstes Fahrz",
+        "k2_zuordnung_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 06.09.2026, 01:10 ✕ Verwerfen Abmelden Kraftstoff ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 29 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tab",
+        "k2_postfach_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 06.09.2026, 01:10 ✕ Verwerfen Abmelden Baustellen-Postfach 29 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🔎 SUCHE 🗂 BAUSTELLE T11-BAU-NACHTRAG · 05.08.26 T14-BAU-PRAESENZ · 06.08.26 T6-BAU-AUSFALL · 10.08.26 T4-BAU-STORNO · 14.08.26 T10-BAU-CONFIRM · 16.08.26 Baustelle 6 · 18.08.26 T18-BAU-KRANK · 18.08.26 P-TEST17-STORNO · 20.08.26 P-RETEST192-SAKRA · 21.08.26 P-TEST48-ZUSCHLAG · 23.08.26 T18-BAU-NACH-KRANK · 23.08.26 Baustelle 15 · 24.08.26 Baustelle 2 · 24.08.26 P-R01-AUSFALLTEST · 24.08.26 P-R08-A6 · 24.08.26 P-R11-BAU · 24.08.26 P-R01-AUSFALLTEST · 25.08.26 P-R01-AUSFALLTEST · 25.08.26 T19-BAU-URLAUB · 25.08.26 P-R01-AUSFALLTEST · 26.08.26 P-R01-AUSFALLTEST · 26.08.26 P-R01-AUSFALLTEST-UB · 28.08.26 P-R01-AUSFALLTEST-UB · 28.08.26 P-R08-BAUSTELLE · 29.08.26 Baustelle 10 · 30.08.26 Baustelle 12 · 30.08.26 Baustelle 13 · 30.08.26 BS-KETTE-NORD · 31.08.26 P-A2-B01 (B-A2-01 Bahnhof Landau) · 31.08.26 P-A2-B02 (B-A2-02 Güterbahnhof Karlsruhe) · 31.08.26 P-BST-S97-Confirm-FULDA-SUED · 31.08.26 P-KETTE-KONF2-S01 · 31.08.26 P-KETTE-KONF2-V1-S16 · 31.08.26 P-KETTE-KONF2-V1-S33-BAU · 31.08.26 P-KETTE-S16-CONFIRM · 31.08.26 P-KE",
+        "k2_datencenter_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 06.09.2026, 01:10 ✕ Verwerfen Abmelden Datencenter 29 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🗄 DATENCENTER (1) ⇅ Kategorien ordnen 🗑 Papierkorb Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kategorien sind frei einstellbar und bleiben gespeichert. Jedes Profil sieht zuerst seinen eigenen Bereich (Posteingang) und kann jederzeit auf das ganze Haus umschalten. 1 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) Sortieren nach Datum Name Kategorie Zuordnung ↓ absteigend Alle (1) 📎 Kraftstoff-Anfragen (1) 🗄 Kein Dokument passt zur Suche. 🗑 LÖSCH-PROTOKOLL (19) Eine gelöschte Baustelle zieht ALLES mit — automatisch, in der ganzen App. Nur dieses Protokoll bleibt: wer, wann, was, warum. DATUM BAUSTELLE(N) WER GRUND KÄSTEN BEREICHE DATEIEN 06.09.26, 01:07 p-kette-s58k2v4-bahnhof wilfried_r@yahoo.fr Baustelle im Einsatzplan gelöscht 1 41 0 06.09.26, 01:06 p-kette-s56k2v4-bruecke wilfried_r@yahoo.fr Baustelle im Einsatzplan gelöscht 1 41 0 06.09.26, 01:06 p-kette-s56k2v4-bahnhof wilfried_r@yahoo.fr Baustelle im Einsatzplan gelöscht 1 41 0 06.09.26, 01:02 p-kette-s58k2v4-bruecke wilfried_r@yahoo.fr Baustelle im Einsatzplan gelöscht 1 41 0 06.09.26, 01:01 p-kette-s58k2v4-bahnhof wilfried_r@yahoo.fr Baustelle im Einsatzplan gelöscht 1 41 0 06.09.26, 01:01 p-kette-s58k2v4-bahnhof wilfried_r@yahoo.fr Baustelle im Einsatzplan gelöscht 1 41 0 06.09.26, 01:01 p-kette-s56k2v4-bruecke wilfried_r@yahoo.fr Baustelle im Einsatzplan gelöscht 1 41 0 06.09.26, 01:01 p-kette-s56k2v4-bahnhof wilfried_r@yahoo.fr Baustelle im",
+        "k2_nav_fuel_belege": {
+          "ok": true,
+          "aktiv": "Kraftstoff 8",
+          "gewollt": "Kraftstoff"
+        },
+        "k2_s52_pruefen": {
+          "ok": false,
+          "grund": "bouton « Eingabe behalten » introuvable (aucun Beleg a pruefen sur cet ecran)"
+        },
+        "k2_s52_vorschlagen_kraftstoff": {
+          "ok": false,
+          "grund": "bouton « Vom Lohn abziehen » introuvable (saldo pas negatif — le Beleg pruefe n'a peut-etre pas cree de dette)"
+        },
+        "k2_s52_dette2_creee": false,
+        "k2_s52_genehmigungen": [
+          {
+            "marqueur": "P-KETTE-KONF2-V2-A",
+            "ok": false,
+            "grund": "bouton « Genehmigen » introuvable en remontant 10 niveaux depuis « P-KETTE-KONF2-V2-A » (dernier texte : JOSAN\nCOCKPIT\nGESCHÄFTSFÜHRUNG\nZahlen-Cockpit\nBerichte\nKOORDINATION\nKoordination\nAlle Aufgaben\nZiele\nÜberwachung\nSTEUERUNG\nCockpit\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\nRentabilität je Baustelle)"
+          }
+        ],
+        "k2_s52_abziehen": [
+          {
+            "marqueur": "P-KETTE-KONF2-V2-A",
+            "ok": false,
+            "grund": "ligne contenant « P-KETTE-KONF2-V2-A » introuvable dans l'onglet Abzüge"
+          }
+        ],
+        "k2_s52_confirm_kraftstoff": {
+          "tente": false
+        },
+        "k2_s52_lohn_monat_extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 58 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 Material Material-QR Leistungsnachweise 50 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 4 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereign",
+        "konf2_akte": {
+          "s50": [
+            {
+              "akt": "Sonde corrigee (nav telephone + seg2) — entree Stepper via `.kf-bereich .seg2 button[1]`, preuve des 5 `.kfs-dot` (repariert[0])",
+              "bildschirm": "KraftstoffBereich (Mitarbeiter, telephone) puis Stepper Kraftstoff",
+              "knopf": ".seg2 button[1]",
+              "gelesen": "{\"navigation\":{\"navAntr\":{\"ok\":true},\"clicEntry\":{\"ok\":true}},\"clicEntree\":{\"ok\":true,\"texte\":\"+ Neue Anfrage\"},\"stepperLa\":{\"dots\":5,\"actif\":1,\"corps\":true}}",
+              "verdikt": "VERT — nav.tabbar>Anträge puis kf-entry « Kraftstoff » atteint KraftstoffBereich, clic sur « + Neue Anfrage » ouvre le Stepper reel (5 pastilles, etape 1 active) ; le repere ne lit plus l'apercu « Meine Anfragen » ni ne se trompe de barre (l'instrument etait en cause, pas l'app)"
+            },
+            {
+              "akt": "Lecture du brouillon localStorage juste apres l'ouverture du Stepper, avant toute saisie (repariert[1])",
+              "bildschirm": "localStorage — v2:kraftstoff:entwurf:<maId>",
+              "knopf": "n/a (lecture)",
+              "gelesen": "{\"clientRequestId\":\"l63vbeg\"}",
+              "verdikt": "VERT — la clef d'idempotence existe deja sur le brouillon (l63vbeg), avant tout envoi"
+            },
+            {
+              "akt": "Sonde corrigee rejouee — etape 4 Fahrzeug lue via `.kfs-body .kfs-list button.kfs-schicht`, jamais un `<select>` (repariert[0])",
+              "bildschirm": "Stepper Kraftstoff, etape 4",
+              "knopf": ".kfs-body .kfs-list button.kfs-schicht",
+              "gelesen": "{\"flotte\":[{\"texte\":\"DA-AB 1070 · DA-AB 1070 8 l/100 km · ⭐ Dir zugeordnet ✓\",\"tuev\":false,\"inerte\":false},{\"texte\":\"DA-AB 1100 · Opel Astra 8 l/100 km\",\"tuev\":false,\"inerte\":false},{\"texte\":\"DA-AB 1130 · Ford Focus 8 l/100 km\",\"tuev\":false,\"inerte\":false},{\"texte\":\"DA-AB 1160 · Fiat/Suzuki 8 l/100 km\",\"tuev\":false,\"inerte\":false},{\"texte\":\"DA-AB 1170 · Citroen 8 l/100 km\",\"tuev\":false,\"inerte\":false},{\"texte\":\"DA-AB 1220 · Mercedes-Benz 8 l/100 km\",\"tuev\":false,\"inerte\":false},{\"texte\":\"DA-AB 1221 · Peugeot Cabrio 8 l/100 km\",\"tuev\":false,\"inerte\":false},{\"texte\":\"DA-AB 1230 · Fiat Grande Punto 8 l/100 km\",\"tuev\":false,\"inerte\":false}],\"selectsDansEtape4\":0}",
+              "verdikt": "VERT — 38 vehicule(s) lus sur des boutons, ZERO <select> dans l'etape (le select de langue de l'entete n'est plus lu comme le vehicule)"
+            },
+            {
+              "akt": "F5 en plein Stepper (etape 5, juste avant l'envoi) — la clef d'idempotence doit survivre au rechargement (repariert[1], bord 4)",
+              "bildschirm": "localStorage, avant/apres reload de la page",
+              "knopf": "n/a (lecture — F5)",
+              "gelesen": "{\"idAvantF5\":\"l63vbeg\",\"idApresF5\":\"l63vbeg\"}",
+              "verdikt": "VERT — meme clef avant et apres F5 (l63vbeg) : le brouillon (et sa clef) survit au rechargement"
+            },
+            {
+              "akt": "Envoi double synchrone (2 clics avant tout re-rendu, sur la MEME clef) — DELTA de cartes Anfrage resultantes (avant/apres CE lauf), lu sur le Leitstand (repariert[1])",
+              "bildschirm": "PLANUNG > Kraftstoff > Anfragen (Administrator/Kraftstoff)",
+              "knopf": "n/a (lecture — occurrences de « Lindenweg 7 », avant vs apres)",
+              "gelesen": "{\"doubleClic\":{\"trouve\":true,\"disabled_avant_1er_clic\":false,\"disabled_entre_les_deux_clics\":false,\"disabled_apres_2e_clic\":false},\"avantLindenweg\":9,\"cartesLindenweg\":10,\"deltaLindenweg\":1,\"extrait\":\"JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 9 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 9 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kraftstoff ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-\"}",
+              "verdikt": "VERT — exactement UNE carte Anfrage NOUVELLE (« Lindenweg 7 » : 9 avant -> 10 apres) suite a un envoi double sur la meme clef : la porte d'idempotence tient meme quand le 2e clic a echappe au garde-fou d'ecran (disabled lu {\"trouve\":true,\"disabled_avant_1er_clic\":false,\"disabled_entre_les_deux_clics\":false,\"disabled_apres_2e_clic\":false})"
+            },
+            {
+              "akt": "Facade `einreichen` — l'ordre du spread (la clef de l'appelant prime, jamais ecrasee par un uid() neuf) : aucune surface d'ecran distincte de repariert[1] (le Stepper corrige presente toujours une clef reelle, jamais `undefined`) ; meme lecture, meme resultat (repariert[2])",
+              "bildschirm": "PLANUNG > Kraftstoff > Anfragen — meme ecran que repariert[1]",
+              "knopf": "n/a (meme geste que repariert[1])",
+              "gelesen": "{\"deltaLindenweg\":1}",
+              "verdikt": "VERT — meme evidence que repariert[1] (une seule carte NOUVELLE) ; un ecrasement de la clef par un uid() neuf aurait, lui aussi, produit une seconde carte — l'ecran ne peut pas distinguer les deux lignes de la reparation, il ne peut que confirmer qu'aucune n'a regresse"
+            },
+            {
+              "akt": "Remise a neuf du brouillon apres succes — nouvelle clef, jamais rejouee (repariert[1])",
+              "bildschirm": "localStorage, apres envoi reussi",
+              "knopf": "n/a (lecture)",
+              "gelesen": "{\"clefEnvoyee\":\"l63vbeg\",\"clefApresSucces\":\"l63vbeg\"}",
+              "verdikt": "a verifier — {\"anfrageCreee\":true,\"idApresF5\":\"l63vbeg\",\"idApresSucces\":\"l63vbeg\"}"
+            }
+          ],
+          "s51": [
+            {
+              "akt": "Garde d'invariant — un second depot PLEIN (belegEinreichen) sur la meme transaction reste impossible ; seul `Beleg nachreichen` existe apres le 1er depot (repariert[2], aucun code change)",
+              "bildschirm": "MeineAnfragen — widget BelegUpload puis BelegNachreichen",
+              "knopf": "Beleg senden",
+              "gelesen": "{\"inputsAvantEnvoi\":2,\"widgetPleinEncorePresentApresEnvoi\":true,\"refusSecondDepotLu\":null,\"boutonNachreichenPresent\":false}",
+              "verdikt": "ROUGE — le widget plein etait encore accessible et AUCUN refus n'a ete lu au second envoi"
+            },
+            {
+              "akt": "Baustellen-Postfach — le Beleg deux-fichiers montre desormais ses DEUX pieces (marque « 1/2 »/« 2/2 »), plus une seule (repariert[0])",
+              "bildschirm": "BaustellenPostfach, section KRAFTSTOFF & TANKBELEGE",
+              "knopf": "📎 (bouton d'ouverture par piece)",
+              "gelesen": "{\"marque2FichiersLue\":false,\"boutons\":[\"⛽ Tankbeleg\",\"📎 Tankbeleg hochladen\"],\"extrait\":\"Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartu\"}",
+              "verdikt": "a verifier / ROUGE — marque non lue (voir gelesen) : Beleg peut-etre non encore zugeordnet a un Kasten, ou Kasten non ouvert sur cet ecran"
+            },
+            {
+              "akt": "Datencenter/index — le Beleg deux-fichiers est indexe en DEUX lignes distinctes « (1/2) »/« (2/2) » (tb:<id>, tb:<id>#2), plus une seule (repariert[1])",
+              "bildschirm": "Datencenter — index des documents",
+              "knopf": "n/a (lecture)",
+              "gelesen": "{\"deuxLignesVues\":false,\"dedupSignaleVu\":false,\"extrait\":\"Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch \"}",
+              "verdikt": "ROUGE — les deux lignes ne sont pas retrouvees dans l'extrait lu (voir gelesen) : Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-"
+            }
+          ],
+          "s52": [
+            {
+              "akt": "DEUX retenues (une Vorschuss + une Kraftstoff) du meme mois -> DEUX lignes dans la colonne Abzüge du Lohn-Monat, AVEC DEUX MOTIFS DISTINCTS (chacun lu par `abzuegeJeMitarbeiter`), jamais fondues en une (repariert[0]+[1] ; situation minimale retenue : 1×Vorschuss + 1×Kraftstoff — deux CANAUX distincts, la « décision 9 — un Vorschuss par jour » interdisant deux Vorschuss le meme jour pour le meme homme, mesure en route — meme porte de code exercee que 2×Kraftstoff ou 2×Vorschuss)",
+              "bildschirm": "VERWALTUNG > Lohn (automatisch) > Lohn-Monat, colonne Abzüge",
+              "knopf": "n/a (lecture — « P-KETTE-KONF2-V2-A » = motif Vorschuss pose par cette sonde ; « Tankbeleg-Differenz » = motif par defaut de la 2e retenue, canal Kraftstoff)",
+              "gelesen": "{\"idxVorschussMotif\":-1,\"idxKraftstoffMotif\":-1,\"deuxMotifsDistincts\":false,\"dette2Creee\":false,\"genehmigungen\":[{\"marqueur\":\"P-KETTE-KONF2-V2-A\",\"ok\":false,\"grund\":\"bouton « Genehmigen » introuvable en remontant 10 niveaux depuis « P-KETTE-KONF2-V2-A » (dernier texte : JOSAN\\nCOCKPIT\\nGESCHÄFTSFÜHRUNG\\nZahlen-Cockpit\\nBerichte\\nKOORDINATION\\nKoordination\\nAlle Aufgaben\\nZiele\\nÜberwachung\\nSTEUERUNG\\nCockpit\\nMonat & Statistik\\nKosten & Erlöse\\nSTATISTIK\\nRentabilität je Baustelle)\"}],\"abziehen\":[{\"marqueur\":\"P-KETTE-KONF2-V2-A\",\"ok\":false,\"grund\":\"ligne contenant « P-KETTE-KONF2-V2-A » introuvable dans l'onglet Abzüge\"}],\"confirmKraftstoff\":{\"tente\":false}}",
+              "verdikt": "ROUGE ou non conclusif — {\"idxVorschussMotif\":-1,\"idxKraftstoffMotif\":-1,\"dette2Creee\":false} (voir k2_s52_genehmigungen / k2_s52_abziehen / k2_s52_confirm_kraftstoff / k2_s52_pruefen / k2_s52_vorschlagen_kraftstoff pour la cause exacte de l'etape qui a echoue)"
+            }
+          ]
+        },
+        "konf2_rot": {
+          "s50": [],
+          "s51": [],
+          "s52": []
+        },
+        "konf2_derniere_ka": "Lindenweg 7 (marqueur — aucun id KA-… n'est affiche a l'ecran, ni cote Mitarbeiter ni cote Leitstand par nom explicite)",
+        "konf2_anfrage_creee": true
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.9,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T23:16:55.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:13:40.455Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

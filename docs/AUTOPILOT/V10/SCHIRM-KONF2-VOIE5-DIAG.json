@@ -1,0 +1,177 @@
+{
+  "joue_le": "2026-09-05T23:41:33.296Z",
+  "rapport": "SCHIRM-KONF2-VOIE5-DIAG.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5 --filtre zz-voie5-diag-tiles",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "zz-voie5-diag-tiles",
+      "origine": "diagnostic ponctuel voie5 — pourquoi PROTOKOLL n'apparait plus apres la tuile couronne",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "diag : 14 tuiles trouvees"
+        },
+        {
+          "ok": false,
+          "phrase": "diag : PROTOKOLL ABSENT — groupes lus : [\"ZARZĄD\",\"KOORDYNACJA\",\"STEROWANIE\",\"STATYSTYKA\",\"PLANOWANIE\\n58\",\"KOMUNIKACJA\\n6\",\"MOJE ZADANIA\",\"ZAKWATEROWANIE I PRZEJAZDY\",\"FLOTA\",\"PERSONEL & KOSZTY\",\"ADMINISTRACJA\",\"ZARZĄDZANIE PROJEKTAMI\",\"DZIENNIK\",\"SYSTEM\",\"ZESPÓŁ\",\"WIDOK PRACOWNIKA\\n›\"]"
+        }
+      ],
+      "mesures": {
+        "diag_tuiles": [
+          {
+            "icone": "👑",
+            "role": "Administrator",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 0ms;\"><span class=\"pw-ic\">👑</span><span class=\"pw-txt\"><span class=\"pw-role\">Administrator</span></span></button>"
+          },
+          {
+            "icone": "📊",
+            "role": "Statystyk",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 55ms;\"><span class=\"pw-ic\">📊</span><span class=\"pw-txt\"><span class=\"pw-role\">Statystyk</span><span class=\"pw-desc\">Rentowność na plac budowy · Alokacj"
+          },
+          {
+            "icone": "📦",
+            "role": "Gospodarka materiałowa",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 110ms;\"><span class=\"pw-ic\">📦</span><span class=\"pw-txt\"><span class=\"pw-role\">Gospodarka materiałowa</span><span class=\"pw-desc\">tylko materiał tygodn"
+          },
+          {
+            "icone": "✅",
+            "role": "Zarządzanie LN",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 165ms;\"><span class=\"pw-ic\">✅</span><span class=\"pw-txt\"><span class=\"pw-role\">Zarządzanie LN</span><span class=\"pw-desc\">Sprawdzaj rekordy wydajności i"
+          },
+          {
+            "icone": "🚐",
+            "role": "Flota",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 220ms;\"><span class=\"pw-ic\">🚐</span><span class=\"pw-txt\"><span class=\"pw-role\">Flota</span><span class=\"pw-desc\">Lista pojazdów · Przydział Auto↔MA · T"
+          },
+          {
+            "icone": "⛽",
+            "role": "Paliwo",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 275ms;\"><span class=\"pw-ic\">⛽</span><span class=\"pw-txt\"><span class=\"pw-role\">Paliwo</span><span class=\"pw-desc\">Zapytania o paliwo · Paragony i rachun"
+          },
+          {
+            "icone": "💶",
+            "role": "Księgowość płac",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 330ms;\"><span class=\"pw-ic\">💶</span><span class=\"pw-txt\"><span class=\"pw-role\">Księgowość płac</span><span class=\"pw-desc\">Lista płac i stawki godzinow"
+          },
+          {
+            "icone": "💼",
+            "role": "Zarząd",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 385ms;\"><span class=\"pw-ic\">💼</span><span class=\"pw-txt\"><span class=\"pw-role\">Zarząd</span><span class=\"pw-desc\">pełny dostęp (jak master)</span></spa"
+          },
+          {
+            "icone": "🎯",
+            "role": "Lider zespołu",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 440ms;\"><span class=\"pw-ic\">🎯</span><span class=\"pw-txt\"><span class=\"pw-role\">Lider zespołu</span><span class=\"pw-desc\">Koordynacja · Przydzielaj i mo"
+          },
+          {
+            "icone": "🧭",
+            "role": "Kierownictwo operacyjne",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 495ms;\"><span class=\"pw-ic\">🧭</span><span class=\"pw-txt\"><span class=\"pw-role\">Kierownictwo operacyjne</span><span class=\"pw-desc\">Kokpit · Planowanie "
+          },
+          {
+            "icone": "🏠",
+            "role": "Zakwaterowanie",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 550ms;\"><span class=\"pw-ic\">🏠</span><span class=\"pw-txt\"><span class=\"pw-role\">Zakwaterowanie</span><span class=\"pw-desc\">Zakwaterowanie · obłożenie i "
+          },
+          {
+            "icone": "🚗",
+            "role": "Wspólne przejazdy",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 605ms;\"><span class=\"pw-ic\">🚗</span><span class=\"pw-txt\"><span class=\"pw-role\">Wspólne przejazdy</span><span class=\"pw-desc\">Proponuj i potwierdzaj wsp"
+          },
+          {
+            "icone": "📐",
+            "role": "Kierownik projektu",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 660ms;\"><span class=\"pw-ic\">📐</span><span class=\"pw-txt\"><span class=\"pw-role\">Kierownik projektu</span><span class=\"pw-desc\">Projekty na klienta/numer"
+          },
+          {
+            "icone": "🪪",
+            "role": "Administracja",
+            "html": "<button class=\"pw-tile\" style=\"animation-delay: 715ms;\"><span class=\"pw-ic\">🪪</span><span class=\"pw-txt\"><span class=\"pw-role\">Administracja</span><span class=\"pw-desc\">Dokumentacja pracownicza (w ty"
+          }
+        ],
+        "diag_clic_couronne": true,
+        "diag_groupes_apres_clic": [
+          "ZARZĄD",
+          "KOORDYNACJA",
+          "STEROWANIE",
+          "STATYSTYKA",
+          "PLANOWANIE\n58",
+          "KOMUNIKACJA\n6",
+          "MOJE ZADANIA",
+          "ZAKWATEROWANIE I PRZEJAZDY",
+          "FLOTA",
+          "PERSONEL & KOSZTY",
+          "ADMINISTRACJA",
+          "ZARZĄDZANIE PROJEKTAMI",
+          "DZIENNIK",
+          "SYSTEM",
+          "ZESPÓŁ",
+          "WIDOK PRACOWNIKA\n›"
+        ],
+        "diag_corps_apres_clic": "JOSAN\nCOCKPIT\nZARZĄD\nPanel liczbowy\nRaporty\nKOORDYNACJA\nKoordynacja\nWszystkie zadania\nCele\nNadzór\nSTEROWANIE\nPanel\nMiesiąc & statystyka\nKoszty & przychody\nSTATYSTYKA\nRentowność budowy\nPrzypisanie kosztów\nModel kosztów\nAnaliza deficytu\nPLANOWANIE\n58\nPlan tygodnia\nPrzegląd tygodni\nBilans tygodnia\nSkrzynka budowy\nCentrum danych\nPaliwo\n8\nSprzęt\nSprzęt QR\nKarty pracy\n50\nNotatka & odpowiedź\nKOMUNIKACJA\n6\nWhatsApp\nPotwierdzenia\n4\nWykonanie\nWiadomości\nWnioski\n2\nNieobecności\nMOJE ZADANIA\nMoje zadania\nZAKWATEROWANIE I PRZEJAZDY\nZakwaterowanie\nWspólne przejazdy\nFLOTA\nLista pojazdów\nPojazd ↔ pracownik\nProtokoły przekazania\nSkrzynka pocztowa pojazdu\nPrawa jazdy\nADAC\nPrzegląd & serwis\nZdarzenia\nTrasy pojazdu\nUbezpieczenie\nKoszty pojazdów\nPERSONEL & KOSZTY\nDokumenty & uprawnienia\nSzkolenia\nUrlop\nPotwierd"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T00:39:41.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T23:39:14.264Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

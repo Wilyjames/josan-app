@@ -23,7 +23,10 @@ import { useVerwaltung } from "../hooks.js";
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
 import RueckwegKnopf from "./RueckwegKnopf.jsx";
 import BestaetigungenTab from "./BestaetigungenTab.jsx";
-import { VERWALTUNG_RUECKWEG_ROLLEN } from "../repository.js";
+import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js";
+// S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
+// appartient : écrit une seule fois, ici seulement lu.
+import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
@@ -34,7 +37,7 @@ import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
-  dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel,
+  dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel, sperrGruendeText,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
@@ -130,8 +133,26 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                   {...klickbar(() => setMaId(m.id))}>
                   <div className="kf-item-h"><b className="kf-item-t">👤 {m.name}</b>
                     <span className="kf-chip rot">{tt("gesperrt")}</span></div>
-                  <div className="kf-item-g">🔒 {m.gruende.map((g) => g.typName
-                    + (g.fehlt ? ` (${tt("fehlt")})` : g.pruef ? ` (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})` : ` (${tt("abgelaufen")})`)).join(" · ")}</div>
+                  {/* ============================================================
+                      05.09.2026 · S24 (CONFIRMATION KONF2) — CE RADAR DISAIT LE
+                      TYPE, JAMAIS DEPUIS QUAND.
+
+                      La mesure terrain du 05.09 a LU ici, mot pour mot :
+                      « 🔒 Ausbildungs- & FIT-Zertifikate (abgelaufen) ·
+                      Bahnarzt-Untersuchung (fehlt) · … » (24.json, acte 2). Le
+                      type y est — la DATE, non. Doctrine S35 : « le motif dit
+                      le type ET DEPUIS QUAND » ; sans elle, « abgelaufen » ne
+                      distingue pas un retard d'un jour d'un papier mort depuis
+                      deux ans, et la Verwaltung ne sait pas par où commencer.
+                      L'`ablaufAm` voyage pourtant dans `gruende` depuis le
+                      04.09 : c'est cette phrase-ci qui le jetait.
+
+                      Une phrase recopiée est une phrase qui divergera : elle
+                      vient désormais de `sperrGrundText`, chez `maPlanbar` —
+                      la MÊME que le refus de la porte de la paie et que le
+                      bandeau du Lohn-Monat.
+                      ============================================================ */}
+                  <div className="kf-item-g">🔒 {sperrGruendeText(m.gruende)}</div>
                 </div>
               ))}
             </div>
@@ -527,9 +548,46 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
   const [fnText, setFnText] = useState(fn.join(", "));
   const [form, setForm] = useState(null);
 
+  // n°410-suite (K-0199) : pendant un vrai 401, le formulaire se fermait et le
+  // toast disait « gespeichert » — la file avait RETENU l'écriture (n°404). Le
+  // storage ne jette pas (rien n'est perdu) ; l'écran, lui, doit le savoir.
+  //
+  // 06.09.2026 · S41 (confirmation KONF2) — TROIS CHOSES CHANGENT ICI.
+  //  ① LE GARDE S'APPLIQUE AUX QUATRE GESTES, plus seulement à deux. Mesuré au
+  //    banc : `funktionenSetzen` et `dokumentLoeschen` n'écrivent QUE
+  //    `state:verwaltung`, `sSet` ne jette PAS sur une session morte — l'écran
+  //    disait donc « ✓ Funktionen gespeichert » et « Dokument entfernt » pour
+  //    des écritures restées en file. Or les Funktionen PILOTENT `planbar` :
+  //    retirer « 150 SA » à un homme le sort de ses Schichten. Le retrait, lui,
+  //    envoyait en plus sa cloche au porteur du document (`melde`).
+  //  ② IL NE PARLE QUE DE *SON* GESTE. Une saisie garée AVANT — une
+  //    Personalakte retenue par la session morte de tout à l'heure, qui par le
+  //    n°404 n'en repartira pas seule — répondait « oui » à la question posée
+  //    à l'ÉTAT de la file, et faisait crier ⛔ sur un enregistrement RÉUSSI,
+  //    dont le `return` sautait alors `setFnEdit(false)` / `setForm(null)`.
+  //  ③ IL NOMME LA CAUSE QU'IL A LUE. `wartetAufBestaetigung` vaut vrai pour
+  //    les trois motifs de `HALTEGRUENDE` ; la phrase n'en nommait qu'un.
+  // La règle est écrite une seule fois dans la maison (`kollisionsText.js`,
+  // ②bis) ; ici on la lit.
+  const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
+  const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS);
+  const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
+  /** La phrase à montrer si CE geste a été retenu, sinon "". La session morte
+   *  garde SA phrase — elle seule nomme le bandeau où « Prüfen & senden »
+   *  attend (S41) ; les deux autres motifs prennent la leur, déjà écrite et
+   *  déjà traduite : un refus du serveur n'est pas une session à rouvrir. */
+  const zurueckgehalten = (vorher) => {
+    const e = neuZurueckgehalten(ausstehendeSchreibungen(), AUSSTAND_KEYS, vorher);
+    if (!e) return "";
+    return e.grund === "sitzung" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund);
+  };
+
   const speichernFn = async () => {
     const arr = fnText.split(",").map((s) => clean(s)).filter(Boolean);
+    const vorher = stempelNehmen();
     await vw.funktionenSetzen(maId, arr);
+    const wort = zurueckgehalten(vorher);
+    if (wort) { toast && toast("⛔ " + wort, "err"); return; }
     toast && toast("✓ " + tt("Funktionen gespeichert"));
     setFnEdit(false);
   };
@@ -542,12 +600,6 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
   // tour de pile la traversent. La garde est un ref, synchrone ; l'état ne
   // sert qu'au rendu du bouton.
   const dokLaeuft = useRef(false);
-  // n°410-suite (K-0199) : pendant un vrai 401, le formulaire se fermait et le
-  // toast disait « gespeichert » — la file avait RETENU l'écriture (n°404). Le
-  // storage ne jette pas (rien n'est perdu) ; l'écran, lui, doit le savoir.
-  const zurueckgehalten = () => ausstehendeSchreibungen()
-    .some((x) => x.wartetAufBestaetigung && (x.key === "state:verwaltung" || x.key === "state:personalakte"));
-  const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
   const speichernDok = async () => {
     // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
     // ete choisi : un document sans type nomme est un document range au
@@ -559,9 +611,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     if (dokLaeuft.current) return;
     dokLaeuft.current = true;
     setDokBusy(true);
+    const vorher = stempelNehmen();
     try {
       await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });
-      if (zurueckgehalten()) { toast && toast("⛔ " + tt(NICHT_GESENDET), "err"); return; }
+      const wort = zurueckgehalten(vorher);
+      if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       toast && toast("✓ " + tt("Dokument gespeichert"));
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -577,7 +631,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     // 05.09.2026, S39 — l'écran NOMME qui retire. Le nom était là, dans les
     // props, et il ne partait pas : la ligne de Verlauf du retrait restait
     // anonyme là où le retour, lui, était signé depuis le 04.09.
+    const vorher = stempelNehmen();
     await vw.dokumentLoeschen(id, { akteur });
+    // S41 : un retrait resté en file n'a rien retiré — et il a pourtant fait
+    // partir la cloche au porteur de la pièce. L'écran ne dit plus « entfernt »
+    // pour une écriture que la session morte a gardée.
+    const wort = zurueckgehalten(vorher);
+    if (wort) { toast && toast("⛔ " + wort, "err"); return; }
     toast && toast(tt("Dokument entfernt"));
   };
 
@@ -602,9 +662,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
         if (!a.ok) return;
         notiz = a.text;
       }
+      const vorher = stempelNehmen();
       await vw.dokumentPruefen({ id: d.id, status,
         akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung", notiz });
-      if (zurueckgehalten()) { toast && toast("⛔ " + tt(NICHT_GESENDET), "err"); return; }
+      const wort = zurueckgehalten(vorher);
+      if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       toast && toast("✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1624,7 +1686,15 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
       const prep = await prepFile(f);
       const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
       await saveFile(dateiId, prep);
-      setForm({ ...form, dateiId, fname: prep.name });
+      // 05.09.2026, S39 (confirmation KONF2) — LA PIÈCE JOINTE EFFAÇAIT LE
+      // CHOIX. `setForm({ ...form, … })` recopiait le formulaire tel qu'il
+      // était AU MOMENT DU CLIC 📎 : entre-temps `prepFile` compresse et
+      // `saveFile` écrit (une photo de certificat, c'est long), et le
+      // Mitarbeiter ou le Dokumenttyp choisi PENDANT ce temps repartait à
+      // vide — sans un mot, le bouton « Speichern » se refermant tout seul
+      // (S21). Sur l'écran Art. 9, c'est le choix du destinataire qu'on
+      // perdait. La mise à jour part de l'état COURANT.
+      setForm((f0) => (f0 ? { ...f0, dateiId, fname: prep.name } : f0));
       toast && toast("✓ " + tt("Datei angehängt") + ": " + prep.name);
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);

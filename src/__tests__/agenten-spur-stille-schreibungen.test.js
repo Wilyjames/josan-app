@@ -183,8 +183,19 @@ describe("SPUR · A10 — une suppression sans proces verbal", () => {
   // On vise desormais l'implementation kv, celle qui ecrit.
   it("SAIN — fuhrpark.loeschen inventorie les SEPT collections qu'il emporte et le dit au Verlauf", () => {
     const SRC = NETT(readFileSync(`${MODULE_DIR}fuhrpark/repository.js`, "utf8"));
-    const start = SRC.search(/^ {2}async loeschen\(id, akteur\) \{/m);
+    // 06.09.2026 — L'ANCRE NE COMPTE PLUS LES PARAMÈTRES, ELLE RECONNAÎT LA
+    // FONCTION. Elle exigeait la signature EXACTE `(id, akteur)` ; la porte a
+    // reçu ses options (`{ rolle, schreibRechte }`) et le banc s'est éteint
+    // sur une réparation qui ne le concerne pas — il aurait crié « introuvable »
+    // en laissant passer une suppression réellement muette. Ce qu'il doit
+    // distinguer, c'est l'IMPLÉMENTATION (celle qui écrit) de la FAÇADE (une
+    // ligne, `return kv.loeschen(…)`) : c'est cela qu'on lit, et non la
+    // longueur d'une liste d'arguments.
+    const start = [...SRC.matchAll(/^ {2}async loeschen\(id, akteur[^\n]*\) \{/gm)]
+      .map((m) => m.index)
+      .find((i) => !/return kv\.loeschen/.test(SRC.slice(i, i + 200)));
     expect(start, "l'implementation kv de fuhrpark.loeschen est introuvable").toBeGreaterThan(-1);
+    expect(start, "…et ce n'est pas la façade qu'on lit").not.toBeUndefined();
     const corps = SRC.slice(start);
     const bis = corps.slice(0, corps.indexOf("\n  },") + 4);
     // Ce que la fonction emporte : zuordnungen, ereignisse, kfzKosten,

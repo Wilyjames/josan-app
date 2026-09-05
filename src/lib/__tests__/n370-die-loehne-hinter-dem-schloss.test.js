@@ -36,6 +36,12 @@ const SD_VOLL = {
   loehne: { m1: { std: 18.5 }, m2: { std: 21 } },
   zuschlaege: { regeln: [{ id: "z1", proz: 25 }], feiertage: ["01.01."] },
   funktionsZusaetze: { 150: 2.5 },
+  // 05.09.2026 · BEFUND LNS-005 — le régime du VMA est un réglage de PAIE (il
+  // décide si 14,00 €/jour se VERSENT), donc il passe derrière la MÊME serrure
+  // que les taux et les Zuschläge : `LOHN_FELDER` le porte depuis ce jour, et
+  // ce jeu d'essai — qui vérifie que la part paie se sépare ENTIÈREMENT du
+  // blob — doit le porter aussi, sinon il ne prouverait plus rien de lui.
+  vma: { modus: "hinweis", satz: 14, schwelle: 8, gueltigAb: "" },
 };
 
 const frisch = () => JSON.parse(JSON.stringify(SD_VOLL));

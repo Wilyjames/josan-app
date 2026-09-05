@@ -15,7 +15,7 @@
 //  personne, période, recherche), archives dépliables, export CSV.
 //  Lecture SEULE — un journal ne se corrige pas.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js";
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
@@ -39,6 +39,10 @@ import { konsequenzen, mitKorrekturen, istKorrektur,
 // L'écran ne compose plus l'entrée lui-même : il pose la question et rend
 // le refus, mot pour mot.
 import { verlaufRepository } from "../repository.js";
+// 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
+// la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
+// enfin le RECOMPTER, et non le lire dans le code source.
+import { verlaufCsvText } from "../csv.js";
 // 03.09.2026 · K-1676 — le nom lisible d'une action (table + familles).
 import { aktionLabel as aktionText } from "../aktionen.js";
 
@@ -285,11 +289,20 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // bouton se ferme pendant l'écriture ; la porte, elle, refuse le doublon
   // même si le clic passe deux fois (un bouton grisé n'est pas un refus).
   const [korrLaeuft, setKorrLaeuft] = useState(false);
+  // 05.09.2026 (KONF2) — ET UNE `ref`, PARCE QU'UN ÉTAT REACT ARRIVE TROP
+  // TARD. `setKorrLaeuft(true)` ne change rien AVANT le rendu suivant : deux
+  // clics du même battement lisent la même fermeture, donc `korrLaeuft ===
+  // false` tous les deux, et partent tous les deux. Une `ref` change à
+  // l'instant. C'est la moitié écran de la garde ; l'autre moitié (la
+  // mémoire des gestes en vol) est à la PORTE, parce qu'un écran ne garde
+  // rien — mesuré au banc `agenten-konf2-S18-doppelklick-und-csv.test.js` ①.
+  const korrLaeuftRef = useRef(false);
   const korrSchliessen = () => { setKorrFuer(null); setKorrGrund(""); setKorrRichtig(""); };
   // Un journal de domaine se LIT : la correction reste à ceux qui voient tout.
   const darfKorrigieren = !erlaubt;
   const korrigieren = async (e) => {
-    if (korrLaeuft) return;
+    if (korrLaeuftRef.current) return;
+    korrLaeuftRef.current = true;
     setKorrLaeuft(true);
     try {
       const r = await verlaufRepository.richtigstellen({
@@ -302,7 +315,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       const frisch = await verlaufListe();
       setAlle(Array.isArray(frisch) ? frisch : []);
     } catch (err) { toast && toast(tt(err.message || "Fehlgeschlagen"), "err"); }
-    finally { setKorrLaeuft(false); }
+    finally { korrLaeuftRef.current = false; setKorrLaeuft(false); }
   };
 
   // Les domaines viennent des DONNÉES — un nouveau module apparaît tout seul.
@@ -340,29 +353,22 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     return out;
   }, [gefiltert, limit]);
 
+  // 05.09.2026 (KONF2) · S18 — L'EN-TÊTE, L'ORDRE ET LA COLONNE VIVENT
+  // MAINTENANT DANS `../csv.js`. Ils vivaient ici, dans une fonction
+  // qu'aucun banc ne peut appeler (la vue ne montre ses données qu'après
+  // deux effets asynchrones), et la seule preuve possible était « code lu » —
+  // ce que la confirmation KONF2 a refusé de compter pour vert. L'écran
+  // garde toute SA mise en forme : il rend les neuf premières cellules,
+  // exactement comme avant. La dixième — la marque de Richtigstellung — et
+  // l'ORDRE DU TEMPS sont désormais recomptés sur le texte du fichier.
   const csvExport = () => {
-    const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
-    const kopf = ["Zeitpunkt", "Bereich", "Aktion", "Person", "Rolle", "Vorher", "Nachher", "Grund", "Bezug",
-      // 05.09.2026 · S18 — LA COLONNE QUI MANQUAIT. « les deux lignes
-      // exportées : ligne fausse PUIS correction ». Sans elle, le fichier
-      // remis à un contrôleur montre deux lignes dont rien ne dit que la
-      // première a été démentie et que la seconde la dément.
-      "Richtigstellung"];
-    // S18 — L'EXPORT SE LIT DANS L'ORDRE DU TEMPS, l'écran non. `verlaufListe`
-    // rend le plus récent d'abord, ce qui est juste pour un écran qu'on
-    // parcourt et faux pour une pièce d'archive : le CSV sortait la
-    // correction AVANT la ligne qu'elle corrige. On trie une COPIE — l'ordre
-    // affiché ne bouge pas d'une ligne.
-    const chrono = [...gefiltert].sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
-    const zeilen = chrono.map((e) => [berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
-      personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", personText(e.vorher), personText(e.nachher), e.grund,
+    downloadText(`Verlauf_${heuteIso()}.csv`, verlaufCsvText(gefiltert, (e) => [
+      berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
+      personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",
+      personText(e.vorher), personText(e.nachher), e.grund,
       // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
       bezugText(e),
-      // S18 — la marque, dans les deux sens : la ligne démentie et celle qui dément.
-      e.korrigiertDurch ? tt("später korrigiert")
-        : (istKorrektur(e).korrektur ? tt("Korrektur einer früheren Eintragung") : "")]);
-    downloadText(`Verlauf_${heuteIso()}.csv`,
-      [kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n"));
+    ]));
     toast && toast("✓ " + tt("Verlauf exportiert"));
   };
 

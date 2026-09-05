@@ -1,0 +1,48 @@
+{
+  "nr": "S48",
+  "titre": "Der Fahrer verliert am Mittwoch seinen Schein",
+  "mesureur": "Sonnet, KONF2 voie1, 2026-09-05/06",
+  "source_fix": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/48.fix.json",
+  "ordre": "Ordre de Wilfrid (05.09, 19h30/19h50) : confirmation a l'ecran des seules lignes repariert[], scenario NON rejoue.",
+  "sonde": "scripts/v10/schirm/proben/s48-konf2-voie1.schirm.mjs (rejoue _s48-action-voie3.mjs + _s48-restore-voie3.mjs ; navigation corrigee vers FUHRPARK > Übergabe-Protokolle pour repariert[1])",
+  "verdikt": "VERT",
+  "motif": "Les trois lignes repariert[] a surface d'ecran (0, 1, 2) sont VRAIES a l'ecran, lues mot pour mot dans le format attendu (jamais l'ISO brut). repariert[3] (fahrbereitAm/fgAktualitaet) est LU non modifie par le correcteur, sans surface d'ecran jouable sans reconstruire un equipage au 10.09 — ce que Wilfrid exclut pour ce passage : kein Bildschirm, ne compte ni pour ni contre. repariert[4] (Sonde korrigiert) est verifiee : la sonde isole desormais l'<option> du conducteur dans le DOM et lit son libelle exact, sans jamais retomber sur un ⛔ voisin.",
+  "akte": [
+    {
+      "akt": "repariert[0] — colonne « Gültig bis » du FuehrerscheinPanel rendue en clair (DD.MM.AAAA), jamais en ISO brut",
+      "bildschirm": "FUHRPARK > Führerscheine, ligne de P-MA-BRAUN",
+      "knopf": "lecture directe de la ligne apres saisie du permis (Klasse B, D-4471-88, gültig bis 2029-03-12)",
+      "gelesen": "« P-MA-BRAUN (Kai Braun) D-4471-88 B 12.03.2029 GÜLTIG — ✎ » — date en clair DD.MM.AAAA, aucune trace de « 2029-03-12 » (ISO) dans la cellule.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "repariert[1] — FahrzeugProtokollSheet (art=\"uebernahme\") refuse avec « Führerschein abgelaufen seit JJ.MM.AAAA », jamais l'ISO",
+      "bildschirm": "FUHRPARK > Übergabe-Protokolle (fzprotokoll — l'ecran exact du bouton « 📝 Protokoll unterschreiben », distinct de « Auto ↔ Mitarbeiter »/fzzuord), sheet Übernahme, vehicule P-FZ-HAN-JS-412, Mitarbeiter=« P-MA-BRAUN (Kai Braun) »",
+      "knopf": "📝 Protokoll unterschreiben -> ➡ Übernahme -> champ Mitarbeiter (input[list=fz-prot-ma]) rempli avec le permis pose EXPIRE (15.08.2026, geste temporaire, restaure ensuite a 12.03.2029)",
+      "gelesen": "« 🪪 Führerschein: Führerschein abgelaufen seit 15.08.2026 — Übernahme nicht möglich · Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen. » — mot allemand + date claire DD.MM.AAAA, zero occurrence ISO dans tout le texte du sheet.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "repariert[2] — meme famille sur le meme ecran : toast de refus fsMelden (tuZuordnen refuse a la porte) dit la date en clair",
+      "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter, carte du vehicule dont le select de conducteur porte Braun",
+      "knopf": "select « Aktueller Fahrer (sofort) » -> choix de l'option Braun (permis toujours expire a ce point du geste)",
+      "gelesen": "toast : « P-MA-BRAUN (Kai Braun) · Führerschein abgelaufen seit 15.08.2026 — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen. » — mot pour tt(), date nue en clair, aucun ISO.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "repariert[3] — fahrbereitAm/fgAktualitaet (§14) : la date jugee est celle du trajet, pas celle de la saisie — LU non modifie par le correcteur",
+      "bildschirm": "aucun (exigerait un equipage P-FG-* pose au 10.09, futur — construire cette situation reviendrait a rejouer le scenario, exclu par Wilfrid 19h50 pour ce passage)",
+      "knopf": "—",
+      "gelesen": "preuve donnee uniquement par le banc cite dans 48.fix.json (agenten-szenario-s48 etage 3, cellules 11-14) ; aucun code d'application n'a change de ce cote.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[4] — Sonde korrigiert — wieder gespielt : optionDesFahrers isole l'<option> du conducteur DANS LE DOM (plus de proximite de caracteres sur un texte aplati)",
+      "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter, 109 selects de conducteur",
+      "knopf": "_s48-action-voie3.mjs — optionDesFahrers(page, \"Braun\") avant/apres pose du permis valide (12.03.2029) puis expire (09.09.2026)",
+      "gelesen": "permis valide : libelle lu « P-MA-BRAUN (Kai Braun) » (marque=false) ; le 05.09 (avant l'echeance du 09.09) : libelle lu « ⏳ P-MA-BRAUN (Kai Braun) — läuft in 3 Tagen ab » (marque=false, coherent — le permis n'expire pas encore ce jour-la) — deux lectures coherentes, aucun ⛔ d'une option voisine mal attribue.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": []
+}

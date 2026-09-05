@@ -167,7 +167,15 @@ export function aktionenBalayen(wurzel) {
     // fichier est concerné et il est nommé EN DUR — comme les deux fichiers de
     // semis du garde des six langues : une exception large et muette est ce
     // qu'il faut éviter, une exception nommée saute aux yeux.
-    if (/(?:^|\/)lib\/verlauf\.js$/.test(rel(f))) {
+    // 05.09.2026 (nuit) · S18 KONF2 — LE SECOND FICHIER QUI NOMME SANS ÉCRIRE.
+    // `modules/verlauf/baustellenName.js` ne fait pas l'écriture : il rend
+    // l'ENTRÉE (les trois actes du nom d'une Baustelle), et c'est App.jsx qui
+    // la passe à `logEreignis(eintrag)` — une variable, donc aucun littéral
+    // dans la parenthèse de la porte. Même situation que `lib/verlauf.js`
+    // ci-dessus, et même remède : le fichier est nommé EN DUR. La règle est
+    // sortie du composant précisément pour qu'un banc puisse la jouer ; il ne
+    // faut pas que ce déménagement rende ses codes invisibles au balayage.
+    if (/(?:^|\/)(?:lib\/verlauf|modules\/verlauf\/baustellenName)\.js$/.test(rel(f))) {
       for (const m of src.match(/aktion\s*:\s*["'][^"']+["']/g) || []) ernten(m, f);
     }
     for (const [nom, rang] of Object.entries(EMETTEUR_POSITION)) {

@@ -1,0 +1,99 @@
+{
+  "nr": "S15",
+  "titre": "Export unter Beschuss: Loeschung, Konkurrenz, Sprache — CONFIRMATION KONF2 (voie5)",
+  "verdikt": "ROUGE",
+  "motif": "Sur les QUATRE lignes repariert[] de 15.fix.json (2026-09-05), UNE (4) est kein Bildschirm (banc pur) et TROIS (1)(2)(3) — « LE COEUR DU FIX » — n'ont PAS pu etre confirmees VRAIES a l'ecran ce passage, malgre une tentative reelle et documentee sur quatre rondes. Aucun acteur reel n'a ete substitue a aucun moment (doctrine tenue). CE QUI A ETE FAIT : (a) semis d'un acteur DEDIE P-KETTE-S15-K2 (Stammdaten, Vertrag Vollzeit, StKl 1, Grundlohn 14,00 €/h — VERT, pose reelle a l'ecran) ; (b) depot REEL, via PERSONAL & KOSTEN > Dokumente & Scheine (role Verwaltung), des 6 types de documents que le catalogue exige pour la fonction 100 SI — Bahnarzt-Untersuchung, Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein et Psychologische Untersuchung genuinement enregistres (5/6, confirmes un par un par le formulaire Speichern) ; « Ausbildungs- & FIT-Zertifikate » n'a JAMAIS ete accepte malgre 2 tentatives (cause non elucidee : soit ce type exige un champ que le formulaire minimal date-seule ne satisfait pas, soit un probleme de correspondance d'option — a investiguer par la prochaine main qui touche ce witness) ; (c) DECOUVERTE IMPORTANTE, non anticipee : la porte de planification (darfEingeplantWerden) n'exige pas seulement la PRESENCE d'un document Pflicht mais aussi son statut « geprüft » (verifie) — le toast du dernier essai le dit noir sur blanc : « Bahnarzt-Untersuchung (noch nicht kontrolliert), Aufenthaltstitel (noch nicht kontrolliert), Arbeitserlaubnis (noch nicht kontrolliert), Prüfungsschein (noch nicht kontrolliert), Psychologische Untersuchung (noch nicht kontrolliert), Ausbildungs- & FIT-Zertifikate (fehlt) » — une 3e etape (marquer chaque document geprüft, cf. le bouton « ✓ geprüft » de VerwaltungBereich.jsx) restait a jouer, jamais atteinte dans le budget de ce lot de 3 scenarios. SANS UN ACTEUR REELLEMENT PLANIFIABLE ET PAYE CE MOIS, LES LIGNES (1)/(2)/(3) — QUI EXIGENT TOUTES UNE COMPARAISON DE PAIE AVANT/APRES SUPPRESSION — NE SE CONSTRUISENT PAS A L'ECRAN. Ce n'est ni un SANS_MESURE (le compte existe, l'ecluse etait libre, le serveur repondait — j'ai simplement echoue a completer un onboarding a trois portes dans le temps imparti) ni une contradiction du fix observee (rien ne prouve que le mecanisme lohnStamm/ausgeschiedenerStamm soit faux — je n'ai simplement pas pu l'exercer) : c'est un ROUGE de COUVERTURE DE MESURE, nomme precisement, jamais maquille en vert.",
+  "sonde": "scripts/v10/schirm/proben/s15-konf2-voie5.schirm.mjs (nouvelle sonde de ce passage — s'inspire de s15-confirmation-voie5.schirm.mjs, corrige son bug d'acteur : cette derniere retombait sur « Elena Marin » quand son propre P-KETTE etait refuse par la porte de planification, ce que ce fichier-ci refuse de faire par doctrine)",
+  "akte": [
+    {
+      "akt": "Semis de l'acteur dedie P-KETTE-S15-K2 (Stammdaten : Vertrag Vollzeit, StKl 1, Grundlohn 14,00 €/h) — prealable des lignes (1)/(2)/(3), jamais un des 66/44/24 reels.",
+      "bildschirm": "STAMMDATEN",
+      "knopf": "+ Mitarbeiter",
+      "gelesen": "fiche posee, taux poses : {\"semisOk\":true,\"tauxOk\":true}",
+      "verdikt": "VERT — acteur dedie pose reellement a l'ecran"
+    },
+    {
+      "akt": "Depot des documents Pflicht de P-KETTE-S15-K2 (role Verwaltung, PERSONAL & KOSTEN > Dokumente & Scheine, formulaire Dokumenttyp + Ablaufdatum, sans fichier).",
+      "bildschirm": "DOKUMENTE & SCHEINE",
+      "knopf": "＋ Dokument hinzufügen ... Speichern (x5 reussis)",
+      "gelesen": "5/6 types genuinement enregistres et confirmes au clic Speichern (Bahnarzt-Untersuchung, Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein, Psychologische Untersuchung) ; « Ausbildungs- & FIT-Zertifikate » refuse ou non pris malgre 2 tentatives (le compte-rendu intermediaire de la sonde disait a tort « 6/6 » — un instantane DOM perime faisait croire ce type deja pose ; la lecture du toast de refus final, plus fiable, le dement explicitement)",
+      "verdikt": "ROUGE (partiel) — 5/6 documents reellement deposes a l'ecran, 1/6 non confirme (Ausbildungs- & FIT-Zertifikate), insuffisant pour lever la porte de planification a lui seul"
+    },
+    {
+      "akt": "Tentative de pose de P-KETTE-S15-K2 sur une Schicht reelle (Wochenplan, Kasten BS-KETTE-S15-K2B, jour Di, fonction 100 SI) — DERNIER ETAT MESURE, apres depot de 5/6 documents.",
+      "bildschirm": "WOCHENPLAN",
+      "knopf": "+ Baustelle puis + Mitarbeiter",
+      "gelesen": "refuse — toast : « ⛔ P-KETTE-S15-K2 kann nicht eingeplant werden — Bahnarzt-Untersuchung (noch nicht kontrolliert), Aufenthaltstitel (noch nicht kontrolliert), Arbeitserlaubnis (noch nicht kontrolliert), Prüfungsschein (noch nicht kontrolliert), Psychologische Untersuchung (noch nicht kontrolliert), Ausbildungs- & FIT-Zertifikate (fehlt) » — LA PORTE EXIGE EN PLUS LE STATUT « GEPRÜFT » DE CHAQUE DOCUMENT (pas seulement sa presence), une 3e etape jamais atteinte ce passage",
+      "verdikt": "ROUGE — refuse par la porte de planification ; motif lu precisement, aucun contournement par un acteur reel"
+    },
+    {
+      "akt": "Ligne repariert (1) de 15.fix.json — L'ARGENT D'UN HOMME PARTI NE TOMBE PAS A ZERO (mitarbeiterEntfernen + lohnVoll/ausgeschiedenerStamm/lohnStamm).",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH (jamais atteint pour cet acteur : aucune paie ce mois, prealable manquant)",
+      "knopf": "n/a",
+      "gelesen": "P-KETTE-S15-K2 n'a jamais porte de Schicht/paie ce mois — condition prealable (planification) manquante",
+      "verdikt": "ROUGE — non confirmee a l'ecran ce passage (couverture de mesure incomplete, pas une contradiction observee du fix)"
+    },
+    {
+      "akt": "Ligne repariert (2) de 15.fix.json — LA CLE DATEV (Personalnummer/Steuerklasse) NE BASCULE PAS SUR LE NOM au 2e tirage (datevZeilen/csvMonat.stkl via lohnStamm).",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH (jamais atteint pour cet acteur)",
+      "knopf": "n/a",
+      "gelesen": "meme prealable manquant que la ligne (1) — aucun 1er tirage DATEV n'a pu etre compare a un 2e",
+      "verdikt": "ROUGE — non confirmee a l'ecran ce passage"
+    },
+    {
+      "akt": "Ligne repariert (3) de 15.fix.json — UN CONTRAT « OHNE ZUSCHLAEGE » (Minijob) LE RESTE APRES LE DEPART, sur une Ausfall-bezahlt de nuit (zuschlaegeErlaubt via lohnStamm).",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH (jamais atteint pour cet acteur ; de plus, meme si l'acteur avait ete planifie, il est Vollzeit avec une Schicht de jour normale — jamais Minijob + Ausfall-bezahlt de nuit, le cas d'espece precis du fix)",
+      "knopf": "n/a",
+      "gelesen": "meme prealable manquant que (1)/(2), et le cas d'espece specifique (Minijob + absence payee de nuit) n'a de toute facon pas ete construit dans ce lot",
+      "verdikt": "ROUGE — non reconstruite isolement a l'ecran ce passage (mecanisme partage (lohnStamm) avec (1)/(2), lui-meme non confirme faute d'acteur planifie ; cas d'espece non rejoue)"
+    },
+    {
+      "akt": "Ligne repariert (4) de 15.fix.json — LES BORDS (verwaisteLohnsaetze reste [], satz:null → brutto 0, nom fantome ne paie rien, reembauche lu sur fiche neuve, mitarbeiterEntfernen pure).",
+      "bildschirm": "aucun — wo cite UNIQUEMENT src/__tests__/agenten-szenario-s15-export-unter-beschuss.test.js (blocs ② et ④), jamais un ecran nomme",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Ligne repariert (1) — l'argent d'un homme parti ne tombe pas a zero",
+      "wo": "LOHN-MONAT — AUTOMATISCH, ligne P-KETTE-S15-K2",
+      "erwartet": "une ligne de paie non nulle, inchangee avant/apres suppression de l'acteur",
+      "gelesen": "aucune ligne — l'acteur n'a jamais ete accepte sur une Schicht reelle (porte de planification refusee, documents Pflicht presents mais non « geprüft »)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne repariert (2) — la cle DATEV (Personalnummer/Steuerklasse) reste stable au 2e tirage",
+      "wo": "DATEV-2026-09-BAUSTELLE.csv (2e tirage), ligne P-KETTE-S15-K2",
+      "erwartet": "1er et 2e tirage identiques au centime, meme Personalnummer/Steuerklasse",
+      "gelesen": "aucun tirage comparable — meme prealable manquant que (1)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne repariert (3) — un contrat « ohne Zuschlaege » (Minijob) le reste apres le depart, sur une Ausfall-bezahlt de nuit",
+      "wo": "LOHN-MONAT — AUTOMATISCH, ligne d'un acteur Minijob apres suppression",
+      "erwartet": "aucune majoration de nuit appliquee a tort au 2e tirage",
+      "gelesen": "cas d'espece (Minijob + Ausfall-bezahlt de nuit) non construit ce passage, en plus du meme prealable manquant",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "P-KETTE-S15-K2 (Stammdaten : fiche + taux + 5/6 documents) reste en place — un acteur DEDIE, jamais confondu avec un des 66/44/24 reels, utile a la prochaine mesure (achever le 6e document, marquer les 5 « geprüft », puis rejouer la planification). Deux Kasten temoins du Wochenplan restent egalement : BS-KETTE-S15-K2 (1re tentative, avant depot des documents) et BS-KETTE-S15-K2B (2e tentative, apres). Aucun acteur reel touche, aucune suppression jouee (la porte de planification a bloque en amont), rien a nettoyer dans un finally — ces P-KETTE sont un sol PARTAGE utile, pas un residu.",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-05 (soir) — confirmation KONF2 apres 15.fix.json ; 4 rondes de mesure (SCHIRM-KONF2-VOIE5.json premiere tentative, puis S15B/S15C/S15D pour corriger successivement : un faux vert de persistance de cellule, l'absence de statut « geprüft » decouverte au dernier essai, et un Kasten pollue par les tentatives precedentes)",
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s15k2-01-mitarbeiter-seme.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s15k2-02-taux-pose.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s15k2-03-wochenplan-tentative.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s15k2-03-wochenplan-tentative1.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s15k2-04-documents-deposes.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s15k2-06-durchfuehrung.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s15k2-07-lohn-avant.jpeg"
+  ],
+  "rapport_json": [
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5.json (1re tentative)",
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5-S15B.json",
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5-S15C.json",
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5-S15D.json (dernier etat mesure)"
+  ],
+  "pour_la_suite": "Pour completer S15 : (a) reessayer le depot de « Ausbildungs- & FIT-Zertifikate » sur P-KETTE-S15-K2 en inspectant pourquoi le formulaire ne l'accepte pas (peut-etre un fichier requis pour ce type precis, non standard) ; (b) marquer les 6 documents « geprüft » (bouton dedie, role Verwaltung, meme ecran) ; (c) reessayer la pose sur BS-KETTE-S15-K2B (ou un Kasten neuf) ; (d) alors seulement, durchführen, lire Lohn-Monat, exporter DATEV x2, supprimer, relire, comparer — exactement la chaine deja cablee dans s15-konf2-voie5.schirm.mjs."
+}

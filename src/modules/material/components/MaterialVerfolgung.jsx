@@ -30,10 +30,18 @@ import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, positionsTraeger, materialWochenBericht,
   qrEinheiten, etikettenAnzahl, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
-  echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten, uebergabeNochUnterwegs,
+  echtzeitUebersicht, MAT_STATUS, normName, geplanteNamenAuf, fehlgeschlageneKandidaten, uebergabeNochUnterwegs,
+  // 05.09.2026 · S33 (KONF2, 2ᵉ passe) : la condition du chip « 🚪 Empfänger
+  // entfernt » vivait en clair ici — elle est devenue une autorité du module,
+  // pour qu'un banc mesure CE QUE L'ÉCRAN LIT et non une copie de la règle.
+  empfaengerEntferntAuf,
   // n°314 : les boîtes qui PROMETTENT un retour lisent la même autorité que
   // la porte qui le plafonne — jamais la quantité de l'écriture d'origine.
   uebergabeUnterwegsMenge, mengeZahl,
+  // 05.09.2026 · S42 (confirmation) — les boîtes qui PROMETTENT un retour AU
+  // LAGER lisent la même autorité que les portes qui, depuis ce matin, ne le
+  // font plus pour un transfert.
+  transferQuelle,
   stornoReichweite, matCodeMehrdeutig, scanTreffer, ueberfaelligGrundLabel,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
@@ -87,6 +95,37 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
+  // ============================================================
+  //  05.09.2026 · S42, PASSAGE DE CONFIRMATION — LA FEUILLE PROMETTAIT LE
+  //  COMPTOIR, LA PORTE ÉCRIVAIT LE CHANTIER.
+  //
+  //  Ce matin, S42 a appris aux portes qu'un TRANSFERT part d'une Baustelle et
+  //  non du comptoir : le reliquat d'une réception partielle, le refus, et le
+  //  Fehlschlag « nicht angekommen » ne « reviennent » plus au Lager — ils
+  //  retournent EN LITIGE sur la Baustelle SOURCE, au nom de celui qui les y
+  //  portait, en « Ausgabe in Prüfung ». LES ÉCRANS N'ONT PAS SUIVI : quatre
+  //  phrases de cet écran-ci promettaient encore, mot pour mot, « das Material
+  //  kehrt ins Lager zurück » — le titre du bouton ⚠ du Fehlschlag, la
+  //  feuille de confirmation qu'il ouvre, le toast qui suit le clic, et les
+  //  deux feuilles de ✎ Doch abgelehnt / ✎ Teilannahme. Un magasinier qui lit
+  //  cette feuille attend la marchandise au comptoir : elle n'y arrivera
+  //  jamais, et rien à l'écran ne lui dit où elle est.
+  //
+  //  Pour une sortie DU LAGER, ces phrases restent VRAIES (Bloc 21) et ne
+  //  bougent pas d'une lettre : `transferQuelle` rend "" et l'ancienne phrase
+  //  sort telle quelle. Elle ne rend un nom que pour un transfert.
+  //
+  //  AUCUNE PHRASE NEUVE : la vérité se compose de clefs DÉJÀ traduites dans
+  //  les six langues (« Transfer », « Ausgabe in Prüfung », « Quelle ») — le
+  //  garde `src/__tests__/i18n.coverage.test.js` exige les cinq traductions de
+  //  toute clef `tt()` neuve, et `src/i18n.auto.js` n'est pas à moi.
+  // ============================================================
+  const wohinStrittig = (b) => {
+    const von = transferQuelle(b, bewegungen);
+    if (!von) return "";
+    return `⚠ ${tt("Transfer")}: ${von} → ${clean(b && b.baustelle) || "—"}`
+      + `\n${tt("Ausgabe in Prüfung")} · ${tt("Quelle")}: ${von}`;
+  };
   const offenePruefungen = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung")
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]);
   // ============================================================
@@ -127,18 +166,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
   // Bloc 20 : qui est PLANIFIÉ sur une Baustelle — le destinataire normal
   // du transfert ; un autre nom exige un Grund.
-  const geplanteAuf = (bs) => {
-    const s = new Set();
-    if (!clean(bs)) return [];
-    for (const w of weeks || []) for (const b of w.blocks || []) {
-      if (!(b.titles || []).some((t) => normName(t) === normName(bs))) continue;
-      for (const p of b.pers || []) for (const pd of p.perDay || []) {
-        const n = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
-        if (n) s.add(n);
-      }
-    }
-    return [...s].sort((a, b) => a.localeCompare(b, "de"));
-  };
+  // 05.09.2026 · S33 (KONF2) : la lecture était écrite en clair ICI et ne
+  // regardait que le TEXTE de la cellule. Elle est passée à `logic.js`
+  // (`geplanteNamenAuf`, motif complet au-dessus de la fonction) : la cellule
+  // porte un `maId`, et c'est lui qui nomme l'homme — sinon un planifié
+  // retombe dans « Andere », et l'Ausgabe part sans `empfaengerId`.
+  const geplanteAuf = (bs) => geplanteNamenAuf(weeks, bs, mitarbeiter);
 
   // ============================================================
   //  14.08 · DÉFAUT n°143 — LE TRANSFERT ÉTAIT ENFERMÉ DANS UN RAPPORT.
@@ -615,7 +648,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       const a = await zahlUndGrund({
         titel: tt("Teilannahme korrigieren"),
         text: `${artName(b)} · ${b.baustelle || "—"}`,
-        details: tt("Wie viel wurde wirklich angenommen? Der Rest kehrt ins Lager zurück."),
+        // S42 (confirmation) : le reliquat d'un TRANSFERT ne revient pas au
+        // comptoir — la feuille dit désormais où il reste.
+        details: wohinStrittig(b) || tt("Wie viel wurde wirklich angenommen? Der Rest kehrt ins Lager zurück."),
         wert: b.mengeErhalten ?? b.menge, grundLabel: tt("Grund der Korrektur (Pflicht)"),
         okLabel: tt("Annahme korrigieren") });
       if (!a) return;
@@ -628,7 +663,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       text: `${artName(b)} · ${b.baustelle || "—"}`,
       details: annahme === "voll"
         ? tt("Die Übergabe gilt als vollständig angenommen — eine offene Rückbuchung wird entfernt.")
-        : tt("Die Übergabe gilt als abgelehnt — das Material kehrt ins Lager zurück."),
+        // S42 (confirmation) : un refus de TRANSFERT ne rend rien au comptoir.
+        : (wohinStrittig(b) || tt("Die Übergabe gilt als abgelehnt — das Material kehrt ins Lager zurück.")),
       eingabe: { label: tt("Grund der Korrektur (Pflicht)"), pflicht: true },
       okLabel: tt("Annahme korrigieren") });
     if (!g || !g.ok || !clean(g.text)) return;
@@ -914,9 +950,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               porteur a quitté la maison ; le matériel, lui, est
                               resté dehors. Rien n'a été rebooké : la position
                               porte la marque et attend une DÉCISION humaine
-                              (Rückgabe, Fehlschlag ou Verlust). */}
-                          {(bewegungen || []).some((b) => b && b.austrittOffen
-                            && b.artikelId === o.artikelId && b.baustelle === o.baustelle)
+                              (Rückgabe, Fehlschlag ou Verlust).
+                              KONF2, 2ᵉ passe : la règle était écrite ICI et
+                              comparait la Baustelle BRUTE d'un mouvement à la
+                              clef NETTOYÉE de la position — un espace de trop à
+                              la saisie et le chip ne pouvait pas paraître. Elle
+                              passe à l'autorité du module (`empfaengerEntferntAuf`),
+                              qui nettoie les deux côtés et refuse de lire une
+                              marque annulée depuis (storniert / fehlgeschlagen). */}
+                          {empfaengerEntferntAuf(bewegungen, { artikelId: o.artikelId, baustelle: o.baustelle })
                             && <span className="kf-chip rot" title={tt("Der Empfänger wurde aus dem Datencenter entfernt. Nichts wurde automatisch zurückgebucht.")}>
                               🚪 {tt("Empfänger entfernt")}</span>}
                           {/* 05.09.2026, S77 — LE CHANTIER A DISPARU, LE MATÉRIEL
@@ -1267,7 +1309,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             (« 2/4 » + la phrase), comme la ligne de journal le
                             fait déjà après coup. */}
                         {uebergabeNochUnterwegs(b, bewegungen) &&
-                          <button className="linkbtn no-print" title={tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
+                          <button className="linkbtn no-print" title={wohinStrittig(b)
+                            || tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
                             onClick={async()=>{
                               // Relu À LA SECONDE DU CLIC, pas au rendu : entre
                               // l'affichage de la liste et le geste, une remise
@@ -1292,11 +1335,27 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // « une PARTIE seulement » suppose qu'il en reste
                               // une. À zéro, le nombre `0/n` dit déjà tout, et
                               // la porte refusera avec son propre motif.
-                              details:tt("Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert.")
-                                +(draussen>0&&draussen<gesamt?`\n⚠ ${tt("Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.")}`:""),
+                              // 05.09.2026 · S42 (confirmation) — LES DEUX PHRASES
+                              // DE CETTE FEUILLE DISAIENT « ins Lager » ALORS QUE
+                              // LA PORTE, DEPUIS CE MATIN, N'Y REMET RIEN quand la
+                              // remise vient d'un TRANSFERT : elle repose le
+                              // reliquat EN LITIGE sur la Baustelle source
+                              // (`fehlschlagVerbuchen`, `zurueckAufQuelle`). Le
+                              // plafond « nur diese Menge » se lit déjà dans le
+                              // `text` ci-dessus (« 2/6 ») ; c'est la DESTINATION
+                              // qui était fausse, et elle seule change.
+                              details:wohinStrittig(b)
+                                ||(tt("Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert.")
+                                +(draussen>0&&draussen<gesamt?`\n⚠ ${tt("Nur ein Teil ist noch draußen — nur diese Menge kehrt ins Lager zurück.")}`:"")),
                               eingabe:{label:tt("Grund (Pflicht)"),pflicht:true},gefahr:false,okLabel:tt("Fehlschlag melden")});
                               if(!a||!a.ok||!String(a.text).trim())return;
-                              try{await mat.fehlschlagVerbuchen(b.id, wer, a.text);toast&&toast(tt("Fehlschlag gebucht — Material zurück im Lager ✓"));}
+                              try{await mat.fehlschlagVerbuchen(b.id, wer, a.text);
+                                // S42 (confirmation) : le toast nomme la vraie
+                                // destination — le comptoir, ou le litige sur A.
+                                const strittigAuf=transferQuelle(b, bewegungen);
+                                toast&&toast(strittigAuf
+                                  ?`${tt("Nicht angekommen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
+                                  :tt("Fehlschlag gebucht — Material zurück im Lager ✓"));}
                               catch(err){toast&&toast(err.message,"err");}}}>⚠ {tt("Nicht angekommen")}</button>}
                         {/* ============================================================
                             04.09.2026, constructeur R6 — LE RETOUR DU FEHLSCHLAG.

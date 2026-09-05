@@ -25,6 +25,9 @@ import { datevZeilen, csvDatev, csvMonat, freigabeAuswahl, freigabeVermerk,
   freigabeFelder, lohnFreigabeId, FREIGABE_SPALTEN } from "../../../modules/lohn/logic.js";
 import { bueroLohnMonat, bueroDatevZeilen, bueroCsvDatev } from "../../../modules/lohn/buero.js";
 import { lohnRepository, istFreigegeben } from "../../../modules/lohn/repository.js";
+// BEFUND LNS-L01 : la Freigabe demande d'abord que le mois n'ait plus de cas
+// ouvert — ce banc referme donc les siens par leur propre porte.
+import { lohnKlaerungRepository, offeneFaelleImMonat } from "../../../modules/lohn/klaerung.js";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 import { lohnExportAblegen, lohnExportRepository, gehalteneExporte, exportBilanz,
   pruefsumme, exportSchluessel, LOHNEXPORT_HERKUNFT } from "../../../modules/dateien/lohnexport.js";
@@ -49,9 +52,39 @@ const freigeben = (monat, maId, name) => alsAkteur(AKTEURE.lohn, () =>
   lohnRepository.freigeben({ monat, mitarbeiterId: maId, name,
     akteur: AKTEURE.lohn.name, drole: "lohn" }));
 
+/** LE §10 DU CAHIER, AVANT DE POUVOIR LIBÉRER QUOI QUE CE SOIT.
+ *
+ *  Depuis la réparation du BEFUND LNS-L01 (05.09), un cas de Klärung encore
+ *  ouvert sur le mois REFUSE la Freigabe : « détecter → créer → corriger dans
+ *  le module d'origine → recalculer → libérer ». Le monde du territoire ouvre
+ *  trois cas sur septembre (`welt/kalender.js`) et ce banc-ci ne mesure pas
+ *  leur circuit — c'est `vt-lns-lohn-klaerung-freigabe.test.js` qui le fait,
+ *  jusqu'au verrou lui-même. Ici on les referme par LEURS portes, sous le nom
+ *  du Lohnbüro, pour que la décision 1 puisse être mesurée sur des lignes
+ *  réellement libérables. Pas un euro n'en bouge : trancher un cas documente,
+ *  il ne recalcule rien (mesuré dans le banc voisin). */
+async function klaerungenSchliessen() {
+  for (const f of await lohnKlaerungRepository.liste()) {
+    await alsAkteur(AKTEURE.lohn, () => lohnKlaerungRepository.geklaert(
+      f.id, `Entscheidung zu ${f.nummer} — Korrektur im Ursprungsmodul`, AKTEURE.lohn.name));
+    await alsAkteur(AKTEURE.lohn, () =>
+      lohnKlaerungRepository.freigeben(f.id, AKTEURE.lohn.name));
+  }
+  // Le banc ne SUPPOSE pas que le circuit s'est refermé : il le relit par
+  // l'autorité unique. Sans cela, les Freigaben plus bas échoueraient sur un
+  // refus JUSTE, et le banc accuserait la décision 1 d'un défaut qui n'est pas
+  // le sien.
+  for (const monat of MONATE) {
+    const offen = offeneFaelleImMonat(await lohnKlaerungRepository.liste(), monat);
+    if (offen.length) throw new Error(
+      `VT-LNS · DATEV : ${offen.length} Klärung(en) offen auf ${monat}`);
+  }
+}
+
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 1), toFake: ["Date"] });
   await weltAufbauen("2026-10-31");
+  await klaerungenSchliessen();
   Q = await quellenLesen();
   SEPT = await lohnMonat(Q, "2026-09");
   vi.setSystemTime(D("2026-10-01"));
@@ -306,19 +339,23 @@ describe("④ Décision 29 · deux paies, deux fichiers, aucune fusion", () => {
 });
 
 // ============================================================
-//  BEFUND — l'attendu est GARDÉ, le banc se déclare `it.fails`.
+//  BEFUND — l'attendu est GARDÉ. Le banc se déclarait `it.fails` tant que le
+//  défaut vivait ; réparé, il perd le `.fails` et garde son assertion.
 // ============================================================
 describe("BEFUNDE — ce que le dépôt a mis au jour", () => {
-  it.fails("BEFUND LNS-L03 — le DATEV du bureau ARCHIVE le DATEV du chantier", async () => {
+  it("BEFUND LNS-L03 — le DATEV du bureau ARCHIVE le DATEV du chantier", async () => {
     // Décision 29 : « Deux cloches séparées … chacune avec son compte. Aucune
     // fusion, aucun geste lié. » Le journal de la clôture sait déjà lire le
     // canal d'une pièce (`abschluss/repository.js#exportKanal`, qui lit
     // `ref.modul` : « Büro-Stunden » ou « Lohn-Monat »). Le DÉPÔT, lui, range
     // sous `exportSchluessel({monat, typ, mitarbeiter})` — le module n'y entre
-    // pas. Les deux DATEV de septembre partagent donc la clef « 2026-09|DATEV| »
-    // et le second archive le premier : la maison ne garde plus qu'UN des deux
-    // fichiers de paie du mois, et personne ne l'a demandé.
+    // pas. Les deux DATEV de septembre partageaient donc une seule clef et le
+    // second archivait le premier : la maison ne gardait plus qu'UN des deux
+    // fichiers de paie du mois, et personne ne l'avait demandé.
     // Attendu : la maison garde les DEUX, comme la décision 29 les compte.
+    // RÉPARÉ le 05.09 — la clef porte le canal, lu sur le module de la pièce
+    // par la règle de la clôture elle-même. Le banc a perdu son `.fails` et
+    // garde son assertion, mot pour mot : c'est la preuve.
     const buero = bueroCsvDatev(bueroLohnMonat(Q.buero, Q.sd, "2026-09", Q.bkonfig),
       Q.sd, "2026-09", null);
     await alsAkteur(AKTEURE.lohn, () => lohnExportAblegen("datev",
@@ -329,22 +366,43 @@ describe("BEFUNDE — ce que le dépôt a mis au jour", () => {
     expect(sept.map((e) => e.modul).sort()).toEqual(["Büro-Stunden", "Lohn-Monat"]);
   });
 
-  it("…et voici la mesure : une seule pièce de septembre survit, celle du bureau", async () => {
+  it("…et voici la mesure, LNS-L03 refermé : les deux paies de septembre vivent, chacune sous SA clef", async () => {
     const liste = await lohnExportRepository.liste();
     const sept = liste.filter((e) => e.monat === "2026-09" && e.status !== "archiviert");
-    expect(sept, "le chantier a été chassé par le bureau").toHaveLength(1);
-    expect(sept[0].modul).toBe("Büro-Stunden");
-    expect(sept[0].datei).toBe("DATEV-Buero-2026-09.csv");
-    // La pièce du chantier est passée `archiviert` — « ersetzt » par un fichier
-    // qui ne parle pas de la même paie.
-    const chantier = liste.filter((e) => e.modul === "Lohn-Monat" && e.monat === "2026-09");
-    expect(chantier.every((e) => e.status === "archiviert")).toBe(true);
-    expect(chantier[chantier.length - 1].ersetztDurch).toBe(sept[0].id);
-    // Les deux clefs sont bien la MÊME — c'est là que les deux paies se fondent.
-    expect(sept[0].schluessel).toBe(ORAKEL_LOHN.datev.depot.schluessel);
-    expect(chantier[0].schluessel).toBe(sept[0].schluessel);
-    // Conséquence directe sur le compte de la décision 28 : la maison croit
-    // ne garder qu'un fichier de paie pour septembre.
-    expect(gehalteneExporte(liste, "2026-09")).toBe(1);
+    expect(sept, "le chantier a été chassé par le bureau").toHaveLength(2);
+    expect(sept.map((e) => e.datei).sort())
+      .toEqual(["DATEV-2026-09.csv", "DATEV-Buero-2026-09.csv"]);
+    // Aucune des deux n'a été remplacée par l'autre : le second export ne
+    // parlait pas de la même paie, il n'avait donc rien à remplacer.
+    for (const e of sept) {
+      expect(e.status).toBe("aktuell");
+      expect(e.ersetztDurch, `${e.modul} archivée par l'autre paie`).toBeNull();
+    }
+    // Les deux clefs DIFFÈRENT — c'est là que les deux paies se séparent.
+    // Celle du chantier est celle de l'oracle, inchangée : le canal du
+    // chantier ne s'écrit pas, une clef d'hier EST déjà la sienne.
+    const chantier = sept.find((e) => e.modul === "Lohn-Monat");
+    const buero = sept.find((e) => e.modul === "Büro-Stunden");
+    expect(chantier.kanal).toBe("baustelle");
+    expect(buero.kanal).toBe("buero");
+    expect(chantier.schluessel).toBe(ORAKEL_LOHN.datev.depot.schluessel);
+    expect(buero.schluessel).not.toBe(chantier.schluessel);
+    expect(buero.schluessel).toBe(exportSchluessel(buero));
+    // Conséquence directe sur le compte de la décision 28 : la maison garde
+    // bien DEUX fichiers de paie pour septembre, un par canal.
+    expect(gehalteneExporte(liste, "2026-09")).toBe(2);
+    expect(gehalteneExporte(liste, "2026-09", "baustelle")).toBe(1);
+    expect(gehalteneExporte(liste, "2026-09", "buero")).toBe(1);
+    // …et le remplacement n'a pas été désarmé au passage : un SECOND export du
+    // bureau remplace bien le sien, et ne touche toujours pas au chantier.
+    await alsAkteur(AKTEURE.lohn, () => lohnExportAblegen("datev",
+      { modul: "Büro-Stunden", monat: "2026-09", datei: "DATEV-Buero-2026-09.csv", mitarbeiter: 3 },
+      { inhalt: "zweite Fassung", akteur: AKTEURE.lohn.name, drole: "lohn" }));
+    const danach = await lohnExportRepository.liste();
+    expect(gehalteneExporte(danach, "2026-09", "buero")).toBe(1);
+    expect(gehalteneExporte(danach, "2026-09", "baustelle")).toBe(1);
+    expect(danach.find((e) => e.id === buero.id).status).toBe("archiviert");
+    expect(danach.find((e) => e.id === chantier.id).status,
+      "le chantier a été archivé par un fichier du bureau").toBe("aktuell");
   });
 });

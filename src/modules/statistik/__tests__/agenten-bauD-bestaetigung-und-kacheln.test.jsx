@@ -111,7 +111,14 @@ describe("① KostenInventar demande avant d'écrire (A1-9, A1-10)", () => {
 
   it("A1-9 · un refus remet la liste sur son mot d'avant", () => {
     const c = korps(KI, "const aendern = async");
-    expect(c).toMatch(/if \(!ja\) \{ if \(feld\) feld\.value = z\.wirkung; return; \}/);
+    // 05.09.2026 · BEFUND LNS-010 — LE BANC SE RESSERRE. Le sélecteur ne porte
+    // plus « ce qui arrive » (`z.wirkung`, la règle EFFECTIVE) mais « ce qui
+    // est réglé » (`gestellt`) : un refus doit reposer EXACTEMENT la valeur que
+    // la liste affiche. Les deux expressions sont donc comparées entre elles —
+    // c'est plus serré qu'un nom de champ écrit deux fois.
+    expect(c).toMatch(/if \(!ja\) \{ if \(feld\) feld\.value = gestellt; return; \}/);
+    expect(KI, "…et c'est bien la valeur du sélecteur")
+      .toMatch(/<select className="inp ki-wahl" value=\{gestellt\}/);
     expect(KI, "le champ voyage avec le geste")
       .toMatch(/onChange=\{\(e\) => aendern\(e\.target\.value, e\.target\)\}/);
   });

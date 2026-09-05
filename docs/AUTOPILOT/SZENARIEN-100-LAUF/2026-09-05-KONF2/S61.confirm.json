@@ -1,0 +1,61 @@
+{
+  "nr": "S61",
+  "titre": "Der Schichtfaden, der niemanden vergisst",
+  "role": "MESUREUR (Sonnet), voie5 — PASSAGE DE CONFIRMATION KONF2 (ordre de Wilfrid 19h50 : confirmer les correctifs a l'ecran, pas rejouer le scenario)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/61.fix.json — 3 lignes repariert[] (chat/logic.js dispoIch : identite jamais un slug de role ; chat/logic.js chatBilanz : les messages du bureau ne comptent plus comme non lus ; chat/logic.js dispoKanal + DispoChatFaeden.jsx : la cloche du bureau se solde a l'ouverture)",
+  "verdikt": "ROUGE",
+  "motif": "AUCUNE des trois lignes n'a pu etre lue VRAIE a l'ecran — mais avec une reserve importante, documentee ci-dessous, qui distingue un OBSTACLE DE NAVIGATION mesure de ce passage d'un defaut confirme des trois correctifs eux-memes. Base fraichement videe (comme lors des deux passages precedents, 04.09 et 05.09 matin) : aucun fil de Schicht n'existe sans semis. Ce passage a seme le MINIMUM necessaire — 1 Kasten P-KETTE-S61-KONF2 (jour Mo, semaine suivante — jamais archivee) + 1 Einsatz (temoin T4-MA-STORNO, jamais un des 66 reels) — TROIS FOIS, avec a chaque fois une strategie de repositionnement de semaine differente pour isoler la cause. LE SEMIS LUI-MEME A REUSSI LES TROIS FOIS, confirme a l'ecran (Kasten visible, temoin assigne, capture d'ecran) juste apres sa creation. Mais dans les TROIS tentatives, apres un changement de profil (Administrator -> Einsatzleitung, necessaire pour ecrire « en tant que » Dispo, puis Einsatzleitung/Administrator -> Teamleiter, necessaire pour lire la cloche d'un DESTINATAIRE distinct de l'emetteur), l'ecran KOMMUNIKATION > Mitteilungen ne presentait plus la fiche du Kasten fraichement cree — ni la cloche l'item correspondant. UNE DECOUVERTE FAITE EN CHERCHANT A CORRIGER CECI (passage de nettoyage dedie, sans rapport avec les trois lignes) : la position de semaine affichee (l'equivalent de `wi`) N'EST PAS recalculee depuis la date du jour a chaque nouvelle page — elle est PERSISTEE et retrouvee telle quelle a un rechargement complet dans le MEME profil Chrome, alors qu'un changement de profil EN COURS DE SESSION (« Profil wechseln », qui repasse par la porte « Profil wählen ») semble la faire deriver de facon imprevisible (un ou plusieurs crans, jamais retrouvee au meme endroit deux fois de suite dans ce lauf). Ce comportement — jamais mesure ni documente auparavant dans cette campagne — a rendu la fiche du Kasten introuvable depuis un role emprunte APRES un changement de profil, alors meme que le Kasten existe reellement et que KOMMUNIKATION > Mitteilungen s'atteint sans probleme (ecranMitteilungenAtteint=true dans les trois tentatives). CE N'EST PAS UNE PREUVE que dispoIch/chatBilanz/dispoKanal sont casses : c'est la preuve qu'un obstacle de navigation, distinct des trois correctifs, a empeche ce passage de driver le geste jusqu'au bout. Rendu comme un rouge, jamais un SANS MESURE (le compte existait, l'ecluse etait libre, le serveur repondait) — mais avec ce distinguo ecrit en clair pour que le correcteur/Wilfrid ne le lise pas comme « le correctif S61 ne tient pas ». LE SOL EST PROPRE : un passage de nettoyage dedie a retrouve puis supprime le Kasten P-KETTE-S61-KONF2 (confirme absent par un rechargement complet independant apres coup) — rien n'est reste dans le Wochenplan partage.",
+  "akte": [
+    {
+      "akt": "Seed confirme (Kasten + 1 Einsatz), message envoye depuis KOMMUNIKATION > Mitteilungen sous Einsatzleitung, bascule Teamleiter (destinataire force par dispoChatRollen, qui ajoute toujours « teamleiter ») et lecture du texte de l'item de cloche pour ce chantier",
+      "bildschirm": "PLANUNG > Wochenplan (seed) -> KOMMUNIKATION > Mitteilungen, BAUSTELLEN-CHAT (envoi, Einsatzleitung) -> cloche (Teamleiter)",
+      "knopf": "toolbar « Baustelle » + « + Mitarbeiter » (seed) ; textarea.chat-ta + bouton d'envoi (➤) ; button.nbell",
+      "gelesen": "seed reussi (Kasten et temoin confirmes a l'ecran juste apres creation, capture d'ecran) ; MAIS apres le changement de profil vers Einsatzleitung, la fiche du Kasten est absente de la liste BAUSTELLEN-CHAT (ficheTrouvee=false) — aucun message n'a donc pu etre envoye, aucun texte d'auteur lu a la cloche",
+      "verdikt": "ROUGE"
+    },
+    {
+      "akt": "Lecture du badge « N neu » (chip .kf-chip.rot) sur la fiche du Kasten, dans la liste des fils, juste apres l'envoi d'un message par le bureau lui-meme",
+      "bildschirm": "KOMMUNIKATION > Mitteilungen, liste des fils (chat-schichtliste)",
+      "knopf": "carte .kf-item.klickbar du Kasten (retour depuis le fil ouvert)",
+      "gelesen": "meme obstacle que ci-dessus : la fiche n'etant pas localisee apres le changement de profil, aucun message n'a ete envoye et le badge n'a pas pu etre lu (badgeApresEnvoi=null)",
+      "verdikt": "ROUGE"
+    },
+    {
+      "akt": "Clic sur l'item de la cloche (deep-link qui ouvre le fil et declenche l'effet de lecture dispoKanal(\"teamleiter\")), puis relecture de la cloche pour verifier qu'elle s'est soldee",
+      "bildschirm": "cloche (Teamleiter) -> fil ouvert (DispoFaden) -> cloche (Teamleiter) de nouveau",
+      "knopf": "item .nc-item de la cloche",
+      "gelesen": "aucun item n'ayant ete trouve a l'etape precedente (rien a cliquer), le clic n'a pas eu lieu (clicItem=false) — la cloche n'a donc pas pu etre eprouvee sur ce point",
+      "verdikt": "ROUGE"
+    }
+  ],
+  "rot": [
+    {
+      "was": "dispoIch signe la bulle et la cloche du bureau d'une identite (nom/e-mail), jamais du slug de role",
+      "wo": "cloche (Teamleiter, destinataire force) — texte de l'item « Neue Nachricht: P-KETTE-S61-KONF2 »",
+      "erwartet": "un texte d'auteur qui n'est PAS l'un des slugs de role connus (einsatzleiter, teamleiter, material, …)",
+      "gelesen": "aucun item de cloche trouve pour ce chantier — rien a lire (obstacle de navigation documente dans le motif, pas un defaut confirme du correctif)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "chatBilanz ne compte plus les messages du bureau lui-meme comme non lus",
+      "wo": "KOMMUNIKATION > Mitteilungen, badge de la fiche du Kasten juste apres un envoi",
+      "erwartet": "badge absent (0) immediatement apres l'envoi de son propre message",
+      "gelesen": "fiche du Kasten introuvable apres le changement de profil — aucun message envoye, badge non lu",
+      "ecran_manquant": false
+    },
+    {
+      "was": "dispoKanal + l'effet de lecture dans DispoFaden soldent la cloche du bureau a l'ouverture du fil",
+      "wo": "cloche (Teamleiter), avant/apres avoir ouvert le fil",
+      "erwartet": "l'item de cloche disparait apres ouverture du fil",
+      "gelesen": "aucun item present avant ouverture (rien a soldes) — non eprouve",
+      "ecran_manquant": false
+    }
+  ],
+  "obstacle_technique": "Trois tentatives independantes de semer le geste (Kasten + Einsatz, semis reussi et confirme les trois fois) ont echoue a relire la fiche du Kasten depuis Mitteilungen APRES un changement de profil (« Profil wechseln »). Un passage de nettoyage dedie (sans semis, uniquement des lectures + le clic « Nächste/Vorherige Woche ») a etabli qu'un rechargement COMPLET de la page (nouvelle session, meme profil Chrome) retrouve la position de semaine LA OU une session precedente l'avait laissee (persistee, pas recalculee depuis la date du jour) — alors qu'un changement de profil EN COURS de session semble la faire deriver sans retour previsible au meme point. Ce comportement merite d'etre track ailleurs (hors du perimetre de S61) : il a coute trois passages de semis a cette confirmation sans permettre de driver le geste jusqu'au bout dans le temps imparti.",
+  "gesaet": [
+    "1 Kasten P-KETTE-S61-KONF2 (jour Mo, semaine suivante) + 1 Einsatz (temoin T4-MA-STORNO) — cree et confirme a l'ecran a trois reprises (un semis par tentative, chacune isolee) ; RENDU : retrouve et supprime par un passage de nettoyage dedie, absence confirmee par un rechargement complet independant apres coup. Aucun des 66 Mitarbeiter reels touche."
+  ],
+  "sonde": "scripts/v10/schirm/proben/s59-60-61-konf2-voie5.schirm.mjs",
+  "sol": "Sol rendu : le Kasten P-KETTE-S61-KONF2 et son Einsatz ont ete retrouves puis supprimes (bouton « × », mot « LÖSCHEN » saisi et confirme) ; leur absence a ete revérifiee par un rechargement complet independant (aucune trace du nom dans le Wochenplan, aucune semaine testee de -3 a +4 crans autour du point de depart).",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-05 (nuit), sessions nees dans la fenetre par le coffre DPAPI (K-1715 §2, couloir s100k2-voie5 sans session copiee), build local dist du 05.09 18:59 (commit 6844bfc5), port 4198 — 5 passages Chrome distincts pour ce seul scenario (3 tentatives de geste + 2 passages de nettoyage/verification)"
+}

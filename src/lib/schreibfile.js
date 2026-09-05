@@ -32,13 +32,43 @@
 //     par `aufFehler`, exactement comme le `catch` du §14.3.
 // ============================================================
 
+// ============================================================
+//  05.09.2026 (soir) · S10 — LA CONFIRMATION A LU CE QUE LE BANC NE POUVAIT
+//  PAS VOIR : `spuelen()` VIDAIT DANS LE VIDE.
+//
+//  Le banc du matin donnait à la file un `schreiben` de banc — il rendait sa
+//  promesse, l'horloge feinte la tenait, tout était vert. À l'écran, non :
+//  trois lauf de suite, un nom posé sur une cellule du Kasten puis un
+//  rechargement IMMÉDIAT, et le nom n'était nulle part au retour
+//  (S10.confirm.json, repariert[1]).
+//
+//  LA RAISON. Le vrai `schreiben` est une requête RÉSEAU, et un `pagehide`
+//  ne rend jamais la main : la page est détruite au premier point d'attente.
+//  La file partait bien — elle partait vers un chemin que la page mourante
+//  ne peut pas parcourir. VIDER N'EST PAS DÉPOSER.
+//
+//  D'OÙ LE NOTAIRE (`vormerken`). Au DERNIER SOUFFLE seulement, la file
+//  fait d'abord un tour SYNCHRONE — sans un seul `await` — où chaque valeur
+//  en attente est confiée à un dépôt qui, lui, survit à la page (côté app :
+//  la file hors-ligne P8, en `localStorage`). L'écriture réseau part
+//  ensuite, comme avant : si la page vit, elle aboutit et le dépôt s'efface
+//  de lui-même ; si la page meurt, le dépôt reste et repart au démarrage.
+//
+//  L'ORDRE EST LA CORRECTION ELLE-MÊME : le tour du notaire couvre TOUTES
+//  les clés AVANT la première attente. Une boucle qui déposerait clé par
+//  clé, chacune suivie de son `await`, ne déposerait que la première.
+// ============================================================
+
 /**
  * @param {object} o
  * @param {(schluessel:string, wert:any)=>Promise<any>} o.schreiben  la porte du magasin
  * @param {number} [o.verzoegerung]  le repos de la frappe, en ms
  * @param {(e:Error, schluessel:string, wert:any)=>void} [o.aufFehler]  la voix de l'échec
+ * @param {(schluessel:string, wert:any)=>any} [o.vormerken]  le NOTAIRE du dernier
+ *        souffle : appelé en SYNCHRONE, il doit déposer sans réseau. Jamais
+ *        appelé par le minuteur ordinaire — seulement par `spuelen(k,{letzterAtem:true})`.
  */
-export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null } = {}) {
+export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, vormerken = null } = {}) {
   const minuteure = new Map();   // clé → id de setTimeout
   const wartend = new Map();     // clé → valeur en attente d'écriture
 
@@ -46,6 +76,21 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null } 
     const t = minuteure.get(k);
     if (t != null) clearTimeout(t);
     minuteure.delete(k);
+  };
+
+  // LE TOUR DU NOTAIRE — SANS UN SEUL `await`, ET SUR TOUTES LES CLÉS.
+  // C'est l'ordre qui est la correction : au dernier souffle, la page
+  // s'arrête au premier point d'attente de l'écriture vraie. Un dépôt fait
+  // clé par clé, chacun derrière son `await`, ne couvrirait que la première.
+  const notarLauf = (keys) => {
+    if (!vormerken) return 0;
+    let n = 0;
+    for (const k of keys) {
+      if (!wartend.has(k)) continue;
+      try { vormerken(k, wartend.get(k)); n += 1; }
+      catch { /* le notaire ne fait jamais tomber une sortie de page */ }
+    }
+    return n;
   };
 
   /** Écrit MAINTENANT ce qui attend sous cette clé. Ne lève jamais. */
@@ -70,9 +115,12 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null } 
       stoppen(k);
       minuteure.set(k, setTimeout(() => { jetztSchreiben(k); }, verzoegerung));
     },
-    /** Vider : une clé nommée, ou tout. Rend le nombre d'écritures parties. */
-    async spuelen(schluessel = null) {
+    /** Vider : une clé nommée, ou tout. Rend le nombre d'écritures parties.
+     *  `{letzterAtem:true}` — la page s'en va : le notaire passe d'abord sur
+     *  toutes les clés, en synchrone, avant la moindre attente. */
+    async spuelen(schluessel = null, optionen = null) {
       const keys = schluessel != null ? [String(schluessel)] : [...wartend.keys()];
+      if (optionen && optionen.letzterAtem) notarLauf(keys);
       let n = 0;
       for (const k of keys) if (await jetztSchreiben(k)) n += 1;
       return n;
@@ -81,5 +129,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null } 
     hatOffene(schluessel) { return wartend.has(String(schluessel)); },
     /** Ce qui attend encore — pour un écran qui veut le dire. */
     offeneSchluessel() { return [...wartend.keys()]; },
+    /** La valeur encore en attente sous cette clé (ou `undefined`). */
+    offenerWert(schluessel) { return wartend.get(String(schluessel)); },
   };
 }

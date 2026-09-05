@@ -110,7 +110,20 @@ describe("S24 — le cadenas se lit SUR LA LIGNE de l'homme", () => {
   it("(B) KETTE : la garde documentaire descend jusqu'à FragmentRow", () => {
     // Une seule source : le même `lohnSperren` (nichtPlanbar) qui alimente déjà
     // le bandeau. Un second calcul aurait pu diverger du refus de la porte.
-    expect(ECRAN).toContain("dokSperre={lohnSperren.get(A.name) || null}");
+    //
+    // 05.09.2026 · KONF2 — CETTE LIGNE DEMANDAIT `lohnSperren.get(A.name)`,
+    // c'est-à-dire le NOM BRUT, sur la ligne même où la Freigabe demande
+    // l'IDENTITÉ (`maIdVon`, décision 27 : « deux "Müller" ne partagent pas
+    // une Freigabe »). Deux hommes du même nom n'avaient qu'UNE entrée dans
+    // la carte, et celui dont le dossier est propre portait le cadenas de
+    // l'autre. La lecture passe désormais par `sperrGruende`, seule autorité
+    // pour les TROIS lecteurs (pré-contrôle du clic, bandeau, jeton) :
+    // l'exigence d'origine — une seule source — est tenue plus fort, pas
+    // relâchée. Banc : agenten-konf2-S24-das-schloss-sprach-ohne-datum.
+    expect(ECRAN).toContain("dokSperre={sperrGruende(A.name)}");
+    expect(ECRAN).toContain("const s = lohnSperren.get(maIdVon(name));");
+    expect(ECRAN, "la carte s'indexe sur l'homme, jamais sur son nom")
+      .not.toContain("lohnSperren.get(A.name)");
     expect(ECRAN).toContain("dokSperre = null,");
   });
 

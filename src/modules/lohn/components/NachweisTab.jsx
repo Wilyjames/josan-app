@@ -18,6 +18,10 @@ import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js";
+// BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et
+// cet écran la demandent, ils ne la recopient pas. Elle habite le GABARIT
+// (module pur) et non `nachweisPdf.js`, qui reste chargé à la demande (jsPDF).
+import { vmaLabel } from "../nachweisVorlage.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -419,7 +423,13 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
                   })}
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
                     <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>
-                  <tr><td data-lbl={tt("Funktion")}>{tt("Lohnkosten-VMA")}</td><td /><td />
+                  {/* BEFUND LNS-005 : la MÊME étiquette qu'au PDF (`vmaLabel`),
+                      donc la même vérité sur les deux surfaces — en régime
+                      « hinweis » la ligne s'annonce comme information et le
+                      total ne la compte pas. */}
+                  <tr><td data-lbl={tt("Funktion")}>{vmaLabel(n.lohnkosten)}</td>
+                    <td className="r tnum" data-lbl={tt("Total (h)")}>{n.lohnkosten.vmaTage || "—"}</td>
+                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{n.lohnkosten.vmaSatz ? euro(n.lohnkosten.vmaSatz) : "—"}</td>
                     <td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.vma)}</td></tr>
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Gesamt")}</td><td /><td />
                     <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.gesamt)}</td></tr>

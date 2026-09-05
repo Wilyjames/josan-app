@@ -252,8 +252,12 @@ describe("n247 · KETTE — de la demande acceptée jusqu'au poste de coût", ()
     // postes : c'est là que l'euro du carburant se cachait, et il n'y a plus de
     // sac où le cacher. La clause de ce banc ne se desserre pas — elle se
     // mesure sur les cinq : l'euro est dans « Kraftstoff », dans AUCUN autre.
+    // 05.09.2026 · BEFUND LNS-007 — un SIXIÈME poste, « Sonstige », a été rendu
+    // à ce qui n'est ni parc, ni logement, ni carburant, ni matériel. La clause
+    // de ce banc ne se desserre toujours pas : elle se mesure maintenant sur
+    // les six, et l'euro du carburant n'est dans aucun autre.
     expect(analyse.posten.map((p) => p.key).sort())
-      .toEqual(["kfz", "kraftstoff", "lohn", "material", "unterkunft"]);
+      .toEqual(["kfz", "kraftstoff", "lohn", "material", "sonstige", "unterkunft"]);
     for (const p of analyse.posten.filter((p) => p.key !== "kraftstoff"))
       expect(p.wert, `« ${p.label} » ne porte pas l'euro du carburant`).not.toBe(7.0);
   });

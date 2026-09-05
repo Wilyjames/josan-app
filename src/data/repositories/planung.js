@@ -21,7 +21,7 @@
 //  sinon 'kv'. En mode DÉMO : toujours 'kv' (= l'implémentation mémoire
 //  actuelle, aucune requête réseau).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken } from "../../lib/storage.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
 import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
@@ -429,6 +429,29 @@ export const planungRepository = {
     }
     await kv.writeWeek(tag, week);
     if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
+  },
+
+  // ------------------------------------------------------------
+  //  05.09.2026 · S10 (confirmation KONF2) — LE DÉPÔT DU DERNIER SOUFFLE.
+  //
+  //  `writeWeek` est ASYNCHRONE, et c'est le réseau qu'elle attend. Une page
+  //  qui s'en va (rechargement, fermeture d'onglet) ne lui en laisse pas le
+  //  temps : la requête meurt avec le document, et la cellule tapée dans la
+  //  dernière seconde n'existe nulle part — mesuré trois lauf de suite sur
+  //  `BS-KETTE-NORD`. Voir `schreibungVormerken` (src/lib/storage.js).
+  //
+  //  Ici, ON NE TENTE RIEN : on DÉPOSE, en synchrone, sur la MÊME clé et
+  //  avec la MÊME forme pliée que `kv.writeWeek` — sinon le rejeu du
+  //  démarrage suivant écrirait un objet que `readWeek` ne saurait pas
+  //  déplier. Les tables ne sont pas touchées : elles sont best-effort et se
+  //  reconstruisent du KV, qui reste la vérité.
+  //
+  //  Rendu : `true` si le disque a pris la saisie. Ne jette JAMAIS — un
+  //  dernier souffle qui lève ferait tomber la page sur sa propre sortie.
+  // ------------------------------------------------------------
+  vormerkenWeek(tag, week) {
+    try { return schreibungVormerken("plan:week:" + tag, packWeek(week)); }
+    catch (e) { console.warn("[planung] Vormerken", e); return false; }
   },
 
   /** Liste ordonnée des tags de semaines (null si aucune, comme plan:index).

@@ -16,6 +16,9 @@ export {
   fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrText, fahrerOptionLabel,
   // S48 (05.09.2026) — le refus du permis, en pièces, avec sa date lisible.
   FS_SEIT_WORT, fuehrerscheinDatumLabel, fuehrerscheinSperrGrund,
+  // S45 KONF2 (05.09 au soir) — les PIÈCES d'une serrure déjà décidée :
+  // l'écran traduit le mot et laisse la date en clair (décision 26c).
+  fuehrerscheinSperrTeile,
   effektiverVerbrauch, einstellungenFehler, kennzeichenNorm, fahrzeugFehler,
   zuordnungenAktualisiert, historieVon, fahrzeugeSortiert, listeFuerAnfrage,
   // P5

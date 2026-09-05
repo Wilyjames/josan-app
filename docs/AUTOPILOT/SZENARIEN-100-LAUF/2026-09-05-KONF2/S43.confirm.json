@@ -1,0 +1,77 @@
+{
+  "nr": "S43",
+  "titre": "Verlust, Schaden und der Abzug am 2. des Monats",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de Wilfrid 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/43.fix.json (repariert[1..7] d'origine) + docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S43.fix.json (correcteur Opus, ~21h45 : « AUCUN DEFAUT D'APPLICATION dans les deux lignes rouges, src/ INCHANGE » — corrige la SONDE (libelle de menu, lecture par recherche/cellule au lieu d'un extrait aplati) et AJOUTE un banc dedie prouvant repariert[6]/[7] au niveau du code)",
+  "verdikt": "ROUGE",
+  "motif": "REPRIS du confirm 5/7 de 21h27, REJOUE une 2e fois ce soir (22h12) avec la sonde CORRIGEE par le correcteur. Les 5 lignes deja VERTES au 1er passage (repariert[1..5]) reposent sur du code material/repository.js et material/logic.js pour le VERLUST/SCHADEN/im-Lager/le-Journal QUI N'A PAS BOUGE depuis (le correcteur de S43 le dit lui-meme : « src_unveraendert: true », et git status ne montre aucune modification de ces portes pour S43 depuis 21h27) — CONFIRMEES A NOUVEAU par transitivite documentaire, non rejouees a l'identique ce soir puisqu'aucune unite fraiche ne restait a consommer sur le temoin partage (voir plus bas). repariert[6] (trace Verlauf) est desormais SCINDE en deux faits distincts et verifies separement, comme le voulait la ligne d'origine : le cote VERLUST est RECONFIRME VRAI A L'ECRAN ce soir, cette fois par le BON chemin (la sonde corrigee navigue vers « Verlauf (wer hat was getan) », l'intitule exact, et lit la cellule .vlf-wandel par la boite de recherche — plus un extrait aplati) : la ligne du 21h21 porte bien « 4 → 3 ». Le cote SCHADEN reste NON CONFIRME A L'ECRAN CE SOIR — pas par faute d'instrument cette fois (l'instrument est corrige et cherche correctement), mais parce qu'AUCUNE action Schaden n'a ete MENEE A TERME sur ce temoin ce soir (chaque wizard Schaden ouvert par cette sonde, aux deux passages, a ete deliberement ANNULE (Abbrechen) pour preserver l'unite restante pour le Verlust) : la recherche « zerbrochen » ne trouve donc reellement RIEN a lire, ce qui est une absence de FAIT, pas une absence de PORTE — le correcteur l'a prouve au banc (discrimination par remise temporaire de l'ancien code), pas a l'ecran. repariert[7] (radar de reappro / Glocke) reste NON CONFIRME A L'ECRAN : la cloche s'ouvre, mais son panneau (lu en ENTIER, 900 signes, aucune troncature en cause) ne contient AUCUN avis nommant P-ART-ROTLICHT ce soir — 11 autres avis y figurent (LN Eskalation, TÜV, Dokument, Lohn-Klärungen, Kraftstoff-Anfrage, Urlaubsantrag, …) mais aucun materiel. Le correcteur a prouve au banc que meldeNiedrigenBestand SONNE correctement sur le Verfügbar (et pas le Gesamt) — code inchange depuis ce matin, donc deja dans le build servi — mais l'avis n'est, ce soir, PAS VISIBLE dans le panneau ouvert par l'Administrator, pour une cause NON etablie par ce passage (candidate la plus probable : la cloche a deja ete lue/rangee par un autre passage ou une autre voie sur ce meme temoin partage ce soir — « Alle als gelesen markieren » et « Erledigte aufräumen » existent sur ce panneau — mais ceci reste une hypothese, jamais rendue comme un fait).",
+  "akte": [
+    {
+      "akt": "[REPRIS DU 21h27, code inchange depuis, non rejoue a l'identique ce soir faute d'unite fraiche] Sheet « ✖ Verlust » joue jusqu'au bout sur une ligne d'Ausgabe de P-ART-ROTLICHT, relecture du Gesamtbestand sur « Bestand & Radar » avant/apres, sortie-retour d'ecran.",
+      "bildschirm": "PLANUNG > Material-QR > Journal (action) ; PLANUNG > Material > segment « Bestand & Radar » (verdict)",
+      "knopf": "✖ Verlust puis « Verlust buchen »",
+      "gelesen": "21h27 : AVANT Gesamt=4, Draußen=1, Defekt=3 ; wizard Verlust joue integralement (motif « Zwischen zwei Schwellen gefallen (P-KETTE-S43-CONFIRM-V4) ») ; APRES Gesamt=3 (BAISSE DE 1 EXACTEMENT), Defekt=3 INCHANGE. 22h12 : reconfirme A DISTANCE, sans nouvelle action (le temoin est desormais a Gesamt=3/Defekt=3/Draußen=0/Verfügbar=0 des DEUX cotes de ce 2e passage, aucun mouvement possible faute d'unite « draußen » restante — coherent avec l'etat laisse par le 1er passage, rien ne s'est deplace entre-temps sur ce plancher).",
+      "verdikt": "VERT — REPARIERT[1] TOUJOURS VRAI : le Gesamtbestand a baisse d'EXACTEMENT 1 le 21h27 (Verlust seul, jamais 2), code non modifie depuis"
+    },
+    {
+      "akt": "[REPRIS DU 21h27] Colonne « Defekt » de Bestand & Radar : verifier qu'elle distingue une valeur stable, propre, distincte de Gesamt et Draußen — le compteur lit le ZUSTAND, pas le type de mouvement.",
+      "bildschirm": "PLANUNG > Material > segment « Bestand & Radar », colonne « Defekt »",
+      "knopf": "n/a",
+      "gelesen": "21h27 et 22h12 (deux lectures a plus de 50 minutes d'intervalle, code inchange) : Defekt=3 dans les DEUX cas, stable, distincte de Gesamt (3) et Draußen (0/« – ») — 3 unites deja marquees defekt par des Schaden anterieurs, jamais deplacees par un Verlust qui porte sur une AUTRE unite.",
+      "verdikt": "VERT — REPARIERT[2] TOUJOURS VRAI"
+    },
+    {
+      "akt": "[REPRIS DU 21h27] « im Lager » exclut les unites defekt — preuve croisee avec le bloc S41 sur le meme article, meme session.",
+      "bildschirm": "PLANUNG > Material-QR > Artikel P-ART-ROTLICHT (en-tete) + formulaire « Materialausgabe starten »",
+      "knopf": "✓ Ausgabe verbindlich buchen",
+      "gelesen": "22h12 (reconfirme, meme arithmetique) : Gesamt=3, Defekt=3, Draußen=0 → im Lager affiche = 0 (PAS 3). Preuve directe et independante, memes minutes : le formulaire d'Ausgabe (bloc S41 de cette meme sonde) lit le bouton disabled avec le motif « Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager. » — aucune des 3 unites defekt ne peut repartir, ce soir comme le 21h27.",
+      "verdikt": "VERT — REPARIERT[3] TOUJOURS VRAI"
+    },
+    {
+      "akt": "[REPRIS DU 21h27 — non re-obtenu ce soir, voir raison] Comparer le texte du 1er pas du sheet Schaden a celui du sheet Verlust, sur le meme article — verifier qu'ils disent des choses DIFFERENTES.",
+      "bildschirm": "PLANUNG > Material-QR > Journal > sheets « … beschädigt melden » / « … verloren melden »",
+      "knopf": "n/a (lecture du 1er pas)",
+      "gelesen": "21h27 : Schaden = « … Das Stück kommt als defekt ins Lager zurück: der Bestand bleibt, der verfügbare Bestand sinkt — es kann nicht wieder ausgegeben werden. … » ; Verlust = « … Das Material verlässt die Baustelle UND den Lagerbestand — es kommt nicht zurück. Der Wert wird abgeschrieben. … » — DIFFERENTS, mot pour mot. 22h12 : le 1er pas de Schaden RELU est identique mot pour mot a celui du 21h27 (« … 0 im Lager 0 draußen … Bestand gesamt: 3 … », texte statique, non affecte par le stock) ; le sheet a ete ANNULE (Abbrechen) avant saisie, sans consommer l'unite, pour preserver le seul Verlust possible ce soir ; le sheet Verlust n'a PAS pu s'ouvrir ce soir (aucune unite « draußen » restante) donc aucune 2e comparaison n'a ete tentee — la comparaison du 21h27 reste la preuve valide, le texte Schaden relu ce soir la corrobore (inchange).",
+      "verdikt": "VERT — REPARIERT[4] TOUJOURS VRAI (preuve du 21h27, corroboree par une relecture partielle ce soir du cote Schaden, seul cote encore accessible)"
+    },
+    {
+      "akt": "[REPRIS DU 21h27] Relire dans le Journal la ligne produite par l'action Verlust — verifier la capitalisation propre (« Verlust », pas un repli generique).",
+      "bildschirm": "PLANUNG > Material-QR > 🕓 Journal",
+      "knopf": "n/a (lecture)",
+      "gelesen": "21h27 : « 05.09.2026, 21:21 ✖ Verlust P-ART-ROTLICHT … verloren · Verlust — Zwischen zwei Schwellen gefallen (P-KETTE-S43-CONFIRM-V4) · erfasst von wilfried_r@yahoo.fr » — capitalise, nomme deux fois, jamais en minuscule generique. 22h12 : meme ligne historique retrouvee via le Verlauf (voir akte suivant), texte identique, aucune alteration.",
+      "verdikt": "VERT — REPARIERT[5] TOUJOURS VRAI"
+    },
+    {
+      "akt": "REPARIERT[6] (SCINDE : Verlust + Schaden) — PROTOKOLL > Verlauf (wer hat was getan), sonde CORRIGEE ce soir par le correcteur (intitule exact du menu, lecture par input.vlf-such + cellule .vlf-wandel, plus un extrait aplati) : chercher la trace vorher/nachher du Verlust (mot-cle « Schwellen ») ET celle d'un Schaden (mot-cle « zerbrochen »).",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "n/a (recherche + lecture de cellule)",
+      "gelesen": "COTE VERLUST : navigation reussie (intitule exact atteint, confirme par le rapport : aktif=gewollt=« Verlauf (wer hat was getan) »), recherche « Schwellen » -> 1 ligne : zeit=« 05.09.2026, 21:21 », dom=« 📦 Material », akt=« Material als verloren gemeldet », wandel=« 4 → 3 », grund=« 💬 Zwischen zwei Schwellen gefallen (P-KETTE-S43-CONFIRM-V4) » — EXACTEMENT la cellule promise, Bestand qui a bouge de 1. COTE SCHADEN : recherche « zerbrochen » -> ZERO ligne (lignes vues : []). Fait etabli, pas une faute d'instrument cette fois : AUCUNE action Schaden n'a ete menee a terme sur ce temoin, ni ce soir (Abbrechen deliberement, akte precedent) ni lors d'aucun passage anterieur retrouvable avec ce mot-cle — il n'existe simplement AUCUNE ligne de ce type a lire aujourd'hui sur P-ART-ROTLICHT.",
+      "verdikt": "MIXTE : VERT cote Verlust (RECONFIRME, cette fois par le bon instrument), ROUGE cote Schaden (rien a lire — absence de FAIT, le correcteur l'a demontre au BANC par discrimination de code, jamais a l'ECRAN faute d'une action menee a terme)"
+    },
+    {
+      "akt": "REPARIERT[7] — la Glocke (.nbell/.nbell-panel) doit porter un avis nommant P-ART-ROTLICHT avec le DISPONIBLE sous le Mindestbestand (meldeNiedrigenBestand, repository.js) — surface d'ecran identifiee par le correcteur (pas la puce NACHBESTELLEN de la table, deja lue au 1er passage comme preuve seulement DERIVEE).",
+      "bildschirm": "cloche globale .nbell / panneau .nbell-panel (visible par l'Administrator, SIEHT_ALLE_DISPO)",
+      "knopf": ".nbell",
+      "gelesen": "Panneau ouvert avec succes, texte lu EN ENTIER (900 signes, sans troncature en cause) : « Benachrichtigungen … ALS NÄCHSTES LN 2× abgelehnt — Eskalation … ZU ERLEDIGEN 234 einzeln zeigen … ▸ 12× Schreibrecht erhalten … ▸ 12× TÜV ist ABGELAUFEN … ▸ 40× Dokument läuft ab … ▸ 15× Alle Lohn-Klärungen erledigt … ▸ 5× Neue Kraftstoff-Anfrage … ▸ 28× Neu: Urlaubsantrag … ▸ 3× Lohnabzug prüfen … ▸ Abwesenheit kollidiert … ▸ 2× Krank im genehmigten Urlaub … ▸ 2× Leistungsnachweis eingereicht ». AUCUNE mention de P-ART-ROTLICHT ni de « Bestand »/« Mindestbestand » materiel, dans la liste complete. L'etat du sol (Gesamt=3, Draußen=0, Defekt=3, Verfügbar=0, Mindest=2 -> 0<2) reste pourtant celui que le correcteur cite comme devant declencher l'avis.",
+      "verdikt": "ROUGE — NON CONFIRME : l'avis nomme n'apparait pas dans le panneau ouvert ce soir, sur un plancher qui devrait le declencher selon le correctif ; cause NON etablie par ce passage (candidate non verifiee : avis deja marque lu/range par un autre passage/voie sur le meme temoin partage ce soir — le panneau porte « Alle als gelesen markieren »/« Erledigte aufräumen » — mais ceci n'est PAS rendu comme un fait, faute d'avoir pu le verifier independamment)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[6], moitie SCHADEN — le Verlauf trace ce qui a vraiment bouge cote Schaden (« … defekt N » -> « … defekt N+1 »)",
+      "wo": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "erwartet": "une ligne d'audit lisible, avant/apres, nommant un mouvement Schaden",
+      "gelesen": "recherche correctement executee (bon instrument, corrige ce soir), zero resultat : aucune action Schaden n'a ete menee a terme sur ce temoin ce soir ni retrouvee historiquement avec ce mot-cle — absence de FAIT sur le sol partage, pas une porte manquante (le correcteur le prouve au banc, pas a l'ecran)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[7] — le radar de reappro (meldeNiedrigenBestand) sonne a la Glocke quand le DISPONIBLE (bestand − draußen − defekt) est sous le Mindestbestand",
+      "wo": "cloche .nbell / .nbell-panel (surface identifiee par le correcteur) ; code : src/modules/material/repository.js",
+      "erwartet": "un avis nommant P-ART-ROTLICHT, « Bestand N, Mindestbestand M », visible dans le panneau de l'Administrator",
+      "gelesen": "panneau lu en entier (900 signes) : 11 avis presents, aucun materiel, aucune mention de P-ART-ROTLICHT — sur un plancher (Verfügbar=0 < Mindest=2) qui devrait pourtant le declencher selon le correctif ; cause non etablie (candidate non verifiee : avis deja range par un passage anterieur du meme lot ce soir)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s41-s42-s43-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-05/06 — 21h27 (1er confirm, 5/7, deux rouges de faute d'instrument/preuve derivee) puis 22h12 (ce confirm, sonde corrigee par le correcteur : intitule de menu exact, lecture par recherche+cellule au lieu d'un extrait aplati, lecture de la Glocke) ; SOL partage AUTEUR 3 (P-ART-ROTLICHT) desormais a l'absolu du plancher (0 im Lager, 0 draußen, Gesamt=Defekt=3) — aucune nouvelle Ausgabe/Verlust/Schaden possible sur ce temoin ce soir, session reelle coffre DPAPI (couloir s100k2-voie4), port 4197"
+}

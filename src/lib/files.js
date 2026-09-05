@@ -70,6 +70,54 @@ export async function dateiIndexieren(id){
     return neu;
   });
 }
+// ------------------------------------------------------------
+//  05.09.2026, S39 (confirmation KONF2) — LA PIÈCE PARTAIT, LE FICHIER
+//  RESTAIT.
+//
+//  MESURÉ AU BANC, avec un VRAI dépôt (`saveFile`) — ce que le banc du matin
+//  n'avait pas : il semait `dateiId: "datei-g25-frei"` sans binaire, et son
+//  « 0 occurrence » passait donc à vide. `dokumentEndgueltigLoeschen`
+//  (Art. 17 DSGVO) efface l'entrée de la Personalakte — le POINTEUR et le
+//  `fname`. Le BINAIRE, lui, vit sous `file:<dateiId>` avec son `name` à
+//  l'intérieur, et sa ligne dans `state:fileindex` : ni l'un ni l'autre
+//  n'étaient touchés. La porte promettait pourtant, dans les six langues,
+//  « Die Datei und ihr Name verlassen die Personalakte für immer » — et le
+//  scanné médical restait au magasin, indexé, et repartait dans CHAQUE
+//  sauvegarde suivante.
+//
+//  L'en-tête de `fileindex.js` disait déjà où était le trou : l'index « n'a
+//  qu'un seul ecrivain (`lib/files.js` `saveFile`) et AUCUN effaceur », et
+//  « la reparation d'un ecart appartient a l'ecrivain de l'index ». Le voici.
+//
+//  L'ORDRE, ET POURQUOI : le binaire d'abord, sa ligne ensuite — comme la
+//  cascade (`baustelleCascade.js` l.980-985). Ce qui compte est que le
+//  CONTENU disparaisse ; une ligne restée seule se voit
+//  (`fileindexZeilenPruefen`) et se répare, un binaire resté seul ne se voit
+//  plus du tout. Et un index illisible (non-liste, après restauration) n'est
+//  PAS réécrit : on ne jette pas ce qu'on ne sait pas lire — le fait est DIT
+//  (`zeile: false`), l'effacement du contenu n'attend pas pour autant.
+// ------------------------------------------------------------
+export async function dateiEntfernen(id){
+  const dateiId=String(id||"");
+  if(!dateiId)return{datei:false,zeile:false};
+  const vorher=await sGet("file:"+dateiId,null);
+  await sSet("file:"+dateiId,null);
+  const zeile=await sSeriell(FILEINDEX_KEY,async()=>{
+    const roh=await sGet(FILEINDEX_KEY,[]);
+    if(roh!=null&&!Array.isArray(roh)){
+      console.warn("[files] Dateiindex unlesbar — Zeile bleibt:",dateiId);
+      return false;
+    }
+    const idx=Array.isArray(roh)?roh:[];
+    // Même lecture que `dateiIndexieren` : l'index porte des chaînes ET des
+    // objets `{id,name}` selon les époques, les deux formes s'effacent.
+    const bleibt=idx.filter((z)=>fileindexIds([z])[0]!==dateiId);
+    if(bleibt.length===idx.length)return false;
+    await sSet(FILEINDEX_KEY,bleibt);
+    return true;
+  });
+  return{datei:!!(vorher&&vorher.data),zeile};
+}
 export async function getFile(id){return await sGet("file:"+id,null);}
 export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}
 

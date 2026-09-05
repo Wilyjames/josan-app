@@ -41,20 +41,48 @@ describe("n°404-suite — le bandeau nomme ce qui attend une confirmation", () 
 });
 
 describe("n°410-suite — le formulaire ne dit plus « gespeichert » quand rien n'est parti", () => {
-  it("③ après la sauvegarde ET après le contrôle, l'écran vérifie ce que la file a retenu", () => {
-    expect(VERW).toContain("const zurueckgehalten = () => ausstehendeSchreibungen()");
-    expect(VERW).toContain('x.wartetAufBestaetigung && (x.key === "state:verwaltung" || x.key === "state:personalakte")');
+  // ============================================================
+  //  06.09.2026 · S41 (KONF2) — CE ③ ÉPINGLAIT LA MAUVAISE LIGNE, ET IL EST
+  //  DIT. Il exigeait mot pour mot `const zurueckgehalten = () =>
+  //  ausstehendeSchreibungen().some(x => x.wartetAufBestaetigung && …)`, c'est
+  //  à dire une question posée à l'ÉTAT DE LA FILE et non au geste : il tenait
+  //  donc vert un ⛔ qui criait sur des enregistrements RÉUSSIS dès qu'une
+  //  saisie « verweigert » traînait sur l'une des deux clefs — et ce ⛔, par
+  //  son `return`, sautait `setForm(null)` et refabriquait le doublon du
+  //  n°401. TROISIÈME fois dans cette maison qu'un banc garde vert une
+  //  formulation au lieu d'un fait : n°339 ⑭ (le renvoi automatique que le
+  //  n°404 a dû défaire), S41 ⑧ (le mot armé sur un compte), celui-ci.
+  //  Ce qui est exigé désormais est le FAIT : l'écran compare la file à
+  //  l'instantané pris AVANT son écriture, et il nomme la cause qu'il a lue.
+  //  Le banc exécutable est `agenten-konf2-S41-das-wort-der-verwaltung`.
+  // ============================================================
+  it("③ après la sauvegarde ET après le contrôle, l'écran vérifie CE QU'IL VIENT DE FAIRE retenir", () => {
+    expect(VERW, "l'instantané est pris avant l'écriture, pas déduit après")
+      .toContain("const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS)");
+    expect(VERW, "et la comparaison est la règle écrite une seule fois dans la maison")
+      .toContain("neuZurueckgehalten(ausstehendeSchreibungen(), AUSSTAND_KEYS, vorher)");
+    expect(VERW, "les deux clefs viennent du dépôt qui les définit (n°403)")
+      .toContain("const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY]");
+    expect(VERW, "la question posée à l'état de la file n'est plus posée")
+      .not.toContain("const zurueckgehalten = () => ausstehendeSchreibungen()");
     const spe = VERW.indexOf("await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });");
     const pru = VERW.indexOf("await vw.dokumentPruefen({ id: d.id, status,");
     for (const i of [spe, pru]) {
       expect(i).toBeGreaterThan(0);
       const suite = VERW.slice(i, i + 400);
-      const check = suite.indexOf("if (zurueckgehalten())");
+      const check = suite.indexOf("const wort = zurueckgehalten(vorher);");
       const ok = suite.indexOf('toast && toast("✓ "');
       expect(check, "la vérification précède le toast de succès").toBeGreaterThan(0);
       expect(check).toBeLessThan(ok);
+      // L'instantané doit être pris AVANT l'appel, sinon il ne compare rien.
+      expect(VERW.lastIndexOf("const vorher = stempelNehmen();", i),
+        "l'instantané précède l'écriture").toBeGreaterThan(0);
     }
-    expect(VERW, "K-0199 : le formulaire ne se ferme pas sur un refus").toContain('if (zurueckgehalten()) { toast && toast("⛔ " + tt(NICHT_GESENDET), "err"); return; }');
+    expect(VERW, "K-0199 : le formulaire ne se ferme pas sur un refus")
+      .toContain('if (wort) { toast && toast("⛔ " + wort, "err"); return; }');
+    // S41 : la session morte garde SA phrase — c'est la seule qui nomme le
+    // bandeau où le bouton attend ; les deux autres motifs prennent la leur.
+    expect(VERW).toContain('return e.grund === "sitzung" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund);');
   });
 
   it("④ les cinq langues portent les mots neufs", () => {

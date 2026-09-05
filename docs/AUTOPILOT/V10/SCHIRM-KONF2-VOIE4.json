@@ -1,0 +1,263 @@
+{
+  "joue_le": "2026-09-05T23:44:45.882Z",
+  "rapport": "SCHIRM-KONF2-VOIE4.json",
+  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie4 --filtre s71-72-73-recon-konf2",
+  "base": "http://localhost:4197",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s71-72-73-recon-konf2-voie4",
+      "origine": "reconnaissance mesureur KONF2 voie4",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "recon : la session arrive connectee (porte de choix de profil (14 tuiles, langue quelconque))"
+        },
+        {
+          "ok": true,
+          "phrase": "recon : barre laterale rendue apres choix Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "recon : le menu est bien en allemand (groupe PROTOKOLL lu)"
+        }
+      ],
+      "mesures": {
+        "recon_clic_administrator_sur_porte": true,
+        "recon_langue_avant": "pl",
+        "recon_langue_apres": "de",
+        "recon_langue_forcee": "de",
+        "recon_groupes_menu_apres_de": [
+          "GESCHÄFTSFÜHRUNG",
+          "KOORDINATION",
+          "STEUERUNG",
+          "STATISTIK",
+          "PLANUNG 58",
+          "KOMMUNIKATION 6",
+          "MEINE AUFGABEN",
+          "UNTERKUNFT & FAHRTEN",
+          "FUHRPARK",
+          "PERSONAL & KOSTEN",
+          "VERWALTUNG",
+          "PROJEKTMANAGEMENT",
+          "PROTOKOLL",
+          "SYSTEM",
+          "TEAM",
+          "MITARBEITER-ANSICHT ›"
+        ],
+        "recon_bouton_profil_wechseln": true,
+        "recon_tuiles_profil_wechseln": [
+          "Administrator",
+          "Statistiker",
+          "Materialwirtschaft",
+          "LN-Management",
+          "Fuhrpark",
+          "Kraftstoff",
+          "Lohnbuchhaltung",
+          "Geschäftsführung",
+          "Teamleiter",
+          "Einsatzleitung",
+          "Unterkunft",
+          "Fahrgemeinschaft",
+          "Projektmanager",
+          "Verwaltung"
+        ],
+        "recon_stammdaten_nav": {
+          "ok": true,
+          "aktiv": "Stammdaten",
+          "gewollt": "Stammdaten"
+        },
+        "recon_schreibrechte_kraftstoff_actuel": {
+          "checkboxes": [
+            {
+              "role": "ADMINISTRATOR",
+              "checked": true
+            },
+            {
+              "role": "GESCHÄFTSFÜHRUNG",
+              "checked": true
+            },
+            {
+              "role": "TEAMLEITER",
+              "checked": false
+            },
+            {
+              "role": "EINSATZLEITUNG",
+              "checked": false
+            },
+            {
+              "role": "UNTERKUNFT",
+              "checked": false
+            },
+            {
+              "role": "FAHRGEMEINSCHAFT",
+              "checked": false
+            },
+            {
+              "role": "STATISTIKER",
+              "checked": false
+            },
+            {
+              "role": "PROJEKTMANAGER",
+              "checked": false
+            },
+            {
+              "role": "LOHNBUCHHALTUNG",
+              "checked": false
+            },
+            {
+              "role": "KRAFTSTOFF",
+              "checked": true
+            },
+            {
+              "role": "FUHRPARK",
+              "checked": false
+            },
+            {
+              "role": "VERWALTUNG",
+              "checked": false
+            },
+            {
+              "role": "MATERIALWIRTSCHAFT",
+              "checked": false
+            },
+            {
+              "role": "LN-MANAGEMENT",
+              "checked": false
+            }
+          ]
+        },
+        "recon_mitarbeiter_ansicht_section": "",
+        "recon_leitstand_nav_sous_kraftstoff_hat": {
+          "ok": true,
+          "aktiv": "Kraftstoff 8",
+          "gewollt": "Kraftstoff"
+        },
+        "recon_leitstand_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kraftstoff ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 29 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: P-R01-VOLLZEIT, P-R01-VOLLZEIT → Belege & Konten ⛽ Anfragen8 🧾 Belege & Konten2 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (8 offen) 16,26 € bisher diesen Monat 81,30 € hochgerechnet auf den Monat imp-da-ab-1070 teuerstes Fahrzeug · 16,26 € Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. P-R01-",
+        "recon_leitstand_boutons": [
+          "✕",
+          "STEUERUNG",
+          "Monat & Statistik",
+          "PLANUNG\n8",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Kraftstoff\n8",
+          "KOMMUNIKATION",
+          "Mitteilungen",
+          "MEINE AUFGABEN",
+          "Meine Aufgaben",
+          "FUHRPARK",
+          "Fahrzeugliste",
+          "Auto ↔ Mitarbeiter",
+          "Übergabe-Protokolle",
+          "Fahrzeugpostfach",
+          "Führerscheine",
+          "ADAC",
+          "TÜV & Wartung",
+          "Ereignisse",
+          "Fahrten je Fahrzeug",
+          "Versicherung",
+          "Kfz-Kosten",
+          "TEAM",
+          "Mein Konto",
+          "Showroom",
+          "🌙",
+          "🔠",
+          "🔑",
+          "🔀\nProfil wechseln",
+          "Abmelden",
+          "☰",
+          "‹",
+          "›",
+          "29",
+          "🔎",
+          "🌙"
+        ],
+        "recon_mitteilungen_nav": {
+          "ok": true,
+          "aktiv": "Mitteilungen",
+          "gewollt": "Mitteilungen"
+        },
+        "recon_brett_onglet_clic": false,
+        "recon_brett_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 58 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 Material Material-QR Leistungsnachweise 50 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 4 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AA Azem Alija BB Bertan Bogazkaya BB Besjan Berisha CH Cemal Hüroglu CT Chris Tekoh DH Daniel Hebinger DE Diffo Eya´ane Lili Nidelle DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami GL Garcia Lontsi GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JJ Jimmy Jervremovic JF Job Franck Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LK Lilzim Krasnici L Lulic MA Marc Aurel Tatchim Kamgne MB Mehmet Bozku",
+        "recon_fahrzeugliste_nav": {
+          "ok": true,
+          "aktiv": "Fahrzeugliste",
+          "gewollt": "Fahrzeugliste"
+        },
+        "recon_fahrzeugliste_boutons_speichern": [
+          "Verbrauch speichern"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ http://localhost:4197/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie4",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T00:40:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T23:39:25.883Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

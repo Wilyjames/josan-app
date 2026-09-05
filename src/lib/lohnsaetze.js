@@ -70,11 +70,21 @@ export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
 export const LOHNSAETZE_KEY = "state:lohnsaetze";
 
-/** Les trois champs de `app:stammdaten` qui sont de la PAIE. `dispoPin` et
+/** Les champs de `app:stammdaten` qui sont de la PAIE. `dispoPin` et
  *  `chefTel` vivent dans le même blob et posent une question voisine mais
  *  DISTINCTE (ce ne sont pas des salaires) : ils restent où ils sont, et
- *  sont nommés ici pour ne pas être oubliés. */
-export const LOHN_FELDER = ["loehne", "zuschlaege", "funktionsZusaetze"];
+ *  sont nommés ici pour ne pas être oubliés.
+ *
+ *  05.09.2026 · BEFUND LNS-005 — `vma` ENTRE ICI, avec les règles de Zuschlag.
+ *  Le régime du Verpflegungsmehraufwand (`{modus, satz, schwelle, gueltigAb}`)
+ *  décide si 14,00 € par jour se VERSENT ou s'impriment seulement : c'est un
+ *  réglage de PAIE, au même titre qu'un pourcentage de Zuschlag, et il vit
+ *  donc derrière la MÊME serrure — `state:lohnsaetze`, permission
+ *  `lohnsatz.select`, écriture réservée aux profils qui règlent les taux
+ *  (garde-fou ①, `darfLohnsaetze`). Le laisser dans le blob `app:stammdaten`
+ *  aurait donné au rôle `verwaltung` — qui édite les Stammdaten et n'a AUCUN
+ *  droit sur la paie — le pouvoir d'ouvrir un versement. */
+export const LOHN_FELDER = ["loehne", "zuschlaege", "funktionsZusaetze", "vma"];
 
 /** La part PAIE d'un objet Stammdaten — seulement les champs présents. */
 export function lohnTeil(sd) {

@@ -46,6 +46,11 @@ import { darfSchreiben } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
 import { tt } from "../../i18n.js";
 import { DATEIEN_BEREICH } from "./repository.js";
+// 05.09.2026 · BEFUND LNS-L03 — le dépôt range DEUX paies (décision 29), et
+// c'est le module de la pièce qui dit laquelle. La règle est celle de la
+// clôture, à la lettre : on l'emprunte aux pures de l'abschluss plutôt que
+// d'en écrire une seconde version qui dériverait un jour de la première.
+import { exportKanal, EXPORT_KANAELE } from "../abschluss/logic.js";
 
 export const LOHNEXPORT_KEY = "state:lohnexporte";
 export const LOHNEXPORT_QK = ["dateien", "lohnexporte"];
@@ -159,8 +164,33 @@ export const exportPersonen = (ref) =>
 //  (DATEV, CSV, PDF, Excel du Lohn-Monat) le terme est vide : la clé est
 //  exactement celle de la décision.
 // ------------------------------------------------------------
-export const exportSchluessel = ({ monat, typ, mitarbeiter } = {}) =>
-  [clean(monat), clean(typ), clean(mitarbeiter)].join("|");
+//  05.09.2026 · BEFUND LNS-L03 — LE QUATRIÈME TERME : LE CANAL.
+//  Le même piège que l'HOMME ci-dessus, une porte plus loin, et cette fois sur
+//  la paie elle-même. La décision 29 sépare DEUX paies, le chantier et le
+//  bureau, et chacune sort son DATEV du même mois. Sans le canal, les deux
+//  pièces portaient la même clef et la seconde archivait la première : la
+//  maison ne gardait plus qu'un des deux fichiers de paie du mois, et l'écran
+//  annonçait un remplacement d'une pièce qui parlait d'une AUTRE paie. La
+//  décision dit « aucune fusion, aucun geste lié » : un second export du MÊME
+//  canal remplace, un export de l'AUTRE canal ne touche rien.
+//  LE CANAL DU CHANTIER NE S'ÉCRIT PAS. C'est le défaut de la maison, celui
+//  d'`exportKanal` lui-même : sans module nommé, une pièce est du chantier.
+//  Une clef d'hier, écrite quand ce terme n'existait pas, EST donc déjà la
+//  clef du chantier d'aujourd'hui — il n'y a aucune migration à écrire. Et une
+//  pièce du bureau rangée hier sous la clef commune retrouve la sienne dès
+//  qu'on la relit : c'est son MODULE qui la nomme, et il était déjà là.
+// ------------------------------------------------------------
+/** Le canal d'une pièce : celui qu'elle porte, sinon celui que son module
+ *  nomme. Une pièce d'avant la décision 29 n'a pas de champ `kanal` ; son
+ *  module, lui, y était déjà. Qui ne nomme ni l'un ni l'autre est du chantier. */
+export const exportKanalVon = (e) => clean((e || {}).kanal) || exportKanal(e || {});
+
+export const exportSchluessel = (e = {}) => {
+  const kanal = exportKanalVon(e);
+  return [clean(e.monat), clean(e.typ), clean(e.mitarbeiter)].join("|")
+    // EXPORT_KANAELE[0] est le chantier — le canal par défaut de la maison.
+    + (kanal === EXPORT_KANAELE[0] ? "" : `|${kanal}`);
+};
 
 /** La pièce que le geste d'export dépose — PURE, sans horloge ni magasin
  *  (l'horodatage et l'identifiant sont posés par la porte, qui écrit).
@@ -171,9 +201,12 @@ export function lohnExportEintrag(art, ref, inhalt = null) {
   const typ = exportTyp(art, r.modul);
   const monat = exportMonat(r);
   const mitarbeiter = exportMann(r);
+  // BEFUND LNS-L03 : la pièce PORTE son canal, elle ne le fait pas deviner à
+  // chaque lecteur. Il se lit une fois, sur le module que la porte a passé.
+  const kanal = exportKanal(r);
   const hatInhalt = typeof inhalt === "string" && inhalt.length > 0;
   return {
-    monat, typ, art: clean(art), modul: clean(r.modul),
+    monat, typ, art: clean(art), modul: clean(r.modul), kanal,
     datei: clean(r.datei), mitarbeiter,
     personen: exportPersonen(r),
     ohneFreigabe: Number.isFinite(+r.ohneFreigabe) ? +r.ohneFreigabe : null,
@@ -181,7 +214,7 @@ export function lohnExportEintrag(art, ref, inhalt = null) {
     herkunft: LOHNEXPORT_HERKUNFT,
     pruefsumme: pruefsumme(hatInhalt ? inhalt : JSON.stringify(r)),
     summeQuelle: hatInhalt ? "inhalt" : "angabe",
-    schluessel: exportSchluessel({ monat, typ, mitarbeiter }),
+    schluessel: exportSchluessel({ monat, typ, mitarbeiter, kanal }),
   };
 }
 
@@ -217,11 +250,57 @@ export const lohnExportListe = (S) =>
 //  Un mois vide n'est pas une question : on rend 0 sans rien lire, comme
 //  `exportZaehler`.
 // ------------------------------------------------------------
-export function gehalteneExporte(items, monat) {
+//  DÉCISION 29 + BEFUND LNS-L02 : `kanal` — « chacune avec son compte ». La
+//  clôture du chantier ne compte pas le DATEV du bureau, et réciproquement.
+//  Absent, on compte les deux : c'est ce que faisait cette porte avant, et
+//  aucun appelant d'hier ne change de réponse.
+const istGehalten = (e, m, k) => !!e && e.status !== "archiviert"
+  && clean(e.monat) === m && (k == null || exportKanalVon(e) === k);
+
+export function gehalteneExporte(items, monat, kanal = null) {
   const m = clean(monat);
   if (!m) return 0;
-  return (Array.isArray(items) ? items : [])
-    .filter((e) => e && e.status !== "archiviert" && clean(e.monat) === m).length;
+  const k = kanal == null ? null : String(kanal);
+  return (Array.isArray(items) ? items : []).filter((e) => istGehalten(e, m, k)).length;
+}
+
+// ------------------------------------------------------------
+//  LE NOMBRE QUE LA CLOCHE DIT (décision 28, BEFUND LNS-L02).
+//  « La cloche compte alors ce que la maison GARDE, plus ce que le journal a
+//  vu PARTIR. » Deux moitiés, et la cloche n'a qu'une case : il faut donc les
+//  RÉUNIR, pas les additionner. Un DATEV déposé au dépôt ET tracé au journal
+//  est UN fichier, pas deux ; un DATEV parti avant que le dépôt existe — ou
+//  qu'un droit refusé n'a pas laissé ranger — est un fichier tout de même, et
+//  la maison ne doit pas l'oublier parce qu'elle ne le tient pas.
+//  CE QUI PERMET DE LES RÉUNIR : la pièce et la ligne du journal se nomment
+//  par la MÊME clef. La ligne du n°378 porte tout ce qu'il faut pour la
+//  composer — son art, son module, son mois, son homme — et c'est justement la
+//  clef qui distingue les deux paies depuis LNS-L03. On compte donc des CLEFS
+//  distinctes, jamais des lignes : deux exports du même fichier dans la même
+//  journée font une seule pièce chez le Steuerberater.
+//  `exportZaehler` (abschluss/repository.js) garde son propre compte, celui
+//  des DÉPARTS : deux nombres, deux faits, aucun ne remplace l'autre.
+// ------------------------------------------------------------
+export function glockenDateien(items, verlauf, monat, kanal = null) {
+  const m = clean(monat);
+  if (!m) return 0;
+  const k = kanal == null ? null : String(kanal);
+  const klefen = new Set();
+  for (const e of (Array.isArray(items) ? items : []))
+    if (istGehalten(e, m, k)) klefen.add(exportSchluessel(e));
+  for (const e of (Array.isArray(verlauf) ? verlauf : [])) {
+    // n°378 : le code s'écrit `export_<art>` ; les lignes d'avant le 03.09
+    // portent encore la graphie à espace, et elles comptent tout autant.
+    const art = /^export[_ ](.+)$/.exec(clean(e && e.aktion));
+    if (!art) continue;
+    const r = (e && e.ref) || {};
+    const stueck = { monat: exportMonat(r), typ: exportTyp(art[1], r.modul),
+      mitarbeiter: exportMann(r), modul: clean(r.modul) };
+    if (stueck.monat !== m) continue;
+    if (k != null && exportKanalVon(stueck) !== k) continue;
+    klefen.add(exportSchluessel(stueck));
+  }
+  return klefen.size;
 }
 
 /** Le détail du même compte, pour un écran qui veut dire les deux moitiés. */
@@ -268,8 +347,11 @@ const _lohnExportRepositoryRoh = {
     const items = lohnExportListe(S);
     const jetzt = new Date().toISOString();
     const id = uid();
-    const schluessel = clean(eintrag.schluessel) || exportSchluessel(eintrag);
-    const vorher = items.filter((e) => clean(e.schluessel) === schluessel && e.status !== "archiviert");
+    // BEFUND LNS-L03 — la clef de chaque pièce se RECALCULE au lieu de se
+    // relire. C'est ce qui donne sa clef d'aujourd'hui à une pièce rangée
+    // avant que le canal existe : son module la nommait déjà.
+    const schluessel = exportSchluessel(eintrag);
+    const vorher = items.filter((e) => exportSchluessel(e) === schluessel && e.status !== "archiviert");
     const abgeloest = vorher[vorher.length - 1] || null;
     const neu = { ...eintrag, id, schluessel, status: "aktuell",
       akteur: clean(akteur), rolle: clean(drole), ts: jetzt,

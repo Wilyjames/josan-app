@@ -12,7 +12,10 @@
 // 05.09.2026 · S36 — `dateLabel` est LE formateur de date de la maison ; le
 // motif de refus du chevauchement nomme sa période avec lui, jamais avec un
 // gabarit maison de plus.
-import { isoDay, dateLabel } from "../../lib/dates.js";
+// 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
+// des jours de la maison ; la porte des absences ne s'en écrit pas un second,
+// elle l'appelle.
+import { isoDay, dateLabel, istTagesDatum } from "../../lib/dates.js";
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -490,4 +493,56 @@ export function ueberschneidungZeitraum(k) {
     return isNaN(d) ? iso : dateLabel(d);
   };
   return v === b ? L(v) : L(v) + "–" + L(b);
+}
+
+// ============================================================
+//  05.09.2026 · S23, CONFIRMATION KONF2 — CE QUE LA MAISON NE SAIT PAS LIRE,
+//  ELLE NE L'ECRIT PAS.
+//
+//  MESURE (voie 3, 05.09 20 h 5x). Un Urlaubsantrag depose depuis le telephone
+//  pour le 05.10.2026 est arrive dans la maison sous la date « 61005-02-20 » :
+//  le champ date de Chrome, sur un clavier allemand (TT.MM.JJJJ), avale
+//  « 2026-10-05 » frappe caractere par caractere et en fait jour 20, mois 02,
+//  annee 61005. Ce que la maison en a fait, dans l'ordre :
+//   · la garde du chevauchement (S25/S36) n'a rien vu — `tag()` tranche a dix
+//     et compare « 61005-02- », qui n'est en conflit avec rien ;
+//   · la porte a ECRIT, le journal a trace, quatre bureaux ont recu la cloche ;
+//   · la Verwaltung l'a APPROUVE, et la carte affiche en clair
+//     « 61005-02-20 → 61005-02-20 » ;
+//   · le compteur « Genommen 2026 » n'a pas bouge d'un jour : l'annee lue vaut
+//     « 6100 ». Un conge accorde que personne ne decompte est de l'argent qui
+//     ne se voit nulle part — dans les deux sens.
+//  Aucune des quatre etapes n'a dit un mot. C'est le defaut : pas la frappe,
+//  qui est un accident d'instrument, mais le SILENCE de six portes derriere.
+//
+//  CE QUE CETTE REGLE FAIT, ET CE QU'ELLE NE FAIT PAS.
+//   · Elle juge la FORME du jour, rien d'autre : `istTagesDatum` (lib/dates.js),
+//     le meme juge pour toute la maison. Aucune borne d'annee, aucun « pas dans
+//     le passe » — ce sont des regles de metier, elles appartiennent a Wilfrid.
+//   · Elle ne juge QUE les deux types qui occupent des jours (`ABWESENHEIT_TYPEN`) :
+//     un Vorschuss ou un « sonstiger Antrag » ne porte pas de periode.
+//   · Un champ VIDE n'est pas une faute ici : `bis` absent vaut `von`, et
+//     l'absence de `von` est deja refusee a l'ecran (« Bitte Datum wählen »).
+//   · Elle ne NOMME pas la valeur : elle rend le champ et la valeur BRUTS. La
+//     phrase se compose chez le lecteur (`tt(...)`), comme partout ailleurs.
+// ============================================================
+
+/** Le mot du refus, sans sa valeur — la valeur se pose a cote par l'appelant. */
+export const DATUM_UNGUELTIG_TEXT = "kein gültiges Datum — Tag, Monat und Jahr prüfen";
+
+/**
+ * Le champ de date qu'une absence ne sait pas lire — `von` d'abord (c'est lui
+ * qui porte la periode), `bis` ensuite.
+ *   `neu` : { typ, von, bis } — la saisie ou le depot envisage.
+ * → { feld: "von"|"bis", wert: <la chaine telle quelle> } | null
+ */
+export function abwesenheitDatumFehler(neu) {
+  if (!neu) return null;
+  if (!ABWESENHEIT_TYPEN.includes(String(neu.typ || "").trim())) return null;
+  for (const feld of ["von", "bis"]) {
+    const roh = neu[feld];
+    if (roh == null || String(roh).trim() === "") continue;
+    if (!istTagesDatum(roh)) return { feld, wert: String(roh) };
+  }
+  return null;
 }

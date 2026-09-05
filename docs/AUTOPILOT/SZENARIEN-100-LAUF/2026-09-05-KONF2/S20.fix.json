@@ -1,0 +1,100 @@
+{
+  "nr": "S20",
+  "titel": "Die Schicht auf der Monatsgrenze — 2e TOUR de confirmation KONF2 : le rouge n'etait pas un defaut d'application, mais une part de sa FORME l'etait encore",
+  "passe": "2e passage du correcteur sur S20. Le 1er est conserve tel quel dans S20.fix.passe-1-21h22.json — rien n'y est retire ni recrit.",
+  "eingang": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S20.confirm.json (23:36) — verdikt ROUGE. Le mesureur a rejoue INTEGRALEMENT les six lignes (3 du fix de base + 3 du fix KONF2), sonde de base corrigee + une sonde complementaire neuve pour la barre non couverte : 4/6 VERT. Les 2 ROUGE portent tous deux sur les barres des mois de src/legacy/App.jsx — « VERWALTUNG > Lohn-Monat (entree de menu, App.jsx#LohnMonatView) : title=null, les deux fleches NON gesperrees mais fuehrtZu=null » et « STEUERUNG > Monat & Statistik (App.jsx#MonatView) : meme lecture ». ecran_manquant=false dans les deux cas. Le mesureur a lui-meme attribue la cause au build servi et a refuse de recompiler de sa propre initiative — c'etait la bonne conduite, et c'est confirme independamment ici.",
+  "diagnose": "DEUX CAUSES, ET IL FALLAIT LES SEPARER — L'UNE N'EST PAS UN DEFAUT, L'AUTRE L'ETAIT.\n\n(A) LA CAUSE PRINCIPALE SE LIT DANS LE BUILD SERVI, PAS DANS LA SOURCE — ET ELLE DONNE RAISON AU MESUREUR. Verification faite ici sans navigateur, en ouvrant le bundle que le port sert : dist/assets/index-C1rF2-0Z.js, compile a 19:22:48. Il porte QUATRE occurrences de `mp-l`, aux offsets 1478347, 2029058, 2029254 et 2161818. UNE SEULE est nommee — la premiere, celle du MODULE (LohnBereich.jsx#MonatTab, reparee le matin) : `{title:b>0?j(m[b-1]):void 0,\"aria-label\":b>0?j(m[b-1]):void 0,…}` puis `{className:\"mp-l\",title:h,…}`. Les trois autres y sont NUES : `{onClick:()=>f(u[Math.max(0,v-1)]),disabled:v<=0,children:\"‹\"}` avec `{className:\"mp-l\",children:j(d)}` (MonatView et sa jumelle « Gesamt »), et `{onClick:()=>x(_[Math.max(0,A-1)]),disabled:A<=0,children:\"‹\"}` (LohnMonatView). Le bundle rend donc EXACTEMENT les nuls qui ont ete lus. Les deux reparations sont bien au depot — les bancs le tiennent — mais PAS dans ce que le navigateur recoit. Rien a reparer dans src/ de ce chef : c'est un decalage de compilation, et sa levee ne s'autorise pas depuis un poste de correcteur.\n\n(B) MAIS UNE PART DU ROUGE AURAIT SURVECU A LA RECOMPILATION, ET C'EST CELLE-LA QUI SE REPARE ICI. « Fleche NON gesperree, fuehrtZu=null » n'est pas seulement l'empreinte d'un vieux bundle : c'est une forme de cellule que le code DEJA REPARE pouvait encore produire. Dans MonatView, la fleche droite se NOMMAIT sous `mi>=0&&mi<months.length-1` mais s'ACTIVAIT sous le seul `mi>=months.length-1`. Les deux gardes divergeaient sur `mi<0` — l'etat ou `mk` n'est plus dans `months` (une donnee se recharge, le mois choisi quitte la liste ; l'`useEffect` de rattrapage passe APRES la frame). Dans cette frame : bouton OUVERT, sans nom — un lecteur d'ecran annonce « bouton », une sonde lit `fuehrtZu:null` sur une fleche non gesperree, et rend ROUGE a bon droit. LE BUNDLE SERVI PROUVE L'ASYMETRIE A LUI SEUL : la barre de MonatView y ferme sa fleche droite sur `disabled:v>=u.length-1` (le garde bancal) tandis que celle de LohnMonatView, deux vues plus loin, la ferme deja sur `disabled:A<0||A>=_.length-1` (le garde sain). Une seule des trois barres divergeait — exactement l'asymetrie qui a coute les deux tours precedents : la promesse tenue PARTOUT SAUF a un endroit.",
+  "repariert": [
+    {
+      "was": "OUVERTE ⟺ NOMMEE, par construction, dans les trois barres des mois. La fleche droite de MonatView ne peut plus etre cliquable sans dire ou elle mene : son garde d'activation dit desormais la meme chose que sa condition de nommage (`disabled={mi<0||mi>=months.length-1}`), comme la barre jumelle LohnMonatView et comme celle du module. C'etait la seule voie par laquelle un build A JOUR aurait encore pu rendre la cellule lue ROUGE a la confirmation — une fleche ouverte et anonyme — et personne ne l'aurait plus cherchee, puisqu'on aurait dit « c'est encore le build ».",
+      "wo": "src/legacy/App.jsx — MonatView, l. 7094, la barre `{mode===\"monat\"?<div className=\"mp\">…}` ; un seul garde change : `disabled={mi>=months.length-1}` -> `disabled={mi<0||mi>=months.length-1}`",
+      "beweis": "src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js ⑤ — 14/14 verts (10 anciens intacts + 4 neufs). Preuve independante du garde bancal AVANT reparation, lue dans le bundle servi : MonatView y porte `disabled:v>=u.length-1` alors que LohnMonatView porte deja `disabled:A<0||A>=_.length-1`."
+    },
+    {
+      "was": "LE BANC NE TIENT PLUS L'INVARIANT PAR UNE CHAINE DE CARACTERES. Un `toContain` sur le nouveau garde serait vert le jour ou quelqu'un reecrit la condition sous une autre forme — et c'est trois fois de suite que S20 est tombe sur une promesse tenue partout sauf a un endroit. Le banc EVALUE desormais les deux expressions — celle qui OUVRE, celle qui NOMME — sur toute la grille (mi de -1 a len, len de 0 a 6) que la maison peut produire, et exige l'EQUIVALENCE. C'est mot pour mot la regle par laquelle la sonde juge (« une fleche QUI MENE quelque part doit porter le mois ou elle mene ») : elle devient vraie par construction, plus par relecture. `mi = -1` y est teste NOMMEMENT, parce que c'est lui, et lui seul, qui produisait la cellule lue.",
+      "wo": "src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js — bloc ⑤ ajoute (4 tests), les blocs ① a ④ inchanges",
+      "beweis": "14/14 verts. Le bloc ⑤ porte aussi la garde de forme complementaire : `disabled={mi>=months.length-1}` (le garde bancal) a DISPARU du depot, `disabled={mi<0||mi>=months.length-1}` s'y compte exactement 2 fois et `disabled={mi<=0}` 2 fois — les deux barres a fleches de App.jsx ferment leurs fleches au meme endroit, et LohnBereich.jsx porte la meme condition. L'en-tete du banc ECRIT le fait du build (bundle, 4 `mp-l`, une seule nommee) pour que le prochain lecteur n'ait pas a re-diagnostiquer."
+    },
+    {
+      "was": "L'INSTRUMENT : LA TROISIEME BARRE ENTRE DANS LA SONDE MERE. La confirmation a du ecrire une sonde SEPAREE (scripts/v10/schirm/proben/s20-monatview-konf2-voie2.schirm.mjs) pour lire STEUERUNG > « Monat & Statistik » — la barre de MonatView etait hors du perimetre de la sonde S20. Une lecture qui vit dans un fichier a part se perd au passage suivant. Un bloc (3c) est ajoute a la sonde mere : elle visite maintenant les TROIS barres des mois du depot dans le MEME passage, sous trois noms distincts dans le rapport (`s20_monatsleisten_menu` = App.jsx#LohnMonatView · `s20_monatsleisten_modul` = LohnBereich.jsx#MonatTab · `s20_monatsleisten_dashboard` = App.jsx#MonatView), avec la meme regle de jugement et la meme consignation des fleches muettes.",
+      "wo": "scripts/v10/schirm/proben/s20-schicht-auf-der-monatsgrenze.schirm.mjs — bloc (3c) insere entre (3b) et (4) ; il reutilise `leistenLesen()` et `leisteUrteilen()` deja en place, aucun selecteur neuf, aucune navigation par un texte devine (naviZu STEUERUNG > « Monat & Statistik », l'entree exacte du menu, App.jsx l.1810)",
+      "beweis": "node --check propre ; npx eslint propre. NON REJOUEE a l'ecran — un correcteur ne mesure pas : elle est rendue au prochain mesureur. Elle ne peut rendre juste qu'APRES la recompilation demandee en offen n°1, sans quoi elle relira les memes nuls."
+    }
+  ],
+  "faux_rouges": [
+    {
+      "rouge": "« Repariert KONF2 #1 — App.jsx#LohnMonatView : title=null, deux fleches non gesperrees sans nom » et « Repariert KONF2 #2 — App.jsx#MonatView : idem » (S20.confirm.json, rot[])",
+      "verdict": "ROUGE VRAI SUR L'ECRAN, CAUSE CORRECTEMENT ATTRIBUEE PAR LE MESUREUR, ET CE N'EST PAS UN DEFAUT D'APPLICATION. Les cellules etaient bien nulles ; le mesureur a dit pourquoi (build anterieur aux reparations) et a refuse de recompiler seul. Verification independante faite ici DANS LE BUNDLE SERVI, sans navigateur : quatre `mp-l`, une seule nommee. Le depot, lui, porte les deux reparations. Aucune ligne de src/ n'est a reparer de ce chef ; ce qui manque est une compilation, demandee en offen n°1. CE QUI RESTAIT VRAIMENT A REPARER, et que le mesureur ne pouvait pas voir : la forme meme de la cellule « ouverte + sans nom » etait encore ATTEIGNABLE dans MonatView APRES recompilation, parce que son garde d'activation divergeait de sa condition de nommage sur mi<0. C'est repare ci-dessus, et c'est le seul apport de code de ce 2e tour."
+    }
+  ],
+  "offen": [
+    {
+      "frage": "LE BUILD SERVI NE PORTE TOUJOURS PAS LES REPARATIONS, ET C'EST LE SEUL VERROU QUI RESTE SUR S20. C'est la deuxieme fois que S20 rend ROUGE pour cette raison. Tant que la session n'a pas recompile et resservi, un troisieme rejeu relira EXACTEMENT les memes nuls et pourra conclure une troisieme fois a un rouge, sur des lignes qui sont vraies au depot. La consigne « NE RECOMPILE PAS : sers dist/ tel quel » vaut pour les mesureurs de la vague ; un correcteur ne se l'autorise pas davantage. DEMANDE PRECISE A LA SESSION : recompiler, resservir, PUIS rejouer S20 — jamais avant.",
+      "chiffres": {
+        "build_servi": "dist/assets/index-C1rF2-0Z.js — 2026-09-05 19:22:48",
+        "source_posterieure": "src/legacy/App.jsx porte les deux barres nommees et, depuis ce passage, le garde aligne ; son mtime est posterieur a tout dist/assets",
+        "preuve_dans_le_bundle": "4 occurrences de `mp-l` (offsets 1478347 · 2029058 · 2029254 · 2161818) ; UNE SEULE porte `title:h` et des fleches nommees — celle du module. Les trois autres sont nues.",
+        "verification_apres_recompilation": "les fleches des trois barres a mois doivent porter title + aria-label et les `mp-l` un `title:` ; seule la jumelle « Gesamt » reste sans mois ni fleche (3 barres nommees + 1 sans mois)."
+      },
+      "wo": "dist/assets/index-*.js — hors du territoire d'un correcteur"
+    },
+    {
+      "frage": "LA NUIT COUPEE ENTRE DEUX MOIS — LA SEULE VRAIE QUESTION D'ARGENT DE S20, INCHANGEE, TOUJOURS A WILFRID. S20 demande que la nuit du 30.09 21:00 -> 01.10 05:00 soit COUPEE entre les deux mois. LA MAISON FAIT L'INVERSE ET L'A ECRIT : « une Schicht a cheval sur minuit appartient au mois de sa DATE, entiere, jamais coupee » (dossier R01/A12), regle ARMEE par src/modules/lohn/__tests__/agenten-axe-r01-a2-a11-a12-kette-des-euros.test.js ⑨. Relu ce passage : AUCUNE des 30 decisions du 05.09 ne tranche ce point — la decision 5 ne parle que de la POSITION DE LA PAUSE, pas de la frontiere du mois. Un correcteur ne renverse pas une regle d'argent ecrite et gardee.",
+      "chiffres": {
+        "mesure_par_les_portes_reelles": "2026-09 : 1 Schicht, 450 min nettes (7,50 h), Grundlohn 7,50 x 16,50 = 123,75 EUR ; 2026-10 : aucune ligne, 0,00 EUR.",
+        "attendu_par_S20": "2026-09 : 57,75 EUR · 2026-10 : 92,81 EUR · somme 150,56 EUR.",
+        "ecart": "meme somme, un mois de decalage sur 92,81 EUR pour UN homme et UNE nuit — et septembre etant clos (S13), la question porte aussi sur ce qui entre dans un mois deja ferme."
+      },
+      "wo": "src/modules/lohn/logic.js#berechneLohnMonat et #monateVerfuegbar"
+    },
+    {
+      "frage": "OCTOBRE RESTE INATTEIGNABLE, MEME POUR LIRE — consequence directe de la question precedente. La barre n'offre que les mois portant une date d'Einsatz, plus le mois courant. Tant qu'aucun Einsatz ne porte une date d'octobre, la fleche droite est gesperrt : aucun mesureur ne PEUT ouvrir « Lohn-Monat 2026-10 ». Faut-il que la barre offre toujours le mois suivant (lecture d'un mois vide) ? Trancher cette question fermerait aussi celle de la fleche morte ci-dessous.",
+      "chiffres": {
+        "mesure": "monateVerfuegbar([nuit du 30.09]) = [\"2026-09\"] — octobre absent de la barre."
+      },
+      "wo": "src/modules/lohn/components/LohnBereich.jsx (la liste `monate`) et src/legacy/App.jsx (les listes `months`)"
+    },
+    {
+      "frage": "LA FLECHE MORTE RESTE MUETTE — DETTE DE DICTIONNAIRE, PAS OUBLI. Une fleche gesperrt (aucun mois voisin) n'a aucun mois a nommer ; lui donner un nom demande deux chaines neuves que src/i18n.auto.js ne porte dans AUCUNE des cinq langues, et le garde src/__tests__/i18n.coverage.test.js exige — a raison — qu'une clef d'interface soit traduite partout avant d'entrer. Les six graphies sont rendues dans i18n_manquant ; la session les pose, une vague suivante cable les deux `tt()`. Depuis ce passage, le cas `mi<0` rejoint cette famille : la fleche y est FERMEE au lieu d'etre ouverte et anonyme — donc consignee (`s20_stumme_pfeile_*`), jamais rouge.",
+      "wo": "src/legacy/App.jsx (deux barres) et src/modules/lohn/components/LohnBereich.jsx#MonatTab — le repli `: undefined` des six fleches"
+    },
+    {
+      "frage": "HORS S20, TOUJOURS OUVERT ET RE-MESURE CE PASSAGE : le garde des six langues est ROUGE dans l'arbre, pour une cause etrangere a S20. src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx l.143 porte un texte JSX hors `tt()` et la clef « Zuletzt eingetragen » n'est traduite dans aucune des cinq langues. Signale une deuxieme fois pour que la vague qui tient ce fichier le referme — aucune de mes lignes n'ajoute de clef ni de texte nu.",
+      "chiffres": {
+        "mesure_a_23h49": "npx vitest run src/__tests__/i18n.coverage.test.js -> 6 rouges / 10 : « aucun texte JSX visible ne contourne tt() » + les cinq langues sur « Zuletzt eingetragen ». Identique au constat du 1er passage."
+      },
+      "wo": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx l.143"
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s20-schicht-auf-der-monatsgrenze.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S20.fix.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S20.fix.passe-1-21h22.json"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js -> 14/14 verts, bloc ⑤ neuf compris. Les 13 bancs du depot qui lisent MonatView, LohnMonatView ou la barre des mois, joues ensemble : agenten-konf2-S20 · agenten-szenario-s20-monatsgrenze · agenten-responsive-legacy-dispo · der-monat-in-dem-man-lebt · n188 · n195 · agenten-r01-monatstab-freier-bezeichner · agenten-konf2-S08 · s79 · s96 · agenten-konf2-S34 · n323 · agenten-responsive-zahlen -> 13 fichiers, 178 tests, 0 rouge (6,3 s). npx eslint sur App.jsx + le banc + la sonde : propre ; node --check sur la sonde : propre. NON JOUE ET DIT : la suite complete (interdite a un correcteur) et toute sonde / navigateur / serveur (interdits a ce poste). DEUX ROUGES RENCONTRES DANS src/modules/lohn, AUCUN DES DEUX A MOI, ET LA PREUVE EST DANS LES HORLOGES : run de 23:54:11 -> agenten-lns-005-vma-modus-motor.test.js rouge, fichier REECRIT par une autre vague a 23:54:21 ; rejoue seul aussitot 17/17 verts. Run de 23:56:20 -> agenten-lns-005-vma-modus-tuer.test.js rouge, fichier reecrit a 23:56:37 ; rejoue seul 12/12 verts. Les deux appartiennent au chantier LNS-005 (regime VMA), aucun des deux ne cite App.jsx, MonatView ni legacy (0 occurrence). L'arbre est ecrit en meme temps qu'il est lu ce soir : je le dis plutot que de le taire, et je ne le compte pas contre S20.",
+  "i18n_manquant": [
+    {
+      "de": "Vorheriger Monat",
+      "fr": "Mois précédent",
+      "en": "Previous month",
+      "tr": "Önceki ay",
+      "pl": "Poprzedni miesiąc",
+      "ro": "Luna precedentă",
+      "wozu": "nom accessible de la fleche « ‹ » quand elle ne mene nulle part — aucun mois voisin, ou mois choisi hors de la liste. Vaut pour les trois barres des mois du depot. Tant que la clef n'est pas au dictionnaire, la fleche morte reste sans nom : le garde i18n.coverage refuse une clef non traduite dans les cinq langues, et le correcteur n'ecrit pas src/i18n.auto.js."
+    },
+    {
+      "de": "Nächster Monat",
+      "fr": "Mois suivant",
+      "en": "Next month",
+      "tr": "Sonraki ay",
+      "pl": "Następny miesiąc",
+      "ro": "Luna următoare",
+      "wozu": "nom accessible de la fleche « › » dans le meme cas."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "DEUX ROUGES RECUS, ET IL FALLAIT REFUSER LA REPONSE FACILE DANS LES DEUX SENS. Repondre « ce n'est que le build » aurait ete vrai et insuffisant ; repondre « l'app est cassee » aurait ete faux. J'ai verifie la cause MOI-MEME dans le bundle servi plutot que de croire la source sur parole — quatre `mp-l`, une seule nommee, offsets a l'appui : le mesureur avait raison sur la cellule ET sur la cause, et il a bien fait de ne pas recompiler seul. Mais le bundle a livre autre chose en passant : il montre les DEUX barres de App.jsx cote a cote, l'une fermant sa fleche droite sur `v>=u.length-1`, l'autre deja sur `A<0||A>=_.length-1`. Une seule des trois barres divergeait, et sur `mi<0` elle rendait un bouton OUVERT ET ANONYME — c'est-a-dire exactement la cellule que la confirmation a lue. Ce defaut-la aurait survecu a la recompilation et fait rougir S20 une troisieme fois, pour une raison que plus personne n'aurait cherchee. C'est le seul apport de code de ce tour : un garde aligne, une ligne. LE BANC A CHANGE DE NATURE, ET C'EST L'AUTRE LECON. Trois tours de suite, S20 est tombe sur la meme faute de famille — une promesse tenue partout sauf a un endroit, et un banc de FORME qui ne comptait pas. Le bloc ⑤ n'attend plus une chaine de caracteres : il EVALUE la condition qui ouvre et celle qui nomme sur toute la grille (mi, longueur) et exige qu'elles soient la meme. Reecrire le garde autrement ne peut plus le tromper. LA SONDE RAPATRIE LA TROISIEME BARRE : la confirmation a du ecrire un fichier separe pour lire STEUERUNG > Monat & Statistik, et ce fichier sortira du perimetre au passage suivant ; les trois barres se lisent maintenant dans le meme passage, sous trois noms distincts. CE QUE JE N'AI PAS FAIT, ET POURQUOI. Pas recompile : interdit ici, demande a la session en offen n°1 — c'est le seul verrou qui reste sur S20, et c'est la deuxieme fois qu'il coute un rouge. Pas nomme la fleche morte : deux clefs neuves a src/i18n.auto.js, que ce poste n'ecrit pas ; six graphies rendues. Pas touche a la regle de la nuit coupee (R01/A12) : regle d'argent ecrite, gardee par un banc voisin, et aucune des 30 decisions ne la tranche — elle repart a Wilfrid avec ses chiffres. Pas desarme le banc voisin agenten-r01-monatstab-freier-bezeichner, qui reste vert. Pas ecrase le fix du 1er passage : il est conserve sous S20.fix.passe-1-21h22.json. App.jsx est partage et vivant : relecture juste avant l'Edit, et les deux rouges croises dans src/modules/lohn viennent de fichiers reecrits par la vague LNS-005 PENDANT mes runs — horodatage a l'appui, rejoues seuls, verts."
+}

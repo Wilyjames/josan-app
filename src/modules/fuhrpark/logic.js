@@ -775,10 +775,29 @@ export const fuehrerscheinDatumLabel = tuevDatumLabel;
 export function fuehrerscheinSperrGrund(fsAkte, now = new Date()) {
   const sp = fuehrerscheinSperre(fuehrerscheinStatus(fsAkte, now));
   if (!sp) return null;
-  const datum = sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis
+  const { wort, datum } = fuehrerscheinSperrTeile(sp, fsAkte);
+  return { art: sp.art, wort, datum, grund: sp.grund, hinweis: sp.hinweis };
+}
+
+/** LES DEUX PIÈCES DU REFUS pour une serrure DÉJÀ DÉCIDÉE — le mot (clé
+ *  `tt()`) et la date en clair (jamais traduite : c'est une date).
+ *
+ *  05.09.2026 au soir, S45 CONFIRMATION KONF2 — POURQUOI CETTE FONCTION EXISTE.
+ *  La règle « `datum` ? `FS_SEIT_WORT` : `grund` » (décision de Wilfrid n°26c)
+ *  était écrite DEUX FOIS : ici, pour la porte, et à la main dans l'écran
+ *  (`FuhrparkBereich.jsx#fsMelden`), où elle était restée à l'ancienne forme
+ *  « abgelaufen (30.06.2026) ». Le mesureur a donc lu à l'écran, mot pour mot,
+ *  une phrase que la porte ne dit plus — et l'a classée « doctrine non
+ *  tranchée » alors que la décision 26c la tranche. Le refus de l'écran arrive
+ *  AVANT l'aller-retour : c'est LUI que l'homme lit, jamais celui du dépôt.
+ *  Une règle lue en un seul endroit ne peut plus diverger au prochain
+ *  correctif. `sp` vient de `fuehrerscheinSperre` (aujourd'hui) ou de
+ *  `fuehrerscheinSperreFuerZeitraum` (sur la période) : les deux se composent
+ *  pareil. */
+export function fuehrerscheinSperrTeile(sp, fsAkte) {
+  const datum = sp && sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis
     ? fuehrerscheinDatumLabel(fsAkte.gueltigBis) : "";
-  return { art: sp.art, wort: datum ? FS_SEIT_WORT : sp.grund, datum,
-    grund: sp.grund, hinweis: sp.hinweis };
+  return { wort: datum ? FS_SEIT_WORT : ((sp && sp.grund) || ""), datum };
 }
 
 /** Le motif COMPLET en une ligne allemande : « <Nom> · Führerschein abgelaufen
@@ -809,11 +828,13 @@ export function fuehrerscheinSperrText(fsAkte, name, now = new Date()) {
 }
 
 /** « Führerschein abgelaufen seit 30.06.2026 », ou le motif nu quand la fiche
- *  ne porte pas de date. Une seule composition pour les quatre portes. */
+ *  ne porte pas de date. Une seule composition pour les quatre portes — et,
+ *  depuis le 05.09 au soir, pour l'écran aussi, par les mêmes PIÈCES
+ *  (`fuehrerscheinSperrTeile`) : lui doit traduire le mot sans traduire la
+ *  date, il ne peut donc pas recevoir la phrase toute faite. */
 function fsSperrKopf(sp, fsAkte) {
-  const datum = sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis
-    ? fuehrerscheinDatumLabel(fsAkte.gueltigBis) : "";
-  return datum ? `${FS_SEIT_WORT} ${datum}` : sp.grund;
+  const { wort, datum } = fuehrerscheinSperrTeile(sp, fsAkte);
+  return datum ? `${wort} ${datum}` : wort;
 }
 
 /** n°408 (K-0263, mesuré en production le 29.08) — « Neue Periode » jugeait
@@ -939,11 +960,49 @@ export function protokollFehler(p, protokolle) {
   return null;
 }
 
-/** Dernier protocole d'un véhicule (état courant : chez qui ?). */
+/** Dernier protocole d'un véhicule (état courant : chez qui ?).
+ *
+ *  05.09.2026, S11 (confirmation KONF2) — UN PV RÉVOQUÉ N'EST PLUS L'ÉTAT.
+ *  Le retrait du 04.09 dit mot pour mot : « ON NE SUPPRIME RIEN … ce qui se
+ *  répare, c'est l'ÉTAT : le véhicule retourne dans la main où il était ».
+ *  Le dossier, lui, continuait de LIRE le PV révoqué comme le dernier :
+ *   ① `protokollFehler` en tirait le plancher du compteur — un PV signé par
+ *      erreur à 999 999 km, puis révoqué, verrouillait la voiture POUR
+ *      TOUJOURS (« Kilometerstand kann nicht zurückgehen (zuletzt 999999 km) »)
+ *      et le retrait ne réparait donc que la moitié de l'état ;
+ *   ② `FahrzeugProtokollSheet` en tirait `startArt` — après le retrait d'une
+ *      Übernahme, le sheet proposait encore la RÜCKGABE d'une voiture que
+ *      plus personne n'a.
+ *  Le PV révoqué reste au dossier et à l'écran (chip « widerrufen ») : il ne
+ *  fait simplement plus l'état.
+ *
+ *  05.09.2026 AU SOIR, S11 (second passage) — DEUX LECTURES DE « LE DERNIER »,
+ *  ET ELLES SE CONTREDISAIENT. Cette fonction lisait « plus récent » À
+ *  L'HORLOGE (`ts`, tri décroissant) ; `protokollWiderrufen` a dû apprendre le
+ *  04.09 à le lire dans l'ORDRE DE CRÉATION — « deux PV du même véhicule nés
+ *  dans la même milliseconde étaient chacun plus récent que l'autre, et aucun
+ *  ne se révoquait plus ». Sur cette égalité, `sort` est STABLE : il rendait
+ *  le PREMIER du tableau, c'est-à-dire LE PLUS ANCIEN — l'exact contraire de
+ *  ce que le retrait appelle « le plus récent ». La maison tenait donc deux
+ *  réponses opposées à une seule question : chez qui est cette voiture ?
+ *  Et depuis ce matin la réponse est LUE PAR UN HOMME — le plancher du
+ *  compteur à la porte (`protokollFehler`), le chiffre écrit sous le champ
+ *  (`.fz-prot-kmvor`) et `startArt` en sortent tous les trois.
+ *
+ *  UNE SEULE LECTURE, celle du retrait : le dernier PV NON RÉVOQUÉ de ce
+ *  véhicule dans l'ordre du dossier. `protokollAnlegen` ajoute TOUJOURS en
+ *  queue (repository.js), `protokollWiderrufen` marque SUR PLACE et la
+ *  suppression d'un véhicule ne filtre que le sien : l'ordre du tableau EST
+ *  l'ordre de création, jamais réordonné. L'invariant qui les réconcilie se
+ *  lit alors en une phrase : `letztesProtokoll` désigne exactement le PV pour
+ *  lequel `protokollWiderrufen` ne trouve « aucun plus récent ». */
 export function letztesProtokoll(protokolle, fahrzeugId) {
-  return (protokolle || [])
-    .filter((p) => p.fahrzeugId === fahrzeugId)
-    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0] || null;
+  const liste = protokolle || [];
+  for (let i = liste.length - 1; i >= 0; i--) {
+    const p = liste[i];
+    if (p && p.fahrzeugId === fahrzeugId && !p.widerrufen) return p;
+  }
+  return null;
 }
 
 // ============================================================

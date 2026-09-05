@@ -8,9 +8,11 @@
 //   §17 — LE TEST TRANSVERSAL PRINCIPAL : le Lohn de NW01 change de +100 €
 //         sur une Schicht de B01 → B01 change de +100,00 € dans Statistik,
 //         les autres chantiers ne bougent pas ;
-//   §18 — LE TEST INVERSE : le Statistiker déplace 500 € de B01 vers B02 →
-//         Kosten, Ergebnis et Marge changent ; heures, Grundlohn, Nachweis et
-//         Auszahlung de NW01 sont IDENTIQUES, octet pour octet ;
+//   §18 — LE TEST INVERSE : le Statistiker déplace le carburant de B01 vers
+//         B02 (475,00 € depuis LNS-009 : l'avance était de 500,00 €, le
+//         Tankbeleg contrôlé en a rendu 25,00 à la caisse) → Kosten, Ergebnis
+//         et Marge changent ; heures, Grundlohn, Nachweis et Auszahlung de
+//         NW01 sont IDENTIQUES, octet pour octet ;
 //   §20 — les neuf critères PASS, un `it` chacun.
 //
 //  À BLANC : MEM, portes, `verlaufListe`. Aucune sonde, aucun navigateur.
@@ -223,12 +225,14 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
       akteur: AKTEURE.statistiker.name, drole: "statistiker",
       datum: kp.datum, kategorie: kp.kategorie }));
     const r = await rentabilitaetFrisch();
-    expect(E2(zeile(r, "NW-B01").kosten)).toBe(8700);
+    // 8.975 − 300 : le Kosten de B01 est celui de l'oracle depuis la réparation
+    // de LNS-009 (le Tankbeleg contrôlé au lieu de l'avance, −25,00 € ici).
+    expect(E2(zeile(r, "NW-B01").kosten)).toBe(8675);
     expect(E2(zeile(r, "NW-B01").material), "la colonne Material de B01 se vide").toBe(0);
     expect(E2(zeile(r, "NW-B02").kosten)).toBe(8500);
     expect(E2(zeile(r, "NW-B02").material), "300 + 500").toBe(800);
-    expect(E2(zeile(r, "NW-B03").kosten), "B03 est spectateur").toBe(6900);
-    expect(E2(r.summe.kosten), "la masse ne change pas — elle change de place").toBe(24100);
+    expect(E2(zeile(r, "NW-B03").kosten), "B03 est spectateur").toBe(6860);
+    expect(E2(r.summe.kosten), "la masse ne change pas — elle change de place").toBe(24035);
     // La porte refuse une réaffectation sans cible.
     await expect(statistikRepository.zuordnungSetzen({ kostenId: kp.id, status: "manuell",
       baustelle: "", akteur: AKTEURE.statistiker.name, drole: "statistiker" }))
@@ -251,7 +255,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     const gesamtTage = Object.values(tage).reduce((s, t) => s + t, 0);
     for (const z of r.zeilen)
       expect(Math.abs(z.pauschalUmlage - 300 * (z.tage / gesamtTage)), z.baustelle).toBeLessThan(0.02);
-    expect(E2(r.summe.kosten), "la masse reste 24.100 €").toBe(24100);
+    expect(E2(r.summe.kosten), "la masse reste 24.035 € (24.100 du cahier − 65,00 rendus)").toBe(24035);
     // La position refusée n'a plus de chantier.
     const eff = effektiveZuordnung(kp, W.stat.zuordnungen[kp.id],
       kostenmodell(W.stat.einstellungen), []);
@@ -312,7 +316,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     expect(r.entschieden).toHaveLength(3);
     const res = await rentabilitaetFrisch();
     expect(E2(res.pauschal.gesamt)).toBe(1000);
-    expect(E2(res.summe.kosten), "la masse ne change pas").toBe(24100);
+    expect(E2(res.summe.kosten), "la masse ne change pas").toBe(24035);
     // Les colonnes « Sonstige » ne portent plus que le logement.
     expect(E2(zeile(res, "NW-B01").sonstige)).toBe(0);
     expect(E2(zeile(res, "NW-B02").sonstige)).toBe(700);
@@ -361,12 +365,17 @@ describe("§16 · Simulation — « que se passe-t-il si… », et les données 
         { label: "Fremdleistung −1.500 €", kostenDelta: -1500 },
         { label: "Erlös +2.000 €", erloesDelta: 2000 },
       ] });
-    expect(E2(sim.vorher.ergebnis), "avant : le déficit du §16").toBe(-899.93);
-    expect(sim.vorher.marge).toBe(-10);
-    expect(E2(sim.nachher.kosten)).toBe(8400);
+    // Le cahier §16 écrit −900,00 € (−10,00 %). Deux Befunde réparés le 05.09
+    // au soir déplacent ce départ, et chacun se lit séparément : LNS-001 a
+    // refermé les 7 centimes de l'Erlös de B03, LNS-009 lui a rendu les 40,00 €
+    // de carburant jamais dépensés. −899,93 + 0,07 + 40,00 = −860,00 €.
+    expect(E2(sim.vorher.ergebnis), "avant : le déficit du §16, aux 40,00 € rendus près").toBe(-860);
+    expect(E2(sim.vorher.ergebnis - 40), "…et le −900,00 € du cahier est à 40,00 € de là").toBe(-900);
+    expect(sim.vorher.marge).toBe(-9.56);
+    expect(E2(sim.nachher.kosten)).toBe(8360);
     expect(E2(sim.nachher.erloes)).toBe(E2(b03.erloes + 2000));
-    expect(E2(sim.nachher.ergebnis)).toBe(E2(sim.nachher.erloes - 8400));
-    expect(sim.nachher.marge).toBe(23.64);
+    expect(E2(sim.nachher.ergebnis)).toBe(E2(sim.nachher.erloes - 8360));
+    expect(sim.nachher.marge).toBe(24);
     expect(sim.nachher.status).toBe("gruen");
     // Chaque mesure est chiffrée SÉPARÉMENT : la première ne suffit pas.
     expect(sim.schritte).toHaveLength(2);
@@ -457,7 +466,7 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
     const s = lignes[4].split(";");
     expect(s[0]).toBe("Summe");
     expect(nombre(s[3]), "Lohn").toBe(18000);
-    expect(nombre(s[8]), "Kosten Gesamt").toBe(24100);
+    expect(nombre(s[8]), "Kosten Gesamt (24.100 du cahier §14 − 65,00 rendus, LNS-009)").toBe(24035);
     expect(nombre(s[9]), "Gewinn").toBe(E2(W.rent.summe.gewinn));
     // La ligne Summe du fichier EST celle de l'écran, colonne par colonne.
     expect([2, 3, 4, 5, 6, 7, 8, 9].map((i) => nombre(s[i])))
@@ -479,7 +488,9 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
     expect(E2(erloes.reduce((s, x) => s + x.betrag, 0)), "les trois Rechnungen").toBe(41000);
     const kosten = saetze.filter((s) => !/manuell erfasst/.test(s.buchungstext));
     expect(kosten).toHaveLength(13);
-    expect(E2(kosten.reduce((s, x) => s + x.betrag, 0)), "les 6.100 € du cahier §14").toBe(6100);
+    expect(E2(kosten.reduce((s, x) => s + x.betrag, 0)),
+      "les 6.100 € du cahier §14, moins les 65,00 € que le Beleg contrôlé a rendus (LNS-009)")
+      .toBe(6035);
     // Chaque écriture porte son chantier et sa date, et rien n'est à zéro.
     for (const s of saetze) {
       expect(s.sollHaben).toBe("S");
@@ -493,11 +504,19 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
     expect(lignes.length - 2, "une ligne par écriture, pas une de plus").toBe(saetze.length);
   });
 
-  it("…et le fichier comptable et l'écran ne disent pas le même Erlös : les 7 centimes de LNS-001", () => {
+  it("…et le fichier comptable et l'écran disent enfin le même Erlös : LNS-001 refermé", () => {
+    // RESSERRÉ (BEFUND LNS-001, réparé le 05.09 au soir). Ce banc gardait
+    // l'écart mesuré : 41.000,07 € au tableau contre 41.000,00 € facturés —
+    // sept centimes nés de la répartition, et deux exports du même écran qui ne
+    // disaient pas le même total. Il garde maintenant la promesse qui l'a
+    // remplacé, et il la vérifie ligne par ligne : la somme des parts EST le
+    // montant facturé, chantier par chantier et au pied.
     const facture = E2((W.fin.rechnungen || []).reduce((s, r) => s + (+r.betrag || 0), 0));
     expect(facture, "ce que les trois Rechnungen portent").toBe(41000);
-    expect(E2(W.rent.summe.erloes), "ce que le tableau rend").toBe(41000.07);
-    expect(E2(W.rent.summe.erloes - facture), "sept centimes nés de la répartition").toBe(0.07);
+    expect(E2(W.rent.summe.erloes), "ce que le tableau rend").toBe(41000);
+    expect(E2(W.rent.summe.erloes - facture), "plus un centime né de la répartition").toBe(0);
+    for (const key of KEYS)
+      expect(E2(zeile(W.rent, key).erloes), key).toBe(ORAKEL.erloes_soll[key]);
   });
 
   it("PDF et Excel : le modèle de document porte les mêmes chiffres que le tableau", () => {
@@ -528,7 +547,7 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
     const t = dok.bloecke.find((b) => b.typ === "tabelle");
     expect(t.zeilen.every((z) => z.length === t.kopf.length), "chaque ligne a ses colonnes").toBe(true);
     expect(t.summe, "…et le pied aussi").toHaveLength(t.kopf.length);
-    expect(t.summe[8]).toBe("24100");
+    expect(t.summe[8]).toBe("24035");
     expect(t.summe[3]).toBe("18000");
     expect(dok.marke, "l'en-tête de marque est là").toBeTruthy();
   });
@@ -623,18 +642,20 @@ describe("§17 · +100 € sur une Schicht de B01 → B01 change de +100,00 € 
 // ============================================================
 //  ⑩ §18 — LE TEST INVERSE : STATISTIK NE TOUCHE JAMAIS LE LOHN
 // ============================================================
-describe("§18 · le Statistiker déplace 500 € de B01 vers B02 — la paie ne bouge pas", () => {
+describe("§18 · le Statistiker déplace le carburant de B01 vers B02 — la paie ne bouge pas", () => {
   let avant = null;
 
-  /** Les deux positions de carburant de B01 : 400 € (§14) + 100 € (l'avance
-   *  du §9). Ensemble, exactement 500,00 €. */
+  /** Les deux positions de carburant de B01 : 400 € (§14, avance non contrôlée)
+   *  + 75 € (le Tankbeleg CONTRÔLÉ du §9 — 100,00 € libérés, 25,00 € rendus par
+   *  la Lohnart 2000, BEFUND LNS-009). Ensemble, exactement 475,00 €. */
   const fuelB01 = () => W.kostenPositionen.filter((k) => k.kategorie === "kraftstoff"
     && k.baustelle === baustelleName("NW-B01"));
 
   it("l'empreinte de la paie AVANT le geste", async () => {
     const kp = fuelB01();
     expect(kp).toHaveLength(2);
-    expect(E2(kp.reduce((s, k) => s + (+k.betrag || 0), 0)), "500,00 € à déplacer").toBe(500);
+    expect(E2(kp.reduce((s, k) => s + (+k.betrag || 0), 0)), "475,00 € à déplacer").toBe(475);
+    expect(E2(kp.reduce((s, k) => s + (+k.vorschuss || 0), 0)), "…pour 500,00 € d'avance libérée").toBe(500);
     avant = {
       lohn: JSON.stringify(MONATE.map((m) => W.monat[m].rows.find((x) => x.maId === "nw01"))),
       nachweis: JSON.stringify(nachweisKette("nw01")),
@@ -653,16 +674,16 @@ describe("§18 · le Statistiker déplace 500 € de B01 vers B02 — la paie ne
         datum: kp.datum, kategorie: kp.kategorie }));
     const nach = await rentabilitaetFrisch();
     const b01 = zeile(nach, "NW-B01"), b02 = zeile(nach, "NW-B02"), b03 = zeile(nach, "NW-B03");
-    expect(E2(b01.kosten), "9.000 − 500").toBe(8500);
+    expect(E2(b01.kosten), "8.975 − 475").toBe(8500);
     expect(E2(b01.kraftstoff), "la colonne Kraftstoff de B01 se vide").toBe(0);
-    expect(E2(b01.gewinn)).toBe(E2(zeile(avant.rent, "NW-B01").gewinn + 500));
-    expect(b01.marge, "50,0 % → 52,8 %").toBe(52.8);
-    expect(E2(b02.kosten), "8.200 + 500").toBe(8700);
-    expect(E2(b02.kraftstoff), "700 + 500").toBe(1200);
-    expect(E2(b02.gewinn)).toBe(E2(zeile(avant.rent, "NW-B02").gewinn - 500));
-    expect(b02.marge, "41,4 % → 37,9 %").toBe(37.9);
-    expect(E2(b03.kosten), "B03 n'est pas concerné").toBe(6900);
-    expect(E2(nach.summe.kosten), "la masse ne change pas — elle change de chantier").toBe(24100);
+    expect(E2(b01.gewinn)).toBe(E2(zeile(avant.rent, "NW-B01").gewinn + 475));
+    expect(b01.marge, "50,1 % → 52,8 %").toBe(52.8);
+    expect(E2(b02.kosten), "8.200 + 475").toBe(8675);
+    expect(E2(b02.kraftstoff), "700 + 475").toBe(1175);
+    expect(E2(b02.gewinn)).toBe(E2(zeile(avant.rent, "NW-B02").gewinn - 475));
+    expect(b02.marge, "41,4 % → 38,0 %").toBe(38);
+    expect(E2(b03.kosten), "B03 n'est pas concerné").toBe(6860);
+    expect(E2(nach.summe.kosten), "la masse ne change pas — elle change de chantier").toBe(24035);
     expect(E2(nach.summe.lohn), "et le Lohn ne bouge évidemment pas").toBe(18000);
   });
 
@@ -688,8 +709,8 @@ describe("§18 · le Statistiker déplace 500 € de B01 vers B02 — la paie ne
     W.rent = await rentabilitaetFrisch();
     for (const key of KEYS)
       expect(E2(zeile(W.rent, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
-    expect(E2(zeile(W.rent, "NW-B01").kraftstoff)).toBe(500);
-    expect(zeile(W.rent, "NW-B01").marge).toBe(50);
+    expect(E2(zeile(W.rent, "NW-B01").kraftstoff)).toBe(475);
+    expect(zeile(W.rent, "NW-B01").marge).toBe(50.1);
   });
 });
 
@@ -697,7 +718,7 @@ describe("§18 · le Statistiker déplace 500 € de B01 vers B02 — la paie ne
 //  ⑪ §20 — LES NEUF CRITÈRES PASS, UN `it` CHACUN
 // ============================================================
 describe("§20 · les neuf critères PASS du cahier", () => {
-  it.fails("① Lohn → Nachweis : identique — deux des six documents ne le sont pas (LNS-002, LNS-004)", () => {
+  it("① Lohn → Nachweis : identique — les six documents le sont (LNS-002, LNS-004 réparés)", () => {
     for (const m of DATENSATZ.mitarbeiter) {
       const kette = nachweisKette(m.id);
       for (const monat of MONATE)
@@ -717,12 +738,18 @@ describe("§20 · les neuf critères PASS du cahier", () => {
   it("③ Kostenquellen → Statistik : aucune perte, aucune duplication", () => {
     const ids = W.kostenPositionen.map((k) => k.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(E2(W.kostenPositionen.reduce((s, k) => s + (+k.betrag || 0), 0))).toBe(6100);
-    expect(E2(W.rent.summe.kosten - W.rent.summe.lohn)).toBe(6100);
+    // 6.100 € au cahier §14 ; 6.035 € depuis LNS-009 — les 65,00 € de l'avance
+    // non dépensée sont rentrés en caisse par la Lohnart 2000, et les porter au
+    // chantier les compterait deux fois. Ce que ce critère garde, c'est que les
+    // DEUX côtés disent le même nombre : aucune perte, aucune duplication.
+    expect(E2(W.kostenPositionen.reduce((s, k) => s + (+k.betrag || 0), 0))).toBe(6035);
+    expect(E2(W.rent.summe.kosten - W.rent.summe.lohn)).toBe(6035);
+    expect(E2(W.kostenPositionen.reduce((s, k) => s + (+k.vorschuss || +k.betrag || 0), 0)),
+      "et l'avance libérée, elle, vaut toujours les 6.100 € du cahier").toBe(6100);
     expect(W.rent.pauschal.nichtUmgelegt + W.rent.pauschal.nichtZugeordnet).toBe(0);
   });
 
-  it.fails("④ Erlös → Baustelle : correct — 41.000,07 € rendus pour 41.000,00 € facturés (LNS-001)", () => {
+  it("④ Erlös → Baustelle : correct — les trois portent leur facture au centime (LNS-001 réparé)", () => {
     for (const key of KEYS)
       expect(E2(zeile(W.rent, key).erloes), key).toBe(ORAKEL.erloes_soll[key]);
   });
@@ -806,8 +833,9 @@ describe("§20 · les neuf critères PASS du cahier", () => {
       await kostenPositionenLesen();
       const r = rentabilitaet();
       expect(zeile(r, "NW-B03").defizit).toBe(true);
-      expect(E2(zeile(r, "NW-B03").kosten)).toBe(9900);
-      expect(zeile(r, "NW-B03").marge).toBe(-10);
+      // Cahier §16 : 9.900 € et −10 %. LNS-009 a rendu 40,00 € à la caisse.
+      expect(E2(zeile(r, "NW-B03").kosten)).toBe(9860);
+      expect(zeile(r, "NW-B03").marge).toBe(-9.6);
       expect(r.summe.defizitaer).toBe(1);
       expect(zeile(r, "NW-B01").defizit).toBe(false);
       expect(zeile(r, "NW-B02").defizit).toBe(false);
@@ -849,13 +877,14 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
     return -1;
   };
 
-  it.fails("BEFUND LNS-008 — la ligne Summe du PDF et de l'Excel a une colonne de moins que l'en-tête", () => {
+  it("BEFUND LNS-008 — la ligne Summe du PDF et de l'Excel a une colonne de moins que l'en-tête", () => {
     // Le n°77 avait déjà remis Material dans ce tableau (« un tableau de coûts
     // dont les colonnes ne font pas le total ne se vérifie pas ») — il l'a
     // remis dans l'EN-TÊTE et dans les LIGNES, pas dans le pied. Les deux
-    // exports premium composent donc onze colonnes et un total de dix : à
-    // partir de Material, chaque montant du pied s'affiche sous l'en-tête de
-    // son voisin de gauche, et « Marge % » reste vide.
+    // exports premium composaient donc onze colonnes et un total de dix : à
+    // partir de Material, chaque montant du pied s'affichait sous l'en-tête de
+    // son voisin de gauche, et « Marge % » restait vide. RÉPARÉ le 05.09 au
+    // soir ; l'assertion de l'attendu n'a pas bougé d'un caractère.
     // Attendu : le pied a autant de cellules que l'en-tête.
     const seg = tab();
     const kopf = felder(seg, seg.indexOf("const kopf = ["));
@@ -866,23 +895,30 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
     for (const s of summen) expect(s).toBe(kopf);
   });
 
-  it("…et voici la mesure : en-tête 11, lignes 11, pied 10 — sur les deux exports", () => {
+  it("…et les cinq listes comptent enfin ONZE : en-tête, lignes, pied, alignement, format, largeurs", () => {
+    // RESSERRÉ (BEFUND LNS-008, réparé le 05.09 au soir). Ce banc gardait la
+    // mesure d'avant — en-tête 11, lignes 11, pied 10, sur les DEUX exports —
+    // et les trois voisines du même oubli : `ausrichtung` (PDF), `format` et
+    // `breiten` (Excel) comptaient elles aussi dix colonnes pour onze. Il garde
+    // maintenant ce qui les a remplacées, et il les compte TOUTES : le n°77
+    // avait remis Material dans l'en-tête et dans les lignes et l'avait oublié
+    // partout ailleurs — c'est en comptant une seule des listes qu'on laisse le
+    // trou se rouvrir.
     const seg = tab();
     const kopf = felder(seg, seg.indexOf("const kopf = ["));
     expect(kopf, "Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material · Sonstige "
       + "· davon Pauschal · Kosten · Gewinn · Marge %").toBe(11);
     const pdfZeilen = seg.indexOf("zeilen: res.zeilen.map((r) => [");
     expect(felder(seg, pdfZeilen + "zeilen: res.zeilen.map((r) => ".length),
-      "les lignes de données, elles, sont complètes").toBe(11);
+      "les lignes de données").toBe(11);
     let p = -1;
     const summen = [];
     while ((p = seg.indexOf('summe: [tt("Summe")', p + 1)) !== -1) summen.push(felder(seg, p));
-    expect(summen, "PDF et Excel perdent la même colonne").toEqual([10, 10]);
-    // Deux voisines du même défaut : l'alignement du PDF et le format/les
-    // largeurs de l'Excel comptent eux aussi dix colonnes pour onze.
-    expect(felder(seg, seg.indexOf("ausrichtung: [")), "alignement PDF").toBe(10);
-    expect(felder(seg, seg.indexOf("format: [")), "format Excel").toBe(10);
-    expect(felder(seg, seg.indexOf("breiten: [")), "largeurs Excel").toBe(10);
+    expect(summen, "un pied par export premium — PDF et Excel").toHaveLength(2);
+    expect(summen, "PDF et Excel portent la même colonne").toEqual([kopf, kopf]);
+    expect(felder(seg, seg.indexOf("ausrichtung: [")), "alignement PDF").toBe(kopf);
+    expect(felder(seg, seg.indexOf("format: [")), "format Excel").toBe(kopf);
+    expect(felder(seg, seg.indexOf("breiten: [")), "largeurs Excel").toBe(kopf);
   });
 
   it("…et le gabarit de la maison accepte ce pied trop court sans un mot", () => {

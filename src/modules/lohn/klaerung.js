@@ -163,6 +163,29 @@ export function nummeriert(liste) {
   return arr.map((f, i) => (zuteilung.has(i) ? { ...f, nummer: zuteilung.get(i) } : f));
 }
 
+// ============================================================
+//  05.09.2026 · VT-LNS · BEFUND LNS-L01 — LA LECTURE POUR CELUI QUI NE TIENT
+//  PAS LA LISTE.
+//
+//  `offeneFaelleImMonat` est l'autorité du FAIT, et elle reste PURE : l'écran
+//  et la clôture du mois lui passent la liste qu'ils tiennent déjà. La porte
+//  de la Freigabe (`lohn/repository.js#freigeben`), elle, ne tient rien — et
+//  c'est très exactement pour cela qu'elle ne posait pas la question. On lui
+//  donne la MÊME lecture que `liste()` : le magasin, puis les numéros (26b),
+//  puis l'autorité. Pas un second filtre, pas une seconde vérité.
+//
+//  Elle ne JETTE jamais : un magasin muet (hors ligne, quota, 401) ne doit pas
+//  rendre la paie impossible — même prudence que `dokumentSperre`. Un cas qui
+//  n'a pas pu être lu ne bloque personne ; le bandeau rouge de l'écran, lui,
+//  continue de parler.
+// ============================================================
+export async function offeneFaelleLesen(monat) {
+  let l;
+  try { l = await sGet(LOHN_KLAERUNG_KEY, []); }
+  catch (e) { console.warn("[lohn-klaerung] Fälle unlesbar", e); return []; }
+  return offeneFaelleImMonat(nummeriert(Array.isArray(l) ? l : []), monat);
+}
+
 /** Le numéro qu'un cas NEUF de ce mois recevra, la liste courante étant celle-ci. */
 export const naechsteNummer = (liste, monat) => {
   const m = /^\d{4}-\d{2}$/.test(clean(monat)) ? clean(monat) : "0000-00";

@@ -49,7 +49,7 @@
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
 import { sGet, seriellesRepository } from "../../lib/storage.js";
-import { abwesenheitUeberschneidung } from "./logic.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
@@ -83,7 +83,9 @@ const kv = {
    * LA PORTE DE LA SAISIE ET DU DEPOT — relit, puis ecrit.
    *   `neu`      : l'absence envisagee, avec son id deja frappe ;
    *   `schreibe` : l'unique ecrivain de la cle (`setAntraege`).
-   * → { ok, konflikt, doppelt, antraege }
+   * → { ok, konflikt, datumFehler, doppelt, antraege }
+   *   · `datumFehler` non nul : la periode n'est pas faite de JOURS — RIEN n'a
+   *     ete ecrit, et il nomme le champ et la valeur lue (S23, KONF2) ;
    *   · `konflikt` non nul : RIEN n'a ete ecrit, et il nomme la periode ;
    *   · `doppelt` : ce depot existe deja sur l'etat frais (S37, un rejeu ne
    *     fabrique pas une seconde ligne) — rien a ecrire, et ce n'est pas une
@@ -94,16 +96,24 @@ const kv = {
   async erfassen({ neu, schreibe } = {}) {
     if (!neu || !neu.id) throw new Error("Antrag ohne Kennung");
     const frisch = await frischeListe();
+    // 05.09.2026 · S23 (KONF2) — LA FORME AVANT TOUT LE RESTE. Une periode qui
+    // n'est pas faite de jours ne se compare a rien (« 61005-02- » n'est en
+    // conflit avec personne) : la garde du chevauchement la laisserait passer,
+    // et la maison ecrirait un conge que rien ne decompte. Le refus tombe donc
+    // AVANT la relecture, avant l'ecriture, avant le journal et la cloche.
+    const datumFehler = abwesenheitDatumFehler(alsAbwesenheit(neu));
+    if (datumFehler) return { ok: false, konflikt: null, datumFehler,
+      doppelt: false, antraege: frisch };
     if (frisch.some((x) => x && x.id === neu.id))
-      return { ok: true, konflikt: null, doppelt: true, antraege: frisch };
+      return { ok: true, konflikt: null, datumFehler: null, doppelt: true, antraege: frisch };
     // LA RELECTURE-AVANT-ECRITURE : la meme regle que l'ecran, sur l'etat que
     // l'ecran ne pouvait pas connaitre.
     const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(neu),
       { ignoriereId: neu.id });
-    if (konflikt) return { ok: false, konflikt, doppelt: false, antraege: frisch };
+    if (konflikt) return { ok: false, konflikt, datumFehler: null, doppelt: false, antraege: frisch };
     const liste = [...frisch, neu];
     return { ok: await durchSchreiber(schreibe, liste), konflikt: null,
-      doppelt: false, antraege: liste };
+      datumFehler: null, doppelt: false, antraege: liste };
   },
 
   /**

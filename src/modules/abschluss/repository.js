@@ -9,7 +9,15 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
-import { abschlussFehler } from "./logic.js";
+import { abschlussFehler, exportKanal, EXPORT_KANAELE } from "./logic.js";
+// 05.09.2026 · BEFUND LNS-L02 — LA CLOCHE COMPTE CE QUE LA MAISON GARDE.
+// Décision 28, mot pour mot : « La cloche compte alors ce que la maison garde,
+// plus ce que le journal a vu partir. » Le dépôt tient le premier nombre
+// depuis qu'il existe (`gehalteneExporte`) et il tient la seule arithmétique
+// qui sache réunir les deux sans compter deux fois le même fichier
+// (`glockenDateien`) : la pièce gardée et la ligne du journal se nomment par
+// la MÊME clef, celle du dépôt.
+import { lohnExportRepository, glockenDateien } from "../dateien/lohnexport.js";
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 // 05.09.2026 · DÉCISION 10 — la cloche de la clôture compte les fichiers de
 // paie DÉJÀ SORTIS pour ce mois : ils sont dans le journal depuis le n°378
@@ -136,14 +144,12 @@ const uid = () =>
 //  sans module — le journal est append-only, celles d'avant n'en portent pas —
 //  compte pour le CHANTIER : c'est là qu'elles ont été écrites.
 // ============================================================
-/** Les deux canaux de paie de la maison (n°143). */
-export const EXPORT_KANAELE = ["baustelle", "buero"];
-
-/** À quelle paie appartient une pièce du journal — d'après le module qu'elle
- *  nomme elle-même. */
-export function exportKanal(ref) {
-  return /b(?:ü|ue)ro/i.test(String((ref && ref.modul) || "")) ? "buero" : "baustelle";
-}
+//  05.09.2026 · BEFUND LNS-L03 — la règle du canal a descendu chez les pures
+//  (`./logic.js`), sans changer d'un caractère. Le DÉPÔT des fichiers de paie
+//  en a besoin pour la même raison que la cloche — ranger deux paies sous deux
+//  clefs — et il ne peut pas importer CETTE porte-ci, qui lit désormais le
+//  dépôt. Les deux noms sortent toujours d'ici : aucun appelant ne bouge.
+export { exportKanal, EXPORT_KANAELE };
 
 /** Combien de fichiers de paie de CE mois sont déjà sortis, d'après le
  *  journal. `verlauf` = les entrées du domaine « lohn ».
@@ -251,9 +257,14 @@ const kv = {
     // lié. L'identifiant porte déjà son canal (`lohn-monat-geschlossen:…`),
     // celui du bureau porte le sien — un rejeu ne peut donc sonner deux fois,
     // et les deux cloches ne peuvent pas s'écraser l'une l'autre.
+    // BEFUND LNS-L02 — le compte réunit les DEUX moitiés de la décision 28 :
+    // les pièces que la maison GARDE pour ce canal, et les départs que le
+    // journal a vus. Un fichier qui est dans les deux ne compte qu'une fois —
+    // c'est la clef du dépôt qui les identifie, pas leur provenance.
     let dateien = null;
-    try { dateien = exportZaehler(await verlaufListe("lohn"), monat, "baustelle"); }
-    catch { /* journal illisible : on se tait sur le compte, on sonne quand même */ }
+    try { dateien = glockenDateien(await lohnExportRepository.liste(),
+      await verlaufListe("lohn"), monat, "baustelle"); }
+    catch { /* dépôt ou journal illisible : on se tait sur le compte, on sonne quand même */ }
     const personen = (neu.schnappschuss && neu.schnappschuss.lohn
       && neu.schnappschuss.lohn.mitarbeiter != null)
       ? neu.schnappschuss.lohn.mitarbeiter : null;

@@ -113,8 +113,17 @@ export const AKTION_LABEL = {
   // exact voyage dans `grund` : la ligne dit QUOI, la colonne 💬 dit POURQUOI.
   backup_wiederherstellung_abgelehnt: "Wiederherstellung abgelehnt",
   barem_gewechselt: "Barem gewechselt",
+  // 05.09.2026 (nuit), S18 KONF2 — LES TROIS ACTES DU NOM. Supprimer une
+  // Baustelle avait sa ligne depuis toujours ; LA NOMMER n'en avait aucune, et
+  // LA RENOMMER n'en avait une que si son adresse déménageait avec. Le nom du
+  // chantier est la clé sous laquelle le carnet d'adresses, la Bestätigung,
+  // l'Unterkunft et la paie retrouvent tout le reste : n158 « kein Akt ohne
+  // Spur » s'arrêtait à cette porte. Émis par `verlauf/baustellenName.js`.
+  baustelle_benannt: "Baustelle benannt",
   baustelle_geloescht: "Baustelle gelöscht",
+  baustelle_name_entfernt: "Baustellen-Name entfernt",
   baustelle_teilweise_geloescht: "Baustelle teilweise gelöscht", // 03.09 (19 h), K-1691 : cascade partielle nommee
+  baustelle_umbenannt: "Baustelle umbenannt",
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
@@ -228,6 +237,11 @@ export const AKTION_LABEL = {
   funktionen_gesetzt: "Funktionen gesetzt",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
+  // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
+  // attend DEUX lignes au Verlauf pour cette Schicht : la saisie (akteur
+  // Marek) PUIS la décision (akteur Nadine, `kontrolle_bestaetigt`). La
+  // seconde existait ; la première n'était émise nulle part.
+  ist_gemeldet: "Ist-Zeit gemeldet",
   // S01 (05.09.2026) — la NAISSANCE d'un Kasten se lit comme sa duplication
   // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
   kasten_angelegt: "Kasten angelegt",
@@ -310,6 +324,14 @@ export const AKTION_LABEL = {
   notification_erinnerung: "Erinnerung gesendet",
   notification_geaendert: "Mitteilung geändert",
   notification_gesendet: "Mitteilung gesendet",
+  // 06.09.2026 (nuit), S18 KONF2 — CODE ÉTRANGER, LIBELLÉ MANQUANT. Une autre
+  // vague de la nuit a posé `notification_nicht_zugestellt` (App.jsx, `melde` :
+  // « une cloche perdue laisse sa ligne au Verlauf ») sans son libellé : le
+  // balayage le voyait, la table ne le nommait pas, et le banc K-1676 ② en
+  // rougissait pour tout le monde. La ligne est ajoutée ici — la table est
+  // tenue COMPLÈTE par le balayage, pas par la vague qui passe. Signalé en
+  // clair dans le .fix.json à la voie qui a écrit `melde`.
+  notification_nicht_zugestellt: "Benachrichtigung nicht zugestellt",
   // 05.09.2026, banc k1676 (« CHAQUE code émis par le dépôt a son libellé
   // allemand ») — `markUngelesen` et `quittungZuruecknehmen` (notifications/
   // repository.js l.541 / l.552) écrivent au Verlauf sous deux codes que ce
@@ -567,6 +589,14 @@ export const AKTION_LABEL = {
   lohn_regel_geaendert: "Lohnregel geändert",
   nachweis_satz_geaendert: "Nachweissatz geändert",
   pausenregel_geaendert: "Pausenregel geändert",
+  // ----------------------------------------------------------
+  //  05.09.2026 · BEFUND LNS-005 — LE RÉGIME DU VERPFLEGUNGSMEHRAUFWAND.
+  //  Le geste par lequel 14,00 € par jour et par homme se mettent à être
+  //  VERSÉS (Lohnart 1005) — ou cessent de l'être et redeviennent une simple
+  //  mention du Stundenzettel. `lohn/repository.js#vmaRegelSetzen` l'émet,
+  //  avec l'ancien régime et le nouveau en toutes lettres.
+  // ----------------------------------------------------------
+  vma_regel_geaendert: "VMA-Regel geändert",
   // La forme à espace du Nachweissatz n'avait aucun libellé : elle n'est émise
   // que par un `spur(…)`, porte que le balayage ne voit pas. Elle en a un.
   "nachweis-satz geaendert": "Nachweissatz geändert",

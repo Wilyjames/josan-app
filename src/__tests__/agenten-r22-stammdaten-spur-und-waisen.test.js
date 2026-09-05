@@ -127,7 +127,11 @@ describe("R22 · A13/A11 — le retrait d'un homme laisse une trace", () => {
     // rougir un banc pour une bonne nouvelle. Ce qui compte est le FAIT :
     // le retrait DE LA PERSONNE se trace indépendamment de ses documents.
     // C'est ce fait qu'on mesure, des deux côtés.
-    const i = VERWALTUNG_REPO.indexOf("async mitarbeiterEntfernt(mitarbeiterId, akteur)");
+    // 05.09.2026, confirmation KONF2 (S33) : la cascade a pris un TROISIÈME
+    // argument facultatif (le nom du partant — sans lui, une Ausgabe saisie
+    // au nom libre restait dehors sans marque). La citation s'arrête donc
+    // AVANT la parenthèse fermante ; le fait mesuré, lui, est le même.
+    const i = VERWALTUNG_REPO.indexOf("async mitarbeiterEntfernt(mitarbeiterId, akteur");
     expect(i, "le geste du repository est bien à sa place").toBeGreaterThan(-1);
     // Le corps de `del`, côté écran, porte lui-même le verbe du retrait :
     // sa ligne ne dépend d'AUCUN document, donc elle ne peut pas sauter.

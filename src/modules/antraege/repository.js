@@ -10,11 +10,14 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
-  schonEingecheckt, antragOffen, kannBearbeiten } from "./logic.js";
+  schonEingecheckt, antragOffen, kannBearbeiten,
+  // 06.09.2026 · S30 — ⑫ la porte de la DÉCISION juge enfin le rôle qu'on lui
+  // nomme, et son refus NOMME l'Abteilung compétente (voir plus bas).
+  zustaendigFuer, typInfo } from "./logic.js";
 // 04.09.2026 — les portes de RETOUR (voir plus bas). Le droit se lit dans la
 // matrice de la maison, jamais dans une liste recopiée ; le verrou du mois de
 // paie refuse de défaire une coupe dans un mois arrêté.
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
 // 05.09.2026 · S19 — couper un Vorschuss est le domaine « lohn_abzuege », et
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, rechtEntzogenText } from "../lohn/rechte.js";
@@ -35,6 +38,34 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { schichtTorFehler, schichtOrt, schichtLage } from "../../data/schichtTor.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+// ------------------------------------------------------------
+//  06.09.2026 · S30 — ⑫ LE RÔLE NOMMÉ AU GUICHET DE LA DÉCISION.
+//
+//  `bearbeitetVon` porte, DEPUIS L'ÉCRAN, la clé du profil (`drole` —
+//  SonstigeAntraegeBereich.jsx l.76 et l.112) ; les bancs de la maison, eux,
+//  y écrivent souvent le nom d'une PERSONNE (« Vera Klein », « Frau Josan »).
+//  Une garde inconditionnelle refuserait ces cinquante appels-là et ne dirait
+//  rien de vrai sur eux — un nom propre n'est pas un droit. On ne juge donc
+//  que ce que la maison RECONNAÎT comme un rôle : une clé, exactement, de
+//  `DROLE_LABEL`. C'est le précédent du 04.09 sur `vorschussAbziehen`
+//  (« `rolle` facultative — quand l'écran la nomme, elle tranche »).
+// ------------------------------------------------------------
+const genannteRolle = (x) => {
+  const s = String(x == null ? "" : x);
+  return Object.prototype.hasOwnProperty.call(DROLE_LABEL, s) ? s : null;
+};
+
+/** Le refus de la porte de décision — il NOMME le type et l'Abteilung
+ *  compétente, au lieu de renvoyer à « la zuständige Stelle » sans dire
+ *  laquelle (signature d'échec de S19 : « un message générique qui ne nomme
+ *  pas le droit »). La phrase générique reste en tête : c'est elle qui porte
+ *  les cinq traductions de la maison, et le complément la précise. La liste
+ *  des Abteilungen vient de `zustaendigFuer` — jamais recopiée. */
+const nichtZustaendigText = (typ) =>
+  "nur die zuständige Stelle entscheidet über diesen Antrag — "
+  + `${typInfo(typ).label}: ${zustaendigFuer(typ).map((r) => DROLE_LABEL[r] || r).join(" / ")}`;
+
 /** §7 — les coupes d'UN Vorschuss, y compris celles enregistrées avant que
  *  la liste n'existe (un seul champ `abzugMonat`/`abzugBetrag`). Sans cette
  *  lecture rétrocompatible, un ancien Vorschuss soldé repasserait pour
@@ -412,6 +443,48 @@ const kv = {
     // (`abgelehnt → pruefung`), pas en re-signant la même.
     if ((status === "genehmigt" || status === "abgelehnt") && a.status === status)
       return a;
+    // ============================================================
+    //  06.09.2026 · S30 — ⑫ LA TROISIÈME FOIS QUE LE RETOUR EST MIEUX GARDÉ
+    //  QUE L'ALLER, SUR LE MÊME ARGENT.
+    //
+    //  Le 04.09, S30 constatait : « `vorschussAbziehen` n'avait AUCUNE garde
+    //  de rôle, `abzugStornieren` en avait une — le retour était mieux gardé
+    //  que la coupe ». Le 05.09 (KONF2), le rapport s'était inversé d'un cran
+    //  plus bas. Voici le MÊME défaut UN CRAN PLUS HAUT, sur la porte qui
+    //  CRÉE la dette : `genehmigungZuruecknehmen` (REPRENDRE l'accord, l.816)
+    //  exige `kannBearbeiten(rolle, a.typ)` ; `antragBearbeiten` (DONNER
+    //  l'accord — les 300,00 € du scénario, l'échéance du 15, la cloche chez
+    //  le Lohn) n'exigeait rien. Reprendre était mieux gardé que donner.
+    //
+    //  Le trou n'était pas l'oubli d'une règle : elle existe et elle est
+    //  écrite (`antragUebergangFehler` … `darfEntscheiden`, timeline.js l.83,
+    //  qui refuse PAR DÉFAUT). C'est le guichet qui la désarmait en la
+    //  déclarant `darfEntscheiden = true` — et AUCUN appelant de l'application
+    //  ne la contredisait jamais. Le refus « nur die zuständige Stelle
+    //  entscheidet » n'était donc atteignable QUE par un appelant qui se
+    //  déclare lui-même sans droit : du code mort en production. L'écran, lui,
+    //  cachait bien les quatre boutons (`kannBearbeiten`, l.174) — c'est
+    //  exactement le bord (2) de S19 : « le refus existe AUSSI côté porte, pas
+    //  seulement en cachant le bouton ». Un appel réseau direct sous
+    //  Einsatzleitung, Lohnbuchhaltung ou Verwaltung accordait un Vorschuss.
+    //
+    //  Le tableau d'impact de S30 le demande mot pour mot : « seuls
+    //  chefin/master (et lohn pour l'Abzug) décident — tentative sous
+    //  einsatzleiter : refus écran ET RÉSEAU ».
+    //
+    //  CE QUI NE BOUGE POUR PERSONNE : `darfEntscheiden` garde son défaut et
+    //  son sens (les ~150 appels de bancs qui signent d'un nom propre passent
+    //  comme avant, et `darfEntscheiden:false` refuse comme avant, avec la
+    //  même phrase) ; les deux étapes du MILIEU (`pruefung`, `rueckfrage`) ne
+    //  tranchent rien et ne sont pas gardées ici, exactement comme la règle
+    //  de `timeline.js` ne les compte pas pour des décisions ; et une décision
+    //  DÉJÀ prise se rend toujours telle quelle, sans rien écrire (R18/A6,
+    //  la garde est donc posée APRÈS ce retour-là : il n'écrit pas).
+    // ============================================================
+    const rolleGenannt = genannteRolle(bearbeitetVon);
+    if ((status === "genehmigt" || status === "abgelehnt")
+      && rolleGenannt && !kannBearbeiten(rolleGenannt, a.typ))
+      throw new Error(nichtZustaendigText(a.typ));
     // §7 — le chemin autorisé est tenu ICI aussi : l'écran peut se tromper
     // de bouton, le magasin ne doit pas suivre. « Rückfrage » exige une
     // question écrite — sinon le demandeur reçoit une attente sans objet.
@@ -863,9 +936,52 @@ const kv = {
    *  est CONSERVÉE dans `abzugStornos`, avec son montant, son mois, son auteur
    *  et le motif du retrait. Rien n'est détruit : c'est un déplacement tracé.
    *  La dette redevient due, l'échéance repart au 15 du mois suivant. */
-  async abzugStornieren({ id, abzugIndex = 0, grund, akteur, rolle }) {
-    if (!darfSchreiben("abschluss", rolle))
-      throw new Error("Nur die Lohnbuchhaltung storniert einen Lohnabzug");
+  // ============================================================
+  //  05.09.2026 · S30 (CONFIRMATION KONF2) — S19 S'EST ARRÊTÉ À LA COUPE.
+  //  LE RETOUR DU MÊME ARGENT EST RESTÉ SUR L'ANCIEN DROIT.
+  //
+  //  Le 04.09, S30 constatait l'inverse : « le retour était mieux gardé que la
+  //  coupe » — `vorschussAbziehen` n'avait aucune garde, `abzugStornieren` en
+  //  avait une. S19 a corrigé la porte d'ALLER le 05.09, et l'a corrigée TROIS
+  //  fois (⑦ le domaine, ⑧ la surcharge, le refus qui NOMME le droit). Il n'a
+  //  pas touché la porte de RETOUR. L'asymétrie a donc simplement changé de
+  //  côté, et elle porte le même argent — le ↩ de la carte est UNE LIGNE sous
+  //  les trois boutons qui coupent (`LohnabzuegeTab`, même section, même carte).
+  //
+  //   ⑨ LE MAUVAIS DOMAINE, ENCORE. La garde lisait `abschluss` — la serrure du
+  //     MOIS, déjà tenue vingt lignes plus bas par `istGeschlossen`. Retirer
+  //     `lohn_abzuege` fermait donc la coupe (trois boutons + refus nommé) et
+  //     laissait le ↩ ARMÉ : la Lohnbuchhaltung pouvait DÉFAIRE une retenue
+  //     qu'elle n'avait plus le droit de POSER. Les deux listes standard sont
+  //     identiques ([master, chefin, lohn]) : changer de domaine ne donne ni ne
+  //     retire un droit à personne — ce qui change, c'est QUEL interrupteur de
+  //     la matrice agit sur ce bouton-ci, et c'est le même que pour l'aller.
+  //
+  //   ⑩ LA SURCHARGE N'ÉTAIT PAS LUE — la SEULE porte de ce dépôt encore dans
+  //     ce cas (`lohn_abzuege` l.686 la lit, `durchfuehrung` l.1286 la lit).
+  //     `darfSchreiben(bereich, rolle)` sans troisième argument juge contre la
+  //     liste GRAVÉE. L'écran, lui, gardait déjà le ↩ avec `rechteDienst.darf(
+  //     …, schreibRechte)` : un droit retiré dans Stammdaten faisait
+  //     DISPARAÎTRE le bouton et laissait la porte OUVERTE. C'est mot pour mot
+  //     le bord (2) de S19 — « le refus existe AUSSI côté porte, pas seulement
+  //     en cachant le bouton ». L'écran nomme donc `schreibRechte`, comme pour
+  //     la coupe.
+  //
+  //   ⑪ LE REFUS ÉTAIT GÉNÉRIQUE. « Nur die Lohnbuchhaltung storniert einen
+  //     Lohnabzug » — dit à la Lohnbuchhaltung, à qui l'on VIENT de retirer le
+  //     droit, qu'elle devrait être ce qu'elle est déjà. Signature d'échec de
+  //     S19, « un message générique qui ne nomme pas le droit ». Le refus vient
+  //     désormais de `rechtEntzogenText` : la MÊME phrase que la coupe, car
+  //     deux formulations pour un seul droit divergent au premier correctif.
+  //
+  //  La garde reste INCONDITIONNELLE (`rolle` manquante = refus), comme depuis
+  //  le 04.09 : cette porte-ci n'a jamais eu de bancs voisins qui l'appellent
+  //  sans nommer de rôle, et l'argent déjà écrit sur une paie ne se défait pas
+  //  sous un profil anonyme.
+  // ============================================================
+  async abzugStornieren({ id, abzugIndex = 0, grund, akteur, rolle, schreibRechte = null }) {
+    if (!darfLohn("lohn_abzuege", rolle, schreibRechte))
+      throw new Error(rechtEntzogenText("lohn_abzuege", schreibRechte));
     if (!clean(grund))
       throw new Error("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen");
     const S = norm(await sGet(SONSTIGE_KEY, null));

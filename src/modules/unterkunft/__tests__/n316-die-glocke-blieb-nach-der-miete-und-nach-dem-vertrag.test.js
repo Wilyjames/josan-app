@@ -69,6 +69,7 @@ import { setDemo, MEM } from "../../../lib/storage.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER } from "../repository.js";
 import { zahlungStatus, kuendigungsDeadline } from "../logic.js";
+import { isoDay } from "../../../lib/dates.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { hinfaelligeMeldungIds } from "../../notifications/ereignisse.js";
 import { gruppiere, zaehleUngelesen } from "../../notifications/logic.js";
@@ -83,7 +84,27 @@ const ZAHLUNG_TYPEN = ["unterkunft_zahlung_faellig", "unterkunft_zahlung_ueberfa
 const VERTRAG_PRAEFIX = "uk-vertrag:";
 const VERTRAG_TYPEN = ["unterkunft_vertrag_ablauf", "unterkunft_kuendigungsfrist"];
 
-const iso = (d) => d.toISOString().slice(0, 10);
+// ------------------------------------------------------------
+//  06.09.2026 — LE BANC AVAIT SA PROPRE AUTORITÉ DE DATE, ET ELLE MENTAIT.
+//
+//  `iso` était `d.toISOString().slice(0, 10)` : une date lue en **UTC** alors
+//  que tout ce qu'il mesure — `kuendigungsDeadline`, `isoDay`, la maison
+//  entière — lit l'heure de Berlin. Deux jours de l'année, cet écart devient
+//  une faute :
+//   · chaque nuit entre 00 h et 02 h (CEST = UTC+2), `dans(n)` rend la
+//     VEILLE de ce que la fonction mesurée calcule ;
+//   · au passage à l'heure d'hiver, `dans(20)` et `dans(50)` ne tombent même
+//     plus du même côté : mesuré cette nuit à 01 h 24 — `dans(20)` rendait
+//     2026-09-25 (encore en CEST, donc UTC = la veille) pendant que
+//     `dans(50)` rendait 2026-10-26 (déjà en CET, donc UTC = le jour même),
+//     et la deadline dérivée du second valait 2026-09-26. Le banc s'accusait
+//     lui-même : rien dans `src/` n'avait bougé.
+//
+//  Le banc emprunte donc l'autorité de date de la maison, `isoDay`
+//  (src/lib/dates.js) — la même que `kuendigungsDeadline` rend. Aucune
+//  assertion n'est touchée : elles mesurent enfin deux dates comparables.
+// ------------------------------------------------------------
+const iso = (d) => isoDay(d);
 const dans = (tage) => { const d = new Date(); d.setDate(d.getDate() + tage); return iso(d); };
 const HEUTE = iso(new Date());
 const MONAT = HEUTE.slice(0, 7);

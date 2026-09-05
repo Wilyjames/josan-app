@@ -1,0 +1,19 @@
+{
+  "nr": "S09",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm",
+  "sonde": null,
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/09.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact ; ET « je ne veux absolument pas que tu rejoues les tests »",
+  "akte": [
+    {
+      "akt": "Lecture du fichier de repariert[0] au depot (sans execution) : localisation et existence verifiees par lecture directe.",
+      "bildschirm": "aucun — le « wo » de repariert[0] nomme uniquement src/modules/lohn/__tests__/agenten-szenario-S09-cent-sonntagabend.test.js, un banc VITEST (15 cas), jamais un composant ni une sonde SCHIRM (S09 n'est pas dans la liste des scenarios « sonde corrigee » S13/S14/S20/S21/S47/S48/S52/S54/S55/S64/S66/S67/S70/S71/S73/S75/S86/S94/S100)",
+      "knopf": "aucun",
+      "gelesen": "le fichier existe au depot a l'emplacement nomme (confirme par lecture directe du systeme de fichiers). Le fix.json lui-meme (notes) dit : « Aucun fichier de src/ n'a ete modifie : la chaine de la paie de S09 est saine et le correcteur n'a pas trouve de defaut a reparer dedans. Ce qui a ete produit est un INSTRUMENT. » Aucun fichier de src/ n'a ete touche par cette correction — rien n'a pu changer a l'ecran, et l'ordre de Wilfrid interdit de rejouer le test pour verifier ses 15 cas.",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [],
+  "notes": "S09 n'a recu AUCUNE correction de code aujourd'hui : le correcteur a mesure que la chaine de paie etait deja saine et a construit un banc de remesure (vitest) plutot qu'un correctif. Son unique repariert[] ne nomme donc aucune surface d'ecran — ni composant, ni sonde SCHIRM. Conformement au mandat (akte.verdikt=kein Bildschirm pour une ligne sans surface d'ecran, et elle ne compte ni vert ni rouge), et puisque c'est la SEULE ligne du scenario, le verdikt du scenario est ANNULE plutot que VERT ou ROUGE : rien n'a ete confirme a l'ecran, mais rien n'a ete infirme non plus — il n'y avait rien a y confirmer. Les trois points 'offen' (A/B/C) du fix.json (position de la pause, contradiction cahier/doctrine n230, ecart Statistik/Lohn) sont des DECISIONS D'ARGENT non tranchees, hors mandat de ce lot (ils ne sont pas dans repariert[])."
+}

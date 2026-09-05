@@ -1,0 +1,97 @@
+{
+  "nr": "S34",
+  "titre": "Der Abgang mitten im Monat : die Waisenzeile devant le Bestätigungs-Tor — CONFIRMATION KONF2 (voie1), RONDE 2 apres correctif du 05.09 22h17",
+  "verdikt": "ROUGE",
+  "motif": "Sur les DIX lignes repariert[] cumulees des DEUX fix.json de S34 (34.fix.json du 2026-09-04, 5 lignes ; S34.fix.json de 2026-09-05-KONF2 du 05.09 22h17, 5 lignes supplementaires construisant le compte des Schichten non confirmees) : DEUX restent VRAIES a l'ecran (reconduites de la ronde 1, garde de fuseau horaire + trace basique) ; UNE est PARTIELLEMENT VRAIE (le CHAMP `unbestaetigt` existe bel et bien dans la ligne de Verlauf, lu litteralement, mais toujours a 0) ; QUATRE sont kein Bildschirm (fonctions pures sans surface d'ecran) ; TROIS restent NON CONFIRMEES : le marqueur « ausgeschieden » du Lohn-Monat (repariert[0] original, deja ROUGE en ronde 1) ET les deux promesses d'ecran du correctif KONF2 lui-meme (la boite de retrait qui doit dire « N Schichten nicht bestätigt » AVANT le clic, et le toast qui la redit APRES) — pour la MEME cause racine que S33 : le temoin construit par cette sonde n'a jamais recu, apres correction de trois bugs d'instrument reels (voir S33.confirm.json), un Einsatz reconnu comme tel par le systeme — le compteur `austrittOffeneZusagen` rend 0 dans les QUATRE constructions de la ronde 2, exactement comme il en allait deja pour la classification Material de S33 sur les MEMES temoins. Cette convergence (deux mecanismes ecrits par deux correcteurs differents, sur deux modules differents, lisant tous deux 'aucun Einsatz' pour le meme temoin) pointe vers un defaut de CONSTRUCTION du temoin par cette sonde (tres probablement le mode simulation du Wochenplan, voir S33.confirm.json/pour_la_suite), pas vers un defaut des deux correctifs. Aucune lecture ne contredit le correctif KONF2 de S34 ; aucune ne le confirme positivement au geste — precondition non armee.",
+  "sonde": "scripts/v10/schirm/proben/s32-s33-s34-konf2-voie1.schirm.mjs + -suite.schirm.mjs (ronde 1) + s32-s33-s34-konf2-voie1-r2.schirm.mjs (ronde 2, 4 passages)",
+  "akte": [
+    {
+      "akt": "repariert[0] (34.fix.json, 04.09) — le registre sd.austritte et le marqueur « ausgeschieden JJ.MM.AAAA » sur la ligne orpheline du Lohn-Monat.",
+      "bildschirm": "VERWALTUNG > Lohn-Monat > Alle Mitarbeiter, mois courant",
+      "knopf": "n/a (lecture)",
+      "gelesen": "RONDE 1 : page quasi vide (1 ligne, un reel a 0h), temoin absent — cause alors attribuee (par lecture de code) au Bestätigungs-Tor + a l'infrastructure admin-accounts. RONDE 2 : le correctif KONF2 (repariert[2]/[3] ci-dessous) offre un chemin de mesure SANS session Mitarbeiter (confirmation stellvertretend par l'Einsatzleitung) — chemin tente (bascule « Profil wechseln > Einsatzleiter ») mais la TUILE « Einsatzleiter » elle-meme est introuvable dans le commutateur de profil de ce couloir (r2_bonus_bascule_einsatzleiter: tuile absente) ; et de toute facon aucun Einsatz reel n'existe pour le temoin (voir motif), donc rien n'aurait ete a confirmer meme la tuile trouvee. La ligne Lohn-Monat reste donc non lue pour ce temoin.",
+      "verdikt": "ROUGE — precondition non armee (construction du temoin, cf. S33.confirm.json) ET chemin de contournement (bascule Einsatzleiter) lui-meme bloque par une tuile absente ; aucune valeur fausse lue"
+    },
+    {
+      "akt": "repariert[1] (34.fix.json) — GARDE : verwaisteLohnsaetze() rend toujours [] apres un depart.",
+      "bildschirm": "aucun — fonction pure",
+      "knopf": "n/a", "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[2] (34.fix.json) — GARDE : « qui revient n'est plus parti » (rehire = id neuf, marqueur suspendu).",
+      "bildschirm": "aucun ecran nomme par le fix ; aucune ligne Lohn-Monat disponible pour verifier l'effet du rehire",
+      "knopf": "n/a", "gelesen": "n/a (le temoin a ete recree 4 fois en ronde 2, jamais avec une ligne Lohn-Monat a comparer)",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[3] (34.fix.json) — GARDE : un jour NU ne glisse pas d'un fuseau (piege UTC).",
+      "bildschirm": "PROTOKOLL > Verlauf — CSV reellement telecharge",
+      "knopf": "⬇ CSV",
+      "gelesen": "RECONFIRME en ronde 2, sur 4 temoins distincts : colonne Bezug porte a chaque fois « austritt: 2026-09-06 » — exactement le jour reel du geste (fait a 00h10/00h21/00h26/00h30 dans la nuit du 05 au 06.09), jamais un glissement au 05.09",
+      "verdikt": "VERT (reconfirme independamment 4 fois en ronde 2, en plus de la ronde 1)"
+    },
+    {
+      "akt": "repariert[4] (34.fix.json) — TRACE (n158) : mitarbeiter_entfernt porte austritt, la meme date que le registre.",
+      "bildschirm": "meme CSV",
+      "knopf": "⬇ CSV",
+      "gelesen": "meme lecture que repariert[3], reconfirmee 4 fois",
+      "verdikt": "VERT (reconduit et reconfirme)"
+    },
+    {
+      "akt": "repariert[0] KONF2 (S34.fix.json, 05.09 22h17) — DIAGNOSTIC CONFIRMÉ AU BANC PUIS DEPASSE : une Schicht jamais confirmee -> wirk=NICHT_BESTAETIGT -> aucune ligne Lohn-Monat ; c'est de l'ARGENT (heures muettes, famille n°110).",
+      "bildschirm": "wo cite src/lib/woche.js + App.jsx LohnMonatView (deja lu et confirme vide en ronde 1)",
+      "knopf": "n/a",
+      "gelesen": "n/a — reprend un fait deja etabli a l'ecran en ronde 1 (page vide), ne promet aucune lecture NOUVELLE",
+      "verdikt": "kein Bildschirm (restatement d'un fait deja lu ailleurs, aucune surface d'ecran propre a cette ligne precise)"
+    },
+    {
+      "akt": "repariert[1] KONF2 — CONSTRUIT : austrittOffeneZusagen(weeks,behalten) compte les Schichten GARDEES jamais confirmees ; fonction pure a cote d'austrittSchichten/austrittZelleLeeren (S33).",
+      "bildschirm": "aucun — wo cite uniquement einsatzsteuerung/logic.js",
+      "knopf": "n/a", "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[2] KONF2 — ÉCRAN : la boite « Mitarbeiter entfernen? » porte desormais, si offeneZusagen.length>0, « N Schichten nicht bestätigt — Lohn vorläufig » AVANT le clic.",
+      "bildschirm": "VERWALTUNG > Stammdaten > × (boite de confirmation frage())",
+      "knopf": "× (ouvre la boite, lecture AVANT tout mot tape)",
+      "gelesen": "RONDE 2, la boite a ete lue en INTEGRALITE 4 fois (methode identique a celle qui a lu « Noch keine Rollen-Zugänge » pour S32) : le texte exact est a chaque fois « 🗑 Mitarbeiter entfernen? × [nom] Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (…). Geleistete Schichten, Nachweise und der Verlauf bleiben. 0 geplante Schicht(en) betroffen Dieser Schritt ist unwiderruflich. Zum Bestätigen dieses Wort eingeben: LÖSCHEN Abbrechen OK, löschen ». La phrase « Schichten nicht bestätigt — Lohn vorläufig » n'apparait JAMAIS : COHERENT avec offeneZusagen.length=0 (confirme independamment par le CSV, unbestaetigt:0) si la condition d'affichage est bien conditionnelle — mais cela signifie que le CAS POSITIF (la phrase reellement affichee) n'a jamais ete observe.",
+      "verdikt": "ROUGE — la lecture ne contredit pas le fix (0 est coherent avec 0 Einsatz reel construit) mais ne le confirme pas non plus : le texte promis par cette ligne n'a jamais ete vu a l'ecran"
+    },
+    {
+      "akt": "repariert[3] KONF2 — ÉCRAN + TRACE : un toast redit le compte APRES le clic ; la ligne Verlauf mitarbeiter_entfernt porte desormais `unbestaetigt: N` a cote d'`austritt`.",
+      "bildschirm": "toast (apres confirmation) ; PROTOKOLL > Verlauf, CSV",
+      "knopf": "⬇ CSV",
+      "gelesen": "MOITIE TRACE — VRAIE ET LUE LITTERALEMENT : les 4 lignes CSV « Mitarbeiter entfernt » du temoin portent chacune, dans leur Bezug, exactement « unbestaetigt: 0 » a cote de « austritt: 2026-09-06 » (ex. « id: x8lscd7 · name: P-KETTE-KONF2-V1-R2 · austritt: 2026-09-06 · unbestaetigt: 0 · #x8lscd7 ») — LE CHAMP EXISTE, EST BIEN FORME, EST A LA PLACE PROMISE : c'est une confirmation structurelle directe, independante de sa valeur. MOITIE TOAST — non vue : les 4 lectures de toast juste apres confirmation ont rendu une chaine VIDE, ce qui est le comportement ATTENDU si le toast est conditionnel a offeneZusagen.length>0 (code cite : « if(offeneZusagen.length) toast(...) ») — coherent avec 0, mais le toast avec un compte reel n'a jamais ete vu.",
+      "verdikt": "VERT (partiel) — le champ `unbestaetigt` de la trace CSV est confirme present et bien forme, lu 4 fois ; le toast avec un compte positif reste non observe (ROUGE-precondition, coherent avec le compte a 0)"
+    },
+    {
+      "akt": "repariert[4] KONF2 — aucune cle i18n neuve : la phrase reutilise un motif deja traduit aux 5 langues, i18n.auto.js non modifie.",
+      "bildschirm": "aucun ecran propre — la phrase elle-meme n'a jamais ete vue a l'ecran (voir repariert[2]/[3] : count=0 partout)",
+      "knopf": "n/a",
+      "gelesen": "n/a — contrairement a S32 (ou la phrase de la porte des comptes ETAIT visible meme dans le cas d'echec), ici la phrase entiere ne s'affiche QUE si le compte est positif, jamais observe",
+      "verdikt": "kein Bildschirm (catalogue non retouche par ce lot, jamais verifiable par la lecture d'ecran de cette ronde)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[0] (34.fix.json original) — la ligne orpheline du Lohn-Monat avec le marqueur « ausgeschieden »",
+      "wo": "VERWALTUNG > Lohn-Monat > Alle Mitarbeiter",
+      "erwartet": "une ligne portant le nom du temoin et la puce « ausgeschieden 06.09.2026 »",
+      "gelesen": "table a 1 ligne (reel, 0h) ; nom du temoin absent de la page entiere — precondition (Schicht confirmee) jamais posee, chemin de contournement (bascule Einsatzleiter) egalement bloque (tuile absente)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[2] KONF2 — la boite de retrait dit « N Schichten nicht bestätigt — Lohn vorläufig » avant le clic",
+      "wo": "VERWALTUNG > Stammdaten > × (boite frage())",
+      "erwartet": "avec au moins une Schicht gardee non confirmee, la phrase apparait dans la boite",
+      "gelesen": "boite lue integralement 4 fois : « 0 geplante Schicht(en) betroffen », jamais la phrase — coherent avec 0 Schicht reelle construite, mais le cas positif n'a jamais ete vu",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Meme sol que S33.confirm.json (meme temoin, meme lot de constructions) : P-KETTE-KONF2-V1-R2, 4 cycles create/retrait, aucune fiche residuelle, Kasten P-KETTE-KONF2-V1-R2-BAU/-BAU2. Aucun des 66/44/24/8 reels touche.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05/06 (nuit) — RONDE 2 apres S34.fix.json (KONF2, 22h17), lot {S32,S33,S34}",
+  "captures": [],
+  "rapport_json": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json (sonde s32-s33-s34-konf2-voie1-r2 — mesures r2_retrait_dialogue_texte, r2_verlauf_csv_resultat, r2_bonus_bascule_einsatzleiter)",
+  "pour_la_suite": "Voir S33.confirm.json/pour_la_suite pour les 3 bugs d'instrument corriges et l'hypothese du mode « simulation » du Wochenplan qui empecherait toute ecriture reelle d'Einsatz par cette famille de sondes — c'est la MEME cause racine qui bloque S34 ici. DEUX choses supplementaires, propres a S34 : (a) la tuile « Einsatzleiter » du commutateur « Profil wechseln » n'a pas ete retrouvee ce passage (seules « Administrator », « Fahrgemeinschaft », « Unterkunft », « Material » ont ete eprouvees avec succes dans ce lot) — a verifier au prochain passage (peut-etre un libelle different, ex. « Einsatzleitung ») avant de re-tenter le chemin stellvertretend que le correcteur decrit lui-meme dans son offen[] ; (b) UNE FOIS la construction du temoin reparee (simulation ou autre cause), le protocole le plus court pour voir repariert[0] au complet est : construire le temoin avec un Einsatz reel et confirme (ou confirme stellvertretement via Einsatzleitung/Bestätigungen/Unbestätigt-Board), PUIS retirer — la boite devrait alors afficher un compte a 0 (Schicht deja confirmee = pas de promesse ouverte) ET la ligne Lohn-Monat devrait porter le marqueur « ausgeschieden » : DEUX lectures pour le prix d'une construction, si la Schicht est confirmee AVANT le retrait plutot qu'apres."
+}

@@ -14,9 +14,13 @@
 //       30 min, equipe Ali Demir + Marek Nowak — un geste reel, pas une
 //       lecture — et consigne EXACTEMENT ce que la porte a rendu (Kasten
 //       cree, refuse, ou UI non identifiee a ce passage).
-//   (3) Lit VERWALTUNG > Lohn-Monat pour 2026-09 ET 2026-10 : les mois
-//       visibles, la ligne Ali Demir dans chacun (valeur EXACTE, jamais
-//       supposee).
+//   (3) Lit LES DEUX ecrans qui portent le nom « Lohn-Monat » — l'entree
+//       de menu (App.jsx#LohnMonatView) ET l'onglet du module
+//       (LohnBereich.jsx#MonatTab, sous « Lohn (automatisch) ») : la
+//       barre des mois de chacun (cle, fleches, ce qu'elles nomment),
+//       2026-09 puis 2026-10, la ligne Ali Demir dans chacun (valeur
+//       EXACTE, jamais supposee). Lire UN SEUL des deux a coute le ROUGE
+//       de la confirmation KONF2 — voir le bloc (3) plus bas.
 //   (4) Lit PLANUNG > Kraftstoff, FUHRPARK > Fahrten je Fahrzeug,
 //       UNTERKUNFT & FAHRTEN > Fahrgemeinschaft : les objets NOMMES du
 //       terrain (pas seulement l'existence de l'ecran), pour verifier la
@@ -138,43 +142,84 @@ export const probe = {
     }
 
     // ---- (3) Lohn-Monat, retour Administrator.
+    //
+    //  05.09.2026, CONFIRMATION KONF2 — DEUXIEME CORRECTION DE L'INSTRUMENT,
+    //  ET C'EST ELLE QUI A COUTE LE ROUGE. Le mesureur de la confirmation a
+    //  lu ICI `title` et `aria-label` NULS, deux fois, alors que la source du
+    //  fix etait correcte et deployee. Personne ne mentait : LE MEME `div.mp`
+    //  VIT A QUATRE ENDROITS. Le menu VERWALTUNG porte DEUX entrees —
+    //  « Lohn (automatisch) » (le MODULE, LohnBereich.jsx#MonatTab, celui que
+    //  le fix avait nomme) et « Lohn-Monat » (App.jsx#LohnMonatView, la barre
+    //  JUMELLE, qui n'etait nommee nulle part). Cette sonde va, par son texte
+    //  meme, a « VERWALTUNG > Lohn-Monat » : elle lisait donc la jumelle. Le
+    //  complement a voulu corriger le tir en cliquant « Lohn-Monat » dans
+    //  l'ecran du module, mais un clic PAR LE TEXTE attrape l'entree de MENU,
+    //  toujours rendue, avant l'onglet — et l'a ramene sur la meme jumelle.
+    //
+    //  L'INSTRUMENT EST DONC REPARE SUR TROIS POINTS :
+    //   · il lit TOUTES les barres `.mp` de l'ecran, jamais la premiere venue
+    //     (`querySelector` rendait un seul objet, sans dire lequel) ;
+    //   · il visite LES DEUX ecrans du Lohn-Monat et les NOMME dans le
+    //     rapport (`..._menu` = App.jsx, `..._modul` = LohnBereich.jsx) ;
+    //   · l'onglet du module se clique PAR SA FORME (`.seg2 button`, dans le
+    //     contenu), jamais par un texte cherche dans toute la page.
+    //
+    //  ET LA REGLE DE JUGEMENT EST HONNETE : une fleche qui MENE quelque part
+    //  doit porter le mois ou elle mene ; une fleche `disabled` (aucun mois
+    //  voisin dans la liste) n'a pas de nom a donner — la nommer exigerait
+    //  deux chaines neuves au dictionnaire, dette NOMMEE dans S20.fix.json.
+    //  On la consigne, on n'en fait pas un rouge.
     const rAdm = await profilWechseln(page, o, "Administrator");
     o.ok(rAdm.ok, `S20 : retour Administrator${rAdm.ok ? "" : ` — ${rAdm.grund}`}`);
-    const navLm = await naviZu(page, o, "VERWALTUNG", "Lohn-Monat");
-    o.ok(navLm.ok, `S20 : VERWALTUNG > Lohn-Monat atteint${navLm.ok ? "" : ` — ${navLm.grund}`}`);
-    if (navLm.ok) {
-      await o.attendre(2000);
-      // ------------------------------------------------------------
-      //  05.09.2026 — CORRECTION DE L'INSTRUMENT (rouge 2 de la remesure).
-      //  Le passage precedent cherchait un mois parmi `button/.tab/option`
-      //  et a rendu « 0 element » : l'ECRAN ne mentait pas, la sonde
-      //  regardait au mauvais endroit. La barre du Lohn-Monat est un
-      //  `div.mp` : `‹ | span.mp-l | ›`. Le mois CHOISI est le span (et
-      //  depuis ce matin il porte sa CLE en `title` : `2026-09`, jamais la
-      //  graphie de la langue) ; les mois ATTEIGNABLES sont les deux
-      //  fleches, qui portent desormais le mois OU ELLES MENENT en
-      //  `aria-label`. On lit les trois.
-      // ------------------------------------------------------------
-      const barre = await page.evaluate(() => {
-        const mp = document.querySelector(".mp");
-        if (!mp) return null;
-        const lab = mp.querySelector(".mp-l");
-        const fl = [...mp.querySelectorAll("button")].map((b) => ({
+
+    /** Toutes les barres `.mp` de l'ecran, dans l'ordre du DOM. */
+    const leistenLesen = () => page.evaluate(() => [...document.querySelectorAll(".mp")].map((mp, i) => {
+      const lab = mp.querySelector(".mp-l");
+      return {
+        i,
+        gewaehlt: lab ? (lab.innerText || "").replace(/\s+/g, " ").trim() : null,
+        schluessel: lab ? lab.getAttribute("title") : null,
+        pfeile: [...mp.querySelectorAll("button")].map((b) => ({
           pfeil: (b.innerText || "").trim(),
           fuehrtZu: b.getAttribute("aria-label") || b.getAttribute("title") || null,
           gesperrt: !!b.disabled,
-        }));
-        return {
-          gewaehlt: lab ? (lab.innerText || "").trim() : null,
-          schluessel: lab ? lab.getAttribute("title") : null,
-          pfeile: fl,
-        };
-      });
-      o.mesure("s20_monatsleiste", barre);
+        })),
+      };
+    }));
+
+    /** Le verdict d'UNE barre des mois (celle qui porte des fleches). */
+    const leisteUrteilen = (wo, leisten) => {
+      o.mesure(`s20_monatsleisten_${wo}`, leisten);
+      const leiste = leisten.find((l) => l.pfeile.length > 0);
+      o.ok(!!leiste, `S20 (${wo}) : une barre des mois « ‹ | span.mp-l | › » est rendue (lu: ${JSON.stringify(leisten)})`);
+      if (!leiste) return null;
+      o.ok(!!leiste.gewaehlt, `S20 (${wo}) : la barre nomme le mois choisi (lu: « ${leiste.gewaehlt} »)`);
+      o.ok(/^\d{4}-\d{2}$/.test(String(leiste.schluessel || "")),
+        `S20 (${wo}) : le libelle porte sa CLE en title — AAAA-MM, celle des exports (lu: ${JSON.stringify(leiste.schluessel)})`);
+      const fuehrende = leiste.pfeile.filter((p) => !p.gesperrt);
+      const ohneName = fuehrende.filter((p) => !p.fuehrtZu);
+      o.ok(ohneName.length === 0,
+        `S20 (${wo}) : chaque fleche QUI MENE quelque part porte le mois ou elle mene (${fuehrende.length} ouverte(s), ${ohneName.length} sans nom — lu: ${JSON.stringify(leiste.pfeile)})`);
+      const stumm = leiste.pfeile.filter((p) => p.gesperrt && !p.fuehrtZu);
+      if (stumm.length) {
+        o.mesure(`s20_stumme_pfeile_${wo}`, {
+          anzahl: stumm.length,
+          grund: "fleche gesperrt : aucun mois voisin dans la liste, donc aucun mois a nommer. La nommer demanderait « Vorheriger Monat »/« Nachster Monat » au dictionnaire (absentes des cinq langues) — dette nommee dans S20.fix.json (i18n_manquant), PAS un rouge d'ecran.",
+          pfeile: stumm,
+        });
+      }
+      return leiste;
+    };
+
+    // (3a) L'ecran que le MENU appelle « Lohn-Monat » — App.jsx#LohnMonatView.
+    const navLm = await naviZu(page, o, "VERWALTUNG", "Lohn-Monat");
+    o.ok(navLm.ok, `S20 : VERWALTUNG > Lohn-Monat (menu direct — App.jsx#LohnMonatView) atteint${navLm.ok ? "" : ` — ${navLm.grund}`}`);
+    if (navLm.ok) {
+      await o.attendre(2000);
+      const barre = leisteUrteilen("menu", await leistenLesen());
       const c3 = await corps(page);
       const ligneAli = (c3.match(/Ali Demir[^€]{0,80}€/gi) || []).slice(0, 4);
       o.mesure("s20_ligne_ali_septembre_courant", ligneAli);
-      o.ok(!!(barre && barre.gewaehlt), `S20 : la barre des mois nomme le mois choisi (lu: ${JSON.stringify(barre)})`);
       await page.screenshot({ path: "s20-03-lohn-monat.jpeg", type: "jpeg", quality: 70 }).catch(() => {});
 
       // Octobre : atteignable seulement si la fleche droite y mene. La regle
@@ -184,15 +229,14 @@ export const probe = {
       // c'est la regle, et le rendu la porte a Wilfrid (offen).
       const droite = barre && barre.pfeile.find((p) => /›|>/.test(p.pfeil));
       if (droite && !droite.gesperrt) {
-        await page.evaluate(() => {
-          const b = [...document.querySelectorAll(".mp button")].pop();
+        await page.evaluate((idx) => {
+          const mp = document.querySelectorAll(".mp")[idx];
+          if (!mp) return;
+          const b = [...mp.querySelectorAll("button")].pop();
           if (b && !b.disabled) b.click();
-        });
+        }, barre.i);
         await o.attendre(1500);
-        const apres = await page.evaluate(() => {
-          const lab = document.querySelector(".mp .mp-l");
-          return lab ? { gewaehlt: (lab.innerText || "").trim(), schluessel: lab.getAttribute("title") } : null;
-        });
+        const apres = (await leistenLesen()).find((l) => l.i === barre.i) || null;
         const c4 = await corps(page);
         const ligneAliOct = (c4.match(/Ali Demir[^€]{0,80}€/gi) || []).slice(0, 4);
         o.mesure("s20_monat_nach_rechts", apres);
@@ -204,6 +248,48 @@ export const probe = {
           fleche: droite || null,
         });
       }
+    }
+
+    // (3b) L'AUTRE ecran du meme nom — le MODULE, celui que le fix a nomme.
+    //  L'onglet se clique PAR SA FORME : `.seg2 button` (la barre d'onglets de
+    //  LohnBereich.jsx, `plan-toolbar lohn-bar > seg2`), jamais par un texte
+    //  cherche dans toute la page — c'est ce texte-la qui ramenait au menu.
+    const navLa = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+    o.ok(navLa.ok, `S20 : VERWALTUNG > Lohn (automatisch) (le MODULE, LohnBereich.jsx) atteint${navLa.ok ? "" : ` — ${navLa.grund}`}`);
+    if (navLa.ok) {
+      await o.attendre(2000);
+      const onglet = await page.evaluate(() => {
+        const b = [...document.querySelectorAll(".seg2 button")]
+          .find((x) => /Lohn-Monat/i.test((x.innerText || "").replace(/\s+/g, " ").trim()));
+        if (!b) return { gefunden: false, onglets: [...document.querySelectorAll(".seg2 button")].map((x) => (x.innerText || "").trim()) };
+        const schonAn = b.className.includes("on");
+        if (!schonAn) b.click();
+        return { gefunden: true, schonAn };
+      });
+      o.mesure("s20_onglet_lohn_monat_modul", onglet);
+      o.ok(onglet.gefunden, `S20 : l'onglet « Lohn-Monat » du module est un .seg2 button (lu: ${JSON.stringify(onglet)})`);
+      await o.attendre(2000);
+      leisteUrteilen("modul", await leistenLesen());
+      await page.screenshot({ path: "s20-03b-lohn-monat-modul.jpeg", type: "jpeg", quality: 70 }).catch(() => {});
+    }
+
+    // (3c) LA TROISIEME BARRE — le tableau de bord du mois (App.jsx#MonatView),
+    //  atteint par STEUERUNG > « Monat & Statistik ». Elle etait HORS du
+    //  perimetre de cette sonde : la confirmation KONF2 a du ecrire une sonde
+    //  SEPAREE pour la lire, et une lecture qui vit dans un fichier a part se
+    //  perd au passage suivant. Les TROIS barres des mois du depot se lisent
+    //  desormais dans le MEME passage, avec la MEME regle de jugement
+    //  (ouverte => nommee) et sous des noms distincts dans le rapport :
+    //  `..._menu` (App.jsx#LohnMonatView) · `..._modul` (LohnBereich.jsx) ·
+    //  `..._dashboard` (App.jsx#MonatView). En mode « Monat » la vue ne rend
+    //  qu'une seule `.mp` (la jumelle « Gesamt », sans mois ni fleche, n'est
+    //  rendue qu'en mode « Gesamt ») : la barre jugee est bien celle des mois.
+    const navMs = await naviZu(page, o, "STEUERUNG", "Monat & Statistik");
+    o.ok(navMs.ok, `S20 : STEUERUNG > Monat & Statistik (App.jsx#MonatView, la 3e barre) atteint${navMs.ok ? "" : ` — ${navMs.grund}`}`);
+    if (navMs.ok) {
+      await o.attendre(2000);
+      leisteUrteilen("dashboard", await leistenLesen());
+      await page.screenshot({ path: "s20-03c-monat-statistik.jpeg", type: "jpeg", quality: 70 }).catch(() => {});
     }
 
     // ---- (4) Kraftstoff, Fuhrpark, Fahrgemeinschaft : objets NOMMES.

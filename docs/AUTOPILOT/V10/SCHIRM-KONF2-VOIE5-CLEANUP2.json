@@ -1,0 +1,133 @@
+{
+  "joue_le": "2026-09-05T20:15:38.648Z",
+  "rapport": "SCHIRM-KONF2-VOIE5-CLEANUP2.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5 --filtre s59-60-61-konf2",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s59-60-61-konf2-voie5",
+      "origine": "PASSAGE DE CONFIRMATION KONF2 (voie5) — docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/59.fix.json, 2026-09-05/S60.fix.json, 2026-09-04/61.fix.json : rejoue au geste chaque ligne repariert[] sur le build compile a 18:59 (6844bfc5), jamais le tableau d'impact entier.",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif au depart"
+        },
+        {
+          "ok": false,
+          "phrase": "cleanup seul : Kasten « P-KETTE-S61-KONF2 » retrouve et supprime ? {\"essais\":[{\"direction\":\"avant/depart\",\"offset\":0,\"visible\":false},{\"direction\":\"avant/depart\",\"offset\":1,\"visible\":false},{\"direction\":\"avant/depart\",\"offset\":2,\"visible\":false},{\"direction\":\"avant/depart\",\"offset\":3,\"visible\":false},{\"direction\":\"avant/depart\",\"offset\":4,\"visible\":false},{\"direction\":\"arriere\",\"offset\":1,\"visible\":false},{\"direction\":\"arriere\",\"offset\":2,\"visible\":false},{\"direction\":\"arriere\",\"offset\":3,\"visible\":false}]}"
+        }
+      ],
+      "mesures": {
+        "KONF2_cleanup_seul": {
+          "essais": [
+            {
+              "direction": "avant/depart",
+              "offset": 0,
+              "visible": false
+            },
+            {
+              "direction": "avant/depart",
+              "offset": 1,
+              "visible": false
+            },
+            {
+              "direction": "avant/depart",
+              "offset": 2,
+              "visible": false
+            },
+            {
+              "direction": "avant/depart",
+              "offset": 3,
+              "visible": false
+            },
+            {
+              "direction": "avant/depart",
+              "offset": 4,
+              "visible": false
+            },
+            {
+              "direction": "arriere",
+              "offset": 1,
+              "visible": false
+            },
+            {
+              "direction": "arriere",
+              "offset": 2,
+              "visible": false
+            },
+            {
+              "direction": "arriere",
+              "offset": 3,
+              "visible": false
+            }
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T20:42:44.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T19:34:07.560Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

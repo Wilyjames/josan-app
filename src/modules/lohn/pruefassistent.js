@@ -8,6 +8,9 @@
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+// BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
+// catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
+import { zeitKategorie } from "../../lib/funktionen.js";
 // « L'avance à moitie coupée revient ENTIÈRE à l'écran d'avant-clôture »
 // (02.09.2026, agents) : ce qui RESTE d'un Vorschuss est déjà défini au §7 —
 // on le lit là, on ne le recalcule pas ici (une seule autorité par centime).
@@ -24,6 +27,24 @@ const vorschussAbzuegeVon = (x) => {
   if (!x || x.status !== "abgezogen") return [];
   return [{ monat: x.abzugMonat || "",
     betrag: x.abzugBetrag != null ? +x.abzugBetrag : (+x.betrag || 0) }];
+};
+
+// ============================================================
+//  05.09.2026 · VT-LNS · BEFUND LNS-006 — « ALS ABWESEND GEFÜHRT », DIT UNE
+//  FOIS, AU CATALOGUE.
+//
+//  Le registre des absences ne produit que deux journées : une Krankmeldung
+//  et un Urlaubsantrag APPROUVÉS (`nachweis.js#kategorienAusDaten`, filtre
+//  `status genehmigt`). Les trois autres catégories datées du mois sont du
+//  TRAVAIL rangé ailleurs — une Schulung (UP), un férié, une journée de Büro :
+//  les compter comme une absence ferait crier la quatrième règle sur des mois
+//  parfaitement sains, et une règle qui crie pour rien s'éteint aussi sûrement
+//  qu'une règle morte.
+// ============================================================
+const ABWESEND_KATEGORIEN = new Set(["krank", "urlaub"]);
+const istAbwesenheit = (kuerzel) => {
+  const z = zeitKategorie(kuerzel);
+  return !!(z && ABWESEND_KATEGORIEN.has(z.id));
 };
 
 export const LOHN_PRUEF_REGELN_STANDARD = {
@@ -71,6 +92,62 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     const kr = kraftstoff.filter((k) => gleicherName(k.maName || k.name, r.name)
       || (r.maId && (k.maId === r.maId || k.mitarbeiterId === r.maId)));
     const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};
+    const schichten = (r.rows || []).map((e) => ({
+      // `isoDay` lit la date LOCALE. `toISOString()` recule d'un jour pour
+      // tout fuseau à l'est de UTC — donc toujours en Allemagne : une Schicht
+      // du lundi 10.08, qui commence à minuit heure locale, devenait
+      // « 2026-08-09 ». La date était fausse sous les yeux de la
+      // Lohnbuchhaltung, et la règle « deux fois le même jour » comparait des
+      // journées décalées. Trouvé parce que la règle ⓪ ne signalait que la
+      // Schicht du mardi et pas celles du lundi.
+      datum: e.date ? isoDay(new Date(e.date)) : "",
+      baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
+      // ce qui n'est pas SU reste undefined : une absence de constat ne
+      // vaut pas un constat négatif (sinon tout le monde serait suspect).
+      bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
+      // Le constat de l'Einsatzleitung, porté par l'Einsatz (`lib/woche.js`).
+      // Sans lui, la règle ① ci-dessous était morte depuis sa naissance.
+      durchgefuehrt: typeof e.durchgefuehrt === "boolean" ? e.durchgefuehrt : undefined,
+      ausfall: !!(e.L && e.L.ausfallBezahlt),
+      art: e.buero ? "buero" : "baustelle",
+      // 11.08 — « les cas qui remontent dans le Prüfassistent doivent
+      // pouvoir être cliquables afin d'arriver à l'endroit où le problème
+      // se trouve. » Un constat qui ne mène nulle part oblige à chercher :
+      // l'Einsatz sait déjà d'où il vient (`lib/woche.js:222`), on garde
+      // simplement ses coordonnées au lieu de les jeter.
+      weekTag: e.weekTag || null,
+      block: e.block != null ? e.block : null,
+      tag: e.tag != null ? e.tag : null,
+    }));
+    // ============================================================
+    //  05.09.2026 · VT-LNS · BEFUND LNS-006 — LA QUATRIÈME RÈGLE LISAIT UN
+    //  CHAMP QUE SON UNIQUE PRODUCTEUR N'A JAMAIS POSÉ.
+    //
+    //  MESURÉ (cahier §10, NW02) : une Krankmeldung approuvée du 17.09 ET 9 h
+    //  travaillées le même jour — 128,00 € de Krank payés EN PLUS des heures.
+    //  Les deux faits sont dans la maison, chacun de son côté ; la règle qui
+    //  doit les rapprocher est écrite depuis le premier jour, sévérité `hoch`,
+    //  donc BLOQUANTE pour la clôture — et elle interroge `z.abwesend`, que
+    //  personne n'écrivait. Zéro anomalie levée : morte depuis sa naissance,
+    //  exactement comme `durchgefuehrt` avant le 10.08.
+    //
+    //  LE CHAMP SE POSE ICI, à la source, à côté de `durchgefuehrt` et pour la
+    //  même raison : c'est l'adaptateur qui traduit la paie dans le vocabulaire
+    //  du §8.2, et lui seul tient les deux moitiés du fait — les JOURNÉES de
+    //  catégorie (`katTage`, gardées par `logic.js#berechneLohnMonat`) et les
+    //  SCHICHTEN du mois. Le rapprochement est un rapprochement de JOURS : un
+    //  Urlaub en début de mois et une Schicht en fin de mois ne sont pas une
+    //  anomalie, et la règle ne doit pas non plus s'endormir en criant à tort.
+    //
+    //  Sans `katTage` (un appelant qui ne passe pas les catégories), la liste
+    //  est vide et `abwesend` vaut false : on ne devine pas une absence qu'on
+    //  ne nous a pas donnée — même prudence que `bestaetigt`.
+    // ============================================================
+    const tageMitStunden = new Set(schichten
+      .filter((s) => s && +s.stunden > 0 && s.datum).map((s) => s.datum));
+    const abwesendTage = [...new Set((r.katTage || [])
+      .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && tageMitStunden.has(t.datum))
+      .map((t) => String(t.datum)))].sort();
     return {
       maId: r.maId, name: r.name,
       stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum,
@@ -85,33 +162,12 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       vorschussOffen: R2(vor.reduce((s, v) => s + vorschussRest(v,
         vorschussAbzuegeVon(v).map((z) => ({ antragId: v.id, betrag: z.betrag }))).rest, 0)),
       kraftstoffAbzugOffen: R2(kr.reduce((s, k) => s + (+k.betrag || 0), 0)),
-      schichten: (r.rows || []).map((e) => ({
-        // `isoDay` lit la date LOCALE. `toISOString()` recule d'un jour pour
-        // tout fuseau à l'est de UTC — donc toujours en Allemagne : une Schicht
-        // du lundi 10.08, qui commence à minuit heure locale, devenait
-        // « 2026-08-09 ». La date était fausse sous les yeux de la
-        // Lohnbuchhaltung, et la règle « deux fois le même jour » comparait des
-        // journées décalées. Trouvé parce que la règle ⓪ ne signalait que la
-        // Schicht du mardi et pas celles du lundi.
-        datum: e.date ? isoDay(new Date(e.date)) : "",
-        baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
-        // ce qui n'est pas SU reste undefined : une absence de constat ne
-        // vaut pas un constat négatif (sinon tout le monde serait suspect).
-        bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
-        // Le constat de l'Einsatzleitung, porté par l'Einsatz (`lib/woche.js`).
-        // Sans lui, la règle ① ci-dessous était morte depuis sa naissance.
-        durchgefuehrt: typeof e.durchgefuehrt === "boolean" ? e.durchgefuehrt : undefined,
-        ausfall: !!(e.L && e.L.ausfallBezahlt),
-        art: e.buero ? "buero" : "baustelle",
-        // 11.08 — « les cas qui remontent dans le Prüfassistent doivent
-        // pouvoir être cliquables afin d'arriver à l'endroit où le problème
-        // se trouve. » Un constat qui ne mène nulle part oblige à chercher :
-        // l'Einsatz sait déjà d'où il vient (`lib/woche.js:222`), on garde
-        // simplement ses coordonnées au lieu de les jeter.
-        weekTag: e.weekTag || null,
-        block: e.block != null ? e.block : null,
-        tag: e.tag != null ? e.tag : null,
-      })),
+      // BEFUND LNS-006 : le champ que la règle ④ attendait depuis toujours.
+      // `abwesendTage` NOMME les journées en cause — un constat qui ne dit pas
+      // son jour oblige à rechercher, et le §8.2 veut le contraire.
+      abwesend: abwesendTage.length > 0,
+      abwesendTage,
+      schichten,
     };
   });
 }
@@ -236,10 +292,16 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
         + ` — mehr als ${R.stundenTagMax} h an einem Tag`,
         planZiel(tagSchicht.get(zuLang[0][0])));
 
-    // ④ des heures pendant une absence
-    if (z.abwesend && schichten.some((s) => +s.stunden > 0))
-      add(z, "abwesend_mit_stunden", "hoch", "als abwesend geführt, aber Stunden erfasst",
+    // ④ des heures pendant une absence — RÉVEILLÉE le 05.09 (BEFUND LNS-006).
+    //    Le champ est désormais construit (voir `lohnZeilenAus`), et il porte
+    //    les JOURNÉES en cause : le constat les nomme quand il les connaît, et
+    //    reste mot pour mot celui d'avant quand l'appelant pose `abwesend` seul.
+    if (z.abwesend && schichten.some((s) => +s.stunden > 0)) {
+      const tage = (z.abwesendTage || []).filter(Boolean);
+      add(z, "abwesend_mit_stunden", "hoch",
+        "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.join(", ")}` : ""),
         { view: "abwesenheiten" });
+    }
 
     // ⑤ des majorations inhabituelles
     if (+z.brutto > 0 && +z.zuschlaege > 0) {
@@ -280,15 +342,19 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       add(z, "vertrag_ueberschritten", "mittel",
         `${R2(z.stunden)} h bei ${R2(z.vertragStunden)} h Vertrag`,
         // Le volume du contrat se règle aux Stundenlöhne (Bloc 12).
-        { view: "loehne" });
+        // 05.09.2026 · S08 (KONF2) — LA DESTINATION PORTE LE NOM, comme ⑦.
+        // Les trois règles qui mènent aux Stundenlöhne y déposaient le
+        // Lohnbüro devant SOIXANTE-SIX lignes sans dire laquelle.
+        { view: "loehne", name: clean(z.name) });
 
     // ⑩ fonction sans sa Zulage
     if (z.zulageErwartet != null && z.zulageGezahlt != null
       && R2(z.zulageErwartet) !== R2(z.zulageGezahlt))
       add(z, "zulage_falsch", "hoch",
         `${clean(z.funktion) || "Funktion"}: ${euro(R2(z.zulageGezahlt))} statt ${euro(R2(z.zulageErwartet))}`,
-        // Le Zusatz par code ET par Mitarbeiter vit aux Stundenlöhne.
-        { view: "loehne" });
+        // Le Zusatz par code ET par Mitarbeiter vit aux Stundenlöhne — et
+        // c'est le Zusatz de S08 : la ligne doit nommer SON homme (05.09).
+        { view: "loehne", name: clean(z.name) });
   }
   const rang = { hoch: 0, mittel: 1, niedrig: 2 };
   return out.sort((a, b) => (rang[a.schwere] - rang[b.schwere])

@@ -1,0 +1,230 @@
+// ============================================================
+//  S10 · CONFIRMATION KONF2 DU 05.09.2026 (soir), `rot[1]` — LA CELLULE DU
+//  KASTEN APRÈS UN RECHARGEMENT IMMÉDIAT, MESURÉE JUSQU'AU BOUT DE LA CHAÎNE.
+//
+//  CE QUE LA SONDE A LU (S10.confirm.json, akte[1], trois lauf) :
+//    « P-R01-VOLLZEIT » tapé sur une cellule Name vide du Kasten
+//    « BS-KETTE-NORD », Tab, rechargement IMMÉDIAT →
+//    `{ present:false, valeurs:[] }`.
+//
+//  Un premier correcteur a trouvé la cause de NATURE — `spuelen()` passait par
+//  le RÉSEAU, et une requête lancée pendant `pagehide` meurt avec le document
+//  — et l'a réparée (notaire de la file, dépôt synchrone P8, `sGet` qui sert
+//  ce qui attend). Son banc épingle chaque PIÈCE : la file, le dépôt, la
+//  lecture, et le CÂBLAGE lu dans le texte des sources.
+//
+//  CE BANC-CI NE REFAIT PAS CE TRAVAIL : il mesure la seule chose qu'aucune
+//  pièce prise à part ne prouve — LA CHAÎNE ENTIÈRE, DE BOUT EN BOUT, PAR LE
+//  VRAI `planungRepository`, ET À TRAVERS UN VRAI RECHARGEMENT.
+//
+//  « Vrai rechargement » a un sens précis ici, et c'est tout l'intérêt :
+//  `vi.resetModules()` jette la mémoire des modules — `MEM`, `versionen`, le
+//  cache de la file, la file d'écriture elle-même — exactement comme le fait
+//  un F5, pendant que le `localStorage` feint, lui, SURVIT. C'est la seule
+//  forme sous laquelle le défaut mesuré peut se reproduire : tant qu'on reste
+//  dans le même module, la valeur est encore en mémoire et tout paraît vert.
+//
+//  TROIS MESURES :
+//   ① LE DÉFAUT REJOUÉ — la file d'AVANT (sans notaire), la vraie porte
+//      (réseau qui ne revient jamais), le vrai dépôt, un vrai rechargement :
+//      `readWeek` rend la cellule VIDE. C'est `present=false`, reproduit au
+//      banc, à travers le repository que l'écran appelle vraiment.
+//   ② LE REMÈDE — la MÊME chaîne avec le notaire câblé comme dans App.jsx :
+//      `readWeek` rend « P-R01-VOLLZEIT » dans la cellule, tout de suite après
+//      le rechargement, puis le rejeu du démarrage le porte au serveur et la
+//      cellule le tient encore une fois la file vide.
+//   ③ LES BORNES DE LA MAISON — la clé et la forme pliée sont celles de
+//      `kv.writeWeek` (sinon le rejeu écrirait un objet que `readWeek` ne
+//      saurait pas déplier), le backend par défaut du mode équipe est bien
+//      `kv` (et non `dual` : `dualSchreiben()` demande `v2:write_to=tables`),
+//      et le geste tient aussi sous le flag `dual`.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { emptyBlock, packWeek } from "../../lib/woche.js";
+import { schreibFile } from "../../lib/schreibfile.js";
+
+const TAG = "07.09-13.09.26";                 // la KW37 du terrain
+const ZEUGE = "P-R01-VOLLZEIT";               // le témoin de mesure, jamais un des 66 réels
+const KASTEN = "BS-KETTE-NORD";
+
+/** Un `localStorage` qui SURVIT au rechargement — c'est tout le sujet. */
+function stubLocalStorage() {
+  const m = new Map();
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    _m: m,
+  };
+}
+
+/** L'hôte. `tot:true` = la porte du réseau NE REVIENT JAMAIS — la forme exacte
+ *  d'une requête lancée pendant que le navigateur détruit la page. */
+function stubHost(lager, { tot = false } = {}) {
+  const schreibungen = [];
+  return {
+    lager, schreibungen,
+    speicher: {
+      kontoId() { return "u-p-rolle-administrator"; },
+      async get(k) { return lager.has(k) ? { value: lager.get(k), version: 1, da: true } : null; },
+      set(k, v, erw) {
+        if (tot) return new Promise(() => {});   // la page meurt là
+        schreibungen.push({ k, v, erw }); lager.set(k, v);
+        return Promise.resolve({ version: 2 });
+      },
+      subscribe() { return () => {}; },
+    },
+  };
+}
+
+/** OUVRIR UNE PAGE. Les modules naissent neufs (comme après un F5) ; le disque
+ *  et le serveur, eux, sont ceux qu'on lui passe. */
+async function seiteOeffnen(ls, host) {
+  vi.resetModules();
+  vi.stubGlobal("window", {});
+  vi.stubGlobal("localStorage", ls);
+  const S = await import("../../lib/storage.js");
+  S.setDemo(false);
+  window.storage = host.speicher;
+  const P = await import("../repositories/planung.js");
+  return { S, P };
+}
+
+/** Le Kasten du terrain : deux lignes de personnel, la cellule du lundi de la
+ *  seconde ligne LIBRE — c'est celle que la sonde va remplir. */
+function kastenWoche() {
+  const b = emptyBlock();
+  b.titles[0] = KASTEN;
+  b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
+  const zeile = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+  b.pers = [zeile(), zeile()];
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "T4-MA-STORNO", abgerechnet: "", auto: "" };
+  b.pers[1].perDay[0] = { funktion: "100 SI", gemeldet: "", abgerechnet: "", auto: "" };   // LA CELLULE VIDE
+  return { tag: TAG, monday: new Date(2026, 8, 7).toISOString(), blocks: [b] };
+}
+
+const zelleGelesen = (w) => w && w.blocks && w.blocks[0] && w.blocks[0].pers[1].perDay[0].gemeldet;
+
+/** LE GESTE DE LA SONDE, à la lettre : le nom entre dans la semaine, la file
+ *  le prend (`plane`), et la page S'EN VA avant les 400 ms.
+ *  `mitNotar:false` = la file du matin, celle qui vidait dans le vide. */
+async function derLetzteAtem(P, { mitNotar }) {
+  const woche = kastenWoche();
+  woche.blocks[0].pers[1].perDay[0].gemeldet = ZEUGE;     // la frappe, puis le Tab
+  const file = schreibFile({
+    // Câblé comme App.jsx l.1243-1250 — mêmes deux lignes, mot pour mot.
+    schreiben: (tag, w) => P.planungRepository.writeWeek(tag, w),
+    ...(mitNotar ? { vormerken: (tag, w) => P.planungRepository.vormerkenWeek(tag, w) } : {}),
+    verzoegerung: 400,
+    aufFehler: () => {},
+  });
+  file.plane(woche.tag, woche);
+  // `pagehide` : VOLONTAIREMENT PAS ATTENDU. Une page qui meurt n'attend rien
+  // — ce qui est vrai à cet instant précis est tout ce qui sera vrai.
+  file.spuelen(null, { letzterAtem: true });
+  return woche;
+}
+
+describe("S10-KONF2 · la cellule du Kasten après un rechargement immédiat (chaîne complète)", () => {
+  let ls, lager;
+  beforeEach(() => {
+    ls = stubLocalStorage();
+    lager = new Map();
+    lager.set("plan:week:" + TAG, JSON.stringify(packWeek(kastenWoche())));  // l'état d'AVANT, côté serveur
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "info").mockImplementation(() => {});
+  });
+  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
+
+  // ----------------------------------------------------------
+  //  ① LE DÉFAUT MESURÉ, REJOUÉ PAR LE VRAI REPOSITORY.
+  // ----------------------------------------------------------
+  it("LE DÉFAUT — file d'avant (sans notaire) : après le rechargement, la cellule est VIDE (`present=false`)", async () => {
+    const mort = stubHost(lager, { tot: true });
+    const p1 = await seiteOeffnen(ls, mort);
+    expect(zelleGelesen(await p1.P.planungRepository.readWeek(TAG)), "au départ la cellule est libre").toBe("");
+    await derLetzteAtem(p1.P, { mitNotar: false });
+
+    // ——— F5 : les modules meurent, le disque reste, le serveur n'a rien reçu.
+    const lebt = stubHost(lager);
+    const p2 = await seiteOeffnen(ls, lebt);
+    expect(zelleGelesen(await p2.P.planungRepository.readWeek(TAG)),
+      "c'est le ROUGE de la sonde : le nom n'est nulle part").toBe("");
+    expect(p2.S.ausstehendeSchreibungen(), "et rien n'attend : la frappe est PERDUE, pas retardée").toEqual([]);
+  });
+
+  // ----------------------------------------------------------
+  //  ② LE REMÈDE, SUR LA MÊME CHAÎNE.
+  // ----------------------------------------------------------
+  it("LE REMÈDE — avec le notaire : la cellule porte « P-R01-VOLLZEIT » dès le rechargement", async () => {
+    const mort = stubHost(lager, { tot: true });
+    const p1 = await seiteOeffnen(ls, mort);
+    await p1.P.planungRepository.readWeek(TAG);          // l'écran a lu la semaine (la version est connue)
+    await derLetzteAtem(p1.P, { mitNotar: true });
+    expect(JSON.parse(ls.getItem("ausstand:schreiben"))["plan:week:" + TAG],
+      "le dépôt est sur le disque AVANT que la page ne meure").toBeTruthy();
+    expect(mort.schreibungen, "…et le serveur, lui, n'a rien reçu : la page est partie avant").toEqual([]);
+
+    // ——— F5.
+    const lebt = stubHost(lager);
+    const p2 = await seiteOeffnen(ls, lebt);
+    const w = await p2.P.planungRepository.readWeek(TAG);
+    expect(zelleGelesen(w), "LA CELLULE SE REVOIT — c'est ce que la sonde doit lire").toBe(ZEUGE);
+    // …et la ligne d'à côté n'a pas bougé : on n'a pas remplacé la semaine.
+    expect(w.blocks[0].pers[0].perDay[0].gemeldet).toBe("T4-MA-STORNO");
+    expect(w.blocks[0].titles[0]).toBe(KASTEN);
+  });
+
+  it("…puis le démarrage suivant la porte au serveur, et la cellule la tient encore", async () => {
+    const p1 = await seiteOeffnen(ls, stubHost(lager, { tot: true }));
+    await p1.P.planungRepository.readWeek(TAG);
+    await derLetzteAtem(p1.P, { mitNotar: true });
+
+    const lebt = stubHost(lager);
+    const p2 = await seiteOeffnen(ls, lebt);
+    const r = await p2.S.ausstandBeimStart();
+    expect(r.gesendet, "une écriture repart toute seule").toBe(1);
+    expect(lebt.schreibungen.length, "UNE seule — jamais deux").toBe(1);
+    expect(lebt.schreibungen[0].k).toBe("plan:week:" + TAG);
+    expect(p2.S.ausstehendeSchreibungen(), "la file se vide d'elle-même").toEqual([]);
+    // La file ne parle plus : c'est le SERVEUR qui porte le nom maintenant.
+    expect(zelleGelesen(await p2.P.planungRepository.readWeek(TAG))).toBe(ZEUGE);
+  });
+
+  it("le rejeu écrit une semaine que `readWeek` sait déplier — la forme pliée est celle de `writeWeek`", async () => {
+    const p1 = await seiteOeffnen(ls, stubHost(lager, { tot: true }));
+    await derLetzteAtem(p1.P, { mitNotar: true });
+    const depot = JSON.parse(JSON.parse(ls.getItem("ausstand:schreiben"))["plan:week:" + TAG].json);
+    const attendu = packWeek({ ...kastenWoche() });
+    attendu.blocks[0].p[1][0][1] = ZEUGE;                 // index 1 = `gemeldet`
+    expect(depot, "octet pour octet la forme de `kv.writeWeek`").toEqual(attendu);
+  });
+
+  // ----------------------------------------------------------
+  //  ③ LES BORNES.
+  // ----------------------------------------------------------
+  it("le backend du mode équipe SANS drapeau est `kv` — `dual` demande `v2:write_to=tables`", async () => {
+    const p = await seiteOeffnen(ls, stubHost(lager));
+    expect(p.P.planungBackend(), "c'est le chemin que le dépôt emprunte vraiment").toBe("kv");
+    ls.setItem("v2:write_to", "tables");
+    expect(p.P.planungBackend()).toBe("dual");
+  });
+
+  it("sous le drapeau `dual` aussi, la cellule survit au rechargement", async () => {
+    ls.setItem(/* FLAG_KEY */ "v2:read_from", "dual");
+    const p1 = await seiteOeffnen(ls, stubHost(lager, { tot: true }));
+    expect(p1.P.planungBackend()).toBe("dual");
+    await p1.P.planungRepository.readWeek(TAG);
+    await derLetzteAtem(p1.P, { mitNotar: true });
+    const p2 = await seiteOeffnen(ls, stubHost(lager));
+    expect(zelleGelesen(await p2.P.planungRepository.readWeek(TAG))).toBe(ZEUGE);
+  });
+
+  it("`vormerkenWeek` ne jette jamais et ne dépose rien hors du mode équipe", async () => {
+    const p = await seiteOeffnen(ls, stubHost(lager));
+    delete window.storage;                                 // mode local : `sSet` est déjà synchrone
+    expect(p.P.planungRepository.vormerkenWeek(TAG, kastenWoche())).toBe(false);
+    expect(ls.getItem("ausstand:schreiben"), "aucune file ouverte pour rien").toBeNull();
+    expect(() => p.P.planungRepository.vormerkenWeek(TAG, null)).not.toThrow();
+  });
+});

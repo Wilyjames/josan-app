@@ -36,6 +36,10 @@ import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer } from "../../lib/planungsAs
 import { maByName, rateFor } from "../../lib/lohn.js";
 import { naehe, NAEHE_BONUS } from "../../lib/geo.js";
 import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
+// S34 (05.09.2026) — la porte de confirmation, pour savoir ce qu'un départ
+// laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
+// `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
+import { weekEinsaetze } from "../../lib/woche.js";
 
 // Deux champs portent un nom, donc deux portent un identifiant. La
 // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
@@ -1631,6 +1635,143 @@ export function austrittZelleLeeren(week, { block, tag, pi }) {
   if (!z || !clean(z.gemeldet)) return false;
   z.gemeldet = ""; z.maId = ""; z.auto = "";
   return true;
+}
+
+// ============================================================
+//  05.09.2026 · S34 — LES PROMESSES QUI NE VIENDRONT PLUS.
+//
+//  S33 a construit ce qu'un départ EMPORTE au plan (`entfernen`) et ce qu'il
+//  LAISSE (`behalten` : le jour du départ et tout ce qui précède — « il l'a
+//  travaillé »). S34 vit sur ce qui reste : « la ligne orpheline garde son
+//  nom et son montant … elle se lit, s'exporte et se paie une dernière fois ».
+//
+//  CE QUI MANQUAIT, ET C'EST DE L'ARGENT. Depuis le Stichtag du 04.08
+//  (`BESTAETIGUNG_PFLICHT_AB`, lib/woche.js), une Schicht ne produit RIEN
+//  tant que le Mitarbeiter ne l'a pas confirmée : `weekEinsaetze` lui pose
+//  `wirk = NICHT_BESTAETIGT`, et le Lohn-Monat filtre sur `wirk.zaehlt`
+//  (App.jsx, `LohnMonatView`). Le retrait de la fiche lui ôte le MOYEN de
+//  confirmer — plus de compte, plus de session. Ses heures non confirmées
+//  deviennent donc, à la seconde du clic, DÉFINITIVEMENT muettes : aucune
+//  ligne au Lohn-Monat, aucun euro au DATEV, aucun mot nulle part. La maison
+//  connaît cette famille et la nomme depuis le n°110 : « 7:30 h et 135,00 €
+//  jamais versés, en silence ».
+//
+//  MESURÉ le 05.09 à l'écran (confirmation KONF2, S34) : témoin retiré le
+//  jour même, une Schicht de septembre jamais confirmée — VERWALTUNG >
+//  Lohn-Monat > Alle Mitarbeiter, septembre 2026 : « le nom du témoin
+//  n'apparaît NULLE PART sur la page entière ». Le marqueur « ausgeschieden
+//  05.09.2026 » construit le 04.09 ne pouvait pas se lire : il n'y avait
+//  aucune ligne pour le porter.
+//
+//  CE QUE CETTE PORTE FAIT — ET CE QU'ELLE NE FAIT PAS. Elle COMPTE, elle
+//  ne paie pas. Ouvrir le tor pour un homme parti ferait compter des
+//  Schichten que personne n'a constatées : ce serait INVENTER de l'argent,
+//  et l'exemption de l'Ausfall payé (woche.js, S-073) est justement l'inverse
+//  — elle cesse de punir un poids qui vient d'une DÉCISION, pas d'une
+//  promesse. Ici la promesse manque vraiment. La maison a déjà le geste qui
+//  la remplace : la Bestätigung STELLVERTRETEND de l'Einsatzleitung (motif,
+//  canal et nom exigés — bestaetigung/befehle.js). Ce qui manquait n'était
+//  pas le geste, c'était de SAVOIR qu'il reste à faire, à la seconde où il
+//  devient le seul possible.
+// ============================================================
+/** Les Schichten que l'homme GARDE (`behalten` d'`austrittSchichten`) et
+ *  qui n'ont jamais reçu de confirmation — celles qui, après le retrait de
+ *  la fiche, ne pourront plus jamais en recevoir de LUI.
+ *
+ *  `weeks`     les semaines dépliées, les mêmes qu'`austrittSchichten`.
+ *  `behalten`  sa liste `behalten` (le passé et le jour du départ).
+ *
+ *  Rendu : le sous-ensemble de `behalten`, dans son ordre. Vide quand la
+ *  porte de confirmation n'est pas branchée (banc, ancien monde) ou quand
+ *  la Schicht est d'avant le Stichtag — `Bestand geschützt` : elle compte
+ *  déjà, elle n'a jamais rien eu à promettre. */
+export function austrittOffeneZusagen(weeks, behalten) {
+  const out = [];
+  if (!Array.isArray(weeks) || !Array.isArray(behalten) || !behalten.length) return out;
+  // On ne déplie que les semaines vraiment concernées : `behalten` porte
+  // déjà le `weekTag` de chaque case.
+  const gesucht = new Set(behalten.map((b) => (b && b.weekTag) || ""));
+  const ohneZusage = new Map();
+  for (const w of weeks) {
+    if (!w || !gesucht.has(w.tag || "")) continue;
+    const keys = new Set();
+    for (const e of weekEinsaetze(w))
+      if (e && e.unbestaetigt) keys.add(`b${e.block}:t${e.tag}:p${e.pi}`);
+    ohneZusage.set(w.tag || "", keys);
+  }
+  for (const b of behalten) {
+    const keys = ohneZusage.get((b && b.weekTag) || "");
+    if (keys && keys.has(`b${b.block}:t${b.tag}:p${b.pi}`)) out.push(b);
+  }
+  return out;
+}
+
+// ============================================================
+//  06.09.2026 · S34 (CONFIRMATION KONF2, 2e PASSE) — L'ÉCRAN QUI SE TAIT.
+//
+//  CE QUE LA CONFIRMATION A LU, DEUX RONDES DE SUITE, mot pour mot :
+//    « VERWALTUNG > Lohn-Monat > Alle Mitarbeiter, septembre 2026 : table
+//      quasi vide, témoin absent … la table ne porte QU'1 ligne au total »
+//  — sur une base de PRODUCTION qui porte 66 Mitarbeiter réels.
+//
+//  LA CAUSE N'EST PAS LA MESURE, ELLE EST DANS L'ÉCRAN. `LohnMonatView`
+//  construit sa table sur `all = allEinsaetze(data).filter(e.wirk.zaehlt)`.
+//  Depuis le Stichtag du 04.08 (`BESTAETIGUNG_PFLICHT_AB`, lib/woche.js) une
+//  Schicht non confirmée vaut `NICHT_BESTAETIGT` — `zaehlt:false`. Elle ne
+//  produit donc pas une ligne à 0,00 € : elle ne produit AUCUNE LIGNE. Le nom
+//  disparaît de la page entière. Personne n'est averti que de l'argent est
+//  retenu à une porte ; l'écran ressemble exactement à un mois où il ne s'est
+//  rien passé.
+//
+//  C'EST LE JUMEAU EXACT DU n°188, RESTÉ À MOITIÉ RÉPARÉ. Le n°188 avait
+//  constaté que la BARRE DES MOIS se construisait sur ce même `wirk.zaehlt`
+//  et rendait trois mois inatteignables ; il a donné à la barre sa propre
+//  source (`monatsQuelle`, `geplanteSchicht`). La LISTE DES LIGNES, elle, est
+//  restée sur le filtre de paie. On peut donc atteindre le mois — et n'y rien
+//  lire.
+//
+//  ET C'EST LA CAUSE ENTIÈRE DU ROUGE DE S34. Le marqueur « ausgeschieden
+//  JJ.MM.AAAA » construit le 04.09 se pose SUR UNE LIGNE DU TABLEAU. Un homme
+//  parti dont les Schichten gardées n'ont jamais été confirmées n'a pas de
+//  ligne : le marqueur ne peut pas se lire — ni pour le témoin de la sonde,
+//  ni pour un homme réel. Le correctif du 04.09 n'était pas faux, il était
+//  posé sur un support que la porte de confirmation avait déjà retiré.
+//
+//  CE QUE CETTE PORTE FAIT — ET CE QU'ELLE NE FAIT PAS. Elle rend le SILENCE
+//  LISIBLE : par homme, le nombre de Schichten planifiées que la porte retient
+//  et leurs minutes PLANIFIÉES. Elle ne rend AUCUN euro, ne prend aucun taux,
+//  n'appelle pas `lohnVoll` : un montant écrit ici serait de l'argent inventé
+//  (personne n'a constaté ces Schichten), et la maison a déjà tranché ce point
+//  au-dessus — l'Einsatzleitung confirme stellvertretend, l'app n'invente rien.
+//  Elle ne touche donc ni la somme du mois, ni le CSV, ni le DATEV : l'écran
+//  gagne une seconde table, les fichiers du Steuerberater ne bougent pas.
+//
+//  ELLE NE RE-JUGE RIEN NON PLUS (loi du n°97) : `unbestaetigt` n'est posé
+//  qu'à un seul endroit, `weekEinsaetze` (lib/woche.js l.437). On le LIT.
+// ============================================================
+/** Ce que la porte de confirmation retient, par homme, sur une liste
+ *  d'Einsätze DÉJÀ dépliés (ceux de l'écran, filtrés sur son mois).
+ *
+ *  `einsaetze`  des Einsätze au sens de `weekEinsaetze` — c'est-à-dire
+ *               portant déjà `unbestaetigt`, `name` et `net` (minutes).
+ *
+ *  Rendu : `[{ key, nom, anzahl, net }]`, trié par nom, `key` étant le
+ *  `namensSchluessel` — la MÊME clé que le Lohn-Monat indexe ses lignes
+ *  (n°321/n°377), pour qu'un homme ne paraisse jamais deux fois. Aucun
+ *  euro : cette porte compte des heures qui n'en ont pas encore. */
+export function stummeLohnzeilen(einsaetze) {
+  const m = new Map();
+  for (const e of einsaetze || []) {
+    if (!e || !e.unbestaetigt) continue;
+    const nom = clean(e.name);
+    if (!nom) continue;
+    const key = namensSchluessel(nom);
+    const A = m.get(key) || { key, nom, anzahl: 0, net: 0 };
+    A.anzahl += 1;
+    A.net += Number(e.net) || 0;
+    m.set(key, A);
+  }
+  return [...m.values()].sort((a, b) => a.nom.localeCompare(b.nom));
 }
 
 // ============================================================

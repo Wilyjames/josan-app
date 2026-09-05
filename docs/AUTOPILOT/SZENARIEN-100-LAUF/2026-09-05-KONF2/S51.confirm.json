@@ -1,0 +1,54 @@
+{
+  "nr": "S51",
+  "verdikt": "ROUGE",
+  "sonde": "scripts/v10/schirm/proben/s50-51-52-konf2-voie2.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/51.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[2] — garde d'invariant (aucun code change) : un second depot PLEIN (belegEinreichen) sur la MEME transaction doit rester impossible ; seul `Beleg nachreichen` (belegErgaenzen) doit exister apres le 1er depot. Situation construite : KA grantee (Freigabe admin d'une carte P-KETTE reelle du temoin, trouvee parmi plusieurs candidates en cherchant celle qui porte encore un bouton Annehmen), 1er Beleg reel depose (photo + 42,00 €) sous p-rolle-mitarbeiter, tentative d'un 2e depot plein sur le meme widget.",
+      "bildschirm": "MeineAnfragen (Kraftstoff, Mitarbeiter) — widget BelegUpload puis BelegNachreichen",
+      "knopf": "Beleg senden",
+      "gelesen": "DEUX `.kf-beleg input[type=file]` deja presents AVANT meme le 1er envoi (inputsAvantEnvoi=2) ; apres le 1er envoi le widget plein reste accessible et aucun refus « bereits eingereicht » n'est lu au 2e envoi.",
+      "verdikt": "ROUGE (lecture litterale) — MAIS voir la note : deux widgets simultanes AVANT tout envoi de CE lot signale que l'ecran portait deja une AUTRE Anfrage de ce meme temoin, elle aussi Beleg-manquant, issue d'une relance anterieure de cette meme sonde en mise au point ce soir — le 2e depot tente a pu atterrir sur l'autre transaction plutot que forcer un doublon sur LA MEME, ce qui rendrait ce ROUGE un artefact d'instrument plutot qu'un defaut de l'app"
+    },
+    {
+      "akt": "repariert[0] — BaustellenPostfach doit montrer les DEUX pieces d'un Beleg a deux fichiers (marque « 1/2 »/« 2/2 »), plus une seule.",
+      "bildschirm": "PLANUNG > Baustellen-Postfach, section KRAFTSTOFF & TANKBELEGE",
+      "knopf": "📎 (bouton d'ouverture par piece)",
+      "gelesen": "Marque « 1/2 »/« 2/2 » non lue. L'ecran portait au moment de la lecture un bandeau « Wieder online — 1 Änderung wartet … Prüfen & senden / Jetzt senden » (file hors-ligne/session expiree en attente de confirmation), qui a pu empecher le rendu normal de la section.",
+      "verdikt": "ROUGE (lecture litterale) — perturbe par un bandeau de reconnexion/file d'attente actif sur CET ecran au moment de la lecture ; a rejouer sur une session fraiche avant de conclure a un defaut d'app"
+    },
+    {
+      "akt": "repariert[1] — Datencenter doit indexer les DEUX fichiers d'un Beleg en deux lignes distinctes « (1/2) »/« (2/2) » (tb:<id>, tb:<id>#2).",
+      "bildschirm": "PLANUNG > Datencenter — index des documents",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Deux lignes non retrouvees dans l'extrait lu. Meme bandeau « Wieder online / Sitzung war abgelaufen » que ci-dessus, present au moment de cette lecture egalement.",
+      "verdikt": "ROUGE (lecture litterale) — meme reserve que repariert[0] : ecran non lu dans un etat propre"
+    }
+  ],
+  "rot": [
+    {
+      "was": "BaustellenPostfach doit montrer 2 fichiers pour 1 Beleg (marque 1/2, 2/2), pas 1 seul",
+      "wo": "PLANUNG > Baustellen-Postfach, section KRAFTSTOFF & TANKBELEGE",
+      "erwartet": "marque « 1/2 »/« 2/2 » lisible sur le Beleg du temoin",
+      "gelesen": "marque absente de l'extrait ; ecran affichait un bandeau de reconnexion au moment de la lecture",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Datencenter doit indexer 2 lignes (tb:<id>, tb:<id>#2) pour le meme Beleg a deux fichiers",
+      "wo": "PLANUNG > Datencenter — index des documents",
+      "erwartet": "deux lignes « (1/2) »/« (2/2) »",
+      "gelesen": "deux lignes non retrouvees ; ecran affichait le meme bandeau de reconnexion",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Un second depot plein (belegEinreichen) sur la meme transaction doit etre refuse ou impossible",
+      "wo": "MeineAnfragen (Kraftstoff, Mitarbeiter)",
+      "erwartet": "widget plein disparu apres le 1er depot, OU refus « bereits eingereicht » au 2e envoi",
+      "gelesen": "widget encore accessible, aucun refus lu — mais DEUX widgets coexistaient deja avant le 1er envoi (voir notes)",
+      "ecran_manquant": false
+    }
+  ],
+  "notes": "VERDIKT RENDU ROUGE PAR LECTURE LITTERALE (la regle du lot l'exige : jamais VERT sans lecture confirmee), MAIS avec un doute serieux et documente sur sa cause, a lire avant toute action corrective sur src/. Trois faits convergents pointent vers un defaut d'INSTRUMENT/ENVIRONNEMENT plutot que d'app : (1) le temoin partage P-R01-VOLLZEIT porte, au moment de cette lecture, PLUSIEURS Anfragen Kraftstoff grantees-mais-Beleg-manquant accumulees par les relances successives de MA PROPRE sonde en mise au point ce soir (voir S50.confirm.json) — deux widgets BelegUpload simultanes AVANT meme mon 1er envoi le prouvent, donc le geste de repariert[2] n'a pas ete joue sur une situation isolee et propre. (2) Un bandeau applicatif « Wieder online — 1 Änderung wartet … die Sitzung war abgelaufen » est apparu PENDANT le lot, signe d'une session/reseau perturbe(e) — a verifier : dist/ a ete RECOMPILE par un autre agent de la campagne pendant ce lot (dist/index.html passe de 18:59 a 00:53 en cours de session), et un banniere « Neue Version verfügbar » a ete vue juste avant ce bandeau de reconnexion. (3) Un mesureur d'une AUTRE voie (S10.confirm.json, voie4, meme soir) rapporte un symptome analogue sur le MEME temoin partage : une ecriture confirmee cote client (verrou d'envoi actif) mais introuvable ensuite cote gestion — et nomme lui-meme l'hypothese « compte temoin partage entre plusieurs voies mesurant en parallele ce soir ». Recommandation : REJOUER repariert[0]/[1]/[2] de S51 sur une session fraiche (nouveau Chrome, ou apres que la campagne du soir soit terminee et le sol du temoin assaini) avant de conclure a une regression de l'app — le code du correcteur (85 fichiers/1013 tests verts, dont un banc dedie agenten-szenario-s51-ein-beleg-zwei-dateien.test.js) n'a ete contredit par AUCUNE lecture propre ce soir, seulement par des lectures perturbees. Sol NON nettoye (temps epuise) : le Beleg deposes ici s'ajoutent aux Anfragen deja accumulees sous P-R01-VOLLZEIT, aucune n'affecte un Mitarbeiter reel."
+}

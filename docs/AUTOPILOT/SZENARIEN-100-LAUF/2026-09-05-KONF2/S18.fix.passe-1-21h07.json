@@ -1,0 +1,94 @@
+{
+  "nr": "S18",
+  "titre": "Die Richtigstellung, die nichts loescht (Garde n158) — REPARATION DU ROUGE DE CONFIRMATION KONF2",
+  "rolle": "CORRECTEUR (banc)",
+  "datum": "2026-09-05 (soir)",
+  "entree": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S18.confirm.json — verdikt ROUGE, deux lignes rot[] : repariert[2] (double-clic, ecran_manquant:true) et repariert[3] (ordre chronologique du CSV, moitie non verifiee).",
+  "verdict_du_correcteur": "LE ROUGE ETAIT JUSTE — et il l'etait DEUX FOIS, pour des raisons que le mesureur ne pouvait pas voir. Les deux promesses etaient FAUSSES a l'endroit exact que la confirmation n'a pas pu lire : (1) un vrai double-clic ecrivait bien DEUX lignes de correction (mesure au banc : 2 pour deux clics, 3 pour trois) — le banc du 05.09 etait vert parce qu'il jouait `await` puis `await`, un geste qu'aucune main ne fait ; (2) le CSV sortait bien la correction AVANT la ligne qu'elle corrige des que les deux partagent la meme milliseconde — c'est-a-dire le cas normal, et precisement celui que la cellule decrit. En prime, la sonde portait DEUX faux reperes qui l'auraient fait crier au loup meme apres correction. Cinq defauts derriere deux cellules « non lues ».",
+  "repariert": [
+    {
+      "was": "LE BORD (4) DE S18 ETAIT ROUGE ET SE CROYAIT VERT. `richtigstellen()` relit le journal (`await verlaufListe()`) AVANT d'ecrire, puis ecrit. Deux clics partis dans le meme battement lisent donc tous les deux un journal ou RIEN n'est encore ecrit : `schonEingetragen()` ne trouve rien, et les deux ecrivent. La garde ne fermait que la porte du clic qui revient PLUS TARD. Ajout de la memoire des GESTES EN VOL (`inFlight`, cle = ligne visee | motif | valeur juste, posee AVANT le premier `await`) : le second clic attend le premier et rend SA ligne, en se sachant second. Les deux gardes se relaient — celle-ci PENDANT l'ecriture, la relecture APRES.",
+      "wo": "src/modules/verlauf/repository.js — inFlight + gesteSchluessel() ; l'ecriture devient `eintragen()`, fonction de MODULE et non methode, pour que la surface de la porte reste exactement ['richtigstellen'] (cellule « suppression impossible », S18 ②)",
+      "beweis": "banc neuf ① AVANT correction : `Promise.all([richtigstellen(arg), richtigstellen(arg)])` -> 2 lignes 'eintrag_richtiggestellt' (attendu 1) ; trois clics -> 3 ; 4 cloches au lieu de 2. APRES : 1 ligne pour deux clics comme pour trois, un seul `doppelt:true`, `a.eintrag.id === b.eintrag.id`, 2 cloches, et `mitKorrekturen` ne pose qu'UNE marque sur la ligne d'origine."
+    },
+    {
+      "was": "LE BOUTON NE POUVAIT PAS RATTRAPER LA PORTE : `korrLaeuft` est un etat React. `setKorrLaeuft(true)` ne change rien avant le rendu suivant — deux clics du meme tick lisent la MEME fermeture, donc `korrLaeuft === false` des deux cotes, et partent tous les deux (le commentaire de l'ecran disait deja « un bouton grise n'est pas un refus » : il l'etait encore moins qu'ecrit). Ajout de `korrLaeuftRef`, qui, elle, change a l'instant. L'etat reste, pour l'affichage `disabled`.",
+      "wo": "src/modules/verlauf/components/VerlaufView.jsx — korrLaeuftRef (useRef), garde en tete de korrigieren() et remise a zero dans le finally",
+      "beweis": "banc neuf ③ : la source de l'ecran contient `if (korrLaeuftRef.current) return;`, `korrLaeuftRef.current = true;` et la remise a zero ; `useRef` importe. Le comportement, lui, est prouve a la porte (ligne precedente) — c'est la garde qui doit tenir seule, l'ecran n'est que la politesse."
+    },
+    {
+      "was": "L'ORDRE DU CSV ETAIT FAUX POUR LE CAS EXACT DE LA CELLULE. `[...gefiltert].sort((a,b) => String(a.ts).localeCompare(String(b.ts)))` est un tri STABLE : deux entrees portant le MEME `ts` gardent l'ordre d'entree, c'est-a-dire l'ordre ECRAN, le plus recent d'abord. Or le meme `ts` a la milliseconde est le cas NORMAL — `logEreignis` horodate en `new Date().toISOString()` et serialise les ecritures sur une seule cle. La ligne fausse et sa correction sortaient donc a l'envers. Le tri se fait desormais sur l'instant PARSE (`Date.parse`), et a horodatage egal il retablit l'ordre d'ECRITURE ; une entree sans horodatage lisible se range a la fin, jamais au milieu du temps.",
+      "wo": "src/modules/verlauf/csv.js — chronologisch()",
+      "beweis": "mesure directe de l'ANCIENNE expression sur deux entrees de meme ts, entrees dans l'ordre ecran : `['korrektur','falsch']` — la correction sortait PREMIERE. Banc neuf ② « MEME MILLISECONDE » : la ligne fausse precede sa correction ; et « L'ORDRE AFFICHE NE BOUGE PAS D'UNE LIGNE » verifie que le tableau recu n'est jamais trie en place (identite du premier element conservee)."
+    },
+    {
+      "was": "LA PROMESSE DU CSV N'AVAIT AUCUN BANC CAPABLE DE L'EXECUTER : elle vivait dans `csvExport`, a l'interieur d'un composant qui ne montre ses donnees qu'apres deux `useEffect` asynchrones (renderToStaticMarkup n'execute aucun effet). La seule preuve possible etait « code lu » — et c'est exactement ce que la confirmation KONF2 a refuse de compter pour vert. Les TROIS choses que la cellule decrit (l'en-tete, l'ORDRE, la COLONNE) sont sorties dans un module pur ; l'ecran garde toute SA mise en forme et rend ses neuf premieres cellules comme avant.",
+      "wo": "src/modules/verlauf/csv.js (neuf : VERLAUF_CSV_KOPF, chronologisch, richtigstellungsSpalte, verlaufCsvText) + src/modules/verlauf/components/VerlaufView.jsx — csvExport() passe de 24 lignes a 9",
+      "beweis": "banc neuf ② : 8 tests qui RECOMPTENT le texte du fichier — en-tete a 10 colonnes dont la 10e « Richtigstellung » mot pour mot ; ligne fausse avant sa correction (ms differentes ET meme ms) ; la colonne marque les DEUX sens et une ligne intacte reste vide ; dix cellules par ligne meme quand un motif contient « ; » et un guillemet (`Bauzug; \"verspaetet\"` -> `\"\"verspaetet\"\"`, le point-virgule ne coupe pas la ligne) ; une entree sans horodatage ne se glisse pas au milieu du temps. Et ③ verifie que l'ecran appelle bien `verlaufCsvText(gefiltert, …)` et ne retient plus de second tri (`localeCompare` absent de csvExport)."
+    },
+    {
+      "was": "FAUX REPERE DE LA SONDE (a), DIT ICI : « bouton richtigstellen INTROUVABLE » (rot[0], ecran_manquant:true) n'etait PAS un ecran absent. VerlaufView rend `gefiltert.slice(0, limit)` avec limit=150 et le journal partage en portait 500 : la ligne visee, vieille de ~25 min, etait hors de la fenetre RENDUE, pas hors de l'ecran. L'ecran a deux moyens de la ramener — le champ de recherche `.vlf-such` (verlaufSuchen lit grund, vorher/nachher, ref ET details) et, si elle est tombee hors de la fenetre VIVE de 500 entrees, le bouton « 🗄 Archiv einblenden ». La sonde cible desormais AVANT de chercher, et deplie l'archive si la recherche ne rend rien.",
+      "wo": "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs — helpers cibler() / lignesAvec(), repli « Archiv einblenden », et la recherche RENDUE avant l'export CSV (csvExport exporte `gefiltert` : un filtre oublie sortirait un fichier de trois lignes)",
+      "beweis": "lecture de source : VerlaufView.jsx l.240 `useState(150)` et l.334 `gefiltert.slice(0, limit)` ; lib/verlauf.js l.32 `EVENTLOG_MAX = 500` ; le bouton d'archive l.452. La sonde mesure desormais `s18_cible_k16 {lignes, rendues}` — un « introuvable » ne peut plus vouloir dire « le journal est long »."
+    },
+    {
+      "was": "FAUX REPERE DE LA SONDE (b), JAMAIS TIRE MAIS FATAL : le verdict du double-clic reposait sur `nbApres === nbAvant + 1`, lu sur le compteur « X EINTRAEGE (AKTUELL) ». Ce compteur est `alle.length`, et la fenetre vive du journal est bornee a EVENTLOG_MAX=500 : au plafond elle n'augmente PLUS d'une unite quand on ecrit (la doyenne part aux archives). « avant + 1 » etait donc INATTEIGNABLE sur un journal plein — la sonde aurait crie « le garde-fou n'a pas tenu » alors qu'il tenait. Le compte juste est le nombre de LIGNES portant la valeur unique du geste : 1 = la garde a tenu, 2 = le double-clic a ecrit deux fois.",
+      "wo": "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs — le verdict passe de `nbApresDoublon === nbAvantDbl + 1` a `lignesAvec('P-KETTE-KONF2-V1-S18-DBL').lignes === 1` (le compteur global reste mesure, pour memoire seulement)",
+      "beweis": "la confirmation elle-meme l'avait senti sans le nommer : « le compte plafonne visiblement a 500 et ne bouge plus — signal NON FIABLE ». lib/verlauf.js l.131 `alle.slice(-EVENTLOG_MAX)` le dit en clair."
+    },
+    {
+      "was": "LA SONDE NE RECOMPTAIT PAS L'ORDRE DU CSV : `s18.l3_verdict` etait pose sur la seule presence de la colonne dans l'en-tete, la moitie « ordre » de la promesse n'etant jamais lue (c'est la moitie que la confirmation a classee ROUGE, a juste titre). La sonde relit desormais le fichier LIGNE A LIGNE : la 1re colonne est `berlinZeit` (« JJ.MM.AAAA, HH:MM »), retournee en cle comparable, et le fichier ne doit jamais redescendre ; plus la cellule elle-meme, l'index de la ligne fausse contre l'index de sa correction.",
+      "wo": "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs — mesures s18_csv_ordre {lignes, illisibles, premierRecul} et s18_csv_paire {iFalsch, iKorr} ; l3_verdict = colonne ET ordre ET paire",
+      "beweis": "le verdict de cette ligne ne peut plus etre VERT sur un en-tete seul. Le meme recompte est tenu au banc, hors navigateur, par le banc neuf ② — les deux se controlent."
+    }
+  ],
+  "offen": [
+    {
+      "was": "ROUGE ETRANGER, pas S18, et c'est L'OUTIL QUI SE TROMPE, pas le code : src/__tests__/interaktion.repository-methodes.test.js signale un fantome « planungRepository.vormerkenWeek() — appele dans legacy/App.jsx ». La methode EXISTE et est parfaitement appelable (src/data/repositories/planung.js:452). Le banc ne sait pas lire une methode abregee SYNCHRONE : ses quatre passes reconnaissent `async nom(`, `nom: async (`, `nom: (` et les listes d'identifiants, jamais `nom(a, b) {`. Non repare ici : le banc est partage et planung.js est en cours d'ecriture par la voie S10 cette nuit. Correctif = une ligne, a cote des quatre autres passes : `for (const m of def.s.matchAll(/^\\s*(\\w+)\\s*\\([^)]*\\)\\s*\\{/gm)) noms.add(m[1]);`",
+      "chiffres": "1 fantome sur tous les appels `*Repository.methode(` du depot ; 1 methode reellement declaree, ligne 452 ; le banc porte deja, dans son propre commentaire, l'aveu de cette classe d'erreur (« le test criait au fantome sur une methode parfaitement valable : l'outil se trompait, pas le code »)."
+    },
+    {
+      "was": "REGLE D'ARGENT / DE FOND, non tranchee, DECOUVERTE ICI : l'export CSV du Verlauf sort `gefiltert` — ce que les filtres laissent passer — et le fichier ne dit NULLE PART qu'il est partiel. Un controleur qui recoit « Verlauf_2026-09-05.csv » ne peut pas savoir si c'est le journal ou trois lignes d'une recherche. La decision 27 de Wilfrid pose exactement la regle inverse pour les quatre portes d'export de paie : elles filtrent ET refont leur Summe ET le DISENT (« teilweise — N von M freigegeben »). Le journal n'est pas une porte de paie et la decision 27 ne le nomme pas : c'est donc une question, pas un defaut. Si Wilfrid veut la meme droiture ici, le correctif est une ligne d'en-tete ou de nom de fichier (« teilweise — N von M Eintraegen »), a la porte de csv.js, pas a l'ecran.",
+      "chiffres": "journal vif borne a 500 entrees ; le CSV du lauf de confirmation portait 501 lignes (en-tete comprise) donc AUCUN filtre — mais rien dans le fichier ne le prouve."
+    },
+    {
+      "was": "REGLE DE FOND, non tranchee, DECOUVERTE ICI : le compteur « Eintraege (aktuell) » plafonne a 500 sans jamais le dire. Il affiche `alle.length`, et au plafond il ne bouge plus quand on ecrit — un utilisateur qui vient de corriger une ligne voit un compteur FIGE et en conclut que son geste n'a pas pris (c'est litteralement ce qui est arrive au mesureur, qui a du l'ecarter comme « signal NON FIABLE »). Rien n'est perdu : ce qui sort rejoint l'archive, et le bouton « 🗄 Archiv einblenden (N) » est juste a cote. La question est de mot, pas de mecanique : « 500 (Fenster)  ·  N im Archiv » plutot que « 500 Eintraege (aktuell) ».",
+      "chiffres": "EVENTLOG_MAX = 500 (fenetre vive), ARCHIV_MAX = 4000 (seuil d'alerte, plus une guillotine depuis la decision des 245 du 02.09) ; 0 perte de donnee, 1 mot trompeur."
+    },
+    {
+      "was": "NON REPARE PARCE QUE NON DEFECTUEUX, et il faut le redire : repariert[5] et repariert[6] de 18.fix.json (surface de la porte sans fonction d'effacement ; les quatre cellules « inchange » prouvees par un releve des cles de stockage) resteront « kein Bildschirm » a TOUTE confirmation future. Elles ne decrivent aucune surface d'ecran — elles decrivent ce qui N'EXISTE PAS et ce qui NE BOUGE PAS. La confirmation KONF2 les a classees exactement comme il faut. Aucun mesureur ne doit les repasser en rouge faute d'ecran : le seul verdict honnete est ANNULE / kein Bildschirm, et les deux bancs qui les tiennent sont verts (S18 ② et ⑤).",
+      "chiffres": "2 lignes sur 7 sans surface d'ecran ; 102 tests verts sur le module verlauf, dont les 12 du banc S18 du 05.09 et les 15 du banc KONF2 neuf."
+    },
+    {
+      "was": "CE QUE LE BANC NE PEUT PAS PROUVER, dit franchement : la garde des gestes en vol vit dans la MEMOIRE de l'onglet. Deux corrections identiques lancees depuis DEUX onglets (ou deux postes) au meme instant retomberaient sur la seule relecture du journal, et pourraient encore ecrire deux lignes. Ce n'est pas le bord (4) du scenario (« double clic », une seule main, un seul ecran) et la reparation ne le pretend pas. La vraie serrure serait une contrainte d'unicite au stockage (cle = ligne visee + motif + valeur), a poser avec la voie qui tient sSeriell/mitWiederholung — decision d'architecture, pas correctif de scenario.",
+      "chiffres": "1 fenetre residuelle, de largeur = la duree d'une ecriture (< 50 ms mesures au banc), et seulement entre deux onglets ; 0 occurrence possible avec une seule main."
+    },
+    {
+      "was": "CARRY-OVER de 18.fix.json, toujours ouvert et toujours pour Wilfrid : le champ « Was ist richtig? » reste FACULTATIF (seul le motif est Pflicht), donc une Richtigstellung peut n'etre qu'un dementi. Si la maison veut que toute correction porte la valeur juste : `disabled={!korrGrund.trim() || !korrRichtig.trim() || korrLaeuft}`. Et : un mois CLOS n'interdit pas de corriger le journal de ce mois — la porte l'autorise deliberement (un journal append-only doit pouvoir se corriger a tout age), doctrine ecrite en tete de repository.js.",
+      "chiffres": "0 correction existante dans le Verlauf vif au moment du fix precedent (184 entrees) ; Monatsabschluss 2026-09 = geschlossen, 0 garde de mois sur le journal."
+    },
+    {
+      "was": "RESOLU DEPUIS, pour memoire : l'offen[0] de 18.fix.json (le code 'foto_verschoben' sans libelle, K-1676 rouge aux six langues) est ferme — la ligne `foto_verschoben: \"Foto verschoben\"` est en place (src/modules/verlauf/aktionen.js:223) et le balayage K-1676 est vert. Le module verlauf passe 8 fichiers / 102 tests, plus un seul rouge dans le depot alentour (le fantome etranger ci-dessus).",
+      "chiffres": "8 fichiers de banc verts sur le module verlauf (contre 6 verts / 1 rouge au fix precedent)."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/csv.js",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/components/VerlaufView.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/__tests__/agenten-konf2-S18-doppelklick-und-csv.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests_gelaufen": [
+    "npx vitest run src/modules/verlauf/__tests__/agenten-konf2-S18-doppelklick-und-csv.test.js --no-file-parallelism -> AVANT correction : 5 rouges / 15 (2 lignes de correction pour un double-clic, 3 pour un triple, 4 cloches). APRES : 15 tests VERTS.",
+    "npx vitest run src/modules/verlauf --no-file-parallelism -> 8 fichiers, 102 tests VERTS (dont les 12 du banc S18 du 05.09, non desarmes : la surface de la porte reste ['richtigstellen'], le clic tardif est toujours refuse).",
+    "npx vitest run src/modules/verlauf + n158-kein-akt-ohne-spur + interaktion.repository-surface + agenten-rollen-schreibrechte-ohne-schirm + agenten-spur-stille-schreibungen + agenten-spur-verlauf-kern + agenten-marke-lange-erinnerung --no-file-parallelism -> 14 fichiers, 154 tests VERTS.",
+    "npx vitest run src/lib/__tests__ --no-file-parallelism -> 126 fichiers, 1568 tests VERTS (konsequenzen, dates, n160, le banc S10 de la voie voisine : aucun voisin desarme par la sortie du CSV).",
+    "npx vitest run src/__tests__/interaktion.repository-methodes.test.js -> 1 ROUGE ETRANGER (planungRepository.vormerkenWeek, legacy/App.jsx — voir offen, faux positif de l'outil, aucun rapport avec S18).",
+    "npx eslint sur les 5 fichiers touches -> 0 probleme (exit 0) ; node --check sur la sonde -> OK."
+  ],
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Ce que ce passage apprend, au-dela de S18 : UN BANC QUI JOUE UN GESTE QUE PERSONNE NE FAIT EST PIRE QU'AUCUN BANC. Le banc ③ du 05.09 etait vert, honnete, bien ecrit — et il enchainait `await` puis `await`. Aucune main ne clique comme ca. Le vrai geste, `Promise.all`, ecrivait DEUX lignes. Le mesureur, lui, avait raison sans pouvoir le prouver : son ROUGE de couverture protegeait une promesse reellement fausse. Meme lecon sur le CSV : « code lu » comme preuve, et la ligne de code etait juste pour le cas rare (millisecondes differentes) et fausse pour le cas courant (meme milliseconde, ligne et correction). Les deux fois, la reparation n'a pas ete d'ecrire plus de code mais de sortir la promesse de l'endroit ou elle etait INEXECUTABLE : la garde descend a la porte (memoire des gestes en vol), le CSV sort de la vue (csv.js). Rien de ce qui a ete corrige aujourd'hui n'a ete defait : la surface de la porte reste ['richtigstellen'] (l'ecriture est devenue une fonction de module, pas une seconde methode), le refus de role passe toujours AVANT toute garde de doublon (verifie au banc, y compris en double appel), et les cloches restent a deux, jamais quatre. Aucune donnee reelle touchee : tout est joue en memoire par les bancs, prefixes P-KETTE/BS-KETTE, aucun des 66 Mitarbeiter reels n'apparait comme acteur, aucune sonde jouee, aucun navigateur ouvert, aucun serveur demarre. Les deux corrections de sonde sont DITES et non cachees : le premier faux repere aurait rendu tout futur ROUGE de couverture illisible, et le second aurait produit un FAUX ROUGE de fond des que le journal atteint 500 entrees — c'est-a-dire tous les soirs."
+}

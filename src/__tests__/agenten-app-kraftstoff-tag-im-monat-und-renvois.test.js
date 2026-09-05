@@ -141,7 +141,14 @@ describe("renvoi (b) · le retrait d'une Schicht se notifie par ID", () => {
 // ------------------------------------------------------------
 describe("renvoi (c) · state:qualis est relu apres le retrait d'un Mitarbeiter", () => {
   it("l'ecran relit la source apres l'archivage, au lieu de garder sa copie", () => {
-    expect(APP).toContain("if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur())");
+    // 05.09.2026, confirmation KONF2 (S33) — LA CITATION S'ALLONGE D'UN
+    // ARGUMENT ; l'assertion de FOND ne bouge pas. La cascade transporte
+    // maintenant le NOM du partant en plus de son identifiant : sans lui, une
+    // Ausgabe saisie au nom libre (`empfaengerId: null`) restait dehors sans
+    // marque (motif : material/repository.js, `mitarbeiterEntfernt`). On
+    // continue de vérifier que l'appel part avec l'id ET l'auteur, et qu'il
+    // enchaîne la relecture de `state:qualis` ci-dessous.
+    expect(APP).toContain("if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null)");
     expect(APP).toContain('.then(()=>sGet("state:qualis",[]))');
     expect(APP).toContain(".then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})");
     // Le `catch` reste : une lecture qui echoue ne doit pas casser l'ecran.

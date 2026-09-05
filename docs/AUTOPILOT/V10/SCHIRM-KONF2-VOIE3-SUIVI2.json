@@ -1,0 +1,146 @@
+{
+  "joue_le": "2026-09-05T19:36:47.477Z",
+  "rapport": "SCHIRM-KONF2-VOIE3-SUIVI2.json",
+  "aufruf": "--serveur --url http://localhost:4196 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie3 --filtre s38-s39-konf2-voie3-suivi2",
+  "base": "http://localhost:4196",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s38-s39-konf2-voie3-suivi2",
+      "origine": "KONF2 05.09 21h35 — suivi2 : S38 semis avec Daniel Frei, S39 purge sur la ligne archivee unique",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Dokumente & Scheine atteint"
+        }
+      ],
+      "mesures": {
+        "s38_v3_seed": {
+          "addOk": {
+            "ok": true
+          },
+          "pose": {
+            "ok": true
+          },
+          "relu": "Daniel Frei",
+          "refuse": true
+        },
+        "akte_s38_v3": [
+          {
+            "akt": "SUIVI2 SEMIS — « + Mitarbeiter » sur une ligne neuve de B-A2-04, saisie « Daniel Frei » (fiche confirmee active aujourd'hui), attente longue avant lecture",
+            "bildschirm": "Wochenplan — Kasten B-A2-04",
+            "knopf": "+ Mitarbeiter({\"ok\":true}) → saisie « Daniel Frei »",
+            "gelesen": "valeur relue: « Daniel Frei » ; refus detecte: true",
+            "verdikt": "ROUGE — semis echoue (relu: Daniel Frei, refuse: true)"
+          }
+        ],
+        "s39_v3_archive_avant": "🗃 Archivierte Dokumente (1) Entfernte Dokumente werden nicht gelöscht — sie liegen hier und können mit Grund zurückgeholt werden. 🗃 Bahnarzt-Untersuchung ENTFERNT · 05.09.2026, 21:33 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: —",
+        "s39_v3_clic_purge": {
+          "ok": true,
+          "ligneTexte": "🗃 Bahnarzt-Untersuchung\nENTFERNT · 05.09.2026, 21:33\n↩ Wiederherstellen\n🗑 Endgültig löschen\n⏳ bis: —"
+        },
+        "s39_v3_reponse_purge": {
+          "avant": {
+            "boxLa": true,
+            "titre": "Dokument endgültig löschen — Grund ist Pflicht",
+            "champLa": true,
+            "okDisabledAvant": true
+          },
+          "rempli": {
+            "champLa": true,
+            "okDisabledApres": false
+          },
+          "resultat": {
+            "ok": true
+          }
+        },
+        "s39_v3_archive_apres": "aucune section archivee (liste vide)",
+        "s39_v3_verlauf_apres_purge": {
+          "verlaufApresPurge": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & St",
+          "nomFuit": false
+        },
+        "akte_s39_v3": [
+          {
+            "akt": "SUIVI2 — Dokumente & Scheine > Daniel Frei > Archivierte Dokumente, ligne UNIQUE (deja comptee « (1) » au passage precedent, pas de filtre de nom applique sur la ligne elle-meme), « 🗑 Endgültig löschen », motif, OK — purge REELLE",
+            "bildschirm": "Dokumente & Scheine — Archivierte Dokumente → boite → Verlauf",
+            "knopf": "🗑 Endgültig löschen({\"ok\":true,\"ligneTexte\":\"🗃 Bahnarzt-Untersuchung\\nENTFERNT · 05.09.2026, 21:33\\n↩ Wiederherstellen\\n🗑 Endgültig löschen\\n⏳ bis: —\"}) → motif → OK({\"ok\":true})",
+            "gelesen": "archive avant: 🗃 Archivierte Dokumente (1) Entfernte Dokumente werden nicht gelöscht — sie liegen hier und können mit Grund zurückgeholt werden. 🗃 Bahnarzt-Untersuchung ENTFERNT · 05.09.2026, 21:33 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: — ; archive apres: aucune section archivee (liste vide) ; Verlauf: \"JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & St\" ; nom de fichier lisible pres de la ligne de purge: false",
+            "verdikt": "VERT — purge reelle executee, l'archive de Daniel Frei est desormais vide"
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie3",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 6.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T20:20:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie3 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T19:03:01.253Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

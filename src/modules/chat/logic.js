@@ -117,6 +117,36 @@ export function maSchichten(data, name, heute = todayMitternacht()) {
  *  d'une semaine partagent UN seul fil). */
 export const baustelleKonvId = (weekTag, block) => `b_${slug(weekTag)}_b${block}`;
 
+// ------------------------------------------------------------
+//  06.09.2026 · S61 (confirmation KONF2) — LA CLOCHE DU CHANTIER MENAIT À
+//  L'ÉCRAN, PAS AU FIL, DÈS QUE LE CHANTIER N'ÉTAIT PAS DE LA SEMAINE
+//  AFFICHÉE.
+//
+//  `chatNachrichtNotifs` porte `ziel:{view:"msgs", konvId}` — sans semaine.
+//  `DispoChatFaeden` ne liste QUE les fils de la semaine montrée (son
+//  sous-titre le dit : « Ein Faden pro Baustelle dieser Woche ») et son
+//  propre commentaire enregistre la conséquence : « Un fil VISÉ qui n'est
+//  pas dans la semaine affichée ne s'invente pas » — la consigne est
+//  consommée, l'homme reste devant une liste où son chantier n'est pas.
+//  C'est le deep-link À MOITIÉ que le S-077 avait déjà payé côté Kasten,
+//  et c'est le mur qu'a rencontré le mesureur de la voie 5 : son Kasten
+//  `P-KETTE-S61-KONF2` était semé le LUNDI DE LA SEMAINE SUIVANTE.
+//
+//  L'id porte pourtant la semaine (`b_<slug(weekTag)>_b<block>`) : elle se
+//  relit. La règle vit ICI, à côté de la fabrique de l'id — la déduire
+//  ailleurs dupliquerait le format, et les deux copies divergeraient au
+//  premier changement de forme.
+// ------------------------------------------------------------
+/** L'index, dans `weeks`, de la semaine à laquelle appartient un fil de
+ *  chantier — `−1` si l'id n'est pas un fil de chantier ou si sa semaine
+ *  n'est pas chargée. */
+export function wocheZuKonvId(weeks, konvId) {
+  const s = String(konvId || "");
+  const m = /^b_(.+)_b\d+$/.exec(s);
+  if (!m) return -1;
+  return (Array.isArray(weeks) ? weeks : []).findIndex((w) => w && slug(w.tag) === m[1]);
+}
+
 /** Équipe (dédupliquée) de TOUTE la Baustelle (union sur les 7 jours du block). */
 export function baustelleTeam(week, block) {
   const seen = new Map();

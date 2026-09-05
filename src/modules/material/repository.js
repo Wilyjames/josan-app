@@ -40,7 +40,7 @@ import { clean } from "../../lib/format.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -124,18 +124,20 @@ async function monatSperrePruefen(datum, was) {
 //  `transferBuchen`, à défaut la contre-écriture jumelle des transferts déjà
 //  en base — vivait en ligne DANS cette porte-là. `fehlschlagVerbuchen`, qui
 //  répond à la MÊME question (« où est la marchandise ? ») ne la posait pas.
-//  Deux fabricants d'une même réponse divergent toujours : elle est ici, une
+//  Deux fabricants d'une même réponse divergent toujours : elle est écrite une
 //  fois, et les deux portes la LISENT.
+//
+//  05.09.2026, PASSAGE DE CONFIRMATION — elle a MONTÉ D'UN ÉTAGE. Elle vivait
+//  ici, dans le repository, donc l'ÉCRAN ne pouvait pas la lire : les feuilles
+//  de confirmation du Fehlschlag et de la correction d'annahme promettaient
+//  encore « das Material kehrt ins Lager zurück » sur des portes dont la
+//  réponse était devenue « strittig zurück auf A ». `transferQuelle` est
+//  désormais dans `logic.js` — l'étage pur que les portes ET les écrans
+//  lisent — et cette porte-ci la lit comme avant, mot pour mot.
 //
 //  Rend "" pour tout ce qui n'est pas un transfert — c'est-à-dire pour une
 //  sortie du Lager, dont le reliquat revient bel et bien au Lager (Bloc 21).
 // ============================================================
-function transferQuelle(alt, bewegungen) {
-  if (!alt || alt.quelle !== "transfer") return "";
-  return clean(alt.vonBaustelle)
-    || clean(((bewegungen || []).find((b) => b.transferId && b.transferId === alt.transferId
-      && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle);
-}
 
 // Audit 23.07 : le re-seed est devenu NON destructif — identite = ID (plus le
 // nom) : un article Stammdaten renomme reste tel quel (plus de doublon d'id),
@@ -187,7 +189,14 @@ const kv = {
       ...S,
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
     });
-    meldeNiedrigenBestand(neu);
+    // 05.09.2026 · KONF2 · S43 — LA DERNIÈRE PORTE QUI JUGEAIT SUR LE
+    // PATRIMOINE. Les deux portes de mouvement lisent le DISPONIBLE depuis ce
+    // matin (l.372, l.1555) ; le formulaire d'article, lui, comparait encore
+    // `bestand` au seuil. Conséquence chiffrée : 12 au patrimoine, 8 dehors,
+    // seuil relevé à 6 ⇒ disponible 4 < 6, la table s'allume en rouge et la
+    // cloche reste muette. Une seule autorité pour un seul nombre —
+    // `artikelStand().imLager`, celle du module.
+    meldeNiedrigenBestand({ ...neu, bestand: artikelStand(neu, S.bewegungen).imLager });
     // n°158 : le module traçait ses MOUVEMENTS et pas ses STAMMDATEN — créer
     // ou modifier un article change le patrimoine compté ; c'est un acte.
     await logEreignis({ domaene: "material",
@@ -215,7 +224,11 @@ const kv = {
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
     const neu = { ...alt, [feld]: wertNum };
     await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });
-    meldeNiedrigenBestand(neu);
+    // S43 (KONF2) : la porte discrète juge le MÊME nombre que le formulaire et
+    // que les deux portes de mouvement — le disponible, jamais le patrimoine.
+    // C'est ici que se règle le Mindestbestand : la relever est justement le
+    // geste par lequel le fait « sous le seuil » naît sans aucun mouvement.
+    meldeNiedrigenBestand({ ...neu, bestand: artikelStand(neu, S.bewegungen).imLager });
     // n°158 : l'édition rapide depuis la table écrit la MÊME donnée que le
     // formulaire — elle laisse donc la même trace, sinon la porte discrète
     // devient la porte sans témoin.
@@ -1576,12 +1589,85 @@ const kv = {
   //  déterministe pour le profil Material — qui décidera, lui, entre
   //  restitution, Fehlschlag ou perte. « 5 cloches, aucun doublon » (S33).
   // ============================================================
-  async mitarbeiterEntfernt(mitarbeiterId, akteur = null) {
+  //  05.09.2026, CONFIRMATION KONF2 — « AU NOM DU PARTANT », pas « à son
+  //  identifiant ». Le tableau d'impact du scénario dit : « les Ausgaben
+  //  encore sorties AU NOM du partant sont marquées ». Cette porte ne
+  //  reconnaissait QUE `empfaengerId`. Or l'écran ne l'écrit que s'il
+  //  retrouve le nom choisi dans les Stammdaten (`MaterialAktionSheet`,
+  //  `empfaengerProfil`) : une Ausgabe saisie par le champ libre
+  //  (`<input list=…>`, quand l'écran ne connaît pas les planifiés), ou dont
+  //  l'orthographe venait du PLAN, porte `empfaengerId: null`. Elle est
+  //  pourtant sortie au nom de cet homme-là, et elle restait dehors sans
+  //  marque, sans cloche, invisible sur l'écran qui devait la traiter.
+  //
+  //  Le nom ne sert QUE de second recours, et jamais contre un identifiant :
+  //  une ligne qui porte DÉJÀ un `empfaengerId` (celui d'un autre) n'est pas
+  //  touchée — sinon un homonyme emporterait le matériel de son voisin.
+  //  Sans nom transmis, la porte se comporte exactement comme avant.
+  //
+  //  05.09.2026, CONFIRMATION KONF2 (2ᵉ passe) — « ENCORE SORTIES », ET LE
+  //  MOT COMPTAIT. Le tableau d'impact dit : « les Ausgaben ENCORE SORTIES au
+  //  nom du partant sont marquées ». La porte ne lisait pas ce mot : elle
+  //  marquait TOUTE Ausgabe de l'homme, y compris celles qu'il avait rendues
+  //  il y a trois semaines — une `rueckgabe` est un mouvement SÉPARÉ, la
+  //  ligne d'`ausgabe` reste au registre pour l'éternité.
+  //
+  //  CE QUE CE SILENCE COÛTE, sur les trois surfaces de la marque :
+  //   ① le Verlauf reçoit une ligne `ausgabe_offen_nach_austritt` pour du
+  //      matériel qui est sur l'étagère ;
+  //   ② la cloche `dispo:material` dit « Material noch draußen … bitte
+  //      Rückgabe, Fehlschlag oder Verlust entscheiden » — et un VERLUST
+  //      décidé sur cette ligne sort du `bestand` un objet qui EXISTE :
+  //      c'est de l'argent, pas un libellé ;
+  //   ③ pire, et c'est une ACCUSATION FAUSSE À L'ÉCRAN : le chip
+  //      « 🚪 Empfänger entfernt » ne rapproche pas les positions à la
+  //      ligne, il rapproche le couple `artikelId` + `baustelle`
+  //      (MaterialVerfolgung). Une Ausgabe RENDUE du partant suffit donc à
+  //      peindre le chip sur la position que tient aujourd'hui un collègue
+  //      RESTÉ dans la maison. Le magasin cherche du matériel déjà rentré et
+  //      impute au partant celui qui est réellement dehors.
+  //
+  //  LA RÈGLE POSÉE, ET SON JUGE. « Encore sorti » n'est PAS une question de
+  //  couple : sur `Handlampe · Nord`, le partant peut avoir tout rendu
+  //  pendant qu'un collègue en tient trois. C'est une question de PORTEUR, et
+  //  le module a déjà son juge — `positionsTraeger` / `traegerAnteile`
+  //  (n°295/296), le rejeu chronologique qui dit, position par position, qui
+  //  porte encore quoi. C'est l'autorité que la liste « Material draußen »
+  //  affiche elle-même sous chaque ligne : on la LIT, on ne la recalcule pas
+  //  (loi du n°97). Une Ausgabe n'est donc marquée que si le partant est
+  //  ENCORE porteur de la position — jamais parce que la position, elle,
+  //  n'est pas soldée.
+  //
+  //  Le juge ne peut pas se tromper en ÉLARGISSANT : ce test s'ajoute au
+  //  filtre de ligne (identifiant, ou nom en second recours) et ne l'ouvre
+  //  jamais — la garde de l'homonyme reste intacte.
+  async mitarbeiterEntfernt(mitarbeiterId, akteur = null, mitarbeiterName = null) {
     if (!mitarbeiterId) return { positionen: 0, artikel: 0 };
     const S = norm(await sGet(MATERIAL_KEY, null));
+    const nName = normName(clean(mitarbeiterName) || "");
+    // Un couple n'est rejoué qu'UNE fois : le rejeu est O(n log n) par
+    // position, et un départ touche rarement une seule ligne.
+    const traegerCache = new Map();
+    const traegtNoch = (b) => {
+      const bs = clean(b.baustelle) || "—";
+      const key = b.artikelId + "|" + bs;
+      if (!traegerCache.has(key)) {
+        // `artikelStand` ne lit que l'`id` de l'article pour ventiler par
+        // chantier : un article que l'inventaire ne connaît plus se juge
+        // donc exactement comme les autres, sur ses mouvements.
+        const menge = (artikelStand({ id: b.artikelId }, S.bewegungen || []).jeBaustelle || {})[bs] || 0;
+        traegerCache.set(key, menge > 0
+          ? positionsTraeger(S.bewegungen || [], { artikelId: b.artikelId, baustelle: bs, menge }).traeger
+          : []);
+      }
+      return traegerCache.get(key).some((t) => t
+        && ((!!clean(t.empfaengerId) && t.empfaengerId === mitarbeiterId)
+          || (!!nName && normName(clean(t.name) || "") === nName)));
+    };
     const offen = (S.bewegungen || []).filter((b) => b && b.typ === "ausgabe"
-      && b.empfaengerId === mitarbeiterId
-      && !b.storniert && !b.fehlgeschlagen && !b.austrittOffen);
+      && (b.empfaengerId === mitarbeiterId
+        || (!!nName && !clean(b.empfaengerId) && normName(clean(b.empfaenger) || "") === nName))
+      && !b.storniert && !b.fehlgeschlagen && !b.austrittOffen && traegtNoch(b));
     if (!offen.length) return { positionen: 0, artikel: 0 };
     const ts = new Date().toISOString();
     const marke = { austrittOffen: true, austrittAm: ts,
@@ -1672,7 +1758,7 @@ const _materialRepositoryRoh = {
   async verlustBuchen(a) { return kv.verlustBuchen(a); },
   // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
   // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.
-  async mitarbeiterEntfernt(mitarbeiterId, akteur) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur); },
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },
   async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

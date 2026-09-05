@@ -70,6 +70,67 @@ export function istAbweichung({ plan = {}, ist = {} } = {}) {
     text: abweichungText(d) };
 }
 
+// ============================================================
+//  05.09.2026 · S04, PASSAGE DE CONFIRMATION — LA SAISIE DE MAREK
+//  N'ARRIVAIT NULLE PART.
+//
+//  Le cahier (S04, tableau d'impact, verbatim) attend TROIS choses de la
+//  saisie du soir, et l'app n'en tenait aucune :
+//
+//    | Durchfuehrung | 1 saisie, pas deux apres la panne | `state:durchfuehrung`
+//      cle du jour | une seule entree, un seul horodatage |
+//    | Notifications | 1 cloche pour Nadine, 0 pour Ali | cloche `einsatzleiter`
+//      / cloche Ali | « Abweichung Ist/Soll · Marek Nowak · +0:40 » ; Ali : rien |
+//    | Verlauf | 2 lignes | domaine `durchfuehrung` | saisie (akteur Marek)
+//      puis decision (akteur Nadine) |
+//
+//  MESURÉ EN SOURCE : `MaPlan#saveIst` (legacy/App.jsx) faisait `setIst(…)`
+//  puis `toast(…)`. Rien d'autre. Aucun `logEreignis` — la ligne « saisie
+//  (akteur Marek) » n'existait dans AUCUNE version. Aucun
+//  `notificationsRepository.sende` hors de la branche « mois clos » : la
+//  recherche `Abweichung Ist|ist_abweichung|Ist/Soll` sur tout `src/` rendait
+//  ZÉRO occurrence. Et le `ts` repartait à `new Date()` à CHAQUE envoi — le
+//  téléphone rallumé à 23:19 après la panne de 23:14 réécrivait la saisie de
+//  23:12 avec l'heure de la reconnexion : « un seul horodatage » perdu, en
+//  silence, sur le geste que le scénario joue exprès.
+//
+//  Trois manques, un seul fait : personne ne disait qu'une Ist-Zeit venait
+//  d'être annoncée. La différence, elle, était déjà calculée (`istAbweichung`,
+//  au-dessus) — elle restait dans la ligne de l'écran et n'allait ni au
+//  journal ni à la cloche de celle qui doit décider.
+//
+//  CE QUI EST POSÉ ICI EST LA PORTE, pas l'écran : une fonction pure qui dit
+//  si la saisie est un FAIT NEUF et ce qu'elle apprend. Elle ne refait PAS la
+//  règle de tolérance (`Math.abs(istN-e.net)<=tol`) : celle-ci vit chez son
+//  appelant, et la dupliquer ici recréerait exactement le défaut qu'on ferme.
+// ============================================================
+/**
+ * Une saisie d'Ist-Zeit : est-ce un fait NEUF, et que dit-il ?
+ *  `{ vorher: {von,bis}|null, plan: {von,bis}, ist: {von,bis} }` →
+ *  `{ neu, abw, vorherText, nachherText }`.
+ *  · `neu === false` — même von ET même bis qu'en magasin : le téléphone
+ *    rallumé renvoie la même chose. Ce n'est pas une seconde saisie, et
+ *    l'appelant ne doit ni réécrire l'horodatage, ni sonner, ni journaliser.
+ *  · `abw` — `istAbweichung` telle quelle, donc `null` tant que les quatre
+ *    heures ne sont pas là : on ne sonne pas « ±0:00 » de ce que personne
+ *    n'a saisi (P4).
+ */
+export function istMeldung({ vorher = null, plan = {}, ist = {} } = {}) {
+  // Un défaut de paramètre ne couvre PAS un `null` explicite — et `state:ist`
+  // en porte (une entrée effacée, un magasin à peine chargé). Le banc l'a
+  // mesuré sur cette porte même : même leçon que `weekEinsaetze` (« un champ
+  // manquant n'est pas une raison de tout éteindre »).
+  const I = ist || {}, P = plan || {}, V = vorher || {};
+  const von = clean(I.von), bis = clean(I.bis);
+  const altVon = clean(V.von), altBis = clean(V.bis);
+  return {
+    neu: !(altVon === von && altBis === bis),
+    abw: istAbweichung({ plan: P, ist: { von, bis } }),
+    vorherText: (altVon || altBis) ? `${altVon || "—"}–${altBis || "—"}` : null,
+    nachherText: `${von || "—"}–${bis || "—"}`,
+  };
+}
+
 /** Une personne au plan ou au réel :
  *  { name, funktion, anwesend, von, bis, fahrzeug } */
 const person = (p) => ({ name: clean(p && p.name), funktion: clean(p && p.funktion),

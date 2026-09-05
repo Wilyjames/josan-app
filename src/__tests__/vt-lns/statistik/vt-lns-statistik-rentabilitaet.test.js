@@ -5,10 +5,21 @@
 //   §13 — le Lohn arrive chez le Statistiker AGRÉGÉ PAR BAUSTELLE, et son
 //         total est EXACTEMENT celui du Lohn ;
 //   §14 — les quatre familles de Kosten remontent par leurs modules
-//         d'origine, sans perte ni doublon : 6.100 € · Kosten Gesamt 24.100 € ;
-//   §15 — B01 +9.000 (50,00 %) · B02 +5.800 (41,43 %) · B03 +2.100 (23,33 %) ;
-//   §16 — Kostenmodell : 3.000 € de Fremdleistung sur B03 → −900 € (−10,00 %),
-//         et la Defizit-Analyse (cinq postes) a un vrai cas à détecter.
+//         d'origine, sans perte ni doublon : 6.035 € · Kosten Gesamt 24.035 € ;
+//   §15 — B01 +9.025 (50,14 %) · B02 +5.800 (41,43 %) · B03 +2.140 (23,78 %) ;
+//   §16 — Kostenmodell : 3.000 € de Fremdleistung sur B03 → −860 € (−9,56 %),
+//         et la Defizit-Analyse (six postes) a un vrai cas à détecter.
+//
+//  LES CHIFFRES DU CAHIER ET CEUX D'ICI : le cahier écrit 6.100 / 24.100 /
+//  +9.000 (50,00 %) / +2.100 (23,33 %) / −900 (−10,00 %). Deux Befunde réparés
+//  le 05.09 au soir les déplacent, et chacun se lit séparément :
+//   · LNS-001 — l'Erlös d'une Rechnung se répartit au centime près (les sept
+//     centimes de 41.000,07 € sont refermés) ;
+//   · LNS-009 — le chantier porte le Tankbeleg CONTRÔLÉ, pas l'avance : 65,00 €
+//     (25,00 sur B01, 40,00 sur B03) sont rentrés en caisse par la Lohnart 2000
+//     et ne sont plus facturés une seconde fois au chantier.
+//  Les deux lectures sont nommées dans ORAKEL.json (abweichungen A4) et les
+//  valeurs mesurées AVANT réparation dans VT-LNS-BILANZ-2026-09-05.md §1 et §3.
 //
 //  À BLANC. Aucune sonde, aucun navigateur, aucun serveur, aucune base : le
 //  monde vit dans MEM (`weltBauen`), le calendrier des deux mois est rejoué
@@ -25,6 +36,10 @@
 //  UN DÉFAUT TROUVÉ garde son assertion et se déclare `it.fails` : vert tant
 //  que le défaut est là, rouge le jour où quelqu'un le répare. Les lignes
 //  correspondantes sont dans docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl.
+//  Le 05.09 au soir, LNS-007, LNS-009 et LNS-010 ont été réparés : leurs bancs
+//  ont perdu le `.fails` et gardé l'assertion — c'est la preuve. Les bancs
+//  voisins qui épinglaient la mesure d'avant ne se sont pas désarmés : ils se
+//  sont RESSERRÉS sur ce qui l'a remplacée, en citant le Befund.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { vi } from "vitest";
@@ -229,17 +244,24 @@ describe("§13 · le Lohn arrive agrégé par Baustelle, au centime", () => {
 //  ② §14 — LES QUATRE FAMILLES DE KOSTEN
 // ============================================================
 describe("§14 · les quatre familles arrivent par leurs modules, sans perte ni doublon", () => {
-  it("Kraftstoff 1.800 · Material 1.600 · Unterkunft 1.700 · Autres 1.000 — 6.100 €", () => {
+  it("Kraftstoff 1.735 · Material 1.600 · Unterkunft 1.700 · Autres 1.000 — 6.035 €", () => {
+    // 05.09.2026 · BEFUND LNS-009 RÉPARÉ — LE BANC SE RESSERRE SUR L'ARGENT
+    // RÉELLEMENT SORTI. Le cahier §14 chiffre le carburant à 1.800,00 € parce
+    // qu'il compte l'AVANCE libérée ; depuis la réparation, le chantier porte
+    // le Tankbeleg CONTRÔLÉ — NW01 a dépensé 75,00 € des 100,00 € reçus, NW03
+    // 60,00 € : 65,00 € de moins, et ces 65,00 € sont rentrés en caisse par la
+    // Lohnart 2000 du même mois (les porter au chantier les compterait deux
+    // fois). Les deux lectures sont nommées dans ORAKEL.json (abweichungen A4).
     const je = {};
     for (const kp of W.kostenPositionen) je[kp.kategorie] = E2((je[kp.kategorie] || 0) + (+kp.betrag || 0));
-    expect(je.kraftstoff).toBe(1800);
+    expect(je.kraftstoff, "l'avance 1.800,00 € moins 65,00 € rendus").toBe(1735);
     expect(je.material).toBe(1600);
     expect(je.unterkunft).toBe(1700);
     expect(je.fremdleistung).toBe(1000);
-    expect(E2(Object.values(je).reduce((s, x) => s + x, 0))).toBe(6100);
-    // …et la Rentabilität les retrouve tous : Kosten Gesamt − Lohn = 6.100 €.
-    expect(E2(W.rent.summe.kosten - W.rent.summe.lohn)).toBe(6100);
-    expect(E2(W.rent.summe.kosten), "Kosten Gesamt du cahier §14").toBe(24100);
+    expect(E2(Object.values(je).reduce((s, x) => s + x, 0))).toBe(6035);
+    // …et la Rentabilität les retrouve tous : Kosten Gesamt − Lohn = 6.035 €.
+    expect(E2(W.rent.summe.kosten - W.rent.summe.lohn)).toBe(6035);
+    expect(E2(W.rent.summe.kosten), "Kosten Gesamt (cahier §14 : 24.100 − 65)").toBe(24035);
   });
 
   it("chaque famille NOMME son module d'origine", () => {
@@ -290,7 +312,14 @@ describe("§14 · les quatre familles arrivent par leurs modules, sans perte ni 
       expect(E2(z.unterkunft), `${key} unterkunft (poste S59)`).toBe(je("unterkunft"));
     }
     expect(E2(W.rent.summe.unterkunft)).toBe(1700);
-    expect(E2(W.rent.summe.kfz), "le reste de Sonstige, cahier S59").toBe(1000);
+    // BEFUND LNS-007 : « Kfz » ne porte plus que le PARC — et ce monde n'a pas
+    // un euro de véhicule. Les 1.000,00 € de Fremdleistung se lisent sous leur
+    // propre poste, « Sonstige », au lieu d'être facturés au parc.
+    expect(E2(W.rent.summe.kfz), "aucun véhicule dans ce monde").toBe(0);
+    expect(E2(W.rent.summe.sonstigeRest), "le reste de Sonstige, sous son nom").toBe(1000);
+    expect(E2(W.rent.summe.unterkunft + W.rent.summe.kfz + W.rent.summe.sonstigeRest),
+      "et les trois sous-totaux font la colonne Sonstige de la Rentabilität")
+      .toBe(E2(W.rent.summe.sonstige));
   });
 });
 
@@ -298,10 +327,13 @@ describe("§14 · les quatre familles arrivent par leurs modules, sans perte ni 
 //  ③ §15 — LE RÉSULTAT
 // ============================================================
 describe("§15 · Erlös − Kosten = Ergebnis, et la marge", () => {
-  it("les Kosten tombent au centime : 9.000 · 8.200 · 6.900", () => {
-    expect(E2(zeile(W.rent, "NW-B01").kosten)).toBe(9000);
+  it("les Kosten tombent au centime : 8.975 · 8.200 · 6.860", () => {
+    // Cahier §15 : 9.000 / 8.200 / 6.900. Les 65,00 € d'écart sont ceux de
+    // LNS-009 (le Tankbeleg contrôlé au lieu de l'avance) : −25,00 € sur B01,
+    // −40,00 € sur B03, B02 immobile. Voir ORAKEL.json, abweichungen A4.
+    expect(E2(zeile(W.rent, "NW-B01").kosten)).toBe(8975);
     expect(E2(zeile(W.rent, "NW-B02").kosten)).toBe(8200);
-    expect(E2(zeile(W.rent, "NW-B03").kosten)).toBe(6900);
+    expect(E2(zeile(W.rent, "NW-B03").kosten)).toBe(6860);
     for (const key of KEYS) {
       const z = zeile(W.rent, key);
       expect(E2(z.lohn + z.kraftstoff + z.material + z.sonstige + z.pauschalUmlage),
@@ -320,13 +352,16 @@ describe("§15 · Erlös − Kosten = Ergebnis, et la marge", () => {
     }
     // Le champ `marge` de la maison porte UNE décimale ; le cahier en écrit
     // deux. Les deux lectures du même quotient, donc, et elles concordent.
-    expect(zeile(W.rent, "NW-B01").marge).toBe(50);
+    // Cahier §15 : 50,00 / 41,43 / 23,33 %. B01 et B03 gagnent les 65,00 € que
+    // LNS-009 a rendus à la caisse (Kosten 8.975 et 6.860) ; B02, intouchée,
+    // tombe toujours au centième de point sur le chiffre du cahier.
+    expect(zeile(W.rent, "NW-B01").marge).toBe(50.1);
     expect(zeile(W.rent, "NW-B02").marge).toBe(41.4);
-    expect(zeile(W.rent, "NW-B03").marge).toBe(23.3);
+    expect(zeile(W.rent, "NW-B03").marge).toBe(23.8);
     const genau = (z) => E2((z.gewinn / z.erloes) * 100);
-    expect(genau(zeile(W.rent, "NW-B01")), "cahier : 50,00 %").toBe(50);
+    expect(genau(zeile(W.rent, "NW-B01")), "cahier 50,00 % + 25,00 € rendus").toBe(50.14);
     expect(genau(zeile(W.rent, "NW-B02")), "cahier : 41,43 %").toBe(41.43);
-    expect(genau(zeile(W.rent, "NW-B03")), "cahier : 23,33 %").toBe(23.33);
+    expect(genau(zeile(W.rent, "NW-B03")), "cahier 23,33 % + 40,00 € rendus").toBe(23.78);
   });
 
   it("le pied du tableau résume les trois lignes, sans un centime de plus", () => {
@@ -373,39 +408,50 @@ describe("§16 · 3.000 € de Fremdleistung font basculer B03", () => {
     mit = rentabilitaet();
   });
 
-  it("B03 : 9.900 € de Kosten, −900 € de résultat, −10,00 % de marge", () => {
+  it("B03 : 9.860 € de Kosten, −860 € de résultat, −9,6 % de marge", () => {
     const z = zeile(mit, "NW-B03");
-    expect(E2(z.kosten), "6.900 + 3.000").toBe(9900);
+    expect(E2(z.kosten), "6.860 + 3.000").toBe(9860);
     expect(z.defizit, "rentable → déficitaire").toBe(true);
-    expect(z.marge, "cahier §16 : −10 %").toBe(-10);
-    expect(E2(z.gewinn), "…et le résultat est bien Erlös − Kosten").toBe(E2(z.erloes - 9900));
+    expect(z.marge, "cahier §16 : −10 % ; ici −9,6 (LNS-009)").toBe(-9.6);
+    expect(E2(z.gewinn), "…et le résultat est bien Erlös − Kosten").toBe(E2(z.erloes - 9860));
     expect(mit.summe.defizitaer).toBe(1);
     // Les deux autres n'ont pas bougé d'un centime.
-    expect(E2(zeile(mit, "NW-B01").kosten)).toBe(9000);
+    expect(E2(zeile(mit, "NW-B01").kosten)).toBe(8975);
     expect(E2(zeile(mit, "NW-B02").kosten)).toBe(8200);
-    // Le cahier écrit −900,00 € ; l'app rend −899,93 €. L'écart n'est pas dans
-    // les Kosten (exactes) mais dans l'Erlös — c'est LNS-001, déjà épinglé.
-    expect(E2(z.gewinn)).toBe(-899.93);
-    expect(E2(z.erloes - 9000), "les 7 centimes viennent de l'Erlös").toBe(E2(z.gewinn + 900));
+    // Le cahier écrit −900,00 €. Deux Befunde réparés déplacent ce chiffre, et
+    // chacun se lit séparément : LNS-001 a refermé les 7 centimes de l'Erlös
+    // (9.000,07 → 9.000,00), LNS-009 a rendu 40,00 € de carburant jamais
+    // dépensé. −900,00 + 0,07 − 0,07 + 40,00 = −860,00 €.
+    expect(E2(z.erloes), "l'Erlös est celui de la Rechnung, au centime").toBe(9000);
+    expect(E2(z.gewinn)).toBe(-860);
+    expect(E2(z.gewinn + 900), "les 40,00 € du Tankbeleg contrôlé de NW03").toBe(40);
   });
 
-  it("la Defizit-Analyse DÉTECTE B03 et décompose ses cinq postes", () => {
+  it("la Defizit-Analyse DÉTECTE B03 et décompose ses postes, chacun NOMMÉ", () => {
     const a = defizitAnalyse(zeile(mit, "NW-B03"), mit.zeilen);
     expect(a.defizit).toBe(true);
-    expect(a.fehlbetrag).toBe(899.93);
+    expect(a.fehlbetrag).toBe(860);
     expect(a.posten.map((p) => p.key).sort()).toEqual(POSTEN.map((p) => p.key).sort());
-    // S59 : la somme des cinq postes EST le total des Kosten — rien ne se perd
+    // S59 : la somme des postes EST le total des Kosten — rien ne se perd
     // entre la Rentabilität et la Defizit-Analyse.
-    expect(E2(a.posten.reduce((s, p) => s + p.wert, 0))).toBe(9900);
+    expect(E2(a.posten.reduce((s, p) => s + p.wert, 0))).toBe(9860);
     const je = Object.fromEntries(a.posten.map((p) => [p.key, p.wert]));
     expect(je.lohn).toBe(4000);
     expect(je.unterkunft).toBe(1000);
-    expect(je.kraftstoff).toBe(600);
+    expect(je.kraftstoff, "le Tankbeleg contrôlé, LNS-009").toBe(560);
     expect(je.material).toBe(800);
-    expect(je.kfz, "1.500 de Fremdleistung + les 3.000 du test").toBe(3500);
-    // …et elle donne un levier chiffré, le plus lourd d'abord.
+    // BEFUND LNS-007 : 500,00 € de Fremdleistung + les 3.000,00 € du test ne
+    // sont PAS du parc. Le poste Kfz de ce chantier est vide, et il le dit.
+    expect(je.kfz, "pas un euro de véhicule sur B03").toBe(0);
+    expect(je.sonstige, "500 de Fremdleistung + les 3.000 du test").toBe(3500);
+    // …et elle donne un levier chiffré, le plus lourd d'abord — qui NOMME la
+    // catégorie qui a creusé le trou.
     expect(a.massnahmen.length).toBeGreaterThan(0);
     expect(a.massnahmen[0].betrag).toBe(3250);
+    expect(a.massnahmen[0].hebel).toBe("posten_sonstige");
+    expect(a.massnahmen[0].quelle).toBe("fremdleistung");
+    expect(a.massnahmen[0].text, "le Statistiker lit le mot, pas seulement le poste")
+      .toMatch(/Fremdleistung/);
   });
 
   it("la position TEMPORAIRE s'en va, et le monde revient exactement", async () => {
@@ -419,21 +465,26 @@ describe("§16 · 3.000 € de Fremdleistung font basculer B03", () => {
     for (const key of KEYS)
       expect(E2(zeile(W.rent, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
     expect(W.rent.summe.defizitaer).toBe(0);
-    expect(E2(W.rent.summe.kosten)).toBe(24100);
+    expect(E2(W.rent.summe.kosten)).toBe(24035);
   });
 });
 
 // ============================================================
-//  LES BEFUNDE — l'attendu est GARDÉ, le banc se déclare `it.fails`.
+//  LES BEFUNDE — l'attendu est GARDÉ. Les trois de ce territoire (LNS-007,
+//  LNS-009, LNS-010) ont été réparés le 05.09 au soir : le `.fails` est tombé,
+//  l'assertion est restée telle quelle, et le banc voisin de chacun s'est
+//  resserré sur la mesure qui a remplacé l'ancienne.
 // ============================================================
 describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
-  it.fails("BEFUND LNS-007 — la Defizit-Analyse ne NOMME pas la position qui a creusé le trou", async () => {
+  it("BEFUND LNS-007 — la Defizit-Analyse ne NOMME pas la position qui a creusé le trou", async () => {
     // Cahier §16 : « la Defizit-Analyse doit avoir un vrai cas à détecter »,
     // et le Wortlaut §20 lui demande « un ensemble de mesures et de chiffres
-    // qui lui permette de treffen cet entscheidung ». Elle détecte le déficit
-    // (899,93 €) — mais elle range les 3.000 € de sous-traitance sous le poste
-    // « Kfz » (`defizitPosten` : tout ce qui n'est ni material, ni kraftstoff,
-    // ni unterkunft y tombe) et aucun de ses champs ne dit d'où vient l'argent.
+    // qui lui permette de treffen cet entscheidung ». Elle détectait le déficit
+    // — mais elle rangeait les 3.000 € de sous-traitance sous le poste « Kfz »
+    // (`defizitPosten` rendait « kfz » pour tout ce qui n'était ni material, ni
+    // kraftstoff, ni unterkunft) et aucun de ses champs ne disait d'où venait
+    // l'argent. RÉPARÉ le 05.09 au soir ; l'assertion de l'attendu n'a pas
+    // bougé d'un caractère.
     // Attendu : le Statistiker peut lire, dans l'analyse, ce qui a coûté.
     const pos = await alsAkteur(AKTEURE.statistiker, () => statistikRepository.eigeneKostenSpeichern({
       kategorie: "fremdleistung", bezeichnung: DATENSATZ.fremdleistung_test.bezeichnung,
@@ -452,7 +503,7 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     }
   });
 
-  it("…et voici ce que l'analyse dit à sa place : « Kfz », le poste du parc", async () => {
+  it("…et le levier s'adresse enfin à la bonne Abteilung : « Sonstige », et le mot Fremdleistung", async () => {
     const pos = await alsAkteur(AKTEURE.statistiker, () => statistikRepository.eigeneKostenSpeichern({
       kategorie: "fremdleistung", bezeichnung: DATENSATZ.fremdleistung_test.bezeichnung,
       betrag: 3000, datum: "2026-10-31", baustelle: baustelleName("NW-B03"),
@@ -461,11 +512,21 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     try {
       await kostenPositionenLesen();
       const r = rentabilitaet();
+      // RESSERRÉ (BEFUND LNS-007, réparé le 05.09 au soir). Ce banc gardait la
+      // mesure d'avant : `posten_kfz`, « Kfz liegt 1300 % über dem Median —
+      // Senkung um 3.250,00 € », sur un chantier où pas un euro de véhicule
+      // n'existe, et pas une occurrence de « Fremdleistung » dans toute
+      // l'analyse. Il garde maintenant ce qui l'a remplacé : le MÊME euro
+      // (3.250,00 €), sous le poste qui le porte vraiment, et le libellé qui
+      // envoie chez le bon interlocuteur.
       const a = defizitAnalyse(zeile(r, "NW-B03"), r.zeilen);
-      expect(a.massnahmen[0].hebel).toBe("posten_kfz");
-      expect(a.massnahmen[0].text).toMatch(/^Kfz /);
-      expect(JSON.stringify(a)).not.toMatch(/Fremdleistung/i);
-      // Le poste Kfz de B03 ne porte pourtant AUCUN euro de véhicule.
+      expect(a.massnahmen[0].betrag, "le levier ne change pas de montant").toBe(3250);
+      expect(a.massnahmen[0].hebel).toBe("posten_sonstige");
+      expect(a.massnahmen[0].text).toMatch(/^Sonstige /);
+      expect(a.massnahmen[0].quelle).toBe("fremdleistung");
+      expect(JSON.stringify(a), "l'analyse NOMME la catégorie").toMatch(/Fremdleistung/i);
+      // Le poste Kfz de B03 est vide, et ce monde n'a AUCUN euro de véhicule.
+      expect(a.posten.find((p) => p.key === "kfz").wert).toBe(0);
       expect(W.kostenPositionen.some((k) => /fuhrpark|steuern|leasing/.test(String(k.kategorie)))).toBe(false);
     } finally {
       await alsAkteur(AKTEURE.statistiker, () => statistikRepository.eigeneKostenLoeschen(
@@ -475,14 +536,21 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     }
   });
 
-  it.fails("BEFUND LNS-009 — le Tankbeleg contrôlé ne redescend jamais au chantier", async () => {
+  it("BEFUND LNS-009 — le Tankbeleg contrôlé ne redescend jamais au chantier", async () => {
     // `kostenAusKraftstoff` promet dans son en-tête « l'argent réellement
     // sorti, pas l'estimation », et lit `betragDerAnfrage` — l'AVANCE libérée.
     // Le monde a joué la chaîne entière (Anfrage → Freigabe 100,00 → Beleg
     // → Prüfung → Lohnabzug) : l'homme n'a dépensé que 75,00 € (60,00 € sur
     // B03) et a rendu la différence par la Lohnart 2000 du mois. Le chantier,
-    // lui, reste chargé des 100,00 €.
-    // Attendu : le chantier porte ce que la maison a réellement dépensé.
+    // lui, restait chargé des 100,00 €. RÉPARÉ le 05.09 au soir (décision de
+    // Wilfrid : « le montant CONTRÔLÉ descend au chantier ; sans Beleg
+    // contrôlé, l'avance reste la valeur provisoire et le dit »).
+    // Attendu : le chantier porte ce que la maison a réellement dépensé —
+    // « l'avance MOINS ce que le Mitarbeiter a rendu », mot pour mot. Seule
+    // l'ANCRE de l'avance a changé de source : elle était lue dans l'oracle
+    // (qui portait alors 500,00 / 700,00 / 600,00), elle se lit maintenant sur
+    // la position elle-même (`vorschuss`, que la réparation y a posé) — sans
+    // quoi le banc soustrairait les 65,00 € une seconde fois.
     const abz = [...await kraftstoffRepository.lohnabzuege("2026-09"),
       ...await kraftstoffRepository.lohnabzuege("2026-10")]
       .filter((a) => a.status === "bestaetigt");
@@ -491,12 +559,20 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
       for (const a of m.abzuege || [])
         if (a.art === "kraftstoff" && abz.some((x) => x.maId === m.id && +x.betrag === a.betrag))
           zurueck[a.baustelle] += a.betrag;
-    for (const key of KEYS)
+    const vorschussJe = (key) => E2(W.kostenPositionen
+      .filter((k) => k.kategorie === "kraftstoff" && k.baustelle === baustelleName(key))
+      .reduce((s, k) => s + (+k.vorschuss || 0), 0));
+    expect([vorschussJe("NW-B01"), vorschussJe("NW-B02"), vorschussJe("NW-B03")],
+      "l'avance libérée, celle du cahier §14").toEqual([500, 700, 600]);
+    for (const key of KEYS) {
       expect(E2(zeile(W.rent, key).kraftstoff), key)
-        .toBe(E2(ORAKEL.statistik[key].kraftstoff - zurueck[key]));
+        .toBe(E2(vorschussJe(key) - zurueck[key]));
+      expect(E2(zeile(W.rent, key).kraftstoff), `${key} · oracle`)
+        .toBe(ORAKEL.statistik[key].kraftstoff);
+    }
   });
 
-  it("…et voici la mesure : 65,00 € portés par deux chantiers et rendus par la paie", async () => {
+  it("…et les 65,00 € ne sont plus facturés deux fois : le chantier porte le Beleg, la paie le reste", async () => {
     // Ce que la chaîne du carburant dit, pièce par pièce.
     const gelesen = {};
     for (const m of DATENSATZ.mitarbeiter) {
@@ -513,22 +589,42 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     const abz = await kraftstoffRepository.lohnabzuege("2026-09");
     expect(E2(abz.reduce((s, a) => s + (+a.betrag || 0), 0))).toBe(65);
     expect(abz.map((a) => a.status)).toEqual(["bestaetigt", "bestaetigt"]);
-    // Pendant ce temps la position de coût, elle, porte l'avance entière.
+    // RESSERRÉ (BEFUND LNS-009, réparé le 05.09 au soir). Ce banc gardait la
+    // mesure d'avant : 500,00 € portés par B01 et 600,00 € par B03, c'est-à-dire
+    // l'avance entière, et 1.800,00 € au pied pour 1.735,00 € réellement sortis.
+    // Il garde maintenant ce qui l'a remplacé — et le fait que la position DIT
+    // d'où vient son chiffre : sans quoi « 75,00 € » ne se distinguerait pas
+    // d'une avance de 75,00 €.
     const je = (key) => E2(W.kostenPositionen
       .filter((k) => k.kategorie === "kraftstoff" && k.baustelle === baustelleName(key))
       .reduce((s, k) => s + (+k.betrag || 0), 0));
-    expect(je("NW-B01"), "400 (Anfrage) + 100 (avance) au lieu de 400 + 75").toBe(500);
-    expect(je("NW-B03"), "500 + 100 au lieu de 500 + 60").toBe(600);
-    expect(E2(W.rent.summe.kraftstoff), "1.800,00 € pour 1.735,00 € sortis").toBe(1800);
+    expect(je("NW-B01"), "400 (Anfrage) + 75 (Beleg contrôlé), plus l'avance").toBe(475);
+    expect(je("NW-B03"), "500 + 60").toBe(560);
+    expect(E2(W.rent.summe.kraftstoff), "1.735,00 € sortis, et 1.735,00 € portés").toBe(1735);
+    expect(E2(je("NW-B01") + je("NW-B02") + je("NW-B03") + 65),
+      "les 65,00 € manquants sont ceux que la paie a repris").toBe(1800);
+    // La position contrôlée porte sa provenance ; celles qui ne le sont pas
+    // restent des avances et le disent.
+    const kontrolliert = W.kostenPositionen.filter((k) => k.kategorie === "kraftstoff" && !k.vorlaeufig);
+    expect(kontrolliert).toHaveLength(2);
+    for (const k of kontrolliert) {
+      expect(k.vorschuss, k.id).toBe(100);
+      expect(k.betrag, k.id).toBe(k.belegBetrag);
+      expect(E2(k.belegDifferenz), k.id).toBe(E2(k.belegBetrag - k.vorschuss));
+      expect(k.bezeichnung, k.id).not.toMatch(/Vorschuss/);
+    }
+    for (const k of W.kostenPositionen.filter((x) => x.kategorie === "kraftstoff" && x.vorlaeufig))
+      expect(k.bezeichnung, k.id).toMatch(/\(Vorschuss\)$/);
   });
 
-  it.fails("BEFUND LNS-010 — le Kosten-Inventar annonce « pauschal » ce que le moteur met en direct", () => {
+  it("BEFUND LNS-010 — le Kosten-Inventar annonce « pauschal » ce que le moteur met en direct", () => {
     // Le panneau du Wortlaut (26/27) promet de dire « ce que chaque euro va
     // devenir » et le n°85 lui a imposé de compter les mêmes euros que le
     // moteur. Il rend pourtant la règle de la CATÉGORIE (`kostenmodell`) sans
     // voir que `wirkungFuer` fait gagner « le plus précis » : une position qui
     // nomme sa Baustelle part en direct. `eigeneRegel`, le compteur prévu pour
-    // dire « celles-ci échappent au modèle », ne regarde que `kp.wirkung`.
+    // dire « celles-ci échappent au modèle », ne regardait que `kp.wirkung`.
+    // RÉPARÉ le 05.09 au soir ; l'assertion de l'attendu n'a pas bougé.
     // Attendu : la règle annoncée est celle qui s'applique vraiment.
     const modell = kostenmodell(W.stat.einstellungen);
     const inv = kostenInventar({ kostenPositionen: W.kostenPositionen,
@@ -542,18 +638,37 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     }
   });
 
-  it("…et voici l'écart : 4.500,00 € annoncés « pauschal », 0,00 € pauschalisé", () => {
+  it("…et l'écart est refermé : 0,00 € annoncé « pauschal », 0,00 € pauschalisé", () => {
+    // RESSERRÉ (BEFUND LNS-010, réparé le 05.09 au soir). Ce banc gardait la
+    // mesure d'avant : 4.500,00 € (Kraftstoff 1.800 · Unterkunft 1.700 ·
+    // Fremdleistung 1.000) annoncés « Pauschal auf alle Baustellen (nach
+    // Einsatztagen) », `eigeneRegel: 0` sur les trois, et 0,00 € de
+    // Pauschal-Umlage dans le moteur. Le Statistiker qui réglait une de ces
+    // catégories croyait déplacer des milliers d'euros ; rien ne bougeait.
+    // Il garde maintenant l'accord : le panneau ne promet plus rien que le
+    // moteur ne fasse — et il NOMME le réglage qu'il contredit (`modellWirkung`
+    // reste lisible, sinon on ne saurait plus que la catégorie est réglée
+    // « pauschal » et qu'aucune position ne s'en sert).
     const modell = kostenmodell(W.stat.einstellungen);
     const inv = kostenInventar({ kostenPositionen: W.kostenPositionen,
       einstellungen: W.stat.einstellungen, periode: "jahr", ankerIso: ANKER })
       .filter((x) => x.anzahl > 0);
-    const angekuendigt = inv.filter((z) => z.wirkung.startsWith("pauschal"));
-    expect(angekuendigt.map((z) => z.kategorie).sort())
-      .toEqual(["fremdleistung", "kraftstoff", "unterkunft"]);
-    expect(E2(angekuendigt.reduce((s, z) => s + z.summe, 0))).toBe(4500);
-    // Aucune de ces positions n'échappe au modèle SELON LE PANNEAU…
-    for (const z of angekuendigt) expect(z.eigeneRegel, z.kategorie).toBe(0);
-    // …et pourtant TOUTES partent en direct dans le moteur.
+    expect(inv.filter((z) => z.wirkung.startsWith("pauschal")), "plus rien d'annoncé pauschal")
+      .toEqual([]);
+    // Les trois catégories qui mentaient sont toujours là, toujours réglées
+    // « pauschal_tage » dans le modèle — et chacune dit que ses positions y
+    // échappent, toutes autant qu'elles sont.
+    const jeKat = Object.fromEntries(inv.map((z) => [z.kategorie, z]));
+    for (const kat of ["fremdleistung", "kraftstoff", "unterkunft"]) {
+      expect(jeKat[kat].wirkung, `${kat} · ce qui arrive vraiment`).toBe("direkt");
+      expect(jeKat[kat].modellWirkung, `${kat} · le réglage de la catégorie`).toBe("pauschal_tage");
+      expect(jeKat[kat].eigeneRegel, `${kat} · celles qui échappent au modèle`)
+        .toBe(jeKat[kat].anzahl);
+      expect(jeKat[kat].gemischt, `${kat} · unanimes, donc pas de mélange`).toBe(false);
+    }
+    expect(E2(["fremdleistung", "kraftstoff", "unterkunft"]
+      .reduce((s, k) => s + jeKat[k].summe, 0)), "les mêmes euros qu'avant").toBe(4435);
+    // …et TOUTES partent bien en direct dans le moteur.
     for (const kp of W.kostenPositionen) expect(wirkungFuer(kp, modell), kp.id).toBe("direkt");
     expect(W.rent.pauschal.gesamt, "pas un centime de Pauschal-Umlage").toBe(0);
   });

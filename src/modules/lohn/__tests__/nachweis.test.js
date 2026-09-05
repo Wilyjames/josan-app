@@ -178,7 +178,16 @@ describe("le VMA — dû à partir de 8 h nettes, au taux réglé", () => {
       einsaetze: [einsatz({ von: "06:00", bis: "18:00", net: 660, uhrzeit: "06:00-18:00" })] });
     expect(n.zeilen[0].vma).toBe(14);
     expect(n.lohnkosten.vma).toBe(14);
-    expect(n.lohnkosten.gesamt).toBe(n.lohnkosten.stdUndZulagen + 14);
+    // 05.09.2026 · BEFUND LNS-005 — LE TOTAL NE COMPTE PLUS CE QUE LA PAIE NE
+    // VERSE PAS. Le régime par défaut de la maison est « hinweis » : la ligne
+    // VMA s'imprime (14,00 €, un jour) et « Lohnkosten-Gesamt » s'arrête aux
+    // heures et aux majorations. Le jour où la maison choisit « auszahlung »
+    // (onglet Konditionen), le VMA devient une Lohnart de paie ET entre dans
+    // ce total — les deux régimes sont mesurés dans
+    // `agenten-lns-005-vma-modus-*.test.js`.
+    expect(n.lohnkosten.vmaHinweis, "défaut de la maison : imprimé, pas versé").toBe(true);
+    expect(n.lohnkosten.vmaAusgezahlt).toBe(0);
+    expect(n.lohnkosten.gesamt).toBe(n.lohnkosten.stdUndZulagen);
   });
 
   it("une catégorie (Urlaub) n'ouvre jamais un VMA", () => {
@@ -388,9 +397,15 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     expect(n.kopf.monat).toBe("2026-08");
     expect(n.kopf.jahr).toBe("2026");
     expect(n.kopf.standArbeitsvertrag).toContain("Teilzeit 80");
-    // Gesamtlohn (Ges. Lohn Stunden) : Einsätze 15,5 + UP/Urlaub/Feiertag 24
-    // — le Krank ne compte PAS (Teilzeit, n°64), il reste documenté.
-    expect(n.kopf.gesLohnStunden).toBe(39.5);
+    // Grundlohn (Stunden) : Einsätze 15,5 + UP/Urlaub/Feiertag 24 — le Krank ne
+    // compte PAS (Teilzeit, n°64), il reste documenté.
+    expect(n.kopf.grundlohnStunden).toBe(39.5);
+    // 05.09.2026 · BEFUND LNS-N01 — « Ges. Lohn (Stunden) » recopiait le
+    // premier compteur ; il porte désormais le total que le décodage du gabarit
+    // lui donne, mot pour mot (docs/VORLAGE-NACHWEIS.md §5) : Grundlohn-Stunden
+    // + Zus.-Stunden — ici les 8 h du code 250, qui portent un Funktionszusatz.
+    expect(n.kopf.zusLohnkStunden).toBe(8);
+    expect(n.kopf.gesLohnStunden).toBe(47.5);
   });
 
   it("② la ligne journalière : Tag, Datum, Funktion, von, bis, Pause, Stunden, ÜZ/NZ/SZ/FZ, Baustelle, VMA", () => {
@@ -448,8 +463,11 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
 
   it("⑥ les Lohnkosten : Stunden und Zulagen, VMA, Gesamt", () => {
     expect(n.lohnkosten.stdUndZulagen, "39,5 × 15 + 8 × 1").toBe(600.5);
-    expect(n.lohnkosten.vma).toBe(14);
-    expect(n.lohnkosten.gesamt).toBe(614.5);
+    expect(n.lohnkosten.vma, "la ligne s'imprime : un jour × 14,00 €").toBe(14);
+    // BEFUND LNS-005 : régime par défaut « hinweis » — le Gesamt s'arrête aux
+    // heures et aux majorations, parce que ces 14,00 € ne sortent par aucune
+    // porte de la paie. C'était 614,50 € annoncés pour 600,50 € versés.
+    expect(n.lohnkosten.gesamt).toBe(600.5);
   });
 });
 

@@ -19,7 +19,7 @@ import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
+import { clean, euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
 // ligne d'un homme parti au milieu du mois survit ici comme au Lohn-Monat
@@ -27,8 +27,8 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // qu'elle était orpheline — ni le mot, ni le jour. `austrittsDatum` est la
 // seule source qui puisse encore le dire, la fiche ayant disparu.
 import { austrittsDatum } from "../../../lib/stammdaten.js";
-import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm } from "../../../lib/lohn.js";
+import { allEinsaetze, blockDays, FUNKTIONEN } from "../../../lib/woche.js";
+import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -68,7 +68,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText } from "../repository.js";
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText } from "../repository.js";
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js";
@@ -90,6 +90,10 @@ import {
   // 05.09.2026 (16 h) · DÉCISION 27 — les quatre autres portes trient de même,
   // refont leur total sur les lignes retenues, et portent la mention.
   freigabeVermerk, verlaufFreigabeAuswahl,
+  // 05.09.2026, confirmation KONF2 de S15 — l'identité qui porte la Freigabe
+  // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
+  // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
+  lohnFreigabeId,
 } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -112,10 +116,16 @@ const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 // Mitarbeiter) ; la règle vit ici, au module, pour qu'ils ne puissent pas en
 // avoir deux. À défaut d'un id au Stammdaten, la clé de nom sert — c'est déjà
 // l'identité que le tableau du mois emploie pour les catégories.
-const lohnMaId = (sd, name) => {
-  const m = ((sd && sd.mitarbeiter) || []).find((x) => gleicherName(x.name, name));
-  return (m && (m.id || m.maId)) || namensSchluessel(name);
-};
+//
+// 05.09.2026, CONFIRMATION KONF2 DE S15 — ELLE NE CHERCHAIT QUE DANS
+// `sd.mitarbeiter`. Un homme retiré pendant l'export perdait donc la Freigabe
+// qu'on lui avait donnée la veille, et les cinq portes l'écartaient : CSV et
+// DATEV du 2e tirage sans une seule ligne d'homme, « teilweise — 0 von 1
+// freigegeben ». La règle a DÉMÉNAGÉ à côté du tri qui la consomme
+// (`logic.js#lohnFreigabeId`) et passe par la porte unique de la paie
+// (`lohnStamm`) ; l'écran ne garde ici que son nom local, pour que les quatre
+// appels d'en dessous restent mot pour mot les mêmes.
+const lohnMaId = (sd, name) => lohnFreigabeId(sd, name);
 /** n°113 — un seul signe moins dans une colonne de paie.
  *  `euro()` rend le trait d'union ASCII, et la retenue voisine portait le
  *  vrai signe « − » (U+2212) : deux caractères pour la même idée, côte à
@@ -236,7 +246,12 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {} }) {
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {},
+  // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
+  // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
+  // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
+  // dans ce corps, et c'est bien : ce composant n'a pas à relire le plan.
+  nachweisTage = [] }) {
   // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
@@ -347,8 +362,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
-    offeneKlaerungen: offeneKlaerungen.length }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen]);
+    offeneKlaerungen: offeneKlaerungen.length, nachweisTage }),
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage]);
 
   const vormonat = useMemo(() => (mi > 0 ? monate[mi - 1] : null), [monate, mi]);
   const vormonatBrutto = useMemo(() => (vormonat
@@ -368,11 +383,40 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     }
     return map;
   }, [kategorienJeMa]);
+  // ============================================================
+  //  05.09.2026 · S24 (CONFIRMATION KONF2) — SUR LA MÊME LIGNE, LA FREIGABE
+  //  RECONNAISSAIT L'HOMME ET LE CADENAS RECONNAISSAIT SON NOM.
+  //
+  //  Le prop `frei` de la ligne demande `istFreigegeben(…, maIdVon(…))` —
+  //  l'IDENTITÉ, parce que « deux "Müller" ne partagent pas une Freigabe »
+  //  (décision 27, `lohnFreigabeId`). Le prop `dokSperre`, posé le lendemain,
+  //  interrogeait la MÊME ligne sous le NOM BRUT : carte indexée `x.name`.
+  //
+  //  DEUX CONSÉQUENCES, toutes deux sur de l'argent :
+  //   (a) COLLISION. Deux hommes du même nom n'ont qu'UNE entrée dans la
+  //       carte — la seconde écrase la première. Celui dont le dossier est
+  //       propre porte alors le 🔒 de l'autre, et son clic « Lohn freigeben »
+  //       est refusé À L'ÉCRAN, avec des documents qui ne sont pas les siens,
+  //       alors que la porte (`dokumentSperre`, qui juge sur l'ID) l'aurait
+  //       laissé passer. Un refus qui nomme le mauvais dossier est pire qu'un
+  //       silence : il envoie la Lohnbuchhaltung chercher un papier qui
+  //       n'existe pas.
+  //   (b) n°321. Le voisin immédiat de la même ligne JSX
+  //       (`katsJeMa.get(namensSchluessel(A.name))`) passe par l'autorité du
+  //       nom depuis n°321 ; celui-ci ne passait par rien. Rien ne garantit
+  //       à long terme que la ligne de paie et les Stammdaten écrivent la
+  //       même graphie — c'est précisément ce que n°319/n°321 ont payé.
+  //
+  //  La carte est donc indexée par l'IDENTITÉ, la MÊME que la Freigabe
+  //  (`nichtPlanbar` rend déjà `x.id`), et relue par `maIdVon` — dont le
+  //  repli, pour un homme hors registre, est déjà `namensSchluessel`. Une
+  //  seule notion de « qui est cet homme » sur toute la ligne.
+  // ============================================================
   const lohnSperren = useMemo(() => {
     const vw = vwQ.data;
     if (!vw) return new Map();
     return new Map(nichtPlanbar(sd.mitarbeiter || [], vw.maDokumente, vw.dokumentTypen,
-      vw.maFunktionen, new Date(), sd).map((x) => [x.name, x.gruende]));
+      vw.maFunktionen, new Date(), sd).map((x) => [x.id, { name: x.name, gruende: x.gruende }]));
   }, [vwQ.data, sd]);
 
   // n°231 : la clôture du mois voyage avec les exports. MÊME queryKey que le
@@ -410,6 +454,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Verlauf du Mitarbeiter pose la même question (décision 27) — une seule
   // autorité pour une identité qui décide de l'argent.
   const maIdVon = (name) => lohnMaId(sd, name);
+  /** Les motifs du verrou documentaire pour CET homme — une seule autorité de
+   *  lecture pour les trois lecteurs (le pré-contrôle du clic, le bandeau du
+   *  haut, le jeton 🔒 de la ligne), et la MÊME identité que la Freigabe. */
+  const sperrGruende = (name) => {
+    const s = lohnSperren.get(maIdVon(name));
+    return s && s.gruende && s.gruende.length ? s.gruende : null;
+  };
   // ============================================================
   //  04.09.2026 — RÈGLE (1) DE WILFRID : LA FREIGABE SE DEMANDE (audit A1-1).
   //
@@ -428,8 +479,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     // pose pas une question dont la réponse « oui » ne peut que se cogner.
     // C'est l'écran qui s'épargne un pas, pas une seconde garde : le message
     // affiché EST celui de la porte, mot pour mot.
-    const gesperrt = lohnSperren.get(name);
-    if (gesperrt && gesperrt.length) {
+    const gesperrt = sperrGruende(name);
+    if (gesperrt) {
       toast && toast(lohnDokumentSperrText(name, gesperrt), "err");
       return;
     }
@@ -650,7 +701,20 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 le banc voisin `agenten-r01-monatstab-freier-bezeichner` ②
                 interdit le mot `data` nu dans tout le corps de `MonatTab`
                 (une ligne y avait emprunté le prop du composant voisin, et
-                l'écran de la paie tombait au rendu). On ne l'affaiblit pas. */}
+                l'écran de la paie tombait au rendu). On ne l'affaiblit pas.
+
+                05.09.2026, CONFIRMATION KONF2 — CETTE BARRE-CI N'A PAS BOUGÉ,
+                ET C'EST LE VERDICT. Le mesureur a lu `title`/`aria-label` NULS
+                et rendu S20 ROUGE : il n'était pas ici. Le menu VERWALTUNG
+                porte DEUX entrées — « Lohn (automatisch) » (cet écran) et
+                « Lohn-Monat » (App.jsx#LohnMonatView) — et un `klickText`
+                sur « Lohn-Monat » attrape l'entrée de MENU avant l'onglet.
+                La barre jumelle, elle, n'était nommée nulle part : c'est ELLE
+                qui est réparée (App.jsx, deux barres), à l'identique de
+                celle-ci. La flèche qui ne mène nulle part reste sans nom : lui
+                en donner un exige deux clés neuves au dictionnaire, et
+                `i18n.auto.js` ne s'écrit pas depuis une vague de correction
+                (dette nommée dans S20.fix.json, six langues). */}
             <div className="mp">
               <button title={mi > 0 ? monthLabel(monate[mi - 1]) : undefined}
                 aria-label={mi > 0 ? monthLabel(monate[mi - 1]) : undefined}
@@ -706,12 +770,35 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           {lohnSperren.size > 0 &&
             <div className="hint rot">
               🔒 {tt("Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert):")}{" "}
-              {/* Bloc 9 : les motifs disent AUSSI « nicht kontrolliert / unklar /
-                  ungültig » — même règle que le verrou de planification. */}
-              {[...lohnSperren.entries()].map(([n, g]) =>
-                `${n} (${(g || []).map((x) => x.typName + (x.fehlt ? " fehlt"
-                  : x.pruef === "ungeprueft" ? " nicht kontrolliert"
-                  : x.pruef ? " " + x.pruef : " abgelaufen")).join(", ")})`).join(" · ")}
+              {/* ============================================================
+                  05.09.2026 · S24 (CONFIRMATION KONF2) — LE BANDEAU ÉCRIVAIT
+                  SA PROPRE PHRASE, ET ELLE DISAIT MOINS QUE LA PORTE.
+
+                  DEUX TEXTES POUR UNE SEULE RÈGLE. La porte a reçu hier
+                  `lohnSperrGrundText` — le type, l'état, ET LA DATE quand
+                  l'exemplaire est périmé (doctrine S35 : « le motif dit le
+                  type ET depuis quand »), le code `ungueltig` rendu par
+                  `PRUEF_LABEL` en « ungültig ». Ce bandeau-ci, lui, gardait
+                  sa formule à la main : `x.typName + " abgelaufen"` SANS
+                  DATE, et `" " + x.pruef` — le CODE TECHNIQUE nu, non
+                  traduit, pour tout état autre que `ungeprueft`.
+
+                  CE QUE ÇA COÛTAIT À L'ÉCRAN. Le bandeau est la SEULE surface
+                  du Lohn-Monat qui parle d'un homme bloqué SANS ligne de paie
+                  (une ligne n'existe que pour un Einsatz réel du mois : la
+                  confirmation KONF2 du 05.09 n'a trouvé qu'UNE ligne au mois
+                  entier). Toute la chaîne du cadenas — le refus, le motif —
+                  n'était donc lisible, avec sa date, qu'après un clic sur un
+                  bouton qui n'existait pour personne. Le bandeau parlait, mais
+                  il ne disait pas DEPUIS QUAND : « Bahnarzt-Untersuchung
+                  abgelaufen » ne se distingue pas d'un retard d'un jour.
+
+                  La phrase du refus et la phrase du bandeau sont désormais LA
+                  MÊME, produite au même endroit. On ne recopie plus la règle
+                  documentaire à l'écran : elle vient de la porte.
+                  ============================================================ */}
+              {[...lohnSperren.values()].map(({ name, gruende }) =>
+                `${name} (${(gruende || []).map(lohnSperrGrundText).join(", ")})`).join(" · ")}
               {" — "}{tt("erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.")}
             </div>}
           {/* n°236 : la MÊME phrase pour l'autre motif d'attente. Le circuit du
@@ -748,7 +835,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                       sd={sd}
                       austritt={austrittsDatum(sd, A.name)}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
-                      dokSperre={lohnSperren.get(A.name) || null}
+                      dokSperre={sperrGruende(A.name)}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung)}
                       onFreigabeZurueck={() => freigabeZurueck(A.name)}
@@ -1288,7 +1375,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
 // n°226 : la valeur d'avant de chaque champ à frappe libre, prise au focus,
 // comparée au blur — hors composant pour rester hors du rendu React.
 const spurVorher = {};
-function KonditionenTab({ sd, setStammdaten, kf, toast }) {
+function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
   const konfig = kf.konfig;
   // n°226 (TEST 46, famille du n°134) : CE panneau décide de la paie de tous —
   // grille n°104, %-Sätze, Pausen, Regeln, Konfig. Mesuré en production : sept
@@ -1419,6 +1506,74 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
     if (k === "uez") return (sd.nachweisSaetze || {}).uez ?? "";
     const r = regelFuer(k);
     return r && r.proz != null ? r.proz : "";
+  };
+
+  // ============================================================
+  //  05.09.2026 · BEFUND LNS-005 — LE CHOIX A OU B, ICI, EN DEUX OPTIONS.
+  //
+  //  ORDRE DE WILFRID (05.09, 23 h 15) : « programme de telle sorte qu'on
+  //  puisse choisir soit A soit B ». Le VMA — 14,00 € par jour dès 8 h nettes
+  //  en déplacement, exonéré d'impôt et de charges — était CALCULÉ et IMPRIMÉ
+  //  dans « Lohnkosten-Gesamt » du Stundenzettel, et ne sortait par AUCUNE
+  //  porte de la paie : 910,00 € annoncés sur six documents du monde VT-LNS et
+  //  versés par personne. Les deux lectures sont légitimes ; la maison choisit.
+  //
+  //  LE DÉFAUT EST « nur Hinweis » — l'argent d'AUJOURD'HUI. Ouvrir un
+  //  versement est un geste humain, jamais un effet de bord d'un déploiement.
+  //  Le champ « gültig ab » est celui des règles de Zuschlag (décision 3), et
+  //  il répond à la même question : une Schicht est jugée par le régime en
+  //  vigueur À SA DATE, donc un mois clos garde le sien.
+  //
+  //  LA CONFIRMATION NOMME LA CONSÉQUENCE (n°287 : un écart se voit, il ne se
+  //  devine pas). « Ab <date> wird der VMA als Lohnart <nr> ausgezahlt » /
+  //  « … nur noch als Hinweis gedruckt » : personne ne doit apprendre par le
+  //  fichier du Steuerberater qu'un versement vient de s'ouvrir.
+  // ============================================================
+  const vmaJetzt = vmaRegelAm(sd, null);
+  const [vmaEntwurf, setVmaEntwurf] = useState(null);
+  const vmaFeld = (k) => (vmaEntwurf && vmaEntwurf[k] != null ? vmaEntwurf[k] : vmaJetzt[k]);
+  const vmaSetzen = (patch) => setVmaEntwurf({ ...(vmaEntwurf || {}), ...patch });
+  // La conséquence est une PHRASE ENTIÈRE, avec ses trous — jamais un collage
+  // de morceaux traduits (n°163 : l'ordre des mots n'est pas le même en
+  // polonais qu'en allemand, et un fragment ne se traduit pas). Même forme que
+  // `FREIGABE_VERMERK_MUSTER` : le motif passe par tt(), les valeurs entrent
+  // après.
+  // Les quatre motifs sont écrits en toutes lettres DANS tt() : le balayage
+  // i18n ne voit que les littéraux, et une clef qu'il ne voit pas ne sera
+  // jamais traduite (K-1676).
+  const vmaFolge = (modus, gueltigAb, lohnart) => {
+    const ab = clean(gueltigAb);
+    const muster = modus === "auszahlung"
+      ? (ab ? tt("Ab {datum} wird der VMA als Lohnart {nr} ausgezahlt")
+        : tt("Der VMA wird als Lohnart {nr} ausgezahlt"))
+      : (ab ? tt("Ab {datum} wird der VMA nur noch als Hinweis gedruckt")
+        : tt("Der VMA wird nur noch als Hinweis gedruckt"));
+    return String(muster).replace("{datum}", ab ? berlinDatum(ab) : "")
+      .replace("{nr}", String(lohnart || ""));
+  };
+  const vmaSpeichern = async () => {
+    const regel = { modus: vmaFeld("modus"), satz: +vmaFeld("satz"),
+      schwelle: +vmaFeld("schwelle"), gueltigAb: vmaFeld("gueltigAb") || "" };
+    const ja = await frage({
+      titel: tt("VMA-Regel ändern"),
+      text: vmaFolge(regel.modus, regel.gueltigAb, vmaJetzt.lohnart),
+      details: tt("{satz}/Tag ab {stunden} h")
+        .replace("{satz}", euro(regel.satz)).replace("{stunden}", String(regel.schwelle)),
+      okLabel: vmaFolge(regel.modus, regel.gueltigAb, vmaJetzt.lohnart),
+    });
+    if (!ja) return;
+    try {
+      // La PORTE fait le droit, le mois clos, la trace et les cloches ; elle
+      // écrit `state:lohnsaetze`. `schreiben` tient l'écran à jour dans le même
+      // souffle — sinon la page afficherait l'ancien régime jusqu'au prochain
+      // rechargement, exactement le n°431.
+      await lohnRepository.vmaRegelSetzen({ regel, drole,
+        schreiben: (neu) => setStammdaten({ ...sd, vma: neu }) });
+      setVmaEntwurf(null);
+      toast && toast(tt("VMA-Regel gespeichert"));
+    } catch (e) {
+      toast && toast(String((e && e.message) || e));
+    }
   };
 
   return (
@@ -1616,6 +1771,45 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
         </div>
       </section>
 
+      {/* BEFUND LNS-005 : le VMA — versé, ou seulement imprimé. */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🍽</span>
+          <span className="sec-t">{tt("VERPFLEGUNGSMEHRAUFWAND (VMA)")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Der VMA wird pro Tag ab der eingestellten Schwelle NETTO-Stunden fällig. Zwei Möglichkeiten, und das Haus entscheidet: als eigene Lohnart auszahlen (steuerfrei, ohne Zuschlag, ohne AZK — er erscheint in Auszahlung, DATEV, CSV und in den Lohnkosten der Baustelle), oder nur als Hinweis auf dem Nachweis drucken (dann zählt er NICHT in Lohnkosten-Gesamt). Voreinstellung: nur Hinweis — kein Euro bewegt sich ohne diese Entscheidung.")}</div>
+          <div className="st-form" style={{ marginTop: 6 }}>
+            <label>{tt("Regelung")}
+              <select className="inp" value={vmaFeld("modus")}
+                onChange={(e) => vmaSetzen({ modus: e.target.value })}>
+                <option value="auszahlung">{tt("als Lohnart auszahlen")}</option>
+                <option value="hinweis">{tt("nur als Hinweis auf dem Nachweis")}</option>
+              </select>
+            </label>
+            <label>{tt("Satz")}
+              <input className="inp" type="number" step="0.5" min="0" value={vmaFeld("satz")}
+                onChange={(e) => vmaSetzen({ satz: e.target.value })} /> €
+            </label>
+            <label>{tt("Schwelle")}
+              <input className="inp" type="number" step="0.5" min="0" value={vmaFeld("schwelle")}
+                onChange={(e) => vmaSetzen({ schwelle: e.target.value })} /> h
+            </label>
+            <label>{tt("gültig ab")}
+              <DatumFeld className="inp" value={vmaFeld("gueltigAb") || ""}
+                aria-label={tt("gültig ab")}
+                title={tt("Leer = seit jeher. Eine Schicht wird nach der Regel bewertet, die an ihrem Tag gilt.")}
+                onChange={(e) => vmaSetzen({ gueltigAb: e.target.value })} />
+            </label>
+          </div>
+          <div className="hint" style={{ marginTop: 6 }}>
+            {vmaFolge(vmaFeld("modus"), vmaFeld("gueltigAb"), vmaJetzt.lohnart)}
+            {vmaJetzt.gueltigAb && !vmaJetzt.inKraft
+              && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("noch nicht in Kraft")}</span>}
+          </div>
+          <button className="btn" style={{ marginTop: 8 }} disabled={!vmaEntwurf}
+            onClick={vmaSpeichern}>{tt("VMA-Regel speichern")}</button>
+        </div>
+      </section>
+
       {/* Pausenregeln */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⏸</span>
@@ -1667,6 +1861,28 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
 
   const einsaetze = useMemo(
     () => allEinsaetze(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date),
+    [data]
+  );
+
+  // ============================================================
+  //  05.09.2026 · KONF2 · S06 — LES JOURNÉES DE CHANTIER, PAS LES NOMS.
+  //
+  //  `einsaetze` (au-dessus) ne connaît que les postes PORTÉS PAR UN NOM :
+  //  `weekEinsaetze` écarte en silence tout poste vide. La clôture du mois
+  //  s'en servait comme SEUL annuaire des Leistungsnachweise — et ne voyait
+  //  donc jamais un Nachweis posé sur une journée que plus personne ne porte
+  //  au plan. Voici la seconde liste, celle des JOURNÉES : `blockDays` est la
+  //  définition maison du « jour de chantier actif » (uhrzeit | kunde | anr),
+  //  la même que celle du dépôt (`zielBefund`) et de la table des LN.
+  //
+  //  Les jours `Storniert` restent dehors — n°116, un jour annulé ne doit
+  //  plus rien, et l'inclure interdirait pour toujours de fermer le mois.
+  // ============================================================
+  const nachweisTage = useMemo(
+    () => (data.weeks || []).flatMap((w) => blockDays(w)
+      .filter((x) => clean(x.status) !== "Storniert")
+      .map((x) => ({ key: `${w.tag}|${x.block}|${x.tag}`, date: dayDate(w.monday, x.tag) }))
+      .filter((x) => x.date)),
     [data]
   );
 
@@ -1744,7 +1960,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage };
   return (
     <div>
       {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde
@@ -1784,7 +2000,9 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
         einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
-      {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
+      {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
+          lui donne donc le profil de la session, comme les boutons d'export. */}
+      {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} />}
     </div>
   );
 }

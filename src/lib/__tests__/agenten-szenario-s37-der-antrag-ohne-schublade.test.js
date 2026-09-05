@@ -95,7 +95,11 @@ describe("S37 · le type qui manquait", () => {
   });
 
   it("⑦ la pièce jointe d'un « sonstiger » ne se présente PAS comme un certificat médical", () => {
-    expect(APP).toMatch(/a\.typ==="krank"\?"📎 AU-Bescheinigung herunterladen":"📎 Dokument herunterladen"/);
+    // 05.09.2026 (KONF2) — la forme a changé, l'étiquette PAS : le ternaire
+    // est sorti de tt() et chaque branche appelle tt() sur sa propre clef,
+    // pour que le garde des six langues (`i18n.coverage`, qui ne lit que
+    // `tt(StringLiteral)`) VOIE la clef neuve. Rendu identique au signe près.
+    expect(APP).toMatch(/a\.typ==="krank"\?tt\("📎 AU-Bescheinigung herunterladen"\):tt\("📎 Dokument herunterladen"\)/);
   });
 });
 

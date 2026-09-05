@@ -95,8 +95,14 @@ describe("le mois de charge maximale remplit le gabarit sans contradiction", () 
     expect(n.azk.neu).toBe(R2(4.25 + n.azk.aufbau - n.azk.abbau));
   });
 
-  it("le total du panneau = Grundlohn + Zulagen + VMA, au centime", () => {
-    expect(n.lohnkosten.gesamt).toBe(R2(n.lohnkosten.stdUndZulagen + n.lohnkosten.vma));
+  // 05.09.2026 · BEFUND LNS-005 — le total du panneau ne compte que ce qui est
+  // VERSÉ. En régime « hinweis » (le défaut de la maison), le VMA s'imprime
+  // sur sa ligne et sort du Gesamt : le document remis à l'homme cesse
+  // d'annoncer un montant qu'aucune fiche de paie ne suit.
+  it("le total du panneau = Grundlohn + Zulagen + le VMA VERSÉ, au centime", () => {
+    expect(n.lohnkosten.gesamt).toBe(R2(n.lohnkosten.stdUndZulagen + n.lohnkosten.vmaAusgezahlt));
+    expect(n.lohnkosten.vmaHinweis, "défaut : imprimé, pas versé").toBe(true);
+    expect(n.lohnkosten.vmaAusgezahlt).toBe(0);
   });
 });
 

@@ -331,10 +331,11 @@ describe("⑤ Décision 29 · deux clôtures, deux photos, aucun geste lié", ()
 });
 
 // ============================================================
-//  BEFUND — l'attendu est GARDÉ, le banc se déclare `it.fails`.
+//  BEFUND — l'attendu est GARDÉ. Le banc se déclarait `it.fails` tant que le
+//  défaut vivait ; réparé, il perd le `.fails` et garde son assertion.
 // ============================================================
 describe("BEFUNDE — ce que la clôture a mis au jour", () => {
-  it.fails("BEFUND LNS-L02 — la cloche de clôture ne compte NI les fichiers gardés NI les personnes", async () => {
+  it("BEFUND LNS-L02 — la cloche de clôture ne compte NI les fichiers gardés NI les personnes", async () => {
     // Décision 10 : « Chefin + Lohn, à la clôture du mois seulement :
     // “September : 2 Dateien, 7 Personen”. » Décision 28 : « La cloche compte
     // alors ce que la maison GARDE, plus ce que le journal a vu partir. »
@@ -343,6 +344,10 @@ describe("BEFUNDE — ce que la clôture a mis au jour", () => {
     // témoin (n°378, `export_datev`) est posé par l'ÉCRAN et par lui seul.
     // Attendu : l'avis nomme le fichier de paie que la maison tient pour
     // septembre — il y en a un, déposé par la porte du dépôt.
+    // RÉPARÉ le 05.09 — la cloche réunit désormais les DEUX moitiés de la
+    // décision 28 : les pièces gardées de son canal et les départs du journal,
+    // comptés par leur clef commune pour qu'un même fichier ne compte qu'une
+    // fois. Le banc a perdu son `.fails` et garde son assertion.
     const liste = await lohnExportRepository.liste();
     expect(gehalteneExporte(liste, "2026-09"), "la maison en garde un").toBe(1);
     const glocke = (await glockenVom("lohn_monat_geschlossen"))
@@ -350,19 +355,25 @@ describe("BEFUNDE — ce que la clôture a mis au jour", () => {
     expect(glocke.text).toContain("1 Datei");
   });
 
-  it("…et voici la mesure : « 0 Dateien », alors qu'une pièce de septembre est au dépôt", async () => {
+  it("…et voici la mesure, LNS-L02 refermé : « 1 Datei », la pièce que le dépôt tient", async () => {
     const liste = await lohnExportRepository.liste();
     expect(liste.filter((e) => e.monat === "2026-09" && e.status !== "archiviert"),
       "une pièce, déposée par `lohnExportAblegen`").toHaveLength(1);
     const glocke = (await glockenVom("lohn_monat_geschlossen"))
       .find((n) => n.id === "lohn-monat-geschlossen:2026-09:dispo:lohn");
-    expect(glocke.text).toBe("0 Dateien");
-    // La cause, isolée : le compteur du journal ne voit que le témoin du
-    // n°378 — un code `export_*` du domaine « lohn » — que seule l'écran pose.
+    expect(glocke.text).toBe("1 Datei");
+    // La cause était isolée ici : le compteur du JOURNAL ne voit que le témoin
+    // du n°378 — un code `export_*` du domaine « lohn » — que seul l'écran
+    // pose. Il vaut toujours 0, et il a toujours raison : rien n'est parti par
+    // l'écran. Ce qui a changé, c'est que la cloche lit AUSSI le dépôt.
     expect(exportZaehler(await verlaufListe("lohn"), "2026-09", "baustelle")).toBe(0);
     expect((await verlaufListe("dateien"))
       .filter((e) => e.aktion === "lohn_export_abgelegt"),
     "le dépôt, lui, a bien laissé sa ligne — dans un autre domaine").toHaveLength(1);
+    // Le compte de la cloche est celui du CANAL du chantier : la pièce
+    // déposée est un « Lohn-Monat », et le bureau n'en tient aucune.
+    expect(gehalteneExporte(liste, "2026-09", "baustelle")).toBe(1);
+    expect(gehalteneExporte(liste, "2026-09", "buero")).toBe(0);
     // Et la moitié « Personen » ne paraît que si l'appelant apporte la photo.
     expect(abschlussMeldungText(0, null)).toBe("0 Dateien");
     expect(abschlussMeldungText(1, 3)).toBe("1 Datei · 3 Personen");

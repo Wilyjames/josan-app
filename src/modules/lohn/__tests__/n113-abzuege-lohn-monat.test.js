@@ -135,28 +135,26 @@ describe("n°113 bis · les cinq sorties disent la même chose", () => {
     expect(somme).toContain("450.12");
   });
 
-  // 05.09.2026 · S52 — MÊME DOCTRINE, LUE SUR LES LIGNES QU'ELLE PRODUIT.
-  // Le n°113 garde ceci : « sans cette ligne, le Steuerberater fait virer le
-  // brut entier » — la retenue PART, en NÉGATIF, sous la Lohnart 2000. Rien
-  // n'y touche. Ce qui a changé, c'est que trois décisions distinctes
-  // (150,00 € · 300,00 € · 0,12 €) ne se fondent plus en un seul montant sans
-  // motif : S52 l'exige en toutes lettres (« deux transactions, deux motifs,
-  // jamais fondues en une »). Le banc mesure donc CE QUI COMPTE — que TOUT
-  // l'argent retenu sorte, en négatif, à l'euro près — au lieu de la forme
-  // incidente qu'avait le fichier le 13.08. Le total est plus fort ici qu'une
-  // ligne unique : il tient quel que soit le nombre de retenues du mois.
+  // 06.09.2026 · S52 / DÉCISION 2 — LE n°113 EST REMIS DANS SA FORME.
+  // Une passe du 05.09 avait ouvert une ligne 2000 PAR retenue et ce banc
+  // avait suivi (trois montants distincts dans le fichier). Wilfrid a tranché
+  // l'inverse le matin même : « 2 · Lohnart 2000 unique au DATEV — une ligne,
+  // doctrine n°113 tient ; le cahier se corrige. » Le fichier du Steuerberater
+  // reprend donc EXACTEMENT sa forme du 13.08 : une seule ligne, la SOMME des
+  // trois décisions (150,00 € + 300,00 € + 0,12 €), en négatif. Le détail des
+  // trois décisions, lui, se lit à l'ÉCRAN (`abzugPositionen`, colonne Abzüge
+  // du Lohn-Monat) — banc agenten-konf2-S52.
   it("⑪ le DATEV emporte la retenue, en négatif, sous sa propre Lohnart", () => {
     const zs = datevZeilen(lauf(), { mitarbeiter: [] })
       .filter((x) => x.lohnart === 2000 && x.name === "FINALTEST-MA-01");
-    expect(zs.length, "sans ces lignes, le Steuerberater fait virer le brut entier").toBeGreaterThan(0);
-    for (const z of zs) expect(z.betrag, "un montant RETIRÉ est négatif").toBeLessThan(0);
-    const somme = Math.round(zs.reduce((s, z) => s + z.betrag, 0) * 100) / 100;
-    expect(somme).toBe(-450.12);
-    // Les trois décisions du cas mesuré, chacune dans le fichier.
+    expect(zs, "décision 2 : UNE ligne 2000 par homme et par mois").toHaveLength(1);
+    expect(zs[0].betrag, "un montant RETIRÉ est négatif").toBe(-450.12);
+    expect(zs[0].bezeichnung).toBe("Abzuege (Vorschuss/Kraftstoff)");
     const csv = csvDatev(lauf(), { mitarbeiter: [] });
-    expect(csv).toContain("-150.00");
-    expect(csv).toContain("-300.00");
-    expect(csv).toContain("-0.12");
+    expect(csv, "sans cette ligne, le Steuerberater fait virer le brut entier").toContain("-450.12");
+    // …et les trois décisions ne se dispersent PAS dans le fichier comptable.
+    expect(csv).not.toContain("-150.00");
+    expect(csv).not.toContain("-300.00");
   });
 
   it("⑫ aucune ligne DATEV pour qui n'a rien à rendre — pas de zéros à relire", () => {

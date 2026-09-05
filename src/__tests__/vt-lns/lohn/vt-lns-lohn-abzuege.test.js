@@ -151,20 +151,47 @@ describe("② Abzüge · la retenue mord sur le versement, jamais sur le coût",
 });
 
 // ============================================================
-//  ③ LOHNART 2000 — UNE LIGNE PAR RETENUE, JAMAIS UNE FUSION
+//  ③ LOHNART 2000 — UNE LIGNE PAR HOMME AU FICHIER, LE DÉTAIL À L'ÉCRAN
+//
+//  06.09.2026 — RESSERRÉ PAR LA DÉCISION 2 DE WILFRID : « Lohnart 2000 unique
+//  au DATEV — une ligne, doctrine n°113 tient ; LE CAHIER SE CORRIGE »
+//  (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md). Ce bloc mesurait la
+//  lecture du cahier S52 — « deux retenues, deux lignes 2000 » — sur laquelle
+//  une passe du 05.09 avait câblé le code. C'est la MÊME question que Wilfrid
+//  avait tranchée le matin même sur S30, dans l'autre sens ; une décision
+//  prime le cahier, et l'oracle a été corrigé avec elle (ORAKEL-LOHN.json,
+//  `datev.abzug_zeilen`).
+//
+//  LE BANC NE SE DÉSARME PAS, IL CHANGE DE PORTE. Ce que S52 protège — « celui
+//  qui conteste UNE des deux retenues doit voir laquelle » — reste exigé, au
+//  même endroit qu'avant : sur la ligne du mois (`abzugPositionen`), avec ses
+//  deux montants et ses deux motifs signés à leur porte. Ce qui change est le
+//  destinataire : le FICHIER du Steuerberater garde sa ligne unique, l'ÉCRAN
+//  porte le détail. Une fusion qui perdrait AUSSI le détail ferait rougir
+//  l'assertion ci-dessous sur-le-champ.
 // ============================================================
-describe("③ Abzüge · le fichier comptable porte DEUX lignes pour NW01 (S52)", () => {
-  it("NW01 sort deux Lohnart 2000, chacune avec le motif de sa porte", () => {
+describe("③ Abzüge · le fichier comptable porte UNE ligne 2000 par homme (décision 2)", () => {
+  it("NW01 sort UNE Lohnart 2000 portant la somme — et ses deux motifs restent lisibles", () => {
     const z = datevZeilen(MONAT["2026-09"], Q.sd)
       .filter((x) => x.lohnart === 2000 && x.name.startsWith("NW01"));
-    expect(z, "deux décisions, deux lignes — jamais leur somme").toHaveLength(2);
-    expect(z.map((x) => ({ betrag: x.betrag, bezeichnung: x.bezeichnung }))
+    expect(z, "décision 2 : une ligne, la doctrine n°113 tient").toHaveLength(1);
+    expect(z.map((x) => ({ betrag: x.betrag, bezeichnung: x.bezeichnung })))
+      .toEqual(ORAKEL_LOHN.datev.abzug_zeilen.NW01);
+    // La ligne unique EST la retenue de l'écran — le fichier ne peut pas
+    // annoncer un total différent (la garde de `datevZeilen`).
+    expect(E2(-z[0].betrag)).toBe(zeile(MONAT["2026-09"], "nw01").abzuege);
+    expect(E2(-z[0].betrag), "cahier §9 : 300 € de Vorschuss + 25 € de carburant").toBe(325);
+    // ET RIEN N'EST PERDU : les DEUX décisions voyagent sur la ligne du mois,
+    // chacune sous le motif écrit à la porte qui l'a prise. C'est ce que lit
+    // l'homme qui en conteste une seule.
+    const pos = zeile(MONAT["2026-09"], "nw01").abzugPositionen;
+    expect(pos, "deux décisions, deux positions — le détail survit à la fusion")
+      .toHaveLength(2);
+    expect([...pos].map((p) => ({ betrag: E2(p.betrag), bezeichnung: p.bezeichnung }))
       .sort((a, b) => a.betrag - b.betrag))
-      .toEqual([...ORAKEL_LOHN.datev.abzug_zeilen.NW01].sort((a, b) => a.betrag - b.betrag));
-    // La somme des deux lignes EST la retenue de l'écran — le fichier ne peut
-    // pas annoncer un total différent (la garde de `datevZeilen`).
-    expect(E2(-z.reduce((s, x) => s + x.betrag, 0)))
-      .toBe(zeile(MONAT["2026-09"], "nw01").abzuege);
+      .toEqual([...ORAKEL_LOHN.datev.abzug_positionen.NW01].sort((a, b) => a.betrag - b.betrag));
+    expect(E2(pos.reduce((s, p) => s + p.betrag, 0)),
+      "et le détail se referme sur la ligne du fichier").toBe(E2(-z[0].betrag));
   });
 
   it("une SEULE retenue reste une ligne, sous le libellé historique du n°113", () => {

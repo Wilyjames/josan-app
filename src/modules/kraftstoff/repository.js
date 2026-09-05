@@ -597,7 +597,26 @@ const kv = {
     if (ziele.length) {
       const Z = await sGet(TB_ZUORDNUNG_KEY, {});
       const note = [clean(trajektReal), ziele.length > 1 ? `${ziele.length} Baustellen` : ""].filter(Boolean).join(" · ");
-      await sSet(TB_ZUORDNUNG_KEY, { ...Z, [beleg.id]: { ziele, note, modus: "manuell", von: jetzt, ts: jetzt } });
+      // ------------------------------------------------------------
+      //  06.09.2026 — S51, CONFIRMATION KONF2 : LA SEULE ZUORDNUNG SANS NOM.
+      //
+      //  Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et
+      //  la date ». Les TROIS autres portes qui écrivent ce sidecar le font :
+      //  `tankbelegZuordnen` et `tankbelegMehrfachZuordnen` (`von: akteur ||
+      //  "LN-Management"`), `belegAutoZuordnen` (`von: akteur ||
+      //  "Kraftstoff"`). Celle-ci — le dépôt du Mitarbeiter, LE chemin du
+      //  scénario S51 — mettait l'HORODATAGE dans `von`, le champ que la
+      //  maison lit comme un NOM (lib/herkunft.js, `NAMENS_FELDER`). Seul le
+      //  garde-fou « une date n'est pas un nom » empêchait le dossier
+      //  d'afficher « 2026-09-11T05:54:00.000Z » comme auteur : la ligne du
+      //  Tankbeleg au Baustellen-Postfach ne portait donc QUE la date, et le
+      //  dossier ne pouvait pas dire QUI avait rattaché ce justificatif à ce
+      //  chantier — alors qu'il le dit pour toutes les autres attributions.
+      //  Le nom est celui de la demande (`a.name` — la même autorité que le
+      //  `maName` du volet) ; à défaut, la qualité de l'auteur.
+      // ------------------------------------------------------------
+      const antragsteller = clean((S.anfragen.find((x) => x.id === tx.anfrageId) || {}).name) || "Mitarbeiter";
+      await sSet(TB_ZUORDNUNG_KEY, { ...Z, [beleg.id]: { ziele, note, modus: "manuell", von: antragsteller, ts: jetzt } });
     }
     // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
     // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la

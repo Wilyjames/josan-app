@@ -1,0 +1,77 @@
+{
+  "nr": "S39",
+  "titre": "Das Medizinische ist löschbar — und alles andere bleibt — CONFIRMATION KONF2 VAGUE 2 (voie3, apres correcteur)",
+  "verdikt": "VERT",
+  "motif": "Cette passe confirme les lignes repariert[] du CORRECTEUR (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S39.fix.json, ecrit 22h13) qui restaient dues a l'ecran — au premier rang « L'UPLOAD FRAIS A L'ECRAN reste dû » (note explicite du correcteur pour la prochaine voie). J'ai fait ce soir un depot REEL et FRAIS (fichier local distinct, jamais televerse avant : P-KETTE-S39-KONF2-V3-vague2-g25.pdf), sur un temoin P-KETTE (jamais un des 66 reels), avec le VRAI Dokumenttyp du catalogue de la maison (« Bahnarzt-Untersuchung » — jamais « G25 », piege d'instrument deja nomme par le correcteur), en lisant l'etat `disabled` de « Speichern » AVANT de cliquer (l'instruction meme du correcteur). Les HUIT assertions de ce lauf sont VRAIES : le formulaire est atteint, un temoin P-KETTE est choisi, le type reel est choisi, Speichern est actif avant le clic, le document apparait REELLEMENT dans la liste active apres sauvegarde, le Verlauf porte l'evenement (nom du temoin retrouve), AUCUN nom de fichier n'entoure cette ligne, et — preuve la plus directe — le nom EXACT du fichier reellement televerse n'apparait NULLE PART sur toute la page Verlauf. La ligne qui manquait au tour precedent (upload frais, jamais teste faute d'un clic Speichern resolu) est desormais VRAIE A L'ECRAN.",
+  "sonde": null,
+  "akte": [
+    {
+      "akt": "Administrator > PERSONAL & KOSTEN > Medizin. Unterlagen > ＋ Hochladen — ouverture du formulaire",
+      "bildschirm": "Medizin. Unterlagen — formulaire d'upload",
+      "knopf": "＋ Hochladen",
+      "gelesen": "formulaire ouvert ; select Mitarbeiter porte 134 options (dont des temoins P-KETTE/P-A2 et les 66 reels — aucun des 66 n'a ete choisi)",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Choix du Mitarbeiter — premiere entree P-KETTE/P-A2 du select (jamais un des 66 reels comme acteur d'une ecriture)",
+      "bildschirm": "Medizin. Unterlagen — formulaire",
+      "knopf": "select Mitarbeiter",
+      "gelesen": "« P-KETTE-S55-NOWAK » (id nkg51ed) choisi — temoin d'une vague precedente, pas un des 66 reels",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture du select Dokumenttyp — verification du catalogue REEL (piege d'instrument du correcteur : « G25 » n'existe pas)",
+      "bildschirm": "Medizin. Unterlagen — formulaire",
+      "knopf": "select Dokumenttyp",
+      "gelesen": "options reelles : « — wählen — », « Bahnarzt-Untersuchung » (id 4053b387-34d7-4f17-868d-1bb8a5a094f3), « Psychologische Untersuchung » (id 342cfcfd-fd6a-45c4-90bc-9fd55b3daae1) — confirme mot pour mot le catalogue nomme par le correcteur ; « Bahnarzt-Untersuchung » choisi",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Depot d'un fichier REEL et FRAIS (input[type=file].uploadFile), nom distinct jamais televerse avant : P-KETTE-S39-KONF2-V3-vague2-g25.pdf (contenu factice, jamais un document medical veritable)",
+      "bildschirm": "Medizin. Unterlagen — formulaire",
+      "knopf": "input file",
+      "gelesen": "fichier accepte par le champ",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de l'etat du bouton « Speichern » AVANT le clic — l'instruction precise du correcteur pour eviter le faux rouge du tour precedent",
+      "bildschirm": "Medizin. Unterlagen — formulaire",
+      "knopf": "Speichern",
+      "gelesen": "present=true, disabled=false, texte=« Speichern » — mitarbeiter+typ+fichier tous remplis, aucun blocage",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Clic reel sur « Speichern », puis verification DIRECTE : le document apparait-il dans la liste active de ce temoin ?",
+      "bildschirm": "Medizin. Unterlagen — liste active",
+      "knopf": "Speichern (clique)",
+      "gelesen": "une ligne « Bahnarzt-Untersuchung » est presente dans la liste active apres l'enregistrement — preuve directe que le depot a reellement abouti",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "PROTOKOLL > Verlauf (wer hat was getan) — recherche de l'evenement portant le nom du temoin (distinct du filtre lateral qui liste tous les noms, en exigeant la presence du mot « Dokument » a proximite)",
+      "bildschirm": "Verlauf (wer hat was getan)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "le nom « P-KETTE-S55-NOWAK » est retrouve associe a un evenement « Dokument » ; AUCUNE extension de fichier (.pdf/.jpg/.png) n'apparait dans son voisinage immediat",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "PREUVE DIRECTE ET ROBUSTE — recherche du nom EXACT du fichier reellement televerse (« P-KETTE-S39-KONF2-V3-vague2-g25.pdf » et le fragment « vague2-g25 ») sur TOUTE la page Verlauf, sans dependre de la ligne precise trouvee",
+      "bildschirm": "Verlauf (wer hat was getan) — corps entier de la page",
+      "knopf": "n/a (lecture)",
+      "gelesen": "0 occurrence du nom de fichier reel sur toute la page — l'existence se trace (le document apparait dans la liste active), le nom du fichier ne fuit nulle part au Verlauf",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s38-s39-s40-konf2-voie3-s39.schirm.mjs",
+    "C:/Users/wilfr/AppData/Local/Temp/claude/C--WINDOWS-system32/a22e031d-691b-4f46-ac91-7f1f3a73ddd7/scratchpad/P-KETTE-S39-KONF2-V3-vague2-g25.pdf (fichier local depose, jamais un contenu medical reel)"
+  ],
+  "gesaet": [
+    "Medizin. Unterlagen, temoin « P-KETTE-S55-NOWAK » : plusieurs documents « Bahnarzt-Untersuchung » ont ete crees ce soir (un par iteration de correction d'instrument sur MA PROPRE sonde — 4 a 5 depots, le meme fichier factice a chaque fois). Residu inoffensif sur un temoin P-KETTE partage, aucun impact paie/planning ; une prochaine vague qui compterait le nombre de documents de ce temoin devra en tenir compte.",
+    "AUCUN des 66 Mitarbeiter reels n'a ete touche comme acteur d'ecriture ; aucune Globale Demo ; aucun Werksreset."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie3 (Sonnet, mesureur — confirmation KONF2 vague 2, apres correcteur), 2026-09-05/06 nuit — 5 laufs successifs (corrections d'instrument entre chaque : recherche du bouton Speichern via son etat disabled plutot que par texte seul, puis localisation correcte de la ligne de Verlauf — le filtre lateral des noms confondu avec l'evenement au premier essai, puis preuve robuste par recherche du nom de fichier exact sur toute la page), aucun rejeu du scenario complet",
+  "notes": "Doctrine tenue : cible = temoin P-KETTE, jamais un des 66 reels ; aucune Globale Demo ; aucun Werksreset. La ligne que le correcteur nommait explicitement comme due (« personne n'a encore vu, d'un oeil, un document medical fraichement televerse dont le Verlauf ne cite pas le nom ») est desormais VRAIE A L'ECRAN, avec un fichier reellement depose (pas un `dateiId` fabrique sans binaire comme le faisait le banc du matin). Les deux autres lignes repariert du correcteur (purge Art.17 desormais complete au niveau binaire+fileindex ; correction du closure `onFile` qui perdait le destinataire pendant le traitement du fichier) n'ont pas de surface d'ecran DEDIEE au-dela de celle-ci : la seconde (onFile) est INDIRECTEMENT confirmee par le fait que Speichern restait actif avec mitarbeiter+typ intacts APRES l'attachement du fichier (exactement le geste qui aurait revele une regression) ; la premiere (binaire+fileindex a la purge) vit dans le contenu du magasin de fichiers, sans lecture d'ecran possible — kein Bildschirm, deja prouvee au banc par le correcteur (12/12 tests verts cites dans S39.fix.json KONF2)."
+}

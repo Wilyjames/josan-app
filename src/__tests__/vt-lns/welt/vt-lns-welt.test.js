@@ -162,7 +162,7 @@ describe("§3 · trois Baustellen, 41.000 € d'Erlös par des RECHNUNGEN", () =
 });
 
 // ------------------------------------------------------------
-describe("§14 · 6.100 € de Kosten, chacune par la porte de son domaine", () => {
+describe("§14 · 6.035 € de Kosten (6.100 du cahier − 65,00 rendus, LNS-009), chacune par la porte de son domaine", () => {
   it("les quatre familles arrivent, et chacune sait d'où elle vient", async () => {
     const u = await verwaltungRepository.uebersicht();
     const stat = await statistikRepository.uebersicht();
@@ -174,12 +174,19 @@ describe("§14 · 6.100 € de Kosten, chacune par la porte de son domaine", () 
     const alle = [...abgeleitet, ...(u.kostenPositionen || []), ...(stat.eigeneKosten || [])];
     const summe = (kat) => Math.round(alle.filter((k) => k.kategorie === kat)
       .reduce((s, k) => s + (+k.betrag || 0), 0) * 100) / 100;
-    expect(summe("kraftstoff"), "Kraftstoff — module Kraftstoff").toBe(1800);
+    // RESSERRÉ (BEFUND LNS-009, réparé le 05.09 au soir). Le cahier §14 chiffre
+    // le carburant à 1.800,00 € parce qu'il compte l'AVANCE libérée ; depuis la
+    // réparation, la position porte le Tankbeleg CONTRÔLÉ — 75,00 € des 100,00 €
+    // reçus pour NW01, 60,00 € pour NW03. Les 65,00 € manquants ne se sont pas
+    // évaporés : ils sont rentrés en caisse par la Lohnart 2000 du même mois, et
+    // les porter ici les compterait une seconde fois.
+    expect(summe("kraftstoff"), "Kraftstoff — module Kraftstoff, Beleg contrôlé").toBe(1735);
+    expect(summe("kraftstoff") + 65, "…l'avance du cahier §14, aux 65,00 € rendus près").toBe(1800);
     expect(summe("material"), "Material — Eigene Kosten du Statistiker").toBe(1600);
     expect(summe("unterkunft"), "Unterkunft — porte des Kosten de la Verwaltung").toBe(1700);
     expect(summe("fremdleistung"), "Autres — Eigene Kosten du Statistiker").toBe(1000);
     expect(summe("kraftstoff") + summe("material") + summe("unterkunft") + summe("fremdleistung"))
-      .toBe(6100);
+      .toBe(6035);
   });
 
   it("chaque position DIRECTE porte le chantier qu'elle vise — rien ne part en pauschal", async () => {

@@ -35,6 +35,10 @@
 //  jouer un clic de confirmation — verifie et note, pas contourne.
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
+import {
+  instantaneStammdaten, lireSpracheMA, lireSpracheAncienne,
+  darfEntfernen, nomTemoin, coupeGenuegt,
+} from "./_s21-stammdaten-lesen.mjs";
 import { klickText } from "../../gemeinsam.mjs";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -181,6 +185,162 @@ export const probe = {
       }
     } else {
       creationOk = true;
+    }
+
+    // ============================================================
+    //  (2 bis) — 05.09.2026 (nuit), CORRECTEUR S21 · KONF2.
+    //  LE GESTE DE CREATION SE JOUE MAINTENANT A CHAQUE PASSAGE.
+    //
+    //  CE QUE LA CONFIRMATION A RENDU : L5 et L6 « NON REJOUES — Elena deja
+    //  semee ». Le bloc (2) ci-dessus est idempotent (c'est bien), mais il
+    //  porte AUSSI les deux mesures qui n'ont rien a voir avec Elena : le
+    //  rang du bouton « + Mitarbeiter » (coupe a 600) et la FORME du geste
+    //  (une LIGNE, pas un modal). Attachees a un semis qui ne se refait
+    //  jamais, ces deux mesures etaient condamnees a ne plus jamais etre
+    //  prises — un instrument qu'on ne peut plus declencher ne mesure rien.
+    //
+    //  On les detache donc du sol partage et on les joue sur un TEMOIN
+    //  JETABLE, cree ici et RENDU ici (finally, mot LÖSCHEN) : la troupe
+    //  P-A2 reste intouchee, le compteur « nicht planbar » lu plus bas
+    //  n'est pas remue, et les deux lignes redeviennent mesurables a chaque
+    //  passage, y compris quand Elena est deja la.
+    //
+    //  GARDE : le retrait ne s'applique QU'A un nom prefixe P-KETTE-
+    //  (`darfEntfernen`). L'incident S21 est venu d'une sonde qui a ECRIT
+    //  sur un porteur qu'elle n'avait pas lu ; une sonde qui RETIRE la
+    //  mauvaise ligne efface un homme de la maison. La garde est en amont
+    //  du clic, pas apres.
+    // ============================================================
+    const VOIE = (String(process.env.JOSAN_V10_SCHLEUSE_DIR || "").match(/voie(\d+)/i) || [, "0"])[1];
+    const TEMOIN = nomTemoin(VOIE, new Date().toISOString().replace(/[^\d]/g, "").slice(8, 14));
+    let temoinCree = false;
+    try {
+      const avant = await page.evaluate(instantaneStammdaten, TEMOIN);
+      // ---- L5 : le RANG du bouton, le chiffre que la coupe doit depasser.
+      o.mesure("s21_L5_rang_bouton_plus_mitarbeiter", {
+        rang: avant.indexBoutonAjout,
+        boutonsTotal: avant.boutonsTotal,
+        ancienneCoupe: coupeGenuegt(100, avant.indexBoutonAjout),
+        coupeActuelle: coupeGenuegt(600, avant.indexBoutonAjout),
+      });
+      o.ok(avant.indexBoutonAjout >= 0,
+        `S21 L5 : « + Mitarbeiter » (button.btn-addp) trouve au rang ${avant.indexBoutonAjout} sur ${avant.boutonsTotal} boutons de l'ecran`);
+      o.ok(coupeGenuegt(600, avant.indexBoutonAjout).suffisante,
+        `S21 L5 : la coupe actuelle (600) le laisse passer — rang lu ${avant.indexBoutonAjout} ; l'ancienne coupe (100) ${avant.indexBoutonAjout >= 100 ? "ne l'aurait PAS vu (le faux rouge est reproduit)" : "l'aurait vu ce passage-ci (moins de 100 boutons a l'ecran)"}`);
+
+      // ---- L6 : la FORME du geste — une ligne, jamais un modal.
+      const clicAdd = await page.evaluate(() => {
+        const b = [...document.querySelectorAll("button.btn-addp")].find((x) => /mitarbeiter/i.test(x.textContent || ""));
+        if (!b) return false;
+        b.click();
+        return true;
+      });
+      o.ok(clicAdd, "S21 L6 : le bouton « + Mitarbeiter » est cliquable (clic joue par sa classe, pas par un balayage de libelles)");
+      await o.attendre(1200);
+      const forme = await page.evaluate((nomUsine) => {
+        const tables = [...document.querySelectorAll("table")];
+        const t = tables.find((x) => [...x.querySelectorAll("tbody tr input")].some((i) => (i.value || "") === nomUsine));
+        return {
+          ligneUsineTrouvee: !!t,
+          tableClasse: t ? t.className : null,
+          nLignes: t ? t.querySelectorAll("tbody tr").length : 0,
+          modalOuverte: !!document.querySelector(".modal, dialog[open]"),
+          boutonSpeichernDansUnModal: [...document.querySelectorAll(".modal button")]
+            .some((b) => /speichern/i.test(b.textContent || "")),
+        };
+      }, "Neuer Mitarbeiter");
+      o.mesure("s21_L6_forme_du_geste", forme);
+      o.ok(forme.ligneUsineTrouvee === true,
+        `S21 L6 : le clic AJOUTE UNE LIGNE nommee « Neuer Mitarbeiter » dans la table MITARBEITER (${forme.tableClasse || "—"}, ${forme.nLignes} lignes)`);
+      o.ok(forme.modalOuverte === false && forme.boutonSpeichernDansUnModal === false,
+        `S21 L6 : aucun modal, aucun « Speichern » — la ligne s'enregistre a la frappe (modal lu: ${forme.modalOuverte})`);
+      temoinCree = forme.ligneUsineTrouvee;
+
+      // ---- La ligne est nommee, sa langue est posee — dans SA ligne.
+      const pose = await page.evaluate((nomUsine, nouveau, langue) => {
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+        const champ = [...document.querySelectorAll("table tbody tr input")].find((i) => (i.value || "") === nomUsine);
+        if (!champ) return { ok: false, grund: "ligne « Neuer Mitarbeiter » introuvable" };
+        setter.call(champ, nouveau);
+        champ.dispatchEvent(new Event("input", { bubbles: true }));
+        champ.dispatchEvent(new Event("change", { bubbles: true }));
+        const ligne = champ.closest("tr");
+        const sel = ligne && [...ligne.querySelectorAll("select")]
+          .find((s) => [...s.options].some((op) => op.value === langue));
+        if (!sel) return { ok: true, langueMise: null, grund: "aucun selecteur de langue dans la ligne" };
+        sel.value = langue;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return { ok: true, langueMise: sel.value };
+      }, "Neuer Mitarbeiter", TEMOIN, "ro");
+      o.mesure("s21_L6_ligne_nommee", { temoin: TEMOIN, ...pose });
+      o.ok(pose.ok === true, `S21 L6 : la ligne neuve porte le nom du temoin « ${TEMOIN} »${pose.ok ? "" : ` — ${pose.grund}`}`);
+      await o.attendre(1500);
+
+      // ---- L4 : la langue posee est RELUE dans la colonne Sprache, avec
+      //      l'instrument corrige (deux reperes, accord exige). La lecture
+      //      fautive du complement 4 est rejouee a cote, comme piece.
+      const apres = await page.evaluate(instantaneStammdaten, TEMOIN);
+      const luJuste = lireSpracheMA(apres, TEMOIN);
+      const luAncien = lireSpracheAncienne(apres, TEMOIN);
+      o.mesure("s21_L4_lecture_juste_temoin", luJuste);
+      o.mesure("s21_L4_lecture_ancienne_temoin", luAncien);
+      o.ok(luJuste.lisible === true,
+        `S21 L4 : la ligne du temoin est LUE dans la table MITARBEITER (nom cherche dans les champs de saisie)${luJuste.lisible ? "" : ` — ${luJuste.motif}`}`);
+      o.ok(luJuste.valeur === "ro",
+        `S21 L4 : la colonne « Sprache » rend « ro » sur la ligne du temoin (lu: « ${luJuste.valeur === null ? "—" : luJuste.valeur} », colonne ${luJuste.colIdx}, en-tete « ${luJuste.entete || "—"} », data-lbl concordant: ${luJuste.lblConcorde})`);
+    } catch (e) {
+      o.ok(false, `S21 (2 bis) : le geste de creation a echoue en cours de route — ${e && e.message}`);
+    } finally {
+      // ---- LE SOL PROPRE SE REND ICI. Toujours, meme apres une erreur.
+      const rendu = { tente: false, garde: darfEntfernen(TEMOIN), supprime: false };
+      try {
+        if (temoinCree && rendu.garde) {
+          rendu.tente = true;
+          const clicDel = await page.evaluate((n) => {
+            const lignes = [...document.querySelectorAll("table tbody tr")];
+            const l = lignes.find((r) => [...r.querySelectorAll("input")].some((i) => (i.value || "") === n));
+            if (!l) return { ok: false, motif: "ligne du temoin introuvable" };
+            const b = l.querySelector("button.edp-del");
+            if (!b) return { ok: false, motif: "bouton × introuvable" };
+            b.click();
+            return { ok: true };
+          }, TEMOIN);
+          await o.attendre(1200);
+          if (clicDel.ok) {
+            const tape = await page.evaluate(() => {
+              const dial = document.querySelector(".modal.frage-box");
+              if (!dial) return { ok: false, motif: "boite de confirmation absente" };
+              const champs = [...dial.querySelectorAll("input.frage-voll")];
+              const champ = champs.find((c) => /LÖSCHEN/i.test(c.placeholder || "")) || champs[0];
+              if (!champ) return { ok: false, motif: "champ du mot absent" };
+              const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+              setter.call(champ, "LÖSCHEN");
+              champ.dispatchEvent(new Event("input", { bubbles: true }));
+              champ.dispatchEvent(new Event("change", { bubbles: true }));
+              return { ok: true };
+            });
+            await o.attendre(600);
+            if (tape.ok) {
+              await page.evaluate(() => {
+                const dial = document.querySelector(".modal.frage-box");
+                const b = dial && dial.querySelector(".m-actions button.btn-prim");
+                if (b && !b.disabled) b.click();
+              });
+              await o.attendre(1500);
+            }
+            const reste = await page.evaluate((n) => [...document.querySelectorAll("table tbody tr input")]
+              .some((i) => (i.value || "") === n), TEMOIN);
+            rendu.supprime = !reste;
+          } else {
+            rendu.motif = clicDel.motif;
+          }
+        }
+      } catch (e2) {
+        rendu.motif = `retrait interrompu — ${e2 && e2.message}`;
+      }
+      o.mesure("s21_sol_rendu_temoin", { temoin: TEMOIN, ...rendu });
+      o.ok(!temoinCree || rendu.supprime === true,
+        `S21 : le temoin jetable « ${TEMOIN} » est RETIRE (Stammdaten > × > LÖSCHEN) — sol rendu${rendu.supprime ? "" : ` — NON RENDU : ${rendu.motif || "retrait non confirme"} ; la ligne porte le prefixe P-KETTE et reste identifiable`}`);
     }
 
     // ---- (5a) Compteur "nicht planbar" AVANT controle documentaire.

@@ -29,7 +29,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 
@@ -63,18 +63,39 @@ export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
  *  Question posée : le Nachweis doit-il afficher 0 % quand la règle est
  *  éteinte ? Réponse : NON. Le gabarit reste la référence du document
  *  client ; éteindre une règle de PAIE ne réécrit pas le taux imprimé.
- *  Le comportement ci-dessous est donc voulu, et non une omission. */
-function prozAusRegeln(sd, typ, tag = null) {
+ *  Le comportement ci-dessous est donc voulu, et non une omission.
+ *
+ *  05.09.2026 · BEFUND LNS-N02 — CETTE FONCTION NE CONNAISSAIT PAS LA DATE.
+ *  Elle prenait la PREMIÈRE règle active du type, pendant que la porte de la
+ *  paie juge la règle au jour de la Schicht et écarte les versions relayées
+ *  (décision 3 : deux versions d'une même règle ne se cumulent pas, la plus
+ *  récente en vigueur gagne). Mesuré sur le monde VT-LNS avec une seconde
+ *  version du Feiertagszuschlag entrée en vigueur au 01.10 : le Stundenzettel
+ *  imprimait le pourcentage périmé et calculait son montant avec, pendant que
+ *  la fiche de paie et le fichier du Steuerberater versaient le nouveau —
+ *  114,19 € d'écart sur deux feuilles du même mois, les HEURES étant les mêmes
+ *  des deux côtés (elles viennent, elles, du moteur daté `zuschlaegeFuer`).
+ *  La sélection de version est l'autorité de `lib/lohn.js`, et c'est elle qui
+ *  répond ici aussi. Sans date, le jour d'aujourd'hui : c'est le taux que le
+ *  panneau des Konditionen affiche, et une règle sans date d'effet ne bouge
+ *  pas d'un pouce. */
+function prozAusRegeln(sd, typ, tag = null, datum = null) {
   const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
-  const r = (Z.regeln || []).find((x) => x && x.aktiv !== false && x.typ === typ
+  const alle = Z.regeln || [];
+  const ausserKraft = zuschlagAusserKraftAm(alle, datum == null ? new Date() : datum);
+  const r = alle.find((x, i) => x && x.aktiv !== false && !ausserKraft.has(i) && x.typ === typ
     && (tag == null || (Array.isArray(x.tage) && x.tage.includes(tag))));
   return r && r.proz != null && r.proz !== "" ? Number(r.proz) : null;
 }
 
-export const nachweisSaetze = (sd) => {
-  const nz = prozAusRegeln(sd, "nacht");
-  const sz = prozAusRegeln(sd, "tag", 6);       // 6 = dimanche dans ce catalogue
-  const fz = prozAusRegeln(sd, "feiertag");
+/** Les quatre pourcentages du gabarit, à la date demandée (`Date`, « YYYY-MM »
+ *  ou « YYYY-MM-DD » ; un mois est jugé à son premier jour, `regelStichtag`).
+ *  Sans date : aujourd'hui. */
+export const nachweisSaetze = (sd, datum = null) => {
+  const tag = datum == null ? null : regelStichtag(datum);
+  const nz = prozAusRegeln(sd, "nacht", null, tag);
+  const sz = prozAusRegeln(sd, "tag", 6, tag);  // 6 = dimanche dans ce catalogue
+  const fz = prozAusRegeln(sd, "feiertag", null, tag);
   return {
     uez: (sd && sd.nachweisSaetze && sd.nachweisSaetze.uez != null && sd.nachweisSaetze.uez !== "")
       ? +sd.nachweisSaetze.uez : NACHWEIS_SAETZE_STANDARD.uez,
@@ -85,9 +106,19 @@ export const nachweisSaetze = (sd) => {
 };
 
 /** VMA (Verpflegungsmehraufwand) : dû à partir de `vmaAbStunden` nettes par
- *  jour (règle allemande des 8 h), au taux réglé — rien en dur. */
-export const VMA_STANDARD = { satz: 14, abStunden: 8 };
-export const vmaRegel = (sd) => ({ ...VMA_STANDARD, ...((sd && sd.vma) || {}) });
+ *  jour (règle allemande des 8 h), au taux réglé — rien en dur.
+ *
+ *  05.09.2026 · BEFUND LNS-005 — LA RÈGLE A DÉMÉNAGÉ, LES NOMS RESTENT.
+ *  L'arithmétique du jour éligible vit désormais dans `lib/lohn.js`
+ *  (`vmaTagesSatz`), parce que la PAIE la demande aussi depuis que le régime
+ *  « auszahlung » existe : deux arithmétiques pour un euro, c'est le n°230
+ *  rejoué. Ces deux exports restent — `legacy/App.jsx` lit `vmaRegel(sd)
+ *  .abStunden` / `.satz`, et les bancs KETTE lisent le TEXTE des sources : on
+ *  ne renomme rien, on délègue. `vmaRegel(sd)` sans date répond pour
+ *  AUJOURD'HUI, comme avant ; le document, lui, demande le régime de SON mois
+ *  (`vmaRegelAm(sd, monat)`, plus bas). */
+export const VMA_STANDARD = { satz: VMA_DEF.satz, abStunden: VMA_DEF.schwelle };
+export const vmaRegel = (sd, datum = null) => vmaRegelAm(sd, datum);
 
 const H = (min) => Math.round((min / 60) * 100) / 100; // minutes → heures (2 déc.)
 const R2 = (x) => Math.round(x * 100) / 100;
@@ -143,16 +174,25 @@ const vertragStand = (v) => {
  *  R02 (03.09.2026) : la phrase ci-dessus ne valait QUE pour les Zuschläge.
  *  La ligne du Grundlohn multipliait encore l'heure AFFICHÉE — 145,44 € contre
  *  145,50 € à la paie, sur 485 min nettes. Elle suit la même règle depuis :
- *  voir `grundStundenExakt` dans `nachweisMonat`. */
+ *  voir `einsatzLohnExakt` dans `nachweisMonat`.
+ *
+ *  BEFUND LNS-N02 (05.09.2026) : le moteur rendait déjà, avec chaque panier
+ *  d'heures, le POURCENTAGE de la règle qui l'a produit — celui de la version
+ *  en vigueur ce jour-là. Le Nachweis jetait ce nombre et allait rechercher le
+ *  taux ailleurs, sans date. Il le garde désormais : l'heure et le taux qui la
+ *  paie voyagent ensemble, du même moteur, comme à la porte de la paie. */
+const ZUSCHLAG_SPALTE = { Nachtzuschlag: "nz", Sonntagszuschlag: "sz", Feiertagszuschlag: "fz" };
+
 function zuschlagStunden(sd, e, date) {
   const zu = zuschlaegeFuer(sd, e, date, 1);
-  const out = { nz: 0, sz: 0, fz: 0 };
+  const out = { nz: 0, sz: 0, fz: 0, teile: [] };
   for (const r of zu.list || []) {
     // Les règles configurables portent un TYP : nacht → NZ ; tag(dimanche)
     // → SZ ; feiertag → FZ. Une règle Samstag n'a pas de colonne au template.
-    if (r.name === "Nachtzuschlag") out.nz += r.h;
-    else if (r.name === "Sonntagszuschlag") out.sz += r.h;
-    else if (r.name === "Feiertagszuschlag") out.fz += r.h;
+    const spalte = ZUSCHLAG_SPALTE[r.name];
+    if (!spalte) continue;
+    out[spalte] += r.h;
+    out.teile.push({ spalte, prozent: +r.proz || 0, h: r.h });
   }
   return out;
 }
@@ -191,8 +231,17 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  depuis toujours (`lohnEinsatz` → `lohnVoll`). Ce document ne le savait pas
  *  et imprimait 7,5 h · 165,00 € là où l'homme était payé 4 h · 88,00 €.
  *  L'autorité de la substitution est UNE : `lib/lohn.js#istEinsatz`. */
+/** `vmaAusLohn` — 05.09.2026 · BEFUND LNS-005. En régime « auszahlung », la
+ *  ligne VMA du document est LUE DE LA PAIE, jamais recalculée : l'écran
+ *  passe ici la ligne que `berechneLohnMonat` a produite pour cet homme et ce
+ *  mois (`{tage, satz, betrag}` ou l'euro nu). C'est la promesse du critère ①
+ *  du §20 — « Lohn → Nachweis : identique » — tenue par CONSTRUCTION et non
+ *  par coïncidence de deux calculs. Sans elle, le document calcule avec la
+ *  MÊME fonction partagée et tombe sur le même euro ; la différence est
+ *  qu'alors il l'affirme, au lieu de le recopier. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
-  azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false, ist = {} }) {
+  azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false, ist = {},
+  vmaAusLohn = null }) {
   const ma = maByName(sd, name) || { name };
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
@@ -203,8 +252,14 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     ? { ...(vertragRoh || { label: "Büro" }), stunden: +sollStunden, label: "Büro-Soll" }
     // n°63 : un document sans Soll propre n'emprunte PAS celui du chantier.
     : ohneEigenenSoll ? null : vertragRoh;
-  const saetze = nachweisSaetze(sd);
-  const vma = vmaRegel(sd);
+  // BEFUND LNS-N02 : les taux du gabarit se jugent AU MOIS DU DOCUMENT, pas au
+  // jour où quelqu'un l'ouvre — un mois clos garde ses valeurs (décision 3).
+  const saetze = nachweisSaetze(sd, monat);
+  // BEFUND LNS-005 : le RÉGIME du VMA se juge lui aussi au mois du document —
+  // « gültig ab » comme une règle de Zuschlag, donc un mois clos garde le
+  // sien. Le taux et le seuil restent ceux du réglage : ce sont des nombres
+  // imprimés, pas une frontière d'argent.
+  const vma = vmaRegelAm(sd, monat);
   const mitZuschlag = zuschlaegeErlaubt(ma);
 
   // ---------- 1. Les lignes journalières : les Einsätze du mois ----------
@@ -227,7 +282,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // ligne de paie et le DATEV les versaient (mesuré : 558,00 € contre
     // 621,29 €, le même mois, le même homme). Une seule question, posée par
     // `zuschlagPflicht`, qui connaît la case des Konditionen.
-    const zs = zuschlagPflicht(e.wirk) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0 };
+    const zs = zuschlagPflicht(e.wirk) ? zuschlagStunden(sd, eff, d) : { nz: 0, sz: 0, fz: 0, teile: [] };
     const std = H(eff.net);
     zeilen.push({
       art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
@@ -236,9 +291,20 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       // R02 (03.09.2026) : `std` est l'heure de l'ÉCRAN (2 décimales) ; les
       // MINUTES exactes voyagent à côté d'elle, parce que l'argent du
       // Grundlohn se calcule sur la vraie durée (n°65) et non sur l'affichage.
-      std, netMin: +eff.net || 0, uez: 0, ...zs,
+      std, netMin: +eff.net || 0, uez: 0, nz: zs.nz, sz: zs.sz, fz: zs.fz,
+      // BEFUND LNS-N02 : le taux de CHAQUE panier d'heures majorées, tel que
+      // le moteur daté l'a rendu. La colonne du gabarit reste un nombre
+      // d'heures ; le pourcentage qui les paie voyage à côté d'elles.
+      zuTeile: zs.teile || [],
       baustelle: e.baustelle || "", anr: e.anr || "",
-      vma: std >= vma.abStunden ? vma.satz : 0,
+      // BEFUND LNS-005 : LA MÊME question que la porte de la paie, posée par
+      // la MÊME fonction (`lib/lohn.js#vmaTagesSatz`) — sur les minutes
+      // NETTES retenues, celles-là mêmes qui portent `std`.
+      vma: vmaTagesSatz(eff.net, vma),
+      // …et le régime de CE JOUR-LÀ (décision 3) : une Schicht d'avant le
+      // « gültig ab » garde l'ancien — elle s'imprime, elle ne se verse pas.
+      vmaZahlt: vmaTagesSatz(eff.net, vma) > 0
+        && vmaRegelAm(sd, d).modus === "auszahlung",
       ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
     });
   }
@@ -309,7 +375,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     .filter((z) => z.art === "kategorie").map((z) => ({ kuerzel: z.als, stunden: z.std })));
   const kategorieBezahlt = katLohn.stunden;
 
-  // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées) au taux nu.
+  // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées).
   const grundStunden = R2(einsatzStd + kategorieBezahlt);
   // R02 (03.09.2026) — L'EURO DU GRUNDLOHN SE CALCULAIT SUR L'AFFICHAGE.
   // Mesuré : 06:45–15:20 moins 30 min de pause = 485 min nettes, 18,00 €/h.
@@ -322,10 +388,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // majoration : « L'arrondi n'a rien à faire dans la donnée : il appartient
   // à l'AFFICHAGE … l'argent se calcule une seule fois, sur la vraie durée. »
   // La ligne du Grundlohn suit enfin la même règle : `grundStunden` reste
-  // l'heure IMPRIMÉE (et celle de l'AZK) ; `grundStundenExakt` porte l'euro.
-  const grundStundenExakt = zeilen
-    .filter((z) => z.art === "einsatz")
-    .reduce((s, z) => s + (z.netMin || 0), 0) / 60 + kategorieBezahlt;
+  // l'heure IMPRIMÉE (et celle de l'AZK) ; l'euro, lui, se calcule sur les
+  // minutes exactes de chaque Einsatz (`einsatzLohnExakt`, plus bas).
   // AUDIT 06.08 (JOSAN-P1-014) — L'AZK-IST COMPTE LES HEURES, PAS LES EUROS.
   // n°104, mot pour mot : « Une catégorie non payée reste DOCUMENTÉE (lignes,
   // damier, AZK-Ist) — seul l'argent ne suit pas. » L'écran le répète
@@ -347,41 +411,146 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // Le résultat est identique au centime près — c'était déjà le bon niveau
   // d'arrondi — mais la garantie n'est plus une coïncidence : si la règle
   // change, les deux documents bougent ensemble.
-  const lohnkosten = {
-    // R02 (03.09.2026) : `stunden` = ce qui s'imprime, `summe` = l'euro de la
-    // vraie durée (voir `grundStundenExakt` ci-dessus). L'arrondi reste UNIQUE
-    // et vit toujours dans `geldLinie`, l'autorité que lit aussi la paie.
-    grundlohn: { stunden: grundStunden, satz: grundsatz, summe: geldLinie(grundStundenExakt * grundsatz) },
-    funktionen: {},   // par code : la ligne ne porte que le ZUSATZ (le Grundlohn est déjà compté)
-    kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
-    zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × (Grundlohn+Zusatz moyen) × %
-    vma: geldLinie(zeilen.reduce((s, z) => s + (z.vma || 0), 0)),
-  };
+  // ============================================================
+  //  05.09.2026 · BEFUNDE LNS-002 (kritisch) et LNS-004 — LE NACHWEIS EST LA
+  //  PAIE, IMPRIMÉE : IL NE LA REFAIT PAS, IL LIT CE QU'ELLE A DÉCIDÉ.
+  //
+  //  Ce panneau composait son euro par une SECONDE arithmétique : le Grundlohn
+  //  nu × toutes les heures d'un côté, le Zusatz d'un code × les heures de ce
+  //  code de l'autre, chaque morceau arrondi pour lui-même. Deux défauts, une
+  //  seule cause — mesurés sur le monde du test allégé (VT-LNS, 05.09) :
+  //
+  //   · LNS-002 — un taux EXPLICITE par fonction, celui auquel la porte de la
+  //     paie donne la priorité (`rateFor`, branche `fest` de `satzHerkunft`),
+  //     n'entrait NULLE PART dans ce calcul. Sur le code dont le taux n'a
+  //     jamais été saisi — il vaut donc zéro, la Schicht se compte sans taux et
+  //     la paie ne verse rien — le Stundenzettel remis au Mitarbeiter annonçait
+  //     126,00 € en septembre et 378,01 € en octobre que la fiche de paie ne
+  //     verse pas. C'est la classe fermée par JOSAN-P0-004 pour le
+  //     Funktionszusatz et restée ouverte pour le taux fixe.
+  //   · LNS-004 — deux arrondis pour UNE ligne d'argent : 3.367,54 € imprimés
+  //     contre 3.367,55 € versés, dès qu'un code n'a pas des heures rondes.
+  //
+  //  DEPUIS : le taux de chaque Einsatz vient de la MÊME autorité que la paie
+  //  (`lib/lohn.js#satzHerkunft`, collée à `rateFor` — elle rend le total ET
+  //  d'où viennent ses deux morceaux) ; l'argent se calcule PAR EINSATZ sur les
+  //  minutes exactes, se somme, et s'arrondit UNE fois : la ligne de Lohnart du
+  //  mois, mot pour mot `logic.js#berechneLohnMonat` (n°230, décision 4).
+  //  Le panneau, lui, DÉCOMPOSE cette ligne unique — chaque code porte son
+  //  Zusatz arrondi, la ligne Grundlohn porte le reste. Les lignes imprimées
+  //  s'additionnent donc au centime à l'euro versé, ce qui est la seule
+  //  promesse que ce document ait à tenir.
+  // ============================================================
+  const herkunftVon = (als) => (ma.id ? satzHerkunft(sd, ma.id, als)
+    : { satz: grundsatz, grund: grundsatz, zusatz: 0 });
+  let einsatzLohnExakt = 0;   // Σ (Grundlohn + Zusatz) × heures, par Einsatz
+  const zusatzExakt = {};     // la part de Zusatz du même Σ, par code
+  for (const z of zeilen) {
+    if (z.art !== "einsatz") continue;
+    const h = (z.netMin || 0) / 60;
+    const hk = herkunftVon(z.als);
+    einsatzLohnExakt += h * hk.satz;
+    if (z.code && hk.zusatz) zusatzExakt[z.code] = (zusatzExakt[z.code] || 0) + h * hk.zusatz;
+  }
+  // LA ligne de Lohnart des Einsätze du mois — celle que la paie verse.
+  const einsatzLohn = geldLinie(einsatzLohnExakt);
+  const funktionsLinien = {};
   for (const f of FUNKTIONS_KATALOG) {
     const std = zaehler.funktionen[f.code];
-    const zusatz = zusatzFuer(f.code, lohnRec, sd);
-    if (std || zusatz) lohnkosten.funktionen[f.code] = { stunden: std, zusatz, summe: geldLinie(std * zusatz) };
+    // Le Zusatz IMPRIMÉ est celui que la paie applique : un taux explicite DIT
+    // déjà le total, aucun supplément ne se pose par-dessus.
+    const zusatz = herkunftVon(funktionsLabel(f.code)).zusatz;
+    if (std || zusatz) funktionsLinien[f.code] = { stunden: std, zusatz,
+      summe: geldLinie(zusatzExakt[f.code] || 0) };
   }
+  const zusatzLinien = geldLinie(Object.values(funktionsLinien)
+    .reduce((s, x) => s + x.summe, 0));
+  const lohnkosten = {
+    // R02 (03.09.2026) : `stunden` = ce qui s'imprime ; `summe` = l'euro. Il
+    // reste ce que la ligne de Lohnart du mois n'a pas déjà donné aux lignes de
+    // code — décomposition d'un seul arrondi, jamais un second calcul.
+    grundlohn: { stunden: grundStunden, satz: grundsatz,
+      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) },
+    funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
+    kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
+    zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × taux de leur ligne × % de leur version
+    // BEFUND LNS-005 — LA LIGNE VMA, ET D'OÙ ELLE VIENT.
+    //  · régime « auszahlung » et la paie fournie (`vmaAusLohn`) : c'est SON
+    //    euro, recopié — le document ne peut plus s'écarter de la fiche ;
+    //  · sinon : la ligne de Lohnart du mois, arrondie UNE fois (n°230), sur
+    //    les jours que la fonction PARTAGÉE a jugés éligibles.
+    // Le compte de jours voyage à côté de l'euro : le lecteur du gabarit doit
+    // pouvoir refaire « 13 jours × 14,00 € » de tête.
+    vma: 0,
+  };
+  const vmaTage = zeilen.reduce((s, z) => s + (z.vma ? 1 : 0), 0);
+  const vmaZahlTage = zeilen.reduce((s, z) => s + (z.vmaZahlt ? 1 : 0), 0);
+  // La ligne du gabarit — TOUT le VMA du mois, arrondi une fois (n°230).
+  lohnkosten.vma = vmaMonatLinie(vmaTage, vma).betrag;
+  // Ce qui en est VERSÉ : les jours dont le régime, à leur date, dit
+  // « auszahlung ». Lu de la paie quand l'appelant l'apporte — jamais
+  // recalculé à côté d'elle (le document ne peut plus s'en écarter).
+  const vmaGeliefert = vmaAusLohn == null ? null
+    : (typeof vmaAusLohn === "object" ? +vmaAusLohn.betrag || 0 : +vmaAusLohn || 0);
+  lohnkosten.vmaAusgezahlt = vmaGeliefert != null
+    ? geldLinie(vmaGeliefert) : vmaMonatLinie(vmaZahlTage, vma).betrag;
+  lohnkosten.vmaTage = vmaTage;
+  lohnkosten.vmaAusgezahltTage = vmaZahlTage;
+  lohnkosten.vmaSatz = vma.satz;
+  lohnkosten.vmaSchwelle = vma.schwelle;
+  lohnkosten.vmaModus = vma.modus;
+  lohnkosten.vmaLohnart = vma.lohnart;
+  // « nicht ausgezahlt » : le document le DIT, et son total ne le compte pas.
+  // Un mois sans le moindre jour de VMA n'a rien à qualifier : il retombe sur
+  // le régime du mois, pour que la ligne à 0,00 € ne mente pas non plus.
+  lohnkosten.vmaHinweis = lohnkosten.vma > 0
+    ? lohnkosten.vmaAusgezahlt < lohnkosten.vma
+    : vma.modus !== "auszahlung";
+  lohnkosten.vmaAusLohn = vmaGeliefert != null;
   // n°224 : les lignes par catégorie viennent du MÊME moteur (`katLohn.je`) —
   // heures documentées même quand la catégorie n'est pas payée (n°104).
   lohnkosten.kategorien = katLohn.je;
   // Zuschläge : le taux horaire de référence d'une heure majorée est celui de
-  // la ligne qui l'a produite (Grundlohn + Zusatz du code exercé ce jour-là).
-  const zuschlagBasis = { uez: 0, nz: 0, sz: 0, fz: 0 }; // € de base cumulés (h × satz)
+  // la ligne qui l'a produite (Grundlohn + Zusatz du code exercé ce jour-là), et
+  // son POURCENTAGE celui de la version en vigueur LE JOUR de cette Schicht
+  // (BEFUND LNS-N02). Un mois à cheval sur deux versions garde donc les deux,
+  // chacune avec ses heures et son euro — `versionen` ci-dessous.
+  const zuschlagVersionen = { uez: new Map(), nz: new Map(), sz: new Map(), fz: new Map() };
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const satz = ma.id ? rateFor(sd, ma.id, z.als) : grundsatz;
-    zuschlagBasis.nz += z.nz * satz; zuschlagBasis.sz += z.sz * satz; zuschlagBasis.fz += z.fz * satz;
+    for (const t of z.zuTeile || []) {
+      const v = zuschlagVersionen[t.spalte].get(t.prozent)
+        || { prozent: t.prozent, stunden: 0, eur: 0 };
+      v.stunden += t.h;
+      v.eur += t.h * satz * t.prozent / 100;
+      zuschlagVersionen[t.spalte].set(t.prozent, v);
+    }
   }
   for (const key of ["uez", "nz", "sz", "fz"]) {
     const stunden = R2(zeilen.reduce((s, z) => s + (z[key] || 0), 0));
-    const summe = mitZuschlag ? geldLinie(zuschlagBasis[key] * saetze[key] / 100) : 0;
-    lohnkosten.zuschlaege[key] = { stunden, prozent: saetze[key], summe };
+    const teile = [...zuschlagVersionen[key].values()].sort((a, b) => a.prozent - b.prozent);
+    // Une seule ligne de Lohnart par majoration et par mois : l'arrondi tombe
+    // sur elle, une fois, comme à la porte de la paie.
+    const summe = mitZuschlag ? geldLinie(teile.reduce((s, v) => s + v.eur, 0)) : 0;
+    lohnkosten.zuschlaege[key] = { stunden, summe,
+      // Sans heure majorée, il n'y a pas de version à nommer : le gabarit
+      // imprime alors le taux du mois, comme il l'a toujours fait.
+      prozent: teile.length ? teile[teile.length - 1].prozent : saetze[key],
+      versionen: teile.map((v) => ({ prozent: v.prozent, stunden: R2(v.stunden),
+        summe: mitZuschlag ? geldLinie(v.eur) : 0 })) };
   }
   const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
     + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
   lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenSumme);
-  lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + lohnkosten.vma);
+  // BEFUND LNS-005 — LE TOTAL NE DIT PLUS UN MONTANT QUE LA PAIE NE VERSE PAS.
+  //  · « auszahlung » : le VMA est une ligne de paie, il entre dans le total —
+  //    et le total EST alors la fiche de paie, au centime (critère ① du §20) ;
+  //  · « hinweis » : la ligne s'imprime comme INFORMATION et sort du total.
+  //    Mesuré avant ce jour sur le monde VT-LNS : 910,00 € annoncés dans
+  //    « Lohnkosten-Gesamt » de six documents officiels, versés par aucune
+  //    porte (ni Lohn-Monat, ni DATEV, ni CSV).
+  lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + lohnkosten.vmaAusgezahlt);
 
   // ---------- 4. La chaîne AZK (Wortlaut 154) ----------
   // n°282 — LE RÉGIME « ÜZ AUSBEZAHLT » N'EXISTE PLUS. Wilfrid, 19.08 :
@@ -419,7 +588,15 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // n°63 : le document Büro imprimait « Vollzeit 168 h » — le contrat de
     // CHANTIER — en tête d'un relevé de bureau. Il dit maintenant ce qui manque.
     standArbeitsvertrag: vertrag ? vertragStand(vertrag) : (ohneEigenenSoll ? "Büro-Soll nicht hinterlegt" : "—"),
-    grundlohnStunden: grundStunden, zusLohnkStunden: zusatzStunden, gesLohnStunden: grundStunden,
+    // 05.09.2026 · BEFUND LNS-N01 — LE TROISIÈME COMPTEUR NE TOTALISAIT RIEN.
+    // Il était écrit comme une COPIE du premier : sur les douze documents du
+    // test allégé, le gabarit imprimait deux fois la même valeur et laissait
+    // croire à un contrôle qui n'existait pas (183 h au lieu de 223,5 ;
+    // 182,5 h au lieu de 341,5). Le décodage du gabarit en donne pourtant la
+    // règle, mot pour mot (docs/VORLAGE-NACHWEIS.md §5) : le total est la
+    // somme des deux compteurs qui le précèdent.
+    grundlohnStunden: grundStunden, zusLohnkStunden: zusatzStunden,
+    gesLohnStunden: R2(grundStunden + zusatzStunden),
   };
   const summeZeilen = R2(zeilen.reduce((s, z) => s + z.std, 0));
   const summeZaehler = R2(Object.values(zaehler.funktionen).reduce((a, b) => a + b, 0)
@@ -434,7 +611,12 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // voyagent avec le booléen : l'écran les nomme au lieu d'un « bitte
     // melden » qui couvrait deux causes sans rapport.
     summeZeilen, summeZaehler, ohneZaehler,
-    azkKette: azk.neu === R2(azk.vormonat + azk.aufbau - azk.abbau), // n° 3
+    // n° 3 — BEFUND LNS-003 : un compte-temps se tient au centième d'heure des
+    // DEUX côtés de l'égalité. Le brut du flottant (53,05000000000001) faisait
+    // rendre FALSE à une chaîne juste, et le document officiel s'accusait d'une
+    // erreur qu'il n'avait pas faite. La borne vit maintenant dans `azkMonat`,
+    // là où les valeurs naissent ; le contrôle, lui, compare des centièmes.
+    azkKette: R2(azk.neu) === R2(azk.vormonat + azk.aufbau - azk.abbau),
     keinZusatzAufKategorien: !Object.values(lohnkosten.kategorien).some((k) => k.zusatz), // n° 4
   };
   return { kopf, zeilen, zaehler, lohnkosten, azk, kontrollen };

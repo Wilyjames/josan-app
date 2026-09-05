@@ -22,7 +22,11 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm } from "../../lib/lohn.js";
+// 05.09.2026, confirmation KONF2 de S15 : `maByName` A QUITTÉ CE FICHIER.
+// Les trois dernières portes qui l'appelaient (la ligne du mois, les
+// catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
+// la porte unique de la paie, qui connaît aussi celui qui vient de partir.
+import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -30,7 +34,7 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
-import { ABZUG_LOHNARTEN } from "../../lib/lohnarten.js";
+import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG } from "../../lib/lohnarten.js";
 
 // ---------- Arrondi ----------
 export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -256,13 +260,29 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   // registre connaît l'homme, c'est le nom des Stammdaten qui est écrit, quelle
   // que soit la porte qui a ouvert la ligne. Un seul `maByName` pour les deux
   // champs qu'il alimente — ils ne peuvent plus désigner deux personnes.
+  //
+  // 05.09.2026, CONFIRMATION KONF2 DE S15 — `maByName` NE CONNAÎT QUE LES
+  // VIVANTS, ET `maId` TOMBAIT DONC À `null` LE JOUR DU DÉPART. Mesuré sur la
+  // troupe de S15 : après `mitarbeiterEntfernen`, la ligne du mois sortait
+  // `{"maId":null,…}`. Deux conséquences, toutes deux dans le fichier remis au
+  // Steuerberater : (a) `abzugFuer` (mitAbzuegen) ne peut plus rejoindre par
+  // l'identifiant une coupe arrivée SANS nom (le repli du 03.09) — la retenue
+  // rouvre alors la ligne fantôme « u-77 » à côté de l'homme, exactement le
+  // n°137 refermé ce jour-là ; (b) l'écran ne retrouve plus sa Freigabe (voir
+  // `lohnFreigabeId`). La porte de la paie est `lohnStamm` depuis le matin
+  // (S15) : c'est la MÊME ici — fiche vivante d'abord, registre ensuite.
   const neuA = (name) => {
-    const ma = maByName(sd || {}, name);
+    const ma = (lohnStamm(sd || {}, name) || {}).ma;
     return {
       name: (ma && ma.name) || name, maId: (ma && ma.id) || null,
       count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
       ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
-      katStunden: 0, katBetrag: 0, katJe: {}, einsatzStd: 0,
+      katStunden: 0, katBetrag: 0, katJe: {}, katTage: [], einsatzStd: 0,
+      // BEFUND LNS-005 : la ligne VMA du mois. Elle reste à ZÉRO tant que le
+      // régime est « hinweis » — le défaut de la maison — et n'entre JAMAIS
+      // dans `brutto` : le Verpflegungsmehraufwand est exonéré d'impôt et de
+      // charges, il ne monte pas le brut, il s'ajoute à l'Auszahlung.
+      vmaTage: 0, vmaExakt: 0, vma: 0, vmaLohnart: null,
     };
   };
   for (const e of einsaetze) {
@@ -298,12 +318,49 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       if (zz.lohnart == null && z.lohnart != null) zz.lohnart = z.lohnart;
       zz.h += z.h; zz.eur += z.eur;
     }
+    // ============================================================
+    //  05.09.2026 · BEFUND LNS-005 — LE VMA SORT ENFIN PAR UNE PORTE.
+    //
+    //  Le régime se demande À LA DATE DE LA SCHICHT, comme une règle de
+    //  Zuschlag (décision 3) : une journée d'avant le « gültig ab » garde
+    //  l'ancien régime, et un mois clos ne se met donc jamais à devoir
+    //  14,00 € par jour parce qu'une case a été cochée le mois suivant.
+    //  La condition du jour éligible est la MÊME fonction que celle du
+    //  Stundenzettel (`lib/lohn.js#vmaTagesSatz`) — une arithmétique, pas
+    //  deux : c'est précisément l'écart que LNS-005 nomme.
+    //  Les euros s'accumulent EXACTS ; l'arrondi tombe une fois, plus bas,
+    //  sur la ligne de Lohnart du mois (n°230).
+    // ============================================================
+    const vmaR = vmaRegelAm(sd, e.date);
+    if (vmaR.modus === "auszahlung") {
+      const vmaSatz = vmaTagesSatz(L.netMin, vmaR);
+      if (vmaSatz) {
+        A.vmaTage += 1;
+        A.vmaExakt += vmaSatz;
+        if (A.vmaLohnart == null) A.vmaLohnart = vmaR.lohnart;
+      }
+    }
     A.rows.push({ ...e, L });
   }
   if (kategorienJeMa) {
     for (const [name, kats] of (kategorienJeMa instanceof Map ? kategorienJeMa : new Map())) {
-      const ma = maByName(sd || {}, name);
-      const kl = kategorienLohn(sd, ma || { name }, kats || []);
+      // 05.09.2026, CONFIRMATION KONF2 DE S15 — L'ARGENT DES ABSENCES PAYÉES
+      // TOMBAIT À ZÉRO LE JOUR DU DÉPART. Le matin, S15 a fait passer les
+      // EINSÄTZE par `lohnStamm` (`lohnVoll`) ; les CATÉGORIES payées, elles,
+      // demandaient encore `maByName` — et `kategorienLohn` lit le taux par
+      // `sd.loehne[ma.id]` et le contrat par `ma.vertrag`. Sans fiche : plus
+      // d'id → satz 0 ; plus de contrat → `krankBezahlt` (n°64 : Krank payé
+      // en Vollzeit SEULEMENT) répond NON à un Vollzeit. Mesuré sur la troupe
+      // de S15 (8 h Krank + 16 h Urlaub à 12,50 €) : avant le départ
+      // `katStunden 24 · katBetrag 300,00 € · Brutto 1 350,00 €`, après
+      // `katStunden 16 · katBetrag 0,00 € · Brutto 1 050,00 €` — 300,00 €
+      // d'écart entre deux tirages du MÊME mois, et le Krank d'un Vollzeit
+      // requalifié en non payé. `st.sd` porte le taux que le registre a gardé
+      // (`lohnStamm` le remet dans une copie qui ne sort pas de la porte) —
+      // le barème reste la seule autorité, on ne lui rend que sa ligne.
+      const st = lohnStamm(sd || {}, name);
+      const ma = st && st.ma;
+      const kl = kategorienLohn((st && st.sd) || sd, ma || { name }, kats || []);
       if (!kl.stunden && !Object.keys(kl.je).length) continue; // rien à documenter
       // n°321 : la SECONDE porte de la même carte — même autorité sur la clé.
       const k = namensSchluessel(name);
@@ -311,6 +368,28 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       A.katStunden = kl.stunden;             // heures PAYÉES (h)
       A.katBetrag = kl.betrag;               // € au Grundlohn nu
       A.katJe = kl.je;                       // détail par catégorie (aussi non payées)
+      // ============================================================
+      //  05.09.2026 · VT-LNS · BEFUND LNS-006 — LE JOUR D'UNE ABSENCE MOURAIT
+      //  DANS L'AGRÉGAT, ET LA QUATRIÈME RÈGLE DU PRÜFASSISTENT AVEC LUI.
+      //
+      //  `kategorienLohn` range les journées par CATÉGORIE : après lui, on sait
+      //  que cet homme a 8 h de Krank dans le mois, et plus jamais QUEL JOUR.
+      //  Or la question du §10 du cahier est un rapprochement de JOURS — une
+      //  Krankmeldung approuvée ET des heures travaillées le même jour (NW02,
+      //  17.09, 128,00 € payés en plus des heures). Sans la date, la règle du
+      //  Prüfassistent qui doit voir cela ne peut lire qu'un champ que personne
+      //  n'écrit : elle était morte depuis sa naissance, comme `durchgefuehrt`
+      //  avant le 10.08.
+      //
+      //  Les journées arrivent ICI déjà datées (`kategorienJeMa`, l'unique pont
+      //  `nachweis.js#kategorienAusDaten`) : on les GARDE à côté de l'agrégat,
+      //  on ne les recalcule pas — une seule autorité par journée. Champ AJOUTÉ,
+      //  comme `monateJeKey` du Verlauf : aucun lecteur d'avant ne le regarde,
+      //  et pas un centime du mois ne bouge.
+      // ============================================================
+      A.katTage = (kats || [])
+        .filter((x) => x && x.datum)
+        .map((x) => ({ datum: String(x.datum), kuerzel: x.kuerzel, stunden: +x.stunden || 0 }));
       A.brutto += kl.betrag;
     }
   }
@@ -337,6 +416,10 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     A.grund = geldLinie(A.grund);
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
     A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0));
+    // BEFUND LNS-005 : la ligne VMA du mois — un seul arrondi, et le Brutto
+    // ne la touche pas (steuerfrei : elle ne monte pas le brut imposable).
+    A.vma = geldLinie(A.vmaExakt);
+    if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
   }
   const rows = Object.values(map)
     .map((A) => ({ ...A, bruttoGerundet: rundeBetrag(A.brutto, K.rundung) }))
@@ -347,8 +430,10 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     brutto: s.brutto + A.brutto, ausfallMin: s.ausfallMin + A.ausfallMin,
     katStunden: rund2(s.katStunden + (A.katStunden || 0)),
     katBetrag: rund2(s.katBetrag + (A.katBetrag || 0)),
+    vmaTage: s.vmaTage + (A.vmaTage || 0),
+    vma: rund2(s.vma + (A.vma || 0)),
     mitarbeiter: s.mitarbeiter + 1,
-  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, mitarbeiter: 0 });
+  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mitarbeiter: 0 });
   summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung);
   return { monat: monat || null, rows, summe, rundung: K.rundung };
 }
@@ -423,7 +508,14 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   // `lib/lohn.js#kategorienLohn` — sans lui, cet écran disait 135,00 €
   // quand le Lohn-Monat du même mois payait 1143,00 €.
   if (kategorien && kategorien.length) {
-    const ma = maByName(sd || {}, name) || { name };
+    // 05.09.2026, CONFIRMATION KONF2 DE S15 — la QUATRIÈME porte d'export de
+    // la décision 27 (le Verlauf du Mitarbeiter) perdait le même argent que le
+    // Lohn-Monat : mesuré sur la troupe de S15, le mois d'Elena passait de
+    // 1 150,00 € (dont 100,00 € de Krank) à 1 050,00 € (0,00 € de Krank) après
+    // son départ. Même porte que la paie, même registre : `lohnStamm`.
+    const stV = lohnStamm(sd || {}, name);
+    const ma = (stV && stV.ma) || { name };
+    const sdKat = (stV && stV.sd) || sd;
     const jeKey = {};
     for (const k of kategorien) {
       const iso = String((k && k.datum) || "");
@@ -433,7 +525,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       (jeKey[key] || (jeKey[key] = [])).push(k);
     }
     for (const [key, kats] of Object.entries(jeKey)) {
-      const kl = kategorienLohn(sd, ma, kats);
+      const kl = kategorienLohn(sdKat, ma, kats);
       // même critère que berechneLohnMonat : une période sans heures de
       // catégorie ne crée rien ; des heures NON payées documentent (0 €).
       if (!kl.stunden && !Object.keys(kl.je).length) continue;
@@ -610,6 +702,13 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
   //  comptable ne portait plus la trace des deux décisions distinctes, ni de
   //  leurs deux motifs, ni de la contestation qui n'en visait qu'une.
   //
+  //  06.09.2026 — OÙ CE DÉTAIL SE LIT, ET OÙ IL NE VA PAS. La décision 2 de
+  //  Wilfrid (« Lohnart 2000 unique au DATEV — une ligne, doctrine n°113
+  //  tient ; le cahier se corrige ») tranche pour le FICHIER : il garde sa
+  //  ligne unique et sa somme. Le détail ci-dessous sert donc l'ÉCRAN — la
+  //  colonne Abzüge du Lohn-Monat, où l'homme qui conteste UNE des deux
+  //  retenues lit enfin laquelle. Le fichier comptable, lui, ne bouge pas.
+  //
   //  Un TROISIÈME index voyage donc avec l'euro, sur le même modèle que
   //  `nachId` : le DÉTAIL des coupes, dans l'ordre où elles ont été lues, avec
   //  le motif écrit à la porte qui les a décidées (`lohnabzuege[].grund` côté
@@ -665,12 +764,30 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
     const liste = Array.isArray(a.abzuege) && a.abzuege.length
       ? a.abzuege
       : (a.status === "abgezogen"
-        ? [{ monat: a.abzugMonat, betrag: a.abzugBetrag != null ? a.abzugBetrag : a.betrag }]
+        ? [{ monat: a.abzugMonat, betrag: a.abzugBetrag != null ? a.abzugBetrag : a.betrag,
+          // 06.09.2026 · S52 — la forme ancienne porte son motif à côté, dans
+          // `abzugGrund` : les deux formes disent donc la même chose.
+          grund: a.abzugGrund }]
         : []);
     for (const z of liste) {
       if (String((z && z.monat) || "").slice(0, 7) !== m) continue;
-      // S52 : « Vorschuss » suivi du motif de l'Antrag quand il en porte un.
-      const vgrund = String((a && a.grund) || "").trim();
+      // ------------------------------------------------------------
+      //  06.09.2026 · S52 (confirmation KONF2) — LE MOTIF DE LA COUPE, PAS
+      //  SEULEMENT CELUI DE LA DEMANDE.
+      //
+      //  Côté Kraftstoff, la position lit `l.grund` : le motif signé À LA
+      //  PORTE QUI A DÉCIDÉ la retenue. Côté Vorschuss elle ne lisait que
+      //  `a.grund` — le motif pour lequel l'homme avait DEMANDÉ son avance.
+      //  Or c'est la coupe qui porte son propre motif : `vorschussAbziehen`
+      //  écrit `abzuege[].grund` (antraege/repository.js) avec le motif
+      //  obligatoire du Teilbetrag (« un montant qui s'écarte exige un
+      //  grund ») ET le motif d'écrêtage que la règle du plafond écrit
+      //  elle-même (« abzugKappung »). Rien de tout cela n'atteignait la
+      //  colonne Abzüge : l'homme voyait 15,80 € au lieu de 28,37 € sans un
+      //  mot pour dire pourquoi. La coupe d'abord, la demande en secours.
+      // ------------------------------------------------------------
+      const zgrund = String((z && z.grund) || "").trim();
+      const vgrund = zgrund || String((a && a.grund) || "").trim();
       zu(a.name, z.betrag, a.mitarbeiterId, vgrund ? `Vorschuss · ${vgrund}` : "Vorschuss");
     }
   }
@@ -714,8 +831,14 @@ export function mitAbzuegen(res, jeMa) {
   // ligne pour l'affichage des Konditionen, il ne décide plus d'un euro.
   const brutto = (x) => rund2((x && x.brutto) || 0);
   const modus = (res && res.rundung) || "none";
+  // BEFUND LNS-005 : le VMA n'est pas du BRUT — il est exonéré d'impôt et de
+  // charges — mais il EST versé. Il entre donc ici, entre le Brutto et les
+  // retenues, et « Brutto + VMA − Abzüge = Auszahlung » tient au centime.
+  // En régime « hinweis » il vaut 0,00 € : la ligne est exactement celle
+  // d'avant ce jour, à l'octet près.
+  const vmaVon = (x) => rund2((x && x.vma) || 0);
   const zeile = (x, abz) => {
-    const netto = rund2(brutto(x) - abz);
+    const netto = rund2(brutto(x) + vmaVon(x) - abz);
     const aus = rundeBetrag(netto, modus);
     return { abzuege: abz, auszahlung: aus, rundung: rund2(aus - netto) };
   };
@@ -947,16 +1070,28 @@ export function csvMonat(res, sd, abschluss, { istFrei = null } = {}) {
   const vmk = freigabeVermerk(auswahl);
   const fg = vmk ? ";" + esc(vmk) : "";
   const S = auswahl.summe;
+  // ------------------------------------------------------------
+  //  BEFUND LNS-005 — LES DEUX COLONNES DU VMA, ET SEULEMENT QUAND IL EXISTE.
+  //  Même forme que les colonnes de Freigabe (décision 1) : leur ABSENCE dit
+  //  exactement une chose — ce mois n'a versé aucun Verpflegungsmehraufwand —
+  //  et l'en-tête d'avant reste intact, à l'octet près, pour le régime par
+  //  défaut. Elles se placent AVANT les cinq colonnes du n°231, qui restent
+  //  les dernières. Elles sont nécessaires dès qu'il y a du VMA : sans elles,
+  //  « Brutto − Abzuege » ne fait plus l'Auszahlung de la ligne.
+  // ------------------------------------------------------------
+  const vmaAn = auswahl.rows.some((A) => A && A.vma);
+  const vmaF = (x) => (vmaAn ? [String(+(x && x.vmaTage) || 0), rund2((x && x.vma) || 0).toFixed(2)] : []);
   let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;"
+    + (vmaAn ? VMA_SPALTEN + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
-      abz(A), aus(A), rdg(A), vm].join(";") + fg + "\n";
+      abz(A), aus(A), rdg(A), ...vmaF(A), vm].join(";") + fg + "\n";
   }
   out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
     rund2(S.zuschlagSum).toFixed(2), kat(S), rund2(S.brutto).toFixed(2),
-    abz(S), aus(S), rdg(S), vm].join(";") + fg + "\n";
+    abz(S), aus(S), rdg(S), ...vmaF(S), vm].join(";") + fg + "\n";
   return out;
 }
 
@@ -967,6 +1102,13 @@ export function csvMonat(res, sd, abschluss, { istFrei = null } = {}) {
 // séparé, n°143) ; les absences payées du document Baustelle : 1001..1004.
 // Exportée : le DATEV legacy écrit les MÊMES numéros (deux portes, une table).
 export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag: 1004 };
+
+/** BEFUND LNS-005 : les deux colonnes du VMA au CSV du mois, dans l'ordre de
+ *  `vmaF`. Elles n'apparaissent que si le mois en verse — voir `csvMonat`. */
+export const VMA_SPALTEN = "VMATage;VMA";
+// Le numéro et le libellé viennent de la table des Lohnarten de la maison :
+// re-exportés ici pour les lecteurs du module, comme `ABZUG_LOHNARTEN`.
+export { VMA_LOHNART, VMA_BEZEICHNUNG };
 
 // 03.09.2026 — UNE SEULE VÉRITÉ POUR LES DEUX LOHNARTEN DE RETENUE.
 // `datevZeilen` écrit plus bas 2000 « Abzuege (Vorschuss/Kraftstoff) » (n°113)
@@ -1121,12 +1263,16 @@ export function freigabeSumme(rows, res) {
     ausfallMin: a.ausfallMin + (+(A && A.ausfallMin) || 0),
     katStunden: rund2(a.katStunden + (+(A && A.katStunden) || 0)),
     katBetrag: rund2(a.katBetrag + (+(A && A.katBetrag) || 0)),
+    // BEFUND LNS-005 : le VMA suit la MÊME arithmétique que le mois — la
+    // somme des lignes retenues, jamais un second calcul (décision 27).
+    vmaTage: a.vmaTage + (+(A && A.vmaTage) || 0),
+    vma: rund2(a.vma + (+(A && A.vma) || 0)),
     abzuege: a.abzuege + (+(A && A.abzuege) || 0),
     auszahlung: a.auszahlung + (+(A && A.auszahlung) || 0),
     rundung: a.rundung + (+(A && A.rundung) || 0),
     mitarbeiter: a.mitarbeiter + 1,
   }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0,
-    katStunden: 0, katBetrag: 0, abzuege: 0, auszahlung: 0, rundung: 0, mitarbeiter: 0 });
+    katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, abzuege: 0, auszahlung: 0, rundung: 0, mitarbeiter: 0 });
   // Une seule autorité par centime (Q49) : le total à virer est la SOMME des
   // virements, jamais un second arrondi du total.
   s.abzuege = rund2(s.abzuege); s.auszahlung = rund2(s.auszahlung);
@@ -1138,6 +1284,42 @@ export function freigabeSumme(rows, res) {
   // exactement ce qu'elles font déjà ligne à ligne.
   if (!liste.some((A) => A && A.auszahlung != null)) s.auszahlung = null;
   return s;
+}
+
+// ============================================================
+//  05.09.2026, CONFIRMATION KONF2 DE S15 — LA FREIGABE PERDAIT L'HOMME QUI
+//  VENAIT DE PARTIR, ET LE 2e FICHIER SORTAIT VIDE.
+//
+//  L'identité qui porte la Freigabe vivait dans l'écran (LohnBereich.jsx
+//  `lohnMaId`, née le 05.09 avec les décisions 1 et 27) et ne cherchait que
+//  dans `sd.mitarbeiter` — LES VIVANTS. Elle retombait sinon sur la clé de
+//  nom. Or `state:lohnfreigabe` a rangé la Freigabe sous l'IDENTIFIANT le
+//  jour où elle a été donnée : après `mitarbeiterEntfernen`, la question
+//  « 2026-09|<id> » devenait « 2026-09|elena marin », la réponse était NON,
+//  et les quatre portes de la décision 27 (+ le DATEV de la décision 1)
+//  écartaient la ligne.
+//
+//  MESURÉ sur la troupe de S15 (Freigabe donnée AVANT le départ) :
+//    · avant  `{"rows":1,"ohne":[],"teilweise":false}` ;
+//    · après  `{"rows":0,"ohne":["Elena Marin"],"teilweise":true}` ;
+//    · le CSV du 2e tirage ne portait plus AUCUNE ligne d'homme —
+//      `"Summe";;0;0.00;…;"teilweise — 0 von 1 freigegeben"` ;
+//    · `datevZeilen` rendait `[]` — un fichier DATEV VIDE.
+//  C'est mot pour mot la signature d'échec que S15 nomme : « Elena absente
+//  du 2e fichier · un fichier tronqué ». La réparation du matin avait fermé
+//  « payée zéro » ; le tri de 16 h l'a rouverte en pire, et le tri filtre
+//  aussi bien le CSV, le PDF, l'Excel et le Verlauf que le DATEV.
+//
+//  LA RÈGLE VIT DÉSORMAIS ICI, à côté du tri qui la consomme, et elle passe
+//  par la porte unique de la paie : `lohnStamm` — fiche vivante d'abord,
+//  registre des départs ensuite, clé de nom seulement si ce nom n'est ni
+//  vivant ni parti (le repli d'origine, inchangé).
+// ============================================================
+/** L'identifiant sous lequel `state:lohnfreigabe` range un homme — y compris
+ *  celui qui vient de partir. Deux « Müller » ne partagent pas une Freigabe. */
+export function lohnFreigabeId(sd, name) {
+  const ma = (lohnStamm(sd || {}, name) || {}).ma;
+  return (ma && (ma.id || ma.maId)) || namensSchluessel(name);
 }
 
 /** Le tri de la décision 1 : les lignes qui ont le droit de sortir, et les
@@ -1222,39 +1404,44 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z),
         bezeichnung: z.name, stunden: rund2(z.h), betrag: rund2(z.eur) });
     }
+    // BEFUND LNS-005 — LA LIGNE QUE LE STUNDENZETTEL ANNONÇAIT DEPUIS
+    // TOUJOURS. Steuerfrei, sans Zuschlag, sans AZK : `stunden` reste à 0,00
+    // (le VMA se compte en JOURS, pas en heures — les jours voyagent dans
+    // `tage`, à côté, pour qui relit le fichier). Aucune ligne en régime
+    // « hinweis », et aucune ligne à 0,00 € : « un fichier relu ne porte pas
+    // de bruit » (n°224).
+    if (A.vma) {
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
+        lohnart: A.vmaLohnart || VMA_LOHNART, bezeichnung: VMA_BEZEICHNUNG,
+        stunden: 0, tage: +A.vmaTage || 0, betrag: rund2(A.vma) });
+    }
     // n°113 — la retenue part chez le Steuerberater avec le reste, sous une
     // Lohnart à elle (2000, stable) et en NÉGATIF : c'est un montant qu'on
     // retire, et un export qui ne le dit pas fait virer le brut entier.
     // Aucune ligne quand il n'y a rien à retenir — on n'ajoute pas des zéros
     // dans un fichier que quelqu'un doit relire.
     // ------------------------------------------------------------
-    //  05.09.2026 · S52 — DEUX RETENUES FONT DEUX LIGNES 2000, JAMAIS UNE.
+    //  06.09.2026 · S52 (confirmation KONF2) — DÉCISION 2 DE WILFRID :
+    //  « LOHNART 2000 UNIQUE AU DATEV — UNE LIGNE, DOCTRINE n°113 TIENT ;
+    //  LE CAHIER SE CORRIGE » (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md).
     //
-    //  « Total 28,37 € en Lohnart 2000, en DEUX lignes (deux transactions,
-    //  deux motifs), jamais fondues en une » (SZENARIEN-100-TERRAIN.md, S52) ;
-    //  et parmi ses signatures d'échec : « les deux retenues se fondent en une
-    //  ligne 2000 sans motif distinguable ». C'était le cas — 12,57 € et
-    //  15,80 € sortaient à −28,37 € sous un libellé de catégorie.
+    //  Le cahier de S52 réclame « 2 postes 2000, deux transactions, deux
+    //  motifs, jamais fondues en une », et une passe du 05.09 avait câblé
+    //  cette forme ici : un homme portant plusieurs retenues sortait une
+    //  ligne 2000 PAR retenue. C'est précisément la question que Wilfrid
+    //  avait déjà tranchée le matin même, sur S30, dans l'autre sens — et
+    //  une décision prime le cahier. Le fichier du Steuerberater retrouve
+    //  donc EXACTEMENT sa forme du n°113 : une seule ligne 2000 par homme
+    //  et par mois, portant la SOMME retenue, sous son libellé stable.
     //
-    //  LA SOMME RESTE L'AUTORITÉ. On ne publie le détail que s'il retrouve
-    //  `A.abzuege` AU CENTIME : un détail incomplet (une source qui n'a pas
-    //  fourni ses positions, un arrondi qui ne retombe pas) laisse la ligne
-    //  unique d'avant. Le fichier ne peut donc jamais annoncer un total
-    //  différent de celui de l'écran, quoi qu'il arrive au détail.
-    //
-    //  UNE seule position ne change rien : une ligne, son libellé historique.
-    //  On ne renomme pas ce que le Steuerberater relit depuis le n°113.
+    //  RIEN N'EST PERDU POUR AUTANT — le détail des décisions (deux montants,
+    //  deux motifs signés à leur porte) continue de voyager sur la ligne du
+    //  mois (`abzugPositionen`, posé par `mitAbzuegen`) et se lit dans la
+    //  colonne Abzüge du Lohn-Monat. C'est l'ÉCRAN qui montre les deux
+    //  décisions à l'homme qui en conteste une ; le FICHIER comptable garde
+    //  la ligne unique que le Steuerberater relit depuis le n°113.
     // ------------------------------------------------------------
-    const abzPos = Array.isArray(A.abzugPositionen)
-      ? A.abzugPositionen.filter((p) => p && +p.betrag) : [];
-    const abzPosSumme = rund2(abzPos.reduce((s, p) => s + (+p.betrag || 0), 0));
-    if (A.abzuege && abzPos.length > 1 && abzPosSumme === rund2(A.abzuege)) {
-      for (const p of abzPos) {
-        zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
-          lohnart: 2000, bezeichnung: p.bezeichnung || "Abzuege (Vorschuss/Kraftstoff)",
-          stunden: 0, betrag: rund2(-(+p.betrag || 0)) });
-      }
-    } else if (A.abzuege) {
+    if (A.abzuege) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
         lohnart: 2000, bezeichnung: "Abzuege (Vorschuss/Kraftstoff)",
         stunden: 0, betrag: rund2(-A.abzuege) });

@@ -136,12 +136,29 @@ export function steuerklasseVon(ma) {
  *  L'Abbau n'est jamais inventé au-delà du manque réel ; un solde NÉGATIF
  *  est possible (le mois a manqué d'heures ET le compte était vide) — il se
  *  SIGNALE (unterdeckung), il ne se maquille pas. */
+/*  05.09.2026 · BEFUND LNS-003 — LE COMPTE SE JUGEAIT SUR DU BINAIRE.
+ *
+ *  Les heures d'un mois arrivent ici DÉJÀ au centième (le Nachweis les arrondit
+ *  ligne par ligne avant de les additionner) ; le compte, lui, gardait le
+ *  résultat brut du flottant. Mesuré sur le monde VT-LNS, 2026-10 : NEU
+ *  53,05000000000001 pour un Vormonat + Aufbau − Abbau qui vaut 53,05 au
+ *  centième. Le contrôle n° 3 du gabarit (docs/VORLAGE-NACHWEIS.md, « la chaîne
+ *  AZK se referme ») comparait ce brut à une somme arrondie et rendait FALSE :
+ *  deux des six documents officiels s'accusaient d'une erreur qu'ils n'avaient
+ *  pas faite, et l'écran refusait la case verte sur une paie exacte.
+ *
+ *  Un compte-temps se tient au centième d'heure — comme l'argent se tient au
+ *  centime (n°230). La borne se pose donc LÀ OÙ LES VALEURS NAISSENT, une
+ *  fois, et pas chez chacun de leurs lecteurs : le NEU d'un mois EST le
+ *  Vormonat du suivant, et la chaîne entière hérite de la même borne. */
+const H2 = (h) => Math.round((+h || 0) * 100) / 100;
+
 export function azkMonat({ soll = 0, ist = 0, vormonat = 0 } = {}) {
   const s = Math.max(0, +soll || 0), i = Math.max(0, +ist || 0), v = +vormonat || 0;
   const diff = i - s;
-  const aufbau = Math.max(0, diff);   // au-delà du contrat → versé au compte (−)
-  const abbau = Math.max(0, -diff);   // sous le contrat → repris du compte (+)
-  const neu = v + aufbau - abbau;
+  const aufbau = H2(Math.max(0, diff));   // au-delà du contrat → versé au compte (−)
+  const abbau = H2(Math.max(0, -diff));   // sous le contrat → repris du compte (+)
+  const neu = H2(v + aufbau - abbau);
   return { soll: s, ist: i, vormonat: v, aufbau, abbau, neu, unterdeckung: neu < 0 };
 }
 

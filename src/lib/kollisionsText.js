@@ -109,6 +109,53 @@ export function haltGrundSatz(grund) {
 }
 
 // ------------------------------------------------------------
+//  ②bis CE QUE *CE GESTE-CI* A FAIT RETENIR — et non ce qui traînait déjà.
+//
+//  06.09.2026 · S41 (confirmation KONF2 ROUGE, `offen[0]` de la ronde 21 h 37)
+//  — LE MÊME DÉFAUT QUE CELUI DU BANDEAU, RESTÉ VIVANT DANS LA VERWALTUNG.
+//
+//  `VerwaltungBereich` demandait à la file « reste-t-il une entrée retenue sur
+//  `state:verwaltung` ou `state:personalakte` ? » et criait, pour toute réponse
+//  oui, « Nicht gesendet — die Sitzung war abgelaufen ». Deux mensonges dans
+//  une seule ligne :
+//
+//   · L'ÉCHEC N'AVAIT PAS EU LIEU. `dokumentSpeichern` écrit les DEUX clefs
+//     (n°403 : le sensible dans la Personalakte, le planifiable dans
+//     Verwaltung). Un refus RLS sur la Personalakte gare une entrée
+//     « verweigert » dont ce module dit lui-même qu'elle « ne repartira
+//     jamais de allein ». Dès lors CHAQUE enregistrement suivant — même
+//     parfaitement passé — affichait ⛔ et, par le `return`, sautait
+//     `setForm(null)` : le formulaire restait ouvert, la personne recliquait,
+//     et le second clic créait un SECOND document (`uid()` neuf). Le doublon
+//     du n°401 (K-0151), refabriqué par l'alarme censée le dire.
+//   · LA CAUSE ÉTAIT FAUSSE. `wartetAufBestaetigung` vaut vrai pour les TROIS
+//     motifs de `HALTEGRUENDE` (`sitzung`, `kollision`, `verweigert`) et la
+//     phrase n'en nommait qu'un — un refus de droits envoyait se reconnecter.
+//
+//  LA RÈGLE, et elle est petite : une entrée n'appartient à CE geste que si
+//  son horodatage a bougé — `ausstandMerken` pose `ts:Date.now()` à chaque
+//  mise en file — ou si elle vient d'apparaître. Ce qui était déjà là,
+//  inchangé, n'est pas de nous. Pur, comme tout ce module : le banc le joue
+//  sans navigateur, l'écran lui passe ce que `ausstehendeSchreibungen` rend.
+// ------------------------------------------------------------
+/** L'instantané `{clef: ts}` des clefs surveillées, pris AVANT l'écriture. */
+export function ausstandStempel(eintraege, keys) {
+  const wichtig = new Set(keys || []);
+  const m = {};
+  for (const e of eintraege || []) if (e && wichtig.has(e.key)) m[e.key] = e.ts;
+  return m;
+}
+/** L'entrée que CE geste vient de faire retenir, ou `null`. `vorher` est
+ *  l'instantané pris avant l'écriture ; une entrée dont le `ts` n'a pas bougé
+ *  attendait déjà, et ne raconte donc pas ce geste-ci. */
+export function neuZurueckgehalten(eintraege, keys, vorher) {
+  const wichtig = new Set(keys || []);
+  const alt = vorher || {};
+  return (eintraege || []).find((e) => e && e.wartetAufBestaetigung && wichtig.has(e.key)
+    && !(Object.prototype.hasOwnProperty.call(alt, e.key) && alt[e.key] === e.ts)) || null;
+}
+
+// ------------------------------------------------------------
 //  ③ QUAND — l'heure de la maison (Europe/Berlin), jamais un horodatage brut.
 // ------------------------------------------------------------
 export function zeitText(ts) {

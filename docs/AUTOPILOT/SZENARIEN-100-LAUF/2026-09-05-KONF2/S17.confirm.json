@@ -1,0 +1,72 @@
+{
+  "nr": "S17",
+  "titre": "Der Ausfall, der Storno und das Defizit — CONFIRMATION KONF2 (voie1, 2e passage du soir, apres le fix KONF2 21h)",
+  "verdikt": "ROUGE",
+  "motif": "Un CORRECTEUR est revenu APRES mon premier passage (S17.fix.json KONF2, 21 h, 5 lignes repariert[] qui reprennent/completent les 4 du matin). Ce passage rejoue les DEUX bascules de statut sur le meme Kasten, DEUX fois de plus (4e et 5e construction independante depuis ce matin), avec DEUX ameliorations d'instrument reelles : (1) lecture d'un TOAST juste apres chaque bascule — le fix KONF2 ajoute precisement ce signal (« Niemand ist an diesem Tag eingeplant. » / « Kein Mitarbeiter mit diesem Namen ») quand zero cloche part ; (2) lecture de la cloche du temoin par LA BONNE PORTE — j'ai trouve et corrige un vrai defaut d'instrument herite des passages precedents : « Profil wechseln > Mitarbeiter » NE VISE PAS le temoin nomme (il bascule le drole GENERIQUE du compte connecte, rendu par <Dispo drole=\"mitarbeiter\">, App.jsx l.1669) — la vue PERSONNELLE d'un Mitarbeiter precis n'existe que par « Mitarbeiter-Ansicht > P-R01-VOLLZEIT » (viewAsMa, App.jsx l.545/l.1931-1936), une porte de menu ENTIEREMENT DIFFERENTE, reservee a istAdmin(drole). RESULTAT DES DEUX AMELIORATIONS, sur DEUX constructions completes et independantes (memes lectures aux deux) : AUCUN TOAST n'est jamais apparu (ni apres « Ausfallschicht bezahlt », ni apres « Storniert ») — ce qui, lu a la lettre du code du fix, signifie que stornoMeldungen.length restait > 0 aux DEUX bascules : la porte croyait avoir au moins un destinataire, la branche « famille (ii), liste vide » que le fix KONF2 visait n'etait donc PAS le cas rencontre ici. Et en lisant desormais la VRAIE boite personnelle du temoin (contenu manifestement personnel et coherent — avances sur salaire, remises de vehicule — bien different du fourre-tout generique lu par erreur au passage precedent), la cloche de P-R01-VOLLZEIT ne portait TOUJOURS, aux deux lectures, RIEN mentionnant P-KETTE-KONF2-V1-S17 : la meme entree la plus recente, sans rapport (« Vorschuss vom Lohn abgezogen » / « 50,00 € wurde mit dem Gehalt am 15. verrechnet. »), inchangee entre les deux lectures. Le defaut d'instrument des passages precedents (mauvaise boite lue) est donc REGLE et ELIMINE comme explication ; le defaut du toast absent-donc-liste-non-vide (famille ii) est lui aussi ELIMINE par la lecture directe du toast. ANNULE : les deux hypotheses de la main precedente ET du correcteur KONF2. ROUGE : la cellule promise (deux cloches DIFFERENTES et bien traduites) reste NON LUE, cette fois avec des causes plus probables clairement ELIMINEES plutot qu'ajoutees — ce qui rapproche le probleme reel d'une notification correctement declenchee cote porte (aucun toast d'echec, donc un destinataire cru trouve) mais qui n'arrive jamais, ou trop tard pour mes fenetres de lecture (jusqu'a 8 s de scrutation, 2 fois), dans la boite reellement lue de ce destinataire.",
+  "sonde": "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs (phase S17, REECRITE ce passage) — ajoute toastLire() (lit .toasts .toast juste apres chaque bascule, avant les 2600 ms d'auto-effacement de toast()) et entreDansMitarbeiterAnsicht()/sortDeMitarbeiterAnsicht() (bascule par « Mitarbeiter-Ansicht > P-R01-VOLLZEIT », viewAsMa, au lieu de « Profil wechseln > Mitarbeiter » qui visait le mauvais compte) ; conserve le poll de 8 s heritee du 1er passage",
+  "akte": [
+    {
+      "akt": "S17.fix.json (matin) repariert[0] + S17.fix.json KONF2 (21h) repariert[3] — les deux titres de cloche du temoin DIFFERENT entre « Ausfallschicht bezahlt » et « Storniert » sur le MEME jour de Kasten.",
+      "bildschirm": "PLANUNG > Wochenplan > Kasten P-KETTE-KONF2-V1-S17 (bascule de statut, role Einsatzleitung) ; cloche (.nbell/.nbell-panel) lue par PROTOKOLL-Ansicht CORRECT cette fois : Administrator > menu « Mitarbeiter-Ansicht » > P-R01-VOLLZEIT (viewAsMa), PAS « Profil wechseln > Mitarbeiter »",
+      "knopf": "select.k2-in.st-sel (statut) + boite « Grund für diesen Status? » > Speichern ; puis bouton « Zurück zur Disposition » pour ressortir de la vue empruntee",
+      "gelesen": "titre lu apres « Ausfallschicht bezahlt » : « Vorschuss vom Lohn abgezogen » ; titre lu apres « Storniert » (meme jour) : « Vorschuss vom Lohn abgezogen » (IDENTIQUE) — dans la boite REELLEMENT PERSONNELLE du temoin cette fois (contenu credible : avances, vehicules — plus le fourre-tout generique du passage precedent), toujours aucune trace de P-KETTE-KONF2-V1-S17, meme apres un poll de 8 s a chaque lecture",
+      "verdikt": "ROUGE — cellule differente de la promesse ; ecran et VRAIE boite personnelle atteints (ecran_manquant=false), lecture reelle faite par la bonne porte cette fois, defaut non fabrique"
+    },
+    {
+      "akt": "S17.fix.json (matin) repariert[1] + KONF2 repariert[3] — le TEXTE de la cloche est un textTeile bien forme nommant le Kasten, jamais une clef muette.",
+      "bildschirm": "meme cloche (Mitarbeiter-Ansicht > P-R01-VOLLZEIT)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "texte lu dans les deux cas : « 50,00 € wurde mit dem Gehalt am 15. verrechnet. » — meme entree residuelle que ci-dessus, aucun texte lie a P-KETTE-KONF2-V1-S17 n'a pu etre lu pour juger de sa bonne formation",
+      "verdikt": "ROUGE — non confirmee, meme cause que la ligne precedente (l'entree cherchee n'a jamais ete trouvee dans la VRAIE boite du temoin)"
+    },
+    {
+      "akt": "KONF2 repariert[0] — la porte `meldeStorno` compte desormais {geplant, gemeldet} ; KONF2 repariert[1] — l'ecran DIT un CONSTAT (warn, « Niemand ist an diesem Tag eingeplant. ») ou une FAUTE (err, « Kein Mitarbeiter mit diesem Namen ») des que zero cloche part ; KONF2 repariert[2] — ces deux phrases sont deja au dictionnaire (5 langues), aucune clef muette.",
+      "bildschirm": "toast (.toasts .toast), lu immediatement apres chaque clic « Speichern » de la boite Grund (avant les 2600 ms d'auto-effacement de toast(), App.jsx l.614-616)",
+      "knopf": "n/a (lecture, fenetre ~1,2 s apres le clic Speichern)",
+      "gelesen": "AUCUN toast lu aux DEUX bascules (null les deux fois, sur les deux constructions de ce passage). Lu a la lettre du code (`if(!stornoMeldungen.length)toast(...)`) : un toast absent signifie stornoMeldungen.length > 0, donc la branche « famille (ii), liste vide » que KONF2 corrige n'est PAS le cas rencontre ici — la porte croit avoir un destinataire aux deux bascules, mais ce destinataire ne recoit rien de visible.",
+      "verdikt": "NON EXERCE / INDETERMINE — l'absence de toast est cohere avec un fonctionnement correct (silence legitime car un destinataire existe) ET avec un toast qui ne se declencherait jamais (code non atteint) ; je ne peux pas distinguer les deux depuis l'ecran seul, donc ni VERT ni ROUGE : ce que je peux affirmer avec certitude, c'est que le CONSTAT/LA FAUTE promis par cette ligne n'ont, eux, jamais ete vus a l'ecran — faute d'avoir declenche leur condition"
+    },
+    {
+      "akt": "S17.fix.json (matin) repariert[2] + KONF2 repariert[4] — retombee preservee : la branche PLATE de NotificationCenter (sans textTeile) continue de rendre {tt(n.text)} au mot pres.",
+      "bildschirm": "NotificationCenter.jsx — meme composant de rendu de cloche, verifie INDIRECTEMENT via d'autres notifications a texte plat lues ce meme passage (S16 : « Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator », meme mecanisme de rendu, champ `text` plat sans textTeile, VERT et identique a 3 lectures)",
+      "knopf": "n/a (lecture croisee)",
+      "gelesen": "les notifications S16 (texte plat, meme composant) s'affichent PARFAITEMENT formees chez chefin et projektmanager, sans aucun artefact, aux trois lectures du soir — aucune preuve DIRECTE sur une cloche S17 (jamais atteinte), mais preuve INDIRECTE reelle et repetee que la branche plate du meme composant reste saine",
+      "verdikt": "VERT (indirect) — la branche plate du meme composant est observee saine, plusieurs fois, ce meme passage"
+    },
+    {
+      "akt": "S17.fix.json (matin) repariert[3] — les quatre cellules d'argent/cascade (Lohn Ali 148,50 €, Lohn Ionut 0,00 €, niemandVorOrt, materiel/lit) sont tenues par un banc aux chiffres du scenario ; le fix precise lui-meme qu'aucun code n'a change sur ces points.",
+      "bildschirm": "aucun — wo cite UNIQUEMENT src/modules/notifications/__tests__/agenten-szenario-s17-zwei-glocken-zwei-wahrheiten.test.js (1)-(4), jamais un ecran nomme",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [
+    {
+      "was": "titres de cloche DIFFERENTS entre Ausfallschicht bezahlt et Storniert, dans la VRAIE boite du temoin (matin repariert[0] ; KONF2 repariert[3])",
+      "wo": "cloche (.nbell-panel) de P-R01-VOLLZEIT, lue via Mitarbeiter-Ansicht (viewAsMa) — la bonne porte cette fois",
+      "erwartet": "« Ausfall · bezahlt » puis « Baustelle storniert », DIFFERENTS",
+      "gelesen": "« Vorschuss vom Lohn abgezogen » les DEUX fois (entree residuelle, anterieure, sans rapport avec ce Kasten ; IDENTIQUE aux deux lectures)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "texte de cloche bien forme (textTeile), nommant le Kasten (matin repariert[1] ; KONF2 repariert[3])",
+      "wo": "meme cloche",
+      "erwartet": "un texte nommant P-KETTE-KONF2-V1-S17",
+      "gelesen": "« 50,00 € wurde mit dem Gehalt am 15. verrechnet. » (meme entree residuelle)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "un CONSTAT ou une FAUTE s'affiche (toast) des que zero cloche part (KONF2 repariert[0]/[1]/[2])",
+      "wo": "toast (.toasts .toast), immediatement apres le clic Speichern de la boite Grund",
+      "erwartet": "« Niemand ist an diesem Tag eingeplant. » (warn) ou « Kein Mitarbeiter mit diesem Namen » (err) si aucune cloche ne part",
+      "gelesen": "aucun toast (null) aux deux bascules — cette absence elle-meme indique que la branche visee par KONF2 (liste vide) n'est probablement pas la cause du silence observe sur la cloche",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "P-KETTE-KONF2-V1-S17 (Kasten Wochenplan, 1 jour actif, temoin P-R01-VOLLZEIT assigne sur « Gemeldet als », statut final « Storniert »). Sol PARTAGE conserve (sert de cible aux corrections S18 — plusieurs lignes de Verlauf lui appartenant ont ete corrigees ce soir, voir S18.confirm.json). Jamais un des 66/44/24 reels ; aucune suppression.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 (soir), 2e passage KONF2 apres le fix S17.fix.json KONF2 (21h) — 2 constructions completes supplementaires (5e et 6e depuis ce matin en comptant les 3 du premier passage), avec deux corrections d'instrument reelles (lecture du toast ; lecture par Mitarbeiter-Ansicht/viewAsMa au lieu de Profil-wechseln/drole generique) qui ELIMINENT deux hypotheses plutot que d'en ajouter, sans atteindre le vert",
+  "captures": [],
+  "rapport_json": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json — fichier PARTAGE, ecrase a chaque nouveau lauf sur ce couloir ; porte au moment de la redaction le DERNIER lauf de ce lot (joue_le 2026-09-05T21:33:09Z, assertions 6-15 pour S17, mesures s17_toast_apres_bezahlt/s17_toast_apres_storniert/s17_cloche_bezahlt/s17_cloche_storniert/s17_mvs_clic)",
+  "pour_la_suite": "Deux hypotheses de la main precedente sont ELIMINEES (mauvaise boite lue ; famille-ii liste-vide sans toast). Ce qui reste plausible, par ordre : (a) `notificationsRepository.sende()` echoue ASYNCHRONEMENT apres le controle synchrone du toast (le .catch de App.jsx l.4577 n'est qu'un console.warn, invisible a l'ecran) — verifiable par read_console_messages/read_network_requests au moment du clic Speichern, hors du perimetre \"ecran\" de ce lot ; (b) l'id d'adressage (`ma:<id>` derive de maByName) ne correspond PAS a l'id que `viewAsMa`/la requete de la boite du temoin utilise pour filtrer SA liste — un ecart d'identifiant entre les deux chemins, plausible et jamais teste directement (il faudrait comparer les deux id, hors surface d'ecran pure) ; (c) latence reelle au-dela de mes fenetres de poll (2 x 8 s) sur un backend partage tres sollicite ce soir. Aucune des trois n'a ete tranchee : je rends la lecture faite, pas une cause."
+}

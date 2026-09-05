@@ -18,6 +18,8 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
+// BEFUND LNS-005 : le régime du VMA, son autorité de lecture et sa forme.
+import { VMA_DEF, VMA_MODI, vmaRegelAm, gueltigAbVon } from "../../lib/lohn.js";
 // « Le témoin de la règle de paie part avant le fait » — second bord
 // (02.09.2026, agents) : doctrine n°158, une écriture sans logEreignis est une
 // faute. Le témoin du n°226 vivait dans UN écran ; il vit maintenant à la
@@ -27,10 +29,16 @@ import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { monthKey, berlinDatum } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+// n°91 — aucun montant ne se compose à la main dans une phrase du moteur :
+// `euro()` est à portée de main, sur la ligne d'à côté depuis toujours.
+import { clean, euro } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
-import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK } from "./klaerung.js";
+// 05.09.2026 · VT-LNS · BEFUND LNS-L01 — la QUATRIÈME question de la Freigabe.
+// « Quels cas de ce mois attendent encore » a UNE autorité, et elle vit dans
+// `klaerung.js` : la porte la DEMANDE, elle ne la recopie pas (même geste que
+// `maPlanbar` pour les documents, quelques lignes plus bas).
+import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK, offeneFaelleLesen } from "./klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : voir le bloc de `freigeben`.
 import { lohnRolleFehler } from "./rechte.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -38,8 +46,10 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 05.09.2026 · S24 — LE PAPIER PÉRIMÉ ARRÊTE L'ARGENT. La règle documentaire
 // vit dans verwaltung/logic.js et y RESTE : la porte l'appelle, elle ne la
 // recopie pas (même refus de duplication que `darfEingeplantWerden`).
-import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
-import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
+// `PRUEF_LABEL` n'est plus lu ici : il est consommé par `sperrGrundText`, chez
+// la règle — c'était le dernier morceau de la phrase recopié de ce côté-ci.
+import { maPlanbar, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";
+import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsaetze.js";
 
 export const LOHN_KONFIG_KEY = "state:lohnkonfig";
 
@@ -172,16 +182,59 @@ export const istFreigegeben = (liste, monat, mitarbeiterId) => {
 
 /** Le motif d'UN document, tel que le refus le nomme — le type, puis son
  *  état, et la DATE quand il est périmé (doctrine S35 : « le motif dit le
- *  type ET depuis quand »). */
-export const lohnSperrGrundText = (g) => {
-  const typ = clean(g && g.typName) || tt("Dokument");
-  if (g && g.fehlt) return `${typ} (${tt("fehlt")})`;
-  // Le mot du contrôle vient de `PRUEF_LABEL`, comme partout ailleurs
-  // (VerwaltungBereich.jsx l.130) : « ungueltig » est un CODE, pas une phrase.
-  if (g && g.pruef) return `${typ} (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})`;
-  const bis = g && g.ablaufAm ? " " + berlinDatum(g.ablaufAm) : "";
-  return `${typ} (${tt("abgelaufen")}${bis})`;
+ *  type ET depuis quand »).
+ *
+ *  05.09.2026 · S24 (CONFIRMATION KONF2) — LA PHRASE A DÉMÉNAGÉ CHEZ LA RÈGLE.
+ *  Elle vivait ici, chez UN de ses quatre lecteurs ; les trois autres (« WER
+ *  IST NICHT PLANBAR », le Lohn-Monat hérité, et le bandeau jusqu'à 21 h) la
+ *  recomposaient à la main, et disaient moins. Elle est désormais produite là
+ *  où `maPlanbar` fabrique les `gruende` — `verwaltung/logic.js#sperrGrundText`.
+ *  Le nom d'ici NE BOUGE PAS : la porte, l'écran du Lohn et les bancs qui
+ *  l'importent gardent leur mot. Un seul texte, quatre lecteurs. */
+export const lohnSperrGrundText = sperrGrundText;
+
+// ============================================================
+//  05.09.2026 · VT-LNS · BEFUND LNS-L01 — « UN TEXTE ROUGE N'EST PAS UN
+//  VERROU », LA SECONDE MOITIÉ.
+//
+//  CE QUI ÉTAIT MESURÉ. La Freigabe posait TROIS questions — le rôle, le mois
+//  clos, le dossier documentaire (décision 13, câblée le matin même par S24) —
+//  et aucune quatrième. Pendant ce temps l'écran du Lohn écrit au-dessus de son
+//  tableau, en rouge, que la Freigabe attend la Klärung, et laisse le bouton
+//  vif (`LohnBereich.jsx`, la ligne qui lit `offeneKlaerungen`). Mesuré au banc
+//  VT-LNS : le cas K-2026-09-003 rouvert, la paie de septembre part quand même —
+//  statut freigegeben, verrou posé, cloche partie au Mitarbeiter — et le cas est
+//  toujours ouvert. C'est mot pour mot la faute que S24 a fermée pour les
+//  documents le même jour et laissée ouverte pour la Klärung.
+//
+//  LE CAHIER §10 POSE L'ORDRE : détecter → créer la Klärung → recevoir la
+//  correction dans le module d'origine → recalculer → LIBÉRER. La Freigabe est
+//  le DERNIER pas ; tant qu'un point du mois est contesté, l'argent ne part pas.
+//
+//  PAR MOIS, comme le bandeau. Le Monatsabschluss lit déjà `offeneFaelleImMonat`
+//  du mois entier, et le bandeau de l'écran nomme TOUS les cas du mois affiché,
+//  sans regarder de qui ils parlent : la porte dit donc la même chose que ce que
+//  l'écran promet, sinon la maison aurait deux règles pour un seul texte.
+//
+//  CE QU'ELLE NE FAIT PAS : elle ne retire aucun euro, ne touche pas au calcul,
+//  et ne referme aucun cas. Elle interdit LE GESTE par lequel l'argent part en
+//  Lohnbuchhaltung. Et REPRENDRE une Freigabe reste toujours permis — retirer
+//  une libération n'est pas en accorder une (même règle que la garde S24).
+// ============================================================
+
+/** Le cas, tel que le refus le nomme : son numéro de la décision 26b d'abord —
+ *  c'est celui qu'on dit au téléphone — puis l'homme dont il parle. */
+export const lohnKlaerungFallText = (f) => {
+  const nr = clean(f && f.nummer);
+  const name = clean(f && f.name) || tt("Mitarbeiter");
+  return nr ? `${nr} · ${name}` : name;
 };
+
+/** LA PHRASE DU REFUS DE LA KLÄRUNG — la MÊME que celle du bandeau rouge de
+ *  l'écran (`LohnBereich.jsx`), suivie des cas qui retiennent le mois. Deux
+ *  formulations pour un seul verrou donneraient deux vérités. */
+export const lohnKlaerungSperrText = (faelle) =>
+  `${tt("Lohn-Freigabe wartet auf Klärung:")} ${(faelle || []).map(lohnKlaerungFallText).join(", ")}`;
 
 /** LA PHRASE DU REFUS — elle nomme l'homme ET le document. Une phrase muette
  *  (« gesperrt » tout court) ne vaut rien : la sonde `jugeRefusFreigabe`
@@ -215,6 +268,51 @@ const freigabeInvalidiere = () => {
 export const NACHWEIS_ERZEUGT_PRAEFIX = "nachweis-erzeugt:";
 export const nachweisSchluessel = (monat, mitarbeiterId, bereich = null) =>
   `${clean(monat)}|${clean(mitarbeiterId)}${clean(bereich) ? "|" + clean(bereich) : ""}`;
+
+// ============================================================
+//  05.09.2026 · BEFUND LNS-005 — LE RÉGIME VMA, DIT EN TOUTES LETTRES.
+//  La trace et la cloche parlent la MÊME phrase : deux formulations pour un
+//  seul fait finissent par se contredire (leçon `lohnKlaerungSperrText`).
+// ============================================================
+/** « als Lohnart 1005 ausgezahlt · 14,00 €/Tag ab 8 h — gültig ab 01.10.2026 »
+ *  ou « nur Hinweis auf dem Nachweis · … ». */
+/*  n°163 : des PHRASES à trous, jamais un collage de mots traduits — l'ordre
+ *  des mots n'est pas celui de l'allemand en polonais ni en turc, et un
+ *  fragment isolé (« als Lohnart », « ab ») ne se traduit pas. Même forme que
+ *  `FREIGABE_VERMERK_MUSTER` : le motif passe par tt(), les valeurs entrent
+ *  après. Les littéraux restent écrits ICI, dans tt(), pour que le balayage
+ *  i18n les voie (K-1676). */
+export const vmaRegelText = (r) => {
+  const g = r || VMA_DEF;
+  const kopf = g.modus === "auszahlung"
+    ? tt("als Lohnart {nr} ausgezahlt").replace("{nr}", String(g.lohnart || ""))
+    : tt("nur Hinweis auf dem Nachweis");
+  // n°91 : le montant passe par `euro()`, jamais composé à la main.
+  const satz = tt("{satz}/Tag ab {stunden} h")
+    .replace("{satz}", euro(g.satz)).replace("{stunden}", String(g.schwelle));
+  const ab = clean(g.gueltigAb)
+    ? " — " + tt("gültig ab {datum}").replace("{datum}", berlinDatum(g.gueltigAb)) : "";
+  return `${kopf} · ${satz}${ab}`;
+};
+/** Le refus, sous le MÊME droit que les règles de Zuschlag. */
+export const vmaRechtText = () =>
+  `${tt("Keine Berechtigung")} — ${tt("nur wer die Lohnsätze pflegt, ändert die VMA-Regel")}`;
+/** La forme normalisée que l'on DÉPOSE : quatre champs, rien d'autre. Un
+ *  modus inconnu retombe sur le défaut de la maison (« hinweis ») — on
+ *  n'ouvre jamais un versement sur une faute de frappe. */
+export const normVmaRegel = (r) => {
+  const roh = r || {};
+  const satz = +roh.satz;
+  const schwelle = +(roh.schwelle != null && roh.schwelle !== "" ? roh.schwelle : roh.abStunden);
+  const out = {
+    modus: VMA_MODI.includes(clean(roh.modus)) ? clean(roh.modus) : VMA_DEF.modus,
+    satz: Number.isFinite(satz) && satz >= 0 ? satz : VMA_DEF.satz,
+    schwelle: Number.isFinite(schwelle) && schwelle > 0 ? schwelle : VMA_DEF.schwelle,
+    gueltigAb: gueltigAbVon(roh),
+  };
+  if (+roh.lohnart > 0) out.lohnart = Math.trunc(+roh.lohnart);
+  return out;
+};
 
 const monatZu = async (monat) => {
   if (!clean(monat)) return null;
@@ -276,6 +374,17 @@ const _lohnRepositoryRoh = {
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },
 
+  /** LE VERROU DE LA KLÄRUNG (BEFUND LNS-L01) — la phrase du refus, ou `null`.
+   *  Une seule autorité sur le fait (`klaerung.js#offeneFaelleImMonat`, lue par
+   *  `offeneFaelleLesen`) ; ici on ne fait que la POSER. Sans mois, rien à
+   *  juger : c'est `freigeben` qui exige le mois, pas cette lecture. */
+  async klaerungSperre({ monat } = {}) {
+    const m = clean(monat);
+    if (!m) return null;
+    const offen = await offeneFaelleLesen(m);
+    return offen.length ? lohnKlaerungSperrText(offen) : null;
+  },
+
   /** LIBÉRER la paie d'un homme sur un mois. */
   async freigeben({ monat, mitarbeiterId, name = null, akteur, drole = null, schreibRechte = null,
     stammdaten = null }) {
@@ -290,6 +399,12 @@ const _lohnRepositoryRoh = {
     // Freigabe, aucune cloche, aucun euro parti.
     const ds = await _lohnRepositoryRoh.dokumentSperre({ mitarbeiterId, stammdaten });
     if (ds) throw new Error(ds);
+    // BEFUND LNS-L01 · cahier §10 — la QUATRIÈME question, la dernière avant
+    // que l'argent ne parte : ce mois a-t-il encore un point contesté ? Elle
+    // vient APRÈS les trois autres pour que les refus déjà mesurés gardent leur
+    // phrase (le mois clos et le document périmé nomment toujours leur cause).
+    const ks = await _lohnRepositoryRoh.klaerungSperre({ monat });
+    if (ks) throw new Error(ks);
     const alle = await _lohnRepositoryRoh.freigaben();
     const k = freigabeSchluessel(monat, mitarbeiterId);
     const alt = alle[k] || null;
@@ -376,6 +491,84 @@ const _lohnRepositoryRoh = {
           akteur: akteur || (verlaufAkteur() || {}).name || "Lohnbüro", ref: LOHN_KONFIG_KEY,
           vorher: je(alt), nachher: je(neu), details: { regeln: geaendert } });
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    }
+    return neu;
+  },
+
+  // ============================================================
+  //  05.09.2026 · BEFUND LNS-005 — LA PORTE DU RÉGIME VMA.
+  //
+  //  ORDRE DE WILFRID (05.09, 23 h 15) : « programme de telle sorte qu'on
+  //  puisse choisir soit A soit B ». Deux lectures légitimes du VMA — le
+  //  verser comme Lohnart (cahier VT-LNS §8, gabarit « Lohnkosten-VMA »), ou
+  //  l'imprimer sans le verser (cahier des 150, S039) — donc un RÉGLAGE, et
+  //  un geste HUMAIN pour en changer.
+  //
+  //  QUATRE CHOSES, ET PAS UNE DE MOINS :
+  //   ① LE DROIT — le MÊME que celui des règles de Zuschlag : `darfLohnsaetze`
+  //     (vue « loehne », garde-fou ① de `lib/lohnsaetze.js`). Ce réglage
+  //     déplace de l'argent : le rôle qui édite les Stammdaten sans avoir la
+  //     paie ne doit pas pouvoir ouvrir un versement.
+  //   ② LE MOIS CLOS — une date d'effet posée DANS un mois déjà photographié
+  //     rouvrirait les chiffres par la bande (même doctrine que
+  //     `monatsWache` : « ce montant est payé et il reste »). On refuse en
+  //     NOMMANT la sortie. Le reste est structurel : une Schicht est jugée par
+  //     le régime en vigueur À SA DATE (`vmaRegelAm`), donc les mois déjà
+  //     passés ne bougent jamais, quoi qu'on coche aujourd'hui.
+  //   ③ LA TRACE (n°158) — code neuf `vma_regel_geaendert`, l'ancien régime et
+  //     le nouveau, en toutes lettres.
+  //   ④ LA CLOCHE — chefin ET Lohnbuchhaltung : c'est la porte par laquelle
+  //     14,00 € par jour et par homme se mettent à partir (ou cessent de
+  //     partir). Personne ne doit l'apprendre par le fichier du Steuerberater.
+  //
+  //  L'ÉCRITURE va sur `state:lohnsaetze` — la clé où `vma` habite depuis
+  //  aujourd'hui, celle-là même que `stammdatenSchreiben` dépose. `schreiben`
+  //  (optionnel) est le point d'écriture de l'appelant quand il en a un :
+  //  l'écran passe son `setStammdaten`, pour que sa page suive sans attendre
+  //  un rechargement. Sans lui, la porte écrit elle-même : une porte qui
+  //  s'endort quand personne ne lui passe le fichier n'est pas une porte.
+  // ============================================================
+  async vmaRegelSetzen({ regel, akteur, drole = null, schreiben = null } = {}) {
+    if (!darfLohnsaetze(drole)) throw new Error(vmaRechtText());
+    const ls = (await sGet(LOHNSAETZE_KEY, null)) || {};
+    const neu = normVmaRegel({ ...(ls.vma || {}), ...(regel || {}) });
+    // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
+    const zu = await monatZu(String(neu.gueltigAb || "").slice(0, 7));
+    if (zu) throw new Error(zu);
+    // LES DEUX RÉGIMES SE LISENT À LA DATE OÙ LE GESTE PORTE, pas au jour du
+    // clic : une décision datée du 01.10 doit se raconter « à partir du 01.10,
+    // c'était CECI, ce sera CELA ». Lue « aujourd'hui », une règle pas encore
+    // en vigueur rendrait le régime d'avant des DEUX côtés — la trace dirait
+    // « rien n'a changé » le jour même où la maison vient de trancher.
+    const stichtag = clean(neu.gueltigAb) || null;
+    const alt = vmaRegelAm({ vma: ls.vma }, stichtag);
+    if (typeof schreiben === "function") await schreiben(neu);
+    else await sSet(LOHNSAETZE_KEY, { ...ls, vma: neu });
+    const jetzt = vmaRegelAm({ vma: neu }, stichtag);
+    // ③ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "vma_regel_geaendert",
+        akteur: akteur || (verlaufAkteur() || {}).name || "Lohnbüro",
+        ref: { regel: "VMA", modus: neu.modus },
+        vorher: vmaRegelText(alt), nachher: vmaRegelText(jetzt),
+        details: { modus: neu.modus, satz: neu.satz, schwelle: neu.schwelle,
+          gueltigAb: neu.gueltigAb || null, lohnart: jetzt.lohnart } });
+    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    // ④ la cloche dit l'ANCIEN et le NOUVEAU — un régime se lit par contraste.
+    // 06.09.2026 — LA CIBLE EST UNE VUE DE LA DISPOSITION, PAS UN ONGLET.
+    // Elle partait en `tab: "lohn"` : « lohn » n'est pas l'un des six onglets
+    // de l'application Mitarbeiter (plan, stunden, chat, antr, material,
+    // profil) — c'est `view === "lohn"` de la Disposition. Une cloche adressée
+    // à `dispo:chefin` / `dispo:lohn` avec un onglet fantôme, c'est le défaut
+    // JOSAN-P1-015 rejoué : le bouton « Öffnen » ouvrait un écran BLANC. Les
+    // portes voisines qui visent le même écran écrivent toutes `view` (Lohn du
+    // Monatsabschluss, du Kraftstoff, du Büro).
+    for (const wer of ["chefin", "lohn"]) {
+      await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_regel", prioritaet: "wichtig",
+        id: `vma-regel:${wer}:${neu.gueltigAb || "sofort"}:${neu.modus}`,
+        titel: tt("VMA-Regel geändert"),
+        text: `${vmaRegelText(alt)} → ${vmaRegelText(jetzt)}`,
+        ziel: { view: "lohn" } });
     }
     return neu;
   },

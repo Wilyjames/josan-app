@@ -26,6 +26,15 @@
 //      en %, puis Std.+Zulagen / VMA / Gesamt.
 // ============================================================
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
+import { tt } from "../../i18n.js";
+
+/** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
+ *  « Lohnkosten-VMA » quand elle est VERSÉE — le nom du gabarit, inchangé ;
+ *  sinon elle dit qu'elle n'est qu'une information, et « Lohnkosten-Gesamt »
+ *  ne la compte pas. UNE fonction pour le PDF et pour l'écran : deux
+ *  formulations divergeraient au premier correctif. */
+export const vmaLabel = (lk) => (lk && lk.vmaHinweis
+  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA"));
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -127,6 +136,16 @@ export function nachweisVorlageDaten(n) {
     zeilen: lz,
     stdUndZulagen: n.lohnkosten.stdUndZulagen,
     vma: n.lohnkosten.vma,
+    // 05.09.2026 · BEFUND LNS-005 — CE QUE LA LIGNE VMA EST, DIT PAR ELLE.
+    // La GRILLE ne bouge pas (mêmes lignes, mêmes colonnes, même ordre) :
+    // c'est son ÉTIQUETTE qui dit la vérité du régime, et le total qui cesse
+    // de compter ce que la fiche de paie ne verse pas. `vmaTage`/`vmaSatz`
+    // permettent au lecteur de refaire « 13 × 14,00 € » de tête.
+    vmaHinweis: !!n.lohnkosten.vmaHinweis,
+    vmaTage: n.lohnkosten.vmaTage || 0,
+    vmaSatz: n.lohnkosten.vmaSatz || 0,
+    vmaAusgezahlt: n.lohnkosten.vmaAusgezahlt || 0,
+    vmaLohnart: n.lohnkosten.vmaLohnart || null,
     gesamt: n.lohnkosten.gesamt,
   };
 

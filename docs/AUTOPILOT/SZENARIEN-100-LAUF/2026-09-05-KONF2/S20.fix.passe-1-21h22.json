@@ -1,0 +1,100 @@
+{
+  "nr": "S20",
+  "titel": "Die Schicht auf der Monatsgrenze — le ROUGE de la CONFIRMATION KONF2 (L2 : la barre des mois qui ne portait aucun nom)",
+  "eingang": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S20.confirm.json — verdikt ROUGE, un seul rot[] : « L2 — fleches nommees + title=cle sur span.mp-l », lu titleAttr null et ariaLabel/title null sur les deux fleches, ecran_manquant=false. Le mesureur a verifie la source (correcte) et le build (le commit precede dist de 8 s) et a rendu, honnetement : « le code source est correct et deploye, l'ecran ne le montre pas au moment lu. »",
+  "diagnose": "LE MESUREUR N'AVAIT PAS TORT, ET LE BUILD N'ETAIT PAS RANCE : IL LISAIT UNE AUTRE BARRE. Le meme `div.mp` (« ‹ | span.mp-l | › ») vit a QUATRE endroits du depot — trois dans src/legacy/App.jsx (MonatView ; sa jumelle « Gesamt », sans mois ni fleche ; LohnMonatView) et UNE dans src/modules/lohn/components/LohnBereich.jsx#MonatTab. Le fix du matin n'avait nomme QUE la derniere. Or le menu VERWALTUNG porte DEUX entrees (App.jsx l.1811) : « Lohn (automatisch) » -> view:\"lohnauto\" -> le MODULE, et « Lohn-Monat » -> view:\"lohnmonat\" -> LohnMonatView, la barre JUMELLE, nommee nulle part. La sonde S20 va, par son texte meme, a « VERWALTUNG > Lohn-Monat » : elle lisait la jumelle. Le complement (s20-s21-supplement2) a voulu corriger le tir en cliquant « Lohn-Monat » DANS l'ecran du module, mais `klickText(page, \"Lohn-Monat\")` cherche le texte dans TOUTE la page et attrape l'entree de MENU, toujours rendue, avant l'onglet — il est retombe sur la meme jumelle. Deux lectures, un seul ecran, et le seul ecran que le fix n'avait pas touche. PREUVE INDEPENDANTE, LUE DANS LE BUNDLE SERVI (dist/assets/index-C1rF2-0Z.js, buildé 19:22) : quatre occurrences de `mp-l`, UNE SEULE porte `title:h` — les trois autres sont nues. L'ecran disait vrai ; c'est le nombre de barres qui avait ete sous-estime. C'est mot pour mot la faute que S08 a payee le meme jour sur CETTE MEME vue (App.jsx, bloc « DEUX ECRANS, DEUX VERITES » : « il lisait le bon ecran, c'est l'ecran qui ne disait pas »).",
+  "repariert": [
+    {
+      "was": "L'ecran que le MENU appelle « Lohn-Monat » (App.jsx#LohnMonatView) — celui ou va un mesureur a qui l'on dit « Lohn-Monat », et celui qui a ete lu deux fois — ne portait AUCUN nom sur sa barre des mois : deux fleches « ‹ » et « › » anonymes (un lecteur d'ecran annonce deux boutons sans nom) et un libelle de mois sans sa CLE. Il porte desormais exactement ce que le module porte : chaque fleche nomme le mois OU ELLE MENE (title + aria-label = monthLabel du voisin — une VALEUR, rien a traduire), et le libelle courant porte sa CLE en title (« 2026-09 », celle des exports et des noms de fichiers).",
+      "wo": "src/legacy/App.jsx — LohnMonatView, `const mp=(<div className=\"mp\">…)`",
+      "beweis": "src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js ① (title ET aria-label des deux fleches, `<span className=\"mp-l\" title={mk}>`) — 11/11 verts."
+    },
+    {
+      "was": "La TROISIEME barre, celle du tableau de bord du mois (MonatView), etait anonyme elle aussi. Une seule barre muette suffit a faire rendre ROUGE la lecture qui tombe dessus : la promesse se tient dans TOUTES les barres qui portent la meme forme, pas dans celle que le correcteur avait ouverte. Meme forme, meme valeur, meme cle. La barre « Gesamt » voisine ne porte ni mois ni fleche : elle n'a pas de cle a donner — elle est COMPTEE par le banc, jamais exemptee en silence.",
+      "wo": "src/legacy/App.jsx — MonatView, `{mode===\"monat\"?<div className=\"mp\">…}`",
+      "beweis": "meme banc ② : les attributs sont COMPTES (2 fois chaque fleche, 2 libelles a title) — un `toContain` seul serait reste vert avec UNE barre nommee et l'autre muette, c'est-a-dire avec le defaut du matin. ③ ferme la porte : plus aucun `<span className=\"mp-l\">{monthLabel(` ni `<button onClick={()=>setMk(` dans App.jsx, et les quatre barres `.mp` du depot sont comptees (3 + 1)."
+    },
+    {
+      "was": "L'INSTRUMENT, sur trois points. (a) La sonde lisait `document.querySelector(\".mp\")` — la premiere barre venue, sans dire laquelle ; elle lit desormais TOUTES les barres `.mp` de l'ecran. (b) Elle n'allait qu'a UN des deux ecrans du meme nom ; elle visite maintenant les DEUX et les NOMME dans le rapport (`s20_monatsleisten_menu` = App.jsx#LohnMonatView, `s20_monatsleisten_modul` = LohnBereich.jsx#MonatTab). (c) L'onglet du module se clique PAR SA FORME (`.seg2 button`, dans le contenu) et non par un texte cherche dans toute la page — c'est ce texte-la qui ramenait au menu. La regle de jugement est ecrite honnetement : une fleche QUI MENE quelque part doit porter son mois ; une fleche `disabled` (aucun mois voisin) n'a pas de mois a nommer et se consigne (`s20_stumme_pfeile_*`) au lieu de rougir.",
+      "wo": "scripts/v10/schirm/proben/s20-schicht-auf-der-monatsgrenze.schirm.mjs — bloc (3)",
+      "beweis": "npx eslint : propre ; node --check : propre. La sonde n'a pas ete rejouee a l'ecran par le correcteur (le correcteur ne mesure pas) — elle est rendue au prochain mesureur avec ses deux ecrans nommes. ATTENTION, condition de rejeu : dist/ (19:22:48) ne porte PAS encore cette reparation, il faut recompiler avant de rejouer S20, sinon la lecture rendra les memes nuls."
+    }
+  ],
+  "faux_rouges": [
+    {
+      "rouge": "« L2 — titleAttr null et deux fleches sans nom MALGRE un code source correct et deploye » (S20.confirm.json)",
+      "verdict": "ROUGE VRAI SUR L'ECRAN LU, CAUSE MAL ATTRIBUEE. La cellule etait bien nulle : la barre lue (App.jsx#LohnMonatView, l'entree de MENU « Lohn-Monat ») n'avait aucun nom, et le bundle servi le prouve (4 `mp-l`, un seul `title:h`). Ce qui etait faux, c'est le rapprochement : la source verifiee (LohnBereich.jsx) n'etait pas celle de l'ecran affiche — le complement croyait avoir atteint l'onglet du module, un clic par le texte l'avait ramene au menu. La reparation porte donc sur l'ECRAN LU (App.jsx, deux barres), et sur la SONDE, qui ne peut plus confondre les deux."
+    }
+  ],
+  "offen": [
+    {
+      "frage": "LA FLECHE MORTE RESTE MUETTE, ET C'EST UNE DETTE DE DICTIONNAIRE, PAS UN OUBLI. Quand aucun mois voisin n'existe (le cas ORDINAIRE : la barre n'offre que les mois portant une date d'Einsatz, plus le mois courant), la fleche est `disabled` et sans nom. Lui en donner un demande deux chaines neuves — « Vorheriger Monat » / « Nachster Monat » — que src/i18n.auto.js ne porte dans AUCUNE des cinq langues, et le garde src/__tests__/i18n.coverage.test.js exige (a raison) qu'une clef d'interface soit traduite partout avant d'entrer. Un correcteur qui n'ecrit pas le dictionnaire ne pose pas la chaine : les six graphies sont rendues dans i18n_manquant, la session les pose, une vague suivante cable les deux `tt()` en une ligne par barre.",
+      "wo": "src/legacy/App.jsx (deux barres) et src/modules/lohn/components/LohnBereich.jsx#MonatTab — le repli `: undefined` des quatre fleches"
+    },
+    {
+      "frage": "LE BUILD SERVI NE PORTE PAS ENCORE CETTE REPARATION. dist/assets a ete compile a 19:22:48 ; les trois fichiers de src/ touches ici sont posterieurs. Tant que la session n'a pas recompile, un rejeu de S20 a l'ecran relira EXACTEMENT les memes nuls et pourra conclure, une troisieme fois, a un rouge. La consigne « ne recompile pas, sers dist/ tel quel » vaut pour les mesureurs de la vague ; elle doit etre levee par la session avant le prochain rejeu de S20.",
+      "wo": "dist/assets/index-*.js"
+    },
+    {
+      "frage": "S20 demande que la nuit du 30.09 21:00 -> 01.10 05:00 soit COUPEE entre les deux mois (septembre 3,00 h = 57,75 EUR ; octobre 4,50 h = 92,81 EUR). LA MAISON FAIT L'INVERSE, ET ELLE L'A ECRIT : « une Schicht a cheval sur minuit appartient au mois de sa DATE, entiere, jamais coupee » (dossier R01/A12), regle ARMEE par src/modules/lohn/__tests__/agenten-axe-r01-a2-a11-a12-kette-des-euros.test.js ⑨. AUCUNE des 30 decisions du 05.09 ne tranche ce point (verifie ligne a ligne : la decision 5 ne parle que de la POSITION DE LA PAUSE, pas de la frontiere du mois). La question reste donc entiere, et un correcteur ne renverse pas une regle d'argent ecrite et gardee.",
+      "chiffres": {
+        "mesure_par_les_portes_reelles": "2026-09 : 1 Schicht, 450 min nettes (7,50 h), Grundlohn 7,50 x 16,50 = 123,75 EUR ; 2026-10 : aucune ligne, 0,00 EUR.",
+        "attendu_par_S20": "2026-09 : 57,75 EUR · 2026-10 : 92,81 EUR · somme 150,56 EUR.",
+        "ecart": "meme somme, un mois de decalage sur 92,81 EUR pour UN homme et UNE nuit — et septembre etant clos (S13), la question porte aussi sur ce qui entre dans un mois deja ferme."
+      },
+      "wo": "src/modules/lohn/logic.js#berechneLohnMonat (l.266) et #monateVerfuegbar (l.125)"
+    },
+    {
+      "frage": "Consequence directe de la question precedente, et raison pour laquelle aucun mesureur n'a PU ouvrir « Lohn-Monat 2026-10 » : la barre n'offre que les mois qui portent une date d'Einsatz, plus le mois courant. Tant qu'aucun Einsatz ne porte une date d'octobre, la fleche droite est gesperrt et octobre est inatteignable — meme pour LIRE. Faut-il que la barre offre toujours le mois suivant (lecture d'un mois vide) ? C'est la meme fleche muette que la premiere question ci-dessus : la trancher fermerait les deux.",
+      "chiffres": {
+        "mesure_aujourdhui": "monateVerfuegbar([nuit du 30.09]) = [\"2026-09\"] — octobre absent de la barre."
+      },
+      "wo": "src/modules/lohn/components/LohnBereich.jsx (la liste `monate`) et src/legacy/App.jsx (les listes `months`)"
+    },
+    {
+      "frage": "HORS S20, VU EN PASSANT ET DIT : le garde des six langues est ROUGE dans l'arbre au moment de cette passe, pour une cause etrangere a S20 et posterieure au dernier arbre vert. src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx l.143 porte un texte JSX hors `tt()` (« km · ») et la clef « Zuletzt eingetragen » n'est traduite dans aucune des cinq langues. Ce n'est pas mon territoire (aucune de mes lignes n'ajoute de clef ni de texte nu) ; c'est signale pour que la vague qui tient ce fichier le referme.",
+      "chiffres": {
+        "mesure": "npx vitest run src/__tests__/i18n.coverage.test.js -> 6 rouges / 15 : « aucun texte JSX visible ne contourne tt() » + les cinq langues sur « Zuletzt eingetragen »."
+      },
+      "wo": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx l.143"
+    }
+  ],
+  "geschlossen_durch_entscheidung": [
+    {
+      "was": "La deuxieme question ouverte du fix du matin — « la pause d'une nuit sort-elle de la FENETRE DE NUIT ou se repartit-elle au prorata ? » (ecart 0,26 EUR par nuit et par homme) — EST TRANCHEE : decision 5 des 30 (« Position de la pause (S09) : LA DUREE SEULE, prorata ; le cahier se corrige »). La maison a donc raison : 420 min dans la fenetre x 0,9375 = 6,5625 h -> 27,07 EUR de Nachtzuschlag ; l'attente de S20 (6,50 h -> 26,81 EUR) est ce qui se corrige. Rien a reparer, rien a demander : la question sort des `offen`.",
+      "wo": "src/lib/lohn.js#zuschlaegeFuer (l.185, `const ratio=e.net/brut;`) — inchange"
+    }
+  ],
+  "fichiers": [
+    "src/legacy/App.jsx",
+    "src/modules/lohn/components/LohnBereich.jsx",
+    "src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js",
+    "src/__tests__/agenten-szenario-s20-monatsgrenze-geste-und-monatsleiste.test.js",
+    "scripts/v10/schirm/proben/s20-schicht-auf-der-monatsgrenze.schirm.mjs",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S20.fix.json"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/__tests__/agenten-konf2-S20-die-monatsleiste-die-niemand-nannte.test.js src/__tests__/agenten-szenario-s20-monatsgrenze-geste-und-monatsleiste.test.js src/modules/lohn/__tests__/agenten-r01-monatstab-freier-bezeichner.test.js --no-file-parallelism -> 3 fichiers, 24 tests, 0 rouge (4,8 s). npx vitest run src/modules/lohn --no-file-parallelism -> 120 fichiers, 1218 tests, 0 rouge (95 s). npx vitest run (les cinq bancs voisins qui lisent MonatView/LohnMonatView : responsive-legacy-dispo, der-monat-in-dem-man-lebt, n188, n195, s79) -> 5 fichiers, 55 tests, 0 rouge. npx eslint sur les quatre fichiers de code touches : propre ; node --check sur la sonde : propre. NON JOUE (et dit) : la suite complete, interdite a un correcteur.",
+  "i18n_manquant": [
+    {
+      "de": "Vorheriger Monat",
+      "fr": "Mois précédent",
+      "en": "Previous month",
+      "tr": "Önceki ay",
+      "pl": "Poprzedni miesiąc",
+      "ro": "Luna precedentă",
+      "wozu": "nom accessible de la fleche « ‹ » quand elle ne mene nulle part (aucun mois voisin) — les quatre barres des mois du depot. Tant que la clef n'est pas au dictionnaire, la fleche morte reste sans nom : le garde i18n.coverage refuse une clef non traduite dans les cinq langues, et le correcteur n'ecrit pas src/i18n.auto.js."
+    },
+    {
+      "de": "Nächster Monat",
+      "fr": "Mois suivant",
+      "en": "Next month",
+      "tr": "Sonraki ay",
+      "pl": "Następny miesiąc",
+      "ro": "Luna următoare",
+      "wozu": "nom accessible de la fleche « › » dans le meme cas."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Un seul rouge recu, une seule cause : le fix du matin avait tenu sa promesse a UN endroit, et la maison porte QUATRE barres des mois. Rien de ce que le mesureur a ecrit n'etait faux — sa cellule etait bien nulle, et le bundle servi le prouve encore (4 `mp-l`, un seul `title:h`) ; c'est le rapprochement source/ecran qui l'etait, parce qu'un clic par le TEXTE « Lohn-Monat » attrape l'entree de menu avant l'onglet du module. Deux barres reparees, la sonde qui visite desormais les deux ecrans et les nomme, un banc qui COMPTE les attributs (un `toContain` aurait laisse repasser exactement ce defaut) et qui compte aussi les barres, pour qu'une cinquieme ne naisse pas muette. Ce que je n'ai PAS fait, et pourquoi : nommer la fleche morte aurait ajoute deux clefs a src/i18n.auto.js — interdit ici, et le garde des six langues aurait rougi ; la dette part en i18n_manquant avec ses six graphies. La barre du module (LohnBereich.jsx) n'a pas bouge d'une ligne de code : seul son commentaire dit desormais pourquoi elle a ete accusee a tort. App.jsx est partage : relecture juste avant chaque Edit, deux collisions rencontrees et repassees, aucun nom redeclare. Enfin, la decision 5 des 30 ferme une des trois questions ouvertes du matin (la pause au prorata) : la maison avait raison, le cahier se corrige."
+}

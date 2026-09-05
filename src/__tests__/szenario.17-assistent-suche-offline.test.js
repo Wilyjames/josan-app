@@ -593,8 +593,36 @@ describe("17D — le réseau tombe : ce qu'on voit encore, et ce qu'on ne perd p
       expect((await S.sGet("state:plan", null)).woche,
         "⑦ l'écran montre ce que l'utilisateur vient de saisir").toBe("KW32");
 
-      // ⑧ le retour du réseau : le serveur reprend la main comme source
+      // ============================================================
+      //  ⑧ LE RETOUR DU RÉSEAU — RESSERRÉ le 06.09.2026 (S10, 05.09 au soir).
+      //
+      //  Ce pas mesurait UNE seule chose : « réseau revenu, le serveur reprend
+      //  la main ». Il la mesurait au pire moment — la seconde exacte où la
+      //  saisie du ⑦ attend encore de partir. Depuis S10, `sGet` sert d'abord
+      //  ce qui est EN FILE (`ausstandWert`), et c'est voulu : sans cela la
+      //  cellule que quelqu'un vient de remplir redevient vide sous ses yeux,
+      //  puis se remplit toute seule quelques secondes plus tard, au rejeu.
+      //  Entre les deux, on lui aura montré que sa saisie n'existe pas.
+      //
+      //  Le pas ne se DÉSARME pas : il mesure maintenant les DEUX moitiés du
+      //  contrat, dans l'ordre où elles se produisent. La promesse d'origine —
+      //  « la file ne fige pas la page » — est toujours exigée, et elle l'est
+      //  sur le seul état où elle a un sens : une fois la file vide.
+      // ============================================================
       offline = false;
+      // ⑧a tant que KW32 attend, c'est KW32 que son auteur voit — même si le
+      //    serveur, lui, porte déjà autre chose.
+      expect(S.ausstehendeSchreibungen().length, "⑧a la saisie du ⑦ attend encore").toBe(1);
+      server.set("state:plan", JSON.stringify({ woche: "KW99" }));
+      expect((await S.sGet("state:plan", null)).woche,
+        "⑧a la saisie en attente ne disparaît pas sous les yeux de son auteur").toBe("KW32");
+      // ⑧b le rejeu aboutit : la file se vide et la saisie est AU serveur.
+      await S.ausstandSenden();
+      expect(S.ausstehendeSchreibungen(), "⑧b plus rien n'attend").toEqual([]);
+      expect(JSON.parse(server.get("state:plan")).woche,
+        "⑧b ce qui avait été tapé hors ligne est bien parti").toBe("KW32");
+      // ⑧c et là, la vérité redevient celle du serveur : un autre écran
+      //    change la semaine, cette page la lit. La file ne fige rien.
       server.set("state:plan", JSON.stringify({ woche: "KW33" }));
       expect((await S.sGet("state:plan", null)).woche,
         "⑧ le serveur redevient la vérité").toBe("KW33");

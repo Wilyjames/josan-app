@@ -17,6 +17,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
+import { statusWirkung } from "../../lib/lohn.js";
 import { korrekturKontext } from "./repository.js";
 
 export const KONTROLLE_KEY = "state:elkontrolle";
@@ -51,6 +52,80 @@ export function kontrollStatus(gruppe, { klaerungen = [], elk = null } = {}) {
   if (gemeldet && personen.some(hatAbweichung)) return "Abweichung gemeldet";
   if (gemeldet) return "vom SAKRA gemeldet";
   return "noch nicht gemeldet";
+}
+
+// ============================================================
+//  05.09.2026 · S04 « Ist-Zeiten unter dem Regen », PASSAGE DE
+//  CONFIRMATION — L'ÉCRAN VIDE AFFIRMAIT UNE CHOSE FAUSSE.
+//
+//  MESURÉ À L'ÉCRAN (confirmation voie2, puis KONF2). Le Kasten
+//  `BS-KETTE-NORD` existe en KW37, son Donnerstag porte un horaire
+//  (13:00–23:00, persistant après F5, vérifié), et ses quatre postes sont
+//  restés SANS NOM : la porte du plan les a refusés un par un — « ⛔ Marek
+//  Nowak kann nicht eingeplant werden — Bahnarzt-Untersuchung (fehlt),
+//  Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt),
+//  Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Psychologische
+//  Untersuchung (fehlt) ». Cette porte est JUSTE : décision 13 du 05.09
+//  garde `auch_fehlend`, « un dossier incomplet bloque planification et
+//  paie ». Rien à corriger là.
+//
+//  Ce qui était faux, c'est la SUITE. La Präsenz-Kontrolle de cette
+//  semaine-là affichait « 0 .pkx-card, aucune, quel que soit le jour »
+//  (mesure) et, à leur place, UNE PHRASE : « Keine zählenden Schichten in
+//  dieser Woche. » — alors que la semaine porte une Schicht comptante, avec
+//  son horaire et ses quatre postes. L'Einsatzleitung lit « il n'y a rien à
+//  contrôler » là où la vérité est « il y a une Schicht que personne
+//  n'occupe ». Ce n'est pas une nuance : c'est la différence entre une
+//  semaine calme et quatre hommes qui manquent jeudi soir sur la voie.
+//
+//  CAUSE, famille du n°325 (« der stille Filter nannte seinen Grund
+//  nicht ») : `weekEinsaetze` (lib/woche.js l.377) écarte en silence tout
+//  poste sans nom — `const name = ab || gm; if (!name) return;`. Toute la
+//  Durchführung est en aval de ce filtre : Board, Präsenz-Kontrolle,
+//  différences, Klärungen. Le filtre est bon — un poste vide n'est pas une
+//  affectation ; c'est de se taire qui est fautif.
+//
+//  CE QUI EST AJOUTÉ : le COMPLÉMENT EXACT de ce filtre, en logique pure.
+//  Aucun poste n'est inventé, aucune règle n'est allégée, la porte du plan
+//  n'est pas touchée d'un caractère.
+// ============================================================
+/** Les Kasten-jours qui PORTENT une Schicht comptante et dont AUCUN poste
+ *  n'est nommé — donc exactement ce que la Präsenz-Kontrolle ne peut pas
+ *  montrer, et sur quoi elle se taisait.
+ *
+ *  · Le prédicat de jour est celui de `weekEinsaetze` (`uhrzeit || kunde ||
+ *    anr || titre du jour`) : le complément d'un filtre se lit avec le même
+ *    prédicat que lui, sinon les deux dérivent (leçon du n°326).
+ *  · `statusWirkung` est la MÊME autorité que celle du filtre : un Storniert
+ *    ou un Ausfall unbezahlt ne produirait pas davantage de carte AVEC des
+ *    noms — le signaler donnerait un conseil faux.
+ *  Rend `[{ bi, tag, baustelle, uhrzeit, posten }]`, `posten` = le nombre de
+ *  lignes du Kasten qui attendent un nom ce jour-là. */
+export function unbesetzteSchichten(week) {
+  const out = [];
+  if (!week) return out;
+  ((week && week.blocks) || []).forEach((b, bi) => {
+    if (!b) return;
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      const titel = (b.titles && b.titles[d]) || "";
+      if (!(D.uhrzeit || D.kunde || D.anr || titel)) continue;
+      if (!statusWirkung(D.status).zaehlt) continue;
+      const pers = (b.pers || []).filter(Boolean);
+      const benannt = pers.filter((p) => {
+        const pd = (p.perDay && p.perDay[d]) || {};
+        return !!(clean(pd.abgerechnet) || clean(pd.gemeldet));
+      }).length;
+      if (benannt) continue;
+      out.push({
+        bi, tag: d,
+        baustelle: clean(titel) || clean((b.titles || []).find(Boolean)) || "—",
+        uhrzeit: clean(D.uhrzeit),
+        posten: pers.length,
+      });
+    }
+  });
+  return out;
 }
 
 const _roh = {

@@ -154,12 +154,58 @@ export function lagerwert(material = {}) {
  * Ici, chaque demande acceptée rattachée à un chantier devient une position.
  * Les demandes SANS chantier (Besondere Fahrten) restent pauschales : elles
  * servent la maison, pas un chantier (Wortlaut §64).
+ *
+ * ------------------------------------------------------------
+ *  05.09.2026 · BEFUND LNS-009 — LE TANKBELEG CONTRÔLÉ NE REDESCENDAIT
+ *  JAMAIS AU CHANTIER.
+ *
+ *  Cet en-tête promet « l'argent réellement sorti, pas l'estimation » et la
+ *  fonction lisait `betragDerAnfrage(a)` — c'est-à-dire l'AVANCE libérée.
+ *  La chaîne du cahier §9 a été jouée en entier (Anfrage → Freigabe 100,00 €
+ *  → Tankbeleg → Prüfung → Lohnabzug bestätigt) : NW01 n'a dépensé que
+ *  75,00 € et a rendu 25,00 € par la Lohnart 2000, NW03 a dépensé 60,00 € et
+ *  rendu 40,00 €. Les positions portaient quand même 100,00 € chacune —
+ *  65,00 € facturés à deux chantiers et déjà rentrés en caisse.
+ *
+ *  DÉCISION DE WILFRID (05.09, 22 h) : « quand un Beleg est contrôlé, c'est le
+ *  montant CONTRÔLÉ (le Beleg accepté, plus ou moins la Belegdifferenz —
+ *  décision 7) qui descend au chantier ; sans Beleg contrôlé, l'avance reste
+ *  la valeur provisoire et le dit. »
+ *
+ *  `belegPruefen` FIXE ce montant (`belegBetrag` après Prüfung, statut
+ *  `geprueft`) et rebooke l'écart au Kraftstoff-Konto de l'homme, d'où la
+ *  retenue de paie : le chantier ne peut donc pas porter l'avance sans
+ *  compter deux fois le même euro. Tant que le contrôle n'a pas eu lieu,
+ *  l'avance reste la meilleure valeur connue — la position le dit
+ *  (`vorlaeufig`, et son libellé).
+ * ------------------------------------------------------------
  */
 export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = {}) {
   const anfragen = fuelreq.anfragen || [];
   const belege = fuelreq.belege || [];
   const txById = new Map((fuelreq.transaktionen || []).map((t) => [t.id, t]));
   const out = [];
+
+  // Les Belege d'une Anfrage, par le chemin que la maison connaît :
+  // beleg → transaktion → anfrage.
+  const belegeVonAnfrage = new Map();
+  for (const b of belege) {
+    if (!b || b.geloescht) continue;
+    const tx = txById.get(b.transaktionId);
+    if (!tx || !tx.anfrageId) continue;
+    const liste = belegeVonAnfrage.get(tx.anfrageId) || [];
+    liste.push(b);
+    belegeVonAnfrage.set(tx.anfrageId, liste);
+  }
+  /** Le montant CONTRÔLÉ d'une Anfrage, ou `null` tant qu'il ne l'est pas
+   *  entièrement : un seul Beleg encore en attente et le chiffre du chantier
+   *  resterait un mélange d'avance et de justificatif. */
+  const kontrollierterBetrag = (anfrageId) => {
+    const liste = belegeVonAnfrage.get(anfrageId) || [];
+    if (!liste.length) return null;
+    if (!liste.every((b) => b.status === "geprueft" && b.belegBetrag != null)) return null;
+    return r2(liste.reduce((s, b) => s + zahl(b.belegBetrag), 0));
+  };
 
   // Un Tankbeleg attribué à un Kasten désigne le chantier de façon définitive :
   // c'est le lien le plus fort dont on dispose.
@@ -178,15 +224,26 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
 
   for (const a of anfragen) {
     if (!a || !istGenehmigt(a.status)) continue;
-    const betrag = betragDerAnfrage(a);
+    // LNS-009 : le contrôlé prime sur l'avance ; l'avance ne reste que tant
+    // que personne n'a vérifié le ticket.
+    const vorschuss = r2(betragDerAnfrage(a));
+    const kontrolliert = kontrollierterBetrag(a.id);
+    const betrag = kontrolliert != null ? kontrolliert : vorschuss;
     if (!(betrag > 0)) continue;
     const baustelle = baustelleVonAnfrage.get(a.id)
       || clean(a.schichtInfo && a.schichtInfo.baustelle) || null;
     out.push({
       id: "kraftstoff:anfrage:" + a.id,
       kategorie: "kraftstoff",
-      bezeichnung: `Kraftstoff ${a.name || ""}${baustelle ? " — " + baustelle : " — Besondere Fahrt"}`.trim(),
+      bezeichnung: `Kraftstoff ${a.name || ""}${baustelle ? " — " + baustelle : " — Besondere Fahrt"}`.trim()
+        + (kontrolliert == null ? " (Vorschuss)" : ""),
       betrag: r2(betrag),
+      // Ce que la position PORTE, et d'où le chiffre vient — sans quoi
+      // « 75,00 € » ne se distingue pas d'une avance de 75,00 €.
+      vorlaeufig: kontrolliert == null,
+      vorschuss,
+      belegBetrag: kontrolliert,
+      belegDifferenz: kontrolliert == null ? null : r2(kontrolliert - vorschuss),
       datum: tag(a.createdAt),
       // Sans chantier identifié, la dépense est pauschale (Wortlaut §64).
       baustelle,

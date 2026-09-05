@@ -4,6 +4,9 @@ import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie } from "./funktionen.js";
 import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
+// BEFUND LNS-005 : le numéro de la Lohnart VMA vit dans la table des Lohnarten
+// de la maison (lib/lohnarten.js), jamais dans la porte qui l'écrit — n°292.
+import { VMA_LOHNART } from "./lohnarten.js";
 
 // ============================================================
 //  05.09.2026 · S59 — DEUX SERRURES QUI NE SE CONFONDENT PAS.
@@ -242,6 +245,94 @@ export function zuschlagRegelnAm(sd,date){
   const alle=(Z.regeln)||[];
   const raus=zuschlagAusserKraftAm(alle,date);
   return alle.filter((r,i)=>r&&r.aktiv&&!raus.has(i));}
+// ============================================================
+//  05.09.2026 · BEFUND LNS-005 — LE VMA A DEUX LECTURES LÉGITIMES, ET
+//  WILFRID VEUT LE CHOIX (ordre du 05.09, 23 h 15).
+//
+//  LE FAIT MESURÉ (VT-LNS, BEFUNDE.jsonl n°4). `nachweisMonat` calcule le
+//  Verpflegungsmehraufwand — 14,00 € par jour dès 8 h NETTES en déplacement,
+//  exonéré d'impôt et de charges — et l'imprime dans « Lohnkosten-Gesamt »
+//  du Stundenzettel remis à l'homme. La PAIE ne le connaît pas :
+//  `berechneLohnMonat` n'a pas de ligne pour lui, `datevZeilen` pas de
+//  Lohnart, `csvMonat` pas de colonne. Sur ce monde : 910,00 € imprimés sur
+//  six documents officiels et versés par AUCUNE porte.
+//
+//  LES DEUX LECTURES SONT VRAIES, CHACUNE DANS SON CAHIER :
+//   · A — cahier VT-LNS §8 (le VMA est une composante des Lohnkosten) et le
+//     gabarit lui-même, dont la ligne s'appelle « Lohnkosten-VMA » : alors il
+//     se VERSE, et le Nachweis dit juste.
+//   · B — cahier des 150, S039 (« VMA 14 € sur le Nachweis, hors Brutto ») :
+//     alors il ne se verse pas ici, et c'est le NACHWEIS qui doit cesser de
+//     l'additionner à un total qu'aucune fiche de paie ne suit.
+//
+//  D'OÙ UN RÉGLAGE, ET SON DÉFAUT. `modus: "hinweis"` est l'argent
+//  d'AUJOURD'HUI : aucun euro ne bouge tant qu'un être humain n'a pas fait le
+//  geste. `modus: "auszahlung"` ouvre la ligne de Lohnart. Le réglage vit là
+//  où vivent les règles de Zuschlag (`state:lohnsaetze`, même domaine de
+//  droit), et il porte un « gültig ab » comme elles — donc une Schicht est
+//  jugée par le régime EN VIGUEUR À SA DATE, et un mois clos garde le sien
+//  (décision 3, `regelGiltAm`, mot pour mot).
+//
+//  UNE SEULE ARITHMÉTIQUE. La règle du jour éligible (`≥ schwelle` heures
+//  NETTES) était écrite dans `nachweis.js` ; elle est ici désormais, et les
+//  deux surfaces — le Stundenzettel et la porte de la paie — la DEMANDENT.
+//  Deux arithmétiques pour un euro, c'est le n°230 rejoué (et c'est
+//  précisément ce que LNS-005 reproche à l'état d'avant : un montant qui
+//  n'existe que d'un côté).
+// ============================================================
+/** Le régime du VMA, tel que la maison le pose par défaut. `abStunden` est le
+ *  nom HISTORIQUE du seuil (`nachweis.js#VMA_STANDARD`, legacy/App.jsx) :
+ *  `schwelle` est le nom de la décision, les deux disent le même nombre et
+ *  `vmaRegelAm` les rend TOUS LES DEUX — aucun lecteur d'avant ne casse. */
+export const VMA_DEF=Object.freeze({modus:"hinweis",satz:14,schwelle:8,gueltigAb:""});
+/** Les deux seuls régimes. « hinweis » = imprimé, jamais versé ; « auszahlung »
+ *  = une Lohnart de paie, steuerfrei, sans Zuschlag et sans AZK. */
+export const VMA_MODI=Object.freeze(["hinweis","auszahlung"]);
+/** Le régime EN VIGUEUR à une date (`Date`, « YYYY-MM » ou « YYYY-MM-DD » ;
+ *  un mois est jugé à son premier jour, `regelStichtag`). Sans date :
+ *  aujourd'hui.
+ *
+ *  LA DATE D'EFFET NE RÉTROAGIT PAS, et c'est tout le sujet : tant que le
+ *  jour jugé est ANTÉRIEUR au « gültig ab », le régime est celui d'avant —
+ *  et le régime d'avant est le DÉFAUT de la maison, « hinweis ». Un mois déjà
+ *  payé et clos ne peut donc pas se mettre à devoir 14 € par jour parce que
+ *  quelqu'un a coché une case en octobre. Une date illisible ne met rien en
+ *  vigueur (`regelGiltAm`) : on ne devine pas de quel côté d'une frontière
+ *  d'argent tombe une Schicht sans date. */
+export function vmaRegelAm(sd,datum=null){
+  const roh=(sd&&sd.vma)||{};
+  const satz=roh.satz!=null&&roh.satz!==""?+roh.satz:VMA_DEF.satz;
+  const schwelleRoh=roh.schwelle!=null&&roh.schwelle!==""?roh.schwelle
+    :(roh.abStunden!=null&&roh.abStunden!==""?roh.abStunden:VMA_DEF.schwelle);
+  const schwelle=+schwelleRoh;
+  const gueltigAb=gueltigAbVon(roh);
+  const gewuenscht=VMA_MODI.includes(clean(roh.modus))?clean(roh.modus):VMA_DEF.modus;
+  // La date d'effet ne gouverne QUE le régime : le taux et le seuil imprimés
+  // restent ceux du réglage (le gabarit a toujours imprimé le taux courant).
+  const inKraft=regelGiltAm({gueltigAb},datum==null?new Date():datum);
+  return {modus:inKraft?gewuenscht:VMA_DEF.modus,
+    satz:Number.isFinite(satz)?satz:VMA_DEF.satz,
+    schwelle:Number.isFinite(schwelle)&&schwelle>0?schwelle:VMA_DEF.schwelle,
+    // `abStunden` — le nom que `nachweis.js` et `legacy/App.jsx` lisent depuis
+    // toujours. On ne renomme rien : on ajoute le nom neuf à côté.
+    abStunden:Number.isFinite(schwelle)&&schwelle>0?schwelle:VMA_DEF.schwelle,
+    gueltigAb,modusGewuenscht:gewuenscht,inKraft,
+    lohnart:(+((sd&&sd.vma&&sd.vma.lohnart)??NaN)>0)?Math.trunc(+sd.vma.lohnart):VMA_LOHNART};}
+/** LA RÈGLE DU JOUR ÉLIGIBLE, une fois pour toutes : ce que le Stundenzettel
+ *  applique depuis sa naissance — les heures NETTES de la ligne atteignent-
+ *  elles le seuil ? Rend l'EURO du jour (le taux, ou 0), pas un booléen : le
+ *  montant et la condition ne peuvent alors plus diverger. */
+export function vmaTagesSatz(netMin,regel){
+  const r=regel||VMA_DEF;
+  const std=Math.round(((+netMin||0)/60)*100)/100;   // l'heure de l'ÉCRAN (nachweis.js#H)
+  return std>=(+r.schwelle||+r.abStunden||VMA_DEF.schwelle)?(+r.satz||0):0;}
+/** LA LIGNE DE LOHNART DU MOIS — `tage` jours × `satz`, arrondie UNE fois
+ *  (n°230). C'est le niveau auquel l'argent est déclaré, imprimé et versé. */
+export function vmaMonatLinie(tage,regel){
+  const r=regel||VMA_DEF;
+  const n=Math.max(0,Math.trunc(+tage||0));
+  return {tage:n,satz:+r.satz||0,lohnart:r.lohnart||VMA_LOHNART,
+    betrag:geldLinie(n*(+r.satz||0))};}
 // ============================================================
 //  n°292 · WORTLAUT 159 — LE NUMÉRO DE LOHNART VIT DANS LA RÈGLE.
 //

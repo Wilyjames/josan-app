@@ -35,7 +35,15 @@ const katLabel = (k) => KAT_LABEL[k] || k;
 
 function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, monat = null }) {
   const [busy, setBusy] = useState(false);
+  // BEFUND LNS-010 — DEUX COLONNES, DEUX VÉRITÉS, ET ELLES NE SONT PAS LA
+  // MÊME. « Wirkung einstellen » pose la règle de la CATÉGORIE (`modellWirkung`,
+  // ce que le sélecteur écrit) ; « Ergebnis » dit ce que le moteur fera
+  // VRAIMENT de ces euros (`wirkung`, priorité du plus précis). Tant que les
+  // deux étaient un seul champ, le panneau annonçait « pauschal » ce que la
+  // Rentabilität mettait en direct.
+  const gestellt = z.modellWirkung || z.wirkung;
   const meta = wirkungMeta(z.wirkung);
+  const metaGestellt = wirkungMeta(gestellt);
 
   // 04.09.2026 (audit §6.6, ligne « Kostenmodell d'une catégorie ») — CE
   // PANNEAU DÉPLAÇAIT DES MILLIERS D'EUROS SANS DIRE QUI. Deux défauts, un
@@ -55,10 +63,10 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
      (↺ Standard, ou un autre choix) — la doctrine du 04.09 réserve la phrase
      à ce qui ne se répare pas. */
   const aendern = async (wirkung, feld = null) => {
-    if (wirkung === z.wirkung) return;
+    if (wirkung === gestellt) return;
     const ja = await frage({
       titel: tt("Kostenmodell ändern?"),
-      text: `${tt(katLabel(z.kategorie))}: ${tt(meta.label)} → ${tt(wirkungMeta(wirkung).label)}`,
+      text: `${tt(katLabel(z.kategorie))}: ${tt(metaGestellt.label)} → ${tt(wirkungMeta(wirkung).label)}`,
       details: `${z.anzahl} ${tt("Position(en)")} · ${euro(z.summe)} — `
         + tt("werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich."),
       gefahr: true,
@@ -68,12 +76,26 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
     // asynchrone : le navigateur a déjà peint le nouveau choix, et un « non »
     // ne change aucune prop — donc aucun rendu ne viendrait le corriger. On
     // repose donc la valeur du magasin sur le champ lui-même.
-    if (!ja) { if (feld) feld.value = z.wirkung; return; }
+    if (!ja) { if (feld) feld.value = gestellt; return; }
     setBusy(true);
     try {
       await setzen({ kategorie: z.kategorie, wirkung, akteur, drole, monat });
       toast && toast(`✓ ${katLabel(z.kategorie)} — ${tt(wirkungMeta(wirkung).label)}`);
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) {
+      // 06.09.2026 · S59 (confirmation KONF2) — UN REFUS DE LA PORTE LAISSAIT
+      // LE MAUVAIS MOT SUR LA LISTE. Exactement la raison écrite six lignes
+      // plus haut pour le « non » du dialogue, et elle vaut deux fois : la
+      // porte refuse (droit retiré, mois clos), le magasin ne bouge donc pas,
+      // `gestellt` non plus — et React, ne voyant aucun changement de `value`,
+      // ne repeint rien. La liste montrait « Umsatz-Pauschale » pendant que la
+      // maison comptait toujours « Tage-Pauschale » : le toast d'erreur passe
+      // et s'efface, le mensonge reste jusqu'au prochain rechargement. Le
+      // refus vient d'ailleurs ; la réponse de l'écran est la même.
+      // (`aufStandard`, plus bas, part d'un BOUTON : il n'affiche aucun choix,
+      // il n'a donc aucun mot à reprendre.)
+      if (feld) feld.value = gestellt;
+      toast && toast(e.message, "err");
+    }
     setBusy(false);
   };
 
@@ -86,7 +108,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
     const standard = KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage";
     const ja = await frage({
       titel: tt("Auf Standard zurücksetzen?"),
-      text: `${tt(katLabel(z.kategorie))}: ${tt(meta.label)} → ${tt(wirkungMeta(standard).label)}`,
+      text: `${tt(katLabel(z.kategorie))}: ${tt(metaGestellt.label)} → ${tt(wirkungMeta(standard).label)}`,
       details: `${z.anzahl} ${tt("Position(en)")} · ${euro(z.summe)} — `
         + tt("werden ab sofort anders auf die Baustellen verteilt. Alle Auswertungen dieses Zeitraums ändern sich."),
       gefahr: true,
@@ -118,7 +140,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
         </span>
       </div>
 
-      <select className="inp ki-wahl" value={z.wirkung} disabled={busy || !darf}
+      <select className="inp ki-wahl" value={gestellt} disabled={busy || !darf}
         onChange={(e) => aendern(e.target.value, e.target)}>
         {KOSTEN_WIRKUNG.map((w) => (
           <option key={w} value={w}>{wirkungMeta(w).ic} {tt(wirkungMeta(w).label)}</option>

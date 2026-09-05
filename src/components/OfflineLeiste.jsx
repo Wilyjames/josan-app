@@ -82,6 +82,14 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  jamais sur le rejeu automatique — un tunnel qui dure n'est pas un échec,
   //  il repart seul, et le bandeau le dit déjà autrement. Il retombe dès que
   //  la file bouge, pour ne pas survivre au fait qu'il raconte.
+  //
+  //  05.09 · CONFIRMATION KONF2 — LE DIAGNOSTIC CI-DESSUS ÉTAIT À MOITIÉ FAUX.
+  //  Le `{gesendet:0, offen:1, zurueckgehalten:1}` décrit plus haut n'est PAS
+  //  celui d'une session morte : c'est celui d'une saisie déjà garée que le
+  //  rejeu SAUTE sans la tenter. Quand la session meurt PENDANT le rejeu, la
+  //  boucle s'arrête sans rien compter — `zurueckgehalten` valait 0 et le mot
+  //  ne s'affichait pas. Voir la condition corrigée plus bas
+  //  (`sitzungTotBeimGeste`) et `storage.js`, `abbruchGrund`.
   // ============================================================
   const [nichtGesendet, setNichtGesendet] = useState(false);
 
@@ -135,13 +143,32 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   if (online && !offen && !fremd.length) return null;
 
+  // ============================================================
+  //  05.09.2026 · S41 — CONFIRMATION KONF2 : LE MOT VISAIT LE MAUVAIS FAIT.
+  //
+  //  La première correction lisait `r.zurueckgehalten > 0`. Ce compte mélange
+  //  deux choses (storage.js, `ausstandSendenIntern`) :
+  //    · une saisie DÉJÀ garée, sautée sans être tentée (`HALTEGRUENDE`) —
+  //      rien n'a échoué ce tour-ci, et la ligne calme « wartet auf dein OK »
+  //      le dit déjà, juste au-dessus. Le mot criait donc un échec qui
+  //      n'avait pas eu lieu, chaque fois qu'on cliquait « Jetzt senden »
+  //      avec une saisie en attente d'OK.
+  //    · et — depuis KONF2 seulement — la saisie que CE rejeu vient de voir
+  //      refuser. Sur le chemin de la session morte, RIEN n'incrémentait ce
+  //      compte : le mot restait donc MUET dans le cas exact pour lequel il
+  //      avait été écrit. Le rouge de la confirmation portait sur cette
+  //      ligne-là ; elle était fausse.
+  //
+  //  Le fait que la phrase nomme est précis — « die Sitzung war abgelaufen » —
+  //  et `abbruchGrund` le nomme aussi précisément : ce rejeu-ci s'est arrêté
+  //  sur une session morte. Un tunnel (`netz`) repart seul et reste muet,
+  //  comme avant ; une collision n'est pas une session expirée et n'emprunte
+  //  plus ce mot-là (elle garde sa ligne « wartet auf dein OK » et son bouton).
+  // ============================================================
+  const sitzungTotBeimGeste = (r) => r.abbruchGrund === "sitzung_tot";
   const senden = async () => {
     setBusy(true);
-    // S41 : `zurueckgehalten > 0` est le SEUL échec que ce mot décrit — une
-    // saisie que le serveur a refusée et qui ne repartira plus seule. Un
-    // simple tunnel rend `gesendet: 0` lui aussi, et n'est pas un échec :
-    // il repart tout seul, et le bandeau le dit déjà (« Kein Netz »).
-    try { const r = await ausstandSenden(); setOffen(r.offen); setNichtGesendet(r.zurueckgehalten > 0); }
+    try { const r = await ausstandSenden(); setOffen(r.offen); setNichtGesendet(sitzungTotBeimGeste(r)); }
     catch { /* toujours coupé — le bandeau reste */ }
     setBusy(false);
   };
@@ -154,11 +181,13 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       const r = await ausstandSenden();
       setOffen(r.offen);
       setWartend(ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung).length);
-      // S41 : la personne a RELU et dit oui. Si le serveur retient encore,
+      // S41 : la personne a RELU et dit oui. Si la session est encore morte,
       // elle doit l'apprendre ici — pas le découvrir à un chiffre qui n'a
       // pas bougé, ni sur l'écran de choix de profil où la session morte
-      // vient de la renvoyer.
-      setNichtGesendet(r.zurueckgehalten > 0);
+      // vient de la renvoyer. C'est le geste que la confirmation KONF2 a
+      // trouvé muet : `ausstandBestaetigen` avait libéré la saisie, le rejeu
+      // l'a tentée, la session l'a refusée — et aucun compte ne bougeait.
+      setNichtGesendet(sitzungTotBeimGeste(r));
     } catch { /* toujours coupé — le bandeau reste */ }
     setBusy(false);
   };

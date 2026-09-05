@@ -25,8 +25,8 @@ export {
 // (« ce que la maison garde »), et les pures qui les fabriquent.
 export {
   lohnExportRepository, lohnExportAblegen, lohnExportEintrag, lohnExportListe,
-  lohnExportName, gehalteneExporte, exportBilanz, exportTyp, exportMonat,
-  exportMann, exportPersonen, exportSchluessel, pruefsumme, ersetztText,
+  lohnExportName, gehalteneExporte, glockenDateien, exportBilanz, exportTyp, exportMonat,
+  exportMann, exportPersonen, exportSchluessel, exportKanalVon, pruefsumme, ersetztText,
   LOHNEXPORT_KEY, LOHNEXPORT_QK, LOHNEXPORT_HERKUNFT, EXPORT_TYPEN, EXPORT_STAND,
 } from "./lohnexport.js";
 export {

@@ -23,6 +23,35 @@ import { lnKey } from "../ln/logic.js";
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
+// ============================================================
+//  05.09.2026 (16 h) · DÉCISION 29 — À QUELLE PAIE UN FICHIER APPARTIENT.
+//
+//  « Deux cloches séparées : une à la clôture chantier, une à la clôture Büro,
+//  chacune avec son compte. Aucune fusion, aucun geste lié. »
+//
+//  LE CANAL SE LIT SUR LA PIÈCE, PAS SUR UN SECOND REGISTRE. Le témoin du
+//  n°378 nomme déjà son module (`ref.modul`) : « Büro-Stunden » pour la porte
+//  du bureau, « Lohn-Monat » pour les quatre portes du chantier. Une ligne
+//  sans module — le journal est append-only, celles d'avant n'en portent
+//  pas — compte pour le CHANTIER : c'est là qu'elles ont été écrites.
+//
+//  05.09.2026 · BEFUND LNS-L03 — LA RÈGLE DESCEND CHEZ LES PURES. Elle vivait
+//  dans `repository.js`, où la clôture s'en servait seule. Le DÉPÔT des
+//  fichiers de paie (`dateien/lohnexport.js`) en a besoin pour exactement la
+//  même raison — ranger deux paies sous deux clefs — et un dépôt qui
+//  importerait la porte de la clôture, laquelle lit désormais le dépôt,
+//  fermerait un cercle. La règle est PURE : sa place est ici. La porte de la
+//  clôture la ré-expose sous son nom d'hier, donc aucun appelant ne bouge.
+// ============================================================
+/** Les deux canaux de paie de la maison (n°143). */
+export const EXPORT_KANAELE = ["baustelle", "buero"];
+
+/** À quelle paie appartient une pièce — d'après le module qu'elle nomme
+ *  elle-même. Sans module, elle appartient au chantier. */
+export function exportKanal(ref) {
+  return /b(?:ü|ue)ro/i.test(String((ref && ref.modul) || "")) ? "buero" : "baustelle";
+}
+
 // « Un mois qui n'existe pas se ferme (2026-13, 2026-00) » (02.09.2026,
 // agents). La FORME était vérifiée (`\d{4}-\d{2}`), le MOIS ne l'était pas :
 // un appelant qui construit `annee + "-" + (m+1)` posait son verrou sur
@@ -54,6 +83,37 @@ export function abschlussPruefung({
   // Lohnbüro et l'Einsatzleitung. Le compte vient de `offeneFaelleImMonat`
   // (modules/lohn/klaerung.js), seule autorité de ce fait.
   offeneKlaerungen = 0,
+  // ============================================================
+  //  05.09.2026 · KONF2 · S06 — LE NACHWEIS QUE LA CLÔTURE NE VOYAIT PAS.
+  //
+  //  Les jours de chantier ACTIFS, sous la forme `{ key, date }` — `key` est
+  //  la clé d'un Leistungsnachweis (`tag|bloc|jour`), `date` le jour réel.
+  //  Le lecteur (`LohnBereich`) les tire de `blockDays`, la définition maison
+  //  du « jour de chantier actif », et écarte les jours `Storniert` (n°116 :
+  //  un jour annulé ne doit plus rien).
+  //
+  //  POURQUOI IL MANQUAIT. Le point « Leistungsnachweise vollständig » plus
+  //  bas n'énumère les LN QUE par les Einsätze — et `weekEinsaetze` écarte en
+  //  silence tout poste sans nom (`const name=ab||gm; if(!name)return;`,
+  //  woche.js l.379). Un Nachweis posé sur une journée que PERSONNE ne porte
+  //  au plan — nom retiré, homme sorti, équipe pas encore affectée, ou
+  //  refusée à la porte documentaire — n'avait donc AUCUNE clé ici : le mois
+  //  se déclarait « bereit » avec, sur la table, un Leistungsnachweis que le
+  //  client venait de renvoyer REFUSÉ.
+  //
+  //  C'est la faute jumelle de celle mesurée à l'écran le même jour (S06,
+  //  KONF2 : « Table 'table.tbl tbody tr' : 0 ligne ») et corrigée dans
+  //  `LNView` — une porte de plus qui exigeait une ÉQUIPE NOMMÉE là où le
+  //  document appartient à la JOURNÉE. Famille du n°50 : deux lecteurs du
+  //  même jour qui ne disent pas la même chose.
+  //
+  //  ON N'INVENTE AUCUN MANQUE : un jour sans équipe ET sans rec ne compte
+  //  pas — personne n'a jamais dit qu'un Nachweis y était dû. Ce qui compte,
+  //  c'est ce que la maison AFFIRME DÉJÀ TENIR : un rec qui existe et qui
+  //  n'est pas accepté. Défaut `[]` — tout appelant qui l'ignore garde
+  //  exactement le comportement d'avant.
+  // ============================================================
+  nachweisTage = [],
 } = {}) {
   // « Un contrôle sans mois nommé se déclare prêt » (02.09.2026, agents).
   // `monat = null` par défaut : `monatVon(date) === null` ne retenait que les
@@ -90,10 +150,30 @@ export function abschlussPruefung({
   // le chiffre ne voulait plus rien dire. On dédoublonne par clé de Schicht.
   const schichtSchluessel = new Set(zaehlende
     .map((e) => lnKey(e.weekTag || "", e.block, e.tag)));
-  const ohneLn = [...schichtSchluessel].filter((k) => {
-    const rec = lnState[k];
-    return !rec || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
-  }).length;
+  // UNE seule définition de « ce LN est encore ouvert », lue par les deux
+  // comptes ci-dessous — c'est la divergence de deux définitions voisines qui
+  // avait fait le n°262.
+  const lnOffen = (rec) => !rec
+    || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
+  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k])).length;
+  // S06 (KONF2) — LES NACHWEISE SANS SCHICHT. Le mois ne se déclare pas prêt
+  // pendant qu'un Leistungsnachweis qu'il TIENT n'est pas accepté, même si
+  // plus aucun nom ne porte sa journée. L'exclusion se fait sur TOUS les
+  // Einsätze du mois (`imMonat`), pas sur les seuls `zaehlende` : une journée
+  // qui a encore un nom au plan garde EXACTEMENT le verdict d'avant, quel que
+  // soit l'effet de sa Schicht. Ce compte-ci ne parle que des journées que
+  // plus personne ne porte.
+  const mitNamen = new Set(imMonat.map((e) => lnKey(e.weekTag || "", e.block, e.tag)));
+  const ohneSchicht = new Set();
+  (nachweisTage || []).forEach((t) => {
+    if (!t || !t.key || !t.date || mitNamen.has(t.key)) return;
+    if (!monatOk || monatVon(t.date) !== monat) return;
+    const rec = lnState[t.key];
+    // Pas de rec = personne n'a rien déposé et personne n'a rien promis : on
+    // ne fabrique pas un manque là où la maison ne tient rien.
+    if (rec && lnOffen(rec)) ohneSchicht.add(t.key);
+  });
+  const ohneLnGesamt = ohneLn + ohneSchicht.size;
 
   const punkte = [
     { id: "bestaetigt", label: "Alle Stunden bestätigt", offen: unbestaetigt,
@@ -102,7 +182,7 @@ export function abschlussPruefung({
       hinweis: "Abweichungen ohne Entscheidung verfälschen den Lohn." },
     { id: "belege", label: "Tankbelege eingereicht", offen: anzahl(offeneBelege),
       hinweis: "Ohne Beleg bleibt vorgestrecktes Geld unbelegt." },
-    { id: "ln", label: "Leistungsnachweise vollständig", offen: ohneLn,
+    { id: "ln", label: "Leistungsnachweise vollständig", offen: ohneLnGesamt,
       hinweis: "Ohne LN kann die Baustelle nicht abgerechnet werden." },
     { id: "kosten", label: "Kosten-Vorschläge entschieden", offen: anzahl(offeneVorschlaege),
       hinweis: "Unentschiedene Zuordnungen verfälschen die Rentabilität." },

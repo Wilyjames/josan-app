@@ -82,8 +82,14 @@ async function spure(e) {
 //  rôle : le refus au RÉSEAU n'existait pas, seul l'écran cachait le bouton.
 //  C'est n°403 mot pour mot — « la porte écran n'est pas la porte réseau ».
 //
+//  05.09 AU SOIR (confirmation KONF2) : la vague du matin en avait gardé
+//  QUATRE et laissé les DEUX du retour — `zuordnungPeriodeBearbeiten` et
+//  `zuordnungPeriodeLoeschen`, qui réécrivent et effacent la Zuordnung que les
+//  quatre premières protégeaient. Elles portent la même garde depuis (voir le
+//  bloc posé sur chacune). SIX portes, une seule règle.
+//
 //  POURQUOI PAS LE MODÈLE EXACT DE `protokollWiderrufen`. Celui-là refuse dès
-//  que `rolle` est ABSENT. Ces quatre portes-ci comptent trente et quelques
+//  que `rolle` est ABSENT. Ces six portes-ci comptent trente et quelques
 //  appelants — App.jsx, hooks.js, SaatPanel.jsx, une vingtaine de bancs, les
 //  semis — qui ne passent aucun rôle : la garde stricte d'un bloc les
 //  refuserait tous, et ce n'est pas une faute de droit, c'est une machine qui
@@ -392,7 +398,26 @@ const kv = {
   /** Édition des bornes d'une période historisée (von et/ou bis). Si la période
    *  éditée est la période ouverte du véhicule et qu'on lui donne un bis, le
    *  véhicule n'a plus de conducteur courant (mitarbeiterId → null). */
-  async zuordnungPeriodeBearbeiten({ id, von, bis }) {
+  async zuordnungPeriodeBearbeiten({ id, von, bis, rolle = null, schreibRechte = null }) {
+    // ============================================================
+    //  05.09.2026 · S45, CONFIRMATION KONF2 — LA PORTE D'ALLER ÉTAIT FERMÉE,
+    //  CELLE DU RETOUR OUVERTE. La vague du matin a posé `fuhrparkRechtFehler`
+    //  sur QUATRE portes (`speichern`, `zuordnen`, `zuordnungPeriodeSpeichern`,
+    //  `fuehrerscheinSetzen`) et n'a pas suivi sur les DEUX qui défont le même
+    //  fait : celle-ci, qui RÉÉCRIT qui roulait du … au … — et qui libère même
+    //  le conducteur courant dès qu'on pose un `bis` sur la période ouverte —
+    //  et `zuordnungPeriodeLoeschen`, qui l'EFFACE. Poser la preuve du §126
+    //  demandait le droit ; la réécrire n'en demandait aucun. L'écran, lui,
+    //  cachait déjà les boutons ✎ / 🗑 sous son `<fieldset disabled>` : la
+    //  porte écran était fermée et la porte RÉSEAU grande ouverte — n°403 mot
+    //  pour mot, sur la cellule « Rollen & droits » de S45, dont la valeur
+    //  attendue est « bouton absent + refus SERVEUR ».
+    //  Même modèle que les quatre autres : LE DOUTE NE REFUSE JAMAIS (un appel
+    //  sans rôle passe comme avant) ; ce qui est refusé, c'est un rôle NOMMÉ à
+    //  qui la maison a retiré le domaine `fuhrpark`.
+    // ============================================================
+    const rfB = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfB) throw new Error(rfB);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.zuordnungen || []).find((z) => z.id === id);
     if (!alt) throw new Error("Periode nicht gefunden");
@@ -428,7 +453,15 @@ const kv = {
 
   /** Suppression d'une période de l'historique. Si c'était la période ouverte,
    *  le véhicule perd son conducteur courant (mitarbeiterId → null). */
-  async zuordnungPeriodeLoeschen({ id }) {
+  async zuordnungPeriodeLoeschen({ id, rolle = null, schreibRechte = null }) {
+    // 05.09.2026 · S45, KONF2 — la moitié la plus grave de l'asymétrie ci-dessus.
+    // Ce geste DÉTRUIT la preuve : l'écran lui fait taper une confirmation qui
+    // dit elle-même « Damit verschwindet der Nachweis, wer dieses Fahrzeug in
+    // diesem Zeitraum gefahren hat » et « Dieser Schritt ist unwiderruflich ».
+    // Il partait pourtant sans qu'aucune porte ne regarde le rôle. Le droit se
+    // demande désormais AVANT le magasin, comme pour la Zuordnung qui l'a créée.
+    const rfL = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfL) throw new Error(rfL);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.zuordnungen || []).find((z) => z.id === id);
     const zuordnungen = periodeLoeschen(S.zuordnungen, id);
@@ -616,7 +649,31 @@ const kv = {
   //    etait reecrit pour rien (la version CAS montait sans geste humain,
   //    loi du n°307). Un id inconnu ne touche donc plus la cle et le DIT
   //    (geloescht:false) — sans lever, l'appelant reste protege.
-  async loeschen(id, akteur) {
+  // 06.09.2026 · S45, SECONDE CONFIRMATION KONF2 — LA TROISIEME PORTE DU
+  //  RETOUR, ET LA PLUS GRANDE. Le matin a ferme QUATRE portes sur le droit
+  //  `fuhrpark` (`speichern`, `zuordnen`, `zuordnungPeriodeSpeichern`,
+  //  `fuehrerscheinSetzen`) ; le soir en a ferme DEUX de plus, celles qui
+  //  defont la preuve du §126 une periode a la fois
+  //  (`zuordnungPeriodeBearbeiten`, `zuordnungPeriodeLoeschen`). CELLE-CI
+  //  defait la MEME preuve d'un seul geste et EN ENTIER : la ligne du magasin
+  //  ci-dessous jette `zuordnungen.filter((z) => z.fahrzeugId !== id)` —
+  //  TOUTES les periodes de ce vehicule, pas une — plus ses evenements, ses
+  //  couts, ses assurances, ses documents et ses proces-verbaux. Un role a qui
+  //  la maison venait de retirer `fuhrpark` ne pouvait plus effacer UNE
+  //  periode et pouvait encore effacer LA VOITURE avec tout ce qui pendait
+  //  dessous. L'ecran cachait deja le bouton sous son `<fieldset disabled>` :
+  //  porte ecran fermee, porte RESEAU grande ouverte — n°403 mot pour mot, sur
+  //  la cellule « Rollen & droits » de S45, dont la valeur attendue est
+  //  « bouton absent + refus SERVEUR ».
+  //  MEME MODELE QUE LES SIX AUTRES : LE DOUTE NE REFUSE JAMAIS — un appel
+  //  sans role passe comme avant (les deux appelants positionnels du depot,
+  //  la cascade `SaatPanel` et les bancs, ne changent pas d'un cran) ; ce qui
+  //  est refuse, c'est un role NOMME a qui `fuhrpark` a ete retire. Le droit
+  //  arrive en TROISIEME argument, comme `protokollWiderrufen` le fait deja
+  //  ici meme, et la garde se demande AVANT le magasin.
+  async loeschen(id, akteur, { rolle = null, schreibRechte = null } = {}) {
+    const rfD = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfD) throw new Error(rfD);
     const S=norm(await sGet(FUHRPARK_KEY,null));
     const fz = S.fahrzeuge.find((f) => f.id === id);
     if (!fz) return { id, geloescht: false };
@@ -1185,7 +1242,10 @@ const _fuhrparkRepositoryRoh = {
   // « System » ou l'acteur de session, jamais celui que l'appelant nomme. Un
   // vehicule, son assurance et un constat a 1 200 EUR partaient sous une
   // signature qui n'etait pas celle du geste (n°129 : la suppression NOMME).
-  async loeschen(id, akteur) { return kv.loeschen(id, akteur); },
+  // 06.09.2026, S45/KONF2 — la facade porte aussi le TROISIEME argument : une
+  // porte ne refuse que ce qu'elle RECOIT, et un relais qui laisse tomber le
+  // droit rouvre la porte qu'on vient de fermer.
+  async loeschen(id, akteur, opt) { return kv.loeschen(id, akteur, opt); },
   // 03.09.2026, R12/A10 — l'organe existe ici ; son point d'appel (le retrait
   // d'un Mitarbeiter, src/legacy/App.jsx l.9527) est HORS de ce Revier et
   // reste a cabler : voir `offen`.

@@ -4,3 +4,25 @@
 // une bibliotheque, les importait a l envers des couches (lib -> modules). Ici,
 // les deux les lisent au meme endroit et aucun cycle ne peut naitre.
 export const ABZUG_LOHNARTEN = Object.freeze([2000, 2001]);
+
+// ============================================================
+//  05.09.2026 · BEFUND LNS-005 — LE NUMERO DU VMA VIENT DE LA TABLE DE LA
+//  MAISON, PAS D UN CHOIX D EXPORT.
+//
+//  Le bloc 1000 est celui du Lohn : 1000 Grundlohn Baustelle (lib/lohn.js
+//  #LOHNART_GRUNDLOHN), 1001..1004 les absences payees (logic.js
+//  #KATEGORIE_LOHNART), 1010/1011 le Buero (buero.js). 1005 est le premier
+//  numero LIBRE de ce bloc — il est pose ICI, une fois, a cote des autres,
+//  et jamais dans la porte qui l ecrit (c est exactement le defaut n°292 :
+//  un numero attribue a la volee par un export change tout seul).
+//
+//  IL RESTE SAISISSABLE, comme celui d une regle de Zuschlag (Wortlaut 159
+//  ③ : « le steuerberater doit avoir la possiblite de mettre ses numero lui
+//  meme apres ») : `sd.vma.lohnart` gagne quand il est pose. Ce nombre-ci
+//  n est que le defaut de la maison.
+// ============================================================
+export const VMA_LOHNART = 1005;
+/** Le libelle allemand de la ligne, un seul pour toutes les portes (DATEV,
+ *  CSV, PDF, Nachweis) : deux orthographes feraient deux colonnes chez le
+ *  Steuerberater. */
+export const VMA_BEZEICHNUNG = "Verpflegungsmehraufwand (VMA)";

@@ -18,6 +18,10 @@ import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
   antragOffen,
+  // 06.09.2026 · S30 — ⑬ l'ordre d'une liste de demandes vit dans le module,
+  // pas dans l'écran : la plus RÉCEMMENT déposée en tête, ici comme chez le
+  // Mitarbeiter (`antraegeVon`), la corbeille et les check-ins.
+  nachEingangAbsteigend,
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
@@ -387,8 +391,16 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         // inscription au plan, le Vorschuss son retrait au 15. La règle vit
         // maintenant dans le module, et nomme ce qui est CLOS plutôt que ce
         // qui court : un état ajouté demain reste visible au lieu de tomber.
-        const offen = meine.filter((a) => a.typ === typ && antragOffen(a.status));
-        const erledigt = meine.filter((a) => a.typ === typ && !antragOffen(a.status));
+        // 06.09.2026 · S30 — ⑬ …et dans l'ORDRE du module : la demande déposée
+        // à l'instant, celle que la cloche vient d'annoncer, se lit EN TÊTE.
+        // Le magasin ajoute à la fin ; sans ce tri, le neuf tombait sous les
+        // demandes des semaines passées, dans le panneau même dont le n°69 dit
+        // qu'il sert à voir « ce qu'il reste à faire ». Ce qui DORT a déjà son
+        // signal (le chip « ⏳ N liegen zu lange »), le neuf n'en avait aucun.
+        const nachTyp = (offenGesucht) => nachEingangAbsteigend(
+          meine.filter((a) => a.typ === typ && antragOffen(a.status) === offenGesucht));
+        const offen = nachTyp(true);
+        const erledigt = nachTyp(false);
         // §7 : ce qui dort. « Eingereicht depuis dix jours » n'est pas un
         // statut, c'est un oubli — et il ne se cherche pas, il se voit.
         const schlaeft = liegengebliebene(offen);

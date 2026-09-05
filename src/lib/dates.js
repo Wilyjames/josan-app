@@ -109,6 +109,33 @@ const zuDatum=(x)=>{
   if(iso)return new Date(+iso[1],+iso[2]-1,+iso[3]);   // jour LOCAL, pas UTC
   const d=new Date(s);return isNaN(d)?null:d;};
 
+// ------------------------------------------------------------
+//  05.09.2026 · S23 (confirmation KONF2) — UN JOUR DE LA MAISON A DIX
+//  CARACTÈRES, ET PAS UN DE PLUS.
+//
+//  Tout le vocabulaire des dates d'ici tranche à dix (`String(x).slice(0,10)` :
+//  abwesenheit/logic.js l.23, verwaltung/logic.js l.804 et l.836…). Une année à
+//  CINQ chiffres — ce que le champ date de Chrome écrit quand on lui frappe
+//  « 2026-10-05 » segment par segment sur un clavier allemand : jour 20, mois
+//  02, année 61005 — devient alors la chaîne « 61005-02- ». Elle n'est jamais
+//  invalide : elle compare, elle trie, elle se range, et elle franchit toutes
+//  les portes en silence. L'écran de la Verwaltung l'affiche en clair
+//  (« 61005-02-20 → 61005-02-20 », mesure KONF2 du 05.09) et aucun compteur ne
+//  la voit — l'année filtrée vaut « 6100 ».
+//
+//  MÊME FAMILLE que `istMonat` (abschluss/logic.js l.33, 02.09 : « la FORME
+//  était vérifiée, le MOIS ne l'était pas »). Ici la forme ET le jour : le
+//  30 février ne rentre pas non plus.
+// ------------------------------------------------------------
+/** Vrai seulement pour un JOUR du calendrier écrit `AAAA-MM-JJ`. */
+export function istTagesDatum(x){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x==null?"":x).trim());
+  if(!m)return false;
+  const j=+m[1],mo=+m[2],t=+m[3];
+  const d=new Date(j,mo-1,t);
+  return !isNaN(d)&&d.getFullYear()===j&&d.getMonth()===mo-1&&d.getDate()===t;
+}
+
 /** Premier instant du jour, heure locale. */
 export function tagStart(x){const d=zuDatum(x);if(!d)return null;
   const r=new Date(d);r.setHours(0,0,0,0);return r;}

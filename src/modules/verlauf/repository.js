@@ -92,6 +92,32 @@ export function glockenZiele(original) {
   return [...new Set(boxen)];
 }
 
+/** LE GESTE EN VOL — la moitié manquante de la garde du double clic.
+ *
+ *  05.09.2026 (KONF2) — MESURÉ, PAS SUPPOSÉ. La garde d'en dessous
+ *  (`schonEingetragen`) relit le journal AVANT d'écrire : elle arrête le clic
+ *  qui revient PLUS TARD, jamais le double clic. Un double clic réel, ce sont
+ *  deux appels partis dans le MÊME battement — le premier n'a encore rien
+ *  écrit quand le second relit, et les deux passent. Le banc du 05.09 ne
+ *  pouvait pas le voir : il enchaînait `await` puis `await`, un geste
+ *  qu'aucune main ne fait. Le banc
+ *  `agenten-konf2-S18-doppelklick-und-csv.test.js` ① part de `Promise.all`
+ *  et comptait **2 lignes de correction pour un double clic, 3 pour un
+ *  triple** — le bord (4) de S18 était rouge et se croyait vert.
+ *
+ *  Le bouton ne peut pas rattraper cela : `korrLaeuft` est un état React, et
+ *  deux clics du même tick lisent la même fermeture, donc `false` des deux
+ *  côtés (l'écran pose en plus une `ref`, qui, elle, change tout de suite).
+ *
+ *  Pas de `sSeriell` ici : la file est prise sur la clé du journal par
+ *  `logEreignis` lui-même, et l'enrôler autour de la relecture bloquerait la
+ *  porte sur son propre verrou. La mémoire des gestes en vol tient la
+ *  fenêtre que la relecture ne couvre pas ; les deux gardes se relaient,
+ *  celle-ci PENDANT l'écriture, l'autre APRÈS. */
+const inFlight = new Map();
+const gesteSchluessel = (originalId, grund, richtig) =>
+  [clean(originalId), clean(grund).toLowerCase(), clean(richtig).toLowerCase()].join("|");
+
 /** La correction déjà écrite pour CE geste, s'il y en a une.
  *  Même ligne visée, même motif, même valeur juste = le même geste, donc la
  *  même entrée. C'est la garde du double clic, posée à la PORTE. */
@@ -131,44 +157,76 @@ export const verlaufRepository = {
     });
     if (k.fehler) return { ok: false, fehler: k.fehler };
 
-    // ③ le double clic : la ligne déjà écrite est RENDUE, pas doublée.
-    const log = await verlaufListe();
-    const doppelt = schonEingetragen(log, o.id, grund, richtig);
-    if (doppelt) return { ok: true, doppelt: true, eintrag: doppelt, glocken: 0 };
-
-    // ① avant → après. `vorher` est ce que la ligne affirmait ; `nachher`,
-    // ce que la maison tient désormais pour juste.
-    const vorherWert = korrigierterWert(o);
-    const eintrag = await logEreignis({
-      domaene: o.domaene || "app",
-      aktion: "eintrag_richtiggestellt",
-      akteur: wer || null,
-      grund: clean(grund),
-      ref: { korrigiert: o.id },
-      vorher: vorherWert || null,
-      nachher: clean(richtig) || null,
-      details: { art: "korrektur", korrigiert: o.id, vorher: k.eintrag.vorher,
-        ...(clean(richtig) ? { richtig: clean(richtig) } : {}) },
-    });
-
-    // ② les cloches — best effort : une cloche muette ne doit pas faire
-    // échouer une correction déjà écrite dans un journal append-only.
-    let glocken = 0;
-    for (const box of glockenZiele(o)) {
+    // ③ LE DOUBLE CLIC, PREMIÈRE GARDE — le même geste est-il EN VOL ?
+    // Rien n'est encore écrit dans le journal : aucune relecture ne peut le
+    // dire, seule la mémoire des gestes en cours le sait. Le second clic
+    // attend le premier et rend SA ligne, en se sachant second.
+    const schluessel = gesteSchluessel(o.id, grund, richtig);
+    const laufend = inFlight.get(schluessel);
+    if (laufend) {
       try {
-        await notificationsRepository.sende({
-          an: "dispo:" + box,
-          typ: "verlauf_richtiggestellt",
-          prioritaet: "info",
-          id: RICHTIGSTELLUNG_PRAEFIX + o.id + ":" + box,
-          titel: "Verlauf-Eintrag richtiggestellt",
-          text: [clean(o.aktion), vorherWert ? vorherWert + " → " + (clean(richtig) || "—") : "",
-            clean(grund), wer ? "(" + wer + ")" : ""].filter(Boolean).join(" · "),
-          ziel: { view: "verlauf" },
-        });
-        glocken += 1;
-      } catch (e) { console.warn("[verlauf] Glocke nicht zugestellt", e); }
+        const erst = await laufend;
+        if (erst && erst.ok && erst.eintrag) {
+          return { ok: true, doppelt: true, eintrag: erst.eintrag, glocken: 0 };
+        }
+      } catch { /* le premier geste est tombé : le second reprend le travail */ }
     }
-    return { ok: true, doppelt: false, eintrag, glocken };
+
+    const lauf = eintragen({ o, k, wer, grund, richtig });
+    inFlight.set(schluessel, lauf);
+    // On ne retire QUE son propre geste : si un troisième clic s'est déjà
+    // réinscrit sous la même clé, l'effacer à l'aveugle rouvrirait la fenêtre.
+    try { return await lauf; }
+    finally { if (inFlight.get(schluessel) === lauf) inFlight.delete(schluessel); }
   },
 };
+
+/** L'écriture elle-même — appelée SOUS la garde des gestes en vol.
+ *
+ *  Hors de `verlaufRepository` À DESSEIN : la SURFACE de la porte reste
+ *  `['richtigstellen']` et rien d'autre (§ S18 ②, la cellule « suppression
+ *  impossible » se prouve par ce qui n'existe pas). Séparée aussi pour que
+ *  la clé du geste soit posée AVANT le premier `await` — sinon les deux
+ *  clics se croiseraient dans la fenêtre même que la garde doit fermer. */
+async function eintragen({ o, k, wer, grund, richtig }) {
+  // ③ SECONDE GARDE — le clic qui revient PLUS TARD relit le journal et y
+  // retrouve sa propre ligne : elle est RENDUE, pas doublée.
+  const log = await verlaufListe();
+  const doppelt = schonEingetragen(log, o.id, grund, richtig);
+  if (doppelt) return { ok: true, doppelt: true, eintrag: doppelt, glocken: 0 };
+
+  // ① avant → après. `vorher` est ce que la ligne affirmait ; `nachher`,
+  // ce que la maison tient désormais pour juste.
+  const vorherWert = korrigierterWert(o);
+  const eintrag = await logEreignis({
+    domaene: o.domaene || "app",
+    aktion: "eintrag_richtiggestellt",
+    akteur: wer || null,
+    grund: clean(grund),
+    ref: { korrigiert: o.id },
+    vorher: vorherWert || null,
+    nachher: clean(richtig) || null,
+    details: { art: "korrektur", korrigiert: o.id, vorher: k.eintrag.vorher,
+      ...(clean(richtig) ? { richtig: clean(richtig) } : {}) },
+  });
+
+  // ② les cloches — best effort : une cloche muette ne doit pas faire
+  // échouer une correction déjà écrite dans un journal append-only.
+  let glocken = 0;
+  for (const box of glockenZiele(o)) {
+    try {
+      await notificationsRepository.sende({
+        an: "dispo:" + box,
+        typ: "verlauf_richtiggestellt",
+        prioritaet: "info",
+        id: RICHTIGSTELLUNG_PRAEFIX + o.id + ":" + box,
+        titel: "Verlauf-Eintrag richtiggestellt",
+        text: [clean(o.aktion), vorherWert ? vorherWert + " → " + (clean(richtig) || "—") : "",
+          clean(grund), wer ? "(" + wer + ")" : ""].filter(Boolean).join(" · "),
+        ziel: { view: "verlauf" },
+      });
+      glocken += 1;
+    } catch (e) { console.warn("[verlauf] Glocke nicht zugestellt", e); }
+  }
+  return { ok: true, doppelt: false, eintrag, glocken };
+}

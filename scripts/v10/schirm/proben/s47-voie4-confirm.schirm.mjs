@@ -35,10 +35,34 @@ export const probe = {
   origine: "SZENARIEN-100-LAUF/2026-09-05/47.json (ROUGE) + 47.fix.json (correcteur) + decision #12 (ENTSCHEIDUNGEN-26) — passage de confirmation, sol reseme apres reset",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
+    // ------------------------------------------------------------
+    //  05.09.2026 (KONF2, voie1, complement d'instrument) — LA LANGUE DE
+    //  L'ECRAN PEUT AVOIR DERIVE D'UN PASSAGE PRECEDENT (persistee dans ce
+    //  profil Chrome dedie). Un passage anterieur a laisse l'ecran en
+    //  polonais (« Wybierz profil ») — `aufDerMaison`/`assurerAdministrator`
+    //  cherchent des libelles allemands et sautent sinon. On repose
+    //  « Deutsch » AVANT toute lecture ; sans effet si deja allemand ou si
+    //  le selecteur n'est pas encore visible a cet instant.
+    // ------------------------------------------------------------
+    await klickText(page, "Deutsch").catch(() => {});
+    await new Promise((r) => setTimeout(r, 600));
     const maison = await aufDerMaison(page, o);
     o.ok(maison.ok, `s47c : session connectee${maison.ok ? "" : ` — ${maison.grund}`}`);
     if (!maison.ok) return;
     o.ok(await assurerAdministrator(page, o), "s47c : Administrator actif au depart");
+
+    // ------------------------------------------------------------
+    //  05.09.2026 (KONF2, voie1, complement d'instrument) — UN BANDEAU DE
+    //  CONFLIT PEUT RESTER COLLE D'UN LAUF PRECEDENT. Ce meme fichier bascule
+    //  de role tres vite (profilWechseln repete) ; l'ecriture optimiste sur
+    //  `dispoprofiles` peut en perdre une, et le bandeau « Jemand anderes hat
+    //  inzwischen gespeichert … wartet auf dein OK » reste affiche au
+    //  rechargement suivant tant que personne ne clique « ✕ Verwerfen ». On
+    //  le referme AVANT de semer, pour ne pas melanger ce residu (sans
+    //  rapport avec le Kasten) avec la mesure du jour.
+    // ------------------------------------------------------------
+    const bandeauFerme = await klickText(page, "Verwerfen");
+    if (bandeauFerme) { o.mesure("s47c_bandeau_conflit_referme", true); await o.attendre(800); }
 
     // ============================================================
     // (0a) SOL — Wochenplan KW37 : Baustelle + Kasten P-S41-BAHNHOF-NORD,
@@ -142,15 +166,71 @@ export const probe = {
       return { trouve: true, html: carte.outerHTML.slice(0, 4000) };
     });
     o.mesure("s47c_diag_kasten_html", diagHtml);
+    // ------------------------------------------------------------
+    //  05.09.2026 (KONF2, voie1, complement d'instrument) — LA CARTE EST
+    //  REPLIEE. `creerKasten` (S16-18) referme la carte au ⌊Zuklappen⌋ des
+    //  la fin de la creation ; une session FRAICHE (nouveau Chrome, nouvelle
+    //  page) la retrouve donc collapsed, et `.btn-addp`/`input[list=k2-manames]`
+    //  n'existent que carte OUVERTE — d'ou `boutonsAddp:0` / `carteTrouvee:false`
+    //  au diagnostic ci-dessus, sur un Kasten qui EXISTE bel et bien (diag
+    //  confirme). On la ROUVRE avant d'injecter, meme technique que
+    //  `reouvreKasten` (s16-s17-s18-konf2-voie1.schirm.mjs) : jamais de
+    //  nouvelle logique d'app, juste le geste d'ecran qui manquait ici.
+    // ------------------------------------------------------------
     if (!dejaPersonnes) {
+      // ------------------------------------------------------------
+      //  05.09.2026 (KONF2, voie1, complement d'instrument, 3e passe) —
+      //  `klickText` (gemeinsam.mjs) EST L'OUTIL EPROUVE DE LA MAISON pour
+      //  ce geste exact : il ne cherche que dans les elements CLIQUABLES
+      //  (button, a, [role=button]…) — `.wm-card` en fait partie
+      //  (App.jsx l.3407 : `role="button"`) — et, a egalite de rendu,
+      //  PREFERE LE TEXTE LE PLUS COURT qui contient la cible : precisement
+      //  ce qu'il faut pour toucher LA carte, jamais un conteneur plus
+      //  large qui l'engloberait. La requete maison (`.wm-name`
+      //  `.textContent`) visait juste en theorie ; en pratique elle a
+      //  ouvert un panneau SANS RAPPORT (verifie : « BAUSTELLEN-NAME » —
+      //  probablement un onClick different porte par un ELEMENT PARENT
+      //  ou VOISIN que `.wm-top` seul, sans passer par le clic NATUREL sur
+      //  la carte). On confie desormais ce geste a l'outil partage.
+      // ------------------------------------------------------------
+      const clicCarte = await klickText(page, "BAHNHOF-NORD");
+      o.mesure("s47c_kasten_reouvert_voie", clicCarte ? "klickText" : "introuvable");
+      if (clicCarte) await o.attendre(1200);
+      // ------------------------------------------------------------
+      //  05.09.2026 (KONF2, voie1, complement d'instrument, 2e passe) —
+      //  LE PANNEAU OUVERT N'EST PAS SCOPE. `reouvreKasten` (S16-18) le dit
+      //  lui-meme dans son commentaire : `.wm-top` → `#k2-detail` ouvre un
+      //  panneau qui n'est PLUS a l'interieur de la carte cliquee — c'est un
+      //  second element, ailleurs dans le DOM. Chercher `button.btn-addp`
+      //  SANS PORTEE (document entier) risquait de cibler la ligne d'un
+      //  AUTRE Kasten deja visible en detail (plusieurs cartes P-KETTE-*
+      //  partagees par d'autres voies peuvent l'etre simultanement) — un
+      //  risque pour LEURS donnees, pas seulement une mesure fausse pour
+      //  S47. On confirme la PORTEE avant tout clic : `#k2-detail` doit
+      //  lui-meme porter le titre BAHNHOF-NORD.
+      // ------------------------------------------------------------
+      const portee = await page.evaluate(() => {
+        const panneau = document.querySelector("#k2-detail");
+        if (!panneau) return { trouve: false, motif: "#k2-detail absent apres clic" };
+        const nomme = /BAHNHOF-NORD/.test(panneau.innerText || "");
+        return { trouve: nomme, motif: nomme ? "ok" : "#k2-detail present mais ne nomme pas BAHNHOF-NORD",
+          addpDansPanneau: panneau.querySelectorAll("button.btn-addp").length,
+          extrait: (panneau.innerText || "").replace(/\s+/g, " ").slice(0, 300) };
+      });
+      o.mesure("s47c_k2detail_portee", portee);
+      if (!portee.trouve) { o.mesure("s47c_noms_injectes", "ABANDON — panneau de detail non scope sur BAHNHOF-NORD, aucun clic tente pour ne pas ecrire sur le mauvais Kasten"); }
+      else {
       // Chaque personne exige d'abord son propre clic « + Mitarbeiter »
       // (bouton .btn-addp DU JOUR actif — addP(bi,d), App.jsx l.4614) : la
       // ligne nait VIDE et INVISIBLE tant qu'elle n'a pas ete declaree ainsi
-      // (R08/A6). Puis on remplit la DERNIERE ligne k2-manames apparue.
+      // (R08/A6). Puis on remplit la DERNIERE ligne k2-manames apparue —
+      // le tout SCOPE a `#k2-detail`, jamais au document entier (ci-dessus).
       const nomsInjectes = [];
       for (const m of TROUPE) {
         const clicAddP = await page.evaluate(() => {
-          const btns = [...document.querySelectorAll("button.btn-addp")].filter((x) => x.offsetParent !== null);
+          const panneau = document.querySelector("#k2-detail");
+          if (!panneau) return "panneau_disparu";
+          const btns = [...panneau.querySelectorAll("button.btn-addp")].filter((x) => x.offsetParent !== null);
           const b = btns[0];
           if (!b) return "bouton_addp_absent";
           b.click();
@@ -158,7 +238,9 @@ export const probe = {
         });
         await o.attendre(600);
         const injecte = await page.evaluate((nom) => {
-          const inputs = [...document.querySelectorAll('input[list="k2-manames"]')].filter((i) => i.offsetParent !== null);
+          const panneau = document.querySelector("#k2-detail");
+          if (!panneau) return "panneau_disparu";
+          const inputs = [...panneau.querySelectorAll('input[list="k2-manames"]')].filter((i) => i.offsetParent !== null);
           const cible = inputs[inputs.length - 1];
           if (!cible) return "aucune_ligne";
           const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
@@ -172,6 +254,21 @@ export const probe = {
       }
       o.mesure("s47c_noms_injectes", nomsInjectes);
       await o.attendre(1500);
+      // ------------------------------------------------------------
+      //  05.09.2026 (KONF2, voie1, complement d'instrument) — UNE ECRITURE
+      //  MISE EN FILE N'EST PAS UNE ECRITURE ENVOYEE. Mesure sur les deux
+      //  premiers essais : le bandeau « Wieder online … 1 wartet auf dein OK
+      //  … Jetzt senden » restait affiche APRES l'injection, et le compteur
+      //  du Kasten restait a 0/0 — la saisie locale (setter + Event) est
+      //  bien arrivee jusqu'a la file d'attente hors-ligne de l'app, mais
+      //  cette file exige un clic explicite avant de partir vers le serveur.
+      //  On le donne ici ; sans lui, aucune des quatre lignes injectees
+      //  n'atteint jamais la base.
+      // ------------------------------------------------------------
+      const clicEnvoyer = await klickText(page, "Jetzt senden");
+      o.mesure("s47c_file_attente_envoyee", clicEnvoyer);
+      if (clicEnvoyer) await o.attendre(1800);
+      }
     }
     o.mesure("s47c_personnes_deja_presentes", !!dejaPersonnes);
 

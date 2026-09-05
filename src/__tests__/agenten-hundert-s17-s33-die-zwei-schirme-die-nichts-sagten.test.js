@@ -38,6 +38,9 @@ const SRC = path.resolve(process.cwd(), "src");
 const lis = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 const FAHRT = lis("modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx");
 const VERFOLGUNG = lis("modules/material/components/MaterialVerfolgung.jsx");
+// 05.09.2026, KONF2 2ᵉ passe : la règle du chip S33 a quitté l'écran pour
+// devenir une autorité du module — le banc la suit là où elle vit.
+const LOGIK_MAT = lis("modules/material/logic.js");
 const REPO_FG = lis("modules/fahrgemeinschaft/repository.js");
 const NC = lis("modules/notifications/components/NotificationCenter.jsx");
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
@@ -68,16 +71,31 @@ describe("S33 — l'écran DIT ce que le départ a laissé derrière lui", () =>
   it("et le chip du matériel ne paraît que sur LA position concernée — article ET chantier", () => {
     // Une marque posée sur tout l'article aurait accusé des lignes que le
     // départ ne touche pas. Le filtre nomme les deux clés.
-    expect(VERFOLGUNG).toContain("(bewegungen || []).some((b) => b && b.austrittOffen");
-    expect(VERFOLGUNG).toContain("&& b.artikelId === o.artikelId && b.baustelle === o.baustelle)");
+    // 05.09.2026, KONF2 2ᵉ passe — ADAPTATION, PAS DÉSARMEMENT. La règle était
+    // écrite EN CLAIR dans l'écran et comparait la Baustelle BRUTE d'un
+    // mouvement à la clef NETTOYÉE de la position : un espace de trop à la
+    // saisie, et le seul chip que la confirmation devait lire ne pouvait pas
+    // naître. Elle est passée à l'autorité du module (`empfaengerEntferntAuf`).
+    // L'exigence de FOND ne bouge pas — les deux clés sont toujours nommées —
+    // mais elle se lit là où la règle vit, et l'écran prouve qu'il l'APPELLE.
+    expect(VERFOLGUNG).toContain(
+      "empfaengerEntferntAuf(bewegungen, { artikelId: o.artikelId, baustelle: o.baustelle })");
+    expect(LOGIK_MAT).toContain("export function empfaengerEntferntAuf(bewegungen");
+    expect(LOGIK_MAT).toContain("&& b.artikelId === artikelId");
+    expect(LOGIK_MAT).toContain('&& (clean(b.baustelle) || "—") === (clean(baustelle) || "—")');
   });
 
   it("RIEN n'est rebooké : la marque attend une décision humaine, elle ne la prend pas", () => {
     // « Rien ne se rend tout seul » — la doctrine de S33. Le chip est une
     // ATTENTE, pas une écriture : aucune des deux surfaces ne solde quoi que
     // ce soit.
-    expect(VERFOLGUNG).toContain("austrittOffen");
+    // Même adaptation datée : le mot `austrittOffen` a suivi la règle dans
+    // `material/logic.js`, l'écran appelle le juge. L'INTERDIT est vérifié aux
+    // DEUX endroits, au lieu d'un seul.
+    expect(LOGIK_MAT).toContain("b.austrittOffen");
+    expect(VERFOLGUNG).toContain("empfaengerEntferntAuf");
     expect(VERFOLGUNG).not.toContain("automatischZurueckbuchen");
+    expect(LOGIK_MAT).not.toContain("automatischZurueckbuchen");
   });
 
   it("les deux mots vivent dans les cinq langues", () => {

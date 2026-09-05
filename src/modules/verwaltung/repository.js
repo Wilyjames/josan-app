@@ -182,6 +182,13 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // S35, le résidu (05.09.2026) : le droit du régime documentaire vit désormais
 // avec les autres, dans la matrice — la porte du blob le lit de là, elle aussi.
 import { darfSchreiben, SCHREIB_BEREICHE, DOKUMENTREGEL_ROLLEN, darfDokumentRegel } from "../../lib/roles.js";
+// 05.09.2026, S39 (confirmation KONF2) — LE BINAIRE ET SA LIGNE D'INDEX. La
+// purge Art. 17 emportait le pointeur et le `fname` de la Personalakte, jamais
+// le fichier lui-même (`file:<dateiId>`, qui porte son `name` à l'intérieur)
+// ni sa ligne de `state:fileindex` : le scanné médical restait au magasin et
+// repartait dans chaque sauvegarde. L'effaceur vit chez l'écrivain de l'index
+// (`lib/files.js`), la porte l'appelle — elle ne recopie pas sa discipline.
+import { dateiEntfernen } from "../../lib/files.js";
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -689,15 +696,30 @@ const kv = {
     const A = (await akteLesen()) || LEERE_AKTE();
     const dokumente = { ...(A.dokumente || {}) };
     const sensibelWeg = !!dokumente[id];
+    const dateiId = clean((dokumente[id] || {}).dateiId) || null;
     delete dokumente[id];
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente });
     await sSet(VERWALTUNG_KEY, { ...S,
       maDokumente: S.maDokumente.filter((d) => d.id !== id) });
+    // ⑦ LE FICHIER LUI-MÊME. Le pointeur vient de partir ; le binaire vivait
+    // sous `file:<dateiId>` avec son `name` dedans, et sa ligne dans
+    // `state:fileindex`. Sans cette porte, la purge Art. 17 laissait le
+    // scanné médical au magasin — invisible de tout écran, présent dans
+    // chaque sauvegarde. Un `dateiId` encore revendiqué par une AUTRE pièce
+    // n'est pas détruit : on purge la sienne, jamais celle du voisin.
+    const nochBeansprucht = !!dateiId
+      && Object.values(dokumente).some((d) => d && d.dateiId === dateiId);
+    const dateiWeg = dateiId && !nochBeansprucht ? await dateiEntfernen(dateiId) : null;
     await spure({ aktion: "dokument_endgueltig_geloescht", akteur: wer, ref: id,
       vorher: "Papierkorb", nachher: "endgültig gelöscht", grund: g,
       details: { mitarbeiterId: alt.mitarbeiterId, typId: alt.typId, kategorie,
         entferntAm: alt.deletedAt, rolle: clean(drole),
-        datei: sensibelWeg ? "entfernt" : "keine" } });
+        datei: sensibelWeg ? "entfernt" : "keine",
+        // Ce que la trace dit du FICHIER : qu'il a été détruit, jamais son
+        // nom (Art. 9 — l'existence se trace, le contenu jamais).
+        ...(dateiId ? { binaer: nochBeansprucht ? "noch beansprucht"
+          : dateiWeg && dateiWeg.datei ? "vernichtet" : "nicht gefunden",
+        indexzeile: dateiWeg && dateiWeg.zeile ? "entfernt" : "keine" } : {}) } });
     if (alt.mitarbeiterId)
       await melde({ an: "ma:" + alt.mitarbeiterId, typ: "dokument_geloescht",
         prioritaet: "wichtig", id: "dokument-endgueltig:" + id,
@@ -709,7 +731,9 @@ const kv = {
       titel: tt("Dokument endgültig gelöscht"), text: g,
       ziel: { view: "dokumente" } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { id, endgueltig: true, dateiEntfernt: sensibelWeg };
+    return { id, endgueltig: true, dateiEntfernt: sensibelWeg,
+      binaerEntfernt: !!(dateiWeg && dateiWeg.datei),
+      indexzeileEntfernt: !!(dateiWeg && dateiWeg.zeile) };
   },
 
   // ------------------------------------------------------------
@@ -771,7 +795,12 @@ const kv = {
    *  (02.09) : ARCHIVER — deletedAt, comme dokumentLoeschen, et une ligne au
    *  Verlauf par document ; rien n'est détruit, tout se relit. Même famille
    *  que n°168 (le taux horaire part avec lui), sur l'autre magasin. */
-  async mitarbeiterEntfernt(mitarbeiterId, akteur) {
+  //  05.09.2026, confirmation KONF2 (S33) : la cascade transporte désormais
+  //  le NOM du partant en plus de son identifiant. Le Material en a besoin —
+  //  une Ausgabe saisie au nom libre n'a pas d'`empfaengerId` et restait
+  //  invisible à la marque (motif complet : material/repository.js, l.1583).
+  //  Facultatif : sans nom, chaque branche se comporte comme avant.
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) {
     // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
     // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
     if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
@@ -904,7 +933,7 @@ const kv = {
     try {
       const { materialRepository } = await import("../material/repository.js");
       if (materialRepository && materialRepository.mitarbeiterEntfernt) {
-        const r = await materialRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        const r = await materialRepository.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName);
         material = (r && r.positionen) || 0;
       }
     } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); }
@@ -2316,7 +2345,7 @@ const _verwaltungRepositoryRoh = {
     return neu;
   },
   // n°430 : les documents d'un Mitarbeiter supprimé sont archivés et tracés.
-  async mitarbeiterEntfernt(mitarbeiterId, akteur) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur); },
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },
   // n°403 : la Personalakte à part — le déménagement, idempotent.
   async personalakteTrennen() { return kv.personalakteTrennen(); },
   async dokumentSpeichern(dok) {

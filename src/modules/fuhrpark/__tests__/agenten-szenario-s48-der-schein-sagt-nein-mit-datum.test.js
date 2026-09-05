@@ -152,10 +152,23 @@ describe("S48 · ÉCRAN — le sheet du QR et la FÜHRERSCHEIN-DATENBANK", () =>
       .toContain("fuehrerscheinDatumLabel(f.gueltigBis)");
   });
 
-  it("⑩ le toast de refus de la Zuordnung cite lui aussi une date lisible", () => {
-    expect(BEREICH).toContain("fuehrerscheinDatumLabel(akte.gueltigBis)");
-    expect(BEREICH, "et la période refusée aussi")
+  // DURCI le 05.09 au soir (S45, confirmation KONF2). Cette clause exigeait que
+  // le toast APPELLE `fuehrerscheinDatumLabel(akte.gueltigBis)` — c'est-à-dire
+  // qu'il recompose la date LUI-MÊME. Le mesureur KONF2 a lu ce que cette
+  // recomposition produit : « Führerschein abgelaufen (30.06.2026) », alors que
+  // la décision de Wilfrid n°26c fixe « abgelaufen SEIT 30.06.2026 » et que le
+  // dépôt la dit depuis le matin. Une date lisible ne suffit donc pas : il faut
+  // LA phrase décidée, et une seule source pour les deux refus que le même
+  // homme lit sur le même écran. L'attente est plus forte, pas plus faible.
+  it("⑩ le toast de refus de la Zuordnung dit la phrase DÉCIDÉE, à la source unique du dépôt", () => {
+    expect(BEREICH, "le mot et la date viennent des pièces du dépôt, pas d'une recomposition")
+      .toContain("fuehrerscheinSperrTeile(sp, akte)");
+    expect(BEREICH, "le mot passe par tt()").toContain("tt(wort)");
+    expect(BEREICH, "la date ne passe PAS par tt()").toContain('(datum ? " " + datum : "")');
+    expect(BEREICH, "et la période refusée cite ses bornes lisibles")
       .toContain("fuehrerscheinDatumLabel(von)");
+    // n°26c-date : la forme à parenthèses a quitté l'écran.
+    expect(BEREICH).not.toMatch(/\(\$\{fuehrerscheinDatumLabel\(akte\.gueltigBis\)\}\)/);
   });
 });
 

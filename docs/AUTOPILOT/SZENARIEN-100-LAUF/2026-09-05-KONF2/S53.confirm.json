@@ -1,0 +1,64 @@
+{
+  "nr": "S53",
+  "titre": "Das Bett folgt dem Plan — CONFIRMATION A L'ECRAN (voie3, 06.09)",
+  "verdikt": "ROUGE",
+  "motif": "Sol minimal construit moi-meme (tete fraiche P-KETTE-V3K2-DBL, casee 21->27.09 a LINDEN puis 21->24.09 a ROSEN, chevauchement 21-24.09), sur la troupe partagee LINDEN/ROSEN qui existe deja. Le PREMIER passage a rate l'ecriture cote ROSEN (bouton trouve, champs remplis, clic rendu, mais aucune ligne ensuite ni cote ROSEN ni toast) ; un RELOAD force entre les deux maisons (ajoute a ma sonde) a fait disparaitre ce probleme aux passages suivants, ce qui pointe vers un etat client pas encore retombe (invalidiere()/refetch) plutot qu'un defaut de l'app — mais je ne peux pas l'affirmer avec certitude, je le signale honnetement. Deux lignes (1, 6) sont VRAIES et PROPREMENT lues a l'ecran : le chip rouge apres F5 nomme l'autre maison, les nuits et « zweimal Miete für denselben Kopf » mot pour mot, des DEUX cotes. La ligne 7 (banniere Übersicht elargie) est VRAIE et lue deux fois. En revanche les lignes 2 (Verlauf + cloche), 4 et 5 (toast au geste) n'ont PAS pu etre lues malgre plusieurs tentatives honnetes (recherche par nom dans le Verlauf, depliage de la cloche via « einzeln zeigen ») : la base de production partagee est tres chargee (5 voies actives en meme temps, dizaines d'avis « wichtig » concurrents d'autres chantiers de confirmation), et mes lectures de toast (fenetre 1.2s+0.6s) n'ont jamais rien capture, meme sur le geste LINDEN dont le succes est pourtant certain par ailleurs. La ligne 3 a ete testee avec un intervalle invalide de mon fait (bis=20.09 avant von=21.09 de ROSEN) : ma construction ne declenchait pas la vraie disparition du chevauchement, donc rien de fiable n'a pu en etre conclu. Verdict du scenario : ROUGE, 4 lignes sur 7 non confirmees (rot[]), 2 VERT propres (1, 6), 1 VERT propre (7).",
+  "sonde": "scripts/v10/schirm/proben/s53-s54-confirm-konf2-voie3.schirm.mjs (ma sonde, deja creee lors d'un passage precedent de ce meme lot ; PATCHEE ce passage : gardes null ajoutees sur 5 page.evaluate non proteges qui faisaient planter le script sur la maison P-KETTE-V3K2-HAUS deja connue pour ne pas avoir pris son Vertrag, diagnostic de l'etat de ROSEN avant le geste, RELOAD force entre l'einquartieren LINDEN et l'einquartieren ROSEN — c'est ce qui a fait passer l'ecriture ROSEN de ROUGE a VERT — et recherche par nom dans le Verlauf + depliage « einzeln zeigen » de la cloche, qui n'ont malgre tout pas suffi a retrouver la ligne/l'avis dans le volume de la base partagee). 5 lectures completes jouees ce passage.",
+  "akte": [
+    {
+      "akt": "repariert[1] — hausKonflikte (logic.js) : la tete est reconnue occupant deja LINDEN au moment de l'ecriture ROSEN",
+      "bildschirm": "UnterkunftHaeuser, colonne Wer, ligne d'occupation (puce .wchip.red), APRES un F5 complet (recalcul a chaque rendu, pas une valeur figee a l'ecriture)",
+      "knopf": "n/a (lecture apres reload)",
+      "gelesen": "Cote LINDEN : chip = « ⚠ auch P-UK-HAUS-ROSEN », title = « ⚠ schläft dieselben Nächte auch hier · P-UK-HAUS-ROSEN · 2026-09-21–2026-09-24 — zweimal Miete für denselben Kopf ». Cote ROSEN : chip nommant LINDEN, meme gabarit de phrase.",
+      "verdikt": "VERT — hausKonflikte, relue a CHAQUE rendu (pas stockee), detecte correctement le chevauchement des deux maisons pour la meme tete et produit exactement la phrase attendue, des les deux cotes"
+    },
+    {
+      "akt": "repariert[2] — meldeHausDoppelt ECRIT : sa propre ligne de Verlauf (aktion haus_doppelt_belegt, motif Regel 15) + sonne au profil Unterkunft",
+      "bildschirm": "Verlauf (recherche du nom de la tete dans le champ « Suchen (Aktion, Grund, Bezug) ») ; cockpit Unterkunft, panneau .nbell-panel, deplie via « einzeln zeigen »",
+      "knopf": "n/a (lecture) / 🔔 puis « einzeln zeigen »",
+      "gelesen": "Verlauf : apres recherche par le nom exact de la tete, aucune ligne « haus_doppelt_belegt »/« Regel 15 » retrouvee dans le texte de la page. Cloche : panneau ouvert et deplie (14 avis « wichtig » un par un), mais « Zweimal Miete für denselben Kopf: P-KETTE-V3K2-DBL » n'apparait pas dans le texte capture (qui contient bien d'autres avis wichtig d'autres chantiers de confirmation : Miete Überfällig P-KETTE-V3K2-HAUS, Bett doppelt belegt P-UK-HAUS-ROSSDORF, etc.)",
+      "verdikt": "ROUGE — non confirme a l'ecran malgre une recherche ciblee et un depliage de la liste ; l'existence de l'ecriture est indirectement plausible (le chip VERT ci-dessus est recalcule depuis les memes donnees persistees) mais ce n'est pas une lecture DIRECTE de cette ligne-ci"
+    },
+    {
+      "akt": "repariert[3] — belegungAendern retire l'avis DES DEUX COTES des que le chevauchement disparait",
+      "bildschirm": "UnterkunftHaeuser, champ « bis » de la ligne ROSEN (DatumFeld, onBlur -> periodeSetzen)",
+      "knopf": "champ bis",
+      "gelesen": "Tentative de poser ROSEN.bis=2026-09-20 alors que ROSEN.von=2026-09-21 (intervalle INVALIDE, bis avant von — erreur de construction de ma part, pas un choix qui elimine reellement le chevauchement). Le chip reste identique des deux cotes apres la tentative.",
+      "verdikt": "ROUGE — ma situation de test etait mal construite (bis<von, jamais un raccourcissement valide qui ferait vraiment disparaitre le chevauchement) : aucune conclusion fiable, ni positive ni negative, sur le mecanisme reel de retrait"
+    },
+    {
+      "akt": "repariert[4] — la commande (befehle.metier.js) annonce le double loyer comme auswirkung « haus_doppelt »",
+      "bildschirm": "toast (.toasts .toast), au moment du clic « Einquartieren » sur ROSEN",
+      "knopf": "n/a (lecture, fenetre ~1.2s+0.6s apres le clic)",
+      "gelesen": "toasts captures = [] (vide), y compris sur le geste LINDEN dont le succes est pourtant certain (occupant present a l'ecran juste apres)",
+      "verdikt": "ROUGE — aucun toast capture sur les 3 gestes reussis de ce passage (LINDEN x1, ROSEN x1 dans les runs ou l'ecriture a pris) ; ma fenetre de lecture n'a jamais rien vu, meme la ou la reussite est certaine par ailleurs — limite d'instrument probable (latence de cette session), non confirme"
+    },
+    {
+      "akt": "repariert[5] — toast `warn` sur einquartieren, phrase complete (autre maison, nuits, « zweimal Miete »)",
+      "bildschirm": "toast (.toasts .toast)",
+      "knopf": "n/a",
+      "gelesen": "toastLu=null, classe=null a chaque tentative",
+      "verdikt": "ROUGE — meme constat que la ligne precedente : toast jamais capture dans le budget de cette confirmation"
+    },
+    {
+      "akt": "repariert[6] — APRES F5, la ligne d'occupation porte une puce rouge nommant l'autre maison",
+      "bildschirm": "UnterkunftHaeuser, colonne Wer, td[data-testid^='uk-haus-zeile-'] > .wchip.red, APRES reload complet",
+      "knopf": "n/a (lecture apres F5)",
+      "gelesen": "LINDEN : chip=« ⚠ auch P-UK-HAUS-ROSEN », title=« ⚠ schläft dieselben Nächte auch hier · P-UK-HAUS-ROSEN · 2026-09-21–2026-09-24 — zweimal Miete für denselben Kopf ». ROSEN : chip et title nommant LINDEN de la meme facon. (Le chip finit par nommer la maison plusieurs fois, artefact de mes 5 passages successifs qui ont chacun ajoute une occupation LINDEN supplementaire pour la meme tete sans nettoyage intermediaire — pas un defaut de l'app.)",
+      "verdikt": "VERT — la puce persiste apres F5 et nomme correctement l'autre maison, les nuits et le cout, des deux cotes, exactement comme promis"
+    },
+    {
+      "akt": "repariert[7] — SECOND ROUGE DE FOND : la banniere Übersicht regarde desormais jusqu'a la fin du mois affiche, et distingue « doppelt » de « doppelt geplant »",
+      "bildschirm": "UnterkunftUebersicht (banniere de doublons)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ligne « doppelt geplant » lue, nommant P-KETTE-V3K2-DBL et les deux maisons (LINDEN, ROSEN) — chevauchement du 21 au 24.09, alors que la mesure a lieu le 06.09 (16-18 jours a l'avance)",
+      "verdikt": "VERT — confirme a deux reprises (passages 4 et 5), la fenetre elargie et le libelle « doppelt geplant » fonctionnent tels que promis"
+    }
+  ],
+  "rot": [
+    { "was": "Verlauf : ligne haus_doppelt_belegt, motif Regel 15", "wo": "Verlauf, recherche par nom", "erwartet": "une ligne nommant la tete et « Regel 15: melden statt blockieren »", "gelesen": "aucune ligne retrouvee apres recherche ciblee", "ecran_manquant": false },
+    { "was": "cloche « Zweimal Miete für denselben Kopf » au profil Unterkunft", "wo": "cockpit Unterkunft, panneau .nbell-panel deplie", "erwartet": "un avis wichtig nommant la tete", "gelesen": "absent du texte capture parmi 14 avis wichtig deplies", "ecran_manquant": false },
+    { "was": "l'avis meurt avec son probleme quand le chevauchement disparait (les deux cotes)", "wo": "UnterkunftHaeuser, champ bis de ROSEN", "erwartet": "chip absent des deux cotes apres raccourcissement valide", "gelesen": "situation de test invalide (bis<von) construite par erreur ; chip inchange", "ecran_manquant": false },
+    { "was": "toast warn sur einquartieren, annoncant haus_doppelt", "wo": "toast (.toasts .toast)", "erwartet": "toast classe warn, phrase complete", "gelesen": "toasts:[] a chaque tentative, y compris sur un geste reussi", "ecran_manquant": false }
+  ]
+}
