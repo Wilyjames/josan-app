@@ -1,0 +1,180 @@
+// ============================================================
+//  kollisionsText.js — CE QUE LA MAISON DIT QUAND DEUX MAINS ÉCRIVENT
+//  LA MÊME CHOSE, ET CE QU'ELLE DIT DE CE QU'ELLE RETIENT.
+//
+//  05.09.2026 · S97 « Zwei Hände auf derselben Zelle », remesure.
+//
+//  CE QUE LE SCÉNARIO DEMANDE, mot pour mot, dans son tableau d'impact :
+//  « Speicher/conflit — 1 conflit dit en clair, saisie gardée "verweigert" ·
+//  bandeau + Diagnose → Warteschlange · AUTEUR, HEURE ET VALEUR DU SERVEUR
+//  NOMMÉS ». Et sa signature d'échec : « le conflit dit en anglais technique
+//  ("409 conflict") au lieu d'une phrase ».
+//
+//  CE QUI EXISTAIT. La phrase du conflit (`KOLLISION_MELDUNG`) est bonne et
+//  elle est en allemand — « Daten wurden zwischenzeitlich geändert. Bitte
+//  prüfen Sie die neue Version. » — mais elle ne nomme RIEN : ni quand
+//  l'autre a écrit, ni ce qui est au serveur. Et la saisie retenue, elle,
+//  se disait à l'écran par sa CLEF DE MAGASIN : le bandeau du pied de menu
+//  affichait `plan:week:14.09-20.09.26`, la Diagnose affichait en plus
+//  « Grund: kollision ». Un identifiant technique et un mot-jeton : c'est
+//  exactement le « 409 conflict » que le scénario range parmi ses échecs,
+//  écrit dans une autre langue de machine.
+//
+//  CE QUE CE MODULE FAIT, et rien d'autre : il TRADUIT en phrases ce que le
+//  magasin sait déjà. Il est PUR — aucun accès au magasin, aucun effet — pour
+//  que le banc le joue sans navigateur et que `storage.js` (la primitive la
+//  plus basse, qui n'importe rien) n'ait pas à le connaître : ce sont les
+//  ÉCRANS qui l'appellent.
+//
+//  CE QU'IL NE PEUT PAS DIRE, et il ne fait pas semblant : L'AUTEUR. La table
+//  `app_state` porte `key`, `value`, `version`, `updated_at` — et aucune
+//  colonne d'auteur (migration 20260717000000, l.97). Nommer « qui » exige
+//  une colonne et une migration, c'est-à-dire un geste de Wilfrid : la
+//  cellule reste donc rendue à l'heure et à la valeur, et le manque est dit
+//  dans `offen`, pas maquillé par un « jemand » qui aurait l'air d'un nom.
+// ============================================================
+import { tt } from "../i18n.js";
+import { berlinZeit } from "./dates.js";
+
+// ------------------------------------------------------------
+//  ① CE QUE LA SAISIE PORTE — le nom humain d'une clef de magasin.
+//  On ne mappe QUE ce dont on est sûr ; tout le reste garde sa clef brute,
+//  parce qu'une clef vraie vaut mieux qu'un nom inventé.
+// ------------------------------------------------------------
+const FESTE_SCHLUESSEL = {
+  "plan:index": "Wochen-Übersicht",
+  "app:stammdaten": "Stammdaten",
+  "app:ui": "Anzeige-Einstellungen",
+  "state:conf2": "Bestätigungen",
+  "state:eventlog": "Verlauf",
+  "state:lohn": "Lohn",
+  "state:lohnsaetze": "Stundenlöhne",
+  "state:verwaltung": "Verwaltung",
+  "state:antraege": "Anträge",
+  "state:abschluss": "Monatsabschluss",
+  "state:durchfuehrung": "Durchführung",
+  "state:fuhrpark": "Fuhrpark",
+  "state:unterkunft": "Unterkunft",
+  "state:material": "Material",
+  // 05.09.2026 (verificateur de la vague « front-end premium ») — LA CLEF
+  // NOMMEE N'EXISTAIT PAS. Cette table promet, quinze lignes plus haut, de « ne
+  // mapper QUE ce dont on est sur ». Elle portait pourtant une clef « dateien »
+  // NUE, qu'aucun module n'ecrit : le magasin du module Dateien porte le
+  // suffixe _status, et les photos vivent a part sous leur propre magasin.
+  // Cette ligne ne pouvait donc jamais s'afficher — et le banc
+  // interaktion.backup-portee la comptait, a juste titre, comme un magasin
+  // oublie de la sauvegarde. Nommees ici : les deux clefs REELLES.
+  "state:dateien_status": "Dateien",
+  "state:baustellenfotos": "Baustellen-Fotos",
+  "state:anwesen": "Anwesenheit",
+};
+
+/** Le nom lisible de ce qu'une entrée de la file contient. Rendu : `{text, roh}`
+ *  — `text` se montre, `roh` reste disponible pour l'infobulle : on n'efface
+ *  jamais la clef, on cesse seulement d'en faire la seule chose lisible. */
+export function schluesselText(key) {
+  const roh = String(key == null ? "" : key).trim();
+  if (!roh) return { text: tt("Unbekannte Eingabe"), roh: "" };
+  if (Object.prototype.hasOwnProperty.call(FESTE_SCHLUESSEL, roh)) {
+    return { text: tt(FESTE_SCHLUESSEL[roh]), roh };
+  }
+  const woche = /^plan:week:(.+)$/.exec(roh);
+  if (woche) return { text: `${tt("Wochenplan")} ${woche[1]}`, roh };
+  if (/^file:/.test(roh)) return { text: tt("Datei"), roh };
+  if (/^foto:/.test(roh)) return { text: tt("Foto"), roh };
+  if (/^chat:/.test(roh)) return { text: tt("Chat"), roh };
+  if (/^backup:/.test(roh)) return { text: tt("Sicherung"), roh };
+  return { text: roh, roh };
+}
+
+// ------------------------------------------------------------
+//  ② POURQUOI ELLE EST RETENUE — une phrase, jamais un jeton.
+//  Les causes sont celles de `storage.js` (`HALTEGRUENDE` + « netz » +
+//  « bestaetigt ») : ce module n'en invente aucune et n'en oublie aucune.
+// ------------------------------------------------------------
+const GRUND_SATZ = {
+  kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK.",
+  verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
+  sitzung: "Die Sitzung war abgelaufen — die Eingabe wartet auf dein OK.",
+  bestaetigt: "Von dir freigegeben — sie geht beim nächsten Versand raus.",
+  netz: "Kein Netz — sie geht von allein raus, sobald du wieder online bist.",
+};
+
+/** La cause d'une entrée retenue, dite en une phrase. Une cause inconnue ne
+ *  se maquille pas : elle retombe sur celle du tunnel, la seule qui repart
+ *  toute seule — c'est déjà ce que fait `ausstehendeSchreibungen`. */
+export function haltGrundSatz(grund) {
+  const g = String(grund == null ? "" : grund).trim() || "netz";
+  return tt(GRUND_SATZ[g] || GRUND_SATZ.netz);
+}
+
+// ------------------------------------------------------------
+//  ③ QUAND — l'heure de la maison (Europe/Berlin), jamais un horodatage brut.
+// ------------------------------------------------------------
+export function zeitText(ts) {
+  if (ts == null || ts === "") return "";
+  const d = typeof ts === "number" ? new Date(ts) : ts;
+  const iso = d instanceof Date ? (isNaN(d) ? null : d.toISOString()) : String(ts);
+  if (!iso) return "";
+  const s = berlinZeit(iso);
+  return s === "—" ? "" : s;
+}
+
+// ------------------------------------------------------------
+//  ④ LA LIGNE DU BANDEAU ET DE LA DIAGNOSE — quoi · pourquoi · quand.
+// ------------------------------------------------------------
+/** Rendu : `{was, warum, wann, roh}` — quatre morceaux, pour que chaque écran
+ *  les dispose à sa façon sans réécrire la règle. */
+export function haltZeile(eintrag) {
+  const e = eintrag || {};
+  const s = schluesselText(e.key);
+  return { was: s.text, roh: s.roh, warum: haltGrundSatz(e.grund), wann: zeitText(e.ts) };
+}
+
+// ------------------------------------------------------------
+//  ⑤ CE QUI EST AU SERVEUR — l'heure et la valeur, nommées.
+//
+//  `serverStand` arrive de `window.storage.set` (src/supabase.js), qui relit
+//  la ligne au moment du refus. Il peut manquer (relecture elle-même refusée
+//  par RLS, hors ligne au mauvais instant) : alors on ne dit rien de plus,
+//  et la phrase du conflit reste celle qu'elle a toujours été.
+// ------------------------------------------------------------
+const KURZ = 120;
+
+/** La valeur du serveur, réduite à ce qui tient dans une phrase. On ne coupe
+ *  jamais au milieu sans le dire : le « … » est la marque de la coupe. */
+export function serverWertKurz(wert) {
+  if (wert == null) return "";
+  const s = typeof wert === "string" ? wert : (() => { try { return JSON.stringify(wert); } catch { return String(wert); } })();
+  const t = s.replace(/\s+/g, " ").trim();
+  if (!t) return "";
+  return t.length > KURZ ? `${t.slice(0, KURZ)}…` : t;
+}
+
+/** La phrase qui NOMME l'état du serveur. Vide quand on ne sait rien — un
+ *  écran ne doit jamais afficher « seit — » ni « Fassung null ». */
+export function serverStandSatz(stand) {
+  const s = stand || {};
+  const wann = zeitText(s.updated_at || s.updatedAt || null);
+  const wert = serverWertKurz(s.value);
+  const fassung = s.version == null ? "" : String(s.version);
+  if (!wann && !wert && !fassung) return "";
+  const teile = [];
+  if (wann) teile.push(`${tt("Am Server steht seit")} ${wann}`);
+  else teile.push(tt("Am Server steht"));
+  if (fassung) teile.push(`${tt("Fassung")} ${fassung}`);
+  const kopf = teile.join(" · ");
+  return wert ? `${kopf}: ${wert}` : `${kopf}.`;
+}
+
+/** Le message COMPLET d'un refus d'écriture : la phrase que la maison dit
+ *  déjà (`basis`, venue de `schreibFehlerText` + `tt`), suivie de l'état du
+ *  serveur quand on a pu le lire. `schreibFehlerText` n'est PAS touchée —
+ *  deux bancs l'épinglent mot pour mot (agenten-nachspiel l.90, agenten-axe
+ *  l.404) et cette phrase-là reste la sienne. */
+export function schreibFehlerSatz(fehler, basis) {
+  const kopf = String(basis == null ? "" : basis);
+  const zusatz = fehler && fehler.serverStand ? serverStandSatz(fehler.serverStand) : "";
+  if (!zusatz) return kopf;
+  return kopf ? `${kopf} — ${zusatz}` : zusatz;
+}

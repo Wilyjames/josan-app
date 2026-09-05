@@ -55,7 +55,13 @@ describe("Notation & Stellungnahme — les listes se lisent en entier", () => {
   const css = lire("styles.js");
 
   it("les deux listes (Stellungnahmen, Noten-Übersicht) portent .ganz", () => {
-    const n = (jsx.match(/className="kf-liste ganz"/g) || []).length;
+    // 05.09.2026 (verificateur, vague « front-end premium ») — BANC ADAPTE SUR
+    // SON MOTIF, JAMAIS SUR SA REGLE. La regle est « les deux listes portent
+    // .ganz », donc la lucarne de 60 vh est levee ; le motif epinglait le
+    // litteral `className="kf-liste ganz"`, guillemet fermant compris. Le
+    // territoire notation pose desormais une classe de finition a cote
+    // (`kf-liste ganz st-liste`) : .ganz est toujours la. On lit le JETON.
+    const n = (jsx.match(/className="kf-liste ganz(?=[\s"])/g) || []).length;
     expect(n).toBeGreaterThanOrEqual(2);
   });
 

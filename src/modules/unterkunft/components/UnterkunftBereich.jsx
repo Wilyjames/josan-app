@@ -82,7 +82,12 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   }, [weeks, mitarbeiter]);
 
   return (
-    <div className="kf-lt stk">
+    /* 05.09.2026, ronde PREMIUM — `uk-bereich` n'est pas un renommage : c'est
+       la POIGNEE du territoire. `.uk-karte`, `.uk-akt`, `.uk-fakten` vivent
+       aussi chez Lohn, Projekte et Statistik ; sans cette poignee, la matiere
+       posee ici pour l'Unterkunft repeindrait leurs ecrans. Aucune classe
+       existante ne bouge, aucune sonde ne perd sa prise. */
+    <div className="kf-lt stk uk-bereich">
       <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
         <button className={seg === "uebersicht" ? "on" : ""} onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
         <button className={seg === "haeuser" ? "on" : ""} onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>

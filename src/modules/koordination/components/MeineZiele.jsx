@@ -103,6 +103,12 @@ export function zielLesenText(z) {
   if (x.gemeldetAm)
     zeilen.push(`${tt("Erledigt gemeldet")}: ${tagLbl(x.gemeldetAm)}`
       + (x.gemeldetNotiz ? ` — ${x.gemeldetNotiz}` : ""));
+  // 05.09.2026 · S74 — LE JOUR DE L'ATTEINTE, du côté du service aussi. La
+  // boîte disait « Stand: erreicht » sans jamais dire QUAND ; et le jour où
+  // le poseur rouvre l'objectif, l'Abteilung perdait toute trace de ce
+  // qu'elle avait pourtant atteint. `erreichtAm` s'écrit une fois et ne se
+  // réécrit pas — la ligne reste donc, quel que soit le statut du moment.
+  if (x.erreichtAm) zeilen.push(`${tt("erreicht am")}: ${tagLbl(x.erreichtAm)}`);
   if (x.status === "unzureichend" && x.nachbesserung)
     zeilen.push(`${tt("Nachzubessern")}: ${x.nachbesserung}`);
   return zeilen.join("\n");
@@ -149,8 +155,14 @@ function ZielBlock({ titel, ziele, drole, melden }) {
             {p.erreicht}/{p.gesamt} · {p.quote}%</span>}
       </div>
       <div className="sec-b">
+        {/* 05.09.2026 — L'ÉTAT VIDE A UNE FORME (langue de design premium,
+            §7) : bord tireté, icône estompée, texte centré. Le mot ne change
+            pas d'une lettre — c'est la surface qui dit « rien ici ». */}
         {!ziele.length &&
-          <div className="hint">{tt("Keine Ziele für deine Abteilung in diesem Zeitraum.")}</div>}
+          <div className="empty">
+            <span className="empty-ic" aria-hidden="true">🎯</span>
+            {tt("Keine Ziele für deine Abteilung in diesem Zeitraum.")}
+          </div>}
         <div className="kf-liste">
           {ziele.map((z) => {
             const si = zielStatusInfo(z.status);

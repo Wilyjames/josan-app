@@ -15,6 +15,21 @@ const TERMES_INTERNATIONAUX = new Set([
   "WhatsApp", "Facebook", "Instagram", "TikTok", "CSV", "TXT", "DATEV-Export",
   "PIN", "E-Mail", "Reset", "OK", "TÜV", "LN", "RE", "LO", "KW", "h", "L",
   "km", "€/h", "n", "M", "wchip", "kf-item", "Romuald Wilfrid Nya",
+  // 05.09.2026 (verificateur de la vague « front-end premium ») — QUATRE JETONS
+  // QUI VOYAGENT DEJA SANS TRADUCTION, ET QUE LE DICTIONNAIRE LE PROUVE.
+  //  · « /h » : la meme unite que « €/h », deja declaree une ligne plus haut
+  //    (LohnBereich.jsx l.778, ligne du taux herite).
+  //  · « J-30 » / « J-7 » : les reperes de la fenetre d'avertissement. Ils sont
+  //    ecrits TELS QUELS a l'interieur des phrases deja traduites dans les cinq
+  //    langues (i18n.auto.js : « (J-30/J-7 Warnung) » reste « (J-30/J-7) » en
+  //    fr, en, tr, pl et ro) — les traduire dans une pastille et pas dans la
+  //    phrase voisine ferait deux verites sur le meme ecran.
+  //  · « System-Health » : le nom du menu de l'Administrator, jamais traduit
+  //    (MonatsAbschluss.jsx le dit deja dans son commentaire, l.372).
+  // Ce sont des SIGLES, pas une dette : chacun est nomme et justifie par ce que
+  // le dictionnaire fait deja de lui, et aucune place n'est ouverte pour une
+  // phrase neuve.
+  "/h", "J-30", "J-7", "System-Health",
 ]);
 
 // OUTILLAGE DE SEMIS — HORS PERIMETRE, ET DIT COMME TEL.

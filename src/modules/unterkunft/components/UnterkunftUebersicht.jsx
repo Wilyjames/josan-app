@@ -16,7 +16,9 @@ import { tt } from "../../../i18n.js";
 // `#B06A22` que la palette a relevé à `C.amber` le 04.09 pour le contraste).
 import { euro, prozent } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
-import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
+// 05.09.2026 · S53 — `isoDay` borne la fenêtre du doublon à la fin du mois
+// affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
+import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
   // n°318 — la liste des destinataires de l'avis de capacité : c'est
@@ -200,7 +202,27 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       warnAuslastung: regeln.warnAuslastung, zuordnungen, vertraege }),
   [unterkuenfte, baustellen, tag, regeln.vertragWarnTage, regeln.warnAuslastung,
     zuordnungen, vertraege]);
-  const doppel = useMemo(() => doppelBelegungen(unterkuenfte, tag), [unterkuenfte, tag]);
+  // ============================================================
+  //  05.09.2026 · S53 — LA BANNIÈRE NE VOYAIT QUE CE SOIR.
+  //
+  //  Le doublon mesuré en S53 court du 14 au 18.09 ; il a été écrit le
+  //  05.09. Neuf jours durant, cette ligne serait restée muette sur un
+  //  double loyer DÉJÀ ENGAGÉ — pour s'allumer le matin du 14, quand les
+  //  deux maisons sont payées et qu'il est trop tard pour déplacer
+  //  quelqu'un. Un avertissement qui n'arrive qu'après la dépense n'avertit
+  //  personne.
+  //
+  //  La fenêtre s'arrête à la fin du mois affiché : c'est l'horizon que
+  //  cet écran chiffre déjà partout ailleurs (mosaïque, Soll, Leerstand).
+  //  Regarder plus loin ferait crier une bannière sur un mois dont aucun
+  //  euro n'est encore posé ici.
+  // ============================================================
+  const monatsEnde = useMemo(() => {
+    const [j, m] = String(monat).split("-").map(Number);
+    return j && m ? isoDay(new Date(j, m, 0)) : tag;
+  }, [monat, tag]);
+  const doppel = useMemo(() => doppelBelegungen(unterkuenfte, tag, { bis: monatsEnde }),
+    [unterkuenfte, tag, monatsEnde]);
   const rueckstaende = useMemo(() => unterkuenfte
     .map((u) => ({ u, stand: zahlungsStand(u, monat, zahlungen, vertraege) }))
     .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat, zahlungen, vertraege]);
@@ -602,16 +624,28 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {/* C-10 — `doppelBelegungen` ne rend que des NOMS de maison
                 (logic.js:387) : la porte se retrouve par le nom, sur la
                 PREMIÈRE des deux, celle qu'on ouvrira pour trancher. */}
+            {/* S53 : la fenêtre dépasse aujourd'hui — la ligne doit donc DIRE
+                quelles nuits, sinon « doppelt » se lit comme « ce soir » et on
+                cherche un problème qui n'a pas encore commencé. */}
             {doppel.map((d, i) => (
               <div key={"d" + i} {...drowProps((unterkuenfte.find((u) => u.name === d.orte[0]) || {}).id)}>
-                <span className="w150"><span className="wchip red">{tt("doppelt")}</span></span>
+                <span className="w150"><span className="wchip red">
+                  {d.kuenftig ? tt("doppelt geplant") : tt("doppelt")}</span></span>
                 <span className="grow"><b>{d.ma}</b>{" "}
-                  <span className="fns">{d.orte.join(" · ")} — {tt("zweimal Miete für denselben Kopf")}</span></span>
+                  <span className="fns">{d.orte.join(" · ")}
+                    {d.von ? " · " + d.von + "–" + (d.bis || tt("offen")) : ""}
+                    {" "}— {tt("zweimal Miete für denselben Kopf")}</span></span>
               </div>))}
           </div>
         </section>}
+      {/* 05.09.2026, langue de design §7 — L'ETAT VIDE A UNE FORME. Un parc
+          sans maison rendait une page blanche avec une phrase grise au milieu.
+          `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien
+          ici » ; les mots ne changent pas. */}
       {!unterkuenfte.length &&
-        <div className="hint">{tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div>}
+        <div className="empty uk-empty">
+          <span className="empty-ic" aria-hidden="true">🏠</span>
+          {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div>}
     </>
   );
 }

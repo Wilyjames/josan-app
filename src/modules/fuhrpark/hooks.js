@@ -69,8 +69,23 @@ export function useFuhrpark() {
       fuehrerscheinSetzen: aktion(({ maId, ...d }) => fuhrparkRepository.fuehrerscheinSetzen(maId, d)),
       protokollAnlegen: aktion((a) => fuhrparkRepository.protokollAnlegen(a)),
       // 04.09.2026, constructeur B — DIGNITÉ : le PV signé se révoque.
-      protokollWiderrufen: aktion((id, grund, wer, opt) =>
-        fuhrparkRepository.protokollWiderrufen(id, grund, wer, opt)),
+      // 05.09.2026, S11 — CETTE PORTE ÉTAIT MURÉE DEPUIS SON OUVERTURE.
+      // `aktion` est un emballage à UN SEUL argument (`async (args) => fn(args)`)
+      // : les trois autres — le motif Pflicht que l'écran vient d'exiger, le
+      // nom qui signe, et le couple { rolle, schreibRechte } — n'arrivaient
+      // JAMAIS au repository. L'écran (FuhrparkBereich.jsx, `widerrufen`)
+      // appelle bien `fp.protokollWiderrufen(p.id, a.text, akteur, {…})`, et la
+      // porte, elle, recevait `rolle: undefined` : sa toute première garde
+      // (`darfSchreiben("fuhrpark", …)`, repository.js l.861) refusait donc le
+      // Fuhrpark-Manager en lui disant « Nur der Fuhrpark darf ein
+      // unterschriebenes Protokoll widerrufen ». Un homme gardait au dossier
+      // une voiture qu'il n'avait jamais prise, et l'app accusait de n'avoir
+      // pas le droit celui qui l'a. Les quatre arguments passent désormais.
+      protokollWiderrufen: async (id, grund, wer, opt) => {
+        const r = await fuhrparkRepository.protokollWiderrufen(id, grund, wer, opt);
+        refresh();
+        return r;
+      },
       panneMelden: aktion((a) => fuhrparkRepository.panneMelden(a)),
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };

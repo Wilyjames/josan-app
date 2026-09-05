@@ -152,7 +152,15 @@ describe("(c) les classes de la maison — aucune invention là où une famille 
   });
 
   it("la table vit dans `.table-scroll` et porte `.tbl` (loi L1 : rien ne déborde)", () => {
-    expect(html()).toContain('<div class="table-scroll"><table class="tbl">');
+    // 05.09.2026, ronde premium (territoire « verwaltung & documents ») — la
+    // règle de FORME que ce banc porte est INCHANGÉE : le cadre à défilement
+    // existe toujours, la table porte toujours `.tbl`. S'y ajoute ce que
+    // Wilfrid a demandé le 05.09 pour TOUT tableau de l'app — la forme CARTE
+    // sous 620 px (`ts-karten` + `tbl-karten`, une étiquette `data-lbl` par
+    // cellule) : six colonnes dont deux montants ne tenaient pas dans 360 px.
+    // Le banc exige donc les trois classes ensemble, plutôt que de laisser
+    // partir la moitié de sa règle.
+    expect(html()).toContain('<div class="table-scroll ts-karten"><table class="tbl tbl-karten vw-tbl">');
   });
 
   it("le formulaire garde ses étiquettes `.lbl` VISIBLES et ses champs `.inp`", () => {
@@ -207,8 +215,11 @@ describe("(d) aucune taille en px, aucune couleur en dur dans le JSX du territoi
 describe("(e) la structure des lignes — chip à gauche, texte qui replie, valeur à droite", () => {
   it("chaque ligne de la table ouvre par la catégorie EN CHIP et ferme par le montant `.r .b .tnum`", () => {
     const html = rendre();
-    expect(html).toMatch(/<td><span class="kf-chip grau">Steuern &amp; Versicherung \(Kfz\)<\/span><\/td>/);
-    expect(html).toMatch(/<td class="r b tnum">1234,50 €<\/td>/);
+    // 05.09.2026, premium — chaque cellule porte en plus son étiquette
+    // `data-lbl` : c'est elle qui NOMME la valeur quand la ligne devient une
+    // carte sous 620 px. Le chip et le montant `.r .b .tnum` n'ont pas bougé.
+    expect(html).toMatch(/<td data-lbl="Kategorie"><span class="kf-chip grau">Steuern &amp; Versicherung \(Kfz\)<\/span><\/td>/);
+    expect(html).toMatch(/<td class="r b tnum" data-lbl="Betrag">1234,50 €<\/td>/);
   });
 
   it("la colonne Zuordnung replie au lieu de déborder (`.kos-zuord`)", () => {
@@ -218,7 +229,7 @@ describe("(e) la structure des lignes — chip à gauche, texte qui replie, vale
   });
 
   it("la date de ligne porte sa classe de colonne (nowrap + tabulaire)", () => {
-    expect(rendre()).toContain('<td class="kos-datum">14.03.26</td>');
+    expect(rendre()).toContain('<td class="kos-datum" data-lbl="Datum">14.03.26</td>');
   });
 
   it("la table a un PIED qui porte le total, en gras (`.b`) et aligné à droite", () => {
@@ -244,9 +255,13 @@ describe("(e) la structure des lignes — chip à gauche, texte qui replie, vale
     expect(html).toMatch(/class="inp w-betrag"[^>]*aria-label="Betrag \(€\)"/);
   });
 
-  it("liste vide : une phrase en `.hint`, pas un tableau à en-têtes orphelines", () => {
+  it("liste vide : un état vide ÉCRIT, pas un tableau à en-têtes orphelines", () => {
     const html = rendre({ positionen: [], baustellen: [] });
-    expect(html).not.toContain('<table class="tbl">');
+    // 05.09.2026, premium — le mot est le MÊME (même clef tt) ; ce qui change,
+    // c'est sa forme : `.empty` (cadre pointillé, icône, respiration) au lieu
+    // d'une phrase posée seule au milieu du blanc. Et toujours AUCUNE table.
+    expect(html).not.toContain("<table");
+    expect(html).toContain('class="empty vw-leer"');
     expect(html).toContain("Noch keine Kostenpositionen.");
   });
 });

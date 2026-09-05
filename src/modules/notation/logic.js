@@ -233,6 +233,32 @@ export function stellungnahmeFehler(s) {
   return null;
 }
 
+// ------------------------------------------------------------
+//  05.09.2026 — S65 · LA RÉPONSE N'AVAIT PAS DE PLACE DANS L'AFFAIRE.
+//  Le n°205 a donné une DESTINATION à la question (« schildere kurz … »,
+//  formulaire Gespräch) ; il n'a rien donné à la RÉPONSE. Elle repartait en
+//  Antrag libre, détachée du dossier : celui qui doit trancher la Schuldfrage
+//  lisait « offen » et rien d'autre, et devait deviner dans quelle demande de
+//  quel jour se trouvait la version de l'homme qu'il s'apprête à noter.
+//  La réponse est donc un CHAMP de l'affaire — texte, date, langue de celui
+//  qui l'a écrite. Elle monte à la Disposition ; aucun chiffre ne redescend
+//  (Wortlaut 32 : la note reste interne).
+// ------------------------------------------------------------
+/** null = valide, sinon le motif du refus. Une réponse vide n'est pas une
+ *  réponse : elle clôrait la demande sans rien apporter au dossier. */
+export function stellungnahmeAntwortFehler({ text } = {}) {
+  if (!clean(text)) return "Antworttext ist Pflicht";
+  return null;
+}
+
+/** Les personnes encore nommées qui n'ont PAS répondu — ce qu'il reste à
+ *  réclamer. Vide ⇒ l'affaire n'attend plus personne. */
+export function unbeantwortetVon(stellungnahme) {
+  const s = stellungnahme || {};
+  const a = s.antworten || {};
+  return (s.verursacher || []).filter((maId) => !(a[maId] && clean(a[maId].text)));
+}
+
 /** Stellungnahmen ouvertes, plus récentes d'abord. */
 export function offeneStellungnahmen(stellungnahmen) {
   return (stellungnahmen || [])
@@ -422,6 +448,22 @@ export function notationFuerMa(ereignisse, mitarbeiterId, startwert = NOTE_START
     ereignisse: eigene,
     stellungnahmen: eigene.filter((e) => e.quelle === "stellungnahme").length,
   };
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 — S75 · « LA PREMIÈRE NOTE N'AVAIT AUCUNE PORTE ».
+//  `notationFuerMa` rend `gesamt: null` tant qu'un homme ne porte AUCUN
+//  événement, et NOTEN-ÜBERSICHT écarte les lignes nulles — à raison : 66
+//  lignes toutes à 100 ne se lisent pas. Mais les seuls boutons qui POSENT un
+//  événement objectif vivaient dans ces lignes-là : un Mitarbeiter fraîchement
+//  inscrit n'était atteignable par aucun écran, et sa première faute ne
+//  pouvait donc jamais être écrite. Voici la liste qu'il faut pour lui ouvrir
+//  une porte — les mêmes boutons, un nom pioché dans une liste.
+// ------------------------------------------------------------
+/** Les Mitarbeiter qui ne portent aucun événement de notation. */
+export function ohneBewertung(mitarbeiter, ereignisse) {
+  const benotet = new Set((ereignisse || []).map((e) => e && e.mitarbeiterId));
+  return (mitarbeiter || []).filter((m) => m && m.id && !benotet.has(m.id));
 }
 
 // ------------------------------------------------------------

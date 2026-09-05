@@ -78,7 +78,10 @@ describe("n°359 · la cloche suit l'occupation, pas le séjour", () => {
     const b = await unterkunftRepository.belegen("u1",
       { name: "P-N359-Gast", von: "2026-08-20", bis: "" }, "Unterkunft");
     await unterkunftRepository.freigeben("u1", b.id, "2026-08-25", "Unterkunft");
-    expect(await cloches(), "clore le séjour n'a prévenu personne").toHaveLength(1);
+    // S55 (05.09) : UNE cloche PAR destinataire — le compte se lit sur la
+    // liste des destinataires, jamais sur un chiffre écrit à la main.
+    expect(await cloches(), "clore le séjour n'a prévenu personne")
+      .toHaveLength(UNTERKUNFT_BELEGUNG_EMPFAENGER.length);
     expect(appels.zurueckziehen.filter((id) => id.includes("uk-belegt-namenlos"))).toHaveLength(0);
   });
 
@@ -86,13 +89,14 @@ describe("n°359 · la cloche suit l'occupation, pas le séjour", () => {
     const b = await unterkunftRepository.belegen("u1",
       { name: "P-N359-Gast", von: "2026-08-20", bis: "" }, "Unterkunft");
     await unterkunftRepository.belegungAendern("u1", b.id, { bis: "2026-08-22" }, "Unterkunft");
-    expect(await cloches()).toHaveLength(1);
+    expect(await cloches()).toHaveLength(UNTERKUNFT_BELEGUNG_EMPFAENGER.length);
   });
 
   it("④ `tagSetzen` qui VIDE la période d'un jour → elle se tait", async () => {
     await unterkunftRepository.tagSetzen(
       { name: "P-N359-Gast", datum: "2026-08-21", unterkunftId: "u1" }, "Unterkunft");
-    expect(await cloches(), "la journée sans compte sonne (l'émission divergeait)").toHaveLength(1);
+    expect(await cloches(), "la journée sans compte sonne (l'émission divergeait)")
+      .toHaveLength(UNTERKUNFT_BELEGUNG_EMPFAENGER.length);
     // le MÊME homme, écrit AUTREMENT (Wortlaut 169) : la journée part quand même
     await unterkunftRepository.tagSetzen(
       { name: "p-n359-gast", datum: "2026-08-21", unterkunftId: null }, "Unterkunft");
@@ -104,7 +108,7 @@ describe("n°359 · la cloche suit l'occupation, pas le séjour", () => {
       { name: "P-N359-Gast", von: "2026-08-20", bis: "" }, "Unterkunft");
     await unterkunftRepository.belegen("u1",
       { name: "P-N359-Zweiter", von: "2026-08-21", bis: "" }, "Unterkunft");
-    expect(await cloches()).toHaveLength(2);
+    expect(await cloches()).toHaveLength(2 * UNTERKUNFT_BELEGUNG_EMPFAENGER.length);
     await unterkunftRepository.loeschen("u1", "Unterkunft", "P-Banc");
     expect(await cloches()).toHaveLength(0);
   });
@@ -123,6 +127,7 @@ describe("n°359 · la cloche suit l'occupation, pas le séjour", () => {
     // le 21.08 il est ailleurs : la période est bornée au 20.08, PAS vidée
     await unterkunftRepository.tagSetzen(
       { name: "P-N359-Gast", datum: "2026-08-21", unterkunftId: null }, "Unterkunft");
-    expect(await cloches(), "bornée n'est pas disparue").toHaveLength(1);
+    expect(await cloches(), "bornée n'est pas disparue")
+      .toHaveLength(UNTERKUNFT_BELEGUNG_EMPFAENGER.length);
   });
 });

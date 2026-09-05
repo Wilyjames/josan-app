@@ -349,6 +349,32 @@ async function statusVergessen(id) {
   } catch (e) { console.warn("[notif] Status-Reset", e); }
 }
 
+/** 05.09.2026, S73 — même chose POUR UN LOT, en UNE lecture-écriture. Le
+ *  retrait en lot existe justement pour n'écrire qu'une fois (n°266) :
+ *  appeler `statusVergessen` vingt fois de suite annulerait ce gain. */
+async function statusVergessenAlle(ids) {
+  const weg = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+  if (!weg.size) return;
+  try {
+    await sSeriell(KV_STATUS_KEY, async () => {
+      const raw = await sGet(KV_STATUS_KEY, {});
+      if (!raw || typeof raw !== "object") return;
+      let geaendert = false;
+      const neu = {};
+      for (const [k, v] of Object.entries(raw)) {
+        if (istNsKey(k) && v && typeof v === "object") {
+          const kopie = { ...v };
+          for (const id of Object.keys(kopie)) if (weg.has(String(id))) { delete kopie[id]; geaendert = true; }
+          neu[k] = kopie;
+        } else if (!istNsKey(k) && weg.has(String(k))) {
+          geaendert = true; // ancien format global (id → {g,b})
+        } else neu[k] = v;
+      }
+      if (geaendert) await sSet(KV_STATUS_KEY, neu);
+    });
+  } catch (e) { console.warn("[notif] Status-Reset (Lot)", e); }
+}
+
 const kv = {
   async list(who) {
     const [v2, statusRaw] = await Promise.all([
@@ -705,6 +731,23 @@ const kv = {
       if (entfernt) await sSet(KV_NOTIF_V2_KEY, bleibt);
     }, () => {});
     await kvSendeKette;
+    // ------------------------------------------------------------
+    //  05.09.2026, S73 — LA CLOCHE RETIRÉE LAISSAIT SON ACCUSÉ DERRIÈRE ELLE.
+    //  Le statut lu/accusé vit dans un sidecar INDEXÉ PAR ID
+    //  (`state:notifstatus`) ; le retrait, lui, ne touchait que la liste. Les
+    //  ids des sentinelles sont DÉTERMINISTES (`fz-tuev:<fzId>:<stufe>:<an>`,
+    //  S73) : le jour où le fait revient — TÜV repoussé puis remis, véhicule
+    //  remis en service — la sentinelle repose EXACTEMENT le même id. `sende`
+    //  n'efface l'accusé que d'une entrée EXISTANTE dont le contenu a changé
+    //  (S-085) ; celle-ci n'existait plus, donc rien n'était effacé, et
+    //  `wendeStatusAn` recollait le `gelesen_am` de la cloche d'AVANT :
+    //  l'avertissement neuf naissait DÉJÀ LU, hors de « Zu erledigen », sans
+    //  bouger le badge. Personne n'était prévenu, et tout paraissait marcher.
+    //  Le retrait efface donc l'accusé de ce qu'il retire — même geste, même
+    //  raison que S-085, best-effort comme lui (un sidecar récalcitrant ne
+    //  doit jamais faire échouer une sortie de sentinelle).
+    // ------------------------------------------------------------
+    if (entfernt) await statusVergessen(id);
     // 03.09.2026 — banc SPUR (A10). Un retrait de cloche dit « le problème est
     // RÉSOLU » : c'est une affirmation, pas un ménage. Elle s'écrit au Verlauf
     // — et seulement quand elle retire vraiment, sinon le journal se remplit
@@ -869,6 +912,12 @@ const kv = {
       entfernt = alt.length - bleibt.length;
       typen = alt.filter((n) => n && weg.has(String(n.id))).map((n) => n.typ || "?");
       if (entfernt) await sSet(KV_NOTIF_V2_KEY, bleibt);
+      // 05.09.2026, S73 — même règle qu'au retrait unitaire : ce qui part
+      // emporte son accusé de lecture, sinon la même sentinelle, reposant
+      // demain son id déterministe, ferait naître son avertissement DÉJÀ LU.
+      // Seuls les ids RÉELLEMENT retirés (pas tout le paquet demandé).
+      if (entfernt) await statusVergessenAlle(
+        alt.filter((n) => n && weg.has(String(n.id))).map((n) => n.id));
       // 03.09.2026 — banc SPUR (A10) : même règle qu'au retrait unitaire, une
       // seule ligne pour le LOT (le lot existe justement pour n'écrire qu'une
       // fois ; vingt lignes de Verlauf annuleraient ce gain).

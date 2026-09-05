@@ -103,8 +103,15 @@ describe("① les tableaux du territoire tiennent dans le téléphone", () => {
         expect(klassen, `${rel} : .tbl-karten sans .tbl`).toContain("tbl");
         karten.push(rel);
       }
-    expect(karten.length, "TÜV-Termine · Fahrten je Fahrzeug · Zahlungsstand · Bedarf je Baustelle")
-      .toBe(4);
+    // 05.09.2026 (verificateur, vague « front-end premium ») — LE COMPTE MONTE
+    // DE 4 A 8, ET IL RESTE UN COMPTE EXACT. Il n'est pas la pour plafonner les
+    // cartes : il protege la mesure (lecon n°385 — un tableau qui DISPARAIT
+    // sort du balayage comme un tableau qu'on aurait range). La vague premium a
+    // replie quatre tableaux de plus du territoire Unterkunft (Betten,
+    // Bewohner, Vertraege, Zuordnungen) ; le nouveau chiffre est la nouvelle
+    // verite, et il attrapera toujours une disparition.
+    expect(karten.length, "TÜV-Termine · Fahrten je Fahrzeug · Zahlungsstand · Bedarf je Baustelle · les quatre tableaux de l'Unterkunft")
+      .toBe(8);
   });
 
   it("chaque cellule d'un tableau-carte porte son étiquette (data-label)", () => {
@@ -119,13 +126,20 @@ describe("① les tableaux du territoire tiennent dans le téléphone", () => {
         i = src.indexOf('className="tbl tbl-karten"', i + 1);
       }
     }
-    expect(bloecke.length).toBe(4);
+    expect(bloecke.length).toBe(8); // 05.09.2026 : meme compte que ci-dessus.
     for (const [rel, bloc] of bloecke) {
       const corps = bloc.slice(bloc.indexOf("<tbody>"));
       const zellen = [...corps.matchAll(/<td\b[^>]*>/g)].map((m) => m[0]);
       expect(zellen.length, `${rel} : aucune cellule lue`).toBeGreaterThan(0);
-      for (const z of zellen)
+      for (const z of zellen) {
+        // 05.09.2026 (verificateur) — MEME DOCTRINE QUE LE BANC VOISIN
+        // (`statistik/agenten-responsive-zahlen`, meme regle, meme mot) : une
+        // cellule d'ACTIONS (✎ 🗑) n'a pas de VALEUR a nommer, et `.no-print`
+        // la nomme deja pour ce qu'elle est. Etiqueter un couple de boutons
+        // ajouterait du texte a l'ecran du telephone sans rien y apprendre.
+        if (/\bno-print\b/.test(z)) continue;
         expect(z, `${rel} : une cellule de carte sans son étiquette`).toMatch(/data-label=/);
+      }
     }
   });
 });

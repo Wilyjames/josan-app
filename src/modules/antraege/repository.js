@@ -15,10 +15,15 @@ import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
 // matrice de la maison, jamais dans une liste recopiée ; le verrou du mois de
 // paie refuse de défaire une coupe dans un mois arrêté.
 import { darfSchreiben } from "../../lib/roles.js";
+// 05.09.2026 · S19 — couper un Vorschuss est le domaine « lohn_abzuege », et
+// il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
+import { darfLohn, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
-  tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung } from "./timeline.js";
+  tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
+  // 05.09.2026 · S10 — le geste répété reconnu sans `id` (voir timeline.js).
+  wiederholterVorschuss } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
@@ -228,6 +233,24 @@ const kv = {
     if (a && a.id) {
       const schon = S.antraege.find((x) => x.id === a.id);
       if (schon) return schon;
+    }
+    // 05.09.2026 · S10 — LA MÊME DOCTRINE POUR QUI N'A PAS D'`id`. La garde
+    // ci-dessus attendait un identifiant que l'écran du Mitarbeiter ne
+    // donnait pas : le double clic mesuré (300,00 € « Miete », 19:40 puis
+    // 19:41) écrivait DEUX Vorschüsse chez la gestion. `wiederholterVorschuss`
+    // reconnaît le geste répété sur ce que la demande PORTE (homme, montant,
+    // motif, statut encore à décider, quelques minutes) — et rend la demande
+    // déjà déposée, exactement comme le rejeu par `id` : pas de seconde
+    // ligne, pas de seconde cloche, l'homme garde son « ✓ Antrag gesendet ».
+    //
+    // ET SEULEMENT SANS `id` : un identifiant explicite est une identité
+    // AFFIRMÉE par l'appelant. Deux id différents sont deux dépôts, et c'est
+    // à l'id — pas à la ressemblance — de trancher quand on l'a. L'écran du
+    // Mitarbeiter porte désormais celui de son brouillon ; cette garde-ci
+    // reste le filet des appelants qui n'en nomment aucun.
+    if (!(a && a.id)) {
+      const schonVor = wiederholterVorschuss(S.antraege, a, jetzt());
+      if (schonVor) return schonVor;
     }
     // ------------------------------------------------------------
     //  03.09.2026 — DEUX DEMANDES CROISÉES SUR LA MÊME SCHICHT.
@@ -602,15 +625,42 @@ const kv = {
   //     sur le retour, et il se lit ici de la même façon : le doute (magasin
   //     illisible, mois non daté) ne fabrique jamais un refus.
   // ============================================================
+  // ============================================================
+  //  05.09.2026 · S19 — LA PORTE JUGEAIT UN AUTRE DROIT QUE CELUI QU'ON RETIRE.
+  //
+  //  Le scénario S19 retire à la Lohnbuchhaltung, en pleine semaine de paie,
+  //  le droit `lohn.abzuege` (`SCHREIB_BEREICHE.lohn_abzuege`), puis exige —
+  //  bord (2) — que « le refus existe AUSSI côté porte, pas seulement en
+  //  cachant le bouton ». Deux mesures à la source :
+  //
+  //   ⑦ LE MAUVAIS DOMAINE. La garde ⑤ (S30) lisait `abschluss` — la serrure
+  //     du MOIS. Retirer `lohn_abzuege` ne fermait donc rien ici : la coupe
+  //     passait à la porte, et l'écran restait la seule serrure. Les deux
+  //     listes standard sont pourtant identiques ([master, chefin, lohn]) :
+  //     changer de domaine ne donne ni ne retire un droit à personne — ce qui
+  //     change, c'est QUEL interrupteur de la matrice agit sur cette porte.
+  //
+  //   ⑧ LA SURCHARGE N'ÉTAIT PAS LUE. `darfSchreiben(bereich, rolle)` sans
+  //     troisième argument juge contre la liste GRAVÉE : la matrice réglée
+  //     dans Stammdaten n'atteignait pas la porte, quel que soit le domaine.
+  //     Un droit retiré à l'écran restait entier au dépôt. `schreibRechte`
+  //     arrive donc de l'écran, comme partout ailleurs dans la maison.
+  //
+  //  La garde reste FACULTATIVE sur `rolle` (précédent `koordination#zielStatus`)
+  //  pour ne pas désarmer les bancs voisins qui appellent sans nommer de rôle.
+  //  Le refus NOMME le droit : « Recht Lohnabzüge (lohn_abzuege) … » — un refus
+  //  générique oblige à deviner ce qu'il aurait fallu être (signature d'échec
+  //  de S19 : « un message générique qui ne nomme pas le droit »).
+  // ============================================================
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "", verfuegbar = null, rolle = null }) {
+    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
-    // ⑤ le rôle, quand l'écran le nomme — même domaine que la porte de retour.
+    // ⑤⑦⑧ le rôle, quand l'écran le nomme — domaine `lohn_abzuege`, surcharge lue.
     if (rolle !== undefined && rolle !== null && rolle !== ""
-      && !darfSchreiben("abschluss", rolle))
-      throw new Error("Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab");
+      && !darfLohn("lohn_abzuege", rolle, schreibRechte))
+      throw new Error(rechtEntzogenText("lohn_abzuege", schreibRechte));
     const jetztIso = jetzt();
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
     // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.

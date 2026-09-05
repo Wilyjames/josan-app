@@ -38,6 +38,7 @@ import {
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
+  fahrzeugKaskadeUmfang,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
@@ -226,6 +227,34 @@ const kv = {
     // AUDIT 24.07 : le conducteur désigné n'était prévenu par RIEN. Il est
     // pourtant responsable du véhicule (état, carburant, protocole).
     await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur });
+    // ============================================================
+    //  05.09.2026 (S45 « Kein Schein, keine Zuordnung », colonne Verlauf) —
+    //  LA ZUORDNUNG IMMÉDIATE ÉTAIT MUETTE (n°158, « kein Akt ohne Spur »).
+    //
+    //  La Zuordnung PAR PÉRIODE trace (`zuordnung_periode_gespeichert`), la
+    //  remise des clés trace, la révocation d'un PV trace — mais le geste le
+    //  plus courant du Fuhrpark, le select « Aktueller Fahrer (sofort) » de
+    //  `fzzuord`, changeait le conducteur d'un véhicule sans écrire UNE LIGNE
+    //  au Verlauf. Qui roulait le jour d'une amende ou d'un sinistre ne se
+    //  lisait donc nulle part — c'est pourtant la raison d'être du §126.
+    //
+    //  Le détecteur de la clause ⑦ du banc n158 ne pouvait pas le voir : il
+    //  cherche un `logEreignis(`/`spure(` dans le CORPS de la méthode, et il
+    //  en trouvait un — celui du `hinweis` ci-dessous, qui ne part QUE pour
+    //  un véhicule à l'atelier. Une trace CONDITIONNELLE avait rendu
+    //  l'écriture muette invisible à sa propre garde.
+    //
+    //  Retirer la voiture est un acte aussi : `zuordnung_beendet`, avec le
+    //  nom de celui qui la perd en `vorher` — sinon la ligne ne dit rien.
+    // ============================================================
+    const altZuordnung = (S.zuordnungen || []).find((z) => z.fahrzeugId === fahrzeugId && !z.bis);
+    const altFahrerName = (altZuordnung && altZuordnung.mitarbeiterName) || f.mitarbeiterId || null;
+    await spure({ aktion: neuId ? "zuordnung_angelegt" : "zuordnung_beendet", ref: fahrzeugId,
+      akteur: akteur || null,
+      vorher: altFahrerName, nachher: neuId ? (clean(mitarbeiterName) || neuId) : null,
+      details: { kennzeichen: f.kennzeichen || null, fahrzeugId,
+        mitarbeiterId: neuId, mitarbeiterName: clean(mitarbeiterName) || null,
+        vorherMitarbeiterId: f.mitarbeiterId || null, sofort: true } });
     if (hinweis) {
       try {
         const { logEreignis } = await import("../../lib/verlauf.js");
@@ -529,11 +558,12 @@ const kv = {
     const S=norm(await sGet(FUHRPARK_KEY,null));
     const fz = S.fahrzeuge.find((f) => f.id === id);
     if (!fz) return { id, geloescht: false };
-    const zaehle = (arr) => (arr || []).filter((x) => x && x.fahrzeugId === id).length;
+    // 05.09.2026, S46 — le decompte n'est plus recopie ici : la BOITE de
+    // confirmation annonce l'emport AVANT le geste (n°145) et la trace le
+    // repete APRES (n°129/n°390). Les deux lisent la meme fonction pure,
+    // ils ne peuvent donc plus se contredire.
     const geloescht = { kennzeichen: fz.kennzeichen || null, fahrzeuge: 1,
-      zuordnungen: zaehle(S.zuordnungen), ereignisse: zaehle(S.ereignisse),
-      kfzKosten: zaehle(S.kfzKosten), versicherungen: zaehle(S.versicherungen),
-      dokumente: zaehle(S.dokumente), protokolle: zaehle(S.protokolle) };
+      ...fahrzeugKaskadeUmfang(S, id) };
     await sSet(FUHRPARK_KEY,{...S,fahrzeuge:S.fahrzeuge.filter((f)=>f.id!==id),
       zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id),
       kfzKosten:S.kfzKosten.filter((k)=>k.fahrzeugId!==id),versicherungen:(S.versicherungen||[]).filter((v)=>v.fahrzeugId!==id),
@@ -622,6 +652,12 @@ const kv = {
     await spure({ aktion: "fuehrerschein_gesetzt", ref: maId,
       vorher: alt.gueltigBis || null, nachher: neu.gueltigBis || null,
       details: { mitarbeiterId: maId, klasse: neu.klasse, nummer: neu.nummer || null,
+        // 05.09 (S45, Verlauf : « avant/après du n° de permis ») — la ligne
+        // portait la date d'avant et celle d'après, mais le NUMÉRO ne se
+        // lisait qu'après. Or la correction du 08.09 du scénario est un
+        // changement de PAPIER (`F-2211-04` → `F-9033-26`) : sans le numéro
+        // d'avant, on ne distingue pas un renouvellement d'une prolongation.
+        nummerVorher: alt.nummer || null,
         gueltigBis: neu.gueltigBis || null, geprueftAm: neu.geprueftAm,
         geprueftVon: neu.geprueftVon || null, privatAuto: neu.privatAuto } });
     return neu;

@@ -127,23 +127,35 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       <div className="sec-h"><span className="sec-n">🔍</span>
         <span className="sec-t">{tt("PRÜFUNG")}</span>
         <span className="grow" />
+        {/* 05.09.2026, premium — L ONGLET OUVERT NE SE VOYAIT PAS. Les quatre
+            boutons portaient `.on` depuis toujours ; or `.on` n'est défini
+            dans la feuille que pour `.seg`, `.side-nav`, `.drp-item` et
+            `.daychip` — sur un `.btn-ghost` il ne décorait rien. On ouvrait
+            « Dubletten » et le bouton restait identique aux trois autres.
+            `.pruef-tab` est l'ancre qui manquait ; l'état actif prend la
+            grammaire de la maison (bord + encre + fond pâle de la primaire),
+            sans une couleur neuve. */}
         {doppelt.length > 0 && (
-          <button className={"btn-ghost sm" + (offen === "dubletten" ? " on" : "")}
+          <button className={"btn-ghost sm pruef-tab" + (offen === "dubletten" ? " on" : "")}
+            aria-pressed={offen === "dubletten"}
             onClick={() => setOffen(offen === "dubletten" ? null : "dubletten")}>
             ⧉ {doppelt.length} {tt("Dubletten")}</button>
         )}
         {unvollstaendig.length > 0 && (
-          <button className={"btn-ghost sm" + (offen === "vollstaendig" ? " on" : "")}
+          <button className={"btn-ghost sm pruef-tab" + (offen === "vollstaendig" ? " on" : "")}
+            aria-pressed={offen === "vollstaendig"}
             onClick={() => setOffen(offen === "vollstaendig" ? null : "vollstaendig")}>
             ◔ {unvollstaendig.length} {tt("unvollständig")}</button>
         )}
         {maengel.length > 0 && (
-          <button className={"btn-ghost sm" + (offen === "qualitaet" ? " on" : "")}
+          <button className={"btn-ghost sm pruef-tab" + (offen === "qualitaet" ? " on" : "")}
+            aria-pressed={offen === "qualitaet"}
             onClick={() => setOffen(offen === "qualitaet" ? null : "qualitaet")}>
             ⚠ {maengel.length} {tt("Qualität")}</button>
         )}
         {abgelaufen.length > 0 && (
-          <button className={"btn-ghost sm" + (offen === "abgelaufen" ? " on" : "")}
+          <button className={"btn-ghost sm pruef-tab" + (offen === "abgelaufen" ? " on" : "")}
+            aria-pressed={offen === "abgelaufen"}
             onClick={() => setOffen(offen === "abgelaufen" ? null : "abgelaufen")}>
             ⏳ {abgelaufen.length} {tt("abgelaufen")}</button>
         )}
@@ -151,7 +163,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       {offen === "abgelaufen" && (
         <div className="sec-b">
           <div className="hint">{tt("Ein Dokument, dessen Gültigkeitstag vorbei ist. Ohne Gültigkeitsdatum bleibt ein Dokument vorhanden — es wird keine Frist erfunden.")}</div>
-          <div className="kf-liste" style={{ marginTop: 10 }}>
+          <div className="kf-liste vw-abstand">
             {abgelaufen.map((d) => (
               <div key={d.id} className="kf-item rot">
                 <div className="kf-item-h">
@@ -172,7 +184,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       {offen === "qualitaet" && (
         <div className="sec-b">
           <div className="hint">{tt("Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.")}</div>
-          <div className="kf-liste" style={{ marginTop: 10 }}>
+          <div className="kf-liste vw-abstand">
             {maengel.map(({ d, q }) => (
               <div key={d.id} className={"kf-item " + (q.stufe === "schlecht" ? "rot" : "orange")}>
                 <div className="kf-item-h">
@@ -193,7 +205,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       {offen === "dubletten" && (
         <div className="sec-b">
           <div className="hint">{tt("Nichts wird automatisch gelöscht. Zwei Einträge auf dieselbe Datei können zwei gewollte Zuordnungen sein — entscheiden muss, wer den Vorgang kennt.")}</div>
-          <div className="kf-liste" style={{ marginTop: 10 }}>
+          <div className="kf-liste vw-abstand">
             {doppelt.map((g, i) => (
               <div key={i} className={"kf-item " + (g.art === DUBLETTE_SICHER ? "rot" : "orange")}>
                 <div className="kf-item-h">
@@ -219,7 +231,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       {offen === "vollstaendig" && (
         <div className="sec-b">
           <div className="hint">{tt("Erwartet wird je Baustelle: Leistungsnachweis, Rechnung, Tankbeleg, Foto. Das ist ein sinnvoller Ausgangspunkt — kein Gesetz.")}</div>
-          <div className="kf-liste" style={{ marginTop: 10 }}>
+          <div className="kf-liste vw-abstand">
             {unvollstaendig.map((v) => (
               <div key={v.baustelle} className={"kf-item " + (v.quote < 50 ? "rot" : "orange")}>
                 <div className="kf-item-h">
@@ -227,7 +239,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
                   <span className="grow" />
                   <span className="kf-chip grau">{v.vorhanden}/{v.zeilen.length}</span>
                 </div>
-                <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 5 }}>
+                <div className="kf-item-z pruef-chips">
                   {/* 03.09.2026 — WILFRID TRANCHE (Q28) : « périmé » n'est pas
                       « absent ». Une pièce échue est là, elle a l'air en règle
                       et elle ne l'est plus — c'est le cas le plus cher des

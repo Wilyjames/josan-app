@@ -109,6 +109,49 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const istGeplant = !geplanteAuf || !clean(baustelle) ? null
     : geplant.some((g) => clean(g).toLowerCase() === clean(empfaenger).toLowerCase());
   const grundFehlt = istGeplant === false && !!clean(empfaenger) && !clean(abwGrund);
+  // ------------------------------------------------------------------
+  //  05.09.2026 · S41 — LA SERRURE DE L'AUSGABE ÉTAIT MUETTE (famille n°310).
+  //
+  //  MESURÉ à l'écran le 04.09 sur `P-ART-ROTLICHT` : le formulaire rempli
+  //  (Baustelle, Menge 4, Übergabeart, Empfänger, Zustand), « ✓ Ausgabe
+  //  verbindlich buchen » relu `disabled: true`, `title` VIDE, et AUCUN mot
+  //  à l'écran. Le mesureur a conclu — trois lectures indépendantes, deux
+  //  écrans — que le Bestand ne bougeait pas : il ne POUVAIT pas bouger, le
+  //  clic n'est jamais parti. La serrure avait raison ; c'est son SILENCE
+  //  qui a coûté la mesure, et qui, sur un chantier, coûte la sortie.
+  //
+  //  SIX causes désarment ce bouton ; UNE SEULE (`ausgabeWarnung`) portait
+  //  son bandeau. Les cinq autres — pas de Baustelle, pas de Menge, pas
+  //  d'Empfänger, le Grund d'un non-planifié, la photo du dépôt — grisaient
+  //  sans un mot. Le Wortlaut 162 (`roles.js` l. 380-381) le tranche pour
+  //  tout contrôle inerte : « avec un mot qui dit pourquoi » ; le n°288 le
+  //  redit dans CE fichier (« le bouton grisé ne suffit pas, l'écran NOMME
+  //  l'état ») et le n°310 l'a déjà balayé sur douze contrôles voisins.
+  //
+  //  LE MÊME ORDRE, TERME POUR TERME. La serrure du bouton reste écrite telle
+  //  que le n°288 l'exige (il la lit à la source, l. 160) — on ne la réécrit
+  //  pas, on la DIT. Le motif reprend ses six causes dans l'ordre EXACT où
+  //  elles s'appliquent, et le banc `agenten-szenario-s41-*` tient les deux
+  //  côte à côte : `ausgabeSperrgrund` est nul si et seulement si la serrure
+  //  (hors `busy`) est ouverte. `busy` reste à part — attendre n'est pas un
+  //  refus et n'a pas de motif à nommer.
+  //
+  //  Les mots sont les LIBELLÉS DES CHAMPS eux-mêmes, déjà traduits dans les
+  //  six langues : la phrase nomme la case à remplir, pas une paraphrase.
+  // ------------------------------------------------------------------
+  const ausgabeSperrgrund = !baustelleGueltig
+    ? `${tt("Fehlt")}: ${tt("Baustelle (aus der Einsatzplanung)")}`
+    : !(mengeNum > 0)
+      ? `${tt("Fehlt")}: ${tt("Menge")}`
+      : ausgabeWarnung
+        ? ausgabeWarnung
+        : !clean(empfaenger)
+          ? `${tt("Fehlt")}: ${tt("Wer nimmt es mit? (für die Rückverfolgung)")}`
+          : grundFehlt
+            ? `${tt("Fehlt")}: ${tt("Warum NICHT ein Eingeplanter? (Pflicht)")}`
+            : (uebergabeArt === "depot" && !foto)
+              ? `${tt("Fehlt")}: ${tt("Foto des Ablageorts")}`
+              : null;
   // n°299 : le texte de l'étiquette a UNE autorité (`matEinheitCode`) — la
   // fiche rouverte après lecture ne réécrit plus la règle de son côté.
   const code = matEinheitCode(artikel, einheitNr);
@@ -269,9 +312,10 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               {uebergabeArt === "depot" && <label className="lbl" style={{gridColumn:"1 / -1"}}>{tt("Foto des Ablageorts")} *
                 <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e)=>setFoto(e.target.files && e.target.files[0])}/></label>}
               {uebergabeArt === "depot" && <div className="hint" style={{gridColumn:"1 / -1"}}>{tt("Das Material verlässt das Lager sofort. Der ausgewählte Mitarbeiter bestätigt den Empfang am Einsatzort.")}</div>}
-              {ausgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeWarnung}</b></div>}
+              {/* S41 : le motif de la serrure — les six causes, plus seulement une. */}
+              {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
+                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>

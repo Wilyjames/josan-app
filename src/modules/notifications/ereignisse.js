@@ -127,19 +127,84 @@ export function stornoAufgehoben(alt, neu) {
 //  fausse assurance que le n°181, mais celle-ci se paie entre deux humains.
 // ============================================================
 
+// ============================================================
+//  05.09.2026 · S17 — LES DEUX CLOCHES ÉTAIENT LA MÊME PHRASE ALLEMANDE.
+//
+//  Scénario S17 (« Der Ausfall, der Storno und das Defizit ») : un seul
+//  geste de plan pose DEUX vérités sur le même jour — Ali passe en
+//  `Ausfallschicht bezahlt` (il avait déjà fait la route, la maison paie
+//  148,50 €), Ionut en `Storniert` (prévenu à temps, 0,00 €). Le tableau
+//  d'impact exige « 2 cloches DIFFÉRENTES … textes distincts, dans leur
+//  langue (de / ro) », et la signature d'échec nomme « une seule cloche
+//  identique pour les deux hommes ».
+//
+//  Ce que cette fonction produisait, pour les deux :
+//      titel : « Baustelle storniert »              (le MÊME mot)
+//      text  : « BS-KETTE-NORD — Ausfall · bezahlt.
+//               Dieser Einsatz findet nicht statt. »
+//
+//  DEUX fautes, mesurables toutes les deux :
+//   ① le TITRE est identique — et pour Ali il est FAUX : sa Schicht n'est
+//     pas stornée, elle est payée. Dans la cloche les deux lignes se
+//     groupent (`meldungenGruppieren` groupe par titre) : « 2× Baustelle
+//     storniert ». Le seul écran où la différence devait se voir la perdait.
+//   ② le TEXTE est une phrase ASSEMBLÉE en allemand. `NotificationCenter`
+//     appelle pourtant `tt(n.text)` — mais cette clé-là n'existera jamais
+//     (« Dieser Einsatz findet nicht statt. » n'a aucune traduction, et le
+//     nom du chantier change à chaque envoi). C'est mot pour mot le n°163
+//     ② : on compose la phrase, PUIS on demande sa traduction. Ionut lit
+//     de l'allemand dans une app qui connaît sa langue.
+//
+//  `planNachricht.js` (n°270) avait déjà résolu exactement ceci pour le
+//  message WhatsApp du MÊME événement : il traduit CHAQUE morceau —
+//  `tt("Fällt aus")`, `tt(label)`, `tt("Bitte nicht anreisen.")` — puis
+//  colle. La cloche prend la même règle et les mêmes mots : ils sont déjà
+//  au dictionnaire dans les cinq langues, aucun titre muet neuf n'entre.
+//
+//  `text` (allemand, plat) RESTE tel quel : il est la retombée de tout ce
+//  qui ne connaît pas `textTeile` (push, exports, banc n°183). Ce qui est
+//  neuf, c'est `textTeile` — les morceaux dans l'ordre, avec le drapeau qui
+//  dit lesquels se traduisent chez le LECTEUR.
+// ============================================================
+
+/** Un morceau de message : `{ t }` se traduit (clé du dictionnaire),
+ *  `{ v }` se recopie tel quel (nom de chantier, motif saisi). */
+export function textAusTeilen(teile, t) {
+  const tr = typeof t === "function" ? t : (s) => s;
+  return (teile || [])
+    .map((p) => (p && p.t ? tr(p.t) : (p && p.v) || ""))
+    .map((s) => String(s || "").trim())
+    .filter(Boolean)
+    .join(" ");
+}
+
 /** A1 — payload « Baustelle storniert » pour UN Mitarbeiter (ciblé). `ziel`
  *  peut porter le ciblage fin (weekTag/block/tag) pour agrandir la carte.
  *  `grund` : le motif saisi à l'annulation — il fait partie du message,
  *  parce que le dialogue le promet à celui qui l'écrit. */
 export function baustelleStorniertNotif(maId, baustelle, status, ziel = {}, grund = "") {
   const g = String(grund ?? "").trim();
+  const bs = baustelle || "—";
+  const label = stornoLabel(status);
+  // Un Ausfall PAYÉ n'est pas une Baustelle stornée : c'est une journée que
+  // la maison paie et où l'homme ne doit pas se déplacer. Les deux titres
+  // sont des clés DÉJÀ traduites dans les cinq langues — la cloche ne gagne
+  // aucun mot muet (n°163 ⑤/⑫).
+  const bezahlt = clean(status) === "Ausfallschicht bezahlt";
   return {
     an: "ma:" + maId,
     typ: "baustelle_storniert",
     prioritaet: "wichtig",
-    titel: "Baustelle storniert",
-    text: `${baustelle || "—"} — ${stornoLabel(status)}. Dieser Einsatz findet nicht statt.`
+    titel: bezahlt ? "Ausfall · bezahlt" : "Baustelle storniert",
+    text: `${bs} — ${label}. Dieser Einsatz findet nicht statt.`
       + (g ? ` Grund: ${g}` : ""),
+    // Les morceaux, traduits chez le lecteur. `label` sépare les deux hommes
+    // du S17 : « Ausfall · bezahlt » ≠ « Storniert ».
+    textTeile: [
+      { v: bs }, { v: "—" }, { t: label }, { v: "·" },
+      { t: "Bitte nicht anreisen." },
+      ...(g ? [{ t: "Grund" }, { v: ": " + g }] : []),
+    ],
     ziel: { tab: "plan", ...ziel },
   };
 }
@@ -210,15 +275,61 @@ export function schichtZuweisungNotif(maId, baustelle, ziel = {}) {
   };
 }
 
+// ============================================================
+//  05.09.2026 · S03 — LA CLOCHE QUI DISAIT « GEÄNDERT » SANS DIRE QUOI.
+//
+//  Terrain S03 : la Schicht du jeudi passe de 06:00–16:00 à 13:00–23:00 ;
+//  l'impact attendu dit, mot pour mot, « texte qui dit LE FAIT : ancienne
+//  heure → nouvelle heure », et la signature d'échec du scénario nomme
+//  l'inverse : « une cloche qui dit "Schicht geändert" sans dire quelle
+//  heure ».
+//
+//  C'était exactement le texte envoyé : « Zeit/Ort/Datum wurde geändert ».
+//  Trois champs sous un seul mot, aucune valeur — l'homme devait rouvrir
+//  l'app pour savoir s'il partait le matin ou l'après-midi, et surtout il
+//  ne pouvait pas voir en un coup d'œil que SON train de 05:00 ne servait
+//  plus. Une notification qui oblige à aller chercher le fait ne l'annonce
+//  pas : elle le signale.
+//
+//  Les morceaux suivent la règle du n°163 (`textAusTeilen`, plus haut) :
+//  les MOTS se traduisent chez le lecteur — « Uhrzeit », « Treffpunkt »,
+//  « bitte diesen Tag erneut bestätigen. » sont déjà au dictionnaire dans
+//  les cinq langues — et les VALEURS (les horaires) se recopient telles
+//  quelles. Aucun mot muet neuf n'entre dans la cloche.
+//
+//  `text` (allemand, plat) reste la retombée de tout ce qui ne connaît pas
+//  `textTeile` : push, exports, bancs. Sans `aenderung`, l'ancienne phrase
+//  est conservée mot pour mot — un appelant qui ne sait pas ce qui a bougé
+//  ne doit pas se mettre à l'inventer.
+// ============================================================
+const AENDERUNG_FELD_WORT = { uhrzeit: "Uhrzeit", tp: "Treffpunkt",
+  ort: "Ort", datum: "Datum" };
+
 /** Schicht d'un MA modifié (heure/date/lieu) → le Mitarbeiter concerné : la
- *  Bestätigung est erloschen, à re-confirmer (kritisch). */
-export function schichtAenderungNotif(maId, baustelle, ziel = {}) {
+ *  Bestätigung est erloschen, à re-confirmer (kritisch).
+ *  `aenderung` : { feld, alt, neu } — ce qui a bougé, pour le DIRE. */
+export function schichtAenderungNotif(maId, baustelle, ziel = {}, aenderung = null) {
+  const bs = baustelle || "—";
+  const a = aenderung || {};
+  const wort = AENDERUNG_FELD_WORT[String(a.feld || "")] || "";
+  const alt = clean(a.alt), neu = clean(a.neu);
+  // Il faut le mot du champ ET au moins une des deux valeurs : « Uhrzeit :
+  // — → — » n'apprendrait rien de plus que l'ancienne phrase.
+  const sagbar = !!wort && !!(alt || neu);
+  const spanne = `${alt || "—"} → ${neu || "—"}`;
   return {
     an: "ma:" + maId,
     typ: "schicht_aenderung",
     prioritaet: "kritisch",
     titel: "Schicht geändert — neu bestätigen",
-    text: `${baustelle || "—"} — Zeit/Ort/Datum wurde geändert. Bitte erneut bestätigen.`,
+    text: sagbar
+      ? `${bs} — ${wort}: ${spanne}. Bitte erneut bestätigen.`
+      : `${bs} — Zeit/Ort/Datum wurde geändert. Bitte erneut bestätigen.`,
+    textTeile: sagbar
+      ? [{ v: bs }, { v: "—" }, { t: wort }, { v: ": " + spanne + " ·" },
+        { t: "bitte diesen Tag erneut bestätigen." }]
+      : [{ v: bs }, { v: "—" }, { t: "Zeit/Ort/Datum wurde geändert." },
+        { t: "bitte diesen Tag erneut bestätigen." }],
     ziel: { tab: "plan", ...ziel },
   };
 }
@@ -1146,6 +1257,85 @@ export function aufgabeGeloeschtNotif(zugewiesenVon, { titel, besitzerRolle = nu
 }
 
 // ============================================================
+//  05.09.2026 · S74 — L'ESCALADE D'UNE AUFGABE À LAQUELLE PERSONNE NE
+//  RÉPOND. « Mardi 29.09, 09 h 30 — rien n'est venu de Lukas : pas
+//  d'organisation soumise, pas de statut. L'escalade part : cloche
+//  `kritisch` chez Jörg ET chez Sabine, AVEC LE NOM DE L'OBJET. »
+//
+//  QUI EST APPELÉ, ET POURQUOI CEUX-LÀ. Deux adresses, pas une :
+//   · LE POSEUR (`aufgabePoseur` — `gesetztVon`, sinon `zugewiesenVon`) :
+//     c'est lui qui attend, et lui seul peut réattribuer ou relancer.
+//   · LA GESCHÄFTSFÜHRUNG (`chefin`) : la signature d'échec du scénario la
+//     nomme — « l'escalade n'arrive qu'à Jörg et pas à Sabine ». Une
+//     escalade qui ne monte pas d'un cran n'est pas une escalade.
+//  Quand le poseur EST la chefin, une seule cloche part : on ne sonne pas
+//  deux fois la même personne pour le même fait.
+//
+//  UNE SEULE CLOCHE PAR TÂCHE, QUOI QU'IL ARRIVE. Bord (3) du scénario :
+//  « la sentinelle repasse toutes les heures : UNE SEULE cloche d'escalade
+//  par tâche, pas une par passage ». D'où l'`id` DÉTERMINISTE
+//  `aufgabe-eskal:<todoId>:<destinataire>` — `sende` remplace par id, donc
+//  vingt-quatre passages en vingt-quatre heures laissent UNE entrée, pas
+//  vingt-quatre. Et le préfixe est la SIGNATURE de l'émetteur : c'est par
+//  lui que la sentinelle RETIRE (§11.1) le jour où la réponse arrive.
+//
+//  `kritisch` et pas `wichtig` : une `wichtig` sort de « Zu erledigen » dès
+//  que la cloche est ouverte une fois ; une escalade doit rester sous les
+//  yeux jusqu'à un accusé explicite (§5). Même lecture que Q21.
+//
+//  Le texte est en ALLEMAND NU comme toutes les cloches de ce fichier —
+//  `NotificationCenter` applique `tt()` au rendu. Le NOM DE L'OBJET n'y est
+//  pas traduit : c'est un titre écrit par un homme.
+// ============================================================
+export const AUFGABE_ESKALATION_PRAEFIX = "aufgabe-eskal:";
+export const AUFGABE_ESKALATION_TYP = "aufgabe_eskaliert";
+/** Le cran au-dessus, appelé EN PLUS du poseur. Nommé ici, une fois. */
+export const AUFGABE_ESKALATION_UEBER = ["chefin"];
+
+/** L'id déterministe d'une escalade : la tâche ET son destinataire. */
+export const aufgabeEskalationId = (todoId, an) =>
+  AUFGABE_ESKALATION_PRAEFIX + String(todoId || "") + ":" + String(an || "");
+
+/**
+ * Les cloches d'escalade d'un lot de tâches SANS RÉPONSE.
+ * `faellige`  ce que `eskalationsFaelligeAufgaben` (koordination/logic.js) a
+ *             désigné — la RÈGLE vit dans son module, pas ici ; ce fichier
+ *             ne fabrique que des payloads, comme ses voisines.
+ * `poseurVon` comment lire le poseur d'une tâche (`aufgabePoseur`), passé
+ *             par l'appelant : ce fichier reste libre du métier.
+ */
+export function aufgabeEskalationNotifikationen(faellige = [],
+  { poseurVon = (t) => (t && (t.gesetztVon || t.zugewiesenVon)) || null,
+    ueber = AUFGABE_ESKALATION_UEBER, stunden = 24 } = {}) {
+  const out = [];
+  for (const t of faellige || []) {
+    if (!t || !t.id) continue;
+    const poseur = clean(poseurVon(t));
+    if (!poseur) continue;   // sans poseur, personne n'attend : pas d'escalade
+    const empfaenger = [];
+    for (const r of [poseur, ...(ueber || [])]) {
+      const x = clean(r);
+      if (x && !empfaenger.includes(x)) empfaenger.push(x);
+    }
+    const fristTxt = t.deadline ? ` Frist: ${String(t.deadline).slice(0, 10)}.` : "";
+    const wer = clean(t.besitzerRolle) || "die zuständige Abteilung";
+    for (const an of empfaenger)
+      out.push({
+        id: aufgabeEskalationId(t.id, an),
+        an: "dispo:" + an,
+        typ: AUFGABE_ESKALATION_TYP,
+        prioritaet: "kritisch",
+        titel: "Aufgabe eskaliert — keine Rückmeldung",
+        // Le NOM de l'objet, en clair : une escalade anonyme envoie
+        // chercher, elle n'appelle pas.
+        text: `${t.titel || "Aufgabe"} — ${wer} hat seit über ${stunden} Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.${fristTxt}`,
+        ziel: { view: "ueberwachung" },
+      });
+  }
+  return out;
+}
+
+// ============================================================
 //  03.09.2026 — WILFRID TRANCHE (Q21) : LE RETRAIT D'UN DROIT SE DIT À
 //  L'INTÉRESSÉ, ET À LUI SEUL.
 //
@@ -1391,4 +1581,84 @@ export function chatNotifIdsFuerKanal(liste = [], konvId, kanal) {
     .filter((n) => n && n.typ === CHAT_NACHRICHT_TYP && n.id
       && String(n.id).startsWith(anfang) && String(n.id).endsWith(ende))
     .map((n) => n.id);
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 · S23 — LA SCHULUNG NE SONNAIT NULLE PART.
+//
+//  MESURÉ (SZENARIEN-100 · S23, tableau d'impact, ligne « Notifications » :
+//  « une cloche par homme, dans SA langue ») : `schulungSpeichern` traçait au
+//  Verlauf (`schulung_angelegt`, n°158) et n'émettait AUCUNE notification.
+//  Le mot `schulung_angekuendigt` n'existait dans aucun fichier de `src/`.
+//  Conséquence à l'écran : la Verwaltung enregistre une Gruppenschulung de
+//  deux jours qui rend CINQ hommes non planifiables — et aucun des cinq n'en
+//  est averti. Il l'apprend le matin du 21, en arrivant sur un chantier où
+//  il n'est plus posé. C'est exactement le tort du n°33 : la maison décide
+//  pour quelqu'un sans le lui dire.
+//
+//  DEUX ADRESSES, UNE RÈGLE — celle du n°425 (Wilfrid, 02.09) : « alle » veut
+//  dire tout le monde. Une Schulung NOMMÉE va à son homme (`ma:<id>`) ; une
+//  Gruppenschulung (`mitarbeiterId` vide, le formulaire dit « leer = alle »)
+//  part à `ma:*`, l'adresse de diffusion que `pruefeEmpfaenger` reconnaît
+//  depuis toujours et que `wirdGeliefert` remet à CHAQUE Mitarbeiter. Une
+//  seule cloche écrite, cinq hommes servis — et jamais une boucle sur les
+//  Stammdaten, qui aurait fait dépendre l'avis de la liste chargée ce jour-là.
+//
+//  LA LANGUE DU LECTEUR, PAS CELLE DE L'ÉMETTRICE. Le titre est la clef
+//  « Schulung angelegt », DÉJÀ traduite dans les cinq langues (i18n.auto.js,
+//  la même que le Verlauf affiche) ; le corps part en `textTeile` (n°163 ②,
+//  posé le 05.09 pour S17) : les mots se traduisent chez le lecteur, le thème
+//  et les dates se recopient. Adem lit son turc, Ionuț son roumain, sans
+//  qu'un seul mot muet neuf entre au dictionnaire.
+//
+//  `ziel` mène au PROFIL, jamais au Wochenplan (n°33 : on ne réclame pas une
+//  lecture à quelqu'un qui n'a nulle part où la faire) — l'écran dont l'aide
+//  de la maison dit « Der Mitarbeiter sieht seine Nachweise im Profil ».
+//
+//  L'ID EST DÉRIVÉ DE LA SCHULUNG : réenregistrer la même fiche ne fait pas
+//  sonner deux fois (garde de répétition de `sende`, 08.08).
+// ------------------------------------------------------------
+export const SCHULUNG_ANGEKUENDIGT_PRAEFIX = "schulung-angekuendigt:";
+export const SCHULUNG_ANGEKUENDIGT_TYP = "schulung_angekuendigt";
+
+/** « 2026-09-21 » → « 21.09.2026 ». Un morceau `{ v }` se recopie tel quel :
+ *  il ne doit donc dépendre d'aucune locale active au moment de l'ÉMISSION —
+ *  c'est le lecteur qui compte, et il lira la même date que le contrat. */
+const tagDe = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "").trim());
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
+};
+
+/** L'avis « une formation est posée » — `null` quand il n'y a rien à
+ *  annoncer (pas de thème, pas de date, pas d'identifiant de Schulung :
+ *  une cloche sans objet ferait croire à un avertissement).
+ *  `mitarbeiterId` vide = Gruppenschulung = `ma:*` (n°425). */
+export function schulungAngekuendigtNotif(schulung) {
+  const s = schulung || {};
+  const id = clean(s.id);
+  const thema = clean(s.thema);
+  const von = tagDe(s.von || s.datum);
+  const bis = tagDe(s.bis || s.bisDatum || s.von || s.datum);
+  if (!id || !thema || !von) return null;
+  const maId = clean(s.mitarbeiterId);
+  const teile = [{ v: thema }, { t: "von" }, { v: von }];
+  // Une formation d'un seul jour ne dit pas « von 21.09 bis 21.09 » : elle
+  // dit sa date. Le morceau « bis » n'entre que s'il ajoute quelque chose.
+  if (bis && bis !== von) teile.push({ t: "bis" }, { v: bis });
+  if (!maId) teile.push({ t: "alle" });
+  return {
+    id: SCHULUNG_ANGEKUENDIGT_PRAEFIX + id,
+    an: maId ? "ma:" + maId : "ma:*",
+    typ: SCHULUNG_ANGEKUENDIGT_TYP,
+    // `wichtig` et non `kritisch` : l'homme doit la LIRE (elle ferme ses
+    // journées), mais la maison ne lui demande pas d'accuser réception d'une
+    // décision qui ne lui laisse pas le choix (§5).
+    prioritaet: "wichtig",
+    titel: "Schulung angelegt",
+    // Le plat reste allemand — c'est la retombée de tout ce qui ne connaît
+    // pas `textTeile` (push, exports). `textTeile` est ce que la cloche lit.
+    text: `${thema} · ${von}${bis && bis !== von ? `–${bis}` : ""}`,
+    textTeile: teile,
+    ziel: { tab: "profil" },
+  };
 }

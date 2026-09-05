@@ -103,16 +103,37 @@ describe("n211 — UNIT : les deux portes de refus du legacy comptent", () => {
     expect(src).toMatch(/import\s*\{[^}]*LN_ESKALATION_SCHWELLE[^}]*\}\s*from\s*"\.\.\/modules\/ln\/index\.js"/);
   });
 
-  it.each(["ablehnen", "setStatus"])("`%s` ecrit `anzahlAblehnungen` dans le rec", (nom) => {
-    const corps = corpsDe(src, nom);
-    expect(corps, `${nom} introuvable`).toBeTruthy();
+  // ------------------------------------------------------------
+  //  05.09.2026 · S06 — LES DEUX PORTES SONT DEVENUES UNE.
+  //
+  //  n°211 exigeait que les DEUX chemins de refus du legacy comptent, et que
+  //  le <select> ne compte QUE quand il refuse. Les deux exigences visaient
+  //  un seul danger : un refus qui echappe au compteur d escalade.
+  //
+  //  Le <select> ne decide plus de refus du tout. Il faisait pire que ne pas
+  //  compter : il ecrivait un motif INVENTE (« unleserlich / unvollstaendig »)
+  //  sans dialogue, l accusation exacte que le n°27 avait fait retirer du
+  //  bouton voisin — et S06 exige « le motif du client » au Verlauf. Il
+  //  ROUTE desormais vers `ablehnen`, qui exige le motif et compte.
+  //
+  //  L invariant du n°211 n est pas affaibli, il est RENFORCE : une seule
+  //  porte compte, il n y a plus de second chemin a tenir d accord avec elle.
+  //  Ce banc verifie donc maintenant les deux moities du meme fait.
+  // ------------------------------------------------------------
+  it("`ablehnen` ecrit `anzahlAblehnungen` dans le rec", () => {
+    const corps = corpsDe(src, "ablehnen");
+    expect(corps, "ablehnen introuvable").toBeTruthy();
     expect(corps).toMatch(/anzahlAblehnungen\s*[:=]\s*(anzahl|lnAblehnungZaehlen\()/);
   });
 
-  it("le <select> ne compte QUE quand il refuse", () => {
-    // Passer un LN a « geprueft » ne doit pas gonfler le compteur de refus.
+  it("le <select> ne decide plus un refus : il passe par la porte qui parle", () => {
     const corps = corpsDe(src, "setStatus");
-    expect(corps).toMatch(/st===\s*"abgelehnt"\s*\)\s*rec\.anzahlAblehnungen/);
+    expect(corps, "setStatus introuvable").toBeTruthy();
+    // Il ROUTE vers `ablehnen` et sort.
+    expect(corps).toMatch(/st===\s*"abgelehnt"\s*\)\s*\{?\s*ablehnen\(r\)/);
+    // Et il n ecrit plus ni statut refuse, ni motif invente, ni compteur.
+    expect(corps).not.toMatch(/rec\.motiv\s*=/);
+    expect(corps).not.toMatch(/rec\.anzahlAblehnungen\s*=/);
   });
 
   it("une panne de notification ne fait pas echouer le refus", () => {

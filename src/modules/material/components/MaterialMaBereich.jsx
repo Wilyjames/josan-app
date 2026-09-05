@@ -43,7 +43,9 @@ function UebergabeFoto({ fileId, name, onLoaded, onOpen }) {
   }, [fileId]);
   useEffect(() => { if (datei === null || fehler) onLoaded && onLoaded(); }, [datei, fehler, onLoaded]);
   if (!fileId) return null;
-  if (datei === undefined) return <div className="hint">{tt("Foto wird geladen …")}</div>;
+  // 05.09.2026, ronde PREMIUM — squelette, jamais une roue : la forme de la
+  // photo est connue, on la montre AVANT elle. Le mot ne bouge pas.
+  if (datei === undefined) return <div className="hint mat-laedt">{tt("Foto wird geladen …")}</div>;
   if (datei === null || fehler) return <div className="warnrow">⚠ <span>{tt("Foto nicht verfügbar — bitte Material vor Ort besonders sorgfältig prüfen.")}</span></div>;
   return <button type="button" className="ma-mat-depot-photo mat-foto-btn" title={tt("Foto groß öffnen")}
     onClick={() => onOpen && onOpen({ ...datei, name: datei.name || name })}>
@@ -271,7 +273,22 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           <span className="sec-t">{tt("NOCH BEI MIR")} ({mein.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.")}</div>
-          {!mein.length
+          {/* 05.09.2026, ronde PREMIUM — TANT QUE LE STOCK N'EST PAS LU, on
+              ne dit pas « tout est rendu » : on montre la FORME des cartes
+              qui arrivent (trois barres, largeurs décroissantes). Un
+              squelette n'affirme rien ; le bandeau vert, si. Rien d'autre
+              ne change : dès que la donnée est là, l'écran est celui
+              d'avant, au mot près. */}
+          {mat.laedt && !mein.length
+            ? <div className="ma-mat-grid" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="skel-karte">
+                    <div className="skel skel-z lang" />
+                    <div className="skel skel-z mittel" />
+                    <div className="skel skel-z kurz" />
+                  </div>))}
+              </div>
+            : !mein.length
             ? <div className="ma-mat-empty"><span>✓</span><div><b>{tt("Alles zurückgegeben")}</b><small>{tt("Du hast aktuell kein Lager-Material bei dir.")}</small></div></div>
             : <div className="ma-mat-grid">
                 {mein.map((m) => {

@@ -275,9 +275,17 @@ describe("ALLE AUFGABEN · une Abteilung = un bloc, une tâche = une ligne", () 
       .not.toContain('style={{ flexWrap: "wrap", gap: 6 }}');
   });
 
-  it("une liste vide dit une PHRASE en `.hint` — jamais un tableau orphelin", () => {
+  // 05.09.2026 — MÊME RÈGLE, MEILLEURE SURFACE. Le banc exigeait la phrase
+  // dans un `.hint` ; la langue de design premium (§7, « les six états »)
+  // donne à l'état VIDE sa propre surface : `.empty` — bord 1,5 px tireté,
+  // icône estompée, texte centré — et `.hint` redevient ce qu'il est, un
+  // texte d'aide. La règle que ce banc porte ne bouge pas d'un pouce : une
+  // liste vide dit une PHRASE, jamais un tableau orphelin. Seul le nom de
+  // la surface change, et le MOT est inchangé.
+  it("une liste vide dit une PHRASE en `.empty` — jamais un tableau orphelin", () => {
     const vide = rendre({}, []);
-    expect(vide).toContain('<div class="hint">Keine Aufgaben.</div>');
+    expect(vide).toContain('<div class="empty">');
+    expect(vide).toContain("Keine Aufgaben.");
     expect(vide, "aucun bloc d'Abteilung sans contenu").not.toContain("taa-gruppen");
     // Filtre posé mais rien qui passe : la phrase dit quoi faire.
     const rien = rendre({ startRolle: "lohn" });

@@ -27,6 +27,20 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
+// 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
+// `LohnBereich.jsx#exportSpur` (l.145) promet en toutes lettres : « UNE SEULE
+// PORTE […] les sept boutons d'export du module passent par ici, donc aucun ne
+// peut redevenir muet en silence ». Le DATEV du BÜRO, ouvert plus tôt par le
+// n°143 et vivant dans un AUTRE fichier, n'y passait pas. Mesuré par S14
+// (« Verlauf : 2 × datev.exportiert avec le nom du fichier ») : deux fichiers
+// de paie sortent de la maison pour le MÊME mois vers le MÊME Steuerberater,
+// et le journal n'en nommait qu'un — l'audit qui demande « quelle paie est
+// sortie, quand, dans quel fichier » ne voyait pas la moitié bureau.
+// Même geste que les sept autres, à la lettre : domaine `lohn`, code
+// `export_<art>` (souligné — R01/A13), `ref` qui NOMME le fichier. Le journal
+// n'est pas une porte : le `catch` est vide, un témoin qui échoue ne retient
+// jamais un fichier déjà parti.
+import { logEreignis } from "../../../lib/verlauf.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
@@ -379,8 +393,18 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               // chantier. Nom INCHANGÉ (il nommait déjà sa portée, et il est
               // prouvé à l'écran sous ce nom au n°238) — cette porte entre
               // dans la table pour qu'elle dise TOUTES les portes.
-              a.download = lohnDateiname("DATEV", "buero", monat);
+              const datei = lohnDateiname("DATEV", "buero", monat);
+              a.download = datei;
               a.click(); URL.revokeObjectURL(a.href);
+              // S14 : le témoin s'écrit APRÈS la fabrication réussie du
+              // fichier — un export qui n'a rien fait sortir (0 ligne, sortie
+              // plus haut) n'écrit rien. `ref` porte le module, le mois, le
+              // NOM du fichier et le nombre de personnes : sans eux la ligne
+              // dirait « un export » sans dire lequel (leçon n°129/n°136).
+              try {
+                logEreignis({ domaene: "lohn", aktion: "export_datev",
+                  ref: { modul: "Büro-Stunden", monat, datei, mitarbeiter: zeilen } });
+              } catch { /* le journal ne retient jamais un fichier déjà parti */ }
               toast && toast(tt("DATEV-Export Büro erzeugt") + ` · ${zeilen}`);
             }}>⬇ {tt("DATEV (Büro)")}</button>
           <input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />
@@ -459,8 +483,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
           {/* ---------- Écritures du mois — valider fait foi ---------- */}
           {!!eintraege.length &&
-            <div className="table-scroll" style={{ marginTop: 10 }}>
-              <table className="tbl"><thead><tr>
+            /* 05.09.2026 — PREMIUM §9.2 : sous 620 px chaque écriture du mois
+               devient une carte nommée. `.tbl` et l'ordre des colonnes restent
+               intacts — seules la forme et le nom des cellules changent. */
+            <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+              <table className="tbl tbl-karten lohn-tbl"><thead><tr>
                 <th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
                 <th>{tt("Notiz")}</th><th>{tt("Erfasst von")}</th><th>{tt("Validiert")}</th><th className="no-print" />
               </tr></thead><tbody>
@@ -473,11 +500,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         deviennent de l'argent : un identifiant présenté comme
                         un nom, c'est une paie qu'on approuve sans savoir à qui
                         elle va. Le repli le DIT maintenant. */}
-                    <td>{e.datum}</td><td className="b">{m ? m.name
+                    <td className="tnum" data-lbl={tt("Datum")}>{e.datum}</td><td className="b" data-lbl={tt("Mitarbeiter")}>{m ? m.name
                       : <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {e.maId}</span>}</td>
-                    <td className="r">{fh(e.stunden)}</td><td>{e.notiz || "—"}</td>
-                    <td className="fns">{e.akteur}</td>
+                    <td className="r tnum" data-lbl={tt("Std.")}>{fh(e.stunden)}</td><td data-lbl={tt("Notiz")}>{e.notiz || "—"}</td>
+                    <td className="fns" data-lbl={tt("Erfasst von")}>{e.akteur}</td>
                     {/* ============================================================
                         04.09.2026 — LE HAKEN VERT N'ÉTAIT PLUS UN CLIC.
                         « Seules les heures VALIDÉES font foi » (en-tête) : une
@@ -488,7 +515,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         `bueroRepository.pruefungAufheben` reprend la validation
                         SANS toucher aux heures ; ici, son bouton.
                         ============================================================ */}
-                    <td className="fns">{e.geprueft
+                    <td className="fns" data-lbl={tt("Validiert")}>{e.geprueft
                       ? <>
                           <span className="wchip green" title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
                           {darfBuchen && !geschlossen && (aufhebenFuer !== e.id
@@ -527,7 +554,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         la ligne survit, la paie ne la compte plus, et le bloc
                         « Papierkorb » plus bas la ramène.
                         ============================================================ */}
-                    <td className="no-print">{darfBuchen && !geschlossen && <>
+                    <td className="no-print lohn-zeile-akt">{darfBuchen && !geschlossen && <>
                       <button className="linkbtn" style={{ marginRight: 6 }}
                         onClick={() => { setKorrFuer(e.id); setKorrGrund("");
                           setKorrForm({ datum: e.datum, von: e.von || "", bis: e.bis || "",
@@ -739,8 +766,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 l'est pas. Sans cette ligne, l'écart de quelques centimes passe
                 pour une erreur de calcul. */}
             <div className="hint">ℹ {RUNDUNG_HINWEIS}</div>
-            <div className="table-scroll">
-              <table className="tbl"><thead><tr>
+            <div className="table-scroll ts-karten">
+              <table className="tbl tbl-karten lohn-tbl"><thead><tr>
                 <th>{tt("Mitarbeiter")}</th>
                 <th className="r">{tt("Baustelle (h)")}</th><th className="r">{tt("Baustelle (€)")}</th>
                 <th className="r">{tt("Büro (h)")}</th><th className="r">{tt("Büro (€)")}</th>
@@ -761,11 +788,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   const bueroOk = betragZeigen(z.v.buero.betrag, z.v.buero.stunden);
                   const bueroFoto = bueroOk ? null : bueroFotoBetrag(z);
                   return (<tr key={z.maId || z.name}>
-                    <td className="b">{z.unbekannt
+                    <td className="b" data-lbl={tt("Mitarbeiter")}>{z.unbekannt
                       ? <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {z.maId}</span>
                       : z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
-                    <td className="r">{fh(z.v.baustelle.stunden)}</td>
+                    <td className="r tnum" data-lbl={tt("Baustelle (h)")}>{fh(z.v.baustelle.stunden)}</td>
                     {/* Q16 : plus de garde de RÔLE sur cette colonne. Q15 : la
                         photo du mois clos (📷) prend le relais — jamais
                         confondue avec un euro d'aujourd'hui — quand
@@ -774,7 +801,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       : bstFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
-                    <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
+                    <td className="r tnum" data-lbl={tt("Büro (h)")}>{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
                         <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
                     {/* K-1675 (03.09) : la colonne Büro a désormais SA photo —
@@ -790,7 +817,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
-                    <td className="r fns">{soll.monat ? fh(soll.monat) : "—"}</td>
+                    {/* Les deux colonnes « (€) » gardent leur forme EXACTE :
+                        `agenten-buero-foto-k1675` (③) et `n392` épinglent
+                        `<td className="r">{bueroOk` et la garde `betragZeigen`.
+                        On ne leur ajoute donc pas de `data-lbl` — la règle de
+                        ces bancs porte le FOND (le droit de lire un euro). */}
+                    <td className="r fns tnum" data-lbl={tt("Büro-Soll")}>{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}
                 {!zeilen.length && <tr><td colSpan={6} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}

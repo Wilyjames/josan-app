@@ -198,3 +198,81 @@ export function zukunftAnker(letzterMontag, heute = new Date(), horizontWochen =
   const abstand = (l.getTime() - t.getTime()) / (7 * 86400000);
   return abstand >= 0 && abstand <= horizontWochen ? l : t;
 }
+
+// ============================================================
+//  S49 (05.09.2026) — LA SEMAINE QUE PERSONNE NE POUVAIT PLUS CRÉER.
+//
+//  MESURÉ À L'ÉCRAN (mesureur voie 3, 05.09, Wochenplan, clics réels et
+//  répétés sur « › ») : le ruban des semaines saute de
+//      « KW 37 · 07.09-13.09.26 »   →   « KW 53 · 28.12-03.01.27 »
+//  KW38 (14.09-20.09.26) — la semaine du scénario S49 — n'existe pas, et le
+//  geste central du scénario n'a donc pas pu être joué.
+//
+//  Ce n'est pas seulement un sol manquant : LA PORTE POUR LE SEMER ÉTAIT
+//  FERMÉE. La seule porte de création d'une semaine future est la
+//  Wochen-Übersicht (colonnes « ＋ KW », doctrine du n°62 : « le futur sans
+//  fin vit dans la Wochen-Übersicht »). Or ces colonnes partaient de l'ANCRE
+//  de continuité (`zukunftAnker`, n°412) — la DERNIÈRE semaine existante si
+//  elle est dans les 52 semaines. Le plan de la maison porte encore la
+//  semaine de bascule d'année `28.12-03.01.27` (résidu du TEST 22, cf.
+//  n°188) : l'ancre tombait donc sur le 28.12.2026 et les colonnes proposées
+//  commençaient au 04.01.2027. Les SEIZE semaines entre aujourd'hui et ce
+//  résidu — KW38 comprise — n'avaient plus un seul bouton dans toute
+//  l'application. Une ligne de plan égarée en décembre suffisait à rendre
+//  septembre inplanifiable.
+//
+//  La règle, désormais : on propose LES TROUS D'ABORD — les semaines libres
+//  à partir de celle où l'on vit — et l'on garde toujours au moins une
+//  colonne de CONTINUITÉ après l'ancre du n°412, qui reste ce qu'elle est.
+//  Une semaine déjà au plan n'est jamais proposée deux fois.
+// ============================================================
+export function zukunftsWochen({ vorhandeneTags = [], ab = new Date(), anker = null, anzahl = 12 } = {}) {
+  const da = vorhandeneTags instanceof Set ? vorhandeneTags : new Set(vorhandeneTags || []);
+  const n = Math.max(1, Number(anzahl) || 1);
+  const start = new Date(ab); start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  //  L'ancienne marche avançait en MILLISECONDES (`basis.getTime()+k*7*86400000`).
+  //  Une semaine ne dure pas toujours 168 h : au changement d'heure d'octobre
+  //  elle en dure 169, et le « lundi » proposé retombait le DIMANCHE 23 h —
+  //  un tag de semaine faux, donc une semaine créée sur le mauvais jour. On
+  //  avance en JOURS de calendrier, comme `dayDate`.
+  const woche = (k) => { const m = new Date(start); m.setDate(m.getDate() + k * 7); return { monday: m, tag: weekTagFor(m) }; };
+  const a = revDate(anker);
+  if (a) a.setHours(0, 0, 0, 0);
+  const ankerK = a ? Math.max(0, Math.round((a.getTime() - start.getTime()) / (7 * 86400000))) : 0;
+  // ① les trous : de la semaine où l'on vit jusqu'à l'ancre (incluse — quand
+  //    le plan est vide, l'ancre EST la semaine courante, et elle se propose).
+  const luecken = [];
+  for (let k = 0; k <= ankerK && luecken.length < n; k++) {
+    const w = woche(k); if (w.tag && !da.has(w.tag)) luecken.push(w);
+  }
+  // ② la continuité : après l'ancre, comme le n°412 l'a posé.
+  const fortsetzung = [];
+  for (let k = ankerK + 1; fortsetzung.length < n && k < ankerK + n + 120; k++) {
+    const w = woche(k); if (w.tag && !da.has(w.tag)) fortsetzung.push(w);
+  }
+  // Au moins une colonne de continuité survit, même si le trou est immense.
+  return [...luecken.slice(0, Math.max(0, n - 1)), ...fortsetzung].slice(0, n);
+}
+
+// ============================================================
+//  S49 (05.09.2026) — LE MOIS OÙ L'ON VIT DOIT S'OUVRIR, AU LOHN AUSSI.
+//
+//  Décision de Wilfrid du 02.09 (K-1417), déjà tenue par « Monat & Statistik »
+//  (App.jsx, MonatView) : le mois courant entre TOUJOURS dans la barre, même
+//  vide — sinon on ne peut pas ouvrir le mois où l'on est, ni y lire le zéro
+//  qui est la réponse juste. Le Lohn-Monat, lui, ne l'avait jamais reçue :
+//  mesuré à l'écran le 05.09 (rôle Lohnbuchhaltung), la barre atterrissait sur
+//  « Februar 2027 » et SEPTEMBRE 2026 N'ÉTAIT PAS DANS LA LISTE — le mois
+//  courant, celui du scénario S49 (17.09 payé), était injoignable, donc aussi
+//  inexportable (DATEV et CSV portent sur le mois AFFICHÉ, cf. n°188).
+//
+//  Les mois vides du PASSÉ restent absents : la barre dit ce qui a eu lieu,
+//  plus le mois d'aujourd'hui. L'ATTERRISSAGE NE BOUGE PAS — il se décide sur
+//  les mois qui portent des données, pas sur cette liste-ci.
+// ============================================================
+export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
+  const jetzt = monthKey(heute);
+  const da = [...new Set((monateMitDaten || []).filter(Boolean))];
+  return (!jetzt || da.includes(jetzt) ? da : [...da, jetzt]).sort();
+}

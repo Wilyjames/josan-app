@@ -68,8 +68,17 @@ describe("règle 1 · le Fuhrpark demande avant d'effacer, et dit ce qui ne revi
 
   it("② A2-17 — le véhicule dit enfin qu'aucune corbeille ne le rattrape", () => {
     const bloc = entre(BEREICH, "const loeschen=async(f)=>{", "await fp.loeschen(");
-    expect(bloc, "la cascade reste nommée")
-      .toContain("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht.");
+    // 05.09.2026, S46 (mesuré à l'écran) — cette clause EXIGEAIT la phrase
+    // générique « Zuordnungen, Ereignisse, Kosten und Versicherungen … », qui
+    // ne porte aucun chiffre : celui qui décide ne savait pas s'il perdait un
+    // papier ou quarante. L'exigence n'est pas retirée, elle est RESSERRÉE :
+    // la cascade reste nommée, et désormais elle est CHIFFRÉE, lue de la même
+    // source que la cascade réelle. Le décompte lui-même est mesuré par
+    // agenten-szenario-s46-das-auto-geht-die-leiter-bleibt.test.js.
+    expect(bloc, "la cascade reste nommée, et chiffrée")
+      .toContain("fahrzeugKaskadeText(umfang, tt)");
+    expect(bloc, "le décompte est LU de l'état, pas récité de mémoire")
+      .toContain("fahrzeugKaskadeUmfang(fp, f.id)");
     expect(bloc, "audit §0.3 : `fp.loeschen` n'a AUCUNE corbeille").toMatch(IRREVERSIBLE);
     expect(bloc, "le mot à taper reste").toContain('wort:tt("LÖSCHEN")');
     expect(bloc).toContain('okLabel:tt("Ja, Fahrzeug löschen")');

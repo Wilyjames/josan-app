@@ -22,6 +22,8 @@ import {
   regelnFehler, notationRegelnMitStandard, schuldEntscheidungFehler,
   // 04.09.2026 — R6 : la reprise d'un point de note posé à la main.
   bewertungKorrekturFehler, bewertungMonat,
+  // 05.09.2026 — S65 : la réponse du Mitarbeiter revient DANS l'affaire.
+  stellungnahmeAntwortFehler, unbeantwortetVon,
 } from "./logic.js";
 // 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
 // photographié ne se réécrit pas par la bande (règle posée par Wilfrid).
@@ -66,6 +68,10 @@ const LEER = { bewertungEreignisse: [], stellungnahmen: [], regeln: null };
 // ============================================================
 const MELDUNG_BITTE = (stId, maId) => "stellungnahme:" + stId + ":" + maId;
 const MELDUNG_ISSUE = (stId, maId) => "stellungnahme-entschieden:" + stId + ":" + maId;
+// 05.09.2026 — S65 : la cloche du RETOUR. Dérivée au même endroit que les
+// deux autres, donc idempotente : répondre deux fois ne fait pas deux
+// cloches (le scénario dit « 2, jamais 4 »).
+const MELDUNG_ANTWORT = (stId, maId) => "stellungnahme-antwort:" + stId + ":" + maId;
 
 /** Demande sa version à l'intéressé. Wortlaut n°32 : il apprend l'affaire et
  *  son issue — JAMAIS le chiffre de sa note. */
@@ -336,9 +342,17 @@ const kv = {
     const schuldfrage = {};
     for (const maId of felder.verursacher)
       if (alteSchuld[maId]) schuldfrage[maId] = alteSchuld[maId];
+    // 05.09.2026 — S65, même règle pour la RÉPONSE que pour la décision :
+    // retirer quelqu'un de la liste retire sa version des faits avec lui.
+    // Garder le texte d'un homme qu'on ne met plus en cause, ce serait
+    // conserver une déposition dans un dossier qui ne le concerne plus.
+    const alteAntworten = (alt && alt.antworten) || {};
+    const antworten = {};
+    for (const maId of felder.verursacher)
+      if (alteAntworten[maId]) antworten[maId] = alteAntworten[maId];
     const neu = alt
-      ? { ...alt, ...felder, schuldfrage, updatedAt: jetzt() }
-      : { id: s.id || uid(), ...felder, schuldfrage, createdAt: jetzt(), updatedAt: jetzt() };
+      ? { ...alt, ...felder, schuldfrage, antworten, updatedAt: jetzt() }
+      : { id: s.id || uid(), ...felder, schuldfrage, antworten, createdAt: jetzt(), updatedAt: jetzt() };
     let S2 = { ...S, stellungnahmen: alt ? S.stellungnahmen.map((x) => x.id === neu.id ? neu : x) : [...S.stellungnahmen, neu] };
     // Les malus des Mitarbeiter retirés de la liste tombent avec eux : la
     // note ne doit pas rester punie pour une mise en cause abandonnée.
@@ -409,6 +423,101 @@ const kv = {
   // ({ id, status: "erledigt" })`) ; quand il manque, `logEreignis` reprend
   // l'acteur de session déclaré au login (n°159). Lecture la plus prudente :
   // on n'invente aucun auteur et aucun appel existant ne casse.
+  // ============================================================
+  //  05.09.2026 — S65 · « DIE NOTE, DIE EINER ENTSCHEIDUNG FOLGT ».
+  //  LA RÉPONSE NE REVENAIT PAS DANS L'AFFAIRE.
+  //
+  //  Mesuré au code sur le chemin réel : `bitteUmStellungnahme` envoie la
+  //  question et l'atterrit sur le formulaire Gespräch (n°205) ; le texte de
+  //  l'homme repart alors en Antrag LIBRE, sans un lien vers l'affaire. Côté
+  //  Disposition, l'écran Notation n'a donc jamais rien à montrer : celui qui
+  //  doit trancher la Schuldfrage lit « offen », voit le bouton ⚖, et décide
+  //  sans la version de l'intéressé — que l'app avait pourtant réclamée.
+  //  Trois manques d'un seul tenant : aucun champ où ranger la réponse,
+  //  aucune trace `stellungnahme_beantwortet` au journal, aucune cloche de
+  //  retour vers le demandeur.
+  //
+  //  CETTE PORTE-CI les répare et RIEN DE PLUS :
+  //   ① identité   — l'affaire existe, et l'homme y est NOMMÉ (même garde et
+  //                  même ordre que `schuldEntscheiden` : « il n'est pas
+  //                  nommé » reste le premier motif de refus) ;
+  //   ② contenu    — `stellungnahmeAntwortFehler` : une réponse vide clôrait
+  //                  la demande sans rien apporter au dossier ;
+  //   ③ horodatage — `eingegangenAm` est ACCEPTÉ, jamais exigé : le S65 dit
+  //                  la réponse écrite hors ligne à 06:05 et partie à 06:21 —
+  //                  c'est l'heure de SAISIE qui fait foi, comme partout
+  //                  ailleurs dans la maison. Sans elle, l'heure d'arrivée.
+  //   ④ langue     — celle de l'auteur, conservée telle quelle : on ne
+  //                  traduit pas la déposition de quelqu'un.
+  //
+  //  LE STATUT NE SE FERME QUE QUAND PLUS PERSONNE N'EST ATTENDU
+  //  (`unbeantwortetVon`) : une affaire à trois hommes ne devient pas
+  //  « erledigt » parce que le premier a parlé.
+  //
+  //  AUCUN CHIFFRE NE REDESCEND (Wortlaut 32) : la cloche de retour part vers
+  //  la Disposition, elle ne dit rien au Mitarbeiter de sa note. Et répondre
+  //  ne touche NI le malus NI la note : la note suit la DÉCISION, jamais la
+  //  réponse — c'est le titre même du scénario.
+  // ============================================================
+  async stellungnahmeAntworten({ id, mitarbeiterId, text, sprache, wer, eingegangenAm }) {
+    if (!mitarbeiterId) throw new Error("Mitarbeiter fehlt");
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const s = S.stellungnahmen.find((x) => x.id === id);
+    if (!s) throw new Error("Stellungnahme nicht gefunden");
+    if (!(s.verursacher || []).includes(mitarbeiterId))
+      throw new Error("Mitarbeiter ist in dieser Stellungnahme nicht genannt");
+    const fehler = stellungnahmeAntwortFehler({ text });
+    if (fehler) throw new Error(fehler);
+
+    const antwort = {
+      text: clean(text), sprache: clean(sprache) || null,
+      beantwortetAm: eingegangenAm || jetzt(),
+      erfasstAm: jetzt(), erfasstVon: wer || mitarbeiterId,
+    };
+    const neu = { ...s, updatedAt: jetzt(),
+      antworten: { ...(s.antworten || {}), [mitarbeiterId]: antwort } };
+    // Plus personne à interroger ⇒ la demande est close. Sinon elle reste
+    // ouverte : il manque encore une voix au dossier.
+    const offenBleibt = unbeantwortetVon(neu);
+    if (!offenBleibt.length && neu.status === "offen") {
+      neu.status = "erledigt";
+      neu.erledigtAm = jetzt();
+    }
+    await sSet(NOTATION_KEY, { ...S,
+      stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) });
+
+    // n°158 — l'écriture laisse sa trace : ancien → nouveau statut, la
+    // personne, l'horodatage. Le TEXTE ne va pas au journal universel (il
+    // contient la version privée d'un homme sur une affaire qui pèse sur sa
+    // note) ; on dit qu'il existe, sa longueur et sa langue.
+    await spure({ aktion: "stellungnahme_beantwortet", akteur: wer || null,
+      ref: { stellungnahmeId: id, mitarbeiterId, betreff: s.betreff || null,
+        baustelle: s.baustelle || null },
+      vorher: s.status || null, nachher: neu.status || null,
+      details: { beantwortetAm: antwort.beantwortetAm, sprache: antwort.sprache,
+        zeichen: antwort.text.length, nochOffen: offenBleibt.length } });
+
+    // La question a sa réponse : elle cesse d'être posée. Même règle que
+    // partout au-dessus — « une notification qui reste après coup fait douter
+    // de toutes les autres ».
+    try { await notificationsRepository.zurueckziehen(MELDUNG_BITTE(id, mitarbeiterId)); }
+    catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
+    // Et le demandeur apprend qu'on lui a répondu — sans quoi la réponse
+    // dort dans un écran que personne n'a de raison de rouvrir.
+    try {
+      await notificationsRepository.sende({
+        an: "dispo:" + (s.erstelltVon || "einsatzleiter"),
+        typ: "stellungnahme_beantwortet", prioritaet: "info",
+        id: MELDUNG_ANTWORT(id, mitarbeiterId),
+        titel: "Stellungnahme beantwortet",
+        text: `${neu.betreff}${neu.baustelle ? " · " + neu.baustelle : ""}`
+          + " — die Antwort liegt vor.",
+        ziel: { view: "notation" },
+      });
+    } catch (e) { console.warn("[notation] notification", e); }
+    return neu;
+  },
+
   async stellungnahmeStatus({ id, status, wer }) {
     const S = norm(await sGet(NOTATION_KEY, null));
     const s = S.stellungnahmen.find((x) => x.id === id);
@@ -635,6 +744,7 @@ const _notationRepositoryRoh = {
   // une porte sans appelant d'écran est un travail mort).
   async puenktlichkeitStornieren(refId) { return kv.puenktlichkeitStornieren(refId); },
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
+  async stellungnahmeAntworten(a) { return kv.stellungnahmeAntworten(a); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
   async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
   async bewertungLoeschen(a) { return kv.bewertungLoeschen(a); },

@@ -13,7 +13,7 @@ import { saveFile } from "../../../lib/files.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
-import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll } from "../logic.js";
+import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund } from "../logic.js";
 
 // Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
@@ -37,6 +37,11 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   const ma = maVorgabe || (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(maName).toLowerCase()) || null;
   const fsAkte = (fp.fuehrerscheine || {})[ma?.id];   // la fiche porte la DATE
   const fs = fuehrerscheinStatus(fsAkte);             // le statut porte l'ÉTAT
+  // S44 (05.09.2026) — la serrure du VÉHICULE, à l'entrée et avec sa date.
+  // Elle ne pèse que sur l'Übernahme : une RÜCKGABE reste possible sur un TÜV
+  // dépassé — c'est même le seul geste qui sort la voiture de la circulation
+  // (doctrine n°331 ⑦, inchangée).
+  const tuevSperre = tuevSperrGrund(fahrzeug);
 
   // n°420 (K-0263, mesuré en production) : deux clics dans le MÊME tour de
   // pile JS créaient DEUX protokolle — `busy` est un état React, posé APRÈS
@@ -74,19 +79,33 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <button className={art === "rueckgabe" ? "on" : ""} onClick={() => setArt("rueckgabe")}>↩ {tt("Rückgabe")}</button>
           </div>
           <div className="fp-form">
+            {/* S44 — LE REFUS À L'ENTRÉE, AVEC SA DATE. Le QR du pare-brise
+                mène ici : c'est la première ligne que l'homme lit, avant le
+                kilométrage et avant la signature. « seit » et le conseil
+                passent par tt() ; la date, elle, reste une date. */}
+            {art === "uebernahme" && tuevSperre && (
+              <div className="okrow warte" style={{ gridColumn: "1 / -1" }}>
+                ⛔ <span><b>{tt(tuevSperre.wort)} {tuevSperre.datum}</b>
+                  {" — " + tt(tuevSperre.hinweis)}</span></div>
+            )}
             {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
               <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
               <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist></label>}
             {/* n°332 — BALAYAGE : cette porte disait déjà le permis à l'entrée,
                 mais avec les mêmes mots pour deux faits différents. Le dossier
                 incomplet nomme désormais l'endroit où compléter ; le document
-                périmé nomme sa date. */}
+                périmé nomme sa date.
+                S48 (05.09.2026) — il la nommait en ISO : « Führerschein
+                abgelaufen (2026-09-09) ». Le scénario attend ce que le TÜV dit
+                déjà trois lignes plus haut, « <mot> seit <date> », et l'homme
+                du parking lit désormais les deux refus dans la même langue. */}
             {art === "uebernahme" && (ma || maName) && (() => {
               const sp = fuehrerscheinSperre(fs);
+              const g = fuehrerscheinSperrGrund(fsAkte);
               return (
                 <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
-                  🪪 <span>{tt("Führerschein")}: <b>{tt(sp ? sp.grund : fs.label)}</b>
-                    {sp && sp.art === "abgelaufen" && fsAkte?.gueltigBis ? ` (${fsAkte.gueltigBis})` : ""}
+                  🪪 <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
+                    {g && g.datum ? " " + g.datum : ""}</b>
                     {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
               );
             })()}
@@ -119,7 +138,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               <SignaturPad onChange={setUnterschrift} />
             </div>
             <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-              <button className="btn-prim" disabled={busy || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)} onClick={speichern}>
+              <button className="btn-prim" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)} onClick={speichern}>
                 ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
               <button className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
             </div>

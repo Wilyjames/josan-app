@@ -227,7 +227,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
       <div className="sec-h"><span className="sec-n">📌</span>
         <span className="sec-t">{tt("AUFGABE ZUWEISEN")}</span>
         <span className="grow" />
-        {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+        {!f && <button className="btn-ghost sm no-print koo-sec-btn"
           onClick={() => setF({ besitzerRolle: "", titel: "", beschreibung: "", prioritaet: "wichtig", deadline: "" })}>＋ {tt("Neue Aufgabe")}</button>}
       </div>
       {f && (
@@ -244,12 +244,12 @@ function ZuweisenBox({ ko, akteur, toast }) {
               </select></label>
             <label className="lbl">{tt("Deadline")}
               <DatumFeld className="inp" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
-            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
+            <label className="lbl taa-breit">{tt("Titel")} *
               <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })} /></label>
-            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
+            <label className="lbl taa-breit">{tt("Beschreibung")}
               <textarea className="inp ta" rows={2} value={f.beschreibung} onChange={(e) => setF({ ...f, beschreibung: e.target.value })} /></label>
           </div>
-          <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+          <div className="kf-lt-akt koo-akt">
             <button className="btn-prim fp-einst-btn" onClick={save}>{tt("Zuweisen")}</button>
             <button className="btn-ghost sm" onClick={() => setF(null)}>{tt("Abbrechen")}</button>
           </div>
@@ -304,18 +304,24 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung.")}</div>
-          <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
-            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Erlöse")}</span><b>{euro(k.erloese)}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kosten gesamt")}</span><b>{euro(k.kostenGesamt)}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Gewinn")}</span>
-              <b style={{ color: k.gewinn >= 0 ? "var(--gruen,#2F6B33)" : "var(--rot,#b3261e)" }}>{euro(k.gewinn)}</b></div>
+          {/* 05.09.2026 — LES MONTANTS S'ALIGNENT (tabular-nums, langue de
+              design §5.3) : deux euros l'un sous l'autre se comparent à l'œil.
+              `var(--gruen,#2F6B33)` / `var(--rot,#b3261e)` : deux variables
+              qui n'existent dans aucun jeton — le repli sortait un vert et un
+              rouge étrangers à la palette. Les classes les prennent à C.green
+              et C.red, et elles ont leur pendant sombre. */}
+          <div className="kf-lt-betraege koo-betraege">
+            <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{euro(k.erloese)}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{euro(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
+              <b className={"koo-zahl" + (k.gewinn >= 0 ? " pos" : " neg")}>{euro(k.gewinn)}</b></div>
           </div>
           {k.posten.length > 0 && (
-            <div className="kf-lt-betraege" style={{ marginTop: 8 }}>
+            <div className="kf-lt-betraege koo-betraege">
               {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
                   Kraftstoff, le seul des quatre qui soit une estimation
                   répartie dans le temps par une règle qu'on peut nommer. */}
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt(p.label)}</span><b>{euro(p.betrag)}</b>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{euro(p.betrag)}</b>
                 {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
           )}
@@ -334,9 +340,9 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
             const datum = jetzt.toLocaleDateString(activeLocale(), { weekday: "long", day: "2-digit", month: "long" });
             const prio = digestPunkte.slice().sort((a, b) => b.n - a.n)[0];
             return (
-              <div className="kf-item blau" style={{ marginBottom: 10 }}>
+              <div className="kf-item blau koo-digest">
                 <b>{tt(gruss)}{benutzerVorname ? ", " + benutzerVorname : ""} · {datum}</b>
-                <div className="fns" style={{ marginTop: 4 }}>
+                <div className="fns koo-digest-z">
                   {prio
                     ? `${prio.ic} ${tt("Heute zuerst")}: ${prio.n} ${tt(prio.text)}`
                     : "✓ " + tt("Alles im grünen Bereich — nichts Dringendes.")}
@@ -348,7 +354,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
             ? <div className="okrow">✓ <span>{tt("Nichts Dringendes — ruhiger Start.")}</span></div>
             : <div className="kf-liste">
                 {digestPunkte.map((p, i) => (
-                  <div key={i} className="warnrow" style={{ borderLeftColor: "#B45A1B", display: "flex", alignItems: "center" }}>
+                  <div key={i} className="warnrow koo-warn koo-warnzeile">
                     <span>{p.ic} {p.n} {tt(p.text)}</span>
                     <span className="grow" />
                     <button className="btn-ghost sm no-print" onClick={() => oeffne(p.ziel)}>{tt("Öffnen")}</button>
@@ -379,9 +385,12 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                   <b className="kf-item-t">{c.ic} {tt(c.titel)}</b>
                 </div>
                 <div className="gf-kachel-haupt">{c.haupt}</div>
-                <div className="kf-item-z" style={{ flexDirection: "column", alignItems: "flex-start", gap: 2 }}>
+                {/* 05.09.2026 — l'alarme prend son rouge à la palette (C.red,
+                    classe `gf-metrik.alarm`) : `var(--rot,#b3261e)` n'a jamais
+                    existé comme jeton, le repli sortait un rouge étranger. */}
+                <div className="kf-item-z gf-kachel-metriken">
                   {c.metriken.map((m, i) => (
-                    <span key={i} style={{ color: m.alarm ? "var(--rot,#b3261e)" : undefined }}>
+                    <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>
                       {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>
                   ))}
                 </div>
@@ -397,10 +406,20 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.")}</div>
-          {!dash.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Einsatzdaten.")}</div>}
+          {!dash.length &&
+            <div className="empty">
+              <span className="empty-ic" aria-hidden="true">👥</span>
+              {tt("Noch keine Einsatzdaten.")}
+            </div>}
+          {/* 05.09.2026 — SOUS 620 px, LE TABLEAU DEVIENT DES CARTES NOMMÉES
+              (langue de design premium, §9.2) : quatre colonnes sur 360 px
+              poussaient la page hors de l'écran. Chaque cellule porte le
+              libellé de sa colonne (`data-lbl`) ; le `thead` est masqué à la
+              façon lecteur d'écran, jamais par `display:none`. Aucune cellule
+              n'est ajoutée, retirée ni déplacée. */}
           {dash.length > 0 && (
-            <div className="table-scroll" style={{ marginTop: 10 }}>
-              <table className="tbl">
+            <div className="table-scroll ts-karten koo-liste-w">
+              <table className="tbl tbl-karten">
                 <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktion")}</th><th className="r">{tt("Netto-Stunden")}</th><th className="r">{tt("Note")}</th></tr></thead>
                 <tbody>
                   {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-17 : « ligne
@@ -414,10 +433,10 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                   {dash.map((m) => (
                     <tr key={m.id} className="klickbar" title={tt("Öffnen")}
                       {...klickbar(() => oeffne("stamm"))}>
-                      <td className="b">{m.name}</td>
-                      <td className="fns">{m.funktion || "—"}</td>
-                      <td className="r mono">{String(m.stunden).replace(".", ",")} h</td>
-                      <td className="r">{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{m.note}</span> : "—"}</td>
+                      <td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
+                      <td className="fns" data-lbl={tt("Funktion")}>{m.funktion || "—"}</td>
+                      <td className="r mono" data-lbl={tt("Netto-Stunden")}>{String(m.stunden).replace(".", ",")} h</td>
+                      <td className="r" data-lbl={tt("Note")}>{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{m.note}</span> : "—"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -543,7 +562,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
-          <div className="gf-kacheln" style={{ marginTop: 10 }}>
+          <div className="gf-kacheln koo-liste-w">
             {/* 04.09.2026 (14 h 30) — Wilfrid : « le Bericht doit être ouvrable
                 et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et
                 clavier, `klickbar`), le bouton reste pour dire où cliquer. */}
@@ -568,13 +587,19 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
         <div className="sec-h"><span className="sec-n">🗂</span>
           <span className="sec-t">{tt("ALLE BERICHTE")}</span>
           <span className="grow" />
-          <select className="inp no-print" style={{ maxWidth: 200 }} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
+          <select className="inp no-print gf-filter" value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
             <option value="">{tt("alle Abteilungen")}</option>
             {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
           </select>
         </div>
         <div className="sec-b">
-          {!liste.length && <div className="hint">{tt("Keine Berichte.")}</div>}
+          {/* 05.09.2026 — l'état vide a une FORME (langue de design premium, §7) :
+              bord tireté, icône estompée, texte centré. Le mot ne bouge pas. */}
+          {!liste.length &&
+            <div className="empty">
+              <span className="empty-ic" aria-hidden="true">📥</span>
+              {tt("Keine Berichte.")}
+            </div>}
           <div className="kf-liste">
             {liste.map((b) => (
               <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
@@ -586,7 +611,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
                 </div>
                 {b.text && <div className="kf-item-g">{b.text}</div>}
                 {b.kennzahlen && (
-                  <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
+                  <div className="kf-item-z koo-wrap">
                     {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}</b></span>)}
                   </div>
                 )}
@@ -616,7 +641,11 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
             {archivOffen ? "▾ " + tt("Zuklappen") : "▸ " + tt("Aufklappen")}</button>
         </div>
         {archivOffen && <div className="sec-b">
-          {!archiv.length && <div className="hint">{tt("Kein archivierter Bericht.")}</div>}
+          {!archiv.length &&
+            <div className="empty">
+              <span className="empty-ic" aria-hidden="true">🗂</span>
+              {tt("Kein archivierter Bericht.")}
+            </div>}
           <div className="kf-liste">
             {archiv.map((b) => (
               <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
@@ -640,12 +669,36 @@ export function BerichteTab({ ko, toast, akteur = "chefin" }) {
 }
 
 // ============================================================
+//  05.09.2026 — LE SQUELETTE DU COCKPIT (langue de design premium, §7 :
+//  « un contenu de forme connue charge en squelette, jamais avec une roue
+//  qui tourne »). Le cockpit a une forme connue — un bandeau de montants,
+//  puis des tuiles. Trois barres de largeurs différentes valent mieux qu'une
+//  phrase seule au milieu du blanc : l'œil sait déjà où regarder. Le mot ne
+//  change pas d'une lettre.
+// ============================================================
+function CockpitSkelett() {
+  return (
+    <div className="kf-lt koo-skel" aria-busy="true" aria-live="polite">
+      <div className="koo-skel-kopf">
+        <div className="skel" /><div className="skel" /><div className="skel" />
+      </div>
+      <div className="skel-karte">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z mittel" />
+        <div className="skel skel-z kurz" />
+      </div>
+      <div className="fns">{tt("Wird geladen …")}</div>
+    </div>
+  );
+}
+
+// ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
 export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {} }) {
   const ko = useKoordination();
   const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [] });
-  if (ko.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+  if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {
     case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} />;

@@ -21,7 +21,7 @@ import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
-import { lnEintraege, lnBilanz, istLnPflichtig } from "./logic.js";
+import { lnEintraege, lnBilanz, istLnPflichtig, lnKey } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, sakraZiele,
@@ -32,7 +32,7 @@ import {
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
-import { rechnungAbgleich, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
+import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
 import { kanalBilanz, sakraKanalMitglieder, istKanalRolle, gepinnteNachrichten,
   // Inventaire 08.08 : elle existait, testee, jamais appelee.
@@ -155,6 +155,12 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // par la MÊME autorité que la carte et le Postfach.
   const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}, data, finQ.data),
     [week, rechnreg, zuordnungQ.data, data, finQ.data]);
+  // 05.09.2026 · S66 — le registre est GLOBAL, le rapprochement est semainier.
+  // Les Vorschläge des AUTRES semaines sont comptés ici pour que l'écran
+  // puisse les NOMMER au lieu d'annoncer « alles zugeordnet ».
+  const rechnungFremdeWochen = useMemo(
+    () => vorschlaegeAndereWochen((data && data.weeks) || [], week && week.tag, rechnreg, zuordnungQ.data || {}),
+    [data, week, rechnreg, zuordnungQ.data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});
@@ -316,8 +322,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("Abgelehnt — Sakra informiert, bitte korrigieren"));
     };
 
+    // 05.09.2026 — S99 · le mois des DEUX jours voyage avec la réaffectation.
+    // Même source de date que les trois autres reprises (`e.dd`) : la porte du
+    // dépôt ne devine pas un mois, elle le reçoit.
+    const monatVon = (x) => (x && x.dd instanceof Date ? isoDay(x.dd).slice(0, 7) : null);
     const neuZuordnen = async (e, ziel) => {
-      const r = await lnManagementRepository.neuZuordnen({ vonKey: e.key, zielKey: ziel.key, rec: e.rec, akteur: ref.current.akteur, vonBaustelle: e.title, zielBaustelle: ziel.title });
+      const r = await lnManagementRepository.neuZuordnen({ vonKey: e.key, zielKey: ziel.key, rec: e.rec, akteur: ref.current.akteur, vonBaustelle: e.title, zielBaustelle: ziel.title,
+        monat: monatVon(e), zielMonat: monatVon(ziel) });
       if (r.unveraendert) return;
       setHaken(e, "ln", false); // l'ancien Tag n'a plus le LN
       sync(r.ln);
@@ -456,17 +467,25 @@ export function useLnManagement(data, week, wi, opts = {}) {
       return r;
     };
 
+    // 05.09.2026 — S99 · LE PLAN NE BOUGE PLUS AVANT LA PORTE. L'ordre était
+    // inversé : `updateWeek` décochait la semaine d'origine et cochait la
+    // cible, PUIS le dépôt écrivait. Le jour où le dépôt refuse (mois clos),
+    // le plan aurait déjà menti — haken déplacés, box rec restée en place.
+    // On demande d'abord, on décoche ensuite.
+    const boxMonat = (b) => (b && b.vonD != null
+      ? (isoTag(dayDate(week.monday, b.vonD)) || "").slice(0, 7) : null);
     const boxNeuZuordnen = async (box, zielBox) => {
       if (!zielBox || zielBox.key === box.key) return;
+      const r = await lnManagementRepository.boxNeuZuordnen({
+        vonBoxKey: box.key, zielBoxKey: zielBox.key, rec: box.boxRec,
+        akteur: ref.current.akteur, vonBaustelle: box.title, zielBaustelle: zielBox.title,
+        monat: boxMonat(box), zielMonat: boxMonat(zielBox),
+      });
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => {
         const bs = ww.blocks[box.bi], bz = ww.blocks[zielBox.bi];
         (box.zaehlendTage || []).forEach((d) => { if (bs && bs.days[d]) bs.days[d].ln = ""; });
         (zielBox.zaehlendTage || []).forEach((d) => { if (bz && bz.days[d]) bz.days[d].ln = "X"; });
-      });
-      const r = await lnManagementRepository.boxNeuZuordnen({
-        vonBoxKey: box.key, zielBoxKey: zielBox.key, rec: box.boxRec,
-        akteur: ref.current.akteur, vonBaustelle: box.title, zielBaustelle: zielBox.title,
       });
       sync(r.ln);
       verlaufQ.refetch();
@@ -498,6 +517,56 @@ export function useLnManagement(data, week, wi, opts = {}) {
         tage += boxes.reduce((n, b) => n + b.gedeckteTage.length, 0);
       }
       return { boxen: treffer, wochen: proWoche.size, tage };
+    };
+
+    // ============================================================
+    //  05.09.2026 — S67 « Der LN, der seine Datei mitbringt ».
+    //
+    //  CE QUI ÉTAIT MESURÉ : après « 🗂 LN selbst hochladen », la Box ne
+    //  basculait JAMAIS sur son panneau « 🗓 Vorschlag Leistungszeitraum /
+    //  ✓ Vorschlag akzeptieren ». Cause : le dépôt appelait
+    //  `gleicheBaustellenZuordnen({ feld: "ln" })`, qui écrit
+    //  `days[d].ln = "X"` — or ce haken EST « LN liegt vor » : `boxStatus`
+    //  (management.js, `alleGecoched`) rendait aussitôt `akzeptiert`,
+    //  `needsLn` tombait à false, et les DEUX panneaux de la carte (gardés
+    //  par `box.needsLn`) disparaissaient. Le LN était donc ACCEPTÉ par son
+    //  seul dépôt, sans qu'aucun LN-Manager ne l'ait ouvert ni comparé aux
+    //  Ist-Zeiten. C'est le contraire de la loi du module (logic.js l.122 :
+    //  « 'hochgeladen' → 'eingereicht' (attend la Prüfung) »), du n°61
+    //  (« les Vorschlag ne se font que sur les LN déjà upload »), et du
+    //  récit S67 (15 h 05 : Ralf compare, PUIS accepte).
+    //
+    //  LE WORTLAUT 24.07 EST TENU AUTREMENT : « tous les chantiers de même
+    //  nom et même A-Nummer sur le Einsatzzeitraum reçoivent CE MÊME LN » —
+    //  on écrit le MÊME rec (même `fileId`, même `fname`) sur chaque box
+    //  sœur, qui arrive donc en `eingereicht` avec SON Vorschlag à accepter.
+    //  Le haken reste ce qu'il a toujours été : la signature de la Prüfung
+    //  (`boxAkzeptieren` / `boxManuellZuordnen` / `alsErhalten`).
+    //  Le RE (`feld: "re"`) n'est pas touché : une Rechnung attribuée EST
+    //  son haken, il n'y a pas de Prüfung entre les deux.
+    // ============================================================
+    /** Propage le rec LN (le fichier déposé) aux Baustellenboxen de MÊME nom
+     *  et MÊME A-Nummer sur le Einsatzzeitraum, toutes semaines confondues,
+     *  SANS poser le haken. Rend `{ boxen, wochen }` comme sa sœur. */
+    const gleicheBaustellenLnRec = async ({ titel, anr, von, bis, quelleBoxKey, fileId, fname }) => {
+      const { weeks, lnState: ls, sd: stamm, akteur: wer } = ref.current;
+      const treffer = boxenGleicherBaustelle(weeks, ls, stamm, { titel, anr, von, bis });
+      if (!treffer.length) return { boxen: treffer, wochen: 0 };
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
+      let letzte = null;
+      for (const b of treffer) {
+        if (b.key === quelleBoxKey) continue;          // la box source est déjà écrite
+        const d0 = (b.gedeckteTage || [])[0];
+        if (d0 == null) continue;
+        const k = lnKey(b.tag, b.bi, d0);
+        const r = await lnManagementRepository.lnHochladen({
+          key: k, fileId, fname, akteur: wer, baustelle: b.title,
+          von: iso(b.von), bis: iso(b.bis), tage: b.gedeckteTage,
+        });
+        letzte = r.ln;
+      }
+      if (letzte) sync(letzte);
+      return { boxen: treffer, wochen: boxenNachWoche(treffer).size };
     };
 
     /** (1) RÉCLAMER le LN depuis la BOX — Wortlaut 24.07 (14a). Adressée aux
@@ -563,13 +632,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Wortlaut 24.07 : à l'UPLOAD, tous les chantiers de MÊME NOM et MÊME
       // A-NUMMER sur le Einsatzzeitraum reçoivent CE MÊME LN — toutes semaines
       // confondues. `anr` vient du 1er jour couvert de la box.
+      // 05.09.2026 (S67) : ils reçoivent le MÊME REC (même fichier), PAS le
+      // haken « LN liegt vor » — le dépôt n'est pas la Prüfung (voir le bloc
+      // de `gleicheBaustellenLnRec`).
       // (2) La réclamation se referme d'elle-même dès que le LN arrive.
       await lnAnfrageRepository.erledigen({ key: box.key, grund: "hochgeladen" });
       anfragenQ.refetch();
       const anrDerBox = ((box.tage || []).find((t) => t.anr) || {}).anr || "";
       const gruppe = anrDerBox
-        ? gleicheBaustellenZuordnen({ titel: box.title, anr: anrDerBox,
-          von: box.von, bis: box.bis, feld: "ln" })
+        ? await gleicheBaustellenLnRec({ titel: box.title, anr: anrDerBox,
+          von: box.von, bis: box.bis, quelleBoxKey: box.key, fileId, fname: pf.name })
         : { boxen: [], wochen: 0 };
       toast && toast(gruppe.boxen.length > 1
         ? `${tt("LN hochgeladen")} · ${box.title} → ${gruppe.boxen.length} ${tt("Baustellen")} (${anrDerBox}) ✓`
@@ -892,12 +964,14 @@ export function useLnManagement(data, week, wi, opts = {}) {
       sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen,
       // Rechnung
       rechnung: abgleich,
+      // S66 : ce que la semaine affichée ne montre pas — les Vorschläge ailleurs.
+      rechnungFremdeWochen,
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
       rechnungAnrZuordnen,
       rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich]);
+  }, [liste, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen]);
 }
 
 // ============================================================

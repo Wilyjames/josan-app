@@ -1,69 +1,146 @@
 {
-  "joue_le": "2026-09-05T00:17:59.208Z",
+  "joue_le": "2026-09-05T08:31:45.685Z",
   "rapport": "SCHIRM-VOIE3.json",
-  "aufruf": "--serveur --url http://localhost:4196 --filtre s100v3z --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie3",
+  "aufruf": "--serveur --url http://localhost:4196 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie3 --filtre s12-klaerung",
   "base": "http://localhost:4196",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "s100v3z-s72-nettoyage-sol",
-      "origine": "nettoyage — le rejeu de s72-anschlag-aendert-verschwindet (05.09) a laisse P-KETTE-S72 Testankuendigung geändert publie (bouton 🗑 introuvable, le vrai bouton est .edp-del/« × »)",
-      "verdict": "VERT",
+      "nom": "s12-klaerung-haelt-freigabe",
+      "origine": "S12 (SZENARIEN-100-TERRAIN.md l.526) — corrige le rouge d'instrument du 05.09",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
-          "phrase": "S72nettoyage : la session arrive connectee"
+          "phrase": "connecté à la maison"
         },
         {
           "ok": true,
-          "phrase": "S72nettoyage : le role Administrator est actif au depart"
+          "phrase": "administrator actif"
         },
         {
           "ok": true,
-          "phrase": "s72n : role « Einsatzleitung » actif"
+          "phrase": "écran Lohn atteint"
         },
         {
           "ok": true,
-          "phrase": "s72n_mitteilungen : ecran « KOMMUNIKATION > Mitteilungen » atteint sous Einsatzleitung"
+          "phrase": "onglet Klärung ouvert"
         },
         {
           "ok": true,
-          "phrase": "s72n : le sol est rendu — les 2 exemplaire(s) P-KETTE-S72 ont disparu du Brett"
+          "phrase": "un seul bouton dans la rangée d'actions du formulaire — la visée est sans ambiguïté"
+        },
+        {
+          "ok": true,
+          "phrase": "un homme de la troupe P-KETTE est choisi"
+        },
+        {
+          "ok": true,
+          "phrase": "LE CAS EST CRÉÉ — le bouton de soumission agit (rouge du 05.09 levé)"
+        },
+        {
+          "ok": true,
+          "phrase": "statut ① « Klärung erforderlich »"
+        },
+        {
+          "ok": true,
+          "phrase": "② la question part depuis le cas"
+        },
+        {
+          "ok": false,
+          "phrase": "statut ② « Frage gesendet » sur la carte (lu : null)"
+        },
+        {
+          "ok": false,
+          "phrase": "③ « geklärt … » ouvre le champ de decision depuis « Frage gesendet » (04.09 : 3e statut ouvert) — carte du cas introuvable"
+        },
+        {
+          "ok": false,
+          "phrase": "④ statut « geklärt » sur la carte (lu : « null »)"
+        },
+        {
+          "ok": false,
+          "phrase": "September 2026 est introuvable dans la barre des mois — visités : aucun (dernier mois ouvert : ?, 0 ligne(s))"
+        },
+        {
+          "ok": false,
+          "phrase": "Abschluss, point « Lohn-Klärungen erledigt » AVANT freigeben — porte « offen » (lu : « null »)"
+        },
+        {
+          "ok": false,
+          "phrase": "⑤ bouton « für Lohn freigeben » present sur le cas au statut « geklärt » — carte du cas introuvable"
+        },
+        {
+          "ok": false,
+          "phrase": "⑥ statut final « für Lohn freigegeben » sur la carte (lu : « null »)"
+        },
+        {
+          "ok": false,
+          "phrase": "September 2026 est introuvable dans la barre des mois — visités : aucun (dernier mois ouvert : ?, 0 ligne(s))"
+        },
+        {
+          "ok": false,
+          "phrase": "Abschluss, point « Lohn-Klärungen erledigt » APRES freigeben — retombe « in Ordnung »/verte (lu : « null »)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑦ le Verlauf porte une trace du point Abschluss tombe a 0 (defaut repare du 05.09 — la 4e ligne)"
         }
       ],
       "mesures": {
-        "s72n_mitteilungen_corps": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (automati",
-        "s72n_anschlag_present_avant": 2,
-        "s72n_journal_suppression": [
-          {
-            "tour": 0,
-            "clicSuppr": true,
-            "rempli": true,
-            "clicOk": true,
-            "restant_apres": 1
-          },
-          {
-            "tour": 1,
-            "clicSuppr": true,
-            "rempli": true,
-            "clicOk": true,
-            "restant_apres": 0
-          }
+        "s12_boutons_fakt": [
+          "⚖ Fall anlegen"
         ],
-        "s72n_anschlag_present_apres": 0
+        "s12_troupe": {
+          "ok": true,
+          "name": "P-KETTE-S55-NOWAK"
+        },
+        "s12_carte_apparue": true,
+        "s12_frage_acte": {
+          "ok": true
+        },
+        "s12_antwort": {
+          "ok": false,
+          "warum": "carte du cas introuvable"
+        },
+        "s12_statut_apres_geklaert": null,
+        "s12_mois_recherche_avant": {
+          "trouve": false,
+          "mois": null,
+          "zeilen": 0,
+          "visites": [
+            null
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 10
+        },
+        "s12_abschluss_punkt_avant_freigeben": null,
+        "s12_freigeben_confirme_clic": false,
+        "s12_statut_apres_freigeben": null,
+        "s12_mois_recherche_apres": {
+          "trouve": false,
+          "mois": null,
+          "zeilen": 0,
+          "visites": [
+            null
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 4
+        },
+        "s12_abschluss_punkt_apres_freigeben": null,
+        "s12_verlauf_texte": "Verlauf (wer hat was getan)\n99+\n🔎\n🌙\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\n🧾\nVERLAUF — WER HAT WAS GETAN\n⬇ CSV\nJede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert.\n500\nEINTRÄGE (AKTUELL)\n500\nHEUTE\n16\nBEREICHE\n1417\nIM ARCHIV\nBEREICH\nalle Bereiche\n📨 Anträge\n📎 Dateien\n✓ Durchführung\n🚐 Fuhrpark\n🎯 Koordination\n✅ Leistungsnachweise\n💶 Lohn\n📦 Material\n⭐ Bewertung\n• notifications\n• plan\n🗓 Einsatzplanung\n• stammdaten\n⚙ System\n🏠 Unterkunft\n🗂️ Verwaltung\nWER\nZEITRAUM\nTag\nWoche (KW)\nMonat\nJahr\nalles\nSUCHE\n🗄 Archiv einblenden (1417)\n500\nEinträge\n· angezeigt: 150\nSAMSTAG · 05.09.2026\n· 150\n05.09.2026, 10:32\n• notifications\nMitteilung gesendet\n👤 wilfried_r@yahoo.fr · Administrator\n— → Lohn-Klärung: P-KETTE-S55-NOWAK\n✎ Diese Eintragung richtigstellen\nnx-1788597136700-j3zp5v\n05.09.2026, 10:32\n💶 Lohn\nlohnklaerung gefragt\n👤 wilfried_r@yahoo.fr · Administrator\nKlärung erforderlich → Frage gesendet\n✎ Diese Eintragung richtigstellen\nname: P-KETTE-S55-NOWAK · monat: 2026-09 · frage: P-KETTE-S12-1788597114842 — Ausfall 22.09: Grund? Kunde oder Haus? · #7e64b6f7\n05.09.2026, 10:32\n💶 Lohn\nlohnklaerung angelegt\n👤 wilfried_r@yahoo.fr · Administrator\n— → Klärung erforderlich\n✎ Diese Eintragung richtigstellen\nname: P-KETTE-S55-NOWAK · monat: 2026-09 · grund: P-KETTE-S12-1788597114842 — Ausfall 22.09: Grund? Kunde oder Haus? · #7e64b6f7\n05.09.2026, 10:32\n• notifications\nMitteilung gesendet\n👤 wilfried_r@yahoo.fr · Administrator\n— → Fall verworfen — P-KETTE-S55-NOWAK\n✎ Diese Eintragung richtigstellen\nlohnklaerung-verworfen:389f53ec-3533-45ab-8788-08a83057d07e\n05.09.2026, 10:32\n💶 Lohn\nLohn-Klärungen erledigt\n👤 wilfried_r@yahoo.fr · Administrator\noffen: 1 → offen: 0\n✎ Diese Eintragung richtigstellen\n2026-09\n05.09.2026, 10:32\n💶 Lohn\nlohnklaerung verworfen\n👤 wilfried_r@yahoo.fr · Administrator\nKlärung erforderlich → Klärung erforderlich\n💬 Testabbau — nettoyage avant relance (passage de confirmation 05.09)\n✎ Diese Eintragung richtigstellen\nname: P-KETTE-S55-NOWAK · monat: 2026-09 · #389f53ec\n05.09.2026, 10:31\n💶 Lohn\nSteuerklasse geändert\n👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 1\n✎ Diese Eintragung richtigstellen\nmitarbeiter: Ionut Rusu\n05.09.2026, 10:31\n💶 Lohn\nVertragsart geändert\n👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → teilzeit_80_oz\n✎ Diese Eintragung richtigstellen\nmitarbeiter: Ionut Rusu\n05.09.2026, 10:31\n🗂️ Verwaltung\nDokument erfasst\n👤 wilfried_r@yahoo.fr · Administr",
+        "s12_klaerung_text": "Verlauf (wer hat was getan)\n99+\n🔎\n🌙\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\n🧾\nVERLAUF — WER HAT WAS GETAN\n⬇ CSV\nJede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert.\n500\nEINTRÄGE (AKTUELL)\n500\nHEUTE\n16\nBEREICHE\n1417\nIM ARCHIV\nBEREICH\nalle Bereiche\n📨 Anträge\n📎 Dateien\n✓ Durchführung\n🚐 Fuhrpark\n🎯 Koordination\n✅ Leistungsnachweise\n💶 Lohn\n📦 Material\n⭐ Bewertung\n• notifications\n• plan\n🗓 Einsatzplanung\n• stammdaten\n⚙ System\n🏠 Unterkunft\n🗂️ Verwaltung\nWER\nZEITRAUM\nTag\nWoche (KW)\nMonat\nJahr\nalles\nSUCHE\n🗄 Archiv einblenden (1417)\n500\nEinträge\n· angezeigt: 150\nSAMSTAG · 05.09.2026\n· 150\n05.09.2026, 10:32\n• notifications\nMitteilung gesendet\n👤 wilfried_r@yahoo.fr · Administrator\n— → Lohn-Klärung: P-KETTE-S55-NOWAK\n✎ Diese Eintragung richtigstellen\nnx-1788597136700-j3zp5v\n05.09.2026, 10:32\n💶 Lohn\nlohnklaerung gefragt\n👤 wilfried_r@yahoo.fr · Administrator\nKlärung erforderlich → Frage gesendet\n✎ Diese Eintragung richtigstellen\nname: P-KETTE-S55-NOWAK · monat: 2026-09 · frage: P-KETTE-S12-1788597114842 — Ausfall 22.09: Grund? Kunde oder Haus? · #7e64b6f7\n05.09.2026, 10:32\n💶 Lohn\nlohnklaerung angelegt\n👤 wilfried_r@yahoo.fr · Administrator\n— → Klärung erforderlich\n✎ Diese Eintragung richtigstellen\nname: P-KETTE-S55-NOWAK · monat: 2026-09 · grund: P-KETTE-S12-1788597114842 — Ausfall 22.09: Grund? Kunde oder Haus? · #7e64b6f7\n05.09.2026, 10:32\n• notifications\nMitteilung gesendet\n👤 wilfried_r@yahoo.fr · Administrator\n— → Fall verworfen — P-KETTE-S55-NOWAK\n✎ Diese Eintragung richtigstellen\nlohnklaerung-verworfen:389f53ec-3533-45ab-8788-08a83057d07e\n05.09.2026, 10:32\n💶 Lohn\nLohn-Klärungen erledigt\n👤 wilfried_r@yahoo.fr · Administrator\noffen: 1 → offen: 0\n✎ Diese Eintragung richtigstellen\n2026-09\n05.09.2026, 10:32\n💶 Lohn\nlohnklaerung verworfen\n👤 wilfried_r@yahoo.fr · Administrator\nKlärung erforderlich → Klärung erforderlich\n💬 Testabbau — nettoyage avant relance (passage de confirmation 05.09)\n✎ Diese Eintragung richtigstellen\nname: P-KETTE-S55-NOWAK · monat: 2026-09 · #389f53ec\n05.09.2026, 10:31\n💶 Lohn\nSteuerklasse geändert\n👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → 1\n✎ Diese Eintragung richtigstellen\nmitarbeiter: Ionut Rusu\n05.09.2026, 10:31\n💶 Lohn\nVertragsart geändert\n👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n— → teilzeit_80_oz\n✎ Diese Eintragung richtigstellen\nmitarbeiter: Ionut Rusu\n05.09.2026, 10:31\n🗂️ Verwaltung\nDokument erfasst\n👤 wilfried_r@yahoo.fr · Administr"
       },
       "console_erreurs": [],
-      "ladungen": 1,
-      "console_absorbiert": [
-        {
-          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ http://localhost:4196/assets/kanalstatus-BKidPGae.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        }
-      ]
+      "ladungen": 1
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "sitzung": "VIVANTE",
   "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie3",
   "sitzung_schirm": {
@@ -71,7 +148,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.4,
+    "sekunden": 3.7,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,
@@ -91,7 +168,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-09-05T01:16:36.000Z",
+    "echeance": "2026-09-05T08:55:42.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -100,7 +177,7 @@
     "ja": false,
     "code": "kein_formular",
     "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
-    "karte": "carte de couloir « s100-voie3 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T00:06:33.042Z (session copiee : non)"
+    "karte": "carte de couloir « s100-voie3 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T07:46:19.229Z (session copiee : non)"
   },
   "profilwahl": {
     "name": "Administrator",

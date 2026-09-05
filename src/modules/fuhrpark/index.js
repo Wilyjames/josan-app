@@ -14,6 +14,8 @@ export { fuhrparkRepository, fuhrparkBackend, seedeDemoFuhrpark, FUHRPARK_KEY } 
 export {
   FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo, fahrzeugNutzungssperre,
   fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrText, fahrerOptionLabel,
+  // S48 (05.09.2026) — le refus du permis, en pièces, avec sa date lisible.
+  FS_SEIT_WORT, fuehrerscheinDatumLabel, fuehrerscheinSperrGrund,
   effektiverVerbrauch, einstellungenFehler, kennzeichenNorm, fahrzeugFehler,
   zuordnungenAktualisiert, historieVon, fahrzeugeSortiert, listeFuerAnfrage,
   // P5

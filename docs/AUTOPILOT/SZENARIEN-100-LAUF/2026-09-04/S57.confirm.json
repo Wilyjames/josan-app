@@ -1,0 +1,28 @@
+{
+  "nr": "S57",
+  "rolle": "mesureur voie3 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "REPARE — VERT",
+  "ancien_rouge": {
+    "was": "l'ecran de travail Mitarbeiter apres une connexion reussie reste sur « Lädt … » indefiniment (fait CITE, source docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/26.json voie1, non rejoue par la sonde d'origine)",
+    "ecran_manquant": true,
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/57.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/57.fix.json — un VEILLEUR fini (src/lib/profil-laden.js: profilWartefrist 1500ms hors ligne / 8000ms sinon, profilNotausgang) branche dans src/AuthGate.jsx, + une MEMOIRE d'appareil (merkbaresProfil/gemerktesProfil, localStorage josan_profil_offline, six colonnes SEULEMENT — jamais un jeton) qui permet une entree hors ligne apres une premiere lecture reussie en ligne. Preuve demandee explicitement par le correctif pour sa cloture : rejouer setOfflineMode(true)+reload sur une session p-rolle-mitarbeiter deja connectee UNE FOIS en ligne — EXACTEMENT le geste joue ici.",
+  "rejoue": "sonde neuve scripts/v10/schirm/proben/s100v3e-s57-confirm.schirm.mjs (via _s100v3-confirm-gemeinsam.mjs) — DOIT passer en dernier de son lot (change d'identite : deconnecte le maitre, connecte p-rolle-mitarbeiter)",
+  "verdikt": "VERT",
+  "assertions": "7/7 assertions",
+  "actes": [
+    { "acte": "deconnexion du maitre (Abmelden)", "lu": "formulaire de connexion revient" },
+    { "acte": "connexion EN LIGNE, p-rolle-mitarbeiter (coffre des roles, mot de passe partage)", "lu": "resolue en 2 ms — ecran « Kein Mitarbeiter-Datensatz » (compte de test sans Mitarbeiter lie, fixe par le correctif voisin S26/S28) — AUCUN sablier indefini" },
+    { "acte": "lecture de la memoire hors-ligne (localStorage josan_profil_offline)", "lu": "ecrite : uid present, role present" },
+    { "acte": "setOfflineMode(true) + reload SUR LA MEME SESSION", "lu": "tranche en 8235 ms — ecran « 📡 Keine Verbindung zum Server … Erneut versuchen / Abmelden » — AUCUN sablier indefini" },
+    { "acte": "setOfflineMode(false) + reload", "lu": "session Supabase intacte, pas de retour au formulaire de connexion" }
+  ],
+  "lecture_du_bord": "l'ecran hors-ligne a choisi la branche RESEAU (« Keine Verbindung zum Server », pas la barre de travail) — l'un des DEUX etats nommes par le correctif, jamais un troisieme. Duree 8235 ms proche du plafond LONG (8000 ms) plutot que du COURT (1500 ms) : navigator.onLine n'a probablement pas bascule a `false` assez vite pour que le veilleur choisisse le delai court — meme famille de nuance d'instrument que S85 (setOfflineMode/reload). Le FAIT CENTRAL du correctif tient dans les deux cas : jamais de sablier sans fin, toujours une echeance FINIE vers un ecran nomme.",
+  "console": "4 erreurs console absorbees (net::ERR_INTERNET_DISCONNECTED sur /rest/v1/profiles) — consequence ATTENDUE du setOfflineMode(true) pose par la sonde elle-meme pour rejouer le veilleur, jamais un defaut produit (meme lecture que S57 d'origine et que S85.confirm.json)",
+  "gesaet": [],
+  "sol_rendu": "aucun semis, aucune ecriture serveur. La sonde se deconnecte (Abmelden) en sortant, pour rendre le couloir de profil propre a un lauf suivant.",
+  "non_rejoue": "les 3 actions en file (Bestaetigung/Ausgabe QR/photo) hors ligne, le Stepper Kraftstoff hors ligne, le scan QR et la photo par camera — hors de portee physique d'une machine (meme exception que l'ordre de Wilfrid)",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json"
+}

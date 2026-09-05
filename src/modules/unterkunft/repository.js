@@ -13,7 +13,9 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   zuordnungFehler, anteilSummeFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
   vertragBezeichnung,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés et leur avertissement.
-  bettKonflikte, bettWarnungText } from "./logic.js";
+  bettKonflikte, bettWarnungText,
+  // 05.09.2026 · S53 — la même tête dans DEUX maisons les mêmes nuits.
+  hausKonflikte, hausWarnungText } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 04.09.2026, constructeur R6 — le verrou du mois clos. L'audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
@@ -195,6 +197,16 @@ const _roh = {
     // — et c'est le SEUL genre de geste qui fait taire « Belegung ohne
     // Mitarbeiter-Konto ». La cloche suit l'occupation, pas le séjour.
     await zieheBelegungOhneKontoZurueck((u.belegungen || []).map((b) => b.id));
+    // 05.09.2026 · S53 — et l'avis du DOUBLE LOYER, des deux côtés. Il porte
+    // l'id de l'occupation saisie en second : celle d'ici part avec la
+    // maison, mais celle du jumeau (posée sur l'AUTRE maison) resterait
+    // orpheline à nommer une maison qui n'existe plus. La règle de S55 vaut
+    // pour toutes les cloches : elle part avec la maison.
+    for (const b of u.belegungen || []) {
+      await zieheHausDoppeltZurueck(id, b.id);
+      for (const z of hausKonflikte(alt, b, { ausserHaus: id, ausser: b.id }))
+        await zieheHausDoppeltZurueck(z.unterkunftId, z.belegungId);
+    }
     return true;
   },
 
@@ -218,6 +230,9 @@ const _roh = {
     // ============================================================
     const konflikte = bettKonflikte(u, b);
     const warnung = bettWarnungText(b.bett, konflikte);
+    // 05.09.2026 · S53 — et la MÊME question une maison plus loin : cette
+    // tête dort-elle déjà ailleurs ces nuits-là ? Deux loyers pour un corps.
+    const hausK = hausKonflikte(alt, b, { ausserHaus: id });
     const neu = { ...u, belegungen: [...(u.belegungen || []), b] };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
@@ -236,6 +251,8 @@ const _roh = {
         text: `${warnung} — ${name || maId || "—"} ist trotzdem eingetragen (Regel 15: melden, nicht sperren).`,
         ziel: { view: "unterkunft" } });
     }
+    const hausWarnung = await meldeHausDoppelt({ unterkunftId: id, haus: u.name,
+      belegung: b, konflikte: hausK, akteur });
     // ============================================================
     //  12.08 · DÉFAUT n°102 — LE DEVOIR DÉCLARÉ QUE PERSONNE N'ACCOMPLISSAIT.
     //
@@ -274,7 +291,25 @@ const _roh = {
       await meldeBelegungOhneKonto(u, b);
     }
     invalidiere();
-    return b;
+    // ============================================================
+    //  05.09.2026 · S98 — LA PHRASE N'ARRIVAIT PAS À L'ÉCRAN.
+    //
+    //  Mesuré à l'écran (S98, deux gestes sur le MÊME lit, les MÊMES
+    //  nuits) : toast « Belegt ✓ · … » IDENTIQUE aux deux gestes, pas un
+    //  mot du conflit. La règle 15 tient (alerte, jamais blocage) — mais
+    //  l'alerte n'existait que dans le Verlauf et dans la cloche du profil
+    //  Unterkunft : celui qui FAIT le geste, lui, ne lisait rien. Une
+    //  alerte que l'auteur du geste ne voit pas n'est pas une alerte.
+    //
+    //  Le conflit remonte donc AVEC le séjour — et JAMAIS dans le magasin :
+    //  c'est un fait de lecture, pas un champ du séjour (`b` est déjà
+    //  écrit, on rend une copie). `warnung` est la phrase de la maison
+    //  (celle du Verlauf et de la cloche) ; `bettKonflikte` est la matière
+    //  brute que l'écran habille dans SA langue.
+    // ============================================================
+    return { ...b, bettKonflikte: konflikte, bettWarnung: warnung,
+      // S53 : le double loyer remonte AVEC le séjour, comme le double lit.
+      hausKonflikte: hausK, hausWarnung: hausWarnung };
   },
 
   /** EINSTELLEN une période (Wortlaut 45) : von/bis/nom modifiables après
@@ -315,8 +350,36 @@ const _roh = {
         text: `${warnung} — ${nb.name || nb.maId || "—"} bleibt eingetragen (Regel 15: melden, nicht sperren).`,
         ziel: { view: "unterkunft" } });
     }
+    // ============================================================
+    //  05.09.2026 · S53 — RACCOURCIR LE SÉJOUR DOIT ÉTEINDRE L'AVIS.
+    //
+    //  C'est ICI que se joue le geste du scénario : « Britta Sommer déplace
+    //  deux occupations du Lindenweg vers la Rosenstraße » = einquartieren
+    //  là-bas, puis borner le séjour d'ici. Tant que les deux se
+    //  chevauchent, la maison le DIT ; à la seconde où le `bis` recule, le
+    //  problème n'existe plus — et l'avis part avec lui (n°315 : « l'avis
+    //  meurt avec son problème », la règle que S53 met à l'épreuve).
+    //
+    //  On regarde des DEUX côtés : l'occupation qu'on modifie (a-t-elle
+    //  encore un jumeau ailleurs ?) ET les jumeaux eux-mêmes (leur avis à
+    //  eux se retire quand c'est nous qu'on raccourcit).
+    // ============================================================
+    const alleNeu = alt.map((x) => (x.id === u.id ? neu : x));
+    const hausK = hausKonflikte(alleNeu, nb, { ausserHaus: u.id, ausser: nb.id });
+    const hausWarnung = hausK.length
+      ? await meldeHausDoppelt({ unterkunftId: id, haus: u.name, belegung: nb,
+        konflikte: hausK, akteur })
+      : "";
+    // Des DEUX côtés : l'avis peut avoir été posé sur le jumeau (c'est LUI
+    // qui fut saisi en second) — raccourcir ICI l'éteint là-bas aussi.
+    await raeumeHausDoppelt(alleNeu, id, nb.id,
+      hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id }));
     invalidiere();
-    return nb;
+    // S98 : même remontée que `belegen` — déplacer un séjour sur un lit déjà
+    // pris doit se LIRE au geste, pas seulement au Verlauf. S53 : et le
+    // double loyer de même.
+    return { ...nb, bettKonflikte: konflikte, bettWarnung: warnung,
+      hausKonflikte: hausK, hausWarnung };
   },
 
   /** LA COLONNE DE L'EINSATZTABELLE (Wortlaut 45bis) : setzen manuel par
@@ -438,6 +501,12 @@ const _roh = {
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "freigegeben", akteur, ref: id,
       vorher: b.bis || "offen", nachher: ende, details: { wer: b.name || b.maId } });
+    // 05.09.2026 · S53 — l'autre porte du raccourcissement. « ↩ auszieht
+    // heute » borne le séjour exactement comme le champ `bis` ; si le
+    // double loyer disparaît, son avis doit partir par ICI aussi, sinon la
+    // cloche survit à son problème selon la porte empruntée.
+    await raeumeHausDoppelt(alt.map((x) => (x.id === u.id ? neu : x)), id, belegungId,
+      hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id }));
     invalidiere();
     return true;
   },
@@ -659,6 +728,74 @@ async function meldeBelegungOhneKonto(u, b) {
       titel: "Belegung ohne Mitarbeiter-Konto",
       text: `${b.name || "—"}: ${wo} — ${zeitraum}. Diese Person wurde NICHT benachrichtigt.`,
       ziel: { view: "unterkunft" } });
+}
+
+/* ============================================================
+ *  05.09.2026 · S53 — LE DOUBLE LOYER QUI NE SE DISAIT NULLE PART.
+ *
+ *  Mesuré à l'écran : deux têtes einquartiert à la Rosenstraße 14→18.09
+ *  alors qu'elles occupent le Lindenweg 14→30.09. Écrit, tracé « belegt »,
+ *  et RIEN qui dise que la même tête dort déjà ailleurs ces nuits-là. Le
+ *  lit doublé avait sa phrase depuis S98 ; la MAISON doublée n'en avait
+ *  aucune, alors qu'elle coûte deux loyers pleins au lieu d'un.
+ *
+ *  Même forme que `bett_doppelt_belegt` (04.09, décision C1), pour que les
+ *  deux avertissements se lisent au même endroit et de la même façon :
+ *  sa propre ligne de Verlauf (elle doit se relire quand la ligne
+ *  « belegt » a été lue et oubliée) + une cloche au profil Unterkunft, le
+ *  seul qui puisse déplacer quelqu'un. Id déterministe (règle 19) :
+ *  rejouer le geste REMPLACE l'avis. Règle 15 : on ne refuse rien.
+ *
+ *  L'id porte l'occupation NOUVELLE (`hausId:belegungId`) : quand elle est
+ *  raccourcie et que le chevauchement disparaît, le même id se retire —
+ *  l'avis meurt avec son problème, comme celui de la capacité (n°315).
+ * ============================================================ */
+async function meldeHausDoppelt({ unterkunftId, haus, belegung, konflikte, akteur }) {
+  const warnung = hausWarnungText(konflikte);
+  if (!warnung) return "";
+  const wer = (belegung && (belegung.name || belegung.maId)) || "—";
+  await logEreignis({ domaene: "unterkunft", aktion: "haus_doppelt_belegt", akteur,
+    ref: unterkunftId, vorher: null, nachher: warnung,
+    grund: "Warnung, keine Sperre — Regel 15: melden statt blockieren",
+    details: { haus, wer, von: belegung.von, bis: belegung.bis || "offen",
+      konflikte } });
+  await melde({ id: `uk-haus-doppelt:${unterkunftId}:${belegung.id}`, an: "dispo:unterkunft",
+    typ: "unterkunft_haus_doppelt", prioritaet: "wichtig",
+    titel: `Zweimal Miete für denselben Kopf: ${wer}`,
+    text: `${wer} ist ${belegung.von} → ${belegung.bis || "offen"} in ${haus} eingetragen `
+      + `und schläft dieselben Nächte auch hier: ${warnung} — `
+      + "der Eintrag bleibt (Regel 15: melden, nicht sperren).",
+    ziel: { view: "unterkunft" } });
+  return warnung;
+}
+
+/** Le retrait du même avis : l'occupation a été raccourcie / déplacée et la
+ *  tête ne dort plus deux fois. Best-effort, comme toute cloche. */
+async function zieheHausDoppeltZurueck(unterkunftId, belegungId) {
+  if (!unterkunftId || !belegungId) return;
+  try { await notificationsRepository.zurueckziehen(`uk-haus-doppelt:${unterkunftId}:${belegungId}`); }
+  catch (e) { console.warn("[unterkunft] Haus-doppelt-Meldung zurückziehen", e); }
+}
+
+/** APRÈS un raccourcissement (le `bis` recule, les dates glissent, l'homme
+ *  s'en va aujourd'hui) : les avis « deux fois la même tête » qui n'ont plus
+ *  d'objet s'en vont — DES DEUX CÔTÉS. L'avis porte l'id de l'occupation
+ *  saisie en SECOND ; selon l'ordre des gestes, ce peut être celle qu'on
+ *  vient de modifier ou son jumeau. On relit donc l'état écrit, on ne
+ *  devine pas. */
+async function raeumeHausDoppelt(alleNeu, unterkunftId, belegungId, alteZwillinge = []) {
+  const finde = (uid, bid) => {
+    const u = (alleNeu || []).find((x) => x && x.id === uid);
+    return (u && (u.belegungen || []).find((b) => b && b.id === bid)) || null;
+  };
+  const ziele = [{ unterkunftId, belegungId },
+    ...(alteZwillinge || []).map((z) => ({ unterkunftId: z.unterkunftId, belegungId: z.belegungId }))];
+  for (const z of ziele) {
+    const b = finde(z.unterkunftId, z.belegungId);
+    if (!b || !hausKonflikte(alleNeu, b,
+      { ausserHaus: z.unterkunftId, ausser: z.belegungId }).length)
+      await zieheHausDoppeltZurueck(z.unterkunftId, z.belegungId);
+  }
 }
 
 /** Le pendant de l'annonce : la même cloche, retirée. L'id est déterministe
@@ -1197,7 +1334,23 @@ export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
 // n'y a aucune boîte aux lettres à qui écrire. Le silence ne doit pas passer
 // pour un envoi : c'est le profil Unterkunft qui apprend que cette place-là
 // n'a prévenu personne, et qui décidera d'appeler.
-export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft"];
+//
+// 05.09.2026 — S55 « Die Glocke des Namenlosen », mesuré à l'écran (2 laufs
+// SCHIRM, 2 maisons P-UK-HAUS-*-S55) : la cloche n'atteignait QUE le profil
+// Unterkunft. Le scénario la veut chez TROIS profils, dans son récit (« Elle
+// part à la Disposition, à la Verwaltung et à l'Unterkunft ») ET dans son
+// tableau d'impact (« Cloches unterkunft, verwaltung, Dispo — 1 cloche par
+// occupation et par rôle »). Le n°102 n'avait pas tranché ces deux-là : il
+// avait constaté que le profil qui TIENT l'écran n'apprenait rien, et l'avait
+// ajouté seul. Or les deux manquants sont ceux qui peuvent AGIR (§39, une
+// cloche est actionnable) : la `verwaltung` tient `stamm`, l'écran où le
+// compte manquant se crée ; l'`einsatzleiter` (Disposition) est celui qui a
+// envoyé la personne sur le chantier et qui peut la joindre. Les deux ont
+// `unterkunft` dans leur DISPO_ALLOW (roles.js) — la cible de la cloche
+// s'ouvre chez eux, on n'envoie personne devant une porte fermée.
+// Le retrait suit la MÊME liste (`zieheBelegungOhneKontoZurueck`) : ce qui
+// est posé pour trois se retire pour trois, y compris par cascade.
+export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
 
 export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");

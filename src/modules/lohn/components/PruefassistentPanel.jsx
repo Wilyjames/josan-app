@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, gleicherName } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus } from "../pruefassistent.js";
+import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker } from "../pruefassistent.js";
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
@@ -52,14 +52,47 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     return [...m.entries()];
   }, [anomalien]);
 
+  // ============================================================
+  //  05.09.2026 · S08 — LA VACATION A ZERO EURO BLOQUAIT LA CLOTURE
+  //  SANS JAMAIS PARAITRE DANS LE PRUFASSISTENT.
+  //
+  //  MESURE (S08, tableau d'impact, ligne « Prüfassistent ») : le mois de
+  //  Piotr Kowal porte 54,00 h et 0,00 EUR — aucun Stundensatz n'est
+  //  enregistre. `lohnBlocker` COMPTE deja ce cas (`res.rows[].ohneSatz`) et
+  //  `LohnBereich` le donne au controle de cloture ; mais CE panneau, celui
+  //  qu'on ouvre precisement pour savoir si le mois est payable, ne lisait
+  //  QUE `lohnAnomalien` — et aucune des dix regles ne parle du taux
+  //  manquant. Resultat a l'ecran : « ✓ abschlussbereit » et « Keine
+  //  Auffälligkeiten — der Monat kann abgeschlossen werden. » au-dessus d'un
+  //  homme paye zero. C'est mot pour mot la signature d'echec du scenario :
+  //  « le mois se declare bereit alors que le blocage etait encore la ».
+  //
+  //  ON NE FABRIQUE PAS UNE ONZIEME REGLE. `lohnBlocker` est deja l'autorite
+  //  du « ce qui empeche de fermer » (schwere anomalien + ohneSatz), et
+  //  `abschlussPruefung` lit SA somme. Le panneau lit donc LA MEME, au lieu
+  //  d'un second comptage qui divergerait au premier correctif.
+  //
+  //  LA TUILE RESTE VISIBLE A ZERO. Le scenario veut lire « 1 » puis « 0 » :
+  //  une tuile qui disparait quand tout va bien ne se lit pas — on ne peut
+  //  pas mesurer la disparition d'un chiffre.
+  // ============================================================
+  const blocker = useMemo(() => lohnBlocker(res, anomalien), [res, anomalien]);
+  const nullEuro = useMemo(() => ((res && res.rows) || [])
+    .filter((r) => +r.ohneSatz > 0)
+    .map((r) => ({ name: clean(r.name), n: +r.ohneSatz })), [res]);
+  const bereit = blocker.gesamt === 0;
+
   return (
-    <section className="sec">
+    // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
+    // en place) : il porte les 44 px au pouce sur les lignes cliquables du
+    // panneau et le repli des tuiles de chiffres à 360 px.
+    <section className="sec lohn-pruef">
       <div className="sec-h"><span className="sec-n">🔎</span>
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
         <span className="grow" />
-        <span className={"kf-chip " + (sim.abschlussBereit ? "gruen" : "rot")}>
-          {sim.abschlussBereit ? "✓ " + tt("abschlussbereit")
-            : `⚠ ${sim.offeneKorrekturen} ${tt("schwere Punkte offen")}`}</span>
+        <span className={"kf-chip " + (bereit ? "gruen" : "rot")}>
+          {bereit ? "✓ " + tt("abschlussbereit")
+            : `⚠ ${blocker.gesamt} ${tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
@@ -71,6 +104,11 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             <span>{tt("Brutto gesamt")}</span></div>
           <div className="kf-zahl"><b className="tnum">{sim.stunden} h</b>
             <span>{tt("Stunden")}</span></div>
+          {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
+              0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
+          <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
+            {blocker.ohneSatz}</b>
+            <span>{tt("Null-Euro-Schicht")}</span></div>
           {/* n°72 — Wilfrid : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit
               (onglet Abzüge) : elles se montrent donc ensemble, chacune
@@ -95,10 +133,36 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
               <span>{tt("Ausfallschichten")}</span></div>}
         </div>
 
-        {!anomalien.length
+        {!anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>✓
             <span>{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span></div>
           : <div className="kf-liste" style={{ marginTop: 10 }}>
+            {/* S08 — le taux manquant EN PREMIER : c'est le seul point qui
+                rende un euro FAUX, pas seulement douteux. Il mene la ou il se
+                repare (les Stundenlöhne), comme les regles ⑨ et ⑩. */}
+            {nullEuro.map((z) => {
+              const inhalt = <>
+                <span className="kf-chip rot">{tt("prüfen")}</span>
+                <span>{z.n} {tt("Schicht(en)")} — {tt("Kein Stundensatz hinterlegt")}</span>
+              </>;
+              return (
+                <div key={"nulleuro:" + z.name} className="kf-item rot">
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">👤 {z.name}</b>
+                    <span className="grow" />
+                    <span className="kf-chip rot">{tt("Null-Euro-Schicht")}: {z.n}</span>
+                  </div>
+                  {onZiel
+                    ? <button type="button" className="kf-item-z kf-item-z-klick"
+                      title={tt("Zur Stelle springen")}
+                      onClick={() => onZiel({ view: "loehne" })}>
+                      {inhalt}
+                      <span className="grow" />
+                      <span className="kf-spring no-print" aria-hidden="true">›</span>
+                    </button>
+                    : <div className="kf-item-z">{inhalt}</div>}
+                </div>);
+            })}
             {jeMa.map(([name, liste]) => (
               <div key={name} className={"kf-item " + (liste.some((a) => a.schwere === "hoch") ? "rot" : "orange")}>
                 <div className="kf-item-h">

@@ -220,7 +220,15 @@ describe("② tsLabel — RÉPARÉ : la trace porte son année et son fuseau", (
     expect(DIAGNOSE_SRC, "l'option sans annee ni fuseau a disparu")
       .not.toContain('{ day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }');
     const appels = DIAGNOSE_SRC.match(/tsOderStrich\(/g) || [];
-    expect(appels.length, "les quatre surfaces qu'elle servait, toutes reprises").toBe(4);
+    // 05.09.2026 (verificateur, vague « front-end premium ») — LE COMPTE MONTE
+    // DE 4 A 10, ET LA REGLE NE BOUGE PAS. Ce chiffre dit « toutes les surfaces
+    // de cet ecran passent par le formateur de la maison » ; il ne plafonne pas
+    // leur nombre. L'ecran Datensicherung (sauvegardes, points de restauration,
+    // retours de mois) en a ouvert six de plus, toutes servies par
+    // `tsOderStrich`. L'essentiel est tenu par les trois mesures au-dessus :
+    // aucune homonyme declaree, une seule autorite importee, aucune option
+    // d'affichage sans annee ni fuseau.
+    expect(appels.length, "toutes les surfaces de l'ecran, reprises par le formateur de la maison").toBe(10);
     expect(DIAGNOSE_SRC, "le Protokoll der Zuruecksetzungen en fait partie")
       .toContain("{tsOderStrich(a.ts)} · <b>{a.wer}</b>");
   });

@@ -12,6 +12,10 @@ import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler } from "./logic.js";
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { logEreignis } from "../../lib/verlauf.js";
+// 05.09.2026, S13 : le point de restauration posé AVANT la réouverture d'un
+// mois clos. La règle de la photo (et son chemin de retour) vit dans
+// lib/backup.js, où vivent les trois autres filets automatiques.
+import { monatOeffnenSicherung } from "../../lib/backup.js";
 // 03.09 (17 h 30) — LE MOTIF DU VERROU PARLE SIX LANGUES. R05/A8 avait nomme
 // la derniere dette du territoire : le refus de droit ASSEMBLAIT la liste des
 // profils entre deux fragments allemands, et une clef de dictionnaire ne se
@@ -166,6 +170,36 @@ const kv = {
     const alt = (S || {})[monat];
     if (!alt || alt.status !== "geschlossen") throw new Error("Monat ist nicht geschlossen");
     if (!grund || !String(grund).trim()) throw new Error("Grund ist Pflicht");
+    // ============================================================
+    //  05.09.2026, S13 — LE FILET AVANT LA PORTE.
+    //
+    //  Mesuré à l'écran (S13, cellule « Backup » : « 1 sauvegarde avant
+    //  reouverture · point de restauration daté »). Rouvrir un mois clos rend
+    //  modifiables les heures, les taux et les suppléments de tout un mois,
+    //  pour tous les hommes — sur des chiffres que quelqu'un a déjà employés.
+    //  C'est le SEUL geste de cette famille qui n'avait aucun chemin de retour :
+    //  la remise à zéro, le Werksreset et la restauration photographient tous
+    //  avant d'agir (lib/backup.js). On aligne, et on aligne avant d'écrire :
+    //  une photo prise après la réouverture ne serait plus le mois clos.
+    //
+    //  ELLE NE SE RATE PAS EN SILENCE — ET ELLE NE BLOQUE PAS LA CORRECTION.
+    //  Deux réponses étaient possibles quand la photo ne se prend pas (quota
+    //  plein, magasin qui refuse) : refuser de rouvrir, ou rouvrir sans filet.
+    //  La première ferait d'un incident de stockage un mois de paie qu'on ne
+    //  peut plus corriger — le contraire du service rendu. La maison choisit
+    //  donc la seconde, à une condition : que le manque soit ÉCRIT. La ligne
+    //  de Verlauf porte `sicherungVom: null` ET le motif de l'échec, et
+    //  l'enregistrement du mois ne montrera aucune date de retour — jamais un
+    //  filet qu'on croit là et qui n'y est pas.
+    // ============================================================
+    let sicherung = null, sicherungFehler = null;
+    try {
+      sicherung = await monatOeffnenSicherung({ monat, grund: String(grund).trim(), wer: akteur });
+    } catch (e) {
+      sicherungFehler = (e && e.message) || String(e);
+      console.warn("[abschluss] Wiederherstellungspunkt", e);
+    }
+    const sicherungVom = (sicherung && sicherung.backup && sicherung.backup.erstelltAm) || null;
     const jetzt = new Date().toISOString();
     const neu = {
       ...alt, status: "offen",
@@ -180,15 +214,25 @@ const kv = {
       // La photo RESTE : c'est elle qui permet de montrer l'écart ensuite.
       wiedergeoeffnetVon: akteur || null, wiedergeoeffnetAm: jetzt,
       wiedergeoeffnetGrund: String(grund).trim(),
+      // S13 : la date du point de restauration entre dans l'enregistrement du
+      // mois — l'écran du mois peut ainsi dire OÙ l'on revient sans aller
+      // interroger la Diagnose, et un mois refermé la garde (`...alt`).
+      sicherungVorOeffnenVom: sicherungVom,
       verlauf: [...(alt.verlauf || []),
-        { id: uid(), aktion: "geoeffnet", akteur: akteur || null, ts: jetzt, grund: String(grund).trim() }],
+        { id: uid(), aktion: "geoeffnet", akteur: akteur || null, ts: jetzt, grund: String(grund).trim(),
+          sicherungVom, sicherungFehler }],
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
     // n°158 — lever un verrou est une décision : elle sort du module.
     await logEreignis({
       domaene: "lohn", aktion: "lohn_monat_wieder_geoeffnet", akteur: akteur || null,
       ref: monat, vorher: "geschlossen", nachher: "offen", grund: String(grund).trim(),
-      details: { geschlossenVon: alt.geschlossenVon || null, geschlossenAm: alt.geschlossenAm || null },
+      details: { geschlossenVon: alt.geschlossenVon || null, geschlossenAm: alt.geschlossenAm || null,
+        // S13 : la trace NOMME le filet par sa date — sans quoi « il y a un
+        // point de restauration » resterait une parole d'écran. Et quand il
+        // n'y en a pas, elle le dit aussi : c'est la moitié qui manque le plus
+        // souvent aux journaux.
+        sicherungVom, sicherungFehler },
     });
     try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
     return neu;

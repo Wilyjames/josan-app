@@ -27,11 +27,15 @@ import { frage } from "../../../lib/frage.js";
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <span aria-hidden style={{
-      display: "inline-flex", alignItems: "center", justifyContent: "center",
-      width: size, height: size, borderRadius: "50%", background: "var(--c-line, #E3E7EC)",
-      color: "var(--c-ink, #1A2230)", fontSize: Math.round(size * 0.42), fontWeight: 700, flex: "0 0 auto",
-    }}>{ini || "?"}</span>
+    /* 05.09.2026 — `--c-line` / `--c-ink` n'ont JAMAIS existé dans la feuille :
+       la pastille tombait sur ses valeurs de secours, un gris froid (#E3E7EC)
+       étranger à l'ivoire de la maison — et, de nuit, un disque clair sur du
+       charbon, sans pendant sombre. Les couleurs passent par `.csk-ini`
+       (styles.js, bloc kommunikation), qui les tire de la palette et porte sa
+       version [data-theme=dark]. Seule la GÉOMÉTRIE reste en ligne : elle
+       dépend de `size` (20 / 22 / 24 selon l'endroit). */
+    <span aria-hidden className="csk-ini"
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.42) }}>{ini || "?"}</span>
   );
 }
 

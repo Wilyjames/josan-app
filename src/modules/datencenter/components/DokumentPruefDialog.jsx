@@ -119,7 +119,7 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
             </select></label>
 
           <label className="lbl">{tt("Notiz zur Prüfung")}
-            <textarea className="inp" rows={3} data-testid="pruef-notiz" value={notiz}
+            <textarea className="inp ta" rows={3} data-testid="pruef-notiz" value={notiz}
               placeholder={tt("z. B. Verlängerung angefordert")}
               onChange={(e) => setNotiz(e.target.value)} /></label>
 

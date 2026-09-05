@@ -13,6 +13,10 @@
 //      belegungen: [{ maId, name, von, bis }] }   — périodes d'occupation
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
+// 05.09.2026 · S98 — `bettKonfliktSatz` est la phrase de l'ÉCRAN : elle se dit
+// dans la langue du lecteur. Les autres logic.js du dépôt (abschluss,
+// kraftstoff, notifications) importent déjà `tt` pour la même raison.
+import { tt } from "../../i18n.js";
 import { isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 
@@ -88,6 +92,85 @@ export function bettKonflikte(u, kandidat, { ausser = null } = {}) {
       ...(ueberlappungZeitraum(b, kandidat) || { von: b.von, bis: b.bis || "" }) }));
 }
 
+// ============================================================
+//  05.09.2026 · S53 — LE MÊME HOMME DANS DEUX MAISONS, ET PAS UN MOT.
+//
+//  Mesuré à l'écran (S53, « Das Bett folgt dem Plan ») : deux têtes logées
+//  au Lindenweg 14→30.09 sont einquartiert à la Rosenstraße 14→18.09. Les
+//  DEUX cartes les listent, les mêmes nuits, et l'application ne dit RIEN —
+//  ni au geste, ni sur la ligne, ni au Verlauf, ni à la cloche. Deux loyers
+//  pour un seul corps, cinq nuits durant. Le mesureur a dû se demander si le
+//  défaut venait de son geste : rien à l'écran ne tranchait.
+//
+//  La maison connaît pourtant la règle : `tagSetzen` (repository.js) la
+//  porte noir sur blanc — « choisir un logement ferme proprement la période
+//  couvrante d'un AUTRE logement (l'homme a déménagé) ». La porte
+//  jour-par-jour de l'Einsatztabelle déménage ; le formulaire
+//  « einquartieren » de la carte, lui, empilait en silence.
+//
+//  RÈGLE 15 TENUE (Wilfrid, 04.09) : ALERTE, JAMAIS BLOCAGE. On n'invente
+//  pas un refus — l'homme dort quelque part ce soir, et une porte qui dit
+//  non à 23 h fait saisir le séjour nulle part. On écrit le séjour, et on
+//  DIT le fait, exactement comme `bettKonflikte` le fait pour un lit.
+//
+//  Différence avec `bettKonflikte` : celui-ci ne regarde qu'UNE maison et
+//  exige un lit nommé. Ici, la PERSONNE est la clé (`maId` d'abord, sinon le
+//  nom normalisé — `gleicherName`, comme partout dans le module depuis le
+//  n°319), et on regarde TOUTES les autres maisons.
+// ============================================================
+
+/** Est-ce la même tête ? `maId` quand les deux l'ont, sinon le nom normalisé
+ *  — la même autorité que `belegen` (n°319) et `tagSetzen`. */
+export function selbeKopf(a, b) {
+  if (!a || !b) return false;
+  if (a.maId && b.maId) return a.maId === b.maId;
+  return !!clean(a.name) && gleicherName(a.name, b.name);
+}
+
+/** LES SÉJOURS DE LA MÊME TÊTE DANS UNE AUTRE MAISON, LES MÊMES NUITS.
+ *  Rend une liste (jamais une exception) : c'est un AVERTISSEMENT, pas un
+ *  refus — règle 15. `ausserHaus` est la maison où l'on écrit ; `ausser`
+ *  l'occupation qu'on modifie (elle ne se heurte pas elle-même). */
+export function hausKonflikte(unterkuenfte = [], kandidat = null,
+  { ausserHaus = null, ausser = null } = {}) {
+  if (!kandidat || !kandidat.von) return [];
+  const treffer = [];
+  for (const u of unterkuenfte || []) {
+    if (!u || u.id === ausserHaus) continue;
+    for (const b of u.belegungen || []) {
+      if (!b || b.id === ausser) continue;
+      if (!selbeKopf(b, kandidat)) continue;
+      if (!belegungenUeberlappen(b, kandidat)) continue;
+      treffer.push({ unterkunftId: u.id, haus: u.name || "—", belegungId: b.id,
+        wer: b.name || b.maId || "—", bett: clean(b.bett) || "",
+        ...(ueberlappungZeitraum(b, kandidat) || { von: b.von, bis: b.bis || "" }) });
+    }
+  }
+  return treffer;
+}
+
+/** La phrase de la MAISON (Verlauf, cloche) : « Lindenweg 7 belegt
+ *  2026-09-14–2026-09-18 · P-KETTE-S54-1 ». En allemand, comme toute trace :
+ *  deux lecteurs doivent lire le même fait. */
+export function hausWarnungText(konflikte = []) {
+  const k = (konflikte || []).filter(Boolean);
+  if (!k.length) return "";
+  return k.map((x) => `${x.haus} belegt ${x.von}${x.bis ? "–" + x.bis : "–offen"} · ${x.wer}`)
+    .join(" · ");
+}
+
+/** La MÊME phrase pour l'écran, dans la langue du lecteur (leçon S98 : un
+ *  motif allemand sur un écran français est une signature d'échec). Elle
+ *  nomme les trois choses sans lesquelles l'avertissement ne sert à rien :
+ *  l'autre maison, les nuits communes, et ce que ça coûte. */
+export function hausKonfliktSatz(konflikte = []) {
+  const k = (konflikte || []).filter(Boolean);
+  if (!k.length) return "";
+  return "⚠ " + tt("schläft dieselben Nächte auch hier") + " · "
+    + k.map((x) => `${x.haus} · ${x.von || "?"}–${x.bis || tt("offen")}`).join(" · ")
+    + " — " + tt("zweimal Miete für denselben Kopf");
+}
+
 /** La phrase de l'avertissement, une seule fois écrite : « B3 belegt
  *  2026-09-14–2026-09-18 · Max Mustermann ». Elle NOMME le lit, les nuits et
  *  la personne déjà là — un avertissement qui ne nomme rien ne sert à rien. */
@@ -96,6 +179,30 @@ export function bettWarnungText(bett, konflikte = []) {
   return konflikte
     .map((k) => `${bett} belegt ${k.von}${k.bis ? "–" + k.bis : "–offen"} · ${k.wer}`)
     .join(" · ");
+}
+
+// ============================================================
+//  05.09.2026 · S98 — LA MÊME PHRASE, POUR L'ÉCRAN CETTE FOIS.
+//
+//  `bettWarnungText` est la phrase de la MAISON : elle part au Verlauf et
+//  dans la cloche, en allemand, et elle y reste — une trace ne se traduit
+//  pas, sinon deux lecteurs ne lisent plus le même fait.
+//
+//  Mais Marlène lit son téléphone en français, et S98 le dit noir sur
+//  blanc : « le motif affiché en allemand sur un écran français » est une
+//  signature d'échec. L'écran recompose donc la même phrase à partir des
+//  MÊMES données brutes — un seul mot y est de la langue, et il passe par
+//  `tt()`. Le reste (le lit, les dates, le nom) est de la donnée : elle ne
+//  se traduit pas non plus.
+//
+//  Elle nomme les trois choses sans lesquelles un avertissement ne sert à
+//  rien : le lit, les nuits, et qui dort déjà là.
+// ============================================================
+export function bettKonfliktSatz(bett, konflikte = []) {
+  const k = (konflikte || []).filter(Boolean);
+  if (!k.length) return "";
+  return "⚠ " + (clean(bett) || "—") + " " + tt("schon belegt") + " · "
+    + k.map((x) => `${x.von || "?"}–${x.bis || tt("offen")} · ${x.wer || "—"}`).join(" · ");
 }
 
 // ------------------------------------------------------------
@@ -382,19 +489,60 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
   return funde;
 }
 
-/** Chevauchement : le même Mitarbeiter dans DEUX logements le même jour est
- *  une erreur de saisie qui coûte double — signalée, jamais absorbée. */
-export function doppelBelegungen(unterkuenfte, datum = new Date()) {
-  const heute = tag(datum);
+// ============================================================
+//  05.09.2026 · S53 — LA BANNIÈRE NE VOYAIT QUE CE SOIR.
+//
+//  Cette fonction ne regardait qu'UN jour : `belegungAm(u, heute)`. Le
+//  doublon mesuré en S53 court du 14 au 18.09 ; on l'a créé le 05.09. Neuf
+//  jours durant, la bannière « doppelt » de l'Übersicht restait muette sur
+//  un doublon DÉJÀ ÉCRIT, et elle ne devait s'allumer que le matin du 14 —
+//  quand les deux loyers sont engagés et qu'il est trop tard pour déplacer
+//  quelqu'un. Un avertissement qui n'arrive qu'après la dépense n'avertit
+//  personne.
+//
+//  L'horizon est donc une OPTION, et le jour reste la valeur par défaut :
+//  aucun appelant d'hier ne change de comportement (`bis` absent = `datum`,
+//  exactement l'ancien calcul). L'Übersicht, elle, demande la fenêtre.
+//
+//  Le rendu grandit sans se renier : `orte` reste la liste de noms que
+//  C-10 lit pour retrouver la porte ; `von`/`bis` (les nuits communes) et
+//  `kuenftig` s'ajoutent à côté, pour que la ligne puisse DIRE quand.
+// ============================================================
+
+/** Chevauchement : le même Mitarbeiter dans DEUX logements les mêmes nuits
+ *  est une erreur de saisie qui coûte double — signalée, jamais absorbée.
+ *  `bis` ouvre la fenêtre au-delà du jour (S53) ; sans lui, le jour seul. */
+export function doppelBelegungen(unterkuenfte, datum = new Date(), { bis = "" } = {}) {
+  const von = tag(datum);
+  const ende = tag(bis) || von;
+  const fenster = { von, bis: ende };
   const je = new Map();
   for (const u of unterkuenfte || [])
-    for (const b of belegungAm(u, heute)) {
+    for (const b of (u && u.belegungen) || []) {
+      if (!b || !b.von || !belegungenUeberlappen(b, fenster)) continue;
       const k = b.maId || clean(b.name);
       if (!k) continue;
       (je.get(k) || je.set(k, []).get(k)).push({ unterkunft: u.name, belegung: b });
     }
-  return [...je.entries()].filter(([, l]) => l.length > 1)
-    .map(([ma, orte]) => ({ ma, orte: orte.map((o) => o.unterkunft) }));
+  const funde = [];
+  for (const [ma, liste] of je.entries()) {
+    if (liste.length < 2) continue;
+    // Deux séjours dans la MÊME maison ne sont pas un doublon de loyer —
+    // c'est le lit qui parle alors (`bettKonflikte`), pas la maison.
+    const haeuser = [...new Set(liste.map((o) => o.unterkunft))];
+    if (haeuser.length < 2) continue;
+    // Les nuits réellement communes : la première paire qui se chevauche
+    // donne la fenêtre à nommer. On ne promet pas plus que ce qu'on a lu.
+    let zeitraum = null;
+    for (let i = 0; i < liste.length && !zeitraum; i++)
+      for (let j = i + 1; j < liste.length && !zeitraum; j++)
+        if (liste[i].unterkunft !== liste[j].unterkunft)
+          zeitraum = ueberlappungZeitraum(liste[i].belegung, liste[j].belegung);
+    if (!zeitraum) continue;
+    funde.push({ ma, orte: haeuser, von: zeitraum.von, bis: zeitraum.bis || "",
+      kuenftig: zeitraum.von > von });
+  }
+  return funde;
 }
 
 /** L'Unterkunft du CHANTIER qui a encore une place ce jour-là — pour
@@ -541,6 +689,40 @@ export function zahlungsStand(u, bisMonat, zahlungen = null, vertraege = null) {
     });
   const summeOffen = Math.round(zeilen.reduce((s, z) => s + Math.max(0, z.soll - z.ist), 0) * 100) / 100;
   return { zeilen, summeOffen };
+}
+
+/** ============================================================
+ *  05.09.2026 · S54 (« Teilzahlung, Restsoll und das je Kopf ohne Nenner »)
+ *  — LE RESTE D'UN MOIS, UNE SEULE AUTORITÉ.
+ *
+ *  Le 02.09 la boîte d'encaissement des Verträge a cessé de proposer le
+ *  SOLL ENTIER après un acompte : elle lit `zahlungVorgabe`, le RESTE d'une
+ *  échéance. La MÊME boîte existe sur la carte de la maison
+ *  (UnterkunftHaeuser, « 💶 Zahlung erfassen ») et n'avait jamais appris la
+ *  règle : elle proposait `u.kostenMonat`, le loyer ENTIER, quoi qu'on ait
+ *  déjà versé — la signature d'échec que S54 nomme mot pour mot (« le
+ *  second formulaire repropose 1 600,00 € »).
+ *
+ *  Ici le reste se calcule pour un MOIS (pas pour une échéance) et par la
+ *  seule arithmétique déjà en place : celle de `zahlungsStand`, qui unit le
+ *  Soll du contrat et ce qui est encaissé sur ce mois. Sans ligne (mois
+ *  hors des mois de vie, maison sans contrat), on retombe sur le Soll du
+ *  mois — jamais sur un chiffre inventé. */
+export function restMieteFuerMonat(u, monat, zahlungen = null, vertraege = null) {
+  if (!u || !monat) return 0;
+  const zeile = zahlungsStand(u, monat, zahlungen, vertraege).zeilen.find((z) => z.monat === monat);
+  if (!zeile) return Math.max(0, R2(sollKostenMonat(u, vertraege, monat)));
+  return Math.max(0, R2(zeile.soll - zeile.ist));
+}
+
+/** L'échéance (clé sœur §5D) qui tient un mois donné pour cette maison —
+ *  celle par laquelle un versement COMPTE. `zahlungsStand` ignore un
+ *  paiement legacy posé sur un mois déjà tenu par une échéance (« ce serait
+ *  un doublon ») : un écran qui écrit quand même par la porte legacy
+ *  encaisse de l'argent que plus aucun compteur ne lit. */
+export function faelligkeitFuerMonat(u, monat, zahlungen = null) {
+  if (!u || !monat || !Array.isArray(zahlungen)) return null;
+  return zahlungen.find((z) => z && z.unterkunftId === u.id && z.monat === monat) || null;
 }
 
 export function unterkunftFehler(u) {

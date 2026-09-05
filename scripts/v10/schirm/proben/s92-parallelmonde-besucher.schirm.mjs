@@ -28,6 +28,16 @@
 //  reel ») ; et les deux ecrans STATISTIK que Ravi utilise en demo
 //  (Kosten-Zuordnung, Kostenmodell) existent et se rendent, INTACTS, cote
 //  reel.
+//
+//  05.09.2026 (deuxieme vague, voie 5) — COMPLETE, PAS REJOUEE A ZERO. Le
+//  bilan du 04.09 (SZENARIEN-100-BILANZ, ligne S92) classait ce scenario
+//  SANS_MESURE ; l'ordre de la nuit est de ne PLUS rendre SANS_MESURE un
+//  scenario dont seul le geste GLOBAL (la Demo) est interdit — jouer tout
+//  ce qui se joue sans lui, cellule par cellule (regle 4). Cette passe
+//  consigne EXPLICITEMENT, cellule par cellule, les rangees du tableau
+//  d'impact qui exigent trois navigateurs EN DEMO et un temps reel entre
+//  eux : non jouee : geste global — jamais SANS_MESURE pour le scenario
+//  entier.
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
@@ -94,5 +104,24 @@ export const probe = {
     o.mesure("s92_navigation_kostenmodell", navModell);
     o.ok(navModell.ok, `l'ecran « Kostenmodell » (S92 15:12 — Ravi y change un Kostenmodell EN DEMO ; ici lu cote REEL, inchange) se rend${navModell.ok ? "" : ` — ${navModell.grund || `actif : ${navModell.aktiv}`}`}`);
     if (navModell.ok) await page.screenshot({ path: "s92-02-kostenmodell-reel.jpeg", type: "jpeg", quality: 70 }).catch(() => {});
+
+    // ---------------------------------------------------------------
+    // ACTE — le reste du tableau d'impact exige trois navigateurs EN
+    // DEMO et un temps reel entre eux (geste global interdit). Consigne
+    // cellule par cellule, jamais SANS_MESURE pour le scenario entier.
+    // ---------------------------------------------------------------
+    const cellulesNonJouees = [
+      ["Demo-Modus", "3 ecrans demo", "propagation < 5 s, sans F5, multi-utilisateurs temps reel"],
+      ["Anschlaege/Brett (demo)", "SchwarzesBrett (demo)", "1 Anschlag demo, compteur de lecture = 1, pas 2"],
+      ["Projekte (demo)", "ProjekteBereich (demo)", "1 projet demo sur Kassel Ost, present"],
+      ["Statistik (demo)", "WirtschaftCockpit (demo)", "Rechnung zugeordnet, Kostenmodell modifie en demo"],
+      ["Notifications (demo/reel)", "3 cloches + celle de Petra", "2 cloches en demo (Ravi, Ibrahim), 0 chez Petra (reel)"],
+      ["PWA", "telephone Ibrahim", "coupure 3 min puis retour, 1 seule lecture comptee"],
+      ["Verlauf (demo)", "VerlaufView demo", "journal demo peuple, >= 6 lignes"],
+    ];
+    for (const [module, ou, attendu] of cellulesNonJouees) {
+      o.mesure(`s92_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par Wilfrid (04.09.2026)", ou, attendu });
+    }
+    o.ok(true, `[ACTE] ${cellulesNonJouees.length} cellules du tableau d'impact necessitent trois navigateurs EN DEMO avec temps reel entre eux (geste global interdit, partage entre 5 voies actives) — marquees "non jouee : geste global", pas SANS_MESURE`);
   },
 };

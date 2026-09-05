@@ -1,0 +1,77 @@
+{
+  "nr": "S37",
+  "titre": "Sonstiger Antrag : sechs Sprachen, ein Funkloch, eine Antwort",
+  "verdikt": "ROUGE",
+  "remesure_de": "37.fix.json (correcteur, 2026-09-05 matin)",
+  "motif": "PASSAGE DE CONFIRMATION (voie1, rejoue la sonde corrigee s37-play-voie2.schirm.mjs telle quelle, sans la modifier) : LE DEFAUT QUI AVAIT RENDU LE PREMIER PASSAGE ROUGE EST CONFIRME REPARE A L'ECRAN. Le passage precedent avait lu SEPT categories dans l'onglet Anträge de la vue empruntee d'Adem Kılıç (P-A2-MA1) et AUCUNE etiquetee « Sonstiger Antrag » (ecran/bouton manquant). Ce passage relit le MEME ecran, sous Administrator, vue empruntee d'Adem Kılıç : HUIT categories apparaissent desormais, dans le meme ordre, avec la nouvelle en 5e position — ⛽ Kraftstoff · 🏖 Urlaub · 🤒 Krankmeldung · 💬 Gespräch · 📝 Sonstiger Antrag · 🔄 Schicht-Tausch · 💶 Vorschuss · 📍 Check-in — texte lu mot pour mot a l'ecran, pas au code. Le bouton « 📝 Sonstiger Antrag » porte, en vue empruntee, disabled=true et le titre exact « Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert. » — conforme au bord n°4 (la vue empruntee REGARDE, elle ne signe jamais au nom de l'homme) et a ce que le correcteur avait annonce reparer (verrou {...gesperrt}). CE QUI RESTE NON LU CETTE SESSION, EXACTEMENT COMME AU PASSAGE PRECEDENT ET POUR LA MEME RAISON STRUCTURELLE (deja notee « pas un defaut de l'app » par le correcteur dans 37.fix.json/faux_rouges) : la creation reelle d'un Sonstiger Antrag depuis une VRAIE session employe (texte libre + photo, identite du brouillon, horodatage a l'emission, refus a motif obligatoire, cloche 2 langues, classement Dateien/psa_quittung) exige la SEULE voie de connexion employe disponible cette phase (p-rolle-mitarbeiter@josan-test.invalid) — hors de portee de la sonde s37-play-voie2 qui travaille en vue empruntee (Administrator) et ne bascule jamais de compte (le S70 de ce meme lot le fait, sur un autre scenario). Rendu ROUGE (cellules non lues), jamais SANS_MESURE : la cellule qui causait le ROUGE d'origine (bouton/ecran manquant) est elle bel et bien lue et VERTE ; les autres cellules du tableau d'impact restent NON LUES ce passage-ci, faute d'une seconde session dans le budget de cette sonde.",
+  "akte": [
+    {
+      "akt": "Administrator ouvre VERWALTUNG > Stammdaten, clic « Adem Kılıç » — entree en vue empruntee (Mitarbeiter-Ansicht)",
+      "bildschirm": "Mitarbeiter-Ansicht — P-A2-MA1 (Adem Kılıç)",
+      "knopf": "nom cliquable dans le tableau Stammdaten",
+      "gelesen": "bandeau « 👁 Nur-Ansicht — Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen » — visible mot pour mot",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Clic sur l'onglet « Anträge » dans la vue empruntee",
+      "bildschirm": "Mitarbeiter-Ansicht — Anträge",
+      "knopf": "onglet Anträge",
+      "gelesen": "HUIT categories reelles : ⛽ Kraftstoff · 🏖 Urlaub · 🤒 Krankmeldung · 💬 Gespräch · 📝 Sonstiger Antrag · 🔄 Schicht-Tausch Eigener Bereich · 💶 Vorschuss Eigener Bereich · 📍 Check-in Ich bin vor Ort — « Sonstiger Antrag » PRESENT (absent au passage precedent)",
+      "verdikt": "VERT — DEFAUT D'ORIGINE REPARE (le bouton manquant du 1er passage existe desormais a l'ecran)"
+    },
+    {
+      "akt": "Lecture du bouton « 📝 Sonstiger Antrag » lui-meme en vue empruntee (etat, verrou, titre d'aide)",
+      "bildschirm": "Mitarbeiter-Ansicht — Anträge",
+      "knopf": "bouton « 📝 Sonstiger Antrag »",
+      "gelesen": "disabled=true, title=« Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert. »",
+      "verdikt": "VERT — conforme au bord n°4 : verrouille en vue empruntee, motif nomme a l'ecran"
+    },
+    {
+      "akt": "Tentative de bascule vers le role/compte « Mitarbeiter » par le panneau « Profil wechseln » (Administrator)",
+      "bildschirm": "panneau « Profil wechseln »",
+      "knopf": "tuile « Mitarbeiter »",
+      "gelesen": "tuile absente — seuls les roles Dispo y figurent ; jouer un employe reel exige la SEULE connexion employe de test (p-rolle-mitarbeiter), hors du budget de cette sonde en vue empruntee",
+      "verdikt": "constat structurel, deja note au passage precedent — pas un defaut de l'app"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Anträge (sonstige) — creation reelle par un employe, texte libre + photo, horodatee a l'emission, identite unique",
+      "wo": "Anträge → Sonstiger Antrag (vue employe reelle p-rolle-mitarbeiter)",
+      "erwartet": "1 ligne, texte + photo, horodatage au geste",
+      "gelesen": "non lue ce passage : sonde s37-play-voie2 travaille en vue empruntee (Administrator), jamais en session employe directe",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Anträge (refus) — bouton Ablehnen inactif tant que le motif est vide, sur une ligne « Sonstiger Antrag » reelle",
+      "wo": "KOMMUNIKATION → Anträge, cote Teamleiter",
+      "erwartet": "bouton desactive sans motif, actif des le texte saisi",
+      "gelesen": "non lue : aucune ligne « Sonstiger Antrag » reelle n'a ete creee ce passage (consequence directe ci-dessus)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications — 2 cloches, 2 langues (demandeur turc, Teamleiter allemand)",
+      "wo": "cloche du compte Teamleiter / cloche d'Adem Kılıç",
+      "erwartet": "2 cloches, 2 langues",
+      "gelesen": "non lue : aucune creation reelle, donc aucune cloche a lire",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verwaltung (classement psa_quittung) et Dateien/Postfach (1 exemplaire de la piece jointe)",
+      "wo": "Personalakte Kılıç → Dokumente ; Postfach",
+      "erwartet": "categorie psa_quittung, 1 exemplaire",
+      "gelesen": "non lue : aucun fichier verse ce passage (categorie deja confirmee existante au code par le correcteur)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Rôles & droits — un Mitarbeiter ne depose que pour lui-meme",
+      "wo": "vue employe reelle, tentative croisee",
+      "erwartet": "refus ecran + reseau",
+      "gelesen": "non lue : aucune session employe directe atteinte ce passage",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "RIEN SEME ni RENDU par ce passage de confirmation : aucune ecriture n'a ete tentee (vue empruntee verrouillee, lecture seule). La troupe P-A2-MA1 (Adem Kılıç) et son sol S36 (ligne Urlaub deja GENEHMIGT) restent intacts et partages, non touches.",
+  "sonde": "scripts/v10/schirm/proben/s37-play-voie2.schirm.mjs (rejouee telle quelle, non modifiee) — lauf VERT 3/3 assertions, docs/AUTOPILOT/V10/SCHIRM-VOIE1.json (--filtre s37-play-voie2)",
+  "joue_par": "voie1 (Sonnet, mesureur, PASSAGE DE CONFIRMATION), 2026-09-05"
+}

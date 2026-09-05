@@ -9,7 +9,9 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, gleicherName } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
-import { unterkunftRepository } from "../repository.js";
+// 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
+// échéance (§5D) tient le mois, le versement entre par elle.
+import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -37,7 +39,17 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
-  bettenListe } from "../logic.js";
+  bettenListe,
+  // 05.09.2026 · S98 — la colonne 🛏 lit le conflit de la MÊME autorité que
+  // le repository, et le DIT avec la même phrase : une seule définition du
+  // chevauchement, une seule façon de le raconter à l'écran.
+  bettKonflikte, bettKonfliktSatz,
+  // 05.09.2026 · S53 — et la MÊME question une maison plus loin : la tête
+  // dort-elle déjà ailleurs ces nuits-là ? Deux loyers pour un corps.
+  hausKonflikte, hausKonfliktSatz,
+  // 05.09.2026 · S54 — le RESTE du mois et l'échéance qui le tient : la
+  // boîte d'encaissement de la carte ne fait plus d'arithmétique à elle.
+  restMieteFuerMonat, faelligkeitFuerMonat } from "../logic.js";
 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
@@ -230,13 +242,51 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           bis: beleg.bis || "", bett: beleg.bett || "" } });
       setBeleg(null);
       const k = auswirkungen.find((a) => a.was === "kosten");
-      toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
+      // ============================================================
+      //  05.09.2026 · S98 — LE MÊME TOAST POUR DEUX GESTES OPPOSÉS.
+      //
+      //  Mesuré à l'écran : B1 donné à Marlène (14→18.09), puis LE MÊME B1,
+      //  LES MÊMES nuits, donné à Ibrahim — « Belegt ✓ · … », mot pour mot
+      //  le même toast, pas un mot du conflit. Le repository écrivait
+      //  pourtant sa ligne de Verlauf et sonnait le profil Unterkunft depuis
+      //  le 04.09 (décision C1) : c'est l'ÉCRAN qui avalait le fait. Un
+      //  avertissement que l'auteur du geste ne voit pas ne l'avertit pas.
+      //
+      //  Règle 15 (Wilfrid, 04.09) tenue : ALERTE, JAMAIS BLOCAGE. Le séjour
+      //  est écrit, il n'est pas refusé — on le DIT, en `warn`, pour que les
+      //  deux gestes cessent de se ressembler.
+      // ============================================================
+      const dbl = auswirkungen.find((a) => a.was === "bett_doppelt");
+      // ============================================================
+      //  05.09.2026 · S53 — LE DOUBLE LOYER, DIT AU GESTE.
+      //
+      //  Mesuré à l'écran : deux têtes einquartiert à la Rosenstraße
+      //  14→18.09 alors qu'elles occupent le Lindenweg 14→30.09. Toast
+      //  « Belegt ✓ », rien d'autre — et le mesureur a dû se demander si le
+      //  doublon venait de SON geste : l'écran ne tranchait pas.
+      //
+      //  La maison doublée passe AVANT le lit doublé : elle coûte un loyer
+      //  entier là où l'autre coûte une place. Règle 15 — on le DIT, on
+      //  n'a rien refusé : le séjour est écrit.
+      // ============================================================
+      const hdbl = auswirkungen.find((a) => a.was === "haus_doppelt");
+      if (hdbl) toast && toast(hausKonfliktSatz(hdbl.konflikte), "warn");
+      else if (dbl) toast && toast(bettKonfliktSatz(dbl.bett, dbl.konflikte), "warn");
+      else toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const periodeSetzen = async (u, b, feld, wert) => {
     try {
-      await unterkunftRepository.belegungAendern(u.id, b.id, { [feld]: wert }, akteur);
-      toast && toast(tt("Periode angepasst ✓"));
+      // S98 : déplacer les dates peut créer le même chevauchement que la
+      // saisie initiale — même phrase, même absence de refus (règle 15).
+      const nb = await unterkunftRepository.belegungAendern(u.id, b.id, { [feld]: wert }, akteur);
+      // S53 : c'est ICI que le déplacement se termine — on borne le séjour
+      // d'ici après avoir logé là-bas. Tant que les deux se chevauchent,
+      // l'écran le dit ; dès que le `bis` recule, le toast redevient neutre
+      // et la cloche part (repository) : l'avis meurt avec son problème.
+      if (nb && nb.hausWarnung) toast && toast(hausKonfliktSatz(nb.hausKonflikte), "warn");
+      else if (nb && nb.bettWarnung) toast && toast(bettKonfliktSatz(nb.bett, nb.bettKonflikte), "warn");
+      else toast && toast(tt("Periode angepasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   // n°176 — la correction. `aendern` valide, préserve occupations et
@@ -260,9 +310,29 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
+  // ============================================================
+  //  05.09.2026 · S54 — LA CARTE ENCAISSAIT DANS UN COMPTEUR QUE
+  //  PERSONNE NE LIT.
+  //
+  //  `zahlungsStand` ignore un paiement legacy posé sur un mois DÉJÀ tenu
+  //  par une échéance (§5D) — « ce serait un doublon ». Or cette boîte
+  //  écrivait toujours par la porte legacy : 900,00 € encaissés sur un mois
+  //  planifié faisaient une pastille, et le tableau du dessous continuait
+  //  d'annoncer le mois OFFEN au Soll entier. De l'argent reçu, tracé au
+  //  Verlauf, et invisible de tous les compteurs — jusqu'au second
+  //  versement du même loyer.
+  //
+  //  Le geste ne change pas, sa porte oui : quand une échéance tient le
+  //  mois, le versement entre par elle (`erfassen` AJOUTE, l'acompte fait
+  //  un Teilbezahlt, le solde un Bezahlt). Sans échéance, la porte legacy
+  //  reste — une maison sans plan doit pouvoir encaisser.
+  // ============================================================
   const zahlungSpeichern = async () => {
     try {
-      await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,
+      const haus = unterkuenfte.find((x) => x.id === zahlung.unterkunftId);
+      const faellig = faelligkeitFuerMonat(haus, zahlung.monat, zahlungen);
+      if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id, { betrag: +zahlung.betrag }, akteur);
+      else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,
         { monat: zahlung.monat, betrag: zahlung.betrag }, akteur);
       setZahlung(null);
       toast && toast(tt("Zahlung erfasst ✓"));
@@ -362,8 +432,23 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               {/* ---- Occupations : périodes RÉGLABLES, noms libres ---- */}
               {(u.belegungen || []).length > 0 &&
                 <div className="table-scroll" style={{ marginTop: 8 }}>
-                <table className="tbl"><thead><tr>
-                  <th>{tt("Wer")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th className="no-print" />
+                {/* ============================================================
+                    05.09.2026 · S98 — LE LIT ÉTAIT ÉCRIT ET NULLE PART LU.
+                    `belegen` enregistre `bett` depuis le 04.09 (décision C1)
+                    et le formulaire au-dessus le demande — mais AUCUNE
+                    colonne ne le rendait. Mesuré à l'écran : deux séjours sur
+                    le même B1, mêmes nuits, et la carte n'en montrait pas la
+                    trace une fois le toast évanoui. Le toast dure 2,6 s ; le
+                    conflit dure cinq nuits. Il se lit donc ICI, après F5,
+                    pour qui rouvre la carte trois jours plus tard.
+                    ============================================================ */}
+                {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — CINQ
+                    COLONNES DONT DEUX CHAMPS DE DATE DANS UNE CARTE DE
+                    350 px. Le sejour devient une carte par occupant sous
+                    620 px (`.tbl-karten`), chaque cellule nommee par son
+                    `data-label` ; au bureau le tableau ne bouge pas. */}
+                <table className="tbl tbl-karten"><thead><tr>
+                  <th>{tt("Wer")}</th><th>{tt("Bett")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th className="no-print" />
                 </tr></thead><tbody>
                   {/* ============================================================
                       04.09.2026, constructeur R6 — LES QUATRE ÉCRITURES QUI
@@ -384,12 +469,44 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       ============================================================ */}
                   {u.belegungen.map((b) => (
                     <tr key={b.id}>
-                      <td className="b">{b.name || b.maId}</td>
-                      <td>{darfIchSchreiben
+                      {/* ============================================================
+                          05.09.2026 · S53 — LE DOUBLON QUI SURVIT AU TOAST.
+                          Le toast dure 2,6 s ; le double loyer dure cinq
+                          nuits. Mesuré à l'écran : les deux cartes listaient
+                          les mêmes têtes, les mêmes nuits, et AUCUNE des
+                          deux ne le disait. Il se lit donc ICI, après F5,
+                          pour qui rouvre la carte trois jours plus tard —
+                          exactement la leçon de la colonne 🛏 (S98).
+                          ============================================================ */}
+                      <td className="b" data-label={tt("Wer")} data-testid={"uk-haus-zeile-" + b.id}>
+                        {b.name || b.maId}
+                        {(() => {
+                          const hk = hausKonflikte(unterkuenfte, b, { ausserHaus: u.id, ausser: b.id });
+                          return hk.length
+                            ? <span className="wchip red" style={{ marginLeft: 6 }}
+                              title={hausKonfliktSatz(hk)}>
+                              ⚠ {tt("auch")} {hk.map((x) => x.haus).join(" · ")}</span>
+                            : null;
+                        })()}</td>
+                      {/* S98 : le lit, et la puce rouge quand quelqu'un
+                          d'autre y dort les mêmes nuits. Règle 15 — on le
+                          MONTRE, la ligne reste. */}
+                      {/* `uk-bett-<unterkunftId>` est deja pris par le select
+                          du formulaire (l.600) — la LIGNE porte son propre nom. */}
+                      <td data-label={tt("Bett")} data-testid={"uk-bett-zeile-" + b.id}>{b.bett
+                        ? (() => {
+                          const kf = bettKonflikte(u, b, { ausser: b.id });
+                          return kf.length
+                            ? <span className="wchip red" title={bettKonfliktSatz(b.bett, kf)}>
+                              🛏 {b.bett} · ⚠ {kf.length} {tt("doppelt")}</span>
+                            : <span className="tnum">🛏 {b.bett}</span>;
+                        })()
+                        : <span className="dim">—</span>}</td>
+                      <td data-label={tt("von")}>{darfIchSchreiben
                         ? <DatumFeld className="inp cell" defaultValue={b.von}
                           onBlur={(e) => e.target.value !== b.von && periodeSetzen(u, b, "von", e.target.value)} />
                         : <span className="tnum">{b.von || "—"}</span>}</td>
-                      <td>{darfIchSchreiben
+                      <td data-label={tt("bis")}>{darfIchSchreiben
                         ? <DatumFeld className="inp cell" defaultValue={b.bis || ""}
                           title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
@@ -465,7 +582,21 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   ✏️ {tt("Ändern")}</button>
                 <button className="btn-ghost sm" onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" })}>
                   + {tt("einquartieren")}</button>
-                <button className="btn-ghost sm" onClick={() => setZahlung({ unterkunftId: u.id, monat: monthKey(new Date()), betrag: u.kostenMonat || "" })}>
+                {/* 05.09.2026 · S54 — LA BOÎTE PROPOSE LE RESTE, PLUS JAMAIS
+                    LE LOYER ENTIER. Elle offrait `u.kostenMonat` : un mois
+                    déjà réglé à 900,00 € sur 1 600,00 € reproposait 1 600,00 €
+                    — la signature d'échec nommée par S54, et le même défaut
+                    que la boîte des Verträge a perdu le 02.09. Le reste vient
+                    de `restMieteFuerMonat`, la seule autorité (celle de
+                    `zahlungsStand`), et le champ suit le MOIS qu'on choisit. */}
+                <button className="btn-ghost sm"
+                  title={tt("Vorgeschlagen wird der Rest des Monats — nie die ganze Miete")}
+                  onClick={() => { const m = monthKey(new Date());
+                    // Pas de `||` ici : R13 (02.09) a montré qu'il confond
+                    // « rien à payer » (0) et « pas de valeur ». Un mois
+                    // soldé propose 0 — le seul message vrai.
+                    setZahlung({ unterkunftId: u.id, monat: m,
+                      betrag: String(restMieteFuerMonat(u, m, zahlungen, vertraege)) }); }}>
                   💶 {tt("Zahlung erfassen")}</button>
                 <button className="btn-ghost sm" title={tt("Entfernung zur Baustelle automatisch berechnen")}
                   onClick={async () => {
@@ -568,7 +699,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               {zahlung && zahlung.unterkunftId === u.id &&
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <label>{tt("Monat")}
-                    <input className="inp" type="month" value={zahlung.monat} onChange={(e) => setZahlung({ ...zahlung, monat: e.target.value })} /></label>
+                    {/* S54 : changer de mois change le RESTE — le champ suit,
+                        sinon la boîte proposerait le reste d'un autre mois. */}
+                    <input className="inp" type="month" value={zahlung.monat}
+                      onChange={(e) => setZahlung({ ...zahlung, monat: e.target.value,
+                        betrag: String(restMieteFuerMonat(u, e.target.value, zahlungen, vertraege)) })} /></label>
                   <label>{tt("Betrag €")}
                     <input className="inp" type="number" step="0.01" value={zahlung.betrag}
                       onChange={(e) => setZahlung({ ...zahlung, betrag: e.target.value })} /></label>
@@ -579,7 +714,13 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 </div>}
             </div>);
         })}
-        {!unterkuenfte.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Unterkunft angelegt.")}</div>}
+        {/* 05.09.2026, ronde PREMIUM (langue de design §7) — L'ETAT VIDE A UNE
+            FORME. Une phrase grise perdue au milieu du blanc ne dit pas « il
+            n'y a rien ici » : `.empty` (bord tirete, icone, texte centre) le
+            dit. Les mots ne changent pas. */}
+        {!unterkuenfte.length && <div className="empty uk-empty">
+          <span className="empty-ic" aria-hidden="true">🏠</span>
+          {tt("Noch keine Unterkunft angelegt.")}</div>}
 
         {/* ---------- Neue Unterkunft : la grille étiquetée ----------
              A1 (03.09.2026) : creer une maison est une ECRITURE. */}

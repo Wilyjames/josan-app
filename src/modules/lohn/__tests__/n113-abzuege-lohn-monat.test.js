@@ -135,12 +135,28 @@ describe("n°113 bis · les cinq sorties disent la même chose", () => {
     expect(somme).toContain("450.12");
   });
 
+  // 05.09.2026 · S52 — MÊME DOCTRINE, LUE SUR LES LIGNES QU'ELLE PRODUIT.
+  // Le n°113 garde ceci : « sans cette ligne, le Steuerberater fait virer le
+  // brut entier » — la retenue PART, en NÉGATIF, sous la Lohnart 2000. Rien
+  // n'y touche. Ce qui a changé, c'est que trois décisions distinctes
+  // (150,00 € · 300,00 € · 0,12 €) ne se fondent plus en un seul montant sans
+  // motif : S52 l'exige en toutes lettres (« deux transactions, deux motifs,
+  // jamais fondues en une »). Le banc mesure donc CE QUI COMPTE — que TOUT
+  // l'argent retenu sorte, en négatif, à l'euro près — au lieu de la forme
+  // incidente qu'avait le fichier le 13.08. Le total est plus fort ici qu'une
+  // ligne unique : il tient quel que soit le nombre de retenues du mois.
   it("⑪ le DATEV emporte la retenue, en négatif, sous sa propre Lohnart", () => {
-    const z = datevZeilen(lauf(), { mitarbeiter: [] })
-      .find((x) => x.lohnart === 2000 && x.name === "FINALTEST-MA-01");
-    expect(z, "sans cette ligne, le Steuerberater fait virer le brut entier").toBeTruthy();
-    expect(z.betrag).toBe(-450.12);
-    expect(csvDatev(lauf(), { mitarbeiter: [] })).toContain("-450.12");
+    const zs = datevZeilen(lauf(), { mitarbeiter: [] })
+      .filter((x) => x.lohnart === 2000 && x.name === "FINALTEST-MA-01");
+    expect(zs.length, "sans ces lignes, le Steuerberater fait virer le brut entier").toBeGreaterThan(0);
+    for (const z of zs) expect(z.betrag, "un montant RETIRÉ est négatif").toBeLessThan(0);
+    const somme = Math.round(zs.reduce((s, z) => s + z.betrag, 0) * 100) / 100;
+    expect(somme).toBe(-450.12);
+    // Les trois décisions du cas mesuré, chacune dans le fichier.
+    const csv = csvDatev(lauf(), { mitarbeiter: [] });
+    expect(csv).toContain("-150.00");
+    expect(csv).toContain("-300.00");
+    expect(csv).toContain("-0.12");
   });
 
   it("⑫ aucune ligne DATEV pour qui n'a rien à rendre — pas de zéros à relire", () => {

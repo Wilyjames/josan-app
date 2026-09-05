@@ -48,7 +48,18 @@ import { getFehler, clearFehler, DIAG_MAX } from "../errorLog.js";
 import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
   letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen,
   // 04.09.2026 — une restauration s'annule : la photo d'avant, et le retour.
-  vorWiederherstellungBackup, letzteWiederherstellungRueckgaengig } from "../../../lib/backup.js";
+  vorWiederherstellungBackup, letzteWiederherstellungRueckgaengig,
+  // 05.09.2026, S94 — la coupure d'une restauration se DIT encore après le toast.
+  abgebrocheneWiederherstellung, wiederherstellungAbbruchQuittieren,
+  // 05.09.2026, S13 — le point de restauration posé avant la réouverture d'un
+  // mois de paie clos : le geste avait un filet neuf, il lui fallait un lecteur.
+  vorMonatOeffnenBackup,
+  // 05.09.2026, S93 — un refus de restauration laisse sa ligne, comme les gestes
+  // qui aboutissent : « aucune trace des refus dans le Verlauf » est une des
+  // signatures d'échec nommées par le scénario.
+  backupAbgelehnt,
+  // 05.09.2026, S100 — la DATE de la dernière photo volontaire, lue au Verlauf.
+  letzteBackupSpur } from "../../../lib/backup.js";
 import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
 import {
   STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
@@ -145,7 +156,7 @@ function AutoPruefung({ befunde }) {
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss.")}</div>
-        <div className="kf-liste" style={{ marginTop: 10 }}>
+        <div className="kf-liste dg-liste">
           {befunde.befunde.map((b) => (
             <div key={b.pruefung}
               className={"kf-item " + (b.schwere === "fehler" ? "rot"
@@ -167,7 +178,7 @@ function AutoPruefung({ befunde }) {
               </div>
               {b.aktion && <div className="kf-item-z"><span>→ {tt(b.aktion)}</span></div>}
               {detail === b.pruefung && (
-                <div className="kf-item-g" style={{ maxHeight: 180, overflow: "auto" }}>
+                <div className="kf-item-g dg-log">
                   {b.betroffen.slice(0, 50).map((x, i) => <div key={i} className="fns">{x}</div>)}
                   {b.betroffen.length > 50 && (
                     <div className="fns">… {b.betroffen.length - 50} {tt("weitere")}</div>
@@ -178,11 +189,11 @@ function AutoPruefung({ befunde }) {
           ))}
         </div>
         {befunde.nichtGeprueft.length > 0 && (
-          <div className="hint" style={{ marginTop: 8 }}>
+          <div className="hint dg-teil">
             ⓘ {tt("Nicht geprüft (keine Daten geladen)")}: {befunde.nichtGeprueft.join(", ")}
           </div>
         )}
-        <div className="kf-item-z" style={{ marginTop: 8 }}><span className="fns">{tt(plan.text)}</span></div>
+        <div className="kf-item-z dg-teil"><span className="fns">{tt(plan.text)}</span></div>
       </div>
     </section>
   );
@@ -194,8 +205,27 @@ export default function DiagnoseView(props) {
   // L'etat d'AVANT la derniere restauration — tant qu'il existe, le retour est
   // offert. Sans lui, `Aus Datei wiederherstellen` etait une porte a sens unique.
   const [vorWh,setVorWh]=useState(null);
+  // 05.09.2026, S94 — LA COUPURE QUI SURVIT AU TOAST. Une restauration coupee
+  // (disque plein, collision) laisse la maison a moitie restauree : le toast
+  // d'erreur s'efface en quelques secondes et un F5 ne trouvait plus rien qui
+  // le dise. Le bandeau ci-dessous la rend tant qu'aucune restauration n'a
+  // abouti (lib/backup.js, WIEDERHERSTELLUNG_ABBRUCH_KEY).
+  const [whAbbruch,setWhAbbruch]=useState(null);
+  // 05.09.2026, S100 — LA PHOTO VOLONTAIRE ET SA DATE. Le tableau d'impact du
+  // scenario lit ici « la DATE de la photo A, pas la clé » : la trace du geste
+  // existait au Verlauf depuis la ronde ABC, elle n'avait pas de lecteur
+  // (lib/backup.js `letzteBackupSpur`). Rien n'est écrit — on relit.
+  const [letztesBk,setLetztesBk]=useState(null);
+  // 05.09.2026, S13 — LE FILET DE LA RÉOUVERTURE D'UN MOIS CLOS. Le dépôt
+  // photographie désormais la maison avant de rouvrir un mois de paie
+  // (abschluss/repository.js → `monatOeffnenSicherung`) ; sans cette ligne, le
+  // point de restauration existerait sans que personne puisse le dater ni y
+  // revenir — exactement le défaut que le scénario nomme.
+  const [vorMonat,setVorMonat]=useState(null);
   useEffect(()=>{dashboardResetAudit().then(setResetAudit);letztesResetBackup().then(setResetBackup);
-    vorWiederherstellungBackup().then(setVorWh);},[]);
+    vorWiederherstellungBackup().then(setVorWh);abgebrocheneWiederherstellung().then(setWhAbbruch);
+    vorMonatOeffnenBackup().then(setVorMonat).catch(()=>{});
+    letzteBackupSpur().then(setLetztesBk).catch(()=>{});},[]);
   const { week, lnState, mitarbeiter, antraege, toast } = props;
   const [bump, setBump] = useState(0);
 
@@ -398,7 +428,12 @@ export default function DiagnoseView(props) {
     // 04.09.2026, ronde ABC — le geste NOMME celui qui l'a fait : une copie
     // complète de l'entreprise sort de l'app, sa ligne de Verlauf et la cloche
     // de la chefin ont besoin d'un être humain (lib/backup.js `backupSpur`).
-    try { const bk = await backupHerunterladen({ wer: adminName() }); toast && toast("✓ " + tt("Backup erstellt") + " (" + bk.schluessel + " " + tt("Einträge") + ")"); }
+    try { const bk = await backupHerunterladen({ wer: adminName() }); toast && toast("✓ " + tt("Backup erstellt") + " (" + bk.schluessel + " " + tt("Einträge") + ")");
+      // 05.09.2026, S100 — LE TOAST N'EST PAS UNE PREUVE : il s'éteint. La
+      // ligne durable de la carte se relit tout de suite après le geste, pour
+      // que l'écran garde ce que le toast emporte (mesure : toast relu vide
+      // 1,8 s après le clic, verdict « inconcluant »).
+      letzteBackupSpur().then(setLetztesBk).catch(() => {}); }
     catch (e) { toast && toast(tt("Backup fehlgeschlagen") + ": " + e.message, "err"); }
     finally { setBkBusy(false); }
   };
@@ -409,7 +444,13 @@ export default function DiagnoseView(props) {
     const reader = new FileReader();
     reader.onload = async () => {
       let obj;
-      try { obj = JSON.parse(reader.result); } catch { toast && toast(tt("Datei ist kein gültiges JSON."), "err"); return; }
+      try { obj = JSON.parse(reader.result); }
+      catch {
+        // 05.09.2026, S93 — même un fichier ILLISIBLE laisse sa ligne : c'est
+        // toujours quelqu'un qui a présenté quelque chose à la porte d'entrée.
+        await backupAbgelehnt({ grund: "Datei ist kein gültiges JSON.", datei: f.name, wer: adminName() });
+        toast && toast(tt("Datei ist kein gültiges JSON."), "err"); return;
+      }
       // 04.09.2026, ronde ABC — LA PORTE MANUELLE PÈSE CE QU'ON LUI DONNE.
       // C'est ICI, et ici seulement, qu'un fichier INCONNU entre dans l'app :
       // une photo bien formée et parfaitement vide passait toutes les
@@ -418,17 +459,31 @@ export default function DiagnoseView(props) {
       // internes (filet du reset, annulation d'une restauration) ne pèsent
       // pas : leur devoir est de rendre l'instant d'avant, fût-il maigre.
       const fehler = backupPruefen(obj, { leerVerbieten: true });
-      if (fehler) { toast && toast(tt(fehler), "err"); return; }
+      // 05.09.2026, S93 — LE REFUS LAISSE SA LIGNE. Le toast s'éteint ; la
+      // tentative, elle, doit se relire dans le Verlauf (« 3 refus » du tableau
+      // d'impact). La trace n'écrit AUCUNE donnée de la maison : la cellule
+      // « Speicher : 0 écriture pendant les 3 refus » reste vraie.
+      if (fehler) {
+        await backupAbgelehnt({ grund: fehler, datei: f.name, wer: adminName(), obj });
+        toast && toast(tt(fehler), "err"); return;
+      }
       if (!await frage({ titel: tt("Backup wiederherstellen?"),
         text: tt("Backup vom") + " " + (obj.erstelltAm ? new Date(obj.erstelltAm).toLocaleString() : "?"),
         details: tt("Bestehende Daten werden überschrieben."),
         wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
       setBkBusy(true);
       try {
-        const r = await backupWiederherstellen(obj);
+        // S94 : le geste NOMME celui qui l'a fait — meme source que le bouton
+        // voisin (`adminName`), pour la ligne de Verlauf et pour la cloche.
+        const r = await backupWiederherstellen(obj, { wer: adminName() });
+        setWhAbbruch(null);
         toast && toast("✓ " + tt("Wiederhergestellt") + " (" + r.geschrieben + " " + tt("Einträge") + ", " + r.wochen + " " + tt("Wochen") + ") — " + tt("App wird neu geladen …"));
         setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
-      } catch (e) { toast && toast(tt("Wiederherstellung fehlgeschlagen") + ": " + e.message, "err"); }
+      } catch (e) {
+        toast && toast(tt("Wiederherstellung fehlgeschlagen") + ": " + e.message, "err");
+        // S94 — …et le bandeau prend le relais du toast : il nomme l'etape.
+        try { setWhAbbruch(await abgebrocheneWiederherstellung()); } catch { /* noop */ }
+      }
       finally { setBkBusy(false); }
     };
     reader.readAsText(f);
@@ -505,6 +560,35 @@ export default function DiagnoseView(props) {
     try {
       await letztesResetBackupWiederherstellen();
       toast && toast("✓ " + tt("Stand vor der Zurücksetzung wiederhergestellt — App wird neu geladen …"));
+      setTimeout(()=>window.location.reload(),1200);
+    } catch(e) { toast && toast(tt(e.message),"err"); }
+    finally { setBkBusy(false); }
+  };
+
+  /* ============================================================
+     05.09.2026, S13 — LE RETOUR AVANT LA RÉOUVERTURE D'UN MOIS DE PAIE.
+
+     Le dépôt pose désormais un point de restauration avant de rouvrir un mois
+     clos (abschluss/repository.js). Une photo sans chemin de retour serait la
+     porte à sens unique que le 04.09 a déjà refusée pour la restauration : le
+     bouton est ici, dans la carte où vivent ses deux sœurs, avec la MÊME
+     question (le mot à frapper, la date de la photo, le rechargement dit). */
+  const monatBackupLaden = async () => {
+    if (!vorMonat) return;
+    if (!await frage({ titel: tt("Stand vor der Wiedereröffnung des Monats wiederherstellen?"),
+      gefahr: true,
+      text: tt("Stand vom") + " "
+        + (vorMonat.erstelltAm ? new Date(vorMonat.erstelltAm).toLocaleString() : "?")
+        + (vorMonat.monat ? " · " + vorMonat.monat : "")
+        + (vorMonat.grund ? " · „" + vorMonat.grund + "“" : ""),
+      details: tt("Der gesamte aktuelle Stand wird überschrieben — er wird vorher fotografiert, der Weg zurück bleibt also offen.")
+        + "\n" + tt("Die App wird danach neu geladen."),
+      wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
+    setBkBusy(true);
+    try {
+      const r = await backupWiederherstellen(vorMonat, { wer: adminName() });
+      toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
+        + " (" + r.geschrieben + " " + tt("Einträge") + ")");
       setTimeout(()=>window.location.reload(),1200);
     } catch(e) { toast && toast(tt(e.message),"err"); }
     finally { setBkBusy(false); }
@@ -631,6 +715,20 @@ export default function DiagnoseView(props) {
       // après celle qui promet le filet.
       gefahr: true,
       details: tt("Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN.")
+        // 05.09.2026, S96 — CE QUE LA BOÎTE NE DISAIT PAS DU VERROU DE PAIE.
+        // La liste énumérait ce qui RESTE ; le sort des mois CLOS n'était écrit
+        // nulle part, alors que `KOMPLETT_LEEREN` porte `state:monatsabschluss`
+        // depuis le 03.09 (demo/global.js, « les deux doctrines ») : un mois
+        // fermé, verrouillé, signé, se rouvre par ce bouton. Celui qui tape
+        // WERKSRESET doit le savoir AVANT, pas le découvrir au Lohn-Monat le
+        // lendemain. Même télégramme qu'en pied du panneau `MonatsAbschluss` :
+        // deux écrans, une seule règle, et AUCUN mot neuf — « Monat
+        // geschlossen » et « Monat wieder öffnen » sont traduits dans les cinq
+        // langues depuis ce panneau (n°232, garde `i18n.coverage`). Et pas
+        // « Monat wieder öffnen » : ce libellé est une PORTE, dont trois bancs
+        // du module `abschluss` mesurent l'absence pour dire qu'un profil n'a
+        // pas le droit — une ligne d'explication ne le recopie pas.
+        + "\n" + "🔒 " + tt("Monat geschlossen") + " → " + tt("offen")
         + "\n" + tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")
         + "\n" + tt("Ohne dieses Backup ist der Schritt unwiderruflich.")
         + "\n" + tt("Die App startet danach leer."),
@@ -676,7 +774,24 @@ export default function DiagnoseView(props) {
           </div>
           <div className="drow">
             <span className="b w150">🏭 {tt("Sortie d'usine")}</span>
-            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {WERKSRESET_BACKUP_KEY}</span>
+            {/* 05.09.2026, S96 — LA CARTE MONTRAIT ENCORE LE NOM DE LA CLÉ.
+                Le toast, lui, ne le fait plus depuis le 03.09 : « le toast
+                nomme la DATE de la photo qui fait foi, jamais la clé
+                technique » (lib/resetMeldung.js, R26 ⒜⒢). La même phrase
+                affichée ICI se terminait toujours par `backup:werksreset:latest`
+                — une chaîne qui ne dit rien à personne et qui ne prouve rien :
+                la clé existe même quand aucune photo n'y est. On nomme donc la
+                photo qui S'Y TROUVE (celle d'un reset précédent, celle que la
+                règle « la plus pleine reste » gardera peut-être encore), et
+                « — » quand il n'y en a aucune. `resetBackup` est déjà lu au
+                montage (l.209) et rafraîchi après chaque geste : aucune lecture
+                de plus. La chaîne de LECTURE de la clé reste tenue par
+                `resetStarten` (`sGet(r.backup || WERKSRESET_BACKUP_KEY, …)`).
+                On appelle `tsLabel` DIRECTEMENT, pas le helper `tsOderStrich` :
+                un banc voisin (`lib/__tests__/agenten-zeit-anzeige-der-zeit`)
+                compte ses appels un par un pour surveiller les surfaces qu'il
+                sert. Le tiret est écrit ici, la mesure du voisin reste juste. */}
+            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || "—"}</span>
             <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
               onClick={resetStarten}>{tt("Werksreset ausführen")}</button>
           </div>
@@ -759,16 +874,16 @@ export default function DiagnoseView(props) {
           <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsOderStrich(sync.letzteMessung)}</b></div>
           {/* Bascule tables (23.07) : backfill KV → tables (Phase 1 — Mitarbeiter,
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
-          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+          <div className="kf-lt-akt no-print dg-tools">
             <button className="btn-ghost sm" disabled={bfBusy} onClick={backfillStarten}>
               🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1+2)")}</button>
           </div>
-          {bfErgebnis && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
+          {bfErgebnis && <div className="fns dg-mono">
             ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ")}</div>}
           {/* Levier d'ÉQUIPE (24.07) : lecture kv|tables PAR DOMAINE — app_config
               read_from, appliqué à tous les navigateurs au prochain chargement
               (cache client 5 min). Retour sur KV = rollback immédiat. */}
-          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+          <div className="kf-lt-akt no-print dg-tools">
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfLaden}>
               🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfPruefen}>
@@ -779,18 +894,18 @@ export default function DiagnoseView(props) {
               <button className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(true)}>
                 ✅ {tt("v2-Rollen jetzt setzen")} ({rvPlan.geaendert})</button>}
           </div>
-          {rvPlan && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
+          {rvPlan && <div className="fns dg-mono">
             {rvPlan.simulation ? "🔎 " + tt("Simulation") : "✅ " + tt("Angewendet")} — {rvPlan.geaendert} {tt("Konten")}
             {(rvPlan.plan || []).slice(0, 12).map((z) => (
-              <div key={z.id} style={{ opacity: .85 }}>{z.email || z.id} : {z.von || "—"} → <b>{z.nach}</b></div>
+              <div key={z.id} className="dg-mono-z leise">{z.email || z.id} : {z.von || "—"} → <b>{z.nach}</b></div>
             ))}
           </div>}
-          {rfPruef && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
+          {rfPruef && <div className="fns dg-mono">
             <div>{tt("Konten")}: <b>{rfPruef.konten}</b> · {tt("ohne v2-Rolle")}: <b>{rfPruef.ohneRolleV2}</b> · {tt("MA ohne Verknüpfung")}: <b>{rfPruef.maOhneMitarbeiterLink}</b>
               {rfPruef.multiProfil > 0 && <> · {tt("Multi-Profil")}: <b>{rfPruef.multiProfil}</b></>}</div>
             {/* Décisif : sans le hook « Custom Access Token », profiles.rolle
                 n'atteint jamais le jeton → authorize() faux → écrans vides. */}
-            {rfPruef.jwt && <div style={{ marginTop: 4 }}>
+            {rfPruef.jwt && <div className="dg-mono-z">
               {rfPruef.jwt.hookAktiv
                 ? `✅ ${tt("Token-Rolle")}: ${rfPruef.jwt.userRole}`
                   + ((rfPruef.jwt.userRoles || []).length > 1
@@ -801,28 +916,28 @@ export default function DiagnoseView(props) {
                 planung/kraftstoff dépendent d'un rôle → sans claim user_role
                 (hook désactivé) ils renverraient des listes VIDES malgré des
                 données correctes. notifications/chat : identité seule. */}
-            <div style={{ marginTop: 4 }}>{Object.entries(rfPruef.bereit || {}).map(([d, ok]) => {
+            <div className="dg-mono-z">{Object.entries(rfPruef.bereit || {}).map(([d, ok]) => {
               const braucht = d !== "notifications" && d !== "chat";
               const effektiv = ok && (!braucht || (rfPruef.jwt && rfPruef.jwt.hookAktiv));
               return `${effektiv ? "✅" : "⛔"} ${d}`;
             }).join(" · ")}</div>
-            {rfPruef.ohneRolleV2 > 0 && <div style={{ marginTop: 4, opacity: .8 }}>
+            {rfPruef.ohneRolleV2 > 0 && <div className="dg-mono-z leise">
               {tt("Ohne v2-Rolle")}: {(rfPruef.ohneRolleV2Beispiele || []).join(", ")}</div>}
-            {rfPruef.maOhneMitarbeiterLink > 0 && <div style={{ marginTop: 4, opacity: .8 }}>
+            {rfPruef.maOhneMitarbeiterLink > 0 && <div className="dg-mono-z leise">
               {tt("MA ohne Verknüpfung")}: {(rfPruef.maOhneLinkBeispiele || []).join(", ")}</div>}
           </div>}
           {rfMap && ["planung", "notifications", "chat", "kraftstoff"].map((d) => (
-            <div key={d} className="fns" style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}>
-              <span style={{ minWidth: 104 }}>{d}</span>
-              <button className="btn-ghost sm" disabled={rfBusy}
-                style={(rfMap[d] || "kv") !== "tables" ? { fontWeight: 700 } : undefined}
+            <div key={d} className="fns dg-bereit">
+              <span className="dg-mono-k">{d}</span>
+              <button className={"btn-ghost sm" + ((rfMap[d] || "kv") !== "tables" ? " dg-an" : "")}
+                disabled={rfBusy}
                 onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
-              <button className="btn-ghost sm" disabled={rfBusy}
-                style={rfMap[d] === "tables" ? { fontWeight: 700 } : undefined}
+              <button className={"btn-ghost sm" + (rfMap[d] === "tables" ? " dg-an" : "")}
+                disabled={rfBusy}
                 onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
             </div>
           ))}
-          {rfMap && <div className="fns" style={{ marginTop: 6, opacity: .75 }}>
+          {rfMap && <div className="fns dg-mono leise">
             {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback.")}</div>}
         </StatusKarte>
       </div>
@@ -855,11 +970,18 @@ export default function DiagnoseView(props) {
       {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
         sub="Vollständige Momentaufnahme des gesamten Anwendungsstands (Planung, Stammdaten, alle Bereiche) als JSON-Datei — lokal gespeichert, wird nirgendwohin gesendet. Zum Wiederherstellen die Datei einlesen.">
-        <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 8 }}>
-          <button className="btn-prim" disabled={bkBusy} onClick={backupSpeichern}>⬇ {tt("Backup herunterladen")}</button>
-          <label className={"btn-ghost" + (bkBusy ? " disabled" : "")} style={{ cursor: bkBusy ? "default" : "pointer" }}>
+        <div className="kf-lt-akt dg-tools">
+          {/* 05.09.2026, S100 — LE BOUTON GRISÉ NE DISAIT RIEN. La photo
+              parcourt tout le KV : mesuré, l'écran restait muet pendant la
+              collecte (bouton simplement `disabled`, libellé inchangé) et le
+              relevé pris 1,8 s après le clic ne pouvait rien conclure. Le
+              libellé DIT que ça travaille — le silence prenait la forme d'un
+              bouton mort. */}
+          <button className="btn-prim" disabled={bkBusy} onClick={backupSpeichern}>
+            {bkBusy ? `⏳ ${tt("Backup wird erstellt …")}` : `⬇ ${tt("Backup herunterladen")}`}</button>
+          <label className={"btn-ghost dg-datei-btn" + (bkBusy ? " disabled" : "")}>
             ♻ {tt("Aus Datei wiederherstellen")}
-            <input type="file" accept="application/json,.json" style={{ display: "none" }} disabled={bkBusy} onChange={backupLaden} />
+            <input type="file" accept="application/json,.json" className="dg-datei-in" disabled={bkBusy} onChange={backupLaden} />
           </label>
           {resetBackup && <button className="btn-ghost" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
           {/* 04.09.2026 — LE RETOUR D'UNE RESTAURATION. Elle ecrasait toute
@@ -867,8 +989,83 @@ export default function DiagnoseView(props) {
               mauvais jour, et il n'existait plus aucun chemin en arriere. */}
           {vorWh && <button className="btn-ghost" disabled={bkBusy} onClick={wiederherstellungRueckgaengig}>
             ↩ {tt("Letzte Wiederherstellung rückgängig")}</button>}
+          {/* 05.09.2026, S13 — le mois de paie rouvert a désormais son retour. */}
+          {vorMonat && <button className="btn-ghost" disabled={bkBusy} onClick={monatBackupLaden}>
+            ↶ {tt("Stand vor Monats-Wiedereröffnung wiederherstellen")}</button>}
         </div>
-        <div className="hint" style={{ marginTop: 8 }}>
+        {/* ============================================================
+            05.09.2026, S100 — LA PREUVE QUI RESTE APRÈS LE TOAST.
+
+            Tableau d'impact du scénario, ligne « Backup » : « photo A prise
+            18:05 · où on le lit : DiagnoseView · valeur attendue : la DATE de
+            A affichée, PAS la clé ». L'écran ne portait AUCUNE de ces trois
+            dates : ni celle de la photo qu'un humain a emportée, ni celles
+            des deux photos de secours que les boutons ci-dessus proposent de
+            rendre — on cliquait « restaurer » sans savoir QUEL SOIR on
+            revient. Les dates viennent des photos elles-mêmes et du Verlauf ;
+            aucune clé technique n'est nommée (signature d'échec du scénario :
+            « le toast qui nomme backup:werksreset:latest »).
+            ============================================================ */}
+        <div className="kf-item-z dg-teil">
+          <span>💾 {tt("Letztes Vollbackup heruntergeladen")}: {letztesBk
+            ? `${tsOderStrich(letztesBk.ts)}${letztesBk.wer ? ` · ${letztesBk.wer}` : ""} · ${letztesBk.schluessel} ${tt("Einträge")} · ${letztesBk.wochen} ${tt("Wochen")}`
+            : tt("Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.")}</span>
+          {resetBackup && <span>↶ {tt("Stand vor letztem Reset")}: {tsOderStrich(resetBackup.erstelltAm)}</span>}
+          {vorWh && <span>↩ {tt("Stand vor letzter Wiederherstellung")}: {tsOderStrich(vorWh.erstelltAm)}</span>}
+          {/* S13 : la DATE du point de restauration, le mois qu'il protège et
+              le motif de la réouverture — jamais la clé technique. */}
+          {vorMonat && <span>↶ {tt("Stand vor Monats-Wiedereröffnung")}: {tsOderStrich(vorMonat.erstelltAm)}
+            {vorMonat.monat ? ` · ${vorMonat.monat}` : ""}
+            {vorMonat.wer ? ` · ${vorMonat.wer}` : ""}
+            {vorMonat.grund ? ` · „${vorMonat.grund}“` : ""}</span>}
+        </div>
+        {/* ============================================================
+            05.09.2026, S94 — LE BANDEAU DE LA COUPURE.
+
+            MESURÉ (tableau d'impact S94, cellule « Backup (coupure) » : « la
+            restauration dit où elle s'est arrêtée », lue « bandeau
+            DiagnoseView »). La porte SAVAIT déjà le dire — `backupWiederher-
+            stellen` jette une erreur qui nomme la clé cassée, ce qui est
+            écrit et ce qui reste — mais l'écran n'en faisait qu'un TOAST.
+            Un toast s'efface au bout de quelques secondes ; la maison, elle,
+            reste à moitié restaurée. Un F5 (le geste même du scénario, 10:30)
+            ne trouvait plus rien qui le dise : c'est la signature d'échec
+            « la restauration coupée qui laisse l'écran muet ».
+
+            Le bandeau vit tant que la coupure vit (clé `backup:wiederher-
+            stellung_abbruch`, hors de la photo) : il NOMME l'étape atteinte,
+            dit combien de clés sont écrites et combien restent, et rappelle
+            le geste de reprise — libérer la place, relire LA MÊME photo, la
+            restauration étant idempotente (elle réécrit tout le plan). Une
+            restauration qui aboutit l'efface ; le bouton ne fait qu'accuser
+            LECTURE — il ne répare rien et ne prétend pas le contraire.
+            ============================================================ */}
+        {whAbbruch && (
+          <div className="kf-item rot dg-liste">
+            <div className="kf-item-h">
+              <b className="kf-item-t">⛔ {tt("Wiederherstellung abgebrochen")} — „{whAbbruch.schluessel}"</b>
+              <span className="grow" />
+              <span className="kf-item-d">{tsOderStrich(whAbbruch.ts)}</span>
+            </div>
+            <div className="kf-item-z">
+              <span>{whAbbruch.geschrieben} {tt("von")} {whAbbruch.gesamt} {tt("Schlüsseln geschrieben")}</span>
+              <span>{whAbbruch.verbleibend} {tt("ausstehend")}</span>
+              {whAbbruch.erstelltAm && <span>{tt("Stand vom")} {tsOderStrich(whAbbruch.erstelltAm)}</span>}
+              {whAbbruch.wer && <span>{whAbbruch.wer}</span>}
+            </div>
+            {whAbbruch.meldung && <div className="kf-item-g">{whAbbruch.meldung}</div>}
+            <div className="kf-item-z">
+              <span>→ {tt("Speicherplatz freigeben und dieselbe Datei erneut einlesen — die Wiederherstellung wird vollständig wiederholt.")}</span>
+            </div>
+            <div className="kf-lt-akt">
+              <button className="linkbtn no-print"
+                onClick={async () => { await wiederherstellungAbbruchQuittieren(); setWhAbbruch(null); }}>
+                {tt("Zur Kenntnis genommen")}
+              </button>
+            </div>
+          </div>
+        )}
+        <div className="hint dg-teil">
           ⚠ {tt("Die Wiederherstellung überschreibt den aktuellen Stand. Vorher am besten ein frisches Backup herunterladen.")}
         </div>
       </Sec>
@@ -876,13 +1073,13 @@ export default function DiagnoseView(props) {
       <Sec n="🔐" t="ADMINISTRATOR — DASHBOARDS ZURÜCKSETZEN"
         sub="Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einstellungen, Dispo-Profile, Fahrzeuge, Material-Inventar und QR-Einstellungen bleiben erhalten. Vorher wird automatisch ein Wiederherstellungs-Backup erstellt.">
         <div className="mat-admin-danger">
-          <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:8}}>
+          <div className="kf-lt-akt dg-tools">
             <button className="btn-mini red" disabled={bkBusy} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
             <button className="btn-mini red" disabled={bkBusy} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
             <button className="btn-mini red" disabled={bkBusy} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
             <span className="fns">{tt("Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup wiederherstellen.")}</span>
           </div>
-          {resetAudit.length>0&&<details className="hint" style={{marginTop:9}}><summary>{tt("Protokoll der Zurücksetzungen")} ({resetAudit.length})</summary>
+          {resetAudit.length>0&&<details className="hint dg-teil"><summary>{tt("Protokoll der Zurücksetzungen")} ({resetAudit.length})</summary>
             {resetAudit.slice().reverse().map((a)=><div className="fns" key={a.id}>{tsOderStrich(a.ts)} · <b>{a.wer}</b> · {a.grund} · {a.bereiche} {tt("Bereiche")}</div>)}</details>}
         </div>
       </Sec>

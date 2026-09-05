@@ -12,6 +12,9 @@ export { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUN
 export {
   DOKUMENT_KATEGORIEN, DOKUMENT_STATUS, WARNUNG_STANDARD, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   tageBis, kategorieLabel, istMedizinisch, dokumentStatus, statusInfo,
+  // S22 (05.09.2026) — l'escalier d'échéance : le palier atteint, et la
+  // grammaire du champ « Warnung (Tage vor Ablauf) » du registre.
+  warnStufe, warnungTageParsen, warnungTageText,
   istVoraussetzung, maPlanbar, funktionenVon, nichtPlanbar, laeuftAbListe, dokumenteVon,
   dokumentPruefung, PRUEF_STATUS, PRUEF_LABEL, PRUEF_STICHTAG,
   dokumentFehler, dokumentTypFehler,

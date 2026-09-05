@@ -357,8 +357,14 @@ export default function WirtschaftCockpit({ ctx }) {
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Rot zuerst, dann Orange, dann unvollständige Daten, dann Grün. Jede Zeile öffnet Ursachen, Entscheidungen und Simulation. Die Prognose kann eine heute noch rentable Baustelle rot färben — besser jetzt als bei Projektende.")}</div>
-          <div className="table-scroll" style={{ marginTop: 8 }}>
-            <table className="tbl"><thead><tr>
+          {/* 05.09.2026, langue de design §9.2 — NEUF COLONNES D'ARGENT SUR
+              390 px. Le tableau reste un vrai `table` dans son cadre (la
+              sonde de l'alerte lit toujours `tr[data-baustelle]`, le focus et
+              le halo `.tr-fokus` ne bougent pas) ; sous 620 px la feuille le
+              replie en cartes — une Baustelle, une carte — et chaque cellule
+              porte l'etiquette de sa colonne. */}
+          <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+            <table className="tbl tbl-karten"><thead><tr>
               <th>{tt("Baustelle")}</th><th className="r">{tt("Erlöse")}</th>
               <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis")}</th>
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose")}</th>
@@ -366,26 +372,29 @@ export default function WirtschaftCockpit({ ctx }) {
             </tr></thead><tbody>
               {pilot.rows.map((r) => (
                 <tr key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1}
+                  className="klickbar"
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
-                  <td className="b">{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
-                  <td className="r tnum">{euro(r.erloes)}{r.erloesOffen > 0 &&
+                  <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
+                  <td className="r tnum" data-lbl={tt("Erlöse")}>{euro(r.erloes)}{r.erloesOffen > 0 &&
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
-                  <td className="r tnum">{euro(r.kosten)}</td>
-                  <td className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
-                  <td className="r tnum">{prozent(r.marge)}</td>
-                  <td className="r tnum" title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
+                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
+                  <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
+                  <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
-                  <td><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
+                  <td data-lbl={tt("Status")}><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
                     title={r.status.gruende.join(" · ")}>
                     {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</span></td>
-                  <td className="r tnum">{r.potenzial > 0 ? euro(r.potenzial) : "—"}</td>
-                  <td>{r.entscheidungenOffen
+                  <td className="r tnum" data-lbl={tt("Potenzial")}>{r.potenzial > 0 ? euro(r.potenzial) : "—"}</td>
+                  <td data-lbl={tt("Entscheidung")}>{r.entscheidungenOffen
                     ? <span className="wchip blue">{r.entscheidungenOffen} {tt("offen")}</span>
                     : r.status.stufe === "rot" ? <span className="wchip red">{tt("fehlt")}</span> : "—"}</td>
                 </tr>))}
             </tbody></table>
           </div>
-          {!pilot.rows.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine Baustelle im Zeitraum.")}</div>}
+          {!pilot.rows.length && <div className="empty" style={{ marginTop: 8 }}>
+            <span className="empty-ic" aria-hidden="true">🎛</span>
+            {tt("Keine Baustelle im Zeitraum.")}</div>}
         </div>
       </section>
 
@@ -668,7 +677,9 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 {u.art === "strukturell" && <span className="fns"> · {tt("strukturell")}</span>}
                 {u.unsicher && <span className="fns"> · {tt("Daten unsicher")}</span>}</span>
             </div>))}
-          {!ursachen.length && <div className="hint">{tt("Keine Auffälligkeit gegen vergleichbare Baustellen.")}</div>}
+          {!ursachen.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">🔍</span>
+            {tt("Keine Auffälligkeit gegen vergleichbare Baustellen.")}</div>}
         </div>
       </section>
 
@@ -760,7 +771,9 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               {!darfEntscheiden &&
                 <div className="hint">{tt("Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung.")}</div>}
             </div>))}
-          {!meine.length && <div className="hint">{tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
+          {!meine.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">✅</span>
+            {tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
 
           {neuForm &&
             <div className="fgrid no-print" style={{ marginTop: 8 }}>

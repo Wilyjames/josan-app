@@ -72,7 +72,10 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               <button className="linkbtn no-print" onClick={() => klaeren(p)}>✓ {tt("klären")}</button>
             </div>);
         })}
-        {!offen.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein offenes Problem.")}</div>}
+        {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
+        {!offen.length && <div className="empty fg-empty">
+          <span className="empty-ic" aria-hidden="true">✓</span>
+          {tt("Kein offenes Problem.")}</div>}
         {geklaert.length > 0 && <>
           <div className="ln-panel-t" style={{ marginTop: 12 }}>{tt("Geklärt")} ({geklaert.length})</div>
           {/* ============================================================

@@ -87,7 +87,23 @@ function sichtbareSaetze() {
  *  traductions. La promesse ② tient toujours : le jour où la session les
  *  pose, ce banc EXIGE qu'elles sortent de cette liste. */
   // 04.09.2026 (12 h 50, session) : la dette est PAYEE — les neuf phrases ont leurs cinq langues (ronde ABC). La liste reste, vide.
-  const DETTE_SANS_UEBERSETZUNG = [];
+/** 05.09.2026, correcteur S42 — UNE phrase neuve, NOMMÉE ICI, exactement
+ *  comme la ronde ABC l'a fait le 04.09.
+ *
+ *  Le scénario S42 (« Die Übergabe im Regen ») a montré que le reliquat d'un
+ *  TRANSFERT rentrait au comptoir alors qu'il n'y avait jamais été : deux
+ *  gilets créés de rien. Le reliquat retourne désormais EN LITIGE sur la
+ *  Baustelle source. `annahmeKorrigieren` doit donc pouvoir refuser de
+ *  démentir une réponse dont ce litige a DÉJÀ été soldé par un autre homme
+ *  (Fehlschlag, Storno, annahme) — et un refus de cette maison NOMME sa
+ *  raison. La phrase ci-dessous est cette raison.
+ *
+ *  QUI PAIE : `src/i18n*.js` n'est pas la propriété du correcteur. La phrase
+ *  part en `i18n_manquant` avec ses cinq traductions. La promesse ② tient :
+ *  le jour où la session les pose, ce banc EXIGE qu'elle sorte de la liste. */
+  const DETTE_SANS_UEBERSETZUNG = [
+    "Der strittige Rücklauf auf der Quell-Baustelle wurde bereits verbucht — diese Annahme lässt sich nicht mehr korrigieren",
+  ];
 
 /** Les VINGT-DEUX phrases payees le 03.09 a 16 h — nommees, pesees ci-dessous. */
 const BEZAHLT_16H = [
@@ -176,8 +192,14 @@ describe("R11 · A8 — les six langues du magasin", () => {
     // phrase non nommee rougit toujours (promesse ①, juste au-dessus).
     // 04.09 (12 h 50, session) : les neuf motifs ont recu leurs cinq langues — la dette est PAYEE, le compte exact
     // la garde toujours (une dixieme phrase non nommee rougit par la promesse ①).
-    expect(DETTE_SANS_UEBERSETZUNG, "la dette du 04.09 est payee")
-      .toHaveLength(0);
+    // 05.09.2026, correcteur S42 : UNE phrase entre, nommee juste au-dessus.
+    // Le banc dit lui-meme, deux lignes plus haut, que ZERO n'etait pas la
+    // regle mais une mesure — la regle est que la dette soit NOMMEE et ne
+    // grandisse pas EN SILENCE. Elle est nommee, elle est datee, elle part
+    // en `i18n_manquant` avec ses cinq langues, et une DEUXIEME phrase non
+    // nommee rougirait encore par la promesse ① comme par ce compte-ci.
+    expect(DETTE_SANS_UEBERSETZUNG, "la dette du 04.09 est payee ; celle du 05.09 (S42) est nommee")
+      .toHaveLength(1);
     // Et les vingt-deux payees sont bien des LITTERAUX du module, pas des
     // phrases assemblees : `sichtbareSaetze()` ne lit que des chaines entre
     // guillemets doubles, ou une interpolation `${…}` ne peut pas entrer.

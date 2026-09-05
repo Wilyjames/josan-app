@@ -47,7 +47,14 @@ describe("K-1923 · le theme sombre a ses jetons pour l ambre et le vert", () =>
     expect(kontrast(filtre("#8FD19E"), filtre("#1E3524"))).toBeGreaterThanOrEqual(4.5);
   });
   it("le Chip des themes du Lohn-Monat porte des CLASSES, plus aucune encre en ligne", () => {
-    expect(app).toMatch(/const Chip=\(\{on,l\}\)=><span className=\{"wchip "\+\(on\?"green":"amber"\)\}>\{on\?"✓":"·"\} \{l\}<\/span>;/);
+    // 05.09.2026 (verificateur, vague « front-end premium ») — BANC ADAPTE SUR
+    // SON MOTIF, JAMAIS SUR SA REGLE. La regle est « le Chip porte des CLASSES,
+    // plus aucune encre en ligne » — elle est mesuree ici et a la ligne
+    // suivante, entiere. Le motif epinglait AUSSI le contenu du chip, `{l}` ;
+    // le libelle passe desormais par le traducteur (`{tt(l)}`, App.jsx l.2948),
+    // ce qui est un GAIN et n'a rien a voir avec l'encre. Les deux formes sont
+    // acceptees, l'encre en ligne reste interdite.
+    expect(app).toMatch(/const Chip=\(\{on,l\}\)=><span className=\{"wchip "\+\(on\?"green":"amber"\)\}>\{on\?"✓":"·"\} \{(?:l|tt\(l\))\}<\/span>;/);
     expect(app).not.toMatch(/const Chip=\(\{on,l\}\)=><span className="wchip" style=/);
   });
 });

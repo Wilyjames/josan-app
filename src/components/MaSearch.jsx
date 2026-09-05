@@ -118,8 +118,7 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
           {results.map((r, i) => (
             <button key={i} id={"mas-opt-" + i} role="option" aria-selected={i === aktiv}
               className="team-pill"
-              style={{ textAlign: "left", alignItems: "center", cursor: "pointer",
-                outline: i === aktiv ? `2px solid ${C.prim}` : "none", outlineOffset: 1 }}
+              style={{ textAlign: "left", alignItems: "center", cursor: "pointer" }}
               onMouseEnter={() => setAktiv(i)} onClick={() => waehle(r)}>
               <span style={{ fontSize: "var(--fs-2xl)", marginRight: 8 }}>{r.ic}</span>
               <span style={{ flex: 1, minWidth: 0 }}>

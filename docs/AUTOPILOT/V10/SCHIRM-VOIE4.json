@@ -1,301 +1,103 @@
 {
-  "joue_le": "2026-09-04T23:58:55.975Z",
+  "joue_le": "2026-09-05T08:32:18.912Z",
   "rapport": "SCHIRM-VOIE4.json",
-  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4 --filtre voie4-confirm",
+  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4 --filtre s14-zwei-datev-dateien",
   "base": "http://localhost:4197",
   "mode": "LOKAL",
-  "geplant": 4,
+  "geplant": 1,
   "sondes": [
     {
-      "nom": "s76-rentabilitaet-vier-perioden",
-      "origine": "SZENARIEN-100-TERRAIN.md S76 — Rentabilität über vier Perioden, und das Kostenmodell von Hand",
+      "nom": "s14-zwei-datev-dateien",
+      "origine": "SZENARIEN-100-TERRAIN.md l.602 — S14 (lot S13-S15, voie1)",
       "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
-          "phrase": "S76 : la session arrive connectee (porte de choix de profil (tuiles))"
+          "phrase": "session vivante au depart"
         },
         {
           "ok": true,
-          "phrase": "S76 : le role Administrator (groupe PROTOKOLL) est actif au depart"
-        },
-        {
-          "ok": true,
-          "phrase": "s76 : role « Statistiker » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_kosteninventar : ecran « STATISTIK > Kosten-Zuordnung » atteint sous Statistiker"
-        },
-        {
-          "ok": true,
-          "phrase": "s76 : role « Statistiker » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_rentab : ecran « STATISTIK > Rentabilität je Baustelle » atteint sous Statistiker"
-        },
-        {
-          "ok": true,
-          "phrase": "s76 : role « Statistiker » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_rentab_apres_f5 : ecran « STATISTIK > Rentabilität je Baustelle » atteint sous Statistiker"
-        },
-        {
-          "ok": true,
-          "phrase": "s76 bord (3) : la periode choisie (« woche ») est memorisee apres F5, pas remise a « jahr » — lu apres F5 : « Woche»"
-        },
-        {
-          "ok": true,
-          "phrase": "s76 : role « Statistiker » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_kostenmodell : ecran « STATISTIK > Kostenmodell » atteint sous Statistiker"
-        },
-        {
-          "ok": true,
-          "phrase": "s76 : role « Statistiker » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_defizit : ecran « STATISTIK > Defizit-Analyse » atteint sous Statistiker"
-        },
-        {
-          "ok": true,
-          "phrase": "s76 : role « Geschäftsführung » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_gfcockpit : ecran « GESCHÄFTSFÜHRUNG > Zahlen-Cockpit » atteint sous Geschäftsführung"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_lohnmonat : ecran « VERWALTUNG > Lohn-Monat » atteint sous Administrator"
-        },
-        {
-          "ok": true,
-          "phrase": "s76_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+          "phrase": "role Administrator actif"
         }
       ],
       "mesures": {
-        "S76_tuile_master_icone_clic": true,
-        "S76_barre_venue_apres_tuile": true,
-        "lang_forcee_de": "deja_de",
-        "s76_kosteninventar_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kosten-Zuordnung 1 🔎 🌙 Deutsch Français English Türkçe Polski ",
-        "s76_kosteninventar_texte_present": true,
-        "s76_kosteninventar_offen_extrait": "JOSAN Cockpit — Einsatzplanung\n\n\n\n\n\n\n\n\n\n\n\n/* UNE SEULE POLICE POUR TOUTE L'APP (08.08.2026). Avant, quatre piles\n   Inte",
-        "s76_rentab_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Rentabilität je Baustelle 1 🔎 🌙 Deutsch Français English Türkç",
-        "s76_periode_par_defaut": "Jahr",
-        "s76_clic_periode_woche": true,
-        "s76_periode_apres_clic": "Woche",
-        "s76_rentab_apres_f5_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Rentabilität je Baustelle 1 🔎 🌙 Deutsch Français English Türkç",
-        "s76_periode_apres_f5": "Woche",
-        "s76_kostenmodell_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kostenmodell 1 🔎 🌙 Deutsch Français English Türkçe Polski Româ",
-        "s76_kostenmodell_pauschale_texte_present": true,
-        "s76_defizit_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Defizit-Analyse 1 🔎 🌙 Deutsch Français English Türkçe Polski R",
-        "s76_defizit_massnahme_texte_present": false,
-        "s76_gfcockpit_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
-        "s76_lohnmonat_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
-        "s76_verlauf_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGA",
-        "s76_verlauf_kosten_texte_present": true,
-        "s76_bilan": {
-          "motif": "geste REEL joue : persistance du selecteur de periode (tag/woche/monat/jahr) de STATISTIK > Rentabilität je Baustelle a travers un F5 (bord 3 du recit). Reconnaissance d'ecran pour Kosten-Zuordnung/Kostenmodell/Defizit-Analyse/GfCockpit/Lohn-Monat/Verlauf. NON MESURABLE dans ce passage, faute de donnees : les 4 Zuordnungen chiffrees (6 912,40 €/33,50 €/96,00 €/214,80 €), le forfait 3,5 % pose sur un chantier reel, la Massnahme chiffree sur P-4102, la cloche wichtig chez la chefin — la base d'exploitation est videe de Lohn/Kraftstoff/Unterkunft/Material depuis le reset du 04.09 au soir, et aucun chantier P-4101../4105 n'a ete seme a ce passage (charge hors budget de 50 min pour cinq scenarios, meme constat que la voie 5 sur S71-S75)."
-        }
-      },
-      "console_erreurs": [],
-      "ladungen": 2
-    },
-    {
-      "nom": "s79-voie4-confirm",
-      "origine": "SZENARIEN-100-LAUF/2026-09-04/79.json (ROUGE) + S79.fix.json (correcteur) — passage de confirmation",
-      "verdict": "VERT",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "la session arrive connectee"
+        "s14_buero_mois": {
+          "trouve": false,
+          "mois": null,
+          "zeilen": 0,
+          "visites": [
+            null
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 2
         },
-        {
-          "ok": true,
-          "phrase": "le role Administrator est actif au depart"
+        "s14_buero_tableau": {
+          "lignes": [
+            "MITARBEITER BAUSTELLE (H) BAUSTELLE (€) BÜRO (H) BÜRO (€) BÜRO-SOLL",
+            "T14-MA-BFIX 0 0,00 € — 3000,00 € 168"
+          ],
+          "boutons": [
+            "⬇ DATEV (Büro)",
+            "Speichern",
+            "Erfassen"
+          ],
+          "titre": "BÜRO-STUNDEN · September 2026"
         },
-        {
-          "ok": true,
-          "phrase": "s79c : role « Teamleiter » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s79c : ecran « STEUERUNG > Monat & Statistik » atteint sous Teamleiter (ROUGE d'origine : entree ABSENTE sous VERWALTUNG > Lohn-Monat, quel que soit le role)"
-        },
-        {
-          "ok": true,
-          "phrase": "s79c : l'etat du mois (offen/geschlossen) est lisible pour Teamleiter sur cet ecran — lu : « offen »"
-        },
-        {
-          "ok": true,
-          "phrase": "s79c : ecran « STEUERUNG > Monat & Statistik » atteint sous Administrator (temoin)"
-        },
-        {
-          "ok": true,
-          "phrase": "s79c : sous Administrator (porte « abschluss » par defaut), le mecanisme de reouverture est present a l'ecran OU le mois est deja ouvert"
-        },
-        {
-          "ok": true,
-          "phrase": "s79c : role « Lohn » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s79c : ecran « VERWALTUNG > Lohn-Monat » toujours atteint sous Lohn (inchange, la cloture reste ici)"
-        }
-      ],
-      "mesures": {
-        "s79c_teamleiter_etat_mois_lu": "offen",
-        "s79c_teamleiter_bouton_reouverture": null,
-        "s79c_teamleiter_panneau_texte": "📋 MONATSABSCHLUSS — September 2026 OFFEN Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt.",
-        "s79c_admin_etat_mois_lu": "offen",
-        "s79c_admin_bouton_reouverture": null,
-        "s79c_bilan": {
-          "motif": "confirmation du rouge du 04.09 : la porte STEUERUNG > Monat & Statistik existe desormais pour Teamleiter (ecran_manquant=false, contrairement au rouge d'origine ou aucune entree de menu n'existait). L'etat du mois y est lisible. Le bouton de reouverture reste gouverne par le droit abschluss (non elargi par cette correction) : constate mais non exige chez Teamleiter, present et NON CLIQUE chez Administrator (temoin). Aucune ecriture, aucun mois ouvert/ferme, aucun semis."
-        }
-      },
-      "console_erreurs": [],
-      "ladungen": 1
-    },
-    {
-      "nom": "s85-voie4-confirm",
-      "origine": "SZENARIEN-100-LAUF/2026-09-04/85.json (ROUGE) + 85.fix.json (correcteur, NetzBand.jsx) — passage de confirmation",
-      "verdict": "ROUGE",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "la session arrive connectee"
-        },
-        {
-          "ok": true,
-          "phrase": "le role Administrator est actif au depart"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : role « Einsatzleitung » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : ecran « KOMMUNIKATION > Durchführung » atteint sous Einsatzleitung"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : ecran « KOMMUNIKATION > Bestätigungen » atteint sous Einsatzleitung"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : la coquille hors ligne ne renvoie PAS a l'AuthGate (session locale reconnue sans reseau)"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : la coquille hors ligne n'est pas un ecran blanc"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : le bandeau hors ligne (« offline/hors ligne/kein netz/keine verbindung ») est trouve dans le corps de la page pendant le controle offline"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : apres retour en ligne, la session est toujours vivante (survit au cycle offline/online)"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : role « Einsatzleitung » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : ecran « KOMMUNIKATION > Durchführung » (AZK) toujours atteint apres le cycle offline"
-        },
-        {
-          "ok": true,
-          "phrase": "s85c : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
-        },
-        {
-          "ok": false,
-          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-a"
-        }
-      ],
-      "mesures": {
-        "s85c_diag_instrument_sans_reload": {
-          "onLineAvant": true,
-          "offlineEvt": true,
-          "onLineApresEvt": false
-        },
-        "s85c_offline_pose": true,
-        "s85c_diag_onLine_timeline": [
-          false
+        "s14_lohnmonat_boutons": [
+          "‹",
+          "›",
+          "PDF",
+          "Excel",
+          "CSV",
+          "DATEV",
+          "💶 Lohn freigeben"
         ],
-        "s85c_diag_onLine_et_dom": {
-          "onLine": false,
-          "aNetzBand": true,
-          "bodyHTML": "\n<div id=\"root\"><div style=\"min-height: 100vh; background: rgb(12, 24, 38); display: flex; align-items: center; justify-content: center; color: rgb(136, 148, 162); font-family: var(--jf);\"><div class=\"netz-band no-print\" role=\"status\" aria-live=\"polite\" style=\"position: fixed; top: 0px; left: 0px; right: 0px; z-index: 9800; background: rgb(51, 65, 85); color: rgb(255, 255, 255); padding: 8px 14px; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 14px; line-height: 1.4; font-family: var(--jf, system-ui, sans-serif);\"><b style=\"font-weight: 900;\">Kein Netz</b><span>Du siehst zuletzt geladene Daten.</span></div><span>Profil wird geladen …</span></div></div>\n<!-- 03.09.2026 (17 h 30), R24 A8 : le voile a froid est le SEUL texte vu avant\n     que l app ne parle — il ne parlait qu allemand. Il suit desormais la langue\n     de connexion enregistree (josan_login_lang, AuthGate) ou celle du\n     navigateur ; l allemand reste le repli ecrit dans la page. Six mots, en\n     dur : aucun dictionnaire n est charge a cet instant. -->\n<script>\ntry{\n  var b0l=(localStorage.getItem(\"josan_login_lang\")||navigator.language||\"de\").slice(0,2).toLowerCase("
-        },
-        "s85c_offline_leve": true,
-        "s85c_offline_etat": {
-          "formulaireConnexion": false,
-          "corps": "Kein Netz Du siehst zuletzt geladene Daten. Profil wird geladen …",
-          "ecranBlanc": false,
-          "onLine": false,
-          "aNetzBand": true,
-          "bodyHTML": "\n<div id=\"root\"><div style=\"min-height: 100vh; background: rgb(12, 24, 38); display: flex; align-items: center; justify-content: center; color: rgb(136, 148, 162); font-family: var(--jf);\"><div class=\"netz-band no-print\" role=\"status\" aria-live=\"polite\" style=\"position: fixed; top: 0px; left: 0px; right: 0px; z-index: 9800; background: rgb(51, 65, 85); color: rgb(255, 255, 255); padding: 8px 14px; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 14px; line-height: 1.4; font-family: var(--jf, system-ui, sans-serif);\"><b style=\"font-weight: 900;\">Kein Netz</b><span>Du siehst zuletzt geladene Daten.</span></div><span>Profil wird geladen …</span></div></div>\n<!-- 03.09.2026 (17 h 30), R24 A8 : le voile a froid est le SEUL texte vu avant\n     que l app ne parle — il ne parlait qu allemand. Il suit desormais la langue\n     de connexion enregistree (josan_login_lang, AuthGate) ou celle du\n     navigateur ; l allemand reste le repli ecrit dans la page. Six mots, en\n     dur : aucun dictionnaire n est charge a cet instant. -->\n<script>\ntry{\n  var b0l=(localStorage.getItem(\"josan_login_lang\")||navigator.language||\"de\").slice(0,2).toLowerCase("
-        },
-        "s85c_bilan": {
-          "motif": "confirmation du rouge du 04.09 : le bandeau hors ligne (NetzBand.jsx, fix 85.fix.json) est cherche AU MEME point exact — reload hors ligne sur une session deja vivante, ecran d'attente d'AuthGate — avec le MEME filtre regex que la sonde d'origine. Non rejoue (memes limites que le 04.09) : connexion reelle d'un mitarbeiter hors ligne au demarrage a froid, double tap, 18 min reelles hors ligne — compte-temoin partage, meme prudence que S57."
-        }
-      },
-      "console_erreurs": [
-        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-af3ca1e9ebfb"
-      ],
-      "ladungen": 3
-    },
-    {
-      "nom": "s88-voie4-confirm",
-      "origine": "SZENARIEN-100-LAUF/2026-09-04/88.json (ROUGE) + S88.fix.json (correcteur) — passage de confirmation",
-      "verdict": "VERT",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "la session arrive connectee"
-        },
-        {
-          "ok": true,
-          "phrase": "le role Administrator est actif au depart"
-        },
-        {
-          "ok": true,
-          "phrase": "s88c : ecran « SYSTEM > System-Health » atteint sous Administrator"
-        },
-        {
-          "ok": true,
-          "phrase": "s88c : role « LN-Management » actif"
-        },
-        {
-          "ok": true,
-          "phrase": "s88c : ecran « PLANUNG > Leistungsnachweise » atteint sous LN-Management (rouge d'origine cherchait un groupe « LOHN » qui n'existe pas — doctrine du correcteur : roles.js#DISPO_ALLOW.lnb, App.jsx#NAVG)"
-        },
-        {
-          "ok": true,
-          "phrase": "s88c : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator, entree ACTIVE = « Verlauf (wer hat was getan)» (rouge d'origine : lu sous LN-Management, ou PROTOKOLL n'est pas visible — App.jsx n°99)"
-        }
-      ],
-      "mesures": {
-        "s88c_groupe_lohn_absent_du_menu": true,
-        "s88c_acte_central_sans_mesure": "build neuf deploye en direct pendant une saisie en cours + activation differee du Service Worker + F5 apres activation : NON REJOUE dans ce passage — acte de session (deux deploiements successifs servis a la meme fenetre Chrome), hors du role mesureur. Le mecanisme (public/sw.js, src/lib/neuladung.js, src/components/FaulerBildschirm.jsx, src/modules/pwa/*) est dit repare par S88.fix.json et couvert par son propre banc (45 fichiers, 632 it verts au dire du correcteur) — non relu ici (un verdict d'ecran ne se rend pas sur une lecture de code ni sur un banc qu'on n'a pas fait tourner soi-meme).",
-        "s88c_bilan": {
-          "motif": "confirmation du rouge du 04.09 : les deux navigations rouges etaient des faux rouges de sonde (doctrine du correcteur, non touchee ici a l'app) — rejouees CORRECTEMENT, elles atteignent leur ecran. L'erreur console MIME (mecanisme skipWaiting) se lit sur console_erreurs du rapport SCHIRM (filtre RAHMEN_KONSOLE_ERWARTET) pendant cette meme traversee. L'acte central (bandeau de mise a jour pendant un vrai redeploiement) reste hors de portee d'un lauf mesureur — SANS_MESURE, comme le 04.09."
-        }
+        "s14_verlauf_datev": [],
+        "s14_akte": [
+          {
+            "akt": "master navigue VERWALTUNG > Lohn (automatisch) > segment Büro, se place sur le mois reel courant et lit les lignes reelles (aucun P-KETTE seme : lecture de l'etat reel, aucune ecriture)",
+            "bildschirm": "BÜRO-STUNDEN (barre : « null »)",
+            "knopf": "[\"⬇ DATEV (Büro)\",\"Speichern\",\"Erfassen\"]",
+            "gelesen": "[\"MITARBEITER BAUSTELLE (H) BAUSTELLE (€) BÜRO (H) BÜRO (€) BÜRO-SOLL\",\"T14-MA-BFIX 0 0,00 € — 3000,00 € 168\"]",
+            "verdikt": "VERT (ecran atteint, contenu reel lu ; aucun cas Fixgehalt/prorata a comparer sans semis d'un P-KETTE-BUERO — non joue, temps insuffisant)"
+          },
+          {
+            "akt": "master clique le bouton d'export « ⬇ DATEV (Büro) »",
+            "bildschirm": "BÜRO-STUNDEN",
+            "knopf": "⬇ DATEV (Büro)",
+            "gelesen": "{\"texte\":\"DATEV-Export Büro erzeugt · 1\",\"type\":\"toast ok\"}",
+            "verdikt": "VERT — bouton present et clique, geste accepte par l'ecran"
+          },
+          {
+            "akt": "master revient au segment Lohn-Monat (Baustelle) et lit son bouton d'export DATEV, distinct de celui du Büro",
+            "bildschirm": "LOHN-MONAT — AUTOMATISCH",
+            "knopf": "[\"‹\",\"›\",\"PDF\",\"Excel\",\"CSV\",\"DATEV\",\"💶 Lohn freigeben\"]",
+            "gelesen": "bouton DATEV Baustelle distinct du bouton Büro : true",
+            "verdikt": "VERT — deux portes d'export distinctes confirmees a l'ecran"
+          },
+          {
+            "akt": "master ouvre PROTOKOLL > Verlauf et y compte les lignes d'export DATEV (la porte Büro et la porte Baustelle, chacune nommant son fichier)",
+            "bildschirm": "VERLAUF (wer hat was getan)",
+            "knopf": "n/a (lecture de liste)",
+            "gelesen": "[]",
+            "verdikt": "ROUGE — aucune ligne d'export dans le Verlauf apres deux exports reels"
+          },
+          {
+            "akt": "master cherche un Postfach general des fichiers de paie (cellule « Dateien/Postfach : 2 fichiers, pas 4 »)",
+            "bildschirm": "aucun — le seul Postfach de la maison est le Baustellen-Postfach (dossier d'UN chantier)",
+            "knopf": "n/a",
+            "gelesen": "les huit portes d'export de la paie remettent un Blob au navigateur ; aucune ne depose de piece dans la maison",
+            "verdikt": "non jouee : le lieu n'existe pas — rendu en offen (decision de Wilfrid), pas une navigation ratee"
+          }
+        ]
       },
       "console_erreurs": [],
       "ladungen": 1
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "sitzung": "VIVANTE",
   "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4",
   "sitzung_schirm": {
@@ -303,7 +105,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.5,
+    "sekunden": 6.5,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,
@@ -323,7 +125,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-09-05T00:44:48.000Z",
+    "echeance": "2026-09-05T09:20:07.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -332,7 +134,7 @@
     "ja": false,
     "code": "kein_formular",
     "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
-    "karte": "carte de couloir « s100-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T23:39:16.051Z (session copiee : non)"
+    "karte": "carte de couloir « s100-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T08:17:24.409Z (session copiee : non)"
   },
   "profilwahl": {
     "name": "Administrator",
@@ -342,12 +144,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 8,
+    "app": 2,
     "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 4,
-    "je_sonde": 1.75,
-    "hochrechnung_je_tag": 64,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

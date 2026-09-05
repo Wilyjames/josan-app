@@ -205,8 +205,13 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       "Nicht zuordenbar → Kosten werden auf alle Baustellen verteilt. Bei Bedarf doch manuell einer Baustelle zuordnen (Override).")}
     {Section("manuell", "🛠", "ZUGEORDNET", null)}
 
+    {/* 05.09.2026, vague PREMIUM — un ecran vide se DESSINE (langue §7) :
+        l icone au-dessus du mot, le cadre pointille, la respiration. Meme
+        phrase, meme clef ; c est la forme qui change. */}
     {!liste.length &&
-      <div className="hint">{tt("Noch keine genehmigten Tankbelege zum Zuordnen.")}</div>}
+      <div className="empty">
+        <span className="empty-ic">🧾</span>
+        {tt("Noch keine genehmigten Tankbelege zum Zuordnen.")}</div>}
     <div className="hint">
       {tt("Zuordnung wirkt sofort auf den Baustellenkasten (Kraftstoff & Tankbelege der Baustelle) — dieselbe Quelle wie im LN-Management.")}
     </div>

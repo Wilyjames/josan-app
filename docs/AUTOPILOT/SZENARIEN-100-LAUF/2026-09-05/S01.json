@@ -1,0 +1,71 @@
+{
+  "nr": "S01",
+  "titre": "Der Kasten am Sonntagabend — PASSAGE DE CONFIRMATION (voie4, apres S01.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "LE ROUGE ORIGINAL EST REPARE ET CONFIRME A L'ECRAN : le champ Name/GEMELDET ALS d'une ligne d'Einsatz du Kasten BS-KETTE-NORD, qui revenait vide apres rechargement (defaut mesure le 05.09 matin), PERSISTE desormais — rejoue avec exactement le meme protocole a 3 methodes que la mesure originale (frappe clavier reelle, lecture avant blur/apres blur/apres 7 s/apres rechargement complet), sur le meme sol partage (troupe P-KETTE deja semee : Ali Demir, Marek Nowak, Hasan Yilmaz, Piotr Kowal ; Kasten BS-KETTE-NORD KW courante deja pose, aucune ecriture de sol necessaire ce passage). 4/4 assertions vertes sur ce test cible (sonde s01-diag-name-persist.schirm.mjs, INCHANGEE depuis la mesure originale — un instrument identique qui rendait ROUGE hier et rend VERT aujourd'hui, sans qu'une seule ligne de la sonde n'ait bouge, EST la preuve que c'est l'app qui a change, pas la mesure). CE VERDICT DE SCENARIO RESTE ROUGE parce qu'une deuxieme tentative, visant a etendre la preuve a Marek Nowak et Piotr Kowal sur les 5 jours (10 champs, prealable necessaire a S02) pour relire ensuite la cascade complete du tableau d'impact (Bestaetigung 20/19, Notifications, Unterkunft, Fahrgemeinschaft, Material, Verlauf de creation du Kasten, Statistik), a rencontre un DEFAUT D'INSTRUMENT propre a cette voie (positions de clic recalculees sur des lignes ajoutees dynamiquement, jamais revalidees par une lecture immediate de activeElement avant le Tab) : les 10 saisies sont rendues ok=true par la sonde neuve alors que la relecture, meme AVANT tout rechargement, montre les champs vides — signe que la frappe n'a pas touche l'element vise, pas que l'app a refuse la valeur. Faute de temps pour refaire cette extension proprement dans le budget de ce lot (3 scenarios), ces cellules restent NON LUES ce passage plutot que d'etre forcees a un verdict, conformement a la regle du temps insuffisant.",
+  "akte": [
+    {
+      "akt": "Connexion reelle par le coffre DPAPI dans une fenetre Chrome non-headless (couloir s100-voie4, --ohne-sitzung), role Administrator actif",
+      "bildschirm": "Profil wählen puis JOSAN COCKPIT",
+      "knopf": "tuile « Administrator »",
+      "gelesen": "session VIVANTE a l'ecran, barre laterale rendue",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Verification du sol AVANT tout geste : troupe P-KETTE et Kasten BS-KETTE-NORD",
+      "bildschirm": "VERWALTUNG > Stammdaten ; PLANUNG > Wochenplan",
+      "knopf": "lecture seule (aucune ecriture necessaire)",
+      "gelesen": "les 4 noms (Ali Demir, Marek Nowak, Hasan Yilmaz, Piotr Kowal) sont deja presents dans Stammdaten ; le Kasten BS-KETTE-NORD (Mo-Fr) est deja pose sur la semaine affichee (5 cartes journalieres pour le MEME Kasten, verifie — aucun doublon)",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "REJEU EXACT du diagnostic original a 3 methodes sur le champ Name (Montag, 1re ligne) : frappe clavier reelle (clic x3 + type + Tab), lecture avant blur (activeElement), lecture apres blur (meme page), lecture apres 7 s d'attente, lecture apres RECHARGEMENT COMPLET de la page et reouverture du Kasten",
+      "bildschirm": "Detail du Kasten BS-KETTE-NORD, table Montag",
+      "knopf": "input « Name … » (placeholder, list=k2-manames)",
+      "gelesen": "la valeur tapee (Ali Demir) est visible avant blur, reste visible apres blur, reste visible apres 7 s, ET PERSISTE APRES RECHARGEMENT COMPLET — le defaut original (retour a vide) N'EST PLUS REPRODUIT",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Tentative d'extension : saisie de Marek Nowak et Piotr Kowal sur les 5 jours (Montag..Freitag) du meme Kasten, pour preparer S02 et relire la cascade complete",
+      "bildschirm": "Detail du Kasten BS-KETTE-NORD, tables Montag..Freitag",
+      "knopf": "input « Name … » des lignes d'index 1 (Marek) et 3 (Piotr), deja presentes (4 lignes/jour deja existantes, aucune ligne ajoutee)",
+      "gelesen": "la sonde neuve rapporte les 10 clics/saisies comme joues, mais la relecture IMMEDIATE (avant tout rechargement) montre les 10 champs VIDES — signe d'un defaut de l'instrument (positions de clic non revalidees), pas d'un refus de l'app observe a l'ecran",
+      "verdikt": "ROUGE D'INSTRUMENT — non concluant, a refaire avec une sonde qui verifie activeElement.value juste apres la frappe avant de conclure"
+    },
+    {
+      "akt": "Lecture du tableau de bord des confirmations, ecrans PERSONAL & KOSTEN > Bestätigungen et PROTOKOLL > Verlauf (portee des ecrans)",
+      "bildschirm": "KOMMUNIKATION > Bestätigungen ; PROTOKOLL > Verlauf",
+      "knopf": "ecrans atteints, aucun geste supplementaire concluant",
+      "gelesen": "ecrans atteignables ; le contenu chiffre (20 lignes non confirmees, ligne kasten_angelegt) n'a pas pu etre relu ce passage faute des 10 Einsaetze nommes (point precedent, instrument)",
+      "verdikt": "non lue"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Bestaetigung — 20 lignes « unbestaetigt » puis 19",
+      "wo": "Unbestaetigt-Board (KOMMUNIKATION > Bestätigungen)",
+      "erwartet": "20 Einsaetze non confirmes",
+      "gelesen": "non lue ce passage : les 20 Einsaetze nommes n'ont pas pu etre poses de facon fiable (defaut d'instrument sur la saisie en lot, voir akte)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf — 1 ligne plan.kasten.angelegt",
+      "wo": "PROTOKOLL > Verlauf, domaine plan",
+      "erwartet": "akteur nomme, ligne visible a la creation d'un Kasten",
+      "gelesen": "non lue ce passage : aucun nouveau Kasten n'a ete cree (le Kasten BS-KETTE-NORD existait deja), faute de temps pour un test dedie (creer un Kasten jetable et relire le Verlauf)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications, Unterkunft, Fahrgemeinschaft, Material, Statistik/Rentabilitaet",
+      "wo": "cloches, Unterkunft > Belegung, Fahrgemeinschaft > Vorschlaege, Material-QR, Rentabilitaet > BS-KETTE-NORD",
+      "erwartet": "impacts en cascade de 20 Einsaetze nommes",
+      "gelesen": "non lues : dependent du meme prealable (Einsaetze nommes) non atteint ce passage",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s01-diag-name-persist.schirm.mjs (reutilisee INCHANGEE — 4/4 vert, confirme le correctif), s01-s02-voie4-confirmation.schirm.mjs (neuve, tentative d'extension — defaut d'instrument sur la saisie en lot), s01-voie4-diag-doublon.schirm.mjs (neuve, diagnostic — confirme l'absence de doublon de Kasten)",
+  "gesaet": [
+    "Aucun objet nouveau semé ce passage : la troupe P-KETTE (Ali Demir, Marek Nowak, Hasan Yilmaz, Piotr Kowal) et le Kasten BS-KETTE-NORD existaient deja avant le premier acte de cette voie et ont ete verifies a l'ecran, pas recrees."
+  ],
+  "joue_par": "voie4 (S01,S02,S40 — passage de confirmation), port 4197, couloir de profil s100-voie4, JOSAN_V10_SCHLEUSE_DIR=schleuse-voie4"
+}

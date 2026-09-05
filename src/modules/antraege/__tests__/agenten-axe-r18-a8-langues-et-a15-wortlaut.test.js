@@ -156,9 +156,17 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // session (i18n_manquant). Même régime que les dettes précédentes, toutes
   // payées depuis : la liste ne peut que RÉTRÉCIR, et cette phrase-ci DOIT en
   // sortir le jour où elle est payée.
-  const OHNE_UEBERSETZUNG = [
-    "Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab",
-  ];
+  // 05.09.2026 (scénario terrain S19) : LA DETTE DE S30 SORT DE LA LISTE —
+  // non pas parce qu'on l'a traduite, mais parce que la phrase N'EXISTE PLUS.
+  // S19 (« Das entzogene Recht mitten in der Lohnwoche ») a montré que cette
+  // porte jugeait le mauvais domaine (`abschluss` au lieu de `lohn_abzuege`)
+  // et que son refus était GÉNÉRIQUE — la signature d'échec du scénario, « un
+  // message qui ne nomme pas le droit ». Le refus vient désormais de
+  // `rechtEntzogenText` (`modules/lohn/rechte.js`), assemblé de morceaux qui
+  // passent chacun par `tt()` : il n'y a plus de littéral allemand à traduire
+  // dans ce dépôt-ci. La liste reste, vide — tout motif NEUF sans traduction
+  // rougit ici sur-le-champ.
+  const OHNE_UEBERSETZUNG = [];
 
   it("LA LOI DU REFUS EN SIX LANGUES : les motifs du magasin sont traduits — sauf la dette NOMMÉE, ni une phrase de plus", () => {
     const meldungen = deutscheMeldungen();

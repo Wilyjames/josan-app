@@ -31,6 +31,12 @@
 /** Code exact → libellé allemand lisible. Tenu complet par le banc. */
 export const AKTION_LABEL = {
   abgelehnt: "Abgelehnt",
+  // 05.09.2026 (verificateur de la vague « front-end premium ») — SIX CODES
+  // QUE LE BALAYAGE DU DEPOT VOYAIT ET QUE LA TABLE NE NOMMAIT PAS (K-1676 ②).
+  // Sans libelle, ils retombaient sur le repli brut (« abschluss klaerungen
+  // erledigt ») : hors de tt(), donc hors des cinq langues. L'ecran qui prouve
+  // « qui a fait quoi » disait de nouveau le QUOI en allemand bricole.
+  abschluss_klaerungen_erledigt: "Lohn-Klärungen erledigt",
   "absenz-regel geaendert": "Abwesenheitsregel geändert",
   "absenz-regeln standard": "Abwesenheitsregeln zurückgesetzt",
   abwesenheit_abgeglichen: "Abwesenheit abgeglichen",
@@ -65,6 +71,8 @@ export const AKTION_LABEL = {
   lohn_freigabe_zurueckgenommen: "Lohn-Freigabe zurückgenommen",
   baustelle_loeschen_verweigert: "Löschen der Baustelle verweigert",
   verwaiste_baustellen_bereinigen_verweigert: "Bereinigung verwaister Baustellen verweigert",
+  // 05.09.2026 · S07 — le Stundenzettel remis a enfin sa ligne (lohn/repository.js#nachweisErzeugt).
+  nachweis_erzeugt: "Stundenzettel erzeugt",
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
   bericht_archiviert: "Bericht archiviert",
   bericht_wiederhergestellt: "Bericht wiederhergestellt",
@@ -89,6 +97,10 @@ export const AKTION_LABEL = {
   azk_korrektur: "Arbeitszeitkonto korrigiert",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
+  // 05.09.2026, S93 — le refus d'un fichier présenté à la porte d'entrée
+  // (mauvais monde, mauvaise version, photo vide, JSON illisible). Le motif
+  // exact voyage dans `grund` : la ligne dit QUOI, la colonne 💬 dit POURQUOI.
+  backup_wiederherstellung_abgelehnt: "Wiederherstellung abgelehnt",
   barem_gewechselt: "Barem gewechselt",
   baustelle_geloescht: "Baustelle gelöscht",
   baustelle_teilweise_geloescht: "Baustelle teilweise gelöscht", // 03.09 (19 h), K-1691 : cascade partielle nommee
@@ -126,6 +138,9 @@ export const AKTION_LABEL = {
   distanzen_gesetzt: "Entfernungen gesetzt",
   distanzen_veraltet: "Entfernungen veraltet",
   dokument_archiviert: "Dokument archiviert",
+  // 05.09.2026, K-1676 ② (le libelle vit sur sa propre ligne : le balayage de
+  // i18n.logik lit `^  code: "…",$` et ne verrait pas un commentaire de fin).
+  dokument_endgueltig_geloescht: "Dokument endgültig gelöscht",
   dokument_erfasst: "Dokument erfasst",
   dokument_geaendert: "Dokument geändert",
   dokument_geloescht: "Dokument gelöscht",
@@ -133,6 +148,9 @@ export const AKTION_LABEL = {
   dokumenttyp_geaendert: "Dokumentart geändert",
   dokumenttyp_geloescht: "Dokumentart gelöscht",
   dokumenttyp_pflicht_geaendert: "Pflicht der Dokumentart geändert",
+  // S22 (05.09.2026) — changer les paliers change QUAND la maison est
+  // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
+  dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",
   durchfuehrung_durchgefuehrt: "Durchführung bestätigt",
   durchfuehrung_zurueckgenommen: "Durchführung zurückgenommen",
   durchgefuehrt: "Durchgeführt",
@@ -147,11 +165,15 @@ export const AKTION_LABEL = {
   entscheidung_status: "Status der Entscheidung geändert",
   entscheidung_vorgeschlagen: "Entscheidung vorgeschlagen",
   entscheidung_wirkung: "Wirkung der Entscheidung festgehalten",
+  // 05.09.2026, K-1676 ②
+  export_datev: "DATEV-Export erstellt",
   faeden_verschoben: "Gesprächsfäden verschoben",
   faelle_entfernt: "Fälle entfernt",
   fahrt_angelegt: "Fahrt angelegt",
   fahrt_geaendert: "Fahrt geändert",
   fahrt_geloescht: "Fahrt gelöscht",
+  // 05.09.2026, K-1676 ②
+  fahrer_zurueck: "Fahrer wieder eingetragen",
   fahrzeug_anfrage_erledigt: "Fahrzeuganfrage erledigt",
   fahrzeug_anfrage_gestellt: "Fahrzeug angefragt",
   fahrzeug_angelegt: "Fahrzeug angelegt",
@@ -177,11 +199,18 @@ export const AKTION_LABEL = {
   foto_aktualisiert: "Foto aktualisiert",
   foto_geloescht: "Foto gelöscht",
   foto_hinzugefuegt: "Foto hinzugefügt",
+  // 05.09.2026, K-1676 ②
+  foto_verschoben: "Foto verschoben",
   freigegeben: "Freigegeben",
+  // 05.09.2026, K-1676 ②
+  haus_doppelt_belegt: "Haus doppelt belegt",
   fuehrerschein_gesetzt: "Führerschein hinterlegt",
   funktionen_gesetzt: "Funktionen gesetzt",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
+  // S01 (05.09.2026) — la NAISSANCE d'un Kasten se lit comme sa duplication
+  // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
+  kasten_angelegt: "Kasten angelegt",
   kasten_dupliziert: "Kasten dupliziert",
   katalog_preis: "Katalogpreis geändert",
   kfz_kosten_erfasst: "Fahrzeugkosten erfasst",
@@ -283,9 +312,15 @@ export const AKTION_LABEL = {
   schreibrechte_geaendert: "Schreibrechte geändert",
   schuldfrage_entschieden: "Schuldfrage entschieden",
   schulung_angelegt: "Schulung angelegt",
+  // 05.09.2026 · S23 — le paiement d'une formation est une DÉCISION D'ARGENT,
+  // pas une « modification ». Le bouton « Als bezahlt markieren » écrivait
+  // `schulung_geaendert` avec vorher = nachher = le thème : une ligne de
+  // Verlauf qui ne disait RIEN de ce qui avait bougé, pour 1 240,00 €.
+  schulung_bezahlt: "Schulung bezahlt",
   schulung_geaendert: "Schulung geändert",
   schulung_geloescht: "Schulung gelöscht",
   status_gesetzt: "Status gesetzt",
+  stellungnahme_beantwortet: "Stellungnahme beantwortet",
   stellungnahme_erstellt: "Stellungnahme erstellt",
   stellungnahme_geaendert: "Stellungnahme geändert",
   stellungnahme_geloescht: "Stellungnahme gelöscht",

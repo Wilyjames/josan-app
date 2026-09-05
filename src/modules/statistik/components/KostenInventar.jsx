@@ -158,8 +158,20 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
 }
 
 export default function KostenInventar({ st, toast, periode = null, ankerIso = null, satzBasis = null,
-  drole = "statistiker", akteur = null }) {
-  const darf = darfSchreiben("kosten", drole);
+  drole = "statistiker", akteur = null,
+  // 05.09.2026, scénario terrain S59 — LA MOITIÉ HAUTE DE L'ÉCRAN NE VOYAIT
+  // PAS LE RETRAIT DU DROIT. Le mesureur décoche `statistiker` sur la ligne
+  // « Kosten-Zuordnung » des Schreibrechte, bascule en vue Statistiker et
+  // relit l'écran `statzuord` : la file des Vorschläge (`ZuordnungTab`) rend
+  // bien ses boutons, elle lit la matrice réglée depuis la ronde ABC ; mais
+  // l'INVENTAIRE, posé juste au-dessus sur le même écran, gardait ses neuf
+  // sélecteurs armés — « bouton toujours présent malgré le retrait du droit ».
+  // La cause tenait en un argument : `darfSchreiben("kosten", drole)` sans le
+  // troisième. Deux moitiés d'un même écran ne peuvent pas répondre deux
+  // choses à la même question. Absente, la surcharge retombe sur le standard :
+  // le comportement d'hier, mot pour mot.
+  schreibRechte = null }) {
+  const darf = darfSchreiben("kosten", drole, schreibRechte);
   // Le mois AFFICHÉ : quand la vue est posée sur un mois clos, le réglage se
   // refuse à la porte au lieu de rejouer une paie déjà versée.
   const monat = periode === "monat"

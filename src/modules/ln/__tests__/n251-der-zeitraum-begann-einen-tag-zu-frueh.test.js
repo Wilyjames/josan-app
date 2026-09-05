@@ -183,9 +183,18 @@ describe("n°251 · FAMILLE — plus un seul jour d'Einsatz sérialisé en UTC",
 
   it("⑨ isoDay reste la seule forme, et elle est bien celle des hooks LN", () => {
     const src = readFileSync(new URL("modules/ln/hooks.js", RACINE), "utf8");
-    const viaIsoDay = (src.match(/instanceof Date \? isoDay\(dd\)/g) || []).length;
-    // Neuf aiguillages de jour dans ce fichier : les TROIS que le 23.07 avait
+    const alle = src.match(/instanceof Date \?[^\n]*/g) || [];
+    const viaIsoDay = alle.filter((l) => /isoDay\(/.test(l));
+    // Neuf aiguillages de jour à l'origine : les TROIS que le 23.07 avait
     // corrigés (l. 286, 426, 445) et les SIX qu'il avait laissés.
-    expect(viaIsoDay, "les neuf aiguillages de jour passent tous par isoDay").toBe(9);
+    // 05.09.2026 (S67) : ce banc comptait NEUF tout court. Chaque geste de
+    // jour LÉGITIME ajouté depuis — ici le dépôt groupé du LN,
+    // `gleicheBaustellenLnRec` — le faisait tomber sans qu'aucune date ne
+    // soit repassée par UTC. Ce qu'il doit garder n'est pas un NOMBRE mais
+    // une LOI : tout aiguillage de jour passe par isoDay, et la famille
+    // corrigée ne rétrécit jamais.
+    expect(alle.length, "les aiguillages de jour du module LN").toBeGreaterThanOrEqual(9);
+    expect(viaIsoDay.length,
+      "un aiguillage de jour ne passe pas par isoDay").toBe(alle.length);
   });
 });

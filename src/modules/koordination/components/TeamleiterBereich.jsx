@@ -75,9 +75,18 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
     // le magasin entier, avec le même seuil que la notification qui part au
     // Teamleiter : les deux canaux disent enfin la même chose.
     const lnAbgelehnt = eskalierteLn(lnState || {}, LN_ESKALATION_SCHWELLE);
+    // 05.09.2026 · S74 — LES CHANTIERS DONT LE NACHWEIS MANQUE, NOMMÉS.
+    // `mgmtBilanz(...).ohneLn` comptait déjà ces jours-là, et le compte ne
+    // servait qu'à un booléen (« alle Anfragen beantwortet »). Le radar
+    // n'en disait rien. On garde la MÊME population — `needsLn` sur les
+    // lignes obligées au Nachweis, le prédicat exact de `mgmtBilanz` — et on
+    // en remonte les NOMS ; `eskalationsNamen` déduplique par chantier.
+    const lnFehlt = lnListe
+      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsLn)
+      .map((e) => e.title);
     const todosUeberfaellig = (ko.todos || []).filter((t) => istUeberfaellig(t)).length;
     return {
-      kraftstoffOffen, belegeFehlen,
+      kraftstoffOffen, belegeFehlen, lnFehlt,
       // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
       maNichtPlanbar: npl.length,
@@ -176,8 +185,14 @@ export function BerichteBlock({ ko, toast, akteur }) {
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
-        {!zeigen.length && <div className="hint">{tt("Keine Berichte.")}</div>}
-        <div className="kf-liste" style={{ marginTop: 8 }}>
+        {/* 05.09.2026 — l'état vide a une FORME (langue de design, §7). Le
+            mot ne bouge pas : la surface, elle, dit « il n'y a rien ici ». */}
+        {!zeigen.length &&
+          <div className="empty">
+            <span className="empty-ic" aria-hidden="true">📥</span>
+            {tt("Keine Berichte.")}
+          </div>}
+        <div className="kf-liste koo-liste">
           {/* Wilfrid, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
               la LIGNE ENTIÈRE ouvre la lecture, souris et clavier. Chaque bouton
               stoppe la propagation, sinon la boîte s'ouvrirait deux fois. */}
@@ -208,7 +223,11 @@ export function BerichteBlock({ ko, toast, akteur }) {
           {archivOffen ? "▾ " + tt("Zuklappen") : "▸ " + tt("Aufklappen")}</button>
       </div>
       {archivOffen && <div className="sec-b">
-        {!archiv.length && <div className="hint">{tt("Kein archivierter Bericht.")}</div>}
+        {!archiv.length &&
+          <div className="empty">
+            <span className="empty-ic" aria-hidden="true">🗂</span>
+            {tt("Kein archivierter Bericht.")}
+          </div>}
         <div className="kf-liste">
           {archiv.map((b) => (
             <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
@@ -239,30 +258,60 @@ function KoordCockpit({ ko, kz, istErreichbar, goto, toast, akteur }) {
     belegeFehlen: kz.belegeFehlen, maNichtPlanbar: kz.maNichtPlanbar,
     kraftstoffOffen: kz.kraftstoffOffen, todosUeberfaellig: kz.todosUeberfaellig,
     problemSchichten: kz.problemSchichten,
+    lnFehlt: kz.lnFehlt,
   });
   const anfragenAlleBeantwortet = kz.kraftstoffOffen === 0 && kz.lnOffen === 0;
 
   return (
     <div className="kf-lt">
       <section className="sec">
+        {/* ============================================================
+            05.09.2026 — S64 (« Die Aufgabe, die eine Abteilung annimmt »),
+            mesuré À L'ÉCRAN : la Geschäftsführung ouvre KOORDINATION >
+            Koordination, y lit « Aufgaben offen » et « überfällig » — et
+            n'a AUCUNE porte vers l'écran où une Aufgabe se donne. Les seuls
+            boutons de ce cockpit étaient « Öffnen » (escalades), « Alle
+            Berichte » et « ▸ Aufklappen » : le récit de S64 commence ici et
+            s'arrêtait ici.
+            C'est le tort que l'audit C-16 a fermé un écran plus loin
+            (`abteilungOeffnen`, plus bas : « une ligne rouge à 7 überfällig
+            ne menait nulle part »). Même remède, même idiome : UNE action
+            dans l'en-tête (`.sec-act`, comme « Alle Berichte » juste en
+            dessous), gardée par le droit du profil
+            (`istErreichbar("todosall")` — master, chefin, teamleiter dans
+            `roles.js` DISPO_ALLOW), qui mène à l'écran où le geste vit
+            (`AlleAufgaben`, et son « ＋ Aufgabe zuweisen »). Aucune seconde
+            porte de création n'est inventée : celle-ci ROUTE.
+            ============================================================ */}
         <div className="sec-h"><span className="sec-n">🎯</span>
-          <span className="sec-t">{tt("KOORDINATION — LAGE HEUTE")}</span></div>
+          <span className="sec-t">{tt("KOORDINATION — LAGE HEUTE")}</span>
+          {istErreichbar("todosall") &&
+            <div className="sec-act no-print">
+              <button className="btn-ghost sm" onClick={() => goto("todosall")}>
+                ＋ {tt("Aufgabe zuweisen")}</button>
+            </div>}
+        </div>
         <div className="sec-b">
           <div className="hint">{tt("Läuft alles reibungslos? Ziele erreicht, alle Anfragen beantwortet, keine Eskalation offen.")}</div>
-          <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
-            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Ziele heute")}</span>
+          {/* 05.09.2026 — LES CHIFFRES SE COMPARENT, DONC ILS S'ALIGNENT
+              (`.koo-betraege b` porte tabular-nums). L'espacement et la marge
+              de l'étiquette viennent de la feuille : `var(--rot,#b3261e)`
+              n'existait dans aucun jeton de la maison — le repli sortait un
+              rouge étranger à la palette. */}
+          <div className="kf-lt-betraege koo-betraege">
+            <div className="kf-lt-b frei"><span className="lbl">{tt("Ziele heute")}</span>
               <b>{zTag.erreicht}/{zTag.gesamt}{zTag.quote != null ? ` · ${zTag.quote}%` : ""}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Ziele Woche")}</span>
+            <div className="kf-lt-b"><span className="lbl">{tt("Ziele Woche")}</span>
               <b>{zWoche.erreicht}/{zWoche.gesamt}{zWoche.quote != null ? ` · ${zWoche.quote}%` : ""}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Aufgaben offen")}</span>
+            <div className="kf-lt-b"><span className="lbl">{tt("Aufgaben offen")}</span>
               <b>{tz.offen}</b></div>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("überfällig")}</span>
-              <b style={{ color: tz.ueberfaellig ? "var(--rot,#b3261e)" : undefined }}>{tz.ueberfaellig}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("überfällig")}</span>
+              <b className={"koo-zahl" + (tz.ueberfaellig ? " neg" : "")}>{tz.ueberfaellig}</b></div>
           </div>
-          <div style={{ marginTop: 12 }}>
+          <div className="koo-block">
             {anfragenAlleBeantwortet
               ? <div className="okrow">✓ <span>{tt("Alle Anfragen sind beantwortet — nichts offen.")}</span></div>
-              : <div className="warnrow" style={{ borderLeftColor: "#B45A1B" }}>
+              : <div className="warnrow koo-warn">
                   {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {kz.lnOffen} {tt("LN offen")}</div>}
           </div>
         </div>
@@ -282,6 +331,14 @@ function KoordCockpit({ ko, kz, istErreichbar, goto, toast, akteur }) {
                   {e.ziel && istErreichbar(e.ziel) &&
                     <button className="btn-ghost sm no-print" onClick={() => goto(e.ziel)}>{tt("Öffnen")}</button>}
                 </div>
+                {/* 05.09.2026 · S74 — L'ALARME NOMME SON OBJET. Le radar ne
+                    rendait qu'un compte : « 3 LN abgelehnt », et le Teamleiter
+                    repartait chercher lesquels. Les noms voyagent hors du
+                    texte (`objekte`) : un nom de chantier ne se traduit pas et
+                    n'a rien à faire dans une clé de dictionnaire — la phrase
+                    au-dessus reste donc lisible dans les six langues. */}
+                {(e.objekte || []).length > 0 &&
+                  <div className="kf-item-g">{e.objekte.join(" · ")}</div>}
               </div>
             ))}
           </div>
@@ -770,9 +827,12 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
               onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}
           {ansicht === "liste" && !gruppen.length &&
-            <div className="hint">{filterAktiv
-              ? tt("Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.")
-              : tt("Keine Aufgaben.")}</div>}
+            <div className="empty">
+              <span className="empty-ic" aria-hidden="true">📋</span>
+              {filterAktiv
+                ? tt("Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.")
+                : tt("Keine Aufgaben.")}
+            </div>}
         </div>
       </section>
 
@@ -784,7 +844,11 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
             <button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button>
           </div>
           <div className="sec-b">
-            {!tagListe.length && <div className="hint">{tt("Keine Aufgabe an diesem Tag.")}</div>}
+            {!tagListe.length &&
+              <div className="empty">
+                <span className="empty-ic" aria-hidden="true">📅</span>
+                {tt("Keine Aufgabe an diesem Tag.")}
+              </div>}
             <div className="kf-liste">
               {tagListe.map((t) => (
                 <div key={t.id} className="taa-tagzeile">
@@ -874,7 +938,11 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
         {p.quote != null && <span className={"kf-chip " + (p.quote >= 100 ? "gruen" : p.quote >= 50 ? "orange" : "rot")}>{p.erreicht}/{p.gesamt} · {p.quote}%</span>}
       </div>
       <div className="sec-b">
-        {!ziele.length && <div className="hint">{tt("Noch keine Ziele in diesem Zeitraum.")}</div>}
+        {!ziele.length &&
+          <div className="empty">
+            <span className="empty-ic" aria-hidden="true">🎯</span>
+            {tt("Noch keine Ziele in diesem Zeitraum.")}
+          </div>}
         <div className="kf-liste">
           {ziele.map((z) => {
             const si = zielStatusInfo(z.status);
@@ -895,7 +963,14 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                     cours : le poseur relit sa propre consigne. */}
                 {z.status === "unzureichend" && z.nachbesserung &&
                   <div className="hint orange">↩ {tt("Nachzubessern")}: {z.nachbesserung}</div>}
-                <div className="kf-item-z"><span>📅 {tagLbl(z.datum)}</span></div>
+                {/* 05.09.2026 · S74 — « erreicht am 25.09.2026, inchangé le
+                    28.09 ». La ligne du Ziel disait le STATUT et jamais le
+                    JOUR : la date d'atteinte ne vivait qu'au Verlauf, un
+                    écran plus loin. Elle est écrite UNE fois par `zielStatus`
+                    et ne se réécrit plus — elle reste donc lisible même si le
+                    statut change ensuite, ce qui est la preuve demandée. */}
+                <div className="kf-item-z"><span>📅 {tagLbl(z.datum)}</span>
+                  {z.erreichtAm && <span className="fns">✓ {tt("erreicht am")} {tagLbl(z.erreichtAm)}</span>}</div>
                 <div className="kf-lt-akt no-print">
                   {/* LA PRÜFUNG — deux gestes, et ils ne s'affichent que là où
                       ils veulent dire quelque chose : quand le service a rendu
@@ -992,12 +1067,12 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
           <span className="grow" />
-          {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={() => setForm({ ...LEER_ZIEL })}>＋ {tt("Ziel anlegen")}</button>}
+          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL })}>＋ {tt("Ziel anlegen")}</button>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>
           {form && (
-            <div className="kf-item blau" style={{ marginTop: 10 }}>
+            <div className="kf-item blau koo-form">
               <div className="fp-form">
                 <label className="lbl">{tt("Periode")}
                   <select className="inp" value={form.periode} onChange={(e) => setForm({ ...form, periode: e.target.value })}>
@@ -1010,12 +1085,12 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
                     <option value="">{tt("— alle —")}</option>
                     {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
                   </select></label>
-                <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
+                <label className="lbl taa-breit">{tt("Titel")} *
                   <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
-                <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
+                <label className="lbl taa-breit">{tt("Beschreibung")}
                   <textarea className="inp ta" rows={2} value={form.beschreibung} onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} /></label>
               </div>
-              <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+              <div className="kf-lt-akt koo-akt">
                 <button className="btn-prim fp-einst-btn" onClick={save}>{tt("Speichern")}</button>
                 <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
               </div>
@@ -1164,8 +1239,19 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
           <div className="sec-h"><span className="sec-n">🏢</span>
             <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
           <div className="sec-b">
-            {!zeilen.length && <div className="hint">{tt("Noch keine Aufgaben in den Abteilungen.")}</div>}
-            {zeilen.length > 0 && <div className="table-scroll" style={{ maxHeight: 300, overflowY: "auto" }}><table className="tbl">
+            {!zeilen.length &&
+              <div className="empty">
+                <span className="empty-ic" aria-hidden="true">🏢</span>
+                {tt("Noch keine Aufgaben in den Abteilungen.")}
+              </div>}
+            {/* 05.09.2026 — SOUS 620 px, LE TABLEAU DEVIENT DES CARTES NOMMÉES
+                (langue de design premium, §9.2). Cinq colonnes sur 360 px de
+                large ne se lisent pas : elles poussaient la page hors de
+                l'écran. Chaque cellule porte donc le libellé de sa colonne
+                (`data-lbl`), le `thead` est masqué à la façon lecteur d'écran
+                (clip-path, jamais `display:none`) et le cadre cesse de défiler.
+                Aucune cellule n'est ajoutée, retirée ni déplacée. */}
+            {zeilen.length > 0 && <div className="table-scroll ts-karten koo-tbl"><table className="tbl tbl-karten">
               <thead><tr><th>{tt("Abteilung")}</th><th className="r">{tt("offen")}</th><th className="r">{tt("überfällig")}</th><th className="r">{tt("kritisch")}</th><th className="r">{tt("erledigt")}</th></tr></thead>
               {/* 04.09 — audit C-16 : la LIGNE ENTIÈRE s'ouvre. `klickbar()`
                   (logic.js) est la forme unique de la maison : role="button",
@@ -1174,11 +1260,14 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
               <tbody>{zeilen.map(([r, z]) => (<tr key={r} className="klickbar"
                 title={tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}
                 {...klickbar(() => abteilungOeffnen(r, z))}>
-                <td className="b">{rolleLabel(r)}</td>
-                <td className="r mono">{z.offen}</td>
-                <td className="r mono" style={{ color: z.ueberfaellig ? "#A2332F" : undefined, fontWeight: z.ueberfaellig ? 800 : 400 }}>{z.ueberfaellig}</td>
-                <td className="r mono">{z.kritisch}</td>
-                <td className="r mono">{z.erledigt}</td>
+                <td className="b" data-lbl={tt("Abteilung")}>{rolleLabel(r)}</td>
+                <td className="r mono" data-lbl={tt("offen")}>{z.offen}</td>
+                {/* #A2332F était C.red écrit à la main : la couleur vient
+                    désormais de la palette, par la classe `koo-neg`. */}
+                <td className={"r mono" + (z.ueberfaellig ? " koo-neg" : "")}
+                  data-lbl={tt("überfällig")}>{z.ueberfaellig}</td>
+                <td className="r mono" data-lbl={tt("kritisch")}>{z.kritisch}</td>
+                <td className="r mono" data-lbl={tt("erledigt")}>{z.erledigt}</td>
               </tr>))}</tbody></table></div>}
           </div>
         </section>
@@ -1189,8 +1278,12 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
         <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation (Deadline) vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>
-        {!liste.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine zugewiesenen Aufgaben.")}</div>}
-        <div className="kf-liste" style={{ marginTop: 10 }}>
+        {!liste.length &&
+          <div className="empty">
+            <span className="empty-ic" aria-hidden="true">👁️</span>
+            {tt("Keine zugewiesenen Aufgaben.")}
+          </div>}
+        <div className="kf-liste koo-liste-w">
           {liste.map((t) => {
             const st = statusInfo(t.status);
             return (
@@ -1207,7 +1300,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   {t.deadline && <span>📅 {tt("Deadline")}: {tagLbl(t.deadline)}</span>}
                   {t.organisationStatus
                     ? <span>🗂 {tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>
-                    : <span style={{ color: "#B45A1B" }}>⏳ {tt("Organisation noch nicht vorgeschlagen")}</span>}
+                    : <span className="koo-wartet">⏳ {tt("Organisation noch nicht vorgeschlagen")}</span>}
                 </div>
                 {t.organisationStatus === "vorgeschlagen" &&
                   <div className="kf-lt-akt no-print">
@@ -1231,6 +1324,36 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
 }
 
 // ============================================================
+//  05.09.2026 — LE SQUELETTE DE LA KOORDINATION (langue de design premium,
+//  §7 : « un contenu de forme connue charge en squelette, jamais avec une
+//  roue qui tourne »).
+//
+//  L'écran s'ouvrait sur une phrase seule au milieu du blanc — rien ne
+//  disait la forme de ce qui allait venir. La Koordination a pourtant une
+//  forme parfaitement connue : un bandeau de quatre compteurs, puis des
+//  cartes. Le mot ne change pas ; c'est la surface qui parle avant lui.
+// ============================================================
+function KoordSkelett() {
+  return (
+    <div className="kf-lt koo-skel" aria-busy="true" aria-live="polite">
+      <div className="koo-skel-kopf">
+        <div className="skel" /><div className="skel" /><div className="skel" /><div className="skel" />
+      </div>
+      <div className="skel-karte">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z mittel" />
+        <div className="skel skel-z kurz" />
+      </div>
+      <div className="skel-karte">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z kurz" />
+      </div>
+      <div className="fns">{tt("Wird geladen …")}</div>
+    </div>
+  );
+}
+
+// ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
 export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, einstellungen = null, istErreichbar = () => false, goto = () => {} }) {
@@ -1248,7 +1371,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   //  valeur de départ de son filtre. Aucune ligne d'App.jsx n'est touchée.
   // ============================================================
   const [todosRolle, setTodosRolle] = useState("");
-  if (ko.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+  if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {
     case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;

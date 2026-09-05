@@ -22,7 +22,7 @@
 //  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
 //  lohn_abrechnungen, PLAN-V2 §2.7).
 // ============================================================
-import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt } from "../../lib/vertrag.js";
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -191,7 +191,11 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
       // Cahier §6 : un contrat « ohne Zuschläge » ne majore JAMAIS. L'ancien
       // recalcul l'oubliait — il passait par-dessus `lohnVoll`, donc par-dessus
       // la seule porte qui posait la question.
-      && zuschlaegeErlaubt(maByName(sd, e.name))) {
+      // S15 : `lohnStamm` — la MÊME porte que `lohnVoll`. Avec `maByName`,
+      // un contrat « ohne Zuschläge » se remettait à majorer le jour où la
+      // fiche disparaissait (plus de fiche → plus de clause → `true`), et
+      // le 2e tirage DATEV s'écartait du 1er sur un homme parti.
+      && zuschlaegeErlaubt((lohnStamm(sd, e.name) || {}).ma)) {
       // n°275 (balayage de famille) : ce recalcul reprenait `base.net` — les
       // minutes RÉELLES — mais `e.von`/`e.bis` — la plage du PLAN. Les fenêtres
       // de nuit / dimanche se comptaient donc sur des heures qui n'ont pas eu
@@ -562,6 +566,28 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
   // non enumerable et ne change aucune entree) : aucun lecteur ne bouge.
   const nachId = new Map();
   Object.defineProperty(out, "nachId", { value: nachId, enumerable: false });
+  // ============================================================
+  //  05.09.2026 · S52 — « DEUX RETENUES, DEUX LIGNES, DEUX MOTIFS ».
+  //
+  //  MESURÉ (SZENARIEN-100-TERRAIN.md S52, signature d'échec en toutes
+  //  lettres : « les deux retenues se fondent en une ligne 2000 sans motif
+  //  distinguable »). Cette porte ne rendait qu'une SOMME par homme :
+  //  12,57 € (Tankbeleg-Differenz) + 15,80 € (Beleg Shell) sortaient chez le
+  //  Steuerberater en UNE ligne « 2000 · Abzuege (Vorschuss/Kraftstoff) ·
+  //  −28,37 € ». Le montant total était juste, et pourtant l'homme qui
+  //  conteste UNE des deux retenues n'avait rien à montrer : le fichier
+  //  comptable ne portait plus la trace des deux décisions distinctes, ni de
+  //  leurs deux motifs, ni de la contestation qui n'en visait qu'une.
+  //
+  //  Un TROISIÈME index voyage donc avec l'euro, sur le même modèle que
+  //  `nachId` : le DÉTAIL des coupes, dans l'ordre où elles ont été lues, avec
+  //  le motif écrit à la porte qui les a décidées (`lohnabzuege[].grund` côté
+  //  Kraftstoff, le type d'Antrag côté Vorschuss). Le contrat de `out` ne
+  //  bouge pas d'un centime — il reste le `Map<nom, euros>` que tous les
+  //  lecteurs connaissent, et la propriété est non énumérable.
+  // ============================================================
+  const positionen = new Map();
+  Object.defineProperty(out, "positionen", { value: positionen, enumerable: false });
   if (!m) return out;
   // 03.09.2026, 2e tour du rejeu (banc
   // agenten-nachspiel-abzug-leerer-name-und-negative-quellen) — LE NOM BLANC.
@@ -585,7 +611,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
   // (agenten-widerlegt-r01-r03.test.js l.219, « la carte est vide ») ; le
   // relever demande d'inverser cette assertion-la, et c'est dit en `offen`.
   // Ici la source a CRU donner un nom : on ne perd pas son euro pour un espace.
-  const zu = (name, betrag, maId) => {
+  const zu = (name, betrag, maId, bezeichnung) => {
     const b = +betrag || 0;
     if (!b) return;
     const id = String(maId == null ? "" : maId).trim();
@@ -594,6 +620,11 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
     if (!n) return;
     out.set(n, rund2((out.get(n) || 0) + b));
     if (id && !nachId.has(id)) nachId.set(id, n);
+    // S52 : le motif tel qu'il a été ÉCRIT à la porte de la coupe. On n'en
+    // invente aucun — à défaut, la ligne garde le libellé historique du DATEV.
+    const liste = positionen.get(n) || [];
+    liste.push({ betrag: rund2(b), bezeichnung: String(bezeichnung == null ? "" : bezeichnung).trim() });
+    positionen.set(n, liste);
   };
   for (const a of antraege || []) {
     if (!a || a.typ !== "vorschuss") continue;
@@ -607,13 +638,18 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
         : []);
     for (const z of liste) {
       if (String((z && z.monat) || "").slice(0, 7) !== m) continue;
-      zu(a.name, z.betrag, a.mitarbeiterId);
+      // S52 : « Vorschuss » suivi du motif de l'Antrag quand il en porte un.
+      const vgrund = String((a && a.grund) || "").trim();
+      zu(a.name, z.betrag, a.mitarbeiterId, vgrund ? `Vorschuss · ${vgrund}` : "Vorschuss");
     }
   }
   for (const l of kraftstoff || []) {
     if (!l || l.status !== "bestaetigt") continue;
     if (String(l.monat || "").slice(0, 7) !== m) continue;
-    zu(l.maName, l.betrag, l.maId);
+    // S52 : `lohnabzuege[].grund` — « Rückzahlung Kraftstoff KW37 »,
+    // « Tankbeleg-Differenz »… c'est le motif que la Kraftstoff a signé.
+    const kgrund = String((l && l.grund) || "").trim();
+    zu(l.maName, l.betrag, l.maId, kgrund ? `Kraftstoff · ${kgrund}` : "Kraftstoff");
   }
   return out;
 }
@@ -675,6 +711,15 @@ export function mitAbzuegen(res, jeMa) {
     jeSchluessel.set(k, rund2((jeSchluessel.get(k) || 0) + (+betrag || 0)));
     if (!namensRoh.has(k)) namensRoh.set(k, String(n == null ? "" : n).trim());
   }
+  // S52 (05.09.2026) — le DÉTAIL des coupes suit le même repli de clé que
+  // l'euro. Il ne DÉCIDE d'aucun montant : la somme reste l'autorité, et le
+  // détail n'est publié que s'il la retrouve au centime (voir `datevZeilen`).
+  const posQuelle = (jeMa instanceof Map && jeMa.positionen instanceof Map) ? jeMa.positionen : new Map();
+  const jePosSchluessel = new Map();
+  for (const [n, liste] of posQuelle) {
+    const k = namensSchluessel(n);
+    jePosSchluessel.set(k, [...(jePosSchluessel.get(k) || []), ...(Array.isArray(liste) ? liste : [])]);
+  }
   // ============================================================
   //  03.09.2026, REJEU DES CAS ECARTES SANS AVOIR ETE JOUES — LA COUPE
   //  RETROUVE SON HOMME PAR L'IDENTIFIANT QUAND LE NOM A MANQUE A LA SOURCE.
@@ -720,10 +765,18 @@ export function mitAbzuegen(res, jeMa) {
     const perId = id ? namensSchluessel(nachId.get(id)) : "";
     if (perId && jeSchluessel.has(perId)) treffer.add(perId);
     let s = 0;
-    for (const t of treffer) { s += jeSchluessel.get(t) || 0; verbraucht.add(t); }
-    return rund2(s);
+    const pos = [];
+    for (const t of treffer) {
+      s += jeSchluessel.get(t) || 0;
+      for (const p of jePosSchluessel.get(t) || []) pos.push(p);
+      verbraucht.add(t);
+    }
+    return { betrag: rund2(s), positionen: pos };
   };
-  const rows = res.rows.map((A) => ({ ...A, ...zeile(A, abzugFuer(A)) }));
+  const rows = res.rows.map((A) => {
+    const a = abzugFuer(A);
+    return { ...A, ...zeile(A, a.betrag), abzugPositionen: a.positionen };
+  });
   // ============================================================
   //  03.09.2026 — WILFRID TRANCHE (Q11) : LE MOIS SANS HEURES MAIS AVEC UNE
   //  COUPE OUVRE SA LIGNE — BRUTTO 0,00 € ET AUSZAHLUNG NÉGATIVE.
@@ -774,7 +827,7 @@ export function mitAbzuegen(res, jeMa) {
       // coupé de l'argent — pas parce que l'homme aurait travaillé zéro heure.
       ohneEinsatz: true,
     };
-    rows.push({ ...leer, ...zeile(leer, rund2(betrag)) });
+    rows.push({ ...leer, ...zeile(leer, rund2(betrag)), abzugPositionen: jePosSchluessel.get(k) || [] });
     neueZeilen += 1;
   }
   // Même ordre que `berechneLohnMonat` : la ligne ouverte ici se range PARMI
@@ -826,9 +879,12 @@ export function csvMonat(res, sd, abschluss) {
   // (02.09.2026, agents) : mêmes bords que le DATEV — le retour chariot
   // neutralisé, et un champ qui commence par « = » désamorcé.
   const esc = (x) => '"' + csvText(x).replace(/"/g, '""') + '"';
+  // S15 : la Steuerklasse d'un homme parti tombait à VIDE au tirage suivant
+  // — une colonne qui bouge dans un fichier que le scénario veut identique
+  // au 1er tirage. `lohnStamm` la retrouve au registre des départs.
   const stkl = (name) => {
-    const ma = sd && Array.isArray(sd.mitarbeiter) ? maByName(sd, name) : null;
-    return (ma && ma.steuerklasse) || "";
+    const st = sd && Array.isArray(sd.mitarbeiter) ? lohnStamm(sd, name) : null;
+    return (st && st.ma && st.ma.steuerklasse) || "";
   };
   // n°113 : les deux mêmes montants que l'écran et que le CSV du Verlauf.
   // Le commentaire de `csvVerlauf` le disait déjà — « un export qui s'arrête
@@ -891,7 +947,11 @@ export function datevZeilen(res, sd) {
     : (lohnartFuerZuschlagName(sd, z && z.name) ?? ZUSCHLAG_LOHNART_BASIS));
   const zeilen = [];
   for (const A of res.rows) {
-    const ma = maByName(sd || {}, A.name) || {};
+    // S15 : sans la fiche, `pnr` retombait sur le NOM et la Steuerklasse sur
+    // du vide — le 2e tirage changeait la clé sous laquelle le Steuerberater
+    // range l'homme, et il en aurait ouvert un second. `lohnStamm` lit la
+    // fiche vivante d'abord, le registre des départs ensuite.
+    const ma = (lohnStamm(sd || {}, A.name) || {}).ma || {};
     const pnr = ma.personalnr || ma.id || A.name;
     // n°102 : la Steuerklasse accompagne chaque ligne du Mitarbeiter.
     const stkl = ma.steuerklasse || "";
@@ -928,7 +988,34 @@ export function datevZeilen(res, sd) {
     // retire, et un export qui ne le dit pas fait virer le brut entier.
     // Aucune ligne quand il n'y a rien à retenir — on n'ajoute pas des zéros
     // dans un fichier que quelqu'un doit relire.
-    if (A.abzuege) {
+    // ------------------------------------------------------------
+    //  05.09.2026 · S52 — DEUX RETENUES FONT DEUX LIGNES 2000, JAMAIS UNE.
+    //
+    //  « Total 28,37 € en Lohnart 2000, en DEUX lignes (deux transactions,
+    //  deux motifs), jamais fondues en une » (SZENARIEN-100-TERRAIN.md, S52) ;
+    //  et parmi ses signatures d'échec : « les deux retenues se fondent en une
+    //  ligne 2000 sans motif distinguable ». C'était le cas — 12,57 € et
+    //  15,80 € sortaient à −28,37 € sous un libellé de catégorie.
+    //
+    //  LA SOMME RESTE L'AUTORITÉ. On ne publie le détail que s'il retrouve
+    //  `A.abzuege` AU CENTIME : un détail incomplet (une source qui n'a pas
+    //  fourni ses positions, un arrondi qui ne retombe pas) laisse la ligne
+    //  unique d'avant. Le fichier ne peut donc jamais annoncer un total
+    //  différent de celui de l'écran, quoi qu'il arrive au détail.
+    //
+    //  UNE seule position ne change rien : une ligne, son libellé historique.
+    //  On ne renomme pas ce que le Steuerberater relit depuis le n°113.
+    // ------------------------------------------------------------
+    const abzPos = Array.isArray(A.abzugPositionen)
+      ? A.abzugPositionen.filter((p) => p && +p.betrag) : [];
+    const abzPosSumme = rund2(abzPos.reduce((s, p) => s + (+p.betrag || 0), 0));
+    if (A.abzuege && abzPos.length > 1 && abzPosSumme === rund2(A.abzuege)) {
+      for (const p of abzPos) {
+        zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
+          lohnart: 2000, bezeichnung: p.bezeichnung || "Abzuege (Vorschuss/Kraftstoff)",
+          stunden: 0, betrag: rund2(-(+p.betrag || 0)) });
+      }
+    } else if (A.abzuege) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat,
         lohnart: 2000, bezeichnung: "Abzuege (Vorschuss/Kraftstoff)",
         stunden: 0, betrag: rund2(-A.abzuege) });

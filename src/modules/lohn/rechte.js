@@ -41,6 +41,27 @@ export function lohnSchreibRollen(bereich, schreibRechte) {
 export const darfLohn = (bereich, drole, schreibRechte) =>
   lohnSchreibRollen(bereich, schreibRechte).includes(drole);
 
+// ============================================================
+//  05.09.2026 · S19 — LE REFUS NOMME LE DROIT, PAS LE MÉTIER.
+//
+//  Signature d'échec du scénario S19 : « un message générique qui ne nomme pas
+//  le droit ». L'écran des Abzüge disait « Nur die Lohnbuchhaltung entscheidet
+//  über einen Abzug » — vrai, mais illisible pour celui à qui on VIENT de
+//  retirer `lohn_abzuege` : il EST la Lohnbuchhaltung, et la phrase lui dit
+//  qu'il devrait l'être. Elle nomme donc désormais le domaine (son libellé
+//  traduit ET sa clé technique, celle qu'on lit au tableau des SCHREIBRECHTE)
+//  et qui le porte encore. Une seule phrase pour l'écran et pour la porte du
+//  dépôt : deux formulations divergent au premier correctif.
+// ============================================================
+/** « Recht Lohnabzüge (lohn_abzuege) — … Nur … dürfen hier schreiben. » */
+export function rechtEntzogenText(bereich, schreibRechte) {
+  const label = tt((SCHREIB_BEREICHE[bereich] || {}).label || bereich);
+  const wer = lohnSchreibRollen(bereich, schreibRechte)
+    .map((r) => DROLE_LABEL[r] || r).join(", ");
+  return `${tt("Recht")} „${label}“ (${bereich}) — ${tt("du darfst hier nicht schreiben.")}`
+    + ` ${tt("Nur")}: ${wer}`;
+}
+
 /** Le refus EN TOUTES LETTRES : un « nicht erlaubt » nu oblige à deviner ce
  *  qu'il aurait fallu être. Rend `null` quand le geste est permis. */
 export function lohnRolleFehler(bereich, drole, schreibRechte) {

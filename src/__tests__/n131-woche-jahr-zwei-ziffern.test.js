@@ -46,7 +46,17 @@ describe("n°131 · l'app refuse ce qu'elle ne sait pas représenter", () => {
   });
 
   it("④ `addWeek` rend un CODE, pas un booléen", () => {
-    const b = APP.slice(APP.indexOf("const addWeek="), APP.indexOf("const addWeek=") + 900);
+    // 05.09.2026 (verificateur de la vague « front-end premium ») — LA FENETRE
+    // DEVIENT LA FONCTION. Le motif lisait 900 caracteres apres « const
+    // addWeek= » ; le scenario S97 a commente, DANS le corps, pourquoi une
+    // ecriture qui echoue doit le dire. Les trois codes de retour n'ont pas
+    // bouge d'un caractere, mais le troisieme etait passe au-dela du 900e. On
+    // lit desormais la fonction ENTIERE, jusqu'a la declaration suivante : la
+    // mesure porte plus loin qu'avant, pas moins.
+    const i0 = APP.indexOf("const addWeek=");
+    const reste = APP.slice(i0 + 14);
+    const fin = reste.search(/\n {2}(?:const |function |\/\/ )/);
+    const b = APP.slice(i0, i0 + 14 + (fin > 0 ? fin : 900));
     expect(b).toMatch(/if\(j<JAHR_MIN\|\|j>JAHR_MAX\)return "jahr"/);
     expect(b).toMatch(/return created\?"ok":"existiert"/);
     expect(b, "une date illisible n'est pas une semaine existante").toMatch(/return "ungueltig"/);

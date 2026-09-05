@@ -31,7 +31,8 @@ import { queryClient } from "../../../data/queryClient.js";
 // « abschluss »), comme au Monatsabschluss et à la Klärung : même service.
 import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 (décision C5) — le domaine « lohn_abzuege » : qui tranche une coupe.
-import { darfLohn } from "../rechte.js";
+// 05.09.2026 (S19) — et le refus qui NOMME ce domaine, ici comme à la porte.
+import { darfLohn, rechtEntzogenText } from "../rechte.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
@@ -48,7 +49,8 @@ const STATUS_CHIP = {
   storniert: { klasse: "blau", ic: "↩", label: "Zurückgenommen" },
 };
 
-function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbzug = true, toast }) {
+function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbzug = true,
+  rechtText = "", toast }) {
   const [busy, setBusy] = useState(false);
   const [ablOffen, setAblOffen] = useState(false);
   const [grund, setGrund] = useState("");
@@ -139,8 +141,14 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
         <button className="btn-ghost sm no-print" disabled={busy}
           onClick={() => setAblOffen((v) => !v)}>{tt("Ablehnen")}</button>
       </>}
+      {/* 05.09.2026 · S19 — le refus NOMME le droit. « Nur die Lohnbuchhaltung
+          entscheidet über einen Abzug » était vrai et illisible pour celui à
+          qui on venait de retirer `lohn_abzuege` : il EST la Lohnbuchhaltung.
+          `data-recht` donne à la sonde d'écran le domaine exact, sans lecture
+          de code (signature d'échec S19 : « un message générique »). */}
       {l.status === "vorgeschlagen" && !darfAbzug &&
-        <span className="kf-bew-n">{tt("Nur die Lohnbuchhaltung entscheidet über einen Abzug")}</span>}
+        <span className="kf-bew-n" data-recht="lohn_abzuege">{rechtText
+          || tt("Nur die Lohnbuchhaltung entscheidet über einen Abzug")}</span>}
 
       {/* Ce que le Kraftstoff a écrit en proposant — qui, quand. */}
       <span className="kf-bew-d">
@@ -200,6 +208,8 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // et la liste de la maison [master, chefin, lohn] tant qu'elle ne le connaît
   // pas — un domaine ABSENT rendrait `false` pour tout le monde, master compris.
   const darfAbzug = darfLohn("lohn_abzuege", drole || "", schreibRechte);
+  // 05.09.2026 · S19 — la MÊME phrase que la porte du dépôt, nommant le domaine.
+  const rechtText = rechtEntzogenText("lohn_abzuege", schreibRechte);
   const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
@@ -317,7 +327,10 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
         betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
         aenderungsGrund: extra.aenderungsGrund || "",
-        rolle: drole || null,
+        // 05.09.2026 · S19 — le rôle NE SUFFIT PAS : la porte doit juger avec la
+        // matrice réglée dans Stammdaten, sinon un droit retiré à l'écran reste
+        // entier au dépôt (bord (2) : « le refus doit exister aussi côté porte »).
+        rolle: drole || null, schreibRechte,
         verfuegbar: verfuegbarFuer(a.name, a.abzugFaellig || a.entschiedenAm || a.createdAt) });
       setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
@@ -371,10 +384,13 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter.")}</div>
-        {!vorschuesse.length && <div className="hint">{tt("Keine Vorschuss-Anträge.")}</div>}
+        {!vorschuesse.length && <div className="hint lohn-leer">{tt("Keine Vorschuss-Anträge.")}</div>}
         {!!vorschuesse.length &&
-          <div className="table-scroll" style={{ marginTop: 8 }}>
-            <table className="tbl"><thead><tr>
+          /* 05.09.2026 — PREMIUM §9.2 : neuf colonnes d'argent ne se lisent pas
+             sur 360 px. Sous 620 px chaque avance devient une carte dont chaque
+             cellule porte son nom ; `.tbl` reste, les sondes lisent le même DOM. */
+          <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+            <table className="tbl tbl-karten lohn-tbl"><thead><tr>
               <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Betrag")}</th>
               <th>{tt("Beantragt am")}</th><th>{tt("Genehmigt am")}</th>
               <th>{tt("Abzug fällig (15.)")}</th><th>{tt("Grund")}</th>
@@ -384,16 +400,16 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                 const st = a.stand || {};
                 return (
                   <tr key={a.id}>
-                    <td className="b">{a.name || "—"}</td>
-                    <td className={"r tnum b" + (a.status === "genehmigt" ? " red" : "")}>{a.betrag != null ? euro(a.betrag) : "—"}</td>
-                    <td className="tnum fns">{tsLabel(a.createdAt)}</td>
-                    <td className="tnum fns">{a.entschiedenAm ? tsLabel(a.entschiedenAm) : a.status === "genehmigt" ? tsLabel(a.updatedAt) : "—"}</td>
-                    <td className="tnum">{st.faellig
+                    <td className="b" data-lbl={tt("Mitarbeiter")}>{a.name || "—"}</td>
+                    <td className={"r tnum b" + (a.status === "genehmigt" ? " red" : "")} data-lbl={tt("Betrag")}>{a.betrag != null ? euro(a.betrag) : "—"}</td>
+                    <td className="tnum fns" data-lbl={tt("Beantragt am")}>{tsLabel(a.createdAt)}</td>
+                    <td className="tnum fns" data-lbl={tt("Genehmigt am")}>{a.entschiedenAm ? tsLabel(a.entschiedenAm) : a.status === "genehmigt" ? tsLabel(a.updatedAt) : "—"}</td>
+                    <td className="tnum" data-lbl={tt("Abzug fällig (15.)")}>{st.faellig
                       ? <b style={st.stufe === "ueberfaellig" ? { color: "#A2332F" } : undefined}>{st.faellig}</b>
                       : "—"}</td>
-                    <td className="fns">{a.grund || "—"}</td>
-                    <td className="fns">{a.bearbeitetVon || "—"}</td>
-                    <td>
+                    <td className="fns" data-lbl={tt("Grund")}>{a.grund || "—"}</td>
+                    <td className="fns" data-lbl={tt("Entschieden von")}>{a.bearbeitetVon || "—"}</td>
+                    <td data-lbl={tt("Status")}>
                       {a.status === "abgezogen"
                         ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + a.abzugMonat : ""}</span>
                         : a.status === "abgelehnt" ? <span className="kf-chip rot">✕ {tt("abgelehnt")}</span>
@@ -411,8 +427,28 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                           </>
                           : <span className="kf-chip amber" style={{ color: AMBER_LESBAR }}>⏳ {tt("wartet auf Entscheidung")}</span>}
                     </td>
-                    <td className="no-print">
-                      {a.status === "genehmigt" && teilFuer !== a.id &&
+                    <td className="no-print lohn-zeile-akt">
+                      {/* ============================================================
+                          05.09.2026 · S19 — LES TROIS BOUTONS QUI COUPENT UN
+                          SALAIRE N'AVAIENT AUCUN DROIT DEVANT EUX.
+
+                          Mesuré à la source ce jour : `darfAbzug`
+                          (`lohn_abzuege`, décision C5) gardait UNIQUEMENT les
+                          lignes de KRAFTSTOFF-ABZÜGE (`AbzugZeile`). La section
+                          VORSCHÜSSE — celle où l'argent part réellement du
+                          salaire du 15 — armait « am 15. abgezogen »,
+                          « Teilbetrag » et « abziehen » pour quiconque
+                          atteignait l'onglet. Retirer `lohn.abzuege` en pleine
+                          semaine de paie (S19, 08:00) ne retirait donc AUCUN
+                          bouton : c'est mot pour mot la signature d'échec du
+                          scénario, « le bouton encore actif après 08:00:20 ».
+
+                          Le refus se LIT, et il nomme le domaine — un bouton qui
+                          disparaît sans un mot oblige à deviner.
+                          ============================================================ */}
+                      {a.status === "genehmigt" && !darfAbzug &&
+                        <span className="kf-bew-n" data-recht="lohn_abzuege">{rechtText}</span>}
+                      {a.status === "genehmigt" && darfAbzug && teilFuer !== a.id &&
                         <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
                           <button className="btn-prim sm" disabled={busyId === a.id}
                             title={tt("Beim Gehalt am 15. abgezogen — schließt den Vorgang")}
@@ -423,7 +459,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                             setTeilFuer(a.id); setTeilBetrag(""); setTeilGrund("");
                           }}>{tt("Teilbetrag")}</button>
                         </span>}
-                      {a.status === "genehmigt" && teilFuer === a.id &&
+                      {a.status === "genehmigt" && darfAbzug && teilFuer === a.id &&
                         <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
                           {/* 04.09 — RÈGLE (3) : la classe des montants de la
                               maison (`kf-betrag`) au lieu d'un maxWidth de 90,
@@ -489,14 +525,19 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         <div className="hint">
           {tt("Offene Tankbeleg-Differenzen, die der Kraftstoff-Manager zum Abzug vorschlägt. Erst deine Bestätigung zieht den Betrag ab UND setzt das Kraftstoff-Konto des Mitarbeiters auf 0. Lehnst du ab, bleibt die Differenz offen.")}
         </div>
-        {az.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+        {/* 05.09.2026 — PREMIUM §7 : la liste des coupes a une FORME connue.
+            Elle charge donc en squelette (`.skel-karte`, trois barres), pas
+            sur un mot ; `aria-busy` porte l'attente au lecteur d'écran. */}
+        {az.laedt && <div className="skel-karte" aria-busy="true">
+          <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+        </div>}
         {!az.laedt && !az.liste.length &&
-          <div className="hint">{tt("Kein Abzug vorgeschlagen.")}</div>}
+          <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
         {/* Bloc 11 : recherche globale par Mitarbeiter. */}
         {az.liste.filter((l) => !suche || String(l.maName || l.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((l) => (
           <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen}
             stornieren={(args) => az.stornieren({ ...args, schreibRechte })}
-            darfZurueck={darfZurueck} darfAbzug={darfAbzug} toast={toast} />
+            darfZurueck={darfZurueck} darfAbzug={darfAbzug} rechtText={rechtText} toast={toast} />
         ))}
       </div>
     </section>

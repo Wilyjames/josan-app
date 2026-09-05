@@ -284,7 +284,10 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         {geschlossen && (
           <>
             {ab.schnappschuss ? <>
-            <div className="kf-lt-betraege" style={{ marginBottom: 8 }}>
+            {/* 05.09.2026 — PREMIUM §5.3 : ces chiffres se comparent l'un à
+                l'autre, donc ils sont à CHASSE FIXE. `lohn-summen` n'est qu'un
+                ancrage de territoire — `kf-lt-betraege` reste en place. */}
+            <div className="kf-lt-betraege lohn-summen" style={{ marginBottom: 8 }}>
               <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Mitarbeiter")}</span>
                 <b>{ab.schnappschuss.lohn.mitarbeiter}</b></div>
               <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Netto-Stunden")}</span>
@@ -359,6 +362,32 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                   {tt("Öffnen")}</button>
               </div>
             )}
+            {/* ============================================================
+                05.09.2026, S13 — LE FILET SE DIT LÀ OÙ LE GESTE SE FAIT.
+
+                Le dépôt photographie la maison AVANT de rouvrir (repository.js
+                → `monatOeffnenSicherung`, lib/backup.js) et pose la date dans
+                `sicherungVorOeffnenVom`. Sans cette ligne, celui qui vient de
+                rouvrir un mois de paie ne saurait pas qu'un chemin de retour
+                existe. Le RETOUR, lui, vit chez l'Administrator (System-Health
+                · Datensicherung) : c'est lui seul qui restaure la maison
+                entière. On nomme donc l'écran, jamais la clé technique.
+                ============================================================ */}
+            {/* LES MOTS SONT CEUX QUE LE DICTIONNAIRE PORTE DÉJÀ. « Stand vom »
+                et « Wiederherstellen » vivent dans les six langues (n°232 :
+                aucune phrase de ce panneau ne retombe en allemand) ; le nom de
+                l'écran où vit le retour, lui, est un nom propre — il ne se
+                traduit pas plus dans cette ligne que dans le menu. */}
+            {ab.sicherungVorOeffnenVom &&
+              <div className="fns" style={{ marginTop: 6, color: C.slate }}>
+                ↶ {tt("Stand vom")} {new Date(ab.sicherungVorOeffnenVom).toLocaleString()}
+                {/* 05.09.2026 (verificateur) — la ponctuation se range avec le
+                    reste de la ligne ({" · "} deux caracteres plus haut) : le
+                    nom du menu « System-Health » ne se traduit pas (il est ecrit
+                    ainsi dans les cinq langues), mais le deux-points colle a lui
+                    faisait passer un JSXText entier hors de tt(). */}
+                {" · "}{tt("Wiederherstellen")}{": "}System-Health
+              </div>}
             {ab.verlauf && ab.verlauf.length > 1 &&
               <div className="fns" style={{ marginTop: 6, color: C.slate }}>
                 {ab.verlauf.length} {tt("Einträge im Verlauf")}
@@ -366,6 +395,56 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
               </div>}
           </>
         )}
+
+        {/* ============================================================
+            05.09.2026, S96 — LA RÈGLE DU VERROU SE DIT LÀ OÙ LE VERROU VIT.
+
+            CE QUI ÉTAIT MESURÉ (S96, cellule « Abschluss » du tableau
+            d'impact : « 0 Abschluss — et la règle est dite à l'écran ») : la
+            moitié CODE est tenue depuis le 03.09 — `state:monatsabschluss` est
+            dans `KOMPLETT_LEEREN` (demo/global.js, « les deux doctrines ») et
+            dans `ZUSATZ_BACKUP_KEYS` (lib/backup.js), donc la sortie d'usine
+            emporte les mois clos ET sait les rendre. La moitié ÉCRAN n'existait
+            nulle part : ni ce panneau, ni la carte du Werksreset ne disaient un
+            mot du sort du verrou. Le lendemain d'une sortie d'usine, la
+            Lohnbuchhaltung retrouve septembre OUVERT alors qu'elle l'avait
+            fermé, et aucun écran ne lui dit pourquoi — elle croit à une perte,
+            pas à une règle.
+
+            LA PHRASE EST RENDUE DANS LES DEUX ÉTATS, ET C'EST LA RAISON DE SA
+            PLACE. Après le reset il n'y a plus AUCUN mois fermé : une phrase
+            réservée au bloc `geschlossen` serait invisible exactement au moment
+            où on la cherche. Elle vit donc en pied de panneau, mois ouvert
+            comme mois fermé.
+
+            Elle ne dit rien de neuf : elle récite ce que le code fait déjà — ce
+            qui se SAISIT part, ce qui se PARAMÈTRE reste (n°41bis), le bouton
+            « tableaux » ne touche à aucun mois, et le filet du Werksreset rend
+            le verrou avec la matière qu'il ferme.
+
+            ET LES MOTS SONT CEUX DU VOISIN, PAS DES NEUFS — la même règle que
+            le bloc S79 juste au-dessus, pour la même raison (n°232). Une phrase
+            allemande neuve serait rendue TELLE QUELLE à un lecteur turc ou
+            polonais : `tt()` rend sa clé quand le dictionnaire ne la connaît
+            pas, et les deux gardes de la maison le mesurent (le banc n°232 de
+            ce panneau, `i18n.coverage` pour tout `src/`). Les quatre clés
+            employées ici existent déjà dans les cinq langues : « Werksreset
+            ausgeführt » et « Vorher wird ein vollständiges Backup angelegt… »
+            viennent de la carte « Sortie d'usine » (DiagnoseView),
+            « Monat geschlossen » et « offen » de ce panneau même. Le télégramme
+            « geschlossen → offen » dit le fait sans inventer un mot.
+
+            ET IL N'EMPLOIE PAS « Monat wieder öffnen », QUI EST UNE PORTE, PAS
+            UN FAIT. Cette phrase-là est le libellé du bouton de réouverture, et
+            trois bancs voisins mesurent son ABSENCE pour dire « ce profil n'a
+            pas le droit » (`agenten-bau-monat-ohne-foto-hat-eine-tuer`, S79).
+            La recopier dans une ligne d'explication ferait croire à une porte
+            là où il n'y en a pas — et rendrait ces bancs aveugles.
+            ============================================================ */}
+        <div className="fns" style={{ marginTop: 8, color: C.slate }}>
+          🏭 {tt("Werksreset ausgeführt")}: {tt("Monat geschlossen")} → {tt("offen")}
+          {" · "}{tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")}
+        </div>
       </div>
     </section>
   );

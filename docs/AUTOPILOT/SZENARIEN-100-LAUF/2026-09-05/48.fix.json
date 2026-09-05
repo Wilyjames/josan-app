@@ -1,0 +1,58 @@
+{
+  "nr": "S48",
+  "titre": "Der Fahrer verliert am Mittwoch seinen Schein",
+  "rolle": "correcteur (Opus), 2026-09-05",
+  "repariert": [
+    {
+      "was": "LE ROUGE DU MESUREUR ETAIT VRAI, ET SON INSTRUMENT AVAIT RAISON. Le mesureur a pose le permis de Braun (12.03.2029), cherche « 12.03.2029 » dans la FUEHRERSCHEIN-DATENBANK, ne l'a pas trouve, et a rendu « defaut d'instrument, a rejouer ». C'etait l'ECRAN : la colonne « Gueltig bis » rendait `gueltigBis` BRUT (« 2029-03-12 »). Une date ISO n'est pas une date pour un homme. La colonne passe desormais par le meme formateur pur que le TUEV (S44).",
+      "wo": "src/modules/fuhrpark/components/FuhrparkBereich.jsx (FuehrerscheinPanel, colonne « Gueltig bis »)",
+      "beweis": "banc agenten-szenario-s48-der-schein-sagt-nein-mit-datum.test.js ⑨ : l'ancien rendu brut `{f?.gueltigBis || \"—\"}` a disparu, la cellule appelle fuehrerscheinDatumLabel(f.gueltigBis) ; ① fuehrerscheinDatumLabel(\"2029-03-12\") === \"12.03.2029\" — la lecture exacte que la sonde cherchait."
+    },
+    {
+      "was": "CELLULE « Fuhrpark (QR) » du tableau d'impact : le refus de l'Uebernahme au scan doit se lire « Fuehrerschein abgelaufen seit 09.09.2026 » ; signature d'echec nommee par le scenario : « le refus au QR ne porte pas sa date ». Le sheet portait bien une date, mais en ISO et sans le mot : « Fuehrerschein abgelaufen (2026-09-09) ». Il rend desormais le mot traduit + la date lisible, exactement comme le TUEV trois lignes plus haut sur le meme ecran (S44) — l'homme du parking lit enfin ses deux refus dans la meme langue.",
+      "wo": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx (ligne du permis, art === \"uebernahme\") + src/modules/fuhrpark/logic.js (FS_SEIT_WORT, fuehrerscheinDatumLabel, fuehrerscheinSperrGrund)",
+      "beweis": "banc ② : `${g.wort} ${g.datum}` === \"Fuehrerschein abgelaufen seit 09.09.2026\" (mot pour mot la valeur attendue du tableau d'impact) ; ⑦⑧ : le sheet appelle fuehrerscheinSperrGrund(fsAkte), le mot passe par tt(), la date NON, et l'ISO brut `(${fsAkte.gueltigBis})` a disparu de la ligne."
+    },
+    {
+      "was": "Meme famille sur le meme ecran, corrigee dans le meme geste : le toast de refus de la Zuordnung (`fsMelden`) et celui de la periode refusee (`fsRefusZeitraum`) citaient eux aussi la date en ISO. Ils la citent en allemand. Le texte du DEPOT (`fuehrerscheinSperrText`/`…FuerZeitraum`), lui, N'A PAS BOUGE : deux bancs verts de la nuit du 02.09 le pointent caractere pour caractere (agenten-axe-r12-a8 ⑥, agenten-r12-neue-periode ②), et le banc S48 ⑥ les repointe pour prouver qu'ils restent verts.",
+      "wo": "src/modules/fuhrpark/components/FuhrparkBereich.jsx (fsMelden l.513, fsRefusZeitraum l.531)",
+      "beweis": "banc ⑩ ; suite complete fuhrpark + fahrgemeinschaft : 58 fichiers, 742 tests verts."
+    },
+    {
+      "was": "ROUGE « mecanisme central non joue : la date jugee est celle du TRAJET, pas celle de la saisie » — FAUX ROUGE au sens du defaut : le mecanisme EXISTE et il tient (AUDIT G04, fahrgemeinschaft/logic.js l.570-590 et l.1054-1059). Le mesureur ne pouvait pas le jouer a l'ecran le 05.09 (il aurait fallu voyager au 10.09). La machine le joue : banc S48 etage 3, quatre cellules. Aucune ligne d'app touchee de ce cote.",
+      "wo": "src/modules/fahrgemeinschaft/logic.js (fahrbereitAm, fgAktualitaet §14) — LU, non modifie",
+      "beweis": "banc ⑪ : trajet du 09.09 avec le permis mort le 09.09 → fgAktualitaet rend [] (le mercredi deja roule ne devient PAS invalide retroactivement — signature d'echec du scenario) ; ⑫ : trajet du 10.09 → un seul probleme, typ fahrer_ausgefallen, texte « Fahrer Kai Braun: Fuehrerschein abgelaufen (Stand 2026-09-10) — darf nicht fahren » ; ⑬ : la date de saisie n'entre nulle part ; ⑭ : conducteur bascule sur Dumitru (permis 03.05.2030) → le jeudi redevient propre, Kai reste mitfahrer (« Kai faehrt mit, Ionut faehrt »)."
+    },
+    {
+      "was": "FAUX ROUGE DE LA SONDE, corrige dans la sonde (aucune ligne d'app) : la lecture du marquage ⛔ sur « Auto ↔ Mitarbeiter » cherchait « ⛔ a moins de 10 caracteres de BRAUN » dans le texte APLATI du corps. Sur 109 lignes portant chacune un select de 109 options, le ⛔ trouve etait celui de l'option voisine — d'ou les deux lectures incoherentes que le mesureur a honnetement declarees non concluantes. La sonde isole desormais l'<option> qui porte le nom, dans le DOM, et rend le LIBELLE LU.",
+      "wo": "scripts/v10/schirm/proben/_s48-action-voie3.mjs (nouveau helper optionDesFahrers, deux points de lecture reecrits)",
+      "beweis": "node --check + npx eslint verts sur la sonde ; le libelle attendu est celui que compose fahrerOptionLabel (fuhrpark/logic.js l.775) : « ⛔ <nom> — <motif> » quand la porte est fermee, le nom nu sinon."
+    }
+  ],
+  "offen": [
+    "AUCUNE regle d'argent ni de fond n'est en cause dans ce scenario. Deux points restent A MESURER A L'ECRAN par un mesureur (ils ne sont pas des defauts constates, ils sont NON LUS) : (a) les cellules que la premiere vague n'a pas jouees faute de temps — bascule de conducteur avec coupure reseau, refus du scan QR joue pour de vrai depuis le telephone, refus motive de la KraftstoffAnfrage, inchangement Wochenplan/Unterkunft, notifications DE/RO ; (b) le mecanisme « date jugee » a l'ECRAN, qui suppose un equipage P-FG-* pose a une date FUTURE (10.09) — semable, contrairement a ce que la premiere vague a suppose : il suffit de creer l'equipage au 10.09, pas de voyager dans le temps.",
+    "OBSERVATION HORS S48, non touchee (aucune mesure ne la porte, et d'autres correcteurs ecrivent en meme temps) : le meme rendu ISO brut d'une date de validite subsiste sur deux ecrans du DATENCENTER — DokumentPruefDialog.jsx l.109 (`{dok.gueltigBis || …}`) et DokumentPruefung.jsx l.163 (`{tt(\"gueltig bis\")} {d.gueltigBis}`). Meme famille de defaut, meme correctif d'une ligne. A confier a qui mesurera ces ecrans."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/index.js",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/__tests__/agenten-szenario-s48-der-schein-sagt-nein-mit-datum.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/_s48-action-voie3.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/fuhrpark src/modules/fahrgemeinschaft --no-file-parallelism → 58 fichiers, 742 tests, 0 rouge (dont les 17 du banc S48 neuf). npx eslint sur les 6 fichiers touches → 0 message.",
+  "i18n_manquant": [
+    {
+      "de": "Führerschein abgelaufen seit",
+      "fr": "Permis expiré depuis",
+      "en": "Driving licence expired since",
+      "tr": "Ehliyet süresi doldu, bitiş tarihi:",
+      "pl": "Prawo jazdy wygasło dnia",
+      "ro": "Permis expirat din"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "UN SEUL DEFAUT REEL SOUS TROIS ROUGES. Le mesureur a rendu ses deux lectures « non concluantes — defaut d'instrument » et a demande a rejouer avec une regex ISO. Il ne fallait pas changer la regex : il fallait changer l'ecran. Sa sonde cherchait « 12.03.2029 » et « 09.09.2026 » — les valeurs que le tableau d'impact du scenario EXIGE, mot pour mot — et l'app rendait « 2029-03-12 » et « 2026-09-09 ». La sonde de la premiere vague redeviendra donc verte sur ces deux cellules SANS AUCUNE retouche, ce qui est la meilleure preuve que le rouge etait dans l'app. Le S44, joue le meme jour sur le meme ecran, avait deja tranche la question pour le TUEV : le permis recoit le meme gabarit, a la lettre (mot par tt(), date nue, fonction pure sans locale ni fuseau pour qu'une echeance ne glisse pas d'un jour en changeant de machine). RIEN N'A ETE TOUCHE DU COTE DES SERRURES : fuehrerscheinSperre garde ses deux motifs du n°332 (le dossier absent et le document perime ne se valent pas), fuehrerscheinSperrText garde sa date ISO parce que c'est la phrase du DEPOT et que deux bancs voisins verts la citent telle quelle — le banc S48 ⑥ les repointe expressement pour que personne ne les desarme plus tard en croyant bien faire. Le rouge « mecanisme central non joue » n'etait pas un defaut : l'AUDIT G04 le porte depuis longtemps et le banc le prouve en quatre cellules ; il manquait seulement un equipage pose au 10.09, que la prochaine mesure peut semer (P-FG-*) sans voyager dans le temps. Le troisieme rouge (marquage ⛔ lu de facon incoherente) etait un vrai defaut d'instrument, corrige dans la sonde : on ne lit pas un ecran de 109 selects par proximite de caracteres dans un texte aplati. Aucun git, aucun deploiement, aucun .env, aucune migration, aucun style, CRLF conserve."
+}

@@ -81,6 +81,54 @@ export function fahrzeugAuswahlLabel(fahrzeug, now = new Date()) {
   return t && t.stufe === "abgelaufen" ? `${basis} — ⚠ ${TUEV_ABGELAUFEN_MARKE}` : basis;
 }
 
+// ---------- S44 (05.09.2026) — LE REFUS DE L'ÜBERNAHME DIT SA DATE ----------
+//  Scénario S44, « Der abgelaufene TÜV sagt nein bis an die Tanksäule »,
+//  cellule « Fuhrpark (QR) » : « L'Übernahme self-service refuse AVEC LA DATE
+//  — TÜV abgelaufen seit 31.08.2026 » ; signature d'échec nommée par le
+//  scénario : « le refus s'affiche sans sa date ».
+//
+//  ÉTAT MESURÉ : le flux QR (`?fz=<id>` → `FahrzeugProtokollSheet`, celui que
+//  le salarié ouvre en scannant le pare-brise à 05:50) ouvrait le protocole
+//  ENTIER sur un véhicule au TÜV dépassé — kilométrage, réservoir, état, deux
+//  clauses, signature au doigt — et ne refusait qu'au bout, dans
+//  `protokollAnlegen`, avec un motif qui ne nommait pas la date.
+//
+//  Deux torts d'un seul geste, et le n°331 n'avait corrigé le premier que sur
+//  L'AUTRE surface (la liste « Übergabe/Rückgabe je Fahrzeug » du Fuhrpark) :
+//  ① le sheet ne disait rien à l'entrée, alors qu'il dit déjà le Führerschein
+//  (n°332) ; ② aucun refus ne portait sa date, alors que le permis porte la
+//  sienne depuis le n°332 (`fuehrerscheinSperrText`). Un homme sur un parking
+//  a besoin de savoir DEPUIS QUAND, sinon il croit à une panne de l'app.
+//
+//  `fahrzeugNutzungssperre` n'est PAS touché : c'est la serrure — elle refuse,
+//  elle est traduite en six langues, la Zuordnung et le dépôt s'y assoient.
+//  Ceci est ce que l'ÉCRAN montre à l'entrée, en pièces séparées : le mot
+//  passe par `tt()`, la date reste une date.
+//  Les deux mots sont choisis parmi CEUX QUI EXISTENT DÉJÀ en six langues
+//  partout où c'est possible : « Übernahme nicht möglich » est le mot que le
+//  n°332 dit déjà pour le permis, à trois lignes de là — un homme qui lit les
+//  deux refus doit lire la même langue. Seul « TÜV abgelaufen seit » est neuf
+//  (rendu dans i18n_manquant).
+export const TUEV_SEIT_WORT = "TÜV abgelaufen seit";
+export const TUEV_SPERR_HINWEIS = "Übernahme nicht möglich";
+
+/** « 2026-08-31 » → « 31.08.2026 ». Pur : ni locale, ni fuseau, ni `Date` —
+ *  une date d'échéance ne doit pas glisser d'un jour en changeant de machine. */
+export function tuevDatumLabel(tuevBis) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(tuevBis || ""));
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : String(tuevBis || "");
+}
+
+/** null si le véhicule peut être PRIS ; sinon les pièces du refus, séparées :
+ *  `wort` et `hinweis` sont des clés `tt()`, `datum` est la date telle qu'on
+ *  la lit. Jamais figée : elle vient de la fiche, jugée à `now`. */
+export function tuevSperrGrund(fahrzeug, now = new Date()) {
+  const t = tuevInfo(fahrzeug && fahrzeug.tuevBis, now);
+  if (!t || t.stufe !== "abgelaufen") return null;
+  return { wort: TUEV_SEIT_WORT, datum: tuevDatumLabel(fahrzeug.tuevBis),
+    hinweis: TUEV_SPERR_HINWEIS, tage: t.tage };
+}
+
 /** n°418 (K-0263, mesuré en production le 29.08) — un véhicule WERKSTATT se
  *  laissait assigner sans un mot. Décision de Wilfrid (02.09) : l'assignation
  *  passe (on prépare un véhicule qui sort de réparation), mais la carte le
@@ -634,9 +682,58 @@ export function fuehrerscheinSperre(st) {
     hinweis: "Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen." };
 }
 
+// ---------- S48 (05.09.2026) — LE REFUS DU PERMIS DIT SA DATE, LISIBLE ----------
+//  Scénario S48, « Der Fahrer verliert am Mittwoch seinen Schein », cellule
+//  « Fuhrpark (QR) » : le refus de l'Übernahme doit se lire « Führerschein
+//  abgelaufen seit 09.09.2026 » ; signature d'échec nommée par le scénario :
+//  « le refus au QR ne porte pas sa date ».
+//
+//  ÉTAT MESURÉ À L'ÉCRAN (voie 3, 05.09.2026) : la date était bien là — sous
+//  sa forme MACHINE. Le sheet du QR rendait « Führerschein abgelaufen
+//  (2026-09-09) », et la FÜHRERSCHEIN-DATENBANK rendait sa colonne « Gültig
+//  bis » en ISO brut : le mesureur a posé le permis de Braun au 12.03.2029,
+//  a cherché « 12.03.2029 » dans la table, ne l'a pas trouvé, et a conclu à
+//  un défaut de son instrument. C'était l'écran. Une date ISO n'est pas une
+//  date pour un homme sur un parking à 05:20.
+//
+//  Le S44 a tranché la MÊME question pour le TÜV, quatre-vingts lignes plus
+//  haut dans ce fichier (`tuevDatumLabel`, `tuevSperrGrund`). Le permis reçoit
+//  le même gabarit, mot pour mot : le mot passe par `tt()`, la date reste une
+//  date, et les deux refus que le même homme lit sur le même écran parlent
+//  enfin la même langue. `fuehrerscheinSperre` n'est PAS touché : c'est la
+//  serrure — elle refuse, elle est traduite, la Zuordnung et le dépôt s'y
+//  assoient. Ceci est ce que l'ÉCRAN MONTRE. Seul « Führerschein abgelaufen
+//  seit » est neuf (rendu dans i18n_manquant).
+export const FS_SEIT_WORT = "Führerschein abgelaufen seit";
+
+/** « 2026-09-09 » → « 09.09.2026 ». La même fonction pure que celle du TÜV :
+ *  ni locale, ni fuseau, ni `Date` — une échéance ne doit pas glisser d'un
+ *  jour en changeant de machine. */
+export const fuehrerscheinDatumLabel = tuevDatumLabel;
+
+/** null quand l'homme peut prendre le volant ; sinon les pièces du refus,
+ *  séparées comme celles du TÜV : `wort` et `hinweis` sont des clés `tt()`,
+ *  `datum` est la date telle qu'on la lit. `datum` est VIDE quand la fiche
+ *  n'en porte pas — « Kein Führerschein erfasst » n'a pas de date, et une
+ *  date inventée mentirait plus qu'un blanc ; dans ce cas `wort` retombe sur
+ *  le motif nu du n°332. */
+export function fuehrerscheinSperrGrund(fsAkte, now = new Date()) {
+  const sp = fuehrerscheinSperre(fuehrerscheinStatus(fsAkte, now));
+  if (!sp) return null;
+  const datum = sp.art === "abgelaufen" && fsAkte && fsAkte.gueltigBis
+    ? fuehrerscheinDatumLabel(fsAkte.gueltigBis) : "";
+  return { art: sp.art, wort: datum ? FS_SEIT_WORT : sp.grund, datum,
+    grund: sp.grund, hinweis: sp.hinweis };
+}
+
 /** Le motif COMPLET en une ligne allemande : « <Nom> · <motif> (<date>) —
  *  <où compléter> ». Prend la FICHE (ce que les trois portes du repository
- *  ont sous la main) et rend `null` quand rien ne s'oppose. */
+ *  ont sous la main) et rend `null` quand rien ne s'oppose.
+ *  S48 : ici la date reste ISO, et c'est délibéré — ce texte est celui que le
+ *  DÉPÔT lève (`repository.js` l.213, 289, 345, 768), pas celui que l'écran
+ *  compose, et deux bancs verts de la nuit du 02.09 le citent tel quel
+ *  (`agenten-axe-r12-a8` ⑥, `agenten-r12-neue-periode` ②). L'écran, lui,
+ *  passe désormais par `fuehrerscheinSperrGrund`. */
 export function fuehrerscheinSperrText(fsAkte, name, now = new Date()) {
   const sp = fuehrerscheinSperre(fuehrerscheinStatus(fsAkte, now));
   if (!sp) return null;
@@ -812,4 +909,67 @@ export function panneStatusInfo(s) {
     case "gemeldet":
     default:           return { label: "vom Mitarbeiter gemeldet", farbe: "rot" };
   }
+}
+
+// ============================================================
+//  S46 (05.09.2026) — « la boîte annonce CE QUE LA SUPPRESSION EMPORTE ».
+//  Mesuré à l'écran le 05.09 : la confirmation nommait bien sa cible en clair
+//  (« P-FZ-HAN-JS-412 », jamais un UUID — c'était déjà juste) mais récitait des
+//  CATÉGORIES sans un seul chiffre : « Zuordnungen, Ereignisse, Kosten und
+//  Versicherungen werden ebenfalls gelöscht. » Or `fuhrparkRepository.loeschen`
+//  COMPTE déjà exactement ce qu'il emporte — mais seulement APRÈS, pour le
+//  Verlauf (details.geloescht, n°390/n°129). L'homme qui décide, lui, ne lisait
+//  rien. Doctrine n°145 : un geste sans retour dit ce qu'il coûte AVANT.
+//  Le décompte est donc calculé ICI, une seule fois, et lu des DEUX côtés :
+//  la boîte avant le geste, la trace après. Les deux ne peuvent plus diverger.
+//  NB : `fahrzeugAnfragen` ne porte PAS de `fahrzeugId` (une Anfrage est la
+//  demande d'UN VÉHICULE en général : {id, maId, maName, grund, status}) — elle
+//  n'entre donc dans aucun des deux décomptes, et la cascade ne l'emporte pas.
+// ============================================================
+
+/** Les collections qui partent avec un véhicule, DANS L'ORDRE OÙ ON LES LIT.
+ *  `ein`/`mehr` sont des clés tt() (singulier / pluriel allemand). */
+export const FAHRZEUG_KASKADE_ARTEN = [
+  { schluessel: "protokolle",    ein: "Protokoll",     mehr: "Protokolle" },
+  { schluessel: "dokumente",     ein: "Dokument",      mehr: "Dokumente" },
+  { schluessel: "zuordnungen",   ein: "Zuordnung",     mehr: "Zuordnungen" },
+  { schluessel: "ereignisse",    ein: "Ereignis",      mehr: "Ereignisse" },
+  { schluessel: "kfzKosten",     ein: "Kfz-Kosten-Posten", mehr: "Kfz-Kosten-Posten" },
+  { schluessel: "versicherungen", ein: "Versicherung", mehr: "Versicherungen" },
+];
+
+/** Ce que la suppression de `fahrzeugId` emporte, collection par collection.
+ *  `bestand` = l'état Fuhrpark (ou l'aperçu du hook) ; les clés absentes valent 0.
+ *  Le filtre est le MÊME que celui de la cascade : `x.fahrzeugId === id`. */
+export function fahrzeugKaskadeUmfang(bestand, fahrzeugId) {
+  const b = bestand || {};
+  const zaehle = (arr) => (Array.isArray(arr) ? arr : [])
+    .filter((x) => x && x.fahrzeugId === fahrzeugId).length;
+  const umfang = {};
+  for (const art of FAHRZEUG_KASKADE_ARTEN) umfang[art.schluessel] = zaehle(b[art.schluessel]);
+  return umfang;
+}
+
+/** Le décompte en lignes lisibles : [{ schluessel, anzahl, ein, mehr }], les
+ *  zéros retirés (on n'annonce pas ce qui n'existe pas — la cascade sait aussi
+ *  ne rien trouver, et la boîte doit alors le DIRE au lieu de mentir). */
+export function fahrzeugKaskadeZeilen(umfang) {
+  const u = umfang || {};
+  return FAHRZEUG_KASKADE_ARTEN
+    .filter((art) => (+u[art.schluessel] || 0) > 0)
+    .map((art) => ({ schluessel: art.schluessel, anzahl: +u[art.schluessel] || 0,
+      ein: art.ein, mehr: art.mehr }));
+}
+
+/** La phrase de la boîte, chiffrée. `uebersetzen` = tt (injecté pour garder
+ *  cette fonction pure et testable hors React). */
+export function fahrzeugKaskadeText(umfang, uebersetzen) {
+  const t = typeof uebersetzen === "function" ? uebersetzen : (s) => s;
+  const zeilen = fahrzeugKaskadeZeilen(umfang);
+  if (!zeilen.length) return t("Es hängt nichts weiter an diesem Fahrzeug.");
+  const teile = zeilen.map((z) => z.anzahl + " " + t(z.anzahl === 1 ? z.ein : z.mehr));
+  const liste = teile.length > 1
+    ? teile.slice(0, -1).join(", ") + " " + t("und") + " " + teile[teile.length - 1]
+    : teile[0];
+  return t("Mit gelöscht werden:") + " " + liste + ".";
 }

@@ -49,7 +49,7 @@ function tuevHinweis(a, fahrzeuge) {
 }
 
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
-  wiederOeffnen = null, korrigieren = null, darfRevidieren = false }) {
+  wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
@@ -322,7 +322,18 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         </div>
       )}
 
-      {offen && (
+      {/* 05.09.2026 · S71 — LE DROIT RETIRÉ, DIT LÀ OÙ LE GESTE A LIEU.
+          La demande RESTE LISIBLE (le récit l'exige : « le fil reste lisible
+          mais devient nurLesen pour lui ») ; ce sont les deux décisions
+          d'argent qui partent, avec le mot qui dit pourquoi. Le magasin
+          refuse de toute façon (`entscheidungsRechtFehler`) — l'écran ne fait
+          que ne pas promettre. */}
+      {offen && !darfEntscheiden && (
+        <div className="kf-lt-akt no-print">
+          <span className="kf-chip rot">🔒 {tt("Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen.")}</span>
+        </div>
+      )}
+      {offen && darfEntscheiden && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
             <button className="bst-ok" disabled={!dateiGeprueft} onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
@@ -381,12 +392,24 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   );
 }
 
-export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null }) {
+export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null,
+  schreibRechte = null }) {
   // 04.09.2026 — le droit se lit dans la matrice, jamais dans une liste
   // recopiée à l'écran : c'est le domaine `kraftstoff` qui décide des
   // Anfragen, donc c'est lui qui décide de les rouvrir. Le magasin refuse de
   // toute façon — l'écran ne fait que ne pas promettre.
-  const darfRevidieren = darfSchreiben("kraftstoff", drole);
+  //
+  // 05.09.2026 · S71 — LA MATRICE SE LISAIT SANS LA SURCHARGE DE LA MAISON.
+  // `darfSchreiben(bereich, drole)` sans troisième argument retombe TOUJOURS
+  // sur la liste STANDARD : le tableau SCHREIBRECHTE des Stammdaten — celui
+  // par lequel la Geschäftsführung retire le domaine à quelqu'un — n'était
+  // donc lu nulle part sur cet écran. Le retrait mordait dans les Stammdaten
+  // et laissait ici tous les boutons armés. La surcharge descend maintenant
+  // depuis l'hôte (App → KraftstoffLeitstand → ici) et vaut pour la révision
+  // ET pour les deux décisions d'argent.
+  const rechte = schreibRechte || (lt && lt.schreibRechte) || null;
+  const darfEntscheiden = darfSchreiben("kraftstoff", drole, rechte);
+  const darfRevidieren = darfEntscheiden;
   const sortiert = leitstandSortiert(lt.anfragen);
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
@@ -449,18 +472,31 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               </div>))}
           </div>
         </div>}
-      {lt.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
-      {!lt.laedt && !sortiert.length && <div className="hint">{tt("Keine Kraftstoff-Anfragen.")}</div>}
-      <div className="kf-liste">
-        {sortiert.map((a) => (
-          <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
-            entfaellt={entfallen.get(a.id) || null}
-            annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
-            wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
-            darfRevidieren={darfRevidieren} />
-        ))}
+      {/* 05.09.2026, vague PREMIUM — TROIS GESTES DE FORME, aucun de fond :
+          ① la file, l etat vide et le mot de bas de page vivaient DIRECTEMENT
+             dans la carte, sans `sec-b` : ils touchaient le bord pendant que
+             les quatre blocs au-dessus s en ecartaient de 20 px ;
+          ② le chargement arrive en SQUELETTE — la file a une forme connue ;
+          ③ « aucune anfrage » est un ETAT VIDE dessine (.empty), pas une
+             phrase perdue au milieu du blanc. Memes mots, memes clefs. */}
+      <div className="sec-b">
+        {lt.laedt && <div className="kf-laden" role="status">
+          <span className="kf-laden-t">{tt("Wird geladen …")}</span>
+          <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+        </div>}
+        {!lt.laedt && !sortiert.length && <div className="empty">
+          <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
+        <div className="kf-liste">
+          {sortiert.map((a) => (
+            <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
+              entfaellt={entfallen.get(a.id) || null}
+              annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
+              wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
+              darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden} />
+          ))}
+        </div>
+        <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
       </div>
-      <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
     </section>
   );
 }

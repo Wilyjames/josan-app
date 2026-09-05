@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-05 02:03.
+Compile le 2026-09-05 10:27.
 
 ## Le compte
 
@@ -181,7 +181,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | R1 | 6 | R01 |
 | 160 | LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS. | R11 | 10 | R11 |
 | 161 | LA GESCHÄFTSFÜHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) ». | R6 | 7 | — |
-| 162 | LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU | R6 | 18 | R06 |
+| 162 | LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU | R6 | 19 | R06 |
 | 163 | LA RELANCE NE SUIT PAS L'HOMME — ELLE SUIT LA DISPOSITION. | R11 | 10 | R11 |
 | 164 | DEUX NOMS POUR DEUX FAITS — LA TUILE REND LE NOM « RÜCKGABE- | R11 | 7 | — |
 | 165 | LES DOCUMENTS PFLICHT ET LEUR BLOCAGE DU PLANNING : CHAÎNE À | R7 | 2 | R07 |

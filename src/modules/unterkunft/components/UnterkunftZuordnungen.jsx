@@ -116,7 +116,10 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
           <span className="sec-t">{tt("BEDARF JE BAUSTELLE")} ({bedarf.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da.")}</div>
-          {!bedarf.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div>}
+          {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
+          {!bedarf.length && <div className="empty uk-empty">
+            <span className="empty-ic" aria-hidden="true">🏗</span>
+            {tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div>}
           {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — SEPT COLONNES DE
               LECTURE. Aucun champ, aucun bouton : sous 620 px `.tbl-karten`
               rend un chantier par carte, chaque nombre sur sa ligne avec son
@@ -193,29 +196,33 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   {b.nichtGenutzt > 0 && <span className="wchip amber">{b.nichtGenutzt} {tt("reserviert, ungenutzt")}</span>}
                 </div>
                 <div className="table-scroll" style={{ marginTop: 8 }}>
-                  <table className="tbl"><thead><tr>
+                  {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — SIX
+                      COLONNES DONT DEUX CHAMPS DE NOMBRE. Sous 620 px la
+                      Zuordnung devient une carte nommee (`.tbl-karten`,
+                      `data-label`) ; au bureau le tableau ne bouge pas. */}
+                  <table className="tbl tbl-karten"><thead><tr>
                     <th>{tt("Baustelle")}</th><th>{tt("von")}</th><th>{tt("bis")}</th>
                     <th className="r">{tt("geplant")}</th><th className="r">{tt("tatsächlich")}</th><th className="no-print" />
                   </tr></thead><tbody>
                     {eigene.map((z) => (
                       <tr key={z.id}>
-                        <td className="b">{z.baustelle}
+                        <td className="b" data-label={tt("Baustelle")}>{z.baustelle}
                           {/* n°101 : pourquoi cette ligne ne pèse pas encore
                               sur la capacité — dit, au lieu d'être caché. */}
                           {lage(z) === "bevorstehend" && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bevorstehend")}</span>}
                           {lage(z) === "abgelaufen" && <span className="wchip slate" style={{ marginLeft: 6 }}>{tt("abgelaufen")}</span>}</td>
-                        <td className="tnum">{z.von}</td><td className="tnum">{z.bis || tt("offen")}</td>
+                        <td className="tnum" data-label={tt("von")}>{z.von}</td><td className="tnum" data-label={tt("bis")}>{z.bis || tt("offen")}</td>
                         {/* 04.09.2026, règle (3) · audit des champs : la
                             largeur nommée de la maison (`w-menge`, 6 ch)
                             remplace le 64 px réinventé ici. `.r` garde
                             l'alignement à droite et les chiffres tabulaires. */}
-                        <td className="r"><input className="inp cell r w-menge" type="number" min="0"
+                        <td className="r" data-label={tt("geplant")}><input className="inp cell r w-menge" type="number" min="0"
                           defaultValue={z.geplant}
                           onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} /></td>
-                        <td className="r"><input className="inp cell r w-menge" type="number" min="0"
+                        <td className="r" data-label={tt("tatsächlich")}><input className="inp cell r w-menge" type="number" min="0"
                           defaultValue={z.tatsaechlich}
                           onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} /></td>
-                        <td className="no-print"><button className="linkbtn" onClick={() => beenden(z)}>⏹ {tt("beenden")}</button></td>
+                        <td className="no-print uk-zplan-akt"><button className="linkbtn" onClick={() => beenden(z)}>⏹ {tt("beenden")}</button></td>
                       </tr>))}
                   </tbody></table>
                 </div>
@@ -227,12 +234,14 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
               ne peut plus démentir. Elles sont listées, nommées, datées — et
               le retour est là pour qui a le droit d'écrire. */}
           {!!beendete.length && (
-            <details className="uk-beendete" style={{ marginTop: 14 }}>
+            <details className="uk-beendete">
               <summary data-testid="zuordnungen-beendete">
                 ⏹ {tt("Beendete Zuordnungen")} ({beendete.length})</summary>
               <div className="hint" style={{ marginTop: 6 }}>{tt("Eine beendete Zuordnung trägt keinen Anteil der Miete mehr. Wurde sie versehentlich beendet, holt sie der Rückweg mit Grund zurück — auf einem abgeschlossenen Monat verweigert die Tür.")}</div>
               <div className="table-scroll" style={{ marginTop: 8 }}>
-                <table className="tbl"><thead><tr>
+                {/* 05.09.2026, ronde PREMIUM : meme grammaire que les deux
+                    tableaux au-dessus — une carte nommee sous 620 px. */}
+                <table className="tbl tbl-karten"><thead><tr>
                   <th>{tt("Unterkunft")}</th><th>{tt("Baustelle")}</th><th>{tt("von")}</th>
                   <th>{tt("beendet zum")}</th><th className="r">{tt("geplant")}</th><th className="no-print" />
                 </tr></thead><tbody>
@@ -240,12 +249,12 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                     const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
                     return (
                       <tr key={z.id}>
-                        <td className="b">🏠 {(haus && haus.name) || "—"}</td>
-                        <td>{z.baustelle}</td>
-                        <td className="tnum">{z.von}</td>
-                        <td className="tnum">{z.bis || "—"}</td>
-                        <td className="r tnum">{z.geplant}</td>
-                        <td className="no-print">
+                        <td className="b" data-label={tt("Unterkunft")}>🏠 {(haus && haus.name) || "—"}</td>
+                        <td data-label={tt("Baustelle")}>{z.baustelle}</td>
+                        <td className="tnum" data-label={tt("von")}>{z.von}</td>
+                        <td className="tnum" data-label={tt("beendet zum")}>{z.bis || "—"}</td>
+                        <td className="r tnum" data-label={tt("geplant")}>{z.geplant}</td>
+                        <td className="no-print uk-zplan-akt">
                           {darfIchSchreiben && (
                             <button className="linkbtn" data-testid={"zuordnung-wieder-" + z.id}
                               title={tt("Die Zuordnung wurde irrtümlich beendet — der Anteil der Miete läuft weiter")}

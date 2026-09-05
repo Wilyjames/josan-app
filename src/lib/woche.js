@@ -218,9 +218,32 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       // champ au-delà existe, pour que la position reste stable.
       if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
       if(m.einheit)a.push(m.einheit);return a;})}))};}
+// ============================================================
+//  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
+//
+//  Mesuré à l'écran le 05.09 (S60, puis S07 et S08 sur le même message) :
+//  `TypeError: Cannot read properties of undefined (reading 'uhrzeit')`, non
+//  intercepté et surtout levé HORS de la barrière de `faul()` — le Cockpit du
+//  shell appelle `blockDays` à chaque rendu. L'application entière restait
+//  morte jusqu'au rechargement, et treize lectures suivantes tombaient en
+//  cascade pour cette seule cause.
+//
+//  La cause : `emptyBlock()` PROMET sept cases par bloc, et toute la maison
+//  lit `b.days[d]` de 0 à 6 sans un mot (App.jsx `setTitle`/`renderKasten`,
+//  excel.js, `blockDays` ici même). La relecture, elle, restituait exactement
+//  la longueur STOCKÉE : un bloc écrit avec trois jours — semis, import
+//  ancien, écriture hors repository — revenait avec trois cases, et le premier
+//  lecteur qui atteignait le jeudi tombait.
+//
+//  Même règle qu'à la l.318 (« un champ manquant n'est pas une raison de tout
+//  éteindre ») : la relecture rend la forme que la maison promet. On COMPLÈTE,
+//  jamais on ne tronque — une case en trop est une donnée, pas un défaut.
+// ============================================================
+export function leererTag(){return{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""};}
+function sieben(liste,leer){const out=(liste||[]).slice();while(out.length<7)out.push(leer());return out;}
 export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
-  blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:b.t||Array(7).fill(""),
-    days:(b.d||[]).map(a=>({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||""})),
+  blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:sieben(b.t,()=>""),
+    days:sieben(b.d,()=>null).map(a=>a?({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||""}):leererTag()),
     // Les identifiants ne sont RESTITUÉS que s'ils ont été enregistrés : la
     // relecture ne doit rien inventer qui n'était pas dans le stockage
     // (invariant « aller-retour sans perte »). Une cellule ancienne n'a donc
@@ -229,8 +252,11 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}
       m.einheit=a[8]||"";return m;})}))};}
+// La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
+// auraient divergé au premier champ ajouté, et c'est justement l'écart entre
+// la forme promise et la forme relue qui a fait le défaut du 05.09.
 export function emptyBlock(){return {addr:"",rechnr:"",titles:Array(7).fill(""),
-  days:Array(7).fill(null).map(()=>({uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""})),pers:[],mat:[]};}
+  days:Array(7).fill(null).map(()=>leererTag()),pers:[],mat:[]};}
 export function blockHatEinsatz(block){
   const b=block||{};
   const hatTag=(b.days||[]).some(D=>clean(D?.uhrzeit)||clean(D?.kunde)||clean(D?.anr));
@@ -388,9 +414,14 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       else e.wirk=basis;
       out.push(e);});}});
   return out;}
+// 05.09.2026 · S60 — LA CEINTURE, à côté de la bretelle (`unpackWeek`).
+// C'est CE lecteur que le Cockpit du shell appelle à chaque rendu, hors de la
+// barrière de `faul()` : il n'a pas le droit de tomber, quelle que soit la
+// forme du bloc. Il porte donc la même garde que `weekEinsaetze` (l.324) —
+// `week.blocks` absent, un bloc nul, `days`/`titles` plus courts que sept.
 export function blockDays(week){const out=[];if(!week)return out;
-  week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];
-    if(D.uhrzeit||D.kunde||D.anr)out.push({tag:d,name:(b.titles[d]||b.titles.find(Boolean)||"—"),
+  ((week.blocks)||[]).forEach((b,bi)=>{if(!b)return;const T=(b.titles)||[];for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
+    if(D.uhrzeit||D.kunde||D.anr)out.push({tag:d,name:(T[d]||T.find(Boolean)||"—"),
       uhrzeit:D.uhrzeit,kunde:D.kunde,anr:D.anr,ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
       status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi});}});return out;}
 // ------------------------------------------------------------

@@ -44,7 +44,9 @@
 import { sGet, sSet, DEMO, istGlobalDemo } from "./storage.js";
 // 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
-import { logEreignis, akteurPerson, verlaufAkteur } from "./verlauf.js";
+// 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
+// ABC ; ce qui manquait était son LECTEUR (`letzteBackupSpur`, plus bas).
+import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe } from "./verlauf.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "./roles.js";
@@ -158,6 +160,37 @@ export const WERKSRESET_BACKUP_KEY = "backup:werksreset:latest";
  *  C'est la seule chose qui manquait pour qu'une restauration soit un geste
  *  réversible et non une porte à sens unique. */
 export const VOR_WIEDERHERSTELLUNG_KEY = "backup:vor_wiederherstellung:latest";
+/** 05.09.2026, S94 (« das gebaute Foto, die Platte voll ») — LA COUPURE QUI SE
+ *  DIT ENCORE APRÈS LE TOAST. `backupWiederherstellen` jetait déjà une erreur
+ *  qui NOMME l'étape atteinte (la clé cassée, ce qui est écrit, ce qui reste),
+ *  et l'écran n'en faisait qu'un toast — un toast s'efface, et un F5 sur une
+ *  maison à moitié restaurée ne trouvait plus rien qui le dise. C'est la
+ *  signature d'échec nommée par S94 : « la restauration coupée qui laisse
+ *  l'écran muet ». La coupure se DÉPOSE donc ici, sous une clé `backup:*` —
+ *  hors de `BACKUP_KEYS`, donc jamais photographiée ni restaurée — et la
+ *  Diagnose la rend en bandeau jusqu'à ce qu'une restauration aboutisse.
+ *  Elle ne REFUSE rien : c'est une mémoire, pas une garde. */
+export const WIEDERHERSTELLUNG_ABBRUCH_KEY = "backup:wiederherstellung_abbruch";
+/** 05.09.2026, S13 (« ein geschlossener Monat, den man aufbrechen will ») —
+ *  LE GESTE LE PLUS LOURD DE LA PAIE N'AVAIT AUCUN FILET.
+ *
+ *  MESURÉ (S13, cellule « Backup » du tableau d'impact : « 1 sauvegarde avant
+ *  reouverture · où on le lit : Speicher > Backup · point de restauration daté
+ *  du 05.10 11:00 »). Trois gestes de la maison photographient avant d'agir —
+ *  la remise à zéro des tableaux (`AUTO_RESET_BACKUP_KEY`), le Werksreset
+ *  (`WERKSRESET_BACKUP_KEY`) et la restauration elle-même
+ *  (`VOR_WIEDERHERSTELLUNG_KEY`). ROUVRIR UN MOIS DE PAIE CLOS ne
+ *  photographiait rien : les heures, les taux et les suppléments de tout un
+ *  mois redevenaient modifiables pour tous les hommes, et il n'existait aucun
+ *  chemin de retour vers l'état sur lequel quelqu'un s'était déjà appuyé (une
+ *  paie versée, un fichier DATEV parti chez le Steuerberater).
+ *
+ *  CE QUE LA PHOTO N'EST PAS. Elle ne remplace pas le `schnappschuss` du mois :
+ *  celui-ci porte les CHIFFRES arrêtés (Brutto, versé) et sert à MONTRER
+ *  l'écart ; celle-ci porte l'ÉTAT DE LA MAISON et sert à REVENIR. Les deux
+ *  survivent à la réouverture — l'en-tête de `modules/abschluss/repository.js`
+ *  le promet depuis toujours pour la première. */
+export const VOR_MONAT_OEFFNEN_KEY = "backup:vor_monat_oeffnen:latest";
 
 /** Le monde d'où vient une photo : la démo globale OU la démo locale. */
 const aktuelleWelt = () => ((istGlobalDemo() || DEMO) ? "demo" : "real");
@@ -245,6 +278,100 @@ async function backupSpur({ bk, wer, quelle = "download" } = {}) {
       ziel: { view: "verlauf" } });
   } catch (e) { console.warn("[backup] Glocke", e); }
   return { akteur: person, gewicht };
+}
+
+// ============================================================
+//  05.09.2026, S100 — LA PHOTO PARTAIT, ET L'ÉCRAN L'OUBLIAIT EN TROIS
+//  SECONDES.
+//
+//  MESURÉ (S100, remesure voie5 du 05.09, acte « Clic réel sur Backup
+//  herunterladen ») : le clic part, la photo se prend — et la SEULE preuve
+//  offerte à celui qui l'a demandée est un toast. Le relevé pris 1,8 s après
+//  le clic a trouvé le toast VIDE, et la mesure est restée « inconcluante » :
+//  ni succès ni échec. Un F5, ou trente secondes, et il ne reste RIEN sur
+//  l'écran qui dise qu'une copie complète de la maison est sortie ce soir.
+//
+//  Le tableau d'impact du scénario le demande en toutes lettres :
+//  « Backup | photo A prise 18:05 | où on le lit : `DiagnoseView` | valeur
+//  attendue : DATE de A affichée, PAS LA CLÉ » — et la signature d'échec
+//  qu'il nomme est « le toast final qui nomme `backup:werksreset:latest` ».
+//
+//  LA TRACE EXISTAIT DÉJÀ (`backupSpur`, ronde ABC du 04.09 : ligne de
+//  Verlauf + cloche à la chefin) : c'est encore la famille (ii) — un fait
+//  écrit que personne ne relit. On n'écrit donc AUCUNE clé de plus : on rend
+//  au Verlauf le lecteur qui lui manquait. La règle de choix est pure et
+//  bancable (`letzteBackupSpurAus`) ; la porte, elle, ne fait que lire.
+//
+//  CE QU'ELLE REFUSE. Les filets automatiques (`quelle` ≠ "download" : avant
+//  un reset, avant un Werksreset, avant une restauration) ne sont la photo de
+//  PERSONNE — les afficher comme telle ferait croire qu'un humain a sauvegardé
+//  quand personne ne l'a fait. Et une photo prise dans le monde DEMO ne prouve
+//  rien du monde réel : elle ne compte pas.
+// ============================================================
+
+/** La dernière photo VOLONTAIRE, choisie dans un journal d'événements.
+ *  Règle pure — aucun magasin, aucun DOM : le banc la lit telle quelle.
+ *  @param log  entrées de Verlauf, dans n'importe quel ordre
+ *  @returns `{ ts, wer, schluessel, wochen }` ou `null` */
+export function letzteBackupSpurAus(log) {
+  let treffer = null;
+  for (const e of (Array.isArray(log) ? log : [])) {
+    if (!e || e.domaene !== "system" || e.aktion !== "backup_erstellt") continue;
+    const d = e.details || {};
+    if (String(d.quelle || "") !== "download") continue;   // le geste humain, pas les filets
+    if (d.welt === "demo" || e.demo) continue;             // la démo ne photographie pas la maison
+    const ts = String(e.ts || d.erstelltAm || "");
+    if (!ts) continue;
+    if (!treffer || ts > treffer.ts) {
+      treffer = { ts, wer: e.akteur || null,
+        schluessel: Number(d.schluessel) || 0, wochen: Number(d.wochen) || 0 };
+    }
+  }
+  return treffer;
+}
+
+/** Ce que l'écran de diagnostic affiche sous les boutons de sauvegarde :
+ *  QUAND la dernière photo volontaire a été prise, et PAR QUI. Best effort —
+ *  un journal illisible ne casse pas l'écran, il rend simplement « aucune ». */
+export async function letzteBackupSpur() {
+  try { return letzteBackupSpurAus(await verlaufListe("system")); }
+  catch { return null; }
+}
+
+// ============================================================
+//  05.09.2026, S94 — LE GESTE LE PLUS LOURD ÉTAIT LE SEUL SANS CLOCHE.
+//
+//  CE QUI ÉTAIT MESURÉ. La ronde ABC (04.09) avait donné sa trace ET sa cloche
+//  au geste qui EMPORTE la donnée (`backupSpur`, cloche à la chefin). La
+//  RESTAURATION — qui n'emporte rien mais REMPLACE toute la maison, efface ce
+//  qui est né après la photo et peut rendre un mois, une paie, un dossier à un
+//  état d'hier — n'écrivait qu'une ligne de Verlauf : personne n'était PRÉVENU.
+//  Le tableau d'impact de S94 le demande en toutes lettres : « cloche de
+//  restauration chez master et chefin, motif Wiederherstellung ».
+//
+//  UNE SEULE ADRESSE, ET C'EST LA DOCTRINE. `dispo:master` n'existe pas et ne
+//  doit pas naître : Wilfrid a tranché le 11.08 (n°59, notifications/logic.js
+//  `SIEHT_ALLE_DISPO`) — « l'Administrator VOIT TOUT ; on ne l'adresse pas
+//  pour autant, c'est une règle de LECTURE, pas d'émission ». La cloche part
+//  donc à `dispo:chefin`, la seule qui répond de la donnée, et l'Administrator
+//  la voit par sa règle de lecture : une cloche émise, deux cloches lues —
+//  exactement les « 1 chacune » du tableau, sans inventer une adresse que la
+//  maison refuse (`pruefeEmpfaenger` : une adresse inconnue n'atteint
+//  PERSONNE).
+//
+//  BEST EFFORT, comme sa sœur : une cloche cassée ne fait pas rater une
+//  restauration, sinon la trace deviendrait la panne.
+// ============================================================
+async function wiederherstellungGlocke({ titel, text, prioritaet = "wichtig", typ, wer } = {}) {
+  const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
+  try {
+    const { notificationsRepository } = await import("../modules/notifications/repository.js");
+    await notificationsRepository.sende({
+      an: "dispo:chefin", typ, prioritaet, titel,
+      text: `${text}${person ? ` — ${person}` : ""}`,
+      ziel: { view: "verlauf" } });
+  } catch (e) { console.warn("[backup] Glocke Wiederherstellung", e); }
+  return person;
 }
 
 /** Rassemble une photo complète du KV : Stammdaten + index/semaines + sidecars.
@@ -507,6 +634,37 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
       details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
         backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
+  // 05.09.2026, S95 (« Der Knopf »Tabellen«: was er nimmt, was er niemals
+  //  nimmt ») — LA REMISE À ZÉRO DES TABLEAUX NE SONNAIT CHEZ PERSONNE.
+  //  CE QUI ÉTAIT MESURÉ : le tableau d'impact de S95 exige, ligne
+  //  « Notifications », « cloche de reset chez chefin — 1 cloche ». Les DEUX
+  //  gestes voisins sonnent déjà : le Werksreset (`modules/demo/global.js`,
+  //  « la chefin répond de l'entreprise : le jour où la maison repart de
+  //  zéro, elle ne l'apprend pas par un écran qu'elle n'ouvre pas ») et
+  //  jusqu'au simple téléchargement d'une photo (`backupHerunterladen`,
+  //  l.239-246, « Vollbackup erstellt »). Celui-ci — qui vide TOUS les
+  //  tableaux opérationnels de la maison — était le seul muet. La chefin
+  //  apprenait la disparition des Bewegungen, des Kostenpositionen, des
+  //  Rechnungen et des Schulungen en ouvrant une liste vide, ou jamais :
+  //  l'audit vit sur `DiagnoseView`, écran EXCLUSIF du master (roles.js :
+  //  « diagnose » est absent de `chefin`), et le Verlauf ne se lit que si on
+  //  pense à l'ouvrir.
+  //  ÉCRIT APRÈS LE VIDAGE, pour la même raison que la ligne de Verlauf
+  //  juste au-dessus : `state:notifv2` est dans `STATE_KEYS` — une cloche
+  //  posée avant serait partie avec le reste.
+  //  L'ID EST DÉRIVÉ de l'entrée d'audit (règle de la maison, cf. la cloche
+  //  du Postfach : « une cloche par pièce, jamais deux ») : une réémission à
+  //  l'identique rend l'entrée d'origine avec sa date de naissance.
+  //  Best effort — une cloche cassée ne défait pas un reset déjà fait.
+  try {
+    const { notificationsRepository } = await import("../modules/notifications/repository.js");
+    await notificationsRepository.sende({
+      id: "reset:" + eintrag.id,
+      an: "dispo:chefin", typ: "dashboards_zurueckgesetzt", prioritaet: "hoch",
+      titel: "Dashboards zurückgesetzt",
+      text: `${eintrag.wer} — ${eintrag.grund} · ${anzahl} Bereiche`,
+      ziel: { view: "verlauf" } });
+  } catch (e) { console.warn("[reset] Glocke", e); }
   return eintrag;
 }
 
@@ -531,6 +689,38 @@ export async function letztesResetBackup() {
 /** La photo prise juste avant la dernière restauration — ou `null`. */
 export async function vorWiederherstellungBackup() {
   const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
+  return (b && typeof b === "object" && b.keys) ? b : null;
+}
+
+/** S13 — LE FILET DE LA RÉOUVERTURE D'UN MOIS CLOS. Photographie la maison et
+ *  la dépose sous `VOR_MONAT_OEFFNEN_KEY`, en nommant le mois, le motif et la
+ *  personne : sans ces trois-là, un point de restauration daté ne dit pas de
+ *  QUOI il est le retour.
+ *
+ *  Elle passe par `sicherungAblegen` comme ses trois sœurs : une photo plus
+ *  pauvre n'écrase jamais une photo plus pleine (R26 ⒜⒝⒞) — le second clic
+ *  d'un navigateur qui rame ne détruit pas le seul chemin de retour.
+ *
+ *  Elle NE TRACE PAS d'elle-même (`sammleBackup` sans `spur`) : c'est un filet
+ *  automatique, pas la photo de quelqu'un — la ligne de Verlauf du geste est
+ *  celle de la réouverture, et elle nomme cette photo par sa date. */
+export async function monatOeffnenSicherung({ monat, grund = null, wer = null } = {}) {
+  const bk = await sammleBackup();
+  const person = akteurPerson(wer) || null;
+  const { backup, neu, behalten } = await sicherungAblegen(VOR_MONAT_OEFFNEN_KEY, {
+    ...bk,
+    anlass: "monat_oeffnen",
+    monat: String(monat || "").trim() || null,
+    grund: String(grund || "").trim() || null,
+    wer: person,
+  });
+  return { backup, neu, behalten };
+}
+
+/** Le point de restauration posé avant la dernière réouverture d'un mois clos
+ *  — ou `null`. */
+export async function vorMonatOeffnenBackup() {
+  const b = await sGet(VOR_MONAT_OEFFNEN_KEY, null);
   return (b && typeof b === "object" && b.keys) ? b : null;
 }
 
@@ -754,6 +944,70 @@ export function backupPruefen(obj, { leerVerbieten = false } = {}) {
   return null;
 }
 
+// ============================================================
+//  05.09.2026, correcteur — LE REFUS PARTAIT SANS LAISSER DE LIGNE
+//  (scénario S93, « Kein Foto der Demo kommt je ins Echte » ; signature
+//  d'échec écrite dans le scénario : « aucune trace des refus dans le
+//  Verlauf », impact attendu « Verlauf : 5 lignes — 2 backups, 3 refus »).
+//
+//  CE QUI ÉTAIT MESURÉ. Les gestes qui ABOUTISSENT laissent tous leur ligne :
+//  `backup_erstellt` (la photo qui sort), `backup_wiederhergestellt` (la photo
+//  qui rentre), et même la coupure au milieu d'une restauration
+//  (`…_abgebrochen`). Le REFUS, lui, n'en laissait aucune : `backupPruefen`
+//  rendait une phrase, `DiagnoseView` la posait dans un toast, et le toast
+//  s'éteignait. Or c'est précisément le refus qui doit se relire après coup —
+//  quelqu'un a présenté à la porte d'entrée de la maison un fichier venu de la
+//  DÉMO, d'un autre format, ou vide, et plus rien nulle part ne disait qu'il
+//  l'avait tenté, ni qui, ni combien de fois. Le bord du scénario (« Wilfrid
+//  retente le même refus deux fois ») ne se voyait pas davantage.
+//
+//  CE QUE ÇA FAIT, ET CE QUE ÇA NE FAIT PAS. La trace ne REFUSE rien et ne
+//  répare rien : le refus est déjà rendu par `backupPruefen`, il reste entier
+//  et intact. Elle nomme le geste (`backup_wiederherstellung_abgelehnt`,
+//  domaine `system`), porte le motif EXACT dans `grund` — la colonne que
+//  `VerlaufView` affiche en clair (« 💬 … ») — et emporte dans `details` ce
+//  que le fichier prétendait être (son monde, sa version, son poids, sa date)
+//  pour qu'on puisse dire APRÈS COUP de quelle photo il s'agissait. Elle ne
+//  sonne AUCUNE cloche : la cloche de la chefin répond de la donnée qui SORT
+//  (`backupSpur`) ou qui RENTRE (`wiederherstellungGlocke`) ; un fichier
+//  refusé n'a rien fait sortir ni entrer.
+//
+//  ELLE N'ÉCRIT AUCUNE DONNÉE DE LA MAISON — c'est la cellule « Speicher :
+//  0 écriture pendant les 3 refus » du même scénario. Une ligne de journal,
+//  et rien d'autre. Best-effort comme ses sœurs : un journal cassé ne
+//  transforme pas un refus en panne.
+// ============================================================
+/** La trace d'un refus de restauration : la ligne que le toast ne laissait pas.
+ *  `grund` — le motif rendu par `backupPruefen` (ou la phrase du JSON illisible).
+ *  `obj` — le fichier présenté, s'il a pu être lu ; sert à dire ce qu'il portait.
+ *  Rend ce qui a été écrit, ou `null` s'il n'y avait aucun motif à écrire. */
+export async function backupAbgelehnt({ grund, datei = null, wer = null, obj = null } = {}) {
+  const motiv = String(grund || "").trim();
+  if (!motiv) return null;                      // pas de motif : rien à raconter
+  const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
+  const photo = obj && typeof obj === "object" && !Array.isArray(obj) ? obj : null;
+  const details = {
+    grund: motiv,
+    datei: datei ? String(datei) : null,
+    welt: (photo && photo.welt) || null,
+    version: photo && photo.version != null ? photo.version : null,
+    // le poids réel de ce qu'on a voulu faire entrer : `0` dit « photo du
+    // vide », `-1` dit « ce n'était même pas une photo »
+    gewicht: photo ? backupGewicht(photo) : -1,
+    erstelltAm: (photo && photo.erstelltAm) || null,
+  };
+  try {
+    // `wer` part BRUT, comme chez `adminProtokolleLoeschen` : c'est
+    // `logEreignis` qui sépare la PERSONNE du RÔLE (n°159, verlauf.js l.121-124).
+    // Le filtrer ici ferait perdre la colonne `rolle` — « Administrator » ne
+    // deviendrait pas un auteur, il disparaîtrait tout court.
+    await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_abgelehnt",
+      akteur: (wer != null && String(wer).trim()) ? wer : verlaufAkteur(),
+      grund: motiv, details });
+  } catch { /* best effort — le refus a déjà eu lieu, il tient sans sa ligne */ }
+  return { akteur: person, grund: motiv, details };
+}
+
 /** Les blobs d'abord, leurs index ensuite, l'index du plan en dernier : un
  *  lecteur qui arrive au milieu ne trouve jamais une référence morte. */
 const schreibOrdnung = (k) => {
@@ -774,7 +1028,7 @@ const schreibOrdnung = (k) => {
  *  SPEICHER ⑯ / R26 ⒣ : les blobs s'écrivent avant leurs index, et une
  *  restauration coupée jette une erreur qui dit combien a été écrit, sur quelle
  *  clé elle a cassé et ce qui reste — l'appelant peut reprendre ou revenir. */
-export async function backupWiederherstellen(obj, { schnappschuss = true } = {}) {
+export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null } = {}) {
   const fehler = backupPruefen(obj);
   if (fehler) throw new Error(fehler);
   // 04.09.2026, agents (audit ENTSCHEIDUNGEN — « seul recours = backup global,
@@ -814,6 +1068,69 @@ export async function backupWiederherstellen(obj, { schnappschuss = true } = {})
   if ("plan:index" in keys) plan.push(["plan:index", neuerIndex]);
   plan.sort((a, b) => schreibOrdnung(a[0]) - schreibOrdnung(b[0]));
 
+  // ============================================================
+  //  05.09.2026, S94 — LE BLOB NÉ APRÈS LA PHOTO NE PARTAIT PAS AVEC ELLE.
+  //
+  //  MESURÉ (banc `agenten-szenario-94-…`, avant réparation) : une pièce
+  //  déposée à 08:20, donc APRÈS la photo de 08:05, disparaissait bien de
+  //  `state:fileindex` — l'écran des Dateien montrait de nouveau 3 pièces —
+  //  mais son BLOB `file:f4` restait au magasin. Le tableau d'impact de S94
+  //  demande « 3 blobs + 3 lignes d'index » : on lisait 4 blobs pour 3 lignes.
+  //  Et il n'existe AUCUNE API de listage de clés : plus rien, jamais, ne
+  //  pouvait ni retrouver ni effacer ce blob — il occupait le quota (la
+  //  cellule « Speicher ») et gardait au magasin une pièce que la maison
+  //  croyait revenue à son état de 08:05 (une photo de chantier, un
+  //  justificatif : ce n'est pas rien qu'un octet).
+  //
+  //  LA RÈGLE EST CELLE DES SEMAINES, MOT POUR MOT (SPEICHER ⑭, juste
+  //  au-dessus) : ce qui est né après la photo part. Les index sont le SEUL
+  //  chemin vers les blobs (`state:fileindex`, `state:chatindex`, et pour les
+  //  vignettes les deux registres que `sammleBackup` parcourt) — on compare
+  //  donc l'index d'AUJOURD'HUI à celui de la photo, exactement comme
+  //  `wegfallende` compare les deux `plan:index`.
+  //
+  //  L'ORDRE EST L'INVERSE DE CELUI DE L'ÉCRITURE, ET C'EST VOULU. Un blob
+  //  s'écrit AVANT son index (« jamais une référence morte ») ; il s'efface
+  //  donc APRÈS lui : ces suppressions s'insèrent juste après les index de
+  //  fichiers/chats (`schreibOrdnung` 2) et AVANT les semaines et
+  //  `plan:index`, qui restent les dernières données écrites (règle du banc
+  //  R26 ⑮, « l'index du plan tout à la fin »). Une coupure au milieu laisse
+  //  au pire un blob orphelin que personne ne nomme — jamais un index qui
+  //  nomme un blob absent.
+  //
+  //  ELLE NE DEVINE RIEN : une famille dont la photo ne porte PAS l'index
+  //  n'est pas touchée (photo partielle, fichier étranger), et une clé que la
+  //  photo porte est écrite, jamais effacée.
+  // ============================================================
+  const totBlobs = [];
+  const blobsDerFamilie = (aktuell, ausDerPhoto, praefix) => {
+    const soll = new Set((Array.isArray(ausDerPhoto) ? ausDerPhoto : []).map(String));
+    for (const id of (Array.isArray(aktuell) ? aktuell : [])) {
+      const k = praefix + id;
+      if (soll.has(String(id)) || k in keys) continue;
+      totBlobs.push(k);
+    }
+  };
+  if ("state:fileindex" in keys)
+    blobsDerFamilie(await sGet("state:fileindex", []), keys["state:fileindex"], "file:");
+  if ("state:chatindex" in keys)
+    blobsDerFamilie(await sGet("state:chatindex", []), keys["state:chatindex"], "chat:konv:");
+  if ("app:stammdaten" in keys) {
+    const jetzt = ((await sGet("app:stammdaten", null) || {}).mitarbeiter || []).map((m) => m && m.id).filter(Boolean);
+    const dann = (((keys["app:stammdaten"] || {}).mitarbeiter) || []).map((m) => m && m.id).filter(Boolean);
+    blobsDerFamilie(jetzt, dann, "foto:");
+  }
+  if ("state:dispoprofiles" in keys) {
+    const jetzt = Object.keys(await sGet("state:dispoprofiles", {}) || {}).map((em) => dpAvatarId(em));
+    const dann = Object.keys(keys["state:dispoprofiles"] || {}).map((em) => dpAvatarId(em));
+    blobsDerFamilie(jetzt, dann, "foto:");
+  }
+  if (totBlobs.length) {
+    const erstePlanKlasse = plan.findIndex(([k]) => schreibOrdnung(k) >= 3);
+    plan.splice(erstePlanKlasse === -1 ? plan.length : erstePlanKlasse, 0,
+      ...totBlobs.map((k) => [k, null]));
+  }
+
   let n = 0;
   const geschriebeneKeys = [];
   for (const [k, v] of plan) {
@@ -824,13 +1141,61 @@ export async function backupWiederherstellen(obj, { schnappschuss = true } = {})
       err.verbleibend = plan.length - geschriebeneKeys.length; err.keys = geschriebeneKeys.slice();
       err.ursache = e;
       try { await logEreignis({ domaene: "system", aktion: "backup_wiederherstellung_abgebrochen", ref: k,
+        akteur: String(wer || "").trim() || null,
         details: { geschrieben: err.geschrieben, verbleibend: err.verbleibend, erstelltAm: obj.erstelltAm || null } }); } catch { /* best effort */ }
+      // S94 — LA COUPURE SE DÉPOSE : le toast s'efface, elle non. Best effort
+      // des deux côtés (c'est souvent le disque plein qui vient de casser
+      // l'écriture — une mémoire qui ne s'écrit pas ne fait pas une seconde
+      // panne), et la cloche part au même titre : une restauration à moitié
+      // faite est un fait de maison, pas un incident d'écran.
+      try {
+        await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, {
+          ts: new Date().toISOString(), schluessel: k, geschrieben: err.geschrieben,
+          verbleibend: err.verbleibend, gesamt: plan.length,
+          erstelltAm: obj.erstelltAm || null, welt: obj.welt || null,
+          wer: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null,
+          meldung: (e && e.message) || null,
+        });
+      } catch (e2) { console.warn("[backup] Abbruch-Merker", e2); }
+      await wiederherstellungGlocke({
+        titel: "Wiederherstellung abgebrochen",
+        text: `bei „${k}" — ${err.geschrieben} von ${plan.length} Schlüsseln geschrieben`,
+        prioritaet: "kritisch", typ: "backup_wiederherstellung_abgebrochen", wer,
+      });
       throw err;
     }
     geschriebeneKeys.push(k); n++;
   }
   try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
+    akteur: String(wer || "").trim() || null,
     details: { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, erstelltAm: obj.erstelltAm || null, welt: obj.welt || null } }); }
   catch { /* best effort */ }
+  // La restauration a ABOUTI : la coupure d'avant n'a plus rien à dire. On ne
+  // l'efface QUE si elle existe — une écriture inutile après `plan:index`
+  // n'aurait rien à faire dans le témoin d'écriture d'une restauration saine.
+  try {
+    if (await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null)) await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  } catch { /* best effort */ }
+  await wiederherstellungGlocke({
+    titel: "Wiederherstellung",
+    text: `${n} Schlüssel · ${neuerIndex.length} Wochen`
+      + (obj.erstelltAm ? ` — Stand vom ${new Date(obj.erstelltAm).toLocaleString("de-DE")}` : ""),
+    prioritaet: "wichtig", typ: "backup_wiederhergestellt", wer,
+  });
   return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length };
+}
+
+/** La coupure déposée par la dernière restauration interrompue — `null` quand
+ *  la dernière restauration a abouti. Lue par la Diagnose (bandeau). */
+export async function abgebrocheneWiederherstellung() {
+  const a = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  return (a && typeof a === "object") ? a : null;
+}
+
+/** L'administrateur a lu la coupure et fait le nécessaire : le bandeau part.
+ *  Ce n'est PAS une réparation — la maison reste dans l'état où la coupure
+ *  l'a laissée ; c'est l'accusé de lecture, et rien d'autre. */
+export async function wiederherstellungAbbruchQuittieren() {
+  await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+  return true;
 }

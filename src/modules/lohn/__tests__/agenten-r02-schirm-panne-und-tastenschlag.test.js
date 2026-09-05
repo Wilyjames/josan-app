@@ -208,6 +208,15 @@ describe("R02 · SAIN — ce que l'écran tient déjà", () => {
   });
 
   it("les tableaux larges défilent dans leur cadre (A9)", () => {
-    expect((VUE.match(/className="table-scroll"/g) || []).length).toBeGreaterThanOrEqual(4);
+    // 05.09.2026, vague PREMIUM (territoire lohn) — LA RÈGLE EST LE CADRE,
+    // PAS L'ORTHOGRAPHE EXACTE DE SON ATTRIBUT. Ce banc mesure qu'un tableau
+    // large défile DANS son cadre `.table-scroll`. Trois de ces cadres portent
+    // désormais AUSSI `ts-karten` (langue de design §9.2 : sous 620 px le
+    // tableau devient des cartes nommées, et le cadre cesse alors de défiler
+    // puisqu'il n'y a plus rien à faire glisser). Le cadre est toujours là —
+    // seul le littéral `className="table-scroll"` ne l'était plus mot pour
+    // mot. On compte donc le PRÉFIXE, ce qui garde la règle entière et laisse
+    // le modificateur responsive exister.
+    expect((VUE.match(/className="table-scroll(?=["\s])/g) || []).length).toBeGreaterThanOrEqual(4);
   });
 });

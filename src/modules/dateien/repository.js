@@ -412,6 +412,88 @@ const _dateienRepositoryRoh = {
     } catch (e) { console.warn("[dateien] Glocke Foto-Rückweg", e); }
     return zurueck;
   },
+
+  // ------------------------------------------------------------
+  //  05.09.2026, scénarios terrain · S56 — LA PIÈCE QUI S'EST TROMPÉE DE
+  //  BOÎTE AUX LETTRES.
+  //
+  //  MESURÉ À L'ÉCRAN (remesure S56, 05.09) : le tableau d'impact attend
+  //  « le compteur des deux Postfächer bouge de −1 / +1 » quand Nadja Ritter
+  //  reclasse la photo du carton du Bahnhof vers la Brücke. Le bouton n'existe
+  //  pas à l'écran ET la porte n'existe pas dans ce fichier : `fotoHinzufuegen`
+  //  et `fotoLoeschen` sont les deux seuls gestes du magasin. Le seul chemin
+  //  praticable était donc « supprimer ici, redéposer là » — et il MENT deux
+  //  fois : le Verlauf écrit `foto_geloescht` (une preuve retirée, alors que
+  //  personne n'a rien retiré) puis `foto_hinzugefuegt` avec un NOUVEL auteur
+  //  et une NOUVELLE heure ; la photo perd celui qui l'a prise et le moment où
+  //  elle a été prise — c'est-à-dire exactement ce qui en fait une preuve.
+  //
+  //  LA PIÈCE VOYAGE ENTIÈRE : `von`, `ts`, `fileId` et `id` restent ceux du
+  //  dépôt d'origine. C'est ce qui distingue un DÉPLACEMENT d'un couple
+  //  suppression + dépôt, et c'est aussi ce qui garde le suivi de traitement
+  //  (`state:dateien_status`, clefs `foto:<id>`) accroché à la même pièce —
+  //  rien à recoller, rien à balayer.
+  //   ① rôle habilité : la MÊME matrice que le dépôt et le retrait
+  //     (`darfDateien`, domaine `dateien`) ; refus SILENCIEUX comme ses
+  //     voisines (n°250 ⑥), et l'appelant muet passe (R21 ④).
+  //   ② motif OBLIGATOIRE : « elle appartient au Postfach de la Brücke, pas à
+  //     celui du Bahnhof » est TOUTE l'information du geste. Porte neuve, donc
+  //     née à la règle du 04.09 — comme `fotoWiederherstellen`.
+  //   ③ la ligne de Verlauf nomme les DEUX Kästen, avant → après.
+  //   ④ la cloche à l'Einsatzleitung du chantier D'ARRIVÉE : pour elle, une
+  //     pièce ENTRE — le même fait que `fotoHinzufuegen` lui signale déjà.
+  //     Aucune cloche au départ : rien n'y est perdu, la pièce reste
+  //     retrouvable et le Verlauf dit où elle est allée.
+  //   ⑤ pas de verrou de mois, pour la raison écrite au ⑤ de la porte
+  //     voisine : une photo de chantier ne porte ni montant ni jour compté.
+  //  IDEMPOTENTE : rejouée sur une photo DÉJÀ arrivée (F5, double clic), elle
+  //  ne dédouble rien et n'écrit aucune seconde ligne.
+  // ------------------------------------------------------------
+  async fotoVerschieben(vonKey, nachKey, fotoId, { wer = "", drole = "", grund = "" } = {}) {
+    if (!vonKey || !nachKey || !fotoId) return null;
+    if (!darfDateien(drole)) return null;   // R21 ④ — la matrice, pas un mode d'affichage
+    if (vonKey === nachKey) throw new Error("Quelle und Ziel sind derselbe Kasten");
+    const g = clean(grund);
+    if (!g) throw new Error("Grund ist Pflicht — warum wechselt das Foto den Kasten?");
+    const S = await sGet(BAUSTELLENFOTOS_KEY, {});
+    const quelle = S[vonKey] || [];
+    const ziel = S[nachKey] || [];
+    const foto = quelle.find((f) => f && f.id === fotoId) || null;
+    const schonDa = ziel.some((f) => f && f.id === fotoId);
+    // Le rejeu du même geste : la pièce est déjà arrivée, la source ne l'a
+    // plus. Rien à faire, rien à dire — le magasin est idempotent, le journal
+    // aussi (Q20 : on ne journalise pas un no-op).
+    if (!foto) { if (schonDa) return S; throw new Error("Foto nicht in diesem Postfach"); }
+    if (schonDa) throw new Error("Foto liegt bereits im Ziel-Postfach");
+    const eintrag = { ...foto, herkunftKasten: vonKey, verschobenVon: clean(wer) || null,
+      verschobenAm: new Date().toISOString(), verschobenGrund: g };
+    const neu = { ...S, [vonKey]: quelle.filter((f) => f && f.id !== fotoId),
+      [nachKey]: [...ziel, eintrag] };
+    await sSet(BAUSTELLENFOTOS_KEY, neu);
+    invalidateFotos();
+    // n°158 — un déplacement est une décision : qui, quand, d'où, vers où, et
+    // POURQUOI. Les deux Kästen sont dans `vorher`/`nachher` en clair, pas
+    // seulement dans `details` : c'est la colonne que le Verlauf affiche.
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "foto_verschoben",
+        akteur: clean(wer) || null, ref: fotoId, grund: g,
+        vorher: `${foto.name || "Foto"} · ${vonKey}`,
+        nachher: `${foto.name || "Foto"} · ${nachKey}`,
+        dateien: [foto.fileId].filter(Boolean),
+        details: { vonKey, nachKey, fileId: foto.fileId || null, name: foto.name || "",
+          von: foto.von || null, ts: foto.ts || null,
+          anzahlQuelle: neu[vonKey].length, anzahlZiel: neu[nachKey].length,
+          rolle: clean(drole) } });
+    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    try {
+      const meldung = postfachEingangNotif({ baustelleKey: nachKey, fileId: foto.fileId,
+        name: foto.name, von: clean(wer) || DROLE_LABEL[clean(drole)] || "" });
+      if (meldung) await notificationsRepository.sende({ ...meldung,
+        id: "foto-umzug-" + nachKey + "-" + fotoId,
+        titel: "Foto aus einem anderen Postfach" });
+    } catch (e) { console.warn("[dateien] Glocke Foto-Umzug", e); }
+    return neu;
+  },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

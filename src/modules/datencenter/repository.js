@@ -142,7 +142,8 @@ const _datencenterRepositoryRoh = {
     // Fusion de l'Eingang (Wortlaut 24.07) : le centre reprend AUSSI les
     // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
     // de l'app en supprimant cet écran.
-    const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm] =
+    const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm,
+      anschlaege] =
       await Promise.all([
         sGet(LN_KEY, {}).catch(() => ({})),
         sGet(FUELREQ_KEY, null).catch(() => null),
@@ -162,12 +163,20 @@ const _datencenterRepositoryRoh = {
         // coordonnées n'entrent dans le cache du centre (n°370, la paie reste
         // derrière sa serrure, et elle n'est de toute façon pas dans ce blob).
         sGet(STAMMDATEN_KEY, null).catch(() => null),
+        //  05.09.2026, S62 — la pièce jointe d'un Aushang est un document de la
+        //  maison (Pflichtunterweisung, plan des lits) : elle entre au centre
+        //  par sa source, comme toutes les autres. Clé LITTÉRALE et non import
+        //  du repository voisin : ce module lit déjà `state:antraege` ainsi, et
+        //  `anschlaege/repository.js` importe `dateien/repository.js` — un
+        //  import croisé ferait un cycle pour une seule lecture de blob.
+        sGet("state:anschlaege", { items: [] }).catch(() => ({ items: [] })),
       ]);
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
     return { lnState: ln || {}, fuelreq, fuhrpark, verwaltung,
       antraege: antraege || [], qualis: qualis || [], lohn: lohn || [],
-      fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {}, mitarbeiter };
+      fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {}, mitarbeiter,
+      anschlaege: (anschlaege && Array.isArray(anschlaege.items) ? anschlaege.items : []) };
   },
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).

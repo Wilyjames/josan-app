@@ -31,6 +31,41 @@ export function tageBis(iso, now = new Date()) {
 export const DOKUMENT_KATEGORIEN = ["schein", "pruefung", "medizinisch", "vertrag", "psa_quittung", "sonstiges"];
 export const WARNUNG_STANDARD = [30, 7];
 
+/** 05.09.2026 — S22 « DIE ABLAUF-TREPPE » : L'ESCALIER AVAIT TROIS MARCHES,
+ *  L'ÉCRAN N'EN LAISSAIT POSER AUCUNE.
+ *
+ *  Mesuré à l'écran le 05.09 (S22, cellules *Verwaltung* / *Notifications*) :
+ *  le scénario attend trois franchissements datés — 60, 30 puis 7 jours avant
+ *  l'échéance du Sicherungsposten-Schein. `warnStufe` sait déjà rendre le
+ *  palier ATTEINT pour un nombre quelconque de seuils (réparation R07·A4 du
+ *  03.09), le magasin porte `warnungTage` sur CHAQUE type,
+ *  `dokumentAblaufMelden` fait sonner une cloche par palier (identifiant
+ *  déterministe : jamais deux fois le même). Tout le mécanisme existait —
+ *  sauf la MAIN : le formulaire du registre des Dokumenttypen ne montre que
+ *  Name / Kategorie / Pflicht. Aucun écran n'écrivait jamais `warnungTage`,
+ *  donc tout type naissait et mourait à [30, 7] et la marche des 60 jours
+ *  était injoignable en exploitation.
+ *
+ *  Ces deux fonctions sont la grammaire du champ : du texte saisi vers les
+ *  seuils (« 60, 30, 7 » — n'importe quel séparateur), et retour. Elles
+ *  normalisent une bonne fois (entiers, sans doublon, du plus large au plus
+ *  serré) pour que ni le composant ni le magasin n'improvisent chacun sa
+ *  version. Une saisie vide ne vaut PAS « aucune alerte » : le magasin
+ *  retombe alors sur WARNUNG_STANDARD — une échéance muette serait un piège
+ *  plus grave qu'un réglage oublié. */
+export function warnungTageParsen(eingabe) {
+  const roh = Array.isArray(eingabe) ? eingabe : String(eingabe ?? "").split(/[^0-9]+/);
+  const zahlen = roh
+    .map((x) => Number(x))
+    .filter((n) => Number.isFinite(n) && n >= 1 && n <= 3650)
+    .map((n) => Math.round(n));
+  return [...new Set(zahlen)].sort((a, b) => b - a);
+}
+export function warnungTageText(tage) {
+  const l = warnungTageParsen(tage);
+  return (l.length ? l : WARNUNG_STANDARD).join(", ");
+}
+
 export function kategorieLabel(k) {
   switch (k) {
     case "schein":       return "Schein";
@@ -690,7 +725,20 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
     for (const t of urlaubstageListe(a.von, a.bis)) liste.push({ datum: t, kuerzel });
   }
   for (const s of schulungen || []) {
-    if (!s || s.mitarbeiterId !== ma.id) continue;
+    // 05.09.2026 · S23 — LE TROISIÈME LECTEUR QUE LE n°425 AVAIT MANQUÉ.
+    // Décision de Wilfrid (02.09) : une Schulung sans Mitarbeiter nommé
+    // (« Mitarbeiter (leer = alle) » au formulaire) vaut pour TOUT LE MONDE.
+    // `schulungsSperren` l'applique depuis le 02.09 (clef `*|<jour>`),
+    // `schulungAm` depuis le 03.09 — ICI la comparaison stricte
+    // `s.mitarbeiterId !== ma.id` la rejetait encore. Conséquence en argent :
+    // pendant une Gruppenschulung, la journée n'était PAS marquée « UP », si
+    // bien qu'un Urlaub posé le même jour n'était plus déclassé (n°235) et
+    // restait compté au solde — l'homme perdait un jour de congé pour une
+    // formation qu'il n'avait pas choisie. La sienne d'abord, la
+    // Gruppenschulung ensuite : le MÊME ordre que `inSchulung`.
+    if (!s || !s.von) continue;
+    const wer = clean(s.mitarbeiterId);
+    if (wer && wer !== ma.id) continue;
     for (const t of urlaubstageListe(s.von, s.bis)) liste.push({ datum: t, kuerzel: "UP" });
   }
   for (const f of feiertage || []) {

@@ -81,7 +81,12 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
   }, [suche, positionen, bestand]);
 
   return (
-    <div className="kf-lt">
+    // 05.09.2026, ronde PREMIUM — `mat-lage` n'ajoute aucun texte et ne
+    // déplace rien : c'est l'ancre qui permet à la feuille de donner à CET
+    // écran la matière du territoire (cartes, chiffres tabulaires, anneau
+    // de focus sur les tuiles cliquables) sans toucher au `.kf-lt` que onze
+    // autres écrans partagent.
+    <div className="kf-lt mat-lage">
       {/* ---------- 6.3 ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📦</span>

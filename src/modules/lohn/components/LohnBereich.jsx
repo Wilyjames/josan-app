@@ -28,7 +28,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // seule source qui puisse encore le dire, la fiche ayant disparu.
 import { austrittsDatum } from "../../../lib/stammdaten.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen } from "../../../lib/lohn.js";
+import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
@@ -61,7 +61,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben } from "../repository.js";
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText } from "../repository.js";
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js";
@@ -368,6 +368,16 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  un avertissement faux use celui qui est vrai ailleurs.
   // ============================================================
   const freigeben = async (name, auszahlung = null) => {
+    // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
+    // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
+    // pose pas une question dont la réponse « oui » ne peut que se cogner.
+    // C'est l'écran qui s'épargne un pas, pas une seconde garde : le message
+    // affiché EST celui de la porte, mot pour mot.
+    const gesperrt = lohnSperren.get(name);
+    if (gesperrt && gesperrt.length) {
+      toast && toast(lohnDokumentSperrText(name, gesperrt), "err");
+      return;
+    }
     const ja = await frage({
       titel: `${tt("Lohn für")} ${name} ${tt("freigeben?")}`,
       text: `${monthLabel(mk)}${auszahlung == null ? "" : " · " + eur(auszahlung)}`,
@@ -378,7 +388,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     if (!ja) return;
     try {
       await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,
-        akteur: tt("Lohnbuchhaltung"), drole, schreibRechte });
+        akteur: tt("Lohnbuchhaltung"), drole, schreibRechte, stammdaten: sd });
       toast && toast(tt("Lohn freigegeben"));
     } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
   };
@@ -506,10 +516,32 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               selecteur de mois hors du cadre. `.sec-act kf-lt-akt` la replie et
               tient les cibles a 44 px — l'ecran que la sonde a9-r01 mesure. */}
           <div className="sec-act kf-lt-akt">
+            {/* 05.09.2026 — S20 (la Schicht sur le bord du mois). LES DEUX
+                FLÈCHES DU MOIS N'AVAIENT PAS DE NOM. Leur seul contenu était
+                « ‹ » et « › » : un lecteur d'écran annonçait deux boutons
+                anonymes, et la remesure S20 — qui cherchait le mois choisi
+                parmi les commandes de l'écran — a rendu ROUGE sur « aucun
+                élément nommant un mois dans la barre du Lohn-Monat ». Le mois
+                courant, lui, vivait bien dans le `span.mp-l` (l'écran ne
+                mentait pas : la sonde lisait au mauvais endroit). Les flèches
+                portent désormais le mois OÙ ELLES MÈNENT — une VALEUR, pas une
+                phrase : rien à traduire, et la barre se nomme d'elle-même pour
+                l'homme comme pour la mesure. Le libellé courant porte en
+                `title` sa CLÉ (`2026-09` — celle des exports et des noms de
+                fichiers), jamais la seule graphie de la langue affichée : la
+                valeur qu'une mesure doit lire. Pas d'attribut `data-…` ici —
+                le banc voisin `agenten-r01-monatstab-freier-bezeichner` ②
+                interdit le mot `data` nu dans tout le corps de `MonatTab`
+                (une ligne y avait emprunté le prop du composant voisin, et
+                l'écran de la paie tombait au rendu). On ne l'affaiblit pas. */}
             <div className="mp">
-              <button onClick={() => setMk(monate[Math.max(0, mi - 1)])} disabled={mi <= 0}>‹</button>
-              <span className="mp-l">{monthLabel(mk)}</span>
-              <button onClick={() => setMk(monate[Math.min(monate.length - 1, mi + 1)])} disabled={mi < 0 || mi >= monate.length - 1}>›</button>
+              <button title={mi > 0 ? monthLabel(monate[mi - 1]) : undefined}
+                aria-label={mi > 0 ? monthLabel(monate[mi - 1]) : undefined}
+                onClick={() => setMk(monate[Math.max(0, mi - 1)])} disabled={mi <= 0}>‹</button>
+              <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
+              <button title={mi >= 0 && mi < monate.length - 1 ? monthLabel(monate[mi + 1]) : undefined}
+                aria-label={mi >= 0 && mi < monate.length - 1 ? monthLabel(monate[mi + 1]) : undefined}
+                onClick={() => setMk(monate[Math.min(monate.length - 1, mi + 1)])} disabled={mi < 0 || mi >= monate.length - 1}>›</button>
             </div>
             {/* 04.09.2026 (décision C5) — QUATRE FICHIERS QUI SORTENT DE LA
                 MAISON. Un export de paie nomme chaque homme, son Brutto, sa
@@ -574,10 +606,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               {offeneKlaerungen.map((f) => `${f.name} (${tt(f.status)})`).join(" · ")}
               {" — "}{tt("erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.")}
             </div>}
-          {!res.rows.length && <div className="hint">{tt("Keine Einsätze in diesem Monat.")}</div>}
+          {!res.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze in diesem Monat.")}</div>}
           {!!res.rows.length && (
-            <div className="tbl-wrap">
-              <table className="tbl">
+            /* 05.09.2026 — PREMIUM §9.2 : sous 620 px le mois devient des CARTES
+               nommées (`tbl-karten` + `data-lbl` sur chaque cellule). Rien n'est
+               renommé : `.tbl`, `.tbl-wrap`, `tr.lm-row`, `tr.st-sum` restent en
+               place — les sondes lisent le même DOM, et le téléphone lit enfin
+               les montants entiers au lieu de les faire défiler colonne à colonne. */
+            <div className="tbl-wrap ts-karten">
+              <table className="tbl tbl-karten lohn-tbl">
                 <thead><tr>
                   <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
@@ -591,8 +628,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 <tbody>
                   {resA.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
+                      sd={sd}
                       austritt={austrittsDatum(sd, A.name)}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
+                      dokSperre={lohnSperren.get(A.name) || null}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung)}
                       onFreigabeZurueck={() => freigabeZurueck(A.name)}
@@ -600,13 +639,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                   ))}
                   <tr className="st-sum">
                     <td><b>{tt("Summe")}</b></td>
-                    <td className="r"><b>{res.summe.count}</b></td>
-                    <td className="r"><b>{fmtH(res.summe.netMin)}</b></td>
-                    <td className="r"><b>{eur(res.summe.grund)}</b></td>
-                    <td className="r"><b>{res.summe.zuschlagSum ? eur(res.summe.zuschlagSum) : "–"}</b></td>
-                    <td className="r"><b>{eur(res.summe.brutto)}</b></td>
-                    <td className="r"><b>{resA.summe.abzuege ? minus(eur(-resA.summe.abzuege)) : "–"}</b></td>
-                    <td className={"r" + (resA.summe.auszahlung < 0 ? " red" : "")}>
+                    <td className="r tnum" data-lbl={tt("Einsätze")}><b>{res.summe.count}</b></td>
+                    <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(res.summe.netMin)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{eur(res.summe.grund)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{res.summe.zuschlagSum ? eur(res.summe.zuschlagSum) : "–"}</b></td>
+                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(res.summe.brutto)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{resA.summe.abzuege ? minus(eur(-resA.summe.abzuege)) : "–"}</b></td>
+                    <td className={"r tnum" + (resA.summe.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
                       <b>{minus(eur(resA.summe.auszahlung))}</b></td><td />
                   </tr>
                 </tbody>
@@ -634,8 +673,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   );
 }
 
-function FragmentRow({ A, offen, onToggle, kats, austritt = null, frei = false, darfFreigeben = false,
-  onFreigeben = null, onFreigabeZurueck = null }) {
+function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null }) {
   return (
     <>
       <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
@@ -658,23 +697,47 @@ function FragmentRow({ A, offen, onToggle, kats, austritt = null, frei = false, 
               c'est lui qui explique l'écart entre Grundlohn et Brutto. */}
           {A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}
         </td>
-        <td className="r">{A.count}</td>
-        <td className="r tnum">{fmtH(A.netMin)}</td>
-        <td className="r tnum">{eur(A.grund)}</td>
-        <td className="r tnum">{A.zuschlagSum ? eur(A.zuschlagSum) : "–"}</td>
-        <td className="r tnum b">{eur(A.brutto)}</td>
+        <td className="r tnum" data-lbl={tt("Einsätze")}>{A.count}</td>
+        <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(A.netMin)}</td>
+        <td className="r tnum" data-lbl={tt("Grundlohn")}>{eur(A.grund)}</td>
+        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : "–"}</td>
+        <td className="r tnum b" data-lbl={tt("Brutto €")}>{eur(A.brutto)}</td>
         {/* n°113 : ce qui a été coupé sur CE mois, et ce qu'il reste à virer.
             Un versement négatif veut dire qu'on a retenu plus que le mois ne
             produit — il se montre en rouge au lieu d'être arrondi à zéro. */}
-        <td className="r tnum">{A.abzuege ? minus(eur(-A.abzuege)) : "–"}</td>
-        <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")}
+        <td className="r tnum" data-lbl={tt("Abzüge")}>{A.abzuege ? minus(eur(-A.abzuege)) : "–"}
+          {/* 05.09.2026 · S52 — DEUX RETENUES SE LISENT COMME DEUX RETENUES.
+              « −12,57 € et −15,80 €, jamais −28,37 € en une » : le total reste
+              en tête (c'est lui qui descend l'Auszahlung), et chaque décision
+              se nomme dessous avec le motif signé à sa porte. Une seule coupe
+              n'affiche rien de plus — on n'ajoute pas de bruit sous un chiffre
+              qui se suffit. */}
+          {Array.isArray(A.abzugPositionen) && A.abzugPositionen.length > 1
+            && <div className="hint" style={{ fontWeight: 400, marginTop: 2 }}>
+              {A.abzugPositionen.map((p, i) => (
+                <div key={i} title={p.bezeichnung || ""}>
+                  {minus(eur(-(+p.betrag || 0)))} · {p.bezeichnung || tt("Abzug")}
+                </div>))}
+            </div>}
+        </td>
+        <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}
           title={A.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
           {minus(eur(A.auszahlung))}</td>
         {/* 04.09.2026 — LA FREIGABE DE CET HOMME, SUR CE MOIS (S24/S40).
             Le clic ne doit pas replier la ligne : `stopPropagation` — la
             rangée entière est un bouton d'ouverture. */}
-        <td className="r no-print" onClick={(e) => e.stopPropagation()}>
+        <td className="r no-print lohn-zeile-akt" onClick={(e) => e.stopPropagation()}>
           {frei && <span className="wchip green" title={tt("Der Lohn ist freigegeben")}>🔒 {tt("freigegeben")}</span>}
+          {/* 05.09.2026 · S24 — LE CADENAS SE LIT SUR LA LIGNE DE L'HOMME.
+              Le bandeau du haut nommait déjà les bloqués ; sur un mois à
+              soixante-six lignes, il faut alors relire une liste pour savoir
+              si CETTE ligne est payable. Le motif voyage dans le `title` —
+              le type et sa date, la même phrase que le refus de la porte. */}
+          {!frei && dokSperre && dokSperre.length > 0 &&
+            <span className="wchip red" style={{ marginRight: 6 }}
+              title={lohnDokumentSperrText(A.name, dokSperre)}>
+              🔒 {dokSperre[0].typName || tt("Dokument")}
+              {dokSperre.length > 1 ? ` +${dokSperre.length - 1}` : ""}</span>}
           {darfFreigeben && !frei &&
             <button className="btn-prim sm no-print" onClick={onFreigeben}>
               💶 {tt("Lohn freigeben")}</button>}
@@ -686,22 +749,47 @@ function FragmentRow({ A, offen, onToggle, kats, austritt = null, frei = false, 
       </tr>
       {offen && A.rows.map((r, i) => (
         <tr key={i} className="lm-det">
-          <td className="fns" style={{ paddingLeft: 22 }}>
+          {/* 05.09.2026 — l'indentation de 22 px devient `.lm-det-t` : sur
+              l'échelle (24 px) au poste, remise à plat au téléphone où la
+              ligne détaillée est déjà une carte à part entière. */}
+          <td className="fns lm-det-t" data-lbl={tt("Datum · Baustelle")}>
             {tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}
             {r.wirk && r.wirk.label ? ` · ${tt(r.wirk.label)}` : ""}
           </td>
-          <td className="r fns">{r.funktion || "—"}</td>
+          <td className="r fns" data-lbl={tt("Funktion")}>{r.funktion || "—"}</td>
           {/* n°275 : la plage et la durée viennent du MÊME endroit — sinon la
               cellule affiche « 07:00-15:00 · 4:00 », deux faits qui se nient. */}
-          <td className="r fns">{lohnZeitraum(r, r.L) || "—"} · {fmtH(r.L.netMin)}</td>
-          <td className="r fns">{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}</td>
-          <td className="r fns">{(r.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
+          <td className="r fns tnum" data-lbl={tt("Uhrzeit · Netto")}>{lohnZeitraum(r, r.L) || "—"} · {fmtH(r.L.netMin)}</td>
+          {/* 05.09.2026 · S08 — LE MONTANT DIT ENFIN D'OU VIENT SON TAUX.
+              Signature d'echec du scenario : « la provenance geerbt/eigen
+              absente » — et, juste apres, « le Funktionszusatz de Marek
+              apparait chez Ali ». La cellule n'affichait que des euros : un
+              16,50 compose (15,00 herite du Grundlohn + 1,50 pose sur CET
+              homme pour le code 325) ressemblait trait pour trait a un 16,50
+              saisi en dur, et rien a l'ecran ne permettait de verifier que le
+              +1,50 n'avait pas ete pose sur la CATEGORIE. `satzHerkunft`
+              (lib/lohn.js) relit la meme composition que `rateFor` — une
+              seule autorite pour le nombre et pour sa provenance. */}
+          <td className="r fns tnum" data-lbl={tt("Grundlohn")}>{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}
+            {(() => {
+              const h = satzHerkunft(sd || {}, A.maId, r.funktion);
+              if (h.art === "kein_satz") return null;
+              return (<div className="fns" style={{ opacity: .75 }}>
+                {eur(h.satz)}/h
+                {h.art === "fest"
+                  ? <> · {tt("fest")}</>
+                  : <> · {eur(h.grund)} {tt("geerbt")}
+                    {h.zusatz ? <> {h.zusatz < 0 ? "−" : "+"} {eur(Math.abs(h.zusatz))}{" "}
+                      {tt(h.zusatzQuelle === "eigen" ? "eigen" : "Ausgangswert")}</> : null}</>}
+              </div>);
+            })()}</td>
+          <td className="r fns" data-lbl={tt("Zuschläge")}>{(r.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
           {/* n°113 : une retenue porte un MOIS de paie, pas une vacation. Elle
               reste donc à la ligne du Mitarbeiter et ne s'éclate pas ici — deux
               cases vides valent mieux qu'un montant réparti au hasard. */}
           {/* n°230 : le total d'une ligne EST la somme de ce que la ligne
               affiche — Grundlohn et Zuschläge déjà arrondis au centime. */}
-          <td className="r fns">{eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
+          <td className="r fns tnum" data-lbl={tt("Gesamt")}>{eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
         </tr>
       ))}
       {/* n°282 : la ligne « Überzeit (Monat) » du n°229 est retirée avec le
@@ -929,10 +1017,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
           <div className="hint">{tt("Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater.")}</div>
           {/* n°225 : la règle de la colonne, dite avec la clé du n°224. */}
           <div className="hint">{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}</div>
-          {!verlauf.rows.length && <div className="hint">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
+          {!verlauf.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
           {!!verlauf.rows.length && (
-            <div className="tbl-wrap">
-              <table className="tbl">
+            <div className="tbl-wrap ts-karten">
+              <table className="tbl tbl-karten lohn-tbl">
                 <thead><tr>
                   <th>{tt("Zeitraum")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
@@ -951,23 +1039,23 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                 <tbody>
                   {verlauf.rows.map((g) => (
                     <tr key={g.key}>
-                      <td className="b">{g.titel}</td>
-                      <td className="r">{g.n}</td>
-                      <td className="r tnum">{fmtH(g.netMin)}</td>
-                      <td className="r tnum">{eur(g.grund)}</td>
-                      <td className="r tnum">{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
-                      <td className="r tnum">{g.katBetrag ? eur(g.katBetrag) : "–"}</td>
-                      <td className="r tnum b">{eur(g.brutto)}</td>
-                      <td className="r tnum">{g.abzuege ? minus(eur(-g.abzuege)) : "–"}</td>
+                      <td className="b" data-lbl={tt("Zeitraum")}>{g.titel}</td>
+                      <td className="r tnum" data-lbl={tt("Einsätze")}>{g.n}</td>
+                      <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(g.netMin)}</td>
+                      <td className="r tnum" data-lbl={tt("Grundlohn")}>{eur(g.grund)}</td>
+                      <td className="r tnum" data-lbl={tt("Zuschläge")}>{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
+                      <td className="r tnum" data-lbl={tt("Abw. bez.")}>{g.katBetrag ? eur(g.katBetrag) : "–"}</td>
+                      <td className="r tnum b" data-lbl={tt("Brutto €")}>{eur(g.brutto)}</td>
+                      <td className="r tnum" data-lbl={tt("Abzüge")}>{g.abzuege ? minus(eur(-g.abzuege)) : "–"}</td>
                       {/* Un versement NÉGATIF est arithmétiquement juste et
                           pratiquement impossible : on a retenu plus que le
                           mois ne produit. Il ne se présente donc pas comme un
                           nombre ordinaire — le reste à devoir se voit. */}
-                      <td className={"r tnum b" + (g.auszahlung < 0 ? " red" : "")}
+                      <td className={"r tnum b" + (g.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}
                         title={g.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
                         {minus(eur(g.auszahlung))}</td>
                       {periode === "woche" && (
-                        <td className={"r tnum " + (g.netMin >= zielMin ? "st-gruen" : "muted")}>
+                        <td className={"r tnum " + (g.netMin >= zielMin ? "st-gruen" : "muted")} data-lbl={tt("Ziel")}>
                           {g.netMin >= zielMin ? "+" : ""}{fmtH(Math.abs(g.netMin - zielMin))}
                         </td>
                       )}
@@ -975,14 +1063,14 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                   ))}
                   <tr className="st-sum">
                     <td><b>{tt("Summe")}</b></td>
-                    <td className="r"><b>{verlauf.summe.n}</b></td>
-                    <td className="r"><b>{fmtH(verlauf.summe.netMin)}</b></td>
-                    <td className="r"><b>{eur(verlauf.summe.grund)}</b></td>
-                    <td className="r"><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
-                    <td className="r"><b>{verlauf.summe.katBetrag ? eur(verlauf.summe.katBetrag) : "–"}</b></td>
-                    <td className="r"><b>{eur(verlauf.summe.brutto)}</b></td>
-                    <td className="r"><b>{verlauf.summe.abzuege ? minus(eur(-verlauf.summe.abzuege)) : "–"}</b></td>
-                    <td className={"r" + (verlauf.summe.auszahlung < 0 ? " red" : "")}>
+                    <td className="r tnum" data-lbl={tt("Einsätze")}><b>{verlauf.summe.n}</b></td>
+                    <td className="r tnum" data-lbl={tt("Netto h")}><b>{fmtH(verlauf.summe.netMin)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{eur(verlauf.summe.grund)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abw. bez.")}><b>{verlauf.summe.katBetrag ? eur(verlauf.summe.katBetrag) : "–"}</b></td>
+                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(verlauf.summe.brutto)}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{verlauf.summe.abzuege ? minus(eur(-verlauf.summe.abzuege)) : "–"}</b></td>
+                    <td className={"r tnum" + (verlauf.summe.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
                       <b>{minus(eur(verlauf.summe.auszahlung))}</b></td>
                     {periode === "woche" && <td />}
                   </tr>
@@ -997,10 +1085,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
         <div className="sec-h"><span className="sec-n">M</span>
           <span className="sec-t">{tt("MONATS-DETAIL")} · {monthLabel(monthKey(anker))} — {name}</span></div>
         <div className="sec-b">
-          {!detail.length && <div className="hint">{tt("In diesem Monat keine Einsätze.")}</div>}
+          {!detail.length && <div className="hint lohn-leer">{tt("In diesem Monat keine Einsätze.")}</div>}
           {!!detail.length && (
-            <div className="tbl-wrap">
-              <table className="tbl">
+            <div className="tbl-wrap ts-karten">
+              <table className="tbl tbl-karten lohn-tbl">
                 <thead><tr>
                   <th>{tt("Datum · Baustelle")}</th><th>{tt("Funktion")}</th>
                   <th className="r">{tt("Uhrzeit · Netto")}</th><th className="r">{tt("Satz")}</th>
@@ -1010,15 +1098,15 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                 <tbody>
                   {detail.map((e, i) => (
                     <tr key={i}>
-                      <td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>
+                      <td className="b" data-lbl={tt("Datum · Baustelle")}>{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>
                         {e.wirk && e.wirk.label && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt(e.wirk.label)}</span>}</td>
-                      <td>{e.funktion || "—"}</td>
+                      <td data-lbl={tt("Funktion")}>{e.funktion || "—"}</td>
                       {/* n°275 : même règle qu'au Lohn-Monat — la plage suit l'euro. */}
-                      <td className="r mono">{lohnZeitraum(e, e.L) || "—"} · {fmtH(e.L.netMin)}</td>
-                      <td className="r tnum">{e.L.rate ? eur(e.L.rate) : "—"}</td>
-                      <td className="r tnum">{eur(e.L.grund)}</td>
-                      <td className="r fns">{(e.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
-                      <td className="r tnum b">{eur(einsatzAnzeigeTotal(e.L))}</td>
+                      <td className="r mono" data-lbl={tt("Uhrzeit · Netto")}>{lohnZeitraum(e, e.L) || "—"} · {fmtH(e.L.netMin)}</td>
+                      <td className="r tnum" data-lbl={tt("Satz")}>{e.L.rate ? eur(e.L.rate) : "—"}</td>
+                      <td className="r tnum" data-lbl={tt("Grund")}>{eur(e.L.grund)}</td>
+                      <td className="r fns" data-lbl={tt("Zuschläge")}>{(e.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
+                      <td className="r tnum b" data-lbl={tt("Gesamt")}>{eur(einsatzAnzeigeTotal(e.L))}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1191,8 +1279,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
           <span className="sec-t">{tt("ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART)")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Standard = die vereinbarte Regel: Krank wird NUR bei Vollzeit bezahlt; Urlaub, Feiertag, UP und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).")}</div>
-          <div className="table-scroll" style={{ marginTop: 8 }}>
-            <table className="tbl absenz-tbl">
+          <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+            <table className="tbl absenz-tbl tbl-karten lohn-tbl">
               <thead><tr><th>{tt("Vertragsart")}</th>
                 {ABSENZ_KATEGORIEN.map((z) => <th key={z.id} className="c" title={tt(z.name)}>{tt(z.kuerzel)}</th>)}
                 <th className="no-print" /></tr></thead>
@@ -1203,7 +1291,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                   <td className="b">{v.label}
                     {abweichend && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("abweichend")}</span>}</td>
                   {ABSENZ_KATEGORIEN.map((z) => (
-                    <td key={z.id} className="c">
+                    <td key={z.id} className="c" data-lbl={tt(z.name)}>
                       <input type="checkbox" checked={absenzBezahlt(sd, { vertrag: v.id }, z.id)}
                         title={`${v.label} · ${tt(z.name)}`}
                         onChange={(e) => {
@@ -1262,7 +1350,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
           <span className="sec-t">{tt("STUNDENSÄTZE (BRUTTO €/H) — JE MITARBEITER & FUNKTION")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns.")}</div>
-          <div className="tbl-wrap"><table className="tbl loehne">
+          <div className="tbl-wrap ts-karten"><table className="tbl loehne tbl-karten lohn-tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
               {FUNKTIONEN.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
             </tr></thead>
@@ -1277,11 +1365,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                 production en porte, elles restent lisibles pour toujours. */}
             <tbody>{sd.mitarbeiter.map((m) => {
               const L = (sd.loehne || {})[m.id] || {};
-              return (<tr key={m.id}><td className="b">{m.name}</td>
-                <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std ?? ""}
+              return (<tr key={m.id}><td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
+                <td className="r" data-lbl={tt("Std.")}><input className="inp cell lohn" type="number" step="0.5" value={L.std ?? ""}
                   placeholder="—" {...spur(`std|${m.id}`, "grundlohn_geaendert", { mitarbeiter: m.name, einheit: "EUR/h" })}
                   onChange={(e) => setLohnSatz(m.id, "std", e.target.value)} /></td>
-                {FUNKTIONEN.map((f) => <td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+                {FUNKTIONEN.map((f) => <td key={f} className="r" data-lbl={f}><input className="inp cell lohn" type="number" step="0.5"
                   value={L[f] ?? ""} placeholder="·" {...spur(`fn|${m.id}|${f}`, "fester_stundensatz_geaendert", { mitarbeiter: m.name, funktion: f })}
                   onChange={(e) => setLohnSatz(m.id, f, e.target.value)} /></td>)}
               </tr>);
@@ -1294,7 +1382,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLAG-SÄTZE")}</span></div>
         <div className="sec-b">
-          <div className="tbl-wrap"><table className="tbl">
+          <div className="tbl-wrap ts-karten"><table className="tbl tbl-karten lohn-tbl">
             <thead><tr>
               <th>{tt("Aktiv")}</th><th>{tt("Bezeichnung")}</th><th className="r">{tt("Prozent")}</th>
               <th>{tt("Typ")}</th><th className="r">{tt("von")}</th><th className="r">{tt("bis")}</th>
@@ -1302,7 +1390,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
             </tr></thead>
             <tbody>{regeln.map((r, i) => (
               <tr key={r.id || i}>
-                <td><input type="checkbox" checked={!!r.aktiv} onChange={(e) => {
+                <td data-lbl={tt("Aktiv")}><input type="checkbox" checked={!!r.aktiv} onChange={(e) => {
                   journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "aktiv" },
                     r.aktiv ? "an" : "aus", e.target.checked ? "an" : "aus");
                   setRegel(i, { aktiv: e.target.checked });
@@ -1311,23 +1399,23 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                     maison, en `ch`, à la place de sept nombres en px tous
                     différents. Sous 390 px la règle `.inp[class*="w-"]` les
                     ramène à 100 % : plus rien ne déborde de sa cellule. */}
-                <td><input className="inp cell w-kurz" value={r.name || ""}
+                <td data-lbl={tt("Bezeichnung")}><input className="inp cell w-kurz" value={r.name || ""}
                   {...spur(`zr|${r.id || i}|name`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "name" })}
                   onChange={(e) => setRegel(i, { name: e.target.value })} /></td>
-                <td className="r"><input className="inp cell w-menge" type="number" value={r.proz ?? ""}
+                <td className="r" data-lbl={tt("Prozent")}><input className="inp cell w-menge" type="number" value={r.proz ?? ""}
                   {...spur(`zr|${r.id || i}|proz`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "prozent" })}
                   onChange={(e) => setRegel(i, { proz: +e.target.value })} /> %</td>
-                <td>{r.typ === "nacht" ? tt("Nacht (Zeitfenster)") : r.typ === "feiertag" ? tt("Feiertage") : r.typ === "tag" ? tt("Wochentag(e)") : tt("Immer")}</td>
-                <td className="r">{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.von || ""}
+                <td data-lbl={tt("Typ")}>{r.typ === "nacht" ? tt("Nacht (Zeitfenster)") : r.typ === "feiertag" ? tt("Feiertage") : r.typ === "tag" ? tt("Wochentag(e)") : tt("Immer")}</td>
+                <td className="r" data-lbl={tt("von")}>{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.von || ""}
                   {...spur(`zr|${r.id || i}|von`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "von" })}
                   onChange={(e) => setRegel(i, { von: e.target.value })} /> : "—"}</td>
-                <td className="r">{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.bis || ""}
+                <td className="r" data-lbl={tt("bis")}>{r.typ === "nacht" ? <input className="inp cell w-zeit num" value={r.bis || ""}
                   {...spur(`zr|${r.id || i}|bis`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "bis" })}
                   onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
                 {/* Wortlaut 159 ③ : SAISISSABLE — le Steuerberater posera ses
                     propres numéros. La saisie n'est jamais refusée ; si deux
                     règles portent le même numéro, l'écran le NOMME (n°287). */}
-                <td className="r"><input className="inp cell w-menge" type="number" step="1"
+                <td className="r" data-lbl={tt("Lohnart")}><input className="inp cell w-menge" type="number" step="1"
                   value={lohnartFuerRegel(r, i)}
                   {...spur(`zr|${r.id || i}|lohnart`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "DATEV-Lohnart" })}
                   onChange={(e) => setRegel(i, { lohnart: e.target.value === "" ? "" : +e.target.value })} />
@@ -1347,14 +1435,14 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
           <div className="hint">{tt("Ab X Stunden Arbeit → Y Minuten Pause (wird von den Netto-Stunden abgezogen).")}</div>
           {/* ronde RESPONSIVE : `.tbl.schmal` remplace le maxWidth de 420 px —
               une largeur nommee qui retombe a 100 % sous 620 px. */}
-          <div className="tbl-wrap"><table className="tbl schmal">
+          <div className="tbl-wrap ts-karten"><table className="tbl schmal tbl-karten lohn-tbl">
             <thead><tr><th className="r">{tt("ab Std.")}</th><th className="r">{tt("Pause (Min.)")}</th><th /></tr></thead>
             <tbody>{pausen.map((p, i) => (
               <tr key={i}>
-                <td className="r"><input className="inp cell w-menge" type="number" step="0.5" value={p.h ?? ""}
+                <td className="r" data-lbl={tt("ab Std.")}><input className="inp cell w-menge" type="number" step="0.5" value={p.h ?? ""}
                   {...spur(`p|${i}|h`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "ab Std." })}
                   onChange={(e) => setPause(i, "h", e.target.value)} /></td>
-                <td className="r"><input className="inp cell w-menge" type="number" value={p.min ?? ""}
+                <td className="r" data-lbl={tt("Pause (Min.)")}><input className="inp cell w-menge" type="number" value={p.min ?? ""}
                   {...spur(`p|${i}|min`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
                   onChange={(e) => setPause(i, "min", e.target.value)} /></td>
                 <td className="r"><button className="btn ghost sm" onClick={() => {
@@ -1432,7 +1520,14 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
     [kfg.nurBestaetigt, confQ.data, data]
   );
 
-  if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
+  // 05.09.2026 — PREMIUM §7 : un contenu de FORME CONNUE charge en squelette.
+  // Trois barres disent déjà où le tableau du mois se posera ; le mot « Lädt … »
+  // ne disait rien de plus qu'un rectangle, et il faisait sauter l'écran d'un
+  // état à l'autre. Le balayage s'arrête sous prefers-reduced-motion (garde
+  // globale de styles.js). `aria-busy` porte l'information au lecteur d'écran.
+  if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b" aria-busy="true">
+    <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+  </div></section></div>;
 
   // `kfg` et non `kf.konfig` : la case à cocher des Konditionen et la règle
   // appliquée au calcul doivent lire LA MÊME valeur. C'est leur divergence
@@ -1463,7 +1558,11 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
     goto, onZiel: zielOeffnen, lnState };
   return (
     <div>
-      <div className="plan-toolbar no-print">
+      {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde
+          `plan-toolbar` et `seg2` (les sondes les lisent). La règle de
+          territoire donne au pouce ses 44 px et fait passer la recherche
+          pleine largeur sous 640 px, sans toucher les autres modules. */}
+      <div className="plan-toolbar no-print lohn-bar">
         <div className="seg2">
           {!nurSuivi && <>
             <button className={seg === "monat" ? "on" : ""} onClick={() => setSeg("monat")}>{tt("Lohn-Monat")}</button>

@@ -59,7 +59,11 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
   };
   // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
   // liste recopiée à l'écran. Le magasin refuse de toute façon.
-  const darfRevidieren = darfSchreiben("kraftstoff", drole);
+  // 05.09.2026 · S71 — …mais SANS la surcharge de la maison, la matrice
+  // retombe toujours sur la liste STANDARD : le tableau SCHREIBRECHTE des
+  // Stammdaten n'était lu nulle part ici. Elle voyage avec le modèle de
+  // lecture (`useLeitstand`), comme le rôle depuis la ronde 7.
+  const darfRevidieren = darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null);
   const offene = (lt.rueckzahlungen || []).filter((r) => r.status === "offen");
   const erledigt = (lt.rueckzahlungen || []).filter((r) => r.status === "erledigt")
     .sort((a, b) => String(b.erledigtAm || "").localeCompare(String(a.erledigtAm || ""))).slice(0, 12);

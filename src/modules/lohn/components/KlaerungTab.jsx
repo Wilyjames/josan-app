@@ -96,7 +96,11 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   }));
 
   return (
-    <div className="kf-lt">
+    // 05.09.2026 — `lohn-klr` n'est qu'un ANCRAGE de territoire : `kf-lt` reste
+    // en place (les sondes la lisent). Il porte les 44 px au pouce et le repli
+    // des barres d'actions de CET écran, sans toucher les `.uk-karte` des
+    // autres modules qui partagent la même classe.
+    <div className="kf-lt lohn-klr">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⚖</span>
           <span className="sec-t">{tt("LOHN-KLÄRUNG — FÄLLE, DIE DIE PAIE NICHT ALLEIN ENTSCHEIDET")}</span></div>
@@ -150,7 +154,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
           </div>
 
           {/* ---------- La liste des cas ---------- */}
-          {!faelle.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Keine offenen Fälle — nichts zu klären.")}</div>}
+          {!faelle.length && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Keine offenen Fälle — nichts zu klären.")}</div>}
           {faelle.map((f) => (
             <div key={f.id} className="uk-karte">
               <div className="uk-kopf">

@@ -156,14 +156,36 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
   it("⑪ ANTRÄGE — les huit entrées, dont les DEUX qui touchent de l'argent", () => {
     expect(APP).toMatch(/function MaAntraege\(\{[^}]*nurLesen=false\}\)/);
     // le dépôt lui-même : garde AVANT le fichier, le journal et la notification
-    expect(APP).toMatch(/const submit=async\(typ,payload\)=>\{[\s\S]{0,600}?if\(nurLesen\)return sperrHinweis\(\);\s*\n\s*try\{/);
+    // 05.09.2026 (verificateur) — BANC ADAPTE SUR SON MOTIF, JAMAIS SUR SA
+    // REGLE, ET LA REGLE EST MESUREE PLUS DUREMENT QU'AVANT. Le motif exigeait
+    // que la serrure soit COLLEE au `try{` ; le scenario S25 a pose entre les
+    // deux la garde du chevauchement (« un jour ne compte jamais deux fois »),
+    // qui refuse elle aussi AVANT le fichier et le journal. La regle de n°303
+    // n'est pas « rien entre la serrure et le try », c'est « la serrure est la
+    // PREMIERE chose que fait le depot, et elle est AVANT le try ». On mesure
+    // desormais exactement cela, par les positions.
+    {
+      const dep = APP.slice(APP.indexOf("const submit=async(typ,payload)=>{"));
+      const iSerrure = dep.indexOf("if(nurLesen)return sperrHinweis();");
+      const iTry = dep.indexOf("try{");
+      expect(iSerrure, "la serrure du depot a disparu").toBeGreaterThan(0);
+      expect(iSerrure, "la serrure passe APRES le try : le fichier, le journal et la cloche seraient deja partis")
+        .toBeLessThan(iTry);
+      // rien d'EXECUTABLE avant elle : ce qui precede n'est que du commentaire.
+      expect(dep.slice(0, iSerrure).replace(/\/\/.*$/gm, "").replace(/\s+/g, ""))
+        .toBe("constsubmit=async(typ,payload)=>{");
+    }
     for (const t of ["urlaub", "krank", "gespraech"]) {
       expect(APP, t).toMatch(new RegExp(`<button \\{\\.\\.\\.gesperrt\\} onClick=\\{\\(\\)=>setModal\\("${t}"\\)\\}`));
     }
     // Vorschuss / Kraftstoff : l'argent passe par les modules, qui reçoivent le drapeau
     expect(montage(APP, "KraftstoffBereich")).toMatch(/nurLesen=\{nurLesen\}/);
     expect(montage(APP, "MaSonstigeAntraege")).toMatch(/nurLesen=\{nurLesen\}/);
-    expect(SONSTIGE).toMatch(/disabled=\{!!fehler \|\| nurLesen\}/);
+    // 05.09.2026 (verificateur) — motif elargi, regle inchangee : la vue
+    // pretee ferme toujours ce bouton (`nurLesen` reste dans la condition, a sa
+    // place), et le scenario S37 a ajoute derriere elle le verrou du double
+    // envoi (`|| sendet`). Un verrou de plus n'ouvre rien.
+    expect(SONSTIGE).toMatch(/disabled=\{!!fehler \|\| nurLesen(?: \|\| \w+)*\}/);
     expect(SONSTIGE).toMatch(/function CheckinBlock\(\{ me, week, sa, toast, nurLesen = false \}\)/);
     expect(KRAFTSTOFF).toMatch(/nurLesen = false/);
   });

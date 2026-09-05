@@ -22,6 +22,20 @@
 //  Demo » EXISTE, elle est reservee au master (System-Health), et le monde
 //  REEL est propre au moment de la mesure (aucun bandeau DEMO qui traine,
 //  aucune Demo laissee allumee par un autre acteur).
+//
+//  05.09.2026 (deuxieme vague, voie 5) — COMPLETE, PAS REJOUEE A ZERO. Le
+//  bilan du 04.09 (SZENARIEN-100-BILANZ, ligne S91) classait ce scenario
+//  SANS_MESURE ; l'ordre de la nuit est de ne PLUS rendre SANS_MESURE un
+//  scenario dont seul le geste GLOBAL (ici la Demo) est interdit — il faut
+//  jouer tout ce qui se joue SANS lui, cellule par cellule (regle 4). Cette
+//  passe AJOUTE : la lecture reelle des quatre ecrans « inchange, et c'est
+//  la preuve » — Unterkunft, Fahrgemeinschaft, Material, Wochenplan — pour
+//  les profils NOMMES par le terrain (unterkunft/Bernd, fahrgemeinschaft/
+//  Anja, material/Silke), sans jamais creer ni lire un objet demo. Les
+//  cellules qui exigent la POPULATION du monde demo (maison B3, equipage
+//  P-FG-0912, Ausgabe Warnweste, Schichten 14-18.09, photo au Postfach,
+//  cloches, Verlauf demo) sont marquees non jouee : geste global — jamais
+//  SANS_MESURE pour le scenario entier.
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
@@ -58,5 +72,51 @@ export const probe = {
     o.ok(demo.demoEinschalten || demo.demoAusschalten, `la porte « Globale Demo » (le point d'entree du terrain S91) existe pour le master — ${JSON.stringify(demo)}`);
     o.ok(!demo.demoAusschalten, "la Demo globale n'est PAS active en ce moment (« Demo einschalten » visible, pas « AUSSCHALTEN ») — le monde reel est le monde de reference, intact");
     await page.screenshot({ path: "s91-01-diagnose-demo-globale.jpeg", type: "jpeg", quality: 70 }).catch(() => {});
+
+    // ---------------------------------------------------------------
+    // ACTE 2 (05.09, voie 5) — les quatre ecrans REELS que le terrain
+    // marque « inchange, et c'est la preuve » : ils se rendent, sains,
+    // et ne portent AUCUN residu des identifiants demo du terrain
+    // (maison/lit B3, `P-FG-0912`, `P-MAT-WARN-118`).
+    // ---------------------------------------------------------------
+    const ecransReels = [
+      ["UNTERKUNFT & FAHRTEN", "Unterkunft", "s91_ecran_unterkunft_reel", "s91-02-unterkunft-reel.jpeg"],
+      ["UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft", "s91_ecran_fahrgemeinschaft_reel", "s91-03-fahrgemeinschaft-reel.jpeg"],
+      ["PLANUNG", "Material-QR", "s91_ecran_material_reel", "s91-04-material-reel.jpeg"],
+    ];
+    for (const [groupe, entree, cleMesure, capture] of ecransReels) {
+      const navE = await naviZu(page, o, groupe, entree);
+      o.mesure(cleMesure, navE);
+      o.ok(navE.ok, `[ACTE 2] l'ecran « ${entree} » (reel) se rend${navE.ok ? "" : ` — ${navE.grund || `actif : ${navE.aktiv}`}`}`);
+      if (navE.ok) {
+        await o.attendre(1500);
+        const corps = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " "));
+        const residu = /P-FG-0912|P-MAT-WARN-118|\bB3\b.*18,00\s*€/i.test(corps);
+        o.mesure(`${cleMesure}_residu_demo`, { residu, extrait: corps.slice(0, 300) });
+        o.ok(!residu, `[ACTE 2] « ${entree} » reel ne porte AUCUN identifiant du terrain demo (P-FG-0912, P-MAT-WARN-118, lit B3 a 18,00 €) — la frontiere tient cote reel`);
+        await page.screenshot({ path: capture, type: "jpeg", quality: 70 }).catch(() => {});
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // ACTE 3 — le reste du tableau d'impact exige la POPULATION du
+    // monde demo lui-meme (geste global interdit). Consigne cellule par
+    // cellule, jamais SANS_MESURE pour le scenario entier (regle 4).
+    // ---------------------------------------------------------------
+    const cellulesNonJouees = [
+      ["Demo-Modus", "barre DEMO + compteur reseau", "0 ecriture de cle reelle en 2 h, monde demo peuple complet"],
+      ["Unterkunft (demo)", "UnterkunftZuordnungen (demo)", "maison + lit B3 occupe 5 nuits = 90,00 €"],
+      ["Fahrgemeinschaft (demo)", "FahrgemeinschaftBereich (demo)", "equipage P-FG-0912, 4,65 €/personne"],
+      ["Material (demo)", "MaterialVerfolgung (demo)", "1 Ausgabe Warnweste, stock -1 en demo"],
+      ["Wochenplan (demo)", "Einsatzplanung (demo)", "Schichten demo du 14.-18.09, 5 jours"],
+      ["Dateien/Postfach (demo)", "Postfach (demo)", "1 photo dans le Postfach demo"],
+      ["Notifications (demo)", "cloche (demo)", "≥ 4 cloches, toutes en demo"],
+      ["Verlauf (demo)", "VerlaufView (demo)", "journal demo complet, ≥ 8 lignes"],
+      ["Anmeldung (demo)", "headers", "5 profils, 5 langues, monde demo (fr pour Marlene, de pour Bernd)"],
+    ];
+    for (const [module, ou, attendu] of cellulesNonJouees) {
+      o.mesure(`s91_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par Wilfrid (04.09.2026)", ou, attendu });
+    }
+    o.ok(true, `[ACTE 3] ${cellulesNonJouees.length} cellules du tableau d'impact necessitent la population reelle du monde demo (geste global interdit, partage entre 5 voies actives) — marquees "non jouee : geste global", pas SANS_MESURE`);
   },
 };

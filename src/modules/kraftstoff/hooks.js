@@ -88,7 +88,7 @@ export function useFahrzeuge() {
 /** Vue GESTIONNAIRE (Leitstand P3) : toutes les anfragen + konten + chats
  *  + les actions miroir des RPCs. Chaque action invalide kraftstoff ET
  *  notifications (les cloches MA/Dispo reflètent l'action tout de suite). */
-export function useLeitstand({ enabled = true, bearbeiter, rolle = null } = {}) {
+export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreibRechte = null } = {}) {
   const q = useQuery({
     queryKey: ["kraftstoff", "leitstand"],
     queryFn: () => kraftstoffRepository.leitstand(),
@@ -112,7 +112,18 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null } = {}) 
     // profil. Un écran qui cacherait le bouton ne suffit pas : le magasin doit
     // refuser (leçon de S050), et il ne peut refuser que ce qu'il reçoit.
     const revision = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, rolle, ...args });
+      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+      refresh();
+      return r;
+    };
+    // 05.09.2026 · S71 — LES DEUX DÉCISIONS D'ARGENT PORTENT LE DROIT, ELLES
+    // AUSSI. `revision` le faisait déjà pour les portes de retour ; `aktion`,
+    // qui sert `annehmen` et `ablehnen`, ne passait NI rôle NI surcharge de la
+    // maison — le magasin ne pouvait donc rien refuser, faute de recevoir de
+    // quoi décider. Le tableau SCHREIBRECHTE des Stammdaten voyage désormais
+    // jusqu'à la porte : le retrait mord sur la session vivante, sans reload.
+    const entscheidung = (fn) => async (args) => {
+      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
       refresh();
       return r;
     };
@@ -123,8 +134,9 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null } = {}) 
       konten: daten.konten,
       chats: daten.chats,
       refresh,
-      annehmen: aktion((a) => kraftstoffRepository.annehmen(a)),
-      ablehnen: aktion((a) => kraftstoffRepository.ablehnen(a)),
+      annehmen: entscheidung((a) => kraftstoffRepository.annehmen(a)),
+      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen(a)),
+      schreibRechte,
       // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
       // 04.09) — la porte de retour que le module n'avait pas.
       rolle,
@@ -168,7 +180,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null } = {}) 
       tankbelegWiederherstellen: revision((a) => kraftstoffRepository.tankbelegWiederherstellen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, bearbeiter, rolle]);
+  }, [q.data, q.isLoading, bearbeiter, rolle, schreibRechte]);
 }
 
 /** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */

@@ -43,6 +43,26 @@ export const KATEGORIEN = [
   { id: "au",          label: "Krank- & Urlaubsnachweise", ic: "🩺", ord: 65, rollen: ["verwaltung"] },
   { id: "lohn",        label: "Lohnabrechnungen",       ic: "💶", ord: 70, rollen: ["lohn"] },
   { id: "foto",        label: "Baustellen-Fotos",       ic: "📷", ord: 80, rollen: ["einsatzleiter"] },
+  //  05.09.2026, S62 — LA PIÈCE JOINTE D'UN AUSHANG N'ENTRAIT NULLE PART.
+  //  Tableau d'impact S62 : « Datencenter · document rangé par origine
+  //  “Anschlag” · statut neu » ; signature d'échec : « l'Anschlag expiré
+  //  disparaît AUSSI du Datencenter ». Le PDF d'une Pflichtunterweisung
+  //  passait par `prepFile`/`saveFile` (le magasin d'octets) et s'arrêtait
+  //  là : aucune source du centre ne lisait `state:anschlaege`. Pire, le
+  //  retrait d'un avis posait déjà un statut `archiviert` SUR CE FICHIER
+  //  (anschlaege/repository.js `loeschen`, correction S72 du 05.09) — un
+  //  cycle de vie tenu pour un document que le centre n'a jamais montré.
+  //  Le libellé est celui que la maison emploie déjà partout (« Schwarzes
+  //  Brett ») : aucune phrase allemande neuve n'entre ici, ses cinq
+  //  traductions existent (banc A8).
+  //  `rollen` : l'Einsatzleitung, qui publie l'avis dans S62 — exactement
+  //  comme les Baustellen-Fotos ci-dessus. On N'AJOUTE PAS `verwaltung` : le
+  //  banc voisin R22/A1 fixe son routage au mot près (`["ma_dokument","au"]`,
+  //  la santé et la paie du personnel) et une pièce d'affichage n'a pas à s'y
+  //  glisser ; la Verwaltung la retrouve en décochant « nur meine », comme
+  //  toute pièce d'un autre service. Rien ici ne touche la santé ni la paie —
+  //  la catégorie n'est donc PAS confidentielle.
+  { id: "anschlag",    label: "Schwarzes Brett",        ic: "📌", ord: 85, rollen: ["einsatzleiter"] },
   { id: "sonstiges",   label: "Sonstiges",              ic: "📎", ord: 99, rollen: [] },
 ];
 
@@ -201,7 +221,10 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   verwaltung = null, antraege = [], qualis = [], lohn = [], fotos = {}, rechnungZuordnung = {},
   // `mitarbeiter` : {id, name} des Stammdaten — sert UNIQUEMENT à rendre
   // lisible la Zuordnung d'une pièce du personnel (voir plus bas, § 6).
-  mitarbeiter = [] } = {}) {
+  mitarbeiter = [],
+  // S62 — `state:anschlaege`.items : les avis du Schwarzes Brett, pour leur
+  // pièce jointe (§ 11).
+  anschlaege = [] } = {}) {
   const out = [];
   const wochenTitel = (tag, bi) => {
     const w = (weeks || []).find((x) => x && x.tag === tag);
@@ -229,12 +252,40 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   // (2) Rechnungen + (3) Tankbelege — sidecar state:fuelreq.
   const fr = fuelreq || {};
   for (const b of Array.isArray(fr.belege) ? fr.belege : []) {
-    if (!b || !b.dateiId) continue;
-    out.push(dok({
-      id: "tb:" + b.id, dateiId: b.dateiId,
+    if (!b) continue;
+    // ------------------------------------------------------------
+    //  05.09.2026 — S51 « Ein Beleg, zweimal eingereicht ». UN BELEG PORTE
+    //  PLUSIEURS FICHIERS et l'index n'en voyait QUE LE PREMIER.
+    //
+    //  Le Bloc 16 (`belegEinreichen`) et le n°249 (`belegErgaenzen`) écrivent
+    //  depuis longtemps `dateien: [id1, id2, …]` — le ticket photographié dans
+    //  la voiture puis scanné au bureau se range sur LE MÊME Beleg, deux
+    //  fichiers, un seul montant. `LeitstandBelege` et `MeineAnfragen` les
+    //  ouvrent tous les deux ; le centre des documents, lui, ne lisait que
+    //  `dateiId`. Conséquences mesurées sur ce scénario :
+    //   · le second fichier n'était dans AUCUN index — impossible à ouvrir,
+    //     à juger (§12.1) ou à retrouver depuis le centre : un fichier sans
+    //     ligne, exactement ce que l'invariant du lieu interdit ;
+    //   · et le rapprochement K-1726 (niveau ③ : même partie, même montant,
+    //     même jour) ne pouvait JAMAIS voir la dublette économique du même
+    //     ticket, puisqu'une seule des deux pièces entrait dans la liste.
+    //
+    //  Chaque fichier reçoit donc sa ligne. Le PREMIER garde son id
+    //  historique (`tb:<belegId>`) — aucun lien, aucun banc ne se casse ; les
+    //  suivants portent `tb:<belegId>#<n>`. Tous portent la même identité
+    //  économique (partie, montant, jour) : c'est elle, et elle seule, qui
+    //  fait apparaître le doublon — le module RAPPROCHE, il ne supprime rien
+    //  et ne crée aucun second Beleg.
+    // ------------------------------------------------------------
+    const belegDateien = (Array.isArray(b.dateien) && b.dateien.length
+      ? b.dateien : [b.dateiId]).filter(Boolean);
+    if (!belegDateien.length) continue;
+    belegDateien.forEach((fid, i) => out.push(dok({
+      id: i === 0 ? "tb:" + b.id : `tb:${b.id}#${i + 1}`, dateiId: fid,
       // n°286, balayage de famille — le nom du document portait le nombre BRUT
       // (« Tankbeleg 7.35 € »). Même montant, même objet que le LN : même autorité.
-      name: b.fname || `Tankbeleg ${b.belegBetrag != null ? euro(b.belegBetrag) : ""}`,
+      name: (b.fname || `Tankbeleg ${b.belegBetrag != null ? euro(b.belegBetrag) : ""}`)
+        + (belegDateien.length > 1 ? ` (${i + 1}/${belegDateien.length})` : ""),
       kategorie: "tankbeleg", bezug: b.note || "",
       datum: b.createdAt, wer: b.erfasstVon, herkunft: { view: "fuel", id: b.id },
       // 03.09.2026 — K-1726 : LA PARTIE ARRIVE ENFIN. `kraftstoffRepository`
@@ -253,7 +304,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       // annonçait 0,00 € sur des pièces comptables.
       betragCt: b.belegBetrag == null ? 0 : Math.round(+b.belegBetrag * 100),
       startStatus: (b.status === "geprueft" || b.status === "abgeschlossen") ? "bearbeitet" : "neu",
-    }));
+    })));
   }
 
   // (2b) Pièces jointes des Kraftstoff-Anfragen (catégorie reprise de l'Eingang).
@@ -454,6 +505,36 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
         datum: f.ts, wer: f.von || "", herkunft: { view: "postfach", key: baustelleKey },
       }));
     }
+  }
+
+  // ------------------------------------------------------------
+  //  (11) Schwarzes Brett — la PIÈCE JOINTE d'un Aushang (S62 / S72).
+  //
+  //  L'avis lui-même n'est pas un document : c'est un texte affiché, et il a
+  //  son écran. Ce qui entre au centre, c'est ce qui est SIGNÉ ou OPPOSABLE —
+  //  le PDF de la Pflichtunterweisung que 6 hommes doivent lire. Il reste chez
+  //  son domaine (`state:anschlaege`), comme toutes les autres sources : le
+  //  centre l'AGRÈGE, il ne le recopie pas.
+  //
+  //  ET IL SURVIT À L'EXPIRATION : `istGueltig` ne filtre que la vue des
+  //  lecteurs ; le magasin, lui, garde l'avis périmé — donc le centre aussi.
+  //  C'est exactement la signature d'échec que S62 nomme (« l'Anschlag expiré
+  //  disparaît aussi du Datencenter »), et la raison pour laquelle on ne pose
+  //  ICI aucune condition de validité.
+  // ------------------------------------------------------------
+  for (const a of Array.isArray(anschlaege) ? anschlaege : []) {
+    if (!a || !a.id || !a.dateiId) continue;
+    out.push(dok({
+      id: "anschlag:" + a.id, dateiId: a.dateiId,
+      name: a.dateiName || a.titel || "Aushang",
+      kategorie: "anschlag", bezug: a.titel || "",
+      datum: a.ts, wer: a.von || "",
+      // Q28 : la pièce porte la date de validité que sa source connaît — celle
+      // de l'avis. On transporte le fait, on ne l'invente pas.
+      gueltigBis: a.gueltigBis || null,
+      herkunft: { view: "anschlaege", id: a.id },
+      startStatus: "neu",
+    }));
   }
 
   return out;

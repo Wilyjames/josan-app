@@ -28,16 +28,36 @@ const LEERER_ENTWURF = {
   // Wortlaut 19.07 : « ma demande est pour combien de Baustellen ». Le MA peut
   // indiquer que cette fahrt/Tankfüllung a servi à PLUSIEURS chantiers.
   baustellen: [],
+  // ============================================================
+  //  05.09.2026 · S50 (bords ①, ② et ④) — LA CLEF DE LA PORTE D'IDEMPOTENCE.
+  //
+  //  Le magasin sait DÉJÀ refuser un doublon : `repository.js` l.359-362,
+  //  « Idempotence (rejeu outbox/offline) : même clientRequestId → rien de
+  //  ré-appliqué ». Mais la façade frappait une clef NEUVE à chaque appel
+  //  (l.1906, `{ clientRequestId: uid(), ...anfrage }`) et le Stepper ne lui
+  //  en donnait aucune : la porte existait, personne n'y présentait jamais
+  //  deux fois la même clef. Un second envoi de la MÊME demande — le pouce
+  //  qui glisse à 5 h, le réseau qui revient, un F5 en plein Stepper —
+  //  entrait donc comme une demande neuve, et le chantier voyait deux KA-*
+  //  pour un plein. Le garde-fou d'écran (`disabled={busy}`) ne vaut que
+  //  tant que l'écran vit ; la clef, elle, vit dans le brouillon — donc dans
+  //  localStorage, donc elle survit au rechargement. Elle ne change qu'une
+  //  fois la demande vraiment partie.
+  // ============================================================
+  clientRequestId: null,
 };
 
 const entwurfKey = (maId) => "v2:kraftstoff:entwurf:" + (maId || "?");
 
+/** Un brouillon porte toujours sa clef — neuve s'il n'en avait pas encore. */
+const mitClientRequestId = (e) => (e.clientRequestId ? e : { ...e, clientRequestId: uid() });
+
 function ladeEntwurf(maId) {
   try {
     const raw = localStorage.getItem(entwurfKey(maId));
-    if (raw) return { ...LEERER_ENTWURF, ...JSON.parse(raw) };
+    if (raw) return mitClientRequestId({ ...LEERER_ENTWURF, ...JSON.parse(raw) });
   } catch { /* localStorage indisponible */ }
-  return { ...LEERER_ENTWURF };
+  return mitClientRequestId({ ...LEERER_ENTWURF });
 }
 
 export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung }) {
@@ -275,6 +295,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       const dateiId = dateiIds[0] || null;
       await kraftstoff.einreichen({
         name,
+        // S50 bord ① : la clef du brouillon — deux envois du MÊME brouillon
+        // rendent la MÊME demande (repository.js l.359-362), jamais deux.
+        clientRequestId: entwurf.clientRequestId,
         schichtId: entwurf.besonderheit ? null : entwurf.schichtId,
         schichtInfo: entwurf.besonderheit ? null : entwurf.schichtInfo,
         besonderheit: entwurf.besonderheit,
@@ -296,7 +319,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         dateiNamen: dateien.map((d) => d.name),
       });
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
-      setEntwurf({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" });
+      // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
+      // est une AUTRE intention et reçoit la sienne.
+      setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" }));
       setDateien([]); setSchritt(1);
       toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
       onFertig && onFertig();

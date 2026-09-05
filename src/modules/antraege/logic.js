@@ -7,7 +7,11 @@
 //    · Check-in « ich bin vor Ort » (public.checkins) : l'écart au début de
 //      la Schicht alimente la composante PÜNKTLICHKEIT de la note (§2.6).
 // ============================================================
-import { clean } from "../../lib/format.js";
+// `gleicherName` : l'autorité de la maison sur « ce nom désigne-t-il le même
+// homme ? » (n°319/n°320). Le côté cellule du plan est un champ libre à
+// datalist, le côté Stammdaten est canonique — les comparer à l'octet près
+// laisserait passer un doublon pour un espace surnuméraire.
+import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
 
@@ -387,6 +391,9 @@ export const TAUSCH_REFUS = {
   keine_zeile: "keine_zeile",
   keine_zelle: "keine_zelle",
   abgerechnet: "abgerechnet",
+  // 05.09.2026 · S03 — le repreneur travaille DÉJÀ ce jour-là (voir
+  // `schonEingeplantAmTag` plus bas).
+  doppelt: "doppelt",
 };
 
 /** n°71 — UN REFUS EXIGE SON MOTIF (décision du 09.08), et trois causes
@@ -399,7 +406,74 @@ export const TAUSCH_REFUS_TEXT = {
   kein_block: "Diese Baustelle steht nicht mehr im Plan dieser Woche",
   keine_zeile: "Diese Personalzeile gibt es im Plan nicht mehr",
   keine_zelle: "An diesem Tag steht die Schicht nicht mehr im Plan",
+  // 05.09.2026 · S03 — le motif générique ; l'hôte NOMME l'homme et le
+  // chantier quand il les tient (`wer` / `wo` du verdict).
+  doppelt: "Dieser Kollege ist an diesem Tag bereits eingeplant",
 };
+
+// ============================================================
+//  05.09.2026 · S03 — LE MÊME HOMME DEUX FOIS LE MÊME JOUR.
+//
+//  Terrain S03 (`SZENARIEN-100-TERRAIN.md`) : Ali dépose un Schichttausch
+//  pour le jeudi avec Hasan — mais Hasan est DÉJÀ au chantier ce jeudi-là.
+//  Le scénario nomme le bord (« la maison doit refuser ou alerter ») et sa
+//  signature d'échec (« Hasan planifié deux fois le même jeudi »).
+//
+//  Or `tauschImPlan` écrivait le nom sans regarder ailleurs dans la semaine.
+//  Le plan, lui, SAIT le dire : `App.jsx` allume depuis longtemps la puce
+//  ambre « Doppel: 2× · Am selben Tag mehrfach eingeplant » (dayCount).
+//  C'est la famille de défaut du n°191 retournée : la règle existe et
+//  s'affiche, mais AUCUNE porte ne la consulte au moment où le fait arrive
+//  — l'échange s'inscrivait, et l'homme devenait doublé en silence. Un
+//  avertissement qui n'arrête rien n'est pas une règle : c'est une décoration.
+//
+//  La question se pose donc ICI, en logique pure, sur la semaine entière :
+//  un Tausch traverse les Baustellen, et un homme n'est pas moins doublé
+//  parce que son deuxième chantier est dans un autre Kasten.
+//
+//  Ce que cette porte NE fait PAS, et il faut le lire :
+//   · elle ne juge que le JOUR, jamais les horaires — deux Schichten qui ne
+//     se chevauchent pas restent un doublon, parce que c'est ainsi que le
+//     plan le dit déjà à l'écran (`dayCount`) et qu'une règle d'horaires
+//     inventée ici contredirait la puce ;
+//   · une Schicht où PERSONNE ne va (Storniert, Ausfall) n'occupe pas
+//     l'homme — même autorité que partout ailleurs, `niemandVorOrt` ;
+//   · la case qu'on échange est sautée : s'y retrouver soi-même n'est pas
+//     un doublon (cas ⑨ du banc — déjà décompté sur le même collègue).
+// ============================================================
+/**
+ * Le repreneur travaille-t-il déjà ce jour-là, ailleurs dans la semaine ?
+ *  `ref` : { block, pi, tag } — la case visée, sautée par la recherche.
+ *  → le nom du chantier qui l'occupe déjà, sinon "".
+ */
+export function schonEingeplantAmTag(week, ref, name) {
+  const r = ref || {};
+  const gesucht = clean(name);
+  if (!gesucht) return "";
+  const bloecke = (week && week.blocks) || [];
+  for (let bi = 0; bi < bloecke.length; bi++) {
+    const b = bloecke[bi];
+    if (!b) continue;
+    const D = ((b.days || [])[r.tag]) || {};
+    const titel = (b.titles || [])[r.tag];
+    // Même porte que `weekEinsaetze` : un jour sans horaire, sans client,
+    // sans n° et sans titre n'est pas une Schicht — personne n'y est.
+    if (!(D.uhrzeit || D.kunde || D.anr || titel)) continue;
+    if (niemandVorOrt(D.status)) continue;
+    const zeilen = b.pers || [];
+    for (let pi = 0; pi < zeilen.length; pi++) {
+      if (bi === r.block && pi === r.pi) continue;   // la case qu'on échange
+      const zelle = ((zeilen[pi] || {}).perDay || {})[r.tag];
+      if (!zelle) continue;
+      // `weekEinsaetze` : name = abgerechnet || gemeldet. La même règle ici,
+      // sinon un homme décompté sous un autre nom passerait au travers.
+      const wer = clean(zelle.abgerechnet) || clean(zelle.gemeldet);
+      if (wer && gleicherName(wer, gesucht))
+        return titel || (b.titles || []).find(Boolean) || "—";
+    }
+  }
+  return "";
+}
 
 /**
  * Applique un échange sur la semaine DONNÉE (mutée sur place, comme le
@@ -423,6 +497,12 @@ export function tauschImPlan(week, ref, name) {
   // échange INVISIBLE : accordé, écrit, sans effet à l'écran. On refuse.
   const ab = String(zelle.abgerechnet || "").trim();
   if (ab && ab !== name) return { ok: false, grund: TAUSCH_REFUS.abgerechnet, wer: ab };
+  // 05.09.2026 · S03 — LE DOUBLON S'ARRÊTE AVANT L'ÉCRITURE, pas après.
+  // Le verdict se prend sur un double du plan (App.jsx) : refuser ici, c'est
+  // refuser sans avoir rien touché.
+  const schonWo = schonEingeplantAmTag(week, r, name);
+  if (schonWo) return { ok: false, grund: TAUSCH_REFUS.doppelt,
+    wer: clean(name), wo: schonWo };
   // Seul le NOM change de main. La fonction reste celle du poste, pas celle
   // de la personne.
   const vorher = String(zelle.gemeldet || "").trim();

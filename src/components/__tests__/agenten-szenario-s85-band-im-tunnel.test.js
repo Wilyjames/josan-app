@@ -102,8 +102,18 @@ describe("① NetzBand — hors ligne, l'écran le dit, et dit ce que vaut la le
     const html = renderToStaticMarkup(createElement(NetzBand));
     // Fond, couleur et position sont EN LIGNE — sinon, avant `App`, le
     // bandeau serait un texte gris sur fond gris, au milieu de nulle part.
+    // 05.09.2026, coquille premium — LA REGLE QUE CE BANC PORTE EST « EN
+    // LIGNE », PAS « CE GRIS-LA ». Le fond etait #334155 : un gris FROID
+    // etranger a la maison (langue de design §4 — les gris etrangers sont
+    // interdits, ils se voient comme une tache a cote de l'encre bleutee).
+    // Il passe a l'encre de la maison, #1A2738 (= C.ink), ecrite ici EN
+    // CLAIR et non importee : ce banc exige justement qu'aucune feuille ne
+    // soit necessaire, et la valeur reste donc en ligne. Le blanc sur cette
+    // encre lit 14,9:1. Ce qui est mesure ci-dessous n'a pas change : la
+    // position et le fond sont dans l'attribut `style`, pas dans une classe.
     expect(html).toMatch(/style="[^"]*position:fixed/);
-    expect(html).toMatch(/style="[^"]*background:#334155/);
+    expect(html).toMatch(/style="[^"]*background:#1A2738/);
+    expect(html).toMatch(/style="[^"]*color:#fff/);
   });
 
   it("l'état de DÉPART vient d'une lecture directe, pas d'un événement (n°166)", () => {

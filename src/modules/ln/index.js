@@ -25,6 +25,7 @@ export { lnRepository, lnBackend, seedeDemoLn, LN_KEY } from "./repository.js";
 export {
   lnManagementRepository, seedeDemoLnManagement, verlaufListe, logEreignis,
   EVENTLOG_KEY, LN_ESKALATION_SCHWELLE,
+  lnAblehnungEskalieren, LN_ABLEHNUNG_EMPFAENGER,
   TANKBELEG_ZUORDNUNG_KEY, TANKBELEG_ZUORDNUNG_QK,
 } from "./managementRepository.js";
 export {

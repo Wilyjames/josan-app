@@ -1,0 +1,95 @@
+{
+  "nr": "S22",
+  "titre": "Die Ablauf-Treppe : 60, 30, 7 Tage und die Tür, die zufällt",
+  "rolle": "correcteur (Opus), 2026-09-05",
+  "diagnostic": "Le ROUGE mesuré (« aucun palier J-60 ») était un DEFAUT REEL, mais pas là où la sonde l'a placé. Le mécanisme existait entièrement : warnStufe rend le palier ATTEINT pour N seuils (réparation R07·A4 du 03.09), state:verwaltung porte warnungTage sur CHAQUE type, dokumentAblaufMelden sonne une cloche par palier avec un identifiant déterministe (jamais deux fois). Ce qui manquait était la MAIN : le formulaire du registre des Dokumenttypen (VerwaltungBereich, DokumentTypen) n'offrait que Name / Kategorie / Pflicht. Aucun écran de la maison n'écrivait jamais warnungTage — donc tout type naissait et mourait à [30, 7], et la marche des 60 jours était injoignable en exploitation. Un réglage qu'aucune main ne peut poser n'existe pas. La sonde avait donc raison sur ce qu'elle a LU (deux paliers à l'écran) et tort sur la cause (« aucun mécanisme J-60 dans l'app »).",
+  "repariert": [
+    {
+      "was": "Le champ « Warnung (Tage vor Ablauf) » entre au formulaire du registre des Dokumenttypen — avec un aperçu vivant (« J-60 · J-30 · J-7 ») sous le champ, et une colonne au registre qui montre les marches de chaque type sans ouvrir le formulaire.",
+      "wo": "src/modules/verwaltung/components/VerwaltungBereich.jsx (composant DokumentTypen : champ data-testid=dokumenttyp-warnstufen, colonne data-testid=dokumenttyp-stufen-<id>, ＋ Typ et ✎ remplissent le champ)",
+      "beweis": "agenten-szenario-22-die-ablauf-treppe.test.js ⑤ (4 it verts) ; agenten-format-kosten.test.jsx compile et importe le composant, 25 verts"
+    },
+    {
+      "was": "La grammaire du champ, dans la logic : warnungTageParsen (tout séparateur, entiers, sans doublon, du plus large au plus serré, 1..3650) et warnungTageText (retour à l'écran ; vide affiche la règle par défaut 30, 7 — jamais « aucune alerte »).",
+      "wo": "src/modules/verwaltung/logic.js (après WARNUNG_STANDARD) ; exportées par src/modules/verwaltung/index.js avec warnStufe",
+      "beweis": "① 5 it verts : « 60, 30, 7 », « 60/30/7 », « 60;30;7 Tage », doublons, 0, -5, 99999, vide, null, tableau"
+    },
+    {
+      "was": "La porte normalise ce que la main a tapé : dokumentTypSpeichern parse le texte de l'écran, n'écrit que des entiers, retombe sur WARNUNG_STANDARD quand le champ est vide, et ne rabote pas les marches sur un simple renommage ni sur la bascule Pflicht (n°402).",
+      "wo": "src/modules/verwaltung/repository.js, kv.dokumentTypSpeichern (l.357-370)",
+      "beweis": "② 4 it verts, dont la relecture du magasin (uebersicht) et la bascule Pflicht qui conserve [60, 30, 7]"
+    },
+    {
+      "was": "Changer les paliers change QUAND la maison est prévenue : le geste a son propre nom au Verlauf (dokumenttyp_warnstufen_geaendert, vorher « 30, 7 Tage » → nachher « 60, 30, 7 Tage », warnungTage dans les détails), sans renommer le geste voisin (un simple renommage reste dokumenttyp_geaendert).",
+      "wo": "src/modules/verwaltung/repository.js (spure de dokumentTypSpeichern) + libellé allemand dans src/modules/verlauf/aktionen.js",
+      "beweis": "③ 2 it verts ; k1676-aktionen-sprechen-sechs-sprachen ② et ④ acceptent le nouveau code (le seul reste rouge de ce banc est foto_verschoben, étranger — voir notes)"
+    },
+    {
+      "was": "L'escalier du terrain rejoué en banc aux TROIS dates du scénario (échéance 30.09.2026 → J-60 = 01.08, J-30 = 31.08, J-7 = 23.09) : trois cloches, une par marche, jamais quatre ; rien la veille du 01.08 ; rien les jours entre deux marches ; rejouer le 23.09 deux fois (bord du scénario) n'en fait pas naître deux ; et un type laissé au réglage par défaut n'a bien que deux marches — la mesure du 05.09 était juste.",
+      "wo": "src/modules/verwaltung/__tests__/agenten-szenario-22-die-ablauf-treppe.test.js ④",
+      "beweis": "6 it verts par les portes réelles (dokumentTypSpeichern → dokumentSpeichern → dokumentAblaufMelden → notificationsRepository.list)"
+    },
+    {
+      "was": "ETRANGER, mais il cassait le module entier : une seconde déclaration de notificationsRepository (import ajouté en tête par la voie S23 pendant que ce fichier était déjà importé plus bas). Aucun test de verwaltung ne pouvait plus s'exécuter (PARSE_ERROR oxc). L'import redondant du haut est retiré, le commentaire S23 conservé et amendé.",
+      "wo": "src/modules/verwaltung/repository.js l.29-33",
+      "beweis": "avant : « Identifier notificationsRepository has already been declared » sur tout src/modules/verwaltung ; après : 53 fichiers, 606 tests verts"
+    }
+  ],
+  "offen": [
+    {
+      "was": "S22 attend une cloche CHEZ L'HOMME, en sa langue (« Notifications | trois cloches | cloche MA1, en turc »). Aujourd'hui dokumentAblaufMelden n'envoie qu'au canal « dispo:verwaltung » : l'homme n'est jamais prévenu que SON papier expire — il l'apprend le jour où le Wochenplan le refuse.",
+      "chiffres": "La porte balaie laeuftAbListe() sur TOUTE la maison. Ouvrir un second destinataire ferait sonner, au premier chargement d'un écran Verwaltung, chaque palier déjà franchi de chaque document des 66 Mitarbeiter réels en exploitation — sur leurs téléphones, sans que personne l'ait demandé. Les identifiants sont déterministes (dok-ablauf:<doc>:<échéance>:<palier>), donc le rattrapage historique partirait d'un coup.",
+      "frage": "Wilfrid : le collaborateur doit-il recevoir lui-même l'alerte d'échéance de ses propres papiers, en sa langue ? Et si oui, à partir de quel palier (tous, ou seulement J-30 et J-7), et faut-il taire les paliers déjà franchis avant la mise en service (un Stichtag, comme PRUEF_STICHTAG le fait déjà pour le contrôle) ?",
+      "nicht_getan": "Rien n'a été construit : une cloche vers des personnes réelles est une décision d'exploitation, pas une réparation."
+    },
+    {
+      "was": "Le réglage des paliers est désormais saisissable, mais il vaut pour TOUTE la maison sur ce type (il n'y a pas de palier par personne ni par exemplaire) — c'est bien la doctrine du module (« on juge par TYPE, pas par exemplaire », confirmée VERTE par la mesure du 05.09), et le scénario ne la contredit pas. Reste à décider si les six types Pflicht réels doivent passer à 60/30/7 : le geste est un clic par type, personne ne l'a demandé.",
+      "chiffres": "Les types du semis standard (dt-sipo, dt-buep, dt-sas, dt-fs, dt-g25, dt-vertrag, dt-eh) naissent tous à [30, 7] — inchangé par cette réparation.",
+      "frage": "Wilfrid : veux-tu que le SiPO-, le BÜP- et le SAS-Schein passent à 60, 30, 7 (deux mois de préavis pour un renouvellement qui prend des semaines) ?",
+      "nicht_getan": "Aucun type réel n'a été modifié — le correcteur n'écrit pas dans la base d'exploitation."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/index.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/aktionen.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/agenten-szenario-22-die-ablauf-treppe.test.js"
+  ],
+  "tests_verts": true,
+  "tests": [
+    "npx vitest run src/modules/verwaltung --no-file-parallelism → 53 fichiers, 606 tests verts (dont les 21 du nouveau banc S22)",
+    "npx vitest run src/modules/koordination/__tests__/n335-... src/__tests__/lauf500.familie14.test.js → 59 verts (les voisins qui lisent WARNUNG_STANDARD)",
+    "npx vitest run src/modules/verlauf → 7 fichiers verts, 1 rouge ETRANGER (foto_verschoben, voie S56)",
+    "npx eslint (6 fichiers touchés) → aucun message"
+  ],
+  "i18n_manquant": [
+    {
+      "de": "Warnung (Tage vor Ablauf)",
+      "fr": "Alerte (jours avant expiration)",
+      "en": "Warning (days before expiry)",
+      "tr": "Uyarı (bitiş tarihinden önceki günler)",
+      "pl": "Ostrzeżenie (dni przed wygaśnięciem)",
+      "ro": "Avertizare (zile înainte de expirare)"
+    },
+    {
+      "de": "Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woche vor Ablauf. Leer = 30, 7.",
+      "fr": "Un palier = une alerte, une seule fois. Séparer les jours par des virgules — p. ex. 60, 30, 7 alerte deux mois, un mois et une semaine avant l'expiration. Vide = 30, 7.",
+      "en": "One step = one alert, once only. Separate the days with commas — e.g. 60, 30, 7 warns two months, one month and one week before expiry. Empty = 30, 7.",
+      "tr": "Bir kademe = bir bildirim, yalnızca bir kez. Günleri virgülle ayırın — örn. 60, 30, 7 bitişten iki ay, bir ay ve bir hafta önce uyarır. Boş = 30, 7.",
+      "pl": "Jeden próg = jedno powiadomienie, tylko raz. Dni oddziel przecinkami — np. 60, 30, 7 ostrzega dwa miesiące, miesiąc i tydzień przed wygaśnięciem. Puste = 30, 7.",
+      "ro": "O treaptă = o notificare, o singură dată. Separă zilele prin virgulă — de ex. 60, 30, 7 avertizează cu două luni, o lună și o săptămână înainte de expirare. Gol = 30, 7."
+    },
+    {
+      "de": "Warnstufen der Dokumentart geändert",
+      "fr": "Paliers d'alerte du type de document modifiés",
+      "en": "Document type warning steps changed",
+      "tr": "Belge türünün uyarı kademeleri değiştirildi",
+      "pl": "Zmieniono progi ostrzeżeń typu dokumentu",
+      "ro": "Trepte de avertizare ale tipului de document modificate"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "1) « Vorschau » est déjà traduit dans i18n.auto.js — il n'est pas dans i18n_manquant. 2) ROUGE ETRANGER rencontré et NON réparé : src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ② est rouge sur « foto_verschoben » — action émise par src/modules/dateien/repository.js l.478 (voie S56, en vol) sans libellé dans verlauf/aktionen.js. Un mot dans la même table que la mienne aurait pu entrer en collision avec leur propre édition : laissé à sa voie. 3) ROUGE ETRANGER RENCONTRE ET REPARE (il fallait bien, il cassait tout) : la double déclaration de notificationsRepository en tête de verwaltung/repository.js, ajoutée par la voie S23 — c'est exactement la faute maOhneAkte de la nuit, deuxième fois. 4) FAUX ROUGE partiel dans la mesure : la sonde conclut « aucun mécanisme de palier à 60 jours n'existe dans l'app ». Le mécanisme existait (warnStufe, réparation R07·A4 du 03.09, et la cloche par palier de dokumentAblaufMelden) ; c'est la MAIN qui manquait. Le verdict ROUGE reste juste, sa cause change — et la doublure « Prüfungsschein » choisie par la sonde était le bon geste : créer un type Pflicht partagé dans une base en exploitation aurait touché les 66 réels. 5) NON TOUCHE volontairement : les deux phrases d'aide du registre disent encore « (J-30/J-7 Warnung) » entre parenthèses — vrai du réglage par défaut, désormais incomplet pour un type réglé autrement. Les réécrire aurait jeté deux longues traductions dans six langues pour une parenthèse ; la nouvelle aide sous le champ dit la règle exacte. A reprendre quand une voie i18n passera. 6) Les cellules « non lues » de la mesure (porte Wochenplan à la date de la Schicht, Verlauf, Fahrgemeinschaft) n'ont PAS été réparées à l'aveugle : rien ne les dit cassées, et le correcteur ne rend un verdict que sur ce qui a été montré. La cellule Notifications, elle, est nommée dans offen — c'est une décision d'exploitation, pas un défaut."
+}

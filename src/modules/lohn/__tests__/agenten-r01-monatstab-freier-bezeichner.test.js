@@ -74,7 +74,17 @@ describe("R01 · MonatTab n'emprunte aucun nom à la portée du voisin", () => {
     // `data` PRÉCÉDÉ D'UN POINT est une propriété, et c'est légitime : le
     // corps lit `antraegeQ.data`, `vwQ.data`, `vorQ.data`… Ce qui tue, c'est
     // le `data` NU — celui qu'aucune portée ne lie. On ne mesure que lui.
-    expect(code).not.toMatch(/(?<![.\w$])data\b/);
+    //
+    // 05.09.2026, vague PREMIUM (territoire lohn) — ET `data-lbl` N'EST PAS
+    // UN IDENTIFIANT. La règle de ce banc n'a pas bougé d'un pouce : un nom
+    // LIBRE `data` fait tomber le rendu de tout l'écran de la paie (c'est la
+    // panne du 03.09, ligne P8). Ce que la sonde attrapait en plus, depuis
+    // que le tableau du mois devient des cartes nommées sous 620 px
+    // (`<td data-lbl={tt("Brutto €")}>`, langue de design §9.2), c'est un
+    // ATTRIBUT JSX dont le nom commence par les mêmes quatre lettres. Un
+    // attribut à trait d'union ne peut pas être un identifiant JavaScript :
+    // on exclut donc `data-`, et rien d'autre. Le `data` nu reste interdit.
+    expect(code).not.toMatch(/(?<![.\w$])data\b(?!-)/);
   });
 
   it("③ MonatAbschluss reçoit bien quelque chose de défini, jamais un nom libre", () => {

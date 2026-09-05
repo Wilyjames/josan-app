@@ -174,9 +174,25 @@ export const unterkunftZuordnen = befehlDefinieren("unterkunftZuordnen", {
   },
   schreiben: ({ unterkunftId, belegung, akteur }) =>
     unterkunftRepository.belegen(unterkunftId, belegung, akteur),
-  auswirkungen: () => [
+  // 05.09.2026 · S98 — le CONFLIT DE LIT est un effet du geste, au même titre
+  // que le coût et la place. Il n'était nulle part ici : l'écran ne pouvait
+  // donc pas le dire à celui qui vient d'appuyer. Règle 15 tenue — c'est un
+  // effet ANNONCÉ, pas un refus ; le séjour est écrit.
+  auswirkungen: (ctx, ergebnis) => [
     { was: "kosten", text: "Die Übernachtungskosten laufen ab dem Startdatum" },
     { was: "kapazitaet", text: "Ein Platz weniger in dieser Unterkunft" },
+    ...(ergebnis && ergebnis.bettWarnung
+      ? [{ was: "bett_doppelt", text: ergebnis.bettWarnung,
+        konflikte: (ergebnis.bettKonflikte || []), bett: ergebnis.bett || "" }]
+      : []),
+    // 05.09.2026 · S53 — l'effet le plus CHER du geste, et le seul qui
+    // n'était déclaré nulle part : loger quelqu'un qui dort déjà ailleurs
+    // ces nuits-là fait payer DEUX loyers pour un corps. Même forme que le
+    // conflit de lit, même règle 15 : un effet ANNONCÉ, jamais un refus.
+    ...(ergebnis && ergebnis.hausWarnung
+      ? [{ was: "haus_doppelt", text: ergebnis.hausWarnung,
+        konflikte: (ergebnis.hausKonflikte || []) }]
+      : []),
   ],
   verlauf: OHNE("écrit par le repository, avec la période et l'occupant"),
   // n°102 (12.08) : cette ligne disait déjà cela — et c'était FAUX. Le

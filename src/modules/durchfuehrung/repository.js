@@ -25,6 +25,10 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { notationRepository } from "../notation/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
+// 05.09.2026 · S63 — le constat négatif touche le TRANSPORT du lendemain :
+// la règle du conducteur manquant vit chez la Fahrgemeinschaft et y reste,
+// on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
+import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { korrekturPruefen } from "./abschluss.js";
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
@@ -55,6 +59,49 @@ const glockenId = (tag, schichtKey) => `durchfuehrung:${tag}:${schichtKey}`;
 async function ziehGlockeZurueck(tag, schichtKey) {
   try { await notificationsRepository.zurueckziehen(glockenId(tag, schichtKey)); }
   catch (e) { console.warn("[durchfuehrung] Glocke zurückziehen", e); }
+}
+
+/** S63 · la cloche du constat POSITIF — même règle, même forme, autre id :
+ *  les deux ne doivent jamais se remplacer l'une l'autre dans la boîte. */
+const okGlockenId = (tag, schichtKey) => `durchfuehrung-ok:${tag}:${schichtKey}`;
+async function ziehOkGlockeZurueck(tag, schichtKey) {
+  try { await notificationsRepository.zurueckziehen(okGlockenId(tag, schichtKey)); }
+  catch (e) { console.warn("[durchfuehrung] Glocke (ok) zurückziehen", e); }
+}
+
+// ------------------------------------------------------------
+//  05.09.2026 · S63 — « l'équipage FG-4103-0915 tombe à kein Fahrer ».
+//
+//  CE QUI MANQUAIT, et c'est une PORTE, pas un calcul : la Fahrgemeinschaft
+//  sait déjà nommer un conducteur qui n'est plus là — `fahrerFehlt`, sa date,
+//  son motif, une ligne de Verlauf par trajet, UNE cloche déterministe pour
+//  le profil `fahrgemeinschaft` (le seul qui puisse remettre un conducteur).
+//  Mais un SEUL fait l'appelait : la suppression du Mitarbeiter de la maison
+//  (`mitarbeiterEntfernt`). Or l'homme de S63 n'est pas supprimé — il n'est
+//  simplement PAS VENU. Les deux faits ont la même conséquence sur le
+//  transport de ses passagers, et une seule des deux portes existait : le
+//  lendemain matin, deux hommes attendaient un conducteur constaté absent la
+//  veille, et rien à l'écran ne le disait.
+//
+//  DOCTRINE INCHANGÉE (n°168 / n°430) : on n'efface pas un fait, on le NOMME.
+//  Le trajet reste, les passagers restent, le conducteur manque et SE DIT.
+//  Et parce qu'un constat se retire (SCÉNARIO 1B), la porte a son inverse :
+//  rendre le constat rend le conducteur.
+//
+//  Best-effort comme `melde` : un transport muet ne fait pas échouer le
+//  constat lui-même — c'est la loi de ce fichier depuis sa première ligne.
+// ------------------------------------------------------------
+async function fahrerAusfall(maId, schichtDatum, { grund, akteur } = {}) {
+  const tag = tagIso(schichtDatum);
+  if (!maId || !tag) return;
+  try { await fahrerAusgefallen(maId, tag, { grund, akteur }); }
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); }
+}
+async function fahrerWiederDa(maId, schichtDatum, { akteur } = {}) {
+  const tag = tagIso(schichtDatum);
+  if (!maId || !tag) return;
+  try { await fahrerZurueck(maId, tag, { akteur }); }
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); }
 }
 
 /** SCÉNARIO 1B, en un seul geste : la pénalité de fiabilité posée par un
@@ -229,8 +276,35 @@ const _durchfuehrungRepositoryRoh = {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
       const warum = [grundLabel(grund), clean(notiz)].filter(Boolean).join(" — ");
+      // ------------------------------------------------------------
+      //  05.09.2026 · S63 « Die Glocke des negativen Befunds, in der Sprache
+      //  des Lesers » — DEUX DÉFAUTS SUR LA MÊME CLOCHE, deux cellules du
+      //  tableau d'impact du scénario.
+      //
+      //  ① LE RANG. La cloche était `wichtig`. S63 exige `kritisch`, « action
+      //  `bestaetigen` exigée », et nomme le contraire dans ses signatures
+      //  d'échec (« elle est `info` au lieu de `kritisch` »). Le rang n'est
+      //  pas un habit : `aktionenFuer` (notifications/logic.js) pose l'accusé
+      //  de lecture OBLIGATOIRE — « §5 : une notif kritisch non accusée porte
+      //  TOUJOURS un accusé » — et `zaehleUngelesen` la garde au badge tant
+      //  qu'elle n'est pas accusée. En `wichtig`, l'homme à qui l'on retire
+      //  une journée de paie pouvait la faire disparaître d'un simple clic de
+      //  lecture, sans que personne sache s'il l'avait vue. C'est la cloche
+      //  la plus lourde que la maison envoie à un salarié : elle prend le
+      //  rang de ce qu'elle dit.
+      //
+      //  ② LA LANGUE. Le texte plat est ASSEMBLÉ ici — la date et la
+      //  Baustelle tombent au MILIEU de la phrase — donc `tt(n.text)` chez le
+      //  lecteur ne peut rien en faire : Ionuț (`ro`) lisait la langue de
+      //  Nina (`de`). La maison a déjà tranché ce cas exact, n°163 /
+      //  `textAusTeilen` : « les morceaux dans l'ordre, avec le drapeau qui
+      //  dit lesquels se traduisent chez le LECTEUR ». `text` (plat) NE BOUGE
+      //  PAS d'un octet — il reste la retombée de tout ce qui ne connaît pas
+      //  `textTeile` (push, exports, bancs n°183 et finition-i18n ② ③). Ce
+      //  qui est neuf, c'est `textTeile`, et lui seul.
+      // ------------------------------------------------------------
       if (maId) await melde({
-        an: "ma:" + maId, typ: "schicht_nicht_durchgefuehrt", prioritaet: "wichtig",
+        an: "ma:" + maId, typ: "schicht_nicht_durchgefuehrt", prioritaet: "kritisch",
         // id déterministe : re-constater le MÊME fait remplace la cloche au
         // lieu d'en empiler une nouvelle à chaque correction.
         id: glockenId(tag, schichtKey),
@@ -248,6 +322,20 @@ const _durchfuehrungRepositoryRoh = {
           // `i18n_manquant` (le catalogue est posé par la session).
           + (warum ? ` ${tt("Grund:")} ${warum}.` : "")
           + ` ${tt("Sie wird nicht vergütet")} — ${tt("melde dich bitte, wenn das nicht stimmt.")}`,
+        // Les MÊMES morceaux, non collés : `{ t }` se traduit chez le lecteur,
+        // `{ v }` se recopie tel quel (date, chantier, note libre). Le motif
+        // catalogué (`grundLabel`) est une CLEF — « Krank gemeldet » se dit en
+        // six langues ; la note écrite à la main reste la donnée de son auteur.
+        textTeile: [
+          { t: "Deine Schicht" },
+          ...(datumLabel ? [{ v: `(${datumLabel})` }] : []),
+          ...(baustelle ? [{ v: `· ${baustelle}` }] : []),
+          { t: "wurde von der Einsatzplanung als nicht durchgeführt erfasst." },
+          ...(grundLabel(grund) ? [{ t: "Grund:" }, { t: grundLabel(grund) }] : []),
+          ...(clean(notiz) ? [{ v: (grundLabel(grund) ? "— " : "") + clean(notiz) }] : []),
+          { t: "Sie wird nicht vergütet" }, { v: "—" },
+          { t: "melde dich bitte, wenn das nicht stimmt." },
+        ],
         // AUDIT 06.08 (JOSAN-P1-015) — c'était `{ tab: "unbest" }`. « unbest »
         // est un identifiant de vue DISPOSITION ; l'app Mitarbeiter n'a que
         // plan · stunden · chat · antr · material · profil. Le bouton
@@ -267,7 +355,55 @@ const _durchfuehrungRepositoryRoh = {
           });
         } catch (e) { console.warn("[durchfuehrung] Bewertung", e); }
       }
+      // S63 · L'ÉQUIPAGE PERD SON CONDUCTEUR AVEC LUI (voir le bloc
+      // `fahrerAusfall` ci-dessous) — ses passagers, eux, restent.
+      await fahrerAusfall(maId, schichtDatum, {
+        grund: grundLabel(grund) || "Schicht nicht durchgeführt", akteur });
     }
+    // ------------------------------------------------------------
+    //  05.09.2026 · S63 — LA CLOCHE DE CELLE QUI ÉTAIT LÀ N'EXISTAIT PAS.
+    //
+    //  Le tableau d'impact de S63 attend TROIS cloches : `kritisch` chez
+    //  Ionuț (constat négatif), `wichtig` chez Tobias (conducteur manquant),
+    //  et `info` chez Ayşe — « Vardiya kaydedildi », priorité `info`, **sans**
+    //  action à confirmer. La troisième n'était émise par personne : seul le
+    //  constat NÉGATIF sonnait. Un homme n'apprenait donc que ce qu'on lui
+    //  reproche, jamais ce qu'on lui reconnaît — alors que ce constat-là est
+    //  exactement celui qui commande sa paie du mois.
+    //
+    //  TROIS BORNES, pour que la cloche informe sans jamais harceler :
+    //   · `info` et AUCUNE Handlung — `aktionenFuer` n'arme l'accusé
+    //     obligatoire que sur `kritisch`, et le type n'entre pas au registre :
+    //     elle reste dans « Infos », elle ne demande rien.
+    //   · id DÉTERMINISTE par Schicht : re-constater remplace, n'empile pas
+    //     (règle 19 des notifications, comme sa jumelle négative).
+    //   · le geste de MASSE (`alleDurchgefuehrt`) ne passe pas par ici et ne
+    //     sonne donc pas : confirmer trente Schichten d'un clic enverrait
+    //     trente cloches que personne n'a demandées. La cloche suit le geste
+    //     NOMMÉ, ligne à ligne — celui de Nina qui clôt sa Kontrolle.
+    // ------------------------------------------------------------
+    if (status === "durchgefuehrt" && maId) {
+      const wo = baustelle ? ` · ${baustelle}` : "";
+      const wann = datumLabel ? ` (${datumLabel})` : "";
+      await melde({
+        an: "ma:" + maId, typ: "schicht_erfasst", prioritaet: "info",
+        id: okGlockenId(tag, schichtKey),
+        titel: tt("Schicht erfasst"),
+        text: `${tt("Deine Schicht")}${wann}${wo} ${tt("wurde als durchgeführt erfasst.")}`,
+        textTeile: [
+          { t: "Deine Schicht" },
+          ...(datumLabel ? [{ v: `(${datumLabel})` }] : []),
+          ...(baustelle ? [{ v: `· ${baustelle}` }] : []),
+          { t: "wurde als durchgeführt erfasst." },
+        ],
+        ziel: { tab: "plan" },
+      });
+    }
+    // Le constat s'en va ou se retourne : sa cloche part avec lui. La règle
+    // du n°184 (« un orphelin ne survit pas à son parent ») vaut dans les
+    // DEUX sens — la positive comme la négative.
+    if (status !== "durchgefuehrt" && vorherSt === "durchgefuehrt")
+      await ziehOkGlockeZurueck(tag, schichtKey);
     // SCÉNARIO 1B : le constat est RETIRÉ (erreur reconnue) ou remplacé par
     // « durchgeführt ». La pénalité de note doit partir avec lui, sinon le
     // Mitarbeiter reste puni pour une faute qui n'a pas eu lieu.
@@ -279,7 +415,11 @@ const _durchfuehrungRepositoryRoh = {
     // et sans maId, car l'id de la cloche ne dépend que de la Schicht.
     if (status !== "nicht_durchgefuehrt") {
       await nimmNoteZurueck(maIdEintrag, tag, schichtKey);
-      if (vorherSt === "nicht_durchgefuehrt") await ziehGlockeZurueck(tag, schichtKey);
+      if (vorherSt === "nicht_durchgefuehrt") {
+        await ziehGlockeZurueck(tag, schichtKey);
+        // … et le conducteur revient avec le constat qu'on dément (S63).
+        await fahrerWiederDa(maIdEintrag, schichtDatum, { akteur });
+      }
     }
     invalidate();
     return schichten[schichtKey] || null;
@@ -386,6 +526,10 @@ const _durchfuehrungRepositoryRoh = {
     for (const { e, maId } of rueckgaengig) {
       await nimmNoteZurueck(maId, tag, e.schichtKey);
       await ziehGlockeZurueck(tag, e.schichtKey);
+      // S63 — le démenti rend aussi le conducteur : la règle est écrite dans
+      // `setzen`, et une règle écrite dans une seule des deux portes fuit par
+      // l'autre (doctrine S-072, la loi de ce fichier).
+      await fahrerWiederDa(maId, tagIso(e.datum), { akteur });
     }
     invalidate();
     return { anzahl: zuSetzen.length, uebersprungen };

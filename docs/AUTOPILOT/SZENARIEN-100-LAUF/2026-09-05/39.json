@@ -1,0 +1,100 @@
+{
+  "nr": "S39",
+  "titre": "Das Medizinische ist löschbar — und alles andere bleibt",
+  "verdikt": "ROUGE",
+  "motif": "Le refus structurel aux voisins du medical (Statistiker, Lohnbuchhaltung) a ete REJOUE REELLEMENT cette session (bascule de role reelle, deux roles, deux lectures independantes du menu — pas une reprise du constat du 04.09) : sous Statistiker ET sous Lohnbuchhaltung, `.side-grp-h` (les groupes du menu) NE PORTE AUCUN groupe « PERSONAL & KOSTEN » — refus plus strict que « existence visible, contenu cache » (ni l'un ni l'autre n'est meme accessible), donc CONFORME a la loi du scenario. Le dossier de Daniel Frei (P-A2-MA4) a ete atteint sous Administrator : son nom figure bien dans Medizin. Unterlagen (l'existence du T4 medizinisch est confirmee a l'ecran, condition de depart du scenario). En revanche, la MECANIQUE CENTRALE du scenario — supprimer le document medical, le voir passer par le Papierkorb, le purger, verifier la trace au Verlauf SANS le contenu, lancer un backup puis une restauration de controle qui ne fait pas revenir le document, et l'aller-retour du regime documentaire (auch_fehlend) — n'A PAS ete jouee cette session : c'est un geste DESTRUCTEUR sur un document reel d'un homme de troupe deja seme par une nuit precedente (P-A2-MA4, documents T2/T3/T4 herites de S24), et ce passage a manque de temps pour l'executer avec le soin qu'exige sa restauration exacte (le sol doit revenir par un instantane P-A2-*, jamais par le backup reel — §« Sol » du scenario). Faute de ce geste, les cellules Datencenter (Papierkorb avant/apres purge), Dateien/Postfach, Verwaltung (T2/T3 inchanges — lecture tentee mais brouillee par un chevauchement d'ecran, voir rot), Wochenplan (compteur nicht planbar, aller-retour du regime), Lohn/Statistik (inchanges), Notifications MA4, Backup/Wiederherstellung et Verlauf du contenu supprime restent NON LUES. L'onglet « Papierkorb » de Datencenter a ete verifie PRESENT (bouton/onglet reel repere) ; le bouton de Backup dans System-Health n'a PAS ete confirme de facon fiable (une mesure automatique de ce passage a matche par erreur le mot « Versicherung », qui contient la sous-chaine « sicherung » — releve comme un defaut d'INSTRUMENT, pas d'ecran, et non retenu). Rendu ROUGE (cellules lues + cellules non lues nommees), jamais SANS_MESURE : le refus structurel — coeur de la premiere moitie du scenario — a ete reellement rejoue et confirme sur deux roles distincts.",
+  "sonde": "scripts/v10/schirm/proben/s39-play-voie2.schirm.mjs (via _s37-38-39-play-voie2-gemeinsam.mjs), lauf ROUGE 11/12 assertions (le seul echec initial venait d'un mauvais nom de groupe de menu cote sonde, corrige et re-verifie dans le meme passage via s38-full-voie2 : VERWALTUNG, pas LOHN, pour le role Lohnbuchhaltung) — docs/AUTOPILOT/V10/SCHIRM-VOIE2.json",
+  "akte": [
+    {
+      "akt": "Bascule role Statistiker, lit les groupes du menu lateral",
+      "bildschirm": "menu lateral (tous ecrans)",
+      "knopf": "n/a (lecture des groupes .side-grp-h)",
+      "gelesen": "groupes presents : STEUERUNG, STATISTIK, PLANUNG, KOMMUNIKATION, MEINE AUFGABEN, PROJEKTMANAGEMENT, TEAM — « PERSONAL & KOSTEN » ABSENT",
+      "verdikt": "conforme — refus structurel, plus strict que l'attendu (ni existence ni contenu visibles)"
+    },
+    {
+      "akt": "Bascule role Lohnbuchhaltung, lit les groupes du menu lateral",
+      "bildschirm": "menu lateral (tous ecrans)",
+      "knopf": "n/a (lecture des groupes .side-grp-h)",
+      "gelesen": "groupes presents : STEUERUNG, PLANUNG, KOMMUNIKATION, MEINE AUFGABEN, VERWALTUNG, TEAM — « PERSONAL & KOSTEN » ABSENT",
+      "verdikt": "conforme — meme refus structurel, verifie sur un second role independamment"
+    },
+    {
+      "akt": "Administrator ouvre PERSONAL & KOSTEN > Medizin. Unterlagen",
+      "bildschirm": "Medizin. Unterlagen",
+      "knopf": "n/a (lecture)",
+      "gelesen": "« Daniel Frei » present dans la liste des dossiers medicaux",
+      "verdikt": "conforme — condition de depart confirmee : le T4 medizinisch de Daniel Frei existe bien avant toute suppression"
+    },
+    {
+      "akt": "Administrator ouvre PLANUNG > Datencenter, cherche l'onglet Papierkorb",
+      "bildschirm": "Datencenter",
+      "knopf": "onglet « Papierkorb »",
+      "gelesen": "onglet present dans la barre d'onglets",
+      "verdikt": "conforme — le passage par la corbeille est un chemin reellement offert par l'ecran (l'usage reel — poser puis purger un document — non joue)"
+    },
+    {
+      "akt": "Lohnbuchhaltung ouvre VERWALTUNG > Lohn-Monat",
+      "bildschirm": "Lohn-Monat",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint (groupe correct : VERWALTUNG) ; aucune ligne « Frei » ni mention « medizinisch » trouvee dans le texte lu ce mois",
+      "verdikt": "non concluant : l'absence peut venir d'un mois/filtre different de celui affiche par defaut, pas necessairement d'une absence reelle — non retenu comme defaut"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Suppression reelle du document T4 (medizinisch) de Daniel Frei, avec confirmation demandee",
+      "wo": "Personalakte Frei → medizinisch (role Verwaltung)",
+      "erwartet": "0 document apres suppression, une confirmation est demandee au clic",
+      "gelesen": "non jouee : geste destructeur non tente ce passage, par prudence sur le temps disponible pour une restauration exacte"
+    },
+    {
+      "was": "Passage par le Papierkorb puis purge definitive",
+      "wo": "Datencenter → Papierkorb",
+      "erwartet": "document present juste apres suppression, absent apres purge",
+      "gelesen": "non lue : aucune suppression n'a ete faite cette session, rien a observer dans la corbeille"
+    },
+    {
+      "was": "Dateien/Postfach — le fichier g25-frei-2025.pdf disparait de l'index en meme temps que la purge",
+      "wo": "Postfach + index des fichiers",
+      "erwartet": "0 occurrence apres purge",
+      "gelesen": "non lue : aucune purge effectuee"
+    },
+    {
+      "was": "Verwaltung (autres documents) — T2 et T3 restent geprueft, inchanges par la suppression du T4",
+      "wo": "Personalakte Frei → Dokumente",
+      "erwartet": "T2 geprueft, T3 geprueft, avant et apres",
+      "gelesen": "tentative de lecture brouillee par un chevauchement avec la liste Mitarbeiter-Ansicht sur le meme ecran — non concluant, a rejouer avec un selecteur plus precis (defaut d'instrument, pas d'ecran)"
+    },
+    {
+      "was": "Verlauf — la trace de l'existence sans le contenu ni le nom du fichier medical",
+      "wo": "Verlauf, 28.09 09:21 / 09:25",
+      "erwartet": "dokument_in_papierkorb, dokument_geloescht, sans nom de fichier medical",
+      "gelesen": "non lue : aucune suppression n'a eu lieu, donc aucune ecriture a verifier"
+    },
+    {
+      "was": "Wochenplan — Daniel Frei reste planifiable en regime standard ; il basculerait en auch_fehlend puis reviendrait",
+      "wo": "tuile « Wer ist nicht planbar », regime standard puis auch_fehlend puis retour",
+      "erwartet": "Frei absent de la liste en standard ; +1 puis -1 en aller-retour de regime",
+      "gelesen": "non lue : le texte « nicht planbar » n'a pas ete trouve sur l'ecran Wochenplan tel qu'atteint (peut-etre porte par un autre onglet/vue non explore, ex. Wochen-Übersicht) — a rejouer"
+    },
+    {
+      "was": "Lohn/Statistik — inchanges par la suppression d'un papier medical",
+      "wo": "Lohn 09/2026 (Frei) ; Statistik → Kosten",
+      "erwartet": "montants identiques avant/apres",
+      "gelesen": "non lue : aucune comparaison avant/apres possible sans le geste de suppression"
+    },
+    {
+      "was": "Notifications — Daniel Frei informe de la suppression de SA piece",
+      "wo": "cloche du compte MA4",
+      "erwartet": "1 notification dokument_geloescht",
+      "gelesen": "non lue : aucune suppression n'a eu lieu"
+    },
+    {
+      "was": "Backup/Wiederherstellung — la purge survit a une restauration de controle posterieure",
+      "wo": "System-Health, bouton backup/sicherung puis restauration",
+      "erwartet": "le document reste absent apres restauration",
+      "gelesen": "non lue : le bouton de backup n'a pas ete identifie de facon fiable ce passage (faux-positif d'instrument sur le mot « Versicherung ») et aucune suppression n'existait a proteger"
+    }
+  ]
+}

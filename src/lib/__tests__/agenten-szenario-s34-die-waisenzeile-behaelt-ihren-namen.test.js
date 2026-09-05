@@ -52,8 +52,17 @@ const magazin = () => ({
 describe("S34 ① — le départ inscrit son JOUR, et rien d'autre ne bouge", () => {
   it("le registre porte le nom et la date donnée", () => {
     const neu = mitarbeiterEntfernen(magazin(), 1, "2026-09-21");
+    // 05.09.2026 (verificateur) — LE SOLL SUIT LE REGISTRE, IL RESTE EXACT.
+    // S34 mesure ce que le depart INSCRIT ; le scenario S15 (« l'homme parti
+    // qui valait zero », lib/stammdaten.js) a elargi ce registre le meme jour :
+    // il garde desormais aussi ce sans quoi on ne sait pas payer un dernier
+    // mois — Personalnummer, Steuerklasse, contrat et taux. La regle de S34 est
+    // intacte (le nom et LE JOUR DONNE sont inscrits) ; l'egalite reste STRICTE
+    // pour que le moindre champ de plus, demain, refasse rougir ce banc.
     expect(austritte(neu)["p-a2-ma2"]).toEqual({
       name: "Grzegorz Wójcik", datum: "2026-09-21",
+      personalnr: "", steuerklasse: "", vertrag: "",
+      satz: { std: 16.2, zusaetze: { "150 SA": 2 } },
     });
   });
 

@@ -85,12 +85,31 @@ class Grenze extends React.Component {
   }
 }
 
+// 05.09.2026 · LE CHARGEMENT DIT LA FORME DE CE QUI ARRIVE.
+//
+// Le filet d'attente était une phrase seule dans un bandeau. Un écran a
+// pourtant une forme CONNUE — un titre, une ligne, un pied — et trois barres
+// la disent mieux qu'un texte suspendu : l'œil sait déjà où regarder quand
+// les données arrivent, et la page ne saute pas d'une hauteur de 30 px à une
+// hauteur d'écran. Le MOT de la maison ne bouge pas : il reste, sous le
+// squelette. Le balayage s'arrête sous `prefers-reduced-motion` (garde
+// globale de styles.js) — on n'écrit donc aucun `!important` ici.
+// (Le squelette n'est PAS extrait en composant nommé : ce fichier exporte
+//  déjà `versucheNeuLaden` et `faul`, et un composant de plus lui coûterait
+//  le rechargement à chaud — react-refresh/only-export-components.)
+
 /** Un écran chargé à la demande, protégé. */
 export function faul(lade) {
   const L = React.lazy(lade);
   const F = (props) => (
     <Grenze>
-      <React.Suspense fallback={<div className="hint">{tt("Wird geladen …")}</div>}>
+      <React.Suspense fallback={
+        <div className="skel-karte skel-lade" aria-busy="true">
+          <div className="skel skel-z lang" />
+          <div className="skel skel-z mittel" />
+          <div className="skel skel-z kurz" />
+          <span className="fns">{tt("Wird geladen …")}</span>
+        </div>}>
         <L {...props} />
       </React.Suspense>
     </Grenze>

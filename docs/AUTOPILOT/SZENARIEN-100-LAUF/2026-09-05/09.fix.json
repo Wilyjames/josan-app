@@ -1,0 +1,55 @@
+{
+  "nr": "S09",
+  "titre": "Der Cent des Sonntagsabends (Zuschlaege kumuliert)",
+  "rolle": "CORRECTEUR",
+  "datum": "2026-09-05",
+  "verdikt_du_mesureur": "ROUGE",
+  "diagnostic": "Les DEUX cellules rouges du mesureur portent ecran_manquant:false : aucune porte, aucun ecran, aucun bouton n'a manque. Le rouge dit seulement que le sol (Elena Marin, Ionut Rusu, BS-KETTE-NACHT) n'avait pas ete seme et que le budget du lot a ete consomme par l'incident de S07. Le calcul que S09 mesure n'a donc jamais ete atteint a l'ecran. Le correcteur l'a REMESURE aux portes reelles (lohnEinsatz, berechneLohnMonat, mitAbzuegen, datevZeilen, csvMonat, csvDatev, nachweisMonat) : la chaine est COHERENTE au centime sur les quatre surfaces de la paie, et l'invariant MONEY (somme du fichier DATEV = euro verse) tient. AUCUN DEFAUT D'APPLICATION dans la chaine de la paie. Deux attendus du cahier S09 contredisent une doctrine ecrite ; une sixieme surface (Statistik) diverge reellement d'un centime.",
+  "repariert": [
+    {
+      "was": "Banc de remesure S09 — les six surfaces du bord (1) jouees au centime aux portes reelles, plus la preuve par l'absence chez Ionut (contrat ohne Zuschlaege) et le pin de la divergence Statistik/Lohn",
+      "wo": "src/modules/lohn/__tests__/agenten-szenario-S09-cent-sonntagabend.test.js (neuf)",
+      "beweis": "npx vitest run src/modules/lohn/__tests__/agenten-szenario-S09-cent-sonntagabend.test.js --no-file-parallelism -> 15 tests passed. Elena : 69,50 h, Grundlohn 938,25 EUR, NZ 9,40 EUR (2,79 h), SZ 37,61 EUR (5,57 h), Zuschlaege 47,01 EUR, Brutto 985,26 EUR, Auszahlung 985,00 EUR, Lohnart 2001 = -0,26 EUR ; somme des quatre lignes DATEV = 985,00 EUR = l'Auszahlung. Ionut : 97,50 EUR, aucune ligne 8100/8101, DATEV = [1000, 2001]. Nachweis.stdUndZulagen = 985,26 EUR = le Brutto du Lohn-Monat. csvDatev en allemand (Grundlohn / Nachtzuschlag / Sonntagszuschlag / Rundung (Auszahlung))."
+    }
+  ],
+  "kein_defekt": [
+    {
+      "was": "La somme du fichier DATEV n'egale pas l'euro verse",
+      "gemessen": "FAUX. rundung = Auszahlung - Brutto, et Brutto est la somme des lignes DEJA arrondies : la somme du fichier vaut TOUJOURS l'Auszahlung. Verifie pour chaque homme du mois, pas seulement Elena (banc S09 ③)."
+    },
+    {
+      "was": "Une ligne 8100/8101 chez Ionut (contrat ohne Zuschlaege)",
+      "gemessen": "FAUX. zuschlaegeErlaubt(teilzeit_80_oz) = false ; lohnVoll ne calcule aucune majoration, datevZeilen n'ecrit ni 8100 ni 8101. Le Stundenzettel DOCUMENTE les heures de nuit et de dimanche, seul l'argent ne suit pas (cahier §6)."
+    },
+    {
+      "was": "L'export DATEV traduit en roumain (bord 4)",
+      "gemessen": "FAUX. Les bezeichnungen de datevZeilen sont des litteraux allemands ('Grundlohn', 'Rundung (Auszahlung)') ou le nom de la regle des Stammdaten ('Nachtzuschlag', 'Sonntagszuschlag') — jamais tt(). Epingle par le banc S09 ③."
+    }
+  ],
+  "offen": [
+    {
+      "was": "(A) DECISION D'ARGENT — la pause n'a pas de POSITION dans le modele. S09 place la pause a 21:30-22:00 pour obtenir 5,50 h de dimanche et 3,00 h de nuit. La maison ne connait qu'une DUREE de pause (Pausenregel reglable en Stammdaten, lib/lohn.js#pauseMinFor) : aucun champ pauseVon/pauseBis n'existe dans tout src/. zuschlaegeFuer repartit donc la pause AU PRORATA (ratio net/brut = 390/420).",
+      "zahlen": "Prorata (la maison) : Sonntag 5,5714286 h -> 37,61 EUR ; Nacht 2,7857143 h -> 9,40 EUR ; Zuschlaege 47,01 EUR ; Brutto 985,26 EUR ; Auszahlung 985,00 EUR. Cahier S09 : Sonntag 5,50 h -> 37,13 EUR ; Nacht 3,00 h -> 10,13 EUR ; Zuschlaege 47,25/47,26 EUR ; Brutto 985,50/985,51 EUR ; Auszahlung 986,00 EUR. ECART : 0,24 EUR de Zuschlaege et 1,00 EUR d'Auszahlung sur UNE nuit.",
+      "frage": "Faut-il ouvrir un champ de position de pause sur la Schicht (pauseVon/pauseBis) ? Cela changerait l'argent de TOUS les mois deja payes qui portent une Schicht a cheval sur une fenetre de majoration. Le correcteur ne tranche pas."
+    },
+    {
+      "was": "(B) LE CAHIER S09 CONTREDIT LA DOCTRINE n°230, ET SE CONTREDIT LUI-MEME. Il exige « Somme exacte des Zuschlaege : 47,25 EUR — et non 47,26 EUR (10,13 + 37,13) ». La doctrine ecrite (src/lib/lohn.js l.144-152, decidee apres une mesure de production du 17.08 : 355,79 contre 355,78) dit le contraire mot pour mot : « la ligne d'argent est la LIGNE DE LOHNART DU MOIS, et elle s'arrondit UNE fois … Un total n'est JAMAIS que la somme de ses lignes deja arrondies — sinon le brut verse ne peut pas s'expliquer par les lignes declarees. » Elle est pinnee par le banc n230-der-euro-hatte-zwei-rundungen (Zuschlaege 67,51 EUR et NON 67,50 EUR).",
+      "zahlen": "Le cahier demande CSV « 985,50;0,00;986,00;0,49 » : or 985,50 + 0,49 = 985,99, pas 986,00. Sa ligne 2001 a +0,49 EUR n'est atteignable QUE si le Brutto est la somme des lignes arrondies (985,51) — c'est-a-dire par la doctrine qu'il refuse. Le cahier ne peut pas avoir a la fois son Brutto exact et son fichier qui totalise.",
+      "frage": "Corriger le CAHIER S09 (985,51 / 986,00 / 2001 = +0,49) ou renverser la doctrine n°230 ? Aucun code n'a ete touche."
+    },
+    {
+      "was": "(C) DEFAUT REEL, MESURE, NON CORRIGE — LA SIXIEME SURFACE. Le bord (1) de S09 exige que SIX surfaces disent le meme euro, Statistik comprise, et sa cellule Rentabilitaet demande un cout « coherent au centime avec le Lohn ». La Statistik n'agrege pas par ligne de Lohnart : baustellenBasis (src/modules/statistik/logic.js l.525) fait `row.lohnCt += ct(lohnBy[e.id])`, et lohnBy[e.id] est `lohnVoll(...).total` — l'euro EXACT d'UN Einsatz (src/lib/geld.js l.331). Un chantier arrondit donc SCHICHT PAR SCHICHT, la paie LOHNART PAR LOHNART ET PAR MOIS. Le n°230 nomme lui-meme les euros par Einsatz « des details de calcul, pas des lignes d'argent » — et c'est un detail de calcul qui est arrondi la.",
+      "zahlen": "Sur LA nuit de S09 les deux chemins tombent juste (985,26 EUR des deux cotes). Sur DEUX nuits identiques (13.09 et 20.09, 18:00-01:00, 13,50 EUR/h) : paie = Grundlohn 175,50 + NZ 18,80 + SZ 75,21 = 269,51 EUR ; Statistik = 2 x ct(134,7589286) = 2 x 13476 = 26952 ct = 269,52 EUR. UN CENTIME d'ecart, et il se CUMULE : jusqu'a 0,5 ct par Einsatz, donc environ 0,10 EUR pour un chantier de 20 Schichten. Les deux valeurs sont epinglees par le banc S09 ⑥.",
+      "frage": "DECISION D'ARGENT, non tranchee par le correcteur. Trois voies : (1) la Statistik somme les euros EXACTS et n'arrondit qu'UNE fois par ligne de chantier — strictement meilleur, mais NE FERME PAS l'ecart (269,52 contre 269,51), car l'ecart residuel est structurel : la paie agrege par Lohnart/homme/mois, le chantier par Schicht ; (2) la Statistik recompose son cout depuis les lignes de Lohnart du mois — impossible telle quelle, un homme du mois peut porter plusieurs chantiers ; (3) accepter l'ecart et l'ECRIRE a l'ecran (« cout indicatif, arrondi par Schicht »). Toucher statistik/logic.js deplace les euros de Rentabilitaet de toute la maison : le correcteur ne le fait pas sans le mot de Wilfrid."
+    }
+  ],
+  "fichiers": [
+    "src/modules/lohn/__tests__/agenten-szenario-S09-cent-sonntagabend.test.js"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/lohn --no-file-parallelism -> 104 fichiers verts / 1070 tests verts ; 1 rouge ETRANGER : agenten-r02-schirm-panne-und-tastenschlag.test.js:203, un banc qui lit le TEXTE de components/NachweisTab.jsx (LastWriteTime 05.09.2026 04:32:34, soit 2 minutes avant la mesure) — un autre correcteur edite ce fichier en ce moment dans l'arbre partage. Rouge etranger, non touche, non desarme.",
+  "eslint": "npx eslint src/modules/lohn/__tests__/agenten-szenario-S09-cent-sonntagabend.test.js -> aucune sortie",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Aucun fichier de src/ n'a ete modifie : la chaine de la paie de S09 est saine et le correcteur n'a pas trouve de defaut a reparer dedans. Ce qui a ete produit est un INSTRUMENT : un banc de 15 cas qui rejoue S09 entier au centime et qui EPINGLE, avec leurs chiffres, les trois points ou le cahier et la maison ne disent pas la meme chose (A, B, C ci-dessus). La cellule « Statistik / Rentabilitaet BS-KETTE-NACHT » du tableau d'impact reste NON LUE A L'ECRAN — elle demande le sol de production ; mais son moteur, lui, est mesure ici, et il diverge."
+}

@@ -74,7 +74,42 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
       )}
       <div className="bst-row">
         <span className={"bst-pill " + farbe}>{(LABEL[st] || LABEL.offen)[0]} {tt((LABEL[st] || LABEL.offen)[1])}</span>
-        {st === "abgelehnt" && status.grund && <span className="bst-grund">„{status.grund}“</span>}
+        {/* ------------------------------------------------------------
+            05.09.2026 · S02 — LA SIGNATURE QUI N'EST PAS LA SIENNE SE VOIT
+            SUR LA SCHICHT.
+
+            Le §3.4 autorise l'Einsatzleitung à confirmer À LA PLACE du
+            Mitarbeiter (téléphone, WhatsApp) et exige alors motif et canal.
+            L'entrée les porte (`stellvertretend`, `erfasst_von`, `grund`) et
+            la Personalakte les lit depuis la ronde ABC — mais la carte de la
+            Schicht n'affichait qu'une pastille verte identique à celle d'une
+            confirmation donnée en personne. L'homme qui rouvre sa semaine ne
+            pouvait pas voir qu'on avait signé pour lui, ni pourquoi : c'est
+            précisément ce que le §3.4 promet de laisser au dossier.
+
+            NOMMÉ, MOTIVÉ, PAS ACCUSATEUR : « en Vertretung » est un FAIT (S02,
+            poste Verwaltung : « aucune remarque négative — la procuration
+            n'est pas un incident »). Sans nom, l'écran replie sur
+            « Einsatzplanung », exactement comme la Personalakte.
+
+            LE MOT EST CELUI DE LA MAISON, ET IL PARLE SIX LANGUES. La carte se
+            lit sur le téléphone du Mitarbeiter — Piotr en polonais dans S02 —
+            donc chaque morceau vient d'une clé DÉJÀ traduite (« in Vertretung »,
+            « Einsatzplanung », « wer hat bestätigt »), la même que le tableau
+            de la Personalakte. Un libellé neuf aurait affiché de l'allemand sur
+            l'écran polonais de celui-là même pour qui la mention existe.
+            ------------------------------------------------------------ */}
+        {status && status.stellvertretend && (
+          <span className="bst-pill orange"
+            title={tt("wer hat bestätigt") + ": " + (status.erfasst_von || tt("Einsatzplanung"))}>
+            🖊 {status.erfasst_von || tt("Einsatzplanung")} · {tt("in Vertretung")} · §3.4
+          </span>
+        )}
+        {/* Le motif accompagne un refus — et, depuis S02, une inscription par
+            procuration : c'est la seule phrase qui dise POURQUOI quelqu'un
+            d'autre a signé (« telefonisch bestätigt, Akku leer »). */}
+        {(st === "abgelehnt" || (status && status.stellvertretend)) && status.grund
+          && <span className="bst-grund">„{status.grund}“</span>}
         {st !== "bestaetigt" && (
           <button className="bst-ok" disabled={busy}
             onClick={() => sende("bestaetigt")}>

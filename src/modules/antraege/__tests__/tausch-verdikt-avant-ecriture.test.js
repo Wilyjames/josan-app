@@ -102,7 +102,16 @@ describe("n°71 · on décide avant d'écrire", () => {
     for (const grund of ["kein_block", "keine_zeile", "keine_zelle"])
       expect(TAUSCH_REFUS_TEXT[grund], grund).toBeTruthy();
     const textes = new Set(Object.values(TAUSCH_REFUS_TEXT));
-    expect(textes.size, "trois causes, trois phrases DISTINCTES").toBe(3);
+    // 05.09.2026 · S03 — le chiffre `3` était l'INVENTAIRE DU JOUR ; la règle,
+    // elle, est la DISTINCTION : « plus une phrase pour trois causes ». Un
+    // quatrième motif est entré (`doppelt` — le repreneur déjà eingeplant,
+    // terrain S03) et le banc l'aurait déclaré faute alors qu'il obéit à la
+    // règle. On mesure donc la règle, pas l'inventaire : autant de phrases
+    // distinctes que de motifs nommés, et jamais moins que les trois d'origine.
+    expect(textes.size, "chaque cause a SA phrase — aucune n'en partage une")
+      .toBe(Object.keys(TAUSCH_REFUS_TEXT).length);
+    expect(textes.size, "les trois causes d'origine restent nommées")
+      .toBeGreaterThanOrEqual(3);
   });
 
   it("⑦ le bloc absent et le jour vide ne se disent plus pareil", () => {

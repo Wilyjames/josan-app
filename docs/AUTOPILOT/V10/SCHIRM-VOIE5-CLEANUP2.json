@@ -1,0 +1,242 @@
+{
+  "joue_le": "2026-09-05T00:59:57.546Z",
+  "rapport": "SCHIRM-VOIE5-CLEANUP2.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5 --filtre zz-voie5-cleanup",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "zz-voie5-cleanup-verification",
+      "origine": "nettoyage de fin de lot voie5 (S75/S77/S89) — verification reelle + suppression des restes",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "ZZ : la session arrive connectee (porte de choix de profil (tuiles))"
+        },
+        {
+          "ok": true,
+          "phrase": "ZZ : le role Administrator (groupe PROTOKOLL) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "zz_stammdaten : ecran « VERWALTUNG > Stammdaten » atteint sous Administrator"
+        },
+        {
+          "ok": false,
+          "phrase": "zz : plus aucune ligne « P-KETTE-S75-ZEUGE » dans Stammdaten (nettoyage repete jusqu'a 0) — 1 ligne(s) restante(s), a traiter a la main"
+        },
+        {
+          "ok": false,
+          "phrase": "zz : plus aucune ligne « P-KETTE-S89-ZEUGE » dans Stammdaten (nettoyage repete jusqu'a 0) — 1 ligne(s) restante(s), a traiter a la main"
+        },
+        {
+          "ok": false,
+          "phrase": "zz : le droit d'ecriture « Kraftstoff » du role Kraftstoff est bien RENDU (checked=true) — TOUJOURS RETIRE, geste global non rendu"
+        },
+        {
+          "ok": false,
+          "phrase": "zz_notation : ecran « PLANUNG > Notation & Stellungnahme » atteint sous Administrator — groupe « PLANUNG » absent du menu"
+        },
+        {
+          "ok": false,
+          "phrase": "zz_wochenplan : ecran « PLANUNG > Wochenplan » atteint sous Administrator — groupe « PLANUNG » absent du menu"
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+        }
+      ],
+      "mesures": {
+        "ZZ_tuile_master_icone_clic": true,
+        "ZZ_barre_venue_apres_tuile": true,
+        "lang_forcee_de": "deja_de",
+        "zz_stammdaten_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 10 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 10 Notation & Stellungnahme KOMMUNIKATION WhatsApp Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE",
+        "zz_lignes_reelles_P-KETTE-S75-ZEUGE": 1,
+        "zz_lignes_restantes_apres_nettoyage_P-KETTE-S75-ZEUGE": 1,
+        "zz_lignes_reelles_P-KETTE-S89-ZEUGE": 1,
+        "zz_lignes_restantes_apres_nettoyage_P-KETTE-S89-ZEUGE": 1,
+        "zz_schreibrechte_kraftstoff_etat": [
+          {
+            "role": "ADMINISTRATOR",
+            "checked": true
+          },
+          {
+            "role": "GESCHÄFTSFÜHRUNG",
+            "checked": true
+          },
+          {
+            "role": "TEAMLEITER",
+            "checked": false
+          },
+          {
+            "role": "EINSATZLEITUNG",
+            "checked": false
+          },
+          {
+            "role": "UNTERKUNFT",
+            "checked": false
+          },
+          {
+            "role": "FAHRGEMEINSCHAFT",
+            "checked": false
+          },
+          {
+            "role": "STATISTIKER",
+            "checked": false
+          },
+          {
+            "role": "PROJEKTMANAGER",
+            "checked": false
+          },
+          {
+            "role": "LOHNBUCHHALTUNG",
+            "checked": false
+          },
+          {
+            "role": "KRAFTSTOFF",
+            "checked": true
+          },
+          {
+            "role": "FUHRPARK",
+            "checked": false
+          },
+          {
+            "role": "VERWALTUNG",
+            "checked": false
+          },
+          {
+            "role": "MATERIALWIRTSCHAFT",
+            "checked": false
+          },
+          {
+            "role": "LN-MANAGEMENT",
+            "checked": false
+          }
+        ],
+        "zz_schreibrechte_kraftstoff_restaure_clic": false,
+        "zz_schreibrechte_kraftstoff_etat_final": [
+          {
+            "role": "ADMINISTRATOR",
+            "checked": true
+          },
+          {
+            "role": "GESCHÄFTSFÜHRUNG",
+            "checked": true
+          },
+          {
+            "role": "TEAMLEITER",
+            "checked": false
+          },
+          {
+            "role": "EINSATZLEITUNG",
+            "checked": false
+          },
+          {
+            "role": "UNTERKUNFT",
+            "checked": false
+          },
+          {
+            "role": "FAHRGEMEINSCHAFT",
+            "checked": false
+          },
+          {
+            "role": "STATISTIKER",
+            "checked": false
+          },
+          {
+            "role": "PROJEKTMANAGER",
+            "checked": false
+          },
+          {
+            "role": "LOHNBUCHHALTUNG",
+            "checked": false
+          },
+          {
+            "role": "KRAFTSTOFF",
+            "checked": true
+          },
+          {
+            "role": "FUHRPARK",
+            "checked": false
+          },
+          {
+            "role": "VERWALTUNG",
+            "checked": false
+          },
+          {
+            "role": "MATERIALWIRTSCHAFT",
+            "checked": false
+          },
+          {
+            "role": "LN-MANAGEMENT",
+            "checked": false
+          }
+        ],
+        "zz_notation_corps": null,
+        "zz_wochenplan_corps": null
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+      ],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T01:51:35.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T00:41:23.853Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -81,6 +81,58 @@ export function ausfallGrundFehler(status, grundId) {
   return "";
 }
 
+// ============================================================
+//  05.09.2026 · S05 — UNE ABSENCE SANS MOTIF N'EST PAS UN CONSTAT.
+//
+//  MESURÉ. Sur la `Präsenz-Kontrolle`, 🔴 abwesend s'inscrivait en UN clic :
+//  `setAnwesen({…[pk]:{st,ts,name}})`. Pas de motif, pas de champ pour en
+//  mettre un, AUCUNE ligne de Verlauf — la garde §5.2 (`korrekturFreigabe`)
+//  ne s'allume que sur un mois CLOS, et le mois en cours est justement celui
+//  où l'appel du matin se fait. Le terrain de S05 le dit mot pour mot :
+//  « 06:02 — la maison exige un motif », et la signature d'échec du même
+//  scénario nomme « un motif accepté vide ».
+//
+//  CE QUE PORTE LE MOTIF. La présence n'a que deux boutons (anwesend /
+//  abwesend) ; l'absence, elle, a autant de sens qu'il y a de raisons —
+//  « unentschuldigt · nicht erschienen » à 06:02, « Krank (AU) » à 09:34,
+//  et ce n'est PAS le même fait. C'est le motif, et lui seul, qui distingue
+//  l'homme qu'on sanctionne de l'homme qu'on plaint. Le corriger est donc un
+//  geste à part entière : `praesenz_korrigiert`, avec avant ET après, jamais
+//  un écrasement (append-only, garde n°158).
+//
+//  MÊME FAMILLE que `ausfallGrundFehler` cinquante lignes plus haut, et pour
+//  la même raison : la règle vit ici, en logique pure, parce que l'écran
+//  n'est pas la seule porte.
+// ============================================================
+
+/** Ce qui empêche d'écrire une présence — ou "" si le constat est recevable.
+ *  `anwesend` n'accuse personne et n'exige rien. `abwesend`, si. */
+export function praesenzGrundFehler(status, grund) {
+  if (clean(status) !== "abwesend") return "";
+  if (!clean(grund)) return "Grund ist Pflicht — eine Abwesenheit ohne Grund ist kein Befund";
+  return "";
+}
+
+/** Le nom que porte le geste au Verlauf : premier constat, ou correction d'un
+ *  état déjà écrit. Un motif changé sur le MÊME statut est une correction —
+ *  c'est même la plus lourde des deux (S05, 09:34). Rend "" quand rien ne
+ *  bouge : on n'écrit pas une ligne pour un clic sans effet. */
+export function praesenzAktion({ vorherStatus, vorherGrund, status, grund } = {}) {
+  const alt = clean(vorherStatus), neu = clean(status);
+  if (!neu) return "";
+  if (!alt) return "praesenz_gesetzt";
+  if (alt !== neu || clean(vorherGrund) !== clean(grund)) return "praesenz_korrigiert";
+  return "";
+}
+
+/** Ce qu'un humain relit dans le Verlauf : le statut ET son motif, d'un seul
+ *  tenant. « abwesend » seul ne dit pas ce qui s'est passé. */
+export function praesenzWortlaut(status, grund) {
+  const s = clean(status), g = clean(grund);
+  if (!s) return "—";
+  return g ? `${s} · ${g}` : s;
+}
+
 /** L'entrée enregistrée pour UNE Schicht d'UN Mitarbeiter (ou null). */
 export function eintragVon(state, tag, name, schichtKey) {
   const w = (state || {})[dwKey(tag, name)];

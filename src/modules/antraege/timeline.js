@@ -242,6 +242,64 @@ export function vorschussRest(antrag, schonAbgezogen = []) {
     text: bereits ? `${euro(bereits)} von ${euro(soll)} abgezogen` : `${euro(soll)} offen` };
 }
 
+// ------------------------------------------------------------
+//  05.09.2026 · S10 — « UN SEUL ANTRAG DOIT EXISTER ».
+//
+//  Mesuré à l'écran (Hasan Yilmaz, 300,00 € « Miete », 19:40 puis 19:41) :
+//  l'écran a tourné, l'homme a recliqué, et la gestion a reçu DEUX demandes
+//  identiques — `Lohn > Abzüge > VORSCHÜSSE` en portait deux lignes
+//  `300,00 · WARTET AUF ENTSCHEIDUNG` là où le portail de l'homme n'en
+//  montrait qu'une. C'est mot pour mot la signature d'échec du scénario
+//  (« deux Anträge »), et l'argent en jeu est double : deux accords, deux
+//  coupes possibles, 600,00 € pour une seule dette de loyer.
+//
+//  La maison avait DÉJÀ tranché ce cas (R18/A6, 02.09 : « la double
+//  soumission : UNE demande ») — mais sa garde ne savait reconnaître le
+//  rejeu que par l'`id` fourni par l'appelant, et l'écran du Mitarbeiter
+//  n'en fournissait aucun. La règle existait sans jamais s'appliquer.
+//
+//  LA RÈGLE, ICI : deux Vorschüsse du MÊME homme, du MÊME montant, du MÊME
+//  motif, tous deux ENCORE À DÉCIDER (`beantragt` — personne n'a rien
+//  accordé) et déposés à quelques minutes l'un de l'autre ne sont pas deux
+//  besoins : c'est un besoin cliqué deux fois.
+//
+//  Trois bornes, et chacune protège une demande légitime :
+//   · le statut — dès que la première est accordée ou refusée, une seconde
+//     demande est un nouveau besoin et passe ;
+//   · le motif ET le montant — 300 « Miete » puis 300 « Reifen » passent ;
+//   · le temps — la fenêtre couvre le double clic et le retry réseau, pas la
+//     vie du mois. Le rejeu tardif d'un même brouillon (file hors-ligne) est
+//     couvert autrement, par l'`id` que l'écran porte désormais.
+// ------------------------------------------------------------
+/** La fenêtre du geste répété : large pour un double clic et un retry
+ *  réseau, courte devant un vrai second besoin. */
+export const VORSCHUSS_WIEDERHOLUNG_MS = 10 * 60 * 1000;
+
+/** Le Vorschuss déjà déposé que `neu` répète, ou `null`.
+ *  Fonction pure : `antraege` est la liste du magasin, `jetzt` l'ISO du
+ *  dépôt en cours. Ne juge QUE le Vorschuss — un Tausch a sa propre règle
+ *  (une Schicht ne porte qu'un échange en cours). */
+export function wiederholterVorschuss(antraege, neu, jetzt = new Date().toISOString()) {
+  if (!neu || neu.typ !== "vorschuss") return null;
+  const maId = clean(neu.mitarbeiterId);
+  if (!maId) return null;                       // sans homme nommé, on ne rapproche rien
+  const betrag = R2(neu.betrag);
+  const grund = clean(neu.grund).toLowerCase();
+  const t = Date.parse(jetzt);
+  return (antraege || []).find((x) => {
+    if (!x || x.geloescht || x.typ !== "vorschuss") return false;
+    if (x.status !== "beantragt") return false;
+    if (clean(x.mitarbeiterId) !== maId) return false;
+    if (R2(x.betrag) !== betrag) return false;
+    if (clean(x.grund).toLowerCase() !== grund) return false;
+    const alt = Date.parse(x.createdAt || "");
+    // Une date illisible ne prouve pas la répétition : le doute ne refuse
+    // jamais (n°245) — la demande passe.
+    if (!Number.isFinite(alt) || !Number.isFinite(t)) return false;
+    return t - alt >= 0 && t - alt <= VORSCHUSS_WIEDERHOLUNG_MS;
+  }) || null;
+}
+
 /**
  * 11.08 — ON NE COUPE PAS PLUS QUE LE MOIS NE PORTE.
  *

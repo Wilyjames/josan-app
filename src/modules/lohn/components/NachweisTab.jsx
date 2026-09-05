@@ -253,8 +253,20 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
               try { const { nachweisPdfErzeugen } = await import("../nachweisPdf.js");
                 // n°143 : le PDF porte la marque du document qu'il est —
                 // sinon les deux Nachweise d'un même mois se confondent.
-                await nachweisPdfErzeugen(n, { bereich: hatBeides || nurBuero ? aktiv : null });
-                toast && toast(tt("PDF erzeugt ✓")); }
+                const marke = { bereich: hatBeides || nurBuero ? aktiv : null };
+                const datei = await nachweisPdfErzeugen(n, marke);
+                toast && toast(tt("PDF erzeugt ✓"));
+                // 05.09.2026 · S07 — LE FAIT PART APRÈS LE FAIT (n°119).
+                // Le PDF est remis : la maison l'écrit au Verlauf et l'homme
+                // apprend que sa feuille est prête. Best-effort — une trace
+                // ou une cloche en panne ne défait pas un document déjà remis.
+                if (ma && ma.id) {
+                  const { lohnRepository } = await import("../repository.js");
+                  lohnRepository.nachweisErzeugt({ monat, mitarbeiterId: ma.id,
+                    name: ma.name, bereich: marke.bereich, datei })
+                    .catch((err) => console.warn("[nachweis] Spur/Glocke", err));
+                }
+              }
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
           {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
@@ -298,7 +310,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
             {tt("Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.")}
           </div>}
 
-          {!ma && <div className="hint" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}
+          {!ma && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}
 
           {n && <>
             {/* ---------- En-tête du template ---------- */}
@@ -319,8 +331,12 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
             {/* ---------- Le damier des compteurs (Bloc 14 : la structure du
                  modèle — chaque Funktionscode et chaque Kategorie, ses heures
                  du mois) ---------- */}
-            <div className="table-scroll" style={{ marginTop: 10 }}>
-              <table className="tbl"><thead><tr>
+            {/* 05.09.2026 — PREMIUM §9.2 : le damier a vingt colonnes. Au poste
+                il défile dans son cadre ; sous 620 px il devient UNE carte dont
+                chaque compteur porte son nom (`data-lbl`), au lieu d'une ligne
+                de chiffres qu'il fallait faire glisser pour lire. */}
+            <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+              <table className="tbl tbl-karten lohn-tbl"><thead><tr>
                 {FUNKTIONS_KATALOG.map((f) => <th key={f.code} className="r" title={f.name}>{f.code}<small> {f.kuerzel}</small></th>)}
                 {/* 03.09.2026 (R02 · A9) : les heures d'une Schicht sans fonction
                     (Q25, la carte dit « (offen) ») n'avaient AUCUNE case ici —
@@ -330,16 +346,21 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
                 {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
                   .map((z) => <th key={z.id} className="r" title={z.name}>{z.kuerzel}</th>)}
               </tr></thead><tbody><tr>
-                {FUNKTIONS_KATALOG.map((f) => <td key={f.code} className="r">{fh(n.zaehler.funktionen[f.code])}</td>)}
+                {FUNKTIONS_KATALOG.map((f) => <td key={f.code} className="r tnum" data-lbl={`${f.code} ${f.kuerzel}`}>{fh(n.zaehler.funktionen[f.code])}</td>)}
+                {/* La forme exacte de cette cellule est ÉPINGLÉE par le banc
+                    `agenten-r02-damier-ohne-funktion` (③, l.135) : la colonne
+                    « (offen) » n'existe que si des heures sans fonction
+                    existent. On ne lui ajoute donc ni `tnum` ni `data-lbl` —
+                    la règle du banc porte le FOND, pas la forme. */}
                 {n.zaehler.ohneFunktion > 0 && <td className="r">{fh(n.zaehler.ohneFunktion)}</td>}
                 {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
-                  .map((z) => <td key={z.id} className="r">{fh(n.zaehler.kategorien[z.id])}</td>)}
+                  .map((z) => <td key={z.id} className="r tnum" data-lbl={z.kuerzel}>{fh(n.zaehler.kategorien[z.id])}</td>)}
               </tr></tbody></table>
             </div>
 
             {/* ---------- Tableau journalier ---------- */}
-            <div className="table-scroll" style={{ marginTop: 10 }}>
-              <table className="tbl"><thead><tr>
+            <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+              <table className="tbl tbl-karten lohn-tbl"><thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Datum")}</th><th>{tt("als")}</th>
                 <th>{tt("von")}</th><th>{tt("bis")}</th><th className="r">{tt("Pause")}</th>
                 <th className="r">{tt("Std.")}</th><th className="r">{tt("ÜZ")}</th><th className="r">{tt("NZ")}</th>
@@ -347,20 +368,21 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
               </tr></thead><tbody>
                 {n.zeilen.map((z, i) => (
                   <tr key={i}>
-                    <td>{z.tagKurz}</td><td>{z.datum.slice(8)}.{z.datum.slice(5, 7)}.</td>
+                    <td data-lbl={tt("Tag")}>{z.tagKurz}</td><td className="tnum" data-lbl={tt("Datum")}>{z.datum.slice(8)}.{z.datum.slice(5, 7)}.</td>
                     {/* n°111 : ce jour portait DEUX catégories et se payait
                         deux fois. Une seule compte — et on nomme celle qui a
                         cédé : trancher en silence remplacerait un défaut par
                         un autre. */}
-                    <td className="b">{z.als}{z.ausfall && <span className="wchip red" style={{ marginLeft: 4 }}>{tt("Ausfall")}</span>}
+                    <td className="b" data-lbl={tt("als")}>{z.als}{z.ausfall && <span className="wchip red" style={{ marginLeft: 4 }}>{tt("Ausfall")}</span>}
                       {z.verdraengt && <span className="wchip" style={{ marginLeft: 4 }}
                         title={tt("Ein Tag zählt nur einmal — diese Kategorie hat Vorrang.")}>
                         {tt("statt")} {z.verdraengt}</span>}</td>
-                    <td>{z.von || "—"}</td><td>{z.bis || "—"}</td><td className="r">{fh(z.pause)}</td>
-                    <td className="r b">{fh(z.std)}</td>
-                    <td className="r">{fh(z.uez)}</td><td className="r">{fh(z.nz)}</td>
-                    <td className="r">{fh(z.sz)}</td><td className="r">{fh(z.fz)}</td>
-                    <td>{z.baustelle}</td><td className="r">{z.vma ? euro(z.vma) : "—"}</td>
+                    <td className="tnum" data-lbl={tt("von")}>{z.von || "—"}</td><td className="tnum" data-lbl={tt("bis")}>{z.bis || "—"}</td>
+                    <td className="r tnum" data-lbl={tt("Pause")}>{fh(z.pause)}</td>
+                    <td className="r tnum b" data-lbl={tt("Std.")}>{fh(z.std)}</td>
+                    <td className="r tnum" data-lbl={tt("ÜZ")}>{fh(z.uez)}</td><td className="r tnum" data-lbl={tt("NZ")}>{fh(z.nz)}</td>
+                    <td className="r tnum" data-lbl={tt("SZ")}>{fh(z.sz)}</td><td className="r tnum" data-lbl={tt("FZ")}>{fh(z.fz)}</td>
+                    <td data-lbl={tt("Baustelle")}>{z.baustelle}</td><td className="r tnum" data-lbl={tt("VMA")}>{z.vma ? euro(z.vma) : "—"}</td>
                   </tr>))}
                 {!n.zeilen.length && <tr><td colSpan={13} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}
               </tbody></table>
@@ -370,37 +392,37 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
               <div className="ln-panel" style={{ flex: "1 1 340px" }}>
                 <div className="ln-panel-t">{tt("Lohnkosten")}</div>
-                <div className="table-scroll">
-                <table className="tbl"><thead><tr>
+                <div className="table-scroll ts-karten">
+                <table className="tbl tbl-karten lohn-tbl"><thead><tr>
                   <th>{tt("Funktion")}</th><th className="r">{tt("Total (h)")}</th>
                   <th className="r">{tt("Menge (€)")}</th><th className="r">{tt("Summe")}</th>
                 </tr></thead><tbody>
-                  <tr><td className="b">{tt("Grundlohn")}</td><td className="r">{fh(n.lohnkosten.grundlohn.stunden)}</td>
-                    <td className="r">{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r b">{euro(n.lohnkosten.grundlohn.summe)}</td></tr>
+                  <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.grundlohn.stunden)}</td>
+                    <td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>
                   {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).map((f) => {
                     const x = n.lohnkosten.funktionen[f.code];
-                    return (<tr key={f.code}><td>{f.code} – {f.kuerzel}</td>
-                      <td className="r">{fh(x.stunden)}</td><td className="r">{x.zusatz ? euro(x.zusatz) : "—"}</td>
-                      <td className="r">{x.summe ? euro(x.summe) : "—"}</td></tr>);
+                    return (<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>
+                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.zusatz ? euro(x.zusatz) : "—"}</td>
+                      <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   {ZEIT_KATEGORIEN.filter((z) => n.lohnkosten.kategorien[z.id]).map((z) => {
                     const x = n.lohnkosten.kategorien[z.id];
-                    return (<tr key={z.id}><td>{z.kuerzel}</td>
-                      <td className="r">{fh(x.stunden)}</td><td className="r">{x.bezahlt ? euro(x.satz) : "—"}</td>
-                      <td className="r">{x.bezahlt ? euro(x.summe) : "—"}</td></tr>);
+                    return (<tr key={z.id}><td data-lbl={tt("Funktion")}>{z.kuerzel}</td>
+                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.bezahlt ? euro(x.satz) : "—"}</td>
+                      <td className="r tnum" data-lbl={tt("Summe")}>{x.bezahlt ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   {["uez", "nz", "sz", "fz"].map((k) => {
                     const x = n.lohnkosten.zuschlaege[k];
-                    return (<tr key={k}><td>{k.toUpperCase()} – {x.prozent} %</td>
-                      <td className="r">{fh(x.stunden)}</td><td className="r">—</td>
-                      <td className="r">{x.summe ? euro(x.summe) : "—"}</td></tr>);
+                    return (<tr key={k}><td data-lbl={tt("Funktion")}>{k.toUpperCase()} – {x.prozent} %</td>
+                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>—</td>
+                      <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
-                  <tr><td className="b">{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
-                    <td className="r b">{euro(n.lohnkosten.stdUndZulagen)}</td></tr>
-                  <tr><td>{tt("Lohnkosten-VMA")}</td><td /><td />
-                    <td className="r">{euro(n.lohnkosten.vma)}</td></tr>
-                  <tr><td className="b">{tt("Lohnkosten-Gesamt")}</td><td /><td />
-                    <td className="r b">{euro(n.lohnkosten.gesamt)}</td></tr>
+                  <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
+                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.stdUndZulagen)}</td></tr>
+                  <tr><td data-lbl={tt("Funktion")}>{tt("Lohnkosten-VMA")}</td><td /><td />
+                    <td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.vma)}</td></tr>
+                  <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Gesamt")}</td><td /><td />
+                    <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.gesamt)}</td></tr>
                 </tbody></table>
                 </div>
                 {/* ============================================================
@@ -426,17 +448,17 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
                       un « Soll 0 » et une « Überschreitung 7,5 » se lisent comme
                       des mesures — ce sont des vides. On les montre comme tels ;
                       seules les heures FAITES restent un fait. */}
-                  <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
-                  <tr><td>{tt("Iststunden")}</td><td className="r">{fs(n.azk.ist)}</td></tr>
-                  <tr><td>{tt("Überschreitung")}</td><td className="r">{ohneBezug ? "—" : fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
+                  <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r tnum">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
+                  <tr><td>{tt("Iststunden")}</td><td className="r tnum">{fs(n.azk.ist)}</td></tr>
+                  <tr><td>{tt("Überschreitung")}</td><td className="r tnum">{ohneBezug ? "—" : fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
                   {/* n°228 : un solde 0 est une information (règle de `fs`),
                       pas une absence — un Vormonat 0 posé à la main
                       s'affichait « — », identique à « rien ». Aufbau/Abbau
                       gardent le « — » du template : là, 0 = pas de mouvement. */}
-                  <tr><td>{tt("AZK Vormonat")}</td><td className="r">{fs(n.azk.vormonat)}</td></tr>
-                  <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r">{fh(n.azk.aufbau)}</td></tr>
-                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r">{fh(n.azk.abbau)}</td></tr>
-                  <tr><td className="b">{tt("AZK NEU")}</td><td className={"r b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr>
+                  <tr><td>{tt("AZK Vormonat")}</td><td className="r tnum">{fs(n.azk.vormonat)}</td></tr>
+                  <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r tnum">{fh(n.azk.aufbau)}</td></tr>
+                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}</td></tr>
+                  <tr><td className="b">{tt("AZK NEU")}</td><td className={"r tnum b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr>
                 </tbody></table>
                 </div>
                 {n.azk.nichtGefuehrt &&
@@ -456,20 +478,20 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
             <div className="ln-panel" style={{ marginTop: 12 }}>
               <div className="ln-panel-t">{tt("AZK-Journal — jede Bewegung")}</div>
               {journal.length === 0
-                ? <div className="hint">{tt("Noch keine AZK-Bewegung: kein Monat lag über oder unter dem Vertragsvolumen.")}</div>
-                : <div className="table-scroll"><table className="tbl"><thead><tr>
+                ? <div className="hint lohn-leer">{tt("Noch keine AZK-Bewegung: kein Monat lag über oder unter dem Vertragsvolumen.")}</div>
+                : <div className="table-scroll ts-karten"><table className="tbl tbl-karten lohn-tbl"><thead><tr>
                     <th>{tt("Datum")}</th><th>{tt("Bewegung")}</th><th className="r">{tt("Std.")}</th>
                     <th>{tt("Grund")}</th><th>{tt("Schicht")}</th><th>{tt("Autor")}</th>
                     <th className="r">{tt("Saldo davor")}</th><th className="r">{tt("Saldo danach")}</th>
                   </tr></thead><tbody>
                     {journal.map((b, i) => (
                       <tr key={i}>
-                        <td>{b.datum}</td>
-                        <td className="b">{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : tt("Korrektur (Hand)")}</td>
-                        <td className="r b">{b.richtung}{fs(b.stunden)}</td>
-                        <td className="fns">{b.grund}</td>
-                        <td>{b.schicht || "—"}</td><td>{b.autor}</td>
-                        <td className="r">{fs(b.davor)}</td><td className="r b">{fs(b.danach)}</td>
+                        <td className="tnum" data-lbl={tt("Datum")}>{b.datum}</td>
+                        <td className="b" data-lbl={tt("Bewegung")}>{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : tt("Korrektur (Hand)")}</td>
+                        <td className="r tnum b" data-lbl={tt("Std.")}>{b.richtung}{fs(b.stunden)}</td>
+                        <td className="fns" data-lbl={tt("Grund")}>{b.grund}</td>
+                        <td data-lbl={tt("Schicht")}>{b.schicht || "—"}</td><td data-lbl={tt("Autor")}>{b.autor}</td>
+                        <td className="r tnum" data-lbl={tt("Saldo davor")}>{fs(b.davor)}</td><td className="r tnum b" data-lbl={tt("Saldo danach")}>{fs(b.danach)}</td>
                       </tr>))}
                   </tbody></table></div>}
             </div>

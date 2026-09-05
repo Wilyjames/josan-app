@@ -20,6 +20,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
+import { clean as sauber } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { ttFor } from "../../i18n.js";
 // 04.09.2026 — reprendre une décision LN : le profil qui l'a le droit, et le
@@ -142,6 +143,77 @@ const lnMonatVerriegelt = async (monat) => {
   const zu = await abschlussRepository.istGeschlossen(m);
   return zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
 };
+
+// ============================================================
+//  05.09.2026 · S06 — LE REFUS PARTAIT SANS ESCALADE.
+//
+//  MESURÉ À L'ÉCRAN (S06, run 05.09) : `Koordination` — « fonctionnel, vide
+//  de toute escalade LN » ; les cloches `einsatzleiter` et `projektmanager`
+//  ne recevaient rien. Un Leistungsnachweis refusé ne produisait qu'UNE
+//  cloche, au déposant, plus — à partir du 2ᵉ refus seulement — une cloche
+//  `dispo:teamleiter`. Le refus du CLIENT (« Donnerstag: nur 9,00 h
+//  gemeldet ») n'atteignait donc personne qui puisse le traiter : ni celui
+//  qui connaît le terrain (einsatzleiter, qui détient le procès-verbal de
+//  retard), ni celui qui décide d'un Nachtrag (projektmanager).
+//
+//  UNE PROPOSITION, JAMAIS UNE DÉCISION. L'app n'ouvre pas de Nachtrag et ne
+//  corrige aucune heure : elle POSE LE FAIT sur la table de la Koordination
+//  — `quelle: "auto_vorschlag"`, `besitzerRolle: "einsatzleiter"`, statut
+//  `offen` — et laisse les humains trancher. C'est la convention déjà en
+//  place pour les Vorschläge repris automatiquement (`vorschlagKey`).
+//
+//  UNE SEULE ENTRÉE, MÊME APRÈS DEUX REFUS. L'id est DÉTERMINISTE
+//  (`ln-abgelehnt:<key>`) : re-refuser, ou revenir après un F5, met à jour
+//  l'entrée existante au lieu d'en semer une deuxième — et comme le statut
+//  n'est PAS renvoyé, une entrée déjà close par la Koordination ne se
+//  rouvre pas toute seule (`todoSpeichern` conserve ce que l'appelant ne
+//  nomme pas).
+//
+//  TOUT EST BEST-EFFORT : une Koordination indisponible ne doit jamais
+//  empêcher un refus d'être enregistré — le fait principal est le refus.
+// ============================================================
+export const LN_ABLEHNUNG_EMPFAENGER = ["einsatzleiter", "projektmanager"];
+
+export async function lnAblehnungEskalieren({
+  key, baustelle = "", wer = "", motiv = "", anzahl = 1, akteur = null, datum = null,
+} = {}) {
+  if (!key) return null;
+  const ort = [sauber(baustelle), sauber(datum)].filter(Boolean).join(" · ") || "Baustelle";
+  const titel = `LN abgelehnt: ${ort}`;
+  const text = `${titel}${sauber(motiv) ? " · Grund: " + sauber(motiv) : ""}`
+    + `${sauber(wer) ? " · " + sauber(wer) : ""}`;
+  // ① les deux cloches ciblées — elles disent LE FAIT, pas une consigne.
+  for (const drole of LN_ABLEHNUNG_EMPFAENGER) {
+    try {
+      await notificationsRepository.sende({
+        an: "dispo:" + drole, typ: "ln_abgelehnt_eskalation", prioritaet: "wichtig",
+        id: `ln-abgelehnt-esk:${drole}:${key}`,
+        titel, text, ziel: { view: "ln" },
+      });
+    } catch (e) { console.warn("[ln-mgmt] eskalation-notif", e); }
+  }
+  // ② l'entrée de Koordination — une PROPOSITION ouverte, pas une décision.
+  let todo = null;
+  try {
+    const m = await import("../koordination/repository.js");
+    todo = await m.koordinationRepository.todoSpeichern({
+      id: `ln-abgelehnt:${key}`,
+      titel,
+      beschreibung: `${sauber(motiv) || "Ohne Grund"}`
+        + `${sauber(wer) ? " — " + sauber(wer) : ""}`
+        + (anzahl > 1 ? ` (${anzahl}× abgelehnt)` : ""),
+      besitzerRolle: "einsatzleiter",
+      prioritaet: "wichtig",
+      quelle: "auto_vorschlag",
+      vorschlagKey: `ln-abgelehnt:${key}`,
+      zugewiesenVon: "lnb",
+      gesetztVon: akteur || "lnb",
+      refTabelle: "ln",
+      refId: key,
+    });
+  } catch (e) { console.warn("[ln-mgmt] eskalation-koordination", e); }
+  return { todo, empfaenger: LN_ABLEHNUNG_EMPFAENGER };
+}
 
 // ============================================================
 //  Façade LN-Management
@@ -296,7 +368,7 @@ const _lnManagementRepositoryRoh = {
 
   /** Ablehnen avec motif standardisé + note libre → le Sakra est sommé de
    *  corriger. Compte les rejets ; escalade Teamleiter à partir du 2ᵉ. */
-  async ablehnen({ key, rec, grundId, note, akteur, baustelle, wer, maId, sprache }) {
+  async ablehnen({ key, rec, grundId, note, akteur, baustelle, wer, maId, sprache, datum = null }) {
     if (tablesAktiv())
       await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const anzahl = ((rec && rec.anzahlAblehnungen) || 0) + 1;
@@ -365,14 +437,48 @@ const _lnManagementRepositoryRoh = {
           ziel: { view: "ln" },
         });
     } catch (e) { console.warn("[ln-mgmt] notification", e); }
-    return { ln, rec: neuRec, eskalation, anzahl };
+    // S06 (05.09) — l'escalade part DÈS LE PREMIER refus : les deux cloches
+    // qui peuvent agir (einsatzleiter, projektmanager) et l'entrée ouverte de
+    // Koordination. Best-effort : le refus est déjà écrit.
+    const eskaliert = await lnAblehnungEskalieren({
+      key, baustelle, wer, motiv: motivIntern, anzahl, akteur, datum,
+    });
+    return { ln, rec: neuRec, eskalation, anzahl, eskaliert };
   },
 
   /** Re-Zuordnung : un LN juste mais mal affecté est déplacé vers le bon
    *  Baustellen-Tag. Le statut redevient « à prüfen » (le nouveau haken sera
-   *  posé après acceptation) ; l'ancien haken est retiré par le hook. */
-  async neuZuordnen({ vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle }) {
+   *  posé après acceptation) ; l'ancien haken est retiré par le hook.
+   *
+   *  ============================================================
+   *  05.09.2026 — S99 · LA SEULE PORTE LN QUI NE DEMANDAIT PAS LE MOIS.
+   *
+   *  MESURÉ (S99, porte 2) : « Kemal (lnb) tente de re-zuordnen
+   *  P-LN-HANAU-37 à un autre chantier — refus motivé ». Le refus n'existait
+   *  pas. Les TROIS reprises voisines de ce même repository —
+   *  `akzeptanzZuruecknehmen`, `entkoppeln`, `boxZuordnungAufheben` —
+   *  appellent toutes `lnMonatVerriegelt` avant d'écrire. La RÉAFFECTATION,
+   *  qui est pourtant le geste le plus lourd des quatre (elle retire le LN
+   *  d'un jour ET le pose sur un autre : un haken décoché, un second coché),
+   *  ne posait la question NULLE PART.
+   *
+   *  DEUX MOIS, PAS UN. Une réaffectation touche deux jours : celui d'où le
+   *  LN part et celui où il arrive. Un seul des deux suffit à interdire —
+   *  sortir un LN d'un septembre clos vide la preuve d'une facture déjà
+   *  partie ; en poser un dans un septembre clos fabrique une preuve que la
+   *  clôture n'a jamais vue. On demande donc pour les deux.
+   *
+   *  LE DOUTE NE REFUSE JAMAIS : `lnMonatVerriegelt` rend `null` sur un mois
+   *  inconnu — les appelants qui ne savent pas dater (imports, bancs
+   *  historiques) écrivent comme avant. C'est l'écran qui sait, et qui passe.
+   *  ============================================================ */
+  async neuZuordnen({ vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle,
+    monat = null, zielMonat = null }) {
     if (vonKey === zielKey) return { ln: await sGet(LN_KEY, {}), rec, unveraendert: true };
+    const mvVon = await lnMonatVerriegelt(monat);
+    if (mvVon) throw new Error(mvVon);
+    const mvZiel = await lnMonatVerriegelt(zielMonat);
+    if (mvZiel) throw new Error(mvZiel);
     const ln = await sGet(LN_KEY, {});
     const neu = { ...ln };
     const moved = {
@@ -495,9 +601,18 @@ const _lnManagementRepositoryRoh = {
   /** P4-Korr — réassignation d'un LN de Baustellenbox à une AUTRE Baustellenbox
    *  (Wortlaut §86 : « sil est deja assigné … reassigner a un nouveau
    *  chantier »). Le hook décoche l'ancienne box et coche la nouvelle (updateWeek) ;
-   *  ici on déplace le box rec et journalise. */
-  async boxNeuZuordnen({ vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle }) {
+   *  ici on déplace le box rec et journalise.
+   *
+   *  05.09.2026 — S99 : même trou que `neuZuordnen`, même bouchon. Une box
+   *  couvre un Leistungszeitraum ENTIER : la réaffecter décoche puis recoche
+   *  une semaine de haken d'un coup. Les deux mois sont demandés. */
+  async boxNeuZuordnen({ vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle,
+    monat = null, zielMonat = null }) {
     if (vonBoxKey === zielBoxKey) return { ln: await sGet(LN_KEY, {}), unveraendert: true };
+    const mvVon = await lnMonatVerriegelt(monat);
+    if (mvVon) throw new Error(mvVon);
+    const mvZiel = await lnMonatVerriegelt(zielMonat);
+    if (mvZiel) throw new Error(mvZiel);
     const ln = await sGet(LN_KEY, {});
     const neu = { ...ln };
     const moved = {

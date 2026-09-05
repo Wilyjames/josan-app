@@ -108,8 +108,62 @@ export function verwaisteLohnsaetze(sd) {
 //  homme. Les deux tables se lisent séparément, et le banc le vérifie.
 // ============================================================
 
-/** Le registre des départs : `{ <id>: { name, datum, ts } }`. */
+// ============================================================
+//  05.09.2026 — SCÉNARIO S15 : « L'HOMME PARTI QUI VALAIT ZÉRO ».
+//
+//  S34 avait raison sur la LIGNE, et le disait ci-dessus : « la ligne de
+//  paie de septembre survit à l'Austritt … rien à réparer là ». Ce qui ne
+//  survivait pas, c'était L'ARGENT DESSUS. Trois portes se tenaient par la
+//  main : `mitarbeiterEntfernen` supprime `sd.loehne[id]` (n°168, voulu) ;
+//  `lohnVoll` cherche le taux par la fiche (`maByName`) et, faute de fiche,
+//  pose `rate = 0` ; `datevZeilen` n'écarte une ligne que si le mois est
+//  VIDE — or le compteur d'Einsätze, lui, reste. Mesuré sur le mois de S15 :
+//  le 2e tirage DATEV portait bien Elena Marin, et lui versait
+//  « 0,00 € brut · −14,00 € » — le Vorschuss retenu sur un salaire disparu.
+//  Un fichier complet en apparence, remis au Steuerberater, où le mois
+//  travaillé d'un homme parti vaut moins que rien.
+//
+//  LE REGISTRE PAIE UNE DERNIÈRE FOIS. Il gardait le nom et le jour ; il
+//  garde désormais aussi ce SANS QUOI ON NE SAIT PAS PAYER : Personalnummer
+//  et Steuerklasse (les deux colonnes que le DATEV et le CSV du mois font
+//  basculer sur le nom / sur du vide), le contrat (un « ohne Zuschläge » ne
+//  doit pas se mettre à majorer parce que sa fiche a disparu) et le taux.
+//  Il reste À PART de `loehne` — la raison de S34 tient mot pour mot :
+//  `verwaisteLohnsaetze` ne doit pas compter un départ comme un salaire
+//  orphelin, et l'écran des Stundenlöhne ne doit pas offrir d'effacer
+//  l'histoire d'un homme. Une seule autorité le relit pour la paie :
+//  `ausgeschiedenerStamm`, et elle garde la garde de S34 — QUI REVIENT
+//  N'EST PLUS PARTI.
+// ============================================================
+
+/** Le registre des départs :
+ *  `{ <id>: { name, datum, personalnr, steuerklasse, vertrag, satz } }`. */
 export const austritte = (sd) => (sd && sd.austritte) || {};
+
+/** La fiche de paie d'un homme QUI N'EN A PLUS. Rend
+ *  `{ id, name, datum, personalnr, steuerklasse, vertrag, satz }` — ou
+ *  `null` si ce nom n'est pas parti, ou s'il porte à nouveau une fiche
+ *  vivante (même garde que `austrittsDatum` : la fiche vivante fait foi).
+ *
+ *  `satz` est le `loehne[id]` du jour du départ, ou `null` quand l'homme
+ *  n'avait pas de taux : on ne fabrique pas d'argent pour un registre. */
+export function ausgeschiedenerStamm(sd, idOderName) {
+  const k = clean(idOderName);
+  if (!k) return null;
+  const reg = austritte(sd);
+  const bau = (id, e) => (e && e.datum
+    ? { id, name: clean(e.name), datum: e.datum,
+      personalnr: e.personalnr || "", steuerklasse: e.steuerklasse ?? "",
+      vertrag: e.vertrag || "", satz: e.satz || null }
+    : null);
+  const direkt = reg[k];
+  if (direkt && direkt.datum) return bau(k, direkt);
+  const aktuell = (sd && sd.mitarbeiter) || [];
+  if (aktuell.some((m) => m && m.name && gleicherName(m.name, k))) return null;
+  for (const [id, e] of Object.entries(reg))
+    if (e && e.datum && e.name && gleicherName(e.name, k)) return bau(id, e);
+  return null;
+}
 
 /** Le jour où quelqu'un est parti — par id d'abord, par NOM ensuite : le
  *  Lohn-Monat n'a plus que le nom sous la main, la fiche ayant disparu.
@@ -145,8 +199,14 @@ export function mitarbeiterEntfernen(sd, index, austrittDatum) {
   const neu = { ...sd, mitarbeiter };
   // Son taux horaire part avec lui : sans ligne, l'écran ne le montrera
   // plus jamais, et personne ne pourrait plus l'effacer.
+  // S15 : il part de `loehne`, il n'est pas DÉTRUIT — le registre en garde
+  // une copie, hors de la table que les écrans montrent et que
+  // `verwaisteLohnsaetze` balaie. Sans elle, le mois déjà travaillé se
+  // recalculait à 0,00 € au tirage suivant.
+  let satz = null;
   if (weg.id && sd && sd.loehne && Object.prototype.hasOwnProperty.call(sd.loehne, weg.id)) {
     const loehne = { ...sd.loehne };
+    satz = loehne[weg.id] || null;
     delete loehne[weg.id];
     neu.loehne = loehne;
   }
@@ -158,7 +218,13 @@ export function mitarbeiterEntfernen(sd, index, austrittDatum) {
     ? roh
     : (isoDay(revDate(austrittDatum)) || isoDay(new Date()));
   if (weg.id && datum) {
-    neu.austritte = { ...austritte(sd), [weg.id]: { name: clean(weg.name), datum } };
+    // Ce que le registre garde : de quoi NOMMER l'homme dans un fichier
+    // comptable (Personalnummer, Steuerklasse) et de quoi le PAYER une
+    // dernière fois pour le mois qu'il a travaillé (contrat, taux).
+    neu.austritte = { ...austritte(sd), [weg.id]: {
+      name: clean(weg.name), datum,
+      personalnr: weg.personalnr || "", steuerklasse: weg.steuerklasse ?? "",
+      vertrag: weg.vertrag || "", satz } };
   }
   return neu;
 }

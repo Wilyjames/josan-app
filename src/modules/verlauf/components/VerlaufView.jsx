@@ -31,9 +31,14 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // §12.3 : la recherche ET le texte des références vivent dans
 // konsequenzen.js — l'écran n'en tient pas une seconde version, sinon il
 // afficherait autre chose que ce sur quoi on cherche.
-import { konsequenzen, mitKorrekturen, korrekturEintrag, istKorrektur,
+import { konsequenzen, mitKorrekturen, istKorrektur,
   verlaufSuchen, bezugText } from "../../../lib/konsequenzen.js";
-import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
+// 05.09.2026 · S18 — la Richtigstellung passe désormais par la PORTE du
+// module (`verlauf/repository.js`) : elle y trouve son AVANT → APRÈS, ses
+// deux cloches, et la garde qui fait qu'un double clic n'écrit qu'une ligne.
+// L'écran ne compose plus l'entrée lui-même : il pose la question et rend
+// le refus, mot pour mot.
+import { verlaufRepository } from "../repository.js";
 // 03.09.2026 · K-1676 — le nom lisible d'une action (table + familles).
 import { aktionLabel as aktionText } from "../aktionen.js";
 
@@ -164,6 +169,37 @@ function betroffenText(details) {
 }
 
 // ============================================================
+//  05.09.2026 — LE SQUELETTE DU JOURNAL (langue de design premium, §7).
+//
+//  L'écran se montait sur « Wird geladen … », une phrase seule au milieu du
+//  blanc : rien ne disait la FORME de ce qui allait arriver. Le journal a
+//  pourtant une forme parfaitement connue — quatre compteurs, puis des
+//  lignes. Trois barres de largeurs différentes valent mieux qu'une roue qui
+//  tourne : l'œil sait déjà où regarder quand les données arrivent.
+//
+//  Le mot ne change pas — c'est toujours « Wird geladen … », rendu sous le
+//  squelette. `aria-busy` le dit à ceux qui n'ont pas d'yeux ; le balayage
+//  s'arrête sous `prefers-reduced-motion` (garde globale de styles.js).
+// ============================================================
+function VerlaufSkelett() {
+  return (
+    <div className="vlf-skel" aria-busy="true" aria-live="polite">
+      <div className="vlf-skel-kopf">
+        <div className="skel" /><div className="skel" /><div className="skel" /><div className="skel" />
+      </div>
+      <div className="vlf-skel-z">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z mittel" />
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z kurz" />
+        <div className="skel skel-z mittel" />
+      </div>
+      <div className="fns">{tt("Wird geladen …")}</div>
+    </div>
+  );
+}
+
+// ============================================================
 //  04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans, §« aucun
 //  écran de Verlauf pour material, kraftstoff, fuhrpark, unterkunft,
 //  fahrgemeinschaft, statistiker, lohn, lnb, verwaltung, projektmanager,
@@ -240,21 +276,33 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // peuvent déjà lire le journal (Admin / GF / Teamleiter, garde `allow`).
   const [korrFuer, setKorrFuer] = useState(null);
   const [korrGrund, setKorrGrund] = useState("");
+  // 05.09.2026 · S18 — CE QUI EST JUSTE. Le panneau n'avait qu'un champ, le
+  // MOTIF ; la ligne de correction n'avait donc jamais d'« après » et
+  // affichait « … → — ». Le scénario demande « avant: akteur=Kevin Braun /
+  // après: akteur=Nadine Roth » : il faut un endroit pour l'écrire.
+  const [korrRichtig, setKorrRichtig] = useState("");
+  // S18, bord (4) — « double clic → UNE seule ligne de correction ». Le
+  // bouton se ferme pendant l'écriture ; la porte, elle, refuse le doublon
+  // même si le clic passe deux fois (un bouton grisé n'est pas un refus).
+  const [korrLaeuft, setKorrLaeuft] = useState(false);
+  const korrSchliessen = () => { setKorrFuer(null); setKorrGrund(""); setKorrRichtig(""); };
   // Un journal de domaine se LIT : la correction reste à ceux qui voient tout.
   const darfKorrigieren = !erlaubt;
   const korrigieren = async (e) => {
-    const k = korrekturEintrag({ original: e, akteur: verlaufAkteur()?.name || "", grund: korrGrund });
-    if (k.fehler) { toast && toast(tt(k.fehler), "err"); return; }
+    if (korrLaeuft) return;
+    setKorrLaeuft(true);
     try {
-      await logEreignis({ domaene: e.domaene || "app", aktion: "eintrag_richtiggestellt",
-        grund: korrGrund, ref: { korrigiert: e.id },
-        vorher: k.eintrag.vorher.aktion, nachher: null,
-        details: { art: "korrektur", korrigiert: e.id, vorher: k.eintrag.vorher } });
-      setKorrFuer(null); setKorrGrund("");
-      toast && toast("✓ " + tt("Richtigstellung eingetragen — die ursprüngliche Zeile bleibt stehen."));
+      const r = await verlaufRepository.richtigstellen({
+        original: e, grund: korrGrund, richtig: korrRichtig });
+      if (!r.ok) { toast && toast(tt(r.fehler || "Fehlgeschlagen"), "err"); return; }
+      korrSchliessen();
+      toast && toast("✓ " + tt(r.doppelt
+        ? "Diese Richtigstellung stand schon — es wurde keine zweite Zeile geschrieben."
+        : "Richtigstellung eingetragen — die ursprüngliche Zeile bleibt stehen."));
       const frisch = await verlaufListe();
       setAlle(Array.isArray(frisch) ? frisch : []);
     } catch (err) { toast && toast(tt(err.message || "Fehlgeschlagen"), "err"); }
+    finally { setKorrLaeuft(false); }
   };
 
   // Les domaines viennent des DONNÉES — un nouveau module apparaît tout seul.
@@ -294,17 +342,31 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
 
   const csvExport = () => {
     const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
-    const kopf = ["Zeitpunkt", "Bereich", "Aktion", "Person", "Rolle", "Vorher", "Nachher", "Grund", "Bezug"];
-    const zeilen = gefiltert.map((e) => [berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
+    const kopf = ["Zeitpunkt", "Bereich", "Aktion", "Person", "Rolle", "Vorher", "Nachher", "Grund", "Bezug",
+      // 05.09.2026 · S18 — LA COLONNE QUI MANQUAIT. « les deux lignes
+      // exportées : ligne fausse PUIS correction ». Sans elle, le fichier
+      // remis à un contrôleur montre deux lignes dont rien ne dit que la
+      // première a été démentie et que la seconde la dément.
+      "Richtigstellung"];
+    // S18 — L'EXPORT SE LIT DANS L'ORDRE DU TEMPS, l'écran non. `verlaufListe`
+    // rend le plus récent d'abord, ce qui est juste pour un écran qu'on
+    // parcourt et faux pour une pièce d'archive : le CSV sortait la
+    // correction AVANT la ligne qu'elle corrige. On trie une COPIE — l'ordre
+    // affiché ne bouge pas d'une ligne.
+    const chrono = [...gefiltert].sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+    const zeilen = chrono.map((e) => [berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
       personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", personText(e.vorher), personText(e.nachher), e.grund,
       // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
-      bezugText(e)]);
+      bezugText(e),
+      // S18 — la marque, dans les deux sens : la ligne démentie et celle qui dément.
+      e.korrigiertDurch ? tt("später korrigiert")
+        : (istKorrektur(e).korrektur ? tt("Korrektur einer früheren Eintragung") : "")]);
     downloadText(`Verlauf_${heuteIso()}.csv`,
       [kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n"));
     toast && toast("✓ " + tt("Verlauf exportiert"));
   };
 
-  if (laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+  if (laedt) return <VerlaufSkelett />;
 
   return (
     <div className="kf-lt vlf">
@@ -394,7 +456,14 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>
 
-          {!gefiltert.length && <div className="hint">{tt("Keine Einträge für diese Auswahl.")}</div>}
+          {/* 05.09.2026 — L'ÉTAT VIDE EST UNE FORME, pas une phrase perdue au
+              milieu du blanc (langue de design premium, §7). Le mot ne bouge
+              pas : c'est la surface qui dit « il n'y a rien ici ». */}
+          {!gefiltert.length &&
+            <div className="empty">
+              <span className="empty-ic" aria-hidden="true">🧾</span>
+              {tt("Keine Einträge für diese Auswahl.")}
+            </div>}
 
           {/* La clé porte le RANG et non le jour : le journal est
               append-only, rien ne garantit qu'il soit parfaitement ordonné,
@@ -479,13 +548,21 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                           <input className="inp sm w-kurz"
                             placeholder={tt("Was war falsch? (Pflicht)")}
                             value={korrGrund} onChange={(ev) => setKorrGrund(ev.target.value)} />
-                          <button className="btn-ghost sm" disabled={!korrGrund.trim()}
+                          {/* S18 — le second champ : CE QUI EST JUSTE. Sans lui,
+                              la ligne de correction ne pouvait dire qu'un « avant »
+                              et jamais un « après ». Facultatif : une correction
+                              peut n'être qu'un démenti, mais quand la bonne valeur
+                              est connue, elle doit pouvoir s'écrire. */}
+                          <input className="inp sm w-kurz"
+                            placeholder={tt("Was ist richtig?")}
+                            value={korrRichtig} onChange={(ev) => setKorrRichtig(ev.target.value)} />
+                          <button className="btn-ghost sm" disabled={!korrGrund.trim() || korrLaeuft}
                             onClick={() => korrigieren(e)}>✎ {tt("Korrektur eintragen")}</button>
-                          <button className="linkbtn" onClick={() => setKorrFuer(null)}>{tt("Abbrechen")}</button>
+                          <button className="linkbtn" onClick={korrSchliessen}>{tt("Abbrechen")}</button>
                         </>
                       ) : (
                         <button className="linkbtn"
-                          onClick={() => { setKorrFuer(e.id); setKorrGrund(""); }}>
+                          onClick={() => { setKorrFuer(e.id); setKorrGrund(""); setKorrRichtig(""); }}>
                           ✎ {tt("Diese Eintragung richtigstellen")}</button>
                       )}
                     </div>

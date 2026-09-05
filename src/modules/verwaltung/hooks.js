@@ -78,7 +78,14 @@ export function useVerwaltung() {
       // seul geste, exactement la famille « l'application ment à l'écran ».
       dokumentTypPflichtUmschalten: aktion((id, akteur) => verwaltungRepository.dokumentTypPflichtUmschalten(id, akteur)),
       dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
-      dokumentLoeschen: aktion((a) => verwaltungRepository.dokumentLoeschen(a)),
+      // 05.09.2026, S39 — le second argument (akteur, grund) traverse le hook.
+      // Il ne le traversait pas : l'écran connaissait le nom de qui retire, le
+      // passe-plat n'en prenait qu'un seul, et la ligne de Verlauf du retrait
+      // repartait anonyme — le journal disait qu'un document médical avait
+      // disparu sans jamais dire par qui.
+      dokumentLoeschen: aktion((a, opts) => verwaltungRepository.dokumentLoeschen(a, opts)),
+      // 05.09.2026, S39 — la purge de la pièce archivée (Art. 17 DSGVO).
+      dokumentEndgueltigLoeschen: aktion((a) => verwaltungRepository.dokumentEndgueltigLoeschen(a)),
       // 04.09.2026, ronde 7 — LES QUATRE RETOURS. Sans ce passe-plat, la porte
       // est écrite, prouvée… et l'écran ne peut pas l'appeler (leçon
       // `dokumentTypPflichtUmschalten`, juste au-dessus : une porte absente du

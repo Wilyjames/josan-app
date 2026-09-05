@@ -986,7 +986,8 @@ export default function LnManagementView(props) {
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
       {seg === "rechnung" &&
-        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast} />}
+        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast}
+          onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}
 
       {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}
       {seg === "tankbelege" &&

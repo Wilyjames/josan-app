@@ -236,6 +236,45 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
 }
 
 // ------------------------------------------------------------
+//  05.09.2026 · S66 — LES VORSCHLÄGE QUI DORMAIENT DANS UNE AUTRE SEMAINE.
+//
+//  Mesuré à l'écran (S66, voie 4) : un Rechnungsausgang de trois factures
+//  importé une seule fois, trois chantiers portant les trois A-Nummern — mais
+//  répartis sur DEUX semaines (KW36 et KW37). Le registre est GLOBAL (un
+//  fichier pour toute la maison) ; le rapprochement, lui, est semainier —
+//  `week.blocks[bi].rechnr` est la source de vérité, et `rechnungAbgleich`
+//  ne voit que la semaine affichée. À l'écran, le LN-Manager posé sur KW37
+//  lisait donc « Vorschläge (1:1) : 1 » puis, plus bas, la ligne verte
+//  « Keine offenen Vorschläge — alles zugeordnet ». Les deux autres
+//  Vorschläge existaient, étaient exacts, et rien — pas un chiffre, pas un
+//  mot — ne disait qu'ils attendaient une semaine en arrière. Un écran qui
+//  affirme « tout est rapproché » alors que le registre qu'il vient de
+//  charger porte encore deux rapprochements ouverts ment à son lecteur.
+//  Même remède que pour le LN (n°110b, `lnFehltGesamt`) : la semaine
+//  affichée ne cache plus les autres, elle les NOMME.
+// ------------------------------------------------------------
+/** Vorschläge 1:1 qui attendent dans les AUTRES semaines que celle affichée.
+ *  @param weeks      toutes les semaines (`data.weeks`)
+ *  @param aktuellTag `week.tag` de la semaine affichée — exclue du résultat
+ *  @param rechnreg   { stand, rows } — le Rechnungsausgang, global
+ *  @param zuordnung  sidecar `state:rechnungzuordnung` (refus déjà décidés)
+ *  Renvoie [{ weekTag, wi, anzahl, titel[] }], semaines sans Vorschlag omises.
+ *  Lecture SEULE, sans `data`/`fin` : ni la double affectation ni les recettes
+ *  saisies à la main ne changent le NOMBRE de Vorschläge, et les recalculer
+ *  pour chaque semaine coûterait un balayage complet par semaine. */
+export function vorschlaegeAndereWochen(weeks, aktuellTag, rechnreg, zuordnung = {}) {
+  const rows = (rechnreg && rechnreg.rows) || [];
+  if (!rows.length) return [];
+  const out = [];
+  (weeks || []).forEach((w, wi) => {
+    if (!w || w.tag === aktuellTag) return;
+    const vs = vorschlagListe(rechnungAbgleich(w, rechnreg, zuordnung).eintraege);
+    if (vs.length) out.push({ weekTag: w.tag, wi, anzahl: vs.length, titel: vs.map((e) => e.title) });
+  });
+  return out;
+}
+
+// ------------------------------------------------------------
 //  Rechnung sur un LEISTUNGSZEITRAUM (Wortlaut §88 : « si le Rechnung a un
 //  Leistungszeitraum il doit pouvoir saisir le einsatzzeitraum et l attribuer a
 //  un baustelle..ainsi le baustelle innerhalb ce leistungszeitraum recevrons

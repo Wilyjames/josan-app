@@ -279,7 +279,15 @@ describe("R26 · A12 — LE TEMPS", () => {
     // L'index du plan est écrit APRÈS toutes les clés de la photo. Ce qui le
     // suit dans le témoin n'est plus une restauration : c'est la TRACE
     // (`logEreignis`, A13), écrite une fois le monde rendu.
-    const derniereDonnee = ordre.map((k, i) => (k === "state:eventlog" ? -1 : i)).reduce((a, b) => Math.max(a, b), -1);
+    // 05.09.2026, S94 — la trace a désormais DEUX écritures et non plus une :
+    // la restauration SONNE aussi (tableau d'impact S94, cellule
+    // « Notifications : cloche de restauration, motif Wiederherstellung » ;
+    // `lib/backup.js` → `wiederherstellungGlocke`), et la cloche vit dans le
+    // sidecar `state:notifv2`. L'invariant mesuré ici est INCHANGÉ — l'index
+    // du plan reste la dernière DONNÉE de la photo ; ce banc nomme seulement
+    // la seconde clé de trace à côté de la première.
+    const SPUR = new Set(["state:eventlog", "state:notifv2", "state:notifstatus"]);
+    const derniereDonnee = ordre.map((k, i) => (SPUR.has(k) ? -1 : i)).reduce((a, b) => Math.max(a, b), -1);
     expect(pos("plan:index"), "et l'index du plan tout à la fin des données").toBe(derniereDonnee);
   });
 

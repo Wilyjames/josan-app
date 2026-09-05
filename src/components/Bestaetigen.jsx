@@ -69,22 +69,22 @@ export default function Bestaetigen({
   return (
     <div className="modal-bg" role="dialog" aria-modal="true"
       onClick={(e) => !geheimnis && e.target === e.currentTarget && onAbbrechen && onAbbrechen()}>
-      <div className="modal" style={{ maxWidth: 460, width: "92vw" }}>
+      <div className="modal frage-box">
         <div className="modal-h">
           <span className="antrag-ic" style={{ background: gefahr ? C.red : C.prim }}>
             {gefahr ? "🗑" : "?"}</span>
           <b>{titel || tt("Wirklich löschen?")}</b>
           {!geheimnis && <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>}
         </div>
-        <div style={{ padding: "4px 22px 0" }}>
-          {text && <p style={{ margin: "6px 0 0", fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{text}</p>}
+        <div className="frage-b">
+          {text && <p className="frage-t">{text}</p>}
           {details && (
-            <div className="hint" style={{ marginTop: 10, whiteSpace: "pre-line" }}>{details}</div>
+            <div className="hint frage-det">{details}</div>
           )}
           {geheimnis && (
-            <div style={{ marginTop: 12 }}>
-              <div className="hint" style={{ marginBottom: 6 }}>{tt(geheimnis.label || "Passwort")}</div>
-              <div style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
+            <div className="frage-blk">
+              <div className="hint frage-lbl">{tt(geheimnis.label || "Passwort")}</div>
+              <div className="frage-geheim">
                 <input className="inp" readOnly value={geheimnis.wert}
                   aria-label={tt(geheimnis.label || "Passwort")}
                   onFocus={(e) => e.target.select()}
@@ -96,32 +96,32 @@ export default function Bestaetigen({
             </div>
           )}
           {eingabe && (
-            <div style={{ marginTop: 12 }}>
-              <div className="hint" style={{ marginBottom: 6 }}>
+            <div className="frage-blk">
+              <div className="hint frage-lbl">
                 {tt(eingabe.label || "Bemerkung")}
                 {labelZusatz(tt(eingabe.label || "Bemerkung"), eingabe.pflicht)}
               </div>
               {eingabe.mehrzeilig
-                ? <textarea className="inp" rows={3} style={{ width: "100%" }}
+                ? <textarea className="inp frage-voll" rows={3}
                     aria-label={tt(eingabe.label || "Bemerkung")}
                     placeholder={eingabe.platzhalter ? tt(eingabe.platzhalter) : ""}
                     value={freitext} onChange={(e) => setFreitext(e.target.value)} />
-                : <input className="inp" style={{ width: "100%" }}
+                : <input className="inp frage-voll"
                     aria-label={tt(eingabe.label || "Bemerkung")}
                     placeholder={eingabe.platzhalter ? tt(eingabe.platzhalter) : ""}
                     value={freitext} onChange={(e) => setFreitext(e.target.value)} />}
             </div>
           )}
           {wort && (
-            <div style={{ marginTop: 12 }}>
-              <div className="hint" style={{ marginBottom: 6 }}>
+            <div className="frage-blk">
+              <div className="hint frage-lbl">
                 {tt("Zum Bestätigen dieses Wort eingeben:")} <b>{wort}</b>
               </div>
               <input
-                className="inp" autoComplete="off" autoCapitalize="characters" spellCheck="false"
+                className="inp frage-voll" autoComplete="off" autoCapitalize="characters" spellCheck="false"
                 aria-label={tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort}
                 value={wortEingabe} onChange={(e) => setWortEingabe(e.target.value)}
-                placeholder={wort} style={{ width: "100%" }} />
+                placeholder={wort} />
             </div>
           )}
         </div>

@@ -1,0 +1,42 @@
+{
+  "nr": "S23",
+  "titre": "Gruppenschulung « alle » : quand la formation ferme la semaine",
+  "rolle": "mesureur voie3 (Sonnet) — PASSAGE DE CONFIRMATION, 2026-09-05",
+  "gelesen": [
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/23.json (mesure d'origine, ROUGE — rot[] VIDE, ROUGE porte par 'la majorite du tableau d'impact non lue')",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/23.fix.json (correcteur — 3 reparations : ① schulungAngekuendigtNotif (cloche) ② belegteTageAusFakten compte desormais la Gruppenschulung en UP ③ schulung_bezahlt nomme au Verlauf, vorher=offen/nachher=bezahlt)"
+  ],
+  "verdikt": "ROUGE",
+  "motif": "UNE DES TROIS REPARATIONS DU CORRECTEUR EST CONFIRMEE, REJOUEE AU GESTE : le bouton « Als bezahlt markieren » (« ⏳ offen — bezahlt? », ligne de la Gruppenschulung « P-A2-Bahnerder & Signalkunde » au tableau AUSBILDUNG & SCHULUNGEN) a ete reellement clique, et le Verlauf (PROTOKOLL > Verlauf, recherche « Bahnerder ») porte desormais une ligne LUE MOT POUR MOT : « Schulung bezahlt · offen → bezahlt · thema: P-A2-Bahnerder & Signalkunde ». C'est exactement le defaut cite par le correcteur (« la porte tracait schulung_geaendert avec vorher=nachher identiques, donc rien de lisible ») : desormais REPARE et CONFIRME A L'ECRAN. LES DEUX AUTRES REPARATIONS (① la cloche schulung_angekuendigt vers les 5 hommes en leur langue, ② le marquage UP de belegteTageAusFakten sur 21-22.09) N'ONT PAS ETE REJOUEES A L'ECRAN CE PASSAGE : memes raisons structurelles qu'au passage precedent (aucune session individuelle par Mitarbeiter parmi les 11 comptes de role — seul le role generique 'mitarbeiter' existe ; le marquage UP n'est lisible qu'en posant un Urlaubsantrag reel sur ces dates, chaine non tentee dans le budget du lot). Conformement a la doctrine, le scenario reste ROUGE (cellules non lues), avec la reparation testee confirmee VERTE et les deux autres explicitement nommees NON LUES — jamais devinees, jamais reouvertes sans preuve.",
+  "akte": [
+    { "akt": "role Verwaltung actif, ecran PERSONAL & KOSTEN > Schulungen atteint (Gruppenschulung reutilisee, laissee par le lot precedent)", "bildschirm": "Schulungen", "knopf": "n/a", "gelesen": "la ligne « P-A2-Bahnerder & Signalkunde » (alle, 21.09-22.09.2026, 1240,00 €) est presente au tableau", "verdikt": "VERT" },
+    { "akt": "Clic sur « Als bezahlt markieren » (bouton « ⏳ offen — bezahlt? ») de la ligne de la Gruppenschulung", "bildschirm": "Schulungen — tableau AUSBILDUNG & SCHULUNGEN", "knopf": "⏳ offen — bezahlt?", "gelesen": "clic rendu (schulungSpeichern appele avec bezahlt=bezahlt)", "verdikt": "VERT" },
+    { "akt": "Navigation PROTOKOLL > Verlauf (wer hat was getan), recherche « Bahnerder » dans .vlf-such", "bildschirm": "Verlauf", "knopf": "recherche", "gelesen": "1 entree rendue : « 05.09.2026, 10:03 · Verwaltung · Schulung bezahlt · 👤 wilfried_r@yahoo.fr · offen → bezahlt · thema: P-A2-Bahnerder & Signalkunde · von: 2026-09-21 · bis: 2026-09-22 · kosten: 1240 »", "verdikt": "VERT — LE POINT PRECIS DU FIX (③, schulung_bezahlt nommant offen->bezahlt) EST CONFIRME, mot pour mot" },
+    { "akt": "Verification que la ligne « Schulung angelegt » (creation, deja etablie au lot precedent, HORS perimetre de ce fix) apparait aussi sous la meme recherche", "bildschirm": "Verlauf", "knopf": "recherche", "gelesen": "ABSENTE — seule l'entree « Schulung bezahlt » (la plus recente) est rendue par cette recherche", "verdikt": "non concluant — probable limite de fenetre/volume de l'ecran Verlauf (activite concurrente d'au moins 4 autres voies le meme jour sur le meme domaine Verwaltung, la recherche filtre ce qui est deja charge cote client) ; NE REOUVRE PAS le fix teste ici, qui porte sur schulung_bezahlt et non sur schulung_angelegt" },
+    { "akt": "cellules non lues : cloche schulung_angekuendigt, marquage UP belegteTageAusFakten (voir rot)", "bildschirm": "n/a", "knopf": "n/a", "gelesen": "non rejouees dans le temps de ce lot de confirmation", "verdikt": "non lue" }
+  ],
+  "rot": [
+    {
+      "was": "cellules non lues du tableau d'impact S23 : deux des trois reparations du correcteur",
+      "wo": "Notifications (cloche schulung_angekuendigt vers MA1..MA5, chacun dans sa langue, an='ma:*') ; Verwaltung > Urlaub (marquage UP de belegteTageAusFakten sur les 21-22.09 pour P-A2-MA2/MA4, visible dans « Genommen »)",
+      "erwartet": "5 cloches schulung_angekuendigt recues, chacune dans la langue du destinataire ; les jours 21-22.09 comptes UP (pas Urlaub) dans le solde de conges de Wojcik/Frei si un Urlaubsantrag y est pose",
+      "gelesen": "non rejouees a l'ecran — aucune session individuelle par Mitarbeiter parmi les 11 comptes de role (seul le role generique 'mitarbeiter' existe, sa langue se bascule mais il ne se rattache a aucun P-A2-MA precis) ; le marquage UP n'est observable qu'en posant un Urlaubsantrag reel sur ces dates puis en lisant l'onglet Urlaub, chaine non tentee dans le budget du lot (memes limites structurelles qu'au passage precedent)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "la recherche Verlauf ne rend qu'une seule entree pour 'Bahnerder' — la ligne 'Schulung angelegt' n'y apparait pas",
+      "wo": "PROTOKOLL > Verlauf, recherche '.vlf-such' = 'Bahnerder'",
+      "erwartet": "les deux lignes (Schulung angelegt ET Schulung bezahlt) visibles sous la meme recherche",
+      "gelesen": "1 seule entree rendue (Schulung bezahlt, offen→bezahlt, horodatee 05.09 10:03) ; NON CONCLUANT — attribue a une limite de fenetre/volume de l'ecran Verlauf plutot qu'a une regression (la creation avait ete confirmee independamment VERTE au lot precedent, avant l'activite concurrente d'aujourd'hui)",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "REUTILISE, jamais rendu (sol partage, doctrine reset-september) : la Gruppenschulung « P-A2-Bahnerder & Signalkunde » — DESORMAIS PASSEE A « bezahlt » par ce passage (etait « offen »/« nicht bezahlt » avant). Ce changement de statut est propre au sol de ce cluster de scenarios (S22/S23/S24) et reste laisse, conformement a la doctrine (ne pas rendre le sol partage).",
+  "sonde": "scripts/v10/schirm/proben/s23-gruppenschulung-voie3-confirm.schirm.mjs",
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s23c-01-schulung-bezahlt.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s23c-02-verlauf-schulung-bezahlt.jpeg"
+  ],
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json (sonde s23-gruppenschulung-voie3-confirm : 9/10 assertions, ROUGE — la seule assertion non concluante porte sur 'Schulung angelegt', hors perimetre du fix teste)",
+  "joue_par": "voie3 (Sonnet, mesureur, PASSAGE DE CONFIRMATION), 2026-09-05"
+}

@@ -17,6 +17,10 @@ import { meldungenGruppieren, naechsteAktion, prioKlasse } from "../../../lib/ak
 // §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
 // pas juger reste (et le nombre de cloches laissées est dit).
 import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
+// 05.09.2026 · S17 — un message qui arrive en MORCEAUX se traduit morceau par
+// morceau, chez le lecteur (n°163 ②). Les anciens, plats, passent par `tt`
+// comme avant : la cloche ne perd rien de ce qu'elle affichait déjà.
+import { textAusTeilen } from "../ereignisse.js";
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
 // À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
@@ -150,7 +154,11 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
           <span>{tt(n.titel)}</span>
           {!n.gelesen_am && <i className="nc-neu" title={tt("Ungelesen")} />}
         </div>
-        {n.text && <div className="nc-x">{tt(n.text)}</div>}
+        {/* 05.09.2026 · S17 — un message livré en MORCEAUX se traduit morceau
+            par morceau (n°163 ②) ; un message plat garde exactement la porte
+            qu'il avait, `tt(n.text)`, et le banc n°355 ③ la surveille. */}
+        {n.textTeile && <div className="nc-x">{textAusTeilen(n.textTeile, tt)}</div>}
+        {!n.textTeile && n.text && <div className="nc-x">{tt(n.text)}</div>}
         {vergangen && <div className="nc-x nc-vergangen">⌛ {tt("Schicht liegt in der Vergangenheit — nur der Einsatzleiter kann noch nachtragen")}</div>}
         <div className="nc-meta">
           <span className="nc-zeit">{relZeit(n.created_at, now)}</span>
@@ -353,7 +361,24 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
         ))}
       </div>
       <div className="nc-body">
-        {laedt && <div className="nc-leer">…</div>}
+        {/* 05.09.2026 — §7 de la langue de design : un contenu dont la FORME
+            est connue charge en squelette, jamais avec trois points ni une
+            roue qui tourne. Trois barres de largeurs différentes (100 % /
+            72 % / 44 %) disent déjà où regarder quand les données arrivent ;
+            le balayage s'arrête sous `prefers-reduced-motion` (garde globale
+            de styles.js). `aria-busy` porte l'information pour qui n'a pas
+            l'image — aucun mot neuf, donc aucune clé neuve. */}
+        {laedt && (
+          <div className="nc-skel" role="status" aria-busy="true">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="skel-karte">
+                <div className="skel skel-z lang" />
+                <div className="skel skel-z mittel" />
+                <div className="skel skel-z kurz" />
+              </div>
+            ))}
+          </div>
+        )}
         {!laedt && !gefiltert.length && (
           <div className="nc-leer"><b>🔔</b>{tt("Keine Benachrichtigungen")}</div>
         )}

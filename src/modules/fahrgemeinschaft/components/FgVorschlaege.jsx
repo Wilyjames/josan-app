@@ -300,8 +300,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   </>}
               </div>
             </div>))}
+          {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!tagesVorschlaege.length &&
-            <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div>}
+            <div className="empty fg-empty">
+              <span className="empty-ic" aria-hidden="true">🎯</span>
+              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div>}
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
           {letzteAnalyse && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0

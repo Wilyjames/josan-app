@@ -40,7 +40,7 @@ import { clean } from "../../lib/format.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -485,14 +485,64 @@ const kv = {
       empfangFotoId: fotoId || null,
       empfangFotoName: clean(fotoName) || null,
       empfangBestaetigtTs: ts };
+    // ============================================================
+    //  05.09.2026, S42 — CE QUI N'EST JAMAIS ARRIVÉ NE RENTRE PAS AU
+    //  COMPTOIR (« Die Übergabe im Regen »).
+    //
+    //  Mesuré, chiffres à l'appui, sur la séquence du scénario : 24 au
+    //  Lager, 6 dehors sur A, transfert des 6 vers B, réception partielle
+    //  de 4. Lu ensuite : `imLager` = 20. DEUX GILETS CRÉÉS DE RIEN — ils
+    //  sont perdus quelque part entre deux chantiers, et le comptoir en
+    //  compte deux de plus qu'il n'en possède. Le radar du Mindestbestand
+    //  les compte, la valeur du stock les compte, et quelqu'un peut les
+    //  ressortir demain. Personne, en face, n'en est plus comptable.
+    //
+    //  La règle du Bloc 21 (« le reliquat REVIENT au Lager ») vaut pour une
+    //  sortie DU LAGER : la marchandise y était encore, l'homme n'en a
+    //  pris qu'une part. Un TRANSFERT part d'une Baustelle, pas du
+    //  comptoir : le reliquat n'y était plus, il ne peut pas y revenir.
+    //  Il retourne EN LITIGE sur la Baustelle source, au nom de l'homme
+    //  qui l'y portait (`absender`, posé par `transferBuchen`), en remise
+    //  NON RÉPONDUE — donc `fehlschlagVerbuchen` ou une Rückgabe peuvent
+    //  encore la solder, et l'écran la montre « in Prüfung ».
+    //
+    //  Écriture double, net zéro sur le Lager : la contre-écriture retire
+    //  le reliquat de B, la contre-sortie le repose sur A.
+    // ============================================================
+    const ausTransfer = alt.quelle === "transfer";
+    // La Baustelle source : le champ posé au transfert, sinon — pour les
+    // transferts déjà en base avant ce jour — la contre-écriture jumelle.
+    const vonBs = ausTransfer
+      ? (clean(alt.vonBaustelle)
+        || clean((S.bewegungen.find((b) => b.transferId && b.transferId === alt.transferId
+          && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle))
+      : "";
+    const strittig = ausTransfer && zurueck > 0 && vonBs;
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: null,
       // Bloc 21 : le refusé/défectueux repart DANS SON ÉTAT — pas « einsatzbereit ».
-      zustand: (zs === "defekt" || zs === "beschaedigt") ? "defekt" : "einsatzbereit",
-      notiz: (annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : `Teilannahme — ${clean(notiz)}`) + kappung,
+      // S42 : sauf s'il ne rentre pas au Lager du tout — la marchandise d'un
+      // transfert en litige n'est pas au comptoir, elle ne peut pas y être
+      // « defekt » ; son état reste lu sur `empfangZustand` et sur la contre-sortie.
+      zustand: (!strittig && (zs === "defekt" || zs === "beschaedigt")) ? "defekt" : "einsatzbereit",
+      notiz: (annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : `Teilannahme — ${clean(notiz)}`)
+        + kappung + (strittig ? ` (strittig zurück auf ${vonBs}, nicht ins Lager)` : ""),
       quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
       annahmeVon: id, ts,
+    } : null;
+    const zurueckAufQuelle = strittig ? {
+      id: uid(), artikelId: alt.artikelId, typ: "ausgabe", menge: zurueck,
+      baustelle: vonBs, wer: clean(maName) || null, einheitNr: null,
+      empfaenger: clean(alt.absender) || clean(alt.wer) || null,
+      empfaengerId: clean(alt.absenderId) || null,
+      // Non répondue : elle reste « in Prüfung » sur A, et c'est elle que
+      // l'homme de A ouvre pour déclarer son Fehlschlag ou la rendre.
+      uebergabeArt: "depot", zustand: zs,
+      notiz: `Nicht angekommen aus Transfer ${vonBs} → ${clean(alt.baustelle)} — ${clean(notiz)}`,
+      quelle: "transfer_strittig", annahmeVon: id, transferId: alt.transferId || null,
+      vonBaustelle: vonBs, absender: clean(alt.absender) || null,
+      absenderId: clean(alt.absenderId) || null, ts,
     } : null;
     const statusNachher = annahme === "voll" ? "bei Mitarbeiter"
       : annahme === "teilweise" ? "teilweise erhalten" : "abgelehnt";
@@ -506,10 +556,15 @@ const kv = {
       nachher: { status: statusNachher, empfangBestaetigt: neu.empfangBestaetigt,
         mengeErhalten: erhalten, mengeAbgelehnt: zurueck,
         zustand: neu.empfangZustand, notiz: neu.empfangNotiz,
-        maengel: neu.empfangMaengel, fotoId: neu.empfangFotoId },
-      daten: { ...neu, rueck: rueck ? { ...rueck } : null } }];
+        maengel: neu.empfangMaengel, fotoId: neu.empfangFotoId,
+        // S42 : où part le reliquat — au comptoir, ou en litige sur la source.
+        strittigAuf: strittig ? vonBs : null,
+        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null },
+      daten: { ...neu, rueck: rueck ? { ...rueck } : null,
+        strittig: zurueckAufQuelle ? { ...zurueckAufQuelle } : null } }];
     await sSet(MATERIAL_KEY, { ...S,
-      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)), ...(rueck ? [rueck] : [])], audit });
+      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)),
+        ...(rueck ? [rueck] : []), ...(zurueckAufQuelle ? [zurueckAufQuelle] : [])], audit });
     const artikel = S.inventar.find((a)=>a.id===alt.artikelId);
     // n°144 : l'issue décide du message. JAMAIS `erhalten || gesamt` — sur un
     // refus `erhalten` vaut 0, et le `||` le remplaçait par la quantité totale :
@@ -524,7 +579,11 @@ const kv = {
       vorher: "Ausgabe in Prüfung", nachher: statusNachher,
       ref: id, dateien: neu.empfangFotoId ? [neu.empfangFotoId] : null,
       details: { artikel: artikel && artikel.name, menge: gesamt, erhalten,
-        abgelehnt: zurueck, zustand: neu.empfangZustand, maengel: neu.empfangMaengel } });
+        abgelehnt: zurueck, zustand: neu.empfangZustand, maengel: neu.empfangMaengel,
+        // S42 : le Verlauf dit AUSSI où le reliquat est parti. « ins Lager »
+        // et « strittig auf A » ne sont pas la même histoire pour le stock.
+        strittigAuf: strittig ? vonBs : null,
+        strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null } });
     return neu;
   },
 
@@ -703,11 +762,26 @@ const kv = {
     const transferId = uid();
     const zs = clean(zustand) || "einsatzbereit";
     const notiz = `Transfer ${clean(vonBaustelle)} → ${clean(nachBaustelle)} — ${clean(grund)}`;
-    const rueck = { id: uid(), artikelId, typ: "rueckgabe", menge: m, baustelle: clean(vonBaustelle),
+    // ============================================================
+    //  05.09.2026, S42 — QUI REMET, DE L'AUTRE CÔTÉ DU TRANSFERT.
+    //  L'écriture d'arrivée nommait le receveur (Bloc 20) et personne
+    //  d'autre. Or si la marchandise n'arrive PAS entière, il faut savoir
+    //  À QUI elle retourne sur la Baustelle SOURCE — l'homme qui la
+    //  portait là-bas, pas le comptoir. On le lit MAINTENANT, avant que
+    //  la contre-écriture du transfert ne l'ait déchargé.
+    // ============================================================
+    const absender = positionsTraeger(S.bewegungen, { artikelId, baustelle: clean(vonBaustelle), menge: m })
+      .traeger[0] || null;
+    const vonBs = clean(vonBaustelle);
+    const rueck = { id: uid(), artikelId, typ: "rueckgabe", menge: m, baustelle: vonBs,
       wer: clean(wer) || null, empfaenger: null, empfaengerId: null, einheitNr: null,
       zustand: zs, notiz, quelle: "transfer", transferId, ts };
     const aus = { id: uid(), artikelId, typ: "ausgabe", menge: m, baustelle: clean(nachBaustelle),
       wer: clean(wer) || null,
+      // S42 : d'où il vient et qui l'y portait — le chemin du retour en litige.
+      vonBaustelle: vonBs,
+      absender: (absender && clean(absender.name)) || null,
+      absenderId: (absender && clean(absender.empfaengerId)) || null,
       // Bloc 20 : qui REÇOIT — sur l'écriture d'arrivée, comme une Ausgabe.
       empfaenger: clean(empfaenger), empfaengerId: clean(empfaengerId) || null, einheitNr: null,
       // n°142 : « depot » par défaut — le receveur est sur l'AUTRE chantier,
@@ -1131,16 +1205,48 @@ const kv = {
     // n'invente rien — on aligne la pièce, comme `rueckgabeNeuEntscheiden`.
     const altRueck = S.bewegungen.find((b) =>
       (b.quelle === "annahme_abgelehnt" || b.quelle === "teilannahme") && b.annahmeVon === bewegungId);
-    const ohneAlt = altRueck ? S.bewegungen.filter((b) => b.id !== altRueck.id) : S.bewegungen;
+    // 05.09.2026, S42 — la SECONDE contre-écriture d'un transfert (le reliquat
+    // reposé EN LITIGE sur la Baustelle source) se retire avec la première :
+    // corriger la réponse sans elle laisserait un litige fantôme sur A.
+    // Elle ne se retire que TANT QU'ELLE EST INTACTE : si l'homme de A a déjà
+    // répondu (Fehlschlag, Storno, annahme), la correction se refuse EN LE
+    // DISANT — on ne dément pas en silence un geste déjà posé par un autre.
+    const altStrittig = S.bewegungen.find((b) =>
+      b.quelle === "transfer_strittig" && b.annahmeVon === bewegungId);
+    if (altStrittig && (altStrittig.annahme || altStrittig.fehlgeschlagen || altStrittig.storniert))
+      throw new Error("Der strittige Rücklauf auf der Quell-Baustelle wurde bereits verbucht — diese Annahme lässt sich nicht mehr korrigieren");
+    const gestrichen = new Set([altRueck && altRueck.id, altStrittig && altStrittig.id].filter(Boolean));
+    const ohneAlt = gestrichen.size ? S.bewegungen.filter((b) => !gestrichen.has(b.id)) : S.bewegungen;
     const zurueck = Math.round(Math.max(0, gesamt - erhalten) * 100) / 100;
     const zs = alt.empfangZustand || "einsatzbereit";
+    // S42 : la correction repose le reliquat LÀ OÙ il doit être — au Lager
+    // pour une sortie de comptoir, en litige sur la source pour un transfert.
+    // Une seule règle, écrite deux fois nulle part : la même que
+    // `uebergabeBestaetigen`.
+    const korrVonBs = alt.quelle === "transfer"
+      ? (clean(alt.vonBaustelle)
+        || clean((S.bewegungen.find((b) => b.transferId && b.transferId === alt.transferId
+          && b.typ === "rueckgabe" && b.quelle === "transfer") || {}).baustelle))
+      : "";
+    const korrStrittig = !!korrVonBs && zurueck > 0;
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: null,
-      zustand: (zs === "defekt" || zs === "beschaedigt") ? "defekt" : "einsatzbereit",
-      notiz: `Annahme korrigiert — ${clean(grund)}`,
+      zustand: (!korrStrittig && (zs === "defekt" || zs === "beschaedigt")) ? "defekt" : "einsatzbereit",
+      notiz: `Annahme korrigiert — ${clean(grund)}`
+        + (korrStrittig ? ` (strittig zurück auf ${korrVonBs}, nicht ins Lager)` : ""),
       quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
       annahmeVon: bewegungId, ts } : null;
+    const strittigNeu = korrStrittig ? {
+      id: uid(), artikelId: alt.artikelId, typ: "ausgabe", menge: zurueck,
+      baustelle: korrVonBs, wer: clean(wer) || null, einheitNr: null,
+      empfaenger: clean(alt.absender) || clean(alt.wer) || null,
+      empfaengerId: clean(alt.absenderId) || null,
+      uebergabeArt: "depot", zustand: zs,
+      notiz: `Nicht angekommen aus Transfer ${korrVonBs} → ${clean(alt.baustelle)} — ${clean(grund)}`,
+      quelle: "transfer_strittig", annahmeVon: bewegungId, transferId: alt.transferId || null,
+      vonBaustelle: korrVonBs, absender: clean(alt.absender) || null,
+      absenderId: clean(alt.absenderId) || null, ts } : null;
     const statusVorher = alt.annahme === "voll" ? "bei Mitarbeiter"
       : alt.annahme === "teilweise" ? "teilweise erhalten" : "abgelehnt";
     const statusNachher = annahme === "voll" ? "bei Mitarbeiter"
@@ -1158,16 +1264,20 @@ const kv = {
       mengeErhalten: erhalten, wer: clean(wer) || null, grund: clean(grund), ts,
       vorher: { status: statusVorher, annahme: alt.annahme, mengeErhalten: alt.mengeErhalten ?? null },
       nachher: { status: statusNachher, annahme, mengeErhalten: erhalten },
-      daten: { ...neu, rueck: rueck ? { ...rueck } : null } }];
+      daten: { ...neu, rueck: rueck ? { ...rueck } : null,
+        strittig: strittigNeu ? { ...strittigNeu } : null } }];
     await sSet(MATERIAL_KEY, { ...S,
-      bewegungen: [...ohneAlt.map((b) => (b.id === bewegungId ? neu : b)), ...(rueck ? [rueck] : [])],
+      bewegungen: [...ohneAlt.map((b) => (b.id === bewegungId ? neu : b)),
+        ...(rueck ? [rueck] : []), ...(strittigNeu ? [strittigNeu] : [])],
       audit });
     await logEreignis({ domaene: "material", aktion: "annahme_korrigiert",
       akteur: clean(wer) || "Material", grund: clean(grund),
       vorher: statusVorher, nachher: statusNachher, ref: bewegungId,
       details: { artikelId: alt.artikelId, artikel: (artikel && artikel.name) || null,
         menge: gesamt, erhalten, abgelehnt: zurueck, baustelle: alt.baustelle || null,
-        bewegungId: rueck ? rueck.id : null } });
+        bewegungId: rueck ? rueck.id : null,
+        strittigAuf: korrStrittig ? korrVonBs : null,
+        strittigBei: strittigNeu ? strittigNeu.empfaenger : null } });
     materialMelden(materialUebergabeAnnahmeNotif({ artikel: artikel && artikel.name,
       annahme, menge: erhalten, mengeAbgelehnt: zurueck, notiz: clean(grund),
       baustelle: alt.baustelle, maName: alt.empfangBestaetigtVon || alt.empfaenger,
@@ -1238,9 +1348,30 @@ const kv = {
    *  de mouvement NOMMÉS (liste B). Jusqu'ici, un outil perdu ou détruit sur
    *  le chantier n'avait qu'une issue : le rendre « einsatzbereit » au Lager
    *  (mensonge comptable) ou le laisser dehors au nom d'un homme pour
-   *  l'éternité. Les deux types SOLDENT ce qui est dehors et diminuent le
-   *  `bestand` — la valeur du stock tombe du bon montant, et le radar de
-   *  réappro voit enfin le trou.
+   *  l'éternité. Les deux types SOLDENT ce qui est dehors — l'homme n'en est
+   *  plus comptable.
+   *
+   *  05.09.2026, S43 — LES DEUX TYPES NE SONT PAS LE MÊME MOUVEMENT D'ARGENT.
+   *
+   *  Le bloc du 04.09 faisait tomber le `bestand` pour les DEUX. Mesuré à
+   *  l'écran sur `P-ART-ROTLICHT` : 2 unités sorties, 1 Schaden + 1 Verlust,
+   *  Gesamtbestand 8 → **6**. Les deux pièces quittaient l'inventaire ; celle
+   *  qui est cassée — physiquement posée sur l'étagère du dépôt, à réparer ou
+   *  à jeter — n'était plus comptée nulle part : ni disponible, ni `defekt`,
+   *  ni dehors. Le chef de dépôt ne pouvait plus voir qu'il la détient.
+   *
+   *  La maison a déjà tranché ce point le 09.08, dans `artikelStand` : « CE
+   *  QUI EST CASSÉ N'EST PAS DISPONIBLE… L'objet EXISTE encore : on ne le
+   *  fait pas disparaître de `bestand`, il est physiquement au dépôt et
+   *  quelqu'un doit décider de le réparer ou de le jeter. Il sort du
+   *  DISPONIBLE, c'est tout. » Un Schaden est une remise `defekt` saisie
+   *  depuis le chantier ; il suit donc la MÊME loi.
+   *
+   *  DÉCISION : seul le VERLUST écrit le trou dans le `bestand` (la
+   *  marchandise a disparu, personne ne l'a). Le SCHADEN déplace la pièce de
+   *  `draußen` vers `defekt` : `bestand` intact, disponible en baisse, et
+   *  l'unité n'est plus ré-attribuable en Ausgabe — `artikelStand.imLager`,
+   *  l'autorité que `bewegungBuchen` interroge, l'exclut.
    *  ============================================================ */
   async verlustBuchen({ artikelId, art, baustelle, menge, grund, wer, fotoId, fotoName,
     rolle, schreibRechte }) {
@@ -1267,25 +1398,42 @@ const kv = {
       zustand: art === "schaden" ? "defekt" : "verloren",
       grund: clean(grund), notiz: (art === "verlust" ? "Verlust — " : "Schaden — ") + clean(grund),
       fotoId: fotoId || null, fotoName: clean(fotoName) || null, ts };
-    // Le patrimoine compté DIMINUE : la marchandise ne revient pas.
-    const bestandNachher = Math.round(Math.max(0, (zahl(artikel.bestand) || 0) - m) * 100) / 100;
+    // VERLUST : le patrimoine compté DIMINUE, la marchandise ne revient pas.
+    // SCHADEN : le patrimoine ne bouge PAS — la pièce cassée est au dépôt ;
+    // elle passe de `draußen` à `defekt`, hors du disponible (09.08).
+    const bestandVorher = zahl(artikel.bestand) || 0;
+    const bestandNachher = art === "verlust"
+      ? Math.round(Math.max(0, bestandVorher - m) * 100) / 100 : bestandVorher;
+    const defektNachher = Math.round((art === "schaden" ? stand.defekt + m : stand.defekt) * 100) / 100;
     const artikelNeu = { ...artikel, bestand: bestandNachher };
     const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id,
       artikelId, artikel: artikel.name, baustelle: neu.baustelle, menge: m,
       wer: neu.wer, grund: clean(grund), ts,
-      vorher: { bestand: zahl(artikel.bestand) || 0, draussen },
-      nachher: { bestand: bestandNachher, draussen: Math.round((draussen - m) * 100) / 100 },
+      vorher: { bestand: bestandVorher, draussen, defekt: stand.defekt },
+      nachher: { bestand: bestandNachher, draussen: Math.round((draussen - m) * 100) / 100,
+        defekt: defektNachher },
       daten: { ...neu } }];
     await sSet(MATERIAL_KEY, { ...S,
       inventar: S.inventar.map((a) => (a.id === artikelId ? artikelNeu : a)),
       bewegungen: [...S.bewegungen, neu], audit });
     await logEreignis({ domaene: "material", aktion: art === "verlust" ? "material_verlust" : "material_schaden",
       akteur: clean(wer) || "Material", grund: clean(grund),
-      vorher: String(zahl(artikel.bestand) || 0), nachher: String(bestandNachher), ref: neu.id,
+      // n°158 : la trace nomme ce qui a VRAIMENT bougé. Un Verlust bouge le
+      // Bestand ; un Schaden ne le bouge pas — écrire « 8 → 8 » serait une
+      // ligne qui dit qu'il ne s'est rien passé. Le Schaden trace le `defekt`.
+      vorher: art === "schaden" ? `${bestandVorher} · defekt ${stand.defekt}` : String(bestandVorher),
+      nachher: art === "schaden" ? `${bestandNachher} · defekt ${defektNachher}` : String(bestandNachher),
+      ref: neu.id,
       dateien: fotoId ? [fotoId] : null,
       details: { artikelId, artikel: artikel.name, menge: m, baustelle: neu.baustelle,
         einheit: artikel.einheit || "Stück", wert: Math.round((zahl(artikel.preis) || 0) * m * 100) / 100 } });
-    meldeNiedrigenBestand(artikelNeu);
+    // Le radar se déclenche sur le DISPONIBLE, jamais sur le patrimoine —
+    // même forme qu'à `bewegungBuchen` (l.347). Sans cela un Schaden, qui ne
+    // touche plus au `bestand`, ne ferait plus jamais sonner le seuil alors
+    // qu'il vient de retirer une pièce du stock utilisable.
+    const imLagerNachher = Math.round(Math.max(0,
+      bestandNachher - Math.max(0, stand.draussen - m) - defektNachher) * 100) / 100;
+    meldeNiedrigenBestand({ ...artikelNeu, bestand: imLagerNachher });
     return neu;
   },
 

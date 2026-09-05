@@ -17,9 +17,14 @@ import { tt, ttFor, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { waLink, uid, gleicherName } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+// S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
+// dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
+import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate } from "../../../lib/dates.js";
+// n°159 — « un rôle n'est jamais un auteur » : la garde de la maison, et
+// l'acteur de session que chaque login / changement de profil déclare.
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // §3.4 — l'escalade des relances, pilotée par le temps qui reste ;
 // et les quatre canaux par lesquels une réponse peut arriver.
 import { relanceStufe, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
@@ -64,7 +69,7 @@ const stundenBisNaechste = (z, monday) => {
 const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
   einfach: "grau", keine: "gruen" };
 
-export default function UnbestaetigtBoard({ week, data, drole, waState, conf, setConf, msgs, setMsgs, toast }) {
+export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast }) {
   const ub = useUnbestaetigt(week, { waState });
   const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
   const [grund, setGrund] = useState("");
@@ -73,9 +78,56 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
   // §14.2 — le droit d'inscrire À LA PLACE de quelqu'un vient de la matrice
   // des profils (roles.js), pas d'une liste écrite ici. Il était copié dans
   // cinq écrans, chacun avec sa version.
-  const darf = rechteDienst.darf("bestaetigung", drole || "");
+  // ------------------------------------------------------------
+  //  05.09.2026 · S38 — L'ÉCRAN LIT LE RÉGLAGE, ET LE REFUS PARLE.
+  //
+  //  ① `rechteDienst.darf("bestaetigung", drole)` — sans le troisième
+  //  argument. La Geschäftsführung ajoutait `teamleiter` au domaine dans
+  //  Stammdaten → Schreibrechte ; ici, rien ne changeait, ni après le F5 ni
+  //  après une reconnexion. Le réglage était décoratif. C'est le défaut que
+  //  Wilfrid a tranché le 02.09 pour `abschluss` (MonatsAbschluss.jsx l.83) :
+  //  « elle rendait la matrice réglable pour rien ».
+  //
+  //  ② ET LE REFUS ÉTAIT MUET. `{darf && <button …>}` : pour qui n'a pas le
+  //  domaine, le bouton n'existait pas — un vide se lit comme une panne, pas
+  //  comme un refus. S38 l'écrit en toutes lettres : « le refus doit se dire
+  //  aux TROIS endroits : le bouton, le message d'écran, la réponse réseau ».
+  //  La réponse réseau parlait déjà (befehle.js, `rechte.fehler`) ; les deux
+  //  autres se taisaient. Le bouton reste donc à sa place, `disabled`, et il
+  //  PORTE la phrase ; la section la redit en clair et nomme qui détient le
+  //  domaine — lu de la matrice, jamais recopié.
+  //
+  //  La phrase est celle que la maison emploie déjà pour ce refus exact
+  //  (App.jsx `tauschAntwortFehler`), traduite dans les six langues : aucun
+  //  libellé neuf n'entre ici.
+  // ------------------------------------------------------------
+  const darf = rechteDienst.darf("bestaetigung", drole || "", schreibRechte);
+  const REFUS_BEST = "Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen.";
+  const inhaber = schreibRollen("bestaetigung", schreibRechte)
+    .map((r) => tt(DROLE_LABEL[r] || r)).join(", ");
   // §3.4 — quand il faut REMPLACER, proposer des noms. Un remplaçant est
-  const wer = DROLE_LABEL[drole] || "Disposition";
+  // ------------------------------------------------------------
+  //  05.09.2026 · S02 — CELUI QUI SIGNE À LA PLACE D'UN AUTRE EST UNE
+  //  PERSONNE, PAS UN RÔLE.
+  //
+  //  Ce que cela remplace : `DROLE_LABEL[drole] || "Disposition"`. Cette
+  //  valeur part dans `erfasstVon` (la saisie), `entschiedenVon` (la
+  //  validation, le refus) — donc, depuis la réparation de `wendeRueckAn`,
+  //  jusque dans `erfasst_von` de l'entrée `state:conf2` que relisent la
+  //  Personalakte et la carte de la Schicht. Le dossier de Piotr disait alors
+  //  « 🖊 Einsatzleiter · in Vertretung » là où le §3.4 promet un NOM : « le
+  //  einsatzplanner peut néanmoins confirmer à sa place » — à SA place, sous
+  //  SON nom (befehle.js : « une procuration anonyme n'est pas une
+  //  procuration : c'est un automate »).
+  //
+  //  Et la maison le dit déjà ailleurs : `akteurPerson` (n°159) EFFACE tout
+  //  libellé de rôle — le Verlauf de ces trois gestes recevait donc `null`
+  //  comme auteur et retombait sur l'acteur de session. On lit ici la même
+  //  autorité, au lieu de lui donner à manger ce qu'elle rejette. Le libellé
+  //  de rôle reste le dernier recours : mieux vaut « Disposition » que rien
+  //  quand aucune session n'est déclarée (banc, écran monté nu).
+  // ------------------------------------------------------------
+  const wer = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || "Disposition";
   const sd = data.stammdaten;
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
@@ -149,7 +201,9 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
     if (busy) return;
     setBusy(true);
     try {
-      await rueckmeldungErfassen({ week, drole, rueckmeldung: neueRueckmeldung({
+      // S38 : la surcharge voyage avec le rôle — la porte juge la MÊME chose
+      // que l'écran, sinon l'un ouvre ce que l'autre refuse.
+      await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung: neueRueckmeldung({
         tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
         // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
         // pour un refus — il dit pourquoi c'est inscrit après coup.
@@ -188,7 +242,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
     setBusy(true);
     try {
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
-        week, drole, id: r.id, entschiedenVon: wer });
+        week, drole, schreibRechte, id: r.id, entschiedenVon: wer });
       if (res) {
         projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
@@ -247,6 +301,12 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
           les lignes touchaient le bord de la carte pendant que les listes
           des autres ecrans s en ecartaient de 20 px. */}
       <div className="sec-b">
+      {/* S38 — LE MESSAGE D'ÉCRAN, deuxième des trois endroits. Il ne dit pas
+          seulement « non » : il nomme le domaine réglable et qui le détient
+          AUJOURD'HUI (surcharge comprise), pour que celui qui bute sache à qui
+          demander — et pour qu'un droit accordé se VOIE sans recharger. */}
+      {!darf && <div className="hint">⛔ {tt(REFUS_BEST)}
+        {inhaber ? ` · ${tt("Bestätigungen (stellvertretend)")}: ${inhaber}` : ""}</div>}
       {ub.zeilen.length ? ub.zeilen.map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name);
@@ -315,9 +375,11 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                 lu — et le message serait vide, sa liste de Schichten l'étant. */}
             {z.wartend > 0 && <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
               onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>WhatsApp</a>}
-            {darf && <button className={"btn-ghost sm" + (offenPanel ? " on" : "")}
+            {/* S38 : le bouton NE DISPARAÎT PLUS — il refuse, et il dit pourquoi. */}
+            <button className={"btn-ghost sm" + (offenPanel ? " on" : "")}
+              disabled={!darf} title={darf ? "" : tt(REFUS_BEST)}
               onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
-              💬 {tt("Rückmeldung erfassen")}</button>}
+              💬 {tt("Rückmeldung erfassen")}</button>
           </div>
           {offenPanel && (() => {
             // §3.4 — le motif n'est obligatoire QUE pour ce qui est déjà

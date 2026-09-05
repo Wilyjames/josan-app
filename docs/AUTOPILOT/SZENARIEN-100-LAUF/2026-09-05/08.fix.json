@@ -1,0 +1,55 @@
+{
+  "nr": "S08",
+  "titel": "Der Mann ohne Satz und der Funktionszusatz",
+  "rolle": "CORRECTEUR (Opus) — 05.09.2026",
+  "repariert": [
+    {
+      "was": "Le Prüfassistent declarait « ✓ abschlussbereit » / « Keine Auffälligkeiten » au-dessus d'un homme paye 0,00 € pour 54,00 h. Il ne lisait que `lohnAnomalien` (dix regles, aucune sur le taux manquant) ; `lohnBlocker` comptait pourtant deja le cas (`res.rows[].ohneSatz`) et la CLOTURE, elle, le voyait. Deux ecrans, deux verites — mot pour mot la signature d'echec du scenario « le mois se declare bereit alors que le blocage etait encore la ». Le panneau lit desormais LA MEME autorite que la cloture : chip d'en-tete sur `lohnBlocker(res, anomalien).gesamt`, tuile « Null-Euro-Schicht » TOUJOURS visible (c'est le passage 1 -> 0 qui se mesure : un chiffre qui s'efface ne se lit pas), et une ligne rouge nominative par Mitarbeiter concerne, cliquable vers `view:\"loehne\"` comme les regles ⑨/⑩.",
+      "wo": "src/modules/lohn/components/PruefassistentPanel.jsx (import `lohnBlocker`, memo `blocker`/`nullEuro`/`bereit`, tuile kf-zahl, items kf-item rot, garde `!anomalien.length && !nullEuro.length`)",
+      "beweis": "src/modules/lohn/__tests__/agenten-szenario-s08-ohne-satz-funktionszusatz.test.js — bloc « S08 ① » : `lohnAnomalien` rend 0 anomalie `hoch` sur le mois de Piotr (la demonstration du defaut) pendant que `lohnBlocker(...).gesamt` vaut 1 ; apres le taux, `ohneSatz` 0 et `gesamt` 0, et 3240 min / 60 x 15,00 = 810,00 €. 128 fichiers / 1353 tests verts sur src/modules/lohn + src/modules/abschluss."
+    },
+    {
+      "was": "La provenance `geerbt` / `eigen` du taux compose n'existait NULLE PART a l'ecran (le mot `geerbt` n'apparaissait pas une fois dans src/). `rateFor` ne rend qu'un nombre : le 16,50 €/h de Marek (15,00 herite du Grundlohn + 1,50 pose sur LUI pour le code 325 BÜP) est trait pour trait identique a un 16,50 saisi en dur — et identique au 16,50 d'Ali, qui n'a aucun Zusatz. La cellule « Ali/Elena inchanges, et c'est la preuve » n'etait donc pas VERIFIABLE : rien a l'ecran ne distinguait « le Zusatz n'a pas fui » de « le Zusatz a fui et le Grundlohn est plus bas ». Fonction pure neuve `satzHerkunft(sd, maId, fn)` collee a `rateFor`, dans le meme fichier, meme ordre de priorites, et qui LUI demande le total (une seule autorite pour le nombre et pour sa provenance).",
+      "wo": "src/lib/lohn.js (export `satzHerkunft`, apres `zusatzFuer`)",
+      "beweis": "meme banc, bloc « S08 ② » : Marek 16,50 = 15,00 grund + 1,50 zusatz, zusatzQuelle `eigen` ; Ali 16,50 avec zusatz 0 et zusatzQuelle `null` (le meme nombre, une tout autre raison) ; Elena 13,50 zusatz 0 ; le 1,50 de Marek ne suit pas Marek sur une autre fonction ; un bareme GLOBAL rend `global` sans recouvrir le `eigen` ; Piotr sans Grundlohn rend `kein_satz` et non un taux de zero."
+    },
+    {
+      "was": "Lohn-Monat, ligne depliee : la colonne Grundlohn n'affichait que des euros. Elle porte maintenant, sous le montant, le taux et sa composition — `16,50 €/h · 15,00 € geerbt + 1,50 € eigen` — ou `· fest` quand un taux explicite par fonction dit deja le total. C'est la cellule « ligne Marek, colonne Satz » du tableau d'impact, et c'est aussi la ou se lit la non-fuite chez Ali et Elena.",
+      "wo": "src/modules/lohn/components/LohnBereich.jsx (import `satzHerkunft`, prop `sd` passee a `FragmentRow`, cellule de detail)",
+      "beweis": "eslint propre ; 1353 tests verts sur src/modules/lohn + src/modules/abschluss (dont agenten-fix-r01-a9-ambre-lisible qui LIT le texte de ces deux composants)."
+    },
+    {
+      "was": "Ecran Stundenlöhne (le terrain de 08:33) : le `title` de la case heritee portait l'addition en chiffres seuls (`15,00 € + 1,50 € = 16,50 €/h`) — donc sans jamais dire d'ou vient chaque moitie. Il nomme maintenant les deux provenances : `15,00 € geerbt + 1,50 € eigen = 16,50 €/h`, ou `Ausgangswert` quand c'est le bareme global du code qui a donne le Zusatz.",
+      "wo": "src/legacy/App.jsx l.7775 (title de la case FUNKTIONEN dans `LohnSaetze`) + ajout de `satzHerkunft` a l'import l.60 — deux Edits courts, aucune declaration neuve",
+      "beweis": "npx eslint src/legacy/App.jsx : aucune erreur (seule la note Babel « max of 500KB »)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "S08 fait saisir le taux de Piotr par ANJA WEBER, profil `verwaltung`, dans `Datencenter > Stammdaten` (terrain 09:10). L'app dit exactement le contraire, et elle l'a ecrit : src/lib/lohnsaetze.js, garde-fou ① — « Le rôle `lohn` REGLE les taux (ecran Stundenlöhne) sans avoir l'ecran Stammdaten ; le rôle `verwaltung` a l'inverse — il edite les Stammdaten et n'a AUCUN droit sur la paie. » Mesure dans le code : `ANSICHTEN.verwaltung` (src/lib/roles.js l.244) porte `stamm` mais PAS `loehne` ; `darfLohnsaetze(\"verwaltung\")` rend donc `false`, et `stammdatenSchreiben` NE TOUCHE PAS `state:lohnsaetze` pour ce profil. La migration Q15 (20260903091000_q15_lohnsatz_select.sql) donne `lohnsatz.select` aux TROIS metiers de la paie, pas a la Verwaltung. Consequence chiffree si on suivait le scenario sans trancher : les 15,00 €/h de Piotr seraient perdus en silence, et les 810,00 € du mois ne se formeraient jamais. JE NE TRANCHE PAS. Wilfrid decide : (a) le scenario se corrige et c'est IRINA (profil `lohn`) qui saisit le taux — aucun code ne bouge ; ou (b) la Verwaltung recoit `loehne` en ecriture, et il faut alors ouvrir `lohnsatz.select` a `verwaltung` en base (migration) ET dans `ANSICHTEN`, sans quoi la sauvegarde de TOUTES les Stammdaten d'Anja echouerait (le garde-fou ② fait remonter l'erreur avant le blob).",
+      "zahlen": "1 taux (15,00 €/h au 01.09.2026) · 54,00 h · 810,00 € de masse salariale de septembre en jeu · 3 profils porteurs de `lohnsatz.select` aujourd'hui (master/chefin/lohn), 0 pour `verwaltung`"
+    },
+    {
+      "was": "Le refus attendu « Recht `stamm.lohnsatz` fehlt » ne peut pas etre rendu tel quel : (1) AUCUN droit nomme `stamm.lohnsatz` n'existe dans l'app — elle nomme cette permission `lohnsatz.select` (base, migration Q15) et `darfLohnsaetze(drole)` (code, src/lib/lohnsaetze.js) ; (2) `ANSICHTEN.einsatzleiter` (roles.js l.184) ne porte ni `stamm` ni `loehne` : Nadine n'a pas d'entree de menu, et la doctrine du menu — App.jsx l.1889-1891, « L'ecran RENDU, pas l'ecran choisi : une vue hors du menu retombe sur l'accueil du profil, dans le rendu MEME ou le droit tombe » — la ramene silencieusement au Cockpit. Ce n'est pas un ecran blanc, mais ce n'est pas non plus un refus nomme. Changer cette doctrine touche TOUS les profils et TOUS les ecrans : c'est une decision de maison, pas une correction de scenario. Wilfrid tranche : soit le scenario se reecrit sur le vocabulaire reel (`lohnsatz.select`), soit la maison decide qu'une vue hors menu affiche un refus nomme au lieu de rediriger — et le modele de phrase existe deja, `rechtEntzogenText()` (src/modules/lohn/rechte.js, S19).",
+      "zahlen": "0 occurrence de `stamm.lohnsatz` dans src/ et dans supabase/migrations/ · 1 doctrine ecrite (App.jsx l.1889-1891) · 13 profils concernes si elle change"
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/lib/lohn.js",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/components/PruefassistentPanel.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/components/LohnBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/__tests__/agenten-szenario-s08-ohne-satz-funktionszusatz.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/lohn src/modules/abschluss src/lib/__tests__/funktionen.test.js --no-file-parallelism -> 128 fichiers / 1353 tests verts. npx eslint sur les 5 fichiers -> propre.",
+  "i18n_manquant": [
+    { "de": "Null-Euro-Schicht", "fr": "Vacation à zéro euro", "en": "Zero-euro shift", "tr": "Sıfır euroluk vardiya", "pl": "Zmiana za zero euro", "ro": "Tură de zero euro" },
+    { "de": "geerbt", "fr": "hérité", "en": "inherited", "tr": "devralınan", "pl": "odziedziczone", "ro": "moștenit" },
+    { "de": "eigen", "fr": "propre", "en": "own", "tr": "kendine ait", "pl": "własne", "ro": "propriu" },
+    { "de": "Ausgangswert", "fr": "valeur de base", "en": "default value", "tr": "başlangıç değeri", "pl": "wartość bazowa", "ro": "valoare inițială" },
+    { "de": "fest", "fr": "fixe", "en": "fixed", "tr": "sabit", "pl": "stała", "ro": "fix" }
+  ],
+  "css_manquant": [],
+  "notes": "Les trois rouges du mesureur etaient tous marques « non lue / non jouee », aucun n'etait un ecran manquant. J'ai donc lu le code aux endroits qu'ils nomment et je n'ai touche que ce qui est un DEFAUT demontrable : le Prüfassistent qui declare bereit sur une vacation a zero euro (banc qui montre `lohnAnomalien` = 0 et `lohnBlocker` = 1 sur le meme mois), et l'absence totale de provenance geerbt/eigen. Les deux autres cellules (saisie par la Verwaltung, refus nomme `stamm.lohnsatz`) opposent le scenario a des doctrines ECRITES dans le depot : je ne tranche pas, elles partent en `offen` avec leurs chiffres. Rien n'a ete touche au sol du mesureur : aucun objet seme, aucun reglage bascule, aucune donnee de production ecrite — travail de code seul. Le rouge connu et etranger (n158-kein-akt-ohne-spur ⑩, verwaltung.psaLieferungStornieren) n'a pas ete joue : il n'est pas dans mes modules."
+}

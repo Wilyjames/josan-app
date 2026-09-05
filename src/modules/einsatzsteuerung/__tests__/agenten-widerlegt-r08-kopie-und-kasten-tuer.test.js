@@ -145,7 +145,14 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       JAHR_MIN: 2000, JAHR_MAX: 2099,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),
-      persistAll: (nd) => persiste.push(nd),
+      // 05.09.2026 (verificateur) — LE DOUBLE DOIT RESSEMBLER A L'ORIGINAL.
+      // `persistAll` est ASYNCHRONE en production, et `copyWeek` s'en sert
+      // comme tel : `persistAll(nd).catch(…)` (App.jsx l.1313 — la copie qui
+      // echoue doit le DIRE, pas mourir en silence). Le double rendait le
+      // resultat de `push`, un NOMBRE : les six mesures de ce banc tombaient
+      // sur « persistAll(...).catch is not a function » avant d'avoir rien
+      // mesure. Il rend desormais une promesse, comme la vraie porte.
+      persistAll: (nd) => { persiste.push(nd); return Promise.resolve(); },
       setWi: (i) => { wi = i; },
     });
     return { copyWeek, etat: () => d, toasts, persiste, wi: () => wi };

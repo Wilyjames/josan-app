@@ -76,6 +76,29 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   const [f, setF] = useState({ ...LEER, typ: fixTyp || "tausch" });
   const [datei, setDatei] = useState(null);
   const fRef = useRef();
+  // ============================================================
+  //  05.09.2026 · S10 — LE DOUBLE CLIC QUI FAISAIT DEUX DEMANDES.
+  //
+  //  Mesuré à l'écran : Hasan dépose 300,00 € « Miete », l'écran tourne, il
+  //  reclique — son portail montre UNE ligne, `Lohn > Abzüge` en montre
+  //  DEUX. Le bouton restait cliquable pendant tout l'aller-retour du
+  //  magasin, et `antragStellen` était appelé SANS `id` : la garde du rejeu
+  //  (R18/A6) n'avait rien à reconnaître, et `uid()` fabriquait une seconde
+  //  identité à chaque clic.
+  //
+  //  Deux serrures, pas une : l'écran cesse d'émettre pendant l'envoi
+  //  (`sendet`), et le brouillon porte son PROPRE identifiant, stable tant
+  //  qu'il n'est pas parti. Un retry réseau, une file hors-ligne qui repart
+  //  ou un second clic passé entre les mailles rejouent alors le MÊME id —
+  //  le magasin rend la demande déjà déposée au lieu d'en écrire une
+  //  seconde. L'identité neuve ne naît qu'avec le brouillon suivant.
+  // ============================================================
+  const entwurfRef = useRef(uid());
+  // Le verrou est un REF, pas seulement un état : deux clics dans le même
+  // tick lisent le même `sendet` (React n'a pas encore rendu) et passeraient
+  // tous les deux. L'état ne sert qu'à le DIRE à l'écran.
+  const sendetRef = useRef(false);
+  const [sendet, setSendet] = useState(false);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   const kollegen = (mitarbeiter || []).filter((m) => m.id !== me.id);
 
@@ -109,6 +132,11 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   }, [week, me]);
   const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;
   const stellen = async () => {
+    // S10 — la première serrure : tant que l'envoi n'est pas revenu, l'écran
+    // n'émet plus. Un second clic ne fabrique rien du tout.
+    if (sendetRef.current) return;
+    sendetRef.current = true;
+    setSendet(true);
     try {
       let dateiId = null, fname = null;
       if (datei) { dateiId = uid(); await saveFile(dateiId, datei); fname = datei.name; }
@@ -116,10 +144,18 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
       // référence complète — c'est elle qui permettra d'écrire le plan.
       const rest = { ...f };
       delete rest.schichtKey;
-      await sa.antragStellen({ ...rest, dateiId, fname, mitarbeiterId: me.id, name: me.name,
+      // S10 — la seconde serrure : l'identité du BROUILLON, pas celle du
+      // clic. Deux envois du même brouillon portent le même `id`, et le
+      // magasin les reconnaît comme un seul dépôt.
+      await sa.antragStellen({ ...rest, id: entwurfRef.current, dateiId, fname,
+        mitarbeiterId: me.id, name: me.name,
         schichtRef: gewaehlt ? { ...gewaehlt } : null });
-      toast && toast("✓ " + tt("Antrag gesendet")); setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
+      toast && toast("✓ " + tt("Antrag gesendet"));
+      // Le brouillon est parti : le suivant est quelqu'un d'autre.
+      entwurfRef.current = uid();
+      setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { sendetRef.current = false; setSendet(false); }
   };
   // n°244, balayage de famille — MÊME DÉFAUT (ii), MÊME ÉCRAN : la règle dit
   // « Grund ODER Schicht angeben » et lit `schichtRef` ; l'écran ne lui passait
@@ -170,9 +206,15 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
           {datei && <span className="fns">📎 {datei.name}</span>}</label>
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-        <button className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen}
+        {/* S10 — le bouton se ferme PENDANT l'envoi et le dit : « Wird
+            gesendet … ». Un écran qui reste offert alors qu'il travaille
+            invite au second clic ; c'est ce clic-là qui a fait deux
+            Vorschüsse de 300,00 € pour un seul loyer. */}
+        <button className="btn-prim fp-einst-btn" disabled={!!fehler || nurLesen || sendet}
+          data-testid="antrag-senden"
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-          onClick={() => { if (nurLesen) return; stellen(); }}>{tt("Antrag senden")}</button>
+          onClick={() => { if (nurLesen) return; stellen(); }}>
+          {sendet ? tt("Wird gesendet …") : tt("Antrag senden")}</button>
         {/* `.neg` est le rouge de la maison (styles.js) — la couleur ne
             s'écrit plus en dur dans le JSX, et elle suit le thème sombre. */}
         {fehler && <span className="fns neg">{tt(fehler)}</span>}

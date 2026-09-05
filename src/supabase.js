@@ -4,6 +4,9 @@ import { createClient } from "@supabase/supabase-js";
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
+// S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
+// en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
+import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js";
 
 // Configuration par variables d'environnement (`.env` local, cuites au `npm run build`).
 // Valeurs par défaut = clé PUBLIABLE Supabase (conçue pour être exposée côté
@@ -123,6 +126,27 @@ try {
   console.warn("[auth] Kontobindung der Warteschlange nicht verfügbar", e);
 }
 
+// ------------------------------------------------------------
+//  S70 (05.09.2026) — LA SORTIE DE SECOURS DU DÉPART VOULU.
+//
+//  `signOut()` retire la session locale dans la plupart des cas, et le 403
+//  de `/auth/v1/logout?scope=global` ne l'en empêche PAS (`auth-js` 2.110.2
+//  range 401/403/404 parmi les statuts qu'il ignore avant de retirer). Mais
+//  deux formes d'échec, mesurées au banc de la maison, la LAISSENT en
+//  magasin : le magasin refusé (la porte jette) et le jeton périmé sans
+//  réseau (`{ error }` rendu en 25,3 s, aucun `SIGNED_OUT`). Dans ces deux
+//  cas la personne a demandé à sortir, l'écran lui montre un sablier sans
+//  fin, et la session de l'homme d'avant reste sur l'appareil.
+//
+//  Cette fonction ne remplace pas `signOut()` : elle le SUIT, et seulement
+//  quand il a échoué. Elle rend la liste des clés retirées — la preuve du
+//  geste, pas une promesse.
+// ------------------------------------------------------------
+export function sitzungOertlichSchliessen() {
+  const magazin = (() => { try { return window.localStorage; } catch { return null; } })();
+  return sitzungMagazinLeeren(magazin, sitzungsSchluessel(url));
+}
+
 window.storage = {
   /** Le compte connecté MAINTENANT (id de session), ou null. Lu par la file
    *  hors ligne de `storage.js` pour signer chaque saisie. Synchrone : une
@@ -150,6 +174,44 @@ window.storage = {
    *  inconnue → écriture inconditionnelle (comportement d'avant).
    *  Lève { kollision: true } quand quelqu'un a écrit entre-temps. */
   async set(key, value, erwartung) {
+    // ----------------------------------------------------------
+    //  05.09.2026 · S97 — LA COLLISION SAVAIT DIRE « NON », PAS DIRE
+    //  CONTRE QUOI.
+    //
+    //  Le scénario demande que le conflit nomme « auteur, heure et valeur du
+    //  serveur ». Les deux `throw` ci-dessous ne portaient QUE la clef ; la
+    //  ligne qui vient de gagner est pourtant là, à un `select` de distance,
+    //  avec sa `version` et son `updated_at`. On la relit et on l'accroche à
+    //  l'erreur — `kollisionsText.js` en fait la phrase.
+    //
+    //  BEST-EFFORT, JAMAIS BLOQUANT : si cette relecture échoue à son tour
+    //  (RLS, réseau reparti), l'erreur part comme avant, sans `serverStand`.
+    //  Un refus ne doit pas changer de nature parce qu'on a voulu l'expliquer.
+    //
+    //  L'AUTEUR N'Y EST PAS, et ce n'est pas un oubli : `app_state` porte
+    //  key/value/version/updated_at et AUCUNE colonne d'auteur (baseline
+    //  20260717000000, l.97). Le nommer demanderait une migration — un geste
+    //  de Wilfrid. On ne le devine pas.
+    // ----------------------------------------------------------
+    const serverStand = async (k) => {
+      try {
+        const sel = versionSpalteDa === true ? "value,version,updated_at" : "value,updated_at";
+        const { data, error } = await supabase
+          .from("app_state").select(sel).eq("key", k).maybeSingle();
+        if (!error && data) {
+          return { value: data.value, version: data.version == null ? null : data.version,
+            updated_at: data.updated_at || null };
+        }
+      } catch (e) { console.warn("[storage] Serverstand nach Kollision nicht lesbar", e); }
+      return null;
+    };
+    const kollisionsFehler = async (k) => {
+      const f = new Error("Kollision: " + k);
+      f.kollision = true;
+      const stand = await serverStand(k);
+      if (stand) f.serverStand = stand;
+      return f;
+    };
     const jetzt = new Date().toISOString();
     const kannCas = versionSpalteDa === true && erwartung && erwartung.v != null && erwartung.da;
 
@@ -161,7 +223,7 @@ window.storage = {
         .select("version");
       if (error) { if (!OHNE_SPALTE(error)) throw mitStatus(error, status); versionSpalteDa = false; }
       else if (data && data.length) return { version: data[0].version };
-      else { const k = new Error("Kollision: " + key); k.kollision = true; throw k; }
+      else { throw await kollisionsFehler(key); }
     }
 
     // Clé neuve (jamais lue en base) : l'insert échoue si un autre l'a créée
@@ -171,7 +233,7 @@ window.storage = {
         .from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
       if (!error && data && data.length) return { version: data[0].version };
       if (error && /duplicate key|23505/i.test(error.message || error.code || "")) {
-        const k = new Error("Kollision: " + key); k.kollision = true; throw k;
+        throw await kollisionsFehler(key);
       }
       if (error && !OHNE_SPALTE(error)) throw mitStatus(error, status);
       if (error) versionSpalteDa = false;

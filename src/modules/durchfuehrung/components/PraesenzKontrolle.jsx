@@ -17,7 +17,13 @@ import { frage } from "../../../lib/frage.js";
 import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
 import { kontrolleRepository, kontrollKey, kontrollStatus } from "../kontrolle.js";
+// S05 (05.09.2026) — la règle du motif d'absence vit en logique pure : cet
+// écran n'est pas la seule porte de `state:anwesen` (le SAKRA écrit aussi).
+import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut } from "../logic.js";
 import { korrekturKontext } from "../repository.js";
+// S04 — la différence Ist ./. geplant se dit en clair (« +0:40 »), et le
+// calcul vit dans la logique pure, pas dans le JSX.
+import { istAbweichung } from "../differenz.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { verlaufAkteur, logEreignis } from "../../../lib/verlauf.js";
 import { rechteDienst } from "../../../lib/dienste.js";
@@ -175,7 +181,12 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           wirktAuf: k.wirktAuf, hinweis: k.hinweis } : { was: was.feld },
       });
     } catch (e) { console.warn("[praesenz] Verlauf", e); }
-    return true;
+    // 05.09.2026, S05 — la porte rend AUSSI le motif qu'elle vient d'exiger.
+    // Les deux appelants la lisent en booléen (`!await korrekturFreigabe(…)`)
+    // et une chaîne non vide est vraie : le contrat d'avant tient au mot près.
+    // Ce qui change : une absence saisie dans un mois clos n'a plus à
+    // redemander SON motif — la même phrase sert au Verlauf et au dossier.
+    return grund || true;
   };
 
   // La clé anwesen/ist = l'id EXACT de l'Einsatz (`tag_bi_d_pi`), porté par
@@ -250,13 +261,83 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                 von: feld === "von" ? wert : (ist[pk] && ist[pk].von) || (p.real && p.real.von) || "",
                 bis: feld === "bis" ? wert : (ist[pk] && ist[pk].bis) || (p.real && p.real.bis) || "" } });
           };
+          // ============================================================
+          //  05.09.2026 · S05 — L'APPEL DU MATIN : 🔴 SANS UN MOT.
+          //
+          //  Ce qui partait d'ici, mois ouvert, était une accusation en un
+          //  clic : `{st:"abwesend"}`, sans motif et sans une ligne de
+          //  Verlauf. Trois faits du scénario s'y jouent :
+          //   · 06:02 — le motif est PFLICHT (« unentschuldigt · nicht
+          //     erschienen ») ;
+          //   · 09:34 — il se CORRIGE (« Krank (AU) ») sans que le premier
+          //     état disparaisse : deux lignes, jamais un écrasement ;
+          //   · F5 entre les deux — Kevin revoit `unentschuldigt`, pas un
+          //     écran vide : le motif vit dans `state:anwesen`, avec l'état.
+          //  Sur un mois CLOS, `korrekturFreigabe` demande déjà SA phrase et
+          //  écrit déjà SA ligne (§5.2, n°239) : on la réutilise telle quelle
+          //  au lieu de poser deux fois la même question.
+          // ============================================================
           const anwesenSetzen = async (s) => {
-            if (p.anwesend !== s
-              && !await korrekturFreigabe(g, { feld: "anwesenheit", person: p.name,
-                text: tt("Anwesenheit"),
-                vorher: p.anwesend || "—", nachher: s })) return;
-            setAnwesen({ ...anwesen, [pk]: { st: s, ts: new Date().toISOString(), name: akteur || drole } });
+            const alt = (anwesen && typeof anwesen[pk] === "object" && anwesen[pk]) || null;
+            const vorherStatus = p.anwesend || "";
+            const vorherGrund = (alt && alt.grund) || "";
+            const zuMon = imAbschluss(g);
+            let grund = vorherStatus === s ? vorherGrund : "";
+            if (s === "abwesend" && !zuMon) {
+              const neuerFall = vorherStatus !== "abwesend";
+              const a = await frage({
+                titel: tt(neuerFall ? "Abwesenheit festhalten — Grund ist Pflicht"
+                  : "Grund der Abwesenheit korrigieren"),
+                gefahr: false,
+                text: `${p.name || "—"} · ${g.baustelle || "—"}${dd ? " · " + dateLabel(dd) : ""}`,
+                details: tt(neuerFall
+                  ? "Ohne Grund ist eine Abwesenheit kein Befund: der Grund steht im Verlauf, im Lohn und in der Personalakte."
+                  : "Der bisherige Grund bleibt im Verlauf stehen — er wird nicht überschrieben, sondern ergänzt."),
+                eingabe: { label: "Warum fehlt die Person?", pflicht: true, mehrzeilig: true,
+                  platzhalter: vorherGrund || "unentschuldigt · nicht erschienen" },
+                okLabel: tt(neuerFall ? "Abwesenheit speichern" : "Grund korrigieren"),
+              });
+              if (!a.ok) return;
+              grund = a.text.trim();
+            }
+            const fehler = praesenzGrundFehler(s, grund);
+            if (fehler) { toast && toast(tt(fehler), "warn"); return; }
+            const aktion = praesenzAktion({ vorherStatus, vorherGrund, status: s, grund });
+            if (!aktion) return;   // rien ne bouge : pas de clic à archiver
+            const frei = await korrekturFreigabe(g, { feld: "anwesenheit", person: p.name,
+              text: tt("Anwesenheit"),
+              vorher: praesenzWortlaut(vorherStatus, vorherGrund),
+              nachher: praesenzWortlaut(s, grund) });
+            if (!frei) return;
+            // Le mois clos exige SA phrase : elle devient le motif du dossier.
+            if (zuMon && typeof frei === "string") grund = frei;
+            setAnwesen({ ...anwesen,
+              [pk]: { st: s, ts: new Date().toISOString(), name: akteur || drole,
+                grund: grund || null } });
+            // Mois clos : `korrekturFreigabe` a déjà écrit sa ligne
+            // `korrektur_*` — en ajouter une seconde ferait deux traces pour
+            // un seul fait.
+            if (!zuMon) {
+              logEreignis({ domaene: "durchfuehrung", aktion,
+                akteur: akteur || null,
+                vorher: praesenzWortlaut(vorherStatus, vorherGrund),
+                nachher: praesenzWortlaut(s, grund),
+                grund: grund || null,
+                ref: { tag: week.tag, bi: g.bi, d: g.tag, schichtDatum: gruppenDatum(g),
+                  baustelle: g.baustelle || null, name: p.name || null },
+                details: { was: "anwesenheit", status: s },
+              }).catch((err) => console.warn("[praesenz] Verlauf", err));
+            }
           };
+          // S04 (05.09.2026) — la DIFFÉRENCE, en clair, à côté des heures.
+          // Elle ne s'affiche que lorsque les quatre heures existent : « ±0:00 »
+          // sur une Schicht dont personne n'a saisi l'Ist serait un mensonge.
+          const abw = p.real ? istAbweichung({ plan: p.geplant, ist: p.real }) : null;
+          // S05 — le motif enregistré avec la présence. `state:anwesen` porte
+          // encore d'anciennes entrées en CHAÎNE nue (App.jsx l.12110) : on ne
+          // lit un champ que sur un objet.
+          const anwGrund = (anwesen && typeof anwesen[pk] === "object"
+            && anwesen[pk] && anwesen[pk].grund) || "";
           return (<div key={pk || i} className="pkx-row">
             <span className="pkx-name"><b>{p.name}</b> <em className="tagfn">{p.funktion}</em>
               {p.ersatz && <span className="wchip amber" title={tt("gemeldet ≠ abgerechnet — Ersatz")}>{tt("Ersatz")}: {p.gemeldet} → {p.abgerechnet}</span>}
@@ -273,6 +354,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                 defaultValue={(p.real && p.real.bis) || ""}
                 onBlur={(ev) => istSetzen("bis", ev.target.value, ev.target)}/>
             </span>) : (p.real && <span className="pkx-ist fns">{tt("Ist")} {p.real.von}–{p.real.bis}</span>)}
+            {/* Le mot « Differenz » existe déjà dans les six langues : la
+                différence se lit en turc et en polonais comme en allemand,
+                sans qu'aucune clé neuve n'attende une traduction. */}
+            {abw && <span className={"wchip " + (abw.art === "gleich" ? "green" : "amber")}
+              title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{tt("Differenz")} {abw.text}</span>}
             {darf && !zu && setAnwesen ? (<span className="anw-btns">
               {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
@@ -280,6 +366,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                   onClick={() => anwesenSetzen(s)}>
                   {ic} {tt(s)}{zuMonat ? " 🔒" : ""}</button>))}
             </span>) : (p.anwesend && <span className={"wchip " + (p.anwesend === "abwesend" ? "red" : "green")}>{tt(p.anwesend)}</span>)}
+            {/* S05 — LE MOTIF SE LIT SUR LA LIGNE, pas seulement au Verlauf.
+                Après un F5, c'est lui qui distingue « unentschuldigt » de
+                « Krank (AU) » : sans lui, l'écran remontre une absence nue et
+                le fait du matin est perdu de vue. */}
+            {anwGrund && <span className="fns" title={tt("Grund der Abwesenheit")}>· {anwGrund}</span>}
           </div>);
         })}
         {zu && darf && <div className="fns">🔒 {tt("Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.")}</div>}

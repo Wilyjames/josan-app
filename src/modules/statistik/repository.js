@@ -45,6 +45,9 @@ import { logEreignis } from "../../lib/verlauf.js";
 //     en silence. `abschlussRepository.istGeschlossen` est la question unique
 //     de la maison ; elle se pose maintenant en tête de chaque écriture DATÉE.
 import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+// 05.09.2026, S59 — la clé où vit la matrice RÉGLÉE des Schreibrechte : la
+// porte la lit elle-même (voir `rollenWacheGeregelt`).
+import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { eigeneKostenFehler, kostenmodell, wirkungFuer, ZUORDNUNG_STATUS, KOSTEN_WIRKUNG } from "./logic.js";
 
@@ -55,11 +58,52 @@ export const KOSTEN_BEREICH = "kosten";
 
 /** ① Garde de rôle. Un `drole` absent = appel interne (commande, seed, banc
  *  historique) : on ne refuse pas ce qu'on ne sait pas — l'absence de profil
- *  n'est pas un profil. L'écran, lui, passe TOUJOURS le sien. */
-export function rollenWache(drole) {
+ *  n'est pas un profil. L'écran, lui, passe TOUJOURS le sien.
+ *
+ *  `schreibRechte` : la surcharge RÉGLÉE (`app:stammdaten.schreibrechte`).
+ *  Absente, `darfSchreiben` retombe sur la liste standard du domaine — le
+ *  comportement d'avant le 05.09, mot pour mot. */
+export function rollenWache(drole, schreibRechte = null) {
   if (!drole) return;
-  if (!darfSchreiben(KOSTEN_BEREICH, drole))
+  if (!darfSchreiben(KOSTEN_BEREICH, drole, schreibRechte))
     throw new Error("Keine Schreibrechte für Kosten: " + (DROLE_LABEL[drole] || drole));
+}
+
+/** Les Schreibrechte enregistrés, best-effort — même geste que le voisin
+ *  `chat/repository.js` (`schreibRechteAusStammdaten`) : sans eux, la garde
+ *  retombe sur le STANDARD, jamais sur « personne ». */
+async function schreibRechteLesen() {
+  try {
+    const sd = await sGet(STAMMDATEN_KEY, null);
+    return (sd && sd.schreibrechte) || null;
+  } catch { return null; }
+}
+
+/** ①bis 05.09.2026, scénario terrain S59 — LA PORTE NE LISAIT QUE LA LISTE
+ *  GRAVÉE, JAMAIS LA MATRICE RÉGLÉE.
+ *
+ *  MESURÉ À L'ÉCRAN (S59, rendu du mesureur du 05.09) : Wilfrid décoche
+ *  `statistiker` sur la ligne « Kosten-Zuordnung » du tableau des
+ *  Schreibrechte, en pleine session de Winter.
+ *  `SCHREIB_BEREICHE.kosten.standard` porte toujours `statistiker` — la
+ *  surcharge, elle, ne l'a plus. `rollenWache(drole)` posait la question SANS
+ *  troisième argument : la porte laissait donc passer l'écriture d'un profil à
+ *  qui la Geschäftsführung venait de retirer le droit. Le tableau d'impact de
+ *  S59 demande l'inverse, en toutes lettres : « le droit retiré agit ÉCRAN ET
+ *  RÉSEAU, session vivante — 1 refus tracé, 0 écriture ».
+ *
+ *  MÊME DOCTRINE QUE LES DEUX VOISINS QUI L'ONT DÉJÀ : `abschluss` juge contre
+ *  `schreibRechte` depuis le 02.09 (repository.js:45), `chat` lit la surcharge
+ *  lui-même depuis les Stammdaten. Ici la porte la LIT elle-même plutôt que de
+ *  l'attendre de l'appelant : une surcharge qu'il faut passer en argument est
+ *  une surcharge qu'un appel réseau peut omettre — et c'est exactement le
+ *  contournement que S59 mesure.
+ *
+ *  `rollenWache` reste exportée et SYNCHRONE (son banc la juge ainsi) ; elle
+ *  accepte désormais la surcharge en second argument. */
+export async function rollenWacheGeregelt(drole) {
+  if (!drole) return;
+  rollenWache(drole, await schreibRechteLesen());
 }
 
 /** ② Garde du mois clos. `datum` inconnu ou illisible → la question ne se pose
@@ -119,7 +163,7 @@ const kv = {
   /** Régler comment une CATÉGORIE de coûts agit. Une catégorie à la fois : un
    *  réglage de masse silencieux serait impossible à relire ensuite. */
   async kostenmodellSetzen({ kategorie, wirkung, akteur, drole, monat }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     // Régler une catégorie déplace TOUS ses coûts, y compris ceux d'un mois
     // déjà payé. L'écran nomme la période qu'il affiche (`monat`) : si elle
     // est close, le réglage se refuse au lieu de rejouer la paie en douce.
@@ -146,7 +190,7 @@ const kv = {
 
   /** Revenir au standard de la maison pour une catégorie. */
   async kostenmodellZuruecksetzen({ kategorie, akteur, drole, monat }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     await monatsWache(monat ? String(monat).slice(0, 7) + "-01" : null);
     const S = norm(await sGet(STATISTIK_KEY, null));
     const vorher = (S.einstellungen.kostenmodell || {})[kategorie] || null;
@@ -164,7 +208,7 @@ const kv = {
   //  status : 'bestaetigt' (accepte le Vorschlag) | 'manuell' (réaffecte +
   //  baustelle) | 'abgelehnt' (refuse → pauschal) | 'vorschlag' (réinitialise).
   async zuordnungSetzen({ kostenId, status, baustelle, akteur, drole, datum }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     // Re-zuordnen, c'est retirer l'argent d'un chantier pour le donner à un
     // autre : sur un mois payé, la rentabilité du bulletin ne bouge plus.
     await monatsWache(datum);
@@ -211,7 +255,7 @@ const kv = {
    *     parce que c'est ligne par ligne qu'on relit une rentabilité — plus
    *     une ligne de récapitulatif qui dit le geste d'ensemble et son motif. */
   async zuordnungenZuruecksetzen({ kostenIds, akteur, drole, grund, daten = {} }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     if (!clean(grund))
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
     const ids = [...new Set((kostenIds || []).map((x) => clean(String(x))).filter(Boolean))];
@@ -292,7 +336,7 @@ const kv = {
    *  Baustelle — ce n'est pas un geste de masse) ni `vorschlag` (son jumeau
    *  `zuordnungenZuruecksetzen` existe et son banc est vert). */
   async zuordnungenEntscheiden({ kostenIds, status, akteur, drole, grund, daten = {} }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     if (status !== "bestaetigt" && status !== "abgelehnt")
       throw new Error("Massen-Entscheidung nur für „annehmen“ oder „ablehnen → pauschal“.");
     if (status === "abgelehnt" && !clean(grund))
@@ -355,7 +399,7 @@ const kv = {
    *  et le motif quand on défait une période déjà acceptée — et elle rend
    *  l'entrée à écrire. L'écran l'écrit ; si la porte refuse, il n'écrit rien. */
   async rechnungZeitraumSetzen({ nr, von, bis, akteur, drole, grund, vorher = null, akzeptiert = true }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     // Les DEUX bornes : re-dater une facture DANS un mois clos y ferait entrer
     // de l'Erlös après la paie, re-dater HORS d'un mois clos l'en sortirait.
@@ -374,7 +418,7 @@ const kv = {
   /** Le retour : la période revient au VORSCHLAG automatique. Motif
    *  obligatoire — c'est une décision qu'on défait, et l'Erlös rebouge. */
   async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     if (!clean(grund))
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
@@ -398,7 +442,7 @@ const kv = {
 
   // ---------- Kosten propres du Statistiker (flexible, catégories libres) ----------
   async eigeneKostenSpeichern(k) {
-    rollenWache(k && k.drole);
+    await rollenWacheGeregelt(k && k.drole);
     // Le mois de la position — celui qu'on s'apprête à charger.
     await monatsWache((k && k.datum) || isoDay(new Date()));
     const S = norm(await sGet(STATISTIK_KEY, null));
@@ -480,7 +524,7 @@ const kv = {
   },
 
   async eigeneKostenLoeschen(id, akteur, { drole, grund } = {}) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     const S = norm(await sGet(STATISTIK_KEY, null));
     const weg = S.eigeneKosten.find((x) => x.id === id) || null;
     if (weg) await monatsWache(weg.datum);
@@ -520,7 +564,7 @@ const kv = {
    *  maison a les deux. Motif OBLIGATOIRE : remettre un montant dans la
    *  rentabilité est une décision, pas un clic de rattrapage. */
   async eigeneKostenWiederherstellen({ id, akteur, drole, grund }) {
-    rollenWache(drole);
+    await rollenWacheGeregelt(drole);
     if (!clean(grund)) throw new Error("Wiederherstellen braucht einen Grund — er bleibt im Verlauf.");
     const S = norm(await sGet(STATISTIK_KEY, null));
     const weg = S.papierkorb.find((x) => x.id === id);

@@ -667,7 +667,17 @@ export default function BaustellenPostfach(props) {
     // la question le DIT au lieu de laisser croire à une destruction. Le motif
     // est obligatoire — c'est lui qu'on relira dans six mois, quand le litige
     // de Nachtrag portera sur ce qui manque au dossier.
-    const a = await frage({ titel: tt("Dieses Foto wirklich entfernen?"), text: f.name || "",
+    // 05.09.2026 · S56 — LA BOÎTE NOMME LA PIÈCE EN CLAIR. Le tableau
+    // d'impact du scénario l'écrit mot pour mot : « nom de fichier + date +
+    // auteur », et sa signature d'échec est « la boîte récite un UUID ». Elle
+    // ne récitait pas d'UUID — elle ne disait QUE le nom de fichier. Sur un
+    // Kasten qui porte six photos du même jour, « Gleisbereich.jpg » ne suffit
+    // pas à savoir laquelle on est en train de retirer ; la date de prise et
+    // celui qui l'a prise, si.
+    const wasWeg = [f.name || tt("Foto"),
+      f.ts ? dateLabel(new Date(f.ts)) : null,
+      f.von || null].filter(Boolean).join(" · ");
+    const a = await frage({ titel: tt("Dieses Foto wirklich entfernen?"), text: wasWeg,
       details: tt("Das Foto wandert in den Papierkorb dieses Kastens — es bleibt lesbar und kann mit Grund zurückgeholt werden."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Entfernen") });
@@ -716,6 +726,46 @@ export default function BaustellenPostfach(props) {
       await ladeFotoKorb();
       toast && toast(tt("Foto wiederhergestellt — im Verlauf dokumentiert"));
     } catch (e) { toast && toast(tt((e && e.message) || "Wiederherstellen fehlgeschlagen"), "err"); }
+  };
+
+  // ------------------------------------------------------------
+  //  05.09.2026, scénarios terrain · S56 — DÉPLACER UNE PIÈCE D'UN POSTFACH
+  //  À L'AUTRE.
+  //  MESURÉ à l'écran : le tableau d'impact de S56 attend « le compteur des
+  //  deux Postfächer bouge de −1 / +1 » ; il n'y avait aucun bouton, et la
+  //  porte n'existait pas non plus. Le seul geste possible était « entfernen
+  //  ici, hochladen là » — qui écrit une SUPPRESSION au Verlauf et redonne à
+  //  la photo un nouvel auteur et une nouvelle heure. Une photo de chantier
+  //  est une preuve : elle change de dossier, elle ne change pas d'histoire.
+  //  LE CHOIX DU KASTEN VIT ICI, pas dans `frage()` : la boîte de la maison
+  //  capture un TEXTE, jamais une liste — inventer un champ de sélection dans
+  //  `frage()` pour un seul appelant coûterait plus cher que ces deux lignes
+  //  d'état. La question, elle, garde son rôle : elle nomme la pièce, les deux
+  //  chantiers, et exige le motif (le « pourquoi » de Ritter, S56 21.09 08:40).
+  // ------------------------------------------------------------
+  const [umzugFoto, setUmzugFoto] = useState(null);   // { id, ziel }
+  const umzugZiele = useMemo(
+    () => baustellen.filter((b) => b.key !== (kasten && kasten.key)),
+    [baustellen, kasten]);
+  const moveFoto = async (f, zielKey) => {
+    if (!kannSchreiben || !kasten || !f) return;
+    const ziel = baustellen.find((b) => b.key === zielKey) || null;
+    if (!ziel) { toast && toast(tt("Bitte Ziel-Baustelle wählen"), "warn"); return; }
+    const a = await frage({
+      titel: tt("Foto in ein anderes Baustellen-Postfach verschieben?"),
+      text: f.name || "",
+      details: `${kasten.title} → ${ziel.title}\n`
+        + tt("Das Foto behält seinen Urheber und seine Aufnahmezeit — es wird verschoben, nicht neu hochgeladen. Beide Postfächer zählen danach eine Datei weniger bzw. mehr, und der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Verschieben") });
+    if (!a || !a.ok) return;
+    try {
+      await dateienRepository.fotoVerschieben(kasten.key, zielKey, f.id,
+        { wer: akteur, drole, grund: (a.text || "").trim() });
+      qc.invalidateQueries({ queryKey: FOTOS_QK });
+      setUmzugFoto(null);
+      toast && toast(tt("Foto verschoben") + " — " + ziel.title);
+    } catch (e) { toast && toast(tt((e && e.message) || "Verschieben fehlgeschlagen"), "err"); }
   };
 
   // 04.09.2026, ronde des audits · A2-11 — LA BOÎTE SE RÉDUISAIT À SON TITRE.
@@ -959,7 +1009,18 @@ export default function BaustellenPostfach(props) {
                   <span className="mono">{eur(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : (b.fahrt || "")}
                     {b.herkunft ? " · " + b.herkunft : ""}</span>
-                  {b.dateiId && <button className="linkbtn" onClick={() => dl(b.dateiId, "Tankbeleg")}>📎 {tt("öffnen")}</button>}
+                  {/* 05.09.2026 — S51 : TOUTES les pièces du Beleg, pas
+                       seulement la première. Un ticket photographié puis
+                       scanné vit en deux fichiers sur UN Beleg (Bloc 16 /
+                       n°249) ; le dossier n'en ouvrait qu'un. Le montant, lui,
+                       reste celui du Beleg — une pièce de plus n'ajoute pas un
+                       euro. */}
+                  {(b.dateien && b.dateien.length ? b.dateien : [b.dateiId].filter(Boolean))
+                    .map((fid, i, alle) => (
+                      <button key={fid} className="linkbtn"
+                        onClick={() => dl(fid, tt("Tankbeleg"))}>
+                        📎 {alle.length > 1 ? `${i + 1}/${alle.length}` : tt("öffnen")}
+                      </button>))}
                   {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
@@ -1002,9 +1063,37 @@ export default function BaustellenPostfach(props) {
                   <div key={f.id}>
                     <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
                     {f.von && <div className="fns pf-foto-n">👤 {f.von}</div>}
+                    {/* 05.09.2026 · S56 — la pièce mal classée change de boîte
+                        aux lettres SANS changer d'histoire (voir `moveFoto`).
+                        La provenance reste lisible sur la vignette : sinon le
+                        dossier d'arrivée montrerait une photo tombée du ciel. */}
+                    {f.herkunftKasten && <div className="fns pf-foto-n" data-umzug={f.id}>
+                      ↪ {tt("verschoben")}{f.verschobenVon ? " · " + f.verschobenVon : ""}</div>}
                     {canFoto && kannSchreiben &&
                       <button className="linkbtn del pf-foto-akt"
                         title={tt("Foto entfernen")} onClick={() => delFoto(f)}>🗑 {tt("entfernen")}</button>}
+                    {canFoto && kannSchreiben && !!umzugZiele.length &&
+                      <button className="linkbtn pf-foto-akt"
+                        data-testid={"foto-verschieben-" + f.id}
+                        title={tt("In ein anderes Baustellen-Postfach verschieben")}
+                        onClick={() => setUmzugFoto((u) => (u && u.id === f.id ? null
+                          : { id: f.id, ziel: (umzugZiele[0] && umzugZiele[0].key) || "" }))}>
+                        ↪ {tt("verschieben")}</button>}
+                    {canFoto && kannSchreiben && umzugFoto && umzugFoto.id === f.id && (
+                      <div className="drow" style={{ marginTop: 4 }}>
+                        <select className="inp sm" data-testid={"foto-ziel-" + f.id}
+                          value={umzugFoto.ziel}
+                          onChange={(e) => setUmzugFoto({ id: f.id, ziel: e.target.value })}>
+                          {umzugZiele.map((b) => (
+                            <option key={b.key} value={b.key}>
+                              {b.title}{b.von ? " · " + dateLabel(b.von) : ""}</option>))}
+                        </select>
+                        <button className="btn-dark sm"
+                          data-testid={"foto-umzug-ok-" + f.id}
+                          disabled={!umzugFoto.ziel}
+                          onClick={() => moveFoto(f, umzugFoto.ziel)}>{tt("Verschieben")}</button>
+                        <button className="linkbtn" onClick={() => setUmzugFoto(null)}>{tt("Abbrechen")}</button>
+                      </div>)}
                   </div>))}
               </div>
             : <div className="fns">{tt("Noch keine Fotos.")}</div>}

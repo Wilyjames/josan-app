@@ -34,7 +34,10 @@ export default function DateiLink({ dateiId, name, onOpened }) {
       <button className="linkbtn" onClick={oeffnen}>
         📎 {name || tt("Dokument")} {laedt ? "…" : bild ? "▴" : "▾"}
       </button>
-      {bild && bild.fehlt && <em className="fns" style={{ fontStyle: "normal", color: "#A2332F" }}> ⚠ {tt("Datei nicht mehr vorhanden — Entscheidung trotzdem möglich.")}</em>}
+      {/* 05.09.2026, vague PREMIUM — le rouge du fichier disparu etait ecrit
+           dans le JSX ; il vient maintenant de la palette, avec sa version
+           sombre (un rouge de plein jour sur du charbon ne se lit pas). */}
+      {bild && bild.fehlt && <em className="fns kf-datei-fehlt"> ⚠ {tt("Datei nicht mehr vorhanden — Entscheidung trotzdem möglich.")}</em>}
       {bild && !bild.fehlt && <DateiVorschau file={bild} name={name} onClose={() => setBild(null)} />}
     </span>
   );

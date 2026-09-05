@@ -26,11 +26,25 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+// 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
+// `notifications/ereignisse.js` (l'endroit des payloads de la maison), pas
+// ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
+// est déjà importé plus bas dans ce même fichier — une seconde déclaration
+// du même nom casse le module entier ; corrigé le 05.09 pendant S22.)
+import { schulungAngekuendigtNotif } from "../notifications/ereignisse.js";
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
   try { await logEreignis({ domaene: "verwaltung", ...e }); }
   catch (err) { console.warn("[verwaltung] Verlauf", err); }
+}
+
+/** Notification best-effort — une cloche muette ne fait JAMAIS échouer
+ *  l'action métier (miroir de `melde` chez antraege). */
+async function melde(n) {
+  if (!n) return;
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[verwaltung] notification", e); }
 }
 
 /** Les Nachweise (« Dokumente & Scheine ») que ZertPflege et le Mitarbeiter
@@ -139,6 +153,12 @@ import {
   // fichier) lit la règle et le compteur LÀ OÙ ILS VIVENT, sans en recopier
   // un mot : deux valeurs, leur libellé, et « qui n'est pas planifiable ».
   DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, nichtPlanbar,
+  // S22 (05.09.2026) — les paliers d'alerte arrivent de l'écran en texte
+  // libre (« 60, 30, 7 ») : UNE seule grammaire, celle de la logic.
+  WARNUNG_STANDARD, warnungTageParsen,
+  // S39 (05.09.2026) — la règle « ce type est médical » vit à UN endroit
+  // (logic.js) ; la trace de saisie la lit au lieu de comparer une chaîne.
+  istMedizinisch,
   jahresUebergang } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -353,6 +373,13 @@ const kv = {
     const gereinigt = { ...typ, kategorie: kategorieOderSonstiges(typ && typ.kategorie) };
     const fehler = dokumentTypFehler(gereinigt, S.dokumentTypen);
     if (fehler) throw new Error(fehler);
+    // S22 (05.09.2026) — LES PALIERS D'ALERTE SE RÈGLENT, ET ILS SE
+    // NORMALISENT ICI. L'écran envoie ce que la main a tapé (« 60, 30, 7 »,
+    // « 60/30/7 », un tableau déjà propre) ; le magasin n'écrit que des
+    // entiers uniques, du plus large au plus serré. Une saisie vide retombe
+    // sur WARNUNG_STANDARD : une échéance sans alerte serait un piège.
+    const warnungTage = warnungTageParsen(
+      gereinigt.warnungTage != null ? gereinigt.warnungTage : typ.warnungTage);
     const felder = {
       name: clean(gereinigt.name),
       kategorie: gereinigt.kategorie,
@@ -362,7 +389,7 @@ const kv = {
       // sans champ, un type qui portait des fonctions vaut Pflicht.
       pflicht: typ.pflicht != null ? !!typ.pflicht
         : (Array.isArray(typ.voraussetzungFuerFunktionen) && typ.voraussetzungFuerFunktionen.length > 0),
-      warnungTage: Array.isArray(typ.warnungTage) && typ.warnungTage.length ? typ.warnungTage : [30, 7],
+      warnungTage: warnungTage.length ? warnungTage : [...WARNUNG_STANDARD],
     };
     const alt = typ.id && S.dokumentTypen.find((t) => t.id === typ.id);
     const neu = alt ? { ...alt, ...felder } : { id: typ.id || uid(), ...felder };
@@ -377,12 +404,23 @@ const kv = {
     // l'histoire. La bascule Pflicht est nommée à part : c'est elle qui bloque
     // ou libère un Mitarbeiter pour TOUTES les fonctions (n°75).
     const pflichtGeaendert = alt && !!alt.pflicht !== !!neu.pflicht;
+    // S22 (05.09.2026) — changer les paliers change QUAND la maison est
+    // prévenue : la ligne doit dire l'avant et l'après, comme la bascule
+    // Pflicht dit le sien (n°158 : aucune écriture muette).
+    const stufenAlt = warnungTageParsen(alt && alt.warnungTage).join(", ");
+    const stufenNeu = neu.warnungTage.join(", ");
+    const stufenGeaendert = !!alt && !pflichtGeaendert && stufenAlt !== stufenNeu;
     await spure({
-      aktion: !alt ? "dokumenttyp_angelegt" : pflichtGeaendert ? "dokumenttyp_pflicht_geaendert" : "dokumenttyp_geaendert",
+      aktion: !alt ? "dokumenttyp_angelegt"
+        : pflichtGeaendert ? "dokumenttyp_pflicht_geaendert"
+        : stufenGeaendert ? "dokumenttyp_warnstufen_geaendert" : "dokumenttyp_geaendert",
       akteur: typ.akteur || null, ref: neu.id,
-      vorher: !alt ? null : pflichtGeaendert ? (alt.pflicht ? "Pflicht" : "optional") : alt.name,
-      nachher: pflichtGeaendert ? (neu.pflicht ? "Pflicht" : "optional") : neu.name,
-      details: { name: neu.name, kategorie: neu.kategorie, pflicht: !!neu.pflicht, funktionen: neu.voraussetzungFuerFunktionen },
+      vorher: !alt ? null : pflichtGeaendert ? (alt.pflicht ? "Pflicht" : "optional")
+        : stufenGeaendert ? stufenAlt + " Tage" : alt.name,
+      nachher: pflichtGeaendert ? (neu.pflicht ? "Pflicht" : "optional")
+        : stufenGeaendert ? stufenNeu + " Tage" : neu.name,
+      details: { name: neu.name, kategorie: neu.kategorie, pflicht: !!neu.pflicht,
+        funktionen: neu.voraussetzungFuerFunktionen, warnungTage: neu.warnungTage },
     });
     return neu;
   },
@@ -530,23 +568,140 @@ const kv = {
     // n°158 : le CONTRÔLE d'un document était tracé (dokumentPruefen) et sa
     // SAISIE ne l'était pas — or c'est elle qui porte l'Ablaufdatum, celui qui
     // bloque la planification J-30/J-7.
+    // 05.09.2026, S39 — LE NOM DU FICHIER MÉDICAL FUYAIT PAR LA SAISIE.
+    // Le n°403 range `fname` dans la Personalakte fermée pour qu'il ne se
+    // promène pas, et A13 vérifie déjà que l'OUVERTURE d'un médical ne le
+    // nomme pas. La SAISIE, elle, l'écrivait tel quel au Verlauf : après une
+    // purge (Art. 17, `dokumentEndgueltigLoeschen`), « g25-frei-2025.pdf »
+    // restait donc lisible dans le journal — la pièce détruite, son nom non.
+    // Pour un médical, la ligne dit qu'un fichier EST là, jamais lequel.
+    const medTyp = (S.dokumentTypen || []).find((t) => t.id === neu.typId) || null;
+    const heikel = medTyp ? istMedizinisch(medTyp.kategorie) : false;
     await spure({ aktion: alt ? "dokument_geaendert" : "dokument_erfasst", ref: neu.id,
       vorher: alt ? (alt.ablaufAm || "—") : null, nachher: neu.ablaufAm || "—",
-      details: { mitarbeiterId: neu.mitarbeiterId, typId: neu.typId, fname: sensibel.fname } });
+      details: { mitarbeiterId: neu.mitarbeiterId, typId: neu.typId,
+        fname: heikel ? null : sensibel.fname,
+        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } });
     return { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) };
   },
 
-  async dokumentLoeschen(id) {
+  // ------------------------------------------------------------
+  //  05.09.2026, S39 — LE RETRAIT ÉTAIT ANONYME, ET L'HOMME N'EN SAVAIT RIEN.
+  //
+  //  MESURÉ (S39, « Das Medizinische ist löschbar — und alles andere bleibt ») :
+  //  le RETOUR d'une pièce (`dokumentWiederherstellen`, juste dessous) porte
+  //  depuis le 04.09 ses cinq conditions — rôle, motif, Verlauf nommé, cloche,
+  //  mois clos. Le RETRAIT, lui, n'en portait AUCUNE : sa ligne de Verlauf
+  //  partait sans `akteur` — le journal savait dire qu'un document médical
+  //  avait disparu, jamais PAR QUI — et l'homme dont c'est la pièce n'apprenait
+  //  rien du tout. Le scénario attend « ein medizinisches Dokument wurde
+  //  gelöscht, am 28.09.2026, durch Sabine Reuter » plus une cloche chez lui :
+  //  deux phrases que la maison ne savait pas dire.
+  //
+  //  CE QUI NE CHANGE PAS : le retrait reste une ARCHIVE (`deletedAt`), jamais
+  //  une destruction — la purge est une AUTRE porte, plus haut gardée
+  //  (`dokumentEndgueltigLoeschen`, juste dessous). Et la trace ne nomme JAMAIS
+  //  le fichier ni la note : l'EXISTENCE se trace, le CONTENU jamais (Art. 9
+  //  DSGVO, n°403 — le sensible vit dans la Personalakte, pas au Verlauf).
+  //
+  //  COMPATIBILITÉ : l'ancien appel `dokumentLoeschen(id)` reste vrai. Le
+  //  second argument est optionnel — un appelant qui ne se nomme pas retombe
+  //  sur l'acteur de session (`verlaufAkteur`), et à défaut la ligne dit ce
+  //  qu'elle sait sans inventer un nom.
+  // ------------------------------------------------------------
+  async dokumentLoeschen(id, { akteur = null, grund = "" } = {}) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const altD = S.maDokumente.find((d) => d.id === id) || null;
+    const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    const g = clean(grund);
+    const typ = altD ? (S.dokumentTypen || []).find((t) => t.id === altD.typId) || null : null;
+    const kategorie = typ ? kategorieOderSonstiges(typ.kategorie) : null;
     await sSet(VERWALTUNG_KEY, {
       ...S,
       maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString() } : d)),
     });
-    await spure({ aktion: "dokument_geloescht", ref: id,
+    await spure({ aktion: "dokument_geloescht", akteur: wer, ref: id,
+      ...(g ? { grund: g } : {}),
       vorher: altD ? (altD.ablaufAm || "—") : null, nachher: null,
-      details: altD ? { mitarbeiterId: altD.mitarbeiterId, typId: altD.typId } : null });
+      details: altD ? { mitarbeiterId: altD.mitarbeiterId, typId: altD.typId, kategorie } : null });
+    // ④ LA CLOCHE À CELUI DONT C'EST LA PIÈCE. Elle part à LUI seul (`ma:`),
+    // pas à la Disposition : c'est son dossier. Elle nomme le TYPE — il en est
+    // le porteur, il a le droit de savoir laquelle — et jamais le fichier.
+    if (altD && altD.mitarbeiterId)
+      await melde({ an: "ma:" + altD.mitarbeiterId, typ: "dokument_geloescht",
+        prioritaet: "wichtig", id: "dokument-geloescht:" + id,
+        titel: tt("Dokument aus deiner Personalakte entfernt"),
+        text: [(typ && typ.name) || tt("Dokument"), wer ? `${tt("durch")} ${wer}` : "", g]
+          .filter(Boolean).join(" · "),
+        ziel: { tab: "profil" } });
     return { id };
+  },
+
+  // ------------------------------------------------------------
+  //  05.09.2026, S39 — LA PURGE N'EXISTAIT PAS, ET C'EST UN DROIT.
+  //
+  //  MESURÉ : `dokumentLoeschen` archive (`deletedAt`) et le sensible RESTE —
+  //  `fname` et `dateiId` dorment dans la Personalakte pour toujours. Tant
+  //  qu'il s'agit d'un BÜP retiré par erreur, c'est la bonne doctrine (n°430 :
+  //  rien n'est détruit, tout se relit). Mais le salarié qui demande le retrait
+  //  de sa pièce MÉDICALE exerce un droit (Art. 17 DSGVO) que l'archive ne
+  //  satisfait pas : le nom du fichier médical restait indexé, lisible de qui
+  //  ouvre le magasin. AUCUNE porte ne l'effaçait — le scénario S39 attend
+  //  « 0 occurrence de g25-frei-2025.pdf » et ne pouvait pas l'obtenir.
+  //
+  //  LES CINQ CONDITIONS DU 04.09, PLUS UNE :
+  //   ① rôle habilité (`VERWALTUNG_RUECKWEG_ROLLEN`) — qui peut ramener peut
+  //     détruire, et personne d'autre ;
+  //   ② MOTIF obligatoire — une destruction sans raison écrite n'existe pas ;
+  //   ③ ligne de Verlauf avant → après, NOMMÉE, sans le nom du fichier : la
+  //     trace de l'EXISTENCE survit à la pièce, c'est tout son objet (« la
+  //     disparition sans aucune trace » est une signature d'échec du scénario) ;
+  //   ④ la cloche au porteur, et une à la Verwaltung ;
+  //   ⑤ le verrou du mois CLOS, sur le mois du RETRAIT (`deletedAt`) ;
+  //   ⑥ LE PASSAGE PAR LA CORBEILLE D'ABORD. On ne purge que ce qui est déjà
+  //     archivé : deux gestes, deux décisions, et entre les deux le retour
+  //     reste ouvert. Un seul clic ne détruit rien — et un second clic sur la
+  //     même pièce ne trouve plus rien à détruire (« Dokument nicht gefunden »),
+  //     donc il ne peut pas emporter la voisine.
+  // ------------------------------------------------------------
+  async dokumentEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = S.maDokumente.find((d) => d.id === id) || null;
+    if (!alt) throw new Error("Dokument nicht gefunden");
+    if (!alt.deletedAt)
+      throw new Error("Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte");
+    await monatsWache(alt.deletedAt);
+    const typ = (S.dokumentTypen || []).find((t) => t.id === alt.typId) || null;
+    const kategorie = typ ? kategorieOderSonstiges(typ.kategorie) : null;
+    const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    // Le sensible part AVEC la pièce : fichier, nom de fichier, note de
+    // contrôle. C'est là que vivait `g25-frei-2025.pdf` (n°403).
+    const A = (await akteLesen()) || LEERE_AKTE();
+    const dokumente = { ...(A.dokumente || {}) };
+    const sensibelWeg = !!dokumente[id];
+    delete dokumente[id];
+    await sSet(PERSONALAKTE_KEY, { ...A, dokumente });
+    await sSet(VERWALTUNG_KEY, { ...S,
+      maDokumente: S.maDokumente.filter((d) => d.id !== id) });
+    await spure({ aktion: "dokument_endgueltig_geloescht", akteur: wer, ref: id,
+      vorher: "Papierkorb", nachher: "endgültig gelöscht", grund: g,
+      details: { mitarbeiterId: alt.mitarbeiterId, typId: alt.typId, kategorie,
+        entferntAm: alt.deletedAt, rolle: clean(drole),
+        datei: sensibelWeg ? "entfernt" : "keine" } });
+    if (alt.mitarbeiterId)
+      await melde({ an: "ma:" + alt.mitarbeiterId, typ: "dokument_geloescht",
+        prioritaet: "wichtig", id: "dokument-endgueltig:" + id,
+        titel: tt("Dokument endgültig gelöscht"),
+        text: [(typ && typ.name) || tt("Dokument"), g].filter(Boolean).join(" · "),
+        ziel: { tab: "profil" } });
+    await melde({ an: "dispo:verwaltung", typ: "dokument_geloescht",
+      prioritaet: "normal", id: "dokument-endgueltig-vw:" + id,
+      titel: tt("Dokument endgültig gelöscht"), text: g,
+      ziel: { view: "dokumente" } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { id, endgueltig: true, dateiEntfernt: sensibelWeg };
   },
 
   // ------------------------------------------------------------
@@ -887,10 +1042,32 @@ const kv = {
     });
     // n°158 : une Schulung coûte, et rend le Mitarbeiter non planifiable —
     // c'est une décision, elle appartient au Verlauf comme les autres.
-    await spure({ aktion: alt ? "schulung_geaendert" : "schulung_angelegt",
-      ref: neu.id, vorher: alt ? alt.thema : null, nachher: neu.thema,
+    // 05.09.2026 · S23 — LE PAIEMENT N'EST PAS UNE « MODIFICATION ».
+    // Le bouton « Als bezahlt markieren » (VerwaltungBereich, l.833) repasse
+    // par cette même porte : la ligne de Verlauf disait donc
+    // « Schulung geändert · <thème> → <thème> » — vorher ÉGAL nachher, pas un
+    // mot sur ce qui a bougé, pour 1 240,00 € réglés. Le scénario S23 attend
+    // `schulung_bezahlt` au 25.09, et il a raison : une décision d'argent se
+    // nomme. `vorher/nachher` portent alors le STATUT, la seule chose qui
+    // change ce jour-là.
+    const wirdBezahlt = !!alt && alt.bezahlt !== neu.bezahlt && neu.bezahlt === "bezahlt";
+    await spure({ aktion: !alt ? "schulung_angelegt" : wirdBezahlt ? "schulung_bezahlt" : "schulung_geaendert",
+      ref: neu.id,
+      vorher: !alt ? null : wirdBezahlt ? (alt.bezahlt || "offen") : alt.thema,
+      nachher: wirdBezahlt ? neu.bezahlt : neu.thema,
       details: { thema: neu.thema, von: neu.von, bis: neu.bis, kosten: neu.kosten,
         mitarbeiterId: neu.mitarbeiterId || null } });
+    // 05.09.2026 · S23 — ET ELLE SONNE. Une Schulung ferme des journées à
+    // celui qui la subit : il l'apprend maintenant par sa cloche, dans SA
+    // langue, au lieu de le découvrir le matin sur un chantier où il n'est
+    // plus posé. `ma:*` quand personne n'est nommé (n°425 : « alle » = tout
+    // le monde) — une seule cloche écrite, chaque Mitarbeiter servi.
+    // Aucune condition sur `alt` : la garde de répétition de `sende`
+    // (« réémettre à l'identique n'est pas émettre », 08.08) rend l'entrée
+    // d'origine quand rien du message n'a bougé — passer la fiche à
+    // « bezahlt » ne refait donc sonner personne, tandis qu'une période
+    // DÉPLACÉE, elle, prévient à nouveau : c'est le même fait, changé.
+    await melde(schulungAngekuendigtNotif(neu));
     return neu;
   },
 
@@ -2066,7 +2243,12 @@ const _verwaltungRepositoryRoh = {
       console.warn("[verwaltung] Dokument tables übersprungen — uuid-Mapping fehlt");
     return neu;
   },
-  async dokumentLoeschen(id) { return kv.dokumentLoeschen(id); },
+  // 05.09.2026, S39 — `opts` (akteur, grund) traverse la façade : sans lui, le
+  // nom recueilli à l'écran s'arrêtait ici et la ligne de Verlauf repartait
+  // anonyme (même leçon que `dokumentTypPflichtUmschalten`, hooks.js).
+  async dokumentLoeschen(id, opts) { return kv.dokumentLoeschen(id, opts); },
+  // 05.09.2026, S39 — la purge : ce que la corbeille ne sait pas faire.
+  async dokumentEndgueltigLoeschen(args) { return kv.dokumentEndgueltigLoeschen(args); },
   // 04.09.2026, ronde 7 — le retour de la pièce archivée (dignité + planbar).
   async dokumentWiederherstellen(args) { return kv.dokumentWiederherstellen(args); },
   // Bloc 9 : contrôle des documents + types nommés de la mission.

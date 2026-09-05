@@ -127,8 +127,12 @@ function BelegPruefung({ a, belegPruefen, toast }) {
                    n'avait que celui retenu. C'est pourtant lui qui tranche. */}
               {Array.isArray(t.betraege) && t.betraege.length > 1 &&
                 <span> · {tt("mehrere Beträge")}: {t.betraege.map((x) => euro(x)).join(" / ")}</span>}
+              {/* 05.09.2026, vague PREMIUM — la couleur de « unsicher » etait
+                   ecrite a la main dans le JSX, dans un orange etranger a la
+                   palette (sous le plancher de 4,5:1). Elle porte desormais
+                   son nom et l ambre de la maison, sombre compris. */}
               {t.unsicher && t.unsicher.length > 0 &&
-                <span style={{ color: "#B4530A" }}> · ⚠ {tt("unsicher")}: {t.unsicher.join(", ")}</span>}
+                <span className="kf-unsicher"> · ⚠ {tt("unsicher")}: {t.unsicher.join(", ")}</span>}
             </div>))}
         </div>}
       <div className="kf-lt-akt no-print">
@@ -164,7 +168,10 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
   // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
   // liste recopiée à l'écran : réviser une décision de carburant est un acte
   // de carburant (même lecture que `LeitstandAnfragen`).
-  const darfRevidieren = darfSchreiben("kraftstoff", drole);
+  // 05.09.2026 · S71 — avec la SURCHARGE de la maison : sans troisième
+  // argument, `darfSchreiben` retombe toujours sur la liste standard et le
+  // tableau SCHREIBRECHTE des Stammdaten n'était lu nulle part ici.
+  const darfRevidieren = darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null);
   // La dette posée à la main sur ce Vorschuss, si elle n'est pas déjà reprise.
   const fehlBuchung = a.transaktion
     ? (lt.bewegungen || []).find((b) => b.grund === "storno_vorschuss"
@@ -393,7 +400,8 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                   {b.loeschGrund && <span className="fns">— {b.loeschGrund}</span>}
                 </div>
                 <div className="kf-lt-akt no-print">
-                  <RevisionKnopf darf={darfSchreiben("kraftstoff", drole)} toast={toast}
+                  {/* S71 (05.09) — la surcharge SCHREIBRECHTE, ici aussi. */}
+                  <RevisionKnopf darf={darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null)} toast={toast}
                     label="Tankbeleg wiederherstellen"
                     bestaetigen="Wiederherstellen"
                     titel={tt("Die Belegzeile kommt zurück in die Prüfung — Betrag und Datei unverändert.")}

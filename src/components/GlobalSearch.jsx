@@ -70,7 +70,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
             <button key={i} id={"gs-opt-" + i} role="option" aria-selected={i === aktiv}
               className="team-pill" disabled={!r.view}
               style={{ textAlign: "left", alignItems: "center", cursor: r.view ? "pointer" : "default", opacity: r.view ? 1 : 0.6,
-                outline: i === aktiv ? `2px solid ${C.prim}` : "none", outlineOffset: 1 }}
+                }}
               onMouseEnter={() => setAktiv(i)}
               onClick={() => waehle(r)}>
               <span style={{ fontSize: "var(--fs-2xl)", marginRight: 8 }}>{r.ic}</span>

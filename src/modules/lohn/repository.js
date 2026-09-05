@@ -26,7 +26,7 @@ import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // PERSONNE de la session passe avant le nom de la porte (voir konfigSetzen).
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
-import { monthKey } from "../../lib/dates.js";
+import { monthKey, berlinDatum } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
@@ -35,6 +35,11 @@ import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK } from "./klaerung.js";
 import { lohnRolleFehler } from "./rechte.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
+// 05.09.2026 · S24 — LE PAPIER PÉRIMÉ ARRÊTE L'ARGENT. La règle documentaire
+// vit dans verwaltung/logic.js et y RESTE : la porte l'appelle, elle ne la
+// recopie pas (même refus de duplication que `darfEingeplantWerden`).
+import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
+import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 
 export const LOHN_KONFIG_KEY = "state:lohnkonfig";
 
@@ -137,6 +142,53 @@ export const istFreigegeben = (liste, monat, mitarbeiterId) => {
   return !!(f && f.status === FREIGEGEBEN);
 };
 
+// ============================================================
+//  05.09.2026 · S24 — « UNE FREIGABE ACCORDÉE AVEC LE CADENAS AFFICHÉ »
+//  ÉTAIT POSSIBLE : LE BANDEAU PROMETTAIT, LA PORTE NE TENAIT RIEN.
+//
+//  CE QUI ÉTAIT MESURÉ. Le Lohn-Monat affiche depuis longtemps, au-dessus de
+//  son tableau, « 🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht
+//  kontrolliert) … erst wenn die Verwaltung das Dossier schließt, wird der
+//  Lohn freigegeben » (LohnBereich.jsx). Le bouton « 💶 Lohn freigeben » par
+//  ligne, né la veille (04.09, S24/S40), et `freigeben` ci-dessous ne lisaient
+//  NI les documents NI ce bandeau : le rôle, le mois clos, la double Freigabe,
+//  rien d'autre. La maison avait pourtant déjà tranché — le Lohn-Monat HÉRITÉ
+//  (legacy/App.jsx, audit 06.08 · JOSAN-P1-047) refuse la case « abgerechnet »
+//  d'un homme bloqué, en NOMMANT le document. La porte neuve a oublié la garde
+//  que l'ancienne avait : troisième famille du dépôt — un correctif qui n'a pas
+//  franchi la porte du fichier voisin.
+//
+//  CAHIER §12 (Bloc 4.5), mot pour mot : « document manquant, expiré, invalide
+//  ou non vérifié → ni planification, NI LIBÉRATION DU SALAIRE ». Un texte
+//  rouge n'est pas un verrou.
+//
+//  CE QUE LA GARDE NE FAIT PAS : elle ne retire aucun euro et ne touche pas au
+//  calcul du mois — les heures restent dues, le Brutto reste lisible. Elle
+//  interdit LE GESTE par lequel l'argent part en Lohnbuchhaltung, tant que le
+//  dossier n'est pas fermé. Et REPRENDRE une Freigabe reste toujours permis :
+//  retirer une libération n'est pas en accorder une (même règle qu'au Lohn-Monat
+//  hérité).
+// ============================================================
+
+/** Le motif d'UN document, tel que le refus le nomme — le type, puis son
+ *  état, et la DATE quand il est périmé (doctrine S35 : « le motif dit le
+ *  type ET depuis quand »). */
+export const lohnSperrGrundText = (g) => {
+  const typ = clean(g && g.typName) || tt("Dokument");
+  if (g && g.fehlt) return `${typ} (${tt("fehlt")})`;
+  // Le mot du contrôle vient de `PRUEF_LABEL`, comme partout ailleurs
+  // (VerwaltungBereich.jsx l.130) : « ungueltig » est un CODE, pas une phrase.
+  if (g && g.pruef) return `${typ} (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})`;
+  const bis = g && g.ablaufAm ? " " + berlinDatum(g.ablaufAm) : "";
+  return `${typ} (${tt("abgelaufen")}${bis})`;
+};
+
+/** LA PHRASE DU REFUS — elle nomme l'homme ET le document. Une phrase muette
+ *  (« gesperrt » tout court) ne vaut rien : la sonde `jugeRefusFreigabe`
+ *  (scripts/v10/schirm/proben/_lohn-urteil.mjs) la juge sur ces deux noms. */
+export const lohnDokumentSperrText = (name, gruende) =>
+  `${tt("Lohn-Freigabe gesperrt")}: ${clean(name)} — ${(gruende || []).map(lohnSperrGrundText).join(", ")}`;
+
 const freigabeSpur = (aktion, rec, extra = {}) =>
   logEreignis({ domaene: "lohn", aktion, akteur: extra.akteur,
     ref: freigabeSchluessel(rec.monat, rec.mitarbeiterId),
@@ -153,6 +205,16 @@ const freigabeInvalidiere = () => {
   try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); }
   catch { /* hors React */ }
 };
+
+// ============================================================
+//  05.09.2026 · S07 — LA CLEF DU STUNDENZETTEL REMIS.
+//  Un homme, un mois, et le DOCUMENT (Baustelle ou Büro) : le n°143 en tient
+//  DEUX pour le même mois quand quelqu'un fait les deux, et ils ne doivent
+//  pas se confondre — ni au journal, ni dans la cloche.
+// ============================================================
+export const NACHWEIS_ERZEUGT_PRAEFIX = "nachweis-erzeugt:";
+export const nachweisSchluessel = (monat, mitarbeiterId, bereich = null) =>
+  `${clean(monat)}|${clean(mitarbeiterId)}${clean(bereich) ? "|" + clean(bereich) : ""}`;
 
 const monatZu = async (monat) => {
   if (!clean(monat)) return null;
@@ -182,14 +244,52 @@ const _lohnRepositoryRoh = {
     return `${tt("Der Lohn ist freigegeben")} (${clean(monat)}) — ${tt("erst Freigabe zurücknehmen (mit Grund)")}`;
   },
 
+  /** LE VERROU DOCUMENTAIRE (S24) — la phrase du refus, ou `null`.
+   *
+   *  `stammdaten` vient de l'appelant quand il l'a (l'écran l'a toujours,
+   *  même modèle que `dokumentRegelSetzen`) ; sinon la porte le lit elle-même
+   *  au magasin : une garde qui s'endort quand personne ne lui passe le
+   *  fichier n'est pas une garde. Un homme INCONNU des Stammdaten (ligne
+   *  orpheline, n°S34) ne se juge pas — on ne lui invente pas un dossier.
+   *
+   *  Elle ne JETTE jamais : la lecture des documents est faillible (hors
+   *  ligne, 401), et un magasin muet ne doit pas rendre la paie impossible.
+   *  Il rend la paie NON BLOQUÉE — le bandeau, lui, reste rouge à l'écran. */
+  async dokumentSperre({ mitarbeiterId, stammdaten = null, jetzt = null } = {}) {
+    const id = clean(mitarbeiterId);
+    if (!id) return null;
+    let sd = stammdaten;
+    try { if (!sd) sd = await sGet(STAMMDATEN_KEY, null); }
+    catch { sd = null; }
+    const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && (m.id === id || m.maId === id));
+    if (!ma) return null;
+    let vw;
+    try {
+      const { verwaltungRepository } = await import("../verwaltung/repository.js");
+      vw = await verwaltungRepository.uebersicht();
+    } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
+    const docs = ((vw && vw.maDokumente) || [])
+      .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
+    const p = maPlanbar(docs, (vw && vw.dokumentTypen) || [],
+      funktionenVon(ma, vw && vw.maFunktionen), jetzt || new Date(), sd);
+    if (!p || p.planbar) return null;
+    return lohnDokumentSperrText(ma.name || id, p.gruende);
+  },
+
   /** LIBÉRER la paie d'un homme sur un mois. */
-  async freigeben({ monat, mitarbeiterId, name = null, akteur, drole = null, schreibRechte = null }) {
+  async freigeben({ monat, mitarbeiterId, name = null, akteur, drole = null, schreibRechte = null,
+    stammdaten = null }) {
     const rf = lohnRolleFehler("lohn", drole, schreibRechte);
     if (rf) throw new Error(rf);
     if (!clean(monat)) throw new Error(tt("Monat ist Pflicht"));
     if (!clean(mitarbeiterId)) throw new Error(tt("Mitarbeiter ist Pflicht"));
     const mz = await monatZu(monat);
     if (mz) throw new Error(mz);
+    // Cahier §12 (Bloc 4.5) : « … NI LIBÉRATION DU SALAIRE ». Après le mois
+    // clos, avant l'écriture : le geste refusé ne laisse aucune trace de
+    // Freigabe, aucune cloche, aucun euro parti.
+    const ds = await _lohnRepositoryRoh.dokumentSperre({ mitarbeiterId, stammdaten });
+    if (ds) throw new Error(ds);
     const alle = await _lohnRepositoryRoh.freigaben();
     const k = freigabeSchluessel(monat, mitarbeiterId);
     const alt = alle[k] || null;
@@ -278,6 +378,72 @@ const _lohnRepositoryRoh = {
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     }
     return neu;
+  },
+
+  // ============================================================
+  //  05.09.2026 · S07 « Stundenzettel und AZK » — LE DOCUMENT OFFICIEL
+  //  PARTAIT SANS TRACE ET SANS UN MOT.
+  //
+  //  MESURÉ DANS LE CODE, à la seule porte qui produit le Stundenzettel :
+  //  `NachweisTab` → `nachweisPdfErzeugen(n, …)` → `doc.save(name)`. Le PDF
+  //  tombe dans les téléchargements du Lohnbüro, et c'est TOUT :
+  //   · aucune ligne de Verlauf — alors que le tableau d'impact de S07
+  //     l'exige nommément (« 1 ligne par PDF généré · domaine `lohn` ») et
+  //     que la doctrine n°158 l'exige de tout acte. Le document qui prouve
+  //     les heures d'un homme sortait de la maison sans que rien ne dise qui
+  //     l'avait fait, pour qui, ni quel mois ;
+  //   · aucune cloche — l'homme ne sait pas que sa feuille est prête. S07 :
+  //     « 7 cloches, une par homme · Stundenzettel September bereit, dans la
+  //     langue de chacun ».
+  //
+  //  CE QUE CETTE PORTE NE FAIT PAS. Elle ne fabrique aucun PDF (jsPDF vit
+  //  dans le navigateur, `nachweisPdf.js` reste l'unique autorité) et elle ne
+  //  DÉPOSE rien dans la Personalakte : ce dépôt-là exige un Dokumenttyp
+  //  « Stundenzettel » et une décision sur l'étagère où le document d'argent
+  //  d'un homme se range — la maison tranche, pas ce module (rendu en `offen`).
+  //  Elle enregistre le FAIT, et elle prévient l'intéressé.
+  //
+  //  BORD (2) DU SCÉNARIO — « génération relancée (double clic) : 7 fichiers,
+  //  pas 14 ». L'`id` de la cloche est DÉTERMINISTE (`monat|maId|bereich`) :
+  //  regénérer REMPLACE l'avis, il ne s'empile pas. La ligne de Verlauf, elle,
+  //  s'écrit à chaque fois — un second document remis EST un second acte, et
+  //  un journal append-only ne se dédoublonne pas (n°158).
+  //
+  //  Best-effort des deux côtés : ni la trace ni la cloche ne défont un PDF
+  //  déjà remis (n°119 — le témoin part APRÈS le fait, son échec n'annule pas
+  //  le fait). Aucune garde de rôle n'entre ici : imprimer sa feuille d'heures
+  //  est déjà ce que l'écran autorise, et refuser ici retirerait en silence un
+  //  bouton qui marche aujourd'hui.
+  // ============================================================
+  async nachweisErzeugt({ monat, mitarbeiterId, name = null, bereich = null,
+    datei = null, akteur = null } = {}) {
+    const m = clean(monat);
+    const id = clean(mitarbeiterId);
+    if (!m) throw new Error(tt("Monat ist Pflicht"));
+    if (!id) throw new Error(tt("Mitarbeiter ist Pflicht"));
+    const b = clean(bereich) || null;
+    const schluessel = nachweisSchluessel(m, id, b);
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "nachweis_erzeugt",
+        akteur: akteur || undefined, ref: schluessel,
+        vorher: null, nachher: clean(datei) || m,
+        details: { monat: m, mitarbeiterId: id, name: clean(name) || null,
+          bereich: b, datei: clean(datei) || null } });
+    } catch (e) { console.warn("[lohn-nachweis] Spur", e); }
+    await freigabeMelde({
+      an: "ma:" + id, typ: "nachweis_erzeugt", prioritaet: "info",
+      id: NACHWEIS_ERZEUGT_PRAEFIX + schluessel,
+      titel: "Stundenzettel bereit",
+      // Retombée allemande plate (push, exports) — et les MORCEAUX à côté,
+      // pour que Marek la lise en polonais et Hasan en turc (n°163). Le mois
+      // reste un CHIFFRE : il ne se traduit pas, il se recopie.
+      text: `Stundenzettel ${m} bereit`,
+      textTeile: [{ t: "Stundenzettel" }, { v: m },
+        ...(b === "buero" ? [{ v: "· Büro" }] : b === "baustelle" ? [{ v: "· Baustelle" }] : []),
+        { t: "bereit" }],
+      ziel: { tab: "stunden" },
+    });
+    return { schluessel, monat: m, mitarbeiterId: id, bereich: b };
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

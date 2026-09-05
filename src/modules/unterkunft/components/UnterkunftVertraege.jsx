@@ -186,8 +186,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
             const deadline = kuendigungsDeadline(v);
             const beendet = (v.status || "Aktiv") === "Beendet";
             const eigene = zahlungen.filter((z) => z.vertragId === v.id);
+            // 05.09.2026 : l'opacité était posée à la main. La maison a sa
+            // graphie nommée pour « rangé, encore lisible » — la même que
+            // `.drow.dim`, en version carte.
             return (
-              <div key={v.id} className="uk-karte" style={beendet ? { opacity: 0.65 } : undefined}>
+              <div key={v.id} className={"uk-karte" + (beendet ? " uk-karte-dim" : "")}>
                 <div className="uk-kopf">
                   {/* n°328 : la carte et la boîte lisent la MÊME autorité —
                       deux façons de nommer la même chose finissent par
@@ -210,7 +213,12 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 {/* ---- §5D : l'échéancier de CE contrat ---- */}
                 {eigene.length > 0 &&
                   <div className="table-scroll" style={{ marginTop: 8 }}>
-                    <table className="tbl"><thead><tr>
+                    {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — SIX
+                        COLONNES DONT QUATRE GESTES D'ARGENT. Sous 620 px
+                        l'echeance devient une carte par mois
+                        (`.tbl-karten`), chaque montant nomme par son
+                        `data-label` ; au bureau le tableau ne bouge pas. */}
+                    <table className="tbl tbl-karten"><thead><tr>
                       <th>{tt("Monat")}</th><th className="r">{tt("Soll")}</th><th className="r">{tt("Ist")}</th>
                       <th className="r">{tt("Differenz")}</th><th>{tt("Stand")}</th><th className="no-print" />
                     </tr></thead><tbody>
@@ -218,12 +226,17 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                         const status = zahlungStatus(z, heute());
                         return (
                           <tr key={z.id}>
-                            <td className="tnum">{z.monat || z.faelligAm}</td>
-                            <td className="r tnum">{euro(+z.betragSoll || 0)}</td>
-                            <td className="r tnum">{+z.betragIst ? euro(+z.betragIst) : "—"}</td>
-                            <td className="r tnum">{zahlungDifferenz(z) !== 0 ? euro(zahlungDifferenz(z)) : "—"}</td>
-                            <td><span className={"wchip " + (Z_FARBE[status] || "slate")}>{tt(status)}</span></td>
-                            <td className="no-print" style={{ whiteSpace: "nowrap" }}>
+                            <td className="tnum" data-label={tt("Monat")}>{z.monat || z.faelligAm}</td>
+                            <td className="r tnum" data-label={tt("Soll")}>{euro(+z.betragSoll || 0)}</td>
+                            <td className="r tnum" data-label={tt("Ist")}>{+z.betragIst ? euro(+z.betragIst) : "—"}</td>
+                            <td className="r tnum" data-label={tt("Differenz")}>{zahlungDifferenz(z) !== 0 ? euro(zahlungDifferenz(z)) : "—"}</td>
+                            <td data-label={tt("Stand")}><span className={"wchip " + (Z_FARBE[status] || "slate")}>{tt(status)}</span></td>
+                            {/* 05.09.2026 : le `white-space:nowrap` pose a la
+                                main tenait les quatre gestes sur une ligne
+                                infinie — a 360 px la carte debordait par la
+                                droite. La classe de la maison garde la ligne
+                                au bureau et la laisse replier au pouce. */}
+                            <td className="no-print uk-zplan-akt">
                               {/* 02.09.2026, agents (R13) : le bouton n'était caché que sur
                                   « Bezahlt ». Or « In Klärung » est une DÉCISION qui prime sur
                                   les montants : un mois soldé au centime gardait sa boîte
@@ -272,7 +285,10 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 </div>
               </div>);
           })}
-          {!vertraege.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch kein Vertrag hinterlegt.")}</div>}
+          {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
+          {!vertraege.length && <div className="empty uk-empty">
+            <span className="empty-ic" aria-hidden="true">📄</span>
+            {tt("Noch kein Vertrag hinterlegt.")}</div>}
 
           {/* ---- Neuer Vertrag ---- */}
           {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>

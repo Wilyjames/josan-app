@@ -168,9 +168,17 @@ export default function DatencenterView({ data, toast, drole = "" }) {
               portée réellement affichée. */}
           <span className="sec-t">{tt("DATENCENTER")} ({dz.meine.length})</span>
           <span className="grow" />
-          <button className="btn-ghost sm no-print" onClick={() => setOrdnen((v) => !v)}>
+          {/* 05.09.2026, premium — DEUX BASCULES QUI NE DISAIENT PAS QU ELLES
+              ETAIENT ENFONCEES. `.fp-typ-on` n'est peint dans la feuille que
+              sous un parent `.fp-typ` (styles.js) — que ces boutons n'ont
+              jamais eu : le Papierkorb ouvert avait exactement l'air du
+              Papierkorb fermé. `.dz-kopf` est l'ancre qui manquait, et
+              `aria-pressed` dit la même chose au lecteur d'écran. */}
+          <button className={"btn-ghost sm no-print dz-kopf" + (ordnen ? " fp-typ-on" : "")}
+            aria-pressed={ordnen} onClick={() => setOrdnen((v) => !v)}>
             ⇅ {tt("Kategorien ordnen")}</button>
-          <button className={"btn-ghost sm no-print" + (dz.papierkorb ? " fp-typ-on" : "")}
+          <button className={"btn-ghost sm no-print dz-kopf" + (dz.papierkorb ? " fp-typ-on" : "")}
+            aria-pressed={!!dz.papierkorb}
             onClick={() => dz.setPapierkorb(!dz.papierkorb)}>
             🗑 {tt("Papierkorb")}{dz.imPapierkorb ? ` (${dz.imPapierkorb})` : ""}</button>
         </div>
@@ -179,7 +187,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
 
           {/* Posteingang : Bearbeitungsstand — Konzept aus dem früheren
               „Eingang", der hier aufgegangen ist. */}
-          <div className="kpis" style={{ marginTop: 10 }}>
+          <div className="kpis vw-abstand">
             <div className="kpi"><div className="ka" style={{ background: C.blue }} />
               <div className="kpi-row"><div className="kv">{dz.bilanz.neu}</div></div>
               <div className="kl">{tt("Neu")}</div></div>
@@ -194,18 +202,27 @@ export default function DatencenterView({ data, toast, drole = "" }) {
               <div className="kl">{tt("Archiviert")}</div></div>
           </div>
 
-          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+          {/* 05.09.2026, premium — LES TROIS BARRES DU CENTRE (portée,
+              recherche, catégories) portaient chacune leur repli et leur
+              gouttière en dur, avec trois valeurs différentes. Elles passent
+              par une seule classe (`.dz-leiste`) : même cadence, gouttière de
+              l'échelle, et au pouce des boutons qui se répartissent la ligne
+              au lieu de se serrer. `.kf-lt-akt` porte déjà le repli. */}
+          <div className="kf-lt-akt dz-leiste no-print">
             <button className={"btn-ghost sm" + (dz.nurMeine ? " fp-typ-on" : "")}
+              aria-pressed={!!dz.nurMeine}
               onClick={() => dz.setNurMeine(true)}>📥 {tt("Mein Bereich")}</button>
             <button className={"btn-ghost sm" + (dz.nurMeine ? "" : " fp-typ-on")}
+              aria-pressed={!dz.nurMeine}
               onClick={() => dz.setNurMeine(false)}>🗄 {tt("Ganzes Haus")}</button>
             <button className={"btn-ghost sm" + (dz.nurOffen ? " fp-typ-on" : "")}
+              aria-pressed={!!dz.nurOffen}
               onClick={() => dz.setNurOffen(!dz.nurOffen)}>
               ● {tt("Nur unerledigte")}{dz.bilanz.offen ? ` (${dz.bilanz.offen})` : ""}</button>
           </div>
 
           {/* Recherche + tri */}
-          <div className="kf-lt-akt no-print" style={{ marginTop: 10, flexWrap: "wrap", gap: 6 }}>
+          <div className="kf-lt-akt dz-leiste no-print">
             {/* 04.09.2026, audit des champs (R7) — `.inp.search` existe depuis
                 toujours (styles.js:83) et n'était utilisée nulle part : trois
                 écrans réinventaient chacun leur largeur. Le champ de recherche
@@ -225,7 +242,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
 
           {/* Réordonnancement des catégories */}
           {ordnen &&
-            <div className="ln-panel" style={{ marginTop: 8 }}>
+            <div className="ln-panel vw-abstand">
               <div className="ln-panel-t">⇅ {tt("Reihenfolge der Kategorien")}</div>
               {reihenfolge.map((id, i) => (
                 <div key={id} className="drow fns">
@@ -239,23 +256,41 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             </div>}
 
           {/* Filtres par catégorie (comptés) */}
-          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+          <div className="kf-lt-akt dz-leiste no-print">
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
+              aria-pressed={!dz.kategorie}
               onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>
             {reihenfolge.filter((id) => dz.zaehler[id]).map((id) => (
               <button key={id} className={"btn-ghost sm" + (dz.kategorie === id ? " fp-typ-on" : "")}
+                aria-pressed={dz.kategorie === id}
                 onClick={() => dz.setKategorie(dz.kategorie === id ? null : id)}>
                 {katMeta(id).ic} {tt(katMeta(id).label)} ({dz.zaehler[id]})</button>
             ))}
           </div>
 
-          {dz.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+          {/* 05.09.2026, premium — le centre charge une LISTE : sa forme est
+              connue d'avance, donc elle s'annonce en squelette (trois barres
+              de largeurs différentes) et non par une phrase seule. Le mot part
+              au lecteur d'écran, avec la même clef qu'avant. */}
+          {dz.laedt &&
+            <div className="vw-skel" aria-busy="true" aria-label={tt("Wird geladen …")}>
+              <div className="skel-karte">
+                <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+              </div>
+              <div className="skel-karte">
+                <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+              </div>
+            </div>}
           {/* Trois vides différents, trois phrases différentes. Dire « rien ne
               correspond à la recherche » à un profil dont le domaine est
               simplement vide l'envoie chercher une faute de frappe qui
-              n'existe pas — alors qu'il lui suffit d'ouvrir le reste. */}
+              n'existe pas — alors qu'il lui suffit d'ouvrir le reste.
+              05.09.2026, premium : les trois phrases sont les mêmes ; ce qui
+              change, c'est leur FORME — un état vide écrit (cadre pointillé,
+              icône, respiration) au lieu d'un bandeau d'aide. */}
           {!dz.laedt && !dz.sichtbar.length &&
-            <div className="hint" style={{ marginTop: 10 }}>
+            <div className="empty vw-leer">
+              <span className="empty-ic">🗄</span>
               {!dz.alle.length ? tt("Noch keine Dokumente vorhanden.")
                 : !dz.meine.length ? (
                   <>{tt("In deinem Bereich liegt nichts.")}{" "}
@@ -405,11 +440,14 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                 {katMeta(ansicht.dok.kategorie).ic} {tt(katMeta(ansicht.dok.kategorie).label)}
                 {ansicht.dok.bezug ? ` · ${ansicht.dok.bezug}` : ""} · {datumLabel(ansicht.dok.datum)}
               </div>
+              {/* 05.09.2026, premium — l'aperçu portait sa mesure et son rayon
+                  en dur (8 px, hors des trois rayons de la maison) et, sur un
+                  téléphone couché, 60 vh de PDF ne laissaient plus voir les
+                  boutons. Les deux vues prennent une classe : rayon --r-s,
+                  bord de la palette, et une hauteur qui s'ouvre en svh. */}
               {/^data:image\//.test(ansicht.datei.data || "")
-                ? <img src={ansicht.datei.data} alt={ansicht.dok.name}
-                    style={{ maxWidth: "100%", maxHeight: "60vh", borderRadius: 8 }} />
-                : <object data={ansicht.datei.data} type="application/pdf"
-                    style={{ width: "100%", height: "60vh", borderRadius: 8 }}>
+                ? <img className="dz-vorschau" src={ansicht.datei.data} alt={ansicht.dok.name} />
+                : <object className="dz-vorschau-pdf" data={ansicht.datei.data} type="application/pdf">
                     <div className="hint">{tt("Vorschau nicht möglich — bitte herunterladen.")}</div>
                   </object>}
               <div className="m-actions">

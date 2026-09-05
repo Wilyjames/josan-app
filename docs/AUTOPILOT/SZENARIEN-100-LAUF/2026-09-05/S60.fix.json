@@ -1,0 +1,50 @@
+{
+  "nr": "S60",
+  "rolle": "CORRECTEUR (Opus) — MAISON, 05.09.2026",
+  "repariert": [
+    {
+      "was": "LE CRASH REEL. `TypeError: Cannot read properties of undefined (reading 'uhrzeit')` — mesure a l'ecran par trois mesureurs (S60 sous Teamleiter vers PLANUNG > Baustellen-Postfach ; S07 et S08 a la saisie des noms dans le Kasten). Cause trouvee : `emptyBlock()` PROMET sept cases de jour par bloc et toute la maison lit `b.days[d]` de 0 a 6 SANS GARDE (App.jsx setTitle l.4139/4162, renderKasten l.4852, l.4778, l.9136, excel.js l.154, blockDays), mais `unpackWeek` restituait exactement la LONGUEUR STOCKEE : un bloc ecrit avec trois jours (semis, import ancien, ecriture hors repository) revenait avec trois cases, et le premier lecteur qui atteignait le jeudi tombait. Repare a la source : la relecture COMPLETE `days` et `titles` a sept (jamais elle ne tronque — une case en trop reste une donnee).",
+      "wo": "src/lib/woche.js — nouvel export `leererTag()`, helper `sieben()`, `unpackWeek` (days + titles), `emptyBlock` reutilise `leererTag` (une seule autorite pour la forme vide)",
+      "beweis": "src/lib/__tests__/agenten-szenario-s60-die-woche-mit-fuenf-kaesten.test.js ①②③④⑥ — ④ rejoue LA BOUCLE EXACTE de setTitle (`for d=0..6 : b.days[d].uhrzeit`) sur un bloc stocke a trois jours ; ③ prouve que compléter la FORME n'invente aucun Einsatz (weekEinsaetze rend toujours [0]) ; ⑤ garde l'invariant « aller-retour sans perte » ; ⑥ garde qu'une 9e case stockee n'est pas coupee. 7 fichiers de bancs voisins verts (woche, planung, n326, n400, planspur, vortag)."
+    },
+    {
+      "was": "POURQUOI TOUTE L'APP MOURAIT, ET PAS SEULEMENT L'ECRAN. Les ecrans charges a la demande sont proteges (`faul()` → `Grenze`, src/components/FaulerBildschirm.jsx) — un crash dans BaustellenPostfach aurait affiche « Dieser Bereich konnte nicht geladen werden » et laisse l'app debout. Le mesureur a vu l'inverse (plus un groupe de menu, plus de « Profil wechseln », 13 lectures en cascade) : l'exception naissait donc HORS de la barriere, dans le SHELL — `Cockpit` (App.jsx l.2720 et l.2763) appelle `blockDays(week)` a chaque rendu. `blockDays` etait le seul lecteur de la famille encore totalement nu (`week.blocks.forEach`, `b.days[d].uhrzeit`, `b.titles[d]`) la ou son voisin `weekEinsaetze` porte deja la garde depuis le 08.08. Ceinture posee, meme style que le voisin.",
+      "wo": "src/lib/woche.js — `blockDays` : `(week.blocks||[])`, `if(!b)return`, `const D=(b.days&&b.days[d])||{}`, `const T=(b.titles)||[]`",
+      "beweis": "meme banc ⑦⑧⑨ — ⑦ un bloc a UNE case se lit au lieu de tomber et rend son `kritisch` (le drapeau que le Cockpit affiche) ; ⑧ `blocks` absent, bloc nul, `days`/`titles` manquants ne tuent plus le rendu ; ⑨ un bloc sans titre rend le tiret cadratin, pas une exception."
+    },
+    {
+      "was": "LE SELECTEUR DE SEMAINE N'AVAIT PAS DE NOM — c'est la 2e rouge (« chevron de semaine sans texte accessible pour cet instrument », KW38 jamais atteinte, l'ecran restant sur KW37). Trois commandes dont le seul libelle etait un guillemet typographique (‹ / ›) et une liste deroulante sans etiquette : ni un lecteur d'ecran, ni un instrument, ni personne ne pouvait les nommer. Le geste ne change pas — il se NOMME.",
+      "wo": "src/legacy/App.jsx — `WeekPicker` (l.1631-1645) : `aria-label`+`title` tt(\"Vorherige Woche\") / tt(\"Nächste Woche\") sur les deux boutons, tt(\"Woche wählen\") sur le `<select>`",
+      "beweis": "npx eslint src/legacy/App.jsx — propre. Les trois chaines manquent aux cinq langues : rendues dans i18n_manquant (le correcteur n'edite pas src/i18n*.js)."
+    }
+  ],
+  "offen": [
+    "LE SHELL N'A PAS DE BARRIERE. `faul()` protege chaque ecran charge a la demande, mais le contenu du shell (menu, Cockpit, WeekPicker) n'a aucune `Grenze` : le 05.09, UNE exception nee dans `blockDays` a demonte la racine React et coute 13 lectures de scenario, pas une. Les deux causes du jour sont bouchees, mais la classe reste ouverte. Poser une `Grenze` autour du contenu du shell est une decision de fond (elle masquerait aussi de vrais defauts au lieu de les faire crier) : je ne tranche pas, Wilfrid tranche. Chiffre a l'appui : 1 exception = 13 cellules du tableau d'impact perdues sur un seul scenario.",
+    "MEME FAMILLE, AUTRE CHAMP : ~20 lectures `p.perDay[d]` non gardees dans src/legacy/App.jsx (l.2934, 3227, 3260, 3298, 3305, 3728, 3786, 3944, 4714, 4762 …), dont plusieurs `Object.assign(...perDay[d], …)` qui leveraient « Cannot convert undefined to object ». Le stockage restitue `perDay` a sa longueur exacte (doctrine « la relecture ne doit rien inventer », woche.js l.224-227) : une ligne de personne stockee a 2 cellules tombe au mercredi. AUCUNE de ces lectures n'a ete mesuree a l'ecran le 05.09 — je ne repare pas ce qu'aucun ecran n'a montre, et je ne touche pas a la doctrine de round-trip sans ordre. A mesurer, puis a trancher.",
+    "LES CELLULES NON LUES DE S60 restent a mesurer, et le chemin est maintenant libre : 20 Schichten KW38 (16 Erfolgreich + 4 Ausfall bezahlt), 0 non confirme au 14.09, Praesenz anwesend x16, materiel 11 sortis / 10 rendus / 1 au radar, -412 de 84 494 a 84 731 (237 km, 4 photos), 4 trajets x 83,6 km + 1 storno, 80,00 € verses / 64,20 € justifies / 15,80 € dus, 900,00 € + 700,00 € = 1 600,00 €, 9 fichiers au Postfach sans doublon, LN akzeptiert 14.-18.09, -15,80 € en Lohnart 2000, >= 45 lignes de Verlauf. Aucune de ces valeurs n'a ete lue : elles ne sont ni vertes ni rouges."
+  ],
+  "faux_rouges": [
+    {
+      "was": "« bouton Woche bestätigen introuvable »",
+      "verdict": "FAUX ROUGE de localisation — le bouton EXISTE : « ✓✓ Ganze Woche bestätigen », src/modules/bestaetigung/components/GanzeWocheLeiste.jsx l.42, rendu par App.jsx l.12214 dans la vue MITARBEITER (Bestätigungen), et seulement quand au moins DEUX Schichten attendent une reponse (`anzahl >= 2`, l.20-21). Le mesureur l'a cherche sur `plan` sous Einsatzleitung : mauvais ecran, mauvais role — et de toute facon KW38 ne portait aucune Schicht a confirmer. Rien a reparer dans l'app. La vraie cause de l'echec (KW38 inatteignable) est reparee ci-dessus."
+    },
+    {
+      "was": "« 13 lectures suivantes en echec » comptees comme defauts",
+      "verdict": "le mesureur l'a lui-meme dit et il a eu raison : UNE cause, pas treize. Elles ne sont ni des defauts ni des cellules lues — elles restent NON LUES (voir offen)."
+    }
+  ],
+  "fichiers": [
+    "src/lib/woche.js",
+    "src/legacy/App.jsx",
+    "src/lib/__tests__/agenten-szenario-s60-die-woche-mit-fuenf-kaesten.test.js"
+  ],
+  "tests_verts": true,
+  "tests_details": "npx vitest run src/lib/__tests__ src/data/__tests__ src/modules/dateien --no-file-parallelism → 141 fichiers, 1778 tests, 1776 verts. Les 2 rouges sont ETRANGERS et TEXTUELS (ils lisent le TEXTE de sources qu'un autre correcteur a touchees cette nuit) : src/lib/__tests__/agenten-zeit-anzeige-der-zeit.test.js (lit src/modules/diagnose/components/DiagnoseView.jsx) et src/lib/__tests__/n136-bezug-nennt-son-sujet.test.js (lit src/modules/verlauf/components/VerlaufView.jsx). Je n'ai touche ni l'un ni l'autre et je ne les desarme pas. Mon banc + les 7 voisins de la forme de semaine : verts. npx eslint src/lib/woche.js, mon banc, src/legacy/App.jsx : propres.",
+  "i18n_manquant": [
+    { "de": "Vorherige Woche", "fr": "Semaine précédente", "en": "Previous week", "tr": "Önceki hafta", "pl": "Poprzedni tydzień", "ro": "Săptămâna precedentă" },
+    { "de": "Nächste Woche", "fr": "Semaine suivante", "en": "Next week", "tr": "Sonraki hafta", "pl": "Następny tydzień", "ro": "Săptămâna următoare" },
+    { "de": "Woche wählen", "fr": "Choisir la semaine", "en": "Select week", "tr": "Hafta seç", "pl": "Wybierz tydzień", "ro": "Alege săptămâna" }
+  ],
+  "css_manquant": [],
+  "notes": "Trois rouges au rendu du mesureur, trois sorts differents. ① Le crash est REEL, sa cause est trouvee et bouchee aux DEUX bouts (bretelle : la relecture rend la forme que la maison promet ; ceinture : le seul lecteur du shell qui etait encore nu porte la garde de son voisin). Le meme message avait ete mesure a l'ecran par S07 et S08 sur un autre geste (saisie des noms dans le Kasten, ecriture qui ne persistait pas) : c'est la MEME cause, ces deux scenarios devraient repasser. ② La 2e rouge etait moitie faux rouge (le bouton existe, ailleurs) et moitie vrai defaut (le selecteur de semaine n'avait aucun nom accessible — repare). ③ La 3e rouge n'est pas un defaut de l'app : c'est une mesure qui n'a pas eu lieu, elle reste ouverte avec ses chiffres. Aucun changement d'i18n, de styles, de migration, de package.json, aucun git, aucun deploiement, aucun --produktion. La Globale Demo n'a pas ete touchee. Aucun objet cree dans la base : le correcteur n'a pas joue a l'ecran."
+}

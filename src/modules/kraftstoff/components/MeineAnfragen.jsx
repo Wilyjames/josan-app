@@ -345,9 +345,17 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       ))}
 
       {/* ---- Mes demandes ---- */}
-      {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+      {/* 05.09.2026, vague PREMIUM — squelette pendant que les demandes
+          arrivent, et l etat vide porte sa forme (icone au-dessus du mot,
+          langue de design §7). Le texte et sa clef ne bougent pas. */}
+      {laedt && <div className="kf-laden" role="status">
+        <span className="kf-laden-t">{tt("Wird geladen …")}</span>
+        <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+      </div>}
       {!laedt && !anfragen.length &&
-        <div className="empty">{tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div>}
+        <div className="empty">
+          <span className="empty-ic">⛽</span>
+          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div>}
       {anfragen.map((a) => {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);

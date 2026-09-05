@@ -72,17 +72,17 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
     !Number.isFinite(Number(String(werte[k]).replace(",", "."))));
 
   return (
-    <div className="geld-banner no-print reihe" id="barem-editor"
-      style={{ border: "2px solid #B0893C" }}>
+    <div className="geld-banner no-print reihe gb-fokus gb-gold" id="barem-editor"
+      >
       <b>{tt("Eigenes Barème")}</b>
-      <span className="fns" style={{ color: "#555", flexBasis: "100%" }}>
+      <span className="fns gb-note" style={{ flexBasis: "100%" }}>
         {tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}
       </span>
 
       {GEWICHT_SCHLUESSEL.map((k) => (
         <label key={k} className="fns"
           style={{ display: "flex", alignItems: "center", gap: 4 }}>
-          <span style={{ color: "#555" }}>{tt(LABEL[k] || k)}</span>
+          <span className="gb-note">{tt(LABEL[k] || k)}</span>
           {/* Audit des champs 04.09.2026 — `num` (alignement à droite,
               chiffres tabulaires : un « − » ne saute plus d'une ligne à
               l'autre) et `w-menge` (largeur nommée en ch) remplacent la
@@ -95,7 +95,7 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
 
       <span style={{ flexBasis: "100%", height: 0 }}/>
       <label className="fns" style={{ display: "flex", alignItems: "center", gap: 4, flexGrow: 1 }}>
-        <span style={{ color: "#555" }}>{tt("Einfügen")}</span>
+        <span className="gb-note">{tt("Einfügen")}</span>
         <input className="inp" type="text" style={{ flexGrow: 1 }}
           placeholder={'{"satz": -2, "darfEingeplantWerden": 5}'}
           value={einfuegen}
@@ -138,7 +138,7 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
       <button className="linkbtn" disabled={ungueltig.length > 0}
         onClick={() => onSpeichern(pruefung.gewichte)}>{tt("Speichern")}</button>
       <button className="linkbtn" onClick={onAbbrechen}>{tt("Abbrechen")}</button>
-      {wer ? <span className="fns" style={{ color: "#777" }}>{wer}</span> : null}
+      {wer ? <span className="fns gb-note">{wer}</span> : null}
     </div>
   );
 }

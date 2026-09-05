@@ -281,8 +281,8 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   }
 
   return (
-    <div className="geld-banner no-print reihe" id="saat-panel"
-      style={{ border: "2px dashed #A2332F" }}>
+    <div className="geld-banner no-print reihe gb-fokus gb-rot gb-saat" id="saat-panel"
+      >
       <b style={{ color: "#A2332F" }}>{tt("🌱 SAAT")}</b>
       <span className="fns" style={{ color: "#A2332F" }}>
         {tt("Prüfdaten, alle mit Präfix")} {P} {tt("— nur zum Testen, danach löschen.")}
@@ -305,7 +305,7 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
         {laeuft === "purge" ? "…" : tt("Purgieren")}
       </button>
       {bericht.length > 0 && (
-        <div style={{ flexBasis: "100%", fontSize: "var(--fs-xxs)", color: "#555" }}>
+        <div className="gb-note" style={{ flexBasis: "100%", fontSize: "var(--fs-xxs)" }}>
           {bericht.map((z, i) => <div key={i}>· {z}</div>)}
         </div>
       )}

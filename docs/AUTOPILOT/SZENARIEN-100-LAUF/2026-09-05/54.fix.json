@@ -1,0 +1,70 @@
+{
+  "nr": "S54",
+  "titre": "Teilzahlung, Restsoll und das „je Kopf\" ohne Nenner — correction",
+  "correcteur": "Opus, 2026-09-05",
+  "repariert": [
+    {
+      "was": "La boîte d'encaissement de la CARTE proposait le loyer ENTIER après un versement partiel — la signature d'échec nommée par S54 (« le second formulaire repropose 1 600,00 € »). Le remède du 02.09 (R13, `zahlungVorgabe`) n'avait été posé que sur la boîte des Verträge ; la seconde boîte, sur UnterkunftHaeuser, proposait `u.kostenMonat` quoi qu'on ait déjà versé. 900,00 € encaissés sur 1 600,00 € et l'écran reproposait 1 600,00 € : 2 500,00 € pour un loyer de 1 600,00 €.",
+      "wo": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx (bouton « 💶 Zahlung erfassen » et champ Monat du formulaire) + src/modules/unterkunft/logic.js (`restMieteFuerMonat`)",
+      "beweis": "agenten-szenario-s54-teilzahlung-restsoll-auf-der-hauskarte.test.js — « 900,00 € versés, la boîte propose 700,00 € » ; « le solde versé — la boîte propose 0, pas le loyer entier » (pas de `||` : R13 a montré qu'il confond « rien à payer » et « pas de valeur ») ; KETTE sur la source : `betrag: String(restMieteFuerMonat(u, m, zahlungen, vertraege))` et l'absence de `betrag: u.kostenMonat || \"\"`."
+    },
+    {
+      "was": "Le champ Betrag ne suivait pas le MOIS choisi : changer le mois du formulaire laissait le reste d'un autre mois dans le champ.",
+      "wo": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx, input type=month du formulaire de paiement",
+      "beweis": "KETTE : `betrag: String(restMieteFuerMonat(u, e.target.value, zahlungen, vertraege))` dans le onChange du mois."
+    },
+    {
+      "was": "ARGENT ENCAISSÉ QUE PLUS AUCUN COMPTEUR NE LIT. La carte écrivait TOUJOURS par la porte legacy (`unterkunftRepository.zahlungErfassen`). Or `zahlungsStand` ignore un paiement legacy posé sur un mois déjà tenu par une échéance §5D (« ce serait un doublon ») : les 900,00 € faisaient une pastille et une ligne au Verlauf, pendant que le tableau juste au-dessous continuait d'annoncer le mois OFFEN au Soll entier — donc un second versement du même loyer. Le geste ne change pas, sa porte oui : quand une échéance tient le mois, le versement entre par elle (`unterkunftZahlungRepository.erfassen`, qui AJOUTE — acompte = Teilbezahlt, solde = Bezahlt). Sans échéance, la porte legacy reste : une maison sans plan doit pouvoir encaisser.",
+      "wo": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx (`zahlungSpeichern`) + src/modules/unterkunft/logic.js (`faelligkeitFuerMonat`)",
+      "beweis": "agenten-szenario-s54-… — « LE FAIT : un versement legacy sur un mois tenu par une échéance ne compte pas » (ist = 0, status = offen, doctrine épinglée telle quelle) ; « faelligkeitFuerMonat nomme l'échéance qui tient le mois » ; KETTE : `if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id, …)` avec la porte legacy conservée en `else`."
+    },
+    {
+      "was": "SONDE — le geste ne nommait pas son mois. `clicSurCarte(… /💶|erfassen/)` cliquait le PREMIER bouton 💶 de la carte, donc la première ligne encore ouverte (2026-06), pendant que le scénario nomme le loyer de SEPTEMBRE. Ajout de `clicSurLigneMois` / `ligneMois` : le clic et toutes les relectures (avant, après 900, après le solde, après F5) portent la ligne <tr> dont la première cellule dit 2026-09.",
+      "wo": "scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie3.schirm.mjs",
+      "beweis": "node --check + eslint verts ; la sonde lit désormais `ligneMois(page, \"P-UK-HAUS-LINDEN\", \"2026-09\")` au lieu du corps entier de la page."
+    },
+    {
+      "was": "SONDE — le sol ne couvrait pas aujourd'hui. Les 5 têtes étaient logées du 14 au 30.09 alors que « aujourd'hui » côté app est le 05.09 : `koepfeAm(u, heute())` comptait 0 tête et la carte affichait « — » À BON DROIT. Le KPI de 320,00 € n'était donc pas lisible — faute de sol, pas faute d'écran. Le séjour part désormais du 01.09.",
+      "wo": "scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie3.schirm.mjs (Einquartieren P-KETTE-S54-1..5)",
+      "beweis": "`\"von\": \"2026-09-01\", \"bis\": \"2026-09-30\"` — la période couvre le jour de la mesure."
+    },
+    {
+      "was": "SONDE — le « je Kopf » d'UNE maison se lit sur SA carte, pas sur une tuile globale. La sonde cherchait « 320,00 € » dans le corps entier de l'Übersicht ; le ratio par maison est rendu sur la pastille bleue de UnterkunftHaeuser (`1 600,00 €/Monat · 320,00 € je Kopf`), avec la règle du dénominateur. La lecture a été déplacée là, et la maison sans tête (ROSEN) est lue au même endroit pour la règle ③.",
+      "wo": "scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie3.schirm.mjs, section (F)",
+      "beweis": "lecture ciblée `texteCarte(page, \"P-UK-HAUS-LINDEN\")` avec `/320,00 ?€\\s*je Kopf/i` (insensible à la casse — la pastille est en majuscules par CSS, la faute de regex du 1er passage)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "Le tableau d'impact de S54 place le « je Kopf » sur `UnterkunftUebersicht`, tuile je Kopf, à 320,00 € — c'est-à-dire le ratio d'UNE maison (1 600 / 5). L'Übersicht ne porte que des KPI de TOUTE la maison (Kapazität gesamt, Belegung, Miete gesamt/Monat + `pro Mitarbeiter und Nacht`, Leerstand, Fristen) : un ratio d'une seule maison n'y a pas de place, et l'app le rend sur la carte de la maison. Aucun écran n'a été construit : soit le scénario nomme le mauvais écran (lecture du correcteur), soit Wilfrid veut une tuile « je Kopf » globale (Miete gesamt / têtes logées) en plus du `pro Mitarbeiter und Nacht` déjà présent. Décision d'affichage, pas défaut.",
+      "wo": "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.2098 (cellule « Unterkunft (KPI) ») vs src/modules/unterkunft/components/UnterkunftUebersicht.jsx (KPI l.435-500) et UnterkunftHaeuser.jsx (pastille bleue)"
+    },
+    {
+      "was": "RÈGLE D'ARGENT à trancher : `unterkunftZahlungRepository.erfassen` (l'encaissement d'une échéance) ne consulte PAS `monatSperrePruefen`, alors que `unterkunftRepository.zahlungLoeschen` le fait (« le mois de la Zahlung, s'il est CLOS, refuse »). Un loyer peut donc être encaissé sur un mois clos, mais pas effacé. Hors du terrain de S54 (dont la cellule Abschluss dit « inchangé ») — non touché, signalé.",
+      "wo": "src/modules/unterkunft/repository.js, `_zahlungenNeu.erfassen`"
+    },
+    {
+      "was": "Cellules du tableau S54 restées non lues au terrain (budget de temps du mesureur, pas défaut constaté) : Statistik/Kosten (export dépenses + recettes), Abschluss (verrous inchangés), Lohn (Lohnart 2000 sans ligne loyer), Dateien (quittance au dossier Kosten et 0 au postfach). À rejouer.",
+      "wo": "statkosten · lohnmonat/monat · kosten/postfach"
+    }
+  ],
+  "fichiers": [
+    "src/modules/unterkunft/logic.js",
+    "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "src/modules/unterkunft/__tests__/agenten-szenario-s54-teilzahlung-restsoll-auf-der-hauskarte.test.js",
+    "scripts/v10/schirm/proben/s54-teilzahlung-restsoll-voie3.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [
+    {
+      "de": "Vorgeschlagen wird der Rest des Monats — nie die ganze Miete",
+      "fr": "La valeur proposée est le reste du mois — jamais le loyer entier",
+      "en": "The suggested amount is the remainder of the month — never the whole rent",
+      "tr": "Önerilen tutar ayın kalanıdır — asla kiranın tamamı değil",
+      "pl": "Proponowana kwota to reszta miesiąca — nigdy cały czynsz",
+      "ro": "Suma propusă este restul lunii — niciodată chiria întreagă"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Les deux rouges rendus par le mesureur sont des FAUX ROUGES d'instrument, et il le disait lui-même : ① le versement n'a pas porté la ligne 2026-09 parce que la sonde cliquait le premier bouton 💶 de la carte — le bouton PAR MOIS existe bel et bien (UnterkunftVertraege l.240, un 💶 erfassen sur chaque ligne non soldée, gardé par darfIchSchreiben et par zahlungVorgabe(z) > 0) ; ② le « je Kopf » n'a pas été lu parce que les 5 têtes étaient logées du 14 au 30.09 alors que l'app est au 05.09 — la carte disait « — » en appliquant exactement la règle testée. Sonde corrigée dans les deux cas, app non touchée pour ces deux points. MAIS la relecture du code aux endroits que les rouges nomment a trouvé la MOITIÉ MANQUANTE du défaut R13 réparé le 02.09 : la seconde boîte d'encaissement, celle de la carte de la maison, proposait toujours le loyer ENTIER et écrivait dans un compteur que `zahlungsStand` n'additionne pas quand une échéance tient le mois. C'est la signature d'échec de S54 mot pour mot, plus une fuite d'argent : versé, tracé, invisible. Les deux sont réparés, par la même autorité que les Verträge (`restMieteFuerMonat` s'appuie sur `zahlungsStand`, aucune arithmétique dans l'écran) et sans fermer la porte legacy pour les maisons sans plan d'échéances. Rappel : `npx vitest run src/modules/unterkunft --no-file-parallelism` → 44 fichiers, 590 tests verts ; eslint muet sur src/modules/unterkunft et sur la sonde. Le rouge connu et étranger n158-kein-akt-ohne-spur ⑩ n'est pas dans ce périmètre."
+}

@@ -12,6 +12,8 @@
 // ============================================================
 export { default as TeamleiterBereich } from "./components/TeamleiterBereich.jsx";
 export { default as GfCockpit } from "./components/GfCockpit.jsx";
+// 05.09.2026 · S74 — la sentinelle des Aufgaben restées sans réponse (24 h).
+export { default as KoordinationWaechter } from "./components/KoordinationWaechter.jsx";
 export { useKoordination } from "./hooks.js";
 export { koordinationRepository, koordinationBackend, seedeDemoKoordination, KOORD_KEY } from "./repository.js";
 export {
@@ -30,4 +32,8 @@ export {
   darfBerichtArchivieren, berichtGemeldetNotifs,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
   eskalationen, periodenKey, periodenLabel,
+  // 05.09.2026 · S74 — l'alarme qui nomme son objet, et l'escalade des
+  // Aufgaben restées sans la moindre réponse.
+  eskalationsNamen, ESK_NENN_MAX,
+  eskalationsFaelligeAufgaben, AUFGABE_ESKALATION_STUNDEN,
 } from "./logic.js";

@@ -1,0 +1,28 @@
+{
+  "nr": "S23",
+  "titre": "Gruppenschulung « alle » : quand la formation ferme la semaine",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE AU GESTE pour la creation elle-meme (pas une reconnaissance) : la Gruppenschulung a ete reellement creee a l'ecran, destinataire laisse VIDE (source lue, VerwaltungBereich.jsx l.731-733 : le champ s'appelle « Mitarbeiter (leer = alle) », option vide = « — alle / Gruppenschulung — » — choisir un nom d'homme precis N'EST PAS la bonne porte de « alle », il faut ne rien choisir), Thema « P-A2-Bahnerder & Signalkunde », von 21.09.2026, bis 22.09.2026, Kosten 1240,00 €. Cette cellule est VERTE, confirmee par la hausse du compteur AUSBILDUNG & SCHULUNGEN et par le total Kosten gesamt affiche (1240,00 €, coherent avec une schulung preexistante a 0 €). La SUITE de la chaine — refus motives sur le Wochenplan (21.09/22.09), acceptation le 23.09, verification Material/Fuhrpark/Fahrgemeinschaft SPECIFIQUEMENT sur KW39, cloches par langue vers 5 hommes — n'a PAS ete rejouee en valeur dans le temps du lot : poser une cellule Schicht+Mitarbeiter dans un Kasten n'a pas de geste documente au depot (aucune sonde existante ne le fait), et je n'ai seme que 3 des 5 hommes requis (P-A2-MA1/MA2/MA4 ; MA3 et MA5 manquent). Les lectures Material/Fuhrpark faites l'ont ete sur la semaine PAR DEFAUT de l'ecran (KW37, pas KW39) : je le consigne honnetement plutot que de fabriquer une preuve sur la mauvaise semaine. Conformement a la doctrine (si le temps manque, on rend les cellules LUES et on marque les autres 'non lue', verdict ROUGE), ce scenario est ROUGE avec la majorite de son tableau d'impact 'non lue', et une seule cellule reellement VERTE (la creation).",
+  "akte": [
+    { "akt": "Semis reutilise (voir S22) — 3 Mitarbeiter P-A2-MA1/MA2/MA4 et 3 Baustellen P-A2-B01/B02/B03 deja presents", "bildschirm": "Stammdaten / Wochenplan", "knopf": "n/a", "gelesen": "presents (semis du meme lot) ; P-A2-MA3 et P-A2-MA5, requis par le scenario complet, n'ont PAS ete semes (hors temps)", "verdikt": "sol partiel" },
+    { "akt": "Verwaltung ouvre PERSONAL & KOSTEN>Schulungen, clique « ＋ Schulung », remplit Thema/Mitarbeiter(vide)/Von/Bis/Kosten, clique Speichern", "bildschirm": "Schulungen", "knopf": "＋ Schulung puis Speichern", "gelesen": "AUSBILDUNG & SCHULUNGEN (2) apres creation (1 residuelle preexistante + la mienne) ; Kosten gesamt: 1240,00 € ; formulaire rempli confirme (Thema/2 dates/Kosten/destinataire laisse vide)", "verdikt": "VERT — la Gruppenschulung « alle » existe reellement, deux jours, un cout" },
+    { "akt": "Einsatzleitung ouvre PLANUNG>Wochenplan et regle la date sur 21.09.2026 (selecteur de date)", "bildschirm": "Wochenplan", "knopf": "input date", "gelesen": "le selecteur de date existe et repond ; le contenu precis de la semaine affichee apres reglage n'a pas ete relu au-dela d'un extrait tronque", "verdikt": "non lue — pose reelle d'une Schicht sur B-A2-03/B-A2-01 le 21/22.09 non rejouee (mecanisme cellule Kasten non identifie au geste dans le temps du lot)" },
+    { "akt": "Material — navigation PLANUNG>Material", "bildschirm": "Material", "knopf": "n/a", "gelesen": "ecran atteint, affiche « KW 37 · 07.09-13.09.26 » — PAS la semaine KW39 visee (21-27.09) : la navigation vers KW39 n'a pas ete faite sur cet ecran", "verdikt": "non lue sur la bonne semaine — non concluant, consigne honnetement plutot que fabrique" },
+    { "akt": "Fuhrpark — navigation FUHRPARK>Übergabe-Protokolle", "bildschirm": "Übergabe-Protokolle", "knopf": "n/a", "gelesen": "ecran atteint, contenu non specifiquement filtre sur KA-JS 412 / KW39", "verdikt": "non lue" }
+  ],
+  "rot": [],
+  "sol": "Cree et LAISSE (doctrine reset-september) : la Gruppenschulung « P-A2-Bahnerder & Signalkunde » (destinataire alle, 21.09-22.09.2026, 1240,00 €, statut nicht bezahlt).",
+  "cellules_non_lues": [
+    "Verwaltung (Sperren) — 5 hommes x 2 jours verrouilles : seuls 3/5 hommes semes, mecanisme de verrou par jour non lu",
+    "Wochenplan — refus motives 21.09/22.09 puis acceptation 23.09 : pose de cellule Kasten non rejouee",
+    "Bestätigung — 0 ligne ces deux jours : non applicable, aucune Schicht n'a jamais existe sur ce sol",
+    "Material/Fuhrpark — lus sur la mauvaise semaine (KW37 au lieu de KW39), non concluant",
+    "Fahrgemeinschaft — ecran non visite",
+    "Notifications — 5 cloches par langue : aucune session individuelle par Mitarbeiter parmi les 11 comptes de role, non mesurable en l'etat de l'architecture des comptes",
+    "Lohn/Statistik — dependent d'heures de chantier reelles pour Wójcik/Frei, non semees",
+    "Verlauf — non consulte"
+  ],
+  "sonde": "scripts/v10/schirm/proben/s22-24-voie2-terrain.schirm.mjs",
+  "captures": ["docs/AUTOPILOT/V10/BILDER/2026-09-05/s23-01-schulung-creee.jpeg"],
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-05"
+}

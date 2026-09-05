@@ -69,17 +69,17 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
   }
 
   return (
-    <div className="geld-banner no-print reihe" id="adressen-erfassen"
-      style={{ border: "2px solid #3C6598", alignItems: "flex-start" }}>
+    <div className="geld-banner no-print reihe gb-fokus gb-blau gb-oben" id="adressen-erfassen"
+      >
       <b style={{ flexBasis: "100%" }}>{tt("Adressen erfassen")}</b>
-      <span className="fns" style={{ color: "#555", flexBasis: "100%" }}>
+      <span className="fns gb-note" style={{ flexBasis: "100%" }}>
         {tt("Ohne Startadresse und ohne Baustellen-Adresse lässt sich keine Entfernung berechnen")}
       </span>
 
       {/* LE COLLAGE D'ABORD : c'est la voie rapide, et la saisie ligne à ligne
           reste possible en dessous pour les corrections. */}
       <label className="fns" style={{ flexBasis: "100%", display: "flex", gap: 6, alignItems: "center" }}>
-        <span style={{ color: "#555", whiteSpace: "nowrap" }}>{tt("Aus Tabelle einfügen")}</span>
+        <span className="gb-note" style={{ whiteSpace: "nowrap" }}>{tt("Aus Tabelle einfügen")}</span>
         <textarea className="inp" rows={3} style={{ flexGrow: 1 }}
           placeholder={"Anna Muster;Hauptstr. 1, 55232 Alzey\nBernd Beispiel\tBahnhofstr. 4, 55116 Mainz"}
           value={einfuegen} onChange={(e) => collerVerarbeiten(e.target.value)}/>
@@ -102,7 +102,7 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
                passer à la ligne. */
             <label key={b.bi} className="fns"
               style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", marginTop: 3 }}>
-              <span style={{ flex: "0 1 190px", minWidth: 0, overflowWrap: "anywhere", color: "#555" }}>{b.titel}</span>
+              <span className="gb-note" style={{ flex: "0 1 190px", minWidth: 0, overflowWrap: "anywhere" }}>{b.titel}</span>
               <input className="inp" type="text" style={{ flexGrow: 1 }}
                 value={bauWerte[b.bi] || ""}
                 onChange={(e) => setBauWerte({ ...bauWerte, [b.bi]: e.target.value })}/>
@@ -125,7 +125,7 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
                190 px fixes, ligne flex sans repli. */
             <label key={m.id} className="fns"
               style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", marginTop: 3 }}>
-              <span style={{ flex: "0 1 190px", minWidth: 0, overflowWrap: "anywhere", color: "#555" }}>{m.name}</span>
+              <span className="gb-note" style={{ flex: "0 1 190px", minWidth: 0, overflowWrap: "anywhere" }}>{m.name}</span>
               <input className="inp" type="text" style={{ flexGrow: 1 }}
                 value={maWerte[m.id] || ""}
                 onChange={(e) => setMaWerte({ ...maWerte, [m.id]: e.target.value })}/>

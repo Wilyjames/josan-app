@@ -20,6 +20,9 @@ import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { uid } from "../../../lib/format.js";
 import { logEreignis } from "../../../lib/verlauf.js";
+// S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
+// d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
+import { notificationsRepository } from "../../notifications/repository.js";
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -339,6 +342,29 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
         ref: { antragId: f.id, name: f.name, von: f.von, bis: f.bis, tageOhneAu: f.tage },
         dateien: [fileId],
       }).catch((e) => console.warn("[au] Verlauf", e));
+      // ============================================================
+      //  05.09.2026 · S05 — LA MAISON RÉCLAMAIT, ELLE N'ACCUSAIT PAS
+      //  RÉCEPTION.
+      //
+      //  `AbwesenheitWaechter` sonne à 3, 7 et 14 jours (« AU-Bescheinigung
+      //  seit zwei Wochen offen »), et `raeumeAuf` retire la relance dès que
+      //  la pièce est là. Mais l'ARRIVÉE elle-même ne se disait à personne :
+      //  la cloche du bureau passait d'un rappel à rien du tout, et qui
+      //  n'avait pas ce dossier en main ne savait pas que le papier était
+      //  entré. S05 le nomme (« cloche verwaltung à la réception de l'AU »)
+      //  et sa signature d'échec l'écrit : « aucune cloche chez la
+      //  Verwaltung ».
+      //  L'id est déterministe (`au-eingegangen:<antragId>`) : la deuxième
+      //  main qui dépose la même pièce remplace, elle n'empile pas — et la
+      //  porte du n°119 (`mitAuNachgereicht`) a de toute façon déjà refusé
+      //  le second dépôt.
+      // ============================================================
+      notificationsRepository.sende({ an: "dispo:verwaltung", typ: "au_eingegangen",
+        prioritaet: "info", id: "au-eingegangen:" + f.id,
+        titel: "AU eingegangen",
+        text: `${f.name || "—"} · ${tagLabel(f.von)}${f.bis && f.bis !== f.von ? " – " + tagLabel(f.bis) : ""}`,
+        ziel: { view: "abwesenheiten" },
+      }).catch((e) => console.warn("[au] Glocke", e));
       toast && toast(`📎 ${tt("AU-Bescheinigung nachgereicht")} — ${f.name || ""}`);
     } catch (e) {
       toast && toast((e && e.message) || tt("Datei konnte nicht gespeichert werden"), "err");

@@ -32,6 +32,8 @@ import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
 import { logEreignis } from "../../lib/verlauf.js";
+// 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
+import { tt } from "../../i18n.js";
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
  *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
@@ -110,7 +112,12 @@ const kv = {
     // passer par la commande : c'est exactement par là que le verrou
     // rétroactif avait déjà fui une fois (JOSAN-P1-023).
     const gFehler = ablehnungGrundFehler({ status, grund });
-    if (gFehler) throw new Error(gFehler);
+    // 05.09.2026 — S99 : ce magasin est aussi appelé DIRECTEMENT par la cloche
+    // du Mitarbeiter (l.109) ; le refus y arrive donc sur SON écran, dans SA
+    // langue. Traduit au moment du throw, comme partout ailleurs
+    // (`abschluss/repository.js` l.17-23) — `ablehnungGrundFehler` reste la
+    // clef allemande que le banc A8 pèse.
+    if (gFehler) throw new Error(tt(gFehler));
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const k = wKey(tag, name);
     const alt = conf2[k] || { schichten: {} };

@@ -34,9 +34,12 @@ function Kpi({ l, v, c }) {
 // autorité de format (`lib/format.js`), plus de variante privée qui arrondit.
 const eur = euroOderStrich;
 
-export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
-  const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
-    rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
+// `onWoche(wi, weekTag)` — 05.09.2026 · S66 : la porte vers la semaine qui
+// porte le Vorschlag. Facultative : sans elle l'écran NOMME encore les autres
+// semaines, il n'y mène simplement pas.
+export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche = null }) {
+  const { rechnung, rechnungFremdeWochen, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
+    rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
@@ -57,6 +60,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const [zrAnrImZeitraum, setZrAnrImZeitraum] = useState(false); // borner l'A-Nummer au Zeitraum ?
 
   const alleRows = ((rechnreg && rechnreg.rows) || []);
+  // S66 — les Vorschläge que CETTE semaine ne peut pas montrer (le registre
+  // vaut pour toute la maison, la Zuordnung pour la semaine affichée).
+  const fremdeWochen = rechnungFremdeWochen || [];
+  const fremdeAnzahl = fremdeWochen.reduce((s, f) => s + (f.anzahl || 0), 0);
   const vorschlaege = vorschlagListe(eintraege);
   const manuelle = manuellListe(eintraege);
   const zugeordnet = zugeordnetListe(eintraege);
@@ -316,6 +323,33 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
             {pickFor === e.key && renderPick(e)}
           </div>
         )) : <div className="okrow">✓ <span>{tt("Keine offenen Vorschläge — alles zugeordnet oder in der manuellen Liste.")}</span></div>}
+
+        {/* 05.09.2026 · S66 — CE QUE CETTE SEMAINE NE MONTRE PAS.
+            Le Rechnungsausgang est chargé une fois pour toute la maison ; la
+            Zuordnung, elle, vit sur la semaine affichée. Trois factures pour
+            trois chantiers de deux semaines donnaient « Vorschläge (1:1) : 1 »
+            et, juste au-dessus, « Keine offenen Vorschläge ». Les autres se
+            NOMMENT maintenant, avec leur semaine et leurs chantiers. */}
+        {fremdeAnzahl > 0 &&
+          <div className="warn-gross" role="alert">
+            🚨 {fremdeAnzahl} {tt("Vorschlag/Vorschläge warten in ANDEREN Wochen — der Rechnungsausgang gilt fürs ganze Haus, die Zuordnung nur für die angezeigte Woche.")}
+            {/* 05.09.2026 · S66, 2ᵉ mesure — NOMMER NE SUFFIT PAS. L'écran
+                nommait la semaine du Vorschlag et disait « oben umschalten » :
+                il fallait compter les ‹ à la main, et la mesure s'est perdue
+                d'une semaine (P-4101 en KW36 pendant qu'on regardait KW37).
+                Même contrat que le deep-link de la cloche (S-082) : ce qui est
+                nommé se rejoint d'un clic. Sans `onWoche`, le texte reste. */}
+            <div className="hint" style={{ marginTop: 4 }}>
+              {fremdeWochen.slice(0, 6).map((f) => {
+                const txt = `${f.weekTag} (${f.anzahl}${f.titel && f.titel.length ? " · " + f.titel.slice(0, 3).join(", ") : ""})`;
+                return onWoche
+                  ? <button key={f.weekTag} className="linkbtn" title={tt("Woche öffnen →")}
+                    onClick={() => onWoche(f.wi, f.weekTag)}>→ {txt}</button>
+                  : <span key={f.weekTag} style={{ marginRight: 8 }}>{txt}</span>;
+              })}
+            </div>
+            <div className="hint">{tt("Oben die Woche umschalten, dann hier bestätigen oder ablehnen.")}</div>
+          </div>}
       </Sec>
 
       {/* ---------- Vorschläge refusés (abgelehnt) ---------- */}

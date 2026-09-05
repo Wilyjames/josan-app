@@ -200,8 +200,17 @@ describe("(d) forme carte des tableaux de lecture sous 620 px", () => {
   for (const [f, colonne] of KARTEN) {
     it(`${f.split("/").pop()} : le tableau « ${colonne} » est en cartes, cadre compris`, () => {
       const src = lire(f);
+      // 05.09.2026 (verificateur, vague « front-end premium ») — BANC ADAPTE SUR
+      // SON MOTIF, JAMAIS SUR SA REGLE. La regle est « tbl-karten est TOUJOURS
+      // posee a cote de .tbl » ; le motif epinglait le litteral exact
+      // `className="tbl tbl-karten"`, guillemet fermant compris. Le territoire
+      // verwaltung pose desormais une classe de FINITION a cote
+      // (`tbl tbl-karten vw-tbl`) : la table est toujours en cartes, mais le
+      // litteral ne la trouvait plus — et la mesure des <td> ci-dessous devenait
+      // muette pour ce fichier. On lit le JETON de classe : regle entiere,
+      // couverture rendue.
       expect(src, "tbl-karten est TOUJOURS posee a cote de .tbl (design.klassen-existieren)")
-        .toContain('className="tbl tbl-karten"');
+        .toMatch(/className="tbl tbl-karten(?=[\s"])/);
       expect(src, "son cadre porte .ts-karten, sinon la carte reste dans une lucarne qui defile")
         .toMatch(/class[nN]ame="(table-scroll|tbl-wrap) ts-karten"/);
       expect(src).toContain(`data-lbl={tt("${colonne}")}`);
@@ -212,10 +221,25 @@ describe("(d) forme carte des tableaux de lecture sous 620 px", () => {
     const manquants = [];
     for (const [f] of KARTEN) {
       const src = lire(f);
-      let i = 0;
-      while ((i = src.indexOf('className="tbl tbl-karten"', i)) >= 0) {
+      // meme motif que ci-dessus : le jeton de classe, pas le litteral exact.
+      const marque = /className="tbl tbl-karten(?=[\s"])/g;
+      let trouve;
+      while ((trouve = marque.exec(src))) {
+        const i = trouve.index;
         const fin = src.indexOf("</table>", i);
-        const corps = src.slice(src.indexOf("<tbody", i), fin);
+        // 05.09.2026 (verificateur) — DEUX PRECISIONS DU MOTIF, la regle
+        // inchangee : « chaque cellule de DONNEE porte son etiquette ».
+        //  (1) On lit le <tbody>, pas jusqu'a </table> : un <tfoot> de TOTAL se
+        //      nomme lui-meme (« Gesamt », « 12 Eintraege ») et ses cellules
+        //      vides sont masquees par `td:empty{display:none}` — leur coller
+        //      une etiquette ajouterait du texte a l'ecran, ce que la vague
+        //      s'interdit.
+        //  (2) On retire les commentaires JSX du corps : `/<td\b[^>]*>/` les
+        //      lisait comme du balisage et signalait des cellules ECRITES DANS
+        //      UN COMMENTAIRE (VerwaltungBereich.jsx l.1238-1240).
+        const finCorps = src.indexOf("</tbody>", i);
+        const corps = src.slice(src.indexOf("<tbody", i), finCorps > 0 && finCorps < fin ? finCorps : fin)
+          .replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
         for (const m of corps.matchAll(/<td\b[^>]*>/g)) {
           if (/colSpan/.test(m[0])) continue;         // ligne de detail depliee
           // Une cellule d'ACTIONS (✎ 🗑) n'a pas de valeur a etiqueter — et
@@ -224,7 +248,7 @@ describe("(d) forme carte des tableaux de lecture sous 620 px", () => {
           if (/data-lbl=/.test(m[0])) continue;
           manquants.push(`${f}: ${m[0].slice(0, 50)}`);
         }
-        i = fin;
+        marque.lastIndex = fin;
       }
     }
     expect(manquants, `<td> sans etiquette : ${manquants.join(" | ")}`).toEqual([]);
@@ -261,7 +285,13 @@ describe("(e) les tableaux que les sondes mesurent gardent leur cadre", () => {
 
   it("a9-r01 — la paie du mois garde son cadre .tbl-wrap et ses colonnes", () => {
     const src = lire("modules/lohn/components/LohnBereich.jsx");
-    const i = src.indexOf('<table className="tbl loehne">');
+    // 05.09.2026 (verificateur) — BANC ADAPTE SUR SON MOTIF. La regle est « la
+    // table de la paie existe et vit dans son cadre .tbl-wrap » ; le motif
+    // epinglait le litteral `<table className="tbl loehne">`, guillemet
+    // fermant compris. Le territoire lohn pose desormais la forme carte a cote
+    // (`tbl loehne tbl-karten lohn-tbl`) : la table et son cadre sont intacts,
+    // seul le litteral avait vieilli. On lit le JETON de classe.
+    const i = (src.match(/<table className="tbl loehne(?=[\s"])/) || { index: -1 }).index;
     expect(i, "la table de la paie existe").toBeGreaterThan(0);
     expect(src.slice(i - 200, i)).toContain("tbl-wrap");
   });

@@ -6,7 +6,7 @@
 //  `darfVerwalten` : la personne peut créer/supprimer (direction) ; sinon vue
 //  lecture + accusé « gelesen ».
 // ============================================================
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
@@ -14,7 +14,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig } from "../logic.js";
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -40,6 +40,57 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   const dateiIdRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null);
+
+  // ============================================================
+  //  05.09.2026, S62 — « 0 / 14 DISPOSITION » QUE PERSONNE NE POUVAIT FAIRE
+  //  BOUGER.
+  //
+  //  Mesuré à l'écran (rendu S62 du 05.09, rouge ①) : l'accusé de lecture
+  //  personnel n'était monté que dans la branche `: (…)` du ternaire —
+  //  c'est-à-dire pour les SEULS comptes sans droit de gestion. Or un Aushang
+  //  `zielgruppe: alle` (ou `dispo`) VISE aussi les profils de bureau :
+  //  `anschlagEmpfaenger` leur envoie la cloche, le dénominateur les compte
+  //  (« … · 0/14 Disposition ») et `lesungenBilanz` tient leur colonne à part
+  //  depuis le n°54. On leur réclamait donc une Lesebestätigung qu'aucun
+  //  bouton ne leur permettait de donner : le compteur de la Disposition ne
+  //  pouvait QUE rester à zéro, sur toutes les annonces, pour toujours. Un
+  //  accusé qu'on ne peut pas donner ne prouve rien — même famille que le
+  //  n°61 (« un dénominateur nul fait disparaître le rapport »).
+  //
+  //  LA RÈGLE DU « QUI EST VISÉ » NE SE RÉÉCRIT PAS ICI : c'est celle qui
+  //  filtre déjà la vue lecteur (`sichtbarFuer` + `leserTokens`, hooks.js
+  //  l.30-38) et qui décide de la cloche. Une seule règle, deux écrans. Le
+  //  gestionnaire garde son bilan — il ne le REMPLACE plus par sa propre
+  //  signature, il porte les deux : il publie ET il est visé.
+  // ============================================================
+  const meineTokens = useMemo(
+    () => leserTokens({ istDispo: !!leser.istDispo, drole: leser.drole, istSakra: !!leser.istSakra }),
+    [leser.istDispo, leser.drole, leser.istSakra]
+  );
+  const angesprochenVon = (a) => !!an.leserId && istGueltig(a) && sichtbarFuer(a, meineTokens);
+  //  Le badge « N neu » suivait `alleAnschlaege` en vue gestion : il comptait
+  //  les avis visant les seuls Sakras et les avis PÉRIMÉS — des chiffres que
+  //  ce lecteur ne pouvait pas ramener à zéro. Il ne compte plus que ce qui
+  //  le regarde, lui, aujourd'hui.
+  const meineOffenen = (an.liste || []).filter((a) => a && angesprochenVon(a) && !an.hatGelesen(a.id)).length;
+
+  //  04.09.2026 — R7 · une signature posée par erreur se retire (même geste,
+  //  même mot et même motif obligatoire que côté Mitarbeiter,
+  //  MaAnschlaege.jsx l.39). Elle n'existait que sur le téléphone.
+  const zurueckziehen = async (a) => {
+    const r = await frage({
+      titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
+      details: tt("Die bereits gegebene Unterschrift „gelesen & verstanden“ wird endgültig entfernt. Sie kann nur durch ein erneutes Bestätigen wieder entstehen — mit dem heutigen Datum, nicht mit dem alten."),
+      gefahr: true,
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+      okLabel: tt("Ja, Bestätigung zurücknehmen"),
+    });
+    if (!r || !r.ok) return;
+    try {
+      await an.lesungZuruecknehmen(a.id, null, r.text);
+      toast && toast("↩ " + tt("Lesebestätigung zurückgenommen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
 
   const dateiWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
@@ -172,7 +223,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     <section className="sec anschlaege">
       {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       <div className="sec-h"><span className="sec-n">📌</span><span className="sec-t">{tt("SCHWARZES BRETT")}</span>
-        {an.ungelesen > 0 && <span className="sec-act"><span className="wchip red">{an.ungelesen} {tt("neu")}</span></span>}</div>
+        {meineOffenen > 0 && <span className="sec-act"><span className="wchip red">{meineOffenen} {tt("neu")}</span></span>}</div>
       <div className="sec-sub">{tt("Aushänge & Ankündigungen für alle oder gezielte Gruppen — mit Lesebestätigung.")}</div>
       <div className="sec-b">
 
@@ -204,6 +255,9 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
             ? <div className="empty">{tt("Noch keine Anschläge.")}</div>
             : an.liste.map((a) => {
                 const gelesen = an.hatGelesen(a.id);
+                //  S62 — cet avis me vise-t-il, MOI, aujourd'hui ? (même règle
+                //  que la vue lecteur et que la cloche : `sichtbarFuer`.)
+                const angesprochen = angesprochenVon(a);
                 // Test final 11.08 · DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE
                 // POUVAIT PAS DIRE « SUR COMBIEN ».
                 //
@@ -326,8 +380,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                           son total. Les lectures de la Disposition existent
                           toujours — elles s'affichent à part au lieu de
                           gonfler un rapport qui ne les mesurait pas. */}
-                      {darfVerwalten
-                        ? <span className="fns">
+                      {darfVerwalten && (
+                        <span className="fns">
                             {/* Suite du n°61, vue à la mesure : « 0 gelesen »
                                 s'affichait sur un avis qui ne vise AUCUN
                                 ouvrier. Un compteur qui ne se rapporte à
@@ -337,10 +391,20 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                             {gesamt ? `${b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
                             {gesamtDispo ? `${gesamt ? " · " : ""}${b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
                             {!gesamt && !gesamtDispo ? tt("Niemand angesprochen") : ""}</span>
-                        : (gelesen
+                      )}
+                      {/* S62 — ET SA PROPRE SIGNATURE, s'il est visé. Le bilan
+                          n'est plus une ALTERNATIVE à l'accusé : publier un
+                          avis à toute la maison n'a jamais dispensé son auteur
+                          de le lire, et la colonne « Disposition » du bilan ne
+                          peut monter que si ces lecteurs-là ont un bouton. */}
+                      {angesprochen && (gelesen
                             /* 04.09.2026 — `.wchip.green` de la maison, avec son
                                pendant en thème sombre (couleur en dur retirée). */
-                            ? <span className="wchip green">{tt("gelesen ✓")}</span>
+                            ? <>
+                                <span className="wchip green">{tt("gelesen ✓")}</span>
+                                <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
+                                  onClick={() => zurueckziehen(a)}>↩</button>
+                              </>
                             : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}
                     </div>
                     {/* ============================================================

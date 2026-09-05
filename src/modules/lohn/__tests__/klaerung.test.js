@@ -56,13 +56,21 @@ describe("le circuit à cinq statuts — mot à mot, dans l'ordre", () => {
     expect(offeneFaelle(liste), "freigegeben quitte la liste des cas ouverts").toHaveLength(0);
 
     // La trace universelle raconte les cinq actes, ancien → nouveau.
+    // 05.09.2026 (S12) — le domaine « lohn » porte depuis une ligne de PLUS :
+    // libérer le dernier cas d'un mois y écrit `abschluss_klaerungen_erledigt`
+    // (klaerung.js, `monatFreigeraeumt`). Le circuit se lit donc sur SES cinq
+    // actes, filtrés par leur préfixe, et la sixième ligne est vérifiée à part
+    // — l'assertion d'origine n'est pas relâchée, elle est nommée.
     const v = await verlaufListe("lohn");
-    expect(v.slice(0, 5).map((x) => x.aktion)).toEqual([
+    const circuit = v.filter((x) => String(x.aktion || "").startsWith("lohnklaerung_"));
+    expect(circuit.slice(0, 5).map((x) => x.aktion)).toEqual([
       "lohnklaerung_freigegeben", "lohnklaerung_geklaert", "lohnklaerung_beantwortet",
       "lohnklaerung_gefragt", "lohnklaerung_angelegt",
     ]);
-    expect(v[2].vorher).toBe("Frage gesendet");
-    expect(v[2].nachher).toBe("Antwort erhalten");
+    expect(circuit[2].vorher).toBe("Frage gesendet");
+    expect(circuit[2].nachher).toBe("Antwort erhalten");
+    expect(v[0].aktion, "le mois de ce cas n'a plus de Klärung ouverte")
+      .toBe("abschluss_klaerungen_erledigt");
   });
 
   it("les garde-fous : sans grund/frage/antwort/entscheidung — refusé ; l'ordre du circuit tient", async () => {

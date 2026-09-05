@@ -1,0 +1,29 @@
+{
+  "nr": "S68",
+  "rolle": "mesureur voie3 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "PARTIELLEMENT REPARE — VERT SUR LA STRUCTURE MESUREE, RESTE NON REPRODUCTIBLE",
+  "ancien_rouge": {
+    "was": "aucun bouton de statut ni champ de note trouve sur PLANUNG > Datencenter",
+    "ecran_manquant": true,
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/68.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S68.fix.json — le correcteur dit MOITIE faux rouge (le cycle de statut, un <select> par ligne, existait deja — invisible sur 0 document) + DEUX gestes construits (note du controleur, demande envoyee au porteur) dans une boite NEUVE DokumentPruefDialog.jsx (testid pruefen-<id>, pruef-status, pruef-notiz, pruef-gueltig, pruef-speichern, pruef-anfordern-<id>)",
+  "rejoue": "sonde neuve scripts/v10/schirm/proben/s100v3a-s68-confirm.schirm.mjs (via _s100v3-confirm-gemeinsam.mjs)",
+  "verdikt": "VERT",
+  "assertions": "4/4 assertions — session connectee, role Administrator actif, ecran PLANUNG > Datencenter atteint, les quatre tuiles KPI du cycle de statut presentes",
+  "corps_lu_kpi": "0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT — les quatre tuiles rendent en CAPITALES (CSS text-transform), une premiere lecture avait manque cette casse (bug d'instrument corrige en cours de passage, pas un defaut de l'app)",
+  "confirme_a_l_ecran": [
+    "le cycle de statut (Neu/In Bearbeitung/Bearbeitet/Archiviert) EXISTE et se rend sur une base sans document — le rouge d'origine etait bien pour moitie un faux rouge, comme le dit le correctif",
+    "0 document dans le Datencenter (base d'exploitation videe par le reset du 04.09 — coherent avec l'etat annonce en tete de mission)"
+  ],
+  "non_reproduit_a_l_ecran": {
+    "quoi": "la boite DokumentPruefDialog (note du controleur + demande envoyee au porteur) — le mecanisme NEUF que le correctif dit avoir construit",
+    "pourquoi": "aucune ligne de document n'existe (data-testid pruefen-<id> absent du DOM) : rien a ouvrir. Semer une piece (Tankbeleg/photo de chantier via PLANUNG > Baustellen-Postfach) exige un chantier/Baustelle prealable, chaine hors du budget de ce passage de confirmation (5 scenarios, un seul mesureur) — non tentee plutot que de fabriquer un vert sur une lecture du code.",
+    "ce_qui_reste_a_faire": "verifier au premier document reel qui entrera au centre (statut, note posee via pruef-notiz, relue sans ouvrir la boite via stand-notiz-<id>, demande envoyee via pruef-anfordern-<id> vers un compte de test P-KETTE — jamais un des 66 reels)"
+  },
+  "console": "0 erreur console",
+  "gesaet": [],
+  "sol_rendu": "aucun semis, aucune ecriture — reconnaissance d'ecran pure sur la structure KPI ; aucune ligne de document n'existait pour tenter la boite",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json"
+}

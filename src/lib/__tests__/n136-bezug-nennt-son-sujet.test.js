@@ -95,6 +95,13 @@ describe("n°136 · l'écran ET l'export lisent la même règle", () => {
   });
 
   it("⑫ la colonne « Bezug » du CSV aussi — elle sortait le même UUID", () => {
-    expect(VUE).toMatch(/e\.grund,\n\s*\/\/ n°136[^\n]*\n\s*bezugText\(e\)\]\)/);
+    // 05.09.2026 (verificateur) — BANC ADAPTE SUR SON MOTIF, JAMAIS SUR SA
+    // REGLE. La regle est « la colonne Bezug du CSV passe par `bezugText(e)`,
+    // plus jamais l'UUID nu » : elle est mesuree entiere, a sa place exacte,
+    // juste apres `e.grund` et sous son commentaire n°136. Seule la FIN du
+    // motif change : le scenario S18 a ajoute une colonne derriere elle (la
+    // marque de la richtigstellung), donc `bezugText(e)` est desormais suivi
+    // d'une virgule et non du crochet fermant.
+    expect(VUE).toMatch(/e\.grund,\n\s*\/\/ n°136[^\n]*\n\s*bezugText\(e\)[,\]]/);
   });
 });

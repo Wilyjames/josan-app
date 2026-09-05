@@ -52,7 +52,16 @@ describe("n°133 · le champ vide dit ce qu'il hérite", () => {
   });
 
   it("⑤ le title porte l'addition — en chiffres, donc sans phrase à traduire", () => {
-    expect(BLOC).toMatch(/\$\{eurKurz\(Number\(L\.std\)\)\} € \$\{zu<0\?"−":"\+"\} \$\{eurKurz\(Math\.abs\(zu\)\)\} € = \$\{eurKurz\(erbt\)\} €\/h/);
+    // 05.09.2026 (verificateur) — BANC ADAPTE SUR SON MOTIF, JAMAIS SUR SA
+    // REGLE. La regle est « le title porte L'ADDITION, en chiffres » : les
+    // quatre membres du calcul sont toujours mesures, dans l'ordre, au
+    // caractere pres. Le title nomme desormais aussi ce qu'il additionne
+    // (`${tt("geerbt")}`, puis « eigen » ou « Ausgangswert ») — des mots QUI
+    // PASSENT PAR LE TRADUCTEUR, donc la promesse du titre de ce banc (« sans
+    // phrase a traduire », c'est-a-dire sans phrase MUETTE) tient toujours. Les
+    // trous acceptes entre les membres ne peuvent pas sortir du gabarit : ils
+    // s'arretent au premier accent grave.
+    expect(BLOC).toMatch(/\$\{eurKurz\(Number\(L\.std\)\)\} €[^`]*\$\{zu<0\?"−":"\+"\} \$\{eurKurz\(Math\.abs\(zu\)\)\} €[^`]*= \$\{eurKurz\(erbt\)\} €\/h/);
     expect(BLOC, "un Zusatz négatif s'écrit avec un vrai signe moins")
       .toMatch(/zu<0\?"−":"\+"/);
   });

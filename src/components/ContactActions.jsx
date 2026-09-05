@@ -33,37 +33,43 @@ export default function ContactActions({
   const m = mailHref(mail);
   if (!t && !wa && !m) return null;
 
+  // 05.09.2026 — LA FORME PASSE DANS LA FEUILLE, LE FOND NE BOUGE PAS.
+  //
+  // Ces trois pastilles portaient toute leur mise en forme EN LIGNE : une
+  // taille de 12,5 px (et 11 px en `sm`) hors de l'échelle FS_SKALA, un
+  // rayon de 9 px hors des jetons, et surtout AUCUN des six états — pas de
+  // survol, pas d'écrasement, pas d'anneau de focus, pas de version
+  // sombre. Un `<a>` qui ne montre pas qu'il a le focus est invisible au
+  // clavier, et ces boutons sont montés dans quatre écrans.
+  //
+  // Les COULEURS sont reprises telles quelles dans `styles.js` (.ca-tel,
+  // .ca-wa, .ca-mail) : exactement les valeurs qui étaient ici, y compris
+  // le vert WhatsApp. Rien ne change à l'œil sinon la finition.
   const sm = size === "sm";
-  const chip = {
-    display: "inline-flex", alignItems: "center", gap: 5,
-    padding: sm ? "3px 8px" : "5px 10px", borderRadius: 9,
-    fontWeight: 800, fontSize: sm ? 11 : 12.5, lineHeight: 1.1,
-    whiteSpace: "nowrap", textDecoration: "none",
-  };
+  const chip = "ca-btn" + (sm ? " ca-sm" : "");
 
   return (
-    <span className={"contact-actions" + (className ? " " + className : "")}
-      style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+    <span className={"contact-actions" + (sm ? " ca-sm" : "") + (className ? " " + className : "")}>
       {showLabel && name && (
-        <span className="fns" style={{ fontSize: sm ? 10 : 11 }}>
+        <span className="fns ca-name">
           {tt("Kontakt")}: <b>{name}</b>
         </span>
       )}
       {t && (
-        <a className="ca-btn ca-tel" style={{ ...chip, background: "var(--c-primPale,#F4EBD6)", color: "var(--c-primDeep,#8F7434)" }}
+        <a className={chip + " ca-tel"}
           href={t} title={tt("Anrufen") + (name ? " · " + name : "")} aria-label={tt("Anrufen") + (name ? " " + name : "")}>
           📞 {sm ? "" : tt("Anrufen")}
         </a>
       )}
       {wa && (
-        <a className="ca-btn ca-wa" style={{ ...chip, background: "#25D366", color: "#fff" }}
+        <a className={chip + " ca-wa"}
           href={wa} target="_blank" rel="noreferrer"
           title={"WhatsApp" + (name ? " · " + name : "")} aria-label={"WhatsApp" + (name ? " " + name : "")}>
           💬 {sm ? "" : "WhatsApp"}
         </a>
       )}
       {m && (
-        <a className="ca-btn ca-mail" style={{ ...chip, background: "var(--c-lineSoft,#F1ECE2)", color: "var(--c-ink,#1A2738)" }}
+        <a className={chip + " ca-mail"}
           href={m} title={tt("E-Mail schreiben") + (name ? " · " + name : "")} aria-label={tt("E-Mail schreiben") + (name ? " " + name : "")}>
           ✉ {sm ? "" : tt("E-Mail")}
         </a>

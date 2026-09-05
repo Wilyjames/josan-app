@@ -69,7 +69,7 @@ export default function DateiVorschau({ file, name, onClose }) {
           {istPdf && objektUrl && <iframe src={objektUrl} title={titel} />}
           {!istBild && !istPdf && (
             <div className="empty">
-              <div>{tt("Für diesen Dateityp ist keine Vorschau verfügbar.")}</div>
+              <span className="empty-ic" aria-hidden="true">📄</span><div>{tt("Für diesen Dateityp ist keine Vorschau verfügbar.")}</div>
               <button className="btn-dark" onClick={() => downloadDataUrl(titel, file.data)}>
                 ⬇ {tt("Datei herunterladen")}
               </button>

@@ -42,6 +42,8 @@ export function useNotation() {
       // mois clos, cloche) ; l'écran Notation y accède pour le point isolé.
       puenktlichkeitStornieren: aktion((refId) => notationRepository.puenktlichkeitStornieren(refId)),
       stellungnahmeSpeichern: aktion((a) => notationRepository.stellungnahmeSpeichern(a)),
+      // 05.09.2026 — S65 : la réponse du Mitarbeiter revient DANS l'affaire.
+      stellungnahmeAntworten: aktion((a) => notationRepository.stellungnahmeAntworten(a)),
       stellungnahmeStatus: aktion((a) => notationRepository.stellungnahmeStatus(a)),
       schuldEntscheiden: aktion((a) => notationRepository.schuldEntscheiden(a)),
       // 04.09.2026 — RÈGLE (1) : la boîte demande désormais un MOTIF obligatoire

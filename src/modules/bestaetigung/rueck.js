@@ -167,7 +167,40 @@ export function wendeRueckAn(schichten, rueck, anwendungen) {
     if (alt && String(alt.ts || "") > String(ts)) { uebersprungen.push(a.schichtKey); continue; }
     const eintrag = { st: rueck.antwort, ts, quelle: rueck.quelle || "whatsapp" };
     if (rueck.antwort === "bestaetigt") { eintrag.v = fingerprint(a.snap); eintrag.snap = a.snap; }
-    if (rueck.antwort === "abgelehnt" && rueck.grund) eintrag.grund = rueck.grund;
+    // ------------------------------------------------------------
+    //  05.09.2026 · S02 — LA MAISON EXIGEAIT LE MOTIF, PUIS LE JETAIT.
+    //
+    //  Mesuré au scénario S02 (« Das Tor der Bestätigung, Vollmacht §3.4 ») :
+    //  Nadine confirme au téléphone POUR Piotr, motif « telefonisch bestätigt,
+    //  Akku leer », canal `telefon`. `rueckwirkendFehler` REFUSE la saisie et
+    //  la validation sans ce motif et sans ce canal (repository.js `erfassen`
+    //  et `validieren`) — puis l'entrée écrite dans `state:conf2` n'en gardait
+    //  AUCUN : le motif ne survivait qu'à un REFUS (`antwort === "abgelehnt"`),
+    //  et ni `stellvertretend` ni `erfasst_von` n'étaient posés.
+    //
+    //  CONSÉQUENCE, à deux écrans : la Personalakte (`bestaetigungenAkte.js`,
+    //  qui lit précisément `stellvertretend`, `erfasst_von`, `grund`) affichait
+    //  « wer hat bestätigt : le Mitarbeiter » pour une signature qu'il n'a
+    //  jamais donnée, et son compteur « Stellvertretend bestätigt » restait à
+    //  0 ; la carte de la Schicht n'avait rien à montrer. L'écran de la
+    //  procuration était construit et ne pouvait rien apprendre — le seul
+    //  chemin qui l'alimente, celui du Board, est justement celui qui perdait
+    //  les trois champs.
+    //
+    //  L'AUTRE PORTE LES ÉCRIT DÉJÀ : `kv.antwort` pose `stellvertretend`,
+    //  `erfasst_von` et `grund`. Deux chemins pour un même fait, un seul qui
+    //  s'en souvenait.
+    //
+    //  Un retour transcrit EST une procuration par construction : quelqu'un
+    //  d'autre écrit ce que le Mitarbeiter a dit ailleurs (`neueRueckmeldung`
+    //  n'existe que pour ça, et le hint de la Personalakte le dit mot pour
+    //  mot). Le nom peut manquer — l'écran replie alors sur « Einsatzplanung » ;
+    //  ce qui ne doit jamais manquer, c'est le FAIT que la signature n'est pas
+    //  celle de l'homme.
+    // ------------------------------------------------------------
+    if (rueck.grund) eintrag.grund = rueck.grund;
+    eintrag.stellvertretend = true;
+    eintrag.erfasst_von = rueck.erfasst_von || "";
     neu[a.schichtKey] = eintrag;
     angewendet.push(a.schichtKey);
   }

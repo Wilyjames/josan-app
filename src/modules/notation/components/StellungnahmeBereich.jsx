@@ -15,6 +15,8 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
+// 05.09.2026 — S65 : toute date de la maison passe par le champ de la maison.
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { useNotation } from "../hooks.js";
 import { notationRepository } from "../repository.js";
 import {
@@ -23,6 +25,8 @@ import {
   notationRegelnMitStandard, antwortQuote, objektiveNoteAusQuoten,
   // 04.09.2026 — R6 : qui peut reprendre un point de note posé à la main.
   darfNoteKorrigieren,
+  // 05.09.2026 — S75 : la porte du PREMIER point (voir plus bas).
+  ohneBewertung,
 } from "../logic.js";
 // n°201 : la note objective se CALCULE (Wortlaut 19.07) — elle ne s'attendait
 // pas. Le plan et ses réponses vivent chez le voisin ; on les lit, on n'y
@@ -55,7 +59,7 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
   const toggleV = (id) => setF((x) => ({ ...x,
     verursacher: x.verursacher.includes(id) ? x.verursacher.filter((v) => v !== id) : [...x.verursacher, id] }));
   return (
-    <div className="kf-item blau" style={{ marginBottom: 10 }}>
+    <div className="kf-item blau st-formular">
       <div className="kf-item-h"><b className="kf-item-t">📝 {tt("Stellungnahme erfassen")}</b></div>
       <div className="fp-form">
         <label className="lbl">{tt("Baustelle")} *
@@ -64,14 +68,14 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
         </label>
         <label className="lbl">{tt("Betreff")} *
           <input className="inp" value={f.betreff} onChange={(e) => patch({ betreff: e.target.value })} /></label>
-        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
+        <label className="lbl st-breit">{tt("Beschreibung")}
           <textarea className="inp ta" rows={2} value={f.text} onChange={(e) => patch({ text: e.target.value })} /></label>
       </div>
       {/* Choisir dans une LISTE (08.08.2026) : avec un vrai effectif, un mur
           de pastilles ne se lit plus. On pioche un nom, il devient une
           pastille retirable ; la liste ne propose que ceux qui restent. */}
       <div className="st-verursacher">
-        <span className="lbl" style={{ margin: 0 }}>{tt("Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden")}</span>
+        <span className="lbl">{tt("Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden")}</span>
         <select className="inp no-print w-text" value=""
           onChange={(e) => { if (e.target.value) toggleV(e.target.value); }}>
           <option value="">{tt("Mitarbeiter auswählen …")}</option>
@@ -86,7 +90,7 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
           {!f.verursacher.length && <span className="fns">{tt("kein Mitarbeiter genannt")}</span>}
         </div>
       </div>
-      <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+      <div className="kf-lt-akt st-akt">
         <button className="btn-prim fp-einst-btn" onClick={() => onSave({ ...f, erstelltVon: akteur })}>{tt("Speichern")}</button>
         <button className="btn-ghost sm" onClick={onClose}>{tt("Abbrechen")}</button>
       </div>
@@ -121,17 +125,17 @@ const regelLabel = (k) => REGEL_LABEL[k]
 
 function RegelnVerlauf({ eintraege }) {
   if (!eintraege.length) return (
-    <div className="hint" style={{ marginTop: 8 }}>
+    <div className="hint st-teil">
       {tt("Noch keine Änderung am Bewertungsschema aufgezeichnet.")}</div>
   );
   return (
-    <div style={{ marginTop: 10 }}>
+    <div className="st-liste">
       <div className="lbl">{tt("Änderungen am Bewertungsschema")}</div>
       <div className="ln-verlauf">
         {eintraege.map((e) => {
           const n = e.nachher || {}, v = e.vorher || {};
           return (
-            <div key={e.id} className="kf-item-z" style={{ flexWrap: "wrap", gap: 6 }}>
+            <div key={e.id} className="kf-item-z st-akt">
               <span className="fns">{tagLbl(e.ts)}</span>
               <b>{e.akteur || "—"}</b>
               {e.rolle && <span className="fns">({e.rolle})</span>}
@@ -158,18 +162,18 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
   const setzeStufe = (k, v) => setR((x) => ({ ...x, stufen: { ...x.stufen, [k]: +v || 0 } }));
 
   if (!offen) return (
-    <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+    <div className="kf-lt-akt no-print st-akt">
       <button className="btn-ghost sm"
         onClick={() => { setR(regeln); setOffen(true); onVerlauf && onVerlauf(); }}>
         ⚙ {tt("Bewertungsregeln")}{eigen ? " ✓" : ""}</button>
     </div>
   );
   return (
-    <div className="kf-item blau" style={{ marginTop: 10 }}>
+    <div className="kf-item blau st-panel">
       <div className="kf-item-h"><b className="kf-item-t">⚙ {tt("Bewertungsregeln")}</b></div>
       <div className="hint">{tt("Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten ihren Wert. Sonst würde jede Änderung die Vergangenheit jedes Mitarbeiters umschreiben.")}</div>
 
-      <div className="fp-form" style={{ marginTop: 8 }}>
+      <div className="fp-form st-teil">
         <label className="lbl">{tt("Startwert")}
           <input className="inp w-menge" type="number" min={1} max={100} value={r.startwert}
             onChange={(e) => setR((x) => ({ ...x, startwert: +e.target.value || 0 }))} /></label>
@@ -181,11 +185,11 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
             onChange={(e) => setzeStufe("mittel", e.target.value)} /></label>
       </div>
 
-      <div className="lbl" style={{ marginTop: 6 }}>{tt("Was ein Verstoß kostet")}</div>
+      <div className="lbl st-regel-t">{tt("Was ein Verstoß kostet")}</div>
       <div className="fp-form">
         {QUELLEN_REGELBAR.map((q) => (
           <label key={q} className="lbl">{tt(quelleLabel(q))}
-            <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <span className="st-regel-feld">
               <input className="inp w-menge" type="number" max={0} value={r.deltas[q]}
                 disabled={r.aktiv[q] === false}
                 onChange={(e) => setzeDelta(q, e.target.value)} />
@@ -196,8 +200,8 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
         ))}
       </div>
 
-      <div className="lbl" style={{ marginTop: 6 }}>{tt("Pünktlichkeit (Check-in)")}
-        <input type="checkbox" checked={r.aktiv.puenktlichkeit !== false} style={{ marginLeft: 8 }}
+      <div className="lbl st-regel-t">{tt("Pünktlichkeit (Check-in)")}
+        <input type="checkbox" className="st-regel-chk" checked={r.aktiv.puenktlichkeit !== false}
           onChange={(e) => setzeAktiv("puenktlichkeit", e.target.checked)} /></div>
       <div className="fp-form">
         <label className="lbl">{tt("pünktlich = Bonus")}
@@ -217,7 +221,7 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
             onChange={(e) => setzeP("starkDelta", e.target.value)} /></label>
       </div>
 
-      <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+      <div className="kf-lt-akt no-print st-akt">
         <button className="btn-prim fp-einst-btn" onClick={async () => {
           try { await onSave(r); toast && toast("✓ " + tt("Bewertungsregeln gespeichert")); setOffen(false); }
           catch (e) { toast && toast(tt(e.message), "err"); }
@@ -248,21 +252,34 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
 // Trois issues, et la troisième compte autant que les autres : rouvrir la
 // question rend les points. Une note punie pour une faute non établie est
 // pire qu'une note trop douce.
-function SchuldZeile({ stand, name, onEntscheiden }) {
+function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
   const [grund, setGrund] = useState("");
   const [offenForm, setOffenForm] = useState(false);
+  // 05.09.2026 — S65 : la version de l'homme, saisie là où on la lit.
+  const [antwortForm, setAntwortForm] = useState(false);
+  const [antwortText, setAntwortText] = useState("");
+  const [antwortAm, setAntwortAm] = useState("");
   const farbe = stand.status === "verschuldet" ? "rot"
     : stand.status === "kein_verschulden" ? "gruen" : "orange";
   return (
-    <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+    <>
+    <div className="kf-item-z st-schuld">
       <span>👤 <b>{name}</b></span>
       <span className={"kf-chip " + farbe}>{tt(stand.wort)}</span>
+      {/* 05.09.2026 — S65 : ce chip dit d'un coup d'œil s'il reste une voix à
+          entendre. Trancher la Schuldfrage sans la version de l'intéressé,
+          c'est décider à sa place. */}
+      <span className={"kf-chip " + (antwort ? "gruen" : "grau")}
+        title={antwort ? tt("Stellungnahme beantwortet") : tt("Antwort steht aus")}>
+        {antwort ? "💬 " + tt("beantwortet") : "💬 " + tt("Antwort steht aus")}</span>
       {stand.delta != null && <span className="kf-chip rot">{stand.delta}</span>}
       {stand.widerspruch && <span className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</span>}
       {stand.begruendung && <span className="fns">— {stand.begruendung}</span>}
       {stand.entschiedenVon && <span className="fns">({stand.entschiedenVon}, {tagLbl(stand.entschiedenAm)})</span>}
       <span className="grow" />
-      <span className="no-print" style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+      <span className="no-print st-schuld-akt">
+        {!antwort && !antwortForm && onAntwort &&
+          <button className="btn-ghost sm" onClick={() => setAntwortForm(true)}>💬 {tt("Antwort erfassen")}</button>}
         {!offenForm && stand.status === "offen" &&
           <button className="btn-ghost sm" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
         {/* 04.09.2026 — RÈGLE (1). Rouvrir la Schuldfrage DÉFAIT une décision
@@ -308,6 +325,35 @@ function SchuldZeile({ stand, name, onEntscheiden }) {
         </>}
       </span>
     </div>
+    {/* 05.09.2026 — S65 · LA VERSION DE L'INTÉRESSÉ, DANS SON DOSSIER.
+        Elle se lit AU-DESSUS du bouton qui tranche, jamais ailleurs : la
+        décision et ce qui la fonde doivent tenir sur le même écran. Le texte
+        est rendu tel qu'il a été écrit — on ne traduit pas la déposition de
+        quelqu'un, on nomme sa langue. */}
+    {antwort && <div className="kf-item-g st-antwort">
+      <span className="fns">💬 {tagLbl(antwort.beantwortetAm)}
+        {antwort.sprache ? " · " + String(antwort.sprache).toUpperCase() : ""}</span>
+      <div>{antwort.text}</div>
+    </div>}
+    {antwortForm && !antwort && <div className="kf-item-g no-print st-antwort">
+      <textarea className="inp ta" rows={2} value={antwortText}
+        aria-label={tt("Antwort des Mitarbeiters")}
+        placeholder={tt("Antwort des Mitarbeiters — im Wortlaut")}
+        onChange={(e) => setAntwortText(e.target.value)} />
+      <div className="kf-lt-akt st-akt">
+        <label className="lbl st-akt-l">{tt("Eingegangen am")}
+          <DatumFeld className="inp sm" value={antwortAm}
+            onChange={(e) => setAntwortAm(e.target.value)} /></label>
+        <button className="btn-ghost sm" disabled={!clean(antwortText)}
+          title={clean(antwortText) ? "" : tt("Antworttext ist Pflicht")}
+          onClick={() => {
+            onAntwort(antwortText, antwortAm);
+            setAntwortForm(false); setAntwortText(""); setAntwortAm("");
+          }}>✓ {tt("Antwort speichern")}</button>
+        <button className="linkbtn" onClick={() => setAntwortForm(false)}>{tt("Abbrechen")}</button>
+      </div>
+    </div>}
+    </>
   );
 }
 
@@ -340,7 +386,7 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
         ? <button className="linkbtn" onClick={() => setOffen(true)}>
             ✎ {tt("Bearbeiten")} ({ereignisse.length})</button>
         : <>
-          <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
+          <div className="kf-item-z st-akt">
             <b className="fns">{tt("Punkte")}</b>
             <span className="grow" />
             <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
@@ -415,12 +461,45 @@ export async function stellungnahmeLoeschenMitFrage(s, loeschen) {
   return true;
 }
 
+// ============================================================
+//  05.09.2026 — LE SQUELETTE DE LA NOTATION (langue de design premium, §7 :
+//  « un contenu de forme connue charge en squelette, jamais avec une roue
+//  qui tourne »). L'écran a une forme connue : deux panneaux de cartes.
+//  Le mot ne change pas d'une lettre — c'est la surface qui parle d'abord.
+// ============================================================
+function NotationSkelett() {
+  return (
+    <div className="kf-lt koo-skel" aria-busy="true" aria-live="polite">
+      <div className="skel-karte">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z mittel" />
+        <div className="skel skel-z kurz" />
+      </div>
+      <div className="skel-karte">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z kurz" />
+      </div>
+      <div className="fns">{tt("Wird geladen …")}</div>
+    </div>
+  );
+}
+
 // `drole` retombe sur `akteur` : App.jsx l.2247 passe DÉJÀ le rôle de session
 // dans `akteur` (`akteur={drole}`) — aucune ligne à poser ailleurs pour que
 // la garde de rôle du bloc R6 soit exacte dès aujourd'hui.
 export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", drole = akteur, mitarbeiter = [], week }) {
   const no = useNotation();
   const [form, setForm] = useState(false);
+  // 05.09.2026 — S75 · LA PREMIÈRE NOTE N'AVAIT AUCUNE PORTE.
+  // NOTEN-ÜBERSICHT ne liste que les hommes qui portent DÉJÀ un événement
+  // (`filter` sur `n.gesamt != null || n.objektiv != null`, plus bas) et les
+  // seuls boutons qui posent un événement objectif (`objektivAktionen`) vivent
+  // DANS ces lignes-là. Un Mitarbeiter fraîchement inscrit n'apparaissait donc
+  // nulle part, et personne ne pouvait lui poser son PREMIER « LN verspätet » —
+  // porte existante, inatteignable. Le mur de pastilles n'est pas la réponse
+  // (décision 08.08.2026, même piège que le formulaire ci-dessus) : on pioche
+  // un nom dans une liste, et les MÊMES boutons s'appliquent à lui.
+  const [ersterMa, setErsterMa] = useState("");
   // n°206 : la trace du barème se charge à la demande — elle vit dans le
   // journal central, pas dans `state:notation`.
   const [regelVerlauf, setRegelVerlauf] = useState([]);
@@ -456,6 +535,12 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
     .sort((a, b) => (a.n.gesamt ?? 999) - (b.n.gesamt ?? 999)),
   [mitarbeiter, no.bewertungEreignisse, regeln.startwert, week, best.statusMap]);
 
+  // S75 — ceux qui ne portent AUCUN événement : invisibles dans la liste
+  // ci-dessus (et c'est voulu : 66 lignes à 100 ne se lisent pas), donc
+  // atteignables uniquement par ce sélecteur.
+  const ohneNote = useMemo(() => ohneBewertung(mitarbeiter, no.bewertungEreignisse),
+    [mitarbeiter, no.bewertungEreignisse]);
+
   const save = async (s) => {
     try { await no.stellungnahmeSpeichern(s); toast && toast("✓ " + tt("Stellungnahme gespeichert")); setForm(false); }
     catch (e) { toast && toast(tt(e.message), "err"); }
@@ -469,6 +554,16 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       await no.schuldEntscheiden({ id, mitarbeiterId, entscheidung, begruendung, entschiedenVon: akteur });
       toast && toast("✓ " + tt(entscheidung === "verschuldet" ? "Verschulden festgestellt"
         : entscheidung === "kein_verschulden" ? "kein Verschulden" : "Entscheidung zurückgenommen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 05.09.2026 — S65 : la réponse entre DANS l'affaire. `eingegangenAm` est
+  // l'heure de SAISIE de l'homme (le train, le hors-ligne) quand elle est
+  // connue — pas celle où le texte est arrivé à la Disposition.
+  const antworten = async (id, mitarbeiterId, text, eingegangenAm) => {
+    try {
+      await no.stellungnahmeAntworten({ id, mitarbeiterId, text, wer: akteur,
+        eingegangenAm: clean(eingegangenAm) ? new Date(eingegangenAm).toISOString() : null });
+      toast && toast("✓ " + tt("Stellungnahme beantwortet"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 04.09.2026 — R6 : le retour du point posé à la main. Le motif part avec
@@ -489,7 +584,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       toast && toast("✓ " + tt(quelleLabel(a.quelle)) + " (" + a.delta + ")");
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  if (no.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+  if (no.laedt) return <NotationSkelett />;
 
   return (
     <div className="kf-lt">
@@ -497,10 +592,10 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-h"><span className="sec-n">📝</span>
           <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>
           {offeneFragen.length > 0 &&
-            <span className="kf-chip orange" style={{ marginLeft: 8 }}>
+            <span className="kf-chip orange st-kopf-chip">
               ⚖ {offeneFragen.length} {tt("Schuldfrage(n) zu entscheiden")}</span>}
           <span className="grow" />
-          {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={() => setForm(true)}>＋ {tt("Erfassen")}</button>}
+          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm(true)}>＋ {tt("Erfassen")}</button>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.")}</div>
@@ -509,8 +604,14 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
             onSave={async (r) => { await no.regelnSpeichern(r); await ladeRegelVerlauf(); }}
             onReset={async () => { await no.regelnZuruecksetzen(); await ladeRegelVerlauf(); }} />
           {form && <Formular week={week} mitarbeiter={mitarbeiter} akteur={akteur} onSave={save} onClose={() => setForm(false)} />}
-          {!offen.length && !form && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Stellungnahmen.")}</div>}
-          <div className="kf-liste ganz" style={{ marginTop: 10 }}>
+          {/* 05.09.2026 — l'état vide a une FORME (langue de design premium,
+              §7). Le mot ne bouge pas : la surface, elle, dit « rien ici ». */}
+          {!offen.length && !form &&
+            <div className="empty">
+              <span className="empty-ic" aria-hidden="true">📝</span>
+              {tt("Keine offenen Stellungnahmen.")}
+            </div>}
+          <div className="kf-liste ganz st-liste">
             {offen.map((s) => (
               <div key={s.id} className="kf-item rot">
                 <div className="kf-item-h"><b className="kf-item-t">📝 {s.betreff}</b>
@@ -522,6 +623,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 {(s.verursacher || []).map((maId) => (
                   <SchuldZeile key={maId} name={maName(mitarbeiter, maId)}
                     stand={schuldStand(s, maId, no.bewertungEreignisse)}
+                    antwort={(s.antworten || {})[maId] || null}
+                    onAntwort={(t, am) => antworten(s.id, maId, t, am)}
                     onEntscheiden={(e, g) => entscheiden(s.id, maId, e, g)} />
                 ))}
                 <div className="kf-item-z"><span>📅 {tagLbl(s.createdAt)}</span></div>
@@ -544,8 +647,12 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({noten.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente.")}</div>
-          {!noten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Bewertungen.")}</div>}
-          <div className="kf-liste ganz" style={{ marginTop: 10 }}>
+          {!noten.length &&
+            <div className="empty">
+              <span className="empty-ic" aria-hidden="true">★</span>
+              {tt("Noch keine Bewertungen.")}
+            </div>}
+          <div className="kf-liste ganz st-liste">
             {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
               // n°200 : la vue posait un SECOND filtre `d < 0` par-dessus celui
               // de la logique — deux portes pour la même exclusion. On montre
@@ -561,7 +668,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                       demande. À défaut, l'ancienne reste. */}
                   <NoteChip wert={objektivLive != null ? objektivLive : n.objektiv} label={tt("objektiv")} regeln={regeln} />
                   {quote != null && (
-                    <span className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}
+                    <span className="kf-chip grau st-quelle"
                       title={tt(quelleLabel("bestaetigungs_quote"))}>
                       {tt(quelleLabel("bestaetigungs_quote"))}: {quote}% ({beantwortet}/{gesamt})</span>
                   )}
@@ -569,14 +676,14 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   {n.stellungnahmen > 0 && <span className="kf-chip rot">📝 {n.stellungnahmen}</span>}
                 </div>
                 {gruende.length > 0 && (
-                  <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
+                  <div className="kf-item-z st-akt">
                     {gruende.map(([q, d]) => (
-                      <span key={q} className={"kf-chip " + (d > 0 ? "gruen" : "grau")} style={{ fontSize: "var(--fs-xs)" }}>{tt(quelleLabel(q))}: {d > 0 ? `+${d}` : d}</span>
+                      <span key={q} className={"kf-chip st-quelle " + (d > 0 ? "gruen" : "grau")}>{tt(quelleLabel(q))}: {d > 0 ? `+${d}` : d}</span>
                     ))}
                   </div>
                 )}
                 <NotenPosten ereignisse={n.ereignisse} drole={drole} onLoeschen={punktZuruecknehmen} />
-                <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 4 }}>
+                <div className="kf-lt-akt no-print st-akt">
                   {aktionen.map((a) => (
                     <button key={a.quelle} className="btn-ghost sm" title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}
                       onClick={() => objektivBuchen(m.id, a)}>{a.ic} {tt(a.label)} {a.delta}</button>
@@ -586,6 +693,35 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
               );
             })}
           </div>
+          {/* S75, 05.09.2026 — LA PORTE DU PREMIER POINT. Sans elle, les
+              boutons de notation n'existent que pour ceux qui sont DÉJÀ
+              notés : personne ne pouvait commencer. */}
+          {ohneNote.length > 0 && (
+            <div className="kf-item grau ma-ohne-note">
+              {/* AUCUNE CLÉ NEUVE ICI, ET C'EST VOULU : `src/i18n*.js` ne
+                  s'édite pas depuis ce module, et le garde `i18n.coverage`
+                  refuse à raison une clé sans ses six langues. On réemploie
+                  donc « Noch keine Bewertungen. » et « Mitarbeiter auswählen … »,
+                  déjà traduites. La phrase d'explication est proposée à la
+                  session dans `i18n_manquant`. */}
+              <div className="kf-item-h">
+                <b className="kf-item-t">☆ {tt("Noch keine Bewertungen.")} ({ohneNote.length})</b>
+              </div>
+              <div className="kf-lt-akt no-print st-akt">
+                <select className="inp no-print w-text" value={ersterMa}
+                  onChange={(e) => setErsterMa(e.target.value)}>
+                  <option value="">{tt("Mitarbeiter auswählen …")}</option>
+                  {ohneNote.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </select>
+                {aktionen.map((a) => (
+                  <button key={a.quelle} className="btn-ghost sm" disabled={!ersterMa}
+                    title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}
+                    onClick={async () => { await objektivBuchen(ersterMa, a); setErsterMa(""); }}>
+                    {a.ic} {tt(a.label)} {a.delta}</button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -616,8 +752,11 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   <div className="kf-item-z"><span>👤 {tt("kein Mitarbeiter genannt")}</span></div>}
                 {(s.verursacher || []).map((maId) => {
                   const st = schuldStand(s, maId, no.bewertungEreignisse);
+                  // 05.09.2026 — S65 : une affaire close garde la version de
+                  // l'homme. Sans elle, on relit une décision sans son motif.
+                  const aw = (s.antworten || {})[maId] || null;
                   return (
-                    <div key={maId} className="kf-item-z">
+                    <div key={maId} className="kf-item-z koo-wrap">
                       <span>👤 <b>{maName(mitarbeiter, maId)}</b></span>
                       <span className={"kf-chip " + (st.status === "verschuldet" ? "rot"
                         : st.status === "kein_verschulden" ? "gruen" : "orange")}>{tt(st.wort)}</span>
@@ -625,6 +764,9 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                       {st.begruendung && <span className="fns">— {st.begruendung}</span>}
                       {st.entschiedenVon &&
                         <span className="fns">({st.entschiedenVon}, {tagLbl(st.entschiedenAm)})</span>}
+                      {aw && <span className="fns st-antwort-lang">
+                        💬 {tagLbl(aw.beantwortetAm)}
+                        {aw.sprache ? " · " + String(aw.sprache).toUpperCase() : ""} — {aw.text}</span>}
                     </div>
                   );
                 })}

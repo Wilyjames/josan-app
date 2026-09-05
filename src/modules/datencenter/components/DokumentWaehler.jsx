@@ -62,9 +62,18 @@ export default function DokumentWaehler({
             </select>
           </div>
 
-          {dz.laedt && <div className="hint" style={{ marginTop: 10 }}>{tt("Wird geladen …")}</div>}
+          {/* 05.09.2026, premium — une liste de forme connue charge en
+              squelette ; le mot part au lecteur d'écran, même clef qu'avant.
+              Et le vide s'ÉCRIT (cadre pointillé, icône, respiration) au lieu
+              d'être un bandeau d'aide perdu au milieu de la boîte. */}
+          {dz.laedt &&
+            <div className="vw-skel" aria-busy="true" aria-label={tt("Wird geladen …")}>
+              <div className="skel-karte">
+                <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+              </div>
+            </div>}
           {!dz.laedt && !liste.length &&
-            <div className="hint" style={{ marginTop: 10 }}>
+            <div className="empty vw-leer"><span className="empty-ic">🗄</span>
               {tt("Kein passendes Dokument im Datencenter.")}</div>}
 
           {!!liste.length &&

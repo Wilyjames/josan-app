@@ -17,6 +17,10 @@ const QUELLEN_QK = ["datencenter", "quellen"];
 const QUELL_KEYS = ["state:ln", "state:fuelreq", "state:fuhrpark", "state:verwaltung",
   "state:antraege", "state:qualis", "state:lohn", "state:baustellenfotos",
   "state:rechnungzuordnung", "state:dateien_status",
+  // 05.09.2026, S62 : publier un Aushang avec sa pièce jointe doit faire
+  // apparaître le document ICI, sans recharger la page — Wortlaut 24.07 (20),
+  // « dynamique et synchrone avec toute l'application ».
+  "state:anschlaege",
   // 02.09.2026 (agents) : la Zuordnung d'une pièce du personnel porte
   // désormais le NOM de l'homme, lu dans ce blob — un nom corrigé doit donc
   // rafraîchir le centre comme n'importe quelle autre source.

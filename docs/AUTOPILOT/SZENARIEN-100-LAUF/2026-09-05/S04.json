@@ -1,0 +1,99 @@
+{
+  "nr": "S04",
+  "titre": "Ist-Zeiten unter dem Regen — PASSAGE DE CONFIRMATION (voie2, apres S04.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "La reparation du correcteur (WeekPicker ajoute a la vue « durchfuehrung », App.jsx l.2536) est REJOUEE ET CONFIRMEE A L'ECRAN : sur PLANUNG > Wochenplan ET sur KOMMUNIKATION > Durchführung, le select 'Woche wählen' porte desormais KW37 parmi ses options et la bascule change reellement l'affichage (mesure directe, deux ecrans, capture s04c-durchfuehrung-kw37.png) — le rouge n°1 du 04.09 est leve. En poussant le rejeu plus loin que le correcteur ne l'avait anticipe, j'ai seme la troupe manquante (le sol nomme par S04.fix.json/offen : 4 postes nommes Do+Fr sur BS-KETTE-NORD, horaire Do -> 13:00-23:00) et mesure un SECOND blocage, plus profond, non identifie par le fix : la porte d'affectation `setP`/`zellenEntscheidung` refuse Ali Demir/Marek Nowak/Hasan Yilmaz/Piotr Kowal sur CHAQUE poste avec un toast nomme (« kann nicht eingeplant werden — Bahnarzt-Untersuchung (fehlt), Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Psychologische Untersuchung (fehlt) »), diagnostique par lecture directe du toast (sonde s04-diag-refus) et confirme par rechargement reel (le nom disparait, sonde s04-confirmation2). Les 4 fiches Mitarbeiter existent bien en Stammdaten (verifie, elles y etaient deja au moment ou je les ai cherchees — creees par moi ou par une voie parallele partageant la meme troupe documentaire, indetermine) mais AUCUN document/Schein n'existe pour elles : la porte de planification les traite comme non qualifiees pour toute Funktion. Semer ces dossiers (Bahnarzt, FIT, Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein, Psychologische Untersuchung, x4 personnes) est un semis de bien plus grande ampleur que celui prevu par S04.fix.json et deborde le budget de cette voie (60 min / 3 scenarios) : je le rends NON PAS en SANS_MESURE (l'ecran existe, repond, et le motif du refus est lu au mot pres) mais en cellules NON LUES, cause commune aux trois scenarios de mon lot. Faute d'affectation nommee possible, la Praesenz-Kontrolle de KW37 ne porte aucune carte pour BS-KETTE-NORD (0 .pkx-card, verifie) : l'Ist de Marek n'a pas pu etre saisi ni sa Differenz lue. Verdict ROUGE par cellules non lues (regle de la vague), avec CONFIRMATION POSITIVE et NOUVELLE du mecanisme WeekPicker.",
+  "akte": [
+    {
+      "akt": "Administrator ouvre PLANUNG > Wochenplan, bascule le WeekPicker (select 'Woche wählen') vers KW37",
+      "bildschirm": "Wochenplan",
+      "knopf": "select[aria-label='Woche wählen']",
+      "gelesen": "Options du select : KW32..KW37..KW53..KW07 ; selection de « KW 37 · 07.09-13.09.26 » reussie, en-tete .wm-kw affiche « KW 37 » — bascule reelle confirmee (S04.fix.json repariert #1 : VERT)",
+      "verdikt": "VERT — fix confirme a l'ecran"
+    },
+    {
+      "akt": "Administrator ouvre KOMMUNIKATION > Durchführung, bascule le meme WeekPicker vers KW37",
+      "bildschirm": "Durchführung (Durchfuehrung-Board + Praesenz-Kontrolle)",
+      "knopf": "select[aria-label='Woche wählen']",
+      "gelesen": "Le select est present sur cet ecran (absent avant le fix, verifie par le mesureur du 04.09) et la bascule vers KW37 fonctionne — capture s04c-durchfuehrung-kw37.png",
+      "verdikt": "VERT — fix confirme a l'ecran, second ecran"
+    },
+    {
+      "akt": "Semis : ouverture du panneau BS-KETTE-NORD (KW37), passage du Donnerstag a 13:00-23:00, saisie des 4 noms (Ali Demir/Marek Nowak/Hasan Yilmaz/Piotr Kowal) sur Donnerstag ET Freitag",
+      "bildschirm": "Wochenplan > panneau Kasten BS-KETTE-NORD",
+      "knopf": "input.k2-in.t (horaire), input[placeholder='Name …'] (Gemeldet als) par ligne/jour",
+      "gelesen": "L'horaire persiste (verifie par rechargement reel : Donnerstag = 13:00-23:00, lu apres F5). Les 4 noms, eux, NE PERSISTENT PAS : lus a « » sur les 5 jours apres rechargement (sonde s04-confirmation2, assertion NON)",
+      "verdikt": "ROUGE partiel — horaire seme avec succes, noms refuses en silence par la porte (diagnostique dans l'acte suivant)"
+    },
+    {
+      "akt": "Diagnostic cible : pose du seul nom « Marek Nowak » sur le poste 325 BÜP du Donnerstag, lecture du toast d'erreur apres blur",
+      "bildschirm": "Wochenplan > panneau Kasten BS-KETTE-NORD",
+      "knopf": "input[placeholder='Name …'] (poste 2, Donnerstag)",
+      "gelesen": "Toast lu au mot pres : « ⛔ Marek Nowak kann nicht eingeplant werden — Bahnarzt-Untersuchung (fehlt), Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Psychologische Untersuchung (fehlt) ». Le nom apparait localement dans le champ (echo du champ, cf. commentaire StabilesFeld/n°423) mais la porte `zellenEntscheidung` refuse l'ecriture reelle — confirme par le rechargement de l'acte precedent. Marek Nowak et les 3 autres existent bien en Stammdaten (datalist k2-manames les liste), mais aucun Dokument/Schein n'existe pour eux dans Verwaltung > Dokumente & Scheine",
+      "verdikt": "ROUGE (cause reelle identifiee) — pas un defaut de l'app : la maison exige des documents valides avant affectation, regle deja en vigueur pour les 66 vrais Mitarbeiter ; c'est LE SEMIS qui manque (documents), pas un bug"
+    },
+    {
+      "akt": "Lecture de KOMMUNIKATION > Durchführung > Praesenz-Kontrolle sur KW37 apres le semis de l'horaire (sans noms affectes)",
+      "bildschirm": "Praesenz-Kontrolle (.pkx-card)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "0 carte .pkx-card affichee pour BS-KETTE-NORD (aucune, quel que soit le jour) — coherent avec l'absence de personnel nomme sur le Kasten (praesenzVergleich() ne fabrique un groupe que si au moins un poste porte un nom)",
+      "verdikt": "ROUGE (cellule non lue) — l'ecran existe et fonctionne (WeekPicker verifie plus haut), mais rien a y lire faute de personnel affectable"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Durchfuehrung-Board : ligne Marek Nowak Donnerstag 10.09, Ist 13:00-23:40, Diff +0:40, statut « Ist akzeptiert »",
+      "wo": "Praesenz-Kontrolle KW37, carte BS-KETTE-NORD Donnerstag",
+      "erwartet": "1 ligne avec Ist saisi et Differenz « +0:40 » affichee en clair",
+      "gelesen": "non lue — aucune carte n'existe pour BS-KETTE-NORD Donnerstag faute de poste nomme (porte des documents/Scheine, voir akte)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Nachweis/LN : 1 LN a preparer Do 10.09, 9,67 h",
+      "wo": "Leistungsnachweise, cle KW37|Gleis 4|Do",
+      "erwartet": "statut offen, 9,67 h",
+      "gelesen": "non lue — depend de l'Ist ci-dessus",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat 2026-09, ligne Marek Nowak : +9,67 h et +6,89 EUR Zuschlag 8100, Grundlohn du jour 159,56 EUR",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "valeurs exactes ci-dessus",
+      "gelesen": "non lue — aucune donnee Durchfuehrung pour alimenter ce calcul, et Marek Nowak n'a de toute facon aucun Grundlohn/Vertragsart parametre en Stammdaten (fiche minimale)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications : cloche einsatzleiter « Abweichung Ist/Soll +0:40 », cloche Ali = rien",
+      "wo": "cloches profils einsatzleiter / mitarbeiter Ali",
+      "erwartet": "1 cloche ciblee, aucune chez Ali",
+      "gelesen": "non lue — aucun evenement d'ecart n'a pu naitre",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf : 2 lignes domaine durchfuehrung (saisie Marek, decision Nadine)",
+      "wo": "Verlauf global",
+      "erwartet": "2 lignes avec avant/apres",
+      "gelesen": "non lue — memes causes",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Statistik/Rentabilitaet BS-KETTE-NORD : Ist 9,67 h ce jour-la vs Soll 9,00 h",
+      "wo": "Rentabilitaet > BS-KETTE-NORD",
+      "erwartet": "Ist 9,67 h, Soll 9,00 h",
+      "gelesen": "non lue — memes causes",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Abschluss 2026-09 : point « Ist-Zeiten entschieden » offen:0 apres 07:30",
+      "wo": "Monatsabschluss 2026-09",
+      "erwartet": "offen:0 sur ce point",
+      "gelesen": "non lue — ecran non revisite dans ce lot, temps consacre au diagnostic du blocage documents/Scheine",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s04-etat-actuel.schirm.mjs, s04-play-confirmation.schirm.mjs, s04-verif-semis.schirm.mjs, s04-seed-mitarbeiter.schirm.mjs, s04-diag-refus.schirm.mjs, s04-confirmation2.schirm.mjs",
+  "gesaet": [
+    "Kasten BS-KETTE-NORD (KW37) : horaire du Donnerstag change de 07:00-15:00 a 13:00-23:00 (persistant, verifie par rechargement) — sol partage, NON RENDU (regle de la vague : ce qui est partage entre scenarios reste)."
+  ],
+  "notes": "DECOUVERTE NOUVELLE, AU-DELA DU PERIMETRE DE S04.fix.json : la porte d'affectation du plan (`setP` > `zellenEntscheidung`, App.jsx l.4739-4768) exige, pour CHAQUE Mitarbeiter et CHAQUE Funktion, un jeu de documents/Scheine valides en Verwaltung > Dokumente & Scheine (Bahnarzt-Untersuchung, Ausbildungs- & FIT-Zertifikate, Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein, Psychologische Untersuchung pour la Funktion 325 BÜP — la liste varie probablement par Funktion). C'est une regle DEJA EN VIGUEUR pour les 66 vrais Mitarbeiter (verwaltung/logic.js, maPlanbar/nichtPlanbar) — pas un defaut introduit par le reset ni par les corrections de la nuit. Semer LA TROUPE ne se limite donc pas a creer 4 fiches Mitarbeiter (deja faites, par moi ou par une voie parallele) : il faut aussi doter chacune des documents valides pour sa Funktion — un semis a part entiere, hors budget de ce passage de confirmation (60 min / 3 scenarios). Signale explicitement pour la suite : soit un correcteur/mesureur dedie seme ces documents une fois pour toute LA TROUPE (les 20 scenarios S01-S20 en beneficieraient tous), soit Wilfrid tranche une regle plus legere pour les semis de test."
+}

@@ -130,6 +130,17 @@ export const LOHNABZUG_STATUS = ["vorgeschlagen", "bestaetigt", "abgelehnt"];
 const monatKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
+/** Le mois de paie SUIVANT — « 2026-09 » → « 2026-10 », « 2026-12 » →
+ *  « 2027-01 ». Rend "" si on ne lui donne pas un mois : un refus n'invente
+ *  jamais une destination qu'il ne sait pas nommer. (S52, 05.09.2026) */
+export const folgeMonat = (monat) => {
+  const m = String(monat || "");
+  if (!/^\d{4}-\d{2}$/.test(m)) return "";
+  const j = +m.slice(0, 4), n = +m.slice(5, 7);
+  if (!(n >= 1 && n <= 12)) return "";
+  return n === 12 ? `${j + 1}-01` : `${j}-${String(n + 1).padStart(2, "0")}`;
+};
+
 // ------------------------------------------------------------
 //  CLASSEMENT AUTOMATIQUE D'UN TANKBELEG APPROUVÉ (Wortlaut 25.07, 31)
 //
@@ -209,6 +220,39 @@ function revisionRechtFehler(rolle, schreibRechte) {
     : "Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen";
 }
 
+// ============================================================
+//  05.09.2026 · S71 — LE DROIT RETIRÉ NE MORDAIT PAS LA PORTE QUI LIBÈRE.
+//
+//  Le récit : 06 h 20, la Geschäftsführung retire à Ercan le droit d'écriture
+//  `kraftstoff` (audit en cours) ; 06 h 21, Ercan — session ouverte, écran
+//  intact — tente de porter le montant à 36,00 €. « Refus sur la session
+//  vivante, pas au prochain rechargement. »
+//
+//  Ce que le module faisait déjà : les portes de RETOUR
+//  (`freigabeKorrigieren`, `anfrageWiederOeffnen`, …) demandent le droit
+//  depuis la ronde du 04.09. Ce qu'il ne faisait PAS : les DEUX portes qui
+//  décident en PREMIER — `annehmen` (elle libère l'argent, fabrique la
+//  transaction, l'Aufrechnung et la dette au compte) et `ablehnen` (elle
+//  ferme la demande d'un homme) — ne regardaient AUCUN droit. Même asymétrie
+//  que le mois clos réparée quinze lignes plus bas : on ne pouvait plus
+//  CORRIGER sans droit, mais on pouvait encore LIBÉRER de l'argent neuf.
+//
+//  Et l'écran ne remplaçait rien : `LeitstandAnfragen` lisait
+//  `darfSchreiben("kraftstoff", drole)` SANS la surcharge de la maison — le
+//  tableau SCHREIBRECHTE des Stammdaten était donc ignoré des DEUX côtés,
+//  écran et magasin. Le retrait mordait dans les Stammdaten, et nulle part
+//  ailleurs.
+//
+//  LE DOUTE NE REFUSE JAMAIS (même règle que `monatsTor`) : un appel SANS
+//  rôle — machine, rejeu d'outbox, banc ancien, semis — passe comme avant.
+//  Ce qui est refusé, c'est un rôle NOMMÉ à qui la maison a retiré le domaine.
+// ============================================================
+function entscheidungsRechtFehler(rolle, schreibRechte) {
+  if (rolle == null || String(rolle).trim() === "") return null;
+  return darfSchreiben("kraftstoff", rolle, schreibRechte) ? null
+    : "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen";
+}
+
 /** Le domaine de la PAIE : c'est elle qui a tranché la retenue, c'est elle
  *  (ou plus haut) qui la reprend — master / chefin / Lohnbuchhaltung. */
 function lohnRevisionRechtFehler(rolle, schreibRechte) {
@@ -223,13 +267,26 @@ function monatDerAnfrage(a) {
   return /^\d{4}-\d{2}$/.test(m) ? m : "";
 }
 
-/** Le verrou du mois clos — il REFUSE, et il dit lequel. */
-async function monatsTor(monat) {
+/** Le verrou du mois clos — il REFUSE, et il dit lequel.
+ *
+ *  05.09.2026 · S52 — ET IL DIT AUSSI PAR OÙ PASSER. Le scénario joue le
+ *  bord ① : « Krug tente une troisième retenue sur 09/2026 : refus, mois
+ *  clos, AVEC LA PROPOSITION DE LA PORTER EN 10/2026. Elle le fait ; la
+ *  ligne naît en octobre, jamais en septembre. » Le refus ne connaissait
+ *  qu'une sortie — rouvrir un mois arrêté — c'est-à-dire défaire une
+ *  clôture pour une retenue qui pouvait parfaitement attendre le mois
+ *  suivant. La seconde sortie est maintenant NOMMÉE dans le refus.
+ *
+ *  `ausweg` est OPTIONNEL et le texte d'origine ne bouge pas : les six
+ *  autres portes de ce module (Rückgabe, Storno, Beleg…) n'ont pas de mois
+ *  suivant où se poser, et gardent mot pour mot le refus qu'elles avaient. */
+async function monatsTor(monat, ausweg) {
   if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return; // date inconnue : pas un interdit
   let zu;
   try { zu = await abschlussRepository.istGeschlossen(monat); }
   catch { return; } // magasin illisible : on ne fabrique pas un refus
-  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`
+    + (ausweg ? ` oder ${ausweg}` : ""));
 }
 
 // Montants überwacht (§15 / §3.3) : GF (Chefin), TEAMLEITER & Statistiker sont
@@ -673,7 +730,12 @@ const kv = {
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
    *  le gestionnaire (les DEUX montants restent stockés), transaction +
    *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
-  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null }) {
+  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null,
+                   rolle = null, schreibRechte = null }) {
+    // S71 (05.09.2026) — le droit AVANT le magasin : un rôle à qui la maison
+    // vient de retirer `kraftstoff` ne libère plus rien, sur sa session vivante.
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
     const S = norm(await sGet(FUELREQ_KEY, null));
     const a = S.anfragen.find((x) => x.id === anfrageId);
     if (!a) throw new Error("Anfrage nicht gefunden");
@@ -959,7 +1021,11 @@ const kv = {
     return bewegung;
   },
 
-  async ablehnen({ anfrageId, grund, bearbeiter }) {
+  async ablehnen({ anfrageId, grund, bearbeiter, rolle = null, schreibRechte = null }) {
+    // S71 (05.09.2026) — voir `annehmen` : fermer la demande d'un homme est
+    // une décision de carburant, elle demande le droit du domaine.
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
     const S = norm(await sGet(FUELREQ_KEY, null));
     const a = S.anfragen.find((x) => x.id === anfrageId);
     if (!a) throw new Error("Anfrage nicht gefunden");
@@ -1204,7 +1270,11 @@ const kv = {
     // PROPOSE pour un mois de paie précis : la proposer sur un mois déjà arrêté
     // fabrique un travail que la Lohnbuchhaltung ne peut plus exécuter — la
     // confirmation, elle, refusera. Le refus arrive donc là où il se comprend.
-    await monatsTor(String(monat || monatKey()).slice(0, 7));
+    // S52 (05.09.2026) : le refus du mois clos nomme le mois SUIVANT — la
+    // retenue n'oblige personne à rouvrir une clôture pour être portée.
+    const abzugMonat = String(monat || monatKey()).slice(0, 7);
+    const weiter = folgeMonat(abzugMonat);
+    await monatsTor(abzugMonat, weiter ? `den Abzug auf ${weiter} buchen` : "");
     const jetzt = new Date().toISOString();
     const neu = {
       id: uid(), maId, maName: maName || null,
@@ -1903,7 +1973,12 @@ const _kraftstoffRepositoryRoh = {
   /** 'tables' : RPC en plus (best-effort) — le sidecar KV reste le modèle
    *  de lecture jusqu'au câblage des ids (comme bestaetigung en P2). */
   async einreichen(anfrage) {
-    const voll = { clientRequestId: uid(), ...anfrage };
+    // S50 bord ① (05.09.2026) : la clef de l'appelant PRIME, et un
+    // `clientRequestId: undefined` passé explicitement ne l'efface plus —
+    // `{ clientRequestId: uid(), ...anfrage }` la remplaçait par undefined et
+    // la porte d'idempotence de `kv.einreichen` (l.359-362) restait sans clef.
+    // Sans clef d'appelant, on en frappe une : le comportement d'avant.
+    const voll = { ...anfrage, clientRequestId: anfrage.clientRequestId || uid() };
     if (dualSchreiben())
       await (async () => {
         const schichtUuid = anfrage.schichtUuid || await schichtUuidFinden(anfrage.schichtId);
@@ -1979,6 +2054,17 @@ const _kraftstoffRepositoryRoh = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const alt = (S.rueckzahlungen || []).find((r) => r.id === id);
     if (!alt) throw new Error("Rückzahlung nicht gefunden");
+    // ------------------------------------------------------------
+    //  05.09.2026 — S99 · « Rückforderung 5,57 € FIGÉE » sur un mois clos.
+    //  L'asymétrie que la mesure a rendue visible : ROUVRIR une Rückzahlung
+    //  soldée demandait déjà le mois (`rueckzahlungWiederOeffnen`, l.1585) ;
+    //  la SOLDER ne le demandait pas — alors que « mit Lohn aufgerechnet »
+    //  prend l'argent SUR LA PAIE, donc sur le mois même que la clôture vient
+    //  de figer. Le module l'annonçait de lui-même (l.199-205) : « les portes
+    //  anciennes restent à câbler ». Celle-ci l'est.
+    // ------------------------------------------------------------
+    const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null;
+    await monatsTor(aRz ? monatDerAnfrage(aRz) : String(alt.createdAt || "").slice(0, 7));
     const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) });
     if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
@@ -1998,6 +2084,11 @@ const _kraftstoffRepositoryRoh = {
   },
 
   async annehmen(args) {
+    // S71 — le droit se demande AVANT le RPC : en mode 'tables' l'écriture
+    // serveur partait la première, et un magasin KV qui refuse après coup
+    // laisserait la table libérée. Le magasin KV garde sa propre garde.
+    const rfA = entscheidungsRechtFehler(args && args.rolle, args && args.schreibRechte);
+    if (rfA) throw new Error(rfA);
     if (dualSchreiben())
       await (async () => {
         const anfrageUuid = args.anfrageUuid || await anfrageUuidFinden(args.anfrageId);
@@ -2010,6 +2101,8 @@ const _kraftstoffRepositoryRoh = {
   },
 
   async ablehnen(args) {
+    const rfB = entscheidungsRechtFehler(args && args.rolle, args && args.schreibRechte);
+    if (rfB) throw new Error(rfB);
     if (dualSchreiben())
       await (async () => {
         const anfrageUuid = args.anfrageUuid || await anfrageUuidFinden(args.anfrageId);

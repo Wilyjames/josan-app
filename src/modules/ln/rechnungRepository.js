@@ -15,12 +15,58 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce ce code réel.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "./managementRepository.js";
+import { notificationsRepository } from "../notifications/repository.js";
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
+
+// ------------------------------------------------------------
+//  05.09.2026 · S16 « Eine Rechnung, eine Baustelle » — LA FACTURE
+//  ARRIVAIT SUR LE CHANTIER SANS QUE LA MAISON L'APPRENNE.
+//
+//  Le scenario attend, colonne « Notifications » : DEUX cloches — la
+//  Geschaeftsfuehrung et le Projektmanager — portant « Rechnung <Nr> ·
+//  <Betrag> · <Baustelle> ». Les TROIS portes d'attribution (LN-Management,
+//  Baustellen-Postfach, Finanzen/« Rechnungs-Nr. (Kasten) ») passent toutes
+//  par `bestaetigen` : elle ecrivait le sidecar d'audit et le Verlauf — et
+//  n'envoyait RIEN. L'argent changeait de chantier en silence pour les deux
+//  profils qui en repondent : celle qui tranche (chefin) et celui qui tient
+//  le Soll du projet (projektmanager, n°108).
+//
+//  Meme famille que le n°273 (« la troisieme porte n'avait pas de journal »),
+//  un cran plus loin : le journal existait, la cloche manquait.
+//
+//  L'identifiant est DETERMINISTE (`rechnung-zugeordnet:<drole>:<key>:<nr>`) —
+//  reattribuer la MEME facture au MEME Kasten ne fait pas une seconde cloche
+//  (cf. `meldungUnveraendert`, notifications/repository.js), et un montant
+//  corrige remplace l'avis au lieu de l'empiler.
+// ------------------------------------------------------------
+export const RECHNUNG_GLOCKE_EMPFAENGER = ["chefin", "projektmanager"];
+
+/** L'avis de la facture posee sur un chantier. Sans numero il n'y a rien a
+ *  annoncer (n°278 : la voie manuelle peut encaisser sans numero — l'acte se
+ *  journalise, mais aucune facture ne se nomme). Jamais bloquant : une cloche
+ *  qui echoue ne doit pas defaire une attribution deja ecrite (n°82). */
+async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
+  const num = clean(nr);
+  if (!num) return;
+  const ort = clean(baustelle);
+  const text = `Rechnung ${num}${betrag == null ? "" : " · " + euro(betrag)}${ort ? " · " + ort : ""}`;
+  for (const drole of RECHNUNG_GLOCKE_EMPFAENGER) {
+    try {
+      await notificationsRepository.sende({
+        id: `rechnung-zugeordnet:${drole}:${key}:${num}`,
+        an: "dispo:" + drole, typ: "rechnung_zugeordnet", prioritaet: "info",
+        titel: "Rechnung einer Baustelle zugeordnet",
+        text: akteur ? `${text} — ${akteur}` : text,
+        ziel: { view: "postfach" },
+      });
+    } catch (e) { console.warn("[ln-rechnung] notification", e); }
+  }
+}
 
 function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: RECHNUNG_QK }); } catch { /* hors React */ }
@@ -51,6 +97,8 @@ const _rechnungRepositoryRoh = {
       akteur, ref: key, details: { baustelle, nr, betrag, manuell,
         ...(zrVon || zrBis ? { von: zrVon || null, bis: zrBis || null } : {}) },
     });
+    // S16 — la maison l'apprend : GF + Projektmanager (voir en-tete).
+    await meldeZuordnung({ key, nr, betrag, baustelle, akteur });
     invalidate();
     return { zuordnung: neu, rec };
   },
@@ -76,6 +124,12 @@ const _rechnungRepositoryRoh = {
       akteur, ref: perAnr ? `anr|${clean(anr)}|${nr}` : `zeitraum|${nr}`,
       details: { nr, betrag, ...(perAnr ? { anr: clean(anr) } : {}), von: von || null, bis: bis || null,
         anzahlBaustellen: baustellen.length, baustellen } });
+    // S16 — UNE cloche pour le lot, pas une par Kasten : c'est un seul acte.
+    // Elle NOMME les chantiers touches — n°274 : « tout ecart entre les deux
+    // doit etre VISIBLE, jamais resolu en silence ».
+    const namen = [...new Set((baustellen || []).map((b) => clean(b)).filter(Boolean))];
+    await meldeZuordnung({ key: perAnr ? `anr|${clean(anr)}` : `zeitraum|${nr}`,
+      nr, betrag, baustelle: namen.join(" · "), akteur });
     invalidate();
     return { zuordnung: neu };
   },

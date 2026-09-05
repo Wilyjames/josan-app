@@ -147,8 +147,28 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
       const boxRec = lnState[boxKey(week.tag, bi)] || null;
       const boxDeckt = !!(boxRec && boxRec.bestaetigt
         && (!Array.isArray(boxRec.tage) || boxRec.tage.includes(d)));
+      // ------------------------------------------------------------
+      //  05.09.2026 · S67 « Der LN, der seine Datei mitbringt » —
+      //  À HORODATAGE ÉGAL, LA PRÜFUNG L'EMPORTE SUR LE DÉPÔT.
+      //
+      //  MESURÉ AU BANC (agenten-szenario-s67-ln-bringt-seine-datei) :
+      //  LN déposé (`hochgeladen`) puis Leistungszeitraum ACCEPTÉ dans la
+      //  même milliseconde — la vue par box lit bien `akzeptiert` et le
+      //  haken est posé, mais la vue « Nach Tag » ET le KPI « Ohne LN »
+      //  de LnManagementView continuaient de compter la Schicht comme
+      //  due. C'est le défaut n°50 rouvert par sa propre comparaison :
+      //  le `>` strict tranche l'égalité en faveur de la décision la plus
+      //  ANCIENNE, alors que la règle écrite ci-dessus dit « la dernière
+      //  décision fait foi » — et à horodatage égal, la dernière écrite
+      //  est la Prüfung : le dépôt la précède toujours.
+      //  Le point dur du n°50 reste intact et gardé par son banc (④) : un
+      //  REFUS de CE jour n'est jamais masqué — il conserve le `>` strict
+      //  et gagne donc l'égalité.
+      // ------------------------------------------------------------
+      const boxTs = String((boxRec && boxRec.ts) || "");
+      const recTs = String((rec && rec.ts) || "");
       const boxNeuer = boxDeckt
-        && String(boxRec.ts || "") > String((rec && rec.ts) || "");
+        && (rec && rec.st === "abgelehnt" ? boxTs > recTs : boxTs >= recTs);
       const lnStatus = boxNeuer ? "akzeptiert" : mapStatus(rec, planX);
       const reFlag = isX(D.re);
       const zaehlt = !!wirk.zaehlt;

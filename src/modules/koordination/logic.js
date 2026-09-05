@@ -924,18 +924,78 @@ export function mitarbeiterDashboard({ mitarbeiter = [], stundenJeName = new Map
 //  traduire « TITEL (3) » en gardant le nombre — la ligne devient donc
 //  lisible dans les six langues, ce qu'aucune de ses six sœurs n'est.
 // ============================================================
+// ============================================================
+//  05.09.2026 · S74 — UNE ALARME NOMME SON OBJET.
+//
+//  Le tableau d'impact de S74 demande, sur l'écran Überwachung :
+//  « 1 alarme `LN fehlt: P-4105`, QUI NOMME SON OBJET » — et la signature
+//  d'échec qui va avec : « l'alarme ne nomme pas P-4105 ».
+//
+//  CE QUI ÉTAIT MESURÉ. Le radar ne rendait que des NOMBRES : « 3 LN
+//  abgelehnt », « 2 Schicht(en) auf Problem-Status ». Le Teamleiter lisait
+//  un compte et repartait chercher LESQUELS, écran par écran. Pire : la
+//  population `ohneLn` — des Baustellen-Tage SANS Nachweis, celle même que
+//  le scénario nomme — n'avait AUCUNE ligne de radar. Elle n'était calculée
+//  (`mgmtBilanz(...).ohneLn`) que pour alimenter la phrase « alle Anfragen
+//  beantwortet », un booléen. Un fait mesuré, jamais annoncé.
+//
+//  DEUX RÈGLES, ET AUCUNE NE CASSE LES SIX LANGUES :
+//   ① le TEXTE reste une phrase traduisible, avec son compte entre
+//     parenthèses à la fin — la forme « TITEL (3) » que `tt` sait rendre
+//     dans les six langues en gardant le nombre (voir le n°334 ci-dessus) ;
+//   ② les NOMS voyagent à part, dans `objekte` — un nom propre de chantier
+//     ne se traduit pas, et il n'a jamais rien à faire dans une clé de
+//     dictionnaire. L'écran les rend sous la phrase.
+//  Un radar qui nomme trop long redevient illisible : on nomme les
+//  NENN_MAX premiers et on dit combien restent.
+// ============================================================
+export const ESK_NENN_MAX = 4;
+
+/** Les noms d'une population d'escalade, dédupliqués, dans l'ordre reçu.
+ *  Accepte des chaînes ou des objets (on lit le premier champ renseigné
+ *  parmi `title` / `baustelle` / `name` / `titel` — les quatre noms que les
+ *  listes de la maison utilisent déjà). Ce qui n'a pas de nom est ignoré :
+ *  mieux vaut nommer trois objets sur quatre que d'écrire « — ». */
+export function eskalationsNamen(liste, max = ESK_NENN_MAX) {
+  const roh = [];
+  for (const x of liste || []) {
+    const n = clean(typeof x === "string" ? x
+      : (x && (x.title || x.baustelle || x.name || x.titel)) || "");
+    if (n && !roh.includes(n)) roh.push(n);
+  }
+  return max > 0 && roh.length > max
+    ? [...roh.slice(0, max), `+${roh.length - max}`]
+    : roh;
+}
+
 export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belegeFehlen = 0,
-  maNichtPlanbar = 0, kraftstoffOffen = 0, todosUeberfaellig = 0, problemSchichten = [] } = {}) {
+  maNichtPlanbar = 0, kraftstoffOffen = 0, todosUeberfaellig = 0, problemSchichten = [],
+  lnFehlt = [] } = {}) {
   const E = [];
-  const push = (schwere, ic, text, ziel) => E.push({ schwere, ic, text, ziel });
+  const push = (schwere, ic, text, ziel, objekte = []) =>
+    E.push({ schwere, ic, text, ziel, objekte });
   // Test final 09.08 · S-075 : une Schicht en « Problem » est une escalade —
   // c'est le seul écran de la maison dont le métier est de la porter. Sans
   // cette ligne, le radar annonçait « alles im grünen Bereich » pendant
   // qu'une Schicht en cours était marquée en défaut.
   if ((problemSchichten || []).length)
-    push("rot", "🚧", `${problemSchichten.length} Schicht(en) auf Problem-Status — Ursache klären`, "plan");
+    push("rot", "🚧", `${problemSchichten.length} Schicht(en) auf Problem-Status — Ursache klären`, "plan",
+      eskalationsNamen(problemSchichten));
+  // S74 — LE NACHWEIS QUI MANQUE, PAR CHANTIER. `lnFehlt` porte les
+  // Baustellen dont un jour dû n'a pas de LN (`needsLn` de
+  // `lnManagementListe`) : c'est l'alarme que le scénario attend, et elle
+  // nomme. Elle est DISTINCTE du refus 2× ci-dessous — « un nouvel écart
+  // ouvre une alarme distincte, il ne réécrit pas le passé ».
+  // Le COMPTE est celui des chantiers distincts, pas des lignes reçues :
+  // cinq jours sans LN sur la même Baustelle, c'est UNE alarme, pas cinq —
+  // sinon le nombre annoncé contredirait les noms affichés juste dessous.
+  const lnFehltNamen = eskalationsNamen(lnFehlt, 0);
+  if (lnFehltNamen.length)
+    push("rot", "📄", `LN fehlt (${lnFehltNamen.length})`, "ln",
+      eskalationsNamen(lnFehlt));
   if ((lnAbgelehnt2x || []).length)
-    push("rot", "✅", `${lnAbgelehnt2x.length} LN abgelehnt — Eskalation (Sakra nachfassen)`, "ln");
+    push("rot", "✅", `${lnAbgelehnt2x.length} LN abgelehnt — Eskalation (Sakra nachfassen)`, "ln",
+      eskalationsNamen(lnAbgelehnt2x));
   if (num(bestaetigungOffen) > 0)
     push("orange", "🕒", `${bestaetigungOffen} Schicht(en) nicht bestätigt`, "unbest");
   if (num(kraftstoffOffen) > 0)
@@ -1010,6 +1070,59 @@ export function aufgabePoseur(t) {
   const explizit = clean(x.gesetztVon) || clean(x.zugewiesenVon);
   if (explizit) return explizit;
   return x.quelle === "zugewiesen" ? ZIEL_POSEUR_STANDARD : null;
+}
+
+// ============================================================
+//  05.09.2026 · S74 — « MARDI 29.09, 09 H 30 : RIEN N'EST VENU. L'ESCALADE
+//  PART. »
+//
+//  CE QUI ÉTAIT MESURÉ. Une Aufgabe donnée à une Abteilung qui ne répond
+//  RIEN — ni organisation proposée, ni statut touché — ne réveillait
+//  personne. Le seul canal était une LIGNE DE RADAR (« N Aufgabe(n)
+//  überfällig », `eskalationen` ci-dessus), c'est-à-dire un compte, visible
+//  seulement de qui ouvre l'écran du Teamleiter. Celui qui a donné la tâche
+//  et attend n'était jamais appelé ; la Geschäftsführung encore moins.
+//  Famille (iii) — LE DÉCLENCHEUR MANQUANT : le fait est parfaitement
+//  calculé, et rien ne le porte à qui doit agir.
+//
+//  LA RÈGLE, TELLE QUE LE TERRAIN LA DIT, ET PAS PLUS LARGE :
+//   · la tâche a été DONNÉE (`quelle: "zugewiesen"`) — on ne relance
+//     personne sur une tâche qu'il s'est donnée à lui-même ;
+//   · elle est encore OUVERTE ;
+//   · RIEN n'est venu : aucune organisation (ni proposée ni acceptée) ET le
+//     statut n'a pas bougé de son état de départ (`offen` / `zugewiesen`).
+//     Une tâche passée `in_arbeit` a répondu — en retard peut-être, mais
+//     elle a répondu, et c'est le radar des überfällig qui la porte, pas une
+//     escalade ;
+//   · l'attente a dépassé 24 h DEPUIS QU'ELLE A ÉTÉ DONNÉE (`createdAt`).
+//     C'est le délai du scénario : donnée le 28.09 à 09 h 30, escaladée le
+//     29.09 à 09 h 30. Le délai est un paramètre, pas une constante cachée.
+//
+//  CE QU'ELLE NE FAIT PAS : elle ne juge pas, ne change aucun statut, ne
+//  déplace aucune Frist. Elle DÉSIGNE, et c'est la cloche qui parle.
+// ============================================================
+export const AUFGABE_ESKALATION_STUNDEN = 24;
+
+/** Les statuts qui prouvent que RIEN n'est venu : la tâche est là où le
+ *  poseur l'a laissée. Tout autre statut ouvert est une réponse. */
+const AUFGABE_UNBERUEHRT = ["offen", "zugewiesen"];
+
+/** Une Aufgabe donnée, ouverte, sans la moindre réponse depuis `stunden`
+ *  heures. `now` et `stunden` sont explicites : un banc doit pouvoir poser
+ *  l'heure au lieu d'attendre 24 h réelles. */
+export function eskalationsFaelligeAufgaben(todos, now = new Date(),
+  stunden = AUFGABE_ESKALATION_STUNDEN) {
+  const grenze = (now instanceof Date ? now : new Date(now)).getTime()
+    - Math.max(0, +stunden || 0) * 3600 * 1000;
+  return (todos || []).filter((t) => {
+    if (!t || t.quelle !== "zugewiesen" || !istOffen(t)) return false;
+    if (!aufgabePoseur(t)) return false;
+    if (t.organisationStatus) return false;                 // une organisation EST une réponse
+    if (!AUFGABE_UNBERUEHRT.includes(t.status)) return false;
+    const geboren = t.createdAt ? new Date(t.createdAt).getTime() : NaN;
+    if (!Number.isFinite(geboren)) return false;            // sans date de pose, aucun délai mesurable
+    return geboren <= grenze;
+  });
 }
 
 /** Ce rôle peut-il signaler CETTE Aufgabe comme erledigt ? — l'Abteilung qui

@@ -62,7 +62,14 @@ vi.mock("../legacy/App.jsx", () => ({ default: function AppFeint() { return null
 
 // Le client Supabase du test — posé par chaque cas avant de monter l'écran.
 let SUPA = null;
-vi.mock("../supabase.js", () => ({ supabase: new Proxy({}, { get: (_c, p) => SUPA[p] }) }));
+// 05.09.2026, S70 — `sitzungOertlichSchliessen` est le geste que l'écran fait
+// LUI-MÊME quand `signOut()` échoue sans rien retirer (`lib/sitzungsmagazin.js`).
+// Il touche le magasin du navigateur, que ce banc n'a pas : la coquille est
+// muette ici, et ce que le banc mesure ne bouge pas — la PORTE, pas le magasin.
+vi.mock("../supabase.js", () => ({
+  supabase: new Proxy({}, { get: (_c, p) => SUPA[p] }),
+  sitzungOertlichSchliessen: () => [],
+}));
 
 const { default: AuthGate } = await import("../AuthGate.jsx");
 

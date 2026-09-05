@@ -450,7 +450,16 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
             </>}
             {!gewaehlt.length && <span className="fns">{tt("Einzelne Positionen ankreuzen, um nur diese zu entscheiden.")}</span>}
           </div>}
-          {!offen.length && <div className="hint">{tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
+          {/* 05.09.2026, langue de design §7 — UN ETAT VIDE EST UNE FORME, pas
+              une phrase perdue au milieu du blanc. Le bandeau `.hint` disait
+              la meme chose que le mode d'emploi juste au-dessus, avec le meme
+              habit : deux beiges de suite, et l'oeil ne savait plus lequel
+              etait la consigne et lequel le constat. `.empty` (bord tirete,
+              icone de la section, texte centre) dit « il n'y a rien ici »
+              sans rien changer au mot. */}
+          {!offen.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">📥</span>
+            {tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
           <div className="kf-liste">
             {offen.map((kp) => (
               <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf}
@@ -468,7 +477,9 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
             <button className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>
               ↩ {busy ? tt("…") : tt("Alle Zuordnungen zurücksetzen")} ({erledigt.length})
             </button>}
-          {!erledigt.length && <div className="hint">{tt("Noch nichts entschieden.")}</div>}
+          {!erledigt.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">✅</span>
+            {tt("Noch nichts entschieden.")}</div>}
           <div className="kf-liste">
             {erledigt.map((kp) => (
               <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} erledigt />
@@ -963,13 +974,26 @@ export function RentabilitaetTab({ ctx, goto }) {
           {/* 03.09.2026 · K-1677 — la pastille se tient JUSTE AU-DESSUS du
               tableau dont la colonne « Kraftstoff » et sa Summe additionnent
               l'estimation : le mot et le chiffre se lisent d'un seul regard. */}
-          <div className="kf-lt-akt" style={{ margin: "6px 0" }}>
+          {/* 05.09.2026, langue de design §1 — la marge de 6 px posee a la
+              main ne tombait sur aucun des sept paliers de l'echelle. Elle
+              devient une classe nommee, sur l'echelle (--sp-3). */}
+          <div className="kf-lt-akt st-fuelchips">
             <KraftstoffModusPastille fuelModus={geld && geld.fuelModus} wochen={fuelWochen} />
           </div>
 
-          {!res.zeilen.length && <div className="hint">{tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
+          {!res.zeilen.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">📈</span>
+            {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
+          {/* 05.09.2026, langue de design §9.2 — LES DOUZE COLONNES D'ARGENT
+              NE SE LISENT PAS SUR 390 px. Le tableau reste un vrai `table`
+              dans son cadre `.tbl-wrap` (la sonde a9-r19 et le banc
+              rentabilitaet-spalten lisent cette classe et ce cadre, et la
+              classe `tbl st-rent` ne bouge pas) ; c'est `.ts-karten` sur le
+              cadre qui laisse la feuille replier chaque ligne en carte sous
+              620 px. Chaque cellule porte donc son etiquette `data-lbl` —
+              sans elle, la carte afficherait onze chiffres nus. */}
           {!!res.zeilen.length && (
-            <div className="tbl-wrap">
+            <div className="tbl-wrap ts-karten">
               <table className="tbl st-rent">
                 <thead><tr>
                   <th>{tt("Baustelle")}</th><th>{tt("Kunde")}</th>
@@ -982,18 +1006,18 @@ export function RentabilitaetTab({ ctx, goto }) {
                 <tbody>
                   {res.zeilen.map((r) => (
                     <tr key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
-                      <td><b>{r.baustelle}</b></td>
-                      <td className="muted">{r.kunde || "—"}</td>
-                      <td className="r tnum">{eur(r.erloes)}</td>
-                      <td className="r tnum">{eur(r.lohn)}</td>
-                      <td className="r tnum">{eur(r.kraftstoff)}</td>
-                      <td className="r tnum">{eur(r.material)}</td>
-                      <td className="r tnum">{eur(r.sonstige)}</td>
-                      <td className="r tnum muted">{eur(r.pauschalUmlage)}</td>
-                      <td className="r tnum">{eur(r.kosten)}</td>
-                      <td className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                      <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
+                      <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
+                      <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
+                      <td className="r tnum" data-lbl={tt("Lohn")}>{eur(r.lohn)}</td>
+                      <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(r.kraftstoff)}</td>
+                      <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
+                      <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(r.sonstige)}</td>
+                      <td className="r tnum muted" data-lbl={tt("davon Pauschal")}>{eur(r.pauschalUmlage)}</td>
+                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}</td>
+                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
-                      <td className="r tnum">{prozent(r.marge)}</td>
+                      <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
                       <td className="r">
                         <button className="btn ghost sm" onClick={() => analyse(r)}>
                           {r.defizit ? tt("Analysieren") : tt("Details")}
@@ -1003,21 +1027,21 @@ export function RentabilitaetTab({ ctx, goto }) {
                   ))}
                 </tbody>
                 <tfoot><tr className="st-sum">
-                  <td><b>{tt("Summe")}</b></td><td />
-                  <td className="r tnum"><b>{eur(res.summe.erloes)}</b></td>
-                  <td className="r tnum">{eur(res.summe.lohn)}</td>
-                  <td className="r tnum">{eur(res.summe.kraftstoff)}</td>
+                  <td data-lbl={tt("Summe")}><b>{tt("Summe")}</b></td><td />
+                  <td className="r tnum" data-lbl={tt("Erlös")}><b>{eur(res.summe.erloes)}</b></td>
+                  <td className="r tnum" data-lbl={tt("Lohn")}>{eur(res.summe.lohn)}</td>
+                  <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(res.summe.kraftstoff)}</td>
                   {/* n°77 : la ligne Summe suit l'en-tête — une colonne ajoutée
                       au corps sans l'être au pied décale tout le bas du
                       tableau, et le lecteur additionne des colonnes qui ne
                       sont plus les siennes. */}
-                  <td className="r tnum">{eur(res.summe.material)}</td>
-                  <td className="r tnum">{eur(res.summe.sonstige)}</td>
-                  <td className="r tnum muted">{eur(res.summe.pauschalUmlage)}</td>
-                  <td className="r tnum"><b>{eur(res.summe.kosten)}</b></td>
-                  <td className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                  <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
+                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
+                  <td className="r tnum muted" data-lbl={tt("davon Pauschal")}>{eur(res.summe.pauschalUmlage)}</td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}</b></td>
+                  <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
                     <b>{eur(res.summe.gewinn)}</b></td>
-                  <td className="r tnum">{prozent(res.summe.marge)}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}</td>
                   <td />
                 </tr></tfoot>
               </table>
@@ -1281,7 +1305,9 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
         <div className="sec-h"><span className="sec-n">📋</span>
           <span className="sec-t">{tt("EIGENE KOSTEN")} ({st.eigeneKosten.length})</span></div>
         <div className="sec-b">
-          {!st.eigeneKosten.length && <div className="hint">{tt("Noch keine eigenen Kosten erfasst.")}</div>}
+          {!st.eigeneKosten.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">📋</span>
+            {tt("Noch keine eigenen Kosten erfasst.")}</div>}
           <div className="kf-liste">
             {st.eigeneKosten.map((k) => (
               <div key={k.id} className="kf-item blau">
@@ -1383,7 +1409,9 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
               de 99,90 € posée côté Fuhrpark n'apparaissait nulle part ici,
               alors que le dossier R12 promet « chaque coût a sa ligne et
               remonte aux statistiques » (frontière R19). */}
-          {!st.verwaltungKosten.length && !(st.fuhrparkKosten || []).length && <div className="hint">{tt("Keine Remontées.")}</div>}
+          {!st.verwaltungKosten.length && !(st.fuhrparkKosten || []).length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">↗</span>
+            {tt("Keine Remontées.")}</div>}
           <div className="kf-liste">
             {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
               <div key={k.id} className="kf-item">
@@ -1425,7 +1453,10 @@ function DefizitTab({ ctx }) {
   const totalFehl = defizite.reduce((s, r) => s + (-r.gewinn), 0);
   const summe = res.summe;
 
-  if (!zeilen.length) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div></div></section></div>;
+  if (!zeilen.length) return <div className="kf-lt stk"><section className="sec"><div className="sec-b">
+    <div className="empty"><span className="empty-ic" aria-hidden="true">🔎</span>
+      {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>
+  </div></section></div>;
 
   return (
     <div className="kf-lt stk">
@@ -1463,7 +1494,9 @@ function DefizitTab({ ctx }) {
                   </button>);
               })}
             </div>
-          </> : <div className="hint">✅ {tt("Keine defizitäre Baustelle in diesem Zeitraum.")}</div>}
+          </> : <div className="empty">
+            <span className="empty-ic" aria-hidden="true">✅</span>
+            {tt("Keine defizitäre Baustelle in diesem Zeitraum.")}</div>}
         </div>
       </section>
 
@@ -1550,7 +1583,9 @@ function DefizitTab({ ctx }) {
 
               {/* Mesures chiffrées */}
               <div className="sec-sub">🛠️ {tt("MASSNAHMEN & HEBEL")}</div>
-              {!an.massnahmen.length && <div className="hint">{tt("Keine auffälligen Hebel — Baustelle im grünen Bereich.")}</div>}
+              {!an.massnahmen.length && <div className="empty">
+                <span className="empty-ic" aria-hidden="true">💡</span>
+                {tt("Keine auffälligen Hebel — Baustelle im grünen Bereich.")}</div>}
               <div className="kf-liste">
                 {an.massnahmen.map((m, i) => (
                   <div key={m.hebel + i} className="kf-item orange">
@@ -1592,7 +1627,25 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   });
   const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st };
 
-  if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
+  // 05.09.2026, langue de design §7 — UN CONTENU DE FORME CONNUE CHARGE EN
+  // SQUELETTE. L'ecran qui arrive est toujours le meme : un en-tete, une
+  // barre de periode, un tableau de chiffres. Trois barres de largeurs
+  // differentes le disent mieux qu'une phrase d'attente — l'oeil sait deja ou
+  // regarder quand les donnees arrivent. Le mot de la maison reste, porte par
+  // `aria-label` : le lecteur d'ecran l'entend, l'ecran ne le clignote plus.
+  if (st.laedt) return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-b">
+          <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
+            <div className="skel skel-z lang" />
+            <div className="skel skel-z mittel" />
+            <div className="skel skel-z kurz" />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 
   // Wortlaut 25.07 (27) : « on doit pouvoir avoir un inventaire de kosten ..
   // einstellen comment ces kostens wirken .. ENSUITE on a le vorschlag ».
@@ -1609,8 +1662,14 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     <div className="kf-lt stk">
       {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
           déplace des milliers d'euros restait ouvert à tout le monde, et sa
-          ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux. */}
+          ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux.
+          05.09.2026, S59 — …et la matrice RÉGLÉE ne montait pas jusqu'ici non
+          plus : l'inventaire jugeait sur la liste standard pendant que la file
+          des Vorschläge, sous lui, jugeait sur la surcharge. Un droit retiré
+          au tableau des Schreibrechte laissait donc ses neuf sélecteurs armés.
+          Un seul écran, une seule autorité. */}
       <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
+        schreibRechte={schreibRechte}
         periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} />
       <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />
     </div>

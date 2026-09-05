@@ -1,0 +1,71 @@
+{
+  "nr": "S39",
+  "rolle": "correcteur",
+  "datum": "2026-09-05",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/39.json (ROUGE, 9 rouges)",
+  "repariert": [
+    {
+      "was": "Le retrait d'un document ne nommait PERSONNE. `verwaltung.dokumentLoeschen(id)` tracait `dokument_geloescht` sans `akteur` : le journal savait dire qu'un document medical avait disparu, jamais par qui — alors que le RETOUR de la meme piece (`dokumentWiederherstellen`) est signe depuis le 04.09. La cellule S39 « Verlauf · durch Sabine Reuter » etait donc illisible par construction.",
+      "wo": "src/modules/verwaltung/repository.js — dokumentLoeschen(id, { akteur, grund }) ; facade ligne ~2240 ; src/modules/verwaltung/hooks.js (le hook ne prenait qu'un argument) ; src/modules/verwaltung/components/VerwaltungBereich.jsx (les deux boutons 🗑 : liste des documents et onglet medical)",
+      "beweis": "agenten-szenario-s39-medizinisch-loeschbar.test.js — « la ligne dokument_geloescht porte l'acteur, la categorie… et JAMAIS le nom du fichier » ; « l'ancien appel dokumentLoeschen(id) reste vrai »"
+    },
+    {
+      "was": "L'homme n'apprenait rien du retrait de SA piece. Aucune cloche ne partait. Cellule S39 « Notifications · cloche MA4 · 1 dokument_geloescht ».",
+      "wo": "src/modules/verwaltung/repository.js — melde({ an: 'ma:'+mitarbeiterId, typ: 'dokument_geloescht', ziel: { tab: 'profil' } })",
+      "beweis": "meme banc — « une cloche part chez le porteur, et elle ne nomme pas le fichier » ; « la cloche part a LUI, pas a la Disposition » ; « une cloche muette ne fait pas echouer le retrait »"
+    },
+    {
+      "was": "LA PURGE N'EXISTAIT PAS. `deletedAt` archive, et le sensible reste : `fname`/`dateiId` dormaient dans la Personalakte pour toujours. Le salarie qui demande le retrait de sa piece medicale (Art. 17 DSGVO, le geste meme de S39 a 09:25) n'avait aucune porte : la cellule « Postfach + index des fichiers · 0 occurrence de g25-frei-2025.pdf » etait inatteignable. Porte construite avec les cinq conditions du 04.09 (role habilite, motif obligatoire, Verlauf avant→apres, cloche, mois clos) PLUS une sixieme : le passage OBLIGE par la corbeille — on ne purge que ce qui est deja archive, donc un seul clic ne detruit rien.",
+      "wo": "src/modules/verwaltung/repository.js — dokumentEndgueltigLoeschen({ id, grund, akteur, drole }) ; facade ; hooks.js ; bouton « 🗑 Endgultig loschen » (RueckwegKnopf, motif obligatoire) dans la liste « Archivierte Dokumente » de VerwaltungBereich.jsx",
+      "beweis": "meme banc, 8 cas — « on ne purge QUE ce qui est deja a la corbeille », « sans le droit, refus et le magasin ne bouge pas d'un octet », « sans motif, refus », « le mois du RETRAIT est clos → refus, et le mois est NOMME », « la purge emporte la piece ET le nom du fichier — 0 occurrence de g25-frei-2025.pdf », « la trace de l'EXISTENCE survit a la piece », « le porteur ET la Verwaltung sont prevenus », « le second clic ne trouve plus rien — il n'emporte pas la piece voisine »"
+    },
+    {
+      "was": "LE NOM DU FICHIER MEDICAL FUYAIT PAR LA SAISIE. `dokumentSpeichern` ecrivait `details.fname` au Verlauf, y compris pour un type `medizinisch` : apres une purge, « g25-frei-2025.pdf » restait lisible dans le journal — la piece detruite, son nom non. C'est exactement la signature d'echec du scenario (« le contenu medical cite dans le Verlauf », « le fichier reste dans l'index »). Le n°403 range `fname` dans la Personalakte fermee pour qu'il ne se promene pas, et le banc A13 verifiait deja que l'OUVERTURE ne le nomme pas ; la SAISIE, elle, n'avait jamais ete regardee. Pour un medical la ligne dit desormais qu'un fichier EST la (`datei: 'vorhanden'`), jamais lequel — les autres categories sont inchangees.",
+      "wo": "src/modules/verwaltung/repository.js — dokumentSpeichern, trace dokument_erfasst/dokument_geaendert (lecture de istMedizinisch depuis logic.js, aucune regle recopiee)",
+      "beweis": "meme banc — « la purge emporte la piece ET le nom du fichier » verifie `JSON.stringify(MEM)` en entier (magasins + eventlog) : 0 occurrence"
+    }
+  ],
+  "faux_rouges": [
+    {
+      "was": "« Wochenplan — texte 'nicht planbar' introuvable sur l'ecran atteint »",
+      "verdikt": "FAUX ROUGE d'instrument, l'app est conforme",
+      "wo": "la tuile vit au GF-Cockpit (src/modules/koordination/components/GfCockpit.jsx:287, « Mitarbeiter nicht planbar », ziel `dokumente`), pas sur l'ecran Wochenplan — la sonde cherchait le texte au mauvais endroit. Sonde corrigee : elle lit GESCHÄFTSFÜHRUNG > Zahlen-Cockpit, et ne garde du Wochenplan que la presence de l'homme."
+    },
+    {
+      "was": "« Backup/Wiederherstellung — bouton non identifie de facon fiable »",
+      "verdikt": "FAUX ROUGE d'instrument",
+      "wo": "la Datensicherung est une SECTION de System-Health (src/modules/diagnose/components/DiagnoseView.jsx, bloc (f) « Datensicherung — Backup herunterladen / Wiederherstellen », reservee a l'Administrator), pas un bouton isole ; la sonde ne lisait que la liste des boutons. Sonde corrigee : elle lit le corps de l'ecran puis les boutons."
+    },
+    {
+      "was": "« T2/T3 inchanges — lecture brouillee par chevauchement d'ecran »",
+      "verdikt": "defaut d'instrument ; la propriete elle-meme est desormais tenue au banc",
+      "wo": "« und alles andere bleibt » : T2 et T3 sont compares octet par octet avant/apres le retrait ET apres la purge, et les fichiers des autres pieces restent dans la Personalakte."
+    }
+  ],
+  "offen": [
+    "Cellule « Backup — la purge survit a une restauration posterieure » : geste GLOBAL (restauration de toute la maison sur la base d'exploitation). Non jouable dans cette vague par la regle (4) de Wilfrid. La porte de purge, elle, ecrit dans state:verwaltung ET state:personalakte : une restauration ANTERIEURE a la purge ressusciterait le document — c'est le comportement attendu d'un backup, mais il merite d'etre dit a Wilfrid : un droit a l'effacement (Art. 17) n'est pas garanti contre une restauration de sauvegarde prise avant. Question de FOND, non tranchee ici.",
+    "Regime documentaire `auch_fehlend` (cellule « Wochenplan strict, +1 puis -1 ») : la mecanique existe (DOKUMENT_REGELN / dokumentRegel / nichtPlanbar, S35) et dt-g25 porte bien `voraussetzungFuerFunktionen: []` — donc le T4 n'est PAS Voraussetzung de 325 BÜP, conforme a l'attendu. Mais l'aller-retour du regime est un reglage GLOBAL de toute la maison : non joue, regle (4).",
+    "Le refus mesure sous `statistiker` et `lohn` est PLUS STRICT que l'attendu du scenario : le groupe « PERSONAL & KOSTEN » est entierement absent du menu, donc la ligne « ein medizinisches Dokument vorhanden » que le scenario veut faire lire a la Lohnbuchhaltung n'est offerte nulle part. Contradiction entre le scenario (l'existence visible, le contenu cache) et la doctrine des menus. Ne pas trancher sans Wilfrid : ouvrir un ecran a la paie pour lui montrer qu'un medical existe est une decision de fond, pas une correction."
+  ],
+  "fichiers": [
+    "src/modules/verwaltung/repository.js",
+    "src/modules/verwaltung/hooks.js",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "src/modules/verwaltung/__tests__/agenten-szenario-s39-medizinisch-loeschbar.test.js",
+    "scripts/v10/schirm/proben/_s37-38-39-play-voie2-gemeinsam.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/verwaltung src/modules/datencenter src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism → 72 fichiers, 810 tests verts (16 neufs). npx eslint sur les 5 fichiers touches : propre.",
+  "i18n_manquant": [
+    { "de": "Dokument aus deiner Personalakte entfernt", "fr": "Document retire de ton dossier personnel", "en": "Document removed from your personnel file", "tr": "Dokuman ozluk dosyandan kaldirildi", "pl": "Dokument usuniety z twojej teczki osobowej", "ro": "Document eliminat din dosarul tau personal" },
+    { "de": "Dokument endgültig gelöscht", "fr": "Document supprime definitivement", "en": "Document permanently deleted", "tr": "Dokuman kalici olarak silindi", "pl": "Dokument usuniety trwale", "ro": "Document sters definitiv" },
+    { "de": "🗑 Endgültig löschen", "fr": "Supprimer definitivement", "en": "Delete permanently", "tr": "Kalici olarak sil", "pl": "Usun trwale", "ro": "Sterge definitiv" },
+    { "de": "Dokument endgültig löschen — Grund ist Pflicht", "fr": "Supprimer definitivement le document — le motif est obligatoire", "en": "Delete document permanently — a reason is required", "tr": "Dokumani kalici olarak sil — gerekce zorunlu", "pl": "Usun dokument trwale — powod jest obowiazkowy", "ro": "Sterge definitiv documentul — motivul este obligatoriu" },
+    { "de": "Die Datei und ihr Name verlassen die Personalakte für immer. Im Verlauf bleibt stehen, DASS ein Dokument dieser Art gelöscht wurde, durch wen und warum — der Inhalt nie. Der Mitarbeiter wird benachrichtigt.", "fr": "Le fichier et son nom quittent le dossier pour toujours. Le Verlauf garde QU'UN document de ce genre a ete supprime, par qui et pourquoi — jamais le contenu. Le salarie est prevenu.", "en": "The file and its name leave the personnel file for good. The history keeps THAT a document of this kind was deleted, by whom and why — never its content. The employee is notified.", "tr": "Dosya ve adi ozluk dosyasindan kalici olarak cikar. Gecmiste sadece boyle bir dokumanin kim tarafindan ve neden silindigi kalir — icerik asla. Calisan bilgilendirilir.", "pl": "Plik i jego nazwa opuszczaja teczke na zawsze. W historii zostaje TYLKO to, ze dokument tego rodzaju usunieto, przez kogo i dlaczego — nigdy tresc. Pracownik zostaje powiadomiony.", "ro": "Fisierul si numele sau parasesc dosarul pentru totdeauna. In istoric ramane doar CA un document de acest fel a fost sters, de cine si de ce — niciodata continutul. Angajatul este anuntat." },
+    { "de": "Dokument endgültig gelöscht — im Verlauf dokumentiert", "fr": "Document supprime definitivement — consigne au Verlauf", "en": "Document permanently deleted — recorded in the history", "tr": "Dokuman kalici olarak silindi — gecmise islendi", "pl": "Dokument usuniety trwale — odnotowano w historii", "ro": "Document sters definitiv — consemnat in istoric" },
+    { "de": "Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte", "fr": "Retirer d'abord, supprimer definitivement ensuite — le document est encore au dossier", "en": "Remove it first, then delete permanently — the document is still in the file", "tr": "Once kaldir, sonra kalici olarak sil — dokuman hala dosyada", "pl": "Najpierw usun do kosza, potem trwale — dokument jest jeszcze w teczce", "ro": "Intai retrage-l, apoi sterge definitiv — documentul este inca in dosar" },
+    { "de": "durch", "fr": "par", "en": "by", "tr": "tarafindan", "pl": "przez", "ro": "de catre" }
+  ],
+  "css_manquant": [],
+  "notes": "Quatre defauts REELS repares, tous dans la meme famille : le geste de RETRAIT etait la moitie muette d'une paire dont la moitie de RETOUR avait ete soignee le 04.09. Le retour nommait son auteur, exigeait un motif, sonnait, refusait sur un mois clos ; le retrait ne faisait rien de tout cela — et la purge, qu'un salarie a le droit d'exiger sur sa piece medicale, n'existait pas du tout. Le quatrieme defaut n'etait pas dans le rendu du mesureur : le banc l'a trouve en verifiant « 0 occurrence de g25-frei-2025.pdf » sur TOUS les magasins — la SAISIE d'un document medical ecrivait le nom du fichier au Verlauf, donc la purge ne pouvait pas etre complete. Trois des neuf rouges etaient des defauts d'INSTRUMENT (tuile lue sur le mauvais ecran, section lue comme un bouton, chevauchement d'ecran) : l'app n'a pas ete touchee pour eux, la sonde partagee a ete corrigee. Cinq rouges restants du rendu (« non jouee — geste destructeur reporte ») n'etaient ni des defauts ni des faux rouges : le mesureur n'avait pas joue l'acte. Ils sont desormais joues AU BANC, porte par porte, ce qui ne dispense pas de les rejouer a l'ecran a la prochaine vague — le bouton « Endgultig loschen » est neuf et n'a jamais ete vu par un oeil. Aucune regle d'argent touchee : aucun montant, aucun taux, aucune ligne de paie n'entre dans ces portes."
+}

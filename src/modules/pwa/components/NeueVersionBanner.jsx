@@ -88,17 +88,27 @@ export default function NeueVersionBanner({ nav = null, fenster = null }) {
   if (!zustand) return null;
 
   const vorgemerkt = zustand === "vorgemerkt";
+  // 05.09.2026, coquille premium — LA FORME, PAS LE MOT. (1) Le raccourci
+  // `font:` posait une PILE DE POLICES A LA MAIN et une taille hors echelle
+  // (13px system-ui) : ce bandeau ne parlait pas la langue de la maison, et il
+  // echappait au banc parce que le raccourci n'est pas `font-family`.
+  // (2) Il flotte : il lui faut les DEUX couches de l'ombre haute, pas une
+  // seule (langue §3). (3) Colle a `bottom:12`, il passait sous la barre
+  // d'accueil d'un iPhone — le safe-area le remonte. (4) « Später » mesurait
+  // 30 px de haut : la loi du pouce demande 44.
   return (
     <div
       className="hint nv-banner"
       role="status"
       data-nv={zustand}
       style={{
-        position: "fixed", left: 12, right: 12, bottom: 12, zIndex: 2147483000,
+        position: "fixed", left: 12, right: 12, zIndex: 2147483000,
+        bottom: "calc(12px + env(safe-area-inset-bottom))",
         display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap",
-        padding: "10px 14px", borderRadius: 12,
+        padding: "10px 14px", borderRadius: 14,
         background: "#0E2436", color: "#fff",
-        boxShadow: "0 10px 30px rgba(0,0,0,.28)", font: "600 13px/1.45 system-ui,sans-serif",
+        boxShadow: "0 2px 6px rgba(0,0,0,.30), 0 24px 56px rgba(0,0,0,.38)",
+        fontFamily: "inherit", fontSize: "var(--fs-md)", fontWeight: 600, lineHeight: 1.45,
       }}
     >
       <span style={{ fontSize: "var(--fs-xl)" }} aria-hidden="true">⬆</span>
@@ -118,7 +128,7 @@ export default function NeueVersionBanner({ nav = null, fenster = null }) {
           <button
             type="button"
             onClick={() => setVerworfen(true)}
-            style={{ background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.35)", borderRadius: 8, padding: "6px 10px", cursor: "pointer" }}
+            style={{ background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.35)", borderRadius: 10, padding: "6px 14px", minHeight: 44, cursor: "pointer", fontFamily: "inherit", fontSize: "var(--fs-md)", fontWeight: 700 }}
           >
             {tt("Später")}
           </button>

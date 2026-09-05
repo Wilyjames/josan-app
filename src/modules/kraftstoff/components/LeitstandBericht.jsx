@@ -111,9 +111,20 @@ export default function LeitstandBericht({ lt }) {
           </tr>
         </thead>
         <tbody>
+          {/* 05.09.2026, vague PREMIUM — CETTE LIGNE S OUVRE, et elle ne
+              s ouvrait qu a la souris : ni tabulation, ni Entree, ni anneau
+              de focus. La langue de design demande le focus visible sur
+              TOUTE cible, lignes cliquables comprises. On n ajoute ni geste
+              ni contenu : le meme clic, atteignable au clavier. */}
           {zeilen.map((z) => (
             <tr key={z.key} className={"kf-ber-z" + (detailKey === z.key ? " on" : "")}
+              tabIndex={0} aria-expanded={detailKey === z.key}
               onClick={() => setDetailKey(detailKey === z.key ? null : z.key)}
+              onKeyDown={(ev) => {
+                if (ev.key !== "Enter" && ev.key !== " ") return;
+                ev.preventDefault();
+                setDetailKey(detailKey === z.key ? null : z.key);
+              }}
               title={tt("Klicken: Fahrten mit Start, Umwegen und Ziel anzeigen")}>
               <td className="b">{detailKey === z.key ? "▾ " : "▸ "}{z.label}</td>
               <VoletZellen v={z.baustellen} />

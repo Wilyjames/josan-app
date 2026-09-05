@@ -1,0 +1,55 @@
+{
+  "nr": "S73",
+  "titre": "Nichts klingelt zweimal — Push, Serverspiegel, Snooze",
+  "correcteur": "Opus, 05.09.2026 — maison",
+  "cause_racine_du_rouge": "Le semis du vehicule temoin P-KETTE-S73-01 n'a pas echoue dans la porte : il a echoue dans l'ECRAN. FahrzeuglisteTab empile la section « EINSTELLUNGEN — VERBRAUCH (AUTO & BUS) » AVANT la section « FUHRPARK — FAHRZEUGE ». Les deux portaient un bouton au mot IDENTIQUE (« Speichern », meme classe btn-prim fp-einst-btn). La sonde (et n'importe quelle main) cliquant « Speichern » attrapait le PREMIER du document : celui des reglages. Le vehicule n'etait donc jamais envoye a fuhrparkRepository.speichern (aucun refus a capturer : il n'y a pas eu d'appel), et un REGLAGE GLOBAL du parc etait reecrit sans que personne l'ait demande. C'est exactement le n°145 : le bouton nomme sa tache.",
+  "repariert": [
+    {
+      "was": "n°145 — les deux boutons de l'ecran Fahrzeugliste nomment desormais leur tache : « Verbrauch speichern » (reglage global du parc) et « Fahrzeug speichern » (le formulaire). Plus aucun libelle d'enregistrement en double dans cet ecran ; le semis d'un vehicule est de nouveau visable, et un clic ne peut plus reecrire un reglage de toute la maison a la place d'une fiche.",
+      "wo": "src/modules/fuhrpark/components/FuhrparkBereich.jsx (VerbrauchEinstellungen l.112 ; FahrzeugFormular l.259)",
+      "beweis": "src/modules/fuhrpark/__tests__/agenten-szenario-s73-zwei-knoepfe-ein-wort.test.js — 5 cas : SAIN (les 3 blocs sont bien ceux qu'on lit), ① les reglages sont rendus AVANT le formulaire (c'est l'ordre qui fait le piege), ② le bouton des reglages ne dit plus « Speichern » nu, ③ celui du formulaire non plus et garde son Abbrechen, ④ aucun des deux libelles ne se repete dans l'ecran, ⑤ le champ de refus S11 (.fp-form-fehler) est toujours la. Vert."
+    },
+    {
+      "was": "La cloche RETIREE laissait son accuse de lecture derriere elle. Le statut lu/accuse vit dans un sidecar indexe par ID (state:notifstatus) ; zurueckziehen / zurueckziehenAlle ne touchaient que la liste. Les ids des sentinelles etant DETERMINISTES (fz-tuev:<fzId>:<stufe>:<an>), le jour ou le fait revient — c'est litteralement le sol rendu de S73, « TUV remis au 18.11.2026 » — la sentinelle repose le MEME id ; sende n'efface l'accuse que d'une entree EXISTANTE dont le contenu a change (S-085), donc rien n'etait efface et wendeStatusAn recollait le gelesen_am de la cloche d'AVANT : l'avertissement NEUF naissait DEJA LU, hors de « Zu erledigen », sans bouger le badge. Le retrait efface desormais l'accuse de ce qu'il retire (best-effort, comme S-085), et le retrait EN LOT le fait en UNE lecture-ecriture (nouveau helper statusVergessenAlle, pour ne pas annuler le gain du n°266).",
+      "wo": "src/modules/notifications/repository.js (statusVergessenAlle, nouveau, apres statusVergessen ; kv.zurueckziehen ; kv.zurueckziehenAlle — la porte qu'emprunte raeumeAuf, donc la sentinelle FuhrparkWaechter)",
+      "beweis": "src/modules/notifications/__tests__/agenten-szenario-s73-die-zurueckgezogene-glocke-vergisst.test.js — 5 cas sur le backend KV REEL (_kvBackend, le chemin de production), relus par list(who) : ① le terrain dans l'ordre (posee → lue → retiree → REPOSEE) rend une cloche NON LUE et istOffen=true, ② l'accuse kritisch (bestaetigt_am) part aussi, ③ le LOT (zurueckziehenAlle, 2 ids), ④ un retrait A VIDE n'efface rien, ⑤ REGLE NEGATIVE S-085 conservee : 6 reemissions a l'identique gardent gelesen_am ET created_at, et il n'y a jamais qu'UNE cloche (c'est le bord « 6 recharges en 3 minutes » de S73, joue ici a la porte). Vert."
+    },
+    {
+      "was": "La sonde de S73 corrigee : elle clique le bouton DANS le formulaire (.kf-item.blau) au lieu du premier « Speichern » du document, et elle LIT le champ de refus .fp-form-fehler — c'est le « motif non capture » que le mesureur a rendu. Le prochain lauf saura dire pourquoi si un semis echoue.",
+      "wo": "scripts/v10/schirm/proben/_s71-73-74-jouer-voie4-gemeinsam.mjs (bloc s73, semis)",
+      "beweis": "npx eslint sur le fichier : propre. Nouvelle mesure s73_vehicule_refus_lu dans le rendu de la sonde."
+    }
+  ],
+  "offen": [
+    {
+      "quoi": "PRIORITE DE LA MELDUNG TUV A 2 MOIS — le scenario et un banc voisin ne disent pas la meme chose. NE PAS TRANCHER SANS WILFRID.",
+      "chiffres": "FuhrparkWaechter.jsx l.48 emet prioritaet = abgelaufen||stufe<=7 ? 'kritisch' : stufe<=30 ? 'hoch' : 'normal' — donc 'normal' a l'etage 60 jours (la 1ere Meldung, 2 mois avant). PRIO_RANG = {kritisch:0, wichtig:1, info:2} ; prioNorm ne traduit que 'hoch' -> 'wichtig' (n°344) ; 'normal' tombe donc au rang 9, DERRIERE 'info', et istOffen('normal') = false : la cloche vit en Infos, jamais en « Zu erledigen », et ne bouge pas le badge. S73 exige l'inverse, deux fois : terrain « cloche wichtig vers dispo:fuhrpark », tableau d'impact « TUV wichtig au-dessus d'equipage info », signature d'echec « l'info de l'equipage passe devant le wichtig du TUV ». MAIS le banc voisin src/modules/notifications/__tests__/n344-das-wort-hoch-trug-keine-pflicht.test.js cas ④ prend pour exemple canonique du mot 'normal' une cloche intitulee EXACTEMENT « TUV-Termin planen » et exige qu'elle RESTE en Infos. Les deux ne peuvent pas etre vrais. Question a trancher : la 1ere relance TUV (J-60) est-elle un DEVOIR (wichtig, entre en « Zu erledigen », badge) ou une INFO (normal, dort en Infos) ? Un mot a changer dans FuhrparkWaechter.jsx l.48 suffit dans un sens ; dans l'autre, c'est le tableau de S73 qui se corrige. Non touche : je ne desarme pas un banc voisin et je ne tranche pas une regle de fond.",
+      "wo": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx l.48 · src/modules/notifications/logic.js l.18/40 · src/modules/notifications/__tests__/n344-... ④ · SZENARIEN-100-TERRAIN.md S73 (ligne « Notifications (prioritees) »)"
+    },
+    {
+      "quoi": "TROIS CELLULES DU TABLEAU D'IMPACT DE S73 SONT INJOUABLES EN MODE KV — a dire au mesureur avant qu'il rende encore SANS_MESURE.",
+      "chiffres": "notifications/repository.js kv.savePushSubscription() et deletePushSubscription() sont des no-op declares (« KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore ») et hatPushSubscription() rend false EN DUR. Donc : cellule « PWA/push — 1 subscription, 1 push par nouveau fait » et cellule « PWA (miroir serveur) — meme gelesen_am, pas de re-sonnerie sur un 2e appareil » ne peuvent RIEN rendre d'autre que 0 tant que v2:read_from vaut kv. Symetriquement, en mode equipe (tables) c'est le SNOOZE qui tombe : tables.erinnern() rend { verboten: 'nichtVerfuegbar', grund: 'erinnerung_bis' } — la colonne n'existe pas cote table P2 (decision R6 du 04.09, une migration, hors de la main d'un correcteur). Aucun mode ne joue les deux moities de S73. Ces trois cellules se marquent « non jouee : porte absente par decision, pas defaut » — pas SANS_MESURE pour le scenario.",
+      "wo": "src/modules/notifications/repository.js (kv.savePushSubscription l.~735, kv.hatPushSubscription, tables.erinnern)"
+    },
+    {
+      "quoi": "LE COMPTE MITARBEITER TEMOIN EST ORPHELIN depuis le reset du 04.09 — constat de la 1ere vague, non reparable par du code.",
+      "chiffres": "p-rolle-mitarbeiter@josan-test.invalid ouvre l'app sur « Kein Mitarbeiter-Datensatz — Dieses Konto ist mit keinem Mitarbeiter verknupft. » L'ecran EXISTE et dit vrai (ce n'est pas un ecran manquant) ; c'est le lien compte->fiche qui manque. Tant qu'il manque, tout le cote Daniel de S73 (PushOptIn, snooze vu par le porteur, miroir 2 appareils) reste hors de portee. A semer : une fiche P-KETTE-* liee a ce compte.",
+      "wo": "environnement (Stammdaten / acces), pas src/"
+    }
+  ],
+  "fichiers": [
+    "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "src/modules/notifications/repository.js",
+    "src/modules/notifications/__tests__/agenten-szenario-s73-die-zurueckgezogene-glocke-vergisst.test.js",
+    "src/modules/fuhrpark/__tests__/agenten-szenario-s73-zwei-knoepfe-ein-wort.test.js",
+    "scripts/v10/schirm/proben/_s71-73-74-jouer-voie4-gemeinsam.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/notifications src/modules/fuhrpark --no-file-parallelism -> 64 fichiers, 781 tests, tous verts. Voisins croises : agenten-rollen-schreibrechte-ohne-schirm, n406-lecture-seule-nest-pas-cecite, audit.notif-ersetzt, lauf500.familie12, agenten-spur-stille-schreibungen -> 5 fichiers, 89 tests verts. Garde n158-kein-akt-ohne-spur -> 8/8 verts. npx eslint sur les 5 fichiers touches : propre.",
+  "i18n_manquant": [
+    { "de": "Verbrauch speichern", "fr": "Enregistrer la consommation", "en": "Save consumption", "tr": "Tüketimi kaydet", "pl": "Zapisz zużycie", "ro": "Salvează consumul" },
+    { "de": "Fahrzeug speichern", "fr": "Enregistrer le véhicule", "en": "Save vehicle", "tr": "Aracı kaydet", "pl": "Zapisz pojazd", "ro": "Salvează vehiculul" }
+  ],
+  "css_manquant": [],
+  "notes": "FAUX ROUGE et VRAI DEFAUT dans le meme geste. La sonde a bien mal lu (elle a clique a cote), mais ce qui l'a fait cliquer a cote est un defaut de l'ecran, pas de la sonde : deux boutons, un seul mot, et celui qui repond en premier ecrit un reglage GLOBAL. Le n°145 le nomme depuis longtemps ; il n'avait pas ete applique ici. Les deux moities sont donc reparees : l'ecran nomme ses gestes, la sonde vise dans le formulaire et lit le refus. Aucune ecriture reelle n'a ete faite sur la base par ce correcteur (lecture de code et bancs seulement) ; les 44 vehicules reels ne sont pas touches. Le second defaut (l'accuse de lecture qui survit au retrait) n'etait PAS dans la liste des rouges du mesureur — il est sorti en lisant le code que ces rouges nommaient, et il tombe pile sur la cellule « Notifications (retrait) » du tableau d'impact de S73 combinee a son sol rendu. Ce que je n'ai PAS touche : la priorite 'normal' de la 1ere relance TUV (contradiction de fond entre S73 et le banc n°344 ④ — rendue dans offen avec les chiffres), et rien de src/styles.js ni de src/i18n*.js (les deux nouveaux libelles sont rendus dans i18n_manquant, six langues)."
+}

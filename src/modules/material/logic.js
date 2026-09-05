@@ -832,10 +832,12 @@ export function artikelStand(artikel, bewegungen = []) {
     const k = clean(b.baustelle) || "—";
     // 04.09.2026, constructeur B — VERLUST et SCHADEN sont deux types de
     // mouvement NOMMÉS. Comme une Rückgabe ils SOLDENT ce qui est dehors
-    // (l'homme n'en est plus comptable) ; contrairement à elle la marchandise
-    // ne revient pas au Lager — c'est pourquoi la porte `verlustBuchen`
-    // diminue AUSSI le `bestand` de l'article. Sans cette ligne, un outil
-    // perdu resterait « draußen » pour l'éternité.
+    // (l'homme n'en est plus comptable). Sans cette ligne, un outil perdu
+    // resterait « draußen » pour l'éternité.
+    // 05.09.2026, S43 — mais ils ne finissent pas au même endroit : le
+    // VERLUST sort du `bestand` (`verlustBuchen`), le SCHADEN entre au
+    // `defekt` juste en dessous. Le premier a disparu, le second est sur
+    // l'étagère et attend qu'on le répare ou qu'on le jette.
     je[k] = (je[k] || 0) + (MAT_ABGANG.has(b.typ) ? -1 : 1) * (mengeZahl(b.menge) || 0);
   }
   const jeBaustelle = {}; let draussen = 0;
@@ -867,10 +869,17 @@ export function artikelStand(artikel, bewegungen = []) {
   //  reviendrait à immobiliser du matériel utile sans que personne l'ait
   //  demandé.
   // ------------------------------------------------------------------
+  //  05.09.2026, S43 — LA MÊME LOI POUR LA CASSE DÉCLARÉE DEPUIS LE CHANTIER.
+  //  Ce compteur ne lisait que la remise `defekt` passée au dépôt. Le mouvement
+  //  `schaden` (`verlustBuchen`), qui dit exactement la même chose depuis le
+  //  chantier — l'unité est cassée, elle ne repart pas —, n'y entrait pas :
+  //  mesuré à l'écran, la pièce cassée disparaissait de tout compteur. Les deux
+  //  chemins portent déjà `zustand: "defekt"` ; on lit le ZUSTAND, pas le type.
   let defekt = 0;
   for (const b of bewegungen || []) {
     if (!b || b.artikelId !== id) continue;
-    if (b.typ === "rueckgabe" && b.zustand === "defekt") defekt += mengeZahl(b.menge) || 0;
+    if ((b.typ === "rueckgabe" || b.typ === "schaden") && b.zustand === "defekt")
+      defekt += mengeZahl(b.menge) || 0;
   }
   defekt = Math.round(Math.min(Math.max(0, defekt), bestand) * 100) / 100;
   return { bestand, draussen, defekt,
@@ -1199,7 +1208,10 @@ export function fehlgeschlageneKandidaten(bewegungen = [], now = new Date(), tag
 export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [], rueckgaben = [] } = {}) {
   const rows = [];
   const bewegungLabel = (b) => !b ? "—"
-    : (b.typ === "ausgabe" ? "Ausgabe" : b.typ === "rueckgabe" ? "Rückgabe" : clean(b.typ) || "—")
+    : (b.typ === "ausgabe" ? "Ausgabe" : b.typ === "rueckgabe" ? "Rückgabe"
+      // 05.09.2026, S43 : les deux types nommés du 04.09 tombaient dans le
+      // `clean(b.typ)` de secours — la table affichait « schaden » en minuscule.
+      : b.typ === "schaden" ? "Schaden" : b.typ === "verlust" ? "Verlust" : clean(b.typ) || "—")
       + (b.uebergabeArt === "depot" ? " (Depot)" : "");
   for (const a of inventar || []) {
     const st = artikelStand(a, bewegungen);
@@ -1232,7 +1244,11 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
     //  disponible cesse de parler de la casse ; la casse cesse de dépendre de
     //  ce qui a bougé en dernier.
     // ------------------------------------------------------------------
-    const istDefektRueckgabe = (b) => !!b && b.typ === "rueckgabe" && b.zustand === "defekt";
+    // 05.09.2026, S43 : la casse déclarée depuis le chantier (`schaden`) porte
+    // le même `zustand` et le même sens qu'une remise cassée — elle appartient
+    // à la ligne DEFEKT, pas à celle du disponible.
+    const istDefektRueckgabe = (b) => !!b && (b.typ === "rueckgabe" || b.typ === "schaden")
+      && b.zustand === "defekt";
     // Le dernier mouvement qui a touché le DISPONIBLE : un retour cassé n'y
     // change rien (il déplace la pièce de `draußen` vers `defekt`).
     const letzteVerfuegbar = meine.find((b) => !istDefektRueckgabe(b)) || null;

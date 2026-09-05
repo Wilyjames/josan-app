@@ -40,6 +40,8 @@ import {
   belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
+  // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
+  warnungTageParsen, warnungTageText,
 } from "../logic.js";
 // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 const istVoraussetzungTyp = (t) => istVoraussetzung(t);
@@ -80,7 +82,25 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // elle est appelée au chargement de la Verwaltung (`VerwaltungBereich`,
   // les six écrans). Le rendu d'un tableau n'est plus un déclencheur.
   const now = new Date();
-  const [maId, setMaId] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
+  // ============================================================
+  //  05.09.2026 — S21 · LE TIROIR D'UN HOMME REEL ETAIT OUVERT AVANT
+  //  QUE QUICONQUE L'AIT CHOISI.
+  //
+  //  MESURE (S21, remesure du 05.09, incident) : cet ecran s'ouvrait avec
+  //  `mitarbeiter[0]` deja selectionne — le premier nom de la liste, une
+  //  personne REELLE. Le formulaire de depot juste dessous ecrit
+  //  `{...form, mitarbeiterId: maId}` : deux documents ont ete enregistres
+  //  sur la Personalakte d'un salarie que PERSONNE n'avait designe,
+  //  uniquement parce qu'il etait premier par ordre alphabetique.
+  //  L'operateur — ici une sonde, demain une main pressee — croyait
+  //  deposer sur le dossier qu'il venait de chercher.
+  //
+  //  Un tiroir de Personalakte n'a pas de valeur par defaut : le choix est
+  //  UN clic (la ligne de l'Uebersicht le fait deja, `setMaId(ma.id)`), et
+  //  tant qu'il n'est pas fait, il n'y a personne a ecrire. Rien n'est
+  //  retire — seulement la preselection silencieuse.
+  // ============================================================
+  const [maId, setMaId] = useState("");
   const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
   const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now);
 
@@ -92,7 +112,11 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           <div className="sec-h"><span className="sec-n">🚫</span>
             <span className="sec-t">{tt("WER IST NICHT PLANBAR")} ({gesperrt.length})</span></div>
           <div className="sec-b">
-            {!gesperrt.length && <div className="hint">{tt("Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.")}</div>}
+            {/* 05.09.2026, premium — UN ETAT VIDE EST UNE FORME, PAS UNE PHRASE
+                PERDUE. Le mot ne change pas (meme clef tt) : il prend le cadre
+                pointille de la maison et son icone, pour qu on VOIE au premier
+                regard qu il n y a rien a lire ici. */}
+            {!gesperrt.length && <div className="empty vw-leer"><span className="empty-ic">✅</span>{tt("Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.")}</div>}
             <div className="kf-liste">
               {/* 04.09.2026, ronde des audits · C-13 — LE GESTE EXISTAIT DÉJÀ
                   100 LIGNES PLUS BAS, DANS LE MÊME ÉCRAN. La table ÜBERSICHT
@@ -118,7 +142,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           <div className="sec-h"><span className="sec-n">⏳</span>
             <span className="sec-t">{tt("LÄUFT DEMNÄCHST AB")} ({baldAb.length})</span></div>
           <div className="sec-b">
-            {!baldAb.length && <div className="hint">{tt("Kein Dokument in der Warnfenster-Zone (J-30/J-7).")}</div>}
+            {!baldAb.length && <div className="empty vw-leer"><span className="empty-ic">⏳</span>{tt("Kein Dokument in der Warnfenster-Zone (J-30/J-7).")}</div>}
             <div className="kf-liste">
               {/* C-13, deuxième radar : le document qui expire mène au dossier
                   de SA personne. `maFehlt` = le Mitarbeiter n'existe plus —
@@ -159,12 +183,17 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           {/* ronde RESPONSIVE : `.sec-act kf-lt-akt` replie le choix du
               Mitarbeiter sous le titre au lieu de le serrer a cote de lui. */}
           <div className="sec-act kf-lt-akt">
+            {/* S21 (05.09) : la premiere entree n'est PLUS un homme — un
+                tiroir de Personalakte se choisit, il ne s'herite pas de
+                l'ordre alphabetique. */}
             <select className="inp w-text" value={maId} onChange={(e) => setMaId(e.target.value)}>
+              <option value="">{tt("— Mitarbeiter wählen —")}</option>
               {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select>
           </div>
         </div>
         <div className="sec-b">
+          {!maId && <div className="hint">{tt("Erst einen Mitarbeiter wählen.")}</div>}
           {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast}
             akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />}
         </div>
@@ -229,8 +258,14 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
             <th>{tt("Mitarbeiter")}</th>
             {vw.dokumentTypen.map((t) => <th key={t.id} title={t.name}>{istMedizinisch(t.kategorie) ? "🔒 " : ""}{t.name}</th>)}
           </tr></thead><tbody>
+            {/* 05.09.2026, premium — LA LIGNE CHOISIE SE PEIGNAIT AVEC UN BLEU
+                ÉTRANGER (`rgba(49,89,138,.08)`, écrit en dur dans le JSX) : un
+                gris-bleu froid sur l'ivoire de la maison se voit comme une
+                tache. Même intention, même geste, une teinte de la palette —
+                la règle vit dans styles.js (`.vw-ma-zeile.on`), et la cellule
+                collante du nom la suit. */}
             {zeilen.map(({ ma, jeTyp }) => (
-              <tr key={ma.id} style={{ cursor: "pointer", background: ma.id === maId ? "rgba(49,89,138,.08)" : undefined }}
+              <tr key={ma.id} className={"vw-ma-zeile" + (ma.id === maId ? " on" : "")}
                 onClick={() => setMaId(ma.id)} title={tt("Unterlagenkasten öffnen")}>
                 {/* 04.09 (22 h 40), Wilfrid : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
@@ -330,7 +365,8 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
         <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} ({vw.dokumentTypen.length})</span>
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false })}>＋ {tt("Typ")}</button>}
+          onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,
+            warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.")}{" "}
@@ -346,10 +382,26 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                 <select className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
                   {DOKUMENT_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(kategorieLabel(k))}</option>)}
                 </select></label>
+              {/* 05.09.2026 — S22 « Die Ablauf-Treppe ». Le magasin porte
+                  `warnungTage` par type depuis toujours et `warnStufe` sait
+                  franchir N marches ; aucun écran ne l'écrivait, donc tout
+                  type restait à 30/7 pour l'éternité. Voici la main. */}
+              <label className="lbl">{tt("Warnung (Tage vor Ablauf)")}
+                <input className="inp" data-testid="dokumenttyp-warnstufen"
+                  value={form.warnungTage != null ? form.warnungTage : warnungTageText(null)}
+                  placeholder="60, 30, 7"
+                  onChange={(e) => setForm({ ...form, warnungTage: e.target.value })} /></label>
               <label className="chk" style={{ alignSelf: "end" }}>
                 <input type="checkbox" checked={!!form.pflicht}
                   onChange={(e) => setForm({ ...form, pflicht: e.target.checked })} />
                 {tt("Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen")}</label>
+            </div>
+            <div className="hint" style={{ marginTop: 6 }}>
+              {tt("Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woche vor Ablauf. Leer = 30, 7.")}
+              {" "}<b>{tt("Vorschau")} :</b>{" "}
+              {warnungTageParsen(form.warnungTage).length
+                ? warnungTageParsen(form.warnungTage).map((n) => "J-" + n).join(" · ")
+                : "J-30 · J-7"}
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
@@ -364,26 +416,45 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
               Mitarbeiter × Dokumenttypen juste au-dessus, elle, garde son
               defilement horizontal — la sonde a9-r07 la mesure ainsi (ses
               colonnes sont nombreuses et variables, une carte n'y peut rien). */}
-          <table className="tbl tbl-karten"><thead><tr>
+          <table className="tbl tbl-karten vw-tbl"><thead><tr>
             <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
+            <th>{tt("Warnung (Tage vor Ablauf)")}</th>
             <th>{tt("Pflicht (sperrt alles)")}</th><th className="no-print" />
           </tr></thead><tbody>
             {vw.dokumentTypen.map((t) => (
               <tr key={t.id}>
                 <td className="b" data-lbl={tt("Dokumenttyp")}>{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}</td>
                 <td data-lbl={tt("Kategorie")}><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
+                {/* S22 — l'escalier se LIT au registre : autant de marches que
+                    le type en porte, du plus large au plus serré. */}
+                <td data-lbl={tt("Warnung (Tage vor Ablauf)")} data-testid={"dokumenttyp-stufen-" + t.id}>
+                  {warnungTageParsen(t.warnungTage).length
+                    ? warnungTageParsen(t.warnungTage).map((n) => (
+                      <span key={n} className="kf-chip blau" style={{ marginRight: 4 }}>{"J-" + n}</span>))
+                    : <><span className="kf-chip blau" style={{ marginRight: 4 }}>J-30</span>
+                      <span className="kf-chip blau">J-7</span></>}
+                </td>
                 <td data-lbl={tt("Pflicht (sperrt alles)")}>
+                  {/* 05.09.2026, premium — la bascule DIT enfin qu'elle est
+                      enfoncée : `.fp-typ-on` n'était peint que sous un parent
+                      `.fp-typ`, que cette cellule n'a pas. La règle est posée
+                      pour `.tbl.vw-tbl` (bloc « verwaltung & documents » de
+                      styles.js) et `aria-pressed` porte le même fait au
+                      lecteur d'écran. La classe, elle, ne bouge pas — le banc
+                      a9-ronde8 la lit mot pour mot. */}
                   <button className={"btn-ghost sm no-print" + (istVoraussetzungTyp(t) ? " fp-typ-on" : "")}
+                    aria-pressed={!!istVoraussetzungTyp(t)}
                     title={istVoraussetzungTyp(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
                     onClick={() => pflichtUmschalten(t)}>{istVoraussetzungTyp(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
                   <span className="print-only">{istVoraussetzungTyp(t) ? "⚠" : ""}</span>
                 </td>
                 <td className="no-print" style={{ whiteSpace: "nowrap" }}>
-                  <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: istVoraussetzungTyp(t) })}>✎</button>
+                  <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: istVoraussetzungTyp(t),
+                    warnungTage: warnungTageText(t.warnungTage) })}>✎</button>
                   <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)}>🗑</button>
                 </td>
               </tr>))}
-            {!vw.dokumentTypen.length && <tr><td colSpan={4} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
+            {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
           </tbody></table>
         </div>
         {/* 04.09.2026, ronde ABC — LA CORBEILLE SE VOIT. Une pièce en corbeille
@@ -392,17 +463,21 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
         {!!korb.length && (
           <details className="vw-korb" style={{ marginTop: 12 }}>
             <summary>🗑 {tt("Papierkorb — entfernte Dokumenttypen")} ({korb.length})</summary>
-            <div className="table-scroll" style={{ marginTop: 8 }}>
-              <table className="tbl"><thead><tr>
+            {/* 05.09.2026, premium — la corbeille se lit en CARTES sous 620 px
+                (`ts-karten` + `tbl-karten` + `data-lbl`) : quatre colonnes ne
+                tiennent pas dans 360 px, et une date sans son etiquette n est
+                plus une date. Au poste, le tableau reste un tableau. */}
+            <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+              <table className="tbl tbl-karten vw-tbl"><thead><tr>
                 <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
                 <th>{tt("entfernt")}</th><th>{tt("Grund")}</th><th className="no-print" />
               </tr></thead><tbody>
                 {korb.map((t) => (
                   <tr key={t.id}>
-                    <td className="b">📄 {t.name}{t.pflicht ? " ⚠" : ""}</td>
-                    <td><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
-                    <td>{tag(t.deletedAt)}{t.geloeschtVon ? ` · ${t.geloeschtVon}` : ""}</td>
-                    <td>{t.geloeschtGrund || "—"}</td>
+                    <td className="b" data-lbl={tt("Dokumenttyp")}>📄 {t.name}{t.pflicht ? " ⚠" : ""}</td>
+                    <td data-lbl={tt("Kategorie")}><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
+                    <td data-lbl={tt("entfernt")}>{tag(t.deletedAt)}{t.geloeschtVon ? ` · ${t.geloeschtVon}` : ""}</td>
+                    <td data-lbl={tt("Grund")}>{t.geloeschtGrund || "—"}</td>
                     <td className="no-print">
                       <RueckwegKnopf darf={darfRueckweg} testId={"dokumenttyp-zurueck-" + t.id}
                         label="↩ Wiederherstellen"
@@ -464,6 +539,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     .some((x) => x.wartetAufBestaetigung && (x.key === "state:verwaltung" || x.key === "state:personalakte"));
   const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
   const speichernDok = async () => {
+    // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
+    // ete choisi : un document sans type nomme est un document range au
+    // hasard du catalogue, et c'est ce hasard qui a produit l'incident.
+    if (!form || !form.typId) {
+      toast && toast(`${tt("Bitte das Pflichtfeld ausfüllen")} : ${tt("Dokumenttyp")}`, "warn");
+      return;
+    }
     if (dokLaeuft.current) return;
     dokLaeuft.current = true;
     setDokBusy(true);
@@ -482,7 +564,10 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     if (!await frage({ titel: tt("Dokument wirklich entfernen?"),
       text: [d.typName, ma.name, d.ablaufAm ? `${tt("bis")} ${tag(d.ablaufAm)}` : ""]
         .filter(Boolean).join(" · ") })) return;
-    await vw.dokumentLoeschen(id);
+    // 05.09.2026, S39 — l'écran NOMME qui retire. Le nom était là, dans les
+    // props, et il ne partait pas : la ligne de Verlauf du retrait restait
+    // anonyme là où le retour, lui, était signé depuis le 04.09.
+    await vw.dokumentLoeschen(id, { akteur });
     toast && toast(tt("Dokument entfernt"));
   };
 
@@ -532,7 +617,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
       )}
 
       <div className="kf-lt-akt no-print" style={{ marginBottom: 8 }}>
-        {!form && <button className="btn-ghost sm" onClick={() => setForm({ typId: (vw.dokumentTypen[0] || {}).id || "", ausgestelltAm: "", ablaufAm: "", notiz: "" })}>＋ {tt("Dokument hinzufügen")}</button>}
+        {/* 05.09.2026, S21 — le TYPE non plus ne se choisit pas tout seul.
+            L'incident du 05.09 a enregistre deux « Bahnarzt-Untersuchung »
+            (le PREMIER type du catalogue) parce que le formulaire s'ouvrait
+            deja rempli et que le type vise n'existait pas dans la liste :
+            l'operateur croyait poser un Sicherungsposten-Schein. Un type qui
+            vient de l'ordre du catalogue n'est pas un type choisi. */}
+        {!form && <button className="btn-ghost sm" onClick={() => setForm({ typId: "", ausgestelltAm: "", ablaufAm: "", notiz: "" })}>＋ {tt("Dokument hinzufügen")}</button>}
       </div>
 
       {form && (
@@ -540,6 +631,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
           <div className="fp-form">
             <label className="lbl">{tt("Dokumenttyp")} *
               <select className="inp" value={form.typId} onChange={(e) => setForm({ ...form, typId: e.target.value })}>
+                <option value="">{tt("— wählen —")}</option>
                 {vw.dokumentTypen.map((t) => <option key={t.id} value={t.id}>{t.name}{istMedizinisch(t.kategorie) ? " 🔒" : ""}</option>)}
               </select></label>
             <label className="lbl">{tt("Ausgestellt am")}
@@ -554,13 +646,19 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
               <textarea className="inp ta" rows={3} value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
           </div>
           <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+            {/* 05.09.2026, S21 — l'attribut `disabled` reste EXACTEMENT
+                `{dokBusy}` : le banc n°401/n°420
+                (n415-n419-n401-n402-die-stumme-verwaltung) garde ce mot pour
+                mot, et la garde du double-clic ne se dilue pas dans une
+                seconde condition. Le refus du type manquant vit dans
+                `speichernDok`, avant l'ecriture — c'est la qu'il compte. */}
             <button className="btn-prim fp-einst-btn" onClick={speichernDok} disabled={dokBusy}>{tt("Speichern")}</button>
             <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
           </div>
         </div>
       )}
 
-      {!docs.length && <div className="hint">{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div>}
+      {!docs.length && <div className="empty vw-leer"><span className="empty-ic">📄</span>{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div>}
       <div className="kf-liste">
         {docs.map((d) => (
           <div key={d.id} className={"kf-item " + statusInfo(d.status).farbe}>
@@ -627,6 +725,25 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
                     erfolg="Dokument wiederhergestellt — im Verlauf dokumentiert"
                     toast={toast}
                     onGrund={(g) => vw.dokumentWiederherstellen({ id: d.id, grund: g, akteur, drole: rolle })} />
+                  {/* ------------------------------------------------------
+                      05.09.2026, S39 — LA PURGE, SECONDE DÉCISION.
+                      La corbeille garde tout, et c'est la règle (n°430). Mais
+                      un salarié qui demande le retrait de sa pièce MÉDICALE
+                      exerce un droit que l'archive ne satisfait pas : le nom
+                      du fichier restait indexé. Le bouton n'apparaît QUE dans
+                      la liste des archivés — donc jamais sans un premier
+                      geste, jamais d'un seul clic — et il exige son motif.
+                      ------------------------------------------------------ */}
+                  <RueckwegKnopf darf={darfRueckweg} testId={"dok-endgueltig-" + d.id}
+                    label="🗑 Endgültig löschen" gefahr
+                    className="linkbtn del"
+                    titel="Dokument endgültig löschen — Grund ist Pflicht"
+                    text={[d.typName, ma.name].filter(Boolean).join(" · ")}
+                    details="Die Datei und ihr Name verlassen die Personalakte für immer. Im Verlauf bleibt stehen, DASS ein Dokument dieser Art gelöscht wurde, durch wen und warum — der Inhalt nie. Der Mitarbeiter wird benachrichtigt."
+                    okLabel="Endgültig löschen"
+                    erfolg="Dokument endgültig gelöscht — im Verlauf dokumentiert"
+                    toast={toast}
+                    onGrund={(g) => vw.dokumentEndgueltigLoeschen({ id: d.id, grund: g, akteur, drole: rolle })} />
                 </div>
                 <div className="kf-item-z">
                   <span>⏳ {tt("bis")}: {tag(d.ablaufAm)}</span>
@@ -732,9 +849,12 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
             </div>
           </div>
         )}
-        {!list.length && <div className="hint">{tt("Noch keine Schulungen erfasst.")}</div>}
-        <div className="table-scroll">
-          <table className="tbl">
+        {!list.length && <div className="empty vw-leer"><span className="empty-ic">🎓</span>{tt("Noch keine Schulungen erfasst.")}</div>}
+        {/* 05.09.2026, premium — SEPT COLONNES NE TIENNENT PAS DANS 360 px.
+            Sous 620 px chaque formation devient une carte nommee (`tbl-karten`
+            + `data-lbl` par cellule) ; au poste de travail, rien ne bouge. */}
+        <div className="table-scroll ts-karten">
+          <table className="tbl tbl-karten vw-tbl">
             <thead><tr><th>{tt("Thema")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Zeitraum (von – bis)")}</th><th>{tt("Status")}</th><th className="r">{tt("Kosten")}</th><th>{tt("Bezahlt")}</th><th /></tr></thead>
             <tbody>
               {list.map((s) => {
@@ -749,13 +869,13 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckwe
                   : tt("läuft — MA nicht planbar");
                 return (
                 <tr key={s.id}>
-                  <td className="b">🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
+                  <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
-                  <td>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
-                  <td>{tag(von)} – {tag(bis)}</td>
-                  <td><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
-                  <td className="r">{euro(s.kosten)}</td>
-                  <td>{s.bezahlt === "bezahlt"
+                  <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
+                  <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}</td>
+                  <td data-lbl={tt("Status")}><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(s.kosten)}</td>
+                  <td data-lbl={tt("Bezahlt")}>{s.bezahlt === "bezahlt"
                     ? <span className="kf-chip gruen">✓ {tt("bezahlt")}</span>
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
                         onClick={async () => { try { await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
@@ -1059,8 +1179,11 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
           })()}
         </div>
 
-        <div className="table-scroll" style={{ marginTop: 10 }}>
-          <table className="tbl">
+        {/* 05.09.2026, premium — le compte de conges se lit en CARTES sous
+            620 px : sept colonnes de chiffres, chacune nommee par son
+            `data-lbl`. Un solde sans son etiquette n est pas un solde. */}
+        <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+          <table className="tbl tbl-karten vw-tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>
               <th className="r">{tt("Übertrag")}</th><th className="r">{tt("Rest")}</th><th>{tt("Übertrag verfällt")}</th><th /></tr></thead>
             <tbody>
@@ -1106,7 +1229,7 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                 const inEdit = edit === m.id;
                 return (
                   <tr key={m.id}>
-                    <td className="b">🏖 {m.name}</td>
+                    <td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name}</td>
                     {inEdit ? <>
                       {/* 04.09.2026, audit des champs (R8) — quatre largeurs
                           en px réinventées ici (60, 60, 60, 76) pour le même
@@ -1115,18 +1238,18 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                           d'elle-même sous 390 px. Le `<td className="r">` des
                           trois premiers alignait déjà juste ; le quatrième est
                           dans un `<td>` nu et c'est R1 qui l'aligne enfin. */}
-                      <td className="r"><input className="inp cell w-menge" type="number" min="0" value={entwurf.anspruch} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /></td>
-                      <td className="r"><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} /></td>
-                      <td className="r"><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
-                      <td className="r">—</td>
-                      <td><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
+                      <td className="r" data-lbl={tt("Anspruch")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.anspruch} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /></td>
+                      <td className="r" data-lbl={tt("Genommen")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} /></td>
+                      <td className="r" data-lbl={tt("Übertrag")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
+                      <td className="r" data-lbl={tt("Rest")}>—</td>
+                      <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
                       <td className="no-print"><button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button> <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
-                      <td className="r" title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
+                      <td className="r" data-lbl={tt("Anspruch")} title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
                           procès-verbal — mais celui qui compte est l'effectif,
                           et l'écart est NOMMÉ jour par jour. */}
-                      <td className="r">{gen.effektiv}
+                      <td className="r" data-lbl={tt("Genommen")}>{gen.effektiv}
                         {/* 03.09.2026, Q22 — le chiffre replié n'est pas encore
                             ÉCRIT : la ligne le dit, elle ne le cache pas. */}
                         {anzJahr.uebernommen > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
@@ -1136,13 +1259,14 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                           title={tt("Gebucht") + ": " + gen.gebucht + " · "
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                           −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
-                      <td className="r">{+k.uebertrag || 0}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}</td>
+                      <td className="r" data-lbl={tt("Übertrag")}>{+k.uebertrag || 0}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}</td>
                       {/* ronde RESPONSIVE : l'encre du reste negatif vient de
                           `.tbl td.rot` (jeton du theme), plus d'un #A2332F. */}
                       <td title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}
+                        data-lbl={tt("Rest")}
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
-                      <td>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
+                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
                       <td className="no-print"><button className="linkbtn" onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
                     </>}
                   </tr>
@@ -1338,21 +1462,26 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
           </div>
         )}
 
-        {!rows.length && <div className="hint">{tt("Noch keine Kostenpositionen.")}</div>}
+        {!rows.length && <div className="empty vw-leer"><span className="empty-ic">💶</span>{tt("Noch keine Kostenpositionen.")}</div>}
         {!!rows.length && (
-        <div className="table-scroll">
-          <table className="tbl">
+        /* 05.09.2026, premium — SEPT COLONNES, DONT DEUX MONTANTS, NE TIENNENT
+           PAS SOUS 620 px. La table garde son cadre a defilement au poste de
+           travail (loi L1, banc de formatage) et devient des cartes nommees au
+           telephone : chaque cellule porte son etiquette en `data-lbl`, le pied
+           « Gesamt » devient la derniere carte de la pile. */
+        <div className="table-scroll ts-karten">
+          <table className="tbl tbl-karten vw-tbl">
             <thead><tr><th>{tt("Kategorie")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Zuordnung")}</th><th>{tt("Verteilung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th className="no-print" /></tr></thead>
             <tbody>
               {rows.map((p) => (
                 <tr key={p.id}>
-                  <td><span className="kf-chip grau">{tt(kostenLabel(p))}</span></td>
-                  <td className="b">{p.bezeichnung || "—"}</td>
+                  <td data-lbl={tt("Kategorie")}><span className="kf-chip grau">{tt(kostenLabel(p))}</span></td>
+                  <td className="b" data-lbl={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   {/* n°218 : le rameau MA suit la même règle que le rameau Baustelle. */}
-                  <td className="kos-zuord">{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
-                  <td className="fns">{tt(verteilungLabel(p.verteilungsregel))}</td>
-                  <td className="kos-datum">{tag(p.datum)}</td>
-                  <td className="r b tnum">{euro(p.betrag)}</td>
+                  <td className="kos-zuord" data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
+                  <td className="fns" data-lbl={tt("Verteilung")}>{tt(verteilungLabel(p.verteilungsregel))}</td>
+                  <td className="kos-datum" data-lbl={tt("Datum")}>{tag(p.datum)}</td>
+                  <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
                   <td className="no-print"><span className="kos-tab-akt">
                     <button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>
                     <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)}>🗑</button>
@@ -1461,7 +1590,28 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
   };
+  // ============================================================
+  //  05.09.2026 — S21 · UN DOCUMENT MEDICAL NE S'ADRESSE PAS TOUT SEUL.
+  //
+  //  MESURE (S21, incident du 05.09) : le formulaire s'ouvrait deja rempli
+  //  — `mitarbeiter[0]` et `medTypen[0]` — et « Speichern » etait actif
+  //  d'emblee. Deux « Bahnarzt-Untersuchung » (Art. 9 DSGVO, categorie
+  //  particuliere) ont ete enregistrees sur le dossier d'un salarie REEL
+  //  que personne n'avait choisi : le premier de la liste, avec le premier
+  //  type de la liste. Le geste le plus protege de la maison etait le seul
+  //  ou l'on pouvait tout enregistrer sans rien designer.
+  //
+  //  Le formulaire s'ouvre maintenant VIDE sur ces deux champs, et la
+  //  porte refuse AVANT d'ecrire, en nommant ce qui manque.
+  // ============================================================
   const speichern = async () => {
+    if (!form || !form.mitarbeiterId || !form.typId) {
+      // Le refus se dit avec des mots que la maison possede deja dans les six
+      // langues — un document Art. 9 refuse ne peut pas parler allemand a un
+      // lecteur roumain.
+      toast && toast(`${tt("Bitte das Pflichtfeld ausfüllen")} : ${tt("Mitarbeiter")} · ${tt("Dokumenttyp")}`, "warn");
+      return;
+    }
     try {
       await vw.dokumentSpeichern({ ...form });
       toast && toast("✓ " + tt("Medizinisches Dokument gespeichert"));
@@ -1476,7 +1626,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
           <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({docs.length})</span>
           <span className="grow" />
           {!form && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-            onClick={() => setForm({ mitarbeiterId: (mitarbeiter[0] || {}).id || "", typId: (medTypen[0] || {}).id || "", ausgestelltAm: "", ablaufAm: "", dateiId: null, fname: null, notiz: "" })}>＋ {tt("Hochladen")}</button>}
+            onClick={() => setForm({ mitarbeiterId: "", typId: "", ausgestelltAm: "", ablaufAm: "", dateiId: null, fname: null, notiz: "" })}>＋ {tt("Hochladen")}</button>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Art. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App.")}</div>
@@ -1487,10 +1637,12 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
               <div className="fp-form">
                 <label className="lbl">{tt("Mitarbeiter")} *
                   <select className="inp" value={form.mitarbeiterId} onChange={(e) => setForm({ ...form, mitarbeiterId: e.target.value })}>
+                    <option value="">{tt("— Mitarbeiter wählen —")}</option>
                     {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                   </select></label>
                 <label className="lbl">{tt("Dokumenttyp (medizinisch)")} *
                   <select className="inp" value={form.typId} onChange={(e) => setForm({ ...form, typId: e.target.value })}>
+                    <option value="">{tt("— wählen —")}</option>
                     {medTypen.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                   </select></label>
                 <label className="lbl">{tt("Ausgestellt am")}
@@ -1500,14 +1652,16 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
               </div>
               <div className="kf-lt-akt" style={{ marginTop: 8 }}>
                 <button className="btn-ghost sm" disabled={busy} onClick={filePick}>📎 {form.fname ? form.fname : tt("Datei anhängen")}</button>
-                <button className="btn-prim fp-einst-btn" disabled={busy} onClick={speichern}>{tt("Speichern")}</button>
+                {/* S21 (05.09) : le bouton ne peut plus enregistrer un document
+                    medical sur un dossier que personne n'a designe. */}
+                <button className="btn-prim fp-einst-btn" disabled={busy || !form.mitarbeiterId || !form.typId} onClick={speichern}>{tt("Speichern")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
               </div>
               <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFile} />
             </div>
           )}
 
-          {!docs.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine medizinischen Dokumente.")}</div>}
+          {!docs.length && <div className="empty vw-leer"><span className="empty-ic">🔒</span>{tt("Keine medizinischen Dokumente.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {docs.map((d) => {
               return (
@@ -1524,7 +1678,10 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                       onClick={async () => {
                         if (!await frage({ titel: tt("Medizinisches Dokument löschen?"),
                           text: `${d.typName} · ${d.maName}`, wort: tt("LÖSCHEN") })) return;
-                        try { await vw.dokumentLoeschen(d.id); toast && toast("🗑 " + tt("Dokument gelöscht")); }
+                        // 05.09.2026, S39 — le retrait d'une pièce MÉDICALE est
+                        // le retrait qui doit le plus être signé : `akteur`
+                        // part avec lui, et l'homme reçoit sa cloche.
+                        try { await vw.dokumentLoeschen(d.id, { akteur }); toast && toast("🗑 " + tt("Dokument gelöscht")); }
                         catch (e) { toast && toast(tt(e.message), "err"); }
                       }}>🗑</button>
                   </div>
@@ -1540,11 +1697,11 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
         <div className="sec-h"><span className="sec-n">📋</span>
           <span className="sec-t">{tt("ZUGRIFFSPROTOKOLL")} ({vw.medizinischZugriffe.length})</span></div>
         <div className="sec-b">
-          {!vw.medizinischZugriffe.length && <div className="hint">{tt("Noch kein protokollierter Zugriff.")}</div>}
+          {!vw.medizinischZugriffe.length && <div className="empty vw-leer"><span className="empty-ic">📋</span>{tt("Noch kein protokollierter Zugriff.")}</div>}
           <div className="table-scroll ts-karten">
             {/* ronde RESPONSIVE : le protocole DSGVO est une liste de lecture
                 pure — en cartes sous 620 px, un acces = une carte datee. */}
-            <table className="tbl tbl-karten">
+            <table className="tbl tbl-karten vw-tbl">
               <thead><tr><th>{tt("Zeitpunkt")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Zugriff durch")}</th></tr></thead>
               <tbody>
                 {vw.medizinischZugriffe.map((z) => (
@@ -1680,9 +1837,12 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
               </div>
             </div>
           )}
-          {!artikel.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch kein PSA-Artikel erfasst.")}</div>}
-          <div className="table-scroll" style={{ marginTop: 10 }}>
-            <table className="tbl">
+          {!artikel.length && <div className="empty vw-leer"><span className="empty-ic">🦺</span>{tt("Noch kein PSA-Artikel erfasst.")}</div>}
+          {/* 05.09.2026, premium — le stock EPI se lit en cartes nommees sous
+              620 px ; les deux chiffres comparables (Bestand, Mindest) gardent
+              leur chasse fixe et leur alignement a droite. */}
+          <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+            <table className="tbl tbl-karten vw-tbl">
               <thead><tr><th>{tt("Artikel")}</th><th>{tt("Größe")}</th><th className="r">{tt("Bestand")}</th><th className="r">{tt("Mindest")}</th><th className="no-print" /></tr></thead>
               <tbody>
                 {[...artikel].sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => {
@@ -1690,10 +1850,10 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                   const unter = m != null && (+a.bestand || 0) < m;
                   return (
                     <tr key={a.id}>
-                      <td className="b">🦺 {a.name}{unter && <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("nachbestellen")}</span>}</td>
-                      <td className="fns">{a.groesse || "—"}</td>
-                      <td className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
-                      <td className="r mono">{a.mindest ?? "—"}</td>
+                      <td className="b" data-lbl={tt("Artikel")}>🦺 {a.name}{unter && <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("nachbestellen")}</span>}</td>
+                      <td className="fns" data-lbl={tt("Größe")}>{a.groesse || "—"}</td>
+                      <td data-lbl={tt("Bestand")} className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
+                      <td className="r mono" data-lbl={tt("Mindest")}>{a.mindest ?? "—"}</td>
                       <td className="no-print"><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)}>🗑</button></td>
                     </tr>
                   );
@@ -1713,9 +1873,13 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
             onClick={() => setBestForm({ artikelId: (artikel[0] || {}).id || "", menge: "", lieferant: "", betrag: "", datum: "", status: "offen", notiz: "" })}>＋ {tt("Bestellung")}</button>}
         </div>
         <div className="sec-b">
-          <div className="kf-lt-betraege" style={{ marginBottom: 10 }}>
-            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Offen/bestellt")}</span><b>{euro(offenSumme)}</b></div>
-            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Geliefert (in Statistik)")}</span><b>{euro(geliefertSumme)}</b></div>
+          {/* 05.09.2026, premium — les deux tuiles de montants prennent la
+              MEME forme que le recap des Kosten (`kos-summen`) : etiquette en
+              petites capitales larges, chiffre serre a chasse fixe. Les deux
+              `margin:0` en dur sont devenus inutiles — la classe les porte. */}
+          <div className="kf-lt-betraege kos-summen">
+            <div className="kf-lt-b"><span className="lbl">{tt("Offen/bestellt")}</span><b>{euro(offenSumme)}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl">{tt("Geliefert (in Statistik)")}</span><b>{euro(geliefertSumme)}</b></div>
           </div>
           {bestForm && (
             <div className="kf-item blau" style={{ margin: "10px 0" }}>
@@ -1747,9 +1911,11 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
               </div>
             </div>
           )}
-          {!bestRows.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Bestellung.")}</div>}
-          <div className="table-scroll" style={{ marginTop: 10 }}>
-            <table className="tbl">
+          {!bestRows.length && <div className="empty vw-leer"><span className="empty-ic">🛒</span>{tt("Noch keine Bestellung.")}</div>}
+          {/* 05.09.2026, premium — sept colonnes, dont un montant et une date :
+              en cartes nommees sous 620 px, le montant garde sa chasse fixe. */}
+          <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+            <table className="tbl tbl-karten vw-tbl">
               <thead><tr><th>{tt("Artikel")}</th><th className="r">{tt("Menge")}</th><th>{tt("Lieferant")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Status")}</th><th className="no-print" /></tr></thead>
               <tbody>
                 {bestRows.map((b) => {
@@ -1757,12 +1923,12 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                   const name = b.artikelName || (artById.get(b.artikelId) || {}).name || "—";
                   return (
                     <tr key={b.id}>
-                      <td className="b">🛒 {name}</td>
-                      <td className="r mono">{b.menge}</td>
-                      <td>{b.lieferant || "—"}</td>
-                      <td>{tag(b.datum)}</td>
-                      <td className="r b">{euro(b.betrag)}</td>
-                      <td><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
+                      <td className="b" data-lbl={tt("Artikel")}>🛒 {name}</td>
+                      <td className="r mono" data-lbl={tt("Menge")}>{b.menge}</td>
+                      <td data-lbl={tt("Lieferant")}>{b.lieferant || "—"}</td>
+                      <td className="kos-datum" data-lbl={tt("Datum")}>{tag(b.datum)}</td>
+                      <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(b.betrag)}</td>
+                      <td data-lbl={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
                       <td className="no-print">
                         {b.status !== "geliefert" && <button className="btn-ghost sm" onClick={() => bestLiefern(b)}>📦 {tt("geliefert")}</button>}
                         {b.status !== "geliefert" && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
@@ -1874,7 +2040,21 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     vw.dokumentAblaufMelden({ mitarbeiter: ma, now: new Date() }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vw.laedt, vw.maDokumente, vw.dokumentTypen]);
-  if (vw.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+  // 05.09.2026, premium — LE CHARGEMENT DIT LA FORME DE CE QUI ARRIVE. Un
+  // contenu de forme connue (des sections, des listes) charge en SQUELETTE,
+  // jamais en une phrase posée seule sur l'ivoire : l'œil sait déjà où
+  // regarder quand les données arrivent. Le mot reste — il part au lecteur
+  // d'écran par `aria-label`, avec la même clef qu'avant.
+  if (vw.laedt) return (
+    <div className="vw-skel" aria-busy="true" aria-label={tt("Wird geladen …")}>
+      <div className="skel-karte">
+        <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+      </div>
+      <div className="skel-karte">
+        <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+      </div>
+    </div>
+  );
 
   switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;

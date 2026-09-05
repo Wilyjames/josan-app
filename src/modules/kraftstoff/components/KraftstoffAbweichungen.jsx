@@ -29,7 +29,12 @@ export default function KraftstoffAbweichungen() {
         <div className="hint">
           {tt("Der ins Kosten fließende Betrag ist immer der GESENDETE (freigegebene), nie der Vorschlag. Weicht er ab, begründet der Kraftstoff-Manager dies per Notiz — hier für Teamleitung, Geschäftsführung & Administrator einsehbar.")}
         </div>
-        {lt.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+        {/* 05.09.2026, vague PREMIUM — la liste a une forme connue : elle
+            arrive en squelette, jamais derriere une phrase seule. */}
+        {lt.laedt && <div className="kf-laden" role="status">
+          <span className="kf-laden-t">{tt("Wird geladen …")}</span>
+          <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
+        </div>}
         {!lt.laedt && !abw.length && (
           <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Abweichungen — jeder gesendete Betrag entspricht dem Vorschlag.")}</span></div>
         )}

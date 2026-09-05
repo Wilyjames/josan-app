@@ -1,0 +1,48 @@
+{
+  "nr": "S09",
+  "rolle": "MESUREUR (Sonnet, voie2) — PASSAGE DE CONFIRMATION, 2026-09-05",
+  "verdikt": "ROUGE",
+  "motif": "S09.fix.json ne touchait AUCUN fichier de src/ (le correcteur a mesure la chaine de paie au banc vitest, sol de production absent) et laissait ouvert : « la cellule Statistik/Rentabilite reste NON LUE A L'ECRAN — elle demande le sol de production ». Ce passage SEME REELLEMENT ce sol (LA TROUPE, doc S01-S20 l.118) : Elena Marin et Ionut Rusu crees dans Stammdaten avec leur Vertragsart/Steuerklasse/Grundlohn exacts, Kasten BS-KETTE-NACHT cree sur dimanche 13.09.2026 avec la Schicht 18:00-01:00 et les deux hommes affectes a leur Funktion (375 HIB / 100 SI) — SEME AVEC SUCCES, VERIFIE A L'ECRAN. Mais la chaine de paie (Lohn-Monat, Nachweis, DATEV/CSV, Statistik) reste INATTEIGNABLE AUJOURD'HUI, pour une raison STRUCTURELLE MESUREE A L'ECRAN et non un defaut de code : KOMMUNIKATION > Durchführung n'affiche QUE les « Beendete Schichten » (Schichten deja terminees) — verifie par capture d'ecran sur KW36 (semaine courante, 31.08-06.09.26), qui montre bien 3 Schichten « BEENDETE » d'un jour deja passe. La Schicht BS-KETTE-NACHT du dimanche 13.09.2026 est, au moment de cette mesure (05.09.2026), dans le FUTUR REEL de l'horloge de production : aucun bouton « Durchgeführt » ne peut donc s'y appliquer, et sans Durchführung, aucune Ist-Zeit n'entre dans le Lohn (doctrine deja nommee par S01 : « le Lohn lit la Durchfuehrung, pas le Plan »). Ce n'est ni un ecran manquant ni un bouton absent : c'est une regle metier reelle et coherente (on ne peut pas attester avoir travaille une Schicht qui n'a pas encore eu lieu). Rendu ROUGE (et non SANS_MESURE) : les cellules d'argent sont NOMMEES non lues avec leur raison exacte, jamais fabriquees ni supposees.",
+  "akte": [
+    { "akt": "Verwaltung/Administrator verifie Stammdaten : Elena Marin et Ionut Rusu existent-ils deja (semes par une autre voie) ?", "bildschirm": "Stammdaten", "knopf": "n/a (lecture)", "gelesen": "elenaLa=false, ionutLa=false — absents", "verdikt": "sol reellement absent, verifie pas suppose" },
+    { "akt": "Ajoute Elena Marin et Ionut Rusu (bouton « + Mitarbeiter », champ nom des lignes 'Neuer Mitarbeiter')", "bildschirm": "Stammdaten — Personal", "knopf": "« + Mitarbeiter » + input.inp.cell (Name)", "gelesen": "les deux noms sont poses sur les deux dernieres lignes neuves, puis relus presents dans Stammdaten", "verdikt": "VERT — semis reussi" },
+    { "akt": "VERWALTUNG > Stundenlöhne : pose Vertrag/StKl./Std. pour les deux (Elena : werkstudent_80, StKl.1, 13,50 ; Ionut : teilzeit_80_oz, StKl.1, 15,00)", "bildschirm": "Stundenlöhne", "knopf": "select.w-vertrag, select.stkl, input.lohn", "gelesen": "Elena : vertragPose=werkstudent_80, stklPose=1, lohnPose=13.5 ; Ionut : vertragPose=teilzeit_80_oz, stklPose=1, lohnPose=15 — les deux relus exacts", "verdikt": "VERT — taux poses conformes a LA TROUPE" },
+    { "akt": "PLANUNG > Wochenplan, toolbar « Baustelle » : cree le Kasten BS-KETTE-NACHT, coche uniquement « So » (dimanche 13.09), pose l'Uhrzeit « 18:00-01:00 »", "bildschirm": "Wochenplan / creation Kasten", "knopf": "bouton toolbar « Baustelle », input.k2-name, bouton jour « So », champ .k2-in.t", "gelesen": "nom pose, jour So coche, uhrzeit pose=true", "verdikt": "VERT — Kasten cree conforme au terrain S09" },
+    { "akt": "Ajoute 2 lignes d'equipe au panneau du dimanche (« + Mitarbeiter ») : Elena Marin / 375 HIB, Ionut Rusu / 100 SI", "bildschirm": "panneau Kasten BS-KETTE-NACHT, jour So", "knopf": "« + Mitarbeiter » + select Funktion + input Gemeldet als", "gelesen": "Elena : funkPose=375 HIB, nomPose=Elena Marin ; Ionut : funkPose=100 SI, nomPose=Ionut Rusu", "verdikt": "VERT — equipe posee conforme a LA TROUPE" },
+    { "akt": "Verifie que le Kasten « BS-KETTE-NACHT » est visible sur le Wochenplan apres semis", "bildschirm": "Wochenplan", "knopf": "n/a (lecture)", "gelesen": "« BS-KETTE-NACHT » present dans le corps de la page", "verdikt": "VERT" },
+    { "akt": "KOMMUNIKATION > Durchführung, recherche des cartes Elena Marin / Ionut Rusu pour cliquer « ✓ Durchgeführt »", "bildschirm": "Durchführung — semaine courante (KW36 · 31.08-06.09.26, PAS KW37)", "knopf": "carte .kf-item + bouton « Durchgeführt »", "gelesen": "carte introuvable pour les deux — l'ecran affiche « BEENDETE SCHICHTEN (3) » (des Schichten d'un jour DEJA PASSE, ex. Mo 31.08, Di 01.09) ; capture d'ecran confirme visuellement que seules les Schichten TERMINEES apparaissent", "verdikt": "NON JOUE — limite structurelle reelle (Schicht du 13.09 dans le futur de l'horloge de production au 05.09), pas un ecran/bouton manquant" },
+    { "akt": "VERWALTUNG > Lohn-Monat 2026-09, recherche des lignes Elena Marin / Ionut Rusu", "bildschirm": "Lohn-Monat", "knopf": "n/a (lecture)", "gelesen": "aucune ligne pour l'un ou l'autre nom dans le tableau", "verdikt": "ROUGE (consequence directe et unique de la ligne ci-dessus — aucune Ist-Zeit n'existe encore pour une Schicht future)" },
+    { "akt": "PROTOKOLL > Verlauf — verifie une trace de semis (mitarbeiter_angelegt, vertragsart_geaendert, ...)", "bildschirm": "Verlauf", "knopf": "n/a (lecture)", "gelesen": "trace visible (nom Elena Marin/Ionut Rusu/BS-KETTE-NACHT presente)", "verdikt": "VERT — le semis lui-meme est journalise" }
+  ],
+  "rot": [
+    {
+      "was": "Lohn-Monat 2026-09 — ligne Elena Marin (69,50 h, Grundlohn 938,25 €, Zuschläge 47,25 €, Brutto 985,50 €, Auszahlung 986,00 €)",
+      "wo": "VERWALTUNG > Lohn-Monat 2026-09",
+      "erwartet": "voir table d'impact S09",
+      "gelesen": "ABSENTE — non jouee : la Schicht du dimanche 13.09.2026 est datee dans le futur reel de l'horloge de production (aujourd'hui : 05.09.2026) ; Durchführung n'affiche que les Schichten deja terminees (verifie a l'ecran, capture jointe) — aucun geste ne peut declarer executee une Schicht qui n'a pas encore eu lieu. Ce n'est pas un defaut de l'app.",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat 2026-09 — ligne Ionut Rusu (97,50 €, Zuschläge 0,00 €, aucune ligne 8100/8101)",
+      "wo": "VERWALTUNG > Lohn-Monat 2026-09",
+      "erwartet": "voir table d'impact S09",
+      "gelesen": "ABSENTE — meme cause exacte que la ligne Elena ci-dessus",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Nachweis Elena (PDF/Excel, 985,50 €), export DATEV Elena (4 lignes, somme 986,00 €), CSV (985,50;0,00;986,00;0,49), Statistik/Rentabilität BS-KETTE-NACHT (cout horaire coherent au centime)",
+      "wo": "Nachweis, export DATEV/CSV, STATISTIK > Rentabilität je Baustelle",
+      "erwartet": "voir table d'impact S09",
+      "gelesen": "non lues — toutes downstream de la meme cause (aucune Ist-Zeit n'existe encore pour cette Schicht future), cellules NOMMEES non lues, jamais fabriquees ni supposees",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s09-confirm-voie2.schirm.mjs",
+  "gesaet": [
+    "Elena Marin (Mitarbeiter, Stammdaten) — Vertragsart werkstudent_80, StKl.1, Grundlohn 13,50 €/h (P-KETTE-WERK, LA TROUPE) — laisse en place, sol partage",
+    "Ionut Rusu (Mitarbeiter, Stammdaten) — Vertragsart teilzeit_80_oz, StKl.1, Grundlohn 15,00 €/h (P-KETTE-TZ80-OZ, LA TROUPE) — laisse en place, sol partage",
+    "Kasten BS-KETTE-NACHT (Wochenplan KW37, dimanche 13.09.2026, Schicht 18:00-01:00, equipe Elena Marin/375 HIB + Ionut Rusu/100 SI) — laisse en place, sol partage entre S09 et les scenarios voisins (S10+)"
+  ],
+  "notes": "AUCUN reglage global bascule. Le sol seme ici est REEL et REUTILISABLE : des que l'horloge de production depassera le 13.09.2026 (ou qu'un correcteur/Wilfrid decide d'un geste explicite pour permettre une Durchführung anticipee — hors de portee du mesureur), la chaine de paie complete d'Elena/Ionut deviendra lisible sans reseeder quoi que ce soit. Ce constat (Durchführung filtree aux Schichten terminees) explique aussi, retroactivement, pourquoi le premier passage S07/S08/S09 (04-05.09) n'a jamais pu lire d'AZK/Nachweis reels sur KW37 (07-13.09) : TOUTE la semaine KW37 est, elle aussi, dans le futur de l'horloge reelle au moment de ces deux passages — la meme contrainte structurelle touche donc egalement les cellules AZK non lues de S07.",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-05, couloir s100-voie2, session nee dans la fenetre par le coffre DPAPI (K-1715 §2), build local (dist du 05.09 09h40)."
+}

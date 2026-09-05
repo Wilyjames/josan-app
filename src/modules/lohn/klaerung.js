@@ -196,6 +196,53 @@ const spur = (aktion, f, extra = {}) =>
     details: { name: f.name, monat: f.monat, schicht: f.schicht, ...extra.details } });
 
 // ============================================================
+//  05.09.2026 (S12) — LE MOIS SE LIBÉRAIT SANS QUE PERSONNE LE SACHE.
+//
+//  MESURÉ AUX PORTES : le circuit du Bloc 13 sonne DEUX fois — à la question
+//  (`fragen` → einsatzleiter) et à la réponse (`antworten` → lohn). Le geste
+//  qui compte pour la MAISON, lui, ne sonnait pas : `freigeben` posait le
+//  dernier mot du dernier cas d'un mois — donc `offeneFaelleImMonat` tombait à
+//  zéro, donc le point « Lohn-Klärungen erledigt » du Monatsabschluss passait
+//  de `offen: 1` à `offen: 0` — et aucune cloche, aucune ligne de Verlauf ne
+//  nommait l'événement. La Geschäftsführung, qui attend que le mois puisse se
+//  fermer, ne l'apprenait qu'en rouvrant l'écran de clôture au hasard.
+//  Cahier S12, signature d'échec nommée : « aucune cloche chez la chefin ».
+//
+//  CE QU'ON ANNONCE, ET RIEN DE PLUS. Ce module ne connaît QUE ses cas : il
+//  ne sait pas si les Stunden sont confirmées, si les LN sont là, si le
+//  Prüfassistent crie. Il serait donc faux d'annoncer « le mois est prêt » —
+//  la doctrine de `abschlussPruefung` (« un contrôle qui ne sait pas de quel
+//  mois il parle ne conclut rien ») vaut aussi pour celui qui ne connaît qu'un
+//  point sur sept. On annonce EXACTEMENT le fait qu'on détient : plus aucun
+//  cas de Klärung ne retient ce mois-là. L'écran de clôture dit le reste.
+//
+//  Le même fait se produit quand le DERNIER cas est ÉCARTÉ (`fallVerwerfen`) :
+//  `offeneFaelle` ne fait aucune différence entre les deux, la cloche non plus.
+//
+//  `id` déterministe par mois (notifications/repository.js) : rouvrir puis
+//  reboucler le même cas ne fait pas sonner deux fois la même phrase.
+// ============================================================
+const monatFreigeraeumt = async (liste, f, akteur) => {
+  const monat = clean(f && f.monat);
+  if (!monat) return false;                       // un cas sans mois ne libère aucun mois
+  if (offeneFaelleImMonat(liste, monat).length) return false;
+  const titel = `${tt("Alle Lohn-Klärungen erledigt")} — ${monat}`;
+  const text = `${tt("Kein Fall hält den Monatsabschluss mehr auf.")} `
+    + `${tt("Zuletzt")}: ${f.name}`;
+  await logEreignis({
+    domaene: "lohn", aktion: "abschluss_klaerungen_erledigt", akteur: akteur || null,
+    ref: monat, vorher: "offen: 1", nachher: "offen: 0",
+    details: { monat, letzterFall: f.id, name: f.name, status: f.status },
+  });
+  await melde({ an: "dispo:chefin", typ: "lohn_klaerung", prioritaet: "wichtig",
+    // `view: "lohn"` — l'écran de clôture du mois vit DANS le Lohn (App.jsx,
+    // `mode==="monat"`) : c'est l'adresse que les autres cloches du module
+    // emploient déjà, et la seule qui ouvre quelque chose.
+    id: `lohnklaerung-monat-frei:${monat}`, titel, text, ziel: { view: "lohn" } });
+  return true;
+};
+
+// ============================================================
 //  04.09.2026 — WILFRID TRANCHE : TOUTE DÉCISION TRANCHÉE RESTE RÉVISABLE.
 //
 //  « für Lohn freigegeben » est le dernier mot du circuit — et il ne parle pas
@@ -313,8 +360,11 @@ const _roh = {
     if (f.status !== "geklärt") throw new Error("Erst klären, dann freigeben");
     const neu = { ...f, freigegebenVon: akteur || "Lohn",
       freigabeTs: new Date().toISOString(), status: FREI };
-    await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    const liste = alt.map((x) => (x.id === id ? neu : x));
+    await sSet(LOHN_KLAERUNG_KEY, liste);
     await spur("lohnklaerung_freigegeben", neu, { akteur: neu.freigegebenVon, vorher: f.status });
+    // 05.09.2026 (S12) — LE DERNIER CAS LIBÉRÉ NE PRÉVENAIT PERSONNE.
+    await monatFreigeraeumt(liste, neu, neu.freigegebenVon);
     invalidiere();
     return neu;
   },
@@ -395,9 +445,13 @@ const _roh = {
     const jetzt = new Date().toISOString();
     const neu = { ...f, verworfen: true, verworfenVon: akteur || "Lohn",
       verworfenTs: jetzt, verwerfGrund: clean(grund) };
-    await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    const listeNachVerwerfen = alt.map((x) => (x.id === id ? neu : x));
+    await sSet(LOHN_KLAERUNG_KEY, listeNachVerwerfen);
     await spur("lohnklaerung_verworfen", neu,
       { akteur: neu.verworfenVon, vorher: f.status, grund: neu.verwerfGrund });
+    // 05.09.2026 (S12) — écarter le DERNIER cas libère le mois exactement comme
+    // le libérer : `offeneFaelle` ne fait pas la différence, la cloche non plus.
+    await monatFreigeraeumt(listeNachVerwerfen, neu, neu.verworfenVon);
     // L'Einsatzleitung a pu recevoir la question : elle doit savoir qu'elle
     // n'a plus à y répondre. `id` déterministe — écarter deux fois ne sonne
     // qu'une fois (notifications/repository.js:270).

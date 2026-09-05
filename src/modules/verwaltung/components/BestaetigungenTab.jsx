@@ -87,43 +87,57 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
       <div className="sec-b">
         <div className="hint">{tt("Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier.")}</div>
 
-        {!ma && <div className="hint" style={{ marginTop: 8 }}>{tt("Erst einen Mitarbeiter wählen.")}</div>}
+        {!ma && <div className="empty vw-leer"><span className="empty-ic">👤</span>{tt("Erst einen Mitarbeiter wählen.")}</div>}
 
-        {ma && !geladen && <div className="hint" style={{ marginTop: 8 }}>{tt("Wird geladen …")}</div>}
+        {/* 05.09.2026, premium — le contenu a une FORME connue (des lignes de
+            vacation) : il charge en squelette, jamais en une phrase seule. Le
+            mot part au lecteur d'écran, avec la même clef qu'avant. */}
+        {ma && !geladen && <div className="vw-skel" aria-busy="true" aria-label={tt("Wird geladen …")}><div className="skel-karte"><div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" /></div></div>}
 
         {ma && geladen && (
           <>
-            <div className="kf-lt-b frei" style={{ marginTop: 8 }}>
-              <span className="lbl" style={{ margin: 0 }}>{tt("Stellvertretend bestätigt")}</span>
-              <b data-testid="bestaetigungen-vertreten">{vertreten.length}</b>
+            {/* 05.09.2026, premium — le chiffre prend la MÊME forme que les
+                tuiles de montants du territoire (`kos-summen`) : étiquette en
+                petites capitales larges, chiffre serré à chasse fixe. Les deux
+                mesures en px disparaissent — la classe les porte. */}
+            <div className="kf-lt-betraege kos-summen vw-abstand">
+              <div className="kf-lt-b frei">
+                <span className="lbl">{tt("Stellvertretend bestätigt")}</span>
+                <b data-testid="bestaetigungen-vertreten">{vertreten.length}</b>
+              </div>
             </div>
 
-            <div className="table-scroll" style={{ marginTop: 10 }}>
-              <table className="tbl"><thead><tr>
+            {/* 05.09.2026, premium — SIX COLONNES NE TIENNENT PAS DANS 360 px.
+                Sous 620 px, une vacation = une carte nommée (`ts-karten` +
+                `tbl-karten`, une étiquette `data-lbl` par cellule) : le jour
+                en titre, le canal et la signature sur leur ligne. Au poste de
+                travail le tableau reste un tableau. */}
+            <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+              <table className="tbl tbl-karten vw-tbl"><thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("Stand")}</th>
                 <th>{tt("Kanal")}</th><th>{tt("wer hat bestätigt")}</th><th>{tt("wann")}</th>
               </tr></thead><tbody>
                 {zeilen.map((z) => (
                   <tr key={z.tag + "/" + z.schichtKey}>
-                    <td className="tnum">{z.tag}</td>
-                    <td>{z.baustelle || "—"}</td>
-                    <td><span className={"kf-chip " + (ST_FARBE[z.st] || "grau")}>
+                    <td className="tnum" data-lbl={tt("Tag")}>{z.tag}</td>
+                    <td data-lbl={tt("Baustelle")}>{z.baustelle || "—"}</td>
+                    <td data-lbl={tt("Stand")}><span className={"kf-chip " + (ST_FARBE[z.st] || "grau")}>
                       {tt(ST_WORT[z.st] || z.st)}</span></td>
-                    <td>{z.quelle === "whatsapp" ? "💬 WhatsApp" : z.quelle === "telefon" ? "☎ " + tt("Telefon") : "📱 App"}</td>
+                    <td data-lbl={tt("Kanal")}>{z.quelle === "whatsapp" ? "💬 WhatsApp" : z.quelle === "telefon" ? "☎ " + tt("Telefon") : "📱 App"}</td>
                     {/* Le fait que la Personalakte n'avait pas : la signature
                         n'est pas toujours celle de l'homme. */}
-                    <td className="b">{z.stellvertretend
+                    <td className="b" data-lbl={tt("wer hat bestätigt")}>{z.stellvertretend
                       ? <>🖊 {z.erfasstVon || tt("Einsatzplanung")}
                         <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("in Vertretung")}</span></>
                       : ma.name}</td>
-                    <td>{zeit(z.ts)}</td>
+                    <td data-lbl={tt("wann")}>{zeit(z.ts)}</td>
                   </tr>))}
                 {!zeilen.length && <tr><td colSpan={6} className="fns">
                   {tt("Keine erfasste Bestätigung für diesen Mitarbeiter.")}</td></tr>}
               </tbody></table>
             </div>
 
-            <div className="sec-h" style={{ marginTop: 14 }}><span className="sec-n">💬</span>
+            <div className="sec-h vw-abstand"><span className="sec-n">💬</span>
               <span className="sec-t">{tt("ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON)")} ({rueckZeilen.length})</span></div>
             <div className="hint">{tt("Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen.")}</div>
             <div className="kf-liste" style={{ marginTop: 6 }}>
@@ -138,7 +152,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                   <div className="hint">{zeit(r.empfangen_am || r.ts)}
                     {r.grund ? ` · „${r.grund}“` : ""}</div>
                 </div>))}
-              {!rueckZeilen.length && <div className="hint">{tt("Keine erfasste Rückmeldung.")}</div>}
+              {!rueckZeilen.length && <div className="empty vw-leer"><span className="empty-ic">💬</span>{tt("Keine erfasste Rückmeldung.")}</div>}
             </div>
           </>)}
       </div>

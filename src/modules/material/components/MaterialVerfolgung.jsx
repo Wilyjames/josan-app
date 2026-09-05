@@ -65,7 +65,10 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; }; }, [fileId]);
   useEffect(() => { if (datei === null || fehler) onLoaded && onLoaded(); }, [datei, fehler, onLoaded]);
-  if (datei === undefined) return <div className="hint">{tt("Foto wird geladen …")}</div>;
+  // 05.09.2026, ronde PREMIUM — un contenu de forme CONNUE se charge en
+  // squelette : le rectangle dit « une photo arrive ici », l'oeil sait déjà
+  // où regarder. Le mot ne change pas, il reste sous la forme.
+  if (datei === undefined) return <div className="hint mat-laedt">{tt("Foto wird geladen …")}</div>;
   if (datei === null || fehler) return <div className="warnrow">⚠ <span>{tt("Foto nicht verfügbar — Entscheidung trotzdem möglich.")}</span></div>;
   return <button type="button" className="mat-foto-btn" title={tt("Foto groß öffnen")}
     onClick={() => onOpen && onOpen({ ...datei, name: datei.name || name })}>
@@ -649,7 +652,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     const a = await zahlUndGrund({
       titel: art === "verlust" ? tt("Material als verloren melden") : tt("Material als beschädigt melden"),
       text: `${artName(b)} · ${b.baustelle || "—"} · ${draussen} ${tt("draußen")}`,
-      details: tt("Das Material verlässt die Baustelle UND den Lagerbestand — es kommt nicht zurück. Der Wert wird abgeschrieben."),
+      // 05.09.2026, S43 — LES DEUX FEUILLES DISAIENT LA MÊME PHRASE.
+      // Mesuré à l'écran : le sheet « beschädigt melden » annonçait « verlässt
+      // … UND den Lagerbestand … es kommt nicht zurück », mot pour mot celui du
+      // Verlust. Depuis que la porte distingue les deux (`verlustBuchen`), la
+      // phrase du Schaden était devenue fausse : la pièce cassée RENTRE au
+      // dépôt, marquée defekt. Chaque feuille dit maintenant ce qu'elle fait.
+      details: art === "verlust"
+        ? tt("Das Material verlässt die Baustelle UND den Lagerbestand — es kommt nicht zurück. Der Wert wird abgeschrieben.")
+        : tt("Das Stück kommt als defekt ins Lager zurück: der Bestand bleibt, der verfügbare Bestand sinkt — es kann nicht wieder ausgegeben werden."),
       wert: draussen,
       grundLabel: art === "verlust" ? tt("Grund des Verlusts (Pflicht)") : tt("Beschreibung des Schadens (Pflicht)"),
       okLabel: art === "verlust" ? tt("Verlust buchen") : tt("Schaden buchen") });
@@ -657,7 +668,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     try { await mat.verlustBuchen({ artikelId: b.artikelId, art, baustelle: b.baustelle,
       menge: a.menge, grund: a.grund, wer, rolle: drole });
       toast && toast(art === "verlust"
-        ? tt("Verlust gebucht — Bestand abgeschrieben ✓") : tt("Schaden gebucht — Bestand abgeschrieben ✓")); }
+        ? tt("Verlust gebucht — Bestand abgeschrieben ✓")
+        : tt("Schaden gebucht — Stück defekt im Lager, nicht mehr verfügbar ✓")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // Aperçu intégré (DateiVorschau) : les data:-URLs ne peuvent PAS être ouvertes
@@ -729,13 +741,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       : r.status === "defekt" || r.status === "abgelehnt" || r.status === "storniert" || r.status === "Ausgabe fehlgeschlagen" ? "rot"
                       : "orange")}>{tt(r.status)}</span></td>
                   </tr>))}
-                {!echtzeit.length && <tr><td colSpan={8} className="fns">{tt("Kein Material erfasst.")}</td></tr>}
+                {!echtzeit.length && <tr><td colSpan={8} className="fns mat-leer">{tt("Kein Material erfasst.")}</td></tr>}
               </tbody></table>
             </div>
           </div>
         </section>
+        {/* 05.09.2026, ronde PREMIUM — cette ligne OUVRE un onglet : c'est
+            une cible, pas une note. Elle portait un curseur en style en
+            ligne et rien d'autre — ni rôle, ni tabulation, ni anneau de
+            focus. Au clavier, elle n'existait pas. Même geste, même mot,
+            même endroit : seule la porte devient atteignable. */}
         {vorschlaege.length > 0 &&
-          <div className="okrow warte" style={{ cursor: "pointer" }} onClick={() => setTab("vorschlaege")}>
+          <div className="okrow warte klickbar" role="button" tabIndex={0}
+            onClick={() => setTab("vorschlaege")}
+            onKeyDown={(e) => { if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); setTab("vorschlaege"); }}>
             🤖 <span>{vorschlaege.length} {tt("offene Vorschläge des Radars — ansehen")}</span></div>}
 
         <section className="sec">
@@ -1038,7 +1057,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-b">
             <div className="hint">{tt("Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.")}</div>
             {!bericht.length
-              ? <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Materialbewegungen erfasst.")}</div>
+              ? <div className="empty"><span className="empty-ic">📋</span>{tt("Noch keine Materialbewegungen erfasst.")}</div>
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {bericht.map((g) => (
                     <div key={g.baustelle} className={"kf-item " + (g.offen > 0 ? "orange" : "gruen")}>
@@ -1085,7 +1104,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               <button className="btn-mini red" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
-              ? <div className="hint">{tt("Noch keine Bewegungen erfasst.")}</div>
+              ? <div className="empty"><span className="empty-ic">🕓</span>{tt("Noch keine Bewegungen erfasst.")}</div>
               : <div className="table-scroll tbl-karten"><table className="tbl">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
@@ -1410,8 +1429,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-h"><span className="sec-n">📦</span>
             <span className="sec-t">{tt("ARTIKEL IM LAGER")} ({liste.length})</span></div>
           <div className="sec-b">
+            {/* 05.09.2026, ronde PREMIUM — un état vide s'ÉCRIT : une forme
+                (bord tireté, icône, respiration), pas une phrase perdue au
+                milieu du blanc. Le mot est celui d'avant, à la lettre. */}
             {!liste.length
-              ? <div className="hint">{tt("Noch keine Artikel im Bestand — im Tab „Bestand & Radar“ anlegen.")}</div>
+              ? <div className="empty"><span className="empty-ic">📦</span>{tt("Noch keine Artikel im Bestand — im Tab „Bestand & Radar“ anlegen.")}</div>
               : <div className="mat-qr-grid">
                   {liste.map(({ a, st, code }) => (
                     <div key={a.id} className="kf-item mat-qr-karte">

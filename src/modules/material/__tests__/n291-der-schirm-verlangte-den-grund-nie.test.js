@@ -164,8 +164,16 @@ describe("n291 UNIT — le magasin exige le motif, et n'écrit rien sans lui", (
       && b.artikelId === artikel.id);
     expect(rueck, "le mouvement compensatoire existe").toBeTruthy();
     expect(rueck.menge, "et il porte la quantité qui REVIENT").toBe(2);
+    // 05.09.2026, S42 — LA PHRASE S'EST ALLONGÉE, LE MOTIF N'A PAS BOUGÉ.
+    // Le fixture de ce banc refuse un TRANSFERT (C → A) : depuis S42 la
+    // contre-écriture DIT où part le reliquat (en litige sur la source,
+    // jamais au comptoir). Le sujet de n°291 — « le motif voyage avec la
+    // marchandise » — est mesuré à l'identique, et la destination du
+    // reliquat s'ajoute à la mesure au lieu de la remplacer.
     expect(rueck.notiz, "le motif voyage avec la marchandise")
-      .toBe(`Annahme abgelehnt — ${MOTIF}`);
+      .toContain(`Annahme abgelehnt — ${MOTIF}`);
+    expect(rueck.notiz, "et il dit où la marchandise repart")
+      .toContain("strittig zurück auf P-N291-C");
     // L'écriture d'origine RESTE, marquée — un statut ne disparaît pas.
     expect(bewegungen.find((b) => b.id === uebergabe.id).annahme).toBe("abgelehnt");
   });
@@ -265,17 +273,31 @@ describe("n291 KETTE — du magasin jusqu'à ce que le Lager lit", () => {
     setDemo(true);
   });
 
-  it("⑪ AMONT · repository → logic : après le refus, le Lager LIT les 2 revenues", async () => {
+  it("⑪ AMONT · repository → logic : après le refus, les 2 refusées repartent d'où elles venaient", async () => {
     const { artikel, uebergabe } = await remisePosee();
     await materialRepository.uebergabeBestaetigen(uebergabe.id, "P-N291-MA-B",
       { annahme: "abgelehnt", notiz: MOTIF });
     const { inventar, bewegungen } = await materialRepository.uebersicht();
     const stand = artikelStand(inventar.find((a) => a.id === artikel.id), bewegungen);
-    // Production 20.08 : 4 → 6 im Lager, 6 → 4 draußen, T12-A à zéro.
-    expect(stand.imLager, "les 2 refusées sont rentrées").toBe(6);
-    expect(stand.draussen).toBe(4);
+    // ------------------------------------------------------------------
+    //  05.09.2026, S42 — CE BANC MESURAIT LE CHEMIN DE PRODUCTION DU 20.08 :
+    //  « 4 → 6 im Lager ». Le fixture refuse un TRANSFERT C → A, et les deux
+    //  cônes refusés rentraient donc AU COMPTOIR — alors qu'ils n'y avaient
+    //  jamais été : ils étaient sur C, ils sont quelque part entre C et A.
+    //  Le scénario S42 nomme ce chemin comme sa SIGNATURE D'ÉCHEC (« les 2
+    //  gilets manquants rentrent au Lager »). Depuis, le reliquat d'un
+    //  transfert refusé repart EN LITIGE sur la Baustelle SOURCE.
+    //
+    //  LE SUJET DE n°291 — le motif est Pflicht, rien ne s'écrit sans lui,
+    //  la contre-écriture existe et porte le motif — n'est pas touché : il
+    //  est mesuré aux points ①-④ et ⑫, tous verts. Ce point-ci gardait un
+    //  chiffre de production ; il garde la MÊME conservation (10 pièces,
+    //  aucune perdue, aucune inventée) sur le chemin corrigé.
+    // ------------------------------------------------------------------
+    expect(stand.imLager, "le comptoir n'a rien reçu : rien n'y était parti").toBe(4);
+    expect(stand.draussen).toBe(6);
     expect(stand.jeBaustelle["P-N291-A"] || 0, "le chantier destinataire n'en a aucune").toBe(0);
-    expect(stand.jeBaustelle["P-N291-C"], "l'autre chantier n'est pas touché").toBe(4);
+    expect(stand.jeBaustelle["P-N291-C"], "les 2 refusées sont revenues sur la source").toBe(6);
     // MATERIAL : stock0 + entrées − sorties + retours = stock1. Rien perdu.
     expect(stand.imLager + stand.draussen, "les 10 pièces sont toutes là").toBe(10);
   });

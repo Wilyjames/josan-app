@@ -46,6 +46,8 @@ import { liesKonstate } from "../../../lib/sentinelle.js";
 import { fileindexZeilenPruefen, fileindexIds, FILEINDEX_KEY } from "../../../lib/fileindex.js";
 import { sGet, ausstehendeSchreibungen, ausstehendeFremdeKonten, verworfeneSchreibungen } from "../../../lib/storage.js";
 import { STUFE, konstateUebersicht, verwaisteAusSchnappschuss, warteschlangeUebersicht } from "../logic.js";
+// 05.09.2026 · S97 — les phrases de la file d'attente (module pur, sans magasin).
+import { haltZeile, schluesselText } from "../../../lib/kollisionsText.js";
 
 const ts = (iso) => tsLabel(iso) || "—";
 const CHIP = { [STUFE.OK]: "gruen", [STUFE.WARN]: "orange", [STUFE.KRITISCH]: "rot" };
@@ -161,7 +163,7 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
         </div>
         <div className="hint">{b.stimmt ? "✓ " : "⚠ "}{tt(b.text)}</div>
         {b.zeilenOhneDatei.length > 0 && (
-          <div className="kf-item-g" style={{ maxHeight: 160, overflow: "auto" }}>
+          <div className="kf-item-g dg-log klein">
             <b>{tt("Tote Zeilen (Datei fehlt)")}</b>
             {b.zeilenOhneDatei.slice(0, 50).map((id) => <div key={id} className="fns">{id}</div>)}
           </div>
@@ -210,21 +212,32 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
           leer ». Ce qui est garé au compte d'un autre n'est PAS parti — la
           file n'est vide que lorsque le garage l'est aussi. */}
       {!u.wartend && !u.verworfen && !u.fremdAnzahl && <div className="hint">✓ {tt("Warteschlange leer")}</div>}
+      {/* 05.09.2026 · S97 — « le conflit dit en anglais technique au lieu
+          d'une phrase » est une signature d'échec du scénario, et la carte la
+          portait deux fois : le titre était la CLEF DE MAGASIN
+          (`plan:week:14.09-20.09.26`), et la cause était le JETON du magasin
+          (`Grund: kollision`), passé à `tt()` qui n'a évidemment aucune entrée
+          pour un mot-jeton — il ressortait donc tel quel dans les six langues.
+          `haltZeile` rend la phrase ; la clef reste en infobulle, parce qu'un
+          master qui diagnostique en a besoin. */}
       {w.length > 0 && (
         <div className="kf-liste">
-          {w.slice(0, 50).map((e) => (
+          {w.slice(0, 50).map((e) => {
+            const z = haltZeile(e);
+            return (
             <div key={e.key} className="kf-item">
               <div className="kf-item-h">
-                <b className="kf-item-t">{e.key}</b>
+                <b className="kf-item-t" title={z.roh}>{z.was}</b>
                 <span className="fns">{ts(e.ts ? new Date(e.ts).toISOString() : null)}</span>
               </div>
               <div className="kf-item-z">
-                <span>{tt("Grund")}: {tt(String(e.grund || "netz"))}</span>
+                <span>{z.warum}</span>
                 {e.wartetAufBestaetigung && <span>⏸ {tt("wartet auf Bestätigung")}</span>}
                 {e.nurImSpeicher && <span>⚠ {tt("nur im Speicher")}</span>}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
       {/* 05.09.2026 — S86 · LE GARAGE SE NOMME, COMPTE PAR COMPTE.
@@ -236,7 +249,7 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
           montrait pas. Lecture seule — rien n'est envoyé depuis cette carte,
           et une entrée garée n'est JAMAIS touchée par un autre compte. */}
       {f.length > 0 && (
-        <div className="kf-item-g" style={{ maxHeight: 160, overflow: "auto" }}>
+        <div className="kf-item-g dg-log klein">
           <b>{tt("Fremde Konten")}</b>
           {f.slice(0, 50).map((x) => (
             <div key={x.konto} className="fns">
@@ -249,11 +262,11 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
         </div>
       )}
       {v.length > 0 && (
-        <div className="kf-item-g" style={{ maxHeight: 160, overflow: "auto" }}>
+        <div className="kf-item-g dg-log klein">
           <b>{tt("Papierkorb der Warteschlange")}</b>
           {v.slice(0, 50).map((e) => (
-            <div key={e.key} className="fns">
-              {e.key} · {ts(e.verworfenAm)} · {e.verworfenVon || "—"} · {e.grund || "—"}
+            <div key={e.key} className="fns" title={e.key}>
+              {schluesselText(e.key).text} · {ts(e.verworfenAm)} · {e.verworfenVon || "—"} · {e.grund || "—"}
             </div>
           ))}
         </div>

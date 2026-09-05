@@ -844,6 +844,35 @@ async function ausstandSendenIntern(){
   let gesendet=0,zurueckgehalten=0,fremd=0;
   // Ronde ABC — CE QUI A COUPE LE REJEU, retenu ici et dit APRES la boucle.
   let abbruch=null;
+  // ============================================================
+  //  05.09.2026 — S89 · LE TUNNEL QUI SE COUPE AU MILIEU DU REJEU ETAIT MUET.
+  //
+  //  MESURE (S89, ligne « Verlauf » de son tableau d'impact : « la coupure est
+  //  tracee, pas muette » ; signature d'echec nommee : « la coupure absente du
+  //  Verlauf »). Deux coupures savaient se dire — la session morte (n°339) et
+  //  la collision (n°428). La TROISIEME, celle que le recit joue et la plus
+  //  frequente sur un chantier, ne disait RIEN : le rejeu part, la premiere
+  //  saisie passe, le reseau lache a 07:05:40, les deux suivantes retombent
+  //  dans le `catch` sans motif propre et restent en file marquees « netz ».
+  //  La file etait juste, le bandeau etait juste — et le Verlauf ne portait
+  //  aucune ligne. Personne ne pouvait relire, le lendemain, POURQUOI deux
+  //  saisies etaient parties sept minutes apres la premiere.
+  //
+  //  LA REGLE, ETROITE EXPRES. On ne trace que le rejeu qui a COMMENCE puis
+  //  s'est coupe : au moins une saisie partie (`gesendet>0`) ET au moins une
+  //  tombee sur le reseau. Un tunnel qui DURE (rien ne part, tout echoue) n'est
+  //  pas une coupure — c'est l'attente normale, elle repart seule, et le banc
+  //  ④ de `agenten-bauB-abbruch-des-nachsendens` exige nommement qu'elle reste
+  //  muette. Sans ce garde, chaque tentative sous un tunnel long ecrirait une
+  //  ligne, et l'ecouteur `online` en ecrit une par transition.
+  //
+  //  La PREMIERE clef tombee fait foi (meme regle que la collision) : la ligne
+  //  raconte l'ARRET, pas chaque clef. Une session morte ou une collision
+  //  gardent la priorite — elles retiennent une saisie, ce que le reseau ne
+  //  fait pas. Et `abbruch` n'est arme qu'APRES la boucle : la ligne s'ecrit
+  //  hors file, sur un etat final (regles ① et ②).
+  // ============================================================
+  let netzFehler=null;
   for(const key of keys){
     // 03.09.2026, agents — RIEN NE PART SOUS LE MAUVAIS COMPTE (R24 · A10⑧).
     // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
@@ -888,8 +917,15 @@ async function ausstandSendenIntern(){
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
       /* toujours hors ligne : on garde, on réessaiera */
+      // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
+      // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
+      if(!netzFehler)netzFehler=key;
     }
   }
+  // S89 — LA COUPURE DU TUNNEL SE DIT, une fois la file dans son etat final.
+  // Le garde `gesendet>0` fait toute la difference entre une coupure (le rejeu
+  // avait commence) et un tunnel qui dure (il n'a jamais commence).
+  if(!abbruch&&netzFehler&&gesendet>0)abbruch={grund:"netz",key:netzFehler};
   const ergebnis={gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten,fremd};
   // Ronde ABC, règle ① : la file est DÉJÀ dans son état final quand la ligne
   // s'écrit. Elle raconte un fait accompli, elle n'y participe pas.

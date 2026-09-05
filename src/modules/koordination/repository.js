@@ -725,7 +725,40 @@ const kv = {
     const nb = clean(nachbesserung);
     if (status === "unzureichend" && !nb)
       throw new Error("Ohne Angabe, was nachzubessern ist, geht das Ziel nicht zurück");
+    // ------------------------------------------------------------
+    //  05.09.2026 · S74 — « UN ZIEL ATTEINT RESTE ATTEINT, AVEC SA DATE
+    //  D'ATTEINTE ». Le scénario pose la question et y répond : le 25.09 la
+    //  mesure passe le seuil, le Ziel bascule `erreicht` ; le 28.09 un
+    //  nouveau chantier fait retomber la mesure — « le Ziel déjà atteint
+    //  doit-il retomber ? Non : un Ziel atteint reste atteint, AVEC SA DATE
+    //  D'ATTEINTE. Un nouvel écart ouvre une alarme distincte, il ne réécrit
+    //  pas le passé. »
+    //
+    //  CE QUI MANQUAIT : le Ziel ne portait AUCUNE date de verdict. `status`
+    //  était un mot seul ; le QUAND ne vivait qu'au Verlauf, un écran plus
+    //  loin, et la ligne du Ziel ne pouvait donc pas dire « erreicht am
+    //  25.09.2026 » — la valeur que le tableau d'impact de S74 demande de
+    //  LIRE sur cette ligne-là. Famille (i) : un fait écrit nulle part.
+    //
+    //  DEUX CHAMPS, ET UNE RÈGLE D'ÉCRITURE DIFFÉRENTE POUR CHACUN :
+    //   · `entschiedenAm` / `entschiedenVon` — LE DERNIER verdict. Il suit le
+    //     statut : une révision (R6 : « toute décision tranchée reste
+    //     révisable ») réécrit sa propre date, c'est son objet.
+    //   · `erreichtAm` / `erreichtVon` — LA PREMIÈRE atteinte. Elle s'écrit
+    //     UNE fois et ne se réécrit JAMAIS : c'est le passé que le scénario
+    //     interdit de toucher. Elle survit donc à un retour `offen` comme à
+    //     un `verfehlt` postérieur — l'objectif a bien été atteint ce jour-là,
+    //     et l'effacer serait exactement la signature d'échec nommée.
+    //     Seule `zielSpeichern` (une REFORMULATION du Ziel) ne la porte pas :
+    //     elle n'a jamais eu de raison de la produire.
+    // ------------------------------------------------------------
+    const jetztIso = jetzt();
+    const werVerdikt = clean(rolle) || clean(wer) || null;
     const neu = { ...z, status,
+      entschiedenAm: jetztIso, entschiedenVon: werVerdikt,
+      ...(status === "erreicht" && !z.erreichtAm
+        ? { erreichtAm: jetztIso, erreichtVon: werVerdikt }
+        : {}),
       // Le renvoi PORTE ce qu'il demande ; un objectif qui repart vers un
       // autre état ne garde pas sous les yeux une consigne périmée.
       ...(status === "unzureichend"
@@ -752,6 +785,10 @@ const kv = {
       details: { titel: z.titel || null, rolle: z.rolle || null,
         periode: z.periode || null, datum: z.datum || null,
         gesetztVon: zielPoseur(z),
+        // S74 : la date d'atteinte voyage AVEC le verdict. Quand un statut
+        // postérieur passe dessus, le journal montre qu'elle n'a pas bougé —
+        // c'est là que « le passé ne se réécrit pas » devient lisible.
+        erreichtAm: neu.erreichtAm || null,
         ...(status === "unzureichend" ? { nachbesserung: nb } : {}) } });
     // 04.09.2026 (16 h 35) — WILFRID : L'ABTEILUNG APPREND LE VERDICT PORTÉ
     // SUR ELLE. « offen → erreicht / verfehlt » est la ligne que la GF relit

@@ -1,0 +1,234 @@
+// ============================================================
+//  S94 — « DAS GEBAUTE FOTO, DIE PLATTE VOLL, UND DIE BLOBS ZUERST »
+//  Le banc des DEUX cellules que le terrain n'a pas pu jouer (05.09.2026).
+//
+//  CE QUE LE TERRAIN A RENDU. La remesure du 05.09 a joué pour de vrai la
+//  photo de référence (« Backup herunterladen », toast « 84 Einträge »), et
+//  s'est arrêtée là : restaurer une photo par-dessus la base d'EXPLOITATION
+//  est l'un des gestes globaux interdits au mesureur. Neuf cellules du tableau
+//  d'impact sont donc rentrées « non jouée : geste global ». Deux d'entre
+//  elles ne dépendent pas de l'état de la maison mais du COMPORTEMENT de la
+//  porte — elles se mesurent ici, sur les portes réelles :
+//   · « Backup (coupure) — la restauration dit où elle s'est arrêtée » ;
+//   · « Notifications — cloche de restauration, motif Wiederherstellung ».
+//
+//  CE QUI MANQUAIT, MESURÉ DANS LE CODE AVANT RÉPARATION.
+//   ① La coupure était DITE — `backupWiederherstellen` jette une erreur qui
+//     nomme la clé cassée, le nombre de clés écrites et ce qui reste — mais
+//     l'écran n'en faisait qu'un TOAST (DiagnoseView `backupLaden`). Un toast
+//     s'efface ; la maison, elle, reste à moitié restaurée, et le F5 du
+//     scénario (10:30) ne retrouvait plus rien qui le dise. C'est la signature
+//     d'échec nommée par S94 : « la restauration coupée qui laisse l'écran
+//     muet ». La coupure se DÉPOSE désormais sous `backup:wiederherstellung_
+//     abbruch` — hors de `BACKUP_KEYS`, donc jamais photographiée ni
+//     restaurée — et la Diagnose la rend en bandeau.
+//   ② La restauration ne sonnait NULLE PART. Le geste qui EMPORTE la donnée
+//     (téléchargement) avait sa cloche depuis la ronde ABC ; celui qui
+//     REMPLACE toute la maison n'avait qu'une ligne de Verlauf.
+//
+//  L'ADRESSE DE LA CLOCHE EST UNE DOCTRINE, PAS UN CHOIX. Le tableau dit
+//  « chez master et chefin ». On n'invente pas `dispo:master` : Wilfrid a
+//  tranché le 11.08 (n°59, notifications/logic.js `SIEHT_ALLE_DISPO`) —
+//  l'Administrator VOIT TOUT par une règle de LECTURE, on ne l'adresse pas.
+//  Une cloche émise à `dispo:chefin`, deux cloches lues.
+//
+//  AUCUNE ASSERTION NE LIT DU TEXTE DE SOURCE : tout passe par les portes.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { MEM, setDemo, sGet, sSet } from "../storage.js";
+import {
+  sammleBackup, backupWiederherstellen, abgebrocheneWiederherstellung,
+  wiederherstellungAbbruchQuittieren, WIEDERHERSTELLUNG_ABBRUCH_KEY, BACKUP_KEYS,
+} from "../backup.js";
+import { EVENTLOG_KEY } from "../verlauf.js";
+import { notificationsRepository } from "../../modules/notifications/repository.js";
+
+/** L'état de 08:05 : des Stammdaten, une semaine, et un fichier avec son
+ *  index — le trio dont S94 exige l'ordre (blobs avant index). */
+async function maison0805() {
+  await sSet("app:stammdaten", { mitarbeiter: [{ id: "m1", name: "P-MA-03 Andrei" }] });
+  await sSet("plan:index", ["KW38"]);
+  await sSet("plan:week:KW38", { tag: "KW38", monday: "2026-09-14", blocks: [] });
+  await sSet("state:projekte", [{ id: "pr1", name: "P-PRJ-KASSEL-OST" }]);
+  await sSet("state:fileindex", ["f1", "f2", "f3"]);
+  await sSet("file:f1", { name: "P-FOTO.jpg", data: "…" });
+  await sSet("file:f2", { name: "P-LN-HANAU-37.pdf", data: "…" });
+  await sSet("file:f3", { name: "P-TANKBELEG.jpg", data: "…" });
+}
+
+// ------------------------------------------------------------
+//  A — LA CLOCHE ET LA LIGNE (démo : le store de la cloche est en mémoire).
+// ------------------------------------------------------------
+describe("S94 · la restauration SONNE et se relit — cellules Notifications + Verlauf", () => {
+  beforeEach(async () => {
+    setDemo(true);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    await maison0805();
+  });
+
+  it("une restauration qui aboutit sonne à la chefin avec le motif « Wiederherstellung », nomme la personne et la photo", async () => {
+    const photo = await sammleBackup();
+    expect(photo.keys["file:f1"], "la photo de 08:05 emporte les blobs").toBeTruthy();
+
+    // 08:20 — la maison continue de vivre : une 4ᵉ pièce naît APRÈS la photo.
+    await sSet("file:f4", { name: "P-FOTO-4.jpg", data: "…" });
+    await sSet("state:fileindex", ["f1", "f2", "f3", "f4"]);
+
+    const vorher = (await notificationsRepository.list({ art: "dispo", drole: "chefin" })).length;
+    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    expect(r.geschrieben, "la restauration a écrit").toBeGreaterThan(0);
+
+    // La cellule « Dateien/Postfach » de la doctrine, à l'échelle du magasin :
+    // ce qui est né après 08:05 part, et aucun index ne pointe dans le vide.
+    expect(await sGet("state:fileindex", []), "retour aux 3 pièces de 08:05")
+      .toEqual(["f1", "f2", "f3"]);
+    const morts = [];
+    for (const id of await sGet("state:fileindex", [])) {
+      if ((await sGet("file:" + id, null)) == null) morts.push(id);
+    }
+    expect(morts, "aucun index orphelin").toEqual([]);
+    expect(await sGet("file:f4", null), "la 4ᵉ pièce, née après la photo, est partie").toBe(null);
+
+    // ⑵ LA CLOCHE — une seule émission, à la chefin ; l'Administrator la voit
+    //   par SIEHT_ALLE_DISPO (n°59), on ne l'adresse pas.
+    const nach = await notificationsRepository.list({ art: "dispo", drole: "chefin" });
+    expect(nach.length, "la chefin a UNE cloche de plus").toBe(vorher + 1);
+    const glocke = nach.find((n) => n.typ === "backup_wiederhergestellt");
+    expect(glocke, "la restauration n'est plus muette côté cloche").toBeTruthy();
+    expect(glocke.titel, "le motif est nommé").toBe("Wiederherstellung");
+    expect(glocke.text, "elle nomme la personne").toContain("Wilfrid Nya");
+    expect(glocke.text, "et la photo qui fait foi, jamais la clé technique")
+      .toContain("Stand vom");
+    expect(glocke.text, "jamais la clé technique").not.toContain("backup:");
+
+    // « 1 chacune » — l'Administrator la lit SANS être adressé : c'est la
+    // règle de lecture n°59 (`SIEHT_ALLE_DISPO`), tranchée par Wilfrid le
+    // 11.08. Une seule émission, deux cloches ; `dispo:master` n'existe pas
+    // et ne doit pas naître.
+    const beimMaster = await notificationsRepository.list({ art: "dispo", drole: "master" });
+    expect(beimMaster.filter((n) => n.typ === "backup_wiederhergestellt").length,
+      "l'Administrator voit la même cloche, une seule fois").toBe(1);
+
+    // ⑶ LA LIGNE DE VERLAUF — qui / quand / quelle photo.
+    const log = await sGet(EVENTLOG_KEY, []);
+    const ligne = log.find((e) => e && e.aktion === "backup_wiederhergestellt");
+    expect(ligne, "la restauration est une ligne, jamais un silence").toBeTruthy();
+    expect(ligne.akteur, "elle nomme QUI — pas « System »").toBe("Wilfrid Nya");
+    expect(ligne.details.erstelltAm, "elle nomme QUELLE photo").toBe(photo.erstelltAm);
+    expect(ligne.ts, "et QUAND").toBeTruthy();
+  });
+
+  it("la mémoire de coupure n'entre JAMAIS dans une photo — elle raconte l'app, elle n'en fait pas partie", async () => {
+    expect(BACKUP_KEYS).not.toContain(WIEDERHERSTELLUNG_ABBRUCH_KEY);
+    await sSet(WIEDERHERSTELLUNG_ABBRUCH_KEY, { ts: "2026-09-14T10:01:00.000Z", schluessel: "state:fileindex" });
+    const photo = await sammleBackup();
+    expect(Object.keys(photo.keys)).not.toContain(WIEDERHERSTELLUNG_ABBRUCH_KEY);
+  });
+});
+
+// ------------------------------------------------------------
+//  B — LA COUPURE : un magasin d'équipe qui REFUSE une clé nommée, comme le
+//  serveur refuse une collision. C'est la seule façon de couper pour de vrai
+//  (le rejeu d'une séquence capturée ne coupe rien : R26 ⒣, 03.09).
+// ------------------------------------------------------------
+describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tableau d'impact", () => {
+  let LAGER = new Map();
+  let VERWEIGERT = null;
+  let hatteWindow = false;
+
+  beforeEach(async () => {
+    setDemo(false);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    LAGER = new Map();
+    VERWEIGERT = null;
+    hatteWindow = typeof globalThis.window !== "undefined";
+    if (!hatteWindow) globalThis.window = {};
+    globalThis.window.storage = {
+      async get(key) { const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
+      async set(key, json) {
+        if (VERWEIGERT && key === VERWEIGERT) {
+          const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e;
+        }
+        LAGER.set(key, json); return { version: 2 };
+      },
+    };
+    // La garde `nachKollision` (n°428) reste armée tant que la clé n'a pas été
+    // RELUE : une lecture la lève, comme le rechargement de l'écran le ferait.
+    for (const k of ["state:fileindex", "plan:index"]) await sGet(k, null);
+    await maison0805();
+  });
+
+  afterEach(() => {
+    VERWEIGERT = null;
+    if (globalThis.window) delete globalThis.window.storage;
+    if (!hatteWindow) delete globalThis.window;
+    setDemo(true);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+  });
+
+  it("10:01 la platte est pleine — la coupure survit au toast : elle NOMME l'étape, ce qui est écrit et ce qui reste", async () => {
+    const photo = await sammleBackup();
+    LAGER = new Map();
+    for (const k of Object.keys(MEM)) delete MEM[k];
+
+    VERWEIGERT = "state:fileindex";
+    const err = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" }).then(() => null, (e) => e);
+    expect(err, "la restauration s'est bien interrompue").toBeTruthy();
+    expect(err.fehlgeschlagen).toBe("state:fileindex");
+
+    // CE QUE LE TOAST DISAIT ET QUE PLUS RIEN NE DISAIT APRÈS LUI.
+    const merker = await abgebrocheneWiederherstellung();
+    expect(merker, "la coupure est déposée — l'écran ne reste pas muet").toBeTruthy();
+    expect(merker.schluessel, "elle nomme l'étape atteinte").toBe("state:fileindex");
+    expect(merker.geschrieben, "combien de clés sont passées").toBe(err.geschrieben);
+    expect(merker.verbleibend, "et combien restent").toBe(err.verbleibend);
+    expect(merker.gesamt).toBeGreaterThan(merker.geschrieben);
+    expect(merker.erstelltAm, "elle nomme la photo en cours de restauration").toBe(photo.erstelltAm);
+    expect(merker.wer, "et la personne").toBe("Wilfrid Nya");
+
+    // L'ordre de S94 tient PENDANT la coupure : le blob est déjà là, l'index non.
+    expect(err.keys).toContain("file:f1");
+    expect(err.keys).not.toContain("state:fileindex");
+
+    // …et la coupure a SA ligne de Verlauf, à l'instant où elle se produit.
+    // (Elle ne survit pas à la reprise : la photo restaure aussi le journal —
+    //  c'est la doctrine de S94, « ce qui est né après 08:05 part ». La
+    //  mémoire de coupure, elle, vit hors de la photo, et c'est elle que
+    //  l'écran rend tant que la restauration n'a pas abouti.)
+    const logAbbruch = await sGet(EVENTLOG_KEY, []);
+    expect(logAbbruch.some((e) => e && e.aktion === "backup_wiederherstellung_abgebrochen"),
+      "la coupure a sa ligne").toBe(true);
+
+    // 10:05 — on libère la place, on relance LA MÊME photo : la restauration
+    // reprend, achève, et la coupure n'a plus rien à dire (idempotence).
+    VERWEIGERT = null;
+    await sGet("state:fileindex", null);      // lecture qui lève la garde de collision
+    const r2 = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    expect(r2.geschrieben, "la reprise réécrit tout le plan").toBeGreaterThan(err.geschrieben);
+    expect(await sGet("state:fileindex", []), "les 3 pièces sont revenues").toEqual(["f1", "f2", "f3"]);
+    expect(await abgebrocheneWiederherstellung(), "et le bandeau s'efface de lui-même").toBe(null);
+
+    // La restauration ABOUTIE, elle, laisse sa ligne — écrite APRÈS les clés,
+    // donc au-dessus du journal restauré : elle n'est jamais un silence.
+    const log = await sGet(EVENTLOG_KEY, []);
+    expect(log.some((e) => e && e.aktion === "backup_wiederhergestellt"),
+      "la reprise a sa ligne").toBe(true);
+  });
+
+  it("l'accusé de lecture efface le bandeau et ne répare RIEN d'autre", async () => {
+    const photo = await sammleBackup();
+    LAGER = new Map();
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    VERWEIGERT = "state:fileindex";
+    await backupWiederherstellen(photo).catch(() => {});
+    expect(await abgebrocheneWiederherstellung()).toBeTruthy();
+
+    VERWEIGERT = null;
+    await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
+    await wiederherstellungAbbruchQuittieren();
+    expect(await abgebrocheneWiederherstellung(), "le bandeau part").toBe(null);
+    // …et la maison reste EXACTEMENT dans l'état où la coupure l'a laissée :
+    // l'index refusé n'est toujours pas là. Quittancer n'est pas réparer.
+    expect(await sGet("state:fileindex", null)).toBe(null);
+  });
+});

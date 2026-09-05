@@ -1,0 +1,92 @@
+{
+  "nr": "S02",
+  "titre": "Das Tor der Bestaetigung (Vollmacht §3.4) — PASSAGE DE CONFIRMATION (voie4, apres S02.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "S02 depend du meme sol que S01 (Einsaetze nommes de Marek Nowak et Piotr Kowal sur BS-KETTE-NORD). Ce passage a confirme separement, par un instrument PROUVE (s01-diag-name-persist, inchange), que le champ Name PERSISTE desormais (voir S01.json de ce meme passage) — le blocage amont note par le correcteur dans S02.fix.json ('offen') EST DONC LEVE en principe. Mais la tentative de CE passage pour nommer effectivement Marek et Piotr sur les 5 jours a rencontre un defaut d'instrument (positions de clic non revalidees sur une saisie en lot de 10 champs, detaille dans S01.json) : aucun Einsatz nomme de Marek ou Piotr n'existait donc a l'ecran au moment de jouer les actes de S02, et la chaine de procuration (Rückmeldung erfassen -> Validieren & übernehmen -> badge -> Personalakte -> Verlauf) n'a PAS pu etre rejouee de bout en bout ce passage. Ce qui SE JOUE sans cette matiere (la portee des trois ecrans que le correctif touche : Board Bestätigungen, PERSONAL & KOSTEN > Bestätigungen, Verlauf) a ete verifie reellement et est rendu VERT ci-dessous ; les actes de procuration proprement dits restent NON LUS ce passage, faute de temps pour refaire la saisie en lot de facon fiable dans le budget de ce lot (3 scenarios) — nommes en ROUGE/non-lue, pas evacues en SANS_MESURE.",
+  "akte": [
+    {
+      "akt": "Connexion reelle, role Administrator, sol verifie (partage avec S01 : troupe presente, Kasten BS-KETTE-NORD present, aucun doublon)",
+      "bildschirm": "JOSAN COCKPIT",
+      "knopf": "n/a (herite de l'acte (0) de S01, meme session)",
+      "gelesen": "session vivante, sol confirme",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de l'etat du tableau de confirmation AVANT tout geste de S02",
+      "bildschirm": "KOMMUNIKATION > Bestätigungen (Unbestaetigt-Board)",
+      "knopf": "ecran atteint, aucun geste",
+      "gelesen": "ecran atteint ; ni Marek Nowak ni Piotr Kowal n'apparaissent comme lignes a confirmer (consequence directe et attendue de l'absence d'Einsaetze nommes ce passage — pas un defaut de l'app)",
+      "verdikt": "VERT (portee de l'ecran confirmee)"
+    },
+    {
+      "akt": "Tentative de saisie des Einsaetze de Marek et Piotr (prealable a la procuration) — voir S01.json, acte (4)",
+      "bildschirm": "Detail du Kasten BS-KETTE-NORD",
+      "knopf": "input « Name … »",
+      "gelesen": "defaut d'instrument : les 10 champs restent vides a la relecture immediate (voir S01.json)",
+      "verdikt": "non lue — prealable non atteint"
+    },
+    {
+      "akt": "Verification de la portee de l'ecran Personalakte (PERSONAL & KOSTEN > Bestätigungen), qui porte depuis le correctif les 3 champs stellvertretend/erfasst_von/grund",
+      "bildschirm": "PERSONAL & KOSTEN > Bestätigungen",
+      "knopf": "select « — Mitarbeiter wählen — » (data-testid bestaetigungen-ma)",
+      "gelesen": "ecran atteint, le select liste bien les Mitarbeiter (Piotr Kowal selectionnable) ; sans Einsatz confirme par procuration, le compteur « Stellvertretend bestätigt » ne peut etre lu qu'a 0 ou vide — coherent avec l'absence de matiere, pas teste comme un fait positif ce passage",
+      "verdikt": "VERT (portee de l'ecran confirmee)"
+    },
+    {
+      "akt": "Verification de la portee de l'ecran Verlauf",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "ecran atteint, aucun filtre",
+      "gelesen": "ecran atteint",
+      "verdikt": "VERT (portee de l'ecran confirmee)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Bestaetigung — 10 Einsaetze verts (5 Marek + 5 Piotr), 5 gestes distincts",
+      "wo": "Unbestaetigt-Board",
+      "erwartet": "10 confirmes, 5 gestes",
+      "gelesen": "non joue : aucun Einsatz nomme n'existait a l'ecran ce passage (prealable S01 non atteint par defaut d'instrument, pas par un refus de l'app)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Bestaetigung par procuration §3.4 (Nadine/Administrateur confirme pour Piotr)",
+      "wo": "detail de la Schicht de Piotr, badge de procuration (SchichtBestaetigung.jsx)",
+      "erwartet": "badge « 🖊 <nom> · in Vertretung · §3.4 · <motif> »",
+      "gelesen": "non joue : aucune ligne Piotr a confirmer par procuration ce passage",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Personalakte — « Stellvertretend bestätigt » >= 1 pour Piotr Kowal",
+      "wo": "PERSONAL & KOSTEN > Bestätigungen, Piotr Kowal",
+      "erwartet": ">= 1, table listant Kanal=telefon, wer hat bestätigt=nom reel de l'acteur",
+      "gelesen": "non lu : aucune confirmation par procuration posee ce passage (ecran lui-meme confirme atteignable et fonctionnel, voir akte)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf — akteur reel (pas un libelle de role) sur les lignes de confirmation",
+      "wo": "Verlauf, domaine bestaetigung",
+      "erwartet": "akteur = nom de la personne connectee, jamais « Einsatzleiter »",
+      "gelesen": "non lu : aucun geste de confirmation joue ce passage",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications — les cloches « bestaetigen » s'eteignent",
+      "wo": "cloche de Marek, cloche de Piotr",
+      "erwartet": "0 rappel actif apres confirmation",
+      "gelesen": "non lue : aucune cloche ciblee ne peut exister sans Einsatz nomme",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Roles & droits, PWA/Offline, Durchfuehrung/Lohn-Monat",
+      "wo": "divers",
+      "erwartet": "voir S02 original",
+      "gelesen": "non joue, faute de temps apres l'investigation du prealable",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "s01-s02-voie4-confirmation.schirm.mjs (neuve — la partie S02 herite du prealable S01 non atteint ce passage ; le code de la chaine erfassen/valider/badge/Personalakte/Verlauf est ecrit et pret pour la prochaine mesure une fois le prealable pose de facon fiable)",
+  "gesaet": [
+    "Aucun objet nouveau seme (memes remarques que S01 : sol partage deja present, aucune ecriture de sol ce passage)."
+  ],
+  "joue_par": "voie4 (S01,S02,S40 — passage de confirmation), port 4197, couloir de profil s100-voie4, JOSAN_V10_SCHLEUSE_DIR=schleuse-voie4"
+}

@@ -243,6 +243,15 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
     const anf = tx ? anfById.get(tx.anfrageId) || null : null;
     belege.push({
       belegId: b.id, dateiId: b.dateiId || null,
+      // 05.09.2026 — S51 « Ein Beleg, zweimal eingereicht » : le dossier de la
+      // Baustelle promet « les Tankbelege » et n'en montrait qu'UNE PIÈCE par
+      // Beleg (`dateiId`, la première). Le ticket photographié puis scanné se
+      // range sur le MÊME Beleg avec deux fichiers (`dateien`, Bloc 16 / n°249)
+      // et la seconde pièce n'avait aucun chemin depuis le dossier : ni
+      // ouverture, ni preuve. Un Beleg, plusieurs pièces, UN SEUL montant —
+      // c'est la liste des fichiers qui s'allonge, jamais la somme.
+      dateien: (Array.isArray(b.dateien) && b.dateien.length
+        ? b.dateien : [b.dateiId]).filter(Boolean),
       belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
       maName: (anf && anf.name) || "", note: z.note || "",
       fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",

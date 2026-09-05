@@ -104,7 +104,10 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
             </div>
           </div>))}
 
-        {nichts && <div className="hint" style={{ marginTop: 8 }}>{tt("Nichts zu bemängeln — alles Nötige fährt gebündelt.")}</div>}
+        {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
+        {nichts && <div className="empty fg-empty">
+          <span className="empty-ic" aria-hidden="true">✓</span>
+          {tt("Nichts zu bemängeln — alles Nötige fährt gebündelt.")}</div>}
       </div>
     </section>
   );

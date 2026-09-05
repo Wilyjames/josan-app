@@ -908,7 +908,39 @@ export function fgAnalyse({
         // ---- §7 : les économies, à partir des distances connues ----
         const alle = [fahrer, ...mitfahrer];
         const einzeln = alle.map((p) => dist(p.start, zielAdresse));
-        const gesamtUmweg = mitfahrer.reduce((s, m) => s + (m.umweg ?? 0), 0);
+        // ============================================================
+        //  SZENARIO S47, 05.09.2026 — UNE PORTE, UN DÉTOUR.
+        //
+        //  Le détour se comptait UNE FOIS PAR TÊTE. Or les trois hommes de
+        //  `P-UK-HAUS-LINDEN` sont ramassés à UNE seule porte : le conducteur
+        //  s'y détourne une fois, pas trois. Le code connaissait déjà la
+        //  notion — `gleicheTuer` (plus haut) met le détour à 0 quand le
+        //  passager dort chez le CONDUCTEUR — mais ne l'appliquait pas ENTRE
+        //  passagers. Le défaut mordait donc exactement sur le terrain de
+        //  S47, où le conducteur vient d'ailleurs (Braun habite Hannover) et
+        //  les passagers partagent une porte.
+        //
+        //  Mesuré sur le sol du banc (Braun→Ziel 38,0 ; Braun→Linden 6,0 ;
+        //  Linden→Ziel 41,8, donc un détour de 9,8 km) :
+        //      détour compté      3 × 9,8 = 29,4 km   au lieu de   9,8 km
+        //      km Fahrgemeinschaft      134,8 km      au lieu de   95,6 km
+        //      économie annoncée        192,0 km      au lieu de  231,2 km
+        //      départ recommandé          04:24       au lieu de   04:48
+        //  39,2 km d'économie perdus sur UN trajet — et ce nombre remonte à
+        //  la `FgStatistik` (§19.4), où plus personne ne peut le retracer.
+        //  Les 24 minutes, elles, sont l'heure que quatre hommes lisent le
+        //  matin : le §12 plus bas exige d'elle qu'elle dise VRAI.
+        //
+        //  Une porte = une Unterkunft partagée, ou à défaut une adresse de
+        //  départ identique. Deux portes distinctes se paient toujours deux
+        //  fois — le banc le tient aussi.
+        // ============================================================
+        const proTuer = new Map();
+        for (const m of mitfahrer) {
+          const tuer = m.unterkunftId ? "uk:" + m.unterkunftId : "adr:" + norm(m.start);
+          if (!proTuer.has(tuer)) proTuer.set(tuer, m.umweg ?? 0);
+        }
+        const gesamtUmweg = [...proTuer.values()].reduce((s, u) => s + u, 0);
         const kmReferenz = einzeln.every((k) => k != null)
           ? einzeln.reduce((s, k) => s + 2 * k, 0) : null;
         const fahrerKm = dist(fahrer.start, zielAdresse);

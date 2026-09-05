@@ -1,0 +1,85 @@
+{
+  "nr": "S11",
+  "korrektor": "Opus · MAISON · 05.09.2026",
+  "rot_des_messers": [
+    "Vehicule H-JS 412 doit exister — absent apres 2 tentatives de semis (ecran_manquant=false)",
+    "cellules non lues (Tankbeleg, Rueckzahlung, Kfz-Kosten, Abzuege, Lohn-Monat Piotr, DATEV, Notifications, Verlauf, Abschluss)",
+    "note du mesureur : ecart de doctrine — deduction datee « am 15. »"
+  ],
+  "repariert": [
+    {
+      "was": "useFuhrpark().protokollWiderrufen passait par `aktion`, un emballage a UN SEUL argument : le motif Pflicht, le signataire et { rolle, schreibRechte } n'atteignaient JAMAIS le repository. La premiere garde de la porte (darfSchreiben(\"fuhrpark\", undefined)) refusait donc le Fuhrpark-Manager en lui disant « Nur der Fuhrpark darf ein unterschriebenes Protokoll widerrufen ». Le retrait d'un PV signe — la porte construite le 04.09 — n'a jamais pu s'exercer depuis un ecran.",
+      "wo": "src/modules/fuhrpark/hooks.js (protokollWiderrufen) ; point d'appel src/modules/fuhrpark/components/FuhrparkBereich.jsx:898",
+      "beweis": "src/modules/fuhrpark/__tests__/agenten-szenario-s11-die-tuer-die-nichts-sagte.test.js — ② rejoue l'emballage fautif (rejects /Nur der Fuhrpark/, le PV reste pose), puis la forme neuve (widerrufen=true, la voiture retourne a `p-kette-alt`), et une troisieme cellule ferme la regression sur la source du hook."
+    },
+    {
+      "was": "Le formulaire d'ajout de vehicule envoyait TOUS les refus de la porte (Kennzeichen ist Pflicht / bereits vergeben / Verbrauch muss groesser 0 sein / Unbekannter Status) dans un toast qui s'efface, et rien ne restait a l'ecran : c'est exactement ce que la mesure a touche — deux semis, aucun mot lu. Le motif s'ecrit desormais AU FORMULAIRE (hint rot), le formulaire ne se ferme pas sur un refus (la saisie ne se retape pas), et le motif s'efface des qu'un champ change.",
+      "wo": "src/modules/fuhrpark/components/FuhrparkBereich.jsx — FahrzeugFormular (etat `fehler`, catch, rendu)",
+      "beweis": "meme banc, ① — quatre cellules sur la bande du composant + les quatre refus joues sur la vraie porte (tous deja traduits dans les six langues)."
+    }
+  ],
+  "faux_rouges": [
+    {
+      "was": "« H-JS 412 absent apres 2 tentatives de semis » n'est PAS un defaut de la porte.",
+      "beweis": "src/modules/kraftstoff/__tests__/agenten-szenario-s11-tankbeleg-lohnart-2000.test.js ① — la charge EXACTE du formulaire (LEERES_FORMULAR + Kennzeichen + TUEV 2026-11-30) passe par fuhrparkRepository.speichern, se relit par uebersicht(), laisse sa ligne au Verlauf (fahrzeug_angelegt, n°158), et un second depot du meme Kennzeichen est refuse en nommant sans rien laisser derriere. Le semis du 04.09 a echoue AVANT la porte (saisie de l'instrument dans une entree React controlee) — et le silence de l'ecran, lui, etait reel : il est repare ci-dessus."
+    },
+    {
+      "was": "« deduction datee am 15. » n'est pas un ecart de doctrine sur le carburant.",
+      "beweis": "LohnabzuegeTab.jsx : « am 15. » appartient a la section VORSCHUESSE (l.386 : « bis zum 15. gewaehrt -> 15. dieses Monats; danach -> 15. des Folgemonats »). La section KRAFTSTOFF-ABZUEGE (l.516-524) ne porte aucune date : « Erst deine Bestaetigung zieht den Betrag ab UND setzt das Kraftstoff-Konto auf 0 ». Le mesureur a lu la section voisine."
+    }
+  ],
+  "gemessen_gruen": {
+    "kommentar": "Neuf des treize cellules du tableau d'impact de S11 sont desormais lues VERTES en machine, sur les vraies portes, avec les euros exacts du scenario (89,47 avances · 41,84 reconnus · 47,63 de difference · 810,00 bruts).",
+    "zellen": [
+      "Kraftstoff · 1 seul depot malgre la file : meme clientRequestId TB-2026-0911-03 rejoue -> une seule Anfrage (idempotence repository.js l.360)",
+      "Kraftstoff · la difference est CALCULEE, jamais saisie : konto = -47,63",
+      "Kraftstoff · Rueckzahlung 47,63 confirmee sur 2026-09, le compte revient a zero (entree 24 du Wortlaut)",
+      "Fuhrpark · aucune alerte TUEV : 30.11.2026 lu le 11.09 et le 14.09 -> tuevInfo 'ok/gruen', tuevWartungInfo 'ok', wartungFaellig ne le nomme pas (le silence est la preuve)",
+      "Abzuege · abzuegeJeMitarbeiter rend 47,63 pour Piotr sur 2026-09",
+      "Lohn-Monat · Brutto 810,00 · Abzuege 47,63 · Auszahlung 762,00 · Rundung -0,37 (arrondi euro sur 762,37)",
+      "DATEV · 1000 · 54,00 h · 810,00 | 2000 · 0 · -47,63 | 2001 · 0 · -0,37 ; somme = 762,00",
+      "Bord (3) · l'arrondi vaut -0,37 et jamais -0,47 (signature d'echec nommee par S11)",
+      "Bord (4) · l'homme en arret depuis le 11.09 : la retenue s'applique quand meme",
+      "Verlauf · domaine kraftstoff : anfrage_eingereicht, lohnabzug_vorgeschlagen, lohnabzug_bestaetigt"
+    ]
+  },
+  "offen": [
+    {
+      "was": "LE PLAFOND DE SEMAINE N'EXISTE PAS DANS LA MAISON — regle d'argent, je ne tranche pas.",
+      "chiffres": "S11 fait naitre les 47,63 EUR d'un « Plafond de la semaine : 41,84 EUR » avec fuelModus = woche. Dans le depot, fuelModus (src/lib/geld.js l.284-342, Q23 tranchee par Wilfrid le 03.09.2026) ne designe PAS un plafond mais la REGLE DE REPARTITION du carburant d'une semaine sur les Einsaetze motorises — « tag » ou « woche » — et le commentaire dit mot pour mot « LE TOTAL NE BOUGE PAS D'UN CENTIME, dans les deux regles ». Le remboursement, lui, nait de la DIFFERENCE DU TANKBELEG (entree 24 du Wortlaut). Le meme euro par deux origines opposees : (a) la maison AVANCE 89,47 et ne reconnait que 41,84 -> dette 47,63 (regle ecrite, jouee verte par le banc) ; (b) la maison plafonne la semaine a 41,84 et reclame l'excedent de 47,63 (regle qui n'existe nulle part). Si (b) est la volonte, il faut un plafond de periode — champ, ecran, garde et trace — que personne n'a encore construit.",
+      "fuer": "Wilfrid"
+    },
+    {
+      "was": "LE COUT CARBURANT DU CHANTIER N'EST PAS NET DU REMBOURSEMENT — regle d'argent, je ne tranche pas.",
+      "chiffres": "S11 attend Rentabilitaet > BS-KETTE-NORD a 41,84 EUR (« net du remboursement »). kraftstoffProBaustelle (src/modules/kraftstoff/logic.js l.927-989) somme betragDerAnfrage = betragFreigegeben, et la doctrine ecrite juste au-dessus (l.874-877, Wortlaut 19.07) pose : « C'est CE montant (le freigegeben = effectivement envoye au MA) qui remonte dans les Kosten (kraftstoffProBaustelle -> Statistiker) ». Une Rueckzahlung confirmee ne retranche donc RIEN : le chantier porte 89,47 EUR quand l'homme en a rendu 47,63 — 47,63 EUR d'ecart sur un seul plein. Le meme trou vaut pour les Rueckzahlungen d'une Schicht stornierte / geloeschte / non executee (rueckzahlungsFaelle, l.1282) : l'euro revient entierement a la maison et le chantier garde la depense. Deux lectures possibles — la Statistik montre ce que la maison a DECAISSE (etat actuel, doctrine ecrite) ou ce qu'elle a SUPPORTE (recit de S11). Aucune ligne de code touchee.",
+      "fuer": "Wilfrid"
+    },
+    {
+      "was": "Cellules de S11 non couvertes par cette correction (elles restent a mesurer a l'ecran) : Dateien/Postfach (photo du ticket, index sans doublon economique), Fuhrpark > Kfz-Kosten (89,47 · 11.09.2026 · Aral porte sur H-JS 412), Bestaetigung (Board du 11.09 inchangee), Notifications (2 cloches, pl / lohn), Abschluss (point « Tankbelege eingereicht » 1 -> 0).",
+      "chiffres": "aucune : rien de rouge n'a ete rendu sur elles, elles etaient « non lues » faute de sol.",
+      "fuer": "prochain mesureur S11"
+    }
+  ],
+  "fichiers": [
+    "src/modules/fuhrpark/hooks.js",
+    "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "src/modules/fuhrpark/__tests__/agenten-szenario-s11-die-tuer-die-nichts-sagte.test.js",
+    "src/modules/kraftstoff/__tests__/agenten-szenario-s11-tankbeleg-lohnart-2000.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/fuhrpark src/modules/kraftstoff --no-file-parallelism -> 82 fichiers, 1012 tests, 0 rouge. npx eslint sur les quatre fichiers -> muet.",
+  "i18n_manquant": [
+    {
+      "de": "Fahrzeug nicht gespeichert",
+      "fr": "Véhicule non enregistré",
+      "en": "Vehicle not saved",
+      "tr": "Araç kaydedilmedi",
+      "pl": "Pojazd nie został zapisany",
+      "ro": "Vehiculul nu a fost salvat"
+    }
+  ],
+  "css_manquant": [
+    ".fp-form-fehler — le motif de refus ecrit sous le formulaire du vehicule. Il porte deja `.hint.rot` (styles.js l.4253, clair et sombre) et est donc LISIBLE sans rien ajouter ; la classe propre n'attend qu'un `margin-top:8px` pour se detacher de la grille des champs."
+  ],
+  "notes": "Le rouge de S11 melangeait trois choses. (1) Un FAUX ROUGE : la porte du vehicule tient — le banc la joue avec la charge exacte du formulaire, elle persiste, se relit et laisse sa trace ; le semis du 04.09 a echoue cote instrument. (2) UN VRAI DEFAUT, et c'est celui que la mesure a rendu visible sans le nommer : la porte refusait SANS QUE PERSONNE NE PUISSE LIRE POURQUOI (toast seul). Repare. (3) Un SECOND vrai defaut trouve dans le meme module en tirant le fil : le retrait d'un PV signe etait murier depuis son ouverture — l'ecran demandait un motif Pflicht puis le jetait, et la porte accusait le Fuhrpark-Manager de n'etre pas le Fuhrpark. Repare, avec le rejeu de l'emballage fautif au banc. Sur le fond, la chaine d'argent de S11 est SAINE et se joue de bout en bout aux euros du scenario (47,63 -> Lohnart 2000, -0,37 -> Lohnart 2001, somme DATEV 762,00) : ce que S11 raconte autrement, c'est l'ORIGINE des 47,63 EUR (un plafond de semaine qui n'existe pas) et la Statistik nette du remboursement — deux regles d'argent laissees a Wilfrid, chiffrees dans offen, sans une ligne touchee. Le rouge connu et etranger (n158 ⑩, verwaltung.psaLieferungStornieren) n'a pas ete approche."
+}

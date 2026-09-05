@@ -21,6 +21,55 @@ const minuten = (hhmm) => {
   return m ? +m[1] * 60 + +m[2] : null;
 };
 
+// ============================================================
+//  05.09.2026 · S04 « Ist-Zeiten unter dem Regen » — LA DIFFÉRENCE ÉTAIT
+//  RESTÉE UN CHIFFRE NU.
+//
+//  Le scénario le dit mot pour mot : « L'écran doit afficher la DIFFÉRENCE :
+//  `+0:40` en clair, pas un chiffre nu ». L'app montrait bien les deux
+//  plages — « geplant 13:00–23:00 » d'un côté, « Ist 13:00–23:40 » de
+//  l'autre — et laissait la soustraction à l'homme qui décide. Or c'est
+//  exactement CE chiffre-là qui déclenche la décision (`Ist akzeptiert`),
+//  qui part au Lohn (9,67 h au lieu de 9,00 h) et qui justifie le
+//  Nachtzuschlag. Le faire calculer de tête sous la pluie, à 23:12, c'est
+//  le faire calculer faux.
+//
+//  Le calcul se fait sur les plages BRUTES : la pause est la même des deux
+//  côtés (elle vient du Kasten, pas de la saisie), elle s'annule dans la
+//  soustraction — et 40 minutes de train en retard restent 40 minutes.
+//  Le service de nuit passe minuit : `bis < von` ajoute un tour d'horloge,
+//  sinon « 21:00 → 05:00 » vaudrait −16 h.
+// ============================================================
+/** Minutes brutes d'une plage `{von,bis}` — null si l'une des deux manque. */
+export function spanneMinuten({ von, bis } = {}) {
+  const a = minuten(von), b = minuten(bis);
+  if (a == null || b == null) return null;
+  let d = b - a;
+  if (d < 0) d += 1440;
+  return d;
+}
+
+/** « +0:40 » / « -0:15 » / « ±0:00 » — le signe se lit AVANT le chiffre. */
+export function abweichungText(min) {
+  const m = Math.round(Number(min) || 0);
+  const z = Math.abs(m);
+  return `${m > 0 ? "+" : m < 0 ? "-" : "±"}${Math.floor(z / 60)}:${String(z % 60).padStart(2, "0")}`;
+}
+
+/**
+ * L'écart entre la Schicht PRÉVUE et la Schicht CONSTATÉE.
+ *  `{ plan: {von,bis}, ist: {von,bis} }` → `{ minuten, art, text }`, ou
+ *  `null` quand l'un des deux côtés n'a pas ses deux heures : on ne dit pas
+ *  « ±0:00 » de ce que personne n'a saisi (P4 : « not found » ≠ « égal »).
+ */
+export function istAbweichung({ plan = {}, ist = {} } = {}) {
+  const p = spanneMinuten(plan), i = spanneMinuten(ist);
+  if (p == null || i == null) return null;
+  const d = i - p;
+  return { minuten: d, art: d > 0 ? "mehr" : d < 0 ? "weniger" : "gleich",
+    text: abweichungText(d) };
+}
+
 /** Une personne au plan ou au réel :
  *  { name, funktion, anwesend, von, bis, fahrzeug } */
 const person = (p) => ({ name: clean(p && p.name), funktion: clean(p && p.funktion),
@@ -66,9 +115,15 @@ export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
     // travaillées. À défaut d'heure propre, on prend celle de la Schicht.
     const sollVon = p.von || clean(plan.von);
     const sollBis = p.bis || clean(plan.bis);
-    if ((r.von && sollVon && r.von !== sollVon) || (r.bis && sollBis && r.bis !== sollBis))
-      unterschiede.push({ art: "zeit_person", wer: p.name,
-        text: `${p.name}: ${sollVon || "?"}–${sollBis || "?"} → ${r.von || "?"}–${r.bis || "?"}` });
+    if ((r.von && sollVon && r.von !== sollVon) || (r.bis && sollBis && r.bis !== sollBis)) {
+      // S04 : la ligne portait les deux plages et laissait la soustraction à
+      // celui qui lit. `abw` la fait — quand les quatre heures sont là.
+      const abw = istAbweichung({ plan: { von: sollVon, bis: sollBis },
+        ist: { von: r.von, bis: r.bis } });
+      unterschiede.push({ art: "zeit_person", wer: p.name, minuten: abw ? abw.minuten : null,
+        text: `${p.name}: ${sollVon || "?"}–${sollBis || "?"} → ${r.von || "?"}–${r.bis || "?"}`
+          + (abw ? ` · ${abw.text}` : "") });
+    }
   }
   for (const r of istP) {
     if (!r.anwesend) continue;
@@ -79,8 +134,12 @@ export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
 
   // ---- l'horaire et le véhicule de la Schicht ----
   const pv = clean(plan.von), pb = clean(plan.bis), iv = clean(ist.von), ib = clean(ist.bis);
-  if ((iv && pv && iv !== pv) || (ib && pb && ib !== pb))
-    unterschiede.push({ art: "zeit", text: `Uhrzeit ${pv || "?"}–${pb || "?"} → ${iv || "?"}–${ib || "?"}` });
+  if ((iv && pv && iv !== pv) || (ib && pb && ib !== pb)) {
+    const abwS = istAbweichung({ plan: { von: pv, bis: pb }, ist: { von: iv, bis: ib } });
+    unterschiede.push({ art: "zeit", minuten: abwS ? abwS.minuten : null,
+      text: `Uhrzeit ${pv || "?"}–${pb || "?"} → ${iv || "?"}–${ib || "?"}`
+        + (abwS ? ` · ${abwS.text}` : "") });
+  }
   const pf = clean(plan.fahrzeug), inf = clean(ist.fahrzeug);
   if (inf && pf && norm(inf) !== norm(pf))
     unterschiede.push({ art: "fahrzeug", text: `Fahrzeug ${pf} → ${inf}` });

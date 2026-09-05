@@ -11,7 +11,7 @@ import { LOGO } from "../lib/logo.js";
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, berlinDatum } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
@@ -26,6 +26,8 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, u
 import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, ausstandWiederherstellen } from "../lib/storage.js";
 // 05.09.2026 · S97 — les phrases du conflit et de la file d'attente (module pur).
 import { schreibFehlerSatz, haltZeile, schluesselText } from "../lib/kollisionsText.js";
+// 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
+import { schreibFile } from "../lib/schreibfile.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
@@ -94,7 +96,7 @@ import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications, zuweisungIstNeuAufDerZelle } from "../modules/notifications/repository.js";
-import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung } from "../modules/abwesenheit/logic.js";
+import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung, abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } from "../modules/abwesenheit/logic.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
@@ -168,7 +170,7 @@ import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js";
 import { seedeDemoStatistik } from "../modules/statistik/index.js";
 import { seedeDemoLohn } from "../modules/lohn/index.js";
-import { seedeDemoKoordination } from "../modules/koordination/index.js";
+import { seedeDemoKoordination, KoordinationWaechter } from "../modules/koordination/index.js";
 import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPersonen,
   // Inventaire 08.08 : ces deux-la existaient sans etre appelees.
   hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/index.js";
@@ -873,7 +875,10 @@ export default function App({account,onSignOut}={}){
       // est encore dans la file (saveT), ne se recharge PAS : l'écho du
       // serveur arrivait PENDANT la frappe et écrasait les caractères
       // suivants. Un vrai changement distant est rattrapé au tick suivant.
-      const inTipparbeit=(tag)=>saveT.current[tag]!=null||kuerzlichGeschrieben("plan:week:"+tag);
+      // 05.09.2026 · S10 — la file sait dire elle-même ce qui attend
+      // (`hatOffene`) depuis qu'elle sait se vider (src/lib/schreibfile.js).
+      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))
+        ||kuerzlichGeschrieben("plan:week:"+tag);
       if(key.startsWith("plan:week:")&&!tout){
         const tag=key.slice("plan:week:".length);
         if(!inTipparbeit(tag)){
@@ -1135,14 +1140,43 @@ export default function App({account,onSignOut}={}){
   // du compare-and-swap, un échec ne disait RIEN : la modification restait
   // à l'écran et n'était pas enregistrée. Le planificateur repartait avec
   // une semaine qu'il croyait sauvée. Désormais il l'apprend, en clair.
-  const saveWeekDebounced=(w)=>{clearTimeout(saveT.current[w.tag]);
-    saveT.current[w.tag]=setTimeout(()=>{delete saveT.current[w.tag];
-      planungRepository.writeWeek(w.tag,w)
-        .catch(e=>{console.warn("[plan] Woche nicht gespeichert",e);
-          // S97 (05.09.2026) : la phrase de la maison, PUIS l'état du serveur
-          // quand on a pu le lire (heure et valeur). `schreibFehlerText` n'est
-          // pas touchée — deux bancs l'épinglent mot pour mot.
-          toast(schreibFehlerSatz(e,tt(schreibFehlerText(e))),"err");});},400);};
+  // ============================================================
+  //  05.09.2026 · S10/S07/S08 — LA FRAPPE PERDUE AVEC LA PAGE.
+  //
+  //  Le minuteur de 400 ms vivait dans la page et RIEN ne le rattrapait :
+  //  un nom posé sur une cellule du Wochenplan puis un rechargement, une
+  //  fermeture d'onglet ou un passage en arrière-plan dans la seconde, et
+  //  la cellule n'était jamais partie au magasin — sans un mot. Trois voies
+  //  de mesure l'ont rencontré le même jour sur `BS-KETTE-NORD / KW37` :
+  //  « les noms disparaissent à la navigation fraîche suivante ».
+  //
+  //  La file sait maintenant se VIDER (src/lib/schreibfile.js) et l'écran
+  //  branche le dernier souffle plus bas. La voix de l'échec du §14.3 ne
+  //  bouge pas : elle devient le `aufFehler` de la file.
+  // ============================================================
+  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({
+    schreiben:(tag,w)=>planungRepository.writeWeek(tag,w),
+    verzoegerung:400,
+    aufFehler:(e)=>{console.warn("[plan] Woche nicht gespeichert",e);
+      // S97 (05.09.2026) : la phrase de la maison, PUIS l'état du serveur
+      // quand on a pu le lire (heure et valeur). `schreibFehlerText` n'est
+      // pas touchée — deux bancs l'épinglent mot pour mot.
+      toast(schreibFehlerSatz(e,tt(schreibFehlerText(e))),"err");}});
+  const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);
+  // LE DERNIER SOUFFLE. `pagehide` couvre le rechargement, la fermeture et
+  // le retour arrière ; `visibilitychange` couvre le téléphone qui passe
+  // l'app en arrière-plan (le système peut ne jamais rendre la main) ; le
+  // démontage couvre la sortie de session. Aucun n'attend les 400 ms.
+  useEffect(()=>{
+    const spuelen=()=>{try{saveT.current&&saveT.current.spuelen();}catch(e){console.warn("[plan] Spuelen",e);}};
+    const beiSicht=()=>{if(typeof document!=="undefined"&&document.hidden)spuelen();};
+    if(typeof window!=="undefined")window.addEventListener("pagehide",spuelen);
+    if(typeof document!=="undefined")document.addEventListener("visibilitychange",beiSicht);
+    return()=>{
+      if(typeof window!=="undefined")window.removeEventListener("pagehide",spuelen);
+      if(typeof document!=="undefined")document.removeEventListener("visibilitychange",beiSicht);
+      spuelen();};
+  },[]);
 
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();
     const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);
@@ -1414,13 +1448,18 @@ export default function App({account,onSignOut}={}){
   if(account&&!data)
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
-        <div style={{fontWeight:900,fontSize:"var(--fs-3xl)"}}>{tt("Noch keine Daten")}</div>
+        {/* 05.09.2026, coquille premium — deux lois de FORME sur les ecrans-portes
+            de la coquille, sans un mot de change : le titre passe de 900 a 700
+            (langue §5 : 900 est reserve au chiffre et au chip), et le gris de
+            l'explication passe de #7E8B9C (3,27:1 sur l'ivoire — sous le
+            plancher de 4,5) a C.slate (5,47:1), meme famille de gris. */}
+        <div style={{fontWeight:700,fontSize:"var(--fs-3xl)",letterSpacing:"-.005em"}}>{tt("Noch keine Daten")}</div>
         {account.role==="disposition"?<>
           {/* n°105 : la Disposition commence DANS l'app — l'Excel est une option. */}
-          <div style={{color:"#7E8B9C",maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.5}}>{tt("Die Disposition beginnt direkt in der App: Woche anlegen, Mitarbeiter erfassen, planen. Ein Excel-Import bleibt optional.")}</div>
+          <div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Die Disposition beginnt direkt in der App: Woche anlegen, Mitarbeiter erfassen, planen. Ein Excel-Import bleibt optional.")}</div>
           <button className="btn-prim" style={{maxWidth:240}} onClick={leerStarten}>➕ {tt("Direkt in der App starten")}</button>
           <button className="btn-ghost" style={{maxWidth:240}} onClick={()=>fileRef.current.click()}>{tt("Excel importieren (optional)")}</button>
-        </>:<div style={{color:"#7E8B9C",maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.5}}>{tt("Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.")}</div>}
+        </>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.")}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div>
       <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}} onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
@@ -1454,8 +1493,8 @@ export default function App({account,onSignOut}={}){
   if(maOhneAkte)
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
-        <div style={{fontWeight:900,fontSize:"var(--fs-3xl)"}}>{tt("Kein Mitarbeiter-Datensatz")}</div>
-        <div style={{color:"#7E8B9C",maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.5}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>
+        <div style={{fontWeight:700,fontSize:"var(--fs-3xl)",letterSpacing:"-.005em"}}>{tt("Kein Mitarbeiter-Datensatz")}</div>
+        <div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>
         {account.email&&<div className="hint" style={{fontSize:"var(--fs-sm)"}}>{account.email}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div></div>);
@@ -1463,7 +1502,14 @@ export default function App({account,onSignOut}={}){
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
   if(account&&!session&&screen!=="profilwahl")
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
-      <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily: "var(--jf)"}}>{tt("Lädt …")}</div></div>);
+      {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot
+          gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit
+          2,9:1 sur C.paper — le seul texte de cet ecran, et il etait sous le
+          plancher. Le MOT ne change pas ; il prend la surface de la maison
+          (.laedt) et le filet de l'ecran de demarrage, pour que la coquille se
+          reconnaisse d'un ecran a l'autre. */}
+      <div className="laedt">{tt("Lädt …")}
+        <span className="laedt-balken" aria-hidden="true"><span/></span></div></div>);
 
   return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>{demoBanner}
     {/* P8 : le bandeau hors ligne, au-dessus de tout — une file d'attente
@@ -1827,12 +1873,19 @@ export const ablaufAmBootMelden=(stammdaten,now=new Date())=>
     mitarbeiter:(stammdaten&&stammdaten.mitarbeiter)||[],now});
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const tauschAntwortFehler=({drole,grund,quelle,snap,stellvertretend=true,jetzt}={})=>{
+export const tauschAntwortFehler=({drole,grund,quelle,snap,stellvertretend=true,jetzt,schreibRechte=null}={})=>{
   if(stellvertretend){
     // ① befehle.js l.61-63 : qui inscrit à la place d'un autre doit en avoir
     //    le droit. Sans cette ligne, n'importe quel profil monté sur l'écran
     //    des Anträge signait une Bestätigung au nom du repreneur.
-    if(!darfSchreiben("bestaetigung",drole))
+    // 05.09.2026 · S38 — LA SURCHARGE, LUE ICI AUSSI. Le domaine
+    //    `bestaetigung` se règle dans Stammdaten → Schreibrechte ; cette porte
+    //    jugeait sur le STANDARD seul. Un Teamleiter à qui la Geschäftsführung
+    //    venait d'accorder le domaine restait refusé au Schichttausch, et le
+    //    retrait du droit ne fermait rien qu'elle n'eût déjà fermé. Argument
+    //    optionnel : sans lui, `schreibRollen` retombe sur le standard —
+    //    exactement l'ancien comportement (les bancs ne bougent pas).
+    if(!darfSchreiben("bestaetigung",drole,schreibRechte))
       return "Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen.";
     // ② le chemin stellvertretend « exige motif et source » (befehle.js
     //    l.74-78). Sans eux, la ligne du Verlauf porte une signature anonyme.
@@ -2090,6 +2143,23 @@ function Dispo(props){
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[menuOpen,setMenuOpen]=useState(false);
   // ============================================================
+  //  05.09.2026 — COQUILLE PREMIUM · LE FOCUS REVIENT AU ☰.
+  //
+  //  La langue de design de la maison (§9.4) demande TROIS gestes au tiroir :
+  //  le voile qui ferme au tap, Échap qui ferme, et « le focus rendu au burger
+  //  à la fermeture ». Les deux premiers existaient depuis la ronde responsive ;
+  //  le troisième, non — et c'est celui qui décide si l'on peut se servir de
+  //  cette app AU CLAVIER. Sans lui, refermer le tiroir renvoyait le focus au
+  //  `<body>` : la tabulation suivante repartait du tout premier élément de la
+  //  page, et la personne qui navigue sans souris devait retraverser l'écran
+  //  entier pour retrouver le menu qu'elle venait de fermer.
+  //
+  //  Le repère est vérifié avant d'être employé (`document.contains`) : au
+  //  démontage de l'app, le bouton n'existe plus et l'on ne vole le focus à
+  //  personne. Aucun mot, aucune porte, aucun geste de souris n'est touché.
+  // ============================================================
+  const burgerRef=useRef(null);
+  // ============================================================
   //  04.09.2026 (20 h 25) — RONDE RESPONSIVE · LE TIROIR ☰.
   //
   //  Le tiroir existait déjà (`.side.open` + le voile `.side-ov`, ouvert par
@@ -2110,7 +2180,9 @@ function Dispo(props){
     let vorher=null;
     try{vorher=document.body.style.overflow;document.body.style.overflow="hidden";}catch{/* pas de DOM (rendu serveur) */}
     return()=>{window.removeEventListener("keydown",beiTaste);
-      try{document.body.style.overflow=vorher||"";}catch{/* pas de DOM */}};
+      try{document.body.style.overflow=vorher||"";}catch{/* pas de DOM */}
+      // Le tiroir se referme : le focus retourne d'où il est parti (langue §9.4).
+      try{const b=burgerRef.current;if(b&&document.contains(b))b.focus({preventScroll:true});}catch{/* pas de DOM */}};
   },[menuOpen]);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
   // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
@@ -2393,7 +2465,9 @@ function Dispo(props){
     // l'Antrag après cette fonction, donc un refus laisse l'Antrag
     // « genehmigt » et le travail à faire, jamais un fait annoncé faux.
     const torFehler=tauschAntwortFehler({drole,grund:tauschGrund,quelle:"tausch",
-      snap:verdikt.snap,stellvertretend:true});
+      snap:verdikt.snap,stellvertretend:true,
+      // S38 : la surcharge du domaine, lue au même endroit que partout ailleurs.
+      schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
     if(torFehler)throw new Error(torFehler);
     await bestaetigungRepository.antwort({
       tag:r.weekTag, name:ma.name, schichtKey:bstKey({block:r.block,tag:r.tag,pi:r.pi}),
@@ -2443,7 +2517,7 @@ function Dispo(props){
       <header className="mainbar no-print">
         {/* 44×44 par la classe `.burger` (loi du pouce L2) ; le nom est TRADUIT —
             un lecteur d'écran turc ou polonais lisait « Menu » en allemand. */}
-        <button className="burger no-print" onClick={()=>setMenuOpen(true)}
+        <button className="burger no-print" ref={burgerRef} onClick={()=>setMenuOpen(true)}
           aria-label={tt("Menü")} aria-expanded={menuOpen} aria-controls="side-nav">☰</button>
         <div className="mainbar-t">{tt(label)}</div>
         {/* ============================================================
@@ -2476,6 +2550,12 @@ function Dispo(props){
               kannst du auch spaeter nachreichen » — et personne ne la
               reclamait. 3 / 7 / 14 jours, ids deterministes PORTANT le role. */}
           <AbwesenheitWaechter antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/>
+          {/* 05.09.2026 · S74 — Sentinelle de l'Aufgabe SANS REPONSE : une
+              tache donnee a une Abteilung qui ne dit rien pendant 24 h
+              (aucune organisation, aucun statut) escalade en `kritisch` chez
+              son poseur ET chez la Geschaeftsfuehrung. Ids deterministes :
+              une seule cloche par tache, quel que soit le nombre de passages. */}
+          <KoordinationWaechter/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
@@ -2523,7 +2603,12 @@ function Dispo(props){
         {view==="matverfolgung"&&<MatVerfolgungStandalone {...props} drole={drole}
           matDeepId={matDeepId} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
         {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<KeineWoche go={go}/>)}
-        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<KeineWoche go={go}/>)}
+        {/* 05.09.2026 · S38 — le board LIT le réglage du domaine
+            `bestaetigung` (Stammdaten → Schreibrechte). Sans ce fil, la
+            Geschäftsführung accordait le domaine au Teamleiter et l'écran
+            n'en savait rien : le réglage était décoratif. */}
+        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}
+          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>:<KeineWoche go={go}/>)}
         {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
             Bestätigung (promesse AVANT). */}
         {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
@@ -2808,7 +2893,10 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
         <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
-      {week&&<Ring pct={confGesamt?confN/confGesamt:0} label={`${confN}/${confGesamt} bestätigt`}/>}
+      {/* 05.09 (design premium) : l'étiquette de l'anneau était le SEUL texte
+          visible de cet en-tête qui ne passait pas par tt() — « bestätigt »
+          restait allemand dans les cinq langues. Le mot est déjà au dictionnaire. */}
+      {week&&<Ring pct={confGesamt?confN/confGesamt:0} label={`${confN}/${confGesamt} ${tt("bestätigt")}`}/>}
     </div>
     <div className="kpis big">
       <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock}/>
@@ -2830,9 +2918,14 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
           {isSakraFn(e.funktion)&&<span className="sakra-chip">{tt("⭐ Sakra")}</span>}
           {(()=>{const a=(anwesen||{})[e.id];if(!a)return null;
             const l=a.st==="vorort"?"🟢 vor Ort":a.st==="unterwegs"?"🚗 unterwegs":"🏁 Feierabend";
-            return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{l}</span>;})()}
+            // 05.09 (design premium) : ce jeton portait son vert EN LIGNE
+            // (#E9F3EA, un vert cousu à la main, absent de la palette) — donc
+            // aucun pendant sombre : crème sur charbon. `.wchip green` est le
+            // jeton vert de la maison, et il a ses deux thèmes.
+            return<span className="wchip green">{tt(l)}</span>;})()}
           {e.auto&&<span title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}
-        </div>)):<Empty>{week?tt("Heute keine Einsätze."):tt("Für heute ist keine Woche angelegt.")}</Empty>}
+        </div>)):<Empty><span className="empty-ic" aria-hidden="true">☀</span>
+          {week?tt("Heute keine Einsätze."):tt("Für heute ist keine Woche angelegt.")}</Empty>}
       </Sec>
       <Sec n="⚠" t="WARNUNGEN & KONFLIKTE">
         {uw.length?uw.map((w,i)=><div key={i} className="warnrow klickbar" style={{borderLeftColor:w.c}}
@@ -2847,7 +2940,12 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       const sent=withE.length>0&&withE.every(n=>(waState||{})[wKey(week.tag,n)]);
       const ok={gesendet:sent,bestaetigt:withE.length>0&&confN===withE.length,ln:S.oLN===0,re:S.oRE===0};
       const ab=!!(abschluss&&abschluss[week.tag]&&abschluss[week.tag].abgerechnet);
-      const Chip=({on,l})=><span className={"wchip "+(on?"green":"amber")}>{on?"✓":"·"} {l}</span>; /* 04.09 (07 h), K-1923 : plus d encre en ligne — le theme sombre a son jeton */
+      /* 04.09 (07 h), K-1923 : plus d encre en ligne — le theme sombre a son jeton.
+         05.09 (design premium) : le libelle passe par tt() — il restait allemand
+         dans les cinq langues. `l` est une variable : aucune clef neuve n'est
+         DEMANDEE au dictionnaire, tt() rend la clef telle quelle tant qu'elle
+         manque (les trois manquantes sont rendues dans i18n_manquant). */
+      const Chip=({on,l})=><span className={"wchip "+(on?"green":"amber")}>{on?"✓":"·"} {tt(l)}</span>;
       return(<Sec n="✔" t={`WOCHEN-ABSCHLUSS · ${week.tag}`}
         sub="Automatisch geprüft: Plan gesendet · von allen bestätigt · LN & RE vollständig. Manuell: abgerechnet.">
         <div className="drow"><Chip on={ok.gesendet} l="Plan gesendet"/><Chip on={ok.bestaetigt} l="alle bestätigt"/>
@@ -2889,7 +2987,10 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
               details:tt("Die bestätigten Ist-Zeiten fließen in den Lohn dieses Monats."),
               gefahr:true,okLabel:tt("Ja, bestätigen")}))return;
             setIst({...ist,[id]:{...r,st:"ok"}});}}>{tt("bestätigen ✓")}</button>
-          <button className="linkbtn" style={{color:C.red}} onClick={async()=>{
+          {/* 05.09 (design premium) : le refus portait son rouge EN LIGNE — donc
+              sans pendant sombre (#A2332F sur charbon ≈ 3:1). `.linkbtn.gefahr`
+              porte les deux thèmes. */}
+          <button className="linkbtn gefahr" onClick={async()=>{
             const a=await frage({titel:tt("Ist-Zeiten ablehnen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die gemeldeten Zeiten zählen dann nicht für den Lohn. Der Mitarbeiter wird benachrichtigt."),
@@ -2898,9 +2999,13 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
             setIst({...ist,[id]:{...r,st:"abgelehnt",motiv:String(a.text||"")}});}}>{tt("ablehnen")}</button></div>);})}
     </Sec>}
     {trend.wks.length>1&&<Sec n="↗" t={`TREND — LETZTE ${trend.wks.length} WOCHEN`}>
-      <div className="fns" style={{fontSize:"var(--fs-xxs)",fontWeight:900,letterSpacing:".5px",marginBottom:2}}>{tt("NETTO-STUNDEN / WOCHE")}</div>
+      {/* 05.09 (design premium) : ces deux titres de courbe vivaient en styles
+          EN LIGNE — poids 900 (réservé au chiffre et au chip) et un
+          letter-spacing de .5px pris nulle part dans l'échelle. `.trend-lbl`
+          est l'étiquette de la maison : 800, capitales larges, deux thèmes. */}
+      <div className="fns trend-lbl">{tt("NETTO-STUNDEN / WOCHE")}</div>
       <Spark values={trend.hs} color={C.prim} h={42}/>
-      {trend.gw&&["master","chefin"].includes(drole||"")&&<><div className="fns" style={{fontSize:"var(--fs-xxs)",fontWeight:900,letterSpacing:".5px",margin:"10px 0 2px"}}>{tt("GEWINN / WOCHE (Rechnungen − Lohn − Kraftstoff)")}</div>
+      {trend.gw&&["master","chefin"].includes(drole||"")&&<><div className="fns trend-lbl zweit">{tt("GEWINN / WOCHE (Rechnungen − Lohn − Kraftstoff)")}</div>
         <Spark values={trend.gw.map(x=>Math.max(0,x))} color={C.green} h={42}/>
         {trend.gw.some(x=>x<0)&&<div className="hint">{tt("Wochen mit Verlust erscheinen im Balken als 0 — Details im Gewinn-Cockpit.")}</div>}</>}
       <div className="spark-legend"><span>{trend.wks[0]?.tag||""}</span><span>{trend.wks[trend.wks.length-1]?.tag||""}</span></div>
@@ -4818,7 +4923,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           const ids=verursacherFuerBaustelle(st,title);
           const noms=ids.map(id=>{const m=(data.stammdaten.mitarbeiter||[]).find(x=>x.id===id);
             return m?m.name:id;}).filter(Boolean);
-          return<span className="wchip" style={{background:C.lineSoft,color:C.amber}}
+          /* 05.09 (forme, pas fond) : la couleur du jeton vivait en STYLE EN
+             LIGNE — donc hors du theme sombre, ou il rendait creme sur du
+             charbon. Le vocabulaire de l'avertissement existe deja dans la
+             feuille (.wchip.amber, avec son pendant sombre) : meme mot, meme
+             place, meme famille de couleur, mais il suit le theme. */
+          return<span className="wchip amber"
             title={noms.length?`${tt("Betroffen")}: ${noms.join(", ")} — ${tt("benannt heißt nicht schuldig")}`:tt("Stellungnahme offen")}>
             ✍ {tt("Stellungnahme offen")}{noms.length?` (${noms.length})`:""}</span>;})()}
         {/* §14 — DANS QUELLE MAISON loger l'équipe de CE chantier. L'écran
@@ -4829,7 +4939,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           if(!dd0)return null;
           const u=unterkunftFuerBaustelle(unterkuenfte,title,dd0,ukZuordnungen);
           if(!u)return null;
-          return<span className="wchip" style={{background:C.lineSoft,color:"#3C6598"}}
+          /* Meme geste pour le jeton d'Unterkunft : .wchip.blue porte deja ce
+             bleu dans la feuille, et son pendant sombre est pose avec lui. */
+          return<span className="wchip blue"
             title={tt("Unterkunft dieser Baustelle mit freiem Platz")}>🏠 {u.name}</span>;})()}
         <div className="k2-hbtns">
           <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
@@ -6733,21 +6845,20 @@ function QuartalView({data,openWeek,anlegen}){
     const rows=names.map(name=>({name,cells:weeks.map(({E})=>{const m=E.filter(e=>gleicherName(e.name,name));
       return{count:m.length,net:m.reduce((s,e)=>s+e.net,0)};})}));
     const totals=weeks.map(({E})=>({schichten:E.length}));
-    // Les mondays futurs proposés : après la DERNIÈRE semaine existante (ou
-    // le lundi courant), en sautant celles qui existent déjà.
+    // Les mondays futurs proposés : les TROUS d'abord — à partir de la semaine
+    // où l'on vit — puis la continuité après l'ancre, en sautant celles qui
+    // existent déjà.
     const vorhanden=new Set(data.weeks.map(w=>w.tag));
     const letzter=data.weeks.length?revDate(data.weeks[data.weeks.length-1].monday):null;
     // n°412 (K-0263) : l'ancre etait la DERNIERE semaine existante, quelle
     // qu'elle soit — un tag egare en 2078 et l'Übersicht ne proposait plus que
     // 2078, sans un clic. L'ancre suit la derniere semaine si elle est proche
     // (52 semaines), sinon le lundi courant (src/lib/dates.js, zukunftAnker).
+    // S49 (05.09) : l'ancre gardait la CONTINUITE mais fermait les TROUS — un
+    // residu de plan au 28.12 rendait KW38 (et 15 autres semaines) increables,
+    // faute de bouton. `zukunftsWochen` propose les trous d'abord.
     const basis=zukunftAnker(letzter,today0());
-    const zukunft=[];
-    for(let k=1;zukunft.length<zukunftN&&k<zukunftN+120;k++){
-      const m=new Date(basis.getTime()+k*7*86400000);
-      const tag=weekTagFor(m);
-      if(!vorhanden.has(tag))zukunft.push({monday:m,tag});
-    }
+    const zukunft=zukunftsWochen({vorhandeneTags:vorhanden,ab:today0(),anker:basis,anzahl:zukunftN});
     return{weeks,rows,totals,archivAnzahl:archiv.length,zukunft};},[data,mitArchiv,archivGrenze,zukunftN]);
   const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
   return(<div>
@@ -6938,7 +7049,17 @@ const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},
   krank:{label:"Krankmeldung (AU)",ic:"🤒",c:C.red},
   gespraech:{label:"Mitarbeitergespräch",ic:"💬",c:C.lilac},
   vorschuss:{label:"Vorschuss",ic:"💶",c:C.amber},
-  tausch:{label:"Schicht-Tausch",ic:"🔄",c:C.green}};
+  tausch:{label:"Schicht-Tausch",ic:"🔄",c:C.green},
+  // 05.09.2026 · S37 — LA DEMANDE QUI N'ENTRAIT DANS AUCUNE CASE.
+  // Mesuré à l'écran (Mitarbeiter-Ansicht → Anträge) : sept entrées, aucune
+  // pour « Arbeitshose Größe 52 fehlt seit zwei Wochen ». L'homme qui n'a ni
+  // congé, ni maladie, ni entretien, ni avance à demander n'avait AUCUN
+  // bouton — il détournait « Gespräch », et sa demande arrivait chez la
+  // Chefin déguisée en entretien. Le TYPE manquait, pas le circuit : dépôt →
+  // cloche chez le destinataire → refus MOTIVÉ obligatoire (`antragAblehnen`,
+  // n°214) → message au demandeur dans SA langue (`ttFor`) sont déjà ceux
+  // des autres Anträge de cette famille.
+  sonstige:{label:"Sonstiger Antrag",ic:"📝",c:C.slate}};
 function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const limited=drole==="einsatzleiter";
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
@@ -7058,6 +7179,17 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const[teNotiz,setTeNotiz]=useState("");
   const telErfassen=()=>{
     if(!teName||!teVon){toast(tt("Mitarbeiter und Datum wählen"),"err");return;}
+    // 05.09.2026 · S36 — UN JOUR NE COMPTE JAMAIS DEUX FOIS. La saisie bureau
+    // écrivait sans regarder ce qui est déjà posé : le même congé, déjà
+    // approuvé, se saisissait une seconde fois à la main et l'écran montrait
+    // DEUX absences pour les mêmes jours. Le refus nomme la période en conflit
+    // — la règle vit dans modules/abwesenheit/logic.js, pas ici.
+    const konflikt=abwesenheitUeberschneidung(antraege,
+      {typ:teTyp,name:teName,von:teVon,bis:teBis||teVon});
+    if(konflikt){
+      toast(ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt)),"err");
+      return;
+    }
     const sofort=darfEntscheiden(teTyp);
     const jetzt=new Date().toISOString();
     const basis=tt("telefonisch gemeldet")+" — "+tt("erfasst von")+" "+(DROLE_LABEL[drole]||drole);
@@ -7115,6 +7247,26 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     await setStatus(a.id,"abgelehnt",r.text);
   };
   const setStatus=async(id,status,grund)=>{const a=antraege.find(x=>x.id===id);
+    // 05.09.2026 · S25 — L'ACCORD AUSSI SE REFUSE. Mesuré à l'écran : deux
+    // Urlaubsanträge chevauchants (14.–18.09 puis 17.–19.09) approuvés l'un
+    // après l'autre. Le compteur, lui, tenait — `neueUrlaubstage()` ne débite
+    // que les jours neufs, `genommen` n'a pas bougé — mais l'écran a dit
+    // « genehmigt » et le Mitarbeiter a reçu « ✅ genehmigt » dans sa langue :
+    // deux lignes vertes pour une seule absence. Pire, au storno du premier
+    // congé, `urlaubStornoPlan` TRANSFÈRE ses jours au second — l'absence
+    // survivrait à son annulation.
+    // Le DÉPÔT est gardé depuis S36 (`telErfassen`, même règle) ; l'ACCORD ne
+    // l'était pas, et une demande déposée AVANT cette garde arrive encore ici.
+    // On ne refuse que face à une absence DÉJÀ EN VIGUEUR : deux demandes
+    // encore ouvertes se bloqueraient l'une l'autre, et plus personne ne
+    // pourrait trancher ni l'une ni l'autre.
+    if(a&&status==="genehmigt"&&a.status!=="genehmigt"){
+      const k=abwesenheitUeberschneidung(antraege,
+        {typ:a.typ,name:a.name,von:a.von,bis:a.bis||a.von},{ignoriereId:a.id});
+      if(k&&k.inKraft){
+        toast(ueberschneidungZeitraum(k)+" — "+tt(ueberschneidungWort(k)),"err");
+        return;}
+    }
     const ok=await setAntraege(antraege.map(x=>x.id===id?{...x,status,...(grund?{grund}:{}),entschieden:new Date().toISOString()}:x));
     if(!ok)return;   // le refus a déjà été dit, et il a été dit franchement
     // ============================================================
@@ -7240,7 +7392,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                   {imp.vorschlaege.map((v,vi)=>(
                     <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
                 </div>);})()}
-              {a.fileId&&<button className="linkbtn" style={{marginTop:6}} onClick={()=>openAU(a)}>{tt("📎 AU-Bescheinigung herunterladen")}{a.fname?` (${a.fname})`:""}</button>}</div>
+              {/* 05.09.2026 · S37 — une pièce jointe n'est pas toujours une AU.
+                  Le « sonstiger Antrag » porte la photo du pantalon déchiré :
+                  l'étiquette nomme ce qu'on ouvre, sinon le Teamleiter croit
+                  télécharger un certificat médical. */}
+              {a.fileId&&<button className="linkbtn" style={{marginTop:6}} onClick={()=>openAU(a)}>{tt(a.typ==="krank"?"📎 AU-Bescheinigung herunterladen":"📎 Dokument herunterladen")}{a.fname?` (${a.fname})`:""}</button>}</div>
             {(st==="eingereicht"||st==="in_pruefung")?(darfEntscheiden(a.typ)?<div className="antrag-btns">
               {locked&&<span className="fns" style={{fontSize:"var(--fs-xs)",color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
               {st==="eingereicht"&&<button className="btn-ghost sm" onClick={()=>setStatus(a.id,"in_pruefung")}>{tt("→ in Prüfung")}</button>}
@@ -8232,6 +8388,16 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
             chat, parc… Sans cette case, ces fichiers pesaient sans se voir. */}
         <Kpi l="Dateien aus anderen Bereichen" v={sizes.__sonstige||0}
           ic={sizes.__sonstigeB?fmtB(sizes.__sonstigeB):null} c={sizes.__sonstige?C.amber:null}/></div>}
+      {/* 05.09.2026, S13 — L'ÉCRAN QUI S'APPELLE « SPEICHER » NE DISAIT PAS OÙ
+          EST LA SAUVEGARDE. Mesuré : un relevé EXHAUSTIF des 206 boutons de
+          cet écran, à la recherche du point de restauration que le scénario
+          attend « sous Speicher > Backup » — aucun. Et pour cause : la
+          Datensicherung (photo complète, restaurations, points de retour
+          automatiques) vit chez l'Administrator, dans System-Health. Ce qui
+          manquait n'était donc pas la porte, c'était le PANNEAU : cet écran-ci
+          libère des FICHIERS, il ne sauvegarde rien. Une ligne, pas un bouton —
+          on ne double pas une porte, on la nomme. */}
+      <div className="hint">{tt("Dieser Bereich gibt nur Dateien frei. Vollbackup, Wiederherstellungspunkte und Rückwege stehen unter System-Health · Datensicherung (Administrator).")}</div>
       <h4 style={{margin:"14px 0 6px",fontSize:"var(--fs-sm)",letterSpacing:".5px"}}>{tt("LEISTUNGSNACHWEISE JE WOCHE")}</h4>
       {Object.keys(wochenLN).length?Object.entries(wochenLN).sort((a,b)=>a[0].localeCompare(b[0])).map(([tag,list])=>(
         <div key={tag} className="drow"><span className="b w150">{tag}</span>
@@ -8330,6 +8496,10 @@ function KraftstoffFuelView(props){
     </section>}
     {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} drole={drole} toast={props.toast} weeks={props.data.weeks}
       preisEurL={+((props.data.stammdaten||{}).preis)||null}
+      /* 05.09.2026 · S71 — la surcharge SCHREIBRECHTE de la maison descend
+         jusqu'au Leitstand : sans elle, le droit retiré au tableau des droits
+         ne mordait ni sur l'écran ni sur la porte qui libère l'argent. */
+      schreibRechte={(props.data.stammdaten||{}).schreibrechte||null}
       kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen} onBeleg={()=>setSeg("leitstand")}/>}
   </div>);
@@ -9297,8 +9467,15 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   // ============================================================
   const monatsQuelle=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)}))
     .filter(e=>e.date&&geplanteSchicht(e)),[data]);
-  const months=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
-  const[mk,setMk]=useState(()=>{const c=monthKey(new Date());return months.includes(c)?c:(months[months.length-1]||c);});
+  // S49 (05.09) — LE MOIS OU L ON VIT DOIT S OUVRIR, ICI AUSSI. Decision du
+  //  02.09 (K-1417), deja tenue par MonatView : mesure a l ecran du 05.09,
+  //  role Lohnbuchhaltung, la barre atterrissait sur « Februar 2027 » et
+  //  septembre 2026 — le mois courant, celui du 17.09 paye — n etait PAS dans
+  //  la liste : injoignable, donc inexportable (n°188). L atterrissage, lui,
+  //  ne bouge pas : il se decide sur les mois qui portent des donnees.
+  const lohnMonateMitDaten=useMemo(()=>[...new Set(monatsQuelle.map(e=>monthKey(e.date)))].sort(),[monatsQuelle]);
+  const months=useMemo(()=>monatsLeiste(lohnMonateMitDaten,new Date()),[lohnMonateMitDaten]);
+  const[mk,setMk]=useState(()=>{const c=monthKey(new Date());return lohnMonateMitDaten.includes(c)?c:(lohnMonateMitDaten[lohnMonateMitDaten.length-1]||c);});
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
   const[open,setOpen]=useState({});
   const[selMa,setSelMa]=useState(sd.mitarbeiter[0]?.name||"");
@@ -11510,12 +11687,45 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
     // avant le fichier, le journal ET la notification : un dépôt à moitié
     // fait laisserait une trace sans demande.
     if(nurLesen)return sperrHinweis();
+    // 05.09.2026 · S25 — LA MÊME RÈGLE, LA PORTE DU TÉLÉPHONE. S36 a posé la
+    // garde du chevauchement sur la saisie BUREAU ; le dépôt du Mitarbeiter,
+    // lui, n'en avait aucune — et c'est par là que S25 fait entrer sa seconde
+    // demande sur des jours déjà posés (« un jour ne compte jamais deux
+    // fois »). Elle est ICI, avant le fichier, le journal et la cloche : un
+    // dépôt refusé ne laisse ni pièce jointe orpheline ni trace. Le modal
+    // reste OUVERT (n°124 : le refus se lit là où le geste a eu lieu), avec
+    // la période en conflit nommée.
+    const konflikt=abwesenheitUeberschneidung(antraege,
+      {typ,name,von:payload.von,bis:payload.bis||payload.von});
+    if(konflikt)return toast(ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt)),"err");
     try{
       if(payload.fileAtt){const fid=uid();await saveFile(fid,payload.fileAtt);
         payload.fileId=fid;payload.fname=payload.fileAtt.name;delete payload.fileAtt;}
-      const antragId="a"+Date.now();
+      // ============================================================
+      //  05.09.2026 · S37 — LE FUNKLOCH ET LE DOUBLE DÉPÔT.
+      //
+      //  Le scénario dépose hors ligne à 06 h 05, ouvre et referme l'app
+      //  trois fois, et le réseau ne revient qu'à 08 h 12 : « une seule
+      //  demande, horodatée 06:05, pas 08:12 ». Ici, DEUX choses mentaient.
+      //
+      //  ① L'IDENTITÉ naissait de l'HORLOGE (`"a"+Date.now()`) : deux envois
+      //  du même brouillon — un second clic, un rejeu de file — portaient
+      //  deux identités, donc DEUX lignes chez le décideur. C'est exactement
+      //  la faute réparée le matin même côté module (S10, `entwurfRef`) : le
+      //  brouillon porte son PROPRE identifiant, stable tant qu'il n'est pas
+      //  parti, et un dépôt qui le rejoue ne fabrique rien.
+      //
+      //  ② L'HEURE naissait de l'ARRIVÉE, pas du GESTE. `new Date()` ici
+      //  s'exécute quand l'écriture part — au retour du réseau. Le modal
+      //  stamp désormais l'instant où l'homme a appuyé (`payload.erstellt`),
+      //  et cette ligne ne sert plus que de repli.
+      // ============================================================
+      const antragId=payload.entwurfId||("a"+Date.now());
+      const erstelltIso=payload.erstellt||new Date().toISOString();
+      delete payload.entwurfId;delete payload.erstellt;
+      if(antraege.some(x=>x&&x.id===antragId)){setModal(null);return;}
       setAntraege([...antraege,{id:antragId,typ,name,status:"eingereicht",
-        erstellt:new Date().toISOString(),...payload}]);
+        erstellt:erstelltIso,...payload}]);
       setModal(null);
       // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
@@ -11534,9 +11744,15 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         urlaub:["dispo:verwaltung","dispo:lohn","dispo:teamleiter","dispo:chefin"],
         // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
         vorschuss:["dispo:verwaltung","dispo:lohn","dispo:teamleiter","dispo:chefin"],
-        tausch:["dispo:einsatzleiter"]};
+        tausch:["dispo:einsatzleiter"],
+        // 05.09.2026 · S37 — le « sonstige » a UN destinataire nommé : le
+        // Teamleiter (la Chefin en secours de décision). On ne diffuse pas une
+        // demande de pantalon à quatre bureaux : la cloche qui sonne partout
+        // ne sonne nulle part.
+        sonstige:["dispo:teamleiter"]};
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
-        vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag"};
+        vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
+        sonstige:"Sonstiger Antrag"};
       for(const[i,an]of(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]).entries())
         notificationsRepository.sende({
           an,
@@ -11752,7 +11968,15 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
     catch(e){toast&&toast(tt(e.message),"err");}};
   return(<Sec n="🏠" t={tt("MEINE UNTERKUNFT")}
     sub={tt("Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung.")}>
-    {uh?(()=>{const u=uh.unterkunft,b=uh.belegung||{};
+    {/* 05.09 · FORME — LE CHARGEMENT DISAIT UNE CHOSE FAUSSE. Tant que la
+        requête n'était pas revenue, `uh` valait `undefined` et l'écran
+        affichait « Aktuell ist dir keine Unterkunft zugeordnet » : une
+        phrase d'ÉTAT, pas d'attente. Le squelette dit la forme de ce qui
+        arrive (langue de design §7) ; aucun mot, donc aucune clef neuve. */}
+    {ukQ.isLoading
+      ?<div className="skel-karte" aria-hidden="true">
+        <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
+      :uh?(()=>{const u=uh.unterkunft,b=uh.belegung||{};
       return(<div className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🏠 {u.name}</b>
           <span className="grow"/><span className="kf-chip blau">{tt("aktuell")}</span></div>
@@ -11814,7 +12038,13 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
     }catch(e){toast&&toast(tt(e.message),"err");}};
   return(<Sec n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")}
     sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}>
-    {meine.length?meine.map(f=>{const binFahrer=ich(f.fahrer);
+    {/* 05.09 · FORME — même famille que la fiche Unterkunft juste au-dessus :
+        pendant le chargement, une liste vide annonçait « Aktuell bist du in
+        keiner bestätigten Fahrgemeinschaft ». Squelette, sans un mot. */}
+    {fgQ.isLoading
+      ?<div className="skel-karte" aria-hidden="true">
+        <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
+      :meine.length?meine.map(f=>{const binFahrer=ich(f.fahrer);
       return(<div key={f.id} className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
           <span className="grow"/>
@@ -11933,7 +12163,13 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
   return(<>
     {sichtbar&&<Sec n="🚗" t={tt("MEIN FAHRZEUG")}
       sub={tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}>
-      {meins?<div className="kf-item blau">
+      {/* 05.09 · FORME — troisième fiche de la même famille : tant que le
+          Fuhrpark charge, l'écran affirmait « Aktuell ist dir kein Fahrzeug
+          zugeordnet » et proposait d'en demander un. Squelette, sans un mot. */}
+      {fp.laedt
+        ?<div className="skel-karte" aria-hidden="true">
+          <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
+        :meins?<div className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {meins.kennzeichen}{meins.name?` · ${meins.name}`:""}</b>
           <span className="grow"/><span className="kf-chip blau">{tt("bei mir")}</span></div>
         <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:6,marginTop:6}}>
@@ -12748,6 +12984,12 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
       <button {...gesperrt} onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
       <button {...gesperrt} onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
       <button {...gesperrt} onClick={()=>setModal("gespraech")}>💬<span>{tt("Gespräch")}</span></button>
+      {/* 05.09.2026 · S37 — le huitième bouton, celui de tout le reste.
+          Mesuré : sept entrées, et rien pour « il me manque un pantalon de
+          travail depuis deux semaines ». Il porte le même verrou `gesperrt`
+          que ses voisins : la vue empruntée REGARDE, elle ne dépose pas. */}
+      <button {...gesperrt} onClick={()=>setModal("sonstige")} data-testid="antrag-sonstige">
+        📝<span>{tt("Sonstiger Antrag")}</span></button>
       <button className="kf-entry antr-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-vorschuss" onClick={()=>setBereich("vorschuss")}>💶<span>{tt("Vorschuss")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
@@ -13016,7 +13258,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
   </div></div>);
 }
 
-// ---------- ANTRAG-MODAL (Urlaub · Krankmeldung+AU · Gespräch · Vorschuss) ----------
+// ---------- ANTRAG-MODAL (Urlaub · Krankmeldung+AU · Gespräch · Vorschuss · Sonstiger Antrag) ----------
 function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
   const M=ANTRAG_META[typ];
   // Bloc 10 : la Vorlage officielle (state:verwaltung.urlaubVorlage) — lue
@@ -13029,6 +13271,14 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
   const[detail,setDetail]=useState("");const[betrag,setBetrag]=useState("");
   const[art,setArt]=useState("Urlaub");
   const fRef=useRef();const[fname,setFname]=useState("");const[busy,setBusy]=useState(false);
+  // 05.09.2026 · S37 — L'IDENTITÉ DU BROUILLON (doctrine S10, côté legacy).
+  // Elle naît avec le formulaire, PAS avec le clic : deux envois du même
+  // brouillon — second clic, rejeu d'une file hors ligne — portent le même
+  // id, et `submit` rend la demande déjà déposée au lieu d'en écrire une
+  // seconde. Le verrou est un REF : deux clics dans le même tick lisent le
+  // même `busy` (React n'a pas encore rendu) et passeraient tous les deux.
+  const entwurfRef=useRef("a"+Date.now()+"-"+Math.random().toString(36).slice(2,8));
+  const sendetRef=useRef(false);
   // n°124 : ces trois refus passaient par `alert()` — invisible en WebView
   // native. Un Mitarbeiter sur son téléphone appuyait sur « Senden », rien ne
   // partait, et RIEN ne le lui disait. Le message vit maintenant DANS le
@@ -13039,18 +13289,41 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
     if((typ==="urlaub"||typ==="krank")&&!von)return setFehler(tt("Bitte Datum wählen."));
     if(typ==="vorschuss"&&!betrag)return setFehler(tt("Bitte Betrag angeben."));
     if(typ==="tausch"&&!von)return setFehler(tt("Bitte Schicht wählen."));
+    // 05.09.2026 · S37 — un « sonstiger Antrag » SANS TEXTE ne dit rien à
+    // personne : ni le destinataire, ni le journal, ni la cloche. Le seul
+    // champ obligatoire de ce type est donc son anliegen.
+    if(typ==="sonstige"&&!String(detail||"").trim())
+      return setFehler(tt("Bitte dein Anliegen beschreiben."));
+    // S37 — L'HEURE DU GESTE, prise AVANT le fichier et avant l'envoi.
+    // C'est l'instant où l'homme a appuyé (06:05 sur le quai), pas celui où
+    // l'écriture est partie (08:12, au retour de la 4G).
+    const erstellt=new Date().toISOString();
+    // S37 — tant que l'envoi n'est pas revenu, l'écran n'émet plus.
+    if(sendetRef.current)return;
+    sendetRef.current=true;setBusy(true);
     let fileAtt;
     const f=fRef.current?.files?.[0];
-    if((typ==="krank"||typ==="urlaub")&&f){setBusy(true);
+    if((typ==="krank"||typ==="urlaub"||typ==="sonstige")&&f){
       try{fileAtt=await prepFile(f,1400);}
-      catch(err){setBusy(false);return setFehler(err.message);}}
-    onSubmit(typ,{von:typ==="tausch"?undefined:(von||undefined),bis:typ==="tausch"?undefined:(bis||von||undefined),
+      catch(err){sendetRef.current=false;setBusy(false);return setFehler(err.message);}}
+    await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,
+      von:typ==="tausch"?undefined:(von||undefined),bis:typ==="tausch"?undefined:(bis||von||undefined),
       art:typ==="urlaub"?art:undefined,
       betrag:betrag?+betrag:undefined,fileAtt,
+      // S37 — le texte de l'homme voyage AUSSI dans `grund` : c'est lui que
+      // la cloche du destinataire lit (`payload.grund`, plus bas dans
+      // `sendAntrag`). Sans lui, le Teamleiter recevait « Neu: Sonstiger
+      // Antrag » et devait ouvrir l'écran pour savoir de quoi il s'agit.
+      grund:typ==="sonstige"?(String(detail||"").trim()||undefined):undefined,
       detail:typ==="urlaub"?`${art}${detail?" – "+detail:""}`
         :typ==="krank"?`Krank ${von}${bis&&bis!==von?" – "+bis:""}${detail?" · "+detail:""}`
         :typ==="tausch"?`Tausch: ${von}${detail?" — "+detail:""}`
-        :detail||M.label});};
+        :detail||M.label});
+    // Le verrou se relâche APRÈS l'aller-retour : sur un dépôt accepté le
+    // modal est déjà fermé (il n'y a plus d'écran à rouvrir), sur un refus
+    // (chevauchement S25, vue empruntée n°303) l'homme doit pouvoir corriger
+    // et renvoyer — un verrou qui ne se rouvre jamais est une seconde panne.
+    sendetRef.current=false;setBusy(false);};
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
     <div className="modal">
       <div className="modal-h"><span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
@@ -13112,6 +13385,21 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
       {typ==="gespraech"&&<>
         <label className="lbl">{tt("Thema / Wunschtermin")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Gespräch über Einsatzgebiet, gern Di/Mi")}/></>}
+      {/* 05.09.2026 · S37 — TOUT LE RESTE. Un texte libre (obligatoire) et une
+          pièce : la photo du pantalon déchiré est la moitié de la demande.
+          Même mécanique de fichier que la Krankmeldung (`prepFile`, 1400 px) —
+          on ne crée pas une seconde façon de joindre un document. */}
+      {typ==="sonstige"&&<>
+        <label className="lbl">{tt("Dein Anliegen")} *</label>
+        <textarea className="inp ta" rows={4} value={detail} onChange={e=>setDetail(e.target.value)}
+          data-testid="sonstige-text"
+          placeholder={tt("z. B. Arbeitshose Größe 52 fehlt seit zwei Wochen")}/>
+        <label className="lbl">{tt("Foto / Dokument (optional)")}</label>
+        <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
+          <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
+            onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
+        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
+        <div className="hint" style={{marginTop:8}}>{tt("Geht an deinen Teamleiter. Die Antwort — auch eine Ablehnung mit Begründung — liest du hier unter „Anträge“.")}</div></>}
       {typ==="vorschuss"&&<>
         <label className="lbl">{tt("Betrag (€)")}</label>
         <input className="inp" type="number" value={betrag} onChange={e=>setBetrag(e.target.value)} placeholder={tt("z. B. 300")}/>

@@ -1,7 +1,7 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
 import { useState, useEffect, useRef } from "react";
-import { supabase } from "./supabase.js";
+import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import App from "./legacy/App.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
@@ -17,6 +17,10 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
+// S70 (05.09.2026) — la regle du veilleur de la PORTE D ENTREE vit dans son
+// module, sans import, pour la meme raison que ses soeurs : un banc doit la
+// lire sans DOM, sans React et sans Supabase.
+import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 
 // La langue de l'application est rangée dans l'état applicatif, qui n'existe
 // pas encore avant la connexion : cet écran garde donc la sienne à part.
@@ -90,6 +94,20 @@ const CSS = `
   font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
 .jg-lang:focus{outline:none;border-color:#B99A56}
 .jg-lang option{background:#0A1523;color:#D9E1EA}
+/* 05.09.2026, coquille premium — LES SIX ETATS SUR LA PORTE D'ENTREE (langue §7).
+   L'anneau de focus manquait sur TOUT cet ecran — onglets, champs, bouton
+   d'envoi, lien, langue, oeil du mot de passe : on y tabulait a l'aveugle, et
+   c'est le premier ecran de l'app. 2 px, offset 2 px, dore de la maison.
+   L'ecrasement et l'etat eteint suivent : opacite, jamais pointer-events nu. */
+.jg-tab:focus-visible,.jg-btn:focus-visible,.jg-link:focus-visible,
+.jg-lang:focus-visible,.jg-inp:focus-visible,.jg-eye:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
+.jg-btn{transition:filter .17s cubic-bezier(.2,.7,.3,1),transform .17s cubic-bezier(.2,.7,.3,1)}
+.jg-btn:active:not(:disabled){transform:scale(.98)}
+.jg-btn:disabled{cursor:not-allowed}
+.jg-link:disabled{opacity:.45;cursor:not-allowed}
+.jg-tab:active{transform:scale(.98)}
+.jg-eye{border-radius:10px;transition:opacity .17s cubic-bezier(.2,.7,.3,1)}
+.jg-eye:hover{opacity:1}
 @media(max-width:560px){
   .jg-root{overflow-x:hidden!important;overflow-y:auto!important}
   .jg-wrap{box-sizing:border-box;width:100%;min-height:100svh!important;padding:max(14px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))!important}
@@ -172,6 +190,11 @@ export default function AuthGate() {
   // ============================================================
   const abmeldungGewollt = useRef(false);
   const sitzungWarDa = useRef(false);
+  // S70 — l echeance du veilleur de la porte d entree (voir `login`). Un
+  // `ref` : elle traverse le rendu sans le declencher, et l ecran doit
+  // pouvoir l eteindre depuis la meme passe synchrone que la reponse.
+  const anmeldeUhr = useRef(null);
+  useEffect(() => () => clearTimeout(anmeldeUhr.current), []);
 
   // 03.09.2026, agents (rejeu « nicht-app-lib ») — CES DEUX BLOCS SE LISAIENT
   // À L INTÉRIEUR de `signOut`. Ils en sont sortis : le banc n°338 ⑧
@@ -347,13 +370,45 @@ export default function AuthGate() {
     return () => { cancel = true; clearTimeout(uhr); };
   }, [session, versuch]);
 
+  // ============================================================
+  //  05.09.2026 · S70 — LA PORTE D ENTREE N AVAIT PAS DE FILET.
+  //
+  //  MESURE a l ecran (S70, voie 4) : temoin saisi, formulaire soumis et
+  //  confirme, et l ecran RESTE sur le formulaire cinquante secondes — sans
+  //  session ET SANS UNE PHRASE. Les trois hommes du recit ne sont jamais
+  //  entres. Deux sorties de `signInWithPassword()` que ce `await` ne
+  //  savait pas franchir (banc `agenten-szenario-s70-anmeldung-ohne-
+  //  antwort`, client auth-js reel) :
+  //    · elle REJETTE (magasin refuse pendant `_saveSession`, verrou d un
+  //      autre onglet) — `setBusy(false)` n est jamais atteint : bouton
+  //      « … » desactive, et `if (busy) return` interdit le second essai ;
+  //    · elle NE REND JAMAIS RIEN (tunnel ouvert mais muet) — la
+  //      bibliotheque n arme aucune echeance sur son `fetch`.
+  //  Meme famille que les n°57, n°165, n°339 et S57, meme remede que le
+  //  veilleur du S57 : on ne coupe rien (une connexion lente de chantier a
+  //  le droit d aboutir — si la session arrive plus tard, l ecran change
+  //  quand meme), on rend le formulaire et on nomme le silence. Aucun mot
+  //  neuf : la phrase est celle que la maison dit deja dans les six langues
+  //  pour « le serveur n a rien dit », et elle n accuse pas le mot de passe.
+  // ============================================================
   const login = async (e) => {
     e.preventDefault();
     if (busy) return;   // no-reentry : un geste qui vole ne repart pas
     setErr(""); setInfo(""); setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
+    let antwortDa = false;
+    clearTimeout(anmeldeUhr.current);
+    anmeldeUhr.current = setTimeout(() => {
+      if (anmeldeStilleAusgang({ antwortDa }) !== "freigeben") return;
+      setBusy(false);
+      setErr(anmeldeFehlerText(anmeldeStilleFehler()));
+    }, anmeldeWartefrist({ online: netzDa() }));
+    let anmeldeFehler;
+    try { const r = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw }); anmeldeFehler = (r && r.error) || null; }
+    catch (ex) { anmeldeFehler = ex || new Error("Anmeldung fehlgeschlagen"); }
+    antwortDa = true;
+    clearTimeout(anmeldeUhr.current); anmeldeUhr.current = null;
     setBusy(false);
-    if (error) setErr(anmeldeFehlerText({ status: error.status, name: error.name, code: error.code, message: error.message }));
+    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message }));
   };
   // ============================================================
   //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : « un "Abmelden" qui échoue
@@ -421,6 +476,25 @@ export default function AuthGate() {
     try { const r = await supabase.auth.signOut(); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
     if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt);
+    // ----------------------------------------------------------
+    //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
+    //
+    //  Rabaisser le drapeau (ligne ci-dessus) rendait la parole à la
+    //  PROCHAINE expiration ; ça ne faisait pas sortir celui qui vient de
+    //  cliquer. Quand `signOut()` échoue, il laisse la session EN MAGASIN
+    //  (deux formes mesurées au banc `agenten-nachspiel-abmeldung-die-
+    //  nicht-stattfand`) : aucun `SIGNED_OUT` n'arrive, `session` reste
+    //  telle quelle — et comme les lignes du haut ont déjà posé
+    //  `profile = undefined` / `zustand = "laedt"`, `authAnzeige` rend
+    //  « laedt » : « Profil wird geladen … » POUR TOUJOURS, sans veilleur
+    //  (celui du S57 vit dans l'effet `[session, versuch]`, qui n'a pas
+    //  bougé). Pire : la session de l'homme d'AVANT est toujours sur
+    //  l'appareil, et un rechargement le ramène.
+    //  On fait donc ce que la porte a refusé de faire — retirer la session
+    //  du magasin — puis on pose la session à terre nous-mêmes : l'écran
+    //  de connexion revient, muet, comme il sied à un départ voulu.
+    // ----------------------------------------------------------
+    if (abmeldeFehler) { sitzungOertlichSchliessen(); setSession(null); }
   };
   const forgot = async () => {
     // 02.09.2026, agents — « "Passwort vergessen?" n'est gardé par rien, et
@@ -464,6 +538,11 @@ export default function AuthGate() {
     try { const r = await supabase.auth.signOut(); sortFehler = (r && r.error) || null; }
     catch (e) { sortFehler = e || new Error("Abmelden fehlgeschlagen"); }
     if (sortFehler) absichtFallenLassen(abmeldungGewollt);
+    // S70 — BALAYAGE DE FAMILLE, suite : ce départ-ci non plus n'a pas lieu
+    // quand la porte échoue. Sans ceci, la phrase « connecte-toi maintenant »
+    // s'affiche par-dessus une session TOUJOURS ouverte, et l'écran repart
+    // dans l'application au lieu du formulaire.
+    if (sortFehler) { sitzungOertlichSchliessen(); setSession(null); }
     setBusy(false);
     setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };
@@ -480,8 +559,14 @@ export default function AuthGate() {
   //  Le bandeau et sa règle vivent dans `components/NetzBand.jsx`, montable
   //  et donc mesurable sans Supabase ni `App`.
   // ============================================================
+  //  05.09.2026, coquille premium — LA MEME ATTENTE QUE DANS L'APP. Cet ecran
+  //  est le tout premier que voit un homme qui rouvre l'app le matin, et c'etait
+  //  un mot gris sur un aplat. Il prend le CIEL de l'ecran de demarrage (.boot,
+  //  styles.js) : la coquille se reconnait d'un ecran a l'autre. Le mot ne
+  //  change pas, la hauteur passe a 100svh (barre d'URL affichee : 100vh deborde
+  //  sur un telephone), et le bandeau « Kein Netz » garde sa place au-dessus.
   const loadingScreen = (txt) => (
-    <div style={{ minHeight: "100vh", background: "#0C1826", display: "flex", alignItems: "center", justifyContent: "center", color: "#8894A2", fontFamily: "var(--jf)" }}>
+    <div style={{ minHeight: "100svh", background: "radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center", color: "#8894A2", fontFamily: "var(--jf)", fontSize: "var(--fs-lg)", fontWeight: 600, letterSpacing: ".02em" }}>
       <NetzBand />
       <span>{txt}</span>
     </div>
@@ -503,7 +588,7 @@ export default function AuthGate() {
             {/* 04.09.2026, règle (3) : accessibilité seule — le champ est déjà à la
                 bonne mesure, mais son placeholder disparaît dès la première touche. */}
             <input className="jg-inp" aria-label={tt("Neues Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
-            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+            <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : tt("Speichern")}</button>
@@ -521,14 +606,18 @@ export default function AuthGate() {
     if (zeigen === "laedt") return loadingScreen(tt("Profil wird geladen …"));
     // La LECTURE a échoué : on ne sait rien du compte. Ne jamais accuser le
     // compte ni envoyer la personne appeler la Disposition pour rien.
+    // 05.09.2026 (verificateur) — 100svh sur les deux ecrans-portes ci-dessous,
+    // comme les deux ecrans d'attente voisins (l.569 et legacy/App.jsx l.1450) :
+    // avec la barre d'URL deployee, 100vh depasse l'ecran visible et fait
+    // defiler un ecran-porte qui tient pourtant en entier.
     if (zeigen === "netz") return (
-      <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
+      <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>📡</div>
-        <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div>
-        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)", letterSpacing: "-.005em" }}>{tt("Keine Verbindung zum Server")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
         <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
-          <button onClick={() => { setProfile(undefined); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
-          <button onClick={signOut} style={{ padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
+          <button onClick={() => { setProfile(undefined); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
+          <button onClick={signOut} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
         </div>
       </div>
     );
@@ -537,11 +626,13 @@ export default function AuthGate() {
     // jamais la branche par défaut : un profil absent SANS réponse du serveur
     // repasse par « laedt », jamais par « adresse-toi à la Disposition ».
     if (zeigen === "kein_zugang") return (
-      <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
+      <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>🔒</div>
-        <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>{tt("Konto noch nicht freigeschaltet")}</div>
-        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{tt("Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.")}</div>
-        <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)", letterSpacing: "-.005em" }}>{tt("Konto noch nicht freigeschaltet")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.")}</div>
+        {/* 05.09.2026 (verificateur) — loi du pouce : ce bouton etait le seul
+            des trois ecrans-portes a n'avoir pas recu son plancher de 44 px. */}
+        <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
       </div>
     );
     // Le rôle vient UNIQUEMENT du compte (profiles.role). L'onglet Disposition/Mitarbeiter
@@ -603,7 +694,7 @@ export default function AuthGate() {
           <input className="jg-inp" aria-label={tt("E-Mail")} type="email" placeholder={tt("E-Mail")} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
           <div style={{ position: "relative" }}>
             <input className="jg-inp" aria-label={tt("Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Passwort")} value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
-            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+            <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
           {info && <div style={infoStyle}>{info}</div>}

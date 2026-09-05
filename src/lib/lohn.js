@@ -1,7 +1,7 @@
 import { clean, gleicherName, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
-import { mitStandardStammdaten } from "./stammdaten.js";
+import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie } from "./funktionen.js";
 import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
 
@@ -243,8 +243,12 @@ export function istEinsatz(e,istRec){
   return{e,ist:false};}
 export function lohnVoll(sd,e,date,istRec){
   const w=e.wirk||statusWirkung(e.status);
-  const m=maByName(sd,e.name);const id=m?.id;
-  const rate=id?rateFor(sd,id,e.funktion):0;
+  // S15 : la paie regarde EN ARRIÈRE — elle lit `lohnStamm`, qui connaît
+  // aussi celui qui vient de partir. Un mois travaillé se paie même quand
+  // la fiche n'est plus là ; c'est la seule différence avec `maByName`.
+  const st=lohnStamm(sd,e.name);
+  const m=st&&st.ma;const id=m?.id;
+  const rate=id?rateFor(st.sd,id,e.funktion):0;
   if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false,von:e.von,bis:e.bis};
   const {e:eff,ist:useIst}=istEinsatz(e,istRec);
   const grund=eff.net/60*rate;
@@ -342,6 +346,35 @@ export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);
 //  trouvé : pas de matricule, et ses Zuschläge tombaient.
 // ============================================================
 export const maByName=(sd,name)=>((sd&&sd.mitarbeiter)||[]).find(m=>m&&gleicherName(m.name,name));
+// ============================================================
+//  05.09 · SCÉNARIO S15 — LA PORTE QUI PAIE UN HOMME PARTI.
+//
+//  `maByName` ne connaît que les VIVANTS : `sd.mitarbeiter`. C'est juste
+//  partout où l'on planifie, téléphone ou attribue — et faux au seul
+//  endroit où l'on regarde EN ARRIÈRE, la paie du mois qu'il a travaillé.
+//  Mesuré sur S15 : Elena retirée le 30.09 pendant l'export, le 2e tirage
+//  DATEV la portait encore (la ligne vient des Einsätze) et lui versait
+//  « 0,00 € brut · −14,00 € » — plus de fiche, donc `rate = 0`, pendant que
+//  le Vorschuss, lui, se retenait toujours.
+//
+//  UNE SEULE PORTE, ET ELLE DIT LEQUEL DES DEUX. `lohnStamm` rend la fiche
+//  vivante quand elle existe (`ausgeschieden:false`, `sd` inchangés) et,
+//  sinon, la fiche que le registre des départs a gardée — avec son taux
+//  REMIS dans une copie de `sd.loehne` qui ne sort pas d'ici : le barème
+//  (`rateFor`, Funktionszusatz, taux explicites) reste la seule autorité du
+//  calcul, on ne lui redonne que la ligne qui lui manque. Rend `null` quand
+//  ce nom n'est ni vivant ni parti — un nom que personne ne porte ne paie
+//  rien, et c'est ce que faisait déjà `rate = 0`.
+// ============================================================
+export function lohnStamm(sd,name){
+  const m=maByName(sd,name);
+  if(m)return{ma:m,sd,ausgeschieden:false};
+  const aus=ausgeschiedenerStamm(sd,name);
+  if(!aus||!aus.id)return null;
+  const ma={id:aus.id,name:aus.name,personalnr:aus.personalnr,
+    steuerklasse:aus.steuerklasse,vertrag:aus.vertrag};
+  const mitSatz=aus.satz?{...(sd||{}),loehne:{...((sd&&sd.loehne)||{}),[aus.id]:aus.satz}}:(sd||{});
+  return{ma,sd:mitSatz,ausgeschieden:true};}
 export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
   // Cahier §6 + Wortlaut 37 : le taux se compose — GRUNDLOHN INDIVIDUEL du
   // Mitarbeiter + FUNKTIONSZUSATZ du code (Bahnerder +1 €, ATWS +2 €…), les
@@ -376,6 +409,49 @@ export function zusatzFuer(fn,l={},sd={}){
   const eigen=l&&l.zusaetze&&code&&l.zusaetze[code]!=null&&l.zusaetze[code]!==""
     ?Number(l.zusaetze[code]):null;
   return eigen!=null?eigen:funktionsZusatz(fn,sd.funktionsZusaetze);}
+
+// ============================================================
+//  05.09.2026 · S08 — LA PROVENANCE DU TAUX, EN CLAIR.
+//
+//  SIGNATURE D'ECHEC DU SCENARIO : « la provenance geerbt/eigen absente » et
+//  « le Funktionszusatz de Marek apparait chez Ali ». `rateFor` rend UN
+//  nombre — 16,50 — et ce nombre a exactement la meme tete qu'un taux fixe
+//  saisi a la main. Devant l'ecran, personne ne pouvait donc verifier que le
+//  +1,50 EUR/h du code 325 (BUEP) a bien ete pose sur MAREK SEUL et non sur
+//  la categorie : les deux cas affichent 16,50.
+//
+//  Cette fonction ne DECIDE rien de neuf — elle relit, dans le meme ordre et
+//  avec les memes priorites que `rateFor`, d'ou vient chacun des morceaux :
+//    · un taux EXPLICITE par fonction (`l[funktion]`)  -> art "fest"
+//    · Grundlohn + Zusatz                              -> art "zusammengesetzt"
+//    · pas de Grundlohn                                -> art "kein_satz"
+//  et pour le Zusatz, laquelle des deux tables l'a donne : le bareme
+//  INDIVIDUEL du Mitarbeiter (`l.zusaetze[code]`, "eigen") ou le bareme
+//  GLOBAL du code (`sd.funktionsZusaetze[code]`, "global").
+//
+//  ELLE EST COLLEE A `rateFor`, DANS LE MEME FICHIER, ET ELLE LUI DEMANDE LE
+//  TOTAL : deux lectures independantes du meme bareme finiraient par
+//  diverger, et c'est le total qui paie.
+// ============================================================
+/** La composition du taux de CE Mitarbeiter pour CETTE fonction.
+ *  Rend `{ satz, art, grund, zusatz, zusatzQuelle }` —
+ *  `art` ∈ "fest" | "zusammengesetzt" | "kein_satz",
+ *  `zusatzQuelle` ∈ "eigen" | "global" | null (null quand le Zusatz vaut 0). */
+export function satzHerkunft(sd,maId,fn){
+  const leer={satz:0,art:"kein_satz",grund:0,zusatz:0,zusatzQuelle:null};
+  const l=(sd&&sd.loehne&&sd.loehne[maId])||null;
+  if(!l)return leer;
+  const nf=normFunktion(fn);
+  const expl=(nf&&l[nf]!=null&&l[nf]!=="")?l[nf]:(l[fn]!=null&&l[fn]!==""?l[fn]:null);
+  if(expl!=null){const s=Number(expl||0);
+    return{satz:s,art:"fest",grund:s,zusatz:0,zusatzQuelle:null};}
+  const grund=Number(l.std||0);
+  if(!grund)return leer;
+  const code=funktionsCode(fn);
+  const eigen=!!(l.zusaetze&&code&&l.zusaetze[code]!=null&&l.zusaetze[code]!=="");
+  const zusatz=zusatzFuer(fn,l,sd);
+  return{satz:rateFor(sd,maId,fn),art:"zusammengesetzt",grund,zusatz,
+    zusatzQuelle:zusatz?(eigen?"eigen":"global"):null};}
 
 // ============================================================
 //  TEST 45 · DEFAUT n°224 — LE STUNDENZETTEL PAYAIT, LA PORTE DE LA PAIE

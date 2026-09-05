@@ -243,7 +243,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const offeneProbleme = probleme.filter((p) => p.status === "offen").length;
 
   return (
-    <div className="kf-lt">
+    /* 05.09.2026, ronde PREMIUM — `fg-bereich` est la POIGNEE du territoire :
+       `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
+       Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
+    <div className="kf-lt fg-bereich">
       <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
         <button className={seg === "vorschlaege" ? "on" : ""} onClick={() => setSeg("vorschlaege")}>🎯 {tt("Vorschläge")}</button>
         <button className={seg === "fahrten" ? "on" : ""} onClick={() => setSeg("fahrten")}>🚗 {tt("Fahrten")}</button>
@@ -456,7 +459,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   </div>
                 </div>}
             </div>))}
-          {!fahrten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine Fahrt an diesem Tag.")}</div>}
+          {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
+          {!fahrten.length && <div className="empty fg-empty">
+            <span className="empty-ic" aria-hidden="true">🚗</span>
+            {tt("Keine Fahrt an diesem Tag.")}</div>}
 
           {/* ============================================================
               04.09.2026, constructeur B — LE PAPIERKORB DE LA FAHRT.

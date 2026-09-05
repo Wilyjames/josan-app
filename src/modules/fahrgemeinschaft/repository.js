@@ -334,6 +334,78 @@ const _roh = {
     invalidiere();
     return { fahrten: betroffen.length, alsFahrer, alsMitfahrer };
   },
+
+  // ------------------------------------------------------------
+  //  05.09.2026 · S63 — LE CONDUCTEUR N'EST PAS PARTI DE LA MAISON :
+  //  IL N'EST PAS VENU CE JOUR-LÀ.
+  //
+  //  `mitarbeiterEntfernt` (juste au-dessus) répondait à UN fait — l'homme
+  //  quitte l'entreprise. La Durchführung en produit un second, tous les
+  //  matins : « constaté nicht durchgeführt le 15.09 ». Pour les deux
+  //  passagers qui l'attendent au départ, la conséquence est la MÊME, et une
+  //  seule des deux portes existait.
+  //
+  //  DEUX DIFFÉRENCES, et elles comptent : (a) le fait est daté — seuls les
+  //  trajets DE CE JOUR perdent leur conducteur, pas les cinquante autres ;
+  //  (b) le fait se DÉMENT — un constat retiré rend le conducteur, ce que
+  //  la suppression d'un salarié ne fait jamais. D'où la porte inverse
+  //  `fahrerZurueck`, et le motif rangé (`fahrerFehltGrund`) qui dit
+  //  laquelle des deux causes a frappé.
+  //
+  //  Le NOM du conducteur reste, comme chez sa voisine : savoir qui devait
+  //  conduire est un fait. C'est le LIEN qui se coupe.
+  // ------------------------------------------------------------
+  async fahrerAusgefallen(maId, datum, { grund, akteur } = {}) {
+    const tag = String(datum || "").slice(0, 10);
+    if (!maId || !tag) return { fahrten: 0 };
+    const alt = await _roh.liste();
+    const betroffen = alt.filter((f) => f && f.fahrerId === maId
+      && String(f.datum || "").slice(0, 10) === tag && !f.fahrerFehlt);
+    if (!betroffen.length) return { fahrten: 0 };
+    const jetzt = new Date().toISOString();
+    const motiv = clean(grund) || "Schicht nicht durchgeführt";
+    await sSet(FAHRG_KEY, { fahrten: alt.map((f) => (betroffen.includes(f)
+      ? { ...f, fahrerId: null, fahrerAusgefallenId: maId,
+        fahrerFehlt: true, fahrerFehltSeit: jetzt, fahrerFehltGrund: motiv }
+      : f)) });
+    for (const f of betroffen)
+      await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrer_entfallen",
+        akteur: akteur || null, ref: f.id, grund: motiv,
+        vorher: f.fahrerName || maId, nachher: "Fahrer fehlt",
+        details: { mitarbeiterId: maId, datum: f.datum || null,
+          baustelle: f.baustelle || null, mitfahrer: (f.mitfahrer || []).length } });
+    invalidiere();
+    return { fahrten: betroffen.length };
+  },
+
+  /** L'inverse exact — le constat est démenti, le conducteur reprend sa
+   *  place. On ne rend QUE ce que cette porte-ci a retiré (`fahrerAusgefallenId`) :
+   *  un conducteur retiré parce qu'il a quitté la maison ne revient pas
+   *  parce qu'une Schicht a été rectifiée. */
+  async fahrerZurueck(maId, datum, { akteur } = {}) {
+    const tag = String(datum || "").slice(0, 10);
+    if (!maId || !tag) return { fahrten: 0 };
+    const alt = await _roh.liste();
+    const betroffen = alt.filter((f) => f && f.fahrerFehlt
+      && f.fahrerAusgefallenId === maId
+      && String(f.datum || "").slice(0, 10) === tag);
+    if (!betroffen.length) return { fahrten: 0 };
+    await sSet(FAHRG_KEY, { fahrten: alt.map((f) => {
+      if (!betroffen.includes(f)) return f;
+      const neu = { ...f, fahrerId: maId, fahrerFehlt: false };
+      delete neu.fahrerAusgefallenId; delete neu.fahrerFehltSeit;
+      delete neu.fahrerFehltGrund;
+      return neu;
+    }) });
+    for (const f of betroffen)
+      await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrer_zurueck",
+        akteur: akteur || null, ref: f.id, grund: "Befund zurückgenommen",
+        vorher: "Fahrer fehlt", nachher: f.fahrerName || maId,
+        details: { mitarbeiterId: maId, datum: f.datum || null,
+          baustelle: f.baustelle || null } });
+    invalidiere();
+    return { fahrten: betroffen.length };
+  },
 };
 
 export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh,
@@ -784,6 +856,88 @@ const _fahrgemeinschaften = {
     return { fahrten: betroffen.length, alsFahrer, alsMitfahrer };
   },
 
+  // ------------------------------------------------------------
+  //  05.09.2026 · S63 — LA MÊME RÈGLE, SUR LE REGISTRE §23b.
+  //  (jumelle de `_roh.fahrerAusgefallen`, à cinq cents lignes d'ici : le
+  //  module tient DEUX registres, et une cascade qui n'en connaîtrait qu'un
+  //  laisserait l'autre écran désigner un conducteur constaté absent.)
+  //
+  //  LA CLOCHE APPARTIENT À CE REGISTRE — une seule pour le domaine, comme
+  //  l'écrit sa voisine. Elle porte l'id `fg-fahrer-fehlt:<maId>` : EXACTEMENT
+  //  celui de la cascade « Mitarbeiter entfernt », et c'est voulu. Bord (3) de
+  //  S63 : « Tobias retire Ionuț de l'équipage à 07 h 13 pendant que Nina
+  //  rouvre la Kontrolle → la cloche du conducteur manquant ne doit pas sonner
+  //  deux fois ». Un même homme sans volant = une seule cloche, quelle que
+  //  soit celle des deux causes qui a frappé la première (règle 19).
+  //
+  //  Elle va au profil `fahrgemeinschaft` — le seul qui puisse remettre un
+  //  conducteur (`fahrerWechseln`) — et à personne d'autre : ni aux
+  //  passagers, ni à celui qui manque. Nommer un transport sans conducteur
+  //  n'est pas accuser quelqu'un.
+  // ------------------------------------------------------------
+  async fahrerAusgefallen(maId, datum, { grund, akteur } = {}) {
+    const tag = String(datum || "").slice(0, 10);
+    if (!maId || !tag) return { fahrten: 0 };
+    const alt = await _fahrgemeinschaften.liste();
+    const lebt = (fg) => fg && fg.status !== "Beendet" && fg.status !== "Abgelehnt";
+    const betroffen = alt.filter((fg) => lebt(fg) && !fg.fahrerFehlt
+      && fg.fahrer && fg.fahrer.maId === maId
+      && String(fg.datum || "").slice(0, 10) === tag);
+    if (!betroffen.length) return { fahrten: 0 };
+    const jetzt = new Date().toISOString();
+    const motiv = clean(grund) || "Schicht nicht durchgeführt";
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((fg) => (betroffen.includes(fg)
+      ? { ...fg, fahrer: { ...(fg.fahrer || {}), maId: null },
+        fahrerAusgefallenId: maId, fahrerFehlt: true,
+        fahrerFehltSeit: jetzt, fahrerFehltGrund: motiv }
+      : fg)) });
+    for (const fg of betroffen)
+      await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrer_entfallen",
+        akteur: akteur || null, ref: fg.id, grund: motiv,
+        vorher: (fg.fahrer && fg.fahrer.name) || maId, nachher: "Fahrer fehlt",
+        details: { mitarbeiterId: maId, datum: fg.datum || null,
+          baustelle: fg.baustelle || null, mitfahrer: (fg.mitfahrer || []).length } });
+    invalidiereAlles();
+    await melde({ id: `fg-fahrer-fehlt:${maId}`, an: "dispo:fahrgemeinschaft",
+      typ: "fahrgemeinschaft_fahrer_fehlt", prioritaet: "wichtig",
+      titel: "Fahrer fehlt — Schicht nicht durchgeführt",
+      text: `${betroffen.length} Fahrgemeinschaft(en) ohne Fahrer: `
+        + betroffen.map((fg) => `${fg.baustelle || "—"} am ${fg.datum || "—"}`).join(" · ")
+        + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
+      ziel: { view: "fahrgemeinschaft" } });
+    return { fahrten: betroffen.length };
+  },
+
+  /** L'inverse : le constat est démenti, l'équipage retrouve son conducteur
+   *  et la cloche part avec le fait qu'elle nommait (n°184). On ne rend que
+   *  ce que CETTE porte a retiré — `fahrerAusgefallenId`. */
+  async fahrerZurueck(maId, datum, { akteur } = {}) {
+    const tag = String(datum || "").slice(0, 10);
+    if (!maId || !tag) return { fahrten: 0 };
+    const alt = await _fahrgemeinschaften.liste();
+    const betroffen = alt.filter((fg) => fg && fg.fahrerFehlt
+      && fg.fahrerAusgefallenId === maId
+      && String(fg.datum || "").slice(0, 10) === tag);
+    if (!betroffen.length) return { fahrten: 0 };
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((fg) => {
+      if (!betroffen.includes(fg)) return fg;
+      const neu = { ...fg, fahrer: { ...(fg.fahrer || {}), maId }, fahrerFehlt: false };
+      delete neu.fahrerAusgefallenId; delete neu.fahrerFehltSeit;
+      delete neu.fahrerFehltGrund;
+      return neu;
+    }) });
+    for (const fg of betroffen)
+      await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrer_zurueck",
+        akteur: akteur || null, ref: fg.id, grund: "Befund zurückgenommen",
+        vorher: "Fahrer fehlt", nachher: (fg.fahrer && fg.fahrer.name) || maId,
+        details: { mitarbeiterId: maId, datum: fg.datum || null,
+          baustelle: fg.baustelle || null } });
+    invalidiereAlles();
+    try { await notificationsRepository.zurueckziehen(`fg-fahrer-fehlt:${maId}`); }
+    catch (e) { console.warn("[fg] Glocke zurückziehen", e); }
+    return { fahrten: betroffen.length };
+  },
+
   /** §11/§15 — statut à la main : Problem (à clarifier) ou Beendet
    *  (Schicht/période passée). Beendet garde la ligne — l'histoire. */
   async statusSetzen(id, status, akteur, grund) {
@@ -977,6 +1131,25 @@ const _fahrgemeinschaften = {
 };
 export const fahrgemeinschaftenRepository =
   seriellesRepository(FAHRGN_KEY, _fahrgemeinschaften, { nurLesen: ["liste"] });
+
+// ------------------------------------------------------------
+//  05.09.2026 · S63 — LA PORTE UNIQUE DU DOMAINE, pour les appelants du
+//  dehors. Le module tient deux registres ; ce n'est pas au constat de la
+//  Durchführung de le savoir. Il dit UN fait — « cet homme n'a pas conduit ce
+//  jour-là » — et le domaine se charge de ses deux magasins et de sa cloche.
+//  (Même forme que ce que la Verwaltung appelle pour `mitarbeiterEntfernt` :
+//  deux portes sérialisées, deux files distinctes, aucun interblocage.)
+// ------------------------------------------------------------
+export async function fahrerAusgefallen(maId, datum, opts = {}) {
+  const a = await fahrgemeinschaftRepository.fahrerAusgefallen(maId, datum, opts);
+  const b = await fahrgemeinschaftenRepository.fahrerAusgefallen(maId, datum, opts);
+  return { fahrten: (a.fahrten || 0) + (b.fahrten || 0) };
+}
+export async function fahrerZurueck(maId, datum, opts = {}) {
+  const a = await fahrgemeinschaftRepository.fahrerZurueck(maId, datum, opts);
+  const b = await fahrgemeinschaftenRepository.fahrerZurueck(maId, datum, opts);
+  return { fahrten: (a.fahrten || 0) + (b.fahrten || 0) };
+}
 
 // ------------------------------------------------------------
 //  §23c — LES REGELN : réglées dans l'app, jamais en dur.

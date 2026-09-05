@@ -101,7 +101,14 @@ describe("C-16 · chaque ligne d'Abteilung est rendue OUVRABLE", () => {
   it("les compteurs de la ligne sont bien ceux de l'Abteilung", () => {
     const html = rendre();
     // lnb : 1 offen · 1 überfällig · 1 kritisch · 1 erledigt.
-    expect(html).toContain('<td class="r mono">1</td>');
+    // 05.09.2026 — la cellule porte désormais le LIBELLÉ DE SA COLONNE
+    // (`data-lbl`) : sous 620 px le tableau devient des cartes nommées
+    // (langue de design premium, §9.2 — cinq colonnes sur 360 px poussaient
+    // la page hors de l'écran). Aucune cellule n'est ajoutée ni déplacée, et
+    // la règle que ce banc porte — le compteur de la ligne est celui de
+    // l'Abteilung, aligné à droite en chiffres tabulaires — est inchangée.
+    expect(html).toMatch(/<td class="r mono" data-lbl="offen">1<\/td>/);
+    expect(html).toMatch(/<td class="r mono" data-lbl="kritisch">1<\/td>/);
   });
 });
 

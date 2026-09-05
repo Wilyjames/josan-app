@@ -9,7 +9,10 @@
 //  marquage à la Zuweisung, alerte Cockpit), absenz.js (bascule « pendeln »
 //  rétroactive), nachweis/vertrag (règles de paie n°64/n°104).
 // ============================================================
-import { isoDay } from "../../lib/dates.js";
+// 05.09.2026 · S36 — `dateLabel` est LE formateur de date de la maison ; le
+// motif de refus du chevauchement nomme sa période avec lui, jamais avec un
+// gabarit maison de plus.
+import { isoDay, dateLabel } from "../../lib/dates.js";
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -376,3 +379,106 @@ export const FREIGABE_ZEICHEN = {
   // se poser. Ce n'est pas la croix du refus.
   entfallen: "⊘",
 };
+
+// ============================================================
+//  05.09.2026 · S36 — UN JOUR NE COMPTE JAMAIS DEUX FOIS.
+//
+//  Terrain S36 (SZENARIEN-100-TERRAIN.md, « Nebenlaeufigkeit : die Freigabe
+//  und die Erfassung in derselben Minute ») : un Urlaub 05-09.10 est deja
+//  approuve pour Adem ; la Verwaltung ouvre la SAISIE BUREAU (n°103) et
+//  saisit LES MEMES JOURS a la main, parce que l'homme a aussi telephone la
+//  veille. Le scenario nomme la regle (« la saisie doit etre refusee, avec un
+//  motif qui nomme la periode conflictuelle ») et sa signature d'echec
+//  (« deux absences pour les memes jours », « genommen a 30 »).
+//
+//  MESURE (voie 2, 05.09) : `telErfassen` ecrivait sans jamais regarder les
+//  Antraege deja poses — la seconde absence naissait, et le compteur ne
+//  s'en apercevait qu'ensuite. C'est la famille du n°191 : la maison SAIT
+//  deja ne pas decompter deux fois le meme jour (`urlaubstageImKrank`,
+//  `belegteTageAusFakten`), mais aucune porte ne posait la question AVANT
+//  l'ecriture. Un compteur qui se rattrape n'est pas un refus : l'ecran
+//  affichait deux lignes pour les memes jours.
+//
+//  Ce que cette porte NE fait PAS, et il faut le lire :
+//   · elle ne compare QUE deux absences DU MEME TYPE. Un Krank qui tombe
+//     dans un Urlaub approuve est un cas LEGITIME de la maison (n°111,
+//     `urlaubstageImKrank` : on previent la Verwaltung, on ne refuse pas) —
+//     le refuser ici desarmerait cette regle-la ;
+//   · une absence tranchee NEGATIVEMENT (abgelehnt, storniert, hinfaellig,
+//     entfallen) n'occupe aucun jour : personne n'est absent ;
+//   · elle ne juge que les JOURS, jamais les heures — une absence est une
+//     journee dans toute la maison (`urlaubstage`, Werktage).
+// ============================================================
+
+/** Les deux types qui occupent des jours dans le calendrier des absences. */
+export const ABWESENHEIT_TYPEN = ["urlaub", "krank"];
+
+/** Deja decide et EN VIGUEUR — les jours sont pris. Le vocabulaire legacy
+ *  (`genehmigt`) et celui du module se rejoignent ici sur un seul mot. */
+const ABW_IN_KRAFT = ["genehmigt"];
+
+/** Encore ouvert : personne n'a tranche, mais les jours sont DEJA demandes —
+ *  saisir les memes a la main fabriquerait le doublon a la premiere
+ *  decision. Les deux vocabulaires (legacy / module) sont nommes ensemble. */
+const ABW_OFFEN = ["eingereicht", "in_pruefung", "beantragt", "pruefung",
+  "rueckfrage", "kollege"];
+
+/**
+ * La premiere absence DU MEME HOMME et DU MEME TYPE dont la periode
+ * chevauche celle qu'on veut ecrire.
+ *   `neu` : { typ, name, von, bis } — la saisie envisagee ;
+ *   `ignoriereId` : la demande qu'on est en train de modifier (jamais son
+ *   propre conflit).
+ * → { id, typ, status, inKraft, von, bis, konfliktVon, konfliktBis } | null
+ * Une absence EN VIGUEUR l'emporte sur une simplement demandee : c'est le
+ * motif le plus fort, et celui que le scenario attend a l'ecran.
+ */
+export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null } = {}) {
+  const typ = String((neu && neu.typ) || "").trim();
+  const wer = String((neu && neu.name) || "").trim().toLowerCase();
+  const von = tag(neu && neu.von);
+  const bis = tag((neu && neu.bis) || (neu && neu.von));
+  if (!ABWESENHEIT_TYPEN.includes(typ) || !wer || !von) return null;
+  let offen = null;
+  for (const a of antraege || []) {
+    if (!a || (ignoriereId != null && a.id === ignoriereId)) continue;
+    if (String(a.typ || "").trim() !== typ) continue;
+    if (String(a.name || "").trim().toLowerCase() !== wer) continue;
+    const aVon = tag(a.von);
+    if (!aVon) continue;
+    const aBis = tag(a.bis || a.von);
+    if (bis < aVon || von > aBis) continue;   // aucun jour en commun
+    const status = String(a.status || "").trim();
+    const inKraft = ABW_IN_KRAFT.includes(status);
+    if (!inKraft && !ABW_OFFEN.includes(status)) continue;
+    const treffer = { id: a.id, typ, status, inKraft, von: aVon, bis: aBis,
+      konfliktVon: von > aVon ? von : aVon,
+      konfliktBis: bis < aBis ? bis : aBis };
+    if (inKraft) return treffer;
+    if (!offen) offen = treffer;
+  }
+  return offen;
+}
+
+/** Le mot du refus — deux phrases fixes, traduisibles telles quelles.
+ *  La PERIODE se pose a cote par l'appelant : un gabarit ne se traduit pas. */
+export const UEBERSCHNEIDUNG_TEXT = {
+  inKraft: "bereits erfasst — ein Tag zählt nie zweimal",
+  offen: "bereits beantragt — ein Tag zählt nie zweimal",
+};
+
+/** La phrase du refus, sans sa periode : `inKraft` ou `offen`. */
+export const ueberschneidungWort = (k) =>
+  k && k.inKraft ? UEBERSCHNEIDUNG_TEXT.inKraft : UEBERSCHNEIDUNG_TEXT.offen;
+
+/** La periode en conflit, ecrite comme la maison ecrit ses dates
+ *  (`dateLabel`) — « 05.10.26–09.10.26 ». Un seul jour ne se repete pas. */
+export function ueberschneidungZeitraum(k) {
+  const v = tag(k && k.konfliktVon), b = tag(k && k.konfliktBis) || v;
+  if (!v) return "";
+  const L = (iso) => {
+    const d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : dateLabel(d);
+  };
+  return v === b ? L(v) : L(v) + "–" + L(b);
+}

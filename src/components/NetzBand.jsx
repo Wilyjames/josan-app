@@ -65,13 +65,25 @@ export default function NetzBand() {
   if (!weg) return null;
 
   return (
+    // 05.09.2026, coquille premium — LA MATIERE, PAS LE MOT. Trois defauts de
+    // forme, aucun de fond : (1) #334155 est un gris FROID etranger a la maison
+    // — l'encre de la maison est rgb(26,39,56) (C.ink), et c'est elle qui teinte
+    // aussi l'ombre ; (2) sur un telephone a encoche, un bandeau colle a top:0
+    // passait SOUS la barre d'etat : le safe-area le pose enfin au bon endroit ;
+    // (3) une ombre a deux couches (contact serre + diffusion) pose l'objet au
+    // lieu de le decouper, et le filet dore le rattache a la barre demo et au
+    // bandeau hors ligne. Les valeurs restent EN LIGNE, et c'est voulu : aucune
+    // feuille de style n'est garantie avant que `App` soit monte.
     <div className="netz-band no-print" role="status" aria-live="polite"
       style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 9800,
-        background: "#334155", color: "#fff", padding: "8px 14px",
+        background: "#1A2738", color: "#fff",
+        padding: "8px 14px", paddingTop: "calc(8px + env(safe-area-inset-top))",
+        borderBottom: "1px solid rgba(194,154,75,.32)",
+        boxShadow: "0 1px 2px rgba(26,39,56,.28), 0 8px 24px rgba(26,39,56,.34)",
         display: "flex", gap: 8, alignItems: "center", justifyContent: "center",
-        flexWrap: "wrap", fontSize: "var(--fs-md, 13px)", lineHeight: 1.4,
+        flexWrap: "wrap", fontSize: "var(--fs-md, 13px)", lineHeight: 1.45,
         fontFamily: "inherit" }}>
-      <b style={{ fontWeight: 900 }}>{tt("Kein Netz")}</b>
+      <b style={{ fontWeight: 900, letterSpacing: ".01em" }}>{tt("Kein Netz")}</b>
       <span>{tt("Du siehst zuletzt geladene Daten.")}</span>
     </div>
   );
