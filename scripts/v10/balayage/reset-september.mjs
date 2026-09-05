@@ -1012,9 +1012,10 @@ export function fusion(aktuell, scheibe) {
 export function messzeugenMarker(mitarbeiter, namen = MESSZEUGEN) {
   const soll = nameSet(namen);
   const fiches = alsListe(mitarbeiter).filter((m) => m && soll.has(norm(m.name)));
-  const tokens = [...new Set(fiches.flatMap((m) => [m.id, m.name]).filter((s) => s && String(s).length >= 4))];
+  // Sans casse : `state:wa` indexe par `<semaine>_<nom en minuscules>`.
+  const tokens = [...new Set(fiches.flatMap((m) => [m.id, m.name]).filter((s) => s && String(s).length >= 4).map((t) => String(t).toLowerCase()))];
   if (!tokens.length) return null;
-  return (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s != null && tokens.some((t) => s.includes(t)); };
+  return (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s != null && tokens.some((t) => s.toLowerCase().includes(t)); };
 }
 
 /** Le nom de la sauvegarde d'une clef : `backup:reset-september:<clef>:<ts>`. */

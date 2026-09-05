@@ -113,8 +113,9 @@ export function zeugenFinden(stammdatenBackup, zeugen = MESSZEUGEN) {
 /** Un texte porte-t-il un témoin ? Par identifiant (sûr) ou par nom (les
  *  noms `P-R01-*` / `T<n>-MA-*` sont uniques dans la base — c'est leur marque). */
 const markerVon = ({ ids, namen }) => {
-  const tokens = [...ids, ...namen].filter((s) => String(s).length >= 4);
-  return (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s != null && tokens.some((t) => s.includes(t)); };
+  // Sans casse : `state:wa` indexe par `<semaine>_<nom en minuscules>` (p-r01-vollzeit).
+  const tokens = [...ids, ...namen].filter((s) => String(s).length >= 4).map((t) => String(t).toLowerCase());
+  return (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s != null && tokens.some((t) => s.toLowerCase().includes(t)); };
 };
 
 // La coupe profonde (`tiefeScheibe`) et la fusion (`fusion`) vivent dans
@@ -197,10 +198,64 @@ export function plan({ backups, aktuell, zeugen = MESSZEUGEN }) {
     const t = alsListe(b.zuordnungen).filter((z) => z && z.mitarbeiterId != null && Z.ids.has(z.mitarbeiterId) && (z.fahrzeugId == null || fz.has(z.fahrzeugId)));
     if (t.length) merke(FUHRPARK_KEY, { ...cur, zuordnungen: fusion(alsListe(cur.zuordnungen), t) }, `zuordnungen +${t.length}`);
   }
-  // ── TOUTES LES AUTRES CLEFS SAUVEGARDÉES — la coupe profonde.
-  const speziell = new Set([STAMMDATEN_KEY, LOHNSAETZE_KEY, VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY, FUHRPARK_KEY]);
+  // ── plan:week:* — LES BLOCS RESTENT À LEUR PLACE. Les clefs `state:ist`,
+  //  `state:anwesen`, `state:psaq`… et les identifiants d'Einsatz que la paie,
+  //  les LN et les Bestätigungen référencent sont POSITIONNELS :
+  //  `${semaine}_${bloc}_${jour}_${personne}` (lib/woche.js l.361). Découper
+  //  la liste des blocs décale tout. Un bloc qui nomme un témoin revient donc
+  //  ENTIER, à son index ; un bloc qui n'en nomme aucun reste une COQUILLE
+  //  (`p: []`, aucune personne) pour tenir la place — jamais ses personnes.
+  const wochen = {};   // tag → Set(index des blocs témoins)
   for (const [clef, b] of Object.entries(backups)) {
-    if (speziell.has(clef)) continue;
+    if (!clef.startsWith("plan:week:")) continue;
+    const w = alsObjekt(b.wert), blocks = alsListe(w.blocks);
+    const bis = new Set(blocks.map((bl, i) => (marker(bl) ? i : -1)).filter((i) => i >= 0));
+    if (!bis.size) continue;
+    if (!(clef in aktuell)) { warnungen.push(`${clef} : sauvegardée mais ABSENTE de la base aujourd'hui — non recréée`); continue; }
+    const tag = clef.slice("plan:week:".length);
+    wochen[tag] = bis;
+    const neuBlocks = blocks.map((bl, i) => (bis.has(i) ? bl : { ...alsObjekt(bl), p: [] }));
+    // Ce que la base porte en plus de la photo (un bloc né depuis) reste, après.
+    const photoText = new Set(blocks.map((bl) => JSON.stringify(bl)));
+    const cur = alsObjekt(aktuell[clef]);
+    for (const bl of alsListe(cur.blocks)) {
+      const s = JSON.stringify(bl);
+      if (photoText.has(s)) continue;
+      // un bloc déjà restauré par une passe DÉCOUPÉE (05.09, 04 h 07) est un
+      // bloc de la photo amputé : il ne compte pas comme neuf
+      if (blocks.some((pb) => pb && bl && pb.id != null && pb.id === bl.id)) continue;
+      if (blocks.some((pb) => JSON.stringify({ ...pb, p: undefined }) === JSON.stringify({ ...bl, p: undefined }))) continue;
+      neuBlocks.push(bl);
+    }
+    merke(clef, { ...w, ...cur, tag: w.tag || cur.tag, monday: w.monday || cur.monday, blocks: neuBlocks },
+      `${bis.size} bloc(s) témoin entier(s) à leur place sur ${blocks.length}, ${blocks.length - bis.size} coquille(s)`);
+  }
+  // ── plan:index — l'ordre de la photo, les semaines que la base porte.
+  if (Object.keys(wochen).length && "plan:index" in aktuell) {
+    const photoIdx = alsListe(backups["plan:index"] && backups["plan:index"].wert).map(String);
+    const cur = alsListe(aktuell["plan:index"]).map(String);
+    const da = new Set([...cur, ...Object.keys(wochen)]);
+    const idx = [...photoIdx.filter((t) => da.has(t)), ...cur.filter((t) => !photoIdx.includes(t))];
+    merke("plan:index", idx, `${idx.length - cur.length} semaine(s) indexée(s) de plus`);
+  }
+  // ── les clefs POSITIONNELLES des semaines restaurées (baustelleCascade.js l.317).
+  for (const k of ["state:ist", "state:anwesen", "state:psaq", "state:wa", "state:erinner", "state:warueck"]) {
+    if (!backups[k] || !(k in aktuell)) continue;
+    const src = alsObjekt(backups[k].wert), tranche = {};
+    for (const [pk, pv] of Object.entries(src)) {
+      const m = pk.match(/^(.+?)_(\d+)_/);
+      if (m && wochen[m[1]] && wochen[m[1]].has(Number(m[2]))) { tranche[pk] = pv; continue; }
+      const tag = Object.keys(wochen).find((t) => pk.startsWith(t + "_"));
+      if (tag && !m && marker(pk)) tranche[pk] = pv;   // clef par NOM (`state:wa` : `<semaine>_<nom>`)
+    }
+    if (Object.keys(tranche).length) merke(k, fusion(alsObjekt(aktuell[k]), tranche), `${Object.keys(tranche).length} entrée(s) positionnelle(s)`);
+  }
+
+  // ── TOUTES LES AUTRES CLEFS SAUVEGARDÉES — la coupe profonde.
+  const speziell = new Set([STAMMDATEN_KEY, LOHNSAETZE_KEY, VERWALTUNG_KEY, PERSONALAKTE_KEY, QUALIS_KEY, FUHRPARK_KEY,
+    "plan:index", "state:ist", "state:anwesen", "state:psaq", "state:wa", "state:erinner", "state:warueck"]);
+  for (const [clef, b] of Object.entries(backups)) {
+    if (speziell.has(clef) || clef.startsWith("plan:week:")) continue;
     if (!(clef in aktuell)) { warnungen.push(`${clef} : sauvegardée mais ABSENTE de la base aujourd'hui — non recréée`); continue; }
     // Un blob (`file:<id>`) ou une vignette (`foto:<id>`) : entier, si un témoin le porte.
     if (clef.startsWith("file:") || clef.startsWith("foto:")) {
@@ -278,9 +333,10 @@ async function schluesselAnlegen(jeton, ref, key, value) {
 
 const main = async () => {
   const a = process.argv.slice(2);
-  const inconnu = a.find((x) => !["--anwenden", "--pruefen"].includes(x));
-  if (inconnu) throw new Error(`drapeau inconnu « ${inconnu} » — cet outil n'accepte que --pruefen (defaut) ou --anwenden`);
+  const inconnu = a.find((x) => !["--anwenden", "--pruefen", "--wochen"].includes(x));
+  if (inconnu) throw new Error(`drapeau inconnu « ${inconnu} » — cet outil n'accepte que --pruefen (defaut), --wochen (lecture : la forme des semaines) ou --anwenden`);
   const anwenden = a.includes("--anwenden");
+  const wochen = a.includes("--wochen");
   const jeton = jetonLesen(), ref = refLesen();
   console.log(`projet ${ref.slice(0, 4)}… · mode ${anwenden ? "--ANWENDEN (la base sera ECRITE)" : "--pruefen (aucune ecriture)"}`);
   console.log("TEMOINS DE MESURE · RESTAURATION — decision de Wilfrid du 05.09.2026 : les 9 reviennent, et restent.");
@@ -304,6 +360,38 @@ const main = async () => {
   } else console.log(`photo complète ${WERKSRESET_KEY} : ABSENTE ou illisible — seules les sauvegardes clef-par-clef servent.`);
   const gelesen = await schluesselLesen(jeton, ref, Object.keys(backups));
   const aktuell = {}; for (const k of Object.keys(backups)) if (gelesen[k]) aktuell[k] = jsonOderNull(gelesen[k].value);
+
+  // --wochen : LECTURE SEULE — la forme des semaines de plan qui nomment un
+  // témoin, et ce qu'elles portent d'autre (les clefs `state:ist` & co sont
+  // POSITIONNELLES, `${semaine}_${kasten}_${jour}_${personne}` — lib/woche.js :
+  // on ne peut pas découper une semaine sans savoir ce qu'on déplace).
+  if (wochen) {
+    const Z = zeugenFinden(backups[STAMMDATEN_KEY] && backups[STAMMDATEN_KEY].wert);
+    const marker = markerVon(Z);
+    for (const [clef, b] of Object.entries(backups)) {
+      if (!clef.startsWith("plan:week:") || !marker(b.wert)) continue;
+      const w = alsObjekt(b.wert);
+      console.log(`\n── ${clef} — champs : ${Object.keys(w).map((k) => `${k}${Array.isArray(w[k]) ? `[${w[k].length}]` : ""}`).join(", ")}`);
+      const listes = Object.entries(w).filter(([, v]) => Array.isArray(v));
+      for (const [f, L] of listes) {
+        L.forEach((e, i) => {
+          const s = JSON.stringify(e);
+          const pers = Object.entries(alsObjekt(e)).filter(([, v]) => Array.isArray(v)).map(([k, v]) => `${k}[${v.length}${v.length ? `, temoins ${v.filter((x) => marker(x)).length}` : ""}]`).join(" ");
+          console.log(`   ${f}[${i}] ${marker(e) ? "TEMOIN" : "      "} ${String(e && (e.name || e.baustelle || e.bs || e.titel || "")).slice(0, 40).padEnd(40)} ${pers}  (${s.length} o)`);
+        });
+      }
+      const tag = clef.slice("plan:week:".length);
+      for (const k of ["state:ist", "state:anwesen", "state:psaq", "state:wa", "state:erinner", "state:warueck"]) {
+        const v = backups[k] && alsObjekt(backups[k].wert);
+        if (!v) continue;
+        const n = Object.keys(v).filter((x) => x.startsWith(tag + "_")).length;
+        if (n) console.log(`   ${k} : ${n} entree(s) positionnelle(s) pour cette semaine, ex. ${Object.keys(v).find((x) => x.startsWith(tag + "_"))}`);
+      }
+    }
+    console.log(`\nplan:index (photo) : ${JSON.stringify(backups["plan:index"] && backups["plan:index"].wert).slice(0, 200)}`);
+    console.log(`plan:index (base)  : ${JSON.stringify(aktuell["plan:index"]).slice(0, 200)}`);
+    return;
+  }
 
   const P = plan({ backups, aktuell });
   console.log(`\n── TEMOINS reconnus dans la sauvegarde des Stammdaten : ${P.zeugen.gefunden.length}/${MESSZEUGEN.length}`);

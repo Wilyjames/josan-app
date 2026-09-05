@@ -25,7 +25,7 @@ const foto = () => ({
   [VERWALTUNG_KEY]: { wert: { maDokumente: [{ id: DOK, maId: MZ, typId: "t1", fileId: "f-mz" }, { id: "dok-echt", maId: ECHT }], urlaubKonto: { [MZ]: { anspruch: 20 }, [ECHT]: { anspruch: 25 } } } },
   [PERSONALAKTE_KEY]: { wert: { dokumente: { [DOK]: { fname: "mz.pdf" }, "dok-echt": { fname: "echt.pdf" } }, medizinischZugriffe: [{ maId: MZ, ts: "2026-08-01" }] } },
   [QUALIS_KEY]: { wert: [{ id: "q1", maId: MZ }, { id: "q2", maId: ECHT }] },
-  "state:ist": { wert: { "2026-08-03": { [MZ]: 8, [ECHT]: 8 } } },
+  "state:lohn": { wert: { "2026-08": { [MZ]: 8, [ECHT]: 8 } } },   // un objet indexé par identifiant
   "state:msgs": { wert: [{ id: "m1", an: MZ }, { id: "m2", an: ECHT }] },
   "state:eventlog": { wert: [{ id: "e1", ts: "2026-08-01T00:00:00Z", ref: MZ }, { id: "e2", ts: "2026-08-02T00:00:00Z", ref: ECHT }] },
   "file:f-mz": { wert: "data:application/pdf;base64,AAA" },
@@ -37,7 +37,7 @@ const heute = () => ({
   [VERWALTUNG_KEY]: { maDokumente: [{ id: "dok-echt", maId: ECHT }], urlaubKonto: { [ECHT]: { anspruch: 25 } } },
   [PERSONALAKTE_KEY]: { dokumente: { "dok-echt": { fname: "echt.pdf" } }, medizinischZugriffe: [] },
   [QUALIS_KEY]: [{ id: "q2", maId: ECHT }],
-  "state:ist": {},
+  "state:lohn": {},
   "state:msgs": [{ id: "m3", an: ECHT }],
   "state:eventlog": [{ id: "e3", ts: "2026-09-05T00:00:00Z", ref: ECHT }],
   "file:f-mz": null,
@@ -61,7 +61,7 @@ describe("zeugen-wiederherstellen · le plan pur", () => {
     expect(Object.keys(neu[PERSONALAKTE_KEY].dokumente).sort()).toEqual(["dok-echt", DOK].sort());
     expect(neu[PERSONALAKTE_KEY].medizinischZugriffe).toEqual([{ maId: MZ, ts: "2026-08-01" }]);
     expect(neu[QUALIS_KEY].map((q) => q.id)).toEqual(["q2", "q1"]);
-    expect(neu["state:ist"]).toEqual({ "2026-08-03": { [MZ]: 8 } });
+    expect(neu["state:lohn"]).toEqual({ "2026-08": { [MZ]: 8 } });
     expect(neu["state:msgs"]).toEqual([{ id: "m3", an: ECHT }, { id: "m1", an: MZ }]);
     // le journal est trié et garde sa fenêtre vive
     expect(neu["state:eventlog"].map((e) => e.id)).toEqual(["e1", "e3"]);
@@ -72,6 +72,31 @@ describe("zeugen-wiederherstellen · le plan pur", () => {
     expect(P.warnungen.some((w) => w.includes("state:jamais-vue"))).toBe(true);
     // et chaque témoin manquant de la sauvegarde est nommé
     expect(P.warnungen.some((w) => w.includes("T4-MA-STORNO"))).toBe(true);
+  });
+
+  it("une semaine de plan revient BLOC PAR BLOC à sa place, avec ses clefs positionnelles et son index", () => {
+    const bloc = (name, p) => ({ name, t: [1, 1, 1, 1, 1, 0, 0], d: [], p, m: [] });
+    const W = "24.08-30.08.26";
+    const backups = {
+      ...foto(),
+      ["plan:week:" + W]: { wert: { tag: W, monday: "2026-08-24", blocks: [
+        bloc("Ludwigshafen Hbf", [{ id: "p-echt", name: "Alain Pierre Nguemnang" }]),   // réel → coquille
+        bloc("P-R01-Gleis", [{ id: "p-mz", name: "P-R01-VOLLZEIT" }]),               // témoin → entier, index 1
+      ] } },
+      "plan:index": { wert: ["03.08-09.08.26", W, "07.09-13.09.26"] },
+      "state:ist": { wert: { [`${W}_1_2_0`]: { st: "ok", von: "08:00", bis: "16:00" }, [`${W}_0_2_0`]: { st: "ok" } } },
+      "state:wa": { wert: { [`${W}_p-r01-vollzeit`]: { x: 1 }, [`${W}_alain`]: { x: 2 } } },
+    };
+    const aktuell = { ...heute(), ["plan:week:" + W]: { tag: W, monday: "2026-08-24", blocks: [] }, "plan:index": ["07.09-13.09.26"], "state:ist": {}, "state:wa": {} };
+    const P = plan({ backups, aktuell });
+    const w = P.neu["plan:week:" + W];
+    expect(w.blocks).toHaveLength(2);
+    expect(w.blocks[0].p).toEqual([]);                                   // la coquille tient la place
+    expect(w.blocks[0].name).toBe("Ludwigshafen Hbf");
+    expect(w.blocks[1].p.map((x) => x.name)).toEqual(["P-R01-VOLLZEIT"]); // le bloc témoin, entier, à l'index 1
+    expect(P.neu["plan:index"]).toEqual([W, "07.09-13.09.26"]);         // l'ordre de la photo
+    expect(P.neu["state:ist"]).toEqual({ [`${W}_1_2_0`]: { st: "ok", von: "08:00", bis: "16:00" } });
+    expect(P.neu["state:wa"]).toEqual({ [`${W}_p-r01-vollzeit`]: { x: 1 } });
   });
 
   it("une seconde passe ne réécrit RIEN (idempotence)", () => {
