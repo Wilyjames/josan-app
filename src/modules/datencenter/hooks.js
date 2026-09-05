@@ -25,6 +25,14 @@ const QUELL_KEYS = ["state:ln", "state:fuelreq", "state:fuhrpark", "state:verwal
   // jointe doit faire apparaître le document ICI sans recharger la page — même
   // exigence que l'Aushang, même clé de source.
   "state:koordination",
+  // 05.09.2026 · DÉCISION 28 : un fichier de paie qui sort doit apparaître ICI
+  // sans recharger la page — et le REMPLACEMENT du fichier d'hier doit se voir
+  // aussitôt, sans quoi le centre montrerait deux pièces pour un seul mois.
+  "state:lohnexporte",
+  // 05.09.2026 · S77 : supprimer un chantier archive ses pièces. Le centre
+  // doit les montrer AUSSITÔT, sans recharger la page — sinon l'écran dit
+  // « les pièces ont disparu » pendant tout le temps où elles sont là.
+  "state:dateien_archiv",
   // 02.09.2026 (agents) : la Zuordnung d'une pièce du personnel porte
   // désormais le NOM de l'homme, lu dans ce blob — un nom corrigé doit donc
   // rafraîchir le centre comme n'importe quelle autre source.

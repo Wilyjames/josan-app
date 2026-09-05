@@ -163,6 +163,20 @@ export function regelGiltAm(r,date){
   const d=revDate(date);const tag=d?isoDay(d):"";
   if(!tag)return false;                       // datée + jour illisible = pas d'argent deviné
   return tag>=ab;}
+/** Le JOUR auquel une porte JUGE ses règles. Un mois (`YYYY-MM`) est jugé à
+ *  son PREMIER jour — c'est déjà l'instant que la paie retient quand elle
+ *  range les euros du mois sous un nom (le premier Einsatz du mois donne son
+ *  numéro à la ligne, `logic.js#berechneLohnMonat`).
+ *
+ *  Le jour est construit en heure LOCALE, jamais par la lecture ISO nue d'un
+ *  moteur : celle-ci pose minuit UTC, et `isoDay` — qui lit l'heure locale,
+ *  n°252 — rendrait alors la VEILLE à l'ouest de Greenwich. Une frontière
+ *  d'argent ne se franchit pas à cause d'un fuseau. */
+export function regelStichtag(x){
+  if(typeof x==="string"){
+    const m=/^\s*(\d{4})-(\d{2})(?:-(\d{2}))?\s*$/.exec(x);
+    if(m)return new Date(+m[1],+m[2]-1,m[3]?+m[3]:1);}
+  return revDate(x);}
 // ------------------------------------------------------------
 //  05.09.2026 (fin de la décision 3) — DEUX VERSIONS D'UNE MÊME RÈGLE NE SE
 //  CUMULENT PAS : LA PLUS RÉCENTE EN VIGUEUR GAGNE.
@@ -280,18 +294,85 @@ export function naechsteFreieLohnart(regeln){
  *  chaque règle PORTE son numéro, donc réordonner ou supprimer ne déplace
  *  plus personne. C'est la clause ④ rendue structurelle, pas promise. */
 export const mitFestenLohnarten=(regeln)=>(regeln||[]).map((r,i)=>({...r,lohnart:lohnartFuerRegel(r,i)}));
-/** Les numéros portés par plus d'une règle. Le champ est SAISISSABLE — le
- *  Steuerberater met ses numéros ; l'écran ne l'en empêche pas, il NOMME
- *  l'ambiguïté (leçon n°287 : un écart se voit, il ne se corrige pas seul). */
+// ------------------------------------------------------------
+//  05.09.2026 · DÉCISION 30 — DEUX VERSIONS DATÉES D'UNE MÊME RÈGLE NE SONT
+//  PAS UN DOUBLON DE NUMÉRO.
+//
+//  « Ne comparer que les règles qui se chevauchent dans le temps : deux
+//  versions datées ne sont pas un doublon ; le jeton ambre ne paraît que si
+//  deux règles actives le même jour portent le même numéro. »
+//  (ENTSCHEIDUNGEN-26-2026-09-05.md, décision 30, sur la décision 3.)
+//
+//  CE QUI SE PASSAIT. La décision 3 a donné à chaque règle son « gültig ab »,
+//  et le geste qu'elle demande est d'AJOUTER une version : le Nachtzuschlag
+//  25 % reste tel quel, une seconde règle du MÊME nom porte 30 % à partir du
+//  01.10. Le Steuerberater veut alors le MÊME numéro de Lohnart sur les deux
+//  — c'est la même ligne de paie, la même colonne de son fichier ; changer de
+//  numéro au 1er octobre serait exactement le n°292 rejoué à la main. Or
+//  cette fonction comparait les numéros de TOUTES les règles à la fois, sans
+//  regarder leurs dates : l'écran plantait son jeton ambre sur les deux
+//  versions, et le seul moyen de le faire taire était de leur donner deux
+//  numéros différents — c'est-à-dire de casser le fichier du Steuerberater.
+//
+//  LA RÈGLE. Un numéro n'est disputé que s'il est porté par deux règles EN
+//  VIGUEUR LE MÊME JOUR. « En vigueur » est déjà défini une fois pour toutes
+//  par la décision 3 (`zuschlagAusserKraftAm`) : active, déjà entrée en
+//  vigueur, et sans version plus récente du même nom. Deux versions datées se
+//  relaient donc sans jamais se croiser ; deux règles sans date se croisent
+//  toujours (elles valent depuis toujours) et se disputent leur numéro comme
+//  avant.
+//
+//  POURQUOI QUELQUES JOURS SUFFISENT à répondre pour tout le calendrier :
+//  l'ensemble en vigueur ne change qu'aux dates d'effet posées. Entre deux
+//  d'entre elles il est CONSTANT. On interroge donc le temps d'avant toute
+//  date, puis chaque « gültig ab » — et on a vu tous les chevauchements
+//  possibles, sans balayer un seul jour de plus.
+// ------------------------------------------------------------
+/** Les numéros portés par plus d'une règle EN VIGUEUR LE MÊME JOUR. Le champ
+ *  est SAISISSABLE — le Steuerberater met ses numéros ; l'écran ne l'en
+ *  empêche pas, il NOMME l'ambiguïté (leçon n°287 : un écart se voit, il ne
+ *  se corrige pas seul). Rend aussi les INDEX en cause : l'écran ne marque
+ *  que les règles qui se disputent vraiment le numéro, pas toutes celles qui
+ *  le portent — une version relayée n'est la rivale de personne. */
 export function lohnartKollisionen(regeln){
-  const par={};
-  (regeln||[]).forEach((r,i)=>{const n=lohnartFuerRegel(r,i);(par[n]||(par[n]=[])).push((r&&r.name)||"—");});
-  return Object.entries(par).filter(([,ns])=>ns.length>1).map(([n,ns])=>({lohnart:+n,namen:ns}));}
+  const alle=Array.isArray(regeln)?regeln:[];
+  // Les jours où la composition peut changer : d'abord AVANT toute date
+  // d'effet — un jour illisible ne met en vigueur aucune règle datée
+  // (`regelGiltAm`), ce qui est exactement le temps d'avant la première ;
+  // ensuite chaque « gültig ab » posé.
+  const tage=[null];const gesehen=new Set();
+  alle.forEach((r)=>{const ab=gueltigAbVon(r);
+    if(ab&&!gesehen.has(ab)){gesehen.add(ab);tage.push(regelStichtag(ab));}});
+  const streit=new Map();
+  for(const tag of tage){
+    const ausserKraft=zuschlagAusserKraftAm(alle,tag);
+    const par=new Map();
+    alle.forEach((r,i)=>{
+      if(!r||!r.aktiv||ausserKraft.has(i))return;
+      const n=lohnartFuerRegel(r,i);
+      if(!par.has(n))par.set(n,[]);
+      par.get(n).push(i);});
+    par.forEach((idx,n)=>{
+      if(idx.length<2)return;
+      if(!streit.has(n))streit.set(n,new Set());
+      const s=streit.get(n);idx.forEach((i)=>s.add(i));});}
+  return [...streit.keys()].sort((a,b)=>a-b).map((n)=>{
+    const indizes=[...streit.get(n)].sort((a,b)=>a-b);
+    return {lohnart:n,namen:indizes.map((i)=>(alle[i]&&alle[i].name)||"—"),indizes};});}
 /** La porte des exports : le numéro d'un Zuschlag DÉJÀ agrégé, retrouvé par
- *  le nom que sa règle lui a donné. Rend `null` si aucune règle ne le porte —
- *  on ne fabrique pas un numéro qui appartient peut-être à un autre. */
-export function lohnartFuerZuschlagName(sd,name){
+ *  le nom que sa règle lui a donné — celui de la version EN VIGUEUR à la date
+ *  demandée (décision 30 ; sans date, la première qui porte ce nom, comme
+ *  avant le champ « gültig ab »). Si aucune version n'est en vigueur ce
+ *  jour-là, le repli reste à l'intérieur du MÊME nom : c'est le numéro de ce
+ *  Zuschlag-là, jamais celui d'un autre. Rend `null` si aucune règle ne porte
+ *  le nom — on ne fabrique pas un numéro qui appartient peut-être à un autre. */
+export function lohnartFuerZuschlagName(sd,name,date){
   const rs=(((sd&&sd.zuschlaege)||ZUSCHLAG_DEF).regeln)||[];
+  const stichtag=date==null?null:regelStichtag(date);
+  if(stichtag){
+    const ausserKraft=zuschlagAusserKraftAm(rs,stichtag);
+    const k=rs.findIndex((r,x)=>r&&r.name===name&&r.aktiv&&!ausserKraft.has(x));
+    if(k>=0)return lohnartFuerRegel(rs[k],k);}
   const i=rs.findIndex((r)=>r&&r.name===name);
   return i<0?null:lohnartFuerRegel(rs[i],i);}
 // ============================================================

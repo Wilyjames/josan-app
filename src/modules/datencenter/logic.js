@@ -240,7 +240,13 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   anschlaege = [],
   // 05.09.2026 (09 h 05), ordre de Wilfrid — `state:koordination`.berichte :
   // les rapports remontés, pour LEUR pièce jointe (§ 12).
-  berichte = [] } = {}) {
+  berichte = [],
+  // 05.09.2026 · DÉCISION 28 — `state:lohnexporte`.items : les fichiers de paie
+  // DÉJÀ SORTIS de la maison, pour leur pièce (§ 13).
+  lohnExporte = [],
+  // 05.09.2026 · S77 — `state:dateien_archiv` : les pièces d'un chantier
+  // SUPPRIMÉ, que plus aucune source ne porte (§ 14).
+  archivierte = [] } = {}) {
   const out = [];
   const wochenTitel = (tag, bi) => {
     const w = (weeks || []).find((x) => x && x.tag === tag);
@@ -590,6 +596,92 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
         startStatus: stand,
       }));
     }
+  }
+
+  // ------------------------------------------------------------
+  //  (13) LOHN-EXPORTE — LES FICHIERS DE PAIE DÉJÀ SORTIS (décision 28 du
+  //  05.09.2026, 16 h, sur S14 : « chaque export s'enregistre comme pièce
+  //  (mois, type, auteur, horodatage, empreinte) dans le Datencenter ; un
+  //  second export du même mois remplace le premier et le dit »).
+  //
+  //  CE QUI ENTRE ICI N'EST PAS UN FICHIER, C'EST SA PIÈCE. Le DATEV part sur
+  //  le disque de celui qui clique ; l'app n'en a jamais eu un octet. La pièce
+  //  n'a donc pas de `dateiId` — l'écran le sait déjà dire (« Zu diesem
+  //  Eintrag ist keine Datei hinterlegt »), et c'est précisément pourquoi la
+  //  décision demande une EMPREINTE : elle répond à la seule question qu'on
+  //  posera en novembre, « ce DATEV, est-ce bien celui d'après la correction ? ».
+  //
+  //  CATÉGORIE `lohn` : un fichier de paie est une pièce de paie. Elle est
+  //  VERTRAULICH depuis toujours (logic.js, `VERTRAULICH`) et n'appartient
+  //  qu'au service de la paie — exactement le classement voulu. Aucune
+  //  catégorie neuve : la maison n'en gagne pas une par décision.
+  //
+  //  LE STATUT DE DÉPART EST DÉDUIT DE LA SOURCE, jamais recopié dans le
+  //  sidecar de suivi (même règle que le Bericht, § 12) : la pièce qui vaut
+  //  arrive `bearbeitet` — elle est sortie, il n'y a rien à en faire —, celle
+  //  qu'un second export a remplacée arrive `archiviert`. Un export n'est pas
+  //  une tâche : il ne doit gonfler ni le badge ni le compte des « offen ».
+  //
+  //  ET RIEN N'EST DÉTRUIT : la pièce remplacée reste ici, avec sa date et son
+  //  empreinte. C'est le sens du mot de la décision — « archivée, jamais
+  //  détruite », comme l'Aushang (§ 11) et le Bericht (§ 12).
+  // ------------------------------------------------------------
+  for (const e of Array.isArray(lohnExporte) ? lohnExporte : []) {
+    if (!e || !e.id) continue;
+    const abgeloest = e.status === "archiviert";
+    out.push(dok({
+      id: "lohnexport:" + e.id,
+      name: clean(e.datei) || [clean(e.typ) || "Datei", clean(e.monat), clean(e.mitarbeiter)]
+        .filter(Boolean).join(" "),
+      kategorie: "lohn",
+      // L'ORIGINE que la décision nomme, puis le mois et le type : c'est la
+      // colonne « Zuordnung », celle par laquelle on retrouve une pièce.
+      bezug: [clean(e.herkunft) || "Lohn-Export", clean(e.monat), clean(e.typ),
+        clean(e.mitarbeiter)].filter(Boolean).join(" · "),
+      datum: e.ts, wer: e.akteur || "",
+      herkunft: { view: "lohn", id: e.id },
+      startStatus: abgeloest ? "archiviert" : "bearbeitet",
+    }));
+  }
+
+  // ------------------------------------------------------------
+  //  (14) LES PIÈCES D'UNE BAUSTELLE DISPARUE — S77 (« Wenn eine Baustelle
+  //  verschwindet »), décision du 05.09.2026 (16 h) : « les pièces d'un
+  //  chantier supprimé passent `archiviert` au Datencenter ».
+  //
+  //  POURQUOI UNE SOURCE DE PLUS. Les treize autres § lisent un magasin
+  //  VIVANT. Ici la source est morte : le Kasten a été supprimé, son Postfach
+  //  avec, et son LN et sa Zuordnung de Rechnung ne sont plus dans
+  //  `state:ln` / `state:rechnungzuordnung`. Le centre n'a donc plus rien à
+  //  agréger — alors que le tableau d'impact de S77 attend « 8 entrées,
+  //  statut `archiviert`, originaux intacts » et range « les pièces classées
+  //  disparaissent avec le chantier » parmi ses signatures d'échec. La
+  //  cascade ne détruit plus ces pièces : elle les remet à `dateien`, qui les
+  //  garde (`state:dateien_archiv`) ; ce § les rend au centre.
+  //
+  //  CE QUI N'EST PAS ICI : la pièce dont la SOURCE A SURVÉCU. Un Tankbeleg
+  //  vit dans `state:fuelreq`, que la cascade ne purge pas — le § (2) le
+  //  montre déjà, sous son id d'origine, avec le statut `archiviert` que la
+  //  cascade a posé sur son suivi. Le reprendre ici le compterait DEUX fois :
+  //  neuf pièces pour huit, et deux lignes pour un seul fichier. C'est ce que
+  //  dit `quelleBleibt` — l'archive porte son origine, pas son doublon.
+  //
+  //  L'ORIGINE EST LE SUJET du scénario (« gardent leur origine ») : elle est
+  //  dans `bezug` (le chantier disparu, lisible dans la colonne Zuordnung) et
+  //  dans `herkunft` (la vue et la clef de la source d'où la pièce venait).
+  //  Le statut de DÉPART est `archiviert` : même si le sidecar de suivi était
+  //  perdu, une pièce archivée ne redeviendrait pas du travail à faire.
+  // ------------------------------------------------------------
+  for (const a of Array.isArray(archivierte) ? archivierte : []) {
+    if (!a || !a.id || a.quelleBleibt) continue;
+    out.push(dok({
+      id: a.dokId || a.id, dateiId: a.dateiId,
+      name: a.name, kategorie: a.kategorie || "sonstige",
+      bezug: a.bezug || a.entfalleneBaustelle || "",
+      datum: a.datum, wer: a.wer || "",
+      herkunft: a.herkunft || null,
+      startStatus: "archiviert",
+    }));
   }
 
   return out;

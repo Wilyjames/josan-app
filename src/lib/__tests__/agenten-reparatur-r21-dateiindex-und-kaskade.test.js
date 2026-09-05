@@ -148,15 +148,33 @@ describe("② l'index ILLISIBLE se dit — un depot ne s'annonce reussi que si s
 });
 
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  05.09.2026 · S77 — CE DESCRIBE SE RESSERRE, IL NE SE DESARME PAS.
+//
+//  Il mesurait sa loi (« l'index perd sa ligne quand le binaire part ») sur
+//  une PHOTO DE CHANTIER. Or la decision de Wilfrid du 05.09 (16 h) sur S77
+//  — « les pieces d'un chantier supprime passent `archiviert` au
+//  Datencenter » — retire justement la photo de la liste des choses qu'une
+//  cascade detruit : le tableau d'impact du scenario ecrit « 8 pieces
+//  lisibles, NON DETRUITES » et « originaux intacts », et range « les pieces
+//  classees disparaissent avec le chantier » parmi ses signatures d'echec.
+//
+//  La loi de CE describe n'a pas bouge d'un mot ; seul son porteur change.
+//  Elle se mesure desormais sur une piece jointe qui n'est PAS un document du
+//  Postfach — l'annexe d'un Antrag qui nomme le chantier — et qui part donc
+//  comme avant, binaire ET ligne. La photo, elle, prend sa place au ④ : meme
+//  cascade, meme index, la loi lue par l'autre bout (rien ne part, donc rien
+//  ne se retire, et l'archive est le lecteur qui reclame le fichier).
+// ------------------------------------------------------------
 describe("③ la cascade emporte les lignes d'index AVEC les binaires, et le TRACE", () => {
+  const antrag = (id, fileId, baustelle) => ({ id, fileId, baustelle, typ: "sonstiges" });
+
   it("la ligne du chantier supprime part ; celle du voisin reste", async () => {
     const weeks = [mkWeek("Kaiserslautern Hbf", "Mannheim Rbf")];
     await saveFile("a", blob("a"));
     await saveFile("b", blob("b"));
-    await sSet("state:baustellenfotos", {
-      [`${TAG}|0`]: [{ id: "foto-a", fileId: "a", name: "Kaiserslautern" }],
-      [`${TAG}|1`]: [{ id: "foto-b", fileId: "b", name: "Mannheim" }],
-    });
+    await sSet("state:antraege", [antrag("an-a", "a", "Kaiserslautern Hbf"),
+      antrag("an-b", "b", "Mannheim Rbf")]);
     const plan = baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 });
     const audit = await baustelleSidecarsLoeschen(plan, { wer: "Sarah Kim" });
     expect(await sGet(FILEINDEX_KEY, [])).toEqual(["b"]);
@@ -170,13 +188,11 @@ describe("③ la cascade emporte les lignes d'index AVEC les binaires, et le TRA
     const weeks = [mkWeek("Kaiserslautern Hbf", "Mannheim Rbf")];
     await saveFile("a", blob("a"));
     await saveFile("b", blob("b"));
-    await sSet("state:baustellenfotos", {
-      [`${TAG}|0`]: [{ id: "foto-a", fileId: "a" }],
-      [`${TAG}|1`]: [{ id: "foto-b", fileId: "b" }],
-    });
+    await sSet("state:antraege", [antrag("an-a", "a", "Kaiserslautern Hbf"),
+      antrag("an-b", "b", "Mannheim Rbf")]);
     await baustelleSidecarsLoeschen(baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 }), { wer: "Sarah Kim" });
     const idx = await sGet(FILEINDEX_KEY, []);
-    const nochGelesen = Object.values(await sGet("state:baustellenfotos", {})).flat().map((f) => f.fileId);
+    const nochGelesen = (await sGet("state:antraege", [])).map((a) => a.fileId);
     expect(verwaisteDateien(idx, nochGelesen).verwaist).toEqual([]);
     const befund = await fileindexZeilenPruefen();
     expect(befund.stimmt, befund.text).toBe(true);
@@ -185,13 +201,42 @@ describe("③ la cascade emporte les lignes d'index AVEC les binaires, et le TRA
   it("l'acte se TRACE : l'audit et le Verlauf comptent les lignes retirees", async () => {
     const weeks = [mkWeek("Kaiserslautern Hbf", "Mannheim Rbf")];
     await saveFile("a", blob("a"));
-    await sSet("state:baustellenfotos", { [`${TAG}|0`]: [{ id: "foto-a", fileId: "a" }] });
+    await sSet("state:antraege", [antrag("an-a", "a", "Kaiserslautern Hbf")]);
     await baustelleSidecarsLoeschen(baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 }), { wer: "Sarah Kim" });
     const audit = await sGet("state:baustelle_delete_audit", []);
     expect(audit[audit.length - 1].indexzeilen).toBe(1);
     const spur = (await sGet(EVENTLOG_KEY, [])).find((e) => e && e.aktion === "baustelle_geloescht");
     expect(spur.details.indexzeilen, "une suppression muette d'index serait la faute qu'on repare").toBe(1);
     expect(spur.akteur).toBe("Sarah Kim");
+  });
+
+  it("④ S77 · la PIECE du Postfach, elle, ne part pas : rien a retirer de l'index", async () => {
+    // La MEME cascade, le MEME index, la loi lue par l'autre bout. Une photo
+    // de terrain est une PIECE — la preuve sur laquelle se regle un litige de
+    // Nachtrag : elle est archivee, pas detruite. Il n'y a donc aucune ligne
+    // a retirer, et les compteurs le disent au lieu de le taire.
+    const weeks = [mkWeek("Kaiserslautern Hbf", "Mannheim Rbf")];
+    await saveFile("a", blob("a"));
+    await saveFile("b", blob("b"));
+    await sSet("state:baustellenfotos", {
+      [`${TAG}|0`]: [{ id: "foto-a", fileId: "a", name: "Kaiserslautern" }],
+      [`${TAG}|1`]: [{ id: "foto-b", fileId: "b", name: "Mannheim" }],
+    });
+    const audit = await baustelleSidecarsLoeschen(
+      baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 }), { wer: "Sarah Kim" });
+    const idx = await sGet(FILEINDEX_KEY, []);
+    expect(idx.slice().sort(), "les deux lignes tiennent").toEqual(["a", "b"]);
+    expect((await sGet("file:a", null)).data, "l'original est intact").toBeTruthy();
+    expect(audit.dateien).toBe(0);
+    expect(audit.indexzeilen).toBe(0);
+    expect(audit.archiviert, "une piece archivee, zero detruite").toBe(1);
+    // L'invariant tient dans les deux sens : l'ARCHIVE est le lecteur qui
+    // reclame le fichier que le Postfach ne porte plus.
+    const archiv = await sGet("state:dateien_archiv", {});
+    const nochGelesen = [...Object.values(await sGet("state:baustellenfotos", {})).flat().map((f) => f.fileId),
+      ...Object.values(archiv).map((x) => x.dateiId)];
+    expect(verwaisteDateien(idx, nochGelesen).verwaist).toEqual([]);
+    expect((await fileindexZeilenPruefen()).stimmt).toBe(true);
   });
 
   it("une cascade sans aucun fichier ne touche pas l'index, et ne raconte pas de suppression", async () => {
@@ -220,7 +265,10 @@ describe("③ la cascade emporte les lignes d'index AVEC les binaires, et le TRA
   it("un depot LANCE PENDANT la cascade ne perd ni sa ligne ni celle du voisin", async () => {
     const weeks = [mkWeek("Kaiserslautern Hbf", "Mannheim Rbf")];
     await saveFile("a", blob("a"));
-    await sSet("state:baustellenfotos", { [`${TAG}|0`]: [{ id: "foto-a", fileId: "a" }] });
+    // S77 : le porteur est une piece jointe d'Antrag, pas une photo — une
+    // photo est ARCHIVEE et sa ligne resterait, ce qui ne mesurerait plus la
+    // concurrence entre un depot et un RETRAIT de ligne.
+    await sSet("state:antraege", [{ id: "an-a", fileId: "a", baustelle: "Kaiserslautern Hbf" }]);
     const plan = baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 });
     await Promise.all([
       baustelleSidecarsLoeschen(plan, { wer: "Sarah Kim" }),

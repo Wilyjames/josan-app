@@ -47,6 +47,13 @@ vi.mock("../storage.js", async (orig) => {
 const { MEM, sGet, sSet, setDemo } = await import("../storage.js");
 const { baustellenLoeschplan, baustelleSidecarsLoeschen, BAUSTELLE_DELETE_AUDIT_KEY } = await import("../baustelleCascade.js");
 const { EVENTLOG_KEY } = await import("../verlauf.js");
+// 05.09.2026, S33 bord (2) — LE JOURNAL DE CASCADE REJOINT LA MEME FAMILLE que
+// l'audit et l'eventlog : ce sont les ecritures de COMPTE RENDU, jamais celles
+// du LOT. `geschrieben` compte les magasins metier partis sur le reseau ; le
+// journal d'intention (une ecriture avant la premiere branche, une par branche,
+// une a la fermeture) n'en est pas un. Le banc ne se desarme pas : il continue
+// d'exiger l'egalite EXACTE, sur la meme definition qu'avant.
+const { KASKADE_JOURNAL_KEY } = await import("../kaskade-journal.js");
 
 const block = (titel) => ({ titles: [titel, "", "", "", "", "", ""], days: [{ anr: "A-1" }], pers: [], mat: [] });
 const NOM = "P-K28-OK-WEG";
@@ -91,7 +98,7 @@ describe("R08 K-1690 — la suppression ne demande plus la permission d'ecrire c
     expect(eintrag.geschrieben, "moins de magasins partis que traverses")
       .toBeLessThan(eintrag.bereiche);
     expect(eintrag.geschrieben).toBe(APPELE.filter((k) => k !== BAUSTELLE_DELETE_AUDIT_KEY
-      && k !== EVENTLOG_KEY && !k.startsWith("file:")).length);
+      && k !== EVENTLOG_KEY && k !== KASKADE_JOURNAL_KEY && !k.startsWith("file:")).length);
   });
 
   it("③ le journal dit « geloescht », plus « teilweise » — garde n158 sur l'acte complet", async () => {

@@ -16,7 +16,10 @@
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
-import { logEreignis } from "../../lib/verlauf.js";
+// 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
+// dans le même journal que le chantier et par le même compteur, à un canal
+// près (`exportKanal`). Une seule autorité pour un compte de fichiers.
+import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
@@ -25,6 +28,10 @@ import { isoDay } from "../../lib/dates.js";
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
+// DÉCISION 29 : le compteur de fichiers et le texte de la cloche vivent chez
+// la clôture du chantier — le bureau les EMPRUNTE avec son canal, il n'en
+// écrit pas une seconde version. Deux comptes, une seule arithmétique.
+import { exportZaehler, abschlussMeldungText } from "../abschluss/repository.js";
 // 04.09.2026 — le verrou de la Freigabe par salarié : voir `eintragen`.
 import { lohnRepository } from "./repository.js";
 // Q14 — « Le verrou du Büro se pose sans aucun contrôle de droit »
@@ -511,6 +518,43 @@ const _roh = {
       nachher: JSON.stringify({ personen: foto.lohn.mitarbeiter, stunden: foto.lohn.stunden, betrag: foto.lohn.betrag }),
       details: { personen: foto.lohn.mitarbeiter, stunden: foto.lohn.stunden,
         betrag: foto.lohn.betrag, unlesbar: foto.lohn.unlesbar } });
+    // ============================================================
+    //  05.09.2026 (16 h) · DÉCISION 29 — LA CLÔTURE DU BUREAU A SA CLOCHE.
+    //
+    //  « Deux cloches séparées : une à la clôture chantier, une à la clôture
+    //  Büro, chacune avec son compte. Aucune fusion, aucun geste lié. »
+    //
+    //  MÊME FORME que la cloche du chantier (abschluss/repository.js, décision
+    //  10) — mêmes destinataires nommés par Wilfrid, même texte
+    //  (`abschlussMeldungText`), même règle : le compte non lu se TAIT, il ne
+    //  dit pas zéro. Et MÊME COMPTEUR, à un canal près : ici les fichiers du
+    //  BUREAU, là ceux du chantier.
+    //
+    //  AUCUN GESTE LIÉ : fermer le mois du bureau ne ferme pas le mois du
+    //  chantier et ne touche pas son avis. C'est pourquoi l'identifiant porte
+    //  son canal en toutes lettres — les deux cloches d'un même mois vivent
+    //  côte à côte, et un rejeu de CE geste-ci remplace CET avis-ci, jamais
+    //  l'autre.
+    //
+    //  ET ELLE NE PEUT PAS RETENIR LA CLÔTURE : le mois est déjà écrit
+    //  au-dessus. Un magasin de notifications plein ne défait pas un verrou.
+    // ============================================================
+    let dateien = null;
+    try { dateien = exportZaehler(await verlaufListe("lohn"), monat, "buero"); }
+    catch { /* journal illisible : on se tait sur le compte, on sonne quand même */ }
+    const personen = (foto && foto.lohn && foto.lohn.mitarbeiter != null)
+      ? foto.lohn.mitarbeiter : null;
+    const meldung = abschlussMeldungText(dateien, personen);
+    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+      try {
+        await notificationsRepository.sende({
+          an, typ: "buero_monat_geschlossen", prioritaet: "wichtig",
+          id: `buero-monat-geschlossen:${monat}:${an}`,
+          titel: `${tt("Büromonat geschlossen")} — ${monat}`,
+          text: meldung, ziel: { view: "lohn" },
+        });
+      } catch (e) { console.warn("[buero] Meldung", e); }
+    }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return rec;
   },

@@ -113,16 +113,52 @@ const uid = () =>
 //  mois de se fermer. Le compte non lu vaut « on n'a pas regardé » — la cloche
 //  se tait alors sur ce qu'elle ne sait pas, elle ne dit pas zéro.
 // ============================================================
+// ============================================================
+//  05.09.2026 (16 h) · DÉCISION 29 — DEUX CLÔTURES, DEUX CLOCHES, DEUX
+//  COMPTES. AUCUNE FUSION.
+//
+//  « La cloche de clôture compte 7 personnes, le Büro a sa propre clôture —
+//  S14 / décision 10 : Deux cloches séparées : une à la clôture chantier, une
+//  à la clôture Büro, chacune avec son compte. Aucune fusion, aucun geste
+//  lié. » (ENTSCHEIDUNGEN-26-2026-09-05.md, décision 29.)
+//
+//  CE QUI CLOCHAIT. Le chantier et le bureau sont deux paies séparées depuis
+//  le n°143 (« Baustelle und Büro werden GETRENNT gerechnet », deux exports
+//  DATEV, deux verrous de mois). Leur unique cloche, elle, comptait TOUT :
+//  `exportZaehler` ne regardait que le mois, si bien qu'un DATEV du Büro de
+//  septembre gonflait le « 2 Dateien » annoncé à la clôture du CHANTIER — et
+//  la clôture du Büro, elle, ne sonnait pas du tout. Un chiffre qui mélange
+//  deux paies ne se recoupe avec aucune des deux.
+//
+//  LE CANAL SE LIT SUR LA PIÈCE, PAS SUR UN SECOND REGISTRE. Le témoin du
+//  n°378 nomme déjà son module (`ref.modul`) : « Büro-Stunden » pour la porte
+//  du bureau, « Lohn-Monat » pour les quatre portes du chantier. Une ligne
+//  sans module — le journal est append-only, celles d'avant n'en portent pas —
+//  compte pour le CHANTIER : c'est là qu'elles ont été écrites.
+// ============================================================
+/** Les deux canaux de paie de la maison (n°143). */
+export const EXPORT_KANAELE = ["baustelle", "buero"];
+
+/** À quelle paie appartient une pièce du journal — d'après le module qu'elle
+ *  nomme elle-même. */
+export function exportKanal(ref) {
+  return /b(?:ü|ue)ro/i.test(String((ref && ref.modul) || "")) ? "buero" : "baustelle";
+}
+
 /** Combien de fichiers de paie de CE mois sont déjà sortis, d'après le
- *  journal. `verlauf` = les entrées du domaine « lohn ». */
-export function exportZaehler(verlauf, monat) {
+ *  journal. `verlauf` = les entrées du domaine « lohn ».
+ *  `kanal` (décision 29) : « baustelle » ou « buero » — absent, on compte les
+ *  deux, et c'est ce que faisait cette porte avant la décision. */
+export function exportZaehler(verlauf, monat, kanal = null) {
   const m = String(monat || "").trim();
   if (!m) return 0;
+  const k = kanal == null ? null : String(kanal);
   return (Array.isArray(verlauf) ? verlauf : []).filter((e) => e
     // n°378 : le code s'écrit `export_<art>` ; les lignes d'avant le 03.09
     // portent encore « export <art> », et elles comptent tout autant.
     && /^export[_ ]/.test(String(e.aktion || ""))
-    && e.ref && String(e.ref.monat || "").trim() === m).length;
+    && e.ref && String(e.ref.monat || "").trim() === m
+    && (k == null || exportKanal(e.ref) === k)).length;
 }
 
 /** Le texte de la cloche : « 2 Dateien · 7 Personen ». Chaque moitié ne
@@ -209,8 +245,14 @@ const kv = {
     // DÉCISION 10 — la cloche, ici et seulement ici. Deux destinataires nommés
     // par Wilfrid ; deux ids déterministes, pour qu'un mois refermé remplace
     // son avis au lieu d'en empiler un second.
+    // DÉCISION 29 — et ce sont les fichiers du CHANTIER qu'elle compte. La
+    // clôture du Büro a la sienne (lohn/buero.js#monatSchliessen), avec son
+    // propre compte et son propre identifiant : aucune fusion, aucun geste
+    // lié. L'identifiant porte déjà son canal (`lohn-monat-geschlossen:…`),
+    // celui du bureau porte le sien — un rejeu ne peut donc sonner deux fois,
+    // et les deux cloches ne peuvent pas s'écraser l'une l'autre.
     let dateien = null;
-    try { dateien = exportZaehler(await verlaufListe("lohn"), monat); }
+    try { dateien = exportZaehler(await verlaufListe("lohn"), monat, "baustelle"); }
     catch { /* journal illisible : on se tait sur le compte, on sonne quand même */ }
     const personen = (neu.schnappschuss && neu.schnappschuss.lohn
       && neu.schnappschuss.lohn.mitarbeiter != null)

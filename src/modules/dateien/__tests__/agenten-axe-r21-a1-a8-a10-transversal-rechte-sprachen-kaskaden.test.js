@@ -323,17 +323,31 @@ describe("A10 · orphelins et cascades", () => {
     expect(baustelleAusKey(restWeeks, `${TAG}|0`).title).toBe("Mannheim Rbf");
   });
 
-  it("REPARE · la cascade emporte les binaires ET leurs lignes d'index, et le TRACE", async () => {
+  it("REPARE · la cascade ARCHIVE la piece du chantier supprime, elle ne la detruit plus — et le TRACE", async () => {
     // 03.09.2026, R21 A10 (defaut ③) — REPARE. A 15 h, la cascade mettait
     // bien `file:<id>` a null pour les fichiers du chantier supprime, mais ne
     // touchait JAMAIS `state:fileindex` : les lignes restaient — « ligne sans
     // fichier », l'autre moitie de l'invariant §IV. Elles partaient a chaque
     // Backup et faisaient echouer la restauration, qui ne passe QUE par
-    // l'index (lib/backup.js l.189).
-    // LA DECISION (recommandation R21, TEST 98 : comme pour les photos) : les
-    // lignes du chantier supprime PARTENT avec leurs binaires, et le nombre
-    // retire est TRACE — a l'audit (`indexzeilen`) et au Verlauf. Une
-    // suppression muette d'index serait la faute qu'on repare.
+    // l'index (lib/backup.js l.189). LA DECISION D'ALORS (recommandation R21,
+    // TEST 98) : les lignes partent AVEC leurs binaires, et le nombre retire
+    // est trace.
+    //
+    // 05.09.2026 — CE BANC SE RESSERRE, IL NE SE DESARME PAS. La decision de
+    // Wilfrid du 05.09 (16 h) sur S77 (« Wenn eine Baustelle verschwindet »)
+    // tranche la question que ce banc-ci ne posait pas : « les pieces d'un
+    // chantier supprime passent `archiviert` au Datencenter ». Le tableau
+    // d'impact du scenario l'ecrit deux fois — « 8 pieces lisibles, NON
+    // DETRUITES » (Postfach) et « 8 entrees, statut `archiviert`, ORIGINAUX
+    // INTACTS » (Datencenter) — et range « les pieces classees disparaissent
+    // avec le chantier » parmi ses signatures d'echec.
+    // Une photo de terrain n'est donc plus un binaire qu'on emporte : c'est
+    // une PIECE, et elle est archivee. L'invariant §IV, lui, n'a pas bouge
+    // d'un pouce — il est simplement tenu par l'AUTRE cote : la ligne reste
+    // parce que le fichier reste, et l'archive est son lecteur.
+    // Ce que le banc mesure maintenant, plus etroitement qu'avant : ① rien
+    // n'est detruit, ② les compteurs disent ZERO destruction et UNE archive,
+    // ③ l'invariant tient dans les deux sens, ④ le voisin ne bouge pas.
     const weeks = [mkWeek3()];
     await saveFile("a", { name: "a.jpg", type: "image/jpeg", data: "data:x,a" });
     await saveFile("b", { name: "b.jpg", type: "image/jpeg", data: "data:x,b" });
@@ -344,19 +358,31 @@ describe("A10 · orphelins et cascades", () => {
     const plan = baustellenLoeschplan(weeks, { weekTag: TAG, bi: 0 });
     const audit = await baustelleSidecarsLoeschen(plan, { wer: "Sarah Kim" });
     const idx = await sGet(FILEINDEX_KEY, []);
-    expect(idx, "la ligne du chantier supprime est partie ; celle du voisin tient").toEqual(["b"]);
-    expect(await sGet("file:a", null), "et son binaire aussi").toBe(null);
+    expect(idx.slice().sort(), "les deux lignes tiennent : rien n'a ete detruit").toEqual(["a", "b"]);
+    expect((await sGet("file:a", null)).data, "l'ORIGINAL de la piece archivee est intact").toBeTruthy();
     expect((await sGet("file:b", null)).data, "le voisin ne glisse pas").toBeTruthy();
-    // TRACE : l'acte se compte, il ne se devine pas.
-    expect(audit.dateien, "un binaire retire").toBe(1);
-    expect(audit.indexzeilen, "une ligne d'index retiree").toBe(1);
+    // TRACE : l'acte se compte, il ne se devine pas — et il compte
+    // desormais les DEUX nombres, ce qui est parti et ce qui est reste.
+    expect(audit.dateien, "aucun binaire retire").toBe(0);
+    expect(audit.indexzeilen, "aucune ligne d'index retiree").toBe(0);
+    expect(audit.archiviert, "une piece archivee").toBe(1);
     const spur = (await sGet(EVENTLOG_KEY, [])).find((e) => e && e.aktion === "baustelle_geloescht");
-    expect(spur.details.indexzeilen, "et le Verlauf le dit").toBe(1);
+    expect(spur.details.indexzeilen, "et le Verlauf le dit").toBe(0);
+    expect(spur.details.archiviert, "…des deux cotes").toBe(1);
+    // ORIGINE LISIBLE : la piece dit de QUEL chantier disparu elle vient, et
+    // par quelle porte elle etait entree.
+    const archiv = await dateienRepository.archivList();
+    expect(archiv["foto:foto-a"].entfalleneBaustelle).toBe("Kaiserslautern Hbf");
+    expect(archiv["foto:foto-a"].herkunft).toEqual({ view: "postfach", key: `${TAG}|0` });
+    expect(archiv["foto:foto-a"].dokId, "et elle ne prend pas la place d'une piece vivante")
+      .toBe("entfallen:foto:foto-a");
     // L'INVARIANT DU LIEU TIENT DES DEUX COTES : plus d'orphelin, plus de
-    // ligne sans fichier.
-    const nochGelesen = Object.values(await sGet(BAUSTELLENFOTOS_KEY, {})).flat().map((f) => f.fileId);
+    // ligne sans fichier. L'ARCHIVE EST UN LECTEUR — c'est elle qui reclame
+    // le fichier de la piece que le Postfach ne porte plus.
+    const nochGelesen = [...Object.values(await sGet(BAUSTELLENFOTOS_KEY, {})).flat().map((f) => f.fileId),
+      ...Object.values(archiv).map((x) => x.dateiId)];
     expect(verwaisteDateien(idx, nochGelesen).verwaist, "aucun orphelin derriere la cascade").toEqual([]);
-    expect(fileindexAbgleich(idx, ["b"]).stimmt, "l'index et les fichiers reels d'accord").toBe(true);
+    expect(fileindexAbgleich(idx, ["a", "b"]).stimmt, "l'index et les fichiers reels d'accord").toBe(true);
   });
 
   // 03.09.2026 (soir, K-1727) — CE TEST DISAIT L'INVERSE, ET IL AVAIT RAISON

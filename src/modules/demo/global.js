@@ -247,7 +247,10 @@ export const KOMPLETT_LEEREN = [
   "state:notifv2", "state:notifstatus", "state:eventlog", "state:eventlog_archiv", "state:planungsfaelle",
   "state:durchfuehrung", "state:elkontrolle", "state:sakrakanal", "state:chatindex",
   "state:baustellenfotos", "state:rechnungzuordnung", "state:tankbelegzuordnung",
-  "state:dateien_status", "state:datencenter", "state:notation",
+  // 05.09.2026, S77 : l'archive des pièces d'une Baustelle supprimée est de
+  // l'ACTIVITÉ, pas de la référence — une sortie d'usine ne doit pas laisser
+  // les pièces des chantiers de test au Datencenter.
+  "state:dateien_status", "state:dateien_archiv", "state:datencenter", "state:notation",
   "state:lnklaerung", "state:buero", "state:nachweis",
   "state:fahrgemeinschaft", "state:baustelle_delete_audit",
   // ============================================================

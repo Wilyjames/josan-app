@@ -420,8 +420,16 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                         </button>
                         <button className="btn-ghost sm" onClick={() => erinnern(a)}>
                           🔔 {tt("Erinnern")}</button>
+                        {/* 05.09.2026, S62 — LES DEUX POPULATIONS SONT NOMMÉES.
+                            Un ouvrier porte son nom propre ; un profil de bureau
+                            porte le libellé ALLEMAND de son métier (logic.js,
+                            `leserAdresse`), traduit ici chez le lecteur — comme
+                            partout ailleurs dans la maison. Aucun mot neuf
+                            n'entre à l'écran : ces libellés sont déjà au
+                            dictionnaire des six langues. */}
                         {offenFuer === a.id && (
-                          <div className="fns an-offene-namen">{offene.map((p) => p.name).join(" · ")}</div>
+                          <div className="fns an-offene-namen">
+                            {offene.map((p) => (p.art === "dispo" ? tt(p.name) : p.name)).join(" · ")}</div>
                         )}
                       </div>
                     )}

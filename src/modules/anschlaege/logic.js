@@ -10,8 +10,12 @@
 //
 //  Testable sans React ni base.
 // ============================================================
-import { clean, slug } from "../../lib/format.js";
+import { clean, slug, emLow } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+// S62 (05.09) — le libellé allemand d'un profil de bureau, et le prénom dont
+// l'écran fabrique sa clé de signature. Deux constantes pures : `roles.js` ne
+// tire que `format.js`, il n'entre donc aucune base ni aucun React ici.
+import { DROLE_LABEL, vornameVon } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Zielgruppen (destinataires d'une annonce)
@@ -341,28 +345,126 @@ export function migriereBrett(brett = [], brettAck = {}, store = { items: [] }, 
 //  (« 25 / 69 » → la liste des hommes sans adresse) et que `reparaturenListe`
 //  d'E9 : un constat qui ne nomme personne ne se répare jamais.
 //
-//  On NOMME dans la même population que le dénominateur (n°54) : les
-//  Mitarbeiter visés. Les profils de bureau ont leur compte à part, et leurs
-//  clés de lecture (`d:`/`drole:`) ne se confondent pas avec un id d'homme.
+//  On NOMME dans la même population que le dénominateur — et, depuis S62
+//  (05.09.2026), les DEUX populations que ce dénominateur contient.
 // ------------------------------------------------------------
-/** Les destinataires (Mitarbeiter) d'un Anschlag qui n'ont PAS signé.
- *  @returns [{ id, name }] — trié par nom, pour qu'une liste relue deux fois
- *  se lise deux fois dans le même ordre. */
+//  05.09.2026 — S62 · « ERINNERN » NE RELANÇAIT QUE LES OUVRIERS.
+//  (ENTSCHEIDUNGEN-26-2026-09-05.md, dernière ligne : « S62 — “Erinnern” vers
+//  le bureau : une signature de bureau se range sous `d:<slug>`, pas
+//  `ma:<id>` ».)
+//
+//  MESURE DU TORT. Un Aushang `zielgruppe: alle` vise DEUX populations :
+//  `anschlagEmpfaenger` rend `ma:<id>` pour les ouvriers et `dispo:<rôle>`
+//  pour les profils de bureau — et c'est CETTE liste qui remplit aussi le
+//  dénominateur affiché. Or cette fonction jetait tout ce qui ne commençait
+//  pas par `ma:`, et le geste ③ des hooks recollait « ma: » devant chaque id.
+//  Les quatorze profils de bureau comptaient donc dans le rapport et ne
+//  recevaient JAMAIS la relance : un chiffre qui monte sans que personne ne
+//  soit appelé, c'est le n°52 à l'envers.
+//
+//  POURQUOI LE FILTRE EXISTAIT. Les deux populations ne signent pas sous la
+//  même clé. Un ouvrier signe sous son id NU (`leserId`, `me.id`) ; le bureau
+//  signe sous une clé par PERSONNE — `d:` + le prénom de l'acteur de session
+//  (App.jsx, écran des Mitteilungen) — ou, pour les lectures d'avant le n°54,
+//  sous `drole:<rôle>`. Trois formes, une seule question : « la personne
+//  derrière CETTE adresse a-t-elle signé ? »
+//
+//  UNE SEULE FONCTION Y RÉPOND — `leserAdresse` — et les deux gestes
+//  l'appellent. La règle du QUI EST VISÉ ne bouge pas d'un mot : elle reste
+//  `anschlagEmpfaenger`, c'est-à-dire `sichtbarFuer` + `leserTokens`. Ce qui
+//  change ici est la TRADUCTION d'une adresse en clés de signature, rien
+//  d'autre — et le n°54 tient toujours, parce que `lesungenBilanz` continue
+//  de compter ses deux colonnes à part.
+// ------------------------------------------------------------
+/** L'annuaire des profils de bureau, normalisé. `quellen.dispoProfile` accepte
+ *  la forme sous laquelle la maison le range (`state:dispoprofiles` : un objet
+ *  e-mail → fiche) comme une simple liste de fiches. */
+function dispoProfile(quellen) {
+  const src = (quellen && quellen.dispoProfile) || null;
+  const paare = Array.isArray(src)
+    ? src.map((p) => [(p && p.email) || "", p])
+    : Object.entries(src || {});
+  return paare
+    .map(([schluessel, p]) => ({
+      drole: clean(p && p.drole),
+      name: clean(p && p.name),
+      email: clean((p && p.email) || schluessel),
+    }))
+    .filter((p) => p.drole);
+}
+
+/** Toutes les clés sous lesquelles la signature de CETTE personne de bureau
+ *  peut se trouver dans `state:anschlag_lesungen`. Elles désignent la même
+ *  personne : en accepter plusieurs ne mélange donc aucun rôle. */
+function dispoLesungSchluessel(p) {
+  const out = [];
+  const vor = vornameVon(p.name);
+  // Celle que l'écran écrit AUJOURD'HUI : App.jsx pose l'acteur de session
+  // avec `dispoVorname` (le prénom du profil), et le Brett en fait `d:` + slug.
+  if (vor) out.push("d:" + slug(vor));
+  // Le nom entier, quand l'acteur en porte un (rejeu, import, restauration).
+  if (p.name && slug(p.name) !== slug(vor)) out.push("d:" + slug(p.name));
+  // Et l'e-mail, sous ses deux graphies : `slug` quand le profil n'a aucun nom
+  // (App.jsx retombe alors sur l'e-mail), `emLow` pour la clé `dpAvatarId` que
+  // le reste de la maison emploie (photo, Showroom, chat).
+  if (p.email) { out.push("d:" + slug(p.email)); out.push("d:" + emLow(p.email)); }
+  return out;
+}
+
+/** Le PORTEUR d'une adresse d'Anschlag : la même adresse pour la cloche, les
+ *  clés sous lesquelles sa signature se range, et de quoi le nommer.
+ *
+ *  `ma:<id>`      → un ouvrier ; sa signature est rangée sous son id NU.
+ *  `dispo:<rôle>` → un profil de bureau ; sa signature est rangée sous
+ *                   `d:<clé de la personne>` ou `drole:<rôle>` (n°54).
+ *
+ *  @returns { an, art, id, drole, name, personen, schluessel } — ou `null` si
+ *  l'adresse n'est d'aucune des deux formes : on n'invente pas un destinataire.
+ */
+export function leserAdresse(adresse, quellen = {}) {
+  const a = String(adresse == null ? "" : adresse);
+  if (a.startsWith("ma:")) {
+    const id = a.slice(3);
+    if (!id) return null;
+    const m = ((quellen && quellen.mitarbeiter) || []).find((x) => x && x.id === id) || null;
+    return { an: a, art: "ma", id, drole: null, name: (m && m.name) || id,
+      personen: [], schluessel: [id] };
+  }
+  if (a.startsWith("dispo:")) {
+    const drole = a.slice(6);
+    if (!drole) return null;
+    const traeger = dispoProfile(quellen).filter((p) => p.drole === drole);
+    const schluessel = new Set(["drole:" + drole]);
+    for (const p of traeger) for (const k of dispoLesungSchluessel(p)) schluessel.add(k);
+    return { an: a, art: "dispo", id: drole, drole,
+      // Le libellé ALLEMAND du profil, traduit chez le lecteur par `tt()` —
+      // jamais figé dans la langue de celui qui écrit (même règle que le titre
+      // d'une cloche). Sans libellé connu, le rôle nu : jamais un trou.
+      name: DROLE_LABEL[drole] || drole,
+      personen: traeger.map((p) => p.name).filter(Boolean),
+      schluessel: [...schluessel] };
+  }
+  return null;
+}
+
+/** Les destinataires d'un Anschlag qui n'ont PAS signé — ouvriers ET profils
+ *  de bureau, chacun avec l'adresse à laquelle on peut le relancer.
+ *  @returns [{ an, art, id, drole, name, personen, schluessel }] — les ouvriers
+ *  d'abord, puis le bureau, et par nom à l'intérieur de chaque population :
+ *  une liste relue deux fois se lit deux fois dans le même ordre. */
 export function offeneLeser(anschlag, lesungen, quellen = {}) {
-  const adressen = anschlagEmpfaenger(anschlag, quellen);
   const gelesen = (lesungen || {})[(anschlag && anschlag.id) || ""] || {};
-  const namen = new Map(((quellen && quellen.mitarbeiter) || [])
-    .filter((m) => m && m.id).map((m) => [m.id, m.name || m.id]));
-  return adressen
-    .filter((a) => String(a).startsWith("ma:"))
-    .map((a) => String(a).slice(3))
+  return anschlagEmpfaenger(anschlag, quellen)
+    .map((a) => leserAdresse(a, quellen))
+    .filter(Boolean)
     // S72 — « qui n'a pas signé » vaut pour le texte D AUJOURD HUI : celui
     // dont la signature precede le dernier changement de fond y revient, et
     // le bouton « Erinnern » l atteint. Sans cela on relance 5 personnes sur
     // 6 alors que 6 doivent relire.
-    .filter((id) => id && !lesungGueltig(anschlag, gelesen[id]))
-    .map((id) => ({ id, name: namen.get(id) || id }))
-    .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    .filter((p) => !p.schluessel.some((k) => lesungGueltig(anschlag, gelesen[k])))
+    .sort((a, b) => (a.art === b.art
+      ? String(a.name).localeCompare(String(b.name))
+      : (a.art === "ma" ? -1 : 1)));
 }
 
 /** Petit utilitaire : id de lecteur stable pour un Mitarbeiter (id sinon slug). */

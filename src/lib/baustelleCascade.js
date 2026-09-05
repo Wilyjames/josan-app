@@ -18,8 +18,37 @@ import { planungRepository } from "../data/repositories/planung.js";
 import { ohneLohnTeil } from "./lohnsaetze.js";
 // Ronde ABC (04.09.2026) — LA CASCADE DEMANDE ENFIN QUI PARLE. Voir `darfKaskade`.
 import { istAdmin } from "./roles.js";
+// S77 (05.09.2026), moitie DOCUMENTS : les pieces classees ne se detruisent
+// pas, elles s'archivent — et c'est « Dateien & Postfach » qui archive
+// (decision 18 du 05.09). Aucune logique d'archive n'est recopiee ici : la
+// cascade rassemble les pieces et appelle LA porte.
+import { dateienRepository } from "../modules/dateien/repository.js";
+// 05.09.2026 · S33 bord (2) / S77 bord (3) — L'ATOMICITE DE LA CASCADE.
+import { kaskadeId, absichtSchreiben, zweigErledigt, zweigGescheitert,
+  absichtSchliessen, kaskadenWiederaufnahme } from "./kaskade-journal.js";
 
 export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
+
+// ============================================================
+//  05.09.2026 · S33 bord (2) — « AU RETOUR, LA CASCADE EST SOIT ENTIERE SOIT
+//  NULLE, JAMAIS A MOITIE » ; S77 bord (3) — « F5 pendant la cascade :
+//  l'etat final est coherent, pas a moitie fait ».
+//
+//  LES CINQ BRANCHES, dans l'ordre ou elles s'executent. Elles etaient — et
+//  restent — best-effort et SEQUENTIELLES : une coupure entre deux d'entre
+//  elles laissait la suppression a moitie faite, sans que rien nulle part ne
+//  le sache. Elles sont desormais NOMMEES, et le journal de cascade
+//  (`lib/kaskade-journal.js`) porte l'intention avant la premiere et la
+//  ferme apres la derniere.
+//
+//   · chat       — les fils deplaces/vides (`chat:konv:*`), hors du lot
+//   · dateien    — les binaires detruits (`file:<id>` a null)
+//   · dateiindex — leurs lignes d'index (R21)
+//   · speicher   — LE LOT : les ~40 magasins, `lotSchreiben`
+//   · glocke     — la cloche `material` (S77), APRES la purge de notifv2
+// ============================================================
+export const KASKADE_ART_BAUSTELLE = "baustelle_geloescht";
+export const KASKADE_ZWEIGE = ["chat", "dateien", "dateiindex", "speicher", "glocke"];
 
 // ============================================================
 //  04.09.2026, ronde ABC — LA PLUS GROSSE SUPPRESSION DE LA MAISON N'AVAIT
@@ -297,7 +326,58 @@ async function lotSchreiben(paare) {
       kollision: !!(r.reason && r.reason.kollision) }));
 }
 
-export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht", drole = null } = {}) {
+// ============================================================
+//  05.09.2026 · S77 — LA CINQUIEME CLOCHE. Le tableau d'impact du scenario
+//  compte, mot pour mot : « Notifications | 3 cloches d'annulation + 1 `lnb`
+//  + 1 `material` | cloches | 5, aucune doublee ».
+//
+//  CE QUI MANQUAIT. La cascade ne connaissait AUCUNE cloche — elle
+//  n'importait pas le repository des notifications — et, pire, elle PURGE
+//  `state:notifv2` dans le meme lot : une cloche posee avant ou pendant ce
+//  lot serait effacee par le geste meme qui l'envoie (la purge ecrit la
+//  liste telle qu'elle etait AU DEBUT de la cascade, filtree). Silke voyait
+//  donc remonter trois sorties « Rückgabe fällig » a son radar, et personne
+//  ne le lui disait : le radar est une SENTINELLE, il attend qu'on ouvre
+//  l'ecran ; la cloche, elle, va la chercher.
+//
+//  QUI. `dispo:material`, l'equipe qui tient le Lager — jamais un homme
+//  nomme (Wortlaut 163 : un automate n'accuse personne), exactement comme
+//  `materialUebergabeFehlgeschlagenNotif` du module voisin.
+//
+//  L'ID EST DETERMINISTE, par chantier : deux cascades sur le meme nom — un
+//  double clic, une reprise apres coupure — REMPLACENT au lieu d'empiler.
+//  C'est la clause « aucune doublee » du tableau, et c'est aussi ce qui rend
+//  la branche `glocke` rejouable par le journal.
+//
+//  LE COMPTE VIENT DU MODULE MATERIEL, pas d'une seconde arithmetique ecrite
+//  ici : c'est `nochDraussen` — les positions dont le net est encore > 0 —
+//  que la cascade a deja calcule avec `MAT_ABGANG`/`mengeZahl` (en-tete S77
+//  plus haut). La cloche ne recompte rien ; elle dit ce que la cascade a vu.
+//
+//  ELLE SE LIT DANS LA LANGUE DE CELUI QUI L'OUVRE (n°163 ②, S17) : le nom du
+//  chantier et le nombre sont des VALEURS — ils se recopient ; le reste est
+//  decoupe en morceaux traduisibles. La retombee allemande plate (`text`)
+//  reste, pour le push et les exports qui ne savent pas lire les morceaux.
+// ============================================================
+export const BAUSTELLE_MATERIAL_GLOCKE_PRAEFIX = "baustelle-material-draussen:";
+export function baustelleMaterialDraussenNotif({ baustelle, positionen }) {
+  const name = clean(baustelle) || "—";
+  const n = Number(positionen) || 0;
+  return {
+    id: BAUSTELLE_MATERIAL_GLOCKE_PRAEFIX + slug(name),
+    an: "dispo:material",
+    typ: "material_baustelle_entfallen",
+    prioritaet: "wichtig",
+    titel: "Baustelle entfallen — Material ist noch draußen",
+    text: `${name}: ${n} Position(en) sind noch draußen. Nichts wurde automatisch zurückgebucht — bitte Rückgabe klären.`,
+    textTeile: [{ v: name + ":" }, { v: String(n) },
+      { t: "Position(en) sind noch draußen" },
+      { t: "Nichts wurde automatisch zurückgebucht — bitte Rückgabe klären." }],
+    ziel: { view: "matverfolgung" },
+  };
+}
+
+export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht", drole = null, wiederaufnahme = false } = {}) {
   // Ronde ABC — LE DROIT AVANT LE GESTE. Le refus part AVANT la moindre
   // lecture : on ne commence pas une suppression qu'on n'a pas le droit de
   // finir. Un role non declare passe comme avant, et l'audit le dit.
@@ -306,6 +386,29 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     await kaskadeVerweigern("baustelle_loeschen_verweigert",
       { wer, drole, ziel: (plan && (plan.baustelle || (plan.baustellen || []).join(" · "))) || null });
   if (!plan || (!((plan.refs || []).length) && !planNamen(plan).length)) return { bereiche: 0, dateien: 0, indexzeilen: 0 };
+  // ------------------------------------------------------------
+  //  S33 bord (2) — L'INTENTION S'ECRIT AVANT LA PREMIERE BRANCHE.
+  //  Elle porte QUOI, QUI, avec QUEL droit, et QUELLES BRANCHES. A partir
+  //  d'ici, une coupure ne peut plus rendre la cascade muette : ce qui n'a
+  //  pas ete marque reste ouvert, et la reprise le rejouera.
+  //  Best-effort, et le journal dit pourquoi c'est sur : une intention
+  //  qu'on n'a pas pu ecrire ne fait pas echouer une suppression que
+  //  l'homme a demandee — elle rend seulement la cascade aussi peu
+  //  rattrapable qu'avant, et l'audit le NOMME (`journalGefuehrt:false`).
+  // ------------------------------------------------------------
+  const kaskade = kaskadeId(KASKADE_ART_BAUSTELLE, planNamen(plan));
+  let journalGefuehrt = true;
+  try {
+    await absichtSchreiben({ id: kaskade, art: KASKADE_ART_BAUSTELLE, wer, drole, grund,
+      ziele: [...new Set([...(plan.baustellen || []), plan.baustelle].map(clean).filter(Boolean))],
+      zweige: KASKADE_ZWEIGE });
+  } catch (e) { journalGefuehrt = false; console.warn("[cascade] Kaskade-Journal", e); }
+  // Les deux marques sont best-effort par DESIGN : une marque perdue laisse
+  // la branche ouverte, donc rejouee une fois de trop — jamais une de moins.
+  // Aucune branche ne change de comportement : celle qui jette jette comme
+  // avant, et son silence au journal EST son echec.
+  const zweigFertig = (zweig, ergebnis = null) => zweigErledigt(kaskade, zweig, ergebnis).catch(() => {});
+  const zweigFiel = (zweig, e) => zweigGescheitert(kaskade, zweig, e).catch(() => {});
   const removed = [];
   // Compteur d'audit HONNÊTE : chaque store réellement écrit compte pour 1.
   let bereiche = 0;
@@ -421,6 +524,18 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     const t = clean(x && x.typ);
     return (t === "ausgabe" || MAT_ABGANG.has(t)) && nochDraussen.has(posKey(x));
   };
+  // S77, branche ⑤ — CE QUE LA CLOCHE DIRA, compte par chantier. On ne
+  // recompte rien : on regroupe les positions que `nochDraussen` vient de
+  // designer. Le nom affiche est celui que PORTE le mouvement, jamais une
+  // reconstruction a partir de la forme normalisee.
+  const draussenJeBaustelle = new Map();
+  for (const b of material.bewegungen || []) {
+    if (!b || !istBaustelle(b.baustelle, plan) || !nochDraussen.has(posKey(b))) continue;
+    const k = norm(b.baustelle);
+    const e = draussenJeBaustelle.get(k) || { name: clean(b.baustelle), positionen: new Set() };
+    e.positionen.add(posKey(b));
+    draussenJeBaustelle.set(k, e);
+  }
   const matBew = (material.bewegungen || []).map((x) => {
     if (!istBaustelle(x.baustelle, plan)) return x;
     if (!bleibtDraussen(x)) { removed.push(x); return null; }
@@ -460,6 +575,110 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
       && !hatBaustellenFeld(v, plan)));
   await schreibe("state:material", { ...material, bewegungen: matBew, rueckgaben: matRueck,
     vorschlagEntscheidungen: entscheidungen, audit: matAudit });
+
+  // ============================================================
+  //  05.09.2026 · S77 — LA MOITIE DOCUMENTS : « LES PIECES CLASSEES NE
+  //  DISPARAISSENT PAS AVEC LE CHANTIER ».
+  //
+  //  CE QUE LE TABLEAU D'IMPACT DEMANDE, mot pour mot :
+  //    « Dateien/Postfach | le Postfach P-4102 se ferme, pieces marquees |
+  //      BaustellenPostfach | `Baustelle entfallen`, 8 pieces lisibles, non
+  //      detruites »
+  //    « Datencenter | pieces `neu`/`bearbeitet` -> `archiviert`, origine
+  //      conservee | DatencenterView | 8 entrees, statut `archiviert`,
+  //      originaux intacts »
+  //  et il range « les pieces classees disparaissent avec le chantier » parmi
+  //  ses SIGNATURES D'ECHEC. La decision du 05.09 (16 h) le confirme.
+  //
+  //  CE QUE LA CASCADE FAISAIT : la boucle juste dessous vide `state:ln`,
+  //  `state:rechnungzuordnung` et `state:baustellenfotos` pour le Kasten
+  //  supprime, ces valeurs partent dans `removed`, et plus bas leurs binaires
+  //  sont mis a null avec leurs lignes d'index. Un LN accepte, une facture de
+  //  9 654,30 EUR et quatre photos de terrain — la preuve meme sur laquelle se
+  //  regle un litige de Nachtrag — s'en allaient avec le Kasten.
+  //
+  //  LA MEME DOCTRINE QUE LA MOITIE MATERIEL, vingt lignes plus haut : ce qui
+  //  n'appartient pas au chantier ne part pas avec lui. Un document appartient
+  //  a la MAISON. On le MARQUE, on ne le detruit pas — et c'est « Dateien &
+  //  Postfach » qui archive (decision 18 du 05.09), pas la cascade : elle
+  //  RASSEMBLE ici, elle appellera la porte une fois le lot ecrit.
+  //
+  //  Wortlaut 40 (« suppression manuelle = TOUT est exclu ») n'est pas plus
+  //  contredit que par la moitie materiel : ce qui survit n'est pas une
+  //  donnee de chantier, c'est une PIECE — un original que la maison doit
+  //  pouvoir rouvrir, et dont l'origine dit de quel chantier disparu il vient.
+  //
+  //  DEUX FORMES, et les confondre compterait deux fois la meme piece :
+  //   · la piece dont la SOURCE part avec le chantier (photo du Postfach, LN,
+  //     Zuordnung de Rechnung) — le centre ne peut plus l'agreger, l'archive
+  //     la lui fournit ;
+  //   · le TANKBELEG, dont la source vit dans `state:fuelreq` — un magasin que
+  //     cette cascade ne purge pas (le Beleg ne porte aucun champ `baustelle`
+  //     au sens de `hatBaustellenFeld`). Seule sa Zuordnung au Kasten part.
+  //     Le centre continue donc de l'agreger : on note son origine et on lui
+  //     pose son statut, `quelleBleibt`, sans le recopier.
+  // ============================================================
+  const refTitel = new Map((plan.refs || []).map((r) => [String(r.key), clean(r.titel)]));
+  const kastenName = (k) => refTitel.get(String(k)) || clean(plan.baustelle)
+    || clean((plan.baustellen || [])[0]) || "";
+  // Le MEME predicat que la boucle ci-dessous — on archive exactement ce
+  // qu'elle retire, jamais un voisin qui reste debout.
+  // OU S'ARRETE LA REGLE. S77 dit « wenn eine BAUSTELLE verschwindet » : un
+  // chantier NOMME, celui dont la boite de suppression porte le titre. Le
+  // balayage `alles` (« Gesamte Einsatzplanung entfernen », App.jsx) n'est pas
+  // cela : c'est une remise a zero de l'import, sa boite promet en toutes
+  // lettres que les Dateien partent, et elle exige le mot ecrit. On ne
+  // retourne pas cette promesse-la dans le dos de celui qui l'a lue ; la
+  // question part a Wilfrid, elle ne se tranche pas ici.
+  const archiviertHier = !plan.alles;
+  const entfaellt = (k, v) => archiviertHier
+    && (remapPipeKey(k, plan) == null || hatBaustellenFeld(v, plan));
+  const stuecke = [];
+  for (const [k, rec] of Object.entries(lese("state:ln", {}) || {})) {
+    if (!rec || !clean(rec.fileId) || !entfaellt(k, rec)) continue;
+    const kasten = String(k).split("|").slice(0, 2).join("|");
+    stuecke.push({ id: "ln:" + k, dateiId: rec.fileId, name: rec.fname || "Leistungsnachweis",
+      kategorie: "ln", bezug: kastenName(kasten), datum: rec.ts || null, wer: rec.wer || "",
+      herkunft: { view: "ln", key: k }, quellKey: k, entfalleneBaustelle: kastenName(kasten) });
+  }
+  for (const [k, rec] of Object.entries(lese("state:rechnungzuordnung", {}) || {})) {
+    if (!rec || !clean(rec.dateiId) || !entfaellt(k, rec)) continue;
+    stuecke.push({ id: "re:" + k, dateiId: rec.dateiId,
+      name: rec.fname || ("Rechnung " + clean(rec.nr)), kategorie: "rechnung",
+      bezug: kastenName(k), datum: rec.ts || null, wer: rec.von || rec.akteur || "",
+      herkunft: { view: "ln", key: k }, quellKey: k, entfalleneBaustelle: kastenName(k) });
+  }
+  for (const [k, liste] of Object.entries(lese("state:baustellenfotos", {}) || {})) {
+    if (!entfaellt(k, liste)) continue;
+    for (const f of Array.isArray(liste) ? liste : []) {
+      if (!f || !clean(f.fileId)) continue;
+      stuecke.push({ id: "foto:" + f.id, dateiId: f.fileId, name: f.name || "Foto",
+        kategorie: "foto", bezug: kastenName(k), datum: f.ts || null, wer: f.von || "",
+        herkunft: { view: "postfach", key: k }, quellKey: k, entfalleneBaustelle: kastenName(k) });
+    }
+  }
+  const belege = (lese("state:fuelreq", {}) || {}).belege;
+  for (const [belegId, value] of Object.entries(archiviertHier ? (lese("state:tankbelegzuordnung", {}) || {}) : {})) {
+    if (remapRefRecord(value, plan) && !hatBaustellenFeld(value, plan)) continue;
+    const b = (Array.isArray(belege) ? belege : []).find((x) => x && x.id === belegId);
+    if (!b) continue;
+    const ziele = Array.isArray(value && value.ziele) ? value.ziele : [];
+    const name = clean((ziele.find((z) => z && istBaustelle(z.baustelle, plan)) || {}).baustelle)
+      || kastenName((ziele[0] || {}).baustelleKey);
+    // Le Beleg reste, SAUF s'il nomme lui-meme le chantier : dans ce cas la
+    // cascade l'emporte et l'archive doit le porter comme les autres.
+    const bleibt = !hatBaustellenFeld(b, plan);
+    const dateien = (Array.isArray(b.dateien) && b.dateien.length ? b.dateien : [b.dateiId]).filter(Boolean);
+    dateien.forEach((fid, i) => stuecke.push({
+      id: i === 0 ? "tb:" + b.id : `tb:${b.id}#${i + 1}`, dateiId: fid,
+      name: b.fname || "Tankbeleg", kategorie: "tankbeleg", bezug: name,
+      datum: b.createdAt || null, wer: b.erfasstVon || "",
+      herkunft: { view: "fuel", id: b.id }, quellKey: belegId,
+      entfalleneBaustelle: name, quelleBleibt: bleibt }));
+  }
+  // Les originaux des pieces archivees ne sont PAS detruits plus bas : c'est
+  // exactement le mot « originaux intacts » du tableau d'impact.
+  const bewahrteDateien = new Set(stuecke.map((s) => clean(s.dateiId)).filter(Boolean));
 
   // Sidecars indexes par weekTag|Kasten : suppression + reindexation des cases
   // suivantes, sans casser leurs LN, photos, factures ou statuts.
@@ -558,6 +777,11 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     await Promise.all(aktionen.filter((a) => a.nach && a.store != null).map((a) => sSet("chat:konv:" + a.nach, a.store)));
     if (aktionen.length) await schreibe("state:chatindex", indexNeu);
   }
+  // BRANCHE ① — les fils sont deplaces ou vides. Un index vide est une branche
+  // FAITE : « rien a faire » n'est pas « pas fait ». (`state:chatindex` lui-meme
+  // part avec le lot, branche ④ — c'est la seule ecriture de cette branche qui
+  // ne lui appartient pas, et elle est idempotente.)
+  await zweigFertig("chat");
 
   // Klärungen LN⇄Einsatzleitung vivent sur {weekTag, bi, tag} — même
   // réindexation que conf2/Durchführung, sinon une Klärung GLISSERAIT sur le
@@ -747,10 +971,21 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const status = lese("state:notifstatus", {});
   await schreibe("state:notifstatus", Object.fromEntries(Object.entries(status || {}).filter(([id]) => !notifIds.has(id))));
 
-  const fileIds = collectFileIds(removed);
+  // S77 — « originaux intacts » : le binaire d'une piece ARCHIVEE ne part
+  // pas. Il n'est ni detruit ici, ni retire de l'index juste dessous ; il
+  // n'entre donc pas non plus dans les compteurs `dateien`/`indexzeilen` de
+  // l'audit, qui comptent ce qui a REELLEMENT ete detruit — jamais une
+  // destruction qui n'a pas eu lieu.
+  const fileIds = new Set([...collectFileIds(removed)].filter((id) => !bewahrteDateien.has(id)));
   await Promise.all([...fileIds].map((id) => sSet("file:" + id, null)));
+  // BRANCHE ② — les binaires sont detruits. Rejouable : mettre a null ce qui
+  // est deja null ne detruit rien de plus.
+  await zweigFertig("dateien", fileIds.size);
   // R21 (03.09.2026) : le binaire ET sa ligne — voir l'en-tête ci-dessus.
   const indexZeilen = await fileindexZeilenEntfernen(fileIds);
+  // BRANCHE ③ — les lignes d'index sont parties avec eux. Rejouable :
+  // `fileindexZeilenEntfernen` ne retire que ce qui est encore la.
+  await zweigFertig("dateiindex", indexZeilen.length);
 
   // ============================================================
   //  K-1727 (03.09.2026) — L'OVERLAY DE SUIVI SURVIVAIT À SON FICHIER.
@@ -763,7 +998,15 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   //  La mesure se fait ici sur ce qui est RÉELLEMENT parti — les binaires
   //  détruits et les identifiants des objets retirés — jamais sur un nom.
   // ============================================================
-  const wegIds = new Set([...fileIds, ...collectRefIds(removed)]);
+  //  S77 — ET L'ADRESSE DE LA PIECE ARCHIVEE PART AUSSI. Une piece dont la
+  //  source s'en va perd son id au centre (`ln:<tag>|1|0`) : apres la
+  //  reindexation, ce meme id designe le LN VIVANT du chantier qui a herite
+  //  de la place, et l'ancien suivi (« bearbeitet · Julia Frank ») lui
+  //  serait colle. Le suivi de l'archive vit sous « entfallen:<id> », que
+  //  `baustelleArchivieren` pose apres le lot. Le TANKBELEG, lui, garde son
+  //  id — sa source reste, c'est la meme piece (`quelleBleibt`).
+  const wegIds = new Set([...fileIds, ...collectRefIds(removed),
+    ...stuecke.filter((s) => !s.quelleBleibt).map((s) => s.id)]);
   const statusPaar = ausstehend.find(([k]) => k === "state:dateien_status");
   if (statusPaar && wegIds.size) {
     statusPaar[1] = Object.fromEntries(Object.entries(statusPaar[1] || {})
@@ -814,6 +1057,76 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // n°77 : tout part d'un coup — mais un lot qui tombe à moitié se DIT
   // désormais, se rejoue une fois, et laisse sa trace (R08, 03.09.2026).
   const gescheitert = await lotSchreiben(zuSchreiben);
+  // BRANCHE ④ — LE LOT. Il n'est toujours pas tout-ou-rien (R08 : rien
+  // n'annule une promesse en vol), mais il n'est plus MUET au dela de son
+  // propre appel : une clef tombee laisse la branche OUVERTE, et la reprise
+  // rejouera le lot entier — reecrire un magasin deja purge le laisse tel
+  // quel, c'est ce qui rend la branche rejouable.
+  if (gescheitert.length) await zweigFiel("speicher", new Error(gescheitert.map((g) => g.key).join(", ")));
+  else await zweigFertig("speicher", zuSchreiben.length);
+  // ------------------------------------------------------------
+  //  BRANCHE ⑤ — LA CLOCHE `material`, ET ELLE PART APRES LA PURGE.
+  //  `state:notifv2` vient d'etre reecrit par le lot ci-dessus, a partir de
+  //  la liste LUE au debut de la cascade : une cloche posee avant serait
+  //  effacee par le geste meme qui l'envoie. Elle part donc ici, la ou plus
+  //  rien ne la reecrit.
+  //  Best-effort comme toute cloche de la maison (« la cloche ne fait jamais
+  //  echouer l'acte ») — mais plus SANS SUITE : la branche non marquee reste
+  //  ouverte au journal, et la reprise la sonnera. L'id deterministe fait le
+  //  reste : sonner deux fois REMPLACE, le tableau de S77 compte toujours
+  //  cinq cloches, aucune doublee.
+  // ------------------------------------------------------------
+  let glocken = 0;
+  try {
+    if (draussenJeBaustelle.size) {
+      const { notificationsRepository } = await import("../modules/notifications/repository.js");
+      for (const e of draussenJeBaustelle.values()) {
+        await notificationsRepository.sende(
+          baustelleMaterialDraussenNotif({ baustelle: e.name, positionen: e.positionen.size }));
+        glocken += 1;
+      }
+    }
+    await zweigFertig("glocke", glocken);
+  } catch (e) {
+    await zweigFiel("glocke", e);
+    console.warn("[cascade] Glocke Material (Baustelle entfallen)", e);
+  }
+  // ------------------------------------------------------------
+  //  S77 — LES PIECES PASSENT `archiviert`, ET ELLES PASSENT APRES LE LOT.
+  //  `state:dateien_status` vient d'etre reecrit par le lot, a partir de la
+  //  liste LUE au debut de la cascade : un statut pose AVANT serait efface
+  //  par le geste meme qui le pose — exactement le piege de la cloche
+  //  voisine. Il part donc ici, la ou plus rien ne le reecrit.
+  //  La porte est celle du domaine (« seul Dateien & Postfach archive ») et
+  //  elle recoit le role : la matrice `dateien` accueille master, chefin et
+  //  einsatzleiter, donc tout profil qui a pu ouvrir cette cascade ; un
+  //  appelant muet passe comme partout ailleurs (n°250 ⑥).
+  //  Best-effort comme la cloche — une archive qui n'a pas pu s'ecrire ne
+  //  fait pas echouer une suppression que l'homme a demandee — mais elle ne
+  //  se tait pas : `archiviert` compte ce qui est REELLEMENT au magasin.
+  // ------------------------------------------------------------
+  let archiviert = 0;
+  try {
+    if (stuecke.length) {
+      const archiv = await dateienRepository.baustelleArchivieren(stuecke,
+        { wer, grund, drole: drole || "" });
+      archiviert = archiv ? stuecke.filter((s) => archiv[s.id]).length : 0;
+    }
+  } catch (e) { console.warn("[cascade] Archiv der Baustellen-Dokumente", e); }
+  // ------------------------------------------------------------
+  //  S33 bord (2) — L'INTENTION SE FERME QUAND TOUTES LES BRANCHES SONT LA,
+  //  et AVANT l'audit : l'audit doit pouvoir dire si la cascade s'est fermee.
+  //  `absichtSchliessen` REFUSE de fermer une intention dont une branche
+  //  manque — c'est le journal, et lui seul, qui decide si la cascade est
+  //  entiere. Une cascade partielle reste donc ouverte et la reprise la
+  //  reprendra : « soit entiere soit nulle » se lit ici « entiere, au
+  //  besoin plus tard » — car des effets deja partis ne se rappellent pas.
+  // ------------------------------------------------------------
+  let kaskadeGeschlossen = false;
+  try {
+    const zu = await absichtSchliessen(kaskade);
+    kaskadeGeschlossen = !!(zu && zu.geschlossen);
+  } catch (e) { console.warn("[cascade] Kaskade-Journal schliessen", e); }
   const altAudit = lese(BAUSTELLE_DELETE_AUDIT_KEY, []);
   const eintrag = { id: `bst-audit-${Date.now()}`, baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
@@ -829,7 +1142,19 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     unvollstaendig: gescheitert.map((g) => g.key), vollstaendig: gescheitert.length === 0,
     // R08 (03.09.2026, K-1690) : traversé mais IDENTIQUE, donc jamais envoyé —
     // et `geschrieben`, le nombre de magasins réellement partis sur le réseau.
-    unveraendert, geschrieben: zuSchreiben.length };
+    unveraendert, geschrieben: zuSchreiben.length,
+    // S33 bord (2) : l'identifiant de la cascade, et si le journal a pu être
+    // tenu. `journalGefuehrt:false` = l'intention n'a pas pu s'écrire, donc
+    // cette cascade-ci n'est PAS rattrapable — l'audit le dit au lieu de
+    // laisser croire à un filet qui n'existe pas.
+    kaskade, journalGefuehrt, kaskadeGeschlossen, wiederaufnahme: !!wiederaufnahme,
+    // S77 : combien de cloches `material` sont parties (une par chantier dont
+    // il reste quelque chose dehors).
+    glocken,
+    // S77, moitie DOCUMENTS : combien de pieces sont passees `archiviert` au
+    // Datencenter — originaux intacts, origine conservee. Zero n'est pas un
+    // aveu : un chantier sans piece n'en archive aucune.
+    archiviert };
   let auditFehler = null;
   // L'audit s'écrit MÊME quand le lot est tombé : c'est précisément le cas où
   // il fait foi (K-1690 : l'écran ne montrait qu'un toast, le disque rien).
@@ -850,6 +1175,14 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
         ...((plan.baustellen || []).map(clean))])].filter(Boolean),
         kaesten: eintrag.kaesten, bereiche, dateien: fileIds.size,
         indexzeilen: indexZeilen.length,
+        // S33 bord (2) / S77 : le journal, les cloches, et si ce passage-ci
+        // etait une REPRISE — sinon deux lignes identiques a une heure d'ecart
+        // laisseraient croire a deux suppressions.
+        kaskade, glocken, wiederaufnahme: !!wiederaufnahme, kaskadeGeschlossen,
+        // S77, moitie DOCUMENTS : ce que la suppression a ARCHIVE au lieu de
+        // detruire. Le journal doit dire les deux nombres — ce qui est parti
+        // et ce qui est reste — sinon « 0 Datei » se lirait « rien n'existait ».
+        archiviert,
         unvollstaendig: eintrag.unvollstaendig, ursachen: gescheitert } });
   } catch { /* la cloche ne fait jamais échouer l'acte */ }
   queryClient.invalidateQueries();
@@ -881,6 +1214,82 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   }
   if (auditFehler) throw auditFehler;
   return eintrag;
+}
+
+// ============================================================
+//  S33 bord (2) — LA REPRISE. « Au retour, la cascade est soit entière soit
+//  nulle, jamais à moitié. »
+//
+//  Ce qu'elle rejoue, et POURQUOI ce n'est pas le plan d'origine : le plan
+//  d'une suppression porte DEUX choses de nature opposée.
+//   · les PURGES par nom — idempotentes : filtrer une seconde fois un
+//     magasin déjà filtré ne retire rien de plus ;
+//   · la RÉINDEXATION des Kasten restants — qui ne l'est PAS : rejouer un
+//     `b3 → b2` sur un plan déjà réindexé décalerait tout une seconde fois,
+//     et une Durchführung « nicht durchgeführt » glisserait sur le voisin
+//     (c'est la faute même que la réindexation existe pour empêcher).
+//
+//  La reprise reconstruit donc le plan à partir des NOMS notés dans le
+//  journal ET des semaines TELLES QU'ELLES SONT MAINTENANT. Les deux cas se
+//  résolvent seuls :
+//   · le Kasten est encore là (la cascade est tombée avant que l'écran
+//     n'écrive le plan) → `baustellenLoeschplan` le retrouve par son nom et
+//     la réindexation se fait, une fois, correctement ;
+//   · le Kasten n'est plus là (le plan a déjà été écrit) → il ne reste que
+//     les purges, et c'est exactement ce qu'il faut rejouer.
+//
+//  UNE SEULE FOIS : l'identifiant de cascade est déterministe (art + noms),
+//  donc la reprise écrit dans l'intention EXISTANTE ; quand elle aboutit,
+//  l'intention se ferme et une seconde reprise ne trouve plus rien d'ouvert.
+//  Une reprise qui échoue laisse l'intention ouverte — elle sera reprise au
+//  tour suivant, ce qui est la seule fin acceptable.
+//
+//  QUI reprend : personne n'a re-cliqué, donc le droit ne se redemande pas —
+//  il a été vérifié quand l'intention s'est écrite, et le journal a gardé le
+//  `drole` de ce moment-là. C'est lui qu'on repasse, jamais un droit neuf.
+// ============================================================
+export async function baustelleKaskadenWiederaufnehmen(weeks = null, { wer = null } = {}) {
+  // Les semaines ne se lisent QUE s'il y a quelque chose a reprendre. Cette
+  // porte est appelee a CHAQUE demarrage : quand le journal est vide (le cas
+  // normal), elle coute UNE lecture, jamais le plan entier.
+  let geladeneWochen = Array.isArray(weeks) ? weeks : null;
+  const wochen = async () => {
+    if (geladeneWochen) return geladeneWochen;
+    const tags = (await planungRepository.listWeeks()) || [];
+    const alle = await Promise.all(tags.map((t) => planungRepository.readWeek(t)));
+    geladeneWochen = alle.filter(Boolean);
+    return geladeneWochen;
+  };
+  return kaskadenWiederaufnahme(KASKADE_ART_BAUSTELLE, async (eintrag) => {
+    const namen = (eintrag.ziele || []).map(clean).filter(Boolean);
+    if (!namen.length) return { uebersprungen: "ohne Ziel" };
+    const plan = baustellenLoeschplan(await wochen(), { baustellen: namen });
+    const ergebnis = await baustelleSidecarsLoeschen(plan, {
+      wer: clean(wer) || clean(eintrag.wer) || "System",
+      grund: clean(eintrag.grund) || "Baustelle geloescht",
+      drole: eintrag.drole || null,
+      wiederaufnahme: true });
+    // n°158 — une reprise est un ACTE : elle a un auteur, une cause et un
+    // resultat. Sans cette ligne, la maison verrait une suppression finir
+    // toute seule, une heure apres que personne n'a rien fait.
+    try {
+      await logEreignis({ domaene: "planung", aktion: "kaskade_wiederaufgenommen",
+        akteur: clean(wer) || clean(eintrag.wer) || "System", rolle: eintrag.drole || null,
+        ref: eintrag.id, vorher: "unterbrochen",
+        nachher: ergebnis && ergebnis.kaskadeGeschlossen ? "vollstaendig" : "weiter offen",
+        grund: clean(eintrag.grund) || null,
+        details: { kaskade: eintrag.id, ziele: namen, versuche: eintrag.versuche || 1,
+          zweige: eintrag.zweige || [], nachgeholt: offeneZweigeVor(eintrag) } });
+    } catch { /* la trace ne fait jamais echouer la reprise */ }
+    return ergebnis;
+  });
+}
+/** Les branches qui manquaient AVANT la reprise — lues sur l'entree telle
+ *  qu'elle etait, pour que la trace dise ce qui a ete rattrape. */
+function offeneZweigeVor(eintrag) {
+  const zw = (eintrag && eintrag.zweige) || [];
+  const fertig = (eintrag && eintrag.erledigt) || {};
+  return zw.filter((z) => !fertig[z]);
 }
 
 function sammleBaustellenWerte(value, out = new Set()) {

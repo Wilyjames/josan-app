@@ -15,7 +15,20 @@ export { usePostfachSidecars } from "./hooks.js";
 export {
   dateienRepository, seedeDemoDateien,
   DATEIEN_STATUS_KEY, BAUSTELLENFOTOS_KEY, STATUS_QK, FOTOS_QK,
+  // 05.09.2026 · S77 — l'archive des pièces d'une Baustelle supprimée : sa
+  // clef, le préfixe de l'id que le centre voit, et son queryKey. La porte
+  // qui l'écrit (`baustelleArchivieren`) vit sur `dateienRepository`.
+  DATEIEN_ARCHIV_KEY, ARCHIV_PRAEFIX, ARCHIV_QK,
 } from "./repository.js";
+// 05.09.2026 · DÉCISION 28 — le dépôt des fichiers de paie sortis : la porte
+// que l'écran du Lohn appelle, le compte que la cloche de clôture attend
+// (« ce que la maison garde »), et les pures qui les fabriquent.
+export {
+  lohnExportRepository, lohnExportAblegen, lohnExportEintrag, lohnExportListe,
+  lohnExportName, gehalteneExporte, exportBilanz, exportTyp, exportMonat,
+  exportMann, exportPersonen, exportSchluessel, pruefsumme, ersetztText,
+  LOHNEXPORT_KEY, LOHNEXPORT_QK, LOHNEXPORT_HERKUNFT, EXPORT_TYPEN, EXPORT_STAND,
+} from "./lohnexport.js";
 export {
   DATEI_STATUS, DATEI_STATUS_META, statusMeta, statusVon,
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,

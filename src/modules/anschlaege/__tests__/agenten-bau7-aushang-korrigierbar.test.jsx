@@ -175,22 +175,43 @@ describe("ANSCHLÄGE · R7 ③ — offeneLeser nomme, le ratio comptait", () => 
     { id: "ahmet-y", name: "Ahmet Y" },
   ], droles: ["master"] };
 
+  // ============================================================
+  //  05.09.2026, S62 — CES DEUX BANCS SE RESSERRENT (ils ne se désarment pas).
+  //  ENTSCHEIDUNGEN-26-2026-09-05.md, dernière ligne : « S62 — “Erinnern” vers
+  //  le bureau : une signature de bureau se range sous `d:<slug>`, pas
+  //  `ma:<id>` ». Ils épinglaient « aucune Disposition dans cette liste » — et
+  //  c'était précisément le tort : un avis `zielgruppe: alle` VISE le profil de
+  //  bureau, il le compte au dénominateur, et il ne le relançait jamais.
+  //  L'exigence du n°54 n'est pas retirée, elle est DITE EN ENTIER : les deux
+  //  populations sont nommées, chacune avec son adresse et sa nature, et elles
+  //  ne se confondent toujours pas (`lesungenBilanz` garde ses deux colonnes).
+  // ============================================================
   it("LES NOMS, PAS LE NOMBRE — et dans le même ensemble que le dénominateur", async () => {
     const id = await aushangMitUnterschriften();
     const a = (await anschlaegeRepository.list()).items.find((x) => x.id === id);
     const les = await sGet(LESUNGEN_KEY, {});
     const offen = offeneLeser(a, les, quellen);
-    expect(offen.map((p) => p.name), "un seul n'a pas signé, et il a un nom")
-      .toEqual(["Ahmet Y"]);
-    // n°54 : la Disposition ne se glisse pas dans une liste de Mitarbeiter.
-    expect(offen.some((p) => String(p.id).includes("master"))).toBe(false);
+    expect(offen.map((p) => p.name), "l'ouvrier qui n'a pas signé, PUIS le bureau visé")
+      .toEqual(["Ahmet Y", "Administrator"]);
+    expect(offen.map((p) => p.an), "chacun à l'adresse où sa cloche peut arriver")
+      .toEqual(["ma:ahmet-y", "dispo:master"]);
+    expect(offen.map((p) => p.art), "les deux populations restent distinctes")
+      .toEqual(["ma", "dispo"]);
   });
 
   it("PERSONNE NE MANQUE : la liste est vide, pas « inconnue »", async () => {
     const id = await aushangMitUnterschriften();
     await anschlaegeRepository.alsGelesen({ id, leserId: "ahmet-y" });
     const a = (await anschlaegeRepository.list()).items.find((x) => x.id === id);
-    expect(offeneLeser(a, await sGet(LESUNGEN_KEY, {}), quellen)).toEqual([]);
+    // Les trois ouvriers ont signé ; le profil de bureau visé, PAS ENCORE.
+    expect(offeneLeser(a, await sGet(LESUNGEN_KEY, {}), quellen).map((p) => p.an))
+      .toEqual(["dispo:master"]);
+    // Sa signature se range sous `d:<prénom>` (App.jsx) : l'annuaire dit à quel
+    // rôle cette clé appartient, et la liste se vide enfin — vraiment.
+    await anschlaegeRepository.alsGelesen({ id, leserId: "d:wilfrid" });
+    const mitAnnuaire = { ...quellen,
+      dispoProfile: { "w@josan.de": { email: "w@josan.de", drole: "master", name: "Wilfrid Nya" } } };
+    expect(offeneLeser(a, await sGet(LESUNGEN_KEY, {}), mitAnnuaire)).toEqual([]);
   });
 
   it("UN AVIS CIBLÉ ne réclame qu'à ceux qu'il vise", async () => {

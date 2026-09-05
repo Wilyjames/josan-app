@@ -83,7 +83,13 @@ import { dpAvatarId } from "./roles.js";
 export const STATE_KEYS = [
   "state:abschluss", "state:personalakte", "state:anschlaege", "state:anschlag_lesungen", "state:antraege",
   "state:anwesen", "state:baustelle_delete_audit", "state:baustellenfotos", "state:brett", "state:brettack",
-  "state:conf", "state:conf2", "state:dateien_status", "state:dispomsgs", "state:dispoprofiles",
+  "state:conf", "state:conf2", "state:dateien_status",
+  // 05.09.2026, S77 — l'archive des pièces d'une Baustelle supprimée
+  // (`dateien/repository.js#baustelleArchivieren`). Elle porte des ORIGINAUX
+  // que la cascade ne détruit plus : hors de cette liste, une restauration
+  // les laisserait derrière elle — exactement la perte que S77 refuse.
+  "state:dateien_archiv",
+  "state:dispomsgs", "state:dispoprofiles",
   "state:elkontrolle", "state:erinner", "state:eventlog", "state:eventlog_archiv", "state:finanzen", "state:fuelreq", "state:fuelwk",
   "state:fuhrpark", "state:hinweise", "state:ist", "state:koordination", "state:ln",
   "state:lohn", "state:lohnabschluss", "state:lohnkonfig", "state:material", "state:msgs",
@@ -94,6 +100,16 @@ export const STATE_KEYS = [
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
   "state:chatindex", "state:fileindex",
+  // 05.09.2026, S33 bord (2) — le JOURNAL DES CASCADES INACHEVÉES
+  // (`lib/kaskade-journal.js`). Il est ici, dans la portée du RESET, et non
+  // dans la seule portée de sauvegarde, pour deux raisons opposées et
+  // également vraies :
+  //  · une sauvegarde doit l'emporter — décision 24 de Wilfrid, « une
+  //    restauration est un retour dans le temps, la purge se rejoue après » :
+  //    une suppression coupée au milieu doit pouvoir se finir après coup ;
+  //  · un Werksreset doit le vider — sinon la première ouverture qui suit
+  //    rejouerait une cascade pour un chantier que le reset vient d'effacer.
+  "state:kaskade_journal",
 ];
 
 // ============================================================
@@ -171,6 +187,24 @@ export const ZUSATZ_BACKUP_KEYS = [
   //  Toutes deux entrent dans la SAUVEGARDE et PAS dans `STATE_KEYS` : ce
   //  qu'un reset détruit ne change pas ici.
   "state:fahrgemeinschaft_papierkorb", "state:lohnfreigabe",
+  // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS
+  //  (`dateien/lohnexport.js`, LOHNEXPORT_KEY). Il est né à 16 h et les deux
+  //  gardes l'ont vu le soir même, avant qu'il n'ait servi une seule fois :
+  //  `interaktion.backup-portee` (« un magasin non sauvegardé se perd sans
+  //  bruit ») et `agenten-r25-dichtigkeit` (« magasin jamais photographié →
+  //  module vide en démo globale »).
+  //
+  //  C'est le registre de ce qui a QUITTÉ la maison : mois, type, auteur,
+  //  horodatage, empreinte — et la pièce qu'un second export du même mois a
+  //  remplacée, « archivée, jamais détruite ». Hors de la photo, une
+  //  restauration rendrait une paie dont plus personne ne pourrait dire quel
+  //  fichier est parti chez le Steuerberater, ni quand, ni par quelle main —
+  //  et le Datencenter perdrait sa source § 13 d'un coup.
+  //
+  //  Même place que `state:lohnfreigabe` juste au-dessus, née la même semaine
+  //  et du même service : dans la SAUVEGARDE, et PAS dans `STATE_KEYS` — ce
+  //  qu'un reset des tableaux détruit ne change pas ici.
+  "state:lohnexporte",
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */
@@ -289,6 +323,7 @@ const RESET_DEFAULTS = {
   "state:baustelle_delete_audit": [], "state:conf2": {}, "state:notifv2": [],
   "state:baustellenfotos": {},
   "state:brett": [], "state:brettack": {}, "state:conf": {}, "state:dateien_status": {},
+  "state:dateien_archiv": {},
   "state:dispomsgs": [], "state:elkontrolle": {}, "state:erinner": {}, "state:eventlog": [], "state:eventlog_archiv": [], "state:finanzen": {},
   "state:fuelreq": { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] },
   "state:fuelwk": {},

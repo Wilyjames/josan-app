@@ -4317,7 +4317,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const plan=baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
-      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
     // `await`, et l'écran le dit (bord (1) du récit : après un « Abbrechen »,
@@ -7606,7 +7606,12 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
 }
 
 // ---------- MITTEILUNGEN (Dispo ↔ MA) ----------
-function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
+// 05.09.2026, S62 — `dispoProfiles` traverse jusqu'ici : c'est l'annuaire qui
+// dit QUI porte chaque profil de bureau, et sans lui la relance « Erinnern »
+// ne sait pas reconnaître la signature d'un bureau (`d:<prénom>`) sous son
+// adresse (`dispo:<rôle>`). Il arrive déjà par `{...props}` — seul le nom
+// manquait à cette ligne.
+function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   const[editId,setEditId]=useState(null);const[editTxt,setEditTxt]=useState("");
   // Test final 10.08 · S-127 — DÉFAUT n°51 : UNE LISTE VIDE VOULAIT DIRE
   // « TOUT ». `ROLE_TOPICS.statistiker` vaut `[]` — le cahier dit qu'il ne
@@ -7729,7 +7734,12 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
         schreibRechte:brettRechte};})()}
       darfVerwalten={darfSchreiben("anschlaege",drole,brettRechte)} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}
       empfaengerQuellen={{mitarbeiter:data.stammdaten.mitarbeiter,
-        droles:["master",...DROLE_ORDER],istSakra:(m)=>isSakraFn(m&&m.funktion)}}/>
+        droles:["master",...DROLE_ORDER],istSakra:(m)=>isSakraFn(m&&m.funktion),
+        // S62 : l'annuaire des accès Disposition — il ne CHOISIT personne (la
+        // Zielgruppe reste seule à dire qui est visé), il apprend seulement
+        // sous quelle clé chaque bureau signe. Sans lui, « Erinnern »
+        // relancerait un profil qui vient de confirmer sa lecture.
+        dispoProfile:dispoProfiles}}/>
     {/* n°51 : un profil sans aucun sujet ne reçoit pas une liste vide en
         silence — on lui DIT pourquoi. Le Schwarzes Brett au-dessus et le
         Showroom restent ses canaux ; les fils des Mitarbeiter ne le sont pas. */}
@@ -9416,7 +9426,12 @@ function ZuschlagConfig({sd,setStammdaten}){
   const upd=(i,f,v)=>{const regeln=mitFestenLohnarten(Z.regeln).map((r,x)=>x===i?{...r,[f]:v}:r);
     setStammdaten({...sd,zuschlaege:{...Z,regeln}});};
   const kollisionen=lohnartKollisionen(Z.regeln);
-  const kollidiert=(r,i)=>kollisionen.some(k=>k.lohnart===lohnartFuerRegel(r,i));
+  // Decision 30 (05.09) : le jeton se pose sur les REGLES en litige, pas sur
+  // toutes celles qui portent le numero. Deux versions datees d une meme regle
+  // (decision 3) partagent volontairement leur numero de Lohnart — elles se
+  // relaient, elles ne sont jamais en vigueur le meme jour, et le fichier du
+  // Steuerberater veut justement une seule colonne pour ce Zuschlag-la.
+  const kollidiert=(r,i)=>kollisionen.some(k=>k.indizes.includes(i));
   const updTage=(i,wd)=>{const r=Z.regeln[i];const t=new Set(r.tage||[]);
     const hatte=t.has(wd);
     journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"tag "+DAYS_S[wd]},hatte?"an":"aus",hatte?"aus":"an");
@@ -9814,7 +9829,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // n°292 (Wortlaut 159) : cette porte inventait ses numeros comme celle du
     // module — `laNext=8100` dans l ordre d apparition. Les DEUX lisent
     // desormais le numero ECRIT DANS LA REGLE : deux portes, une autorite.
-    const laFor=(zv,zn)=>(zv&&zv.lohnart!=null?zv.lohnart:(lohnartFuerZuschlagName(sd,zn)??ZUSCHLAG_LOHNART_BASIS));
+    // Decision 30 (05.09) : le repli par nom demande la version EN VIGUEUR au
+    // mois exporte (`mk`) — deux versions relayees d une meme regle (decision
+    // 3) portent le meme nom, et sans la date c est toujours la premiere
+    // ecrite dans la liste qui repondait.
+    const laFor=(zv,zn)=>(zv&&zv.lohnart!=null?zv.lohnart:(lohnartFuerZuschlagName(sd,zn,mk)??ZUSCHLAG_LOHNART_BASIS));
     // JOSAN-P1-018 : même colonne, même place que `csvDatev` du module.
     let out="Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"+VERMERK_SPALTEN+"\n";
     // n°377 : idem ici — la colonne « Name » du DATEV disait la clé. La

@@ -378,6 +378,19 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   statusMap = null, abzuegeJeKey = null, kategorien = null, abzugMonate = null } = {}) {
   const K = normLohnKonfig(konfig);
   const groups = {};
+  // 05.09.2026 · DÉCISION 27 — LES MOIS QU'UNE RANGÉE TOUCHE.
+  //  La Freigabe se donne par MOIS et par homme (`state:lohnfreigabe`) ; une
+  //  rangée de ce Verlauf, elle, peut être un jour, une semaine, un mois ou
+  //  une année. Une semaine à cheval sur deux mois en touche deux, une année
+  //  en touche douze : sans cette liste, la porte d'export devrait DEVINER le
+  //  mois d'une rangée à partir de sa clef — et une semaine du 30 au 5 lui
+  //  ferait rendre le mauvais. On la remplit là où le mois est CONNU, à la
+  //  source. Champ AJOUTÉ : aucun lecteur d'avant ne le regarde.
+  const monateJeKey = {};
+  const merkeMonat = (key, m) => {
+    if (!key || !/^[0-9]{4}-[0-9]{2}$/.test(String(m || ""))) return;
+    (monateJeKey[key] || (monateJeKey[key] = new Set())).add(String(m));
+  };
   for (const e of einsaetze) {
     // n°321 : `name` vient des Stammdaten, `e.name` de la cellule du plan —
     // deux saisies, une seule question. Même autorité que `maByName`.
@@ -385,6 +398,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     if (!zaehltMit(e, K, statusMap)) continue;
     const key = periodenKey(e.date, periode);
     if (key == null) continue;
+    merkeMonat(key, monthKey(e.date));
     const L = lohnEinsatz(sd, K, e, ist[e.id]);
     const g = groups[key] || (groups[key] = {
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
@@ -423,6 +437,9 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       // même critère que berechneLohnMonat : une période sans heures de
       // catégorie ne crée rien ; des heures NON payées documentent (0 €).
       if (!kl.stunden && !Object.keys(kl.je).length) continue;
+      // Décision 27 : le mois d'une catégorie payée compte comme celui d'un
+      // Einsatz — il porte de l'argent, il entre dans le tri de la Freigabe.
+      for (const k of kats) merkeMonat(key, String((k && k.datum) || "").slice(0, 7));
       const g = groups[key] || (groups[key] = {
         key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
         zuschlaege: {},
@@ -455,6 +472,9 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       // 0,00 € n'ouvre pas de ligne : on ne montre pas un mois vide qui
       // affirmerait « rien retenu, rien versé ».
       if (!(+abzuegeJeKey(key, name) || 0)) continue;
+      // Décision 27 : le mois d'où l'argent a été coupé — c'est le seul mois
+      // que cette rangée touche, et c'est celui dont la Freigabe la juge.
+      merkeMonat(key, String(m || "").slice(0, 7));
       groups[key] = {
         key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0,
         zuschlagSum: 0, brutto: 0, einsatzStd: 0, zuschlaege: {},
@@ -485,7 +505,10 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     // doivent pas se contredire d'un millième.
     .map((g) => {
       const abz = rund2(abzuegeJeKey ? (+abzuegeJeKey(g.key, name) || 0) : 0);
-      return { ...g, abzuege: abz, auszahlung: rund2(g.brutto - abz) };
+      // Décision 27 : les mois que la rangée touche, triés — la porte
+      // d'export n'a plus à les deviner d'après la clef de période.
+      const monate = [...(monateJeKey[g.key] || [])].sort();
+      return { ...g, monate, abzuege: abz, auszahlung: rund2(g.brutto - abz) };
     });
   const summe = rows.reduce((s, g) => ({
     n: s.n + g.n, netMin: s.netMin + g.netMin, grund: s.grund + g.grund,
@@ -882,7 +905,10 @@ const csvText = (x) => csvFormelSicher(
  *  en a besoin pour la retenue. */
 // n°231 : `abschluss` = l'enregistrement de clôture du mois (state:monatsabschluss).
 // Absent → les trois colonnes sortent vides ; on ne prétend rien.
-export function csvMonat(res, sd, abschluss) {
+// 05.09.2026 · DÉCISION 27 : `istFrei` est la MÊME question que celle du DATEV
+// (décision 1), apportée par l'appelant — la porte ne lit aucun magasin. Sans
+// elle, ce fichier est celui d'avant, ligne pour ligne et octet pour octet.
+export function csvMonat(res, sd, abschluss, { istFrei = null } = {}) {
   // « Le retour chariot et la formule passent dans le fichier comptable »
   // (02.09.2026, agents) : mêmes bords que le DATEV — le retour chariot
   // neutralisé, et un champ qui commence par « = » désamorcé.
@@ -910,17 +936,27 @@ export function csvMonat(res, sd, abschluss) {
   const kat = (x) => rund2((x && x.katBetrag) || 0).toFixed(2);
   // n°231 : chaque ligne porte l'état du mois auquel elle appartient — un
   // fichier se filtre et se recoupe, et un fragment doit rester lisible seul.
+  // n°231 : chaque ligne porte l'état du MOIS auquel elle appartient — jamais
+  // celui du fichier. Le vermerk se demande donc au mois entier (`res`), même
+  // sur un fichier filtré : les colonnes s'appellent « Monat… », et un total
+  // de clôture qui rétrécirait avec le tri ne serait plus une clôture.
   const vm = vermerkFelder(abschlussVermerk(abschluss, res));
+  // Décision 27 : le tri, le total refait, et la mention — une seule autorité,
+  // celle-là même que le DATEV interroge.
+  const auswahl = freigabeAuswahl(res, istFrei);
+  const vmk = freigabeVermerk(auswahl);
+  const fg = vmk ? ";" + esc(vmk) : "";
+  const S = auswahl.summe;
   let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;"
-    + VERMERK_SPALTEN + "\n";
-  for (const A of res.rows) {
+    + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
+  for (const A of auswahl.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
-      abz(A), aus(A), rdg(A), vm].join(";") + "\n";
+      abz(A), aus(A), rdg(A), vm].join(";") + fg + "\n";
   }
-  out += [esc("Summe"), "", res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
-    rund2(res.summe.zuschlagSum).toFixed(2), kat(res.summe), rund2(res.summe.brutto).toFixed(2),
-    abz(res.summe), aus(res.summe), rdg(res.summe), vm].join(";") + "\n";
+  out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
+    rund2(S.zuschlagSum).toFixed(2), kat(S), rund2(S.brutto).toFixed(2),
+    abz(S), aus(S), rdg(S), vm].join(";") + fg + "\n";
   return out;
 }
 
@@ -986,25 +1022,145 @@ export { ABZUG_LOHNARTEN };
 //  n231), et le DATEV du Büro garde le MÊME en-tête que celui du chantier
 //  (« que le comptable lise les deux pareil », Wortlaut n°143 / banc n238).
 //
-//  CE QUI RESTE DEHORS, ET C'EST DÉLIBÉRÉ : `csvMonat` (le CSV du mois) garde
-//  toutes ses lignes. Filtrer les siennes obligerait à RECALCULER sa ligne
-//  « Summe » sur les seuls hommes retenus — un montant neuf, jamais décidé.
+//  CE QUI RESTAIT DEHORS LE 05.09 AU MATIN — et que le soir a tranché. Ce
+//  bloc disait, quatre lignes durant, que `csvMonat` gardait toutes ses lignes
+//  parce que les filtrer obligerait à RECALCULER la ligne « Summe » sur les
+//  seuls hommes retenus, « un montant neuf, jamais décidé ». Il est décidé :
+//  DÉCISION 27 (ENTSCHEIDUNGEN-26-2026-09-05.md, § « Les quatre décisions du
+//  05.09 (16 h) », sur S24) — « Filtrer sur la Freigabe ET recalculer la ligne
+//  “Summe” sur les seuls hommes retenus ; le fichier porte la mention
+//  “teilweise — N von M freigegeben”. Le DATEV (décision 1) reste filtré de la
+//  même façon. » Le total neuf n'est plus un inconnu : c'est la somme des
+//  lignes que le fichier porte, et rien d'autre (voir `freigabeSumme`).
 // ============================================================
 /** Les deux colonnes de Freigabe, dans l'ordre de `freigabeFelder`. */
 export const FREIGABE_SPALTEN = "FreigabeGeprueft;OhneFreigabe";
 
+// ============================================================
+//  05.09.2026 (16 h) · DÉCISION 27 — LES QUATRE AUTRES PORTES FILTRENT AUSSI,
+//  ET LEUR TOTAL EST CELUI DE LEURS PROPRES LIGNES.
+//
+//  « Les quatre autres portes d'export de la paie (CSV du mois, PDF, Excel,
+//  Verlauf-MA) — S24 : Filtrer sur la Freigabe ET recalculer la ligne
+//  “Summe” sur les seuls hommes retenus ; le fichier porte la mention
+//  “teilweise — N von M freigegeben”. »
+//
+//  UN FICHIER DE PAIE NE PORTE JAMAIS DEUX ARITHMÉTIQUES. La faute que la
+//  décision 1 avait laissée ouverte n'était pas d'omettre des lignes — c'était
+//  d'en omettre SANS TOUCHER AU TOTAL : un CSV à trois lignes et une ligne
+//  « Summe » qui compte les sept hommes du mois se lit comme un fichier
+//  complet dont quatre lignes auraient disparu au transport. C'est la faute du
+//  n°231 exactement (« il bookait 759,91 € pour un mois clos à 709,29 €,
+//  précisément unbemerkt »), à l'envers.
+//
+//  LE TOTAL EST LA SOMME DES LIGNES, JAMAIS UN SECOND CALCUL. `freigabeSumme`
+//  refait, sur les seules lignes retenues, l'arithmétique EXACTE de
+//  `berechneLohnMonat` puis de `mitAbzuegen` — mêmes champs, même ordre
+//  d'accumulation, même arrondi. Non filtré, c'est l'objet `res.summe`
+//  d'origine qui ressort, intact : aucune porte, aucun banc, aucun import ne
+//  change de comportement du seul fait de cette décision.
+//
+//  ET LE FICHIER LE DIT — MAIS SEULEMENT QUAND IL Y A QUELQUE CHOSE À DIRE.
+//  « rien quand ils le sont tous » : un mois entièrement freigegeben produit
+//  le fichier du mois entier, à l'octet près, avec ou sans la question. La
+//  mention ne paraît donc que sur un fichier AMPUTÉ — sa présence dit
+//  exactement une chose, et son absence l'autre.
+//
+//  ELLE SE RÉPÈTE SUR CHAQUE LIGNE du CSV, comme les cinq colonnes du n°231
+//  et les deux de la décision 1, et pour la même raison : « un fichier se
+//  filtre et se recoupe, et un fragment doit rester lisible seul ».
+// ============================================================
+/** La colonne du CSV qui porte la mention de la décision 27. Elle n'existe
+ *  QUE sur un fichier amputé — voir `freigabeVermerk`. */
+export const FREIGABE_VERMERK_SPALTE = "Freigabe";
+
+// ------------------------------------------------------------
+//  LA MENTION, ET LES DEUX LANGUES QU'ELLE PARLE.
+//
+//  R01/A8 (banc ⑪ · « le fichier reste dans la langue du Steuerberater ») :
+//  `logic.js` porte les cinq portes de FICHIER et n'a pas le droit d'importer
+//  `tt` — un en-tête ou un libellé de Lohnart traduit serait un défaut, et le
+//  banc l'interdit à la ligne près. Or le PDF et l'Excel, eux, sont des
+//  documents LUS PAR DES GENS : leurs libellés passent tous par le
+//  dictionnaire, et la mention doit suivre.
+//
+//  UNE SEULE PHRASE, DEUX LECTEURS : le traducteur est un ARGUMENT. Sans lui
+//  (les CSV), la phrase sort en allemand, telle que la décision l'écrit. Avec
+//  lui (l'écran passe `tt`), elle sort dans la langue du lecteur. Il n'y a
+//  jamais deux rédactions de la même mention à tenir d'accord.
+//
+//  ET LES DEUX NOMBRES ENTRENT APRÈS LA TRADUCTION : une langue qui range le
+//  total avant le compte (türkçe, polski) garde son ordre à elle.
+// ------------------------------------------------------------
+/** Le patron de la mention (décision 27) — clef du dictionnaire. */
+export const FREIGABE_VERMERK_MUSTER = "teilweise — {n} von {m} freigegeben";
+
+/** La mention : « teilweise — 3 von 7 freigegeben ». Vide quand la question
+ *  n'a pas été posée, vide quand tout le monde sort. `uebersetzer` — `tt` de
+ *  l'écran, absent pour un fichier comptable. */
+export function freigabeVermerk(auswahl, uebersetzer = null) {
+  if (!auswahl || !auswahl.gefiltert) return "";
+  const draussen = (auswahl.ohneFreigabe || []).length;
+  if (!draussen) return "";
+  const n = (auswahl.rows || []).length;
+  const muster = typeof uebersetzer === "function"
+    ? String(uebersetzer(FREIGABE_VERMERK_MUSTER) || FREIGABE_VERMERK_MUSTER)
+    : FREIGABE_VERMERK_MUSTER;
+  return muster.replace("{n}", String(n)).replace("{m}", String(n + draussen));
+}
+
+/** La ligne « Summe » de la décision 27 : refaite sur les seules lignes
+ *  retenues, avec l'arithmétique de `berechneLohnMonat` + `mitAbzuegen`. */
+export function freigabeSumme(rows, res) {
+  const liste = rows || [];
+  const s = liste.reduce((a, A) => ({
+    count: a.count + (+(A && A.count) || 0), netMin: a.netMin + (+(A && A.netMin) || 0),
+    grund: a.grund + (+(A && A.grund) || 0),
+    zuschlagSum: a.zuschlagSum + (+(A && A.zuschlagSum) || 0),
+    brutto: a.brutto + (+(A && A.brutto) || 0),
+    ausfallMin: a.ausfallMin + (+(A && A.ausfallMin) || 0),
+    katStunden: rund2(a.katStunden + (+(A && A.katStunden) || 0)),
+    katBetrag: rund2(a.katBetrag + (+(A && A.katBetrag) || 0)),
+    abzuege: a.abzuege + (+(A && A.abzuege) || 0),
+    auszahlung: a.auszahlung + (+(A && A.auszahlung) || 0),
+    rundung: a.rundung + (+(A && A.rundung) || 0),
+    mitarbeiter: a.mitarbeiter + 1,
+  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0,
+    katStunden: 0, katBetrag: 0, abzuege: 0, auszahlung: 0, rundung: 0, mitarbeiter: 0 });
+  // Une seule autorité par centime (Q49) : le total à virer est la SOMME des
+  // virements, jamais un second arrondi du total.
+  s.abzuege = rund2(s.abzuege); s.auszahlung = rund2(s.auszahlung);
+  s.rundung = rund2(s.rundung);
+  s.bruttoGerundet = rundeBetrag(s.brutto, (res && res.rundung) || "none");
+  // `mitAbzuegen` n'est pas toujours passé (une porte peut recevoir un `res`
+  // nu). Alors AUCUNE ligne ne porte d'Auszahlung, et le total n'en invente
+  // pas une à 0,00 € : il se tait, et les portes retombent sur le Brutto —
+  // exactement ce qu'elles font déjà ligne à ligne.
+  if (!liste.some((A) => A && A.auszahlung != null)) s.auszahlung = null;
+  return s;
+}
+
 /** Le tri de la décision 1 : les lignes qui ont le droit de sortir, et les
- *  noms restés dehors. `istFrei(name, zeile)` — absente, rien n'est filtré. */
+ *  noms restés dehors. `istFrei(name, zeile)` — absente, rien n'est filtré.
+ *  Décision 27 : la sélection porte AUSSI son total et sa mention. */
 export function freigabeAuswahl(res, istFrei) {
   const alle = (res && res.rows) || [];
   const gefiltert = typeof istFrei === "function";
-  if (!gefiltert) return { rows: alle, ohneFreigabe: [], gefiltert: false };
+  const ganz = (res && res.summe) || {};
+  if (!gefiltert) {
+    return { rows: alle, ohneFreigabe: [], gefiltert: false,
+      gesamt: alle.length, teilweise: false, summe: ganz };
+  }
   const rows = []; const ohneFreigabe = [];
   for (const A of alle) {
     if (istFrei(A && A.name, A)) rows.push(A);
     else ohneFreigabe.push((A && A.name) || "");
   }
-  return { rows, ohneFreigabe, gefiltert: true };
+  // Décision 27 : dès qu'un homme reste dehors, le total est celui des lignes
+  // qui sortent. Personne dehors → l'objet d'origine, intact.
+  return { rows, ohneFreigabe, gefiltert: true, gesamt: alle.length,
+    teilweise: ohneFreigabe.length > 0,
+    summe: ohneFreigabe.length ? freigabeSumme(rows, res) : ganz };
 }
 
 /** Les deux champs, dans l'ordre de `FREIGABE_SPALTEN`. Vides quand la
@@ -1019,8 +1175,13 @@ export function freigabeFelder(auswahl) {
 // Nachtzuschlag faisait glisser le Sonntagszuschlag de 8101 à 8100. Le numéro
 // vit maintenant dans la règle (`lohnart`) ; cette porte le LIT.
 export function datevZeilen(res, sd, { istFrei = null } = {}) {
+  // Décision 30 (05.09) : le repli par nom demande la version EN VIGUEUR au
+  // mois exporté. Sans la date, un nom porté par deux versions relayées
+  // (décision 3 — 25 % jusqu'en septembre, 30 % à partir d'octobre) rendait
+  // toujours la PREMIÈRE écrite dans la liste, donc parfois le numéro d'une
+  // version qui n'a pas payé ce mois-là.
   const laFor = (z) => (z && z.lohnart != null ? z.lohnart
-    : (lohnartFuerZuschlagName(sd, z && z.name) ?? ZUSCHLAG_LOHNART_BASIS));
+    : (lohnartFuerZuschlagName(sd, z && z.name, res && res.monat) ?? ZUSCHLAG_LOHNART_BASIS));
   const zeilen = [];
   // Décision 1 (05.09) : ce qui n'est pas freigegeben ne descend pas dans le
   // fichier. Sans question posée, `auswahl.rows === res.rows`.
@@ -1136,8 +1297,70 @@ export function csvDatev(res, sd, abschluss, { istFrei = null } = {}) {
   return out;
 }
 
+// ============================================================
+//  05.09.2026 (16 h) · DÉCISION 27 — LA QUATRIÈME PORTE : LE VERLAUF D'UN
+//  SEUL HOMME.
+//
+//  Ici il n'y a qu'un homme, et le tri ne porte donc pas sur des PERSONNES
+//  mais sur les PÉRIODES de sa série. La Freigabe, elle, se donne par mois :
+//  `istFreiMonat("2026-08")` est la question, et l'appelant l'apporte comme
+//  partout ailleurs (`state:lohnfreigabe` reste la seule autorité, elle vit
+//  dans `lohn/repository.js`).
+//
+//  UNE RANGÉE NE SORT QUE SI TOUS LES MOIS QU'ELLE TOUCHE SONT LIBÉRÉS. Une
+//  année, une semaine à cheval sur deux mois : la rangée agrège plusieurs
+//  mois, et il n'existe aucune façon d'en sortir « la moitié freigegeben »
+//  sans fabriquer un montant que personne n'a calculé. Le tout ou rien est ici
+//  la seule arithmétique honnête — et `maVerlauf` donne la liste des mois de
+//  chaque rangée pour que la porte n'ait rien à deviner (`g.monate`).
+//
+//  UNE RANGÉE SANS MOIS CONNU RESTE DEHORS quand la question est posée : on
+//  ne fait pas sortir de l'argent au bénéfice du doute.
+// ============================================================
+/** Le tri de la décision 27 pour le Verlauf d'un Mitarbeiter : les rangées
+ *  qui ont le droit de sortir, celles restées dehors, le total refait sur les
+ *  premières. `istFreiMonat(monat)` — absente, rien n'est filtré. */
+export function verlaufFreigabeAuswahl(verlauf, istFreiMonat) {
+  const alle = (verlauf && verlauf.rows) || [];
+  const gefiltert = typeof istFreiMonat === "function";
+  const ganz = (verlauf && verlauf.summe) || {};
+  if (!gefiltert) {
+    return { rows: alle, ohneFreigabe: [], gefiltert: false,
+      gesamt: alle.length, teilweise: false, summe: ganz };
+  }
+  const rows = []; const ohneFreigabe = [];
+  for (const g of alle) {
+    const monate = (g && g.monate) || [];
+    if (monate.length && monate.every((m) => istFreiMonat(m))) rows.push(g);
+    else ohneFreigabe.push((g && g.titel) || "");
+  }
+  return { rows, ohneFreigabe, gefiltert: true, gesamt: alle.length,
+    teilweise: ohneFreigabe.length > 0,
+    summe: ohneFreigabe.length ? verlaufSumme(rows) : ganz };
+}
+
+/** La ligne « Summe » du Verlauf, refaite sur les rangées retenues — même
+ *  arithmétique et même ordre d'accumulation que `maVerlauf`. */
+export function verlaufSumme(rows) {
+  const s = (rows || []).reduce((a, g) => ({
+    n: a.n + (+(g && g.n) || 0), netMin: a.netMin + (+(g && g.netMin) || 0),
+    grund: a.grund + (+(g && g.grund) || 0),
+    zuschlagSum: a.zuschlagSum + (+(g && g.zuschlagSum) || 0),
+    brutto: a.brutto + (+(g && g.brutto) || 0),
+    katStunden: rund2(a.katStunden + (+(g && g.katStunden) || 0)),
+    katBetrag: rund2(a.katBetrag + (+(g && g.katBetrag) || 0)),
+    abzuege: a.abzuege + (+(g && g.abzuege) || 0),
+    auszahlung: a.auszahlung + (+(g && g.auszahlung) || 0),
+  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, katStunden: 0,
+    katBetrag: 0, abzuege: 0, auszahlung: 0 });
+  s.abzuege = rund2(s.abzuege); s.auszahlung = rund2(s.auszahlung);
+  return s;
+}
+
 /** CSV du Verlaufs d'un Mitarbeiter (Tag/Woche/Monat) — base d'export §24. */
-export function csvVerlauf(verlauf) {
+// 05.09.2026 · DÉCISION 27 : `istFreiMonat` filtre les rangées et refait la
+// ligne « Summe ». Sans elle, ce fichier est celui d'avant, à l'octet près.
+export function csvVerlauf(verlauf, { istFreiMonat = null } = {}) {
   // « Le retour chariot et la formule passent dans le fichier comptable »
   // (02.09.2026, agents) : mêmes bords que le DATEV — le retour chariot
   // neutralisé, et un champ qui commence par « = » désamorcé.
@@ -1148,19 +1371,26 @@ export function csvVerlauf(verlauf) {
   // n°225 : meme colonne AbwesenheitBezahlt que csvMonat (n°224), meme place —
   // sans elle, Grundlohn + Zuschlaege n'expliquait plus le Brutto d'une
   // periode qui porte des categories payees.
-  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung\n";
-  for (const g of verlauf.rows) {
+  // Décision 27 : le tri, le total refait, et la mention — mêmes règles que
+  // le CSV du mois, écrites une seule fois (`freigabeVermerk`).
+  const auswahl = verlaufFreigabeAuswahl(verlauf, istFreiMonat);
+  const vmk = freigabeVermerk(auswahl);
+  const fg = vmk ? ";" + esc(vmk) : "";
+  const S = auswahl.summe;
+  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung"
+    + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
+  for (const g of auswahl.rows) {
     out += [esc(verlauf.name), esc(g.titel), g.n, h2(g.netMin), rund2(g.grund).toFixed(2),
       rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2),
       rund2(g.brutto).toFixed(2),
       rund2(g.abzuege || 0).toFixed(2),
-      rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + "\n";
+      rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + fg + "\n";
   }
-  out += [esc(verlauf.name), esc("Summe"), verlauf.summe.n, h2(verlauf.summe.netMin),
-    rund2(verlauf.summe.grund).toFixed(2), rund2(verlauf.summe.zuschlagSum).toFixed(2),
-    rund2(verlauf.summe.katBetrag || 0).toFixed(2),
-    rund2(verlauf.summe.brutto).toFixed(2),
-    rund2(verlauf.summe.abzuege || 0).toFixed(2),
-    rund2(verlauf.summe.auszahlung != null ? verlauf.summe.auszahlung : verlauf.summe.brutto).toFixed(2)].join(";") + "\n";
+  out += [esc(verlauf.name), esc("Summe"), S.n, h2(S.netMin),
+    rund2(S.grund).toFixed(2), rund2(S.zuschlagSum).toFixed(2),
+    rund2(S.katBetrag || 0).toFixed(2),
+    rund2(S.brutto).toFixed(2),
+    rund2(S.abzuege || 0).toFixed(2),
+    rund2(S.auszahlung != null ? S.auszahlung : S.brutto).toFixed(2)].join(";") + fg + "\n";
   return out;
 }

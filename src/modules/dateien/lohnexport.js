@@ -1,0 +1,325 @@
+// ============================================================
+//  05.09.2026 · DÉCISION 28 (les quatre du 16 h) — LE DÉPÔT DES FICHIERS DE
+//  PAIE SORTIS.
+//
+//  LA DÉCISION, mot pour mot (ENTSCHEIDUNGEN-26-2026-09-05.md, § « Les quatre
+//  décisions du 05.09 (16 h) », ligne 28, sur S14) : « Aucun dépôt des
+//  fichiers de paie sortis → Construire le dépôt : chaque export s'enregistre
+//  comme pièce (mois, type, auteur, horodatage, empreinte) dans le
+//  Datencenter ; un second export du même mois remplace le premier et le dit.
+//  La cloche compte alors ce que la maison garde, plus ce que le journal a vu
+//  partir. »
+//
+//  CE QUI ÉTAIT MESURÉ (2026-09-05/14.fix.json, `offen` ①) : la paie sortait
+//  de la maison — DATEV, CSV, PDF, Excel, Nachweis, Verlauf — et RIEN ne
+//  restait. Le n°378 avait donné au geste son témoin au Verlauf (« qui, quand,
+//  quel fichier »), mais le journal est une bande qui défile : il dit qu'un
+//  fichier est parti, jamais QUELS FICHIERS LA MAISON TIENT AUJOURD'HUI pour
+//  septembre. Un Steuerberater qui rappelle en novembre — « ce DATEV, c'est
+//  bien la version après la correction du 12 ? » — n'avait aucune réponse.
+//
+//  CE QUE CE MODULE EST, ET CE QU'IL N'EST PAS.
+//   · Il garde la PIÈCE, pas les octets. Le fichier part sur le disque de
+//     celui qui clique ; l'app ne l'a jamais eu. La pièce porte donc son
+//     EMPREINTE (`pruefsumme` ci-dessous) et le dit : `summeQuelle` distingue
+//     l'empreinte du CONTENU réel (les CSV, dont le texte passe par cet écran)
+//     de celle de la seule DESCRIPTION (PDF/Excel, fabriqués dans la
+//     bibliothèque d'export — la maison n'en voit pas un octet). Une empreinte
+//     qui prétendrait avoir pesé ce qu'elle n'a pas vu vaudrait moins que rien.
+//   · Il ne DÉTRUIT jamais. Un second export du même mois et du même type
+//     remplace le premier ; le remplacé passe `archiviert` et reste — même
+//     doctrine que l'Aushang et le Bericht au Datencenter (« archivée, jamais
+//     détruite »).
+//   · Il ne SONNE PAS. La décision 10 tient : « à la clôture du mois
+//     seulement ». Ce module ne connaît pas les cloches ; il donne à celle de
+//     la clôture le second nombre qui lui manquait (`gehalteneExporte`).
+//
+//  LE MAGASIN EST À PART (`state:lohnexporte`) et il est SÉRIALISÉ SUR SA
+//  PROPRE CLÉ : c'est la leçon du n°250 — deux portes qui écrivent la même clé
+//  depuis deux files différentes ne se protègent pas l'une de l'autre.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { clean } from "../../lib/format.js";
+import { dateLabel } from "../../lib/dates.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { darfSchreiben } from "../../lib/roles.js";
+import { queryClient } from "../../data/queryClient.js";
+import { tt } from "../../i18n.js";
+import { DATEIEN_BEREICH } from "./repository.js";
+
+export const LOHNEXPORT_KEY = "state:lohnexporte";
+export const LOHNEXPORT_QK = ["dateien", "lohnexporte"];
+
+/** L'ORIGINE que la décision nomme. Un nom propre de la maison, comme
+ *  « DATEV » : il ne se traduit pas, il identifie d'où la pièce vient. */
+export const LOHNEXPORT_HERKUNFT = "Lohn-Export";
+
+/** Les six types que la décision énumère. L'ordre est celui de la décision. */
+export const EXPORT_TYPEN = ["DATEV", "CSV", "PDF", "Excel", "Nachweis", "Verlauf"];
+
+/** Le cycle de vie d'une pièce du dépôt : celle qui vaut, celle qu'un second
+ *  export a remplacée. Rien d'autre — on ne supprime pas ici. */
+export const EXPORT_STAND = ["aktuell", "archiviert"];
+
+// ------------------------------------------------------------
+//  LA GARDE DE RÔLE — le domaine `dateien`, celui qui existe déjà.
+//  Même discipline que ses trois voisines du module (`darfDateien`,
+//  repository.js) : l'appelant MUET passe (on ne ferme aucun écran qui
+//  marche), on juge celui qui se nomme, et le refus est SILENCIEUX — il
+//  n'écrit rien et ne retient AUCUN fichier, qui est de toute façon déjà parti.
+// ------------------------------------------------------------
+const darfAblegen = (drole, overrides) =>
+  !clean(drole) || darfSchreiben(DATEIEN_BEREICH, clean(drole), overrides);
+
+const uid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "lex-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+// ------------------------------------------------------------
+//  L'EMPREINTE — « une somme simple du contenu suffit — nomme-la ».
+//  Elle s'appelle `pruefsumme`, et c'est tout ce qu'elle prétend être : une
+//  somme FNV-1a sur 32 bits, suivie de la LONGUEUR du texte. La longueur n'est
+//  pas un ornement : deux textes que 32 bits confondraient ne se confondent
+//  plus s'ils n'ont pas la même taille, et c'est le cas de figure réel — deux
+//  DATEV du même mois qui diffèrent d'une ligne.
+//  Ce n'est PAS une signature : elle ne prouve pas qui a écrit, elle répond à
+//  une seule question, celle que la décision pose — « le second fichier est-il
+//  le même que le premier ? ».
+// ------------------------------------------------------------
+export function pruefsumme(text) {
+  const s = text == null ? "" : String(text);
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16).padStart(8, "0") + "-" + s.length;
+}
+
+// ------------------------------------------------------------
+//  LE TYPE — les six noms de la décision, lus sur le couple (art, modul) que
+//  les huit portes d'export passent déjà au journal (n°378).
+//   · Lohn-Monat                    × csv/datev/pdf/excel → CSV/DATEV/PDF/Excel
+//   · Nachweis-Vorlage              × pdf                 → Nachweis
+//   · Mitarbeiter-Verlauf (+ Übersicht) × csv/pdf          → Verlauf
+//  Le module est lu AVANT l'art : un Nachweis est un Nachweis, qu'il sorte en
+//  PDF aujourd'hui ou autrement demain.
+//  UNE PORTE INCONNUE NE DISPARAÎT PAS. C'est la leçon du n°378 lui-même — le
+//  défaut n'était pas une règle fausse, c'était une porte qu'on n'avait pas
+//  pensé à câbler. Un `art` hors des six se range donc sous SON propre nom, en
+//  capitales, plutôt que de ne rien laisser derrière lui.
+// ------------------------------------------------------------
+export function exportTyp(art, modul) {
+  const a = clean(art).toLowerCase();
+  const m = clean(modul).toLowerCase();
+  if (m.startsWith("nachweis")) return "Nachweis";
+  if (m.startsWith("mitarbeiter-verlauf")) return "Verlauf";
+  if (a === "datev") return "DATEV";
+  if (a === "csv") return "CSV";
+  if (a === "excel") return "Excel";
+  if (a === "pdf") return "PDF";
+  return a ? a.toUpperCase() : "Datei";
+}
+
+/** LE MOIS de la pièce, lu dans le `ref` du n°378 : `monat` (Lohn-Monat),
+ *  `zeitraum` (Mitarbeiter-Verlauf), `monate` (la série du Nachweis).
+ *  Pour une SÉRIE, c'est son PREMIER mois — celui-là ne bouge pas quand la
+ *  série s'allonge, donc la réédition du mois suivant remplace bien la
+ *  précédente au lieu d'empiler une pièce de plus.
+ *  Une période qui n'est pas un mois (« 2026-W36 », « 2026 ») se garde telle
+ *  quelle : on ne lui invente pas un mois qu'elle ne nomme pas. */
+export function exportMonat(ref) {
+  const r = ref || {};
+  for (const k of [r.monat, r.zeitraum, r.monate]) {
+    const m = /(\d{4}-\d{2})/.exec(clean(k));
+    if (m) return m[1];
+  }
+  return clean(r.zeitraum) || clean(r.monat) || "";
+}
+
+/** L'HOMME que le fichier nomme, ou "" pour un fichier de toute la maison.
+ *  `ref.mitarbeiter` porte DEUX choses selon la porte : un NOMBRE au
+ *  Lohn-Monat (combien de lignes sont parties) et un NOM au Verlauf comme au
+ *  Nachweis. Un compte n'est pas un homme — la distinction se fait ici, une
+ *  fois, et pas dans chaque lecteur. */
+export const exportMann = (ref) =>
+  (typeof (ref || {}).mitarbeiter === "string" ? clean(ref.mitarbeiter) : "");
+
+/** Combien de personnes le fichier emporte, quand la porte le dit. */
+export const exportPersonen = (ref) =>
+  (Number.isFinite(+(ref || {}).mitarbeiter) && typeof (ref || {}).mitarbeiter === "number"
+    ? +ref.mitarbeiter : null);
+
+// ------------------------------------------------------------
+//  L'IDENTITÉ D'UNE PIÈCE — ce qu'un second export REMPLACE.
+//  La décision dit « le même mois et le même type ». Le troisième terme,
+//  l'HOMME, n'est pas une extension : c'est ce qui empêche le dépôt de faire
+//  un dégât que la décision ne demande pas. Le Verlauf de Krug et celui de
+//  Popescu sont du même mois et du même type ; sans le nom, sortir le second
+//  archiverait le premier et l'écran annoncerait « ersetzt die Datei vom … »
+//  d'une pièce qui n'a rien à voir. Pour les fichiers de TOUTE la maison
+//  (DATEV, CSV, PDF, Excel du Lohn-Monat) le terme est vide : la clé est
+//  exactement celle de la décision.
+// ------------------------------------------------------------
+export const exportSchluessel = ({ monat, typ, mitarbeiter } = {}) =>
+  [clean(monat), clean(typ), clean(mitarbeiter)].join("|");
+
+/** La pièce que le geste d'export dépose — PURE, sans horloge ni magasin
+ *  (l'horodatage et l'identifiant sont posés par la porte, qui écrit).
+ *  `inhalt` : le TEXTE du fichier quand la maison l'a (les trois CSV) ; sinon
+ *  `null`, et l'empreinte porte alors sur la description — dite pour telle. */
+export function lohnExportEintrag(art, ref, inhalt = null) {
+  const r = ref || {};
+  const typ = exportTyp(art, r.modul);
+  const monat = exportMonat(r);
+  const mitarbeiter = exportMann(r);
+  const hatInhalt = typeof inhalt === "string" && inhalt.length > 0;
+  return {
+    monat, typ, art: clean(art), modul: clean(r.modul),
+    datei: clean(r.datei), mitarbeiter,
+    personen: exportPersonen(r),
+    ohneFreigabe: Number.isFinite(+r.ohneFreigabe) ? +r.ohneFreigabe : null,
+    umfang: clean(r.monate) || clean(r.zeitraum) || clean(r.monat),
+    herkunft: LOHNEXPORT_HERKUNFT,
+    pruefsumme: pruefsumme(hatInhalt ? inhalt : JSON.stringify(r)),
+    summeQuelle: hatInhalt ? "inhalt" : "angabe",
+    schluessel: exportSchluessel({ monat, typ, mitarbeiter }),
+  };
+}
+
+/** Le NOM lisible d'une pièce du dépôt, quand la porte n'a pas donné de nom de
+ *  fichier (PDF/Excel passent `datei` ; le Verlauf-CSV, non). */
+export const lohnExportName = (e) =>
+  clean(e && e.datei) || [clean(e && e.typ) || "Datei", clean(e && e.monat),
+    clean(e && e.mitarbeiter)].filter(Boolean).join(" ");
+
+/** LA PHRASE DE LA DÉCISION, celle que l'écran doit dire quand un second
+ *  export remplace le premier. La date est celle de la pièce remplacée. Le
+ *  texte part en allemand de source et se compose dans la langue du lecteur
+ *  à la lecture — jamais figé dans le magasin. */
+export function ersetztText(alt) {
+  const d = alt && alt.ts ? new Date(alt.ts) : null;
+  const tag = d && !isNaN(d.getTime()) ? dateLabel(d) : "";
+  return tag ? `${tt("Ersetzt die Datei vom")} ${tag}` : tt("Ersetzt die vorherige Datei");
+}
+
+/** Les pièces du dépôt, à plat et dans l'ordre où elles sont arrivées. */
+export const lohnExportListe = (S) =>
+  (S && Array.isArray(S.items) ? S.items : []).filter(Boolean);
+
+// ------------------------------------------------------------
+//  LE SECOND NOMBRE DE LA CLOCHE (décisions 10 et 29).
+//  « La cloche compte alors ce que la maison GARDE, plus ce que le journal a
+//  vu partir. » Le journal a son compteur depuis la décision 10
+//  (`abschluss/repository.js#exportZaehler`) et il compte les DÉPARTS : deux
+//  DATEV de septembre y font deux lignes, et c'est juste — deux fichiers sont
+//  bien partis. Celui-ci compte ce qui RESTE : après un remplacement, une
+//  seule pièce vaut pour septembre. Les deux nombres disent deux faits
+//  différents ; aucun ne remplace l'autre.
+//  Un mois vide n'est pas une question : on rend 0 sans rien lire, comme
+//  `exportZaehler`.
+// ------------------------------------------------------------
+export function gehalteneExporte(items, monat) {
+  const m = clean(monat);
+  if (!m) return 0;
+  return (Array.isArray(items) ? items : [])
+    .filter((e) => e && e.status !== "archiviert" && clean(e.monat) === m).length;
+}
+
+/** Le détail du même compte, pour un écran qui veut dire les deux moitiés. */
+export function exportBilanz(items, monat) {
+  const m = clean(monat);
+  const alle = (Array.isArray(items) ? items : []).filter((e) => e && clean(e.monat) === m);
+  const gehalten = alle.filter((e) => e.status !== "archiviert");
+  return { gehalten: m ? gehalten.length : 0, ersetzt: m ? alle.length - gehalten.length : 0,
+    typen: [...new Set(gehalten.map((e) => clean(e.typ)).filter(Boolean))].sort() };
+}
+
+const _lohnExportRepositoryRoh = {
+  /** Toutes les pièces du dépôt — lecture pure, jamais d'exception : un dépôt
+   *  illisible ne doit pas empêcher un fichier de sortir ni un mois de se
+   *  fermer. */
+  async liste() {
+    const S = await sGet(LOHNEXPORT_KEY, { items: [] });
+    return lohnExportListe(S);
+  },
+
+  // ------------------------------------------------------------
+  //  DÉPOSER — l'unique porte d'écriture.
+  //
+  //  Elle fait TROIS choses, dans cet ordre, et jamais une de plus :
+  //   ① elle archive ce que cette pièce remplace (même mois, même type, même
+  //      homme) — `archiviert`, `ersetztAm`, `ersetztDurch` : rien n'est
+  //      détruit, la pièce d'hier reste consultable et sait par quoi elle a
+  //      été remplacée ;
+  //   ② elle écrit la pièce neuve ;
+  //   ③ elle le dit au journal universel (n°158) : une écriture qui ne laisse
+  //      rien derrière elle n'a pas eu lieu. Deux codes, parce que ce sont
+  //      deux faits — `lohn_export_abgelegt` et `lohn_export_ersetzt`.
+  //
+  //  Elle rend la pièce remplacée à son appelant : c'est par là que l'écran
+  //  DIT « ersetzt die Datei vom <date> », comme la décision l'exige.
+  //  Le journal ne peut jamais retenir un dépôt (`catch` vide, doctrine du
+  //  n°226) — et le dépôt ne peut jamais retenir un fichier déjà parti :
+  //  c'est l'appelant, `LohnBereich.jsx#exportSpur`, qui tient cette promesse.
+  // ------------------------------------------------------------
+  async hinterlegen(eintrag, { akteur = "", drole = "" } = {}) {
+    if (!eintrag || !clean(eintrag.typ)) return null;
+    if (!darfAblegen(drole)) return null;
+    const S = await sGet(LOHNEXPORT_KEY, { items: [] });
+    const items = lohnExportListe(S);
+    const jetzt = new Date().toISOString();
+    const id = uid();
+    const schluessel = clean(eintrag.schluessel) || exportSchluessel(eintrag);
+    const vorher = items.filter((e) => clean(e.schluessel) === schluessel && e.status !== "archiviert");
+    const abgeloest = vorher[vorher.length - 1] || null;
+    const neu = { ...eintrag, id, schluessel, status: "aktuell",
+      akteur: clean(akteur), rolle: clean(drole), ts: jetzt,
+      ersetzt: (abgeloest && abgeloest.id) || null, ersetztAm: null, ersetztDurch: null };
+    const alt = new Set(vorher.map((e) => e.id));
+    await sSet(LOHNEXPORT_KEY, { ...(S || {}), items: [
+      ...items.map((e) => (alt.has(e.id)
+        ? { ...e, status: "archiviert", ersetztAm: jetzt, ersetztDurch: id } : e)),
+      neu] });
+    try { queryClient.invalidateQueries({ queryKey: LOHNEXPORT_QK }); } catch { /* hors React */ }
+    // La trace part APRÈS l'écriture : un témoin ne parle pas d'un fait qui
+    // n'a pas eu lieu (même règle que `datencenter.einstellungenSpeichern`).
+    try {
+      await logEreignis({ domaene: "dateien", aktion: "lohn_export_abgelegt",
+        akteur: clean(akteur) || null, ref: { modul: neu.modul, monat: neu.monat,
+          typ: neu.typ, datei: lohnExportName(neu) },
+        vorher: null, nachher: "aktuell",
+        details: { id, schluessel, pruefsumme: neu.pruefsumme, summeQuelle: neu.summeQuelle,
+          mitarbeiter: neu.mitarbeiter || null, personen: neu.personen } });
+    } catch { /* le journal ne retient jamais un fichier deja parti */ }
+    for (const e of vorher) {
+      try {
+        await logEreignis({ domaene: "dateien", aktion: "lohn_export_ersetzt",
+          akteur: clean(akteur) || null, ref: { modul: e.modul, monat: e.monat,
+            typ: e.typ, datei: lohnExportName(e) },
+          vorher: "aktuell", nachher: "archiviert",
+          details: { id: e.id, ersetztDurch: id, pruefsumme: e.pruefsumme } });
+      } catch { /* idem */ }
+    }
+    return { eintrag: neu, ersetzt: abgeloest, anzahlErsetzt: vorher.length };
+  },
+};
+
+// Écritures SÉRIALISÉES sur SA PROPRE clé (n°250) : deux exports lancés
+// ensemble ne se chevauchent plus — le second relit ce que le premier a écrit,
+// donc il archive vraiment ce qu'il remplace. Les lectures restent hors file.
+export const lohnExportRepository = seriellesRepository(
+  LOHNEXPORT_KEY, _lohnExportRepositoryRoh, { nurLesen: ["liste"] });
+
+// ------------------------------------------------------------
+//  LA PORTE QUE L'ÉCRAN APPELLE — une seule, et elle ne lève JAMAIS.
+//  `LohnBereich.jsx#exportSpur` la branche UNE fois, juste après le témoin du
+//  n°378 : les huit boutons d'export du module passent donc par ici sans
+//  qu'aucun ait à le savoir. Un dépôt en panne (magasin plein, droit refusé,
+//  clé illisible) ne peut pas rattraper un fichier déjà sur le disque de
+//  l'utilisateur : il se tait, exactement comme le journal.
+// ------------------------------------------------------------
+export async function lohnExportAblegen(art, ref, { inhalt = null, akteur = "", drole = "" } = {}) {
+  try {
+    return await lohnExportRepository.hinterlegen(
+      lohnExportEintrag(art, ref, inhalt), { akteur, drole });
+  } catch { return null; }
+}

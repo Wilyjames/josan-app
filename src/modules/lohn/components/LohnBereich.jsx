@@ -33,7 +33,11 @@ import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFue
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { sGet } from "../../../lib/storage.js";
-import { logEreignis } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
+// 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
+// vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
+// branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
+import { lohnExportAblegen, ersetztText } from "../../dateien/lohnexport.js";
 import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
 // 04.09 (R01 · A9) — l'encre des jetons ambre du Lohn ; le pourquoi est
 // dans `../farben.js`, avec les quatre contrastes mesures par la sonde.
@@ -83,6 +87,9 @@ import {
   // 05.09.2026 · DÉCISION 1 — le tri de la Freigabe vit à la porte ; l'écran
   // lui apporte la question et NOMME ce qui reste dehors avant de partir.
   freigabeAuswahl,
+  // 05.09.2026 (16 h) · DÉCISION 27 — les quatre autres portes trient de même,
+  // refont leur total sur les lignes retenues, et portent la mention.
+  freigabeVermerk, verlaufFreigabeAuswahl,
 } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -98,6 +105,17 @@ const sucheTrifft = (suche, name) =>
   !suche || String(name || "").toLowerCase().includes(String(suche).toLowerCase());
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
+// 05.09.2026 · DÉCISIONS 1 et 27 — L'IDENTITÉ QUI PORTE LA FREIGABE, UNE
+// SEULE FOIS. La Freigabe se range sous l'IDENTIFIANT de l'homme, pas sous
+// son nom affiché : deux « Müller » ne partagent pas une Freigabe. Deux
+// onglets posent maintenant la question (le Lohn-Monat et le Verlauf du
+// Mitarbeiter) ; la règle vit ici, au module, pour qu'ils ne puissent pas en
+// avoir deux. À défaut d'un id au Stammdaten, la clé de nom sert — c'est déjà
+// l'identité que le tableau du mois emploie pour les catégories.
+const lohnMaId = (sd, name) => {
+  const m = ((sd && sd.mitarbeiter) || []).find((x) => gleicherName(x.name, name));
+  return (m && (m.id || m.maId)) || namensSchluessel(name);
+};
 /** n°113 — un seul signe moins dans une colonne de paie.
  *  `euro()` rend le trait d'union ASCII, et la retenue voisine portait le
  *  vrai signe « − » (U+2212) : deux caractères pour la même idée, côte à
@@ -148,9 +166,42 @@ function ladeCsv(name, text) {
 // prefixe historique « export  » (le journal est append-only : les lignes
 // deja ecrites ne changent pas) ; le prefixe `export_` lui manque encore —
 // c'est chez R-verlauf, et c'est porte en `offen`.
-function exportSpur(art, ref) {
+// ============================================================
+//  05.09.2026 · DÉCISION 28 — ET LE FICHIER LAISSE AUSSI SA PIÈCE.
+//
+//  « Aucun dépôt des fichiers de paie sortis → Construire le dépôt : chaque
+//  export s'enregistre comme pièce (mois, type, auteur, horodatage, empreinte)
+//  dans le Datencenter ; un second export du même mois remplace le premier et
+//  le dit. » (ENTSCHEIDUNGEN-26-2026-09-05.md, décision 28, sur S14.)
+//
+//  Le n°378 avait donné au geste son témoin ; un témoin est une bande qui
+//  défile — il dit qu'un fichier est PARTI, jamais lesquels la maison TIENT
+//  aujourd'hui pour septembre. Le dépôt répond à cette seconde question.
+//
+//  ICI, ET NULLE PART AILLEURS. Même raison que pour le témoin du n°378 : les
+//  huit boutons d'export du module passent déjà par cette fonction, donc aucun
+//  ne peut être oublié en silence, et aucun n'a à connaître le dépôt.
+//  `inhalt` — le TEXTE du fichier — n'est apporté que par les portes qui l'ont
+//  (les trois CSV) ; les autres se fabriquent dans la bibliothèque d'export et
+//  la maison n'en voit pas un octet : l'empreinte porte alors sur la seule
+//  description, et la pièce le DIT (`summeQuelle`, dateien/lohnexport.js).
+//  QUI : `verlaufAkteur()` — la session, la même source que le journal ci-
+//  dessus (n°128 : le NOM, jamais l'objet), et son profil, que la porte juge
+//  par la matrice « dateien ».
+//  ET LE DÉPÔT NE PEUT JAMAIS RETENIR UN FICHIER DÉJÀ PARTI : il est lancé
+//  sans être attendu et ses ratés sont muets — même doctrine que le journal.
+//  Ce qu'il rend, en revanche, se DIT à l'écran quand il a remplacé quelque
+//  chose : c'est la seconde moitié de la décision.
+// ============================================================
+function exportSpur(art, ref, { inhalt = null, toast = null } = {}) {
   try { logEreignis({ domaene: "lohn", aktion: `export_${art}`, ref }); }
   catch { /* le journal ne retient jamais un fichier deja parti */ }
+  try {
+    const a = verlaufAkteur() || {};
+    lohnExportAblegen(art, ref, { inhalt, akteur: a.name || "", drole: a.rolle || "" })
+      .then((r) => { if (r && r.ersetzt && toast) toast(ersetztText(r.ersetzt), "warn"); })
+      .catch(() => { /* le depot ne retient jamais un fichier deja parti */ });
+  } catch { /* idem : la piece se depose, elle ne commande pas */ }
 }
 
 // PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
@@ -355,12 +406,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     queryFn: () => lohnRepository.freigaben() });
   const freigaben = freigabenQ.data || {};
   // L'IDENTITÉ de l'homme, pas son nom affiché : deux « Müller » ne partagent
-  // pas une Freigabe. À défaut d'un id au Stammdaten, la clé de nom sert —
-  // c'est déjà l'identité que ce tableau utilise pour les catégories.
-  const maIdVon = (name) => {
-    const m = (sd.mitarbeiter || []).find((x) => gleicherName(x.name, name));
-    return (m && (m.id || m.maId)) || namensSchluessel(name);
-  };
+  // pas une Freigabe. La règle vit au module (`lohnMaId`) depuis que le
+  // Verlauf du Mitarbeiter pose la même question (décision 27) — une seule
+  // autorité pour une identité qui décide de l'argent.
+  const maIdVon = (name) => lohnMaId(sd, name);
   // ============================================================
   //  04.09.2026 — RÈGLE (1) DE WILFRID : LA FREIGABE SE DEMANDE (audit A1-1).
   //
@@ -411,18 +460,33 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
   };
 
+  // ============================================================
+  //  05.09.2026 · DÉCISIONS 1 puis 27 — LA MÊME QUESTION AUX CINQ PORTES.
+  //
+  //  La QUESTION que l'écran apporte aux portes (`logic.js#freigabeAuswahl`) :
+  //  `state:lohnfreigabe` est la seule autorité, et c'est ici qu'on la lit
+  //  déjà (`freigabenQ`, la même que la colonne « frei » du tableau). Le
+  //  DATEV la pose depuis le matin (décision 1) ; le CSV du mois, le PDF et
+  //  l'Excel la posent depuis 16 h (décision 27), et chacun refait sa ligne
+  //  « Summe » sur les seules lignes qu'il emporte.
+  // ============================================================
+  const istFreiFuerExport = (name) => istFreigegeben(freigaben, mk, maIdVon(name));
+
   const csv = () => {
     const datei = lohnDateiname("Lohn", "monat", mk);
-    ladeCsv(datei, csvMonat(resA, sd, abschlussSatz));
-    exportSpur("csv", { modul: "Lohn-Monat", monat: mk, datei, mitarbeiter: resA.rows.length });
+    // Décision 27 : le tri, le total refait et la mention — CHAQUE porte pose
+    // la question elle-même, en toutes lettres, comme le DATEV depuis le matin.
+    const auswahl = freigabeAuswahl(resA, istFreiFuerExport);
+    // Décision 28 : le texte est fabriqué UNE fois — il part dans le fichier et
+    // sert d'empreinte à la pièce. Deux fabrications donneraient deux vérités.
+    const inhalt = csvMonat(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport });
+    ladeCsv(datei, inhalt);
+    exportSpur("csv", { modul: "Lohn-Monat", monat: mk, datei,
+      mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Lohn-CSV exportiert"));
   };
   // ============================================================
   //  05.09.2026 · DÉCISION 1 — LE DATEV NE SORT QUE CE QUI EST FREIGEGEBEN.
-  //
-  //  La QUESTION que l'écran apporte à la porte (`logic.js#freigabeAuswahl`) :
-  //  `state:lohnfreigabe` est la seule autorité, et c'est ici qu'on la lit
-  //  déjà (`freigabenQ`, la même que la colonne « frei » du tableau).
   //
   //  ET ON NE LAISSE PERSONNE PARTIR SANS LE SAVOIR. Aucun homme n'a encore
   //  de ligne de Freigabe (la porte est née le 04.09) : le premier clic
@@ -431,7 +495,6 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  qui part en silence est la faute que le n°231 a corrigée dans l'autre
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
-  const istFreiFuerExport = (name) => istFreigegeben(freigaben, mk, maIdVon(name));
   const datev = async () => {
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport);
     if (auswahl.ohneFreigabe.length) {
@@ -463,9 +526,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           zeilen: jeMann[A.name] || [], quelle: "csvDatev" });
     } catch { /* témoin */ }
     const datei = lohnDateiname("DATEV_Lohn", "monat", mk);
-    ladeCsv(datei, csvDatev(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport }));
+    // Décision 28 : une seule fabrication — le fichier et son empreinte.
+    const inhalt = csvDatev(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport });
+    ladeCsv(datei, inhalt);
     exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei,
-      mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length });
+      mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("DATEV-Export erstellt"));
   };
 
@@ -479,57 +544,74 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const brutto = (A) => (A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto);
   const pdf = async () => {
     try {
+      // Décision 27 : le document imprimé ne dit pas sept personnes au-dessus
+      // d'un tableau qui en porte trois. Les KPI, la table ET le pied lisent
+      // la MÊME sélection ; le document porte la mention quand il est amputé.
+      // Et il la porte TRADUITE — un PDF se lit, il n'entre pas dans un
+      // logiciel comptable (R01/A8 : c'est le CSV qui reste en allemand).
+      const A0 = freigabeAuswahl(resA, istFreiFuerExport);
+      const S = A0.summe;
+      const vmk = freigabeVermerk(A0, tt);
       const dok = neuesDokument({
         titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
-        meta: [[tt("Monat"), monthLabel(mk)], [tt("Mitarbeiter"), String(res.summe.mitarbeiter || res.rows.length)]],
+        meta: [[tt("Monat"), monthLabel(mk)], [tt("Mitarbeiter"), String(S.mitarbeiter || A0.rows.length)]],
         dateiname: dateiName("Lohn", "pdf", mk),
         bloecke: [
           kpiBlock([
-            { label: tt("Mitarbeiter"), wert: String(res.summe.mitarbeiter || res.rows.length) },
-            { label: tt("Netto-Stunden"), wert: exStundenDez(res.summe.netMin) },
-            { label: tt("Brutto-Summe"), wert: exEuro(res.summe.bruttoGerundet != null ? res.summe.bruttoGerundet : res.summe.brutto) },
+            { label: tt("Mitarbeiter"), wert: String(S.mitarbeiter || A0.rows.length) },
+            { label: tt("Netto-Stunden"), wert: exStundenDez(S.netMin) },
+            { label: tt("Brutto-Summe"), wert: exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto) },
           ]),
           tabelleBlock({
             titel: tt("LOHN-MONAT — AUTOMATISCH"),
             kopf: lohnKopf, ausrichtung: ["l", "r", "r", "r", "r", "r", "r", "r", "r"],
-            zeilen: resA.rows.map((A) => [A.name, A.count, exStundenDez(A.netMin),
+            zeilen: A0.rows.map((A) => [A.name, A.count, exStundenDez(A.netMin),
               exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(A.katBetrag || 0), exEuro(brutto(A)),
               A.abzuege ? "−" + exEuro(A.abzuege) : "–", exEuro(A.auszahlung)]),
-            summe: [tt("Summe"), resA.summe.count, exStundenDez(resA.summe.netMin),
-              exEuro(resA.summe.grund), exEuro(resA.summe.zuschlagSum),
-              exEuro(resA.summe.katBetrag || 0),
-              exEuro(resA.summe.bruttoGerundet != null ? resA.summe.bruttoGerundet : resA.summe.brutto),
-              resA.summe.abzuege ? "−" + exEuro(resA.summe.abzuege) : "–",
-              exEuro(resA.summe.auszahlung)],
+            summe: [tt("Summe"), S.count, exStundenDez(S.netMin),
+              exEuro(S.grund), exEuro(S.zuschlagSum),
+              exEuro(S.katBetrag || 0),
+              exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto),
+              S.abzuege ? "−" + exEuro(S.abzuege) : "–",
+              exEuro(S.auszahlung)],
           }),
           textBlock(tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +
             (konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""), "hinweis"),
+          // La mention ne paraît QUE sur un fichier amputé — « rien quand ils
+          // le sont tous » (décision 27).
+          ...(vmk ? [textBlock(vmk, "hinweis")] : []),
         ],
       });
       await erzeugePremiumPdf(dok);
       exportSpur("pdf", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "pdf", mk),
-        mitarbeiter: resA.rows.length });
+        mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen")); }
   };
   const excel = async () => {
     try {
+      // Décision 27 : mêmes lignes, même total refait, même mention que le PDF
+      // — les deux documents premium sortent du même geste, et se lisent.
+      const A0 = freigabeAuswahl(resA, istFreiFuerExport);
+      const S = A0.summe;
+      const vmk = freigabeVermerk(A0, tt);
+      const untertitel = monthLabel(mk) + (vmk ? " · " + vmk : "");
       await erzeugePremiumExcel({
-        titel: tt("Lohn-Monat"), untertitel: monthLabel(mk), dateiname: dateiName("Lohn", "xlsx", mk),
+        titel: tt("Lohn-Monat"), untertitel, dateiname: dateiName("Lohn", "xlsx", mk),
         blaetter: [{
-          name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
+          name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel,
           kopf: lohnKopf, format: ["text", "int", "num2", "euro", "euro", "euro", "euro", "euro", "euro"],
           breiten: [28, 10, 12, 14, 14, 14, 14, 14, 16],
-          zeilen: resA.rows.map((A) => [A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum,
+          zeilen: A0.rows.map((A) => [A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum,
             A.katBetrag || 0, brutto(A), -A.abzuege, A.auszahlung]),
-          summe: [tt("Summe"), resA.summe.count, +(resA.summe.netMin / 60).toFixed(2),
-            resA.summe.grund, resA.summe.zuschlagSum, resA.summe.katBetrag || 0,
-            resA.summe.bruttoGerundet != null ? resA.summe.bruttoGerundet : resA.summe.brutto,
-            -resA.summe.abzuege, resA.summe.auszahlung],
+          summe: [tt("Summe"), S.count, +(S.netMin / 60).toFixed(2),
+            S.grund, S.zuschlagSum, S.katBetrag || 0,
+            S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto,
+            -S.abzuege, S.auszahlung],
         }],
       });
       exportSpur("excel", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "xlsx", mk),
-        mitarbeiter: resA.rows.length });
+        mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
       toast && toast(tt("Excel exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen")); }
   };
@@ -956,6 +1038,20 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
     [einsaetze, sd, konfig, ist, name, statusMap]
   );
 
+  // ============================================================
+  //  05.09.2026 (16 h) · DÉCISION 27 — LA QUATRIÈME PORTE POSE LA MÊME
+  //  QUESTION QUE LES TROIS AUTRES.
+  //
+  //  Ici l'homme est UN, et ce sont ses MOIS qui se trient. MÊME queryKey que
+  //  le Lohn-Monat (`LOHN_FREIGABE_QK`) : un seul enregistrement lu, une seule
+  //  vérité — la colonne « frei » de l'autre onglet et ce tri ne peuvent pas
+  //  se contredire. Et MÊME identité (`lohnMaId`) : la Freigabe se range sous
+  //  l'identifiant, jamais sous le nom affiché.
+  // ============================================================
+  const freigabenQ = useQuery({ queryKey: LOHN_FREIGABE_QK,
+    queryFn: () => lohnRepository.freigaben() });
+  const istFreiMonat = (monat) => istFreigegeben(freigabenQ.data || {}, monat, lohnMaId(sd, name));
+
   const csv = () => {
     // « Deux mois du même homme sortent sous un seul nom de fichier »
     // (02.09.2026, agents). Le nom se fabriquait à la main — hors de la porte
@@ -967,10 +1063,16 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
     // n'était pas nettoyé : un « / » ou un « ; » entrait tel quel dans
     // l'attribut download — lohnDateiname s'en charge aussi.
     const datei = lohnDateiname(`Verlauf_${name}`, "monat", periodenKey(anker, periode));
-    ladeCsv(datei, csvVerlauf(verlauf));
+    // Décision 27 : les rangées dont TOUS les mois sont freigegeben, et une
+    // ligne « Summe » qui ne compte qu'elles.
+    const auswahl = verlaufFreigabeAuswahl(verlauf, istFreiMonat);
+    // Décision 28 : une seule fabrication — le fichier et son empreinte.
+    const inhalt = csvVerlauf(verlauf, { istFreiMonat });
+    ladeCsv(datei, inhalt);
     // n°378 : le meme temoin qu'au Lohn-Monat. Ce fichier-ci nomme UN homme :
     // `ref` le porte, sinon la ligne ne dirait pas de qui la paie est sortie.
-    exportSpur("csv", { modul: "Mitarbeiter-Verlauf", mitarbeiter: name, zeitraum: periodenKey(anker, periode) });
+    exportSpur("csv", { modul: "Mitarbeiter-Verlauf", mitarbeiter: name, zeitraum: periodenKey(anker, periode),
+      datei, zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Verlauf-CSV exportiert"));
   };
   // Bloc 29 (Wortlaut 50) : « ce PDF doit utiliser CE template » — le
@@ -994,7 +1096,23 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       const bueroMonate = (buero || [])
         .filter((b) => b && b.maId === ma.id && b.geprueft && b.datum)
         .map((b) => String(b.datum).slice(0, 7));
-      const monate = [...new Set([...alleDetails.map((e) => monthKey(e.date)), ...bueroMonate])].sort();
+      const alleMonate = [...new Set([...alleDetails.map((e) => monthKey(e.date)), ...bueroMonate])].sort();
+      // ============================================================
+      //  05.09.2026 (16 h) · DÉCISION 27 — LA SECONDE PORTE DU VERLAUF-MA.
+      //
+      //  Le document est fait d'UNE PAGE PAR MOIS (Bloc 29 / Wortlaut 50) : le
+      //  tri de la Freigabe se pose donc naturellement sur la liste des mois,
+      //  et le total de chaque page reste le total de sa propre page — il n'y
+      //  a aucune ligne « Summe » commune à recalculer ici.
+      //
+      //  LA MENTION N'ENTRE PAS DANS LE GABARIT. « ce PDF doit utiliser CE
+      //  template » : la Vorlage est un formulaire réglé au millimètre, et
+      //  aucune de ses cases n'est libre. Le compte est donc nommé LÀ OÙ il
+      //  peut l'être sans toucher au document — au journal (n°378), avec les
+      //  mois tenus et les mois restés dehors.
+      // ============================================================
+      const monate = alleMonate.filter((m) => istFreiMonat(m));
+      const ohneFreigabe = alleMonate.filter((m) => !istFreiMonat(m));
       if (!monate.length) { toast && toast(tt("Keine Einsätze für diesen Mitarbeiter.")); return; }
       // n°223 : la Vorlage-Serie voit aussi les fériés — mêmes sources que l'écran.
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
@@ -1012,17 +1130,27 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
       // n°378 : le document officiel remis a l'homme — il laisse QUI l'a
       // edite, QUAND, pour QUI, et sur QUELS mois il porte.
       exportSpur("pdf", { modul: "Nachweis-Vorlage", mitarbeiter: name,
-        monate: monate.join(", "), seiten: ns.length });
+        monate: monate.join(", "), seiten: ns.length,
+        ohneFreigabe: ohneFreigabe.length }, { toast });
       toast && toast(tt("PDF (Vorlage) exportiert"));
     } catch (e) { toast && toast(tt((e && e.message) || "Export fehlgeschlagen"), "err"); }
   };
   // L'ancien rendu premium reste disponible comme Übersicht (KPI + tableaux).
   const pdfUebersicht = async () => {
     try {
-      const dok = mitarbeiterVerlaufDokument({ name, periode, verlauf, detail: alleDetails, konfig });
+      // Décision 27 : c'est la MÊME paie qui sort par cette porte-là — elle
+      // trie donc comme les deux autres, et elle trie SES DEUX TABLEAUX du
+      // même geste : filtrer les périodes sans filtrer les Schichten ferait
+      // un document qui se contredit d'un bloc à l'autre.
+      const auswahl = verlaufFreigabeAuswahl(verlauf, istFreiMonat);
+      const schichten = alleDetails.filter((e) => e && e.date && istFreiMonat(monthKey(e.date)));
+      const dok = mitarbeiterVerlaufDokument({ name, periode, konfig,
+        verlauf: { ...verlauf, rows: auswahl.rows, summe: auswahl.summe },
+        detail: schichten, vermerk: freigabeVermerk(auswahl, tt) });
       await erzeugePremiumPdf(dok);
       exportSpur("pdf", { modul: "Mitarbeiter-Verlauf (Uebersicht)", mitarbeiter: name,
-        zeitraum: periodenKey(anker, periode) });
+        zeitraum: periodenKey(anker, periode),
+        zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { toast });
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen")); }
   };
@@ -1202,7 +1330,12 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
     setStammdaten({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });
   };
   const kollisionen = lohnartKollisionen(regeln);
-  const kollidiert = (r, i) => kollisionen.some((k) => k.lohnart === lohnartFuerRegel(r, i));
+  // Décision 30 (05.09) : le jeton se pose sur les RÈGLES en litige, pas sur
+  // toutes celles qui portent le numéro. Deux versions datées d'une même règle
+  // (décision 3) partagent volontairement leur numéro de Lohnart — elles se
+  // relaient, jamais en vigueur le même jour, et le fichier du Steuerberater
+  // veut une seule colonne pour ce Zuschlag-là.
+  const kollidiert = (r, i) => kollisionen.some((k) => k.indizes.includes(i));
   const pausen = Array.isArray(sd.pausenregel) && sd.pausenregel.length ? sd.pausenregel : [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }];
   // setPausenregel : la globale PAUSENREGEL (netMinutes) doit suivre IMMÉDIATEMENT,
   // comme le fait l'éditeur Stammdaten legacy — sinon Lohn-Monat/exports calculent

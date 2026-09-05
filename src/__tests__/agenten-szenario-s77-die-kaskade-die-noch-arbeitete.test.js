@@ -32,12 +32,18 @@
 //  dire que la maison travaille.
 //
 //  CE QUE CE BANC NE FAIT PAS. Il ne rejoue pas la cascade elle-même
-//  (`lib/__tests__/` la tient déjà, n°121/n°326/R08) et il ne tranche pas
-//  la question de FOND que S77 pose au Datencenter — « les pièces classées
-//  passent `archiviert`, elles ne sont pas détruites » — parce que le
-//  Wortlaut 40, réaffirmé le 04.08 et cité dans `delB` même, dit le
-//  contraire : suppression manuelle = TOUT est exclu. Ce désaccord part à
-//  Wilfrid, pas dans du code.
+//  (`lib/__tests__/` la tient déjà, n°121/n°326/R08). Il ne traitait pas non
+//  plus la question de FOND que S77 pose au Datencenter — « les pièces
+//  classées passent `archiviert`, elles ne sont pas détruites » — parce que
+//  le Wortlaut 40, réaffirmé le 04.08 et cité dans `delB` même, semblait dire
+//  le contraire ; le désaccord était parti à Wilfrid.
+//  05.09.2026, 16 h — IL EST TRANCHÉ, ET DANS LE SENS DU TABLEAU D'IMPACT :
+//  « les pièces d'un chantier supprimé passent `archiviert` au Datencenter ».
+//  Wortlaut 40 n'est pas contredit — ce qui survit n'est pas une donnée de
+//  chantier, c'est une PIÈCE, et son origine dit d'où elle vient. La moitié
+//  DOCUMENTS de la cascade a donc son banc à elle, sur ses vraies portes :
+//  `modules/dateien/__tests__/agenten-phase2-s77-die-akten-der-geloeschten-baustelle`
+//  (huit pièces, statut `archiviert`, aucune suppression, origine lisible).
 //
 //  Le dépôt n'a ni jsdom ni testing-library : ①–④ se prouvent sur la
 //  SOURCE (comme n°297, n°301, n°303, et comme le banc S28 juste à côté) ;

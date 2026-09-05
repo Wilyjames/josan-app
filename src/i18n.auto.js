@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.": "Les documents classés ne sont pas supprimés : ils sont archivés et restent lisibles dans le centre de données.",
+    "Kaskade wieder aufgenommen": "Cascade reprise",
+    "Baustelle entfallen — Material ist noch draußen": "Chantier supprimé — du matériel est encore dehors",
+    "Lohn-Export abgelegt": "Export de paie déposé",
+    "Lohn-Export ersetzt": "Export de paie remplacé",
+    "Ersetzt die Datei vom": "Remplace le fichier du",
+    "Ersetzt die vorherige Datei": "Remplace le fichier précédent",
+    "teilweise — {n} von {m} freigegeben": "partiellement — {n} sur {m} validés",
     "Bericht-Status geändert": "Statut du rapport modifié",
     "Bericht-Anhang archiviert": "Pièce jointe du rapport archivée",
     "Anfrage abgelehnt — TÜV abgelaufen": "Demande refusée — TÜV expiré",
@@ -6427,6 +6435,14 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Entrée du journal rectifiée"
   },
   "en": {
+    "Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.": "Classified documents are not deleted: they are archived and stay readable in the data center.",
+    "Kaskade wieder aufgenommen": "Cascade resumed",
+    "Baustelle entfallen — Material ist noch draußen": "Site cancelled — material is still out",
+    "Lohn-Export abgelegt": "Payroll export filed",
+    "Lohn-Export ersetzt": "Payroll export replaced",
+    "Ersetzt die Datei vom": "Replaces the file from",
+    "Ersetzt die vorherige Datei": "Replaces the previous file",
+    "teilweise — {n} von {m} freigegeben": "partial — {n} of {m} released",
     "Bericht-Status geändert": "Report status changed",
     "Bericht-Anhang archiviert": "Report attachment archived",
     "Anfrage abgelehnt — TÜV abgelaufen": "Request rejected — TÜV expired",
@@ -12850,6 +12866,14 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Log entry corrected"
   },
   "tr": {
+    "Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.": "Sınıflandırılmış belgeler silinmez: arşivlenir ve Veri merkezinde okunabilir kalır.",
+    "Kaskade wieder aufgenommen": "Kademeli silme yeniden başlatıldı",
+    "Baustelle entfallen — Material ist noch draußen": "Şantiye iptal edildi — malzeme hâlâ dışarıda",
+    "Lohn-Export abgelegt": "Bordro dışa aktarımı kaydedildi",
+    "Lohn-Export ersetzt": "Bordro dışa aktarımı değiştirildi",
+    "Ersetzt die Datei vom": "Şu tarihli dosyanın yerini alır:",
+    "Ersetzt die vorherige Datei": "Önceki dosyanın yerini alır",
+    "teilweise — {n} von {m} freigegeben": "kısmen — {m} kişiden {n} kişi onaylandı",
     "Bericht-Status geändert": "Rapor durumu değiştirildi",
     "Bericht-Anhang archiviert": "Rapor eki arşivlendi",
     "Anfrage abgelehnt — TÜV abgelaufen": "İstek reddedildi — TÜV süresi doldu",
@@ -19273,6 +19297,14 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Geçmiş kaydı düzeltildi"
   },
   "pl": {
+    "Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.": "Sklasyfikowane dokumenty nie są usuwane: są archiwizowane i pozostają czytelne w Centrum danych.",
+    "Kaskade wieder aufgenommen": "Kaskada wznowiona",
+    "Baustelle entfallen — Material ist noch draußen": "Budowa odwołana — materiał nadal na zewnątrz",
+    "Lohn-Export abgelegt": "Eksport płac zapisany",
+    "Lohn-Export ersetzt": "Eksport płac zastąpiony",
+    "Ersetzt die Datei vom": "Zastępuje plik z dnia",
+    "Ersetzt die vorherige Datei": "Zastępuje poprzedni plik",
+    "teilweise — {n} von {m} freigegeben": "częściowo — zatwierdzono {n} z {m}",
     "Bericht-Status geändert": "Zmieniono status raportu",
     "Bericht-Anhang archiviert": "Zarchiwizowano załącznik raportu",
     "Anfrage abgelehnt — TÜV abgelaufen": "Prośba odrzucona — TÜV wygasło",
@@ -25697,6 +25729,14 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Wpis dziennika sprostowany"
   },
   "ro": {
+    "Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.": "Documentele clasificate nu sunt șterse: sunt arhivate și rămân lizibile în Centrul de date.",
+    "Kaskade wieder aufgenommen": "Cascadă reluată",
+    "Baustelle entfallen — Material ist noch draußen": "Șantier anulat — materialul este încă afară",
+    "Lohn-Export abgelegt": "Export de salarii depus",
+    "Lohn-Export ersetzt": "Export de salarii înlocuit",
+    "Ersetzt die Datei vom": "Înlocuiește fișierul din",
+    "Ersetzt die vorherige Datei": "Înlocuiește fișierul anterior",
+    "teilweise — {n} von {m} freigegeben": "parțial — {n} din {m} aprobați",
     "Bericht-Status geändert": "Stare raport modificată",
     "Bericht-Anhang archiviert": "Atașament raport arhivat",
     "Anfrage abgelehnt — TÜV abgelaufen": "Solicitare respinsă — TÜV expirat",

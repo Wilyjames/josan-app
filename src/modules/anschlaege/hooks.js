@@ -16,6 +16,40 @@ import {
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
 
+// ------------------------------------------------------------
+//  05.09.2026 — S62 · LA RELANCE PART À L'ADRESSE DU PORTEUR, PAS À UNE
+//  ADRESSE RECOMPOSÉE.
+//
+//  Le geste ③ collait « ma: » devant l'id de chaque personne ouverte. Tant que
+//  `offeneLeser` ne rendait que des ouvriers, c'était juste ; dès qu'il nomme
+//  aussi les profils de bureau (logic.js, `leserAdresse`), c'était FAUX deux
+//  fois — une cloche adressée à `ma:einsatzleiter`, qui n'atteint personne, et
+//  un `ziel` d'ouvrier posé sur un lecteur de bureau.
+//
+//  L'adresse et l'écran d'arrivée viennent donc de `anschlagNotif`, la MÊME
+//  fabrique que la publication : un ouvrier lit ses Aushänge dans son onglet
+//  « Chat », un profil de bureau dans son écran « Mitteilungen ». Deux
+//  fabriques de cible finissent toujours par diverger — et c'est alors la
+//  cloche qui survit à son écran.
+//
+//  Pure et exportée pour être MESURÉE : un hook ne se joue pas au banc.
+// ------------------------------------------------------------
+/** Les cloches d'un rappel « Lesebestätigung fehlt » — une par porteur encore
+ *  ouvert, à SON adresse et vers SON écran. L'id est déterministe par annonce
+ *  × destinataire : un second rappel REMPLACE le premier au lieu d'empiler
+ *  deux avis identiques. */
+export function erinnerungNotifs(anschlag, offen = []) {
+  const id = (anschlag && anschlag.id) || "";
+  return (offen || []).filter((p) => p && p.an).map((p) => ({
+    ...anschlagNotif(p.an, anschlag || {}),
+    typ: "anschlag_erinnerung",
+    id: "anschlag_erinnerung:" + id + ":" + p.an,
+    prioritaet: "wichtig",
+    titel: "Lesebestätigung fehlt",
+    text: (anschlag && anschlag.titel) || "",
+  }));
+}
+
 /**
  * @param leser   { istDispo, drole, istSakra, id, name } — descripteur du lecteur.
  * @param opts    { verwalten: bool } — vue gestion (voit TOUTES les annonces).
@@ -168,25 +202,19 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       //  une écriture sur l'Aushang : c'est une cloche, avec un id
       //  déterministe par personne et par annonce — un second rappel REMPLACE
       //  le premier au lieu d'empiler deux avis identiques.
+      //  05.09.2026, S62 — et elle atteint LES DEUX populations que l'avis
+      //  vise : les ouvriers et les profils de bureau. Le compte rendu au
+      //  toast (« N Erinnerung gesendet ») est donc enfin celui du
+      //  dénominateur « N ohne Lesebestätigung », et non sa moitié.
       erinnern: async (id) => {
         const { empfaengerQuellen: Q } = ref.current;
         const a = (liste || []).find((x) => x && x.id === id);
         if (!a) return { erinnert: 0 };
         const offen = offeneLeser(a, lesungen, Q || {});
-        if (!offen.length) return { erinnert: 0 };
-        await notificationsRepository.sendeAlle(offen.map((p) => ({
-          an: "ma:" + p.id, typ: "anschlag_erinnerung",
-          id: "anschlag_erinnerung:" + id + ":ma:" + p.id,
-          prioritaet: "wichtig",
-          titel: "Lesebestätigung fehlt",
-          text: a.titel || "",
-          // Le Mitarbeiter lit les Aushänge dans son onglet « Chat » — même
-          // cible que `anschlagNotif`, jamais une seconde règle sur la même
-          // question (une cloche qui ouvre un écran inexistant ne vaut pas
-          // mieux que pas de cloche).
-          ziel: { tab: "chat" },
-        })));
-        return { erinnert: offen.length };
+        const notifs = erinnerungNotifs(a, offen);
+        if (!notifs.length) return { erinnert: 0 };
+        await notificationsRepository.sendeAlle(notifs);
+        return { erinnert: notifs.length };
       },
       offeneLeser: (id) => {
         const { empfaengerQuellen: Q } = ref.current;

@@ -50,8 +50,24 @@ export const BAUSTELLENFOTOS_KEY = "state:baustellenfotos";
 //  sec sur une pièce qui porte de l'argent ou une preuve. »
 // ------------------------------------------------------------
 export const FOTOS_PAPIERKORB_KEY = "state:baustellenfotos_papierkorb";
+// ------------------------------------------------------------
+//  05.09.2026, S77 — L'ARCHIVE DES PIÈCES D'UNE BAUSTELLE DISPARUE.
+//  Un magasin PROPRE, et non une colonne de plus dans le suivi : la pièce y
+//  garde son nom, sa catégorie, son fichier, sa date, son auteur et SON
+//  ORIGINE (le chantier disparu, la vue et la clef de sa source). Le centre
+//  des documents ne recopie rien — il agrège ; quand la source part avec le
+//  chantier, il faut donc bien que quelqu'un porte la pièce. C'est ce
+//  magasin, et il est le seul (voir `baustelleArchivieren`).
+// ------------------------------------------------------------
+export const DATEIEN_ARCHIV_KEY = "state:dateien_archiv";
+/** Le préfixe de l'id que le centre voit — il ne peut PAS être l'id
+ *  d'origine : après la cascade, les Kästen suivants glissent d'un cran et
+ *  `ln:<tag>|1|0` désignerait alors le LN VIVANT du chantier qui a hérité de
+ *  la place. Deux pièces sous un même id partageraient leur suivi. */
+export const ARCHIV_PRAEFIX = "entfallen:";
 export const STATUS_QK = ["dateien", "status"];
 export const FOTOS_QK = ["dateien", "fotos"];
+export const ARCHIV_QK = ["dateien", "archiv"];
 
 // n°250 — LES DEUX RACINES SONT ÉCRITES EN TOUTES LETTRES ICI. Le garde-fou
 // `interaktion.invalidation-clefs` LIT les sources : une clé passée par
@@ -66,6 +82,9 @@ function invalidateStatus() {
 }
 function invalidateFotos() {
   try { queryClient.invalidateQueries({ queryKey: ["dateien", "fotos"] }); } catch { /* hors React */ }
+}
+function invalidateArchiv() {
+  try { queryClient.invalidateQueries({ queryKey: ["dateien", "archiv"] }); } catch { /* hors React */ }
 }
 
 const _dateienRepositoryRoh = {
@@ -198,6 +217,113 @@ const _dateienRepositoryRoh = {
         details: { dateien: weg, grund: clean(grund) || null } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     return neu;
+  },
+
+  // ---- Archive des pièces d'une Baustelle disparue (S77) ----
+  async archivList() { return sGet(DATEIEN_ARCHIV_KEY, {}); },
+
+  // ------------------------------------------------------------
+  //  05.09.2026 · S77 — « Wenn eine Baustelle verschwindet ». LA MOITIÉ
+  //  DOCUMENTS DE LA CASCADE.
+  //
+  //  CE QUE LE TABLEAU D'IMPACT DEMANDE, mot pour mot (SZENARIEN-100-TERRAIN,
+  //  S77) : « Datencenter | pièces `neu`/`bearbeitet` → `archiviert`, origine
+  //  conservée | DatencenterView | 8 entrées, statut `archiviert`, originaux
+  //  intacts », et côté Postfach « 8 pièces lisibles, non détruites ». Il range
+  //  « les pièces classées disparaissent avec le chantier » parmi ses
+  //  SIGNATURES D'ÉCHEC. La décision du 05.09 (16 h) le confirme : « S77 — les
+  //  pièces d'un chantier supprimé passent `archiviert` au Datencenter ».
+  //
+  //  CE QUE LA CASCADE FAISAIT : elle détruisait le binaire (`file:<id>` à
+  //  null), retirait sa ligne d'index et purgeait le suivi. Une photo de
+  //  terrain, un LN accepté, une facture : la preuve d'un litige de Nachtrag
+  //  partait avec le Kasten, et rien ne pouvait plus la rouvrir.
+  //
+  //  LA DOCTRINE EST CELLE DE LA MOITIÉ MATÉRIEL, écrite le même jour dans
+  //  `lib/baustelleCascade.js` : ce qui n'appartient pas au chantier ne part
+  //  pas avec lui. Un document appartient à la MAISON — il prouve, il se
+  //  relit, il s'oppose. On le MARQUE, on ne le détruit pas :
+  //   · l'entrée d'archive porte la pièce ENTIÈRE et son origine (le chantier
+  //     disparu, la vue et la clef de sa source, la date et le motif) ;
+  //   · le suivi passe à `archiviert` — la pièce sort du travail courant sans
+  //     sortir de la maison ;
+  //   · le binaire et sa ligne d'index ne sont PAS touchés (c'est la cascade
+  //     qui les épargne, voir là-bas) : « originaux intacts ».
+  //
+  //  DEUX FORMES DE PIÈCE, et il faut les distinguer sous peine de compter
+  //  deux fois la même :
+  //   · la pièce dont la SOURCE part avec le chantier (photo du Postfach, LN,
+  //     Zuordnung de Rechnung) — le centre ne peut plus l'agréger, c'est cette
+  //     archive qui la lui fournit : `dokId` = « entfallen:<id d'origine> » ;
+  //   · la pièce dont la SOURCE RESTE (un Tankbeleg vit dans `state:fuelreq`,
+  //     que la cascade ne touche pas) — le centre continue de l'agréger sous
+  //     son id d'origine. On note son origine ici, `quelleBleibt:true`, et on
+  //     lui pose son statut : la lecture ne la dédouble pas.
+  //
+  //  LA DATE NE SE RÉÉCRIT PAS, exactement comme la marque du matériel : une
+  //  seconde cascade sur le même plan (double clic, rejeu après coupure) ne
+  //  repousse pas le jour où le chantier a disparu. La première marque est la
+  //  bonne.
+  //  Le rôle est jugé par la MÊME matrice `dateien` que ses trois voisines, et
+  //  l'appelant muet passe (n°250 ⑥) — la cascade ne se nomme pas toujours.
+  // ------------------------------------------------------------
+  async baustelleArchivieren(stuecke, { wer = "", grund = "", drole = "", am = "" } = {}) {
+    if (!darfDateien(drole)) return null;   // R21 ④ — la matrice, pas un mode d'affichage
+    const liste = (Array.isArray(stuecke) ? stuecke : [stuecke])
+      .filter((s) => s && clean(s.id) && clean(s.dateiId));
+    if (!liste.length) return null;
+    const jetzt = clean(am) || new Date().toISOString();
+    const A = await sGet(DATEIEN_ARCHIV_KEY, {});
+    const archiv = { ...A };
+    const status = { ...(await sGet(DATEIEN_STATUS_KEY, {})) };
+    const neue = [];
+    for (const s of liste) {
+      const id = clean(s.id);
+      const alt = archiv[id] || null;
+      const dokId = alt ? alt.dokId : (s.quelleBleibt ? id : ARCHIV_PRAEFIX + id);
+      archiv[id] = {
+        id, dokId, dateiId: clean(s.dateiId),
+        name: clean(s.name) || "Dokument",
+        kategorie: clean(s.kategorie) || "sonstige",
+        bezug: clean(s.bezug) || "",
+        datum: s.datum || null, wer: clean(s.wer) || "",
+        herkunft: s.herkunft || null,
+        quelleBleibt: !!s.quelleBleibt,
+        // Le nom du chantier disparu vit ici sous un champ QUI N'EST PAS
+        // `baustelle` : la cascade purge par ce mot-là (`hatBaustellenFeld`),
+        // et une suppression ULTÉRIEURE d'un chantier homonyme emporterait
+        // sinon l'archive de son prédécesseur. Même précaution, même raison
+        // que le champ `geloescht` du protocole de suppression.
+        entfalleneBaustelle: clean(s.entfalleneBaustelle) || "",
+        quellKey: clean(s.quellKey) || "",
+        entfallenAm: (alt && clean(alt.entfallenAm)) || jetzt,
+        entfallenGrund: (alt && clean(alt.entfallenGrund)) || clean(grund) || "",
+        archiviertVon: (alt && clean(alt.archiviertVon)) || clean(wer) || "",
+      };
+      if (!alt) neue.push(archiv[id]);
+      status[dokId] = { status: "archiviert", ts: jetzt, bearbeiter: clean(wer),
+        ...(status[dokId] && status[dokId].notiz ? { notiz: status[dokId].notiz } : {}) };
+    }
+    await sSet(DATEIEN_ARCHIV_KEY, archiv);
+    await sSet(DATEIEN_STATUS_KEY, status);
+    invalidateArchiv();
+    invalidateStatus();
+    // n°158 — archiver EST une décision : elle nomme ses pièces (n°129), son
+    // auteur, son motif et le chantier qui a disparu. Un rejeu qui n'archive
+    // rien de neuf n'écrit aucune ligne (Q20 : un no-op n'est pas un acte).
+    if (neue.length) {
+      try {
+        await logEreignis({ domaene: "dateien", aktion: "dokument_archiviert",
+          akteur: clean(wer) || null, ref: neue.map((x) => x.id).join(","),
+          grund: clean(grund) || null,
+          vorher: `${neue.length} Dokument(e)`, nachher: "archiviert",
+          dateien: neue.map((x) => x.dateiId).filter(Boolean),
+          details: { dokumente: neue.map((x) => x.dokId),
+            baustelle: neue[0].entfalleneBaustelle || null,
+            anzahl: neue.length, rolle: clean(drole) } });
+      } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    }
+    return archiv;
   },
 
   // ---- Photos de chantier ----
@@ -499,7 +625,7 @@ const _dateienRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const dateienRepository = seriellesRepository(DATEIEN_STATUS_KEY, _dateienRepositoryRoh, { nurLesen: ["statusList", "fotosList", "fotoPapierkorb"] });
+export const dateienRepository = seriellesRepository(DATEIEN_STATUS_KEY, _dateienRepositoryRoh, { nurLesen: ["statusList", "fotosList", "fotoPapierkorb", "archivList"] });
 
 // ============================================================
 //  Seed DÉMO — remplit l'Eingang de plusieurs domaines et le Postfach d'une

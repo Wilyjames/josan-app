@@ -23,6 +23,10 @@ import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { LN_KEY } from "../ln/repository.js";
 import { dateienRepository } from "../dateien/repository.js";
+// 05.09.2026 · DÉCISION 28 — le dépôt des fichiers de paie sortis vit chez le
+// domaine `dateien` (celui de sa garde de rôle) ; le centre le LIT, comme les
+// onze autres sources.
+import { lohnExportRepository } from "../dateien/lohnexport.js";
 // 04.09.2026, S68 — le centre CONSTATAIT qu'une pièce expire sans pouvoir le
 // dire à celui qui la porte : il lui manquait la cloche (`unterlageAnfordern`).
 import { notificationsRepository } from "../notifications/repository.js";
@@ -143,7 +147,7 @@ const _datencenterRepositoryRoh = {
     // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
     // de l'app en supprimant cet écran.
     const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm,
-      anschlaege, koordination] =
+      anschlaege, koordination, lohnExporte, dateiArchiv] =
       await Promise.all([
         sGet(LN_KEY, {}).catch(() => ({})),
         sGet(FUELREQ_KEY, null).catch(() => null),
@@ -177,6 +181,23 @@ const _datencenterRepositoryRoh = {
         //  `verwaltung/repository.js`, qu'on lit trois lignes plus haut — un
         //  import croisé ferait un cycle pour une seule lecture de blob.
         sGet("state:koordination", { berichte: [] }).catch(() => ({ berichte: [] })),
+        //  05.09.2026 · DÉCISION 28 — le DÉPÔT des fichiers de paie sortis. Il
+        //  entre au centre par sa source, comme toutes les autres : le centre
+        //  AGRÈGE la pièce, il ne la recopie pas. Lecture isolée comme ses
+        //  onze voisines — un dépôt illisible fournit zéro pièce, il ne vide
+        //  pas le centre.
+        lohnExportRepository.liste().catch(() => []),
+        //  05.09.2026 · S77 — L'ARCHIVE DES PIÈCES D'UN CHANTIER DISPARU.
+        //  Le centre AGRÈGE ses sources ; quand une source part avec le
+        //  chantier (le Postfach d'un Kasten supprimé, son LN, sa Zuordnung
+        //  de Rechnung), plus personne ne porte la pièce — et le tableau
+        //  d'impact de S77 en attend HUIT, `archiviert`, originaux intacts.
+        //  C'est ce magasin-ci qui les porte, et `dateien` est sa seule
+        //  porte d'écriture (`baustelleArchivieren`, décision 18 : seul
+        //  « Dateien & Postfach » archive). Lecture isolée comme ses douze
+        //  voisines — une archive illisible fournit zéro pièce, elle ne vide
+        //  pas le centre.
+        dateienRepository.archivList().catch(() => ({})),
       ]);
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
@@ -184,7 +205,11 @@ const _datencenterRepositoryRoh = {
       antraege: antraege || [], qualis: qualis || [], lohn: lohn || [],
       fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {}, mitarbeiter,
       anschlaege: (anschlaege && Array.isArray(anschlaege.items) ? anschlaege.items : []),
-      berichte: (koordination && Array.isArray(koordination.berichte) ? koordination.berichte : []) };
+      berichte: (koordination && Array.isArray(koordination.berichte) ? koordination.berichte : []),
+      lohnExporte: Array.isArray(lohnExporte) ? lohnExporte : [],
+      // S77 : le magasin est une MAP {id → pièce} ; le centre travaille en
+      // listes. On la déroule ici, une seule fois, plutôt qu'à chaque rendu.
+      archivierte: Object.values(dateiArchiv || {}) };
   },
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).

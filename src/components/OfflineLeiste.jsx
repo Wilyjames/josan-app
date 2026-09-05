@@ -16,6 +16,11 @@ import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstehendeFremdeKonten, aufSchreiben, modus } from "../lib/storage.js";
 import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js";
+// 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
+// ce que la session précédente a laissé à moitié ne se rattrape que si
+// quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
+// cascade de suppression, elle, n'avait personne. Voir `lib/kaskade-journal.js`.
+import { baustelleKaskadenWiederaufnehmen } from "../lib/baustelleCascade.js";
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -100,7 +105,17 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // pont d'équipe est installé (n°98) — qu'on la rouvre.
     ausstandBeimStart().then((r) => { if (r && r.gesendet) zaehlen(); }).catch(() => {
       /* toujours coupé : l'événement `online` et le bouton restent là */ });
-    const auf = () => { setOnline(true); zaehlen(); };
+    // S33 bord (2) — « au retour, la cascade est soit entière soit nulle ».
+    // Une suppression coupée en pleine cascade a laissé son intention ouverte
+    // au journal ; c'est ici qu'on la reprend, au démarrage ET au retour du
+    // réseau. Coût quand il n'y a rien : une lecture (le journal se lit avant
+    // le plan). Best-effort : une reprise impossible se retentera au prochain
+    // démarrage — elle ne doit jamais empêcher l'écran de s'afficher.
+    const kaskadenNachholen = () => baustelleKaskadenWiederaufnehmen()
+      .then((r) => { if (r && r.length) console.info(`[kaskade] ${r.length} Kaskade(n) wieder aufgenommen`); })
+      .catch(() => { /* le prochain démarrage repassera */ });
+    kaskadenNachholen();
+    const auf = () => { setOnline(true); zaehlen(); kaskadenNachholen(); };
     const ab = () => { setOnline(false); zaehlen(); };
     window.addEventListener("online", auf);
     window.addEventListener("offline", ab);

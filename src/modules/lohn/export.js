@@ -19,7 +19,11 @@ function zuschlaegeText(L) {
 }
 
 /** Baut das vollstaendige Premium-PDF-Modell fuer genau einen Mitarbeiter. */
-export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, konfig }) {
+// 05.09.2026 (16 h) · DÉCISION 27 — `vermerk` est la mention que porte un
+// document AMPUTÉ. Elle est fabriquée par `logic.js#freigabeVermerk` et
+// apportée toute faite : ce gabarit ne trie rien, il rend ce qu'on lui donne.
+// Vide (le cas normal), le document est celui d'avant, bloc pour bloc.
+export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, konfig, vermerk = "" }) {
   const schichten = Array.isArray(detail) ? detail : [];
   const summe = verlauf?.summe || { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, katBetrag: 0, brutto: 0 };
   const erste = schichten[0]?.date;
@@ -77,6 +81,9 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
           (konfig?.nurBestaetigt ? ` ${tt("Es zählen nur bestätigte Stunden (grün).")}` : ""),
         "hinweis"
       ),
+      // Décision 27 : la mention ne paraît que sur un document amputé —
+      // « rien quand ils le sont tous ».
+      ...(vermerk ? [textBlock(vermerk, "hinweis")] : []),
     ],
   });
 }

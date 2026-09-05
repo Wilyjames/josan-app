@@ -115,6 +115,9 @@ export const AKTION_LABEL = {
   barem_gewechselt: "Barem gewechselt",
   baustelle_geloescht: "Baustelle gelöscht",
   baustelle_teilweise_geloescht: "Baustelle teilweise gelöscht", // 03.09 (19 h), K-1691 : cascade partielle nommee
+  // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
+  // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
+  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
   beleg_ergaenzt: "Beleg ergänzt",
@@ -256,6 +259,12 @@ export const AKTION_LABEL = {
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
   ln_zeitraum_manuell: "Zeitraum des Leistungsnachweises von Hand gesetzt",
   "lohn-regel geaendert": "Lohnregel geändert",
+  // 05.09.2026 · DÉCISION 28 — le dépôt des fichiers de paie sortis
+  // (modules/dateien/lohnexport.js). DEUX codes, parce que ce sont deux faits :
+  // la pièce qui entre, et celle qu'un second export du même mois et du même
+  // type remplace — cette dernière passe « archiviert », jamais détruite.
+  lohn_export_abgelegt: "Lohn-Export abgelegt",
+  lohn_export_ersetzt: "Lohn-Export ersetzt",
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",
   lohn_monat_wieder_geoeffnet: "Lohnmonat wieder geöffnet",
