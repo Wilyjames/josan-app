@@ -57,10 +57,21 @@ createRoot(document.getElementById("root")).render(
 // PWA : app installable sur téléphone (icône écran d'accueil, plein écran).
 // Uniquement en production — évite d'interférer avec le HMR en développement.
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
+  window.addEventListener("load", async () => {
     // 03.09.2026 — un echec d enregistrement s avalait sans un mot (rejeu de la
     // vague, R24) : la coquille hors ligne manquait en silence. Il se dit.
-    navigator.serviceWorker.register("/sw.js").catch((e) => console.warn("[pwa] Service Worker nicht registriert:", e));
+    const reg = await navigator.serviceWorker.register("/sw.js").catch(
+      (e) => (console.warn("[pwa] Service Worker nicht registriert:", e), null));
+    if (!reg) return;
+    const pruefen = () => reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e));
+    pruefen();
+    const timer = window.setInterval(pruefen, 60_000);
+    const beiSichtbar = () => { if (document.visibilityState === "visible") pruefen(); };
+    document.addEventListener("visibilitychange", beiSichtbar);
+    window.addEventListener("pagehide", () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", beiSichtbar);
+    }, { once: true });
   });
 }
 
