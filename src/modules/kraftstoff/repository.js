@@ -404,32 +404,50 @@ async function torPruefen(anfrage) {
 //  véhicule inconnu du parc, magasin illisible → on laisse passer. Bloquer
 //  sur une panne de lecture retiendrait le remboursement de frais réels.
 // ============================================================
-async function tuevTor(anfrage) {
-  const fzId = anfrage && anfrage.fahrzeugId;
-  if (!fzId) return;
+/** LE JUGEMENT SEUL — la Sperre du véhicule cité, ou `null`. Le doute ne
+ *  refuse jamais (voir l'en-tête) : pas de véhicule nommé, véhicule inconnu du
+ *  parc, magasin illisible → `null`, la demande passe. */
+async function tuevSperreVon(fzId) {
+  if (!fzId) return null;
   let fahrzeuge;
   try {
     const S = await sGet(FUHRPARK_KEY, null);
     fahrzeuge = Array.isArray(S) ? S : ((S && S.fahrzeuge) || []);
-  } catch { return; } // magasin illisible : on ne fabrique pas un interdit
+  } catch { return null; } // magasin illisible : on ne fabrique pas un interdit
   const f = (fahrzeuge || []).find((x) => x && x.id === fzId);
-  if (!f) return; // véhicule inconnu du parc : rien à juger ici
+  if (!f) return null; // véhicule inconnu du parc : rien à juger ici
   const sperre = tuevAnfrageSperre(f);
-  if (!sperre) return;
+  return sperre ? { fahrzeug: f, sperre } : null;
+}
+
+/** L'ACTE DU REFUS — ① la trace, ② la cloche au Fuhrpark. Séparé du jugement
+ *  le 06.09.2026 (K029) : il est aussi ce que l'ÉCRAN doit écrire quand c'est
+ *  LUI qui a refusé le premier (façade `tuevAbweisen` plus bas). Une seule
+ *  écriture pour les deux surfaces : même code, même cloche, même mot.
+ *  Rend le motif ; ne lève pas — c'est l'appelant qui décide d'en faire une
+ *  porte (`tuevTor`) ou un constat (`tuevAbweisen`). */
+async function tuevAbweisungSchreiben(anfrage, f, sperre) {
+  const a = anfrage || {};
   await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_tuev_abgelehnt",
-    ref: fzId, vorher: null, nachher: "abgelehnt",
+    ref: f.id, vorher: null, nachher: "abgelehnt",
     grund: tuevAnfrageSperrText(sperre),
-    details: { mitarbeiter: clean(anfrage.name) || anfrage.maId || null,
+    details: { mitarbeiter: clean(a.name) || a.maId || null,
       fahrzeug: sperre.kennzeichen, tuevBis: f.tuevBis || null,
       tuevSeit: sperre.datum, tage: sperre.tage,
-      betrag: anfrage.betragVorschlag == null ? null : euro(anfrage.betragVorschlag) } });
+      betrag: a.betragVorschlag == null ? null : euro(a.betragVorschlag) } });
   await melde({ an: "dispo:fuhrpark", typ: "fahrzeug_tuev", prioritaet: "hoch",
-    id: "fz-tuev-anfrage:" + fzId,
+    id: "fz-tuev-anfrage:" + f.id,
     titel: "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen",
     text: `${sperre.kennzeichen || "Fahrzeug"} — ${sperre.wort} ${sperre.datum}.`
-      + ` ${clean(anfrage.name) || "Ein Mitarbeiter"} wollte damit fahren.`,
+      + ` ${clean(a.name) || "Ein Mitarbeiter"} wollte damit fahren.`,
     ziel: { view: "fzliste" } });
-  throw new Error(tuevAnfrageSperrText(sperre));
+  return tuevAnfrageSperrText(sperre);
+}
+
+async function tuevTor(anfrage) {
+  const t = await tuevSperreVon(anfrage && anfrage.fahrzeugId);
+  if (!t) return;
+  throw new Error(await tuevAbweisungSchreiben(anfrage, t.fahrzeug, t.sperre));
 }
 
 // ============================================================
@@ -524,6 +542,43 @@ const kv = {
         baustelle: (neu.schichtInfo && neu.schichtInfo.baustelle) || null,
         schicht: neu.schichtId || null, besonderheit: !!neu.besonderheit } });
     return neu;
+  },
+
+  // ============================================================
+  //  DÉCISION n°11 — LA PORTE, ENFIN APPELÉE PAR L'ÉCRAN (06.09.2026, K026).
+  //
+  //  `tuevTor` (plus haut) fait les TROIS choses que la décision exige : la
+  //  trace n°158 (`anfrage_tuev_abgelehnt`), la cloche au FUHRPARK, et le
+  //  refus daté. Mais il ne vivait qu'à l'intérieur de `einreichen`, et
+  //  l'écran refusait AVANT lui : bandeau en tête, ligne de liste inerte,
+  //  bouton d'envoi `disabled` (`KraftstoffAnfrage.jsx`). Sous un clic normal
+  //  du Stepper, la porte n'était donc JAMAIS atteinte — mesuré à l'écran le
+  //  06.09 (K026 ROUGE) : « senden() retourne avant einreichen dès que
+  //  tuevSperrZeile est vrai ; le chemin réseau n'est jamais exercé ».
+  //
+  //  CE QUE ÇA COÛTAIT VRAIMENT — et c'est le défaut, pas seulement une gêne
+  //  de mesure : pour un vrai Mitarbeiter, les deux conséquences n'existaient
+  //  pas. Aucune ligne de Verlauf (« refus tracé pour -207 », colonne Verlauf
+  //  de S44) et le Fuhrpark JAMAIS prévenu (« au Fuhrpark + Direction, PAS au
+  //  Mitarbeiter »), alors que le commentaire de `tuevTor` dit mot pour mot
+  //  pourquoi cette cloche existe : « le Fuhrpark apprend qu'un homme a essayé
+  //  de partir avec une voiture interdite de route, et c'est à lui de la
+  //  ranger ». Elle ne sonnait que pour un appel qui contourne l'UI —
+  //  c'est-à-dire pour personne.
+  //
+  //  L'écran DÉLÈGUE désormais son refus ici. Même fonction, mêmes trois
+  //  conséquences, et RIEN ne peut être créé : `tuevTor` ne sait qu'écrire un
+  //  refus, jamais une Anfrage. `einreichen` n'est pas touché — sa garde reste
+  //  à sa place, APRÈS l'idempotence, pour l'UI contournée et le rejeu outbox.
+  //
+  //  Rend le motif daté quand la porte refuse, `null` quand elle laisse
+  //  passer — LE DOUTE NE REFUSE JAMAIS, mêmes bords que `tuevTor` : pas de
+  //  véhicule nommé, véhicule inconnu du parc, fiche sans date, magasin
+  //  illisible. L'appelant ne juge pas : il rapporte ce que la porte a dit.
+  // ============================================================
+  async tuevAbweisen(anfrage) {
+    try { await tuevTor(anfrage); return null; }
+    catch (e) { return (e && e.message) || null; }
   },
 
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
@@ -2076,6 +2131,37 @@ const _kraftstoffRepositoryRoh = {
         return rpcEinreichen({ ...voll, schichtUuid });
       })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.einreichen(voll);
+  },
+
+  // ============================================================
+  //  06.09.2026 · K029 — LE REFUS QUE PERSONNE N'APPRENAIT.
+  //
+  //  La décision n°11 demande TROIS choses (voir `tuevTor`) : ① la trace,
+  //  ② la cloche au Fuhrpark, ③ le refus daté. Le ③ est vrai à l'écran ; les
+  //  ① et ② ne l'étaient POUR PERSONNE — mesuré au Verlauf de la production
+  //  le 06.09 (K029.confirm.json : ~450 lignes lues sur deux passages, ZÉRO
+  //  ligne `anfrage_tuev_abgelehnt`, aucune cloche `fahrzeug_tuev`).
+  //
+  //  LA CAUSE N'EST PAS DANS LA PORTE, elle est dans l'ordre des serrures :
+  //  l'écran refuse AVANT elle, et il refuse si bien qu'on ne peut même plus
+  //  DÉSIGNER le véhicule bloqué (`KraftstoffAnfrage.jsx`, la ligne du
+  //  véhicule est `disabled`, et le bouton d'envoi aussi). `einreichen` n'est
+  //  donc jamais atteint par un geste de souris normal : la porte ne garde
+  //  plus qu'un appel direct ou un rejeu d'outbox — et le Fuhrpark, lui,
+  //  n'apprenait JAMAIS qu'un homme a voulu partir avec une voiture interdite
+  //  de route, ce qui est exactement le ② de la décision.
+  //
+  //  Alors l'écran écrit le même acte, ici, par la même main : même code
+  //  `anfrage_tuev_abgelehnt`, même cloche `dispo:fuhrpark` (id fixe par
+  //  véhicule : deux tentatives ne font pas deux cloches), même mot daté.
+  //  NE LÈVE PAS : ce n'est pas une porte — l'écran a déjà refusé ; c'est le
+  //  procès-verbal de son refus. Et il ne s'écrit que si la Sperre est VRAIE
+  //  au magasin : l'écran ne peut pas faire sonner le Fuhrpark tout seul.
+  // ============================================================
+  async tuevAbweisen(anfrage) {
+    const t = await tuevSperreVon(anfrage && anfrage.fahrzeugId);
+    if (!t) return null;
+    return tuevAbweisungSchreiben(anfrage, t.fahrzeug, t.sperre);
   },
 
   async belegEinreichen(args) {

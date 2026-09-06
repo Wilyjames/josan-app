@@ -17,4 +17,7 @@ export {
   // 05.09.2026 · decision 15 — l'accord qui chevauche une absence EN VIGUEUR
   // devient une RUECKFRAGE : la regle est pure, l'ecran la consomme.
   ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG,
+  // 06.09.2026 · decision 37 — « la Schicht est-elle nommee ? », lue par le
+  // depot ET par l'execution : une seule autorite, jamais deux copies.
+  schichtBenannt,
 } from "./logic.js";

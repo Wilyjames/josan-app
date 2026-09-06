@@ -142,9 +142,28 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); });
 
 // ============================================================
-//  ① LE MOIS SANS AUCUNE LIGNE — le cas EXACT de la confirmation.
+//  ① RESSERRÉ LE 06.09.2026 — DÉCISION 40.
+//
+//  « Bandeau "Lohn-Freigabe gesperrt" (S24) : ne nomme que les hommes qui ont
+//  une paie dans le mois affiché ; les autres bloqués restent sur le radar
+//  "nicht planbar", pas sur la paie. » (ENTSCHEIDUNGEN-26-2026-09-05.md,
+//  décision 40.)
+//
+//  CE QUE CE BLOC TENAIT LA VEILLE, ET POURQUOI IL CHANGE DE SURFACE. Le
+//  05.09 à 21 h, la seule surface du cadenas pour un homme SANS ligne était ce
+//  bandeau : le banc l'a donc mesuré sur le mois VIDE. La décision 40 tranche
+//  l'autre moitié de la question — `nichtPlanbar` juge le REGISTRE ENTIER, et
+//  un bandeau qui nomme cinquante hommes dont quarante-neuf n'ont pas un euro
+//  dans le mois n'est plus lu du tout.
+//
+//  RIEN N'EST DÉSARMÉ, et c'est la règle du dépôt : les QUATRE exigences de
+//  phrase du 05.09 — l'homme, le type, la DATE (S35), le code technique qui ne
+//  sort pas, la formulation unique de `lohnSperrGrundText` — sont toutes
+//  reprises mot pour mot ci-dessous, sur la surface où la décision 40 les
+//  garde : le mois où l'homme a une paie. Ce qui s'ajoute est le silence, sur
+//  le mois où il n'en a pas.
 // ============================================================
-describe("KONF2 · S24 ① — le cadenas se lit même quand le mois n'a AUCUNE ligne", () => {
+describe("KONF2 · S24 ① — le bandeau parle du mois affiché (décision 40)", () => {
   it("LE SOL DE LA CONFIRMATION : Lohn-Monat 09/2026 sans le moindre Einsatz", () => {
     const html = rendre({ mitarbeiter: UN, dokumente: [ALT] });
     expect(html, "c'est bien le mois vide qu'a lu la voie3")
@@ -153,9 +172,18 @@ describe("KONF2 · S24 ① — le cadenas se lit même quand le mois n'a AUCUNE 
       .not.toContain("🔒 " + TYP_NAME + "</span>");
   });
 
-  it("SIGNATURE DU ROUGE — le bandeau NOMME l'homme, le TYPE et LA DATE", () => {
+  it("DÉCISION 40 — sur un mois SANS paie pour lui, le bandeau se tait", () => {
     const html = rendre({ mitarbeiter: UN, dokumente: [ALT] });
-    expect(html, "le bandeau parle sans qu'aucune ligne existe").toContain("Lohn-Freigabe gesperrt");
+    expect(html, "il n'a pas un euro dans ce mois : la paie n'a rien à lui dire")
+      .not.toContain("Lohn-Freigabe gesperrt");
+    expect(html, "…et son dossier reste entier ailleurs — le radar « nicht planbar » de la Verwaltung")
+      .not.toContain("abgelaufen 14.09.2026");
+  });
+
+  it("SIGNATURE DU ROUGE — le bandeau NOMME l'homme, le TYPE et LA DATE", () => {
+    const html = rendre({ mitarbeiter: UN, dokumente: [ALT], gemeldet: NAME });
+    expect(html, "le bandeau parle dès que l'homme a une paie dans ce mois")
+      .toContain("Lohn-Freigabe gesperrt");
     expect(html).toContain(NAME);
     expect(html, "le type — signature d'échec n°3 du scénario").toContain(TYP_NAME);
     expect(html, "S35 : le motif dit le type ET DEPUIS QUAND — c'est ce qui manquait")
@@ -163,21 +191,21 @@ describe("KONF2 · S24 ① — le cadenas se lit même quand le mois n'a AUCUNE 
   });
 
   it("le code technique `ungueltig` ne sort plus à l'écran — « ungültig »", () => {
-    const html = rendre({ mitarbeiter: UN, dokumente: [UNGUELTIG] });
+    const html = rendre({ mitarbeiter: UN, dokumente: [UNGUELTIG], gemeldet: NAME });
     expect(html).toContain("ungültig");
     expect(html, "`\" \" + x.pruef` crachait le code de la base dans le bandeau")
       .not.toMatch(/ungueltig/);
   });
 
   it("« fehlt » reste « fehlt » — sans date, un papier absent n'en a pas", () => {
-    const html = rendre({ mitarbeiter: UN, dokumente: [] });
+    const html = rendre({ mitarbeiter: UN, dokumente: [], gemeldet: NAME });
     expect(html).toContain(`${TYP_NAME} (fehlt)`);
     expect(html, "décision 13 : `auch_fehlend` RESTE — un dossier vide bloque aussi la paie")
       .toContain("Lohn-Freigabe gesperrt");
   });
 
   it("UNE SEULE FORMULATION : l'écran ne recopie plus la règle de la porte", () => {
-    const html = rendre({ mitarbeiter: UN, dokumente: [ALT] });
+    const html = rendre({ mitarbeiter: UN, dokumente: [ALT], gemeldet: NAME });
     // La phrase du bandeau est celle que `lohnSperrGrundText` produit : type,
     // parenthèse, état, date. L'ancienne était « BÜP-Schein abgelaufen » nu.
     expect(html).toContain(`${TYP_NAME} (abgelaufen 14.09.2026)`);

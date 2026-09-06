@@ -26,6 +26,25 @@
 //  l'avance tant qu'il n'existe pas, et la position DIT laquelle des deux elle
 //  porte — sans quoi 75,00 € dépensés ne se distingueraient pas de 75,00 €
 //  avancés.
+//
+//  ------------------------------------------------------------
+//  RESSERRÉ LE 06.09.2026 — DÉCISION 33.
+//
+//  « Le coût corrigé va au mois du contrôle. Un mois clos ne bouge jamais ; la
+//  position du mois clos garde l'avance, la différence contrôlée se date du
+//  jour de la Prüfung. » (ENTSCHEIDUNGEN-26-2026-09-05.md, décision 33.)
+//
+//  La réparation du 05.09 au soir avait le bon TOTAL et la mauvaise DATE : elle
+//  remplaçait l'avance par le contrôlé SUR LA MÊME position, donc au mois de
+//  l'Anfrage. Un Tankbeleg de septembre contrôlé en octobre réécrivait
+//  septembre — un mois pourtant photographié.
+//
+//  RIEN N'EST DÉSARMÉ : les douze exigences ci-dessous tiennent toutes le même
+//  fait qu'hier — ce que le chantier porte AU TOTAL, et le fait que la position
+//  dise d'où vient son chiffre. Ce qui s'ajoute est la SÉPARATION en deux
+//  mouvements et la DATE de chacun : l'avance à son jour, la Belegdifferenz au
+//  jour de la Prüfung.
+//  ------------------------------------------------------------
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { kostenAusKraftstoff } from "../sammler.js";
@@ -40,28 +59,48 @@ const anfrage = (id, betrag, baustelle, o = {}) => ({
 const welt = (anfragen, belege) => ({
   anfragen,
   transaktionen: belege.map((b) => ({ id: "tx:" + b.id, anfrageId: b.anfrageId })),
+  // DÉCISION 33 : la Prüfung porte SON jour. Ici le 02.10 — après la clôture du
+  // mois de l'Anfrage (10.09), c'est le cas exact que la décision tranche.
   belege: belege.map((b) => ({ id: b.id, transaktionId: "tx:" + b.id,
-    status: b.status, belegBetrag: b.belegBetrag })),
+    status: b.status, belegBetrag: b.belegBetrag,
+    geprueftAm: b.geprueftAm || (b.status === "geprueft" ? "2026-10-02T11:00:00.000Z" : null) })),
 });
 const eine = (fuelreq) => kostenAusKraftstoff(fuelreq)[0];
+/** DÉCISION 33 — l'AVANCE (au jour de l'Anfrage) et la CORRECTION (au jour de
+ *  la Prüfung), séparées, et ce que le chantier porte au total. */
+const vorschussPos = (fuelreq) => kostenAusKraftstoff(fuelreq)
+  .find((x) => x.quelle === "kraftstoff_anfrage");
+const differenzPos = (fuelreq) => kostenAusKraftstoff(fuelreq)
+  .find((x) => x.quelle === "kraftstoff_belegdifferenz");
+const getragen = (fuelreq) => Math.round(kostenAusKraftstoff(fuelreq)
+  .reduce((s, x) => s + (+x.betrag || 0), 0) * 100) / 100;
 
 describe("LNS-009 · le Beleg contrôlé descend au chantier, l'avance ne reste que faute de mieux", () => {
   it("① un Beleg contrôlé À LA BAISSE : le chantier porte 75,00 €, pas 100,00 €", () => {
-    const p = eine(welt([anfrage("a1", 100, "B01")],
-      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 75 }]));
-    expect(p.betrag, "l'argent réellement sorti").toBe(75);
-    expect(p.vorschuss, "…et l'avance reste lisible à côté").toBe(100);
-    expect(p.belegBetrag).toBe(75);
-    expect(p.belegDifferenz, "décision 7 : la Belegdifferenz est nommée").toBe(-25);
-    expect(p.vorlaeufig).toBe(false);
+    const w = welt([anfrage("a1", 100, "B01")],
+      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 75 }]);
+    expect(getragen(w), "l'argent réellement sorti").toBe(75);
+    const v = vorschussPos(w), d = differenzPos(w);
+    expect(v.betrag, "…et l'avance reste à SON jour, dans le mois qui l'a payée").toBe(100);
+    expect(v.datum).toBe("2026-09-10");
+    expect(v.vorschuss, "elle reste lisible comme telle").toBe(100);
+    expect(v.belegBetrag).toBe(75);
+    expect(v.belegDifferenz, "décision 7 : la Belegdifferenz est nommée").toBe(-25);
+    expect(v.vorlaeufig).toBe(false);
+    // DÉCISION 33 : la correction est une position à elle, datée du contrôle.
+    expect(d.betrag).toBe(-25);
+    expect(d.datum, "le jour de la Prüfung, pas celui de l'Anfrage").toBe("2026-10-02");
+    expect(d.bezeichnung).toContain("Belegdifferenz");
   });
 
   it("② un Beleg contrôlé À LA HAUSSE descend lui aussi — l'écart n'a pas de signe privilégié", () => {
-    const p = eine(welt([anfrage("a1", 100, "B01")],
-      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 118.5 }]));
-    expect(p.betrag).toBe(118.5);
-    expect(p.belegDifferenz).toBe(18.5);
-    expect(p.vorlaeufig).toBe(false);
+    const w = welt([anfrage("a1", 100, "B01")],
+      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 118.5 }]);
+    expect(getragen(w)).toBe(118.5);
+    expect(differenzPos(w).betrag).toBe(18.5);
+    expect(differenzPos(w).datum).toBe("2026-10-02");
+    expect(vorschussPos(w).belegDifferenz).toBe(18.5);
+    expect(vorschussPos(w).vorlaeufig).toBe(false);
   });
 
   it("③ SANS Beleg, l'avance reste la meilleure valeur connue — et la position le DIT", () => {
@@ -90,13 +129,16 @@ describe("LNS-009 · le Beleg contrôlé descend au chantier, l'avance ne reste 
   });
 
   it("⑥ DEUX Belege tous contrôlés s'additionnent, et c'est leur somme qui descend", () => {
-    const p = eine(welt([anfrage("a1", 100, "B01")], [
+    const w = welt([anfrage("a1", 100, "B01")], [
       { id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 40 },
-      { id: "b2", anfrageId: "a1", status: "geprueft", belegBetrag: 35.5 },
-    ]));
-    expect(p.betrag).toBe(75.5);
-    expect(p.belegDifferenz).toBe(-24.5);
-    expect(p.vorlaeufig).toBe(false);
+      { id: "b2", anfrageId: "a1", status: "geprueft", belegBetrag: 35.5,
+        geprueftAm: "2026-10-06T09:00:00.000Z" },
+    ]);
+    expect(getragen(w)).toBe(75.5);
+    expect(vorschussPos(w).belegDifferenz).toBe(-24.5);
+    expect(vorschussPos(w).vorlaeufig).toBe(false);
+    expect(differenzPos(w).betrag).toBe(-24.5);
+    expect(differenzPos(w).datum, "le contrôle s'achève au DERNIER Beleg").toBe("2026-10-06");
   });
 
   it("⑦ un Beleg contrôlé SANS montant n'est pas un contrôle : l'avance tient", () => {
@@ -114,11 +156,19 @@ describe("LNS-009 · le Beleg contrôlé descend au chantier, l'avance ne reste 
     expect(eine(w).vorlaeufig).toBe(true);
   });
 
-  it("⑨ un Beleg contrôlé à ZÉRO retire la position : rien n'est sorti", () => {
+  it("⑨ un Beleg contrôlé à ZÉRO ne laisse RIEN au chantier — mais chaque jour garde son geste", () => {
     // `belegPruefen` a rebooké l'avance entière au Kraftstoff-Konto de l'homme ;
-    // la porter au chantier compterait deux fois le même euro.
-    expect(kostenAusKraftstoff(welt([anfrage("a1", 100, "B01")],
-      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 0 }]))).toEqual([]);
+    // la porter au chantier compterait deux fois le même euro. RESSERRÉ le
+    // 06.09 (décision 33) : le net reste zéro, et il le devient au JOUR DU
+    // CONTRÔLE — l'avance de 100,00 € est bel et bien sortie le 10.09, et le
+    // mois qui l'a payée ne se réécrit pas après coup.
+    const w = welt([anfrage("a1", 100, "B01")],
+      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 0 }]);
+    expect(getragen(w), "le chantier ne porte rien au bout de la chaîne").toBe(0);
+    expect(vorschussPos(w).betrag).toBe(100);
+    expect(vorschussPos(w).datum).toBe("2026-09-10");
+    expect(differenzPos(w).betrag).toBe(-100);
+    expect(differenzPos(w).datum).toBe("2026-10-02");
   });
 
   it("⑩ une Anfrage NON genehmigt ne descend toujours nulle part", () => {
@@ -127,11 +177,13 @@ describe("LNS-009 · le Beleg contrôlé descend au chantier, l'avance ne reste 
   });
 
   it("⑪ une Besondere Fahrt (sans chantier) suit la même règle et reste pauschale", () => {
-    const p = eine(welt([anfrage("a1", 100, null)],
-      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 60 }]));
-    expect(p.betrag).toBe(60);
-    expect(p.baustelle, "Wortlaut §64 : sans chantier, la dépense sert la maison").toBe(null);
-    expect(p.vorlaeufig).toBe(false);
+    const w = welt([anfrage("a1", 100, null)],
+      [{ id: "b1", anfrageId: "a1", status: "geprueft", belegBetrag: 60 }]);
+    expect(getragen(w)).toBe(60);
+    expect(vorschussPos(w).baustelle,
+      "Wortlaut §64 : sans chantier, la dépense sert la maison").toBe(null);
+    expect(differenzPos(w).baustelle, "…et sa correction non plus").toBe(null);
+    expect(vorschussPos(w).vorlaeufig).toBe(false);
   });
 
   it("⑫ le total d'un mois : deux avances de 100,00 €, 135,00 € réellement sortis", () => {

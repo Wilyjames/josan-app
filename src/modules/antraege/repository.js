@@ -249,8 +249,9 @@ const kv = {
   async antragStellen(a) {
     const fehler = antragFehler(a);
     if (fehler) throw new Error(fehler);
-    // n°245 — `antragFehler` est une règle de FORME (le « ou » du Grund et de
-    // la Schicht) : elle ne connaît pas le statut du jour qu'on lui nomme. On
+    // n°245 — `antragFehler` est une règle de FORME (le Grund ET la Schicht,
+    // depuis la décision 37) : elle ne connaît pas le statut du jour qu'on
+    // lui nomme, seulement les champs qui manquent. On
     // n'échange pas une Schicht qui n'a lieu pour personne, même si le geste
     // n'est pas venu de l'écran qui le refuse.
     const torFehler = await schichtTorFehler(a && a.schichtRef);

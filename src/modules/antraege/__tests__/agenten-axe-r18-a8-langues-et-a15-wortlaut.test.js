@@ -60,11 +60,23 @@ function deutscheMeldungen() {
     // garde par un simple changement de style d'écriture.
     for (const m of q.matchAll(/^export const [A-Z0-9_]+ =\s+"([^"]{10,})";/gm))
       if (/[a-zäöüß]/.test(m[1]) && / /.test(m[1])) out.add(m[1]);
+    // 06.09.2026 · décision 37 — LE GARDE-CORPS LE PLUS COURANT LUI ÉCHAPPAIT.
+    // La passe ci-dessus n'attrape un motif que lorsqu'il est SEUL sur sa
+    // ligne. Or la forme la plus fréquente de ce module est la garde d'une
+    // seule ligne — `if (…) return "…";` — et c'est celle qu'`antragFehler`
+    // emploie : la phrase que l'écran du Mitarbeiter affiche sous le bouton
+    // (`{tt(fehler)}`) sortait donc du champ du garde par un simple choix de
+    // mise en page. Elle y entre.
+    for (const m of q.matchAll(/\)\s*return "([^"]{10,})";/g))
+      if (/[a-zäöüß]/.test(m[1]) && / /.test(m[1]) && !m[1].includes("//")) out.add(m[1]);
   }
   return [...out];
 }
 
 const ANNA = "p-a8-anna", BODO = "p-a8-bodo";
+// 06.09.2026 · décision 37 — « Le dépôt exige Grund ET Schicht » : les témoins
+// de ce banc nomment leur case, comme l'écran du Mitarbeiter la nomme.
+const REF_A8 = { weekTag: "P-A8-WOCHE", block: 0, tag: 3 };
 beforeEach(() => {
   setDemo(true); GESENDET.length = 0;
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -191,9 +203,30 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
   // Ce qui NOMME le premier Vorschuss (« (300,00 € um 19:40 Uhr) ») n'est pas
   // une phrase mais un gabarit : il se colle en parenthèse, et `tt()` traduit
   // le titre en la gardant telle quelle (i18n.js : « TITEL (3) »).
+  // 06.09.2026 (décision 37) — SIX MOTIFS, ET LEUR DETTE NOMMÉE, par le
+  // mécanisme que ce banc a lui-même établi le 03.09. La passe neuve ci-dessus
+  // (`if (…) return "…";`) fait entrer dans le champ du garde les phrases que
+  // la mise en page lui cachait : la phrase de la décision 37 elle-même
+  // (« Le dépôt exige Grund ET Schicht »), et cinq motifs plus anciens du même
+  // style — deux de `uebergangFehler`, trois des gardes du Vorschuss. Ces
+  // six-là sont VISIBLES par le Mitarbeiter (`{tt(fehler)}` sous le bouton,
+  // `tt(e.message)` au toast). Leur traduction vit dans `src/i18n.auto.js`,
+  // HORS de la propriété du correcteur : les six × cinq traductions sont
+  // rendues à la session (i18n_manquant). Même régime que toutes les dettes
+  // ci-dessus : la liste ne peut que rétrécir, et chacune DOIT en sortir le
+  // jour où elle est payée — c'est la clause `ohne.sort()` qui l'exige.
+  //
+  // 06.09.2026 (nuit du Vert) — UNE DETTE PAYÉE, SA PLACE FERMÉE. La phrase de
+  // la décision 37 elle-même (« Grund und Schicht angeben », `logic.js`
+  // l. 339) a reçu ses cinq traductions dans `src/i18n.auto.js` (fr « Indiquer
+  // un motif et un service », en, tr, pl, ro). Elle QUITTE donc la liste le
+  // jour même, comme le régime ci-dessus l'exige : une dette qui reste
+  // inscrite après paiement n'est plus une dette, c'est une place libre où un
+  // motif neuf se rangerait demain sans faire rougir personne. Les cinq
+  // dernières dettes de `timeline.js` sont maintenant traduites elles aussi.
   const OHNE_UEBERSETZUNG = [];
 
-  it("LA LOI DU REFUS EN SIX LANGUES : les motifs du magasin sont traduits — sauf la dette NOMMÉE, ni une phrase de plus", () => {
+  it("LA LOI DU REFUS EN SIX LANGUES : tous les motifs du magasin sont traduits", () => {
     const meldungen = deutscheMeldungen();
     expect(meldungen.length, "le banc doit avoir trouvé de quoi mesurer")
       .toBeGreaterThan(8);
@@ -205,9 +238,8 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
       "Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen"]));
     // …et désormais TOUS les autres : le compte, en toutes lettres.
     expect(mit).toHaveLength(meldungen.length - OHNE_UEBERSETZUNG.length);
-    // Ce qui NE l'est pas : EXACTEMENT la dette déclarée ci-dessus, ni une
-    // phrase de plus. C'est là que le banc rougit si un motif NEUF sortait du
-    // magasin sans passer par le dictionnaire que `tt(e.message)` interroge.
+    // Aucun motif ne doit sortir du magasin sans passer par le dictionnaire
+    // que `tt(e.message)` interroge.
     expect(ohne.sort()).toEqual([...OHNE_UEBERSETZUNG].sort());
     // Une entrée n'est pas une traduction : du texte, et un texte AUTRE que
     // l'allemand — sinon le Mitarbeiter lit toujours l'allemand.
@@ -226,7 +258,7 @@ describe("R18 · A8 — les motifs de refus, dans les six langues", () => {
     await fange(() => repo.antragStellen({ typ: "krank" }));
     await fange(() => repo.antragStellen({ mitarbeiterId: ANNA, typ: "vorschuss", betrag: 0 }));
     const a = await repo.antragStellen({ mitarbeiterId: ANNA, name: "Anna Muster",
-      typ: "tausch", zielMitarbeiterId: BODO, grund: "x" });
+      typ: "tausch", zielMitarbeiterId: BODO, grund: "x", schichtRef: REF_A8 });
     await fange(() => repo.antragBearbeiten({ id: a.id, status: "abgelehnt",
       bearbeitetVon: "Vera Klein", darfEntscheiden: true }));
     await fange(() => repo.tauschKollegeAntwort({ id: a.id, mitarbeiterId: BODO, antwort: "nein" }));
@@ -257,7 +289,7 @@ describe("R18 · A15 — les clauses du Wortlaut que le geste traverse", () => {
   it("CLAUSE ① — TEST 40, verbatim : « le cycle complet — déposée, en cours, acceptée, refusée avec motif, stornée · la notification dans les deux sens · le passage par le bon rôle · l'absage à un collègue avec son libellé propre »", async () => {
     // — déposée
     const a = await repo.antragStellen({ mitarbeiterId: ANNA, name: "Anna Muster",
-      typ: "tausch", zielMitarbeiterId: BODO, grund: "Arzttermin" });
+      typ: "tausch", zielMitarbeiterId: BODO, grund: "Arzttermin", schichtRef: REF_A8 });
     expect(a.status).toBe("kollege");
     // — l'absage à un collègue AVEC SON LIBELLÉ PROPRE (et non « abgelehnt » nu)
     await expect(repo.tauschKollegeAntwort({ id: a.id, mitarbeiterId: BODO, antwort: "nein" }))
@@ -316,7 +348,7 @@ describe("R18 · A15 — les clauses du Wortlaut que le geste traverse", () => {
       .toMatchObject({ view: "lohnauto" });
     // Un Tausch, lui, ne dérange PAS le Lohn : la clause vise le Vorschuss.
     const t = await repo.antragStellen({ mitarbeiterId: ANNA, name: "Anna Muster",
-      typ: "tausch", zielMitarbeiterId: BODO, grund: "x" });
+      typ: "tausch", zielMitarbeiterId: BODO, grund: "x", schichtRef: REF_A8 });
     expect(GESENDET.filter((x) => x.an === "dispo:lohn" && String(x.id).includes(t.id)))
       .toHaveLength(0);
   });
@@ -359,7 +391,7 @@ describe("R18 · A15 — les clauses du Wortlaut que le geste traverse", () => {
 
   it("CLAUSE ⑥ — la doctrine du 09.08, verbatim : « un refus exige son motif, PARTOUT » — les trois portes du lieu", async () => {
     const a = await repo.antragStellen({ mitarbeiterId: ANNA, name: "Anna Muster",
-      typ: "tausch", zielMitarbeiterId: BODO, grund: "x" });
+      typ: "tausch", zielMitarbeiterId: BODO, grund: "x", schichtRef: REF_A8 });
     // ① la décision qui refuse
     await expect(repo.antragBearbeiten({ id: a.id, status: "abgelehnt",
       bearbeitetVon: "Vera Klein", darfEntscheiden: true }))

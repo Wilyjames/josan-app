@@ -529,16 +529,68 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   }
   for (const key of ["uez", "nz", "sz", "fz"]) {
     const stunden = R2(zeilen.reduce((s, z) => s + (z[key] || 0), 0));
-    const teile = [...zuschlagVersionen[key].values()].sort((a, b) => a.prozent - b.prozent);
+    // 06.09.2026 — DÉCISION 39 : L'ORDRE DES VERSIONS EST CELUI DU CALENDRIER.
+    //  Tant qu'UNE seule ligne s'imprimait, l'ordre de cette liste ne se
+    //  voyait nulle part et un tri par pourcentage suffisait. Le jour où
+    //  chaque version prend SA ligne du gabarit, cet ordre devient ce que le
+    //  lecteur lit — et le tableau journalier, sur le même feuillet, est
+    //  chronologique. Un relais qui BAISSE le taux (200 % → 125 % ; la
+    //  décision 3 le permet autant qu'une hausse) aurait imprimé la version
+    //  neuve AVANT l'ancienne, et `prozent` plus bas — « le taux du mois » —
+    //  aurait nommé celle qui ne vaut plus à la fin du mois.
+    //  `zeilen` est trié par date avant cette boucle : l'ordre d'insertion de
+    //  la Map EST l'ordre d'apparition dans le mois. On ne trie donc plus, on
+    //  le garde. (Deux versions du même taux restent UNE ligne : le gabarit
+    //  imprime un taux, pas un numéro de règle.)
+    const teile = [...zuschlagVersionen[key].values()];
     // Une seule ligne de Lohnart par majoration et par mois : l'arrondi tombe
     // sur elle, une fois, comme à la porte de la paie.
     const summe = mitZuschlag ? geldLinie(teile.reduce((s, v) => s + v.eur, 0)) : 0;
+    // ============================================================
+    //  06.09.2026 — DÉCISION 39 DE WILFRID : « NACHWEIS — MOIS À CHEVAL SUR
+    //  DEUX VERSIONS DE ZUSCHLAG : LES DEUX LIGNES S'IMPRIMENT (125 % ·
+    //  heures · € et 200 % · heures · €), UNE LIGNE DE LOHNART PAR MAJORATION
+    //  AU DATEV. LE PAPIER DIT CE QUE LA PAIE A FAIT. »
+    //  (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md)
+    //
+    //  Les versions sont produites depuis le BEFUND LNS-N02 ; ce qui manquait
+    //  est qu'elles s'ADDITIONNENT à l'euro versé. Chacune était arrondie pour
+    //  elle-même, à côté d'un total arrondi séparément : tant qu'elles ne
+    //  s'imprimaient pas, l'écart d'un centime ne se voyait pas ; le jour où
+    //  elles prennent chacune une ligne du gabarit, le lecteur qui fait
+    //  l'addition à la main tombe à côté du total — le défaut exact du n°230,
+    //  rejoué une ligne plus bas, et sur le document remis à l'homme.
+    //
+    //  Les lignes par version DÉCOMPOSENT la ligne de Lohnart du mois, elles
+    //  ne la refont pas : le reste va à la version LA PLUS RÉCENTE (celle dont
+    //  le gabarit imprime déjà le taux dans `prozent`, et celle qui vaut encore
+    //  à la fin du mois). C'est la doctrine que ce panneau applique déjà au
+    //  Grundlohn face aux lignes de code — « décomposition d'un seul arrondi,
+    //  jamais un second calcul ».
+    //
+    //  LES HEURES SUIVENT LA MÊME RÈGLE QUE L'EURO. Les heures majorées sont
+    //  EXACTES dans la donnée (n°65 : 5,625 h, pour que l'argent se calcule
+    //  dessus) et le gabarit en peint deux décimales. Deux versions arrondies
+    //  chacune pour elle-même s'écartent donc du total de la majoration jusqu'à
+    //  un centième — 3,755 h + 3,755 h imprimeraient « 3,76 + 3,76 = 7,52 »
+    //  sous une colonne « Gesamt FZ » qui dit 7,51. Le même défaut que le
+    //  centime, une colonne à gauche : le reste d'heure va lui aussi à la
+    //  dernière version, et la somme des lignes imprimées EST la ligne du mois.
+    // ============================================================
+    const versionen = teile.map((v) => ({ prozent: v.prozent, stunden: R2(v.stunden),
+      summe: mitZuschlag ? geldLinie(v.eur) : 0 }));
+    if (versionen.length) {
+      const letzte = versionen[versionen.length - 1];
+      const restEur = geldLinie(summe - versionen.reduce((s, v) => s + v.summe, 0));
+      if (restEur) letzte.summe = geldLinie(letzte.summe + restEur);
+      const restStd = R2(stunden - versionen.reduce((s, v) => s + v.stunden, 0));
+      if (restStd) letzte.stunden = R2(letzte.stunden + restStd);
+    }
     lohnkosten.zuschlaege[key] = { stunden, summe,
       // Sans heure majorée, il n'y a pas de version à nommer : le gabarit
       // imprime alors le taux du mois, comme il l'a toujours fait.
       prozent: teile.length ? teile[teile.length - 1].prozent : saetze[key],
-      versionen: teile.map((v) => ({ prozent: v.prozent, stunden: R2(v.stunden),
-        summe: mitZuschlag ? geldLinie(v.eur) : 0 })) };
+      versionen };
   }
   const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
     + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));

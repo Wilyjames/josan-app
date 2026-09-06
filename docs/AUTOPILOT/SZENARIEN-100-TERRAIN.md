@@ -247,6 +247,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **07:41** — elle clique `Kontrolle abschliessen` pour le jeudi. Ali Demir, absent du jeudi (Tausch de S03), ne doit **rien** recevoir.
   - **08:05** — Tobias Lang voit apparaitre le LN du jeudi a preparer.
   - **08:20** — Irina Petrova ouvre `Lohn > Prüfassistent` : la journee de Marek passe de 9,00 h a 9,67 h. Le Grundlohn du jour : 9,67 × 16,50 = **159,56 €** (exact 159,555 → 159,56). Nachtzuschlag : 22:00–23:40 = 1,67 h × 4,125 = **6,89 €** (exact 6,88875).
+  - Le Grundlohn se calcule sur les **minutes exactes**, jamais sur l'heure imprimée : 580 min ÷ 60 × 16,50 = **159,50 €** — les 9,67 h ne sont qu'un affichage arrondi, et les 159,56 € ci-dessus sont l'ancienne lecture, six centimes de trop par Schicht — (06.09 — décision n° 32).
 - **L impact attendu, module par module** :
 
 | module | ce qui doit changer | ou on le lit | valeur attendue |
@@ -383,6 +384,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
   - **08:33** — elle verifie Marek : Grundlohn **15,00 €/h** herite des Stammdaten, plus **Funktionszusatz 325 BÜP = 1,50 €/h** saisi sur lui seul ⇒ **16,50 €/h**. L'ecran doit dire la **provenance** : `geerbt` pour le 15,00, `eigen` pour le 1,50.
   - **08:35** — elle verifie que le 1,50 € de Marek **ne fuit pas** vers Ali (100 SI, aucun Zusatz) ni vers Elena (375 HIB) : le Zusatz est individuel, pas categoriel.
   - **09:10** — Anja Weber ouvre le `Datencenter > Stammdaten`, fiche Piotr, et saisit **15,00 €/h** avec date d'effet **01.09.2026**.
+  - Le taux horaire ne se saisit pas depuis la Verwaltung : « Anja Weber saisit » se lit « **la Lohnbuchhaltung saisit** » — `lohnsatz` reste a lohn / chefin / master, et le refus de 09:15 vaut aussi pour Anja — (06.09 — décision n° 36).
   - **09:12** — le Lohn-Monat de septembre doit se recalculer : 54,00 h × 15,00 = **810,00 €**.
   - **09:15** — Nadine, `einsatzleiter`, tente d'ouvrir le meme champ : **droit refuse** (le taux appartient a la Verwaltung / au Lohn). L'ecran doit dire lequel des deux droits manque.
   - **09:40** — Frau Josan regarde le `Zahlen-Cockpit` : la masse salariale de septembre monte de 810,00 €.
@@ -832,6 +834,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Le terrain** :
   - **Mercredi 30.09.2026, 21:00 → jeudi 01.10.2026, 05:00**, `BS-KETTE-NACHT`. Nadine planifie la derniere Nachtschicht du mois : Ali Demir et Marek Nowak, Pause 01:00–01:30 ⇒ **7,50 h netto**.
   - Repartition attendue : **3,00 h en septembre** (21:00–24:00) et **4,50 h en octobre** (00:00–05:00 moins 0,50 h de pause). Fenetre de nuit 22:00–05:00 ⇒ **6,50 h** de Nachtzuschlag, dont **2,00 h** en septembre et **4,50 h** en octobre.
+  - La nuit n'est **pas coupée** : une Schicht appartient **entière au mois de sa date** (R01/A12) — les 7,50 h et tout leur Nachtzuschlag sont en septembre, octobre n'en reçoit rien ; la répartition 3,00 h / 4,50 h et les deux lignes 57,75 € / 92,81 € plus bas sont l'ancienne lecture — (06.09 — décision n° 35).
   - **30.09, 20:15** — Bogdan confirme `FG-2026-0930-NACHT`, conducteur Ali (permis valide), vehicule `H-JS 412`.
   - **30.09, 20:40** — Ali fait le plein, **62,00 €**, Beleg depose **hors ligne** (pas de reseau au tunnel). La file d'attente garde le geste.
   - **01.10, 05:12** — Marek saisit ses Ist-Zeiten sur le telephone : Ist **21:00–05:20** ⇒ **7,83 h**. Le retour du reseau se produit a **05:30** : la file d'Ali (Beleg) et la saisie de Marek partent ensemble.
@@ -1170,6 +1173,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 - **Le terrain** :
   - **KW39.** Yusuf Demir (300 SAS, Minijob) tient **B-A2-04**, Je **24.09** 08:00–16:00. Il veut échanger avec Grzegorz.
   - **Lundi 21.09.2026, 12 h 05.** Yusuf, en **turc**, dépose le Schichttausch. Grzegorz accepte à 12 h 40 → statut `pruefung`. Le badge de P-A2-EL affiche **« SCHICHT-TAUSCH (1 offen) »**.
+  - Le dépôt nomme **le Grund ET la Schicht** (Je 24.09) **et le collègue** : les deux `<select>` n'offrent plus de valeur vide, et une demande qui ne vise aucune case ne s'écrit pas — (06.09 — décision n° 37).
   - **Mardi 22.09, 16 h 30.** Le client Fwd annule : P-A2-CHEFIN passe la Schicht du 24.09 sur B-A2-04 au statut **Storniert** avec Grund « Kundenabsage Fwd ». *Le Grund est Pflicht — sans lui, rien ne s'écrit.*
   - **16 h 31.** L'Antrag en cours ne doit **ni bloquer ni dormir** : il passe à **`entfallen`**, motif **« Die Schicht findet nicht mehr statt — der Antrag ist entfallen »**. Le badge repasse à **(0 offen)**. Les deux hommes sont notifiés, chacun dans sa langue.
   - **16 h 33.** Les notifications antérieures liées à cette Schicht (`schicht_zuweisung`, `schicht_aenderung`) deviennent **obsolètes** et disparaissent de la cloche de Yusuf ; les boîtes Dispo `teamleiter` et `material` sont informées du storno.

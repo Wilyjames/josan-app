@@ -135,35 +135,58 @@ const cloches = (an) => GESENDET.filter((n) => n.an === an);
 const spuren = async (aktion) =>
   (await verlaufListe("antraege")).filter((e) => e.aktion === aktion);
 
-/** Le geste MINIMAL de S29(2), tel que l'écran du Mitarbeiter le produit :
- *  un homme, sa case nommée dans le <select>, AUCUN collègue (« — egal — »). */
-async function tauschOhneKollegen(week) {
+/** L'homme que le <select> « Tausch mit » propose maintenant : depuis la
+ *  décision 37 du 06.09, il n'y a plus d'option vide à ne pas toucher. */
+const KOLLEGE_ID = "p-kette-s29-k2-kollege";
+
+/** Le geste MINIMAL de S29(2), tel que l'écran du Mitarbeiter le produit.
+ *
+ *  06.09.2026 · DÉCISION 37 — « Le dépôt exige Grund ET Schicht ; les deux
+ *  <select> refusent le vide. » Ce geste-ci nommait sa case et laissait le
+ *  collègue à « — egal — » ; le second champ est désormais servi lui aussi.
+ *  Ce que le bloc ① mesurait reste vrai et se mesure toujours : la cascade du
+ *  storno n'a besoin d'AUCUNE seconde session — le collègue est nommé, il
+ *  n'a rien à répondre pour que la demande tombe. */
+async function tauschWieDerBildschirm(week) {
   const [meine] = refWieDerBildschirm(week);
   expect(meine, "l'écran du Mitarbeiter doit offrir sa case dans « Welche Schicht »").toBeTruthy();
   return repo.antragStellen({ mitarbeiterId: MA_ID, name: MA_NAME, typ: "tausch",
-    zielMitarbeiterId: "", grund: "Tausch KONF2 — S29(2)", schichtRef: { ...meine } });
+    zielMitarbeiterId: KOLLEGE_ID, grund: "Tausch KONF2 — S29(2)",
+    schichtRef: { ...meine } });
 }
 
 // ============================================================
 //  ① UN SEUL HOMME SUFFIT — ce que la sonde a cru impossible.
 // ============================================================
 describe("S29(2) ① — la cascade ne demande pas de second Mitarbeiter", () => {
-  it("un Tausch « — egal — » naît beantragt, ouvert, et compté au badge — sans qu'aucun collègue soit sonné", async () => {
+  it("le Tausch naît OUVERT et compté au badge — sans qu'aucune seconde session ait à s'ouvrir", async () => {
     const week = await planungRepository.readWeek(TAG);
-    const a = await tauschOhneKollegen(week);
-    expect(a.zielMitarbeiterId).toBeFalsy();
-    expect(a.status).toBe("beantragt");
+    const a = await tauschWieDerBildschirm(week);
+    // 06.09.2026 · décision 37 — le collègue est nommé : la demande attend sa
+    // Zusage. Ce qui ne change PAS, et qui est le sujet du bloc : elle est
+    // OUVERTE et comptée dès cet instant, sans que personne réponde.
+    expect(a.zielMitarbeiterId).toBe(KOLLEGE_ID);
+    expect(a.status).toBe("kollege");
     expect(antragOffen(a.status)).toBe(true);
     const { antraege } = await repo.uebersicht();
     expect(offeneAnzahl(antraege, "einsatzleiter")).toBe(1);
-    // La cloche « deine Zusage fehlt » n'existe que pour un collègue NOMMÉ :
-    // aucune ici, donc aucune seconde session à ouvrir pour ce scénario.
-    expect(GESENDET.filter((n) => n.typ === "tausch_anfrage")).toEqual([]);
+    // La cloche part CHEZ LE COLLÈGUE — et elle reste sans réponse : rien
+    // dans le reste du bloc n'attend qu'on l'ouvre.
+    expect(a.kollegeAntwort).toBeNull();
+  });
+
+  it("et le geste que la sonde jouait — « — egal — » — ne se dépose plus du tout (décision 37)", async () => {
+    const week = await planungRepository.readWeek(TAG);
+    const [meine] = refWieDerBildschirm(week);
+    await expect(repo.antragStellen({ mitarbeiterId: MA_ID, name: MA_NAME, typ: "tausch",
+      zielMitarbeiterId: "", grund: "Tausch KONF2 — S29(2)", schichtRef: { ...meine } }))
+      .rejects.toThrow(/Ohne benannten Kollegen/);
+    expect((await repo.uebersicht()).antraege).toHaveLength(0);
   });
 
   it("le storno de la Chefin le fait tomber AVEC SON MOTIF : entfallen, trace n°158, deux cloches, badge 1 → 0", async () => {
     const week = await planungRepository.readWeek(TAG);
-    const a = await tauschOhneKollegen(week);
+    const a = await tauschWieDerBildschirm(week);
     GESENDET.length = 0; ZURUECK.length = 0;
     const gefallen = await repo.schichtStorniert({ tag: week.tag,
       schichtRef: refWieDerWochenplan(week, BLOCK, DO),
@@ -177,7 +200,9 @@ describe("S29(2) ① — la cascade ne demande pas de second Mitarbeiter", () =>
     expect(offeneAnzahl(antraege, "einsatzleiter")).toBe(0);
     const spur = await spuren("antrag_entfallen");
     expect(spur.length).toBe(1);
-    expect(spur[0].vorher).toBe("beantragt");
+    // 06.09.2026 · décision 37 — l'état d'AVANT est celui du dépôt complet :
+    // la demande attendait la Zusage du collègue quand la case est tombée.
+    expect(spur[0].vorher).toBe("kollege");
     expect(spur[0].nachher).toBe("entfallen");
     expect(spur[0].grund).toBe(GRUND_CHEFIN);
     const auMa = cloches("ma:" + MA_ID);
@@ -190,9 +215,9 @@ describe("S29(2) ① — la cascade ne demande pas de second Mitarbeiter", () =>
     expect(ZURUECK).toContain("antrag:" + a.id);
   });
 
-  it("depuis « pruefung » — l'état exact du scénario — le résultat est le même, toujours sans collègue", async () => {
+  it("depuis « pruefung » — l'état exact du scénario — le résultat est le même, sans que le collègue ait répondu", async () => {
     const week = await planungRepository.readWeek(TAG);
-    const a = await tauschOhneKollegen(week);
+    const a = await tauschWieDerBildschirm(week);
     const inPruefung = await repo.antragBearbeiten({ id: a.id, status: "pruefung",
       bearbeitetVon: "P-KETTE-EL", darfEntscheiden: true });
     expect(inPruefung.status).toBe("pruefung");
@@ -236,7 +261,7 @@ describe("S29(2) ② — la référence du portail MA et celle du Wochenplan tom
     // C'est `schichtOrt` (n°245) qui les réconcilie, et rien d'autre.
     expect(duBildschirm).not.toEqual(refWieDerWochenplan(week, BLOCK, DO));
     const a = await repo.antragStellen({ mitarbeiterId: MA_ID, name: MA_NAME, typ: "tausch",
-      zielMitarbeiterId: "", grund: "clé d'écran", schichtRef: { ...duBildschirm } });
+      zielMitarbeiterId: KOLLEGE_ID, grund: "clé d'écran", schichtRef: { ...duBildschirm } });
     const gefallen = await repo.schichtStorniert({ tag: week.tag,
       schichtRef: refWieDerWochenplan(week, BLOCK, DO), akteur: "P-KETTE-CHEFIN", grund: GRUND_CHEFIN });
     expect(gefallen.map((x) => x.id)).toEqual([a.id]);
@@ -244,7 +269,7 @@ describe("S29(2) ② — la référence du portail MA et celle du Wochenplan tom
 
   it("le doute ne détruit jamais : le storno du jour VOISIN et celui d'une AUTRE semaine ne touchent à rien", async () => {
     const week = await planungRepository.readWeek(TAG);
-    const a = await tauschOhneKollegen(week);
+    const a = await tauschWieDerBildschirm(week);
     expect(await repo.schichtStorniert({ tag: week.tag,
       schichtRef: refWieDerWochenplan(week, BLOCK, DO + 1), akteur: "X", grund: "voisin" })).toEqual([]);
     expect(await repo.schichtStorniert({ tag: "UNE-AUTRE-SEMAINE",
@@ -255,7 +280,7 @@ describe("S29(2) ② — la référence du portail MA et celle du Wochenplan tom
     expect(await repo.schichtStorniert({})).toEqual([]);
     expect(await repo.schichtStorniert({ schichtRef: null, schichtKey: null })).toEqual([]);
     const { antraege } = await repo.uebersicht();
-    expect(antraege.find((x) => x.id === a.id).status).toBe("beantragt");
+    expect(antraege.find((x) => x.id === a.id).status).toBe("kollege");
     expect(offeneAnzahl(antraege, "einsatzleiter")).toBe(1);
   });
 });
@@ -264,15 +289,25 @@ describe("S29(2) ② — la référence du portail MA et celle du Wochenplan tom
 //  ③ LE PIÈGE QUI AURAIT FAIT UN FAUX ROUGE SUR LE CODE.
 // ============================================================
 describe("S29(2) ③ — un Tausch déposé sans nommer la case ne tombe pas, et c'est ce que la sonde a déposé", () => {
-  it("« — keine bestimmte — » : l'Antrag est accepté, ouvert, et le storno ne fait tomber RIEN — 0 cloche, 0 trace", async () => {
+  // 06.09.2026 · DÉCISION 37 — LE PIÈGE EST FERMÉ À LA SOURCE. Le geste de la
+  // sonde (un motif dans le <textarea>, « Antrag senden », le <select> jamais
+  // touché) ne PRODUIT plus rien : « Le dépôt exige Grund ET Schicht ». Ce que
+  // ce bloc garde de son sens, et qui reste vrai pour les lignes déposées
+  // AVANT la décision : une demande sans case ne tombe pas au storno, et rien
+  // dans la maison ne prétend le contraire.
+  it("le geste de la sonde est REFUSÉ au dépôt — et une ligne d'avant la décision ne tombe toujours pas au storno", async () => {
     const week = await planungRepository.readWeek(TAG);
-    // C'est EXACTEMENT le geste de la sonde : un motif dans le <textarea>,
-    // « Antrag senden », et le <select> jamais touché.
-    const a = await repo.antragStellen({ mitarbeiterId: MA_ID, name: MA_NAME, typ: "tausch",
+    await expect(repo.antragStellen({ mitarbeiterId: MA_ID, name: MA_NAME, typ: "tausch",
       zielMitarbeiterId: "", grund: "P-KETTE — confirmation KONF2, ligne repariert S29(2)",
-      schichtRef: null });
-    expect(a.schichtRef).toBeNull();
-    expect(antragOffen(a.status)).toBe(true);
+      schichtRef: null }))
+      .rejects.toThrow(/Grund und Schicht/);
+    // La ligne d'AVANT la décision, posée telle quelle au magasin : c'est ce
+    // qu'une base plus ancienne porte encore, et la cascade doit la laisser.
+    const a = await tauschWieDerBildschirm(week);
+    const S = MEM["state:sonstige_antraege"];
+    S.antraege = S.antraege.map((x) => (x.id === a.id
+      ? { ...x, status: "beantragt", zielMitarbeiterId: null, schichtRef: null } : x));
+    expect(antragOffen("beantragt")).toBe(true);
     GESENDET.length = 0;
     const gefallen = await repo.schichtStorniert({ tag: week.tag,
       schichtRef: refWieDerWochenplan(week, BLOCK, DO), akteur: "P-KETTE-CHEFIN", grund: GRUND_CHEFIN });

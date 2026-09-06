@@ -387,12 +387,20 @@ describe("F · mes Anträge (Vorschuss, Tausch, décision, suivi)", () => {
     expect(vs.dateiId).toBe("f-anhang");
   });
   it("F2 · Schichttausch avec un collègue ciblé", async () => {
+    // 06.09.2026 · décision 37 (S29) — LE DÉPÔT EXIGE GRUND ET SCHICHT. Le
+    // formulaire du Mitarbeiter ne laisse plus le « — egal — » dans ses deux
+    // <select> : la demande nomme la case qu'elle vise, comme l'exécution
+    // (`tauschUmsetzbarFehler`) l'exigeait déjà en aval. Anna vise donc son
+    // lundi de la semaine du plan, pas « une Schicht quelconque ».
     const t = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch",
       grund: "Tausch mit Bernd", zielMitarbeiterId: BERND.id,
+      schichtRef: { weekTag: TAG, block: 0, tag: 1 },
     });
     expect(t.typ).toBe("tausch");
     expect(t.zielMitarbeiterId).toBe(BERND.id);
+    expect(t.schichtRef && t.schichtRef.weekTag,
+      "la case visée survit au dépôt — sans elle rien ne s'écrit au plan").toBe(TAG);
   });
   it("F3 · genehmigt : la décision est documentée (qui, note)", async () => {
     const vs = await sonstigeAntraegeRepository.antragStellen({
@@ -421,8 +429,10 @@ describe("F · mes Anträge (Vorschuss, Tausch, décision, suivi)", () => {
   it("F5 · le suivi liste mes Anträge avec leur état", async () => {
     await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "vorschuss", betrag: 100, grund: "A" });
+    // 06.09.2026 · décision 37 (S29) — le Tausch nomme sa case au dépôt.
     await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch", grund: "B", zielMitarbeiterId: BERND.id });
+      mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch", grund: "B",
+      zielMitarbeiterId: BERND.id, schichtRef: { weekTag: TAG, block: 0, tag: 2 } });
     const u = await sonstigeAntraegeRepository.uebersicht();
     expect(u.antraege.filter((a) => a.mitarbeiterId === ANNA.id)).toHaveLength(2);
   });

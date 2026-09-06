@@ -114,6 +114,31 @@ function fuhrparkRechtFehler(rolle, schreibRechte) {
     : "Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen";
 }
 
+// ============================================================
+//  06.09.2026 · K035 — LE FIELDSET RESTAIT LA SEULE SERRURE DE DIX PORTES.
+//  La ligne du registre promet que « le fieldset ne remplace pas un magasin
+//  qui refuse » (n°403). C'était vrai de SEPT portes et faux de DIX autres :
+//  l'écran entier du Fuhrpark part sous UN `<fieldset disabled>` dès que le
+//  rôle n'a pas le droit (FuhrparkBereich l.2003-2012) — donc pour le
+//  Kraftstoff-Manager, qui voit TOUT le parc et n'y écrit RIEN (roles.js :
+//  `fzliste…fzkosten` dans ses menus, absent de `FUHRPARK_SCHREIBT`). Derrière
+//  ce fieldset, `ereignisSpeichern` (le TÜV dont dépend la décision 11),
+//  `kfzKostenSpeichern`, `versicherungSpeichern`, `einstellungenSpeichern`
+//  (les l/100 km qui multiplient TOUS les décomptes de carburant) et les
+//  quatre 🗑 partaient NUS. Porte écran fermée, porte réseau grande ouverte.
+//
+//  Les portes « effacer par id » gardent leur appel court `X(id)` — une
+//  vingtaine de bancs et la cascade l'utilisent — et acceptent EN PLUS la
+//  forme { id, rolle, schreibRechte } que l'écran injecte en un seul endroit.
+//  RÈGLE INCHANGÉE : LE DOUTE NE REFUSE JAMAIS. Sans rôle nommé, rien ne
+//  change ; ce qui est refusé, c'est un rôle NOMMÉ sans le domaine `fuhrpark`.
+// ============================================================
+function idUndRecht(a) {
+  return (a && typeof a === "object")
+    ? { id: a.id, rolle: a.rolle ?? null, schreibRechte: a.schreibRechte ?? null }
+    : { id: a, rolle: null, schreibRechte: null };
+}
+
 export const FUHRPARK_KEY = "state:fuhrpark";
 
 export function fuhrparkBackend() {
@@ -480,7 +505,13 @@ const kv = {
 
   /** Panneau Einstellungen : Verbrauch Auto & Bus programmables
    *  (cahier §1 — miroir app_config kraftstoff_verbrauch_<typ>_l100). */
-  async einstellungenSpeichern({ verbrauchAuto, verbrauchBus }) {
+  async einstellungenSpeichern({ verbrauchAuto, verbrauchBus, rolle = null, schreibRechte = null }) {
+    // K035 : ces deux nombres multiplient TOUS les décomptes de carburant du
+    // module kraftstoff (voir la trace plus bas, qui le dit déjà mot pour mot).
+    // C'est la porte de cet écran qui déplace le plus d'argent d'un seul clic,
+    // et c'était la seule que rien ne gardait — le droit AVANT le magasin.
+    const rfE = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfE) throw new Error(rfE);
     const fehler = einstellungenFehler({ verbrauchAuto, verbrauchBus });
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(FUHRPARK_KEY, null));
@@ -509,6 +540,12 @@ const kv = {
   /** Ajout / édition d'un Ereignis (type, date, description, coût,
    *  pièce jointe dateiId). Validation via la logic. */
   async ereignisSpeichern(ereignis) {
+    // K035 : l'Ereignis PORTE le TÜV. La décision 11 refuse une Kraftstoff-
+    // Anfrage sur un véhicule sans TÜV valide ; poser ici un TÜV que personne
+    // n'a contrôlé rouvre cette porte-là. `felder` (juste dessous) recopie
+    // champ par champ — le droit n'entre pas dans le dossier du véhicule.
+    const rfE = fuhrparkRechtFehler(ereignis && ereignis.rolle, ereignis && ereignis.schreibRechte);
+    if (rfE) throw new Error(rfE);
     const fehler = ereignisFehler(ereignis);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(FUHRPARK_KEY, null));
@@ -543,7 +580,10 @@ const kv = {
     return neu;
   },
 
-  async ereignisLoeschen(id) {
+  async ereignisLoeschen(a) {
+    const { id, rolle, schreibRechte } = idUndRecht(a); // K035
+    const rfE = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfE) throw new Error(rfE);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : on relit l'événement AVANT de l'effacer,
     // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
@@ -561,6 +601,11 @@ const kv = {
   //  visible pour la Verwaltung (Wortlaut : « → remontent Statistiker/
   //  Verwaltung »). Chaque position peut être rattachée à un véhicule.
   async kfzKostenSpeichern(k) {
+    // K035 : ce ledger remonte au Statistiker et à la Verwaltung — une ligne
+    // d'argent posée ici entre dans les chiffres de la maison. `felder`
+    // recopie champ par champ ; le droit n'entre pas dans le ledger.
+    const rfK = fuhrparkRechtFehler(k && k.rolle, k && k.schreibRechte);
+    if (rfK) throw new Error(rfK);
     const fehler = kfzKostenFehler(k);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(FUHRPARK_KEY, null));
@@ -592,7 +637,10 @@ const kv = {
     return neu;
   },
 
-  async kfzKostenLoeschen(id) {
+  async kfzKostenLoeschen(a) {
+    const { id, rolle, schreibRechte } = idUndRecht(a); // K035
+    const rfK = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfK) throw new Error(rfK);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : une ligne de coût qui disparaît change le
     // récap du véhicule. Le montant effacé est nommé, jamais recalculé après coup.
@@ -606,6 +654,10 @@ const kv = {
   },
 
   async versicherungSpeichern(v) {
+    // K035 : la couverture d'un véhicule et sa prime. `felder` recopie champ
+    // par champ ; le droit n'entre pas dans la police.
+    const rfV = fuhrparkRechtFehler(v && v.rolle, v && v.schreibRechte);
+    if (rfV) throw new Error(rfV);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!v.fahrzeugId || !S.fahrzeuge.some((f)=>f.id===v.fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht");
@@ -769,7 +821,10 @@ const kv = {
     return { perioden: offene.length, fahrzeuge: wagen.length };
   },
 
-  async versicherungLoeschen(id) {
+  async versicherungLoeschen(a) {
+    const { id, rolle, schreibRechte } = idUndRecht(a); // K035
+    const rfV = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfV) throw new Error(rfV);
     const S=norm(await sGet(FUHRPARK_KEY,null));
     // 03.09.2026 — banc SPUR (A10) : effacer une assurance, c'est laisser une
     // voiture rouler sans couverture au dossier. Qui l'a retirée doit se lire.
@@ -821,7 +876,10 @@ const kv = {
   // ---------- Wortlaut 23.07 (6)+(7) : FAHRZEUGPOSTFACH ----------
   //  Chaque voiture a son Postfach : TOUS ses documents uploadés (Übergabe-
   //  protokoll scanné, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).
-  async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer }) {
+  async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer,
+    rolle = null, schreibRechte = null }) {
+    const rfD = fuhrparkRechtFehler(rolle, schreibRechte); // K035
+    if (rfD) throw new Error(rfD);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!fahrzeugId || !S.fahrzeuge.some((f) => f.id === fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!dateiId) throw new Error("Datei ist Pflicht");
@@ -841,7 +899,12 @@ const kv = {
         dateiName: neu.dateiName, wer: neu.wer } });
     return neu;
   },
-  async fahrzeugDokumentLoeschen(id) {
+  async fahrzeugDokumentLoeschen(a) {
+    // K035 : le Fahrzeugpostfach est une PREUVE (TÜV, Fahrzeugschein,
+    // Übergabeprotokoll scanné). L'effacer sans droit, c'est effacer la pièce.
+    const { id, rolle, schreibRechte } = idUndRecht(a);
+    const rfD = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfD) throw new Error(rfD);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     // 03.09.2026 — banc SPUR (A10) : une pièce du Fahrzeugpostfach (TÜV,
     // Fahrzeugschein, Übergabeprotokoll scanné) part avec son nom et sa datei.
@@ -888,7 +951,13 @@ const kv = {
         + `${neu.maName} — ${neu.grund.slice(0, 90)}`, ziel: { view: "fzprotokoll" } });
     return neu;
   },
-  async fahrzeugAnfrageErledigen({ id, antwort }) {
+  async fahrzeugAnfrageErledigen({ id, antwort, rolle = null, schreibRechte = null }) {
+    // K035 : RÉPONDRE à la demande est un geste de Fuhrpark ; la POSER
+    // (`fahrzeugAnfrageStellen`, juste au-dessus) est le geste du Mitarbeiter
+    // et reste SANS garde — un homme qui demande une voiture n'a aucun droit
+    // d'écriture Fuhrpark, et il ne doit pas en avoir besoin pour crier.
+    const rfA = fuhrparkRechtFehler(rolle, schreibRechte);
+    if (rfA) throw new Error(rfA);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fahrzeugAnfragen || []).find((a) => a.id === id);
     if (!alt) throw new Error("Anfrage nicht gefunden");
@@ -1274,19 +1343,22 @@ const _fuhrparkRepositoryRoh = {
 
   // P5 — Ereignisse & Kfz-Kosten (KV modèle de lecture ; le miroir tables
   // arrive avec la bascule, comme les autres écritures du module).
+  // 06.09.2026 · K035 — les quatre 🗑 passent `a` TEL QUEL : un id nu comme
+  // avant, ou le { id, rolle, schreibRechte } que l'écran injecte. Un relais
+  // qui déplie l'objet rouvre la porte qu'on vient de fermer (S45, hooks.js).
   async ereignisSpeichern(args) { return kv.ereignisSpeichern(args); },
-  async ereignisLoeschen(id) { return kv.ereignisLoeschen(id); },
+  async ereignisLoeschen(a) { return kv.ereignisLoeschen(a); },
   async kfzKostenSpeichern(args) { return kv.kfzKostenSpeichern(args); },
-  async kfzKostenLoeschen(id) { return kv.kfzKostenLoeschen(id); },
+  async kfzKostenLoeschen(a) { return kv.kfzKostenLoeschen(a); },
   async versicherungSpeichern(args) { return kv.versicherungSpeichern(args); },
-  async versicherungLoeschen(id) { return kv.versicherungLoeschen(id); },
+  async versicherungLoeschen(a) { return kv.versicherungLoeschen(a); },
   // Wortlaut 23.07 — Führerschein-DB / Protokolle signés / Pannen-Zyklus
   // (KV modèle de lecture ; miroir tables avec la bascule, comme le reste).
   async fuehrerscheinSetzen(maId, daten) { return kv.fuehrerscheinSetzen(maId, daten); },
   async fahrzeugDokumentAnlegen(args) { return kv.fahrzeugDokumentAnlegen(args); },
   async fahrzeugAnfrageStellen(args) { return kv.fahrzeugAnfrageStellen(args); },
   async fahrzeugAnfrageErledigen(args) { return kv.fahrzeugAnfrageErledigen(args); },
-  async fahrzeugDokumentLoeschen(id) { return kv.fahrzeugDokumentLoeschen(id); },
+  async fahrzeugDokumentLoeschen(a) { return kv.fahrzeugDokumentLoeschen(a); },
   async protokollAnlegen(args) { return kv.protokollAnlegen(args); },
   // 04.09.2026, constructeur B — le PV signé se révoque (marqué, jamais effacé).
   async protokollWiderrufen(id, grund, wer, opt) { return kv.protokollWiderrufen(id, grund, wer, opt); },

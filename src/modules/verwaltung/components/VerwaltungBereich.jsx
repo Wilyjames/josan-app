@@ -1577,7 +1577,12 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
               {rows.map((p) => (
                 <tr key={p.id}>
                   <td data-lbl={tt("Kategorie")}><span className="kf-chip grau">{tt(kostenLabel(p))}</span></td>
-                  <td className="b" data-lbl={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
+                  {/* 06.09.2026 — UN SEUL GRAS PAR LIGNE, ET C'EST L'ARGENT.
+                      La Bezeichnung portait `.b` (800) à côté du montant, lui
+                      aussi en 800 : deux poids identiques pour deux rangs qui
+                      ne le sont pas. L'intitulé revient au corps de texte ;
+                      la colonne du montant garde son gras. */}
+                  <td data-lbl={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   {/* n°218 : le rameau MA suit la même règle que le rameau Baustelle. */}
                   <td className="kos-zuord" data-lbl={tt("Zuordnung")}>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + (((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name) || p.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("global")}</td>
                   <td className="fns" data-lbl={tt("Verteilung")}>{tt(verteilungLabel(p.verteilungsregel))}</td>
@@ -1591,10 +1596,17 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
               ))}
             </tbody>
             {/* Le pied porte le total — modèle `st-sum` du Statistiker : la
-                colonne des montants s'additionne sous les yeux du lecteur. */}
+                colonne des montants s'additionne sous les yeux du lecteur.
+                06.09.2026 (ordre de Wilfrid, 03 h 35) — LE PIED S'ALIGNE
+                COLONNE PAR COLONNE. Le compte des lignes tombait dans la
+                cinquième cellule, c'est-à-dire sous « Datum » : un nombre
+                d'écritures annoncé sous une date. Il passe sous
+                « Bezeichnung », qui est bien ce qu'il fait — il décrit le
+                total. Les trois cellules muettes restent muettes. */}
             <tfoot><tr className="kos-sum">
-              <td className="b">{tt("Gesamt")}</td><td /><td /><td />
+              <td className="b">{tt("Gesamt")}</td>
               <td className="fns">{rows.length} {tt("Einträge")}</td>
+              <td /><td /><td />
               <td className="r b tnum">{euro(summe)}</td>
               <td className="no-print" />
             </tr></tfoot>

@@ -24,6 +24,10 @@
 //      Grundlohn, une ligne PAR code (Zusatz seul), les catégories au
 //      Grundlohn nu, AZK Auf/Ab (compteurs, pas de paie), ÜZ/NZ/SZ/FZ
 //      en %, puis Std.+Zulagen / VMA / Gesamt.
+//      06.09.2026 (décision 39) : quand un mois est à cheval sur DEUX
+//      versions d'une même règle de Zuschlag, la place de cette majoration
+//      porte une ligne PAR version (taux · heures · €). Le damier, lui,
+//      ne gagne aucune case.
 // ============================================================
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
 import { tt } from "../../i18n.js";
@@ -126,10 +130,55 @@ export function nachweisVorlageDaten(n) {
   // AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
   lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
   lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
+  // ============================================================
+  //  06.09.2026 — DÉCISION 39 DE WILFRID : UN MOIS À CHEVAL SUR DEUX VERSIONS
+  //  D'UNE RÈGLE DE ZUSCHLAG IMPRIME LES DEUX.
+  //  « Les deux lignes s'impriment (125 % · heures · € et 200 % · heures · €),
+  //    une ligne de Lohnart par majoration au DATEV. Le papier dit ce que la
+  //    paie a fait. » (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md)
+  //
+  //  CE QUI SE PASSAIT. Depuis le BEFUND LNS-N02, `nachweis.js` sait qu'un mois
+  //  peut porter deux versions du même Zuschlag (décision 3 : « gültig ab » par
+  //  règle, la plus récente en vigueur gagne) et rend `versionen` — heures et
+  //  euro de chacune. Le gabarit, lui, n'imprimait qu'UNE ligne, sous le seul
+  //  taux de la version la plus récente. Mesuré sur le monde VT-LNS (NW03
+  //  Cezary Nowak, octobre 2026, seconde version du Feiertagszuschlag au
+  //  12.10) : le panneau imprimait « FZ - 200% · 15 h · 388,50 € », alors que
+  //  ces 15 h sont 7,5 h payées 125 % (142,50 €) et 7,5 h payées 200 %
+  //  (246,00 €). Le lecteur ne pouvait ni retrouver la coupure ni refaire
+  //  l'euro : aucun des deux taux, seul, ne rend 388,50 €. Le document
+  //  affirmait un taux qui n'avait pas payé la moitié du mois.
+  //
+  //  CE QUI A ÉTÉ CHOISI, ET POURQUOI. La place que le gabarit réserve à la
+  //  majoration porte UNE LIGNE PAR VERSION — pas la forme de repli (un seul
+  //  libellé « 125 % / 200 % » et le détail renvoyé ailleurs). Deux raisons :
+  //   · le panneau Lohnkosten est le seul bloc du gabarit dont le nombre de
+  //     lignes VARIE déjà (la ligne vide avant le bloc AZK, la ligne Büro du
+  //     09.08) — il coule, il ne se dessine pas case par case. La GRILLE
+  //     dessinée à la main, elle, est le DAMIER (4 × 6, `nachweisPdf.js#GRID`)
+  //     et elle ne bouge pas d'une case : aucune version n'y entre ;
+  //   · une ligne « 125 % / 200 % · 15 h · 388,50 € » resterait invérifiable —
+  //     aucun des deux taux ne rend l'euro, et les deux journées ne portent
+  //     même pas le même taux horaire (fonctions différentes). Une ligne par
+  //     version se refait à la calculette, ce qui est la seule promesse de ce
+  //     document.
+  //  Les lignes s'additionnent EXACTEMENT à l'euro versé : `nachweis.js` leur
+  //  fait décomposer la ligne de Lohnart du mois (un seul arrondi, n°230), et
+  //  « Lohnkosten-Std. + Zulagen » ne compte, lui, que cette ligne unique.
+  //
+  //  UN MOIS SANS RELAIS NE BOUGE PAS D'UN POUCE : une seule version (ou
+  //  aucune heure majorée) rend exactement la ligne d'hier, au même rang.
+  // ============================================================
   for (const k of ["uez", "nz", "sz", "fz"]) {
     const x = n.lohnkosten.zuschlaege[k];
-    lz.push({ label: `${k === "uez" ? "ÜZ" : k.toUpperCase()} - ${x.prozent}%`,
-      total: x.stunden, menge: null, summe: x.summe });
+    const kurz = k === "uez" ? "ÜZ" : k.toUpperCase();
+    const versionen = x.versionen || [];
+    if (versionen.length > 1) {
+      for (const v of versionen)
+        lz.push({ label: `${kurz} - ${v.prozent}%`, total: v.stunden, menge: null, summe: v.summe });
+      continue;
+    }
+    lz.push({ label: `${kurz} - ${x.prozent}%`, total: x.stunden, menge: null, summe: x.summe });
   }
   const lohnkosten = {
     spalten: ["Funktion", "Total", "Menge", "Summe"],

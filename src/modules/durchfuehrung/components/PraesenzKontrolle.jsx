@@ -12,6 +12,7 @@
 //  Statut par Kasten-jour : les six états suggérés, dérivés des faits.
 // ============================================================
 import { useMemo, useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel } from "../../../lib/dates.js";
@@ -19,8 +20,11 @@ import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
 import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten } from "../kontrolle.js";
 // S05 (05.09.2026) — la règle du motif d'absence vit en logique pure : cet
 // écran n'est pas la seule porte de `state:anwesen` (le SAKRA écrit aussi).
-import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut } from "../logic.js";
-import { korrekturKontext } from "../repository.js";
+// S63 (06.09.2026) — et la règle du cadenas non plus : `offeneAbwesenheiten`
+// dit qui est absent SANS constat, donc quelles Schichten la paie va payer.
+import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut,
+  offeneAbwesenheiten, statusVon, dsKey, istFaellig, DURCH_QK } from "../logic.js";
+import { korrekturKontext, durchfuehrungRepository } from "../repository.js";
 // S04 — la différence Ist ./. geplant se dit en clair (« +0:40 »), et le
 // calcul vit dans la logique pure, pas dans le JSX.
 import { istAbweichung } from "../differenz.js";
@@ -34,15 +38,35 @@ const STATUS_FARBE = {
   "vom Einsatzleiter bestätigt": "green", "abgeschlossen": "green",
 };
 
-export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {}, setAnwesen, setIst, toast }) {
+export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
+  setAnwesen, setIst, toast, schreibRechte = null }) {
   // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
-  const darf = rechteDienst.darf("durchfuehrung", drole);
+  // ============================================================
+  //  06.09.2026 · ORDRE DE WILFRID (03 h 15) — « ce module doit egalement
+  //  etre vu et bearbeitet par le Lohn ».
+  //
+  //  LE DROIT EXISTAIT DEJA DES DEUX COTES, et c'est la mesure : la vue
+  //  `durchfuehrung` est dans `DISPO_ALLOW.lohn` (11.08, « vue ET
+  //  bearbeitet »), et `SCHREIB_BEREICHE.durchfuehrung.standard` nomme
+  //  `lohn`. Ce qui manquait, c'est le TROISIEME ARGUMENT : la porte se
+  //  lisait `darfSchreiben(bereich, drole)` — sans la surcharge que la
+  //  Geschaeftsfuehrung regle dans Stammdaten › Schreibrechte. Le reglage
+  //  du domaine etait donc DECORATIF sur cet ecran : le meme defaut que
+  //  S38 a retire au board Unbestaetigt le 05.09.
+  // ============================================================
+  const darf = rechteDienst.darf("durchfuehrung", drole, schreibRechte);
   // Qui décide : l'acteur de session (Bloc 2) — nom + rôle vont dans la trace.
   const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
   const [klaerungen, setKlaerungen] = useState([]);
   const [elk, setElk] = useState({});
   const [abschluesse, setAbschluesse] = useState({});
   const [nachladen, setNachladen] = useState(0);
+  // S63 — LE CONSTAT DE LA DURCHFÜHRUNG, lu ICI. C'est lui, et lui seul, qui
+  // commande la paie ; cet écran ne pouvait pas savoir qu'il allait verrouiller
+  // une absence que personne n'avait constatée. Même clé de requête que le
+  // board (`DURCH_QK`) : le repository l'invalide à chaque constat, les deux
+  // panneaux du même écran ne peuvent donc pas diverger d'un clic.
+  const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => durchfuehrungRepository.list() });
   const wochenTag = (week && week.tag) || null;
   useEffect(() => { let ok = true;
     klaerungRepository.liste().then((l) => { if (ok) setKlaerungen(l || []); }).catch(() => {});
@@ -73,8 +97,63 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   const klaerungenVon = (bi, d) => (klaerungen || []).filter((k) =>
     k.ref && k.ref.weekTag === week.tag && +k.ref.bi === +bi && +k.ref.tag === +d);
 
+  // ============================================================
+  //  06.09.2026 · S63 — QUI EST ABSENT SANS QUE PERSONNE NE L'AIT CONSTATÉ.
+  //  La règle et son motif vivent en logique pure (`offeneAbwesenheiten`,
+  //  durchfuehrung/logic.js) ; ici on lui apporte seulement les trois faits
+  //  qu'elle demande : le constat de CET homme sur CETTE Schicht (même clé
+  //  `dsKey` que le board, une seule autorité), la fin de Schicht, et le motif
+  //  déjà saisi — celui qui distingue « Krank (AU) » d'« unentschuldigt ».
+  //
+  //  TANT QUE LE CONSTAT N'EST PAS CHARGÉ (`stand` indéfini), on n'accuse
+  //  PERSONNE : une accusation fondée sur une table pas encore lue serait un
+  //  faux, et un faux qui refuse un geste est pire que le silence qu'on
+  //  répare. La porte, elle, ne se contente pas d'attendre — elle VA CHERCHER
+  //  la table avant de juger (voir `entscheiden`).
+  // ============================================================
+  const luecken = (g, stand = durchQ.data) => (!stand ? []
+    : offeneAbwesenheiten(((g && g.personen) || []).map((p) => ({
+      ...p,
+      befund: statusVon(stand, week.tag, p.name,
+        dsKey({ block: g.bi, tag: g.tag, pi: p.pi })),
+      faellig: istFaellig({ tag: g.tag, von: (p.geplant || {}).von, bis: (p.geplant || {}).bis },
+        week.monday),
+      grund: (anwesen && typeof anwesen[p.id] === "object" && anwesen[p.id]
+        && anwesen[p.id].grund) || "",
+    }))));
+
   const entscheiden = async (g, status) => {
     try {
+      // ============================================================
+      //  06.09.2026 · S63 — LE CADENAS NE SE FERME PLUS SUR UNE CONTRADICTION.
+      //
+      //  Mesuré à l'écran DEUX FOIS (KONF1 voie5 : cinq clics sur ce bouton,
+      //  compteurs immobiles ; KONF2 voie2 : « le déclencheur s'atteint en
+      //  fermant une Kontrolle »). La boîte de ce bouton promet que « les
+      //  Anwesenheiten … gehen so in den Lohn » : c'est faux, seul le constat
+      //  de la Durchführung commande la paie. Fermer ici sur un `abwesend`
+      //  non constaté verrouillait donc une Schicht PAYÉE à un homme absent,
+      //  sans une cloche pour le lui dire.
+      //
+      //  On ne constate rien à sa place (S-072 : « nommer n'est pas
+      //  condamner ») — on REFUSE de verrouiller le silence, en nommant les
+      //  hommes, leur motif, et le bouton qui tranche.
+      // ============================================================
+      if (status === "abgeschlossen") {
+        // La table du constat, même si l'écran vient d'ouvrir : un cadenas ne
+        // se pose pas sur une donnée qu'on n'a pas encore lue.
+        const stand = durchQ.data
+          || await durchfuehrungRepository.list().catch(() => ({}));
+        const fehlt = luecken(g, stand);
+        if (fehlt.length) {
+          toast && toast("⛔ "
+            + tt("Abwesend, aber nichts festgestellt — die Schicht würde bezahlt")
+            + ": " + fehlt.map((l) => l.name + (l.grund ? ` („${l.grund}“)` : "")).join(" · ")
+            + " · " + tt("Die Anwesenheit allein geht nicht in den Lohn — nur die Feststellung der Durchführung. Zuerst unter „BEENDETE SCHICHTEN“ feststellen (✓ Durchgeführt oder ✗ Nicht durchgeführt), dann abschließen."),
+          "err");
+          return;
+        }
+      }
       const dd = dayDate(week.monday, g.tag);
       const schichtDatum = gruppenDatum(g);
       const wann = dd ? dateLabel(dd) : (g.datum || "");
@@ -269,8 +348,16 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       //  qui disparaît, c'est la modification SILENCIEUSE sous un cadenas.
       // ============================================================
       const zu = st === "abgeschlossen";
+      // S63 — les absents que personne n'a constatés, calculés UNE fois par
+      // carte : la ligne d'avertissement et la porte du cadenas lisent la même.
+      const fehltBefund = luecken(g);
       const zuMonat = imAbschluss(g);   // n°239 — le mois, pas le contrôle
       const dd = dayDate(week.monday, g.tag);
+      // 06.09.2026 — LA COLONNE DU GESTE N'EXISTE QUE SI LE GESTE EXISTE.
+      // En lecture (LN-Management, contrôle clos, profil sans droit) la
+      // dernière colonne disparaît au lieu de laisser une case vide sous un
+      // en-tête qui promet une action.
+      const gesteSpalte = darf && !zu && !!setAnwesen;
       return (<div key={`${g.bi}|${g.tag}`} className="pkx-card">
         <div className="pkx-h">
           <b>{g.baustelle || "—"}</b>
@@ -281,6 +368,30 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         <div className="pkx-bilanz fns">
           {tt("geplant")}: <b>{g.bilanz.geplant}</b> · {tt("Ersatz")}: <b>{g.bilanz.ersatz}</b> ·
           {" "}{tt("abwesend")}: <b>{g.bilanz.abwesend}</b> · {tt("mit Ist-Zeit")}: <b>{g.bilanz.mitIst}</b>
+        </div>
+        {/* ============================================================
+            06.09.2026 · ORDRE DE WILFRID — « l onglet Praesenz doit egalement
+            etre mieux formate ».
+
+            CE QUI ETAIT MESURE : la ligne portait QUATRE colonnes de grille
+            pour SIX contenus, dont deux CONDITIONNELS — la différence ne
+            paraît qu'avec quatre heures saisies, le motif qu'avec une absence
+            qualifiée. D'une ligne à l'autre, les mêmes faits ne tombaient
+            donc jamais sous la même colonne, et le motif finissait en QUEUE
+            de ligne, derrière les boutons : la seule phrase qui distingue
+            « Krank (AU) » de « unentschuldigt » était la plus mal placée.
+
+            Six colonnes NOMMÉES, comme le journal du material : chaque
+            cellule existe toujours (un tiret quand le fait manque), et sous
+            640 px elle reprend son étiquette par `data-l`.
+            ============================================================ */}
+        <div className="pk-kopf">
+          <span>{tt("Mitarbeiter")}</span>
+          <span>{tt("Soll")}</span>
+          <span>{tt("Ist")}</span>
+          <span>{tt("Differenz")}</span>
+          <span>{tt("Status")}</span>
+          {gesteSpalte && <span>{tt("Aktion")}</span>}
         </div>
         {g.personen.map((p, i) => {
           const pk = personKey(p);
@@ -416,12 +527,24 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           // lit un champ que sur un objet.
           const anwGrund = (anwesen && typeof anwesen[pk] === "object"
             && anwesen[pk] && anwesen[pk].grund) || "";
-          return (<div key={pk || i} className="pkx-row">
-            <span className="pkx-name"><b>{p.name}</b> <em className="tagfn">{p.funktion}</em>
+          // 06.09.2026 — LA LIGNE DE L'ABSENT PORTE SA MARQUE : une bande et
+          // un retrait. « nicht durchgeführt » compte comme absence — c'est
+          // déjà la règle du bilan de la carte (`praesenzVergleich`).
+          const fehlt = p.anwesend === "abwesend" || p.nichtDurchgefuehrt;
+          // n°193 — « pas encore regardé » n'est PAS « n'était pas là » :
+          // sans constat, la colonne le dit en toutes lettres et reste grise.
+          const anwLabel = p.anwesend || "noch nicht geprüft";
+          return (<div key={pk || i} className={"pkx-row pk-zeile" + (fehlt ? " pk-fehlt" : "")}>
+            <span className="pkx-name pk-z" data-l={tt("Mitarbeiter")}><b>{p.name}</b> <em className="tagfn">{p.funktion}</em>
               {p.ersatz && <span className="wchip amber" title={tt("gemeldet ≠ abgerechnet — Ersatz")}>{tt("Ersatz")}: {p.gemeldet} → {p.abgerechnet}</span>}
               {p.nichtDurchgefuehrt && <span className="wchip red">{tt("nicht durchgeführt")}</span>}</span>
-            <span className="pkx-zeit fns">{tt("geplant")} {p.geplant.von || "—"}–{p.geplant.bis || "—"}</span>
-            {darf && !zu ? (<span className="pkx-ist">
+            <span className="pkx-zeit pk-z pk-soll fns" data-l={tt("Soll")}>{p.geplant.von || "—"}–{p.geplant.bis || "—"}</span>
+            {/* 06.09 : `setIst` complète la garde. En LN-Management le module
+                se monte SANS setter — les champs s'ouvraient quand même et la
+                frappe partait au néant : un champ qui avale une heure sans la
+                garder ment plus qu'un champ absent. */}
+            <span className="pk-z pk-real" data-l={tt("Ist")}>
+            {darf && !zu && setIst ? (<span className="pkx-ist">
               {/* Audit des champs 04.09.2026 — deux champs voisins que seul un
                   texte fantôme distinguait : le placeholder disparaît à la
                   frappe, et l'étiquette avec lui. */}
@@ -431,26 +554,48 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               <input className="inp mini" placeholder={tt("Ist bis")} aria-label={tt("Ist bis")}
                 defaultValue={(p.real && p.real.bis) || ""}
                 onBlur={(ev) => istSetzen("bis", ev.target.value, ev.target)}/>
-            </span>) : (p.real && <span className="pkx-ist fns">{tt("Ist")} {p.real.von}–{p.real.bis}</span>)}
+            </span>) : (p.real ? <span className="pkx-ist fns">{p.real.von}–{p.real.bis}</span>
+              : <span className="fns pk-leer">—</span>)}</span>
             {/* Le mot « Differenz » existe déjà dans les six langues : la
                 différence se lit en turc et en polonais comme en allemand,
-                sans qu'aucune clé neuve n'attende une traduction. */}
-            {abw && <span className={"wchip " + (abw.art === "gleich" ? "green" : "amber")}
-              title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{tt("Differenz")} {abw.text}</span>}
-            {darf && !zu && setAnwesen ? (<span className="anw-btns">
+                sans qu'aucune clé neuve n'attende une traduction. Le mot est
+                passé dans l'en-tête de colonne : le jeton ne porte plus que
+                le chiffre, en chiffres tabulaires. */}
+            <span className="pk-z pk-diff" data-l={tt("Differenz")}>
+              {abw ? <span className={"wchip " + (abw.art === "gleich" ? "green" : "amber")}
+                title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{abw.text}</span>
+                : <span className="fns pk-leer">—</span>}</span>
+            {/* S05 — LE MOTIF SE LIT SUR LA LIGNE, pas seulement au Verlauf.
+                Après un F5, c'est lui qui distingue « unentschuldigt » de
+                « Krank (AU) » : sans lui, l'écran remontre une absence nue et
+                le fait du matin est perdu de vue. 06.09 : il vit SOUS le jeton
+                d'état, dans sa colonne — plus en queue de ligne derrière les
+                boutons — et il tient sur deux lignes au plus. */}
+            <span className="pk-z pk-status" data-l={tt("Status")}>
+              <span className="pk-status-in">
+                <span className={"wchip " + (fehlt ? "red" : p.anwesend === "anwesend" ? "green" : "slate")}>{tt(anwLabel)}</span>
+                {anwGrund && <span className="pk-grund fns" title={tt("Grund der Abwesenheit")}>{anwGrund}</span>}
+              </span></span>
+            {gesteSpalte && (<span className="pk-z pk-geste no-print" data-l={tt("Aktion")}>
+              <span className="anw-btns">
               {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
                   title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                   onClick={() => anwesenSetzen(s)}>
                   {ic} {tt(s)}{zuMonat ? " 🔒" : ""}</button>))}
-            </span>) : (p.anwesend && <span className={"wchip " + (p.anwesend === "abwesend" ? "red" : "green")}>{tt(p.anwesend)}</span>)}
-            {/* S05 — LE MOTIF SE LIT SUR LA LIGNE, pas seulement au Verlauf.
-                Après un F5, c'est lui qui distingue « unentschuldigt » de
-                « Krank (AU) » : sans lui, l'écran remontre une absence nue et
-                le fait du matin est perdu de vue. */}
-            {anwGrund && <span className="fns" title={tt("Grund der Abwesenheit")}>· {anwGrund}</span>}
+              </span></span>)}
           </div>);
         })}
+        {/* S63 (06.09.2026) — LA CONTRADICTION SE LIT SANS CLIQUER. Le refus
+            de la clôture serait un mur si l'écran ne disait qu'au moment du
+            clic ce qu'il attend : la ligne nomme les hommes marqués absents
+            que la paie va payer, et le bouton qui tranche. Elle disparaît
+            d'elle-même dès qu'un constat existe, dans un sens ou dans
+            l'autre. */}
+        {!zu && darf && fehltBefund.length > 0 &&
+          <div className="fns">⚠ {tt("Abwesend, aber nichts festgestellt — die Schicht würde bezahlt")}
+            {": "}{fehltBefund.map((l) => l.name).join(" · ")}
+            {" · "}{tt("Die Anwesenheit allein geht nicht in den Lohn — nur die Feststellung der Durchführung. Zuerst unter „BEENDETE SCHICHTEN“ feststellen (✓ Durchgeführt oder ✗ Nicht durchgeführt), dann abschließen.")}</div>}
         {zu && darf && <div className="fns">🔒 {tt("Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.")}</div>}
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">

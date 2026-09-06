@@ -139,8 +139,16 @@ describe("R17 · A7 — le push est un canal, la cloche est le registre", () => 
   it("A7 ② — le retrait qui tombe est COMPTE, jamais avale (le balayage ne ment pas)", async () => {
     setDemo(true);
     const { sonstigeAntraegeRepository } = await import("../../antraege/repository.js");
+    // 06.09.2026 · decision 37 (S29) — le depot exige Grund ET Schicht, et le
+    // collegue nomme ; l'accord exige sa Zusage. Le sujet de ce banc est le
+    // RAPPORT du balayage quand le retrait tombe : il lui faut une demande
+    // reellement deposee et reellement tranchee, pas une demande refusee a la
+    // porte.
     const a = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin",
+      zielMitarbeiterId: "m2", schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
+    await sonstigeAntraegeRepository.tauschKollegeAntwort({
+      id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
     const meldungen = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });

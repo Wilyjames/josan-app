@@ -1,0 +1,182 @@
+// ============================================================
+//  06.09.2026 · DÉCISION 40 — LE BANDEAU « LOHN-FREIGABE GESPERRT » NE NOMME
+//  QUE LES HOMMES QUI ONT UNE PAIE DANS LE MOIS AFFICHÉ.
+//
+//  « Bandeau "Lohn-Freigabe gesperrt" (S24) : ne nomme que les hommes qui ont
+//  une paie dans le mois affiché ; les autres bloqués restent sur le radar
+//  "nicht planbar", pas sur la paie. »
+//  (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md, décision 40.)
+//
+//  CE QUI ÉTAIT MESURÉ. `nichtPlanbar` juge le REGISTRE ENTIER — toutes les
+//  fiches dont un papier manque, expire ou n'a pas été contrôlé, qu'elles aient
+//  travaillé ce mois-là ou non ; sous le régime `auch_fehlend` (décision 13),
+//  cela veut dire à peu près tout le monde tant que les documents des 66 ne sont
+//  pas chargés. Le bandeau du Lohn-Monat les listait tous, au-dessus d'un
+//  tableau qui, lui, n'avait parfois qu'UNE ligne (confirmation KONF2 du 05.09).
+//  Un verrou qui nomme cinquante hommes dont quarante-neuf n'ont pas un euro
+//  dans le mois cesse d'être lu : il devient un mur rouge permanent, et le seul
+//  avertissement qui comptait s'éteint avec lui.
+//
+//  CE QUE LA DÉCISION NE FAIT PAS : elle ne lève aucun verrou. La porte
+//  (`lohnRepository.dokumentSperre`) juge toujours sur l'identité seule, et un
+//  homme sans ligne dans le mois n'a de toute façon pas de Freigabe à donner.
+//  Son dossier reste entier sur le radar « nicht planbar » de la Verwaltung.
+//  Elle choisit à QUI le bandeau de la PAIE parle : à ceux dont la paie du mois
+//  est en jeu.
+//
+//  Ce banc REND l'écran (`renderToStaticMarkup`), parce que la question posée
+//  est « qu'est-ce qui est LU », pas « qu'est-ce qui est calculé ».
+//
+//  À BLANC : magasin en mémoire (MEM/DEMO), horloge pilotée, cloches
+//  interceptées, aucune base, aucun réseau, aucun navigateur.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { queryClient } from "../../../data/queryClient.js";
+import { setActiveLang } from "../../../i18n.js";
+import { emptyBlock } from "../../../lib/woche.js";
+import { nichtPlanbar } from "../../verwaltung/logic.js";
+import { LOHN_FREIGABE_QK } from "../repository.js";
+import { LOHN_KONFIG_DEF } from "../logic.js";
+import LohnBereich from "../components/LohnBereich.jsx";
+
+vi.mock("../../notifications/repository.js", async (orig) => {
+  const echt = await orig();
+  return { ...echt, notificationsRepository: { ...echt.notificationsRepository,
+    sende: async (n) => n, zurueckziehen: async () => {} } };
+});
+
+const TYP = "typ-e40-buep";
+const TYP_NAME = "BÜP-Schein";
+const FKT = "325 BÜP";
+// Le 15.09.2026 : l'exemplaire du 14.09.2026 est périmé de la veille.
+const JETZT = new Date("2026-09-15T09:05:00.000Z");
+
+/** GEZAHLT a une Schicht de septembre ; STILL n'en a aucune. Les DEUX ont un
+ *  dossier bloquant — c'est tout le sujet de la décision. */
+const GEZAHLT = { id: "ma-e40-gezahlt", name: "P-E40-GEZAHLT (Daniel)", funktionen: [FKT] };
+const STILL = { id: "ma-e40-still", name: "P-E40-STILL (Bogdan)", funktionen: [FKT] };
+const ALLE = [GEZAHLT, STILL];
+
+const dok = (ma) => ({ id: "dok-e40-" + ma.id, mitarbeiterId: ma.id, typId: TYP,
+  ablaufAm: "2026-09-14", createdAt: "2024-03-14T09:00:00.000Z",
+  pruefung: { status: "geprueft" } });
+
+const SD = {
+  mitarbeiter: ALLE,
+  dokumentRegel: "auch_fehlend",
+  loehne: Object.fromEntries(ALLE.map((m) => [m.id, { std: 18 }])),
+};
+const VW = {
+  dokumentTypen: [{ id: TYP, name: TYP_NAME, pflicht: true }],
+  maDokumente: ALLE.map(dok),
+  maFunktionen: Object.fromEntries(ALLE.map((m) => [m.id, [FKT]])),
+  schulungen: [],
+};
+
+/** Une semaine de SEPTEMBRE 2026 où SEUL `gemeldet` est planifié. */
+function woche(gemeldet) {
+  const b = emptyBlock();
+  b.addr = "Adresse Homburg";
+  for (let d = 0; d < 5; d++) {
+    b.titles[d] = "Homburg";
+    b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-4713" };
+  }
+  b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => ({
+    funktion: d < 5 && gemeldet ? FKT : "", gemeldet: d < 5 ? (gemeldet || "") : "",
+    abgerechnet: "", auto: "" })) }];
+  return { tag: "07.09-13.09", monday: "2026-09-07T00:00:00.000Z", blocks: [b] };
+}
+
+const rendre = (gemeldet) => {
+  queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
+  queryClient.setQueryData(LOHN_FREIGABE_QK, {});
+  queryClient.setQueryData(["verwaltung", "lohnsperre"], VW);
+  queryClient.setQueryData(["antraege", "lohn"], []);
+  return renderToStaticMarkup(createElement(
+    QueryClientProvider, { client: queryClient },
+    createElement(LohnBereich, {
+      data: { weeks: [woche(gemeldet)], stammdaten: SD },
+      ist: {}, setStammdaten: () => {}, toast: () => {}, drole: "lohn", goto: () => {},
+    })));
+};
+
+beforeEach(() => {
+  setDemo(true);
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setActiveLang("de");
+  queryClient.clear();
+  vi.useFakeTimers();
+  vi.setSystemTime(JETZT);
+});
+afterEach(() => { vi.useRealTimers(); });
+
+describe("DÉCISION 40 ① · le sol — les DEUX hommes sont bloqués au registre", () => {
+  it("`nichtPlanbar` en rend deux : la règle documentaire ne regarde aucun mois", () => {
+    const gesperrt = nichtPlanbar(ALLE, VW.maDokumente, VW.dokumentTypen,
+      VW.maFunktionen, JETZT, SD);
+    expect(gesperrt.map((x) => x.id).sort(),
+      "le radar de la Verwaltung les voit tous les deux").toEqual([GEZAHLT.id, STILL.id].sort());
+  });
+});
+
+describe("DÉCISION 40 ② · le bandeau du Lohn-Monat, lui, regarde le mois affiché", () => {
+  it("il nomme celui qui a une paie en septembre, et LUI SEUL", () => {
+    const html = rendre(GEZAHLT.name);
+    expect(html, "le bandeau parle").toContain("Lohn-Freigabe gesperrt");
+    expect(html, "celui dont la paie du mois est en jeu").toContain(GEZAHLT.name);
+    expect(html, "…et pas celui qui n'a pas un euro dans ce mois").not.toContain(STILL.name);
+  });
+
+  it("le motif reste ENTIER pour celui qui est nommé — type et date (S35)", () => {
+    const html = rendre(GEZAHLT.name);
+    expect(html, "décision 40 ne raccourcit aucune phrase").toContain(`${TYP_NAME} (abgelaufen 14.09.2026)`);
+  });
+
+  it("aucune paie dans le mois : le bandeau se tait entièrement", () => {
+    const html = rendre("");
+    expect(html, "un mois sans la moindre ligne").toContain("Keine Einsätze in diesem Monat");
+    expect(html, "…n'a rien à dire sur des dossiers qu'il ne paie pas")
+      .not.toContain("Lohn-Freigabe gesperrt");
+    expect(html).not.toContain(GEZAHLT.name);
+    expect(html).not.toContain(STILL.name);
+  });
+
+  it("l'homme nommé garde son jeton 🔒 et son bouton — la porte refuse, l'écran ne cache rien", () => {
+    const html = rendre(GEZAHLT.name);
+    expect(html, "le jeton de la ligne").toContain("🔒 " + TYP_NAME);
+    expect(html, "un bouton retiré n'apprend rien ; c'est le refus NOMMÉ qui apprend")
+      .toContain("Lohn freigeben");
+  });
+});
+
+describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affichage", () => {
+  // Une seule carte pour les trois lecteurs (le bandeau, le jeton 🔒 de la
+  // ligne, le pré-contrôle du clic). Filtrer à l'AFFICHAGE seul laisserait le
+  // jeton et le refus d'écran vivre sur des hommes que le mois ne paie pas —
+  // et l'écran dirait alors deux choses différentes de la même règle.
+  const ECRAN = readFileSync(
+    new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
+
+  it("`lohnSperren` se construit sur les identités des lignes du mois", () => {
+    expect(ECRAN).toContain("const imMonat = new Set((res.rows || [])");
+    expect(ECRAN, "la MÊME identité que la Freigabe — jamais le nom brut")
+      .toContain(".map((r) => r && (r.maId || lohnMaId(sd, r.name))).filter(Boolean));");
+    expect(ECRAN, "et c'est la carte qui est filtrée, avant tout affichage")
+      .toContain(".filter((x) => imMonat.has(x.id))");
+  });
+
+  it("le `useMemo` dépend du mois calculé — sinon la carte vieillirait d'un mois", () => {
+    expect(ECRAN).toContain("}, [vwQ.data, sd, res]);");
+  });
+
+  it("les trois lecteurs lisent toujours CETTE carte, sous l'identité", () => {
+    expect(ECRAN, "le pré-contrôle du clic et le jeton de ligne")
+      .toContain("const s = lohnSperren.get(maIdVon(name));");
+    expect(ECRAN, "le bandeau").toContain("{[...lohnSperren.values()].map(({ name, gruende }) =>");
+  });
+});

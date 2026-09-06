@@ -2250,6 +2250,9 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       grund: o.grund,
       detail: `${faellig} noch draußen — ${vorschlagGrundText(o.grund, o.ende)}.`
         + (o.inPruefung ? ` ${o.inPruefung} bereits zur Prüfung eingereicht.` : ""),
+      // 06.09 (Wilfrid) — les FAITS a cote de la phrase : l ecran les range en grille, la phrase reste pour les bancs.
+      fakten: [["Baustelle", o.baustelle || "—"], ["Menge", faellig], ["Draußen seit", seitTag === "ohne-datum" ? "—" : seitTag],
+        ...(o.inPruefung ? [["Zur Prüfung", o.inPruefung]] : [])],
       aktion: { typ: "rueckgabe", artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig },
     });
   }
@@ -2266,6 +2269,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       artikelId: a.id, artikelName: a.name, menge: Math.round((mindest - st.imLager) * 100) / 100,
       titel: `Nachbestellen: ${a.name}`,
       detail: `Nur ${st.imLager} im Lager (Mindest ${mindest}).`,
+      fakten: [["Im Lager", st.imLager], ["Mindestbestand", mindest], ["Fehlmenge", Math.round((mindest - st.imLager) * 100) / 100]],
       aktion: { typ: "nachbestellen", artikelId: a.id },
     });
   }
@@ -2301,6 +2305,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       artikelId: art.id, artikelName: art.name, baustelle: g.baustelle, menge: fehlt,
       titel: `${art.name} für „${g.baustelle}“ ausgeben`,
       detail: `Im Plan ${g.menge} vorgesehen, per QR erst ${draussenHier} ausgegeben.`,
+      fakten: [["Baustelle", g.baustelle], ["Im Plan", g.menge], ["Per QR ausgegeben", draussenHier], ["Noch auszugeben", fehlt]],
       aktion: { typ: "ausgabe", artikelId: art.id, baustelle: g.baustelle, menge: fehlt },
     });
   }

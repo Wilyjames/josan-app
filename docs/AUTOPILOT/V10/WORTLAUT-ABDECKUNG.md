@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-06 01:48.
+Compile le 2026-09-06 05:23.
 
 ## Le compte
 
@@ -43,15 +43,15 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 12 | PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé | R24 | 0 | — |
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | R2 | 0 | — |
-| 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | R2 | 21 | — |
+| 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | R2 | 22 | — |
 | 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | R19 | 39 | R06 |
 | 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | R19 | 27 | — |
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | R22 | 0 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | R22 | 0 | — |
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | R22 | 2 | — |
 | 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | R12 | 22 | — |
-| 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | R3 | 49 | — |
-| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | R3 | 35 | — |
+| 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | R3 | 50 | — |
+| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | R3 | 36 | — |
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | R19 | 1 | — |
 | 27 | MÊME CHOSE POUR LA PSA & LA KLEIDUNG. IL FAUT UN INVENTAIRE DES COÛTS : | R7 | 2 | R07 |
 | 28 | SUPPRIMER UNE SCHICHT DEPUIS SA MINIATURE DOIT DEMANDER CONFIRMATION. | R8 | 0 | — |

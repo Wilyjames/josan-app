@@ -73,6 +73,18 @@ function appelsFrage() {
     const re = /(^|[^A-Za-z0-9_$])frage\(\{/g;
     let m;
     while ((m = re.exec(src))) {
+      // 06.09.2026 (nuit du Vert) — UNE CITATION N'EST PAS UN APPEL. Un
+      // commentaire qui NOMME l'ancre entre accents graves — « à plus de 900
+      // signes de l'ancre `frage({` » (StellungnahmeBereich.jsx, commentaire
+      // remonté au-dessus de la boîte le 06.09, même correctif que S34 dans
+      // App.jsx) — faisait ouvrir au scan une accolade de PROSE : l'argument
+      // capturé n'était pas celui d'une boîte, il n'avait donc ni `okLabel`
+      // ni mot de suppression, et le banc dénonçait une boîte qui n'existe
+      // pas. L'accent grave collé au mot est la signature sans ambiguïté
+      // d'une citation : en JavaScript un appel ne peut pas le porter là
+      // (une interpolation s'écrit « ${ »). Aucune boîte réelle ne sort du
+      // champ du garde — le fichier en compte quatre, toutes mesurées.
+      if (m[1] === "`") continue;
       const open = m.index + m[0].length - 1;
       let depth = 0, end = -1;
       for (let j = open; j < src.length; j++) {

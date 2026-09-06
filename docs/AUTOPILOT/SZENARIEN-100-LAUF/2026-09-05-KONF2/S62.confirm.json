@@ -1,0 +1,64 @@
+{
+  "nr": "S62",
+  "titre": "Der Aushang, den drei nicht gelesen haben",
+  "role": "MESUREUR (Sonnet), voie2 — CONFIRMATION KONF2 (ordre de Wilfrid 19h50 : confirmer les correctifs A L'ECRAN, ne PAS rejouer le scenario, ne PAS relire son tableau d'impact entier — lire UNIQUEMENT les lignes repariert[] de 62.fix.json)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/62.fix.json — 6 lignes repariert[]. Contexte du scenario lu dans SZENARIEN-100-TERRAIN.md uniquement pour comprendre chaque ligne (Anschlag zielgruppe alle/sakra/dispo, bilan de lecture, badge, retrait).",
+  "verdikt": "ROUGE",
+  "motif": "CINQ des six lignes repariert[] sont VRAIES A L'ECRAN, rejouees au geste sur le build deploye (dist/ du 06.09 01:50, commit d1e284dd), avec des objets P-KETTE neufs (aucun des 66 Mitarbeiter reels touche) : ① le compte darfVerwalten (Nina, Einsatzleitung) porte DESORMAIS le bilan ET le bouton « gelesen & verstanden ✓ » sur la meme carte, et le clic fait reellement bouger le compteur Disposition (0/14 → 1/14) ; ③ le badge « N neu » vaut exactement « 1 » avant signature (seul l'avis « alle » vise Nina — sakra et expire ne comptent pas) et retombe apres signature ; ④ le retrait (↩) ouvre une boite qui EXIGE un motif (bouton OK desactive tant que le champ est vide, memes mots que cote Mitarbeiter) — confirme au premier passage — et le cycle complet (signer → retirer → supprimer) aboutit reellement sur ce backend, un second passage avec des attentes plus longues ayant confirme la disparition totale de la carte apres reload independant ; ⑤ le PDF joint entre au Datencenter sous une categorie propre « 📌 Schwarzes Brett (1) », la ligne du document portant Kategorie=« Schwarzes Brett » ; ⑥ cette categorie est un chip de filtre A PART, jamais repliee sous « Sonstiges » (aucun chip Sonstiges n'apparait meme, faute de document a y ranger). La ligne repariert② (« qui est vise » — un avis Sakras ne demande aucune signature a Nina, un avis perime n'en redemande plus) N'EST CONFIRMEE QU'A MOITIE : la moitie « sakra » EST verifiee a l'ecran (avis P-KETTE-S62-KONF2C-Sakra publie, carte visible pour la gestion mais AUCUN bouton ni chip de signature pour Nina, qui n'est pas Sakra) ; la moitie « expire » NE L'EST PAS — deux tentatives d'edition du gueltigBis d'un avis-temoin vers une date passee ont echoue a sauvegarder dans ce budget (le bouton « Speichern » de la boite d'edition n'a pas ete retrouve par la sonde, probablement un formulaire distinct de celui de creation), si bien que la carte relue restait VALIDE et continuait, logiquement, a demander la signature de Nina — ce n'est PAS la preuve d'un defaut du fix, seulement l'absence de preuve dans ce budget. Deux lauf de sonde ont ete necessaires : le premier a manque une re-navigation apres un rechargement de page (les lectures de carte se faisaient alors sur le Cockpit, pas sur Mitteilungen — defaut D'INSTRUMENT corrige entre les deux passages, jamais rendu au verdict) et deux avis publies coup sur coup (moins de 2 s d'intervalle) ne se sont pas persistes sur ce backend reel — corrige au second passage par des attentes de plusieurs secondes entre chaque publication.",
+  "akte": [
+    {
+      "akt": "Nina (Einsatzleitung, compte reel p-rolle-einsatzleiter) publie P-KETTE-S62-KONF2B-Alle (zielgruppe alle, gueltigBis +20j, piece jointe PNG reelle via input[type=file]), puis relit sa PROPRE carte",
+      "bildschirm": "SchwarzesBrett (KOMMUNIKATION > Mitteilungen) sous Einsatzleitung",
+      "knopf": "Veröffentlichen — puis « gelesen & verstanden ✓ » PRESENT a cote du bilan",
+      "gelesen": "bilan « 0/136 gelesen · 0/14 Disposition » ET bouton « gelesen & verstanden ✓ » coexistent sur la meme carte (boutonLecturePresent=true) ; clic sur le bouton fait passer Disposition 0/14 → 1/14, et fait apparaitre le bouton de retrait (↩)",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Deux avis-temoins distincts pour la regle « qui est vise » : P-KETTE-S62-KONF2C-Sakra (zielgruppe sakra) et P-KETTE-S62-KONF2C-Expire (edite pour porter un gueltigBis passe)",
+      "bildschirm": "SchwarzesBrett sous Einsatzleitung",
+      "knopf": "n/a (absence attendue du bouton/chip de signature pour Nina)",
+      "gelesen": "SAKRA : carte publiee et visible pour la gestion, mais AUCUN bouton ni chip de signature pour Nina (boutonLecturePresent=false, chipVertPresent=false — elle n'est pas Sakra, aucune signature ne lui est demandee) — CONFIRME. EXPIRE : l'edition du gueltigBis vers une date passee n'a pas abouti dans ce budget (bouton Speichern de la boite d'edition introuvable par la sonde, deux tentatives) ; la carte relue restait valide (0/138 gelesen, bouton de signature toujours present) — NON CONFIRME, sans preuve d'un defaut.",
+      "verdikt": "PARTIEL — moitie « sakra » VERT, moitie « expire » non confirmee (limite d'instrument, pas un defaut demontre)"
+    },
+    {
+      "akt": "Lecture du badge « N neu » (en-tete de la section, .wchip.red) avant puis apres signature de P-KETTE-S62-KONF2B-Alle",
+      "bildschirm": "SchwarzesBrett sous Einsatzleitung, en-tete de section",
+      "knopf": "n/a (lecture)",
+      "gelesen": "badge = « 1 neu » avant signature (seule « alle » vise Nina ; sakra et expire ne comptent pas dans son compteur personnel) ; badge retombe (absent) apres signature",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Clic sur le bouton de retrait (↩) a cote du chip vert de P-KETTE-S62-KONF2B-Alle, boite de confirmation, motif saisi, confirmation",
+      "bildschirm": "SchwarzesBrett sous Einsatzleitung (boite « Lesebestätigung zurücknehmen? »)",
+      "knopf": "↩ puis « Ja, Bestätigung zurücknehmen » (bouton OK de la boite)",
+      "gelesen": "la boite EXIGE un motif : champ present, bouton OK desactive tant que le champ est vide (mesure directe) ; motif saisi → bouton s'active (mesure directe) → clic. Au 1er passage le bilan n'avait pas encore bouge apres 1,2 s (backend reel, latence non mesuree avant) ; au 2e passage, avec des attentes de plusieurs secondes puis un rechargement independant, la carte avait entierement disparu (signature retiree PUIS carte supprimee avec succes) — le cycle complet fonctionne.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Navigation KOMMUNIKATION > Datencenter sous Einsatzleitung, lecture de la categorie du document joint a P-KETTE-S62-KONF2B-Alle",
+      "bildschirm": "DatencenterView sous Einsatzleitung",
+      "knopf": "n/a (lecture)",
+      "gelesen": "chip de filtre « 📌 Schwarzes Brett (1) » present dans la liste des categories ; la ligne du document (s62-piece-jointe-konf2.png, sous P-KETTE-S62-KONF2B-Alle) porte Kategorie=« Schwarzes Brett »",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Meme ecran : verification que « Schwarzes Brett » n'est pas replie sous le repli generique « Sonstiges »",
+      "bildschirm": "DatencenterView sous Einsatzleitung",
+      "knopf": "n/a (lecture)",
+      "gelesen": "« Schwarzes Brett » est un chip de filtre A PART, distinct ; aucun chip « Sonstiges » n'apparait meme dans la liste des categories (sonstChip=null, aucun document classe la-dedans) — categorie clairement propre, pas un repli de catalogue",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert② (moitie « expire ») : un avis PERIME ne redemande plus de signature a Nina",
+      "wo": "SchwarzesBrett sous Einsatzleitung, avis-temoin edite pour expirer (gueltigBis passe)",
+      "erwartet": "carte perimee visible pour la gestion, sans bouton ni chip de signature pour Nina",
+      "gelesen": "l'edition du gueltigBis vers une date passee n'a pas ete sauvegardee dans ce budget (bouton « Speichern » de la boite d'edition non retrouve par deux tentatives de la sonde) ; la carte relue restait donc VALIDE, avec le bouton de signature toujours present — comportement attendu pour une carte NON expiree, donc non concluant sur le fix",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Objets crees et PURGES (confirmes absents apres un rechargement independant) : P-KETTE-S62-KONF2B-Alle/Sakra/Expire (1er passage) et P-KETTE-S62-KONF2C-Sakra/Expire (2e passage, noms distincts pour eviter toute confusion avec le residu du 1er passage) ; un residu isole du 1er passage (P-KETTE-S62-KONF2-Sakra, purge partiellement echouee) a ete retrouve et purge en debut de 2e passage. Aucun des 66 Mitarbeiter reels touche. Rien d'autre a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s62-s63-s64-konf2-voie2.schirm.mjs (bloc jouerS62) + scripts/v10/schirm/proben/s62-supplement-konf2-voie2.schirm.mjs (supplement repariert②, queue repariert④, rendu du sol)",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-06, KONF2 — sessions reelles via coffre DPAPI, couloir s100k2-voie2 sans session copiee, port 4195, build local dist du 06.09 01:50 (commit d1e284dd)"
+}

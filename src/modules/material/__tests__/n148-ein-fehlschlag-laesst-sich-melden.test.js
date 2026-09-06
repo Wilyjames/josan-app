@@ -190,7 +190,10 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
 
 describe("n°148 · face ② — un échec se voit", () => {
   it("⑦ l'Ausgabe échouée porte son marqueur, avec motif et auteur", () => {
-    expect(VERF).toMatch(/\{b\.fehlgeschlagen && <span className="wchip red"[\s\S]{0,160}tt\("fehlgeschlagen"\)/);
+    // 06.09.2026 (Wilfrid : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
+    // Dokumentation pour la colonne AKTION et porte son nom (`mv-storno` rouge plein, `mv-fehl`
+    // ambre) ; le chip existe toujours — RESSERRE ici, jamais desarme.
+    expect(VERF).toMatch(/\{b\.fehlgeschlagen && <span className="wchip amber mv-fehl"[\s\S]{0,160}tt\("fehlgeschlagen"\)/);
     expect(VERF).toMatch(/title=\{\(b\.fehlgeschlagenGrund\|\|""\)\+\(b\.fehlgeschlagenVon\?/);
   });
 
@@ -201,8 +204,8 @@ describe("n°148 · face ② — un échec se voit", () => {
 
   it("⑨ les quatre marqueurs d'issue coexistent — aucun n'a été perdu", () => {
     for (const attendu of [
-      /\{b\.storniert && <span className="wchip red"/,
-      /\{b\.fehlgeschlagen && <span className="wchip red"/,
+      /\{b\.storniert && <span className="wchip red mv-storno"/,
+      /\{b\.fehlgeschlagen && <span className="wchip amber mv-fehl"/,
       /\{b\.annahme === "teilweise" && <span className="wchip amber"/,
       /\{b\.annahme === "abgelehnt" && <span className="wchip red"/,
     ]) expect(VERF).toMatch(attendu);

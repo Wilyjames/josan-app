@@ -183,6 +183,14 @@ export const AKTION_LABEL = {
   durchfuehrung_durchgefuehrt: "Durchführung bestätigt",
   durchfuehrung_zurueckgenommen: "Durchführung zurückgenommen",
   durchgefuehrt: "Durchgeführt",
+  // 06.09.2026 — DECISION 38 de Wilfrid (S05) : « marquer un absent depuis le
+  // telephone — trace oui (n°158), motif facultatif ». Le pointage du Sakra
+  // (« Team melden ») ecrivait la presence sans une ligne de journal ; il en
+  // laisse une, avec l acteur, l heure et le nom de l absent. Emis par
+  // `durchfuehrung/repository.js#sakraMeldung`. Le libelle vit sur sa propre
+  // ligne (balayage i18n.logik), et la famille dynamique `praesenz_` ne le
+  // couvre pas : ce geste-la a son nom, pas un statut colle a un prefixe.
+  praesenz_sakra_gemeldet: "Anwesenheit vom Sakra gemeldet",
   eigene_kosten_erfasst: "Eigene Kosten erfasst",
   eigene_kosten_geaendert: "Eigene Kosten geändert",
   eigene_kosten_geloescht: "Eigene Kosten gelöscht",

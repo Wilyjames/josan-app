@@ -31,7 +31,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { monthKey, berlinDatum } from "../../lib/dates.js";
 // n°91 — aucun montant ne se compose à la main dans une phrase du moteur :
 // `euro()` est à portée de main, sur la ligne d'à côté depuis toujours.
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, gleicherName } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
 // 05.09.2026 · VT-LNS · BEFUND LNS-L01 — la QUATRIÈME question de la Freigabe.
@@ -39,6 +39,10 @@ import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
 // `klaerung.js` : la porte la DEMANDE, elle ne la recopie pas (même geste que
 // `maPlanbar` pour les documents, quelques lignes plus bas).
 import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK, offeneFaelleLesen } from "./klaerung.js";
+// 06.09.2026 — LA CINQUIÈME QUESTION DE LA FREIGABE (voir `ohneSatzSperre`).
+// « Combien de Schichten de ce mois sont payées ZÉRO euro » a une autorité, et
+// c'est le Prüfassistent : la porte la DEMANDE, elle ne la recompte pas.
+import { lohnBlocker } from "./pruefassistent.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : voir le bloc de `freigeben`.
 import { lohnRolleFehler } from "./rechte.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -236,6 +240,50 @@ export const lohnKlaerungFallText = (f) => {
 export const lohnKlaerungSperrText = (faelle) =>
   `${tt("Lohn-Freigabe wartet auf Klärung:")} ${(faelle || []).map(lohnKlaerungFallText).join(", ")}`;
 
+// ============================================================
+//  06.09.2026 · DÉCOUVERTE DE L'AGENT DU VERT (ENTSCHEIDUNGEN-26, sous les
+//  décisions 32-44) — « la Freigabe du Lohn ne lit pas le bloqueur
+//  `lohnBlocker.ohneSatz` du Prüfassistent : une Schicht à 0 € doit bloquer la
+//  Freigabe comme une Klärung ouverte (décision de forme : même garde, même
+//  phrase qui nomme l'homme) ».
+//
+//  CE QUI ÉTAIT LÀ. `lohnBlocker` (pruefassistent.js) compte DEUX choses avant
+//  qu'un mois puisse se fermer : les anomalies graves, et les `ohneSatz` — les
+//  vacations payées ZÉRO euro, « un nom planifié qui ne correspond à personne
+//  dans les Stammdaten » (S08 : « Piotr Kowal · 54,00 h · 0,00 € · kein
+//  Stundensatz hinterlegt »). Le MONATSABSCHLUSS l'écoutait
+//  (`LohnBereich.jsx#lohnBlocker` → `abschlussPruefung`) ; la FREIGABE, qui est
+//  le geste par lequel l'argent d'UN homme part en Lohnbuchhaltung, ne l'a
+//  jamais lu. On pouvait donc libérer la paie d'un homme dont les heures sont
+//  comptées et le taux introuvable : 54,00 h à 0,00 € partaient « libérées ».
+//
+//  MÊME FORME QUE LA GARDE DE KLÄRUNG (LNS-L01), mot pour mot : une seule
+//  autorité sur le FAIT (le Prüfassistent, jamais un second comptage ici), une
+//  phrase de refus qui NOMME l'homme, un refus qui ne retire aucun euro et ne
+//  touche pas au calcul — les heures restent dues, elles ne sont simplement pas
+//  déclarées payées. Et REPRENDRE une Freigabe reste toujours permis.
+//
+//  PAR HOMME, et c'est la différence avec la Klärung : la Klärung tient le MOIS
+//  (le bandeau de l'écran nomme tous ses cas), le zéro euro tient CELUI dont la
+//  ligne est fausse. Libérer les autres hommes du même mois reste juste.
+// ============================================================
+
+/** LA PHRASE DU REFUS — elle nomme l'homme et le nombre de vacations à zéro
+ *  euro. Même forme que `lohnKlaerungSperrText` : deux formulations pour un
+ *  seul verrou donneraient deux vérités. */
+export const lohnOhneSatzSperrText = (namen, anzahl) =>
+  `${tt("Lohn-Freigabe gesperrt (Schicht ohne Stundensatz):")} ${(namen || []).join(", ")}`
+  + ` — ${+anzahl || 0}× ${tt("ohne Satz")}`;
+
+/** Les lignes du mois qui parlent de CET homme — par l'identité d'abord (deux
+ *  « Müller » ne partagent pas une Freigabe, décision 27), par le nom ensuite,
+ *  parce qu'une ligne orpheline (n°S34) n'a pas de `maId`. */
+export const lohnZeilenVon = (lohnRes, mitarbeiterId, name = null) => {
+  const id = clean(mitarbeiterId);
+  return ((lohnRes && lohnRes.rows) || []).filter((r) => r
+    && ((id && clean(r.maId) === id) || (clean(name) && gleicherName(r.name, name))));
+};
+
 /** LA PHRASE DU REFUS — elle nomme l'homme ET le document. Une phrase muette
  *  (« gesperrt » tout court) ne vaut rien : la sonde `jugeRefusFreigabe`
  *  (scripts/v10/schirm/proben/_lohn-urteil.mjs) la juge sur ces deux noms. */
@@ -385,9 +433,30 @@ const _lohnRepositoryRoh = {
     return offen.length ? lohnKlaerungSperrText(offen) : null;
   },
 
+  /** LE VERROU DU ZÉRO EURO (06.09) — la phrase du refus, ou `null`.
+   *
+   *  `lohnRes` est le mois DÉJÀ CALCULÉ (`logic.js#berechneLohnMonat`), tel que
+   *  l'écran l'a en main quand il clique. Il vient de l'appelant et de personne
+   *  d'autre : recalculer un mois ici demanderait le plan entier, les Ist-Zeiten
+   *  et les Bestätigungen — c'est-à-dire une SECONDE autorité sur l'euro, ce que
+   *  le n°230 interdit. Sans lui, la garde se tait (même prudence que
+   *  `dokumentSperre` devant un magasin muet) ; l'écran, lui, l'a toujours.
+   *
+   *  Le COMPTE ne se refait pas ici : `lohnBlocker` du Prüfassistent est la
+   *  seule autorité, on ne lui donne que les lignes de CET homme. */
+  async ohneSatzSperre({ lohnRes = null, mitarbeiterId = null, name = null } = {}) {
+    if (!lohnRes) return null;
+    const zeilen = lohnZeilenVon(lohnRes, mitarbeiterId, name);
+    if (!zeilen.length) return null;
+    const b = lohnBlocker({ rows: zeilen });
+    if (!(b.ohneSatz > 0)) return null;
+    const namen = b.namen.length ? b.namen : [clean(name) || clean(mitarbeiterId)];
+    return lohnOhneSatzSperrText(namen, b.ohneSatz);
+  },
+
   /** LIBÉRER la paie d'un homme sur un mois. */
   async freigeben({ monat, mitarbeiterId, name = null, akteur, drole = null, schreibRechte = null,
-    stammdaten = null }) {
+    stammdaten = null, lohnRes = null }) {
     const rf = lohnRolleFehler("lohn", drole, schreibRechte);
     if (rf) throw new Error(rf);
     if (!clean(monat)) throw new Error(tt("Monat ist Pflicht"));
@@ -405,6 +474,12 @@ const _lohnRepositoryRoh = {
     // phrase (le mois clos et le document périmé nomment toujours leur cause).
     const ks = await _lohnRepositoryRoh.klaerungSperre({ monat });
     if (ks) throw new Error(ks);
+    // 06.09.2026 — LA CINQUIÈME, et la dernière : cette ligne dit-elle un euro
+    // vrai ? Elle vient APRÈS les quatre autres pour que les refus déjà mesurés
+    // gardent leur phrase (le mois clos, le document périmé et la Klärung
+    // nomment toujours leur cause).
+    const os = await _lohnRepositoryRoh.ohneSatzSperre({ lohnRes, mitarbeiterId, name });
+    if (os) throw new Error(os);
     const alle = await _lohnRepositoryRoh.freigaben();
     const k = freigabeSchluessel(monat, mitarbeiterId);
     const alt = alle[k] || null;

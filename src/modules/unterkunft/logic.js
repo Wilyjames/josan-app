@@ -198,11 +198,33 @@ export function bettWarnungText(bett, konflikte = []) {
 //  Elle nomme les trois choses sans lesquelles un avertissement ne sert à
 //  rien : le lit, les nuits, et qui dort déjà là.
 // ============================================================
+//  ------------------------------------------------------------
+//  06.09.2026 · S98, CONFIRMATION À L'ÉCRAN — LA PHRASE PARLAIT ENCORE
+//  ALLEMAND, ET POUR UNE RAISON MESURABLE.
+//
+//  La recomposition ci-dessus était juste dans son principe et sans effet
+//  dans les faits : `tt("schon belegt")` — la clef n'est à AUCUN catalogue
+//  (0 occurrence dans `i18n.auto.js`, 0 dans `i18n.js`), et `tt()` rend la
+//  chaîne INCHANGÉE quand elle manque (i18n.js l.2718). Un lecteur français
+//  lisait donc « ⚠ B2 schon belegt · … » : mot pour mot la signature
+//  d'échec que S98 nomme. `tt("offen")`, lui, EXISTE — mais au sens « en
+//  attente » (une demande), pas « fin ouverte » (un séjour) : traduit, et
+//  faux.
+//
+//  La phrase ne s'appuie donc plus que sur ce qui tient SANS le générateur :
+//  `Bett`, réellement traduit dans les six langues (Lit · Bed · Yatak ·
+//  Łóżko · Pat), et des marques qui n'appartiennent à aucune langue — ⚠,
+//  ×N (combien de têtes dans ce lit ces nuits-là), « … » pour une fin
+//  ouverte. Le reste est de la donnée : un lit, des dates, un nom, qui ne
+//  se traduisent pas. Le mot manquant part en `i18n_manquant`, pas ici :
+//  `i18n.auto.js` est écrit par `scripts/complete-i18n.cjs`, jamais à la
+//  main.
+//  ------------------------------------------------------------
 export function bettKonfliktSatz(bett, konflikte = []) {
   const k = (konflikte || []).filter(Boolean);
   if (!k.length) return "";
-  return "⚠ " + (clean(bett) || "—") + " " + tt("schon belegt") + " · "
-    + k.map((x) => `${x.von || "?"}–${x.bis || tt("offen")} · ${x.wer || "—"}`).join(" · ");
+  return "⚠ " + tt("Bett") + " " + (clean(bett) || "—") + " ×" + (k.length + 1) + " · "
+    + k.map((x) => `${x.von || "?"}–${x.bis || "…"} · ${x.wer || "—"}`).join(" · ");
 }
 
 // ============================================================

@@ -981,7 +981,11 @@ export default function LnManagementView(props) {
       {seg === "praesenz" &&
         <Sec n="⚖" t={`PRÄSENZ — PLAN ⇄ REALITÄT · ${week.tag}`}
           sub="Die wirklich Anwesenden, Ersatz und echte Zeiten (Block 7) — die Grundlage der LN-Prüfung. Fragen über die Klärung an die Einsatzleitung.">
-          <PraesenzKontrolle week={week} drole={drole} ist={props.ist || {}} anwesen={props.anwesen || {}} toast={toast}/>
+          {/* 06.09.2026 — l'onglet reste en LECTURE ici (aucun setter n'est
+              passé : le module n'ouvre plus ses champs sans eux), et il lit le
+              même réglage de domaine que la Durchführung. */}
+          <PraesenzKontrolle week={week} drole={drole} ist={props.ist || {}} anwesen={props.anwesen || {}} toast={toast}
+            schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}/>
         </Sec>}
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}

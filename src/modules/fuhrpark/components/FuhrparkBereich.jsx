@@ -1916,6 +1916,13 @@ function KfzKostenTab({ fp, toast }) {
   );
 }
 
+// 06.09.2026 · K035 — les cartes appellent `fp.xLoeschen(id)` avec un id NU
+// (quatre bancs voisins lisent ce texte-là et ne doivent pas bouger). Le droit
+// s'ajoute ICI, au point d'injection unique : l'id devient un objet, la porte
+// le reconnaît (`repository.js#idUndRecht`), l'appel court survit.
+const mitRecht = (a, recht) =>
+  (a && typeof a === "object") ? { ...a, ...recht } : { id: a, ...recht };
+
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
@@ -1960,6 +1967,29 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       // nu. La forme courte `loeschen(id)` du hook reste intacte : on
       // n'enveloppe que l'objet, jamais la chaîne.
       loeschen: (a) => fpRoh.loeschen(a && typeof a === "object" ? { ...a, ...recht } : a),
+      // 06.09 · K035 — LE FIELDSET RESTAIT LA SEULE SERRURE DE CES DIX-LÀ.
+      // Sept portes recevaient le droit ; ces dix partaient nues sous
+      // le même `<fieldset disabled>` (plus bas, l.2003-2012), qui couvre TOUT
+      // l'écran dès que le rôle n'écrit pas — le cas du Kraftstoff-Manager,
+      // qui voit le parc entier et n'y écrit rien. Or derrière ce fieldset il
+      // y a le TÜV dont dépend la décision 11, les l/100 km qui multiplient
+      // tous les décomptes de carburant, le ledger qui remonte au Statistiker,
+      // les polices d'assurance et les pièces du Fahrzeugpostfach. Même geste
+      // qu'au-dessus, même endroit unique : l'écran injecte, la porte refuse.
+      // Les quatre 🗑 gardent leur appel court `X(id)` côté cartes — c'est ici
+      // que l'id devient { id, rolle, schreibRechte }, jamais au site d'appel.
+      einstellungenSpeichern: (a) => fpRoh.einstellungenSpeichern({ ...a, ...recht }),
+      ereignisSpeichern: (a) => fpRoh.ereignisSpeichern({ ...a, ...recht }),
+      ereignisLoeschen: (a) => fpRoh.ereignisLoeschen(mitRecht(a, recht)),
+      kfzKostenSpeichern: (a) => fpRoh.kfzKostenSpeichern({ ...a, ...recht }),
+      kfzKostenLoeschen: (a) => fpRoh.kfzKostenLoeschen(mitRecht(a, recht)),
+      versicherungSpeichern: (a) => fpRoh.versicherungSpeichern({ ...a, ...recht }),
+      versicherungLoeschen: (a) => fpRoh.versicherungLoeschen(mitRecht(a, recht)),
+      fahrzeugDokumentAnlegen: (a) => fpRoh.fahrzeugDokumentAnlegen({ ...a, ...recht }),
+      fahrzeugDokumentLoeschen: (a) => fpRoh.fahrzeugDokumentLoeschen(mitRecht(a, recht)),
+      fahrzeugAnfrageErledigen: (a) => fpRoh.fahrzeugAnfrageErledigen({ ...a, ...recht }),
+      // `fahrzeugAnfrageStellen` et `panneMelden` restent SANS droit : ce sont
+      // les deux gestes du Mitarbeiter, et il n'a aucun droit d'écriture ici.
     };
   }, [fpRoh, drole, schreibRechte]);
   const ma = mitarbeiter || [];

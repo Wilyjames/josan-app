@@ -281,6 +281,17 @@ export function antraegeFuer(antraege, drole) {
   return (antraege || []).filter((a) => sichtbarTyp(drole, a.typ));
 }
 
+/** 06.09.2026 · décision 37 — LA MÊME LECTURE DE « la Schicht est nommée »
+ *  pour les deux portes du Tausch. Le dépôt (`antragFehler`, ci-dessous) et
+ *  l'exécution (`tauschUmsetzbarFehler`, timeline.js) jugeaient la même donnée
+ *  avec deux sévérités : recopier la condition dans les deux les laisserait
+ *  diverger au premier champ ajouté. Une case du plan se désigne par sa
+ *  semaine, son bloc et son jour — `pi` et `label` sont du confort d'écran. */
+export function schichtBenannt(ref) {
+  const r = ref || null;
+  return !!(r && r.weekTag && r.block != null && r.tag != null);
+}
+
 /** null = valide, sinon message d'erreur. */
 export function antragFehler(a) {
   const x = a || {};
@@ -295,16 +306,39 @@ export function antragFehler(a) {
     // contre un infini. `Number.isFinite` couvre NaN et l'infini d'un coup.
     if (!x.betrag || !Number.isFinite(b) || b <= 0) return "Betrag angeben";
   }
-  if (x.typ === "tausch" && !clean(x.grund) && !x.schichtRef) return "Grund oder Schicht angeben";
   // « Le Tausch avec soi-même est accepté et naît kollege » — 02.09.2026,
   // agents (R18/A5, « le Tausch avec soi-même (refusé) »). Personne ne
   // comparait le demandeur et le collègue nommé : la demande naissait dans
   // l'état qui « wartet auf die Zusage des Kollegen », et le collègue attendu
   // ÉTAIT le demandeur. Il se répondait oui à lui-même, l'Einsatzleitung
   // accordait, et le plan recevait un échange où le nom ne change pas de main.
+  // Ce motif-là passe AVANT ceux de la décision 37 : il nomme une erreur de
+  // sens, pas un champ vide, et il doit se lire tel quel.
   if (x.typ === "tausch" && x.zielMitarbeiterId && x.mitarbeiterId
     && x.zielMitarbeiterId === x.mitarbeiterId)
     return "Ein Tausch mit sich selbst ist kein Tausch — bitte einen Kollegen wählen";
+  // ------------------------------------------------------------
+  //  06.09.2026 · DÉCISION 37 (S29) — LE DÉPÔT EXIGE GRUND ET SCHICHT.
+  //
+  //  La porte lisait un OU : un motif SEUL suffisait, et la demande naissait
+  //  sans que personne sache quelle case du plan elle vise. Elle mourait plus
+  //  loin, à l'accord : `tauschUmsetzbarFehler` (timeline.js) refuse alors
+  //  d'écrire quoi que ce soit — « Ohne benannte Schicht… », « Ohne benannten
+  //  Kollegen… ». Deux portes de la même maison, deux exigences : celle qui
+  //  accepte est en amont, celle qui refuse est en aval, et l'homme apprenait
+  //  des jours plus tard que sa demande ne pouvait rien produire.
+  //
+  //  Wilfrid tranche : le dépôt s'ALIGNE sur l'exécution. Ce qui ne peut pas
+  //  s'écrire dans le plan n'entre plus au magasin. Les trois champs de
+  //  l'exécution sont donc demandés ici : la Schicht visée (même forme,
+  //  `schichtBenannt` — une seule autorité pour les deux portes), le collègue
+  //  nommé (le « — egal — » disparaît des deux <select>), et le motif, qui
+  //  reste ce que le collègue et l'Einsatzleitung lisent pour décider.
+  // ------------------------------------------------------------
+  if (x.typ === "tausch") {
+    if (!clean(x.grund) || !schichtBenannt(x.schichtRef)) return "Grund und Schicht angeben";
+    if (!x.zielMitarbeiterId) return "Ohne benannten Kollegen lässt sich der Tausch nicht eintragen";
+  }
   return null;
 }
 

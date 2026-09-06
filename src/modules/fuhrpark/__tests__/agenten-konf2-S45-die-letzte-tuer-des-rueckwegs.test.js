@@ -204,9 +204,14 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     const iMagasin = corps.indexOf("await sGet(FUHRPARK_KEY");
     expect(iGarde).toBeGreaterThan(-1);
     expect(iGarde, "le droit se demande AVANT le magasin").toBeLessThan(iMagasin);
-    // Et les SEPT portes du dépôt appellent bien la même serrure.
+    // Et toutes les portes du dépôt appellent bien la MÊME serrure.
+    // 06.09, K035 — le compte est passé de 7 à 17 : les dix portes qui
+    // n'avaient que le `<fieldset disabled>` pour serrure (Einstellungen,
+    // Ereignis ×2, Kfz-Kosten ×2, Versicherung ×2, Dokument ×2, Anfrage
+    // erledigen) demandent le droit à leur tour. Ce chiffre est un VERROU :
+    // il doit être relevé à la main quand une porte s'ajoute, jamais assoupli.
     expect((REPO.match(/fuhrparkRechtFehler\(/g) || []).length,
-      "1 définition + 7 portes gardées").toBe(8);
+      "1 définition + 17 portes gardées").toBe(18);
   });
 
   it("⑦ UNE PORTE QUI REFUSE SANS QUE L'ÉCRAN LE DISE EST PIRE QU'UNE PORTE OUVERTE — le geste a désormais une bouche", () => {

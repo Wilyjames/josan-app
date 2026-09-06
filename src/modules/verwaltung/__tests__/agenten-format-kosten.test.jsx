@@ -240,6 +240,37 @@ describe("(e) la structure des lignes — chip à gauche, texte qui replie, vale
     expect((html.match(/1599,75 €/g) || []).length).toBe(2);
   });
 
+  // ------------------------------------------------------------
+  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « le tableau des Kosten, les
+  //  textes sont trop grossiers ». Deux mesures de plus sur CE tableau, qui
+  //  ne relâchent rien de ce qui précède.
+  // ------------------------------------------------------------
+  it("le pied s'aligne colonne par colonne : autant de cellules que l'en-tête, et rien sous « Datum »", () => {
+    const html = rendre();
+    const kopf = (html.match(/<thead>[\s\S]*?<\/thead>/) || [""])[0];
+    const fuss = (html.match(/<tfoot>[\s\S]*?<\/tfoot>/) || [""])[0];
+    const nKopf = (kopf.match(/<th\b/g) || []).length;
+    expect(nKopf, "l'en-tête doit compter ses colonnes").toBe(7);
+    expect((fuss.match(/<td\b/g) || []).length, "pied et en-tête n'ont pas le même nombre de cellules")
+      .toBe(nKopf);
+    // Le compte des écritures tombait dans la CINQUIÈME cellule — sous
+    // « Datum ». Il est maintenant en deuxième, sous « Bezeichnung ».
+    const zellen = fuss.match(/<td\b[^>]*>([\s\S]*?)<\/td>/g) || [];
+    expect(zellen[1], "le compte a quitté la colonne Bezeichnung").toContain("Einträge");
+    expect(zellen[4], "un compte d'écritures reste sous la colonne Datum").not.toContain("Einträge");
+  });
+
+  it("une ligne ne porte qu'UN seul gras, et c'est le montant", () => {
+    const html = rendre();
+    const zeile = (html.match(/<tr><td data-lbl="Kategorie">[\s\S]*?<\/tr>/) || [""])[0];
+    expect(zeile, "la ligne de test doit exister").not.toBe("");
+    const gras = (zeile.match(/<td[^>]*class="[^"]*\bb\b[^"]*"/g) || []);
+    expect(gras.length, `plus d'un gras sur la ligne : ${gras.join(" | ")}`).toBe(1);
+    expect(gras[0], "et le gras est celui du montant").toContain("r b tnum");
+    // l'intitulé est redescendu au corps de texte
+    expect(zeile).toContain('<td data-lbl="Bezeichnung">');
+  });
+
   it("les deux gestes de ligne se nomment (✎ / 🗑 ne sont plus muets)", () => {
     const html = rendre();
     expect(html).toContain('<span class="kos-tab-akt">');

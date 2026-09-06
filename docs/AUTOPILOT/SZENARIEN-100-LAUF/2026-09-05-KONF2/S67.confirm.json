@@ -1,0 +1,40 @@
+{
+  "nr": "S67",
+  "voie": 3,
+  "verdikt": "VERT",
+  "motif": "CONFIRMATION A L'ECRAN (KONF2, voie3) des QUATRE lignes repariert[] de 67.fix.json (correcteur Opus, 05.09), et UNIQUEMENT elles. Deux d'entre elles (#1 « banc manquant sous la correction de la nuit », #2 « garde-fou n251 ») ont pour SEUL « wo » un fichier de test — ANNULE « kein Bildschirm », comme la regle le demande, aucun fichier src/ ni ecran n'est touche par ces deux lignes precises. La ligne #3 est la correction d'INSTRUMENT (wo = scripts/v10/schirm/proben/s67-ln-datei-mitbringt-voie4.schirm.mjs, remplace deux attentes fixes par un sondage du FAIT) : rejouee TELLE QUELLE au depot, 15/17 assertions vertes. La ligne #0 (management.js, lnManagementListe — « a horodatage egal la Prüfung l'emporte ») est ANNULE « kein Bildschirm » pour un motif PROUVE, pas suppose : verification directe dans le code (management.js l.147-171 et chaque ecriture de record LN, ln/hooks.js, ln/repository.js, managementRepository.js, App.jsx) que TOUT `ts` est un `new Date().toISOString()` a la milliseconde — deux ecritures REELLES et successives (un depot puis, des secondes ou minutes plus tard, une acceptation) ne tombent JAMAIS sur la meme milliseconde. Le correctif ne change le resultat que dans ce cas d'EGALITE STRICTE (`>` devient `>=`) ; des que les deux horodatages different — le SEUL cas qu'un geste d'ecran peut produire — l'ancien et le nouveau code rendent EXACTEMENT le meme resultat. Aucune lecture a l'ecran, aussi soignee soit-elle, ne peut donc distinguer « corrige » de « non corrige » sur cette ligne precise : ce n'est pas un renoncement, c'est une impossibilite structurelle verifiee. Le rejeu reel confirme neanmoins que le mecanisme GENERAL dans lequel vit ce correctif fonctionne (Box passee akzeptiert, Postfach et Datencenter corrects, compteur bandeau en mouvement).",
+  "akte": [
+    {
+      "akt": "Rejeu reel du geste central : upload d'une VRAIE photo JPEG sur la Box P-4103 (role LN-Management, onglet « Ohne LN (Zeitraum) »), puis acceptation reelle du Vorschlag Leistungszeitraum.",
+      "bildschirm": "Leistungsnachweise — BoxCard P-4103 ; PLANUNG > Baustellen-Postfach ; PLANUNG > Datencenter",
+      "knopf": "🗂 LN selbst hochladen ; ✓ Vorschlag akzeptieren",
+      "gelesen": "Verification en SOURCE (pas suppose) : management.js l.168-171 compare `boxTs`/`recTs`, deux valeurs ecrites ailleurs (ln/hooks.js l.420, managementRepository.js, App.jsx) systematiquement en `new Date().toISOString()` — precision milliseconde. Rejeu au geste : Box P-4103 a bascule sur « Vorschlag Leistungszeitraum » (fichier reconnu), acceptation confirmee, fichier retrouve au Postfach ET au Datencenter (categorie Leistungsnachweise), compteur bandeau « OHNE LN » a bouge (51 → 47, coherent avec l'unite Schichten deja documentee comme non-defaut en 67.fix.json §offen, PAS une consequence de la ligne #0). Le chemin qu'un utilisateur peut emprunter TOMBE TOUJOURS dans la branche `boxTs !== recTs` — identique avant et apres le correctif.",
+      "verdikt": "kein Bildschirm — impossibilite structurelle prouvee (granularite ts a la milliseconde, deux ecritures reelles ne peuvent jamais coincider) ; le mecanisme general qui l'entoure, lui, est verifie fonctionnel a l'ecran (VERT en soi, mais ne demontre ni ne dement la branche corrigee)."
+    },
+    {
+      "akt": "n/a — le « wo » de cette ligne cite exclusivement src/modules/ln/__tests__/agenten-szenario-s67-ln-bringt-seine-datei.test.js (nouveau banc, 15 cas), aucun fichier src/ applicatif ni ecran.",
+      "bildschirm": "n/a",
+      "knopf": "n/a",
+      "gelesen": "Le comportement ecran que ce banc DOCUMENTE (depot -> box 'eingereicht', needsLn vrai, panneau '✓ Vorschlag akzeptieren' offert — corrige la NUIT precedente dans ln/hooks.js, pas aujourd'hui) a bien ete rejoue et lu au geste dans l'akte precedent/suivant : le banc lui-meme n'ajoute aucune surface d'ecran NOUVELLE ce jour, il couvre une correction anterieure restee sans test.",
+      "verdikt": "kein Bildschirm (banc) — ne compte ni vert ni rouge."
+    },
+    {
+      "akt": "n/a — le « wo » de cette ligne cite exclusivement src/modules/ln/__tests__/n251-der-zeitraum-begann-einen-tag-zu-frueh.test.js ⑨ (garde-fou ajuste d'un COMPTE fige a une REGLE).",
+      "bildschirm": "n/a",
+      "knopf": "n/a",
+      "gelesen": "Aucun fichier applicatif, aucun ecran : un banc de garde repare pour ne plus casser sur un aiguillage legitime ajoute ailleurs.",
+      "verdikt": "kein Bildschirm (banc) — ne compte ni vert ni rouge."
+    },
+    {
+      "akt": "Rejeu integral de scripts/v10/schirm/proben/s67-ln-datei-mitbringt-voie4.schirm.mjs, telle qu'elle existe au depot (aucune modification) — les deux boucles de sondage remplacant les anciennes attentes fixes de 2 s / 1,8 s.",
+      "bildschirm": "n/a (instrument)",
+      "knopf": "n/a",
+      "gelesen": "Les DEUX cellules que le delai fixe laissait « non lues » au 05.09 sont maintenant LUES AVEC CERTITUDE : s67_voit_vorschlag_periode_apres_upload = true (bascule saisie DANS la fenetre de sondage, sans atteindre le plafond de 45 s) ; le compteur « OHNE LN » a ete vu BOUGER reellement (51 → 47) — la boucle a rompu des que la valeur a change, jamais par timeout. Le seul rouge restant sur cette sonde porte sur la VALEUR exacte du delta (-4 au lieu du -1 suppose par une assertion plus ancienne de la sonde, ecrite avant que l'unite Schichten/Boxen ne soit comprise) — c'est desormais une LECTURE CERTAINE d'une question deja nommee « aucun defaut technique » par le correcteur (67.fix.json §offen#2), plus un simple « non lue » d'instrument comme avant.",
+      "verdikt": "vrai — l'instrument sonde desormais le FAIT et non une duree ; plus aucun faux « non lue », le rouge residuel est un vrai rouge (deja explique, hors mandat de cette ligne)."
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s67-ln-datei-mitbringt-voie4.schirm.mjs — REJOUEE TELLE QUELLE (aucune edition ce jour). 1 lauf, 15/17 assertions, rapport docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json (--filtre s67-ln-datei-mitbringt-voie4).",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-06, confirmation KONF2",
+  "notes_hors_mandat": "Observations lues au passage, SANS RAPPORT avec les 4 lignes repariert et donc SANS EFFET sur ce verdict : (a) le delta exact du KPI bandeau (-4, unite Schichten) contre le badge d'onglet (unite Boxen, -1) est deja nomme « aucun defaut technique, question de libelle » par le correcteur (67.fix.json §offen#2), non tranche par Wilfrid ; (b) sous le role Statistiker/LN-Management de cette passe, l'entree « Durchführung » etait absente du groupe menu « KOMMUNIKATION » — emplacement probablement different sous ce role, non recherche davantage (hors mandat, ligne d'impact generale, pas une ligne repariert)."
+}

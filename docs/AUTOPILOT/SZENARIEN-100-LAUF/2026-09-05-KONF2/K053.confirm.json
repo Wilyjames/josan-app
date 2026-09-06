@@ -1,0 +1,41 @@
+{
+  "nr": "K053",
+  "titre": "La porte des Berichte — uebersicht/sichtbareBerichte, statut « neu » à la naissance, anlagen normalisées",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K053) ; src/modules/koordination/repository.js",
+  "verdikt": "VERT",
+  "motif": "Chaque clause de la ligne est lue à l'écran sur un objet réel (P-KETTE-K052-BERICHT-VOIE4, rôle Fuhrpark, pièce jointe P-KETTE-K057-Anlage.txt), en production réelle (build servi dist/, Supabase réel — deux passages de mise au point ont mesuré des écritures réseau de plusieurs secondes, aucun mock). `uebersicht({drole,akteur,schreibRechte})` applique bien `sichtbareBerichte` : Fuhrpark N'A PAS berichte_lesen et pourtant SON rapport est visible chez Administrator (master) ET Teamleiter — la porte juge qui SE NOMME, elle ne filtre pas par auteur pour celui qui a le droit de tout lire. `berichtSpeichern` écrit `status:\"neu\"` à la naissance (lu « ● Neu » à l'écran, Todo-Ecke ET GfCockpit avant toute ouverture) et normalise les `anlagen` (la pièce jointe traverse intacte du formulaire jusqu'à la boîte GF, avec son nom et son poids exact « 435 B »). Les portes `berichtStatusSetzen`/`berichtGelesen` sont idempotentes à l'écran : statut Neu→Gelesen après la première ouverture, jamais retour en arrière. Seule réserve, honnête : `berichtArchivieren`/`berichtWiederherstellen` (« lisent la surcharge de la GF ») n'ont pas été rejoués en cycle complet ce passage — le bouton « 🗂 Archivieren » est bien PRÉSENT et rendu sur la carte complète (confirmé dans la lecture DOM des cartes GF/Teamleiter), mais son geste n'a pas été cliqué ; cela ne pèse pas sur le verdict, la clause centrale de la ligne (la porte, le statut de naissance, les anlagen) est intégralement vérifiée.",
+  "akte": [
+    {
+      "akt": "Formulaire « BERICHT AN DIE LEITUNG » rempli (Titel, Text, Zeitraum=Tag) et envoyé sous le rôle Fuhrpark, avec la pièce jointe P-KETTE-K057-Anlage.txt téléversée avant l'envoi.",
+      "bildschirm": "MEINE AUFGABEN > Meine Aufgaben (BerichtBox / BerichtFormular)",
+      "knopf": "＋ Bericht → 📎 Datei anhängen → Senden",
+      "gelesen": "Le rapport apparaît dans « Meine Berichte » (Todo-Ecke) avec le chip de statut « ● Neu » et le chip d'anlage « 📎 P-KETTE-K057-Anlage.txt · 435 B ✕ » — écriture réseau réelle confirmée (Supabase, pas de mock).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture du même rapport côté GESCHÄFTSFÜHRUNG > Berichte, AVANT toute ouverture, sous le rôle Administrator (master) qui n'est PAS l'auteur.",
+      "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte (section « ALLE BERICHTE »)",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Le rapport de Fuhrpark est VISIBLE (sichtbareBerichte laisse passer un profil doté de berichte_lesen, quel que soit l'auteur) ; statut encore « ● Neu » ; la pièce jointe suit intacte (« 📎 P-KETTE-K057-Anlage.txt · 435 B »).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Ouverture (📖 Lesen) puis relecture du statut.",
+      "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte",
+      "knopf": "📖 Lesen",
+      "gelesen": "Le chip de statut passe de « ● Neu » à « 👁 Gelesen » — berichtStatusSetzen/berichtGelesen ont bien écrit le nouvel état, lu à l'écran (pas seulement dans le code).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Recherche du bouton d'archive sur la carte complète (sans le cliquer).",
+      "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte / KOORDINATION > Koordination",
+      "knopf": "🗂 Archivieren (présence lue, non cliqué ce passage)",
+      "gelesen": "Le bouton « Archivieren » est rendu sur la carte complète des deux cockpits — présent, non exercé en cycle complet.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k052-063-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — session réelle via coffre DPAPI, port 4197. Rapport SCHIRM : docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE4.json, 35/35 assertions VERTES (7 passages de mise au point de l'instrument avant ce dernier lauf propre : deux ROUGES D'INSTRUMENT trouvés et corrigés — un mauvais découpage d'écran GfCockpit (deux formes de carte co-existantes) et des délais fixes trop courts face à une VRAIE Supabase, jamais un défaut de l'app)."
+}

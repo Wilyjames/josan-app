@@ -31,7 +31,13 @@ import {
   periodenKey, periodenTitel,
 } from "../logic.js";
 
-const katLabel = (k) => KAT_LABEL[k] || k;
+// 06.09.2026 (ordre de Wilfrid, 03 h 35) — AUCUNE CLEF BRUTE À L'ÉCRAN. Le
+// repli `|| k` rendait « psa_kleidung » tel quel. Le n°76 interdit ce trou aux
+// catégories CHOISISSABLES ; une position ancienne, elle, n'est choisie par
+// personne et arrive quand même par le magasin. À défaut de libellé on rend un
+// MOT : le souligné devient une espace, la première lettre monte.
+const katLabel = (k) => KAT_LABEL[k]
+  || String(k || "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, monat = null }) {
   const [busy, setBusy] = useState(false);
@@ -133,26 +139,39 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
             Elle a maintenant son rôle nommé (`ki-kat-sub`) et sa place dans
             l'échelle (--fs-sm), comme la ligne de méta d'une carte voisine
             (`.kf-item-z`). Le chiffre y est en chiffres tabulaires. */}
+        {/* 06.09.2026 — LE MONTANT SORT DE LA PHRASE. Cette sous-ligne disait
+            « 3 Position(en) · 600,00 € » : neuf montants noyés dans neuf
+            phrases, à gauche, en graisse 400, impossibles à additionner de
+            l'œil. L'argent a sa colonne (`.ki-betrag`) ; il ne reste ici que
+            le COMPTE, qui n'est pas de l'argent. */}
         <span className="ki-kat-sub">
           {z.anzahl
-            ? `${z.anzahl} ${tt("Position(en)")} · ${euro(z.summe)}`
+            ? `${z.anzahl} ${tt("Position(en)")}`
             : tt("noch keine Position")}
         </span>
       </div>
 
-      <select className="inp ki-wahl" value={gestellt} disabled={busy || !darf}
-        onChange={(e) => aendern(e.target.value, e.target)}>
-        {KOSTEN_WIRKUNG.map((w) => (
-          <option key={w} value={w}>{wirkungMeta(w).ic} {tt(wirkungMeta(w).label)}</option>
-        ))}
-      </select>
+      {/* Sous 820 px l'en-tête disparaît : la cellule dit alors son nom
+          elle-même. Une SEULE grammaire de cartes dans la maison — `data-lbl`,
+          celle des `.tbl-karten` (le banc responsive-zahlen interdit d'en
+          ouvrir une seconde). Un `<select>` ne porte pas de `::before` : il vit
+          donc dans une cellule qui, elle, peut en porter un. */}
+      <div className="ki-wahl-z" data-lbl={tt("Wirkung")}>
+        <select className="inp ki-wahl" value={gestellt} disabled={busy || !darf}
+          aria-label={tt("Wirkung")}
+          onChange={(e) => aendern(e.target.value, e.target)}>
+          {KOSTEN_WIRKUNG.map((w) => (
+            <option key={w} value={w}>{wirkungMeta(w).ic} {tt(wirkungMeta(w).label)}</option>
+          ))}
+        </select>
+      </div>
 
       {/* 04.09.2026 — UN SEUL OBJET PAR ÉTAT. La colonne mêlait un lien nu
           (`linkbtn`, or, gras 800) et une pastille : deux graphies pour deux
           informations de même rang. Les deux sont maintenant des `wchip` de
           même hauteur et de même graisse ; le retour au standard reste un
           BOUTON — le geste ne change pas, seul son habit s'aligne. */}
-      <div className="ki-status">
+      <div className="ki-status" data-lbl={tt("Status")}>
         {!z.istStandard && darf && (
           <button className="wchip ki-reset" disabled={busy}
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
@@ -171,10 +190,15 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
       {/* Colonne « Ergebnis » : le pictogramme relit la règle, le mot la
           nomme. Alignée à droite avec la colonne d'en-tête, chiffres
           tabulaires — c'est la colonne qu'on lit en descendant. */}
-      <div className="ki-wirkt">
+      <div className="ki-wirkt" data-lbl={tt("Ergebnis")}>
         <span className="ki-wirkt-ic">{meta.ic}</span>
         <span className="ki-wirkt-t">{tt(meta.label)}</span>
       </div>
+
+      {/* 06.09.2026 — LA COLONNE DE L'ARGENT. Seule en gras de toute la ligne,
+          à droite, en chiffres tabulaires : neuf montants qui s'alignent sur
+          la virgule et se lisent en descendant. */}
+      <b className="ki-betrag" data-lbl={tt("Betrag")}>{euro(z.summe)}</b>
     </div>
   );
 }
@@ -212,7 +236,11 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🧮</span>
-        <span className="sec-t">{tt("KOSTEN-INVENTAR — WIE WIRKEN DIESE KOSTEN?")} ({inv.length})</span>
+        {/* 06.09.2026 — QUARANTE-DEUX CAPITALES POUR NOMMER UN PANNEAU. Le
+            titre portait la question en plus du nom : « KOSTEN-INVENTAR — WIE
+            WIRKEN DIESE KOSTEN? ». Le nom reste au titre ; la question descend
+            d'une ligne, en phrase, là où on lit une phrase. */}
+        <span className="sec-t">{tt("KOSTEN-INVENTAR")} ({inv.length})</span>
         <span className="grow" />
         {/* Un total sans période ne se compare à rien : on écrit laquelle.
             04.09.2026 — les trois pastilles portaient leur couleur en style
@@ -226,8 +254,13 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
           <span className="wchip gold">{geregelt} {tt("angepasst")}</span>}
       </div>
       <div className="sec-b">
+        {/* 06.09.2026 — L'AIDE COURAIT SUR TROIS LIGNES ET DEMIE (352 signes,
+            quatre phrases). Elle redisait ce que le tableau montre déjà : la
+            règle de chaque catégorie est dans sa colonne « Ergebnis », les
+            positions à règle propre ont leur pastille. Reste ce que le tableau
+            NE dit pas — à quoi sert ce panneau. */}
         <div className="hint">
-          {tt("Hier wird entschieden, WIE jede Art von Kosten auf die Baustellen wirkt — erst danach schlägt die App eine Zuordnung vor. Kfz-Kosten und ihre Versicherungen gehören auf ALLE Baustellen (der ganze Fuhrpark fährt für alle); Material gehört auf die Baustelle, auf die es geht. Eine Position kann jederzeit eine eigene Regel tragen — die schlägt diese Einstellung.")}
+          {tt("Wie wirken diese Kosten auf die Baustellen? Hier wird es eingestellt.")}
         </div>
         {/* 04.09.2026 — UNE TABLE, PAS UN TAS DE CARTES. Chaque ligne portait
             sa bordure, son rayon et SON ombre : neuf cartes flottantes que
@@ -235,9 +268,14 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             seule ombre, des lignes séparées par un filet — l'en-tête tient
             au-dessus des mêmes gouttières. */}
         <div className="ki-tabelle">
+          {/* 06.09.2026 — CINQ EN-TÊTES COURTS. « Wirkung einstellen » faisait
+              dix-huit capitales dans une colonne de 176 px : le verbe est dans
+              le geste (la liste s'ouvre), le nom suffit à l'en-tête. Et la
+              cinquième colonne — « Betrag » — nomme enfin l'argent. */}
           <div className="ki-kopf no-print">
-            <span>{tt("Kostenart")}</span><span>{tt("Wirkung einstellen")}</span>
+            <span>{tt("Kostenart")}</span><span>{tt("Wirkung")}</span>
             <span>{tt("Status")}</span><span>{tt("Ergebnis")}</span>
+            <span>{tt("Betrag")}</span>
           </div>
           {inv.map((z) => (
             <Zeile key={z.kategorie} z={z} toast={toast}
@@ -245,8 +283,11 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
               setzen={st.kostenmodellSetzen} zuruecksetzen={st.kostenmodellZuruecksetzen} />
           ))}
         </div>
+        {/* Les deux règles qu'un mot seul ne dit pas — en deux phrases
+            courtes. Le reste (l'A-Nr. qui prime sur le nom) est la règle du
+            moteur, pas une consigne d'écran : elle vit dans `wirkungFuer`. */}
         <div className="hint">
-          {tt("« Nicht umlegen » = Gemeinkosten: der Betrag bleibt sichtbar, belastet aber keine einzige Baustelle. « Direkt » braucht ein Ziel — A-Nr. oder Baustellenname; die A-Nr. gilt zuerst, denn sie ändert sich nicht.")}
+          {tt("« Nicht umlegen » belastet keine Baustelle. « Direkt » braucht ein Ziel: A-Nr. oder Baustelle.")}
         </div>
       </div>
     </section>

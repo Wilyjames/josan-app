@@ -48,9 +48,15 @@ describe("§11.1 · ce que le balayage retire, et ce qu'il laisse", () => {
   });
 
   it("une demande TRANCHÉE perd sa cloche — le fait est réglé", async () => {
+    // 06.09.2026 · décision 37 — un Tausch se dépose avec son motif, sa case
+    // et son collègue ; la Zusage de celui-ci est la précondition de l'accord,
+    // pas le sujet de ce banc (§11.1 : la cloche d'un fait réglé s'en va).
     const a = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin",
+      zielMitarbeiterId: "m2", schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
     expect((await notificationsRepository.list(WHO)).some((n) => n.id === "antrag:" + a.id)).toBe(true);
+    await sonstigeAntraegeRepository.tauschKollegeAntwort({
+      id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
     const res = await aufraeumenAusfuehren(await notificationsRepository.list(WHO));

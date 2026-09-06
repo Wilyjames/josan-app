@@ -136,8 +136,10 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     // drole, ... })`. Ce que l'app envoie n'est donc pas un nom mais la CLE du
     // profil. Sans la garde du n°159, le journal ecrirait « einsatzleiter »
     // dans la colonne « qui » — le defaut que le n°159 a mesure 100 fois.
+    // 06.09.2026 · decision 37 (S29) — le depot exige Grund ET Schicht : la
+    // case nommee etait la, le motif manquait. Le temoin le nomme, comme ①.
     const a = await sonstigeAntraegeRepository.antragStellen({
-      typ: "tausch", name: "Sakra Vier", mitarbeiterId: "ma-5",
+      typ: "tausch", name: "Sakra Vier", mitarbeiterId: "ma-5", grund: "Arzttermin",
       zielMitarbeiterId: "ma-6", schichtRef: { weekTag: "2026-W38", block: 0, tag: 3 } });
     await sonstigeAntraegeRepository.tauschKollegeAntwort({
       id: a.id, mitarbeiterId: "ma-6", antwort: "ja" });
@@ -158,8 +160,10 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     // faire » (SonstigeAntraegeBereich.jsx l.37). Le miroir de la doctrine
     // n°158 : un journal qui annonce un echange non fait est PIRE que le
     // silence — il envoie chercher un travail deja fait qui ne l'est pas.
+    // 06.09.2026 · decision 37 (S29) — le depot exige Grund ET Schicht : la
+    // case nommee etait la, le motif manquait. Le temoin le nomme, comme ①.
     const a = await sonstigeAntraegeRepository.antragStellen({
-      typ: "tausch", name: "Sakra Fuenf", mitarbeiterId: "ma-7",
+      typ: "tausch", name: "Sakra Fuenf", mitarbeiterId: "ma-7", grund: "Arzttermin",
       zielMitarbeiterId: "ma-8", schichtRef: { weekTag: "2026-W39", block: 0, tag: 4 } });
     await sonstigeAntraegeRepository.tauschKollegeAntwort({
       id: a.id, mitarbeiterId: "ma-8", antwort: "ja" });

@@ -472,6 +472,38 @@ export function vermerkFelder(v) {
     z(v.auszahlungDamals), vz(v.auszahlungDifferenz)].join(";");
 }
 
+// ============================================================
+//  06.09.2026 — S99 (KONF2) · « DER GESCHLOSSENE MONAT, ÜBERALL ZUGLEICH ».
+//
+//  CE QUE LA CONFIRMATION A RENDU. Les quatre portes réparées le 05.09
+//  (`neuZuordnen`/`boxNeuZuordnen`, l'ordre porte-avant-plan de la Box, les
+//  refus de la Bestätigung passés par `tt()`, `rueckzahlungErledigen`) sont
+//  VRAIES au code — le mesureur a atteint leurs trois écrans, et AUCUNE
+//  cellule n'a été lue à une valeur fausse. Il n'a pourtant pu en confirmer
+//  aucune, pour une seule raison : IL N'A PAS TROUVÉ DE MOIS CLOS. Debout sur
+//  le panneau qui PORTE la clôture, il a dû écrire « aucun mois réel n'est
+//  actuellement clos en production » en le DÉDUISANT d'un seul mois — celui
+//  qui s'affichait.
+//
+//  LE TROU : l'app ne répond nulle part à « QUELS mois sont fermés ? ».
+//  `abschlussRepository.fuerMonat(mk)` ne connaît qu'un mois à la fois et la
+//  barre ‹ mois › ne porte aucun signe de verrou. Le registre entier existe
+//  pourtant — `list()`, déjà lu tel quel par `DurchfuehrungBoard` (l.92) et
+//  `PraesenzKontrolle` (l.77) — personne ne le montrait là où la clôture se
+//  prend. C'est le sujet MÊME du scénario : un mois clos doit se sentir
+//  PARTOUT à la fois, à commencer par son propre panneau.
+// ============================================================
+/** Les mois FERMÉS du registre, en ordre de calendrier. `alle` est la carte
+ *  entière rendue par `abschlussRepository.list()` : mois → enregistrement.
+ *  Le doute ne fabrique rien : une carte absente ou abîmée rend une liste
+ *  vide, jamais une exception à l'écran. */
+export function geschlosseneMonate(alle) {
+  const S = alle && typeof alle === "object" ? alle : {};
+  return Object.keys(S)
+    .filter((m) => S[m] && S[m].status === "geschlossen")
+    .sort();
+}
+
 export function abschlussFehler(a) {
   const x = a || {};
   // 02.09.2026, agents : `\d{4}-\d{2}` laissait passer 2026-13, 2026-00,

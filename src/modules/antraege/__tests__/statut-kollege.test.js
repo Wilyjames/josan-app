@@ -78,11 +78,15 @@ describe("le Verlauf consigne l'état RÉEL du dépôt", () => {
     expect(d.nachher, "le journal écrivait « beantragt » en dur").toBe("kollege");
   });
 
-  it("⑦ un Tausch « — egal — » part en décision, et le journal le dit aussi", async () => {
-    await tausch(null);
+  // 06.09.2026 · DÉCISION 37 (S29) — « Le dépôt exige Grund ET Schicht ; les
+  // deux <select> refusent le vide. » Le Tausch « — egal — » n'existe plus au
+  // dépôt. Ce que ce test garde de son sens : le journal ne raconte JAMAIS un
+  // état que le magasin n'a pas écrit — refusé, il n'écrit rien du tout.
+  it("⑦ un Tausch « — egal — » ne se dépose plus, et le journal n'en dit rien", async () => {
+    await expect(tausch(null)).rejects.toThrow(/Ohne benannten Kollegen/);
     const S = await sGet(SONSTIGE_KEY, {});
-    expect(S.antraege[0].status).toBe("beantragt");
+    expect(S.antraege || []).toHaveLength(0);
     const spuren = await verlaufListe();
-    expect(spuren.find((x) => x.aktion === "antrag_gestellt").nachher).toBe("beantragt");
+    expect(spuren.filter((x) => x.aktion === "antrag_gestellt")).toHaveLength(0);
   });
 });

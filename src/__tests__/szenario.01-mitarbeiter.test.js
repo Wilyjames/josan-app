@@ -201,12 +201,18 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "vorschuss", betrag: 200,
       grund: "Vorschuss Juli", dateiId: "f-anhang",
     });
+    // 06.09.2026 · décision 37 (S29) — LE DÉPÔT EXIGE GRUND ET SCHICHT. Anna
+    // nomme la case qu'elle veut céder — son lundi de Speyer — comme le
+    // formulaire l'y oblige désormais (les deux <select> refusent le vide).
     const tausch = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch",
       grund: "Tausch mit Bernd", zielMitarbeiterId: BERND.id,
+      schichtRef: { weekTag: TAG, block: 0, tag: 0 },
     });
     expect(vs.status).toBe("beantragt");
     expect(tausch.typ).toBe("tausch");
+    expect(tausch.schichtRef && tausch.schichtRef.weekTag,
+      "⑯ la demande nomme la case visée — sinon le plan ne saura rien écrire").toBe(TAG);
 
     // ⑰ photos : deux ajoutées, une supprimée
     await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { id: "foto-1", fileId: "f1", name: "vorher.jpg", von: ANNA.name });

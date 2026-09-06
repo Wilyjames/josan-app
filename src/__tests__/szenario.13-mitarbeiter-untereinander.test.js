@@ -198,7 +198,14 @@ describe("Szenario 13B — entre Mitarbeiter : l'échange de Schicht", () => {
     const tausch = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch",
       grund: "Arzttermin Montag", zielMitarbeiterId: BERND.id,
-      schichtRef: `${TAG}|0|0`,
+      // 06.09.2026 · décision 37 (S29) — LA CASE SE NOMME, ET DANS SA FORME.
+      // `${TAG}|0|0` est une CLEF (ce que `schichtSchluessel` fabrique pour
+      // comparer), pas une adresse : `schichtBenannt` (logic.js l. 290) lit
+      // `{ weekTag, block, tag }`, la forme que l'écran du Mitarbeiter
+      // construit (`MaSonstigeAntraege.jsx` l. 177) et que le plan écrit
+      // (`App.jsx` l. 5152). Une chaîne passait la porte du dépôt sans nommer
+      // aucune case, et le Tausch mourait plus tard à l'accord.
+      schichtRef: { weekTag: TAG, block: 0, tag: 0 },
     });
     expect(tausch.zielMitarbeiterId, "② l'échange nomme le collègue visé").toBe(BERND.id);
     // le bureau est prévenu — un échange se valide, il ne se décide pas entre eux

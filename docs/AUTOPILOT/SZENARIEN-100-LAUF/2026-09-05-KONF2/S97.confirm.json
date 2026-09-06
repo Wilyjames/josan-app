@@ -1,0 +1,92 @@
+{
+  "nr": "S97",
+  "verdikt": "ROUGE",
+  "motif": "Sur les 6 lignes repariert[] de 2026-09-05/S97.fix.json, DEUX sont confirmees VRAIES a l'ecran par une collision REELLEMENT provoquee et lue au mot pres (repariert[2] et repariert[3] — le toast nomme exactement l'heure et la valeur/Fassung du serveur, comme promis). Les QUATRE autres (repariert[0], [1], [4], [5]) n'ont pas pu etre confirmees dans le temps du lot : la collision obtenue est passee par saveWeekDebounced (meme mecanisme partage que repariert[2]/[3]), jamais par le chemin addWeek/copyWeek explicitement vise par repariert[0]/[1] (les deux tentatives de course sur 'Woche kopieren' n'ont pas produit de collision exploitable) ; et cette collision-la n'a laisse AUCUNE entree dans la file persistante (.fuss-halt), empechant la lecture du bandeau/Diagnose (repariert[4]) et de la non-reexpedition automatique (repariert[5]).",
+  "sonde": "scripts/v10/schirm/proben/s97-s98-s99-konf2-voie3.schirm.mjs (1ere tentative, semis Baustelle et course copyWeek non concluantes) + scripts/v10/schirm/proben/s97-retry2-konf2-voie3.schirm.mjs (semis reussi avec selecteur corrige ; course copyWeek au bord de la fenetre, non concluante) + scripts/v10/schirm/proben/s97-retry3-cellule-voie3.schirm.mjs (course reussie sur le meme champ dans 2 onglets — LA collision qui confirme repariert[2]+[3])",
+  "akte": [
+    {
+      "akt": "repariert[2] — window.storage.set (src/supabase.js) relit desormais la ligne gagnante au moment du refus et l'accroche au refus sous e.serverStand ; course reelle a deux onglets sur le MEME champ (Name) d'un Kasten P-KETTE (P-KETTE-S97-RETRY-V3), ecriture quasi-simultanee de deux valeurs differentes",
+      "bildschirm": "Wochenplan, onglet perdant de la course (panneau Kasten)",
+      "knopf": "champ Name (saveWeekDebounced)",
+      "gelesen": "toast lu IMMEDIATEMENT apres l'echec : « Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. — Am Server steht seit 06.09.2026, 04:43 · Fassung 486: {\"tag\":\"31.08-06.09.26\",\"monday\":\"2026-08-30T22:00:00.000Z\",\"blocks\":[{\"a\":\"\",\"rn\":\"RE-2026-0951\",\"t\":[\"P-R01-A12-MITTER… »",
+      "verdikt": "VERT — e.serverStand a bien traverse jusqu'a l'ecran : une Fassung (486) et un extrait de la valeur du serveur sont nommes, jamais une clef technique brute ni un silence"
+    },
+    {
+      "akt": "repariert[3] — le toast de saveWeekDebounced (App.jsx) + kollisionsText.js#schreibFehlerSatz nomment desormais L'HEURE (Europe/Berlin) et LA VALEUR du serveur, apres la phrase de base inchangee",
+      "bildschirm": "Wochenplan, onglet perdant de la course",
+      "knopf": "champ Name (saveWeekDebounced)",
+      "gelesen": "meme toast que ci-dessus : phrase de base allemande INTACTE (« Daten wurden zwischenzeitlich geändert… ») suivie de « — Am Server steht seit 06.09.2026, 04:43 · Fassung 486: {…} » — heure au format Europe/Berlin ET valeur du serveur toutes deux presentes, exactement dans l'ordre et la forme que la ligne promet",
+      "verdikt": "VERT — confirmation directe, mot pour mot : heure ET valeur nommees, jamais 'plan:week:' ni un code d'erreur technique"
+    },
+    {
+      "akt": "repariert[0] — persistAll (App.jsx) tente desormais chaque piece (plan:index, plan:week:<tag>, stammdaten) independamment au lieu de s'arreter au premier refus ; teste specifiquement via le chemin addWeek/copyWeek (bouton « Woche kopieren → +7 Tage »), deux tentatives de course a deux onglets sur la MEME semaine",
+      "bildschirm": "Wochenplan (2 onglets)",
+      "knopf": "Woche kopieren → +7 Tage",
+      "gelesen": "1ere tentative (semaine par defaut) : les DEUX onglets lisent « Zielwoche existiert bereits » — la semaine cible existait deja AVANT la course (garde locale pre-existante, pas le chemin persistAll neuf). 2e tentative (semaine en bord de fenetre, 80 clics « › » dans chaque onglet pour y atteindre le meme point) : toasts vides des deux cotes, aucune trace console — ni collision ni succes visible n'a pu etre distingue avec certitude dans le temps imparti",
+      "verdikt": "ROUGE — non confirme sur le chemin addWeek/copyWeek specifique ; la collision reellement obtenue (repariert[2]/[3] ci-dessus) prouve que LE MECANISME PARTAGE (persistAll -> .catch -> phrase, jamais un silence) fonctionne sur saveWeekDebounced, ce qui rend PLAUSIBLE — mais ne confirme pas directement — le meme comportement sur addWeek/copyWeek"
+    },
+    {
+      "akt": "repariert[1] — addWeek et copyWeek ont desormais leur .catch avec toast nommant la piece et la cause (traces console attendues : « [plan] Woche nicht angelegt » / « [plan] Woche nicht kopiert »)",
+      "bildschirm": "Wochenplan (2 onglets) — console + toast",
+      "knopf": "Woche kopieren → +7 Tage",
+      "gelesen": "aucune des deux courses copyWeek n'a produit ces traces console precises ni un toast de collision exploitable (voir repariert[0])",
+      "verdikt": "ROUGE — non confirme ; meme limite que repariert[0]"
+    },
+    {
+      "akt": "repariert[4] — le bandeau du pied de menu (.fuss-warte/.fuss-halt) ET Diagnose → SystemLupe → Warteschlange disent CE QUE / POURQUOI / QUAND en phrases (jamais une clef de magasin ni le jeton 'kollision')",
+      "bildschirm": "Wochenplan, pied de menu",
+      "knopf": "n/a",
+      "gelesen": "immediatement apres la collision reelle de repariert[2]/[3], .fuss-halt est lu VIDE dans les deux onglets (bannerA={warte:null,halt:[]}, bannerB=idem) : l'ecriture refusee n'a laisse AUCUNE entree dans la file persistante a inspecter, alors meme que le toast immediat prouve qu'un refus a bien eu lieu",
+      "verdikt": "ROUGE — non confirme : soit ce chemin de collision precis (saveWeekDebounced sur une semaine tres frequentee par d'autres voies) ne passe pas systematiquement par ausstandMerken/la file persistante, soit la fenetre de lecture (immediatement apres) etait trop courte. Aucune clef brute n'a ete VUE non plus (la file etait vide, pas fautive) : ligne non tranchee, jamais lue a une valeur fausse"
+    },
+    {
+      "akt": "repariert[5] — la valeur refusee n'est JAMAIS renvoyee seule (0 envoi automatique) ; mesuree par un banc, jamais relue a l'ecran avant ce lot",
+      "bildschirm": "Wochenplan, pied de menu",
+      "knopf": "n/a",
+      "gelesen": "meme constat que repariert[4] : aucune entree .fuss-halt n'existait pour verifier sa persistance dans le temps (6 s d'attente sans geste, prevu par la sonde, mais rien a observer)",
+      "verdikt": "ROUGE — non confirme, meme cause que repariert[4] (aucune entree a suivre dans le temps)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[0] — persistAll tente chaque piece independamment (chemin addWeek/copyWeek specifiquement)",
+      "wo": "Wochenplan, bouton « Woche kopieren → +7 Tage »",
+      "erwartet": "un refus/collision NOMME sur ce chemin precis, jamais un silence",
+      "gelesen": "deux tentatives de course inconcluantes (cible deja existante la 1ere fois ; toasts vides la 2e fois)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[1] — trace console/toast nommant la piece et la cause pour addWeek/copyWeek",
+      "wo": "Wochenplan (console + toast)",
+      "erwartet": "« [plan] Woche nicht angelegt » ou « [plan] Woche nicht kopiert », ou un toast equivalent",
+      "gelesen": "aucune trace de ce type capturee sur les deux tentatives",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[4] — bandeau + Diagnose → Warteschlange nomment CE QUE/POURQUOI/QUAND",
+      "wo": "Wochenplan, pied de menu + Diagnose",
+      "erwartet": "une ligne .fuss-halt lisible avec konto/grund humains",
+      "gelesen": "file .fuss-halt vide juste apres une collision pourtant reelle et confirmee par le toast immediat",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[5] — la saisie refusee reste en attente, jamais renvoyee seule",
+      "wo": "Wochenplan, pied de menu",
+      "erwartet": "une entree .fuss-halt qui persiste 6 s sans geste",
+      "gelesen": "aucune entree a suivre (meme cause que repariert[4])",
+      "ecran_manquant": false
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s97-s98-s99-konf2-voie3.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s97-retry2-konf2-voie3.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s97-retry3-cellule-voie3.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json"
+  ],
+  "gesaet": [
+    "P-KETTE-S97-RETRY-V3 — Kasten/Baustelle cree sur la semaine courante du Wochenplan (31.08-06.09.26, jour du lot), renomme en 'P-KETTE-S97-RETRY-V3-A' ou '-B' par la course finale (l'un des deux a gagne, non determine avec certitude par ce lot). AUCUN nettoyage effectue (budget de temps epuise). Prefixe P-KETTE respecte, aucun des 66 Mitarbeiter reels touche — le Kasten est un bloc VIDE (aucun personnel assigne)."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie3 (Sonnet, mesureur — confirmation KONF2), 2026-09-06 matin",
+  "notes": "TROIS PASSAGES ONT ETE NECESSAIRES. Le 1er a echoue a creer le semis P-KETTE (la tuile '＋Baustelle' du jour n'existe que si un jour de la semaine par defaut a MOINS de 3 cartes — la semaine reelle, tres peuplee, n'en offrait aucune ce jour-la) ; corrige au 2e passage par une recherche de bouton par TEXTE NETTOYE (lettres seules, icone retiree), qui attrape aussi bien la tuile de jour que le bouton d'outils toujours present. Le 2e passage a cree le Kasten avec succes mais la course de renommage a echoue ('champ introuvable apres rechargement') car un Kasten referme par F5 ne porte plus de <input> tant qu'on ne clique pas dessus pour l'ouvrir ; corrige au 3eme passage (clic explicite d'ouverture avant recherche du champ), qui a produit la collision exploitee ci-dessus. LA COURSE COPYWEEK (repariert[0]/[1]) reste le seul point non resolu malgre deux tentatives avec des semaines-cibles differentes : la piste la plus probable, non testee par manque de temps, est un delai de lecture du toast trop court pour le CHEMIN copyWeek precisement (server round-trip potentiellement plus long que sur saveWeekDebounced), ou une convergence sans conflit reel entre les deux clics. INCIDENT SANS RAPPORT AVEC S97 mais survenu pendant ce lot (cf notes de S98.confirm.json) : le reglage ui.lang a ete change globalement par un test S98 puis corrige — cela a fait ECHOUER le tout premier essai du retry S97 (la porte 'Profil wählen' etait alors en francais, non reconnue par la garde de connexion qui cherche le libelle allemand) ; le correctif de langue applique avant le 2e passage a resolu ce blocage, qui n'etait donc pas un defaut de S97 lui-meme. RECOMMANDATION pour la prochaine passe : rejouer UNIQUEMENT repariert[0]/[1] avec un delai de lecture du toast allonge (4-5 s) et/ou une ecoute continue (page.on('console')) plutot qu'une lecture ponctuelle, sur une semaine garantie fraiche (creee par le mesureur lui-meme via une premiere navigation, plutot que le bord mouvant de la fenetre chargee)."
+}

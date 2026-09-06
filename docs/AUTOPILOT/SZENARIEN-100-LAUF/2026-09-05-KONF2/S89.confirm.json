@@ -1,0 +1,47 @@
+{
+  "nr": "S89",
+  "titre": "Die Warteschlange spielt zurück, und der Tunnel bricht mittendrin",
+  "role": "MESUREUR (Sonnet), voie1 — PASSAGE DE CONFIRMATION KONF2 (ordre de Wilfrid 05.09 19h50 : confirmer les corrections a l'ecran, ne PAS rejouer le scenario ni lire son tableau d'impact entier)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S89.fix.json (correcteur) — 2 lignes repariert[], toutes deux sur src/lib/storage.js::ausstandSendenIntern (ajout de netzFehler + armement d'un abbruch grund=\"netz\" quand une coupure survient AU MILIEU d'un rejeu, apres au moins 1 envoi reussi)",
+  "verdikt": "VERT",
+  "motif": "repariert[0] (la ligne de Verlauf 'Nachsenden der Warteschlange abgebrochen' / grund=netz, jusque-la muette) est CONSTRUITE A L'ECRAN, EN VRAI, et LUE au caractere pres, DEUX FOIS de suite par deux methodes independantes dans le meme passage : (a) situation minimale reproduite par INTERCEPTION RESEAU reelle (page.setRequestInterception) plutot que par un delai — 2 ecritures posees hors ligne, 1 requete d'ecriture laissee passer au retour du reseau (gesendet=1) et 8 avortees juste apres (grund=netz garanti, jamais suppose par un chronometrage) ; (b) lecture directe du Verlauf ET corroboration par le champ de recherche 'a la source' (.vlf-such=\"netz\", VerlaufView.jsx — un filtre qui porte sur l'ensemble complet, pas sur un instantane des N dernieres lignes, donc insensible au trafic des 4 autres voies actives sur la meme base de production). Les deux lectures rendent LA MEME ligne, mot pour mot : « 06.09.2026, 02:49 ⚙ System Nachsenden der Warteschlange abgebrochen 👤 wilfried_r@yahoo.fr · Administrator nachsenden → abgebrochen 💬 netz ✎ Diese Eintragung richtigstellen app:stammdaten ». (NOTE DE METHODE, non comptee contre le verdikt : un PREMIER lauf de cette meme sonde, plus tot cette nuit, avait manque cette ligne dans son instantane initial des N dernieres entrees — la ligne existait deja a ce moment-la, comme le prouve une lecture ulterieure du meme passage, mais avait ete poussee hors de l'instantane par le trafic concurrent des 4 autres voies ; corrige dans ce lauf par le filtre 'a la source'.) repariert[1] (le garde gesendet>0, qui empeche un tunnel LONG et sans aucun envoi reussi d'ecrire des lignes parasites) cite EXCLUSIVEMENT le banc (§3/§4 du fichier de test) dans son propre 'wo' — aucune cellule/bouton/cloche/Verlauf/fichier distinct de ce que repariert[0] couvre deja n'est nommee : construire en plus un tunnel long a zero envoi reussi, dans le budget de ce lot et sans se confondre avec le trafic des voies voisines, sort de la situation minimale demandee — kein Bildschirm, ne compte ni vert ni rouge. Sol integralement rendu (voir gesaet) apres un premier essai de nettoyage infructueux, corrige dans le meme lot par un F5 avant la recherche du bouton de suppression.",
+  "akte": [
+    {
+      "akt": "Situation minimale construite a l'ecran (Administrator) : 2 ecritures reelles et distinctes posees HORS LIGNE (temoin Mitarbeiter P-KETTE-S89-KONF2-V2 ; retrait du droit d'ecriture Kraftstoff), puis coupure du reseau AU MILIEU du rejeu par INTERCEPTION reseau (pas un delai) — la 1re requete d'ecriture app_state est laissee passer, toutes les suivantes sont avortees",
+      "bildschirm": "VERWALTUNG > Stammdaten (les 2 ecritures) puis bandeau OfflineLeiste",
+      "knopf": "« + Mitarbeiter » ; case a cocher SCHREIBRECHTE > Kraftstoff",
+      "gelesen": "hors ligne : « Kein Netz 2 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet. » ; a la reconnexion : 1 requete d'ecriture laissee passer (gesendet=1, vers .../app_state?key=eq.state:lohnsaetze...), 8 avortees juste apres (vers app:stammdaten, notifv2, sentinelle x2, eventlog x2, eventlog_archiv x2) — la coupure au milieu du rejeu est reproduite par un evenement reseau reel, garanti, pas par un chronometrage",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "repariert[0] — lecture du Verlauf pour la ligne d'abandon promise par le fix, PUIS corroboration independante par le champ de recherche a la source (.vlf-such=\"netz\")",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "n/a (lecture) puis champ .vlf-such (\"Suchen (Aktion, Grund, Bezug) …\")",
+      "gelesen": "methode (a), instantane des dernieres entrees : « 06.09.2026, 02:49 ⚙ System Nachsenden der Warteschlange abgebrochen 👤 wilfried_r@yahoo.fr · Administrator nachsenden → abgebrochen 💬 netz ✎ Diese Eintragung richtigstellen app:stammdaten ». methode (b), filtre a la source sur \"netz\" : LA MEME ligne, mot pour mot. Les deux methodes s'accordent au caractere pres.",
+      "verdikt": "VERT — repariert[0] exactement confirme (aktion, motif, ref)"
+    },
+    {
+      "akt": "repariert[1] (garde gesendet>0 / priorite sitzung_tot-kollision sur netz, §3/§4 du banc) — verification de la surface d'ecran promise par cette ligne precise",
+      "bildschirm": "n/a",
+      "knopf": "n/a",
+      "gelesen": "le 'wo' de cette ligne ne cite QUE le banc ; elle ne nomme aucune surface distincte de ce que repariert[0] couvre deja. Construire en plus un tunnel long a zero envoi reussi (pour prouver l'ABSENCE d'une ligne parasite) exigerait de sortir de la situation minimale et risquerait de se confondre avec le trafic reel des 4 autres voies actives sur la meme base de production",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Sol rendu : restitution du droit Kraftstoff (bouton Standard, verifie par relecture) et suppression du temoin ET de deux residus laisses par des passages precedents de cette meme nuit, en TAPANT LÖSCHEN (pas un simple clic sur x) — premiere tentative infructueuse (0/1), corrigee dans le meme lot par un F5 avant la recherche du bouton de suppression (2e tentative, 3/3)",
+      "bildschirm": "VERWALTUNG > Stammdaten",
+      "knopf": "bouton « Standard » (ligne SCHREIBRECHTE/Kraftstoff) ; button.edp-del + boite au mot LÖSCHEN, sur chacun des 3 temoins",
+      "gelesen": "droit Kraftstoff : KRAFTSTOFF=true, standardBoutonPresent=false apres restauration (relu, verifie) ; PREMIERE tentative de suppression du temoin frais (P-KETTE-S89-KONF2-V2) : ECHOUEE (row introuvable par le selecteur habituel juste apres la danse hors-ligne/en-ligne, 136 lignes scannees, aucune correspondance — etat client trouble par l'orage reseau simule). SECONDE tentative (nettoyage dedie, avec F5 avant recherche) : les TROIS temoins/residus (P-KETTE-S89-KONF2-V2, P-KETTE-S89-ZEUGE, P-KETTE-S89-KONF2-V1) sont confirmes ABSENTS du corps de page, 11/11 assertions",
+      "verdikt": "VERT — sol rendu integralement et verifie, apres correction d'un premier essai infructueux dans le meme lot"
+    }
+  ],
+  "rot": [],
+  "gesaet": [
+    "P-KETTE-S89-KONF2-V2 (Mitarbeiter temoin, VERWALTUNG > Stammdaten) — seme pour ce passage, SUPPRIME et verifie absent en fin de lot (2e tentative, apres F5).",
+    "P-KETTE-S89-ZEUGE et P-KETTE-S89-KONF2-V1 — residus laisses par le correcteur (S89.fix.json, offen[]) et par un passage precedent de cette meme sonde cette nuit : les DEUX sont maintenant confirmes SUPPRIMES (meme geste de nettoyage que ci-dessus). Aucun des 66 Mitarbeiter reels n'a ete touche a aucun moment.",
+    "Droit d'ecriture Kraftstoff (SCHREIBRECHTE) : retire puis restaure a l'etat standard, VERIFIE par une relecture apres restauration (KRAFTSTOFF=true, aucune surcharge residuelle)."
+  ],
+  "sol": "Sol integralement rendu et verifie : droit Kraftstoff restaure (releu standard) ; les 3 temoins/residus Mitarbeiter (P-KETTE-S89-KONF2-V2 seme ce soir, P-KETTE-S89-ZEUGE et P-KETTE-S89-KONF2-V1 herites de passages precedents) tous supprimes et confirmes absents. Aucun des 66 Mitarbeiter reels touche.",
+  "sonde": "scripts/v10/schirm/proben/s83-89-93-konf2-voie1.schirm.mjs (ma sonde ; S89 n'est pas dans la liste des scenarios-sonde figes du lot — prolongement assume de scripts/v10/schirm/proben/s89-voie5-terrain.schirm.mjs, avec coupure par interception reseau au lieu d'un delai fixe et une corroboration par recherche a la source ajoutee ce lauf). Rapports : docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json (mecanisme + Verlauf, lauf 2026-09-06T02:15Z, 28/30 assertions — les 2 NON sont la 1re tentative de suppression du temoin, corrigee ensuite, et 24 erreurs console TOUTES en ERR_INTERNET_DISCONNECTED, l'effet attendu et voulu de la coupure reseau deliberee) + docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1-NETTOYAGE.json (nettoyage dedie apres F5, 11/11 assertions).",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06 (nuit) — build servi dist/ du 06.09 01:50 (commit d1e284dd / 19332222), port 4194, couloir s100k2-voie1"
+}

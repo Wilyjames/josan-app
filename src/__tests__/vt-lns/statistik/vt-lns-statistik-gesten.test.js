@@ -194,15 +194,21 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     W.rent = await rentabilitaetFrisch();
   });
 
-  it("au départ : treize Vorschläge ouverts, tous « direkt », rien de pauschal", () => {
+  // RESSERRÉ le 06.09.2026 — DÉCISION 33 (« le coût corrigé va au mois du
+  // contrôle ; la position du mois clos garde l'avance, la différence contrôlée
+  // se date du jour de la Prüfung »). Les deux Anfragen dont le Tankbeleg a été
+  // contrôlé portent désormais un SECOND mouvement chacune : treize positions
+  // deviennent quinze, sans qu'un seul euro change de camp — les totaux, eux,
+  // sont vérifiés inchangés aux assertions d'argent de ce même fichier.
+  it("au départ : quinze Vorschläge ouverts, tous « direkt », rien de pauschal", () => {
     const liste = kostenZuordnungListe({ kostenPositionen: W.kostenPositionen,
       decisions: W.stat.zuordnungen, einstellungen: W.stat.einstellungen,
       baustellen: W.rent.zeilen.map((z) => ({ baustelle: z.baustelle, anr: z.anr })) });
-    expect(liste).toHaveLength(13);
+    expect(liste).toHaveLength(15);
     expect([...new Set(liste.map((x) => x.status))]).toEqual(["vorschlag"]);
     expect([...new Set(liste.map((x) => x.wirkung))]).toEqual(["direkt"]);
     expect(liste.every((x) => x.zielBaustelle && !x.pauschal)).toBe(true);
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(13);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(15);
   });
 
   it("① Vorschlag übernehmen — l'argent ne bouge pas, l'état devient « bestätigt »", async () => {
@@ -215,7 +221,9 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     const r = await rentabilitaetFrisch();
     for (const key of KEYS)
       expect(E2(zeile(r, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(12);
+    // Une décision prise sur quinze — décision 33, deux mouvements par Anfrage
+    // contrôlée ; le nombre change, pas l'euro (vérifié juste au-dessus).
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(14);
   });
 
   it("② manuell zuordnen — 300,00 € quittent B01 pour B02, et B03 ne bouge pas", async () => {
@@ -275,19 +283,19 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     for (const key of KEYS)
       expect(E2(zeile(res, key).kosten), key).toBe(ORAKEL.statistik[key].kosten);
     expect(res.pauschal.gesamt).toBe(0);
-    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(13);
+    expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(15);
     // Le motif est OBLIGATOIRE : défaire une décision d'argent en est une.
     await expect(statistikRepository.zuordnungenZuruecksetzen({ kostenIds: [kp.id],
       akteur: AKTEURE.statistiker.name, drole: "statistiker", grund: "" }))
       .rejects.toThrow(/Grund/);
   });
 
-  it("⑤ alle annehmen — treize d'un geste, et pas un euro ne bouge", async () => {
+  it("⑤ alle annehmen — quinze d'un geste, et pas un euro ne bouge", async () => {
     const m = meta();
     const r = await alsAkteur(AKTEURE.statistiker, () => statistikRepository.zuordnungenEntscheiden({
       kostenIds: m.ids, status: "bestaetigt", akteur: AKTEURE.statistiker.name,
       drole: "statistiker", daten: m.daten, kategorien: m.kategorien }));
-    expect(r.entschieden).toHaveLength(13);
+    expect(r.entschieden).toHaveLength(15);
     expect(r.gesperrt, "aucun mois n'est clos dans ce monde").toEqual([]);
     const res = await rentabilitaetFrisch();
     expect(offeneVorschlaege(W.kostenPositionen, W.stat.zuordnungen)).toBe(0);
@@ -298,7 +306,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
       kostenIds: m.ids, status: "bestaetigt", akteur: AKTEURE.statistiker.name,
       drole: "statistiker", daten: m.daten, kategorien: m.kategorien }));
     expect(encore.entschieden).toEqual([]);
-    expect(encore.unveraendert).toHaveLength(13);
+    expect(encore.unveraendert).toHaveLength(15);
   });
 
   it("⑥ Auswahl ablehnen — les 1.000 € de Fremdleistung partent en Pauschal-Umlage", async () => {
@@ -328,7 +336,7 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
     const r = await alsAkteur(AKTEURE.statistiker, () => statistikRepository.zuordnungenZuruecksetzen({
       kostenIds: m.ids, akteur: AKTEURE.statistiker.name, drole: "statistiker",
       grund: "Prüfung wiederholen", daten: m.daten, kategorien: m.kategorien }));
-    expect(r.zurueck).toHaveLength(13);
+    expect(r.zurueck).toHaveLength(15);
     const res = await rentabilitaetFrisch();
     expect(Object.keys(W.stat.zuordnungen)).toHaveLength(0);
     for (const key of KEYS)
@@ -339,10 +347,10 @@ describe("§16 · Kosten-Zuordnung — chaque geste, son effet et son Rückweg",
       && x.grund === "Prüfung wiederholen");
     expect(sammel, "le geste d'ensemble a sa propre ligne").toBeTruthy();
     expect(sammel.akteur).toBe(AKTEURE.statistiker.name);
-    expect(sammel.nachher).toContain("13");
+    expect(sammel.nachher).toContain("15");
     // …et chaque position garde SA ligne.
     expect((v || []).filter((x) => x.aktion === "kosten_zuordnung"
-      && x.grund === "Prüfung wiederholen")).toHaveLength(13);
+      && x.grund === "Prüfung wiederholen")).toHaveLength(15);
   });
 
   it("la porte reste fermée à qui n'a pas le droit d'écrire les Kosten", async () => {
@@ -475,33 +483,50 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
         W.rent.summe.kosten, W.rent.summe.gewinn].map(E2));
   });
 
-  it("DATEV Buchungen : trois recettes et treize charges, chacune datée et référencée", () => {
+  // RESSERRÉ le 06.09.2026 — DÉCISION 33 : deux mouvements par Anfrage
+  // contrôlée, donc deux écritures. Le TOTAL des charges, lui, ne change pas
+  // (6.035,00 €) — c'est ce que ce banc tient depuis LNS-009.
+  it("DATEV Buchungen : trois recettes et quinze charges, chacune datée et référencée", () => {
     const inP = (d) => !!d && inPeriode(d, "jahr", ANKER);
     const positionen = expandRecurring(W.kostenPositionen).filter((k) => k && inP(k.datum));
     const manuelle = (W.fin.rechnungen || []).filter((r) => inP(r.datum));
     const saetze = buchungsstapelSaetze({ regRows: [], manuelle,
       usedNr: registerNummern([]), ausgaben: (W.fin.ausgaben || []).filter((a) => inP(a.datum)),
       positionen });
-    expect(saetze).toHaveLength(16);
+    expect(saetze).toHaveLength(18);
     const erloes = saetze.filter((s) => /manuell erfasst/.test(s.buchungstext));
     expect(erloes).toHaveLength(3);
     expect(E2(erloes.reduce((s, x) => s + x.betrag, 0)), "les trois Rechnungen").toBe(41000);
     const kosten = saetze.filter((s) => !/manuell erfasst/.test(s.buchungstext));
-    expect(kosten).toHaveLength(13);
+    expect(kosten).toHaveLength(15);
     expect(E2(kosten.reduce((s, x) => s + x.betrag, 0)),
       "les 6.100 € du cahier §14, moins les 65,00 € que le Beleg contrôlé a rendus (LNS-009)")
       .toBe(6035);
     // Chaque écriture porte son chantier et sa date, et rien n'est à zéro.
+    // RESSERRÉ le 06.09.2026 — DÉCISION 33. Une Belegdifferenz NÉGATIVE est un
+    // avoir : l'argent revient. La règle du fichier est déjà tranchée (Q50,
+    // Wilfrid) — « un montant négatif sort au DATEV en "H" avec sa valeur
+    // absolue » — et c'est `datevBuchungenCsv` qui l'applique, sur la ligne
+    // écrite ; l'écriture intermédiaire, elle, garde son signe. Ce banc tient
+    // donc les deux : jamais un zéro, et le FICHIER porte le bon sens.
     for (const s of saetze) {
       expect(s.sollHaben).toBe("S");
       expect(s.datum, s.buchungstext).toBeTruthy();
-      expect(s.betrag).toBeGreaterThan(0);
+      expect(s.betrag, s.buchungstext).not.toBe(0);
+      if (s.betrag < 0) expect(s.buchungstext, "seule une correction est un avoir")
+        .toMatch(/Belegdifferenz/);
     }
+    const negativ = saetze.filter((s) => s.betrag < 0);
+    expect(negativ, "les deux Belegdifferenzen de NW01 et NW03").toHaveLength(2);
     const csv = datevBuchungenCsv(saetze, { bezeichnung: "Josan 2026" });
     const lignes = csv.split("\r\n").filter(Boolean);
     expect(lignes[0]).toMatch(/^"EXTF";700;21;"Buchungsstapel"/);
     expect(lignes[1], "la ligne des noms de colonnes").toMatch(/^"Umsatz \(ohne Soll\/Haben-Kz\)"/);
     expect(lignes.length - 2, "une ligne par écriture, pas une de plus").toBe(saetze.length);
+    // Q50 : dans le FICHIER, l'avoir porte sa valeur absolue et le « H ».
+    const avoirs = lignes.slice(2).filter((l) => l.split(";")[1] === '"H"');
+    expect(avoirs, "deux avoirs, ceux des Belegdifferenzen").toHaveLength(2);
+    for (const l of avoirs) expect(l.split(";")[0], l).not.toMatch(/^-/);
   });
 
   it("…et le fichier comptable et l'écran disent enfin le même Erlös : LNS-001 refermé", () => {
@@ -645,15 +670,18 @@ describe("§17 · +100 € sur une Schicht de B01 → B01 change de +100,00 € 
 describe("§18 · le Statistiker déplace le carburant de B01 vers B02 — la paie ne bouge pas", () => {
   let avant = null;
 
-  /** Les deux positions de carburant de B01 : 400 € (§14, avance non contrôlée)
-   *  + 75 € (le Tankbeleg CONTRÔLÉ du §9 — 100,00 € libérés, 25,00 € rendus par
-   *  la Lohnart 2000, BEFUND LNS-009). Ensemble, exactement 475,00 €. */
+  /** Les positions de carburant de B01 : 400 € (§14, avance non contrôlée)
+   *  + 100 € (l'avance du §9) − 25 € (la Belegdifferenz du Tankbeleg CONTRÔLÉ,
+   *  rendue par la Lohnart 2000, BEFUND LNS-009). Ensemble, exactement
+   *  475,00 €. RESSERRÉ le 06.09.2026 — DÉCISION 33 : l'avance et sa correction
+   *  sont DEUX mouvements datés chacun de son jour, plus un seul chiffre
+   *  rétrodaté. Le montant à déplacer, lui, ne change pas d'un centime. */
   const fuelB01 = () => W.kostenPositionen.filter((k) => k.kategorie === "kraftstoff"
     && k.baustelle === baustelleName("NW-B01"));
 
   it("l'empreinte de la paie AVANT le geste", async () => {
     const kp = fuelB01();
-    expect(kp).toHaveLength(2);
+    expect(kp).toHaveLength(3);
     expect(E2(kp.reduce((s, k) => s + (+k.betrag || 0), 0)), "475,00 € à déplacer").toBe(475);
     expect(E2(kp.reduce((s, k) => s + (+k.vorschuss || 0), 0)), "…pour 500,00 € d'avance libérée").toBe(500);
     avant = {
@@ -744,8 +772,14 @@ describe("§20 · les neuf critères PASS du cahier", () => {
     // DEUX côtés disent le même nombre : aucune perte, aucune duplication.
     expect(E2(W.kostenPositionen.reduce((s, k) => s + (+k.betrag || 0), 0))).toBe(6035);
     expect(E2(W.rent.summe.kosten - W.rent.summe.lohn)).toBe(6035);
-    expect(E2(W.kostenPositionen.reduce((s, k) => s + (+k.vorschuss || +k.betrag || 0), 0)),
-      "et l'avance libérée, elle, vaut toujours les 6.100 € du cahier").toBe(6100);
+    // RESSERRÉ le 06.09.2026 — DÉCISION 33. L'avance libérée se lit sur les
+    // positions d'AVANCE ; les corrections (`kraftstoff_belegdifferenz`) sont
+    // l'autre moitié du fait et ne sont pas des avances — les additionner ici
+    // rendrait le montant CONTRÔLÉ, pas ce que la maison avait libéré.
+    expect(E2(W.kostenPositionen
+      .filter((k) => k.quelle !== "kraftstoff_belegdifferenz")
+      .reduce((s, k) => s + (+k.vorschuss || +k.betrag || 0), 0)),
+    "et l'avance libérée, elle, vaut toujours les 6.100 € du cahier").toBe(6100);
     expect(W.rent.pauschal.nichtUmgelegt + W.rent.pauschal.nichtZugeordnet).toBe(0);
   });
 

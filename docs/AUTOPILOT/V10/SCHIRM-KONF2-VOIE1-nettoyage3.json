@@ -1,0 +1,126 @@
+{
+  "joue_le": "2026-09-06T01:01:00.291Z",
+  "rapport": "SCHIRM-KONF2-VOIE1-nettoyage3.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1 --filtre s83-89-93-konf2",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s83-89-93-konf2-voie1",
+      "origine": "PASSAGE DE CONFIRMATION KONF2 (voie1, 06.09) — repariert[] de 83.fix.json / S89.fix.json / 93.fix.json uniquement, ordre de Wilfrid 19h50 (ne pas rejouer les scenarios).",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "nettoyage : la session arrive connectee (porte de choix de profil (tuiles))"
+        },
+        {
+          "ok": true,
+          "phrase": "nettoyage : le role Administrator (groupe PROTOKOLL) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "nettoyage_P-KETTE-S89-KONF2-V2 : ecran « VERWALTUNG > Stammdaten » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "nettoyage : P-KETTE-S89-KONF2-V2 absent du corps de page apres tentative"
+        }
+      ],
+      "mesures": {
+        "nettoyage_tuile_master_icone_clic": true,
+        "nettoyage_barre_venue_apres_tuile": true,
+        "lang_forcee_de": "deja_de",
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "nettoyage_P-KETTE-S89-KONF2-V2_corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 53 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 Material Material-QR Leistungsnachweise 45 Notation & Stellungnahme KOMMUNIKATION 7 WhatsApp Bestätigungen 5 Durchführung Mitteilungen Anträge 2 Abwesenheit",
+        "nettoyage_contexte_P-KETTE-S89-KONF2-V2": {
+          "inputTrouve": true,
+          "inputClasse": "inp cell",
+          "trPresent": true,
+          "trVisible": true,
+          "tableClasse": "tbl tbl-karten",
+          "trIndexDansTable": 138,
+          "nbTrDansCetteTable": 139,
+          "aUnBoutonDel": true,
+          "trHtmlDebut": "<tr><td data-lbl=\"Name\"><input class=\"inp cell\" value=\"P-KETTE-S89-KONF2-V2\"></td><td data-lbl=\"Startpunkt\"><input class=\"inp cell\" value=\"\"></td><td data-lbl=\"Telefon\"><input class=\"inp cell\" value=\"\"></td><td data-lbl=\"Geburtstag\"><span class=\"datum-feld inp cell leer\"><input type=\"date\" value=\"\"><span class=\"datum-anzeige\" aria-hidden=\"true\">Datum wählen</span><span class=\"datum-icon\" aria-hidd"
+        },
+        "nettoyage_clic_direct_P-KETTE-S89-KONF2-V2": true,
+        "nettoyage_boite_direct_P-KETTE-S89-KONF2-V2_boite_texte": "🗑 Mitarbeiter entfernen? × P-KETTE-S89-KONF2-V2 Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben. 0 geplante Schicht(en) betroffen 0 Schichten nicht bestätigt — Lohn vorläufig Dieser Schritt ist unwiderruflich. Zum Bestätigen dieses Wort eingeben: LÖSCHEN Abbrechen OK, lösch",
+        "nettoyage_confirme_direct_P-KETTE-S89-KONF2-V2": {
+          "ok": true,
+          "texte": "🗑 Mitarbeiter entfernen? × P-KETTE-S89-KONF2-V2 Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben. 0 geplante Schicht(en) betroffen 0 Schichten nicht bestätigt — Lohn vorläufig Dieser Schritt ist unwiderruflich. Zum Bestätigen dieses Wort eingeben: LÖSCHEN Abbrechen OK, lösch"
+        },
+        "nettoyage_diag_P-KETTE-S89-KONF2-V2_essai0": {
+          "trTrouve": false,
+          "clique": false,
+          "corpsEntier": false,
+          "nbLignes": 138
+        },
+        "nettoyage_deja_absent_P-KETTE-S89-KONF2-V2": true
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T01:48:39.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T00:47:32.142Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

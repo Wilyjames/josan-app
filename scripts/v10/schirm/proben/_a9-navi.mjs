@@ -47,7 +47,7 @@ export async function assurerAdministrator(page, o) {
 /** Ouvre le groupe `gruppe` du menu, clique l'entree `eintrag`, et rend
  *  ce que le menu DIT ensuite (l'entree active). Aucun titre d'ecran
  *  n'est ecrit ici : chaque sonde lit le sien. */
-export async function naviZu(page, o, gruppe, eintrag) {
+export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
   const ouvrirGroupe = () => page.evaluate((g) => {
     const h = [...document.querySelectorAll(".side-grp-h")]
       .find((b) => (b.innerText || "").replace(/\s+/g, " ").trim().toUpperCase().includes(g.toUpperCase()));
@@ -71,19 +71,54 @@ export async function naviZu(page, o, gruppe, eintrag) {
   //  portait : un ROUGE d'INSTRUMENT, jamais un defaut de l'app. On compare
   //  donc sur le LIBELLE, badge de compte retire — et seulement en queue de
   //  chaine, pour ne pas manger un chiffre qui appartient au nom.
-  const clique = await page.evaluate((e) => {
+  //  06.09.2026 · S02 (KONF2) — DEUX ENTREES DE CE MENU PORTENT LE MEME NOM.
+  //  « Bestätigungen » existe DEUX FOIS, a la lettre (App.jsx : `unbest` sous
+  //  KOMMUNIKATION — le board « wer hat nicht bestätigt » — et `bestaetigungen`
+  //  sous PERSONAL & KOSTEN — la Personalakte). Cette recherche balayait TOUT
+  //  le menu, groupe demande compris ou non : le clic retombait sur la
+  //  PREMIERE des deux, celle de KOMMUNIKATION, souvent DEJA active. La sonde
+  //  de S02 a ainsi rendu « ecran non atteint » sur un ecran parfaitement sain
+  //  (VerwaltungBereich cable, BestaetigungenTab sans aucune garde) : un ROUGE
+  //  D'INSTRUMENT, non un defaut de l'app.
+  //
+  //  ON PREFERE, DANS CET ORDRE :
+  //   1. `data-view` — l'ID de la vue, seul nom UNIQUE du menu (pose dans
+  //      App.jsx le 06.09). Absent du build servi ce soir : liste vide, on
+  //      passe au 2 sans bruit — la reparation ne DEPEND pas du redeploiement.
+  //   2. le groupe NOMME par l'appelante — le geste qu'un humain fait.
+  //   3. le menu entier, comme avant : une vingtaine de sondes nomment
+  //      aujourd'hui un groupe qui n'est pas celui de l'entree (« LOHN » pour
+  //      Lohn-Monat, « SYSTEM » pour le Verlauf, « DATENCENTER » pour
+  //      Stammdaten) et marchent par ce repli. On ne casse personne.
+  //  DANS TOUS LES CAS on exclut `.mvs-grp` : le groupe « Mitarbeiter-Ansicht »
+  //  emprunte la MEME classe `.side-grp-items`, et ses entrees sont des NOMS DE
+  //  SALARIES — jamais une entree de navigation.
+  const clique = await page.evaluate((e, g, vue) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
-    const b = [...document.querySelectorAll(".side-grp-items button")]
+    const enTete = (d) => { const h = d.querySelector(".side-grp-h"); return h ? nu(h.innerText).toUpperCase() : ""; };
+    const grpEl = [...document.querySelectorAll(".side-grp:not(.mvs-grp)")]
+      .find((d) => enTete(d).includes(String(g || "").toUpperCase()));
+    const parVue = vue ? [...document.querySelectorAll(`.side-grp:not(.mvs-grp) .side-grp-items button[data-view="${vue}"]`)] : [];
+    const dansGruppe = grpEl ? [...grpEl.querySelectorAll(".side-grp-items button")] : [];
+    const ueberall = [...document.querySelectorAll(".side-grp:not(.mvs-grp) .side-grp-items button")];
+    const waehle = (liste) => liste
       .filter((x) => nu(x.innerText) === nu(e))
       .sort((a, b2) => (b2.getClientRects().length - a.getClientRects().length))[0];
+    const b = parVue[0] || waehle(dansGruppe) || waehle(ueberall);
     if (!b) return false;
+    const wo = parVue[0] ? "data-view" : (grpEl && dansGruppe.includes(b) ? "gruppe" : "menu-global");
     b.scrollIntoView({ block: "center" });
     b.click();
-    return true;
-  }, eintrag);
+    return { wo, imGruppe: dansGruppe.length, imMenu: ueberall.length };
+  }, eintrag, gruppe, opts.vue || null);
   if (!clique) {
     return { ok: false, grund: `entree « ${eintrag} » absente du groupe « ${gruppe} »`, eintraege: await eintraege(page) };
   }
+  //  Le verdict final reste l'egalite de libelle sur `.on` (banc S37) : le
+  //  CHEMIN emprunte, lui, se mesure ici — sans lui, deux entrees homonymes
+  //  rendent le meme « ok » et personne ne sait laquelle a ete ouverte.
+  if (o && typeof o.mesure === "function")
+    o.mesure(`navi_wahl_${String(gruppe)}_${String(eintrag)}`.toLowerCase().replace(/[^a-z0-9]+/g, "_"), clique);
   await o.attendre(2500);
   const aktiv = await page.evaluate(() => {
     const b = document.querySelector(".side-grp-items button.on");

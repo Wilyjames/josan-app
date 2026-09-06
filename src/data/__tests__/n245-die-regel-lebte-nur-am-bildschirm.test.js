@@ -202,8 +202,14 @@ describe("n°245 · KETTE — le Check-in : le magasin refuse ce que l'écran ca
 });
 
 describe("n°245 · KETTE — le Schicht-Tausch : la forme ET le statut", () => {
+  // 06.09.2026 · DÉCISION 37 (S29) — « Le dépôt exige Grund ET Schicht ». Le
+  // témoin de ce bloc porte donc ses trois champs ; ce que le n°245 mesure —
+  // la FORME jugée d'abord, le STATUT du jour ensuite, et jamais l'un à la
+  // place de l'autre — ne bouge pas d'un mot, et se resserre : le champ
+  // manquant s'entend toujours dire QU'IL manque, avant le mot sur le statut.
   const stellen = (d, extra = {}) => sonstigeAntraegeRepository.antragStellen({
-    typ: "tausch", mitarbeiterId: MA_ID, name: MA, schichtRef: tauschRef(d), ...extra,
+    typ: "tausch", mitarbeiterId: MA_ID, name: MA, schichtRef: tauschRef(d),
+    grund: "P-n245 Familientermin", zielMitarbeiterId: "p-n245-kollege", ...extra,
   });
 
   it("① la Schicht annulée est refusée — et aucun Antrag n'est né", async () => {
@@ -211,9 +217,9 @@ describe("n°245 · KETTE — le Schicht-Tausch : la forme ET le statut", () => 
     expect((await sonstigeAntraegeRepository.uebersicht()).antraege).toHaveLength(0);
   });
 
-  it("② le jour témoin passe et atteint le magasin en 'beantragt'", async () => {
+  it("② le jour témoin passe et atteint le magasin, chez le collègue nommé", async () => {
     const neu = await stellen(DO);
-    expect(neu.status).toBe("beantragt");
+    expect(neu.status).toBe("kollege");
     const { antraege } = await sonstigeAntraegeRepository.uebersicht();
     expect(antraege).toHaveLength(1);
     expect(antraege[0].schichtRef.tag).toBe(DO);
@@ -221,16 +227,21 @@ describe("n°245 · KETTE — le Schicht-Tausch : la forme ET le statut", () => 
 
   it("③ la règle de FORME garde la priorité — on ne masque pas un champ manquant", async () => {
     // `antragFehler` d'abord : un Tausch sans Grund NI Schicht doit toujours
-    // s'entendre dire lequel des deux manque, pas un message sur le statut.
+    // s'entendre dire ce qui manque, pas un message sur le statut du jour.
     await expect(sonstigeAntraegeRepository.antragStellen({
       typ: "tausch", mitarbeiterId: MA_ID, name: MA,
-    })).rejects.toThrow("Grund oder Schicht angeben");
+    })).rejects.toThrow("Grund und Schicht angeben");
+    // …et la FORME passe AVANT le statut : la case du mercredi est annulée,
+    // mais c'est le champ manquant que le dépôt nomme, pas le jour.
+    await expect(sonstigeAntraegeRepository.antragStellen({
+      typ: "tausch", mitarbeiterId: MA_ID, name: MA, schichtRef: tauschRef(MI),
+    })).rejects.toThrow("Grund und Schicht angeben");
   });
 
-  it("④ un Tausch justifié par un GRUND seul ne touche jamais le plan", async () => {
-    const neu = await stellen(null, { schichtRef: null, grund: "P-n245 Familientermin" });
-    expect(neu.grund).toBe("P-n245 Familientermin");
-    expect((await sonstigeAntraegeRepository.uebersicht()).antraege).toHaveLength(1);
+  it("④ un Tausch justifié par un GRUND seul n'entre plus du tout (décision 37)", async () => {
+    await expect(stellen(null, { schichtRef: null }))
+      .rejects.toThrow("Grund und Schicht angeben");
+    expect((await sonstigeAntraegeRepository.uebersicht()).antraege).toHaveLength(0);
   });
 });
 

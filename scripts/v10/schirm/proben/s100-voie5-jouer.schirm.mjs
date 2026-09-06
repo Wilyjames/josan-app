@@ -32,6 +32,9 @@
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { klickText } from "../../gemeinsam.mjs";
 import { connecterCommeRole } from "./_voie2-role-anmeldung.mjs";
+// 06.09.2026 — le repere de la carte Datensicherung (voir l'en-tete de ce
+// module) : une identite, pas une marge partagee.
+import { LIRE_SICHERUNG } from "./_s100-datensicherung-repere.mjs";
 
 const corpsTexte = (page) => page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " "));
 const boutonsCorps = (page) => page.evaluate(() => [...new Set([...document.querySelectorAll("button")]
@@ -153,10 +156,28 @@ export const probe = {
           const m = t.match(/Letztes Vollbackup heruntergeladen:[^\n]{0,120}|Stand vor letztem Reset:[^\n]{0,60}|Stand vom[^\n]{0,60}/i);
           return m ? m[0] : null;
         });
-        const cleTechnique = await page.evaluate(() => /backup:werksreset:latest|backup:auto_reset|state:eventlog/.test(document.body.innerText || ""));
-        noterActe("Lecture de la date de la photo affichee (jamais la cle technique)", "System-Health", "n/a (lecture)", { dateAffichee, cleTechnique },
-          dateAffichee ? `lu : « ${dateAffichee} »${cleTechnique ? " — MAIS une cle technique est affichee (signature d'echec du terrain)" : " — aucune cle technique a l'ecran"}`
-            : "aucune date de ce format trouvee sur cet ecran a ce moment");
+        // ============================================================
+        //  06.09.2026 — LA PORTEE DU CONTROLE « CLE TECHNIQUE ».
+        //  Ce controle balayait `document.body` entier. Mesure du 06.09 :
+        //  System-Health porte AUSSI SystemLupe, un inspecteur de stockage
+        //  dont le METIER est de nommer des cles — le regex y trouve donc
+        //  toujours quelque chose et cette sonde criait au loup a chaque
+        //  lauf. Or la signature d'echec nommee par le terrain est precise :
+        //  « le toast qui nomme backup:werksreset:latest », a l'endroit ou
+        //  un humain attend une DATE. On lit donc la CARTE (repere nomme,
+        //  `_s100-datensicherung-repere.mjs`) ; la page entiere reste lue,
+        //  en information, jamais en verdict.
+        // ============================================================
+        const carte = await page.evaluate((repere) => new Function("return (" + repere + ")")()(), LIRE_SICHERUNG.toString());
+        const cleAilleurs = await page.evaluate(() => /backup:werksreset:latest|backup:auto_reset|state:eventlog/.test(document.body.innerText || ""));
+        const cleTechnique = carte.trouve ? carte.cleTechnique : null;
+        noterActe("Lecture de la date de la photo affichee (jamais la cle technique) — portee : la CARTE Datensicherung", "System-Health / Datensicherung", "n/a (lecture)",
+          { dateAffichee, carteTrouvee: carte.trouve, carteVia: carte.via, carteHomonymes: carte.kandidaten, carteTexte: carte.texte, cleTechnique, cleAilleursSurLaPage: cleAilleurs },
+          !carte.trouve
+            ? `ROUGE — carte Datensicherung introuvable (ni data-testid=dg-sicherung, ni ancre parmi ${carte.kandidaten} homonymes .kf-item-z.dg-teil) : rien n'a ete lu, donc rien n'est vert`
+            : dateAffichee
+              ? `lu : « ${dateAffichee} » — carte trouvee par « ${carte.via} »${cleTechnique ? " — MAIS la CARTE nomme une cle technique (signature d'echec du terrain)" : " — aucune cle technique DANS LA CARTE"}${cleAilleurs ? " (une cle existe ailleurs sur cette page : SystemLupe, inspecteur de stockage — autre surface, non fautive)" : ""}`
+              : "aucune date de ce format trouvee sur cet ecran a ce moment");
 
         // Boutons de restauration : PRESENCE SEULE, jamais cliques.
         const btnRestaurer = boutons.find((b) => /Aus Datei wiederherstellen/i.test(b));

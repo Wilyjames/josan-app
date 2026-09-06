@@ -1182,11 +1182,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
               ? <div className="empty"><span className="empty-ic">🕓</span>{tt("Noch keine Bewegungen erfasst.")}</div>
-              : <div className="table-scroll tbl-karten"><table className="tbl">
+              : <div className="table-scroll tbl-karten"><table className="tbl mv-journal">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
                   <tbody>{journal.map((b) => (
-                    <tr key={b.id}>
+                    <tr key={b.id} className={[b.storniert ? "storniert" : "", b.fehlgeschlagen ? "fehlgeschlagen" : ""].filter(Boolean).join(" ") || undefined}>
                       <td className="fns" data-l={tt("Wann")} style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
                       {/* 04.09.2026, constructeur B — les deux types NOMMÉS de
                           la perte portent leur nom dans la colonne Aktion :
@@ -1194,7 +1194,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           doit jamais les confondre à l'œil. */}
                       <td data-l={tt("Aktion")}>{b.typ === "verlust" ? "✖ " + tt("Verlust")
                         : b.typ === "schaden" ? "💥 " + tt("Schaden")
-                        : b.typ === "rueckgabe" ? "↩ " + tt("Rückgabe") : "➡ " + tt("Ausgabe")}</td>
+                        : b.typ === "rueckgabe" ? "↩ " + tt("Rückgabe") : "➡ " + tt("Ausgabe")}
+                        {b.storniert && <span className="wchip red mv-storno" title={(b.storniertGrund||"")+(b.storniertVon?` · ${b.storniertVon}`:"")}>{tt("storniert")}</span>}
+                        {b.fehlgeschlagen && <span className="wchip amber mv-fehl" title={(b.fehlgeschlagenGrund||"")+(b.fehlgeschlagenVon?` · ${b.fehlgeschlagenVon}`:"")}>{tt("fehlgeschlagen")}</span>}</td>
                       <td className="b" data-l={tt("Material")}>{(artById.get(b.artikelId) || {}).name || b.artikelId}</td>
                       <td className="r tnum" data-l={tt("Menge")}>{b.menge}</td>
                       <td className="fns" data-l={tt("Baustelle")}>{b.baustelle || "—"}</td>
@@ -1211,11 +1213,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           garde sa place — dans la colonne Documentation, là où
                           il appartient. */}
                       <td className="fns" data-l={tt("Empfänger")}>{b.empfaenger || (b.typ === "rueckgabe" ? tt("Lager") : "—")}</td>
-                      <td className="fns" data-l={tt("Zustand / Dokumentation")}><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}
-                        {b.wer ? <span className="fns"> · {tt("erfasst von")} {b.wer}</span> : null}
+                      <td className="fns" data-l={tt("Zustand / Dokumentation")}><div className="mv-doku"><div><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}</div>
+                        {b.wer ? <div className="mv-doku-meta">{tt("erfasst von")} {b.wer}</div> : null}
+                        <div className="mv-doku-chips">
                         {b.quelle === "transfer" && <span className="wchip blue" style={{marginLeft:4}}>⇄ {tt("Transfer")}</span>}
                         {b.quelle === "storno" && <span className="wchip amber" style={{marginLeft:4}}>{tt("Storno-Rückbuchung")}</span>}
-                        {b.storniert && <span className="wchip red" style={{marginLeft:4}} title={(b.storniertGrund||"")+(b.storniertVon?` · ${b.storniertVon}`:"")}>{tt("storniert")}</span>}
                         {/* n°148, face ② — UNE VALEUR QUE PERSONNE NE LIT.
                             `storniert`, `annahme` et `quelle` avaient chacun
                             leur marqueur ; `fehlgeschlagen` n'en avait AUCUN.
@@ -1224,10 +1226,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             TEST 47 demande qu'elle reste visible ; rester
                             visible sans dire ce qu'on est, ce n'est pas
                             rester, c'est tromper. */}
-                        {b.fehlgeschlagen && <span className="wchip red" style={{marginLeft:4}} title={(b.fehlgeschlagenGrund||"")+(b.fehlgeschlagenVon?` · ${b.fehlgeschlagenVon}`:"")}>{tt("fehlgeschlagen")}</span>}
                         {b.quelle === "fehlschlag" && <span className="wchip amber" style={{marginLeft:4}}>{tt("Fehlschlag-Rückbuchung")}</span>}
                         {b.annahme === "teilweise" && <span className="wchip amber" style={{marginLeft:4}}>{tt("teilweise erhalten")} ({b.mengeErhalten})</span>}
                         {b.annahme === "abgelehnt" && <span className="wchip red" style={{marginLeft:4}}>{tt("Annahme abgelehnt")}</span>}
+                        </div>
                         {b.quelle === "rueckgabe_pruefung" && <div className="mat-pruef-details" style={{marginTop:4}}>
                           <span>✓ {tt("Rückgabe freigegeben")}{b.freigegebenVon ? ` · ${b.freigegebenVon}` : ""}</span>
                           {b.pruefTs && <span>{zeitLang(b.pruefTs)}</span>}
@@ -1249,7 +1251,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           ↺ {tt("Storno aufgehoben")}</span>}
                         {b.geplantFuer && <span className="wchip blue" style={{marginLeft:4}}>📅 {tt("geplant für")} {b.geplantFuer}</span>}
                         {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>📎 {tt("Foto öffnen")}</button>}
-                      </td>
+                      </div></td>
                       {/* n°148 : cette colonne n'est plus réservée aux outils
                           🔐. Déclarer qu'une livraison n'est jamais arrivée est
                           du travail matériel ORDINAIRE — le Wortlaut du TEST 47

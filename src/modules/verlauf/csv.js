@@ -83,6 +83,74 @@ export function richtigstellungsSpalte(e) {
 
 const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
 
+// ============================================================
+//  06.09.2026 · DÉCISION 41 (S18) — UN EXTRAIT NE DIT PAS QU'IL EST UN
+//  EXTRAIT.
+//
+//  « Décision 27 étendue : le fichier porte "teilweise — N von M Einträgen"
+//    quand un filtre est actif. »
+//
+//  CE QUI MANQUAIT. L'écran filtre (domaine, personne, période, recherche) et
+//  le bouton CSV sort `gefiltert` — le SOUS-ENSEMBLE affiché. Le fichier, lui,
+//  s'appelait `Verlauf_2026-09-06.csv` et commençait par la même ligne
+//  d'en-tête que le journal ENTIER. Reçu par un contrôleur, rien ne le
+//  distinguait du journal complet : un extrait de 3 lignes sur 120 se lisait
+//  comme « voilà tout ce que la maison a écrit ». C'est le défaut même que la
+//  décision 27 a fermé sur les quatre portes de la paie — un document amputé
+//  qui ne se déclare pas amputé.
+//
+//  DEUX ENDROITS, PARCE QU'UN SEUL NE SUIT PAS LE FICHIER. La mention en tête
+//  se lit quand on OUVRE le fichier ; le NOM se lit dans le dossier de
+//  téléchargement, dans une pièce jointe, dans une liste — là où personne
+//  n'ouvre rien. Deux extraits du même jour ne s'écrasent plus non plus.
+//
+//  SANS FILTRE, RIEN NE CHANGE À L'OCTET PRÈS : `gesamt` absent (ou égal au
+//  nombre de lignes) et le fichier est celui d'avant, première ligne comprise
+//  — c'est ce que le banc ② de KONF2 recompte déjà sur le texte.
+//
+//  ET « TEILWEISE » VEUT DIRE PARTIEL : un filtre posé qui ne retire RIEN
+//  (N === M) ne fait pas mentir le fichier en le déclarant amputé. Même règle
+//  que `lohn/logic.js#freigabeVermerk`, qui se tait quand personne n'est resté
+//  dehors.
+// ============================================================
+/** Le patron de la mention (décision 41) — clef du dictionnaire. */
+export const VERLAUF_TEILWEISE_MUSTER = "teilweise — {n} von {m} Einträgen";
+
+/**
+ * La mention : « teilweise — 3 von 120 Einträgen ». Vide quand le fichier
+ * porte tout (N >= M), vide quand le total n'est pas connu.
+ *
+ * `uebersetzer` — `tt` de l'écran, absent pour le fichier lui-même. Même
+ * partage que la décision 27 : un CSV est une pièce d'archive, il sort en
+ * allemand tel que la décision l'écrit ; la phrase rendue à l'homme qui vient
+ * de cliquer passe, elle, par le dictionnaire. Les deux nombres entrent APRÈS
+ * la traduction — une langue qui range le total avant le compte garde son
+ * ordre à elle.
+ */
+export function teilweiseVermerk(n, m, uebersetzer = null) {
+  const a = Number(n), b = Number(m);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b <= 0 || a >= b) return "";
+  const muster = typeof uebersetzer === "function"
+    ? String(uebersetzer(VERLAUF_TEILWEISE_MUSTER) || VERLAUF_TEILWEISE_MUSTER)
+    : VERLAUF_TEILWEISE_MUSTER;
+  return muster.replace("{n}", String(a)).replace("{m}", String(b));
+}
+
+/**
+ * Le NOM du fichier. Complet : `Verlauf_2026-09-06.csv`, comme avant, à la
+ * lettre près. Amputé : `Verlauf_2026-09-06_teilweise-3-von-120.csv`.
+ *
+ * Le nom reste en ASCII — pas d'« Einträgen » avec son tréma dans un nom de
+ * fichier qui traverse un courriel, un partage Windows et une clé USB. C'est
+ * la même prudence que `lib/export/brand.js#lohnDateiname`, qui remplace tout
+ * ce qui n'est pas `\w.-`.
+ */
+export function verlaufCsvDateiname(iso, n, m) {
+  const tag = String(iso || "").replace(/[^\w.-]+/g, "-");
+  const teil = teilweiseVermerk(n, m) ? `_teilweise-${Number(n)}-von-${Number(m)}` : "";
+  return `Verlauf_${tag}${teil}.csv`;
+}
+
 /**
  * Le fichier entier, en texte.
  *
@@ -91,11 +159,17 @@ const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
  * l'action, personne, rôle traduit, avant/après, motif, référence en clair).
  * La dixième — la marque de Richtigstellung — est ajoutée ici, pour qu'il
  * n'existe qu'UN endroit où elle peut manquer.
+ *
+ * `gesamt` (décision 41) — le nombre d'entrées que l'écran TENAIT avant de
+ * filtrer. Le fichier compte ses propres lignes ; il ne lui manque que le
+ * total pour savoir s'il est un extrait. Absent : le fichier d'avant.
  */
-export function verlaufCsvText(eintraege, spalten) {
+export function verlaufCsvText(eintraege, spalten, gesamt = null) {
   const zeilen = chronologisch(eintraege).map((e) => {
     const neun = (typeof spalten === "function" ? spalten(e) : []) || [];
     return [...neun.slice(0, 9), richtigstellungsSpalte(e)];
   });
-  return [VERLAUF_CSV_KOPF, ...zeilen].map((r) => r.map(esc).join(";")).join("\n");
+  const vermerk = gesamt == null ? "" : teilweiseVermerk(zeilen.length, gesamt);
+  const kopf = vermerk ? [[vermerk], VERLAUF_CSV_KOPF] : [VERLAUF_CSV_KOPF];
+  return [...kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n");
 }

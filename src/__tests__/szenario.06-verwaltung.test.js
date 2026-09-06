@@ -26,6 +26,13 @@ const ANNA = { id: "ma-anna", name: "Anna Muster" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein" };
 const CARLA = { id: "ma-carla", name: "Carla Weiss" };
 const ALLE = [ANNA, BERND, CARLA];
+// 06.09.2026 · décision 37 (S29) — LE DÉPÔT EXIGE GRUND ET SCHICHT (et le
+// collègue nommé). Un Schichttausch qui ne dit pas QUELLE case il vise ne peut
+// rien produire au plan : la porte du dépôt s'aligne désormais sur celle de
+// l'exécution (`tauschUmsetzbarFehler`). Les Anträge de ce scénario nomment
+// donc leur semaine et leur jour — le plan de cette semaine-là n'existe pas
+// dans ce banc, et `schichtTorFehler` ne refuse jamais ce qu'il ne trouve pas.
+const WOCHE = "10.08-16.08";
 
 const glockeMa = (id) => notificationsRepository.list({ art: "ma", id });
 const glockeDispo = (drole) => notificationsRepository.list({ art: "dispo", drole });
@@ -115,9 +122,14 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     const a1 = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "vorschuss", betrag: 200, grund: "Vorschuss",
     });
+    // décision 37 : le Tausch de Bernd nomme Anna ET la case qu'il veut céder.
+    // Il naît donc « kollege » (il attend la Zusage d'Anna) — un refus, lui,
+    // ne l'attend pas : le bureau peut trancher non à tout moment.
     const a2 = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: BERND.id, name: BERND.name, typ: "tausch", grund: "Tausch mit Anna",
+      zielMitarbeiterId: ANNA.id, schichtRef: { weekTag: WOCHE, block: 0, tag: 1 },
     });
+    expect(a2.status, "un Tausch qui nomme un collègue commence chez LUI").toBe("kollege");
     await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: CARLA.id, name: CARLA.name, typ: "vorschuss", betrag: 150, grund: "offen",
     });
@@ -249,9 +261,13 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
 
     // ①② Anna demande 2 semaines → la Verwaltung est prévenue
     _resetDemo();
+    // décision 37 : la demande nomme son motif, sa case et son collègue —
+    // c'est Bernd qui tiendrait ses deux semaines. Le sujet de ce scénario
+    // reste le REFUS MOTIVÉ et le solde de congés qui ne bouge pas.
     const gross = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch",
       grund: "Urlaub KW32-33 (2 Wochen)",
+      zielMitarbeiterId: BERND.id, schichtRef: { weekTag: WOCHE, block: 0, tag: 0 },
     });
     const nVw = await glockeDispo("verwaltung");
     expect(nVw.some((x) => x.id === "antrag:" + gross.id), "② la demande arrive").toBe(true);
@@ -271,7 +287,15 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
     const klein = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch",
       grund: "Urlaub KW33 (1 Woche)",
+      zielMitarbeiterId: BERND.id, schichtRef: { weekTag: WOCHE, block: 0, tag: 3 },
     });
+    // 11.08 (Wilfrid : « il doit accepter d'abord ») — un accord sans la
+    // Zusage du collègue est refusé PAR LE MAGASIN, pas seulement par l'écran.
+    await expect(sonstigeAntraegeRepository.antragBearbeiten({
+      id: klein.id, status: "genehmigt", notiz: "genehmigt", bearbeitetVon: VW,
+    })).rejects.toThrow(/noch nicht zugestimmt/);
+    await sonstigeAntraegeRepository.tauschKollegeAntwort({
+      id: klein.id, mitarbeiterId: BERND.id, antwort: "ja" });
     _resetDemo();
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: klein.id, status: "genehmigt", notiz: "genehmigt", bearbeitetVon: VW,

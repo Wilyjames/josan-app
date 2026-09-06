@@ -1,0 +1,20 @@
+{
+ "nr": "K001",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K001",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne decrit un resultat de banc vitest (« PASSAGE 1 (13h11->13h24) : 31 fichiers de bancs rouges, 42 tests rouges sur 1307/17263. PASSAGE 2 (14h00->14h12) : 1305 fichiers, 17259 tests, ZERO rouge. Un seul passage a suffi ») et le dit elle-meme en toutes lettres : « A BLANC de bout en bout — aucune sonde SCHIRM, aucun navigateur, aucun serveur, aucune capture. » Une convergence de suite de tests n'a aucune surface d'ecran (pas une cellule, un bouton, une cloche, un fichier exporte ou une ligne de Verlauf) qu'un mesureur puisse lire dans un vrai navigateur. Conformement a la regle du lot (« une ligne qui n'a AUCUNE surface d'ecran ... est ANNULE kein Bildschirm, jamais VERT »), cette ligne est annulee sans etre rejouee — aucun geste a l'ecran ne peut ni la confirmer ni la contredire.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K001 du registre (aucun geste a l'ecran possible ni tente : la ligne elle-meme exclut toute sonde SCHIRM).",
+   "bildschirm": "(aucun — la ligne l'exclut explicitement)",
+   "knopf": "n/a",
+   "gelesen": "« PASSAGE 1 ... 42 tests rouges sur 1307/17263. PASSAGE 2 ... 1305 fichiers, 17259 tests, ZERO rouge ... A BLANC de bout en bout — aucune sonde SCHIRM, aucun navigateur, aucun serveur, aucune capture. »",
+   "verdikt": "kein Bildschirm"
+  }
+ ],
+ "rot": [],
+ "sonde": "aucune (ligne sans surface d'ecran — voir scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs pour le reste du lot)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

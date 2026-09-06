@@ -97,10 +97,20 @@ async function vorschuss(betrag = 300) {
   expect(a.status, "précondition : la demande naît « beantragt »").toBe("beantragt");
   return a;
 }
+// 06.09.2026 · décision 37 — « Le dépôt exige Grund ET Schicht » : le témoin
+// nomme sa case et son collègue, et une case à lui (une Schicht ne porte
+// qu'un échange ouvert).
+let tauschRefZaehler = 0;
 async function tausch() {
   const ma = frischerMa();
-  return repo.antragStellen({ typ: "tausch", name: ma.name, mitarbeiterId: ma.id,
-    grund: "Arzttermin" });
+  const a = await repo.antragStellen({ typ: "tausch", name: ma.name, mitarbeiterId: ma.id,
+    grund: "Arzttermin", zielMitarbeiterId: "p-s30-kollege",
+    schichtRef: { weekTag: "P-S30-WOCHE", block: tauschRefZaehler++, tag: 3 } });
+  // Un Tausch qui nomme un collègue commence CHEZ LUI (11.08) : sa Zusage est
+  // la précondition, pas le sujet de ce banc — ce qui s'y mesure est le rôle
+  // qui DÉCIDE ensuite.
+  await repo.tauschKollegeAntwort({ id: a.id, mitarbeiterId: "p-s30-kollege", antwort: "ja" });
+  return a;
 }
 const lies = async (id) => (await repo.uebersicht()).antraege.find((x) => x.id === id);
 const fange = async (fn) => { try { await fn(); return null; } catch (e) { return e.message; } };

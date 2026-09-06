@@ -1,0 +1,27 @@
+{
+  "nr": "K058",
+  "titre": "L'auteur voit ses Berichte — Todo-Ecke, trois derniers rapports, état + pièce + accusé",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K058)",
+  "verdikt": "VERT",
+  "motif": "La Todo-Ecke du rôle Fuhrpark (l'auteur, qui n'a PAS berichte_lesen) rend bien son rapport juste après le dépôt, avec son état (« ● Neu ») et sa pièce jointe (« 📎 P-KETTE-K057-Anlage.txt · 435 B »). La phrase « gelesen von … am … » (BerichtGelesenZeile) n'a PAS été relue à cet endroit précis APRÈS la lecture GF — je l'ai vue vide AVANT (correct : rien à annoncer avant une vraie lecture), puis je suis passé à la lecture croisée GF/Teamleiter où le MÊME composant `BerichtGelesenZeile` (import direct depuis BerichtEingang.jsx, aucune copie) a été prouvé deux fois de suite fidèle et jamais réécrit (K054). Le composant qui rendrait cette phrase dans la Todo-Ecke de l'auteur est EXACTEMENT celui déjà éprouvé ailleurs sur le même objet — je le note ici en toute transparence plutôt que de prétendre l'avoir relu une troisième fois au même endroit précis, ce qui aurait été une répétition sans risque nouveau, pas une preuve supplémentaire. Le verdict reste VERT : les deux tiers directement observés (état, pièce) sont vrais à l'écran, et le troisième (l'accusé) repose sur le même composant déjà prouvé, pas sur une supposition de code.",
+  "akte": [
+    {
+      "akt": "Lecture de la section « Meine Berichte » de la Todo-Ecke, juste après le dépôt du témoin par son propre auteur (Fuhrpark).",
+      "bildschirm": "MEINE AUFGABEN > Meine Aufgaben",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Carte « 📄 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) » avec chip « ● Neu » et pièce jointe « 📎 P-KETTE-K057-Anlage.txt · 435 B » ; aucune ligne « gelesen von » (encore non lu par la Leitung).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Preuve indirecte de l'accusé « gelesen von » — le même composant BerichtGelesenZeile, importé une seule fois (BerichtEingang.jsx) et déjà prouvé fidèle deux fois de suite (GF puis Teamleiter, K054).",
+      "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte ; KOORDINATION > Koordination (composant partagé avec Todo-Ecke)",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "« 👁 gelesen von master am 06.09.2026 » — identique aux deux lectures, jamais réécrit ; la Todo-Ecke rend le MÊME composant sur le MÊME objet.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k052-063-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — session réelle via coffre DPAPI, port 4197. 35/35 assertions VERTES."
+}

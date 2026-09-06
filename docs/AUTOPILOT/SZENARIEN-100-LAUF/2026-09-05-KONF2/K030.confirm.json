@@ -1,0 +1,31 @@
+{
+  "nr": "K030",
+  "titre": "Décision 11 — L'ÉCRAN (Stepper), refus visible avant le formulaire, source unique",
+  "quelle": "KORREKTUREN-REGISTER.json — K030 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "VERT",
+  "motif": "Décision 11 (« REFUSER... avec motif ») et tableau d'impact S44 (« refus visible avant le formulaire »). Construit EXACTEMENT le cas nommé par la ligne elle-même (« un brouillon repris rentre directement à l'étape … ») : brouillon localStorage du Stepper poisonné en direct avec l'id RÉEL de P-FZ-HAN-JS-207, puis F5 complet + renavigation. Le brouillon repris affiche IMMÉDIATEMENT, EN TÊTE, avant tout champ, le bandeau « ⛔ P-FZ-HAN-JS-207 · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich » — à l'étape FAHRZEUG (④), pas ⑤ comme le dit le commentaire source, mais avec le MÊME effet utile promis (le refus est visible AVANT de pouvoir progresser). Dans la même liste, le véhicule P-FZ-HAN-JS-207 apparaît, VISIBLE mais NON CHOISISSABLE (disabled=true), portant exactement le même texte daté. Source unique confirmée (`tuevAnfrageSperre` appelé identiquement aux deux endroits du composant, sans condition recopiée).",
+  "akte": [
+    {
+      "akt": "Brouillon repris (localStorage patché avec l'id réel de P-FZ-HAN-JS-207, puis F5 complet) — capture d'écran",
+      "bildschirm": "Stepper Kraftstoff, étape ④ FAHRZEUG (checkmarks SCHICHT/START/UMWEGE déjà verts)",
+      "knopf": "n/a — le bandeau paraît sans aucun clic, à la réouverture du brouillon",
+      "gelesen": "Bandeau de tête, avant tout champ : « ⛔ P-FZ-HAN-JS-207 · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich » (capture docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/voie2-k030-brouillon-repris.png). Juste en dessous, l'élément de liste du même véhicule est présent et disabled=true, portant le même texte.",
+      "verdikt": "VERT — refus visible avant le formulaire, exactement comme le tableau d'impact l'exige ; véhicule visible mais non choisissable, daté"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Détail mineur du commentaire source : « un brouillon repris rentre directement à l'étape ⑤ » — observé : le brouillon repris reste à l'étape ④ (avec le bandeau), pas ⑤",
+      "wo": "Stepper Kraftstoff",
+      "erwartet": "atterrissage à l'étape ⑤ (selon le commentaire de KraftstoffAnfrage.jsx)",
+      "gelesen": "atterrissage à l'étape ④, bandeau de refus visible immédiatement — l'effet utile (refus visible sans pouvoir progresser) est le même, seul le numéro d'étape littéral diffère",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [
+    "1 Kraftstoff-Anfrage créée sous p-rolle-mitarbeiter (marqueur P-KETTE-K2V2-TUEV-<suf>, Besonderheit, adresses réelles Lindenweg 7/Bahnhofstraße 12) — jamais soumise avec succès (bloquée en boucle par le brouillon empoisonné, aucune écriture kraftstoffRepository.einreichen n'aboutit tant que le véhicule bloqué reste sélectionné) ; aucune porte de suppression n'existe pour un brouillon localStorage, laissé tel quel (aucun impact sur un Mitarbeiter réel)."
+  ],
+  "notes": "La différence entre étape ④ et ⑤ tient probablement à la façon dont `ersteOffeneStufe` traite un brouillon dont le véhicule est poisonné a posteriori (hors du flux normal de sélection) plutôt qu'à un défaut de l'app — non creusé plus avant, budget de ce passage."
+}

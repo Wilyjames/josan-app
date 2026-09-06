@@ -18,6 +18,9 @@ import { clean } from "../../../lib/format.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import { materialVorschlaege } from "../logic.js";
 
+/** Une date ISO du radar se lit JJ.MM.AAAA ; tout le reste passe tel quel. */
+const datumLesbar = (w) => (typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w)) ? `${w.slice(8, 10)}.${w.slice(5, 7)}.${w.slice(0, 4)}` : w;
+
 const TYP_META = {
   rueckgabe_faellig: { ic: "↩", farbe: "rot", label: "Rückgabe fällig" },
   nachbestellen: { ic: "🛒", farbe: "orange", label: "Nachbestellen" },
@@ -96,16 +99,18 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   <span className="grow" />
                   <span className={"kf-chip " + (v.prioritaet === "hoch" ? "rot" : "grau")}>{tt(meta.label)}</span>
                 </div>
-                <div className="kf-item-g">{v.detail}</div>
-                {/* n°294 : les porteurs, chacun avec SA part — pas le dernier
-                    servi avec la quantité de toute la position. */}
-                {(v.traeger || []).length > 0 && (
-                  <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
-                    {v.traeger.map((t) => (
-                      <span key={t.name}>👤 {tt("Noch bei")}: <b>{t.name}</b> · {t.menge}</span>
-                    ))}
-                  </div>
-                )}
+                {/* 06.09.2026 (03 h 05) · WILFRID — « il faut retravailler les textes ».
+                    La carte disait tout dans UNE phrase grise en italique. Les FAITS
+                    (Baustelle, Menge, depuis quand, chez qui) se lisent maintenant en
+                    grille — étiquette petite, valeur forte — et la phrase du radar
+                    reste dessous, en texte normal. n°294 : chaque porteur garde SA part. */}
+                <dl className="mv-fakten">
+                  {(v.fakten || []).map(([f, w]) => (
+                    <div key={f} className="mv-fakt"><dt>{tt(f)}</dt><dd>{datumLesbar(w)}</dd></div>))}
+                  {(v.traeger || []).map((t) => (
+                    <div key={"t-" + t.name} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
+                </dl>
+                {v.detail && <div className="mv-detail">{v.detail}</div>}
                 <div className="kf-lt-akt mat-vorschlag-actions no-print">
                   <button className="bst-ok" disabled={busy} onClick={() => entscheiden(v, "akzeptiert")}>
                     ✓ {v.aktion.typ === "rueckgabe" ? tt("Rückgabe-Prozess öffnen")

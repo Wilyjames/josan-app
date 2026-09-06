@@ -1,0 +1,183 @@
+// ============================================================
+//  06.09.2026 · DÉCISION 42 (S18) — « COMPTEUR "Einträge (aktuell)" PLAFONNÉ
+//  À 500 : AFFICHE "500+" AU PLAFOND ; LA VALEUR EXACTE RESTE LISIBLE DANS LE
+//  JOURNAL COMPLET. »
+//
+//  LE DÉFAUT SE MESURE, IL NE SE RAISONNE PAS. `lib/verlauf.js` tient une
+//  fenêtre vive de 500 entrées : au-delà, ce qui sort part aux archives.
+//  La tuile affichait `alle.length`. Ce banc écrit donc VRAIMENT plus de 500
+//  entrées dans le journal, relit par la porte de lecture de l'écran
+//  (`verlaufListe`), et regarde le chiffre : il s'était figé sur 500 — trois
+//  chiffres ronds qu'on lit comme un total, alors que la maison en avait
+//  écrit davantage et que la preuve était à côté, dans les archives.
+//
+//  LE PLAFOND N'EST PAS RECOPIÉ EN L'AIR : il se recompte sur le TEXTE de
+//  `lib/verlauf.js`. Le jour où la fenêtre change de taille, c'est ce banc qui
+//  le dit — pas la production.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { MEM, setDemo, sSet } from "../../../lib/storage.js";
+import { EVENTLOG_KEY, logEreignis, verlaufListe, verlaufArchiv, setVerlaufAkteur }
+  from "../../../lib/verlauf.js";
+import { VERLAUF_FENSTER_MAX, eintraegeAnzeige, fensterVoll } from "../zaehler.js";
+
+const MASTER = { name: "Wilfrid", rolle: "master" };
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+  setVerlaufAkteur(MASTER);
+});
+afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
+
+/** Un journal déjà rempli — écrit à la porte de stockage, pour ne pas passer
+ *  500 fois par `sSeriell` (le banc mesure le PLAFOND, pas la vitesse). */
+const gefuellt = (n) => Array.from({ length: n }, (_, i) => ({
+  id: "P-KETTE-E42-" + i, ts: new Date(Date.UTC(2026, 8, 1, 0, 0, 0, 0) + i * 1000).toISOString(),
+  domaene: i % 3 === 0 ? "lohn" : "durchfuehrung", aktion: "schicht_bestaetigt",
+  akteur: "Kevin Braun", rolle: "einsatzleiter", ref: null, details: null, demo: true,
+}));
+
+// ------------------------------------------------------------
+//  ① LE GRAND CHIFFRE — CE QU'IL DIT, ET CE QU'IL NE DIT PLUS.
+// ------------------------------------------------------------
+describe("décision 42 ① la tuile ne fige plus un nombre qui ment", () => {
+  it("fenêtre pleine : « 500+ », jamais « 500 »", () => {
+    expect(eintraegeAnzeige(500, true)).toBe("500+");
+    expect(eintraegeAnzeige(500, true)).not.toBe("500");
+  });
+
+  it("fenêtre à l'aise : le compte exact, tel qu'il était", () => {
+    expect(eintraegeAnzeige(499, false)).toBe("499");
+    expect(eintraegeAnzeige(0, false)).toBe("0");
+    expect(eintraegeAnzeige(1, false)).toBe("1");
+  });
+
+  it("un journal de domaine garde son « + » : une part d'une fenêtre pleine "
+    + "est un plancher, elle aussi", () => {
+    expect(eintraegeAnzeige(320, true)).toBe("320+");
+  });
+
+  it("un chiffre illisible ne fabrique ni NaN ni décimale à l'écran", () => {
+    expect(eintraegeAnzeige(undefined, false)).toBe("0");
+    expect(eintraegeAnzeige(null, true)).toBe("0+");
+    expect(eintraegeAnzeige("abc", false)).toBe("0");
+    expect(eintraegeAnzeige(12.7, false)).toBe("12");
+    expect(eintraegeAnzeige(-3, false)).toBe("0");
+  });
+});
+
+// ------------------------------------------------------------
+//  ② LE PLAFOND EST CELUI DE LA MAISON — RECOMPTÉ SUR LA SOURCE.
+// ------------------------------------------------------------
+const LIB = readFileSync(new URL("../../../lib/verlauf.js", import.meta.url), "utf8");
+
+describe("décision 42 ② la fenêtre vive vaut ce que `lib/verlauf.js` dit", () => {
+  it("le nombre de `zaehler.js` est celui d'`EVENTLOG_MAX`", () => {
+    const m = LIB.match(/const EVENTLOG_MAX\s*=\s*(\d+)\s*;/);
+    expect(m, "la fenêtre vive n'est plus déclarée où ce banc la lit").toBeTruthy();
+    expect(VERLAUF_FENSTER_MAX,
+      "la fenêtre a changé de taille et le compteur ne le sait pas")
+      .toBe(Number(m[1]));
+    expect(VERLAUF_FENSTER_MAX).toBe(500);
+  });
+
+  it("le drapeau se lève à ras du plafond, pas un cran plus tard", () => {
+    expect(fensterVoll(gefuellt(VERLAUF_FENSTER_MAX - 1))).toBe(false);
+    expect(fensterVoll(gefuellt(VERLAUF_FENSTER_MAX))).toBe(true);
+    expect(fensterVoll(null)).toBe(false);
+    expect(fensterVoll([])).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ LE JOURNAL RÉEL — 500 ENTRÉES ÉCRITES, TROIS DE PLUS, ET LE CHIFFRE.
+// ------------------------------------------------------------
+describe("décision 42 ③ mesuré sur un journal qui déborde vraiment", () => {
+  it("au 503e événement, la fenêtre rend 500 et la tuile dit « 500+ »", async () => {
+    await sSet(EVENTLOG_KEY, gefuellt(VERLAUF_FENSTER_MAX));
+    for (let i = 0; i < 3; i++) {
+      await logEreignis({ domaene: "durchfuehrung", aktion: "ist_akzeptiert",
+        akteur: "Kevin Braun", rolle: "einsatzleiter",
+        ref: { baustelle: "P-KETTE-E42-" + i }, demo: true });
+    }
+
+    const live = await verlaufListe();
+    const arch = await verlaufArchiv();
+    // La fenêtre s'est figée : c'est le fait, et c'est là que le chiffre mentait.
+    expect(live).toHaveLength(VERLAUF_FENSTER_MAX);
+    expect(arch, "les entrées sorties de la fenêtre ont été jetées").toHaveLength(3);
+
+    expect(fensterVoll(live)).toBe(true);
+    expect(eintraegeAnzeige(live.length, fensterVoll(live)),
+      "le compteur affiche un nombre figé qui ment").toBe("500+");
+
+    // « La valeur exacte reste lisible dans le journal complet » : elle est
+    // là, entière, dès qu'on déplie les archives — 503, pas 500.
+    expect(live.length + arch.length).toBe(VERLAUF_FENSTER_MAX + 3);
+  });
+
+  it("sous le plafond, rien ne change : le chiffre exact, sans « + »", async () => {
+    await sSet(EVENTLOG_KEY, gefuellt(12));
+    const live = await verlaufListe();
+    expect(live).toHaveLength(12);
+    expect(eintraegeAnzeige(live.length, fensterVoll(live))).toBe("12");
+    expect(await verlaufArchiv()).toHaveLength(0);
+  });
+
+  it("un journal de DOMAINE sur une fenêtre pleine reste un plancher", async () => {
+    await sSet(EVENTLOG_KEY, gefuellt(VERLAUF_FENSTER_MAX));
+    const live = await verlaufListe();
+    const nurLohn = live.filter((e) => e.domaene === "lohn");
+    expect(nurLohn.length).toBeGreaterThan(0);
+    expect(nurLohn.length).toBeLessThan(VERLAUF_FENSTER_MAX);
+    // le drapeau suit la FENÊTRE, jamais la longueur de ce qu'on affiche
+    expect(eintraegeAnzeige(nurLohn.length, fensterVoll(live)))
+      .toBe(`${nurLohn.length}+`);
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ CE QUE L'ÉCRAN AFFICHE VRAIMENT.
+//     La vue ne montre ses chiffres qu'après deux effets asynchrones ;
+//     `renderToStaticMarkup` n'exécute aucun effet. C'est le choix qu'ont
+//     déjà fait les bancs voisins de cet écran — lecture de SOURCE.
+// ------------------------------------------------------------
+const VUE = readFileSync(new URL("../components/VerlaufView.jsx", import.meta.url), "utf8");
+
+describe("décision 42 ④ la tuile passe par cette porte", () => {
+  it("le grand chiffre n'est plus `alle.length` nu", () => {
+    expect(VUE).toMatch(/import \{[^}]*eintraegeAnzeige[^}]*\} from "\.\.\/zaehler\.js"/);
+    expect(VUE).toContain('<div className="kv">{eintraegeAnzeige(alle.length, voll)}</div>');
+    expect(VUE, "le nombre brut est revenu dans la tuile")
+      .not.toContain('<div className="kv">{alle.length}</div>');
+  });
+
+  it("le drapeau se prend sur la liste BRUTE, avant le filtre de domaine", () => {
+    // `nur(live)` est le filtre de domaine ; le drapeau doit voir `live`.
+    expect(VUE).toContain("setVoll(fensterVoll(live));");
+    expect(VUE, "le drapeau lit la liste déjà filtrée — il rate le plafond")
+      .not.toContain("fensterVoll(nur(live))");
+  });
+
+  it("une Richtigstellung est une entrée de plus : le drapeau se reprend avec elle", () => {
+    // §12.3 — la correction n'efface rien, elle AJOUTE. La fenêtre peut donc
+    // atteindre son plafond sans rechargement de page.
+    const bloc = VUE.slice(VUE.indexOf("const korrigieren"), VUE.indexOf("// Les domaines viennent"));
+    expect(bloc).toContain("const frisch = await verlaufListe();");
+    expect(bloc, "la tuile repasserait à « 500 » nu après une correction")
+      .toContain("setVoll(fensterVoll(frisch));");
+  });
+
+  it("le second compte du même écran ne ment pas non plus", () => {
+    // Sous la barre de filtres vit le MÊME nombre : sans filtre, la tuile
+    // dirait « 500+ » et cette ligne le nombre nu — deux vérités sur un seul
+    // écran. Ce compte-là sort de `quelle` : plancher tant que l'archive
+    // n'est pas dépliée, exact dès qu'elle l'est.
+    expect(VUE).toContain(
+      "<b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b>");
+    expect(VUE, "le nombre brut est resté sous la barre de filtres")
+      .not.toContain("<b>{gefiltert.length}</b>");
+  });
+});

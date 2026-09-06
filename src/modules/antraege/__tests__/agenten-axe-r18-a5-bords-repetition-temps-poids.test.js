@@ -76,8 +76,15 @@ describe("R18 · A5 — les bords du Tausch et de la demande", () => {
     // La règle pure dit la même chose, seule : c'est elle qui porte le motif.
     expect(antragFehler({ typ: "tausch", mitarbeiterId: "m1", zielMitarbeiterId: "m1", grund: "x" }))
       .toMatch(/sich selbst/);
-    // Et le bord du bord : un « — egal — » (aucun collègue nommé) reste permis.
-    expect(antragFehler({ typ: "tausch", mitarbeiterId: "m1", grund: "x" })).toBe(null);
+    // 06.09.2026 · DÉCISION 37 — LE BORD DU BORD A CHANGÉ DE CÔTÉ. Wilfrid :
+    // « Le dépôt exige Grund ET Schicht — la porte `antragFehler` s'aligne sur
+    // `tauschUmsetzbarFehler` ; les deux <select> refusent le vide. » Un
+    // « — egal — » n'est donc plus permis : ce qui ne peut pas s'écrire dans
+    // le plan n'entre plus au magasin. Le refus du Tausch avec soi-même, lui,
+    // n'a pas bougé d'un mot — c'est ce que la ligne au-dessus mesure.
+    expect(antragFehler({ typ: "tausch", mitarbeiterId: "m1", grund: "x",
+      schichtRef: { ...refMi } }))
+      .toBe("Ohne benannten Kollegen lässt sich der Tausch nicht eintragen");
   });
 
   it("LE TAUSCH DE DEUX SCHICHTEN ANNULÉES : les deux bouts sont refusés", async () => {
@@ -96,9 +103,13 @@ describe("R18 · A5 — les bords du Tausch et de la demande", () => {
     await expect(repo.antragStellen({})).rejects.toThrow(/Art wählen/);
     await expect(repo.antragStellen({ typ: "urlaub" }), "un type d'un autre Revier n'entre pas ici")
       .rejects.toThrow(/Art wählen/);
-    // Un Tausch sans Grund ET sans Schicht ne dit rien à personne.
+    // Un Tausch sans Grund ET sans Schicht ne dit rien à personne — et depuis
+    // la décision 37, il en faut DEUX, pas un des deux.
     await expect(repo.antragStellen({ mitarbeiterId: ANNA, typ: "tausch" }))
-      .rejects.toThrow(/Grund oder Schicht/);
+      .rejects.toThrow(/Grund und Schicht/);
+    await expect(repo.antragStellen({ mitarbeiterId: ANNA, typ: "tausch", grund: "x" }),
+      "un motif seul ne vise aucune case du plan")
+      .rejects.toThrow(/Grund und Schicht/);
     // Le montant : tous les bords, joués un par un.
     for (const b of ["", 0, -5, "abc", "12,50", "1e999", null, undefined, NaN, Infinity])
       expect(antragFehler({ typ: "vorschuss", betrag: b }), `betrag=${String(b)}`)
@@ -125,11 +136,14 @@ describe("R18 · A5 — les bords du Tausch et de la demande", () => {
       .rejects.toThrow(/läuft schon ein Antrag/);
     expect((await repo.uebersicht()).antraege, "UNE seule demande sur la case")
       .toHaveLength(1);
-    // Un « — egal — » (aucune Schicht nommée) n'entre pas dans la règle : il
-    // ne vise aucune case, il ne peut donc en bloquer aucune.
-    const egal = await repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
-      typ: "tausch", grund: "irgendwann" });
-    expect(egal.id).toBeTruthy();
+    // 06.09.2026 · décision 37 — un « — egal — » (aucune Schicht nommée)
+    // n'entrait pas dans la règle du doublon parce qu'il ne visait aucune
+    // case ; il n'entre plus du tout, et c'est la porte du dépôt qui le dit.
+    await expect(repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
+      typ: "tausch", grund: "irgendwann" }))
+      .rejects.toThrow(/Grund und Schicht/);
+    expect((await repo.uebersicht()).antraege, "et il n'a rien laissé derrière lui")
+      .toHaveLength(1);
     // …et un AUTRE jour reste libre, évidemment.
     const anderer = await repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
       typ: "tausch", zielMitarbeiterId: BODO, grund: "Umzug", schichtRef: refDo });
@@ -350,6 +364,9 @@ describe("R18 · A14 — une saison de demandes, la liste du décideur sous char
       await repo.antragStellen({ id: "sa-saison-" + i, ...saisonMa(i),
         typ: i % 2 ? "vorschuss" : "tausch",
         betrag: i % 2 ? 10 + i : null, zielMitarbeiterId: i % 2 ? null : BODO,
+        // 06.09.2026 · décision 37 — chaque Tausch de la saison nomme SA case,
+        // et une case différente : une Schicht ne porte qu'un échange ouvert.
+        schichtRef: i % 2 ? null : { weekTag: TAG, block: i, tag: MI },
         grund: "Saison " + i });
     const A = (await repo.uebersicht()).antraege;
     expect(A, "aucune demande perdue par la file d'écriture").toHaveLength(N);
@@ -364,6 +381,9 @@ describe("R18 · A14 — une saison de demandes, la liste du décideur sous char
       await repo.antragStellen({ id: "sa-saison-" + i, ...saisonMa(i),
         typ: i % 2 ? "vorschuss" : "tausch",
         betrag: i % 2 ? 10 + i : null, zielMitarbeiterId: i % 2 ? null : BODO,
+        // 06.09.2026 · décision 37 — chaque Tausch de la saison nomme SA case,
+        // et une case différente : une Schicht ne porte qu'un échange ouvert.
+        schichtRef: i % 2 ? null : { weekTag: TAG, block: i, tag: MI },
         grund: "Saison " + i });
     expect((await repo.uebersicht()).antraege).toHaveLength(N);
   });

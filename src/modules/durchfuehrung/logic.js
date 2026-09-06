@@ -133,6 +133,57 @@ export function praesenzWortlaut(status, grund) {
   return g ? `${s} · ${g}` : s;
 }
 
+// ============================================================
+//  06.09.2026 · DÉCISION 38 (S05) — LA MELDUNG DU SAKRA LAISSE SA LIGNE.
+//
+//  Wilfrid, mot pour mot : « La Meldung du Sakra (S05) — marquer un absent
+//  depuis le téléphone : TRACE OUI (n°158), MOTIF FACULTATIF — chaque Meldung
+//  laisse une ligne de Verlauf (qui, quand, qui est absent) ; le motif reste à
+//  l'Einsatzleitung. »
+//
+//  DEUX PORTES, DEUX RÉGIMES, ET C'EST VOULU. La Präsenz-Kontrolle est
+//  l'écran de celui qui QUALIFIE : `praesenzGrundFehler` y exige le motif,
+//  parce que « unentschuldigt · nicht erschienen » et « Krank (AU) » ne sont
+//  pas le même fait et que c'est là qu'on tranche entre les deux. Le Sakra,
+//  lui, est sur le chantier à 05:55 avec un téléphone : il CONSTATE qui
+//  manque. Lui réclamer un motif, c'est soit lui faire inventer une
+//  qualification qu'il n'a pas, soit lui faire abandonner le geste — et la
+//  maison perd le fait lui-même. Le motif reste donc facultatif ici, et la
+//  qualification déjà écrite par l'Einsatzleitung n'est JAMAIS effacée par
+//  son pointage (réparé le 05.09, KONF2 ④).
+//
+//  Ce qui manquait, et que la décision 38 ajoute : la LIGNE. Le pointage du
+//  Sakra écrivait `state:anwesen` et rien d'autre — un fait qui commande la
+//  paie, sans nom, sans heure et sans auteur au journal. `n°158, kein Akt
+//  ohne Spur` s'arrêtait à cette porte.
+// ============================================================
+
+/** Le code du journal pour la Meldung du Sakra. Le libellé allemand vit dans
+ *  `verlauf/aktionen.js#AKTION_LABEL` — la seule table des noms d'actes. */
+export const SAKRA_MELDUNG_AKTION = "praesenz_sakra_gemeldet";
+
+/** Le motif qui SURVIT à une Meldung du Sakra.
+ *
+ *  Le Sakra MELDE, il ne requalifie pas : tant que l'homme reste absent, le
+ *  motif que l'Einsatzleitung a consigné (« Krank (AU) ») reste attaché ; il
+ *  tombe dès que le Sakra le déclare présent, parce qu'alors il n'y a plus
+ *  d'absence à motiver. C'est l'arithmétique exacte de la ligne d'App.jsx
+ *  (« ⭐ Team melden (Sakra) ») — écrite ici pour que la porte du journal et
+ *  l'écran ne puissent pas en dire deux versions. */
+export function sakraGrund(status, vorher) {
+  const alt = (vorher && typeof vorher === "object") ? vorher : null;
+  return (clean(status) === "abwesend" && alt && clean(alt.grund)) || null;
+}
+
+/** L'état d'AVANT, tel que `state:anwesen` le porte : un objet depuis S05,
+ *  une chaîne nue dans les entrées anciennes (App.jsx l.13595). Les deux
+ *  arrivent à la porte, et aucune ne doit la faire tomber. */
+export function anwesenVorher(vorher) {
+  if (vorher && typeof vorher === "object")
+    return { status: clean(vorher.st), grund: clean(vorher.grund) };
+  return { status: clean(vorher), grund: "" };
+}
+
 /** L'entrée enregistrée pour UNE Schicht d'UN Mitarbeiter (ou null). */
 export function eintragVon(state, tag, name, schichtKey) {
   const w = (state || {})[dwKey(tag, name)];
@@ -243,4 +294,73 @@ export function wirkungVon(status) {
   if (status !== "nicht_durchgefuehrt") return null;
   return { zaehlt: false, lohn: false, zuschl: false, fuel: false, pending: false,
     label: "Nicht durchgeführt" };
+}
+
+// ============================================================
+//  06.09.2026 · S63, PASSAGE DE CONFIRMATION — LE CADENAS SE FERMAIT SUR UNE
+//  CONTRADICTION, ET SA BOÎTE PROMETTAIT LE LOHN.
+//
+//  MESURÉ À L'ÉCRAN, DEUX FOIS, PAR DEUX VAGUES DIFFÉRENTES. KONF1 (voie5) :
+//  🔴 abwesend posé sur Ionuț Marinescu avec son motif, 🟢 anwesend sur Ayşe
+//  Demir, puis « 🔒 Kontrolle abschließen » cliqué CINQ FOIS, boîte de
+//  confirmation traversée à chaque fois — et « 0 DURCHGEFÜHRT · 0 NICHT
+//  DURCHGEFÜHRT » au compteur, immobile. KONF2 (voie2) a lu la même mécanique
+//  et écrit que le déclencheur des quatre corrections de S63 s'atteint « en
+//  fermant une Kontrolle de présence ». Les deux se sont trompées de panneau,
+//  et l'écran ne les a pas contredites une seule fois.
+//
+//  CE QUI EST VRAI. Deux magasins, sur le MÊME écran, pour le même homme et
+//  la même Schicht : `state:anwesen` (la Präsenz-Kontrolle, 🟢/🔴, motif
+//  Pflicht depuis S05) et `state:durchfuehrung` (le constat, « BEENDETE
+//  SCHICHTEN »). SEUL LE SECOND COMMANDE L'ARGENT : `durchfuehrungStatus`
+//  (lib/woche.js l.17) est lu à la source de toutes les listes d'Einsätze et
+//  rend `{lohn:false}` sur un constat négatif ; `lohnVoll` ne lit JAMAIS
+//  `state:anwesen` — ni la paie, ni la Statistik, ni le Kraftstoff. La cloche
+//  du Mitarbeiter, elle non plus, ne part que du constat (`melde()`).
+//
+//  DONC : un Einsatzleiter qui marque un homme absent, écrit son motif, et
+//  ferme le contrôle, a laissé la Schicht PAYÉE et l'homme NON PRÉVENU — et
+//  la boîte de clôture lui a dit le contraire, mot pour mot : « Die Ist-Zeiten
+//  und die Anwesenheiten dieser Schicht werden gesperrt und gehen so in den
+//  Lohn. » La moitié est vraie (les Ist-Zeiten arrivent bien au Lohn par
+//  `lohnVoll(sd, e, date, istRec)`), la moitié qui accuse est fausse.
+//
+//  CE QUI N'EST PAS FAIT ICI, ET POURQUOI. Convertir tout seul un `abwesend`
+//  en `nicht_durchgefuehrt` demanderait de CHOISIR un `grundId` parmi les six
+//  — « Krank gemeldet » et « Nicht erschienen (ohne Abmeldung) » sont
+//  moralement opposés, et S-072 a déjà tranché : « nommer n'est pas condamner
+//  — encore faut-il que quelqu'un ait nommé ». La maison ne pose pas une
+//  pénalité qu'aucun humain n'a signée. Ce qui est réparé, c'est LE SILENCE :
+//  le cadenas ne se ferme plus sur un constat que personne n'a tranché.
+//
+//  N'EST BLOQUÉE QUE LA CONTRADICTION INDÉCISE. Dès qu'un humain a tranché
+//  — ✗ Nicht durchgeführt (l'homme n'est pas payé) OU ✓ Durchgeführt (il
+//  était absent mais on paie quand même, et c'est écrit) — la clôture passe.
+//  Personne n'est enfermé : la sortie est deux boutons plus haut, dans le même
+//  écran. Et une Schicht qui n'est pas encore finie (`faellig:false`) n'entre
+//  pas dans la règle — on n'exige pas un constat qu'aucune porte n'accepte
+//  encore (`istFaellig`, la liste de travail).
+// ============================================================
+/** Les personnes que la Präsenz-Kontrolle dit ABSENTES et dont la Durchführung
+ *  n'a RIEN constaté — donc, à cette seconde, des Schichten que la paie va
+ *  payer. Logique pure : l'appelant apporte le constat (`befund`) et la fin de
+ *  Schicht (`faellig`) ; ce module ne lit aucun magasin, exactement comme
+ *  `ausfallGrundFehler` et `praesenzGrundFehler` au-dessus.
+ *
+ *  @param personen  celles d'un groupe de `praesenzVergleich`, enrichies de
+ *    `befund` ('offen' | 'durchgefuehrt' | 'nicht_durchgefuehrt') et,
+ *    facultativement, de `grund` (le motif d'absence) et `faellig`.
+ *  @returns {{name:string,pi:(number|null),grund:string}[]} */
+export function offeneAbwesenheiten(personen = []) {
+  return (personen || [])
+    .filter((p) => p
+      && clean(p.anwesend) === "abwesend"
+      // `undefined` vaut « rien constaté » : l'absence de donnée est
+      // justement le cas que cette règle attrape.
+      && (clean(p.befund) || "offen") === "offen"
+      // Seule une Schicht TERMINÉE peut porter un constat (istFaellig) : on
+      // n'exige pas ce qu'aucune porte n'accepte encore.
+      && p.faellig !== false)
+    .map((p) => ({ name: clean(p.name) || "—", pi: p.pi ?? null,
+      grund: clean(p.grund) || "" }));
 }

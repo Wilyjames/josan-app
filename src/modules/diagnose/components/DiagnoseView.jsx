@@ -198,7 +198,12 @@ function AutoPruefung({ befunde }) {
             ⓘ {tt("Nicht geprüft (keine Daten geladen)")}: {befunde.nichtGeprueft.join(", ")}
           </div>
         )}
-        <div className="kf-item-z dg-teil"><span className="fns">{tt(plan.text)}</span></div>
+        {/* 06.09.2026, S100 (KONF2) — L'HOMONYME. Cette ligne partage sa
+            classe avec la carte Datensicherung du bas de page et la précède
+            dans le DOM : c'est elle que tout sélecteur de classe attrapait.
+            Elle porte son nom à son tour, pour que la collision ne puisse
+            plus se rejouer en silence. */}
+        <div className="kf-item-z dg-teil" data-testid="dg-plan-text"><span className="fns">{tt(plan.text)}</span></div>
       </div>
     </section>
   );
@@ -1020,8 +1025,17 @@ export default function DiagnoseView(props) {
             revient. Les dates viennent des photos elles-mêmes et du Verlauf ;
             aucune clé technique n'est nommée (signature d'échec du scénario :
             « le toast qui nomme backup:werksreset:latest »).
+            06.09.2026, S100 (KONF2) — ET LA CARTE N'AVAIT PAS DE NOM.
+            « kf-item-z dg-teil » n'est pas une identité : dg-teil est une
+            marge partagée (styles.js:5293) que cet écran porte six fois,
+            dont le résumé du plan d'auto-réparation rendu bien plus HAUT
+            sur la même page. Un querySelector de classe rendait donc
+            toujours ce résumé, jamais cette carte-ci — la confirmation
+            lisait « 2 technisch reparierbar … » en croyant lire la
+            Datensicherung, et son contrôle « aucune clé technique dans la
+            carte » ne pouvait plus jamais rougir. La carte a son nom.
             ============================================================ */}
-        <div className="kf-item-z dg-teil">
+        <div className="kf-item-z dg-teil" data-testid="dg-sicherung">
           <span>💾 {tt("Letztes Vollbackup heruntergeladen")}: {letztesBk
             ? `${tsOderStrich(letztesBk.ts)}${letztesBk.wer ? ` · ${letztesBk.wer}` : ""} · ${letztesBk.schluessel} ${tt("Einträge")} · ${letztesBk.wochen} ${tt("Wochen")}`
             : tt("Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.")}</span>

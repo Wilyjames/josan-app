@@ -1183,7 +1183,9 @@ html{scroll-behavior:smooth}
 .vlf-e-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 .vlf-dom{font-size:var(--fs-xs);font-weight:800;color:${C.slate};background:${C.paper};
   border:1px solid ${C.line};border-radius:999px;padding:2px 9px;white-space:nowrap}
-.vlf-akt{font-size:var(--fs-md);color:${C.ink};letter-spacing:.1px}
+/* 06.09.2026 — l interlettrage est parti d ici (ordre du 05.09 : « les textes
+   sont moches »). Il ne se remplace pas plus bas : il se retire. */
+.vlf-akt{font-size:var(--fs-md);color:${C.ink}}
 .vlf-zeit{font-size:var(--fs-xs);font-weight:700;color:${C.slate2};font-variant-numeric:tabular-nums;white-space:nowrap}
 .vlf-e-m{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
 .vlf-wandel em{font-style:normal;color:${C.prim};padding:0 3px}
@@ -1191,7 +1193,7 @@ html{scroll-behavior:smooth}
 /* §12.3 — ce qu'un changement a ENTRAÎNÉ, et le renvoi d'une correction. */
 .vlf-folgen{margin-top:4px;font-size:var(--fs-sm);font-weight:700;color:${C.primDeep}}
 .vlf-korrigiert,.vlf-korrektur{margin-top:4px;font-size:var(--fs-xs);font-weight:800;
-  color:${C.amber};letter-spacing:.2px}
+  color:${C.amber}}
 .vlf-korrigiert{opacity:.9}
 .vlf-korr-akt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
 .vlf-ref{margin-top:2px;word-break:break-word}
@@ -1213,7 +1215,7 @@ html{scroll-behavior:smooth}
 .pkx-card{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:14px 16px;
   box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -18px rgba(15,23,42,.25)}
 .pkx-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:6px}
-.pkx-h>b{font-size:var(--fs-lg);letter-spacing:.2px;color:${C.ink}}
+.pkx-h>b{font-size:var(--fs-lg);color:${C.ink}}
 .pkx-tag{font-size:var(--fs-xs);font-weight:800;color:${C.slate};background:${C.paper};
   border:1px solid ${C.line};border-radius:999px;padding:3px 10px}
 .pkx-bilanz{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;margin:2px 0 8px;
@@ -2463,41 +2465,68 @@ td.red,td.red b{color:${C.red}}
 .kf-txmsg-d{font-size:var(--fs-xxs);color:${C.slate2}}
 .kf-saldozeile{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
 /* Inventaire des coûts (Wortlaut 25.07, 26-27) : une ligne = une catégorie,
-   sa règle réglable, et ce que ça donne. Quatre colonnes sur grand écran,
-   empilées sur téléphone — la colonne « Ergebnis » relit la règle en clair. */
+   sa règle réglable, ce que ça donne et ce que ça coûte. Cinq colonnes sur
+   grand écran, empilées sur téléphone — « Ergebnis » relit la règle en clair,
+   « Betrag » porte l'argent. */
 /* 04.09.2026 (constat de Wilfrid, 14 h) — UNE SEULE ECHELLE DE TYPE. Ce tableau portait quatre tailles pour
    quatre colonnes de meme rang (nom --fs-lg, sous-ligne sans taille, selecteur --fs-lg, pastilles --fs-xxs/900,
    retour au standard en .linkbtn or/800) et neuf cartes flottantes. Etiquette --fs-xs, nom --fs-md/600,
    tout le reste --fs-sm — et UNE carte, UNE ombre, des lignes separees par un filet. */
+/* 06.09.2026 (ordre de Wilfrid, 03 h 35 : « les textes sont trop grossiers ») — TROIS MESURES.
+   (1) L'ETIQUETTE DE COLONNE PESAIT PLUS QUE CELLE DE LA MAISON : --fs-xs (11 px) ici, --fs-xxs
+       (10 px) partout ailleurs (.tbl th). Elle rentre dans le rang.
+   (2) DEUX INTERLETTRES : .06em sur l'en-tete, .02em sur la pastille. Wilfrid les a fait retirer
+       le 05.09 (« les textes sont moches ») ; il n'en reste aucun dans ce tableau.
+   (3) L'ARGENT N'AVAIT PAS DE COLONNE. Le montant d'une categorie courait dans la sous-ligne
+       grise — « 3 Position(en) · 600,00 € » — a gauche, en graisse 400, colle a un compte. Neuf
+       lignes de chiffres qu'aucun oeil ne pouvait additionner. Il a sa colonne : seul, en gras
+       700, a droite, en chiffres tabulaires ; la sous-ligne ne compte plus que les positions.
+   Et sous 820 px, ou l'en-tete disparait, chaque cellule dit son nom par data-l ; sous 640 px la
+   ligne s'empile en une seule colonne. */
 .ki-tabelle{background:${C.card};border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh);overflow:hidden}
-.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(190px,1.3fr) auto minmax(150px,1fr);gap:12px;align-items:center;padding:10px 14px}
-.ki-kopf{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:${C.slate};background:${C.lineSoft};border-bottom:1px solid ${C.line}}
-.ki-kopf>span:last-child{text-align:right}
+.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) auto minmax(128px,.9fr) minmax(96px,auto);gap:12px;align-items:center;padding:10px 14px}
+.ki-kopf{font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:${C.slate};background:${C.lineSoft};border-bottom:1px solid ${C.line}}
+.ki-kopf>span:nth-child(4),.ki-kopf>span:nth-child(5){text-align:right}
 .ki-zeile{border-top:1px solid ${C.line}}
 .ki-zeile:first-of-type{border-top:none}
 .ki-kat{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ki-kat b{font-size:var(--fs-md);font-weight:600;line-height:1.35;color:${C.ink}}
 .ki-kat-sub{font-size:var(--fs-sm);font-weight:400;font-style:normal;font-variant-numeric:tabular-nums;color:${C.slate}}
 .ki-wahl{width:100%;max-width:100%;min-height:44px;height:44px;padding:11px 12px;border-radius:11px;font-size:var(--fs-sm)}
+.ki-wahl-z{min-width:0}
 .ki-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ki-status .wchip{display:inline-flex;align-items:center;min-height:24px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;text-transform:none;border:none}
+.ki-status .wchip{display:inline-flex;align-items:center;min-height:24px;font-size:var(--fs-xs);font-weight:600;text-transform:none;border:none}
 button.ki-reset{background:${C.lineSoft};color:${C.prim}}
 button.ki-reset:disabled{opacity:.45;cursor:default}
 .ki-wirkt{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;min-width:0;text-align:right;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:${C.slate}}
 .ki-wirkt-ic{color:${C.ink}}
 .ki-wirkt-t{color:${C.slate}}
+.ki-betrag{display:flex;justify-content:flex-end;min-width:0;text-align:right;font-size:var(--fs-md);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:${C.ink}}
 .ki-summe{font-variant-numeric:tabular-nums}
 @media(max-width:820px){
   .ki-kopf{display:none}
-  .ki-zeile{grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+  .ki-zeile{grid-template-columns:1fr auto;gap:8px;padding:12px 14px}
   .ki-kat{grid-column:1/-1}
-  .ki-wahl{grid-column:1/-1}
-  .ki-wirkt{justify-content:flex-end}
+  .ki-wahl,.ki-wahl-z,.ki-status{grid-column:1/-1}
+  .ki-zeile>[data-lbl]:before{content:attr(data-lbl);font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:${C.slate}}
+  .ki-wahl-z:before{display:block;margin-bottom:4px}
+  .ki-wirkt{justify-content:flex-start;gap:8px;text-align:left}
+  .ki-betrag{justify-content:flex-end}
+}
+@media(max-width:640px){
+  .ki-zeile{grid-template-columns:1fr}
+  .ki-wirkt,.ki-betrag{grid-column:1/-1;justify-content:space-between}
 }
 [data-theme=dark] .ki-tabelle{background:#151B24;border-color:#232C39}
 [data-theme=dark] .ki-kopf{background:#1B222D;border-bottom-color:#232C39}
 [data-theme=dark] .ki-zeile{border-top-color:#232C39}
-[data-theme=dark] .ki-kat b,[data-theme=dark] .ki-wirkt-ic{color:#D8DFE9}
+/* 06.09.2026 — LE THEME SOMBRE, POUR LES DEUX. La colonne de l argent est neuve :
+   sans son pendant elle serait restee en encre claire (#1A2738) sur le fond
+   sombre de la table (#151B24), donc invisible. Les trois textes secondaires du
+   tableau (etiquette de colonne, sous-ligne, mot de la colonne Ergebnis)
+   gardaient l ardoise du theme clair : ils prennent celle de la nuit. */
+[data-theme=dark] .ki-kat b,[data-theme=dark] .ki-wirkt-ic,[data-theme=dark] .ki-betrag{color:#D8DFE9}
+[data-theme=dark] .ki-kopf,[data-theme=dark] .ki-kat-sub,[data-theme=dark] .ki-zeile>[data-lbl]:before,[data-theme=dark] .ki-wirkt,[data-theme=dark] .ki-wirkt-t{color:#93A0AF}
 [data-theme=dark] .wchip.gold{background:#26221A;color:#D4BC85}
 .kf-saldozeile-n{flex:1;min-width:140px}
 .kf-saldozeile .kf-bew-b{font-size:var(--fs-lg)}
@@ -3245,6 +3274,23 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .mat-verf .mat-qr-karte{background:#171D26;border-color:#4A3A1E}
 [data-theme=dark] .mat-verf .mat-qr-karte .qr-wrap{background:#fff;border-color:#8E7135}
 /* ---- Cartes de suivi (Rückgaben/Vorschläge/Bericht) : relief + titres serif ---- */
+/* 06.09 (02 h 50) — WILFRID : « a Material › Verlauf il faut arranger les ecritures, et storniert ne se voit pas bien ».
+   Le journal des mouvements (.mv-journal) : une ligne annulee se lit comme annulee — bande rouge, article barre,
+   texte en retrait — et son jeton vit dans la colonne AKTION, la ou l oeil lit le geste ; la colonne Dokumentation
+   s ordonne en trois lignes (etat et notiz / auteur / jetons) au lieu d une seule ligne qui court. */
+.mv-journal tr.storniert td{color:${C.slate}}
+.mv-journal tr.storniert td.b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:${C.red}}
+.mv-journal tr.storniert td:first-child{box-shadow:inset 4px 0 0 ${C.red}}
+.mv-journal tr.fehlgeschlagen td:first-child{box-shadow:inset 4px 0 0 ${C.amber}}
+.mv-journal .mv-storno{margin-left:6px;font-size:var(--fs-xs);padding:3px 9px;background:${C.red};color:#fff;vertical-align:middle;white-space:nowrap}
+.mv-journal .mv-fehl{margin-left:6px;font-size:var(--fs-xs);padding:3px 9px;vertical-align:middle;white-space:nowrap}
+.mv-journal .mv-doku{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mv-journal .mv-doku-meta{color:${C.slate};font-size:var(--fs-xs)}
+.mv-journal .mv-doku-chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mv-journal .mv-doku-chips:empty{display:none}
+.mv-journal .mv-doku-chips .wchip{margin-left:0!important}
+[data-theme=dark] .mv-journal tr.storniert td{color:#9AA6B4}
+[data-theme=dark] .mv-journal .mv-doku-meta{color:#9AA6B4}
 .mat-verf .kf-liste .kf-item{border-radius:15px;box-shadow:0 4px 14px rgba(26,39,56,.06);
   transition:transform .15s,box-shadow .18s}
 .mat-verf .kf-liste .kf-item:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(26,39,56,.10)}
@@ -3353,6 +3399,14 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* Vorschlag : aucun cadre ni action ne peut sortir de l'ecran, sur desktop ou mobile. */
 .mat-vorschlag-card{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+/* 06.09 (03 h 05) — WILFRID : « a Vorschlag il faut retravailler les textes ». Les faits en grille, la phrase dessous. */
+.mat-vorschlag-card .mv-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 14px;margin:2px 0 0}
+.mat-vorschlag-card .mv-fakt{min-width:0}
+.mat-vorschlag-card .mv-fakt dt{font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase}
+.mat-vorschlag-card .mv-fakt dd{margin:0;font-size:var(--fs-md);font-weight:700;color:${C.ink};overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mat-vorschlag-card .mv-detail{font-size:var(--fs-sm);color:${C.body};margin-top:2px;font-style:normal}
+[data-theme=dark] .mat-vorschlag-card .mv-fakt dd{color:#E4EAF2}
+[data-theme=dark] .mat-vorschlag-card .mv-fakt dt{color:#9AA6B4}
 .mat-vorschlag-card>*{min-width:0;max-width:100%}.mat-vorschlag-card .kf-item-g{overflow-wrap:anywhere}
 .mat-vorschlag-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
 .mat-vorschlag-actions>*{max-width:100%}.mat-vorschlag-reject{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:7px;align-items:center;flex:1 1 520px;min-width:0;max-width:100%}
@@ -4141,7 +4195,17 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .kos-zuord{overflow-wrap:anywhere;min-width:14ch}
 .kos-datum{white-space:nowrap;font-variant-numeric:tabular-nums}
 .kos-tab-akt{display:flex;gap:6px;justify-content:flex-end}
-.tbl tfoot tr.kos-sum td{border-top:2px solid ${C.prim};border-bottom:none;font-weight:800;background:${C.skyPale}}
+/* 06.09.2026 (ordre de Wilfrid, 03 h 35) — LE PIED METTAIT TOUT EN 800. Le mot
+   « Gesamt », le compte des lignes et le montant pesaient le meme poids : trois
+   rangs, une seule graisse. Le poids revient a .b — le mot et l argent — et le
+   compte redescend au corps de texte.
+   06.09 (agent Klaerung) : les deux accents graves inverses qui entouraient
+   .b fermaient le template literal de la feuille — styles.js cessait d etre
+   du JavaScript et TOUS les bancs de design tombaient d un coup. C est la
+   regle que design.kein-backtick-in-styles.test.js nomme : ici, et ici seul,
+   on cite un selecteur SANS accent grave inverse. */
+.tbl tfoot tr.kos-sum td{border-top:2px solid ${C.prim};border-bottom:none;background:${C.skyPale}}
+.tbl tfoot tr.kos-sum td.fns{font-weight:400}
 [data-theme=dark] .tbl tfoot tr.kos-sum td{background:#1B222D}
 /* Verlauf — wer hat was getan : filtres etiquetes en rangee, horodatage en colonne fixe, acteur en puce, jours groupes */
 .vlf-filter{align-items:flex-end}
@@ -6967,6 +7031,88 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin lohn — premium 05.09 ---- */
 
+/* ===================================================================
+   06.09.2026 (03 h 20) · WILFRID — L ONGLET KLAERUNG SE LIT COMME UNE FICHE.
+   -------------------------------------------------------------------
+   ORDRE : « l onglet Klaerung dans Lohn doit etre mieux designe — les
+   textes, etc. »
+   CE QUI ETAIT LA : un en-tete ou le numero du cas, le nom, le statut et
+   l horodatage se disputaient une seule ligne ; des faits en pastilles
+   rondes (.uk-fakten) ou le MOTIF — une phrase entiere — passait pour un
+   jeton ; un dialogue de trois lignes sans auteur nomme ni heure lisible ;
+   des rangees d actions posees au style en ligne, alignees a gauche.
+   CE QUE CE BLOC POSE : l en-tete (numero en chasse fixe, nom, mois,
+   statut), la grille de faits — MEME grammaire que la carte Vorschlag du
+   Material : etiquette petite en capitales, valeur forte —, le fil de
+   messages dates et signes, les gestes alignes a droite et au pouce.
+   RIEN N EST RENOMME : .klr-zeit et .klr-dialog (frage / antwort / fertig)
+   gardent leur nom et leurs couleurs ; on AJOUTE autour, sous l ancrage
+   .lohn-klr, qui n existe que sur cet onglet.
+   =================================================================== */
+.lohn-klr .klr-leiste{margin-top:var(--sp-2)}
+.lohn-klr .klr-sperre,.lohn-klr .klr-kandidaten,.lohn-klr .klr-neu,
+.lohn-klr .klr-leer{margin-top:var(--sp-3)}
+.lohn-klr .klr-neu-g{margin-top:var(--sp-2)}
+.lohn-klr .klr-kandidat{align-items:center;gap:var(--sp-2)}
+
+/* — LA FICHE. Le filet de gauche reste celui de la maison : le statut se dit
+     UNE fois, dans son jeton, et pas une deuxieme en couleur de bordure. — */
+.lohn-klr .klr-fall{padding:var(--sp-3) var(--sp-4)}
+.lohn-klr .klr-kopf{align-items:baseline;gap:var(--sp-1) var(--sp-2)}
+/* Le numero se dit au telephone : chasse fixe, chiffres alignes, jamais coupe. */
+.lohn-klr .klr-nr{font-family:var(--jf-mono);font-size:var(--fs-sm);font-weight:700;
+ font-variant-numeric:tabular-nums;color:${C.slate};background:${C.lineSoft};
+ border:var(--bd-soft);border-radius:var(--r-s);padding:2px var(--sp-2);white-space:nowrap}
+.lohn-klr .klr-monat{font-size:var(--fs-sm);color:${C.slate};font-variant-numeric:tabular-nums}
+[data-theme=dark] .lohn-klr .klr-nr{background:#1B222D;border-color:#303C4C;color:#B6C0CC}
+[data-theme=dark] .lohn-klr .klr-monat{color:#9AA6B4}
+
+/* — LES FAITS, dans la langue de la carte Vorschlag (.mv-fakten / .mv-fakt). — */
+.lohn-klr .klr-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:var(--sp-2) var(--sp-4);margin:var(--sp-3) 0 0}
+.lohn-klr .mv-fakt{min-width:0}
+.lohn-klr .mv-fakt dt{font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase}
+.lohn-klr .mv-fakt dd{margin:0;font-size:var(--fs-md);font-weight:700;color:${C.ink};
+ overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+/* Le motif est une PHRASE, pas une valeur : toute la largeur, poids de lecture. */
+.lohn-klr .klr-fakt-breit{grid-column:1/-1}
+.lohn-klr .klr-fakt-breit dd{font-weight:600;line-height:1.5;font-variant-numeric:normal}
+[data-theme=dark] .lohn-klr .mv-fakt dt{color:#9AA6B4}
+[data-theme=dark] .lohn-klr .mv-fakt dd{color:#E4EAF2}
+
+/* — LE FIL : trois voix, chacune datee et signee, jamais un paragraphe qui
+     court. Le fond et le lisere restent ceux de .klr-dialog. — */
+.lohn-klr .klr-faden{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-3)}
+.lohn-klr .klr-msg{margin-top:0;padding:var(--sp-2) var(--sp-3)}
+.lohn-klr .klr-msg-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2)}
+.lohn-klr .klr-msg-k b{font-size:var(--fs-sm)}
+.lohn-klr .klr-msg-t{margin-top:2px;font-size:var(--fs-md);line-height:1.55;
+ color:${C.body};overflow-wrap:anywhere}
+/* LA VOIX QUI ANNULE — un cas ecarte, une decision reprise. Meme idee que la
+   ligne stornee du journal du Material : gris, pas rouge ; ce n est pas une
+   alerte, c est un fait reste au dossier. */
+.lohn-klr .klr-storno{background:${C.lineSoft};border-left:3px solid ${C.slate2}}
+[data-theme=dark] .lohn-klr .klr-msg-t{color:#B6C0CC}
+[data-theme=dark] .lohn-klr .klr-storno{background:#1B222D;border-left-color:#4A5666}
+
+/* — CE QU ON ATTEND, ET DE QUI : une ligne a part, pas un bouton grise. — */
+.lohn-klr .klr-warte{margin-top:var(--sp-3)}
+
+/* — LES GESTES : a droite, detaches du fil, et le champ d un geste ouvert
+     prend la largeur qui reste au lieu d ecraser ses boutons. — */
+.lohn-klr .klr-akt{margin-top:var(--sp-3);flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
+.lohn-klr .klr-form{flex:1 1 260px;min-width:0;margin:0}
+@media(max-width:820px){
+ .lohn-klr .klr-akt>.btn-mini,.lohn-klr .klr-akt>.linkbtn{min-height:var(--tap)}
+}
+@media(max-width:640px){
+ .lohn-klr .klr-akt{justify-content:flex-start}
+ .lohn-klr .klr-akt>.btn-mini,.lohn-klr .klr-akt>.linkbtn{flex:1 1 auto;justify-content:center}
+ .lohn-klr .klr-fakten{grid-template-columns:1fr}
+ .lohn-klr .klr-form{flex:1 1 100%}
+}
+/* ---- fin Klaerung — 06.09 ---- */
+
 /* ============================================================
    VERIFICATEUR — 05.09.2026, RELIQUATS DE LA LOI DU POUCE (L2).
    Balayage de TOUS les @media(max-width:<=820px) de la feuille, regle par
@@ -7051,5 +7197,201 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    DEJA — aucun texte neuf, donc rien a traduire. */
 @media(max-width:620px){
  .wm-warn::after{content:" " attr(title);font-size:var(--fs-3xs);font-weight:800}
+}
+
+/* ============================================================
+   VERLAUF — WER HAT WAS GETAN : LE TEXTE ET LA POLICE DE LA LIGNE.
+   Ordre de Wilfrid, 06.09.2026 (03 h 40) : « retravaille le texte, la
+   police ». Ce bloc ferme la feuille pour ce territoire ; il gagne sur les
+   deux passages qui le precedent — le bloc d origine du n°99 et la vague
+   premium du 05.09 — sans effacer une seule de leurs lignes.
+
+   CE QUI CLOCHAIT, LU DANS LA FEUILLE :
+    · TROIS TAILLES SE DISPUTAIENT UNE MEME LIGNE. L acte en --fs-md,
+      l heure et la puce en --fs-xs, la puce de personne en --fs-xxs :
+      rien ne disait laquelle etait LA ligne. Une colonne de cent
+      cinquante entrees se descend a l oeil, et un oeil ne descend qu une
+      taille. Une seule desormais — --fs-sm pour la ligne, --fs-xs pour ce
+      qui la commente, --fs-xxs pour les puces.
+    · L HEURE CRIAIT (800), L ACTE CHUCHOTAIT (700). L horodatage situe,
+      il n annonce pas ; le verbe est le seul mot fort de la ligne. 600
+      lui suffit — au-dela, quinze lignes de suite se lisent comme quinze
+      titres, et plus rien ne ressort.
+    · DEUX INTERLETTRAGES restaient dans ce territoire (.vlf-akt, .1px ;
+      .vlf-korrigiert, .2px). Ils sont retires a la source, plus haut.
+    · AUCUNE ALTERNANCE. Cent cinquante fonds blancs identiques ne se
+      suivent pas du regard : l oeil saute d une ligne, ou en relit une.
+
+   LA STRUCTURE FIXE, dans l ordre exact ou elle se lit :
+     heure (mono, chiffres tabulaires) · domaine (puce) · ACTE (600)
+     puis   qui (le NOM, l adresse dessous en petit) · cible · avant → apres.
+   ============================================================ */
+
+/* — 1 · UNE SEULE FAMILLE, UNE SEULE TAILLE, UN SEUL INTERLIGNE. — */
+.vlf-liste .vlf-e{font-family:var(--jf);font-size:var(--fs-sm);line-height:1.4;
+ font-variant-numeric:tabular-nums}
+
+/* — 2 · L HEURE. Chasse fixe et chiffres tabulaires : les deux points de
+     toutes les lignes tombent l un sous l autre, et la colonne se descend
+     comme une regle. Meme poids que le reste — elle situe, elle n annonce
+     pas. C.slate2 lui etait interdit (regle 13 : 3,0:1 sur blanc). — */
+.vlf-liste .vlf-zeit{font-family:var(--jf-mono);font-size:var(--fs-sm);
+ font-weight:400;color:${C.slate};font-variant-numeric:tabular-nums}
+
+/* — 3 · L ACTE — le seul mot fort. Le libelle vient de AKTION_LABEL par
+     tt() (K-1676) : jamais le code brut. — */
+.vlf-liste .vlf-akt{font-size:var(--fs-sm);font-weight:600;line-height:1.4;color:${C.ink}}
+
+/* — 4 · LES PUCES disent un classement, pas une phrase : la plus petite
+     taille de l echelle, le poids qui les tient sans les faire crier, et
+     aucun interlettrage (.wchip en pose un pour tout le reste de l app). — */
+.vlf-liste .vlf-dom{font-size:var(--fs-xxs);font-weight:700}
+.vlf-liste .kf-chip,.vlf-liste .wchip{font-size:var(--fs-xxs);letter-spacing:0}
+/* La puce de la PERSONNE, elle, ne porte pas une etiquette mais un CONTENU :
+   un nom d homme. Elle descend de 900 a la graisse normale, et le nom seul
+   ressort — comme la carte Vorschlag du material : etiquette petite, valeur
+   forte, le reste en texte normal. */
+.vlf-liste .kf-chip{font-weight:400}
+
+/* — 5 · LA SECONDE LIGNE — qui · cible · avant → apres. C est le petit
+     texte : il commente l acte, il ne le double pas. — */
+.vlf-liste .vlf-e-m{font-size:var(--fs-xs);line-height:1.4;align-items:baseline;
+ gap:var(--sp-1) var(--sp-3);margin-top:var(--sp-1)}
+.vlf-liste .vlf-e-m .vlf-ref{margin-top:0;font-size:var(--fs-xs);line-height:1.4;
+ font-weight:400;min-width:0}
+.vlf-e-f{display:inline-flex;align-items:baseline;gap:var(--sp-2);min-width:0;
+ max-width:100%}
+
+/* — 6 · QUI : LE NOM D ABORD, L ADRESSE DESSOUS ET EN PETIT.
+     Le journal est append-only : d anciennes entrees portent une adresse
+     dans le champ akteur (banc n°128) : une ligne d audit nomme un homme. — */
+.vlf-wer-n{font-weight:600}
+/* L adresse recule par la TAILLE et la chasse, jamais par une opacite : a
+   9 px, .78 sur le beige de la puce tombe a 3,3:1 — sous la regle 13. Elle
+   garde donc l encre de la puce (5,1:1) et se distingue autrement. */
+.vlf-wer-m{font-family:var(--jf-mono);font-size:var(--fs-3xs);font-weight:400;
+ margin-left:5px;overflow-wrap:anywhere}
+
+/* — 7 · AVANT → APRES. Les deux bouts sont des DONNEES, pas de la prose :
+     chasse fixe, chiffres tabulaires. La fleche, elle, reste du texte. — */
+.vlf-liste .vlf-wandel{font-family:var(--jf-mono);font-size:var(--fs-xs);
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.vlf-liste .vlf-wandel b{font-weight:600}
+.vlf-liste .vlf-wandel em{font-family:var(--jf)}
+
+/* — 8 · LE RESTE DE LA CARTE suit la meme echelle : motif, consequences,
+     objets emportes, jours couverts, renvois de correction. Un seul corps
+     de texte dans toute la carte, un seul interligne. — */
+.vlf-liste .vlf-grund,.vlf-liste .vlf-folgen{font-size:var(--fs-xs);line-height:1.4;
+ margin-top:var(--sp-1)}
+.vlf-liste .vlf-folgen{font-weight:600}
+.vlf-liste .vlf-korrigiert,.vlf-liste .vlf-korrektur{font-size:var(--fs-xs);
+ font-weight:600}
+
+/* — 9 · UNE LIGNE SUR DEUX SE POSE SUR L IVOIRE DE LA MAISON. Le filet de
+     1 px reste : l alternance guide la descente, le filet borne la ligne.
+     L alternance repart a chaque intertitre de jour — c est voulu : le
+     premier evenement d un jour est toujours sur le fond clair. — */
+.vlf-liste .vlf-e:nth-child(even){background:${C.paper}}
+[data-theme=dark] .vlf-liste .vlf-e:nth-child(even){background:#171E29}
+[data-theme=dark] .vlf-liste .vlf-zeit{color:#9AA6B4}
+[data-theme=dark] .vlf-liste .vlf-akt{color:#E7EDF5}
+
+/* — 10 · L HEURE RESTE EN TETE JUSQU AU TELEPHONE. Le bloc de 760 px la
+     renvoyait en fin de ligne (order:9) : la structure fixe s inversait des
+     la tablette, et la colonne de temps disparaissait la ou on la cherche. — */
+@media(max-width:760px){
+ .vlf-liste .vlf-zeit{width:auto;flex-basis:auto;order:0}
+}
+
+/* — 11 · SOUS 640 px, LA LIGNE DEVIENT UNE CARTE. Chaque fait prend sa
+     ligne ; les deux faits qui perdent leur colonne — l heure et l acte —
+     disent leur nom avec la grammaire data-l deja posee par la maison, et
+     le reste s aligne sous eux. Les puces se nomment toutes seules (📦, 👤)
+     et la fleche aussi : on ne leur colle pas d etiquette de plus. — */
+@media(max-width:640px){
+ .vlf-liste .vlf-e-h,.vlf-liste .vlf-e-m{display:grid;justify-items:start;
+  gap:var(--sp-1);align-items:baseline}
+ .vlf-liste .vlf-e-h>*,.vlf-liste .vlf-e-m>*{max-width:100%;min-width:0}
+ .vlf-liste .vlf-e [data-l]{display:flex;align-items:baseline;gap:var(--sp-2);width:100%}
+ /* 88 px : la colonne tient le plus long des six libelles (« MODIFICATION »
+    en francais, « DEGISIKLIK » en turc) a 10 px. Et si une langue future
+    depasse, l etiquette passe a la ligne DANS sa colonne au lieu de pousser
+    la valeur hors de l ecran. */
+ .vlf-liste .vlf-e [data-l]:before{content:attr(data-l);flex:0 0 88px;
+  color:${C.slate};font-size:var(--fs-xxs);font-weight:700;
+  text-transform:uppercase;line-height:1.4;overflow-wrap:anywhere}
+ /* Ce qui n a pas d etiquette s aligne sur la colonne des valeurs. */
+ .vlf-liste .vlf-e-h>.vlf-dom,.vlf-liste .vlf-e-h>.wchip,
+ .vlf-liste .vlf-e-m>*:not([data-l]){margin-left:calc(88px + var(--sp-2))}
+ [data-theme=dark] .vlf-liste .vlf-e [data-l]:before{color:#93A0AF}
+}
+
+/* ============================================================
+   06.09.2026 · ORDRE DE WILFRID (03 h 15) — « l onglet Praesenz doit
+   egalement etre mieux formate ».
+
+   CE QUI ETAIT MESURE. La regle .pkx-row declarait QUATRE pistes de grille
+   (minmax(180px,1.4fr) auto auto auto) pour SIX contenus, dont deux
+   CONDITIONNELS : la difference n existe qu avec quatre heures saisies, le
+   motif qu avec une absence qualifiee. Une ligne rendait donc 4, 5 ou 6
+   enfants dans 4 pistes — les surnumeraires repartaient a la ligne, et d une
+   personne a l autre le meme fait ne tombait jamais sous la meme colonne.
+   Le motif, la seule phrase qui distingue « Krank (AU) » de
+   « unentschuldigt », finissait en queue de ligne, derriere les boutons.
+
+   LA FORME EST CELLE DU JOURNAL DU MATERIAL (.mv-journal) : un en-tete qui
+   NOMME les six colonnes, une cellule par fait — toujours presente, un tiret
+   quand le fait manque — l absent marque d une bande et d un retrait, et sous
+   640 px chaque cellule reprend son etiquette (data-l), la grammaire deja
+   posee par la maison.
+
+   .pkx-row.pk-zeile et non .pkx-row seul : la feuille porte plus haut un
+   @media(max-width:820px) qui ramene .pkx-row a une colonne, et deux
+   regles de meme poids se departagent par l ordre du fichier. La classe
+   doublee gagne partout, quel que soit l endroit ou ce bloc atterrit.
+   ============================================================ */
+.pk-kopf,.pkx-row.pk-zeile{
+ grid-template-columns:minmax(132px,1.7fr) minmax(88px,.8fr) minmax(112px,1fr)
+  minmax(72px,.55fr) minmax(128px,1.15fr) auto;
+ gap:var(--sp-2) var(--sp-4)}
+.pk-kopf{display:grid;align-items:end;margin-top:var(--sp-1);
+ padding:0 var(--sp-1) var(--sp-1);border-bottom:2px solid ${C.prim}}
+.pk-kopf>span{font-size:var(--fs-xxs);font-weight:800;text-transform:uppercase;color:${C.slate}}
+.pkx-row.pk-zeile{align-items:center;padding:var(--sp-2) var(--sp-1)}
+/* Le filet de l en-tete suffit : la premiere ligne ne redouble pas le trait. */
+.pk-kopf+.pkx-row.pk-zeile{border-top:0}
+.pk-z{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2)}
+/* Les chiffres qui s alignent le sont : Soll, Ist et la difference en tabulaire. */
+.pk-soll,.pk-real,.pk-diff,.pk-diff .wchip{font-variant-numeric:tabular-nums}
+.pk-leer{color:${C.slate2}}
+.pk-status-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+/* Le motif ne court pas sur trois lignes : deux au plus, la suite en infobulle. */
+.pk-grund{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+ overflow:hidden;line-height:1.35;max-width:100%;overflow-wrap:anywhere;color:${C.slate}}
+.pk-geste{justify-content:flex-end}
+/* LA MARQUE DE L ABSENT — bande a gauche et retrait, le geste exact de la
+   ligne annulee du journal du material. */
+.pkx-row.pk-fehlt{background:${C.redSoft};border-radius:var(--r-s);
+ box-shadow:inset 3px 0 0 ${C.red};padding-left:var(--sp-3)}
+[data-theme=dark] .pk-kopf{border-bottom-color:#6E5628}
+[data-theme=dark] .pk-kopf>span{color:#96A2B2}
+[data-theme=dark] .pk-grund{color:#9AA6B4}
+[data-theme=dark] .pk-leer{color:#6C7889}
+[data-theme=dark] .pkx-row.pk-fehlt{background:#2C1A1A;box-shadow:inset 3px 0 0 #E39A96}
+/* Sous 640 px la ligne se stacke : l en-tete disparait, chaque cellule reprend
+   son etiquette par data-l, et le doigt garde ses 44 px. */
+@media(max-width:640px){
+ .pk-kopf{display:none}
+ .pkx-row.pk-zeile{grid-template-columns:1fr;gap:var(--sp-1);padding:var(--sp-3) var(--sp-2)}
+ .pkx-row.pk-zeile>[data-l]{display:flex;align-items:flex-start;gap:var(--sp-2)}
+ .pkx-row.pk-zeile>[data-l]:before{content:attr(data-l);flex:0 0 38%;max-width:130px;
+  padding-top:3px;font-size:var(--fs-xxs);font-weight:800;
+  text-transform:uppercase;color:${C.slate}}
+ .pkx-row.pk-zeile>[data-l]>*{min-width:0}
+ .pk-geste{justify-content:flex-start}
+ .pk-geste .anw-btns{flex:1 1 auto}
+ .pk-geste .anw{flex:1 1 auto;min-height:var(--tap)}
+ [data-theme=dark] .pkx-row.pk-zeile>[data-l]:before{color:#96A2B2}
 }
 `;

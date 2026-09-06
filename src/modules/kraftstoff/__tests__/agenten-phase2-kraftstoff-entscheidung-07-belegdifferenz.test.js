@@ -187,11 +187,18 @@ describe("n°7 · L'ÉCRAN — la section montre, elle ne réclame pas", () => {
     expect(src).toContain("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO");
     // La clause qui compte : aucun bouton de cette section n'appelle une
     // porte d'écriture. On mesure le BLOC de la section, pas le fichier.
-    const von = src.indexOf("BELEGDIFFERENZEN");
-    const bis = src.indexOf("OFFENE RÜCKZAHLUNGEN");
+    //
+    // 06.09.2026 (K032) — L'ANCRE ÉTAIT DE LA PROSE, ET LA PROSE A MENTI.
+    // `von`/`bis` cherchaient les deux TITRES en toutes lettres : un simple
+    // commentaire nommant la section voisine renversait l'ordre et faisait
+    // tomber le banc sur un fichier pourtant sain. On vise désormais
+    // l'ÉLÉMENT — l'ancre `data-testid` de la section, puis la balise
+    // `<section` suivante — que nulle phrase ne peut déplacer.
+    const von = src.indexOf('data-testid="kf-belegdifferenzen"');
+    expect(von, "la section existe, et porte son ancre").toBeGreaterThan(0);
+    const bis = src.indexOf("<section", von);
     const block = src.slice(von, bis);
-    expect(von, "la section existe").toBeGreaterThan(0);
-    expect(bis, "et vient AVANT les Rückzahlungen ouvertes").toBeGreaterThan(von);
+    expect(bis, "et elle se referme avant la section suivante").toBeGreaterThan(von);
     expect(block, "aucun bouton : rien à réclamer une seconde fois").not.toContain("<button");
     expect(block).not.toContain("rueckzahlungAnfordern");
     expect(block).not.toContain("lohnabzugVorschlagen");

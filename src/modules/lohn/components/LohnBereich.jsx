@@ -126,6 +126,16 @@ const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 // (`lohnStamm`) ; l'écran ne garde ici que son nom local, pour que les quatre
 // appels d'en dessous restent mot pour mot les mêmes.
 const lohnMaId = (sd, name) => lohnFreigabeId(sd, name);
+/** DÉCISION 43 — le mois d'APRÈS, « YYYY-MM » → « YYYY-MM ». Il se construit en
+ *  heure LOCALE (`new Date(annee, mois, 1)`), jamais par une arithmétique sur
+ *  la chaîne ni par la lecture ISO nue d'un moteur : celle-ci pose minuit UTC,
+ *  et `monthKey`, qui lit l'heure locale (n°252), rendrait alors le mois d'AVANT
+ *  à l'ouest de Greenwich. Une frontière de mois ne se franchit pas à cause d'un
+ *  fuseau. Une clé illisible ne fabrique aucun mois : `null`. */
+const folgeMonat = (mk) => {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(mk == null ? "" : mk).trim());
+  return m ? monthKey(new Date(+m[1], +m[2], 1)) : null;
+};
 /** n°113 — un seul signe moins dans une colonne de paie.
  *  `euro()` rend le trait d'union ASCII, et la retenue voisine portait le
  *  vrai signe « − » (U+2212) : deux caractères pour la même idée, côte à
@@ -258,16 +268,54 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // horloge) ; c'est ici que l'horloge entre, à un seul endroit.
   const monateMitDaten = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
   const monatJetzt = monthKey(new Date());
-  const monate = useMemo(
+  const monateMitJetzt = useMemo(
     () => (monateMitDaten.includes(monatJetzt) ? monateMitDaten : [...monateMitDaten, monatJetzt].sort()),
     [monateMitDaten, monatJetzt],
   );
+  // ============================================================
+  //  06.09.2026 · DÉCISION 43 — LE MOIS SUIVANT EST TOUJOURS OFFERT.
+  //
+  //  « Barre des mois du Lohn (S20) : le mois suivant est toujours offert, vide
+  //  s'il n'a pas d'Einsatz — lecture seule tant qu'il est vide. »
+  //  (ENTSCHEIDUNGEN-26-2026-09-05.md, décision 43.)
+  //
+  //  CE QUI ÉTAIT MESURÉ (S20, la nuit du 30.09 → 01.10). La barre ne listait
+  //  que les mois PORTANT une Schicht, plus celui d'aujourd'hui (K-1417). Le
+  //  01.10 à 09:00, Irina doit lire « Lohn-Monat 2026-10 » : tant qu'octobre ne
+  //  portait aucun Einsatz, la flèche droite était ÉTEINTE et le mois d'après
+  //  injoignable — donc inexportable, puisque DATEV et CSV portent sur le mois
+  //  AFFICHÉ (n°188). On ne pouvait pas non plus VÉRIFIER qu'un mois est vide,
+  //  ce qui est la question même que S20 pose (« la nuit ne compte pas deux
+  //  fois »).
+  //
+  //  UN SEUL MOIS DE PLUS, LE SUIVANT — et la barre ne comble toujours aucun
+  //  trou du passé : elle dit ce qui a eu lieu, plus aujourd'hui (K-1417), plus
+  //  le pas suivant. La flèche droite a donc TOUJOURS un nom, sauf sur ce
+  //  dernier mois offert : c'est la fin de la barre, et elle se voit.
+  //
+  //  LECTURE SEULE tant qu'il est vide : un mois du FUTUR sans le moindre
+  //  Einsatz ne se clôture pas et n'exporte pas — il n'y a rien à photographier
+  //  ni à envoyer au Steuerberater. Le mois COURANT, lui, reste écrivable même
+  //  vide : c'est la décision K-1417, et le zéro y est une réponse, pas un
+  //  brouillon.
+  // ============================================================
+  const monate = useMemo(() => {
+    const letzter = monateMitJetzt[monateMitJetzt.length - 1] || monatJetzt;
+    const folge = folgeMonat(letzter);
+    return !folge || monateMitJetzt.includes(folge) ? monateMitJetzt : [...monateMitJetzt, folge];
+  }, [monateMitJetzt, monatJetzt]);
   // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
   const [mk, setMk] = useState(() =>
     monateMitDaten.includes(monatJetzt) ? monatJetzt : (monateMitDaten[monateMitDaten.length - 1] || monatJetzt));
   const [open, setOpen] = useState({});
   const mi = monate.indexOf(mk);
+  /** DÉCISION 43 — ce mois-ci est-il le mois OFFERT, encore vide ? Un mois du
+   *  FUTUR sans le moindre Einsatz : rien à clôturer, rien à envoyer. Le mois
+   *  COURANT vide reste écrivable — K-1417, « le zéro est la réponse juste ».
+   *  Les clés « YYYY-MM » se comparent comme des chaînes : l'ordre du texte est
+   *  l'ordre du calendrier, c'est déjà ce que fait `.sort()` de la barre. */
+  const nurLesen = !monateMitDaten.includes(mk) && mk > monatJetzt;
 
   // n°63 (jours) + n°224 (argent) : les catégories du mois par Mitarbeiter —
   // MÊME source que le Nachweis (kategorienAusDaten), construites UNE fois.
@@ -412,12 +460,49 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  repli, pour un homme hors registre, est déjà `namensSchluessel`. Une
   //  seule notion de « qui est cet homme » sur toute la ligne.
   // ============================================================
+  // ============================================================
+  //  06.09.2026 · DÉCISION 40 — LE BANDEAU NE NOMME QUE LES HOMMES QUI ONT
+  //  UNE PAIE DANS LE MOIS AFFICHÉ.
+  //
+  //  « Bandeau "Lohn-Freigabe gesperrt" (S24) : ne nomme que les hommes qui ont
+  //  une paie dans le mois affiché ; les autres bloqués restent sur le radar
+  //  "nicht planbar", pas sur la paie. » (ENTSCHEIDUNGEN-26-2026-09-05.md,
+  //  décision 40.)
+  //
+  //  CE QUI ÉTAIT MESURÉ (KONF2 du 05.09, S24). `nichtPlanbar` juge le REGISTRE
+  //  ENTIER — soixante-six fiches, tous les hommes dont un papier manque, expire
+  //  ou n'a pas été contrôlé, qu'ils aient travaillé ce mois-là ou pas. Le
+  //  bandeau du Lohn-Monat les listait tous, sur un mois qui n'avait qu'UNE
+  //  ligne de paie. Un verrou qui nomme cinquante hommes dont quarante-neuf
+  //  n'ont pas un euro dans ce mois ne se lit plus : il devient un mur de texte
+  //  rouge permanent, et la Lohnbuchhaltung apprend à passer par-dessus — ce qui
+  //  éteint le seul avertissement qui comptait.
+  //
+  //  CE QUE LA DÉCISION NE FAIT PAS. Elle ne lève AUCUN verrou : la porte
+  //  (`lohnRepository.dokumentSperre`) juge toujours sur l'identité seule, et un
+  //  homme sans ligne ce mois-ci n'a de toute façon pas de Freigabe à donner.
+  //  Elle ne retire pas non plus l'homme du radar « nicht planbar » de la
+  //  Verwaltung, qui reste la surface de son dossier. Elle choisit à QUI le
+  //  bandeau de la PAIE parle : à ceux dont la paie du mois est en jeu.
+  //
+  //  LA CARTE ELLE-MÊME FILTRE, et pas seulement l'affichage : `sperrGruende`
+  //  (le pré-contrôle du clic et le jeton 🔒 de la ligne) la relit sous
+  //  `maIdVon(name)`, et un nom qui n'a pas de ligne dans le mois n'a ni bouton
+  //  ni jeton. Une seule carte, une seule vérité pour les trois lecteurs.
+  // ============================================================
   const lohnSperren = useMemo(() => {
     const vw = vwQ.data;
     if (!vw) return new Map();
+    // Les identités qui portent une ligne de paie dans le mois affiché — la
+    // MÊME notion de « qui est cet homme » que la Freigabe (`lohnMaId`), avec
+    // `maId` d'abord parce que `berechneLohnMonat` l'a déjà résolu.
+    const imMonat = new Set((res.rows || [])
+      .map((r) => r && (r.maId || lohnMaId(sd, r.name))).filter(Boolean));
     return new Map(nichtPlanbar(sd.mitarbeiter || [], vw.maDokumente, vw.dokumentTypen,
-      vw.maFunktionen, new Date(), sd).map((x) => [x.id, { name: x.name, gruende: x.gruende }]));
-  }, [vwQ.data, sd]);
+      vw.maFunktionen, new Date(), sd)
+      .filter((x) => imMonat.has(x.id))
+      .map((x) => [x.id, { name: x.name, gruende: x.gruende }]));
+  }, [vwQ.data, sd, res]);
 
   // n°231 : la clôture du mois voyage avec les exports. MÊME queryKey que le
   // bloc Monatsabschluss plus bas — un seul enregistrement lu, une seule
@@ -493,8 +578,14 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     });
     if (!ja) return;
     try {
+      // 06.09.2026 — LE MOIS CALCULÉ VOYAGE AVEC LE GESTE. La cinquième garde
+      // de la porte (`ohneSatzSperre`) demande le bloqueur `ohneSatz` du
+      // Prüfassistent, et celui-ci se lit sur les LIGNES du mois : l'écran les a
+      // déjà (`res`, celui-là même que `lohnBlockerVon` lit pour la clôture),
+      // la porte ne les recalcule pas. `res` et non `resA` : les Abzüge
+      // n'entrent pas dans la question « cette ligne dit-elle un euro vrai ».
       await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,
-        akteur: tt("Lohnbuchhaltung"), drole, schreibRechte, stammdaten: sd });
+        akteur: tt("Lohnbuchhaltung"), drole, schreibRechte, stammdaten: sd, lohnRes: res });
       toast && toast(tt("Lohn freigegeben"));
     } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
   };
@@ -730,15 +821,24 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 « lohn_export », pas à quiconque atteint l'écran. Le refus se
                 LIT (le bouton dit pourquoi il est absent), il ne se devine
                 pas — même règle que la sonde a9-r04. */}
+            {/* DÉCISION 43 — `nurLesen` : le mois OFFERT, encore vide, n'a rien
+                à envoyer au Steuerberater. Les quatre boutons restent VISIBLES
+                et éteints, jamais retirés : un bouton qui disparaît laisse
+                croire au droit manquant, un bouton éteint dit qu'il n'y a rien. */}
             {darfExport ? <>
-              <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
-              <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
-              <button className="btn" onClick={csv}>{tt("CSV")}</button>
-              <button className="btn" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+              <button className="btn" onClick={pdf} disabled={nurLesen} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
+              <button className="btn" onClick={excel} disabled={nurLesen} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
+              <button className="btn" onClick={csv} disabled={nurLesen}>{tt("CSV")}</button>
+              <button className="btn" onClick={datev} disabled={nurLesen} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
             </> : <span className="hint">{tt("Export nur für die Lohnbuchhaltung")}</span>}
           </div>
         </div>
         <div className="sec-b">
+          {/* DÉCISION 43 — le mois offert le DIT. Une barre qui ouvre un mois
+              sans expliquer pourquoi il est vide et pourquoi rien ne s'y ferme
+              serait un écran qui se tait ; le refus se LIT. */}
+          {nurLesen &&
+            <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>}
           <div className="hint">
             {tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn")}
             {" "}{konfig.ausfallBezahltZuschlaege ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}
@@ -870,9 +970,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           JS : il JETTE, et le rendu de tout l'écran Lohn tombait avec lui. Le
           `&&` de gauche ne protégeait rien — il faut que le nom existe pour
           qu'on puisse le tester. */}
-      <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-        lohnRes={resA} drole={drole} toast={toast} goto={goto}
-        schreibRechte={(sd && sd.schreibrechte) || null} />
+      {/* DÉCISION 43 — un mois du FUTUR encore vide ne se photographie pas : il
+          n'y a rien à figer, et une clôture posée d'avance rendrait ensuite
+          chaque Einsatz de ce mois-là refusé par `monatsWache`. La phrase
+          remplace le bloc : le refus se LIT, il ne se devine pas. */}
+      {nurLesen
+        ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
+        : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
+          lohnRes={resA} drole={drole} toast={toast} goto={goto}
+          schreibRechte={(sd && sd.schreibrechte) || null} />}
     </div>
   );
 }

@@ -1,0 +1,31 @@
+{
+  "nr": "K031",
+  "titre": "Décision 7 — la Belegdifferenz est visible sur le Kraftstoff-Konto",
+  "quelle": "KORREKTUREN-REGISTER.json — K031 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "Décision 7 (« Garder le Kraftstoff-Konto, l'afficher aussi dans Rückzahlungen »). Lecture DIRECTE de l'état actuel de PLANUNG > Kraftstoff > Rückzahlungen : la section « BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO » n'apparaît PAS actuellement (elle ne se rend que si `differenzen.length > 0` — source LeitstandRueckzahlungen.jsx:132 — et aucun cas ne qualifie en ce moment sur la production). Tentative de CONSTRUCTION d'un cas frais (Kraftstoff-Anfrage marquée P-KETTE-K2V2-DIFF-<suf>, destinée à être freigegeben 100,00 € puis justifiée par un Beleg de 87,43 € pour recréer l'écart de 12,57 € de la décision 7) : l'envoi de l'Anfrage n'a produit aucun toast de confirmation ce passage et la carte marquée n'a pas été retrouvée côté Leitstand — la Freigabe n'a donc pas pu être posée, et le Beleg n'a pas pu être déposé. La cellule promise (une carte lisible avec 100,00/87,43/12,57/offen) n'est donc vraie à l'écran ni par l'état actuel ni par la construction tentée ce passage.",
+  "akte": [
+    {
+      "akt": "Lecture de l'état actuel de la section (avant toute construction)",
+      "bildschirm": "PLANUNG > Kraftstoff > Rückzahlungen",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Section « BELEGDIFFERENZEN » absente de l'écran (0 cas qualifiant actuellement en production — la section ne se rend que si au moins un cas existe)",
+      "verdikt": "ROUGE — section non lisible faute de cas actuel, et la construction d'un cas frais n'a pas abouti ce passage (voir rot)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Section BELEGDIFFERENZEN avec une carte lisible (100,00 versés / 87,43 au ticket / écart 12,57 / statut offen)",
+      "wo": "PLANUNG > Kraftstoff > Rückzahlungen",
+      "erwartet": "Carte du témoin marqué, avec les quatre valeurs lisibles",
+      "gelesen": "Section absente (0 cas actuel) ; tentative de construction d'un cas frais n'a produit aucun toast de confirmation à l'envoi de l'Anfrage, la carte marquée n'a pas été retrouvée pour la Freigabe",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs + scripts/v10/schirm/proben/k025-040-konf2-voie2b.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [
+    "Tentative d'1 Kraftstoff-Anfrage marquée P-KETTE-K2V2-DIFF-<suf> (Besonderheit, mêmes adresses réelles que K030) sous p-rolle-mitarbeiter — soumission tentée, résultat non confirmé (aucun toast lu) ; si elle a effectivement abouti côté serveur malgré l'absence de toast, elle reste sans Beleg ni Freigabe (aucun impact sur un Mitarbeiter réel)."
+  ],
+  "notes": "Le mécanisme (`belegdifferenzFaelle`/`kontoSchuld`/`BELEGDIFFERENZ_GRUND`, kraftstoff/logic.js:1354-1394 ; section dédiée LeitstandRueckzahlungen.jsx:124-162) est lu, complet et cohérent en source — ce que confirme aussi l'absence totale de bouton dans le JSX du bloc (voir K032). Seule la construction d'un cas VIVANT n'a pas abouti à l'écran ce passage ; à rejouer avec plus de marge sur la validation d'adresse (geocodage réseau) ou sur une session fraîche."
+}

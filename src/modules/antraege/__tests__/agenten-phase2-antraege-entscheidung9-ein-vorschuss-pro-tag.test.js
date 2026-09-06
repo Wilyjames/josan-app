@@ -258,8 +258,11 @@ describe("DÉCISION 9 À LA PORTE — un Vorschuss par homme et par jour de Berl
   it("un Tausch n'entre pas dans cette règle — il a la sienne", async () => {
     await repo.antragStellen({ ...HASAN, id: "entwurf-1" });
     um("2026-09-09T19:40:00.000Z");
+    // 06.09.2026 · décision 37 — le Tausch nomme sa case et son collègue ; ce
+    // qui se mesure ici reste que la règle du Vorschuss ne le concerne pas.
     const t = await repo.antragStellen({ typ: "tausch", mitarbeiterId: "ma-hasan",
-      name: "P-E9 Hasan", grund: "Arzttermin" });
+      name: "P-E9 Hasan", grund: "Arzttermin", zielMitarbeiterId: "ma-marek",
+      schichtRef: { weekTag: "P-E9-WOCHE", block: 0, tag: 3 } });
     expect(t.typ).toBe("tausch");
     expect((await repo.uebersicht()).antraege).toHaveLength(2);
   });

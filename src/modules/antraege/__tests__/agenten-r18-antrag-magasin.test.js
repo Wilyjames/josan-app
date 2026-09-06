@@ -104,11 +104,16 @@ describe("R18 · A5 — l'échange avec soi-même", () => {
   // `logic.test.js` l.88-90 et n244 n'éprouvent que des Tausch SANS collègue,
   // et une régression aurait donc laissé le banc vert. La contre-épreuve
   // s'écrit ici, à côté du refus qu'elle borne.
+  // 06.09.2026 · décision 37 — la contre-épreuve garde son sens et gagne la
+  // case visée : depuis « Le dépôt exige Grund ET Schicht », un Tausch complet
+  // se dit avec ses trois champs, et c'est LUI qui doit toujours passer.
+  const REF_DO = { weekTag: "2026-W37", block: 0, tag: 3 };
   it("un Tausch qui nomme un AUTRE collègue passe toujours, et naît « kollege »", async () => {
     expect(antragFehler({ typ: "tausch", grund: "Arzttermin",
-      mitarbeiterId: "m1", zielMitarbeiterId: "m2" })).toBeNull();
+      mitarbeiterId: "m1", zielMitarbeiterId: "m2", schichtRef: { ...REF_DO } })).toBeNull();
     const a = await repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
-      typ: "tausch", zielMitarbeiterId: "m2", grund: "Arzttermin" });
+      typ: "tausch", zielMitarbeiterId: "m2", grund: "Arzttermin",
+      schichtRef: { ...REF_DO } });
     expect(a.status).toBe("kollege");
   });
 });

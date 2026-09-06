@@ -42,9 +42,16 @@ beforeEach(() => {
 });
 
 const cloches = (an) => GESENDET.filter((n) => n.an === an);
+// 06.09.2026 · décision 37 — « Le dépôt exige Grund ET Schicht ». Chaque
+// demande témoin nomme donc SA case, et une case à elle : une Schicht ne
+// porte qu'un échange ouvert (règle du 03.09), et deux témoins du même test
+// se refuseraient l'un l'autre pour une raison qui n'est pas celle qu'on
+// mesure ici.
+let refZaehler = 0;
+const naechsteRef = () => ({ weekTag: "P-A1-WOCHE", block: refZaehler++, tag: 3 });
 const tausch = (extra = {}) => repo.antragStellen({
   mitarbeiterId: ANNA, name: "Anna Muster", typ: "tausch",
-  zielMitarbeiterId: BODO, grund: "Arzttermin", ...extra });
+  zielMitarbeiterId: BODO, grund: "Arzttermin", schichtRef: naechsteRef(), ...extra });
 
 // ------------------------------------------------------------
 //  A1 — LES DROITS DU LIEU

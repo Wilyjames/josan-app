@@ -1,0 +1,31 @@
+{
+  "nr": "K036",
+  "titre": "S46 — la demande peut nommer sa voiture : le champ manque à l'écran",
+  "quelle": "KORREKTUREN-REGISTER.json — K036 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "`fahrzeugAnfrageStellen({…, fahrzeugId})` est bien étendu en repository (fuhrpark/repository.js:866, paramètre optionnel lu verbatim). Mais l'UNIQUE appelant réel de cette porte dans tout le dépôt (src/legacy/App.jsx:13288, hors tests) envoie `{maId, maName, grund}` SANS `fahrzeugId` — vérifié par recherche exhaustive du dépôt. Confirmé À L'ÉCRAN, deux fois : la boîte « Fahrzeug anfragen » (accessible depuis Profil, section MEIN FAHRZEUG) ne porte AUCUN champ de sélection de véhicule (0 `<select>`, texte d'aide + zone de texte libre uniquement) — et côté Fuhrpark (Übergabe-Protokolle > FAHRZEUG-ANFRAGEN DER MITARBEITER), une demande envoyée depuis cette boîte n'affiche jamais le chip 🚗 (`a.kennzeichen` toujours vide, puisque `fahrzeugId` n'est jamais transmis). La capacité existe au dépôt ; aucun geste d'écran ne peut aujourd'hui la déclencher.",
+  "akte": [
+    {
+      "akt": "Ouverture de la boîte « Fahrzeug anfragen » (Profil > MEIN FAHRZEUG), lecture de son contenu",
+      "bildschirm": "App Mitarbeiter (téléphone), onglet Profil, section MEIN FAHRZEUG, boîte « Fahrzeug anfragen »",
+      "knopf": "Fahrzeug anfragen",
+      "gelesen": "Boîte contenant un champ de texte libre (« Wofür brauchst du ein Fahrzeug ? ») et AUCUN `<select>` ni équivalent de sélection de véhicule (0 select) — recherché sur deux tentatives distinctes",
+      "verdikt": "ROUGE — le champ que la ligne promet (nommer sa voiture) est structurellement absent de la boîte"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Champ de sélection du véhicule dans la boîte « Fahrzeug anfragen »",
+      "wo": "Profil > MEIN FAHRZEUG > Fahrzeug anfragen",
+      "erwartet": "Un `<select>` ou équivalent permettant de nommer le véhicule concerné (fahrzeugId optionnel)",
+      "gelesen": "0 select dans la boîte ; seul appelant réel de fahrzeugAnfrageStellen (App.jsx:13288) n'envoie jamais fahrzeugId (vérifié en source, exhaustif)",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs + scripts/v10/schirm/proben/k025-040-konf2-voie2b.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [
+    "1 Fahrzeug-Anfrage envoyée (marqueur P-KETTE-K2V2-FZA-<suf>) au premier passage sous p-rolle-mitarbeiter, puis répondue et close (« Beantworten ») côté Fuhrpark — RENDUE (aucun résidu ouvert)."
+  ],
+  "notes": "Cette ligne conditionne aussi K037/K038 : sans champ de sélection, aucune Fahrzeug-Anfrage réelle ne peut jamais porter un fahrzeugId sur ce build."
+}

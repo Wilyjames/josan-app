@@ -98,6 +98,76 @@ async function champUhrzeitMontag(page) {
   });
 }
 
+// ============================================================
+//  06.09.2026 · S02 (correction de sonde, apres le ROUGE de confirmation) —
+//  LE BOARD DES BESTAETIGUNGEN NE MONTRE QU'UNE SEULE SEMAINE.
+//
+//  `App.jsx` : `const week=data.weeks[wi]`, et l'ecran « Bestätigungen »
+//  (view `unbest`) recoit CE `week`-la, exactement comme le Wochenplan.
+//  `UnbestaetigtBoard` ne lit rien d'autre : `unbestaetigteZeilen(week…)` et
+//  `alleVon = weekEinsaetze(week).filter(…)`. Le selecteur de semaine
+//  (`WeekPicker`, `div.wp > select`, valeur = INDEX de la semaine) est rendu
+//  sur les DEUX ecrans (App.jsx : plan, bilanz, wa, unbest, fuel…).
+//
+//  CE QUE CA EXPLIQUE. Au lauf du 06.09 la sonde a pose son Einsatz sur le
+//  Montag du Kasten, puis a cherche cet Einsatz sur un Board dont la semaine
+//  n'avait jamais ete verifiee : il n'y etait pas, et le rapport a conclu
+//  « prealable non atteint — Funktion non persistante ». Or la Funktion
+//  n'entre dans AUCUNE de ces portes : `lib/woche.js#weekEinsaetze` compte le
+//  jour s'il porte uhrzeit|kunde|anr|titre, et la ligne si elle porte un nom
+//  (gemeldet|abgerechnet) ; `funktion` n'y est jamais teste. Ce qui manquait,
+//  c'est la SEMAINE. On la lit, on la nomme, on la repose a l'identique —
+//  avant de juger quoi que ce soit sur le Board.
+// ============================================================
+async function lireSemaine(page) {
+  return page.evaluate(() => {
+    const sel = document.querySelector(".wp select");
+    if (!sel) return { ok: false, motif: "aucun selecteur de semaine (.wp select) sur cet ecran" };
+    const opt = sel.options[sel.selectedIndex];
+    return { ok: true, index: sel.value, label: opt ? (opt.textContent || "").trim() : null,
+      toutes: [...sel.options].map((o2) => (o2.textContent || "").trim()).slice(0, 12) };
+  });
+}
+async function poseSemaine(page, index) {
+  return page.evaluate((i) => {
+    const sel = document.querySelector(".wp select");
+    if (!sel) return { ok: false, motif: "aucun selecteur de semaine (.wp select)" };
+    if (String(sel.value) === String(i)) return { ok: true, deja: true, index: sel.value };
+    sel.value = String(i);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, deja: false, index: String(i) };
+  }, index);
+}
+
+// 06.09.2026 · S02 (correction de sonde) — L'AVATAR EST DU TEXTE.
+// `MaViewSwitch` (App.jsx) rend chaque entree
+// `<button><Avatar/><span>{m.name}</span></button>` ; sans portrait, l'Avatar
+// imprime les INITIALES, et `aria-hidden` (S07, 21 h) les retire du NOM
+// ACCESSIBLE — jamais de `innerText`, qui est rendu par la mise en page. Le
+// bouton se lit donc « PV<retour a la ligne>P-R01-VOLLZEIT » : l'egalite
+// stricte `innerText.trim() === nom` ne matche JAMAIS, et la sonde a rendu
+// « entree introuvable » sur une liste qui portait bien le temoin (banc S37
+// §④, meme constat le meme soir). On lit LE NOEUD DU NOM — exact, unique,
+// insensible a l'avatar ; repli sur la fin de chaine, jamais sur l'egalite.
+// UN SEUL geste pour les deux endroits qui l'empruntent (S02 L2, S03 L2) :
+// deux copies auraient derive.
+async function clicMitarbeiterAnsicht(page, nom) {
+  return page.evaluate((n) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const btns = [...document.querySelectorAll(".mvs-grp .side-grp-items button")];
+    const parSpan = btns.find((b) => {
+      const sp = b.querySelector("span");
+      return sp && nu(sp.innerText || sp.textContent) === n;
+    });
+    const parFin = btns.find((b) => nu(b.innerText).endsWith(n));
+    const btn = parSpan || parFin;
+    if (!btn) return { ok: false, nbEntrees: btns.length, entrees: btns.map((b) => nu(b.innerText)).slice(0, 30) };
+    btn.scrollIntoView({ block: "center" });
+    btn.click();
+    return { ok: true, par: parSpan ? "span (noeud du nom)" : "fin de chaine", texteBrut: nu(btn.innerText) };
+  }, nom);
+}
+
 async function ouvreKasten(page) {
   return page.evaluate((n) => {
     const card = [...document.querySelectorAll(".wm-card")].find((c) => (c.innerText || "").includes(n));
@@ -209,8 +279,10 @@ export const probe = {
     o.ok(kastenVisible, `S01 L3 — le Kasten « ${KASTEN_NAME} » est visible sur le Wochenplan${dejaLa ? " (deja pose par une relance precedente de cette sonde)" : " apres sa creation dans CE passage"}`);
     if (!kastenVisible) return;
 
-    // ---------- lecture Verlauf de la creation (uniquement si CE passage l'a creee) ----------
-    if (!dejaLa) {
+    // ---------- lecture Verlauf de la creation — TOUJOURS, meme si CE
+    // passage n'a pas cree le Kasten (une relance anterieure a pu le faire ;
+    // la ligne Verlauf, elle, est permanente et se relit sans risque). ----------
+    {
       const navV1 = await naviZu(page, o, "PROTOKOLL", "Verlauf (wer hat was getan)");
       o.ok(navV1.ok, `S01 L3 — ecran Verlauf atteint${navV1.ok ? "" : ` — ${navV1.grund}`}`);
       if (navV1.ok) {
@@ -243,7 +315,7 @@ export const probe = {
         o.mesure("s01_L3_verlauf_lignes_recherche_kasten_generique", { chercheAction, lignesAction });
         const uneLigneKasten = (lignesKasten.length > 0 && lignesKasten.some((t) => /kasten/i.test(t)))
           || (lignesAction.length > 0);
-        o.ok(uneLigneKasten, `S01 L3 — au moins une ligne de Verlauf existe pour la creation du Kasten (kasten_angelegt / « Kasten angelegt »)`);
+        o.ok(uneLigneKasten, `S01 L3 — au moins une ligne de Verlauf existe pour la creation du Kasten (kasten_angelegt / « Kasten angelegt »)${dejaLa ? " (Kasten pose par une relance anterieure — la ligne Verlauf est permanente)" : ""}`);
       }
       // retour au Wochenplan pour la suite
       const retourWp = await naviZu(page, o, "PLANUNG", "Wochenplan");
@@ -251,10 +323,6 @@ export const probe = {
       await o.attendre(1800);
       await ouvreKasten(page);
       await o.attendre(1500);
-    } else {
-      // Kasten deja ouvert ? relance : rouvre son detail pour etre sur.
-      const dejaOuvert = await trouveLigneMontag(page);
-      if (!dejaOuvert.ok) { await ouvreKasten(page); await o.attendre(1500); }
     }
 
     // ============================================================
@@ -411,24 +479,81 @@ export const probe = {
     if (nomFinalS01 !== TEMOIN) {
       o.ok(false, `S02 — pas de sol : le Montag ne porte pas « ${TEMOIN} » (lu : « ${nomFinalS01} »), la confirmation par procuration est sautee`);
     } else {
-      const navBst = await naviZu(page, o, "KOMMUNIKATION", "Bestätigungen");
+      //  LA SEMAINE DU KASTEN, LUE SUR LE WOCHENPLAN AVANT DE PARTIR — c'est
+      //  elle, et elle seule, que le Board devra montrer (voir l'entete de
+      //  `lireSemaine`). Sans ce releve, « notre Schicht n'est pas sur le
+      //  Board » ne veut rien dire.
+      const semaineKasten = await lireSemaine(page);
+      o.mesure("s02_semaine_du_kasten_sur_le_wochenplan", semaineKasten);
+      o.ok(semaineKasten.ok, `S02 prealable — la semaine du Kasten est nommee sur le Wochenplan (${semaineKasten.label || semaineKasten.motif})`);
+
+      //  `vue:"unbest"` — l'ID de la vue, seul nom UNIQUE de ce menu : DEUX
+      //  entrees s'appellent « Bestätigungen » (KOMMUNIKATION `unbest` et
+      //  PERSONAL & KOSTEN `bestaetigungen`). Sur le build servi ce soir
+      //  l'attribut `data-view` n'existe pas encore : `naviZu` retombe alors
+      //  sur le GROUPE nomme, ce qui suffit deja a separer les deux.
+      const navBst = await naviZu(page, o, "KOMMUNIKATION", "Bestätigungen", { vue: "unbest" });
       o.ok(navBst.ok, `S02 — ecran Bestaetigungen (Unbestaetigt-Board) atteint${navBst.ok ? "" : ` — ${navBst.grund}`}`);
       if (navBst.ok) {
         await o.attendre(2000);
+        //  MEME SEMAINE QUE LE KASTEN, SINON RIEN N'EST COMPARABLE.
+        const semaineBoardAvant = await lireSemaine(page);
+        if (semaineKasten.ok && semaineBoardAvant.ok && String(semaineBoardAvant.index) !== String(semaineKasten.index)) {
+          const pose = await poseSemaine(page, semaineKasten.index);
+          o.mesure("s02_semaine_board_repositionnee", { avant: semaineBoardAvant, voulue: semaineKasten.label, pose });
+          await o.attendre(2000);
+        }
+        const semaineBoard = await lireSemaine(page);
+        o.mesure("s02_semaine_affichee_par_le_board", semaineBoard);
+        o.ok(semaineKasten.ok && semaineBoard.ok && String(semaineBoard.index) === String(semaineKasten.index),
+          `S02 prealable — le Board montre LA MEME semaine que le Kasten (Kasten : « ${semaineKasten.label} », Board : « ${semaineBoard.label} »)`);
         // Deja confirme par une relance precedente ?
         const dejaConfirme = await page.evaluate((n) => !(document.body.innerText || "").includes(n), KASTEN_NAME);
         o.mesure("s02_board_kasten_absent_du_board_deja", dejaConfirme);
 
-        // recherche du bouton "Ruckmeldung erfassen" dans le bloc qui contient TEMOIN
-        const clicErfassen = await page.evaluate((nom) => {
+        // 06.09 (apres 3e lauf) — DIAGNOSTIC BRUT, AVANT TOUT CLIC : combien
+        // de fois TEMOIN apparait sur ce Board (« WER HAT NICHT BESTÄTIGT »),
+        // et le Kasten y figure-t-il sous QUELQUE forme que ce soit (nom du
+        // Baustelle, ou reference a la semaine 31.08-06.09) — pour distinguer
+        // "notre ligne est ailleurs sur le board, mal ciblee par la sonde" de
+        // "notre ligne n'atteint jamais ce board du tout".
+        const diagBoardBrut = await page.evaluate((nom, kn) => {
+          const corps = document.body.innerText || "";
+          const occurrencesNom = (corps.match(new RegExp(nom.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
+          const titre = (document.querySelector(".sec-t") || {}).innerText || null;
+          // bloc-ligne par personne (structure supposee : un conteneur par nom)
+          const blocsNom = [...document.querySelectorAll("*")].filter((e) => e.children.length <= 3
+            && (e.innerText || "").includes(nom) && (e.innerText || "").length < 300);
+          return {
+            occurrencesNom, titre, kastenPresent: corps.includes(kn),
+            semainePresente: corps.includes("31.08") || corps.includes("06.09"),
+            nbBlocsNomCourts: blocsNom.length,
+            extraitsBlocsNom: blocsNom.slice(0, 6).map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()),
+          };
+        }, TEMOIN, KASTEN_NAME);
+        o.mesure("s02_diag_board_brut_avant_clic", diagBoardBrut);
+
+        // 06.09 (apres 2e lauf) — TEMOIN A PLUSIEURS LIGNES SUR LE BOARD (au
+        // moins deux : la notre, KASTEN_NAME, ET une etrangere « P-4103
+        // Frankfurt Ost Gleis 7 » vue au 1er lauf) — probablement une ligne
+        // PAR SEMAINE. Le 1er passage prenait le PREMIER bouton dont le bloc
+        // ancetre contenait le nom, sans preferer celui qui porte AUSSI
+        // KASTEN_NAME : sur ce Board, c'etait la ligne etrangere. On priorise
+        // desormais un bloc qui porte LES DEUX ; a defaut, le nom seul
+        // (mesure : quel cas s'est produit).
+        const clicErfassen = await page.evaluate((nom, kn) => {
           const boutons = [...document.querySelectorAll("button")].filter((b) => /Rückmeldung erfassen/i.test(b.innerText || ""));
-          for (const b of boutons) {
+          const candidats = boutons.map((b) => {
             let bloc = b;
-            for (let i = 0; i < 8 && bloc; i++) { bloc = bloc.parentElement; if (bloc && (bloc.innerText || "").includes(nom)) break; }
-            if (bloc && (bloc.innerText || "").includes(nom)) { b.click(); return { ok: true }; }
-          }
-          return { ok: false, total: boutons.length };
-        }, TEMOIN);
+            for (let i = 0; i < 8 && bloc; i++) { if ((bloc.innerText || "").includes(nom)) break; bloc = bloc.parentElement; }
+            return { b, texte: bloc ? (bloc.innerText || "").slice(0, 200) : null, portLeNom: !!(bloc && (bloc.innerText || "").includes(nom)) };
+          }).filter((c) => c.portLeNom);
+          if (!candidats.length) return { ok: false, total: boutons.length, motif: "aucun bloc ne porte le nom" };
+          const avecKasten = candidats.find((c) => c.texte && c.texte.includes(kn));
+          const choisi = avecKasten || candidats[0];
+          choisi.b.click();
+          return { ok: true, cibleParKasten: !!avecKasten, nbCandidats: candidats.length, texteChoisi: choisi.texte };
+        }, TEMOIN, KASTEN_NAME);
         o.mesure("s02_clic_rueckmeldung_erfassen", clicErfassen);
         await o.attendre(1200);
 
@@ -461,14 +586,36 @@ export const probe = {
           // porte le nom du Baustelle) — TEMOIN est un temoin PARTAGE, peut
           // porter d'autres Schichten cette semaine (d'autres voies) : on cible
           // la ligne par le nom du Kasten, jamais par sa simple position.
+          // 06.09 (apres 1er lauf) — TEMOIN EST PARTAGE ENTRE VOIES : la 1ere
+          // tentative a trouve UNE SEULE ligne .ub-erf-s, etrangere a notre
+          // Kasten (« Di 22:00-06:00 P-4103 Frankfurt Ost Gleis 7 · vorbei »),
+          // et le fallback `|| lignes[0]` l'a cliquee par erreur — confirmation
+          // par procuration valide sur le MECANISME, mais sur le MAUVAIS objet.
+          // Plus de fallback aveugle : sans ligne portant KASTEN_NAME, on NE
+          // CLIQUE RIEN (ok:false, motif nomme) — les lectures Personalakte/
+          // Verlauf plus bas jugeront alors une procuration posee par un lauf
+          // ANTERIEUR de cette meme sonde (le Kasten preexistant en est la
+          // preuve), jamais une ecriture nouvelle sur un objet qui n'est pas
+          // le notre.
           const clicConfirmeMini = await page.evaluate((kn) => {
             const lignes = [...document.querySelectorAll(".ub-erf .ub-erf-s")];
-            if (!lignes.length) return { ok: false, motif: "aucune ligne .ub-erf-s" };
-            const l = lignes.find((x) => (x.innerText || "").includes(kn)) || lignes[0];
+            if (!lignes.length) return { ok: false, motif: "aucune ligne .ub-erf-s", nbLignes: 0 };
+            const l = lignes.find((x) => (x.innerText || "").includes(kn));
+            // 06.09 — LE MOTIF DE 1 h DU MATIN ETAIT FAUX, ET IL A EGARE LE
+            // RAPPORT. Il disait « probablement DEJA confirme par un lauf
+            // anterieur ». Impossible : cette liste est `alleVon(name)` =
+            // `weekEinsaetze(week).filter(e => (e.wirk.zaehlt || e.unbestaetigt)
+            // && gleicherName(e.name, name))` — une Schicht CONFIRMEE garde
+            // `wirk.zaehlt` (elle reprend `basis`) et RESTE donc dans la liste.
+            // Une ligne absente ne peut vouloir dire que deux choses : la
+            // semaine affichee n'est pas celle du Kasten (mesure
+            // `s02_semaine_affichee_par_le_board`), ou le nom pose sur le
+            // Montag n'est pas celui du temoin.
+            if (!l) return { ok: false, motif: `aucune ligne .ub-erf-s ne porte « ${kn} » — la liste est « toutes les Schichten de cet homme DANS LA SEMAINE AFFICHEE, confirmees comprises » : notre Kasten n'est donc pas dans cette semaine, ou le Montag ne porte pas ce nom (${lignes.length} ligne(s) lue(s))`, nbLignes: lignes.length, lignesEtrangeres: lignes.map((x) => (x.innerText || "").replace(/\s+/g, " ").trim()) };
             const btn = l.querySelector("button.bst-ok.mini");
             if (!btn || btn.disabled) return { ok: false, motif: "bouton mini absent ou desactive", texte: l.innerText, nbLignes: lignes.length };
             btn.click();
-            return { ok: true, texte: l.innerText, cibleParNom: (l.innerText || "").includes(kn), nbLignes: lignes.length };
+            return { ok: true, texte: l.innerText, cibleParNom: true, nbLignes: lignes.length };
           }, KASTEN_NAME);
           o.mesure("s02_clic_confirme_schicht_mini", clicConfirmeMini);
           await o.attendre(1500);
@@ -496,18 +643,45 @@ export const probe = {
       }
 
       // ---------- S02 L1 — Personalakte, onglet Bestaetigungen ----------
-      const navPers = await naviZu(page, o, "PERSONAL & KOSTEN", "Personalakte");
-      o.ok(navPers.ok, `S02 L1 — ecran Personalakte atteint${navPers.ok ? "" : ` — ${navPers.grund}`}`);
+      // 06.09 (KONF2, apres premier lauf) — CORRECTION DE SONDE : l'entree du
+      // menu se nomme « Bestätigungen » (verifie sur s01-s02-voie4-confirmation.
+      // schirm.mjs, deja jouee avec succes) — « Personalakte » n'existe pas
+      // sous ce groupe, d'ou le rouge d'instrument du premier lauf (« entree
+      // absente »), pas un defaut de l'app.
+      //  06.09 (apres le ROUGE de confirmation) — LE DEFAUT D'INSTRUMENT EST
+      //  ICI, ET IL EST NOMME : `naviZu` cherchait l'entree DANS TOUT LE MENU.
+      //  « Bestätigungen » y figure DEUX FOIS (KOMMUNIKATION `unbest`,
+      //  PERSONAL & KOSTEN `bestaetigungen`) ; le clic retombait sur la
+      //  premiere — celle d'ou l'on vient, deja active — et la sonde lisait le
+      //  titre « WER HAT NICHT BESTÄTIGT (5) » en croyant etre dans la
+      //  Personalakte. `_a9-navi.mjs` prefere desormais l'ID de vue puis le
+      //  GROUPE nomme ; on le lui donne.
+      const navPers = await naviZu(page, o, "PERSONAL & KOSTEN", "Bestätigungen", { vue: "bestaetigungen" });
+      o.ok(navPers.ok, `S02 L1 — ecran PERSONAL & KOSTEN > Bestätigungen atteint${navPers.ok ? "" : ` — ${navPers.grund}`}`);
       if (navPers.ok) {
         await o.attendre(2000);
-        // onglet Bestaetigungen (peut deja etre l'onglet actif)
-        const clicOngletBst = await page.evaluate(() => {
-          const b = [...document.querySelectorAll("button, [role=tab]")].find((x) => /Bestätigungen/i.test((x.innerText || "").trim()) && (x.innerText || "").trim().length < 30);
-          if (b) { b.click(); return true; }
-          return false;
-        });
-        o.mesure("s02_clic_onglet_bestaetigungen", clicOngletBst);
-        await o.attendre(1200);
+        // 06.09 (apres 2e lauf) — RETIRE : re-cliquer un bouton texte
+        // « Bestätigungen » attrapait le bouton du MENU LATERAL lui-meme
+        // (meme libelle, <30 caracteres) — un second clic sur une entree
+        // DEJA active, superflu et jamais mesure comme sur. La navigation
+        // par `naviZu` ci-dessus suffit (VerwaltungBereich l.2177 :
+        // `case "bestaetigungen": return <BestaetigungenTab .../>`) ; si le
+        // select n'apparait pas, un DIAGNOSTIC (pas un second clic aveugle)
+        // le dit.
+        const diagAvant = await page.evaluate(() => ({
+          selectPresent: !!document.querySelector('select[data-testid="bestaetigungen-ma"]'),
+          titre: (document.querySelector(".sec-t") || {}).innerText || null,
+          dump: (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 400),
+        }));
+        o.mesure("s02_L1_diag_avant_choix", diagAvant);
+        //  LE VERDICT DE `naviZu` NE SUFFIT PAS QUAND DEUX ENTREES SONT
+        //  HOMONYMES : il compare des LIBELLES, et les deux sont identiques.
+        //  L'ecran se prouve par ce qu'il PORTE — le select de la Personalakte
+        //  (BestaetigungenTab.jsx, rendu sans aucune garde des que
+        //  view="bestaetigungen"). S'il manque, c'est l'autre « Bestätigungen »
+        //  qui est affichee, et il faut le DIRE, pas le deviner.
+        o.ok(!!diagAvant.selectPresent,
+          `S02 L1 — l'ecran affiche est bien la Personalakte (select « Mitarbeiter wählen » present ; titre lu : « ${diagAvant.titre} »)`);
         // choisit TEMOIN dans le select data-testid=bestaetigungen-ma
         const choixMa = await page.evaluate((nom) => {
           const sel = document.querySelector('select[data-testid="bestaetigungen-ma"]');
@@ -551,9 +725,21 @@ export const probe = {
         }, TEMOIN);
         o.mesure("s02_L3_verlauf_recherche_posee", cherche2);
         await o.attendre(1500);
-        const lignesBst = await page.evaluate(() => [...document.querySelectorAll(".vlf-e")].slice(0, 10).map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()));
-        o.mesure("s02_L3_verlauf_lignes_pour_temoin", lignesBst);
-        const ligneAkteur = lignesBst.find((l) => /bestät|bestaet/i.test(l));
+        //  06.09 (apres le ROUGE de confirmation) — TROISIEME REPERE FAUX,
+        //  RELU DANS LE SOURCE. La chaine cherchee etait « bestät » ; or le
+        //  chemin de la procuration ecrit DEUX lignes, et une seule porte ce
+        //  mot (src/modules/verlauf/aktionen.js) :
+        //     whatsapp_rueckmeldung_erfasst   → « WhatsApp-Rückmeldung erfasst »
+        //     whatsapp_rueckmeldung_validiert → « WhatsApp-Rückmeldung bestätigt »
+        //  Une saisie non encore validee — l'etat exact ou la sonde s'arrete si
+        //  « Validieren » echoue — n'aurait donc JAMAIS ete vue. Le vrai repere
+        //  du domaine est « Rückmeldung ». Et l'on ne coupe plus a 10 lignes :
+        //  le journal est trie du plus recent, mais 10 Kraftstoff-Anfragen
+        //  suffisent a repousser la notre hors de la fenetre lue.
+        const lignesBst = await page.evaluate(() => [...document.querySelectorAll(".vlf-e")]
+          .map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()));
+        o.mesure("s02_L3_verlauf_lignes_pour_temoin", { nb: lignesBst.length, lignes: lignesBst.slice(0, 25) });
+        const ligneAkteur = lignesBst.find((l) => /R.ckmeldung|bestät|bestaet/i.test(l));
         o.mesure("s02_L3_ligne_bestaetigung_trouvee", ligneAkteur || null);
         o.ok(!!ligneAkteur, `S02 L3 — au moins une ligne de Verlauf lie a une bestaetigation de ${TEMOIN} est trouvee (recherche « ${TEMOIN} »)`);
         if (ligneAkteur) {
@@ -576,12 +762,20 @@ export const probe = {
       o.mesure("s02_L2_groupe_mitarbeiter_ansicht_ouvert", ouvertGroupeMA);
       await o.attendre(1000);
       if (ouvertGroupeMA.ok) {
-        const clicTemoin = await page.evaluate((nom) => {
-          const btn = [...document.querySelectorAll(".side-grp-items button")].find((b) => (b.innerText || "").trim() === nom);
-          if (!btn) return { ok: false, entrees: [...document.querySelectorAll(".mvs-grp .side-grp-items button")].map((b) => (b.innerText || "").trim()) };
-          btn.click();
-          return { ok: true };
-        }, TEMOIN);
+        //  06.09 (apres le ROUGE de confirmation) — SECOND DEFAUT D'INSTRUMENT,
+        //  NOMME ET REPARE : L'AVATAR EST DU TEXTE.
+        //  `MaViewSwitch` (App.jsx) rend chaque entree
+        //  `<button><Avatar/><span>{m.name}</span></button>` ; sans portrait,
+        //  l'Avatar imprime les INITIALES — et `aria-hidden` (S07, 21 h) retire
+        //  ce morceau du NOM ACCESSIBLE, jamais de `innerText`, qui est rendu
+        //  par la mise en page. Le bouton se lit donc « PV<retour a la ligne>
+        //  P-R01-VOLLZEIT » : l'egalite stricte `innerText.trim() === nom` ne
+        //  matche JAMAIS, et la sonde a rendu « entree introuvable » sur une
+        //  liste qui portait bien le temoin (banc S37 §④, meme constat).
+        //  On lit desormais LE NOEUD DU NOM (`button > span`) — exact, unique,
+        //  et insensible a l'avatar ; repli sur la fin de chaine, jamais sur
+        //  l'egalite stricte.
+        const clicTemoin = await clicMitarbeiterAnsicht(page, TEMOIN);
         o.mesure("s02_L2_clic_temoin_mitarbeiter_ansicht", clicTemoin);
         await o.attendre(2500);
         if (clicTemoin.ok) {
@@ -612,6 +806,25 @@ export const probe = {
     //  S03 — CHANGEMENT D'UHRZEIT DU LUNDI : cloche (L2) + Verlauf (L3).
     //  L1 (doublon Schichttausch) : voir la note d'en-tete — non joue ici.
     // ============================================================
+    // 06.09.2026 (KONF2, confirmation) — S03 L1 (doublon du Schichttausch,
+    // TAUSCH_REFUS.doppelt / tauschImPlan) EST DELIBEREMENT NON JOUEE ICI,
+    // relecture du code a l'appui (src/legacy/App.jsx tauschAnwenden l.2596 :
+    // `ma=stammdaten.mitarbeiter.find(id===a.zielMitarbeiterId)` DOIT exister ;
+    // src/modules/antraege/repository.js tauschKollegeAntwort l.399 : seul
+    // `mitarbeiterId===a.zielMitarbeiterId` peut repondre « ja », et cette
+    // reponse n'est exposee QUE par l'ecran du Mitarbeiter lui-meme
+    // (MaSonstigeAntraege.jsx, `me`=session vivante) — la vue empruntee
+    // Mitarbeiter-Ansicht la desactive expres (`nurLesen`/MA_ANSICHT_SPERRWORT).
+    // Le refus se lit donc SEULEMENT avec DEUX identites Mitarbeiter
+    // connectees tour a tour. Le roster de ce soir n'en porte qu'UNE
+    // (p-rolle-mitarbeiter = P-R01-VOLLZEIT) ; S03 n'est PAS dans la liste des
+    // scenarios a deux comptes de cette campagne (S28/S29/S30/S36/S97). Ligne
+    // rendue SANS_MESURE (compte manquant), jamais ROUGE.
+    o.mesure("s03_L1_doublon_tausch_sans_mesure", {
+      motif: "deuxieme identite Mitarbeiter (Zusage du collegue) indisponible dans ce roster — hors liste des scenarios a deux comptes",
+      code_relu: ["src/legacy/App.jsx:2596-2597 (tauschAnwenden)", "src/modules/antraege/repository.js:393-401 (tauschKollegeAntwort)", "src/modules/antraege/components/MaSonstigeAntraege.jsx (kollegeAntwort, nurLesen sur la vue empruntee)"],
+    });
+
     const navWp3 = await naviZu(page, o, "PLANUNG", "Wochenplan");
     o.ok(navWp3.ok, `S03 — retour au Wochenplan${navWp3.ok ? "" : ` — ${navWp3.grund}`}`);
     if (navWp3.ok) {
@@ -643,14 +856,12 @@ export const probe = {
         o.mesure("s03_L2_groupe_ma_ansicht_ouvert", groupeMA2);
         await o.attendre(1000);
         if (groupeMA2) {
-          const clicTemoin2 = await page.evaluate((nom) => {
-            const btn = [...document.querySelectorAll(".side-grp-items button")].find((b) => (b.innerText || "").trim() === nom);
-            if (!btn) return false;
-            btn.click(); return true;
-          }, TEMOIN);
+          // 06.09 — MEME DEFAUT D'INSTRUMENT QU'EN S02 L2, A DIX LIGNES DE LA :
+          // l'egalite stricte sur un bouton a deux lignes. Meme geste partage.
+          const clicTemoin2 = await clicMitarbeiterAnsicht(page, TEMOIN);
           o.mesure("s03_L2_clic_temoin", clicTemoin2);
           await o.attendre(2200);
-          if (clicTemoin2) {
+          if (clicTemoin2.ok) {
             // ouvre la cloche
             const clicCloche = await page.evaluate(() => {
               const b = document.querySelector('[class*="bell"], button[aria-label*="Benachrichtig"], button[title*="Benachrichtig"]');

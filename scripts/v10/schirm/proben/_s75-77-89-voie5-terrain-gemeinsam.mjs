@@ -36,6 +36,9 @@
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { klickText } from "../../gemeinsam.mjs";
+// 06.09.2026 · S75/KONF2 — la garde de l'incident S21 (« une sonde ne retire
+// que ce qu'elle a seme »), reemployee au lieu d'etre reecrite de memoire.
+import { darfEntfernen } from "./_s21-stammdaten-lesen.mjs";
 
 // 05.09.2026 — COPIE LOCALE, DELIBEREE. `profilWechseln` vivait importee de
 // s01-kasten-sonntagabend.schirm.mjs ; une AUTRE voie (les cinq mesurent en
@@ -183,5 +186,84 @@ export const SET_VAL = `(el, v) => {
   setter.call(el, v);
   el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
 }`;
+
+// ============================================================
+//  06.09.2026 · S75/KONF2 — LE SOL QUI NE POUVAIT PAS SE RENDRE.
+//
+//  LE FAUX ROUGE, NOMME. La confirmation du 06.09 a rendu ROUGE la moitie
+//  « × Stammdaten » de S75 L3 : « bouton de suppression introuvable sur la
+//  ligne du temoin (button.edp-del vide), deux tentatives independantes ».
+//  Le bouton EST la, sans condition, sur chaque ligne (App.jsx, table
+//  MITARBEITER : `<td><button className="edp-del" onClick={()=>del(i)}>`).
+//  Ce qui manquait, c'est la LIGNE : les deux tentatives la cherchaient par
+//
+//      rows.find(tr => (tr.innerText || "").includes(nom))
+//
+//  et le nom d'un Mitarbeiter vit dans un `<input value={m.name}>`. La
+//  valeur d'un champ de saisie n'appartient ni a `innerText` ni a
+//  `textContent` : cette recherche ne pouvait JAMAIS tomber sur la table
+//  MITARBEITER. Le meme piege avait deja mordu S21 le 05.09 (colonne
+//  Sprache lue dans la table STUNDENLÖHNE, la seule qui ecrive le nom en
+//  texte) et il y est ECRIT — `_s21-stammdaten-lesen.mjs`, `instantaneStammdaten`,
+//  champ `ligneParInput`. Il n'a pas ete relu. Il l'est ici.
+//
+//  LA GARDE VIENT AVEC. `darfEntfernen` (meme fichier, incident S21 des
+//  deux « Bahnarzt-Untersuchung » posees sur un salarie reel) : une sonde
+//  ne retire QUE ce qu'elle a elle-meme seme, et cela porte P-KETTE-. Une
+//  lecture qui se trompe de ligne lit a cote ; une SUPPRESSION qui se
+//  trompe de ligne efface un homme de la maison.
+// ============================================================
+export async function supprimerMitarbeiterTemoin(page, o, cle, nom) {
+  if (!darfEntfernen(nom)) {
+    o.mesure(`${cle}_refus_garde`, { nom, motif: "nom sans prefixe P-KETTE — une sonde ne retire que ce qu'elle a seme" });
+    o.ok(false, `${cle} : REFUS de la garde — « ${nom} » n'est pas un temoin de sonde, aucune suppression tentee`);
+    return { ok: false, grund: "garde" };
+  }
+  // Le releve : ce que chaque facon de chercher trouve. Les DEUX sont
+  // rendues, pour que le prochain mesureur tienne le defaut d'instrument ET
+  // sa reparation dans la meme mesure — c'est ce qui ferme un faux rouge.
+  const releve = await page.evaluate((k) => {
+    const texte = (el) => ((el && el.textContent) || "").replace(/\s+/g, " ").trim();
+    const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
+    const parTexte = lignes.filter((tr) => texte(tr).includes(k)).length;
+    const parChamp = lignes.filter((tr) => [...tr.querySelectorAll("input")].some((i) => (i.value || "") === k));
+    return {
+      lignesTotal: lignes.length,
+      trouveesParTexte: parTexte,
+      trouveesParChamp: parChamp.length,
+      // le bouton est-il la, sur la ligne enfin designee ?
+      boutonSurLaLigne: parChamp.length === 1 ? !!parChamp[0].querySelector("button.edp-del") : null,
+    };
+  }, nom);
+  o.mesure(`${cle}_releve`, releve);
+  o.ok(releve.trouveesParTexte === 0 && releve.trouveesParChamp === 1,
+    `${cle} : la ligne de « ${nom} » est INTROUVABLE par le texte (${releve.trouveesParTexte}) `
+    + `et trouvee par la valeur du champ (${releve.trouveesParChamp}) — le nom d'un Mitarbeiter n'est pas du texte`);
+  if (releve.trouveesParChamp !== 1) {
+    o.ok(false, `${cle} : ${releve.trouveesParChamp} ligne(s) portent « ${nom} » en champ de saisie — ambigu, refus de cliquer`);
+    return { ok: false, grund: "ligne ambigue ou absente", releve };
+  }
+  const clique = await page.evaluate((k) => {
+    const lignes = [...document.querySelectorAll("table.tbl tbody tr")];
+    const r = lignes.find((tr) => [...tr.querySelectorAll("input")].some((i) => (i.value || "") === k));
+    const btn = r && r.querySelector("button.edp-del");
+    if (!btn) return false;
+    btn.click();
+    return true;
+  }, nom);
+  o.mesure(`${cle}_clic`, clique);
+  if (!clique) return { ok: false, grund: "bouton absent sur la ligne designee", releve };
+  // Le « × » ouvre `frage({ titel:"Mitarbeiter entfernen?", wort:"LÖSCHEN" })` :
+  // le clic seul ne supprime rien tant que le mot n'est pas saisi.
+  const boite = await boiteConfirmer(page, o, `${cle}_boite`, "LÖSCHEN");
+  o.mesure(`${cle}_boite_ok`, boite.ok);
+  await o.attendre(900);
+  const reste = await page.evaluate((k) => [...document.querySelectorAll("table.tbl tbody tr input")]
+    .some((i) => (i.value || "") === k), nom);
+  o.mesure(`${cle}_reste`, reste);
+  o.ok(!reste, `${cle} : sol rendu — « ${nom} » a disparu de la table MITARBEITER`
+    + (reste ? " — TOUJOURS PRESENT, a nettoyer a la main" : ""));
+  return { ok: !reste, boite, releve };
+}
 
 export { assurerAdministrator, aufDerMaison, klickText };

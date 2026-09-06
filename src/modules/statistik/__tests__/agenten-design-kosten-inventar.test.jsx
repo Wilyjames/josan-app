@@ -57,17 +57,55 @@ const rendu = (props = {}) =>
 //  ① L'ÉCRAN RENDU PORTE LES CLASSES DE L'ÉCHELLE
 // ============================================================
 describe("① le tableau rendu nomme le rôle de chaque texte au lieu de le peindre", () => {
-  it("les quatre colonnes portent leur classe : ki-kopf, ki-kat, ki-wahl, ki-status, ki-wirkt", () => {
+  it("les cinq colonnes portent leur classe : ki-kopf, ki-kat, ki-wahl, ki-status, ki-wirkt, ki-betrag", () => {
     const h = rendu();
-    for (const k of ["ki-tabelle", "ki-kopf", "ki-kat", "ki-kat-sub", "inp ki-wahl", "ki-status", "ki-wirkt"]) {
+    // 06.09.2026 (ordre de Wilfrid, 03 h 35) — LE BANC SE RESSERRE : la
+    // cinquième colonne, celle de l'ARGENT, entre dans la liste des rôles
+    // nommés. Le montant courait avant dans la sous-ligne grise.
+    for (const k of ["ki-tabelle", "ki-kopf", "ki-kat", "ki-kat-sub", "inp ki-wahl",
+      "ki-wahl-z", "ki-status", "ki-wirkt", "ki-betrag"]) {
       expect(h, `classe manquante : ${k}`).toContain(k);
     }
     // Le nom de la catégorie reste un <b> DANS .ki-kat — c'est le sélecteur
     // que le CSS de la maison vise (`.ki-kat b`).
     expect(h).toMatch(/class="ki-kat"><b>/);
-    // L'en-tête a bien ses quatre étiquettes, une par colonne.
+    // L'en-tête a bien ses CINQ étiquettes, une par colonne.
     const kopf = h.slice(h.indexOf('class="ki-kopf'), h.indexOf('class="ki-zeile"'));
-    expect((kopf.match(/<span>/g) || []).length).toBe(4);
+    expect((kopf.match(/<span>/g) || []).length).toBe(5);
+    // …et elles sont COURTES : « Wirkung einstellen » faisait dix-huit
+    // capitales dans une colonne de 176 px. Aucune étiquette de colonne ne
+    // dépasse douze signes.
+    for (const e of kopf.match(/<span>([^<]*)<\/span>/g) || []) {
+      const mot = e.replace(/<[^>]+>/g, "").trim();
+      expect(mot.length, `en-tête trop long : « ${mot} »`).toBeLessThanOrEqual(12);
+    }
+  });
+
+  it("l'argent a sa colonne : seul en gras, à droite, sorti de la phrase", () => {
+    const h = rendu();
+    // Une ligne = un montant, et il est dans .ki-betrag — pas dans la
+    // sous-ligne, qui ne compte plus que les positions.
+    expect((h.match(/class="ki-betrag"/g) || []).length)
+      .toBe((h.match(/class="ki-zeile"/g) || []).length);
+    expect(h, "le montant est le SEUL gras de la ligne, donc un <b>")
+      .toMatch(/<b class="ki-betrag"[^>]*>[^<]*€<\/b>/);
+    // La sous-ligne a rendu l'argent : elle ne porte plus d'euro.
+    for (const s of h.match(/<span class="ki-kat-sub">([\s\S]*?)<\/span>/g) || []) {
+      expect(s, `un montant traîne encore dans la sous-ligne : ${s}`).not.toContain("€");
+    }
+  });
+
+  it("sous 820 px l'en-tête disparaît — chaque cellule dit alors son nom par data-lbl", () => {
+    const h = rendu();
+    // UNE SEULE grammaire de cartes dans la maison : `data-lbl`, celle des
+    // `.tbl-karten`. Le banc responsive-zahlen interdit d'en ouvrir une
+    // seconde (`data-l`) — ce banc-ci le redit là où il mesure.
+    for (const l of ["Wirkung", "Status", "Ergebnis", "Betrag"]) {
+      expect(h, `data-lbl manquant : ${l}`).toContain(`data-lbl="${l}"`);
+    }
+    expect(h, "seconde grammaire de cartes").not.toMatch(/\sdata-l="/);
+    // …et le sélecteur garde un nom accessible, que le CSS soit là ou non.
+    expect(h).toMatch(/<select class="inp ki-wahl"[^>]*aria-label="Wirkung"/);
   });
 
   it("les trois positions de test donnent des lignes, et la colonne Ergebnis est une seule structure", () => {
@@ -92,7 +130,15 @@ describe("① le tableau rendu nomme le rôle de chaque texte au lieu de le pein
     // `.linkbtn` — l'or gras 800 au milieu des pastilles — a disparu.
     expect(h).not.toContain("linkbtn");
     // Chaque .ki-status ne contient que des .wchip : pas de texte nu.
-    for (const bloc of h.match(/<div class="ki-status">.*?<\/div><div class="ki-wirkt">/g) || []) {
+    // 06.09.2026 — LE BANC SE RESSERRE : la cellule porte désormais son
+    // `data-l` (elle dit son nom sous 820 px), et l'ancienne accroche
+    // `<div class="ki-status">` ne la rencontrait plus — la boucle tournait à
+    // vide, banc vert et mesure éteinte. L'accroche est donc relâchée sur les
+    // attributs, ET le banc vérifie qu'il a bien trouvé ses trois cellules.
+    const stat = h.match(/<div class="ki-status"[^>]*>[\s\S]*?<\/div>(?=<div class="ki-wirkt")/g) || [];
+    expect(stat.length, "aucune cellule Status mesurée — l'accroche a glissé")
+      .toBe((h.match(/class="ki-zeile"/g) || []).length);
+    for (const bloc of stat) {
       const nu = bloc.replace(/<[^>]+>/g, "").trim();
       const chips = (bloc.match(/class="wchip/g) || []).length;
       if (nu) expect(chips, `texte nu hors chip : « ${nu} »`).toBeGreaterThan(0);
@@ -106,6 +152,13 @@ describe("① le tableau rendu nomme le rôle de chaque texte au lieu de le pein
     expect(h).toContain('class="wchip gold"');
     // Le titre de section reste .sec-t — l'échelle des titres ne bouge pas.
     expect(h).toContain('class="sec-t"');
+  });
+
+  it("aucune clef de catégorie brute n'atteint l'écran", () => {
+    const h = rendu({ periode: "jahr", ankerIso: new Date("2026-09-02") });
+    const texte = h.replace(/<[^>]+>/g, " ");
+    const clefs = texte.match(/\b[a-z]+_[a-z]+\b/g) || [];
+    expect(clefs, `clef(s) brute(s) à l'écran : ${clefs.join(", ")}`).toEqual([]);
   });
 
   it("AUCUN style en ligne de police dans le HTML rendu", () => {
@@ -144,6 +197,32 @@ describe("② la chaîne : le composant n'écrit plus une seule taille à la mai
   it("`fns` — la couleur sans taille — ne sert plus de taille de texte ici", () => {
     expect(code).not.toMatch(/className="[^"]*\bfns\b/);
   });
+
+  // ------------------------------------------------------------
+  //  06.09.2026 · ORDRE DE WILFRID — « les textes sont trop grossiers ».
+  //  Trois mesures de plus, sur le TEXTE que le panneau met à l'écran.
+  // ------------------------------------------------------------
+  it("aucune phrase d'aide ne court : la plus longue tenait 352 signes", () => {
+    const longues = [];
+    for (const m of code.matchAll(/tt\("((?:[^"\\]|\\.)*)"\)/g)) {
+      if (m[1].length > 110) longues.push(`${m[1].length} signes — « ${m[1].slice(0, 60)}… »`);
+    }
+    expect(longues, `phrase(s) trop longue(s) : ${longues.join(" | ")}`).toEqual([]);
+  });
+
+  it("le titre du panneau est un NOM, pas une phrase en capitales", () => {
+    const t = code.match(/className="sec-t">\{tt\("([^"]*)"\)\}/);
+    expect(t, "le titre de section doit rester un tt() lisible").toBeTruthy();
+    expect(t[1].length, `titre trop long : « ${t[1]} »`).toBeLessThanOrEqual(20);
+    expect(t[1], "la question descend dans l'aide, en phrase").not.toContain("?");
+  });
+
+  it("une catégorie sans libellé ne tombe plus sur sa clef brute", () => {
+    // `KAT_LABEL[k] || k` rendait « psa_kleidung » tel quel. Le repli rend
+    // maintenant un mot — le souligné n'atteint plus l'écran.
+    expect(code, "le repli `|| k` est revenu").not.toMatch(/KAT_LABEL\[k\]\s*\|\|\s*k\s*;/);
+    expect(code).toMatch(/replace\(\/_\/g, " "\)/);
+  });
 });
 
 // ============================================================
@@ -165,13 +244,29 @@ describe("③ src/styles.js porte l'échelle du Kosten-Inventar", () => {
     return a < 0 ? "" : css.slice(a, z + 1);
   })();
 
-  it("l'en-tête de colonnes est une ÉTIQUETTE : --fs-xs, majuscules, interlettre .06em, poids 600", () => {
+  // ------------------------------------------------------------
+  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « tu retravailleras aussi
+  //  l'onglet du tableau des Kosten : les textes sont trop grossiers ».
+  //  DEUX RÈGLES DE CE BANC SE RESSERRENT, aucune ne se désarme :
+  //   · l'étiquette de colonne descend de --fs-xs (11 px) à --fs-xxs (10 px),
+  //     la taille que la maison donne à TOUS ses en-têtes de tableau
+  //     (`.tbl th`) — une étiquette ne pèse pas plus que ce qu'elle étiquette ;
+  //   · l'interlettre est INTERDITE, ici comme dans la carte Vorschlag du
+  //     material : Wilfrid les a fait retirer le 05.09 (« les textes sont
+  //     moches »). Le banc du 04.09 EXIGEAIT .06em ; il exige maintenant son
+  //     absence, et il la mesure sur tout le bloc, pas sur une seule règle.
+  // ------------------------------------------------------------
+  it("l'en-tête de colonnes est une ÉTIQUETTE : --fs-xxs, majuscules, poids 600, SANS interlettre", () => {
     const r = css.match(/\.ki-kopf\{[^}]*\}/);
     expect(r, "règle .ki-kopf{…} absente de src/styles.js").toBeTruthy();
-    expect(r[0]).toContain("var(--fs-xs)");
+    expect(r[0]).toContain("var(--fs-xxs)");
     expect(r[0]).toContain("text-transform:uppercase");
-    expect(r[0]).toContain("letter-spacing:.06em");
     expect(r[0]).toMatch(/font-weight:600/);
+    expect(r[0], "ordre du 06.09 : plus un seul letter-spacing").not.toContain("letter-spacing");
+  });
+
+  it("pas un letter-spacing dans tout le bloc .ki-* — l'ordre du 06.09 vaut pour chaque règle", () => {
+    expect(bloc, "un interlettre est revenu dans le Kosten-Inventar").not.toContain("letter-spacing");
   });
 
   it("le nom de la Kostenart est en --fs-md poids 600 — la taille du titre d'une carte voisine", () => {
@@ -200,8 +295,28 @@ describe("③ src/styles.js porte l'échelle du Kosten-Inventar", () => {
     expect(r[0]).toContain("var(--fs-xs)");
     expect(r[0]).toMatch(/font-weight:600/);
     expect(r[0]).toMatch(/min-height:\d+px/);
+    // 06.09.2026 — la pastille portait .02em ; elle n'en porte plus.
+    expect(r[0], "ordre du 06.09 : plus un seul letter-spacing").not.toContain("letter-spacing");
     // La variante « gold » que l'en-tête de section demande doit exister.
     expect(css, "variante .wchip.gold absente").toMatch(/\.wchip\.gold\{[^}]*\}/);
+  });
+
+  it("la colonne Betrag est la SEULE en gras : à droite, --fs-md, chiffres tabulaires", () => {
+    const r = css.match(/\.ki-betrag\{[^}]*\}/);
+    expect(r, "règle .ki-betrag{…} absente de src/styles.js").toBeTruthy();
+    expect(r[0]).toContain("text-align:right");
+    expect(r[0]).toContain("font-variant-numeric:tabular-nums");
+    expect(r[0]).toContain("var(--fs-md)");
+    expect(r[0]).toMatch(/font-weight:700/);
+    // …et rien d'autre de la ligne ne monte à 700 : le nom de la Kostenart
+    // reste à 600, la sous-ligne à 400, la colonne Ergebnis sans graisse.
+    expect(css.match(/\.ki-kat b\{[^}]*\}/)[0]).toMatch(/font-weight:600/);
+    expect(css.match(/\.ki-kat-sub\{[^}]*\}/)[0]).toMatch(/font-weight:400/);
+    expect(css.match(/\.ki-wirkt\{[^}]*\}/)[0]).not.toContain("font-weight");
+    // Toute classe neuve porte son pendant sombre — sans lui, l'encre claire
+    // (#1A2738) tomberait sur le fond de nuit de la table (#151B24).
+    expect(css, "pendant [data-theme=dark] de .ki-betrag absent")
+      .toMatch(/\[data-theme=dark\][^{]*\.ki-betrag[^{]*\{[^}]*color:/);
   });
 
   it("la colonne Ergebnis est alignée à DROITE, en chiffres tabulaires, --fs-sm", () => {
@@ -240,6 +355,17 @@ describe("③ src/styles.js porte l'échelle du Kosten-Inventar", () => {
     expect(m[0]).toContain(".ki-kat");
     expect(m[0]).toContain(".ki-wahl");
     expect(m[0]).toMatch(/grid-column:1\/-1/);
+    // 06.09.2026 — L'EN-TÊTE PART, LES NOMS DE COLONNE DOIVENT RESTER. Sous
+    // 820 px `.ki-kopf{display:none}` : sans `data-l`, trois cellules muettes.
+    expect(m[0], "les cellules ne disent plus leur nom sous 820 px")
+      .toContain("content:attr(data-lbl)");
+  });
+
+  it("sous 640 px la ligne s'empile en UNE colonne — la loi de la maison", () => {
+    const m = css.match(/@media\(max-width:640px\)\{[^{]*\.ki-zeile\{[\s\S]*?\n\}/);
+    expect(m, "bloc @media(max-width:640px) des .ki-* absent de src/styles.js").toBeTruthy();
+    expect(m[0]).toContain("grid-template-columns:1fr");
+    expect(m[0]).toContain(".ki-betrag");
   });
 
   it("pas un seul px de police dans tout le bloc .ki-* : l'échelle passe par les variables", () => {

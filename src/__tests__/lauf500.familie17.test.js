@@ -136,6 +136,35 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     expect(darfSchreiben("plan", "lohn")).toBe(false);
     expect(darfSchreiben("abschluss", "lohn"), "mais il clôture le mois").toBe(true);
   });
+  // ------------------------------------------------------------
+  //  06.09.2026 (03 h 15) · ORDRE DE WILFRID — « l onglet Praesenz doit
+  //  egalement etre mieux formate, et CE MODULE DOIT EGALEMENT ETRE VU ET
+  //  BEARBEITET PAR LE LOHN ».
+  //
+  //  Le banc de S410 disait ce que le Lohn NE fait pas ; il ne disait nulle
+  //  part ce qu'il FAIT sur le constat d'apres-Schicht. Or c'est la meme
+  //  matrice, le meme domaine (`durchfuehrung`, ouvert au Lohn le 11.08 —
+  //  « vue ET bearbeitet ») et la meme vue. La ligne manquante entre ici :
+  //  le droit se lit desormais dans les deux sens — qui ecrit la presence,
+  //  et qui ne l'ecrit pas — et l'ordre du 06.09 a son banc.
+  //  Aucun domaine neuf n'est ne ce jour : la liste des vingt-deux ci-dessus
+  //  ne bouge pas d'un nom.
+  // ------------------------------------------------------------
+  it("06.09 · le Lohn VOIT et ÉCRIT la Präsenz — pas la Verwaltung", () => {
+    // la vue qui porte l'onglet Präsenz-Kontrolle
+    expect(DISPO_ALLOW.lohn, "l'écran du constat").toContain("durchfuehrung");
+    expect(DISPO_ALLOW.verwaltung).not.toContain("durchfuehrung");
+    // le domaine qui garde `anwesenSetzen` — un seul, celui du constat
+    expect(schreibRollen("durchfuehrung")).toContain("lohn");
+    expect(darfSchreiben("durchfuehrung", "lohn")).toBe(true);
+    expect(darfSchreiben("durchfuehrung", "verwaltung")).toBe(false);
+    // et le réglage de la Geschäftsführung est OPPOSABLE : le troisième
+    // argument n'est pas décoratif, ici comme à l'écran.
+    expect(darfSchreiben("durchfuehrung", "lohn",
+      { durchfuehrung: ["master", "einsatzleiter"] })).toBe(false);
+    expect(darfSchreiben("durchfuehrung", "verwaltung",
+      { durchfuehrung: ["master", "verwaltung"] })).toBe(true);
+  });
   it("S411 · le Statistiker affecte des coûts, il n'en invente pas la source", () => {
     expect(darfSchreiben("kosten", "statistiker")).toBe(true);
     expect(darfSchreiben("kraftstoff", "statistiker")).toBe(false);

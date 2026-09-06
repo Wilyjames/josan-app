@@ -45,7 +45,8 @@ function Kpi({ l, v, c }) {
     <div className="kl">{tt(l)}</div></div>);
 }
 
-export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {}, setIst, setAnwesen }) {
+export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {},
+  setIst, setAnwesen, schreibRechte = null }) {
   const df = useDurchfuehrung(week);
   const [ausfallFuer, setAusfallFuer] = useState(null); // schichtKey+name en cours de saisie
   // §5.2 — sur un mois CLOS, « Durchgeführt » n'est plus un simple clic :
@@ -77,7 +78,13 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const lohnFragen = (lohnKlaerQ.data || []).filter((f) => f.status === "Frage gesendet");
   const [lohnAntwortFuer, setLohnAntwortFuer] = useState(null);
   const [lohnAntwortTxt, setLohnAntwortTxt] = useState("");
-  const darf = rechteDienst.darf("durchfuehrung", drole);
+  // 06.09.2026 — LE TROISIEME ARGUMENT. Le domaine `durchfuehrung` est
+  // reglable (Stammdaten › Schreibrechte) et cet ecran ne lisait pas le
+  // reglage : `darfSchreiben(bereich, drole)` sans surcharge. Le meme fil que
+  // S38 a tendu au board Unbestaetigt le 05.09. Le repli sur `data.stammdaten`
+  // sert l appelant qui ne passe pas encore la prop.
+  const darf = rechteDienst.darf("durchfuehrung", drole,
+    schreibRechte || (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
   const sd = data && data.stammdaten;
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
   // §5.2 — les clôtures de mois : lues AVANT le retour anticipé, sinon le
@@ -579,7 +586,8 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         {/* `sec-b` : la respiration commune a toutes les sections. */}
         <div className="sec-b">
           <PraesenzKontrolle week={week} drole={drole} ist={ist} anwesen={anwesen}
-            setIst={setIst} setAnwesen={setAnwesen} toast={toast}/>
+            setIst={setIst} setAnwesen={setAnwesen} toast={toast}
+            schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null}/>
         </div>
       </section>
     </div>

@@ -39,18 +39,25 @@
 //  FG-2026-0907-NORD) absents des ecrans : rien n'y manque, ils
 //  n'avaient jamais ete semes. Pas de banc : il n'y a pas de defaut.
 //
-//  ET LE CHIFFRE — CE QUE CE BANC NE TRANCHE PAS. S20 demande que la
-//  nuit du 30.09 soit COUPEE en deux mois (57,75 EUR en septembre,
-//  92,81 EUR en octobre). La maison fait l'inverse, et elle l'a ECRIT :
-//  « une Schicht a cheval sur minuit appartient au mois de sa DATE,
-//  entiere, jamais coupee » (dossier R01/A12, garde armee au banc
-//  modules/lohn/__tests__/agenten-axe-r01-a2-a11-a12-kette-des-euros
-//  ⑨ : « septembre n'en recoit pas la moitie »). Un correcteur ne
-//  renverse pas une regle d'argent ecrite et gardee : le bloc ③ MESURE
-//  ce que les portes reelles rendent aujourd'hui, avec les chiffres du
-//  scenario a cote, et le rendu S20.fix.json porte la question a
-//  Wilfrid (`offen`). Le jour ou il tranchera, ce banc basculera
-//  DELIBEREMENT — jamais par accident.
+//  ET LE CHIFFRE — TRANCHE LE 06.09.2026, DECISION 35. S20 demandait
+//  que la nuit du 30.09 soit COUPEE en deux mois (57,75 EUR en
+//  septembre, 92,81 EUR en octobre). La maison fait l'inverse, et elle
+//  l'avait ECRIT : « une Schicht a cheval sur minuit appartient au mois
+//  de sa DATE, entiere, jamais coupee » (dossier R01/A12, garde armee au
+//  banc modules/lohn/__tests__/agenten-axe-r01-a2-a11-a12-kette-des-euros
+//  ⑨ : « septembre n'en recoit pas la moitie »). Le bloc ③ MESURAIT donc
+//  sans trancher, et le rendu S20.fix.json portait la question a Wilfrid.
+//
+//  « Nuit du 30.09 21 h → 01.10 05 h (S20) : LA MAISON — une Schicht
+//  appartient entiere au mois de sa date, jamais coupee (R01/A12) ; le
+//  cahier se corrige. » (ENTSCHEIDUNGEN-26-2026-09-05.md, decision 35.)
+//
+//  Le bloc ③ est donc RESSERRE : il n'observe plus, il EPINGLE. Aucune
+//  de ses mesures ne change de valeur — meme code, memes portes, memes
+//  centimes ; ce qui change est qu'un renversement futur devient une
+//  rougeur au lieu d'une question ouverte. Le banc dedie de la decision
+//  vit au module :
+//  modules/lohn/__tests__/agenten-e35-die-nacht-gehoert-dem-monat-ihres-datums.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -134,7 +141,7 @@ const NACHT = {
 
 const moisDe = (mk) => berechneLohnMonat({ einsaetze: [NACHT], sd: SD, konfig: {}, monat: mk });
 
-describe("S20 · ③ la nuit du bord de mois — ce que la maison compte AUJOURD'HUI", () => {
+describe("S20 · ③ la nuit du bord de mois — DECISION 35, la regle epinglee", () => {
   it("la Schicht entiere tient dans septembre, octobre n'en recoit rien", () => {
     const sept = moisDe("2026-09");
     const okt = moisDe("2026-10");
@@ -155,7 +162,9 @@ describe("S20 · ③ la nuit du bord de mois — ce que la maison compte AUJOURD
     // La maison applique le ratio net/brut (450/480 = 0,9375) a ces minutes :
     // 420 x 0,9375 / 60 = 6,5625 h — S20, lui, attend 6,50 h (la demi-heure de
     // pause retiree de la fenetre de nuit elle-meme). L'ecart est de 0,0625 h,
-    // soit 0,26 EUR sur cette seule nuit. Le banc MESURE, il ne tranche pas.
+    // soit 0,26 EUR sur cette seule nuit. C'est la DECISION 5 (« la duree
+    // seule, prorata ; le cahier se corrige ») : la maison a raison, le cahier
+    // de S20 porte encore l'autre lecture et se corrige avec elle.
     const z = moisDe("2026-09").rows[0].zuschlaege;
     const nacht = Object.entries(z).find(([n]) => /nacht/i.test(n));
     expect(nacht, "la nuit doit porter un Nachtzuschlag nomme").toBeTruthy();

@@ -88,7 +88,12 @@ describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () =>
 describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité ?", () => {
   it("SAIN — sans panne, le balayage retire ce qui est réglé et le nomme", async () => {
     const a = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin",
+      // 06.09.2026 · décision 37 — la case et le collègue sont exigés au dépôt ;
+      // la Zusage est la précondition de l'accord, pas le sujet de ce banc.
+      zielMitarbeiterId: "m2", schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
+    await sonstigeAntraegeRepository.tauschKollegeAntwort({
+      id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
     const res = await aufraeumenAusfuehren(await notificationsRepository.list(WHO));
@@ -98,7 +103,12 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
 
   it("DÉFAUT — le retrait échoue, le rapport ne porte aucun chiffre d'échec", async () => {
     const a = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+      mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin",
+      // 06.09.2026 · décision 37 — la case et le collègue sont exigés au dépôt ;
+      // la Zusage est la précondition de l'accord, pas le sujet de ce banc.
+      zielMitarbeiterId: "m2", schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
+    await sonstigeAntraegeRepository.tauschKollegeAntwort({
+      id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
     const meldungen = await notificationsRepository.list(WHO);
@@ -121,7 +131,14 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
   it("DÉFAUT — l'écran conclut alors « tous ont encore un dossier ouvert », ce qui est faux",
     async () => {
       const a = await sonstigeAntraegeRepository.antragStellen({
-        mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin" });
+        mitarbeiterId: "m1", name: "Anna", typ: "tausch", grund: "Arzttermin",
+        // 06.09.2026 · décision 37 — la case et le collègue sont exigés au
+        // dépôt, comme aux deux témoins ci-dessus. Ce banc-ci mesure ce que
+        // le RAPPORT de balayage dit d'un retrait tombé ; il lui faut donc
+        // une demande qui EXISTE, pas une demande refusée à la porte.
+        zielMitarbeiterId: "m2", schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
+      await sonstigeAntraegeRepository.tauschKollegeAntwort({
+        id: a.id, mitarbeiterId: "m2", antwort: "ja" });
       await sonstigeAntraegeRepository.antragBearbeiten({
         id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
       const meldungen = await notificationsRepository.list(WHO);

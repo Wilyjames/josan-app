@@ -86,10 +86,18 @@ describe("validation", () => {
     expect(antragFehler({ typ: "vorschuss", betrag: 0 })).toMatch(/Betrag/);
     expect(antragFehler({ typ: "vorschuss", betrag: 200 })).toBeNull();
   });
-  it("Tausch exige un motif ou une Schicht", () => {
+  // 06.09.2026 · DÉCISION 37 — « Le dépôt exige Grund ET Schicht : la porte
+  // `antragFehler` s'aligne sur `tauschUmsetzbarFehler` ». Le « ou » de cette
+  // ligne laissait naître des demandes que l'accord ne pouvait pas exécuter.
+  it("Tausch exige un motif ET une Schicht nommée (décision 37)", () => {
     expect(antragFehler({ typ: "tausch" })).toMatch(/Grund/);
-    expect(antragFehler({ typ: "tausch", grund: "Familientermin" })).toBeNull();
-    expect(antragFehler({ typ: "tausch", schichtRef: "z1" })).toBeNull();
+    expect(antragFehler({ typ: "tausch", grund: "Familientermin" }))
+      .toBe("Grund und Schicht angeben");
+    expect(antragFehler({ typ: "tausch", schichtRef: "z1" }))
+      .toBe("Grund und Schicht angeben");
+    expect(antragFehler({ typ: "tausch", grund: "Familientermin",
+      zielMitarbeiterId: "m2",
+      schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } })).toBeNull();
   });
 });
 

@@ -200,12 +200,29 @@ describe("l'écran de la reprise", () => {
     expect(html).not.toContain("zurücknehmen");
   });
 
-  it("le bouton « ✔ geklärt » existe désormais AUSSI sur « Frage gesendet »", () => {
+  // ------------------------------------------------------------
+  // 06.09.2026 — CE BANC SE RESSERRE, IL NE SE DÉSARME PAS.
+  //
+  // Il citait le LIBELLÉ du bouton (« geklärt »), pas sa règle. L'ordre de
+  // Wilfrid du 06.09 (03 h 20) — « l'onglet Klärung dans Lohn doit être mieux
+  // designé — les textes, etc. » — a retiré de cet écran le doublon que ce
+  // libellé faisait : le jeton de statut dit DÉJÀ « geklärt », et le bouton
+  // qui ouvrait la saisie répétait le même mot suivi de trois points de
+  // suspension. Le geste porte maintenant le verbe de ce qu'il fait.
+  //
+  // CE QUE CE BANC A TOUJOURS DÉFENDU, et défend encore : sur un cas dont la
+  // QUESTION EST PARTIE, le Lohn peut trancher sans attendre une réponse qui
+  // ne vient pas. On l'exige par la porte — le bouton de la décision est
+  // rendu — ET on interdit en plus le retour du doublon que l'ordre a retiré.
+  // ------------------------------------------------------------
+  it("la décision se prend AUSSI sur « Frage gesendet » — sans attendre la réponse", () => {
     const html = rendre("lohn", [{ ...FREI_FALL, status: "Frage gesendet",
       frage: "War Lili vor Ort?", freigegebenVon: null, freigabeTs: null }]);
     expect(html, "la question reste affichée").toContain("War Lili vor Ort?");
     expect(html, "le Lohn peut trancher sans attendre une réponse qui ne vient pas")
-      .toContain("geklärt");
+      .toContain("Entscheidung festhalten");
+    expect(html, "le mot du statut ne revient pas sur un bouton (ordre du 06.09)")
+      .not.toContain("geklärt …");
   });
 
   it("la reprise reste LISIBLE sur la carte une fois le cas re-libéré", () => {

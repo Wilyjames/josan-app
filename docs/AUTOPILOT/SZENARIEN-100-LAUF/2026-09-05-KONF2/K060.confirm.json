@@ -1,0 +1,20 @@
+{
+  "nr": "K060",
+  "titre": "Défaut UPSERT/INSERT du trigger dokumentregel, trouvé et corrigé au banc PGlite",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K060)",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm. La ligne décrit un défaut trouvé PENDANT L'ÉCRITURE de la migration K059, au banc PGlite : un UPSERT (chemin INSERT ... ON CONFLICT DO UPDATE, ce que fait PostgREST) fait tourner le trigger d'abord en mode INSERT, où `OLD` est vide côté PostgreSQL — sans le correctif, toute écriture d'un client SANS le droit aurait été refusée même quand le régime dokumentRegel ne change pas. C'est un fait de MÉCANIQUE SQL (le comportement de `OLD` selon la branche du trigger), sans aucune contrepartie observable à l'écran : un utilisateur normal ne déclenche jamais delibérément un « INSERT vs UPDATE » sur `app_state`, et le SYMPTÔME (avant correction) comme l'ABSENCE de symptôme (après correction) sont tous deux indiscernables à l'écran d'un fonctionnement normal — il n'y a pas de bouton, de cellule ou de message qui dirait « ceci passe par la branche INSERT du trigger ». Comme pour K059, cette ligne appartient entièrement au registre des bancs (PGlite), jamais à une surface d'écran.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Le trigger relit la ligne existante sur le chemin UPSERT (INSERT d'abord) pour ne pas refuser à tort une écriture qui ne change pas le régime dokumentRegel.",
+      "wo": "supabase/migrations/20260905093000_s35_dokumentregel_serverseitig.sql (banc PGlite, aucun écran)",
+      "erwartet": "un écran, un bouton, ou un message qui distinguerait le chemin INSERT du chemin UPDATE du trigger",
+      "gelesen": "aucune surface d'écran : le fait est un détail de mécanique SQL interne, invisible et sans conséquence observable côté écran dans les deux cas (avant/après correction)",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "aucune — lecture du registre uniquement (kein Bildschirm)",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — jugement rendu à la lecture du registre, pas à l'écran."
+}

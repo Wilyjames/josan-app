@@ -179,6 +179,49 @@ export function lagerwert(material = {}) {
  *  l'avance reste la meilleure valeur connue — la position le dit
  *  (`vorlaeufig`, et son libellé).
  * ------------------------------------------------------------
+ *  06.09.2026 · DÉCISION 33 — LE COÛT CORRIGÉ VA AU MOIS DU CONTRÔLE.
+ *
+ *  « Beleg carburant contrôlé après la clôture du mois de l'Anfrage
+ *  (LNS-009) : le coût corrigé va au mois du contrôle. Un mois clos ne bouge
+ *  jamais ; la position du mois clos garde l'avance, la différence contrôlée
+ *  se date du jour de la Prüfung. »
+ *  (ENTSCHEIDUNGEN-26-2026-09-05.md, décision 33.)
+ *
+ *  CE QUE LA RÉPARATION DU 05.09 AU SOIR AVAIT LAISSÉ. Elle faisait descendre
+ *  le montant CONTRÔLÉ à la place de l'avance — sur la MÊME position, donc à
+ *  la MÊME date, celle de l'Anfrage. Le bon total, au mauvais mois : le
+ *  Tankbeleg de septembre contrôlé le 03 octobre RÉÉCRIVAIT septembre. Or
+ *  septembre est photographié (`monatsWache`, « ce montant est payé et il
+ *  reste ») ; la rentabilité d'un mois clos se remettait donc à bouger à la
+ *  lecture — exactement le défaut que la décision 3 a fermé pour les règles de
+ *  Zuschlag, rejoué du côté des coûts.
+ *
+ *  DEUX MOUVEMENTS, DEUX JOURS, ET C'EST TOUT :
+ *   ① l'AVANCE — l'argent réellement sorti le jour de l'Anfrage. Elle ne bouge
+ *     plus jamais, quel que soit ce que le contrôle révèle ensuite ;
+ *   ② la BELEGDIFFERENZ — une position À ELLE, nommée, datée du jour de la
+ *     Prüfung (`geprueftAm`). Négative quand l'homme a moins dépensé que
+ *     l'avance, positive quand il a mis de sa poche.
+ *  La somme des deux est, au centime, le montant contrôlé d'avant. Ce qui
+ *  change n'est pas le total du chantier : c'est le MOIS où la correction pèse.
+ *
+ *  06.09.2026 · DÉCISION 34 — LE CHANTIER PORTE LE NET, ET UNE SEULE FOIS.
+ *
+ *  « Coût carburant du chantier — brut ou net du remboursement de l'homme
+ *  (S11) : NET. Le chantier porte l'argent réellement sorti ; la Belegdifferenz
+ *  remboursée par l'homme diminue le coût du chantier, celle proposée au Lohn
+ *  aussi une fois retenue. » (décision 34.)
+ *
+ *  LES DEUX CHEMINS DE RETOUR SONT UN SEUL EURO. L'écart constaté à la Prüfung
+ *  est porté UNE fois, au Kraftstoff-Konto de l'homme
+ *  (`kraftstoff/logic.js#belegdifferenzFaelle`, décision n°7) ; il se solde
+ *  ensuite soit parce que l'homme rend l'argent, soit par une retenue de paie —
+ *  jamais par les deux, et le module s'en garde expressément (« l'homme serait
+ *  retenu deux fois sur son salaire pour un seul écart »). La position ② EST
+ *  donc ce retour, quel que soit le chemin qu'il prend ; la retrancher une
+ *  seconde fois quand la retenue est confirmée ferait porter au chantier un
+ *  revenu qu'il n'a jamais eu. Le chantier est net, une fois.
+ * ------------------------------------------------------------
  */
 export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = {}) {
   const anfragen = fuelreq.anfragen || [];
@@ -206,6 +249,17 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
     if (!liste.every((b) => b.status === "geprueft" && b.belegBetrag != null)) return null;
     return r2(liste.reduce((s, b) => s + zahl(b.belegBetrag), 0));
   };
+  /** LE JOUR DE LA PRÜFUNG — celui du DERNIER Beleg contrôlé, parce que c'est
+   *  ce contrôle-là qui achève l'écart (`kontrollierterBetrag` n'existe qu'une
+   *  fois tous les Belege passés). `belegPruefen` pose `geprueftAm` ; sans lui,
+   *  on ne fabrique pas une date : la position retombe sur le jour de l'Anfrage,
+   *  ce qui la laisse au moins visible au lieu de la faire disparaître d'un
+   *  filtre de période. */
+  const pruefTag = (anfrageId) => {
+    const liste = belegeVonAnfrage.get(anfrageId) || [];
+    const tage = liste.map((b) => tag(b.geprueftAm)).filter(Boolean).sort();
+    return tage.length ? tage[tage.length - 1] : null;
+  };
 
   // Un Tankbeleg attribué à un Kasten désigne le chantier de façon définitive :
   // c'est le lien le plus fort dont on dispose.
@@ -224,31 +278,51 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
 
   for (const a of anfragen) {
     if (!a || !istGenehmigt(a.status)) continue;
-    // LNS-009 : le contrôlé prime sur l'avance ; l'avance ne reste que tant
-    // que personne n'a vérifié le ticket.
+    // LNS-009 puis DÉCISIONS 33 et 34 (06.09) : l'avance est l'argent SORTI le
+    // jour de l'Anfrage, et elle ne bouge plus jamais. Ce que le contrôle
+    // établit ensuite est un SECOND mouvement, daté de son propre jour.
     const vorschuss = r2(betragDerAnfrage(a));
     const kontrolliert = kontrollierterBetrag(a.id);
-    const betrag = kontrolliert != null ? kontrolliert : vorschuss;
-    if (!(betrag > 0)) continue;
+    const differenz = kontrolliert == null ? null : r2(kontrolliert - vorschuss);
     const baustelle = baustelleVonAnfrage.get(a.id)
       || clean(a.schichtInfo && a.schichtInfo.baustelle) || null;
-    out.push({
+    const wer = `Kraftstoff ${a.name || ""}${baustelle ? " — " + baustelle : " — Besondere Fahrt"}`.trim();
+    if (vorschuss > 0) out.push({
       id: "kraftstoff:anfrage:" + a.id,
       kategorie: "kraftstoff",
-      bezeichnung: `Kraftstoff ${a.name || ""}${baustelle ? " — " + baustelle : " — Besondere Fahrt"}`.trim()
-        + (kontrolliert == null ? " (Vorschuss)" : ""),
-      betrag: r2(betrag),
+      bezeichnung: wer + (kontrolliert == null ? " (Vorschuss)" : ""),
+      betrag: vorschuss,
       // Ce que la position PORTE, et d'où le chiffre vient — sans quoi
       // « 75,00 € » ne se distingue pas d'une avance de 75,00 €.
       vorlaeufig: kontrolliert == null,
       vorschuss,
       belegBetrag: kontrolliert,
-      belegDifferenz: kontrolliert == null ? null : r2(kontrolliert - vorschuss),
+      belegDifferenz: differenz,
       datum: tag(a.createdAt),
       // Sans chantier identifié, la dépense est pauschale (Wortlaut §64).
       baustelle,
       anr: clean(a.anr) || null,
       quelle: "kraftstoff_anfrage", quelleId: a.id,
+      erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
+    });
+    // DÉCISION 33 — LA CORRECTION EST UNE POSITION À ELLE, DATÉE DU CONTRÔLE.
+    // Un écart NUL n'en fabrique aucune : une ligne à 0,00 € n'apprend rien et
+    // encombrerait la file de contrôle du Statistiker.
+    if (differenz != null && differenz !== 0) out.push({
+      id: "kraftstoff:belegdifferenz:" + a.id,
+      kategorie: "kraftstoff",
+      bezeichnung: `Kraftstoff-Belegdifferenz ${a.name || ""}${baustelle ? " — " + baustelle : " — Besondere Fahrt"}`.trim(),
+      betrag: differenz,
+      vorlaeufig: false,
+      vorschuss: null,
+      belegBetrag: kontrolliert,
+      belegDifferenz: differenz,
+      // LE JOUR DU CONTRÔLE, jamais celui de l'Anfrage : c'est toute la
+      // décision 33.
+      datum: pruefTag(a.id) || tag(a.createdAt),
+      baustelle,
+      anr: clean(a.anr) || null,
+      quelle: "kraftstoff_belegdifferenz", quelleId: a.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }

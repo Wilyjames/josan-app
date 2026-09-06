@@ -37,7 +37,7 @@
 // ============================================================
 import {
   preambule, atteindre, roleOuAdmin, boiteConfirmer, corpsTexte, SET_VAL,
-  assurerAdministrator, klickText, profilWechseln,
+  assurerAdministrator, klickText, profilWechseln, supprimerMitarbeiterTemoin,
 } from "./_s75-77-89-voie5-terrain-gemeinsam.mjs";
 
 const ZEUGE = "P-KETTE-S75-ZEUGE";
@@ -316,27 +316,16 @@ export const probe = {
         await profilWechseln(page, o, "Administrator");
         const stammRetour = await atteindre(page, o, "s75_stammdaten_retour", "VERWALTUNG", "Stammdaten", "Administrator");
         if (stammRetour.ok && zeugeSeme) {
-          const supprime = await page.evaluate((zeuge) => {
-            const rows = [...document.querySelectorAll("table.tbl tbody tr")];
-            const r = rows.find((tr) => (tr.innerText || "").includes(zeuge));
-            const btn = r && r.querySelector("button.edp-del");
-            if (!btn) return false;
-            btn.click();
-            return true;
-          }, ZEUGE);
-          o.mesure("s75_sol_temoin_supprime_clic", supprime);
-          // 05.09.2026 — LE BUG DE LA SONDE, corrige. Le « × » de Stammdaten
-          // ouvre `frage({ titel:"Mitarbeiter entfernen?", wort:"LÖSCHEN" })`
-          // (App.jsx l.10827) : le clic seul ne supprime RIEN tant que le mot
-          // n'est pas saisi. L'app etait conforme ; c'est la sonde qui ne
-          // repondait pas a la boite. Faux rouge de la premiere vague.
-          if (supprime) {
-            const boite = await boiteConfirmer(page, o, "s75_sol_temoin_entfernen", "LÖSCHEN");
-            o.mesure("s75_sol_boite_confirmee", boite);
-            await o.attendre(900);
-          }
-          const corpsFinal = await corpsTexte(page);
-          o.ok(!corpsFinal.includes(ZEUGE), `s75 : le sol est rendu — le temoin ${ZEUGE} a disparu de Stammdaten${corpsFinal.includes(ZEUGE) ? " — TOUJOURS PRESENT, a nettoyer a la main" : ""}`);
+          // 06.09.2026 — LE SECOND BUG DE LA SONDE, corrige (faux rouge du
+          // 06.09 : « bouton de suppression introuvable, deux tentatives »).
+          // Le bouton n'a jamais ete en cause : c'est la LIGNE qui n'etait
+          // pas trouvable. Le nom d'un Mitarbeiter vit dans un `<input>`, et
+          // la valeur d'un champ de saisie n'appartient pas a `innerText` —
+          // `rows.find(tr => tr.innerText.includes(nom))` ratait la table
+          // MITARBEITER a tous les coups. La recherche PAR LA VALEUR DU
+          // CHAMP, avec la garde P-KETTE de l'incident S21, vit desormais
+          // dans le fichier partage : `supprimerMitarbeiterTemoin`.
+          await supprimerMitarbeiterTemoin(page, o, "s75_sol_temoin", ZEUGE);
         }
       } catch (e) {
         o.mesure("s75_sol_rendu_erreur", String((e && e.message) || e).slice(0, 200));

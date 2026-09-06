@@ -58,6 +58,18 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
+      // 06.09.2026 · K029 — DÉCISION n°11, ② LA CLOCHE AU FUHRPARK. L'écran
+      // refuse le véhicule sans TÜV AVANT la porte du magasin (il ne le rend
+      // même plus choisissable) : sans cette main, le refus ne laissait NI
+      // trace NI cloche — mesuré au Verlauf de la production, zéro ligne.
+      // Le magasin re-juge la Sperre lui-même : l'écran ne peut pas faire
+      // sonner le Fuhrpark sur un véhicule qui n'est pas bloqué.
+      tuevAbweisen: async (args) => {
+        const r = await kraftstoffRepository.tuevAbweisen({ ...args, maId });
+        // La cloche est POUR LE FUHRPARK : c'est SA liste qu'il faut relire.
+        queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return r;
+      },
       // DEFAUT n249 — cahier §7 : « un deuxieme ticket retrouve se NACHREICHT,
       // il n ecrase jamais le premier ». La commande existait au magasin,
       // documentee et testee ; aucun hook ne l exposait, donc aucun ecran ne

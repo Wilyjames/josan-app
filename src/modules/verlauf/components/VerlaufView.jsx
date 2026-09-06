@@ -42,9 +42,17 @@ import { verlaufRepository } from "../repository.js";
 // 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
 // la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
 // enfin le RECOMPTER, et non le lire dans le code source.
-import { verlaufCsvText } from "../csv.js";
+import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk } from "../csv.js";
+// 06.09.2026 · DÉCISION 42 — le grand chiffre de la tuile, et le drapeau de
+// la fenêtre pleine : « 500+ », jamais un nombre figé qui se lit comme un total.
+import { eintraegeAnzeige, fensterVoll } from "../zaehler.js";
 // 03.09.2026 · K-1676 — le nom lisible d'une action (table + familles).
 import { aktionLabel as aktionText } from "../aktionen.js";
+// 06.09.2026 — QUI : le NOM devant, l'adresse dessous et en petit (ordre de
+// Wilfrid, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
+// dans un composant qui ne montre ses lignes qu'après deux effets
+// asynchrones n'a pour preuve possible que « code lu ».
+import { werName, werMail } from "../wer.js";
 
 // Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
 // domaine ne peut donc « disparaître » faute d'étiquette).
@@ -246,6 +254,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // « heute » et les valeurs par défaut des champs de période ne glissent
   // donc pas d'un rendu à l'autre (et le rendu reste pur — react-hooks/purity).
   const [jetzt, setJetzt] = useState(() => 0);
+  // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
+  // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
+  // fenêtre pleine reste un plancher (`zaehler.js`).
+  const [voll, setVoll] = useState(false);
 
   useEffect(() => {
     let ok = true;
@@ -265,6 +277,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // recherche ne peuvent laisser fuir un domaine qu'on ne montre pas.
       const nurSet = nurKey ? new Set(nurKey.split(",")) : null;
       const nur = (l) => (nurSet ? (l || []).filter((e) => nurSet.has(String(e.domaene || ""))) : (l || []));
+      setVoll(fensterVoll(live));
       setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
@@ -313,6 +326,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
         ? "Diese Richtigstellung stand schon — es wurde keine zweite Zeile geschrieben."
         : "Richtigstellung eingetragen — die ursprüngliche Zeile bleibt stehen."));
       const frisch = await verlaufListe();
+      // DÉCISION 42 — une correction est une entrée de plus : la fenêtre peut
+      // atteindre son plafond ICI, sans rechargement de page. Le drapeau se
+      // reprend donc avec la liste, sinon la tuile repasserait à « 500 » nu.
+      setVoll(fensterVoll(frisch));
       setAlle(Array.isArray(frisch) ? frisch : []);
     } catch (err) { toast && toast(tt(err.message || "Fehlgeschlagen"), "err"); }
     finally { korrLaeuftRef.current = false; setKorrLaeuft(false); }
@@ -361,15 +378,24 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // garde toute SA mise en forme : il rend les neuf premières cellules,
   // exactement comme avant. La dixième — la marque de Richtigstellung — et
   // l'ORDRE DU TEMPS sont désormais recomptés sur le texte du fichier.
+  //
+  // 06.09.2026 · DÉCISION 41 — ET LE FICHIER DIT S'IL EST UN EXTRAIT. Le
+  // bouton sort `gefiltert` ; `quelle` est ce que l'écran tenait avant les
+  // filtres. Ces deux nombres suffisent : le fichier porte la mention en tête
+  // et dans son NOM, et sans filtre il ne bouge pas d'un octet.
   const csvExport = () => {
-    downloadText(`Verlauf_${heuteIso()}.csv`, verlaufCsvText(gefiltert, (e) => [
-      berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
-      personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",
-      personText(e.vorher), personText(e.nachher), e.grund,
-      // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
-      bezugText(e),
-    ]));
-    toast && toast("✓ " + tt("Verlauf exportiert"));
+    const vmk = teilweiseVermerk(gefiltert.length, quelle.length, tt);
+    downloadText(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
+      verlaufCsvText(gefiltert, (e) => [
+        berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
+        personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",
+        personText(e.vorher), personText(e.nachher), e.grund,
+        // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
+        bezugText(e),
+      ], quelle.length));
+    // L'homme qui vient de cliquer l'apprend AVANT d'envoyer le fichier —
+    // dans SA langue, elle (le fichier, lui, est une pièce d'archive).
+    toast && toast("✓ " + tt("Verlauf exportiert") + (vmk ? " · " + vmk : ""));
   };
 
   if (laedt) return <VerlaufSkelett />;
@@ -388,7 +414,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
         <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert.")}</div>
         <div className="sec-b">
           <div className="kpis">
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{alle.length}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
+            {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
+                nombre affiché est alors un plancher, pas un total. La valeur
+                exacte se lit à côté (« im Archiv ») et sous « mit Archiv ». */}
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeAnzeige(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute}</div></div><div className="kl">{tt("heute")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archiv.length}</div></div><div className="kl">{tt("im Archiv")}</div></div>
@@ -457,7 +486,13 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
           </div>
 
           <div className="vlf-zahl fns">
-            <b>{gefiltert.length}</b> {tt("Einträge")}
+            {/* DÉCISION 42, le MÊME nombre trois lignes plus bas. Ce compte-là
+                sort de `quelle` : tant que l'archive n'est pas dépliée, sa
+                source est la fenêtre vive, et une fenêtre PLEINE n'en rend
+                qu'un plancher — sans filtre, la tuile dirait « 500+ » et cette
+                ligne « 500 » sur le même écran. Archive dépliée, le compte est
+                entier : le « + » tombe de lui-même. */}
+            <b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}
             {gefiltert.length > limit
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>
@@ -485,20 +520,46 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 {g.eintraege.map((e) => (
                 <div key={e.id} className="vlf-e">
                   {/* La ligne de tête : QUAND en colonne fixe tabulaire, PUIS le
-                      domaine, PUIS l'acte en gras. L'horodatage passait à droite
-                      derrière un `.grow` : sur 150 lignes, aucune colonne ne
-                      s'alignait et l'œil ne pouvait pas descendre le temps. */}
+                      domaine, PUIS l'acte. L'horodatage passait à droite derrière
+                      un `.grow` : sur 150 lignes, aucune colonne ne s'alignait et
+                      l'œil ne pouvait pas descendre le temps.
+
+                      06.09.2026 — `data-l` porte le NOM du fait. Sous 640 px la
+                      ligne devient une carte et les deux faits qui perdent leur
+                      colonne — l'heure et l'acte — disent ce qu'ils sont, avec la
+                      grammaire que la maison emploie déjà pour ses tableaux.
+                      Au-dessus de 640 px l'attribut ne se voit pas : la colonne
+                      suffit à nommer. Les puces, elles, se nomment toutes seules. */}
                   <div className="vlf-e-h">
-                    <span className="vlf-zeit w150 mono">{berlinZeit(e.ts)}</span>
+                    <span className="vlf-zeit w150 mono" data-l={tt("Uhrzeit")}>{berlinZeit(e.ts)}</span>
                     <span className="vlf-dom">{dIc(e.domaene)} {dLabel(e.domaene)}</span>
-                    <b className="vlf-akt b grow">{aktionLabel(e.aktion)}</b>
+                    <b className="vlf-akt b grow" data-l={tt("Aktion")}>{aktionLabel(e.aktion)}</b>
                     {e.demo && <span className="wchip amber">{tt("Demo")}</span>}
                   </div>
+                  {/* La seconde moitié de la structure fixe : QUI · CIBLE ·
+                      AVANT → APRÈS, dans cet ordre et toujours le même. La
+                      cible (`bezugText`) se lisait tout en bas de la carte,
+                      dix lignes après le nom de l'homme : on ne pouvait pas
+                      dire d'un coup d'œil sur QUOI il avait agi. */}
                   <div className="vlf-e-m fns">
-                    <span className="kf-chip grau">👤 {personText(e.akteur) || tt("System")}{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
+                    <span className="kf-chip grau">👤 {personText(e.akteur)
+                      ? <>
+                          <span className="vlf-wer-n">{werName(personText(e.akteur))}</span>
+                          {werMail(personText(e.akteur))
+                            ? <span className="vlf-wer-m mono">{werMail(personText(e.akteur))}</span>
+                            : null}
+                        </>
+                      : tt("System")}{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
+                    {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
+                        qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
+                        la lecture, donc les 158 entrées déjà écrites en profitent. */}
+                    {bezugText(e) && <div className="fns vlf-ref">{bezugText(e)}</div>}
+                    {/* AVANT → APRÈS. L'enveloppe porte l'étiquette de la carte :
+                        la cellule elle-même est lue mot pour mot par deux sondes
+                        d'écran (`.vlf-wandel`), on ne touche pas à sa balise. */}
                     {(e.vorher != null || e.nachher != null) &&
-                      <span className="vlf-wandel">{personText(e.vorher) || "—"} <em>→</em> <b>{personText(e.nachher) || "—"}</b></span>}
-                    {Array.isArray(e.dateien) && e.dateien.length > 0 && <span>📎 {e.dateien.length}</span>}
+                      <span className="vlf-e-f" data-l={tt("Änderung")}><span className="vlf-wandel">{personText(e.vorher) || "—"} <em>→</em> <b>{personText(e.nachher) || "—"}</b></span></span>}
+                    {Array.isArray(e.dateien) && e.dateien.length > 0 && <span className="vlf-e-f">📎 {e.dateien.length}</span>}
                   </div>
                   {e.grund && <div className="vlf-grund">💬 {e.grund}</div>}
                   {/* ============================================================
@@ -573,10 +634,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                       )}
                     </div>
                   )}
-                  {/* n°136 : `bezugText` et non `refText` — quand `ref` ne porte
-                      qu'un UUID, le sujet se lit dans `details`. Corrigé ici, à
-                      la lecture, donc les 158 entrées déjà écrites en profitent. */}
-                  {bezugText(e) && <div className="fns vlf-ref">{bezugText(e)}</div>}
+                  {/* 06.09.2026 — la CIBLE a rejoint la structure fixe, deux
+                      lignes plus haut (juste après QUI). Elle occupait ici la
+                      dernière place de la carte : le sujet de l'acte arrivait
+                      après le motif, les conséquences et les corrections. */}
                 </div>
                 ))}
               </div>

@@ -1,0 +1,20 @@
+{
+ "nr": "K022",
+ "lot": "K017-K024 (territoire phase1-3 · antraege & abwesenheit — decision 9 et decision 15)",
+ "role": "MESUREUR (Sonnet), voie1 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K022",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne decrit un BANC (test automatise sous PGlite, un Postgres embarque de test) qui rejoue la migration citee en K021 deux et trois fois pour verifier son idempotence, prealablement l'insertion refusee, l'ordre final de l'enum, et la survie d'une ligne de scenario aux rejeux. C'est une mesure d'INFRASTRUCTURE DE TEST sur une base ISOLEE (PGlite), jamais sur la production, et la migration qu'elle exerce est elle-meme EXPLICITEMENT NON APPLIQUEE en production (K021) : il n'existe donc, par construction, AUCUNE surface d'ecran en production qui pourrait porter la preuve de ce banc. Verifie en source : le fichier de banc cite existe (src/modules/antraege/__tests__/agenten-phase2-antraege-s37-enum-sonstige.test.js, 162 lignes) et son nom correspond a ce que K023 cite egalement (10 cas). ANNULE, jamais VERT.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K022 et verification en source du fichier de banc PGlite qu'elle decrit.",
+   "bildschirm": "(aucun — un banc joue sur une base PGlite isolee, exercant une migration explicitement non appliquee en production, n'a aucune surface d'ecran)",
+   "knopf": "n/a",
+   "gelesen": "src/modules/antraege/__tests__/agenten-phase2-antraege-s37-enum-sonstige.test.js : EXISTE (162 lignes) — applique supabase/migrations/20260905130000_s37_sonstiger_antrag_typ_sonstige.sql sur PGlite, verifie l'etat AVANT ('sonstige' refuse), l'ordre APRES la 1re passe (['tausch','vorschuss','sonstige']), l'absence d'effet aux 2e/3e passes, et le refus d'une valeur etrangere ('gespraech').",
+   "verdikt": "kein Bildschirm"
+  }
+ ],
+ "rot": [],
+ "sonde": "aucune (ligne sans surface d'ecran — voir scripts/v10/schirm/proben/k017-024-konf2-voie1.schirm.mjs pour le reste du lot)",
+ "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

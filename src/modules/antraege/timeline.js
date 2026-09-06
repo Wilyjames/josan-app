@@ -22,7 +22,7 @@ import { clean, euro } from "../../lib/format.js";
 // 05.09.2026 — et l'autorité du TEMPS DE LA MAISON pour ce module : le jour
 // et l'heure de Berlin se lisent là où `abzugFaelligkeit` les lit déjà
 // (logic.js), jamais dans une seconde lecture recopiée ici.
-import { antragOffen, berlinTag, berlinUhr } from "./logic.js";
+import { antragOffen, berlinTag, berlinUhr, schichtBenannt } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -136,8 +136,10 @@ export function tauschUmsetzbarFehler(antrag) {
   if (a.status === "entfallen")
     return "Dieser Antrag ist entfallen — er lässt sich nicht mehr eintragen";
   if (a.status !== "genehmigt") return "erst genehmigen, dann im Plan tauschen";
-  const r = a.schichtRef;
-  if (!r || !r.weekTag || r.block == null || r.tag == null)
+  // 06.09.2026 · décision 37 — la forme de la case visée se lit à UNE seule
+  // adresse (`schichtBenannt`, logic.js) : depuis que le dépôt exige la même
+  // chose, deux copies de la condition finiraient par ne plus dire pareil.
+  if (!schichtBenannt(a.schichtRef))
     return "Ohne benannte Schicht lässt sich der Tausch nicht eintragen";
   if (!a.zielMitarbeiterId) return "Ohne benannten Kollegen lässt sich der Tausch nicht eintragen";
   return null;

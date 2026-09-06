@@ -22,7 +22,11 @@ import { frage } from "../../../lib/frage.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { abschlussRepository } from "../repository.js";
-import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText } from "../logic.js";
+import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText,
+  // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
+  // plus bas, et `logic.js`.
+  geschlosseneMonate } from "../logic.js";
+import { monthLabel } from "../../../lib/dates.js";
 
 const std = (min) => `${Math.floor((min || 0) / 60)}:${String(Math.abs(min || 0) % 60).padStart(2, "0")}`;
 
@@ -37,6 +41,29 @@ const ZIEL = {
   belege: { view: "fuel", wo: "Kraftstoff" },
   ln: { view: "ln", wo: "Leistungsnachweise" },
   kosten: { view: "statzuord", wo: "Kosten-Zuordnung" },
+  // ------------------------------------------------------------
+  //  06.09.2026 — S99 (KONF2) · DEUX CHIFFRES QUI NE DISAIENT PAS OÙ.
+  //
+  //  `abschlussPruefung` rend SEPT points ; cette table en connaissait CINQ.
+  //  Les deux plus récents — `lohnpruefung` (n°236, les blocages du
+  //  Prüfassistent) et `klaerung` (les cas de paie encore en discussion) —
+  //  tombaient dans le `else` : un `<b>N offen</b>` nu, sans un mot sur
+  //  l'endroit où sont ces N. C'est exactement ce que le commentaire
+  //  ci-dessus interdit, et c'est ce que la confirmation a lu à l'écran :
+  //  chip « 5 OFFEN », mais seulement DEUX flèches ouvrables
+  //  (« 1 offen → », « 2 offen → »).
+  //
+  //  ILS NE PORTENT PAS DE `view`, ET C'EST VOULU. Leurs cas ne vivent pas
+  //  dans une autre vue : ils sont sur CET écran — le Prüfassistent est le
+  //  panneau du haut (`PruefassistentPanel`), les Klärungen sont un onglet
+  //  du même écran (`seg === "klaerung"`). Une flèche qui « navigue » vers
+  //  l'endroit où l'on est déjà ment ; un NOM, lui, suffit à ne plus
+  //  chercher. Sans `view`, `oeffenbar` reste faux : aucun bouton mort.
+  //  Les deux mots sont ceux que l'app emploie déjà (« PRÜFASSISTENT »,
+  //  « Klärungen ») — aucune clef neuve au dictionnaire.
+  // ------------------------------------------------------------
+  lohnpruefung: { wo: "PRÜFASSISTENT" },
+  klaerung: { wo: "Klärungen" },
 };
 
 // 03.09.2026 — WILFRID TRANCHE (Q30). La trace de cloture nommait DEUX profils
@@ -101,6 +128,32 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   const geschlossen = !!(ab && ab.status === "geschlossen");
   const abweichung = ab && ab.schnappschuss
     ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
+
+  // ============================================================
+  //  06.09.2026 — S99 (KONF2) · LE REGISTRE ENTIER, PAS LE SEUL MOIS AFFICHÉ.
+  //
+  //  Le panneau ne lisait QUE `fuerMonat(monat)` : debout dessus, on savait
+  //  l'état d'UN mois et de pas un autre. La confirmation du 05.09 l'a payé
+  //  cher — le mesureur, sur cet écran même, a dû écrire « aucun mois réel
+  //  n'est actuellement clos » en le déduisant du seul mois qui s'affichait,
+  //  et les quatre refus de S99 (LN re-zuordnen ×2, Rückzahlung solder,
+  //  Bestätigung) sont restés inconfirmables faute de savoir OÙ était un mois
+  //  clos. La carte entière est déjà lue ailleurs sous cette même clef
+  //  (`DurchfuehrungBoard` l.92, `PraesenzKontrolle` l.77) : une entrée de
+  //  cache de plus, aucune requête de plus, et la clef `["abschluss"]` est
+  //  celle que `laden()` invalide déjà — la ligne se rafraîchit toute seule
+  //  après une clôture ou une réouverture.
+  //
+  //  MOTS : aucune clef neuve au dictionnaire (`i18n.auto.js` ne s'écrit pas
+  //  depuis une vague de correction). « geschlossen » et « Monat » sont au
+  //  catalogue dans les six langues ; la graphie des mois vient de
+  //  `monthLabel`, qui suit déjà la langue active.
+  // ============================================================
+  const alleQ = useQuery({
+    queryKey: ["abschluss"],
+    queryFn: () => abschlussRepository.list(),
+  });
+  const andereGeschlossen = geschlosseneMonate(alleQ.data).filter((m) => m !== monat);
 
   // ============================================================
   //  04.09.2026 — RÈGLE (1) : ON DEMANDE, ET ON DIT QUE C'EST ENDGÜLTIG.
@@ -203,6 +256,17 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
               {pruefung ? `${pruefung.offenGesamt} ${tt("offen")}` : tt("offen")}</span>}
       </div>
       <div className="sec-b">
+        {/* S99 (06.09) — LES AUTRES MOIS FERMÉS, NOMMÉS ICI ET NULLE PART
+            AILLEURS. La ligne se lit dans LES DEUX états du panneau : sur un
+            mois ouvert elle dit où sont les verrous, sur un mois clos elle dit
+            qu'il n'est pas seul. Elle ne paraît que s'il y en a — un mois
+            ouvert dans une maison sans aucune clôture n'a rien à annoncer. */}
+        {andereGeschlossen.length > 0 && (
+          <div className="hint" title={andereGeschlossen.join(" · ")}>
+            🔒 {tt("Monat")} {tt("geschlossen")}:{" "}
+            {andereGeschlossen.map((m) => monthLabel(m) || m).join(" · ")}
+          </div>
+        )}
         {!geschlossen && (
           <>
             <div className="hint">
@@ -210,7 +274,11 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             </div>
             {pruefung && pruefung.punkte.map((p) => {
               const ziel = ZIEL[p.id];
-              const oeffenbar = !!(p.offen && ziel && goto);
+              // `ziel.view` et non `ziel` : un point qui nomme sa place SANS
+              // avoir de vue à soi (Prüfassistent, Klärungen — ils sont sur
+              // cet écran) ne doit pas fabriquer un bouton qui appellerait
+              // `goto(undefined)`.
+              const oeffenbar = !!(p.offen && ziel && ziel.view && goto);
               return (
                 <div key={p.id} className="drow">
                   {/* 04.09 (08 h), K-1923/K-1946 : l encre vient de la classe — le theme sombre a son jeton.
@@ -230,7 +298,10 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                           {p.offen} {tt("offen")} →</button>
                         : <b style={{ color: C.amber }}>{p.offen} {tt("offen")}</b>}
                       <span className="fns">{tt(p.hinweis)}</span>
-                      {oeffenbar && <span className="fns">· {tt(ziel.wo)}</span>}
+                      {/* S99 (06.09) : le LIEU se dit même quand il ne se
+                          clique pas — un chiffre ouvert sans adresse est le
+                          défaut que la table ci-dessus nomme. */}
+                      {ziel && <span className="fns">· {tt(ziel.wo)}</span>}
                     </>
                     : <span className="fns">{tt("in Ordnung")}</span>}
                 </div>

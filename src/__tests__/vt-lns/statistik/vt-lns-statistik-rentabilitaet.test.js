@@ -269,10 +269,17 @@ describe("§14 · les quatre familles arrivent par leurs modules, sans perte ni 
       .filter((k) => k.kategorie === kat).map(kostenQuelleLabel))];
     // Le carburant remonte de SON module (Anfrage libérée), pas d'une saisie.
     expect(quelle("kraftstoff")).toEqual(["Kraftstoff"]);
+    // RESSERRÉ le 06.09.2026 — DÉCISION 33. Le carburant d'un chantier a
+    // désormais DEUX mouvements possibles, et ils portent chacun leur nom :
+    // l'avance (jour de l'Anfrage) et la Belegdifferenz (jour de la Prüfung).
+    // Les deux restent dérivés, du même module, avec un id stable et préfixé —
+    // c'est cela que ce banc tenait, et il le tient toujours.
     for (const k of W.kostenPositionen.filter((x) => x.kategorie === "kraftstoff")) {
       expect(k.abgeleitet, "position dérivée, jamais recopiée").toBe(true);
-      expect(k.quelle).toBe("kraftstoff_anfrage");
-      expect(k.id.startsWith("kraftstoff:anfrage:"), "id stable et préfixé").toBe(true);
+      expect(["kraftstoff_anfrage", "kraftstoff_belegdifferenz"]).toContain(k.quelle);
+      expect(k.id.startsWith(k.quelle === "kraftstoff_anfrage"
+        ? "kraftstoff:anfrage:" : "kraftstoff:belegdifferenz:"),
+      "id stable et préfixé").toBe(true);
     }
     // Le logement passe par la porte des Kosten de la Verwaltung.
     expect(quelle("unterkunft")).toEqual(["Verwaltung"]);
@@ -283,12 +290,19 @@ describe("§14 · les quatre familles arrivent par leurs modules, sans perte ni 
     expect(quelle("fremdleistung")).toEqual(["Statistiker (selbst)"]);
   });
 
-  it("aucun doublon : treize positions, treize identifiants, aucun dépliage", () => {
+  it("aucun doublon : quinze positions, quinze identifiants, aucun dépliage", () => {
+    // RESSERRÉ le 06.09.2026 — DÉCISION 33. Treize hier, quinze aujourd'hui, et
+    // pas un euro de plus : les DEUX Anfragen dont le Tankbeleg a été contrôlé
+    // (NW01 : 100 → 75 ; NW03 : 100 → 60) portent chacune un second mouvement,
+    // la Belegdifferenz, datée du jour de la Prüfung. Le total du carburant est
+    // vérifié à l'assertion voisine — 1.735,00 €, inchangé.
     const ids = W.kostenPositionen.map((k) => k.id);
-    expect(ids).toHaveLength(13);
-    expect(new Set(ids).size, "deux positions ne peuvent pas partager un id").toBe(13);
+    expect(ids).toHaveLength(15);
+    expect(new Set(ids).size, "deux positions ne peuvent pas partager un id").toBe(15);
+    expect(W.kostenPositionen.filter((k) => k.quelle === "kraftstoff_belegdifferenz"),
+      "une correction par Anfrage contrôlée, jamais plus").toHaveLength(2);
     // Rien de récurrent dans ce monde : le dépliage ne fabrique pas d'euro.
-    expect(expandRecurring(W.kostenPositionen)).toHaveLength(13);
+    expect(expandRecurring(W.kostenPositionen)).toHaveLength(15);
     // …et la garde anti-double-compte du carburant est ARMÉE sur les trois
     // chantiers : là où le réel existe, l'estimation se tait.
     const echt = baustellenMitEchtemKraftstoff(W.kostenPositionen);
@@ -603,16 +617,32 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     expect(E2(W.rent.summe.kraftstoff), "1.735,00 € sortis, et 1.735,00 € portés").toBe(1735);
     expect(E2(je("NW-B01") + je("NW-B02") + je("NW-B03") + 65),
       "les 65,00 € manquants sont ceux que la paie a repris").toBe(1800);
-    // La position contrôlée porte sa provenance ; celles qui ne le sont pas
-    // restent des avances et le disent.
-    const kontrolliert = W.kostenPositionen.filter((k) => k.kategorie === "kraftstoff" && !k.vorlaeufig);
-    expect(kontrolliert).toHaveLength(2);
+    // RESSERRÉ le 06.09.2026 — DÉCISION 33. « La position du mois clos garde
+    // l'avance, la différence contrôlée se date du jour de la Prüfung. » Les
+    // deux Anfragen contrôlées portent donc DEUX mouvements chacune, et chacun
+    // dit d'où vient son chiffre — c'est exactement ce que ce banc tenait, en
+    // deux lignes au lieu d'une.
+    const kraft = (q) => W.kostenPositionen
+      .filter((k) => k.kategorie === "kraftstoff" && k.quelle === q);
+    const kontrolliert = kraft("kraftstoff_anfrage").filter((k) => !k.vorlaeufig);
+    expect(kontrolliert, "deux Anfragen contrôlées : NW01 et NW03").toHaveLength(2);
     for (const k of kontrolliert) {
       expect(k.vorschuss, k.id).toBe(100);
-      expect(k.betrag, k.id).toBe(k.belegBetrag);
+      expect(k.betrag, k.id + " — l'avance reste au jour où elle est sortie").toBe(k.vorschuss);
       expect(E2(k.belegDifferenz), k.id).toBe(E2(k.belegBetrag - k.vorschuss));
       expect(k.bezeichnung, k.id).not.toMatch(/Vorschuss/);
     }
+    const korrekturen = kraft("kraftstoff_belegdifferenz");
+    expect(korrekturen, "une correction par Anfrage contrôlée").toHaveLength(2);
+    for (const k of korrekturen) {
+      expect(k.vorlaeufig, k.id).toBe(false);
+      expect(k.bezeichnung, k.id).toMatch(/Belegdifferenz/);
+      expect(E2(k.betrag), k.id).toBe(E2(k.belegBetrag - 100));
+    }
+    // …et avance + correction refont, au centime, le montant contrôlé.
+    expect(E2(kontrolliert.reduce((s, k) => s + k.betrag, 0)
+      + korrekturen.reduce((s, k) => s + k.betrag, 0)),
+    "75,00 + 60,00 — les 65,00 € sont chez la paie, pas au chantier").toBe(135);
     for (const k of W.kostenPositionen.filter((x) => x.kategorie === "kraftstoff" && x.vorlaeufig))
       expect(k.bezeichnung, k.id).toMatch(/\(Vorschuss\)$/);
   });

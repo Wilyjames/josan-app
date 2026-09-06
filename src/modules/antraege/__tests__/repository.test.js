@@ -28,7 +28,12 @@ describe("Anträge — dépôt & traitement", () => {
     await expect(sonstigeAntraegeRepository.antragStellen({ mitarbeiterId: "m1", typ: "vorschuss" })).rejects.toThrow(/Betrag/);
   });
   it("Dispo genehmigt avec Notiz", async () => {
-    const a = await sonstigeAntraegeRepository.antragStellen({ mitarbeiterId: "m1", typ: "tausch", grund: "Termin" });
+    // 06.09.2026 · décision 37 — un Tausch se dépose avec sa case ET son
+    // collègue ; ce test-ci ne juge que la Notiz de la décision qui suit.
+    const a = await sonstigeAntraegeRepository.antragStellen({ mitarbeiterId: "m1",
+      typ: "tausch", grund: "Termin", zielMitarbeiterId: "m2",
+      schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
+    await sonstigeAntraegeRepository.tauschKollegeAntwort({ id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     const u = await sonstigeAntraegeRepository.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "OK mit Bertan", bearbeitetVon: "einsatzleiter" });
     expect(u.status).toBe("genehmigt");
     expect(u.bearbeitungNotiz).toBe("OK mit Bertan");

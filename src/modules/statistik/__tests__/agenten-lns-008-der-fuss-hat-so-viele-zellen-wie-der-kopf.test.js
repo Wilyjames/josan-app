@@ -23,6 +23,12 @@
 //  C'est en n'en comptant qu'une qu'on laisse le trou se rouvrir — et il s'est
 //  rouvert une fois déjà.
 //
+//  06.09.2026 (ordre de Wilfrid, 03 h 35 · « le tableau des Kosten ») — IL EN
+//  MANQUAIT UN SIXIÈME : L'ÉCRAN. Le banc tenait les deux exports et laissait
+//  le HTML libre de se décaler, alors que c'est l'écran qu'on regarde pour
+//  vérifier les exports. Les tests ⑦ et ⑧ le comptent à leur tour, et ⑧
+//  vérifie que le pied nomme les mêmes colonnes que le corps, dans l'ordre.
+//
 //  Le composant n'a pas de DOM ici : la donnée produite se lit à sa source,
 //  comme le fait le banc VT-LNS.
 // ============================================================
@@ -111,5 +117,54 @@ describe("LNS-008 · les cinq listes du tableau de rentabilité ont la même lon
       expect(typeof r.summe[champ], champ).toBe("number");
     expect(r.summe.material, "1.600,00 € dus sous Material").toBe(1600);
     expect(r.summe.sonstige, "…et 2.700,00 € sous Sonstige, pas sous Material").toBe(2700);
+  });
+
+  // ============================================================
+  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « le tableau des Kosten ».
+  //  LE BANC SE RESSERRE : il ne mesurait que les DEUX EXPORTS. Le troisième
+  //  lecteur du même tableau — l'ÉCRAN — n'était compté nulle part, alors que
+  //  c'est lui qu'on regarde pour vérifier les deux autres. Le décalage
+  //  réparé au PDF pouvait donc se rouvrir en HTML sans un seul rouge.
+  //
+  //  L'écran porte UNE colonne de plus que les exports : celle des gestes
+  //  (« Analysieren / Details »), qui ne s'imprime pas et n'a rien à
+  //  totaliser. Le banc la nomme au lieu de la subir.
+  // ============================================================
+  /** Le tableau HTML de la Rentabilität, du <thead> au </table>. */
+  const tabelle = () => {
+    const src = readFileSync(new URL("../components/StatistikBereich.jsx", import.meta.url), "utf8");
+    const i = src.indexOf("export function RentabilitaetTab");
+    const a = src.indexOf("<thead>", i);
+    const z = src.indexOf("</table>", a);
+    expect(a, "le tableau de l'écran doit exister").toBeGreaterThan(i);
+    // Les commentaires JSX de la maison sont longs et contiennent des
+    // exemples de balisage : ils ne comptent pas comme des cellules.
+    return src.slice(a, z).replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+  };
+  const zellen = (frag, marque) => (frag.match(new RegExp(`<${marque}\\b`, "g")) || []).length;
+  const KOPF = 11;   // Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material
+                     // · Sonstige · davon Pauschal · Kosten · Gewinn · Marge
+  const GESTE = 1;   // la colonne des boutons — no-print, rien à additionner
+
+  it("⑦ l'ÉCRAN : en-tête, corps et pied portent les mêmes onze cellules (+ celle des gestes)", () => {
+    const t = tabelle();
+    const part = (o, f) => t.slice(t.indexOf(o), t.indexOf(f));
+    expect(zellen(part("<thead>", "</thead>"), "th"), "en-tête").toBe(KOPF + GESTE);
+    expect(zellen(part("<tbody>", "</tbody>"), "td"), "ligne de données").toBe(KOPF + GESTE);
+    expect(zellen(part("<tfoot>", "</tfoot>"), "td"), "pied Summe").toBe(KOPF + GESTE);
+  });
+
+  it("⑧ colonne par colonne : le pied nomme les mêmes étiquettes que le corps", () => {
+    const t = tabelle();
+    const lbl = (o, f) => [...t.slice(t.indexOf(o), t.indexOf(f))
+      .matchAll(/data-lbl=\{tt\("([^"]+)"\)\}/g)].map((m) => m[1]);
+    const corps = lbl("<tbody>", "</tbody>");
+    const fuss = lbl("<tfoot>", "</tfoot>");
+    // Le pied ouvre par « Summe » là où le corps ouvre par « Baustelle », et
+    // laisse « Kunde » vide : les neuf suivantes doivent coïncider, dans
+    // l'ordre. C'est exactement le décalage d'un cran qu'a montré LNS-008.
+    expect(corps[0]).toBe("Baustelle");
+    expect(fuss[0]).toBe("Summe");
+    expect(corps.slice(2)).toEqual(fuss.slice(1));
   });
 });

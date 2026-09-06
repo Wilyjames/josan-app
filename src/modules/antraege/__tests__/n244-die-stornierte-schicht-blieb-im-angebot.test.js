@@ -232,9 +232,14 @@ describe("n°244 · KETTE aval — ce que la sélection laisse entrer dans le ma
   it("⑰ un Tausch part avec la Schicht du jeudi — et le magasin la porte", async () => {
     const E = await einsaetze();
     const [seule] = auswahl(E);
+    // 06.09.2026 · décision 37 — la référence porte désormais les trois champs
+    // que l'exécution exige (`weekTag`, `block`, `tag`) : c'est exactement ce
+    // que l'écran construit, et le dépôt n'accepte plus moins.
     await sonstigeAntraegeRepository.antragStellen({
       typ: "tausch", mitarbeiterId: MA_ID, name: MA, grund: "P-n244",
-      schichtRef: { key: `${seule.block}:${seule.tag}:${seule.pi}`, tag: seule.tag,
+      zielMitarbeiterId: "ma-n244-kollege",
+      schichtRef: { key: `${seule.block}:${seule.tag}:${seule.pi}`,
+        weekTag: TAG, block: seule.block, tag: seule.tag, pi: seule.pi,
         baustelle: seule.baustelle, datum: "2026-08-20" },
     });
     const S = MEM[SONSTIGE_KEY];
@@ -255,53 +260,67 @@ describe("n°244 · KETTE aval — ce que la sélection laisse entrer dans le ma
 //  BALAYAGE DE FAMILLE — le MÊME défaut (ii), le même écran
 //
 //  Trouvé en jouant le n°244 : la Schicht survivante était bien proposée, mais
-//  la choisir ne déverrouillait PAS « Antrag senden ». La règle dit « Grund
-//  ODER Schicht angeben » et lit `schichtRef` ; l'écran ne lui passait que la
-//  clé du <select>. Une valeur que le lecteur ne reçoit pas — exactement la
-//  famille du défaut principal, un cran plus loin dans le même geste.
+//  la choisir ne déverrouillait PAS « Antrag senden ». La règle lit
+//  `schichtRef` ; l'écran ne lui passait que la clé du <select>. Une valeur
+//  que le lecteur ne reçoit pas — exactement la famille du défaut principal,
+//  un cran plus loin dans le même geste.
+//
+//  06.09.2026 · DÉCISION 37 (S29) — CE BLOC SE RESSERRE, IL NE SE DÉSARME PAS.
+//  Wilfrid a tranché : « Le dépôt exige Grund ET Schicht — la porte
+//  `antragFehler` s'aligne sur `tauschUmsetzbarFehler` ». Le « ou » que ce
+//  bloc éprouvait n'existe plus : ce qui reste vrai, et ce qu'il mesure
+//  désormais, c'est que la clé du <select> ne vaut TOUJOURS pas une
+//  `schichtRef` — le défaut de famille (ii) est le même, et il est toujours
+//  fermé — et que la Schicht du jeudi, elle, passe la porte quand elle est
+//  nommée POUR DE BON.
 // ------------------------------------------------------------
-describe("n°244 · famille — « Grund ODER Schicht » doit tenir son « ou »", () => {
+describe("n°244 · famille — la Schicht nommée, et rien de moins (décision 37)", () => {
+  /** La référence complète du jeudi, comme l'écran du MA la construit. */
+  const refKomplett = (seule) => ({
+    key: `${seule.block}:${seule.tag}:${seule.pi}`,
+    weekTag: TAG, block: seule.block, tag: seule.tag, pi: seule.pi,
+    baustelle: seule.baustelle, datum: "2026-08-20" });
+
   it("⑲ sans rien : la demande est refusée, et le motif est celui affiché", () => {
     expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID }))
-      .toBe("Grund oder Schicht angeben");
+      .toBe("Grund und Schicht angeben");
   });
 
-  it("⑳ un GRUND seul suffit — la branche qui marchait déjà", () => {
-    expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID, grund: "P-n244" })).toBeNull();
+  it("⑳ un GRUND seul ne suffit plus — sans case visée, l'accord n'écrirait rien", () => {
+    expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID, grund: "P-n244" }))
+      .toBe("Grund und Schicht angeben");
   });
 
-  it("㉑ une SCHICHT seule suffit AUSSI — la branche que l'écran ne servait pas", async () => {
+  it("㉑ une SCHICHT seule ne suffit plus non plus — le motif est ce qu'on lit pour décider", async () => {
     const E = await einsaetze();
     const [seule] = auswahl(E);
-    const schichtRef = { key: `${seule.block}:${seule.tag}:${seule.pi}`, tag: seule.tag,
-      baustelle: seule.baustelle, datum: "2026-08-20" };
-    expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID, schichtRef })).toBeNull();
+    expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID,
+      schichtRef: refKomplett(seule) })).toBe("Grund und Schicht angeben");
   });
 
-  it("㉒ LE DÉFAUT — la clé du <select> seule ne suffisait pas à la règle", async () => {
+  it("㉒ LE DÉFAUT — la clé du <select> seule ne suffit toujours pas à la règle", async () => {
     const E = await einsaetze();
     const [seule] = auswahl(E);
     // Ce que l'écran passait : `schichtKey`, jamais `schichtRef`. La règle ne
     // voit alors aucune Schicht et refuse, bouton grisé, message trompeur.
-    expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID,
+    expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID, grund: "P-n244",
       schichtKey: `${seule.block}:${seule.tag}:${seule.pi}` }))
-      .toBe("Grund oder Schicht angeben");
+      .toBe("Grund und Schicht angeben");
   });
 
   it("㉓ KETTE — écran et magasin disent enfin la même chose de ce Tausch", async () => {
     const E = await einsaetze();
     const [seule] = auswahl(E);
-    const schichtRef = { key: `${seule.block}:${seule.tag}:${seule.pi}`, tag: seule.tag,
-      baustelle: seule.baustelle, datum: "2026-08-20" };
+    const schichtRef = refKomplett(seule);
+    const komplett = { typ: "tausch", mitarbeiterId: MA_ID, grund: "P-n244",
+      zielMitarbeiterId: "ma-n244-kollege", schichtRef };
     // L'écran l'autorise…
-    expect(antragFehler({ typ: "tausch", mitarbeiterId: MA_ID, schichtRef })).toBeNull();
-    // …et le magasin l'accepte sans Grund, par le VRAI chemin.
-    await sonstigeAntraegeRepository.antragStellen({
-      typ: "tausch", mitarbeiterId: MA_ID, name: MA, schichtRef,
-    });
+    expect(antragFehler(komplett)).toBeNull();
+    // …et le magasin l'accepte, par le VRAI chemin.
+    await sonstigeAntraegeRepository.antragStellen({ ...komplett, name: MA });
     const S = MEM[SONSTIGE_KEY];
     expect(S.antraege).toHaveLength(1);
-    expect(S.antraege[0].grund).toBeNull();
+    expect(S.antraege[0].grund).toBe("P-n244");
     expect(S.antraege[0].schichtRef.tag).toBe(DO);
   });
 });

@@ -1,0 +1,21 @@
+{
+  "nr": "K037",
+  "titre": "S46 — la boîte annonce le troisième poste (offene Fahrzeug-Anfrage)",
+  "quelle": "KORREKTUREN-REGISTER.json — K037 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "`fahrzeugKaskadeUmfang` (compte `offeneAnfragen` par véhicule) et `fahrzeugKaskadeText` (phrase « … 1 offene Fahrzeug-Anfrage wird mit dem Grund «Fahrzeug entfernt» geschlossen. ») sont lus, corrects et cohérents en source (fuhrpark/logic.js:1119-1162). Mais la PRÉCONDITION de cette ligne — une Fahrzeug-Anfrage réellement liée à un véhicule (fahrzeugId non nul) — est INATTEIGNABLE depuis n'importe quel écran de ce build, pour la cause identifiée par K036 (aucun champ de sélection dans la seule boîte qui crée une Fahrzeug-Anfrage). Sans cette précondition, la boîte de suppression d'AUCUN véhicule ne peut jamais afficher cette phrase aujourd'hui, quel que soit le véhicule choisi.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Phrase « … 1 offene Fahrzeug-Anfrage wird mit dem Grund «Fahrzeug entfernt» geschlossen. » dans la boîte de suppression d'un véhicule",
+      "wo": "FUHRPARK > Fahrzeugliste, boîte « Fahrzeug wirklich löschen? »",
+      "erwartet": "Phrase visible dès qu'au moins une Fahrzeug-Anfrage ouverte nomme le véhicule",
+      "gelesen": "Précondition inatteignable à l'écran : voir K036 (0 select dans la seule boîte de création d'une Fahrzeug-Anfrage — fahrzeugId n'est jamais transmis par aucun geste d'écran de ce build)",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs + scripts/v10/schirm/proben/k025-040-konf2-voie2b.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Racine commune avec K038, directement héritée du constat K036."
+}

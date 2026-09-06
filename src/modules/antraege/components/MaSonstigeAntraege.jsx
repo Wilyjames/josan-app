@@ -127,10 +127,10 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
 
   // 11.08 — LA SCHICHT QU'ON VEUT ÉCHANGER, ENFIN NOMMÉE.
   //
-  // `schichtRef` existait dans le modèle et la validation l'acceptait
-  // (« Grund oder Schicht angeben ») — mais aucun écran ne le remplissait :
-  // le Mitarbeiter décrivait son souhait en prose, et l'accord ne pouvait
-  // produire aucun échange exécutable. On ne sait pas quelle case toucher.
+  // `schichtRef` existait dans le modèle et la validation s'en passait — mais
+  // aucun écran ne le remplissait : le Mitarbeiter décrivait son souhait en
+  // prose, et l'accord ne pouvait produire aucun échange exécutable. On ne
+  // sait pas quelle case toucher. Depuis la décision 37, il est exigé.
   //
   // On réutilise le même relevé que le Check-in (`weekEinsaetze` filtré sur
   // son nom) : une seule façon de lire « mes Schichten de la semaine ».
@@ -188,13 +188,14 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
     }
     finally { sendetRef.current = false; setSendet(false); }
   };
-  // n°244, balayage de famille — MÊME DÉFAUT (ii), MÊME ÉCRAN : la règle dit
-  // « Grund ODER Schicht angeben » et lit `schichtRef` ; l'écran ne lui passait
-  // que `f`, qui ne porte que `schichtKey` (la valeur du <select>). `schichtRef`
-  // n'était construit que dans `stellen()`, trop tard pour le bouton. Choisir sa
-  // Schicht ne levait donc JAMAIS le verrou : le message promettait un « ou »
-  // que le code ne tenait pas. Le magasin, lui, l'acceptait déjà — `antragStellen`
-  // appelle la même règle AVEC `schichtRef` : l'écran était plus strict que lui.
+  // n°244, balayage de famille — MÊME DÉFAUT (ii), MÊME ÉCRAN : la règle lit
+  // `schichtRef` ; l'écran ne lui passait que `f`, qui ne porte que
+  // `schichtKey` (la valeur du <select>). `schichtRef` n'était construit que
+  // dans `stellen()`, trop tard pour le bouton. Choisir sa Schicht ne levait
+  // donc JAMAIS le verrou. Le magasin, lui, l'acceptait déjà —
+  // `antragStellen` appelle la même règle AVEC `schichtRef` : l'écran était
+  // plus strict que lui. Depuis la décision 37, les deux exigent la Schicht,
+  // et cette ligne reste ce qui les fait dire la même chose au même instant.
   const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt });
   return (
     <div>
@@ -209,26 +210,37 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
         {f.typ === "vorschuss" &&
           <label className="lbl">{tt("Betrag")} *
             <input className="inp" inputMode="decimal" value={f.betrag} onChange={(e) => patch({ betrag: e.target.value })} placeholder="z. B. 300" /></label>}
+        {/* 06.09.2026 · DÉCISION 37 (S29) — LES DEUX <select> N'OFFRENT PLUS
+            LE VIDE. Leurs deux premières lignes étaient des réponses : on
+            pouvait déposer un échange sans dire quel jour ni avec qui, et
+            l'accord ne pouvait ensuite rien écrire dans le plan
+            (`tauschUmsetzbarFehler`). Ce sont désormais des INVITES —
+            `disabled`, donc impossibles à choisir — et la règle du dépôt
+            (`antragFehler`) demande les mêmes champs que l'exécution. La
+            clef « — Schicht wählen — » existe déjà dans les six langues. */}
         {f.typ === "tausch" &&
-          <label className="lbl">{tt("Welche Schicht")}
+          <label className="lbl">{tt("Welche Schicht")} *
             <select className="inp" value={f.schichtKey} onChange={(e) => patch({ schichtKey: e.target.value })}>
-              <option value="">{tt("— keine bestimmte —")}</option>
+              <option value="" disabled>{tt("— Schicht wählen —")}</option>
               {meineSchichten.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
             </select>
             {!meineSchichten.length &&
               <span className="fns">{tt("Diese Woche keine eingeplanten Schichten.")}</span>}
           </label>}
         {f.typ === "tausch" &&
-          <label className="lbl">{tt("Tausch mit")}
+          <label className="lbl">{tt("Tausch mit")} *
             <select className="inp" value={f.zielMitarbeiterId} onChange={(e) => patch({ zielMitarbeiterId: e.target.value })}>
-              <option value="">{tt("— egal —")}</option>
+              <option value="" disabled>{tt("— Kollegen wählen —")}</option>
               {kollegen.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select></label>}
         {/* 04.09.2026, ronde RESPONSIVE — l'écran du Mitarbeiter est un écran
             de TÉLÉPHONE : le motif et le document prennent la ligne entière.
             La colonne se nomme (`.fbreit`, à côté de `.lbl` qui la met déjà en
             forme), elle ne s'écrit plus en dur dans le JSX. */}
-        <label className="lbl fbreit">{tt("Grund / Wunsch")}
+        {/* Décision 37 : pour un Tausch, le motif est PFLICHT — c'est lui que
+            le collègue lit pour dire oui, et l'Einsatzleitung pour trancher.
+            Pour un Vorschuss il reste facultatif : rien ne change là. */}
+        <label className="lbl fbreit">{tt("Grund / Wunsch")}{f.typ === "tausch" ? " *" : ""}
           <textarea className="inp ta" rows={2} value={f.grund} onChange={(e) => patch({ grund: e.target.value })} /></label>
         <label className="lbl fbreit">{tt("Dokument (optional)")}
           <input ref={fRef} type="file" accept="image/*,application/pdf" className="inp"

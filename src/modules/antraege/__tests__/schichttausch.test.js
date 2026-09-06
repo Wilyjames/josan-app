@@ -59,9 +59,15 @@ describe("① le collègue doit accepter d'abord", () => {
     expect(a.status).toBe("kollege");
   });
 
-  it("un « — egal — » ne vise personne : il part directement en décision", async () => {
-    const a = await stellen({ zielMitarbeiterId: null });
-    expect(a.status).toBe("beantragt");
+  // 06.09.2026 · DÉCISION 37 (S29) — « Le dépôt exige Grund ET Schicht ; les
+  // deux <select> refusent le vide. » Le « — egal — » ne part plus en
+  // décision : il ne part plus du tout. Ce que ce test mesure désormais, c'est
+  // que le refus tombe À LA PORTE et n'écrit rien.
+  it("un « — egal — » ne se dépose plus : sans collègue nommé, rien n'entre", async () => {
+    await expect(stellen({ zielMitarbeiterId: null }))
+      .rejects.toThrow(/Ohne benannten Kollegen/);
+    const S = MEM[KEY] || { antraege: [] };
+    expect(S.antraege || []).toHaveLength(0);
   });
 
   it("le collègue nommé reçoit sa demande — le trou n°② , reproduit", async () => {

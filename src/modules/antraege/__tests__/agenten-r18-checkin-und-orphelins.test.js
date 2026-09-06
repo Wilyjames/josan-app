@@ -199,8 +199,11 @@ describe("R18 · A13 — le pointage et le Verlauf", () => {
 //  (« le dépôt sème bien les cloches ») était et reste la mesure d'entrée.
 // ------------------------------------------------------------
 describe("R18 · A10 — l'orphelin qui survit à son parent", () => {
+  // 06.09.2026 · décision 37 — le dépôt exige Grund ET Schicht : la demande
+  // témoin de ce bloc nomme donc sa case, comme l'écran la nomme.
   const tausch = () => repo.antragStellen({ mitarbeiterId: "m1", name: "Anna Muster",
-    typ: "tausch", zielMitarbeiterId: "m2", grund: "Arzttermin" });
+    typ: "tausch", zielMitarbeiterId: "m2", grund: "Arzttermin",
+    schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
 
   it("le dépôt sème bien les cloches — c'est la mesure d'entrée", async () => {
     const a = await tausch();

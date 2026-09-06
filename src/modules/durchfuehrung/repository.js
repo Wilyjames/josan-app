@@ -41,7 +41,11 @@ import { korrekturPruefen } from "./abschluss.js";
 // ECRITE une fois et relue longtemps : on traduit A L ECRITURE, comme
 // `verwaltung/repository.js` le fait pour ses cloches de documents.
 import { tt } from "../../i18n.js";
-import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler } from "./logic.js";
+import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler,
+  // 06.09.2026 · décision 38 — la règle de la Meldung du Sakra vit en logique
+  // pure (motif reconduit, clic sans effet, état d'avant sous ses deux formes) :
+  // la porte l'APPELLE, elle ne la recopie pas (doctrine S-072).
+  sakraGrund, anwesenVorher, praesenzAktion, praesenzWortlaut } from "./logic.js";
 
 /** Best-effort : une cloche muette ne doit jamais annuler le constat. */
 async function melde(n) {
@@ -165,6 +169,54 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } =
 
 const _durchfuehrungRepositoryRoh = {
   async list() { return sGet(DURCH_KEY, {}); },
+
+  // ------------------------------------------------------------
+  //  06.09.2026 · DÉCISION 38 (S05) — LA PORTE QUE LE TÉLÉPHONE APPELLE.
+  //
+  //  « Chaque Meldung laisse une ligne de Verlauf (qui, quand, qui est
+  //  absent) ; le motif reste à l'Einsatzleitung. » Le pointage du Sakra
+  //  (« ⭐ Team melden (Sakra) », l'écran du Mitarbeiter) écrivait
+  //  `state:anwesen` et RIEN d'autre : un fait qui commande la paie, sans
+  //  nom, sans heure, sans auteur au journal. Personne ne pouvait dire, une
+  //  semaine plus tard, qui avait déclaré Piotr absent le vendredi à 05:55.
+  //
+  //  CETTE PORTE NE JUGE PAS, elle NOMME. Aucun motif n'est exigé — c'est la
+  //  moitié de la décision : le Sakra constate, l'Einsatzleitung qualifie
+  //  (`praesenzGrundFehler`, l'autre porte, garde son Pflicht intact). Et la
+  //  qualification déjà écrite ne bouge pas : `sakraGrund` la reconduit tant
+  //  que l'homme reste absent.
+  //
+  //  Elle n'écrit pas `state:anwesen` : ce magasin-là est le miroir de
+  //  l'écran (App.jsx `setAnwesen`), et deux plumes sur la même case se
+  //  contrediraient au premier retard réseau. Elle écrit LE JOURNAL, qui est
+  //  ce qui manquait. Best-effort comme `melde` : un journal muet ne doit pas
+  //  faire perdre le constat lui-même — c'est la loi de ce fichier.
+  // ------------------------------------------------------------
+  async sakraMeldung({ weekTag, bi, d, pi, schichtDatum, baustelle,
+    name, melder, status, vorher } = {}) {
+    const st = clean(status);
+    if (!clean(name) || !st) return null;
+    const alt = anwesenVorher(vorher);
+    const grund = sakraGrund(st, vorher);
+    // Un clic qui ne change rien n'est pas un acte : on n'archive pas un
+    // doigt qui se repose sur le même bouton (même règle que l'écran de la
+    // Präsenz-Kontrolle, et la même autorité pour la trancher).
+    if (!praesenzAktion({ vorherStatus: alt.status, vorherGrund: alt.grund,
+      status: st, grund })) return null;
+    try {
+      await logEreignis({ domaene: "durchfuehrung", aktion: "praesenz_sakra_gemeldet",
+        akteur: clean(melder) || null,
+        vorher: praesenzWortlaut(alt.status, alt.grund),
+        nachher: praesenzWortlaut(st, grund),
+        grund,
+        ref: { tag: weekTag || null, bi: bi ?? null, d: d ?? null, pi: pi ?? null,
+          schichtDatum: tagIso(schichtDatum) || null,
+          baustelle: baustelle || null, name: clean(name) },
+        details: { was: "anwesenheit", status: st, von: "sakra" },
+      });
+    } catch (e) { console.warn("[durchfuehrung] Verlauf (Sakra)", e); return null; }
+    return { st, grund, name: clean(name), melder: clean(melder) || null };
+  },
 
   /** Constat pour UNE Schicht d'UN Mitarbeiter. `status` vaut 'durchgefuehrt',
    *  'nicht_durchgefuehrt' ou 'offen' (= retirer le constat).

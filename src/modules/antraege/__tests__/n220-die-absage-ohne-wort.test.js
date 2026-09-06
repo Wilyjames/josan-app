@@ -29,9 +29,12 @@ beforeEach(() => {
   setDemo(true);
 });
 
+// 06.09.2026 · decision 37 — la case est NOMMEE (weekTag, block, tag) : depuis
+// que le depot l'exige, un `label` seul ne designe plus rien de deposable.
 const ANFRAGE = { mitarbeiterId: "ma-b", name: "T14-MA-B", typ: "tausch",
   zielMitarbeiterId: "ma-storno", grund: "privater Termin",
-  schichtRef: { label: "20.08.26 · P-TEST17-STORNO" } };
+  schichtRef: { weekTag: "17.08-23.08.26", block: 0, tag: 3,
+    label: "20.08.26 · P-TEST17-STORNO" } };
 
 // ---------------------------------------------------------------
 //  ÉTAGE 1 — UNIT : la règle du magasin, par sa surface exportée.

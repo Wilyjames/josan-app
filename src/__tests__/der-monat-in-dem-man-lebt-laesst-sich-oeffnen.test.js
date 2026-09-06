@@ -79,11 +79,49 @@ describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {
   });
 
   it("⑤ les mois vides du PASSÉ n'entrent pas — la barre dit ce qui a eu lieu, plus aujourd'hui", () => {
-    // La règle écrite ne comble aucun trou : elle n'ajoute qu'UN mois, le courant.
+    // La règle écrite ne comble aucun trou : le mois COURANT s'ajoute une fois,
+    // et rien ne va chercher les mois vides d'avant.
     for (const [nom, b] of [["MonatView", block(APP, "function MonatView(")], ["MonatTab", block(LOHN, "function MonatTab(")]]) {
       expect(b, nom).not.toMatch(/while\s*\(|fuellen|combler|luecke/i);
       const zusaetze = [...b.matchAll(/\[\.\.\.monateMitDaten,\s*monatJetzt\]/g)];
-      expect(zusaetze.length, `${nom} : un seul mois ajouté, le courant`).toBe(1);
+      expect(zusaetze.length, `${nom} : le mois courant ajouté une seule fois`).toBe(1);
     }
+  });
+
+  // ============================================================
+  //  ⑥ RESSERRÉ LE 06.09.2026 — DÉCISION 43.
+  //
+  //  « Barre des mois du Lohn (S20) : le mois suivant est toujours offert, vide
+  //  s'il n'a pas d'Einsatz — lecture seule tant qu'il est vide. »
+  //  (ENTSCHEIDUNGEN-26-2026-09-05.md, décision 43.)
+  //
+  //  ⑤ tenait « un seul mois ajouté, le courant » : c'était la mesure du 02.09,
+  //  quand la barre s'arrêtait au dernier mois qui portait une Schicht. La
+  //  décision 43 en offre UN de plus, et un seul — le suivant. K-1417 n'est pas
+  //  desserré pour autant : ⑤ garde son compte, l'ajout du mois courant reste
+  //  unique, et la barre ne comble toujours aucun trou du passé.
+  // ============================================================
+  it("⑥ Lohn-Monat : le mois SUIVANT est toujours offert, et un seul (décision 43)", () => {
+    const b = block(LOHN, "function MonatTab(");
+    expect(b, "la barre part de la liste K-1417, puis ajoute le pas suivant")
+      .toMatch(/const folge = folgeMonat\(letzter\)/);
+    expect(b).toMatch(/monateMitJetzt\.includes\(folge\) \? monateMitJetzt : \[\.\.\.monateMitJetzt, folge\]/);
+    const folgen = [...b.matchAll(/\[\.\.\.monateMitJetzt,\s*folge\]/g)];
+    expect(folgen.length, "un seul mois de plus — la barre reste finie").toBe(1);
+    // …et il est en LECTURE SEULE tant qu'il n'a pas d'Einsatz : un mois du
+    // futur vide ne se photographie pas et n'exporte pas.
+    expect(b).toMatch(/const nurLesen = !monateMitDaten\.includes\(mk\) && mk > monatJetzt/);
+  });
+
+  it("⑦ `folgeMonat` construit le mois d'après en heure LOCALE (n°252)", () => {
+    const i = LOHN.indexOf("const folgeMonat = (mk)");
+    expect(i, "la règle vit à un seul endroit, au module").toBeGreaterThan(-1);
+    const corps = LOHN.slice(i, LOHN.indexOf("\n};", i));
+    // `new Date(+m[1], +m[2], 1)` — jamais `new Date("2026-13-01")` ni une
+    // arithmétique sur la chaîne : minuit UTC rendrait le mois d'AVANT à
+    // l'ouest de Greenwich, et une frontière de mois ne se franchit pas à
+    // cause d'un fuseau.
+    expect(corps).toMatch(/new Date\(\+m\[1\], \+m\[2\], 1\)/);
+    expect(corps, "une clé illisible ne fabrique aucun mois").toMatch(/:\s*null/);
   });
 });

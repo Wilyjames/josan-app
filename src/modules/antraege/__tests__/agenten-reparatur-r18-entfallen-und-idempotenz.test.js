@@ -257,14 +257,23 @@ describe("R18 réparé ② — une Schicht ne porte qu'UN échange en cours", ()
       .rejects.toThrow(SCHICHT_HAT_SCHON_ANTRAG);
     expect((await repo.uebersicht()).antraege).toHaveLength(1);
     // La même case, nommée par une AUTRE forme de référence : même refus —
-    // sinon la règle se contournerait en changeant de vocabulaire.
+    // sinon la règle se contournerait en changeant de vocabulaire. Depuis la
+    // décision 37 le refus tombe UN CRAN PLUS TÔT : une chaîne ne désigne
+    // aucune case exécutable (`schichtBenannt`), et le dépôt la renvoie avant
+    // même d'aller chercher le doublon. Le contournement reste fermé.
     await expect(repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
       typ: "tausch", zielMitarbeiterId: BODO, grund: "Umzug",
       schichtRef: `${TAG}_0_${MI}_1` }))
-      .rejects.toThrow(SCHICHT_HAT_SCHON_ANTRAG);
-    // Le « — egal — » (aucune case visée) et un autre jour restent permis.
-    expect((await repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
-      typ: "tausch", grund: "irgendwann" })).id).toBeTruthy();
+      .rejects.toThrow(/Grund und Schicht/);
+    expect((await repo.uebersicht()).antraege, "et rien n'est né de ce détour")
+      .toHaveLength(1);
+    // 06.09.2026 · décision 37 — le « — egal — » (aucune case visée) n'est
+    // plus permis DU TOUT : « Le dépôt exige Grund ET Schicht ». Ce n'est plus
+    // la règle du doublon qui le laisse passer faute de case, c'est la porte
+    // du dépôt qui le refuse avant elle.
+    await expect(repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
+      typ: "tausch", grund: "irgendwann" })).rejects.toThrow(/Grund und Schicht/);
+    // Un AUTRE jour, lui, reste permis.
     expect((await repo.antragStellen({ mitarbeiterId: CARL, name: "Carl Dritt",
       typ: "tausch", zielMitarbeiterId: BODO, grund: "Umzug", schichtRef: refDo })).id)
       .toBeTruthy();

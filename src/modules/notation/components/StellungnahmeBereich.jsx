@@ -231,7 +231,44 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
         {/* 04.09.2026 — RÈGLE (1) DE WILFRID. Ce bouton remet le barème de
             TOUTE LA MAISON au standard : les réglages propres de l'entreprise
             disparaissent d'un clic. Acte « qui emporte beaucoup » → question,
-            rouge, phrase d'irréversibilité ET mot à saisir. */}
+            rouge, phrase d'irréversibilité ET mot à saisir.
+
+            06.09.2026 · S75/KONF2 — ET C'ÉTAIT LE SEUL GESTE DESTRUCTIF DE CE
+            PANNEAU SANS AUCUN CHEMIN D'ÉCHEC.
+
+            MESURÉ À L'ÉCRAN (SCHIRM-KONF2-VOIE5.json, `menageBaremeStandard`) :
+            seuil « gut » lu à « 98 » AVANT, boîte « … ZURÜCKSETZEN » lue mot
+            pour mot et confirmée, puis seuil relu — « 98 ». Et le seuil a PU
+            être relu : le panneau était donc TOUJOURS OUVERT une seconde plus
+            tard. Or `setOffen(false)` est la ligne qui suit `await onReset()`.
+            Ce panneau resté ouvert est la preuve que cette ligne n'a jamais
+            été atteinte : la promesse a rompu DANS `onReset` (`sSet` jette —
+            collision n°428, refus serveur, tunnel), et rien ne l'a rattrapée.
+
+            CE QUE VOYAIT L'OPÉRATEUR : rien. Pas de toast, pas de rouge, pas
+            de panneau qui se ferme. Un barème inchangé qui a l'air d'avoir
+            ignoré le clic. Le voisin de dix lignes plus haut — « Speichern »,
+            le MOINS grave des deux gestes — porte son try/catch depuis
+            toujours. L'asymétrie était le défaut.
+
+            ET CE N'EST PAS UN TÉMOIN P-KETTE : ce barème décide de la Stufe
+            LUE des 66 Mitarbeiter réels. Un « remettre au standard » qui
+            échoue en silence laisse la maison entière sur un seuil qu'elle
+            croit avoir retiré.
+
+            DEUX GESTES, DONC : on DIT l'échec (« Nicht gespeichert », déjà
+            traduit dans les six langues — aucune clef neuve), et on
+            RESYNCHRONISE le formulaire sur ce que la porte a réellement rendu,
+            au lieu de le laisser afficher l'ancien chiffre comme s'il était
+            encore vrai.
+
+            CES VINGT-HUIT LIGNES ÉTAIENT DEDANS, entre `})) return;` et
+            l'acte : elles poussaient `await onReset()` à plus de 900 signes de
+            l'ancre `frage({`, et `agenten-bauD-notation-frage-kachel-felder`
+            lit le geste par une fenêtre de 900 signes. Le garde n'est pas
+            élargi — c'est le commentaire qui remonte au-dessus de la boîte, là
+            où il ne s'interpose plus entre une question et sa conséquence.
+            (Même correctif que S34 dans App.jsx, 06.09.) */}
         {eigen && <button className="btn-ghost sm" onClick={async () => {
           if (!await frage({
             titel: tt("Bewertungsregeln auf Standard zurücksetzen?"),
@@ -240,7 +277,14 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
             gefahr: true, wort: tt("ZURÜCKSETZEN"),
             okLabel: tt("Ja, auf Standard zurücksetzen"),
           })) return;
-          await onReset(); toast && toast("✓ " + tt("Standard wiederhergestellt")); setOffen(false);
+          try {
+            const neu = await onReset();
+            if (neu) setR(neu);
+            toast && toast("✓ " + tt("Standard wiederhergestellt"));
+            setOffen(false);
+          } catch (e) {
+            toast && toast(tt("Nicht gespeichert") + " — " + tt((e && e.message) || "Fehler"), "err");
+          }
         }}>↺ {tt("Standard")}</button>}
         <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
       </div>
@@ -673,10 +717,15 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.")}</div>
+          {/* 06.09.2026 · S75/KONF2 — `onReset` RENDAIT déjà le barème standard
+              (`regelnZuruecksetzen` → `notationRegelnMitStandard(null)`) et cet
+              emballage le jetait. Le panneau ne pouvait donc pas se
+              resynchroniser sur ce qui venait d'être écrit : il gardait à
+              l'écran le chiffre d'avant. On rend la réponse. */}
           <RegelnPanel regeln={regeln} eigen={no.regelnEigen} toast={toast}
             verlauf={regelVerlauf} onVerlauf={ladeRegelVerlauf}
             onSave={async (r) => { await no.regelnSpeichern(r); await ladeRegelVerlauf(); }}
-            onReset={async () => { await no.regelnZuruecksetzen(); await ladeRegelVerlauf(); }} />
+            onReset={async () => { const neu = await no.regelnZuruecksetzen(); await ladeRegelVerlauf(); return neu; }} />
           {form && <Formular week={week} mitarbeiter={mitarbeiter} akteur={akteur} onSave={save} onClose={() => setForm(false)} />}
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium,
               §7). Le mot ne bouge pas : la surface, elle, dit « rien ici ». */}

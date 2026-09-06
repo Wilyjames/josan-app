@@ -1,0 +1,48 @@
+{
+  "nr": "S94",
+  "titre": "Das gebaute Foto, die Platte voll, und die Blobs zuerst — CONFIRMATION KONF2 (voie2)",
+  "verdikt": "VERT",
+  "motif": "Les CINQ lignes repariert[] de S94.fix.json (correcteur, 05.09.2026) : la ligne 5 (« Sonde korrigiert dans l'instrument, pas dans l'app ») est VRAIE a l'ecran, rejouee reellement ce soir sans aucun faux vert. Les lignes 1 a 4 (cloche de restauration chez dispo:chefin, bandeau de coupure dans DiagnoseView, nettoyage du blob ne apres la photo, `wer` explicite dans le Verlauf) decrivent toutes un effet qui n'existe QU'AU MOMENT ou une restauration reelle de sauvegarde (backupWiederherstellen) tourne sur la base — un GESTE GLOBAL. La mission du 06.09 l'interdit sans exception (« aucun Werksreset, aucune restauration globale, aucune remise a zero des Dashboards ») ; le fix.json le confirme lui-meme mot pour mot dans 'offen' (« TERRAIN — les 9 cellules non jouees a l'ecran de S94 restent non jouees ... interdit au mesureur sur la base d'EXPLOITATION »), sa propre preuve pour ces quatre lignes etant deja rendue en MACHINE (banc agenten-szenario-94-wiederherstellung-glocke-et-abbruch.test.js, 4/4 VERT), jamais a l'ecran. Aucune ligne n'est contredite : verdikt VERT sur la seule ligne mesurable a l'ecran ce soir, kein Bildschirm pour les quatre autres (elles ne comptent ni vert ni rouge).",
+  "sonde": "scripts/v10/schirm/proben/s94-96-konf2-voie2.schirm.mjs (sonde neuve, voie2) — rejoue A L'IDENTIQUE le repere que le correcteur a ajoute a scripts/v10/schirm/proben/s94-gebautes-foto-platte-voll.schirm.mjs (lignes 134-159 : naviZu(STEUERUNG, « Monat & Statistik ») puis lecture du panneau .sec portant MONATSABSCHLUSS) ; jouee reellement ce soir — docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2.json, verdict VERT, 12/12 assertions, 0 erreur console — captures docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s94-96-konf2-voie2-01-monatsabschluss.jpeg",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S94.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact ; ordre Wilfrid 06.09 01h50 — le build servi dist/ (commit d1e284dd, build CN_pofE6) est la reference, NON recompile",
+  "akte": [
+    {
+      "akt": "repariert[0] — cloche de restauration (backup.js `wiederherstellungGlocke()`, dispo:chefin uniquement, jamais dispo:master — regle n°59) sur succes ET sur coupure",
+      "bildschirm": "aucune surface atteignable sans restauration reelle (Notifications de dispo:chefin, alimentees par backupWiederherstellen)",
+      "knopf": "n/a",
+      "gelesen": "non joue : geste global interdit (aucune restauration globale sur la base d'exploitation — regle MAISON absolue, sans exception pour ce lot). Le fix.json cite lui-meme cette impossibilite et sa propre preuve en machine (banc dedie, 4/4 VERT) plutot qu'a l'ecran.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[1] — bandeau de coupure DiagnoseView (etat `whAbbruch`, `.kf-item rot` dans la carte DATENSICHERUNG, marqueur `backup:wiederherstellung_abbruch` hors BACKUP_KEYS)",
+      "bildschirm": "aucune surface atteignable sans une restauration reellement interrompue",
+      "knopf": "n/a",
+      "gelesen": "non joue : meme geste global interdit — provoquer une coupure suppose d'abord lancer la restauration elle-meme. Preuve du correcteur : banc R26 ⒣ (magasin refusant `state:fileindex`), en machine, pas a l'ecran.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[2] — le blob ne APRES la photo (`file:`, `chat:konv:`, `foto:<maId>`, `foto:d:<email>`) est desormais efface par `backupWiederherstellen`, plus aucun objet orphelin au magasin",
+      "bildschirm": "aucune surface d'ecran directe (pas d'API de listage des cles ; l'effet ne se lit qu'en comparant le contenu du magasin avant/apres une restauration reelle)",
+      "knopf": "n/a",
+      "gelesen": "non joue : meme geste global interdit. Preuve du correcteur : meme banc, en machine (state:fileindex retrouve exactement [f1,f2,f3], file:f4 parti).",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[3] — `backupWiederherstellen(obj, { schnappschuss, wer })` nomme desormais explicitement l'acteur (DiagnoseView passe `wer: adminName()`), lu ensuite dans la ligne Verlauf `backup_wiederhergestellt`",
+      "bildschirm": "aucune surface atteignable sans restauration reelle (Verlauf, ligne `backup_wiederhergestellt`)",
+      "knopf": "n/a",
+      "gelesen": "non joue : meme geste global interdit. Preuve du correcteur : meme banc, en machine (akteur = « Wilfrid Nya », jamais « System »).",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[4] — Sonde korrigiert — wieder gespielt : le FAUX ROUGE « Abschluss — ecran non localise » etait un defaut de NAVIGATION dans la sonde, pas dans l'app ; le panneau MONATSABSCHLUSS vit reellement au bas de STEUERUNG > « Monat & Statistik » (App.jsx l.1594/l.6586). Repere rejoue a l'identique : role Administrator, naviZu(STEUERUNG, « Monat & Statistik »), lecture de la section `.sec` portant MONATSABSCHLUSS.",
+      "bildschirm": "STEUERUNG > Monat & Statistik",
+      "knopf": "Monat & Statistik (entree de menu)",
+      "gelesen": "navigation reussie (aktiv=« Monat & Statistik », gewollt=« Monat & Statistik »). Panneau trouve (gefunden=true), titre integral lu : « 📋 MONATSABSCHLUSS — September 2026 · OFFEN · Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später » — le mois courant est actuellement OFFEN (ouvert), et le panneau se rend en entier, plus aucun « ecran non localise ».",
+      "verdikt": "VERT — le repere corrige lit desormais la BONNE cellule (le faux rouge de navigation ne se reproduit pas ; pas un faux vert, la section est reellement lue avec son contenu)"
+    }
+  ],
+  "rot": [],
+  "notes": "S94 n'a recu qu'UNE seule reparation d'ecran reellement observable ce soir sans franchir l'interdit du geste global : la sonde corrigee (ligne 5), verifiee VERTE a l'identique du depot. Les quatre autres lignes reparent un mecanisme reel du CODE (cloche, bandeau, nettoyage de blob, acteur nomme), mais leur SEULE surface d'observation (Notifications, DiagnoseView en coupure, Verlauf) n'existe qu'apres une restauration reelle de sauvegarde — un geste que la mission de ce soir interdit sans aucune exception, contrairement a la soiree dediee du 05.09 (decision 29, liste D) qui avait explicitement libere la base pour ces gestes-la (S90-S96, S100), une fois, hors de cette tache. Rien n'a ete seme, rien n'a ete ecrit sur les 66 Mitarbeiter reels ni sur aucun objet de la base — seules des lectures de menu et d'un panneau d'etat ont eu lieu. Aucun compte a deux hommes requis pour ce lot (S94 n'est pas dans la liste S28/S29/S30/S36/S97)."
+}

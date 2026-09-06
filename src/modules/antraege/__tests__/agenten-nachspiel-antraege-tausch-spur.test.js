@@ -86,13 +86,21 @@ describe("REJEU · antraege — le dernier maillon du Schichttausch", () => {
 
   it("③ un REFUS de la porte n'ecrit rien : ni le magasin, ni le journal", async () => {
     // un Tausch sans Schicht nommee n'est pas applicable (tauschUmsetzbarFehler)
+    //
+    // 06.09.2026 · decision 37 — le DEPOT exige desormais la case lui aussi :
+    // on ne peut plus faire naitre ici une demande sans elle. La ligne sans
+    // case est donc celle d'AVANT la decision, posee directement au magasin —
+    // exactement ce qu'une base plus ancienne porte encore, et le seul etat
+    // sur lequel le refus du dernier maillon se mesure toujours.
     const a = await sonstigeAntraegeRepository.antragStellen({
       typ: "tausch", mitarbeiterId: "ma-1", name: "Anna Weber",
-      zielMitarbeiterId: "ma-2", grund: "Arzttermin" });
+      zielMitarbeiterId: "ma-2", grund: "Arzttermin", schichtRef: SCHICHT });
     await sonstigeAntraegeRepository.tauschKollegeAntwort({
       id: a.id, mitarbeiterId: "ma-2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Bernd Kraus" });
+    const S = MEM["state:sonstige_antraege"];
+    S.antraege = S.antraege.map((x) => (x.id === a.id ? { ...x, schichtRef: null } : x));
     const avant = (await verlaufListe("antraege")).length;
 
     await expect(sonstigeAntraegeRepository.tauschUmsetzen({ id: a.id, umgesetztVon: "Bernd Kraus" }))

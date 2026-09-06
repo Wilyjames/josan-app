@@ -13,7 +13,9 @@
 //     pour que le damier imprimé reste la somme des lignes imprimées,
 //   · le tableau journalier À GAUCHE (Tag Datum | Funktion: als von bis
 //     Pause | Arbeitstunden: Std. ÜZ NZ SZ FZ | Baustelle | VMA, pied
-//     Gesamt) et le panneau LOHNKOSTEN À DROITE, côte à côte,
+//     Gesamt) et le panneau LOHNKOSTEN À DROITE, côte à côte — depuis le
+//     06.09.2026 (décision 39), la place d'une majoration porte une ligne
+//     PAR VERSION quand le mois est à cheval sur deux « gültig ab »,
 //   · grille noire sur fond blanc — les couleurs UNIQUEMENT sur les
 //     lignes du template (jamais d'en-têtes navy).
 //  Les cellules viennent de nachweisVorlageDaten (pur) — jamais un
@@ -183,6 +185,22 @@ function zeichneSeite(doc, autoTable, d) {
   //  (`nachweis.js` : « mémo des heures, déjà dans grundlohn »), et
   //  `stdUndZulagen` n'additionne que Grundlohn + fonctions + majorations.
   //  La ligne informe, elle ne recompte pas.
+  //
+  //  06.09.2026 — DÉCISION 39 : LES DEUX VERSIONS D'UNE MAJORATION S'IMPRIMENT.
+  //  Ce panneau ne compte pas ses lignes : il PEINT celles que
+  //  `nachweisVorlageDaten` lui donne, dans leur ordre. Un mois à cheval sur
+  //  deux « gültig ab » lui en donne donc une par version (« FZ - 125% » puis
+  //  « FZ - 200% »), et le papier sort tel quel. Ce qui est vérifié ici : le
+  //  repère du bloc AZK reste un LIBELLÉ (`AZK Auf`), jamais un rang — sans
+  //  quoi la ligne vide du gabarit se serait décalée dès la première version
+  //  supplémentaire. La grille dessinée à la main de ce module est le DAMIER
+  //  (`GRID`, 4 × 6) : elle ne gagne aucune case, aucune version n'y entre.
+  //  La hauteur : dans le cas ordinaire `nachweisVorlageDaten` rend 25 lignes
+  //  (Grundlohn, 13 codes, 5 catégories, AZK Auf/Ab, 4 majorations — mesuré au
+  //  banc e39, describe ③) et ce panneau en peint 29, la ligne vide et les
+  //  trois totaux compris. Le tableau journalier, à sa gauche, en porte une
+  //  par jour saisi du mois plus deux d'en-tête et un pied : c'est LUI qui
+  //  borne la page, et une version de plus ne le touche pas.
   const lz = d.lohnkosten.zeilen;
   const azkStart = lz.findIndex((z) => z.label === "AZK Auf");
   const panelBody = [

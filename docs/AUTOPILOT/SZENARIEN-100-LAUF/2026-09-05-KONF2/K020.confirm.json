@@ -1,0 +1,20 @@
+{
+ "nr": "K020",
+ "lot": "K017-K024 (territoire phase1-3 · antraege & abwesenheit — decision 9 et decision 15)",
+ "role": "MESUREUR (Sonnet), voie1 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K020",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne dit elle-meme que le CODE (la constante 24h de la decision 9) etait DEJA pose par une vague ANTERIEURE a K017-K024 (« la constante etait deja passee a 24 h dans timeline.js par la vague coupee ») ; ce que K020 AJOUTE est UN BANC NEUF qui epingle ce chiffre contre une regression future (« Banc neuf qui epingle le CHIFFRE... rejoue le double clic de 19:41... cite la ligne 9 du tableau des decisions mot pour mot »). C'est un geste de test (ecrire un fichier .test.js), jamais un geste d'ecran : aucune cellule, bouton, cloche, export ou ligne de Verlauf ne peut porter la preuve qu'un BANC a ete ajoute — seul le contenu du fichier de test le prouve, ce qui n'est pas une surface d'ecran. Verifie au depot (lecture de source, pas mesure d'ecran) : la constante `VORSCHUSS_WIEDERHOLUNG_MS = 24 * 60 * 60 * 1000` existe bien (src/modules/antraege/timeline.js:295, exactement 24h), et le fichier de banc cite existe et la cite (src/modules/antraege/__tests__/agenten-phase2-antraege-entscheidung9-ein-vorschuss-pro-tag.test.js, 269 lignes, importe VORSCHUSS_WIEDERHOLUNG_MS et verifie `ENTSCHEIDUNGEN.toContain(\"VORSCHUSS_WIEDERHOLUNG_MS → 24 h\")`). Le COMPORTEMENT sous-jacent (anti-doublon Vorschuss a 24h) a bien une surface d'ecran (le formulaire de depot Vorschuss) — mais celle-ci n'est pas ce que CETTE ligne (K020) revendique avoir change : elle revendique une preuve, pas un ecran. ANNULE, jamais VERT, conformement a la regle du lot.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K020 du registre ; verification en source de la constante citee et du fichier de banc cite — jamais un geste a l'ecran, puisque la ligne ne decrit que l'ajout d'un test de non-regression sur une valeur DEJA deployee par une autre vague.",
+   "bildschirm": "(aucun — l'ajout d'un fichier de banc a l'arbre du depot n'a aucune surface d'ecran propre)",
+   "knopf": "n/a",
+   "gelesen": "src/modules/antraege/timeline.js:295 : `export const VORSCHUSS_WIEDERHOLUNG_MS = 24 * 60 * 60 * 1000;` (= 24h exactement, deja en place avant K017-024). src/modules/antraege/__tests__/agenten-phase2-antraege-entscheidung9-ein-vorschuss-pro-tag.test.js : EXISTE (269 lignes), importe cette constante, verifie sa valeur ET cite « VORSCHUSS_WIEDERHOLUNG_MS → 24 h » (ligne 9 du tableau des decisions) mot pour mot.",
+   "verdikt": "kein Bildschirm"
+  }
+ ],
+ "rot": [],
+ "sonde": "aucune (ligne sans surface d'ecran — voir scripts/v10/schirm/proben/k017-024-konf2-voie1.schirm.mjs pour le reste du lot)",
+ "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

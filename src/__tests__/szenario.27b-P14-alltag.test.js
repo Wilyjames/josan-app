@@ -668,9 +668,17 @@ describe("G · absences & remplacements — la journée qui change", () => {
   // incomplet : « demandé, ciblé, tranché », sans l'étape où l'on demande à
   // l'intéressé. Elle s'ajoute ici, et le reste du contrôle tient.
   it("G7 · le Tausch entre collègues : demandé, ciblé, ACCEPTÉ par le collègue, tranché", async () => {
+    // 06.09.2026 · décision 37 (S29) — LE DÉPÔT EXIGE GRUND ET SCHICHT. Le
+    // circuit était encore plus incomplet qu'on ne le croyait : Anna nommait
+    // son motif et son collègue, jamais la case. Elle mourait à l'accord
+    // (`tauschUmsetzbarFehler`, « Ohne benannte Schicht… ») des jours plus
+    // tard. Le dépôt s'aligne sur l'exécution : la case est nommée ici.
     const t = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch", grund: "Familienfeier", zielMitarbeiterId: BERND.id });
+      mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch", grund: "Familienfeier",
+      zielMitarbeiterId: BERND.id, schichtRef: { weekTag: TAG, block: 0, tag: 0 } });
     expect(t.status, "il attend chez Bernd, pas à la Disposition").toBe("kollege");
+    expect(t.schichtRef && t.schichtRef.weekTag,
+      "la case visée est déposée avec la demande — sinon rien ne s'écrit au plan").toBe(TAG);
     // Sans sa zusage, l'accord est refusé — et c'est le MAGASIN qui refuse.
     await expect(sonstigeAntraegeRepository.antragBearbeiten({
       id: t.id, status: "genehmigt", bearbeitetVon: "Einsatzleitung" }))

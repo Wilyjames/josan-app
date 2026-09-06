@@ -218,6 +218,44 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const tuevSperre = tuevAnfrageSperre(fahrzeug);
   const tuevSperrZeile = tuevSperre ? tuevAnfrageSperrText(tuevSperre, tt) : null;
 
+  // ============================================================
+  //  06.09.2026 · K029 — LE REFUS D'ÉCRAN EST UN ACTE, LUI AUSSI.
+  //
+  //  La décision n°11 demande TROIS choses : ③ le refus daté — il est
+  //  au-dessus, et il est vrai —, ① sa TRACE et ② la CLOCHE au Fuhrpark.
+  //  Les deux dernières ne vivaient que dans la porte du magasin
+  //  (`repository.js#tuevTor`), et cet écran-ci ne l'atteint JAMAIS : il
+  //  refuse avant elle, et il refuse si bien que le véhicule bloqué n'est
+  //  même plus choisissable (`disabled`, étape ④) ni envoyable (⑤). Mesuré
+  //  en production le 06.09 (K029) : ZÉRO ligne « Anfrage abgelehnt — TÜV
+  //  abgelaufen » au Verlauf, ZÉRO cloche au Fuhrpark. Le Fuhrpark
+  //  n'apprenait donc jamais qu'un homme a voulu partir avec une voiture
+  //  interdite de route — c'est pourtant à lui de la ranger (S44, ligne
+  //  Notifications : « au Fuhrpark, PAS au Mitarbeiter »).
+  //
+  //  Le cas n'a rien d'exotique : le véhicule ZUGEORDNET est pré-rempli
+  //  d'office (l.153-157). Si SON TÜV est tombé, l'homme arrive à l'étape ④
+  //  devant un refus qu'il n'a pas provoqué — et personne ne le savait.
+  //
+  //  UNE FOIS par véhicule et par date : revenir à l'étape ④, recliquer
+  //  « Weiter », rouvrir le brouillon ne refont ni ligne ni cloche. Et c'est
+  //  le MAGASIN qui re-juge la Sperre : l'écran ne peut pas faire sonner le
+  //  Fuhrpark tout seul.
+  // ============================================================
+  const tuevGemeldet = useRef(new Set());
+  useEffect(() => {
+    if (schritt < 4 || !tuevSperre || !entwurf.fahrzeugId) return;
+    const schluessel = entwurf.fahrzeugId + "|" + tuevSperre.datum;
+    if (tuevGemeldet.current.has(schluessel)) return;
+    tuevGemeldet.current.add(schluessel);
+    // Best-effort, comme toute cloche de la maison : un journal muet ne fait
+    // jamais échouer l'écran du Mitarbeiter. S'il a échoué, on réessaiera.
+    Promise.resolve(kraftstoff.tuevAbweisen({
+      fahrzeugId: entwurf.fahrzeugId, name, betragVorschlag: vorschlag,
+    })).catch(() => { tuevGemeldet.current.delete(schluessel); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [schritt, entwurf.fahrzeugId, tuevSperre && tuevSperre.datum]);
+
   const weiter = () => {
     const f = schrittFehler(schritt, entwurf);
     if (f) { setFehler(f); return; }
