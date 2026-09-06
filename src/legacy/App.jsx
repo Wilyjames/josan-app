@@ -13358,16 +13358,32 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
       toast&&toast("✓ "+tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));}
     catch(e){toast&&toast(tt(e.message),"err");}};
   // Wortlaut 23.07 (10) : le MA peut DEMANDER un véhicule au Fuhrpark.
-  const fahrzeugAnfragen=async()=>{
+  //
+  // 06.09.2026 · K036 / S46 — LA DEMANDE PEUT NOMMER SA VOITURE, ET MAINTENANT
+  // ELLE LE PEUT AUSSI À L'ÉCRAN. La porte accepte `fahrzeugId` depuis S46
+  // (repository.js — id inconnu ignoré, `kennzeichen` figé à la création, la
+  // demande visée entre dans la cascade de suppression du véhicule) ; mais
+  // l'UNIQUE appelant réel, celui-ci, n'envoyait JAMAIS de `fahrzeugId` :
+  // `frage()` ne sait porter qu'un texte libre, pas une liste. Une porte que
+  // rien n'ouvre est une promesse morte. La boîte est donc rendue ICI, avec
+  // SON select — « Ersatz für ce fourgon-là » se dit enfin en toutes lettres.
+  // Le véhicule reste FACULTATIF : la demande générale (« brauche ein Auto
+  // für Montag ») part sans lien, exactement comme avant.
+  const[anfrage,setAnfrage]=useState(null); // {fahrzeugId,grund,busy} ou null
+  const fahrzeugAnfragen=()=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
-    const a=await frage({titel:tt("Fahrzeug anfragen"),gefahr:false,
-      eingabe:{label:"Wofür brauchst du ein Fahrzeug? (Zeitraum, Baustelle, Grund — Pflicht)",pflicht:true,mehrzeilig:true},
-      okLabel:tt("Anfrage senden")});
-    if(!a.ok)return;
-    const g=a.text;
-    try{await fp.fahrzeugAnfrageStellen({maId:me?.id,maName:me?.name,grund:g});
+    setAnfrage({fahrzeugId:"",grund:"",busy:false});};
+  const anfrageSchliessen=()=>setAnfrage(a=>(a&&a.busy?a:null));
+  const anfrageSenden=async()=>{
+    if(!anfrage||anfrage.busy)return;
+    const g=(anfrage.grund||"").trim();
+    if(!g)return; // le motif reste Pflicht — la porte le refuse aussi
+    setAnfrage(a=>a&&{...a,busy:true});
+    try{await fp.fahrzeugAnfrageStellen({maId:me?.id,maName:me?.name,grund:g,
+        fahrzeugId:anfrage.fahrzeugId||null});
+      setAnfrage(null);
       toast&&toast("✓ "+tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));}
-    catch(e){toast&&toast(tt(e.message),"err");}};
+    catch(e){setAnfrage(a=>a&&{...a,busy:false});toast&&toast(tt(e.message),"err");}};
   return(<>
     {sichtbar&&<Sec n="🚗" t={tt("MEIN FAHRZEUG")}
       sub={tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}>
@@ -13392,6 +13408,41 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
         </div>
       </div>}
     </Sec>}
+    {/* K036 / S46 — LA BOÎTE « Fahrzeug anfragen » PORTE ENFIN SON SELECT.
+        Elle remplace un `frage()` à champ libre : la maison ne sait pas mettre
+        de liste dans cette boîte-là, et la porte attendait un `fahrzeugId`
+        que personne ne lui donnait jamais. Le select est le PREMIER champ —
+        la voiture se nomme avant qu'on explique pourquoi. */}
+    {anfrage&&<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&anfrageSchliessen()}>
+      <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🙋</span>
+        <b>{tt("Fahrzeug anfragen")}</b>
+        <button className="m-x" onClick={anfrageSchliessen}>{tt("×")}</button></div>
+        <div style={{padding:"14px 18px 22px"}}>
+          <label className="lbl" htmlFor="ma-anfrage-fz">{tt("Welches Fahrzeug? (optional)")}</label>
+          <select id="ma-anfrage-fz" className="inp" value={anfrage.fahrzeugId} disabled={anfrage.busy}
+            onChange={e=>setAnfrage(a=>a&&{...a,fahrzeugId:e.target.value})}>
+            {/* Le vide EN PREMIER et par défaut : on n'accroche pas la demande
+                d'un homme à une voiture qu'il n'a pas nommée. */}
+            <option value="">{tt("— kein Fahrzeug —")}</option>
+            {(fp.fahrzeuge||[]).slice()
+              .sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||"")))
+              .map(f=><option key={f.id} value={f.id}>
+                {[f.kennzeichen,f.name,f.modell].filter(Boolean).join(" · ")||f.id}</option>)}
+          </select>
+          <div className="hint" style={{marginTop:6}}>
+            {tt("Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.")}</div>
+          <label className="lbl" htmlFor="ma-anfrage-grund" style={{marginTop:10}}>
+            {tt("Wofür brauchst du ein Fahrzeug? (Zeitraum, Baustelle, Grund — Pflicht)")}</label>
+          <textarea id="ma-anfrage-grund" className="inp ta" rows={3} value={anfrage.grund} disabled={anfrage.busy}
+            onChange={e=>setAnfrage(a=>a&&{...a,grund:e.target.value})}/>
+          <div className="m-actions">
+            <button className="btn-ghost" disabled={anfrage.busy} onClick={anfrageSchliessen}>{tt("Abbrechen")}</button>
+            <button className="btn-prim" style={{width:"auto"}}
+              disabled={anfrage.busy||!anfrage.grund.trim()} aria-disabled={anfrage.busy||!anfrage.grund.trim()}
+              title={anfrage.grund.trim()?undefined:tt("Bitte das Pflichtfeld ausfüllen")}
+              onClick={anfrageSenden}>{anfrage.busy?tt("Wird gesendet …"):tt("Anfrage senden")}</button>
+          </div>
+        </div></div></div>}
     {sheetFz&&<FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me?.name||""}
       selbst maVorgabe={{id:me?.id,name:me?.name}} toast={toast} onClose={()=>setSheetFz(null)}/>}
   </>);

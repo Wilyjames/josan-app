@@ -128,12 +128,25 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
           elle ne le réclame pas une seconde fois. D'où l'absence volontaire
           de bouton : la seule sortie est celle qui existe déjà — la retenue
           proposée depuis les Salden, plafonnée à la dette du compte.
+
+          06.09.2026 — LA SECTION NE DISPARAÎT PLUS QUAND ELLE EST VIDE.
+          Elle ne se rendait que si un cas qualifiait (`differenzen.length > 0`),
+          et l'écran promis par la décision n°7 n'existait donc PAS les jours
+          sans écart : deux confirmations à l'écran (K031, K032) sont rentrées
+          « section absente ». Or la promesse la plus lourde de la décision est
+          NÉGATIVE — « aucune porte neuve vers la paie, aucun bouton ici » —
+          et une absence ne se lit que dans une section PRÉSENTE. Elle se rend
+          désormais comme ses deux voisines de cet écran (les cas reconnus
+          au-dessus, les remboursements ouverts en dessous), avec sa ligne de
+          vide : le compteur « (0) » et le texte de la doctrine restent
+          lisibles sans qu'un seul euro ait à exister.
           ============================================================ */}
-      {differenzen.length > 0 && <section className="sec">
+      <section className="sec" data-testid="kf-belegdifferenzen">
         <div className="sec-h"><span className="sec-n">🧾</span>
           <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie über den Lohnabzug, damit derselbe Betrag nie zweimal einbehalten wird.")}</div>
+          {!differenzen.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.")}</span></div>}
           <div className="kf-liste" style={{ marginTop: 8 }}>
             {differenzen.map((d) => (
               <div key={d.beleg.id} className={"kf-item " + (d.status === "offen" ? "orange" : "")}>
@@ -159,7 +172,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
             ))}
           </div>
         </div>
-      </section>}
+      </section>
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⏳</span>

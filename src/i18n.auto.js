@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Welches Fahrzeug? (optional)": "Quel véhicule ? (facultatif)",
+    "Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.": "Nécessaire seulement si la demande concerne précisément ce véhicule — par ex. son remplacement.",
+    "Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.": "Aucun écart de justificatif — aucun justificatif n'est inférieur au montant versé.",
     "unbekannter Ausgangsstatus": "statut de départ inconnu",
     "unbekannter Zielstatus": "statut cible inconnu",
     "kein Vorschuss": "pas une avance",
@@ -6523,6 +6526,9 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Entrée du journal rectifiée"
   },
   "en": {
+    "Welches Fahrzeug? (optional)": "Which vehicle? (optional)",
+    "Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.": "Only needed if the request concerns exactly this vehicle — e.g. a replacement for it.",
+    "Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.": "No receipt discrepancy — no receipt lies below the amount paid out.",
     "unbekannter Ausgangsstatus": "unknown source status",
     "unbekannter Zielstatus": "unknown target status",
     "kein Vorschuss": "not an advance",
@@ -13042,6 +13048,9 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Log entry corrected"
   },
   "tr": {
+    "Welches Fahrzeug? (optional)": "Hangi araç? (isteğe bağlı)",
+    "Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.": "Yalnızca talep tam olarak bu aracı ilgilendiriyorsa gerekli — örn. onun yerine geçecek bir araç.",
+    "Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.": "Fiş farkı yok — ödenen tutarın altında hiçbir fiş yok.",
     "unbekannter Ausgangsstatus": "bilinmeyen başlangıç durumu",
     "unbekannter Zielstatus": "bilinmeyen hedef durum",
     "kein Vorschuss": "avans değil",
@@ -19561,6 +19570,9 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Geçmiş kaydı düzeltildi"
   },
   "pl": {
+    "Welches Fahrzeug? (optional)": "Który pojazd? (opcjonalnie)",
+    "Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.": "Potrzebne tylko, jeśli wniosek dotyczy dokładnie tego pojazdu — np. jego zamiennika.",
+    "Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.": "Brak różnicy w dowodach — żaden dowód nie leży poniżej wypłaconej kwoty.",
     "unbekannter Ausgangsstatus": "nieznany status początkowy",
     "unbekannter Zielstatus": "nieznany status docelowy",
     "kein Vorschuss": "to nie zaliczka",
@@ -26081,6 +26093,9 @@ export default {
     "Verlauf-Eintrag richtiggestellt": "Wpis dziennika sprostowany"
   },
   "ro": {
+    "Welches Fahrzeug? (optional)": "Ce vehicul? (opțional)",
+    "Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.": "Necesar doar dacă cererea privește exact acest vehicul — de ex. un înlocuitor al lui.",
+    "Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.": "Nicio diferență de chitanță — nicio chitanță nu este sub suma plătită.",
     "unbekannter Ausgangsstatus": "stare inițială necunoscută",
     "unbekannter Zielstatus": "stare țintă necunoscută",
     "kein Vorschuss": "nu este un avans",
