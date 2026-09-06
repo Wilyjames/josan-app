@@ -15,6 +15,7 @@
 > **11 fichiers · 257 mesures · 257 vertes · 0 expected fail**.
 > Les **neuf** critères PASS du §20 sont tenus — les deux qui manquaient (① *Lohn → Nachweis identique*,
 > ④ *Erlös → Baustelle correct*) le sont désormais au centime.
+> **Le dépôt entier est vert : 1 434 fichiers, 18 945 mesures, aucune rouge, aucun « expected fail ».**
 > `npx eslint src` ne rend pas une ligne ; `npm run build` passe.
 
 Deux des quinze n'ont pas été « réparés » au sens d'un calcul faux qu'on redresse : **LNS-005** (le VMA)
@@ -99,16 +100,41 @@ désormais remplie.
 
 ## 3. Ce que la suite complète dit
 
-Trois courses de la suite entière, en série, journal dans `C:/Users/wilfr/JosanV10/` :
+Trois courses de la suite entière, en série, journaux dans `C:/Users/wilfr/JosanV10/` :
 
 | Course | Journal | Résultat | Ce qu'il restait |
 | --- | --- | --- | --- |
-| 1 | `lns-vert.log` | `1414 passed / 8 failed (1422)` · 1 838 s | 8 fichiers rouges — **aucun** dans `src/__tests__/vt-lns/` |
-| 2 | `lns-vert-2.log` | `1420 passed / 6 failed (1426)` · 1 705 s | 6 fichiers, dont 4 rouges **nés pendant la course** (la vague d'écran écrivait) |
-| 3 | `lns-vert-3.log` | *(voir §3bis)* | — |
+| 1 | `lns-vert.log` | `1414 passed \| 8 failed (1422)` · 1 838 s | 8 fichiers rouges — **aucun** dans `src/__tests__/vt-lns/` |
+| 2 | `lns-vert-2.log` | `1420 passed \| 6 failed (1426)` · 1 705 s | 6 fichiers, dont 4 rouges **nés pendant la course** (la vague d'écran écrivait dans `src/`) |
+| 3 | `lns-vert-3-A.log` + `lns-vert-3-B.log` | **`1434 passed (1434)` · `18945 passed (18945)`** · 773 s | **rien** |
 
-`npx eslint src` : **pas une ligne**. `npm run build` : **vert** (`✓ built in 5.04s`, Service Worker
-étampé).
+**La troisième course est VERTE, en entier et sans une seule exception :**
+
+```
+$ npx vitest run src/__tests__ src/lib src/components src/data --no-file-parallelism --reporter=dot
+ Test Files  495 passed (495)
+      Tests  7512 passed (7512)
+   Duration  309.79s
+
+$ npx vitest run src/modules --no-file-parallelism --reporter=dot
+ Test Files  939 passed (939)
+      Tests  11433 passed (11433)
+   Duration  463.32s
+```
+
+**495 + 939 = 1 434 fichiers — exactement ce que `find src -name "*.test.js*"` compte : aucun fichier
+n'échappe à la mesure.** Le découpage en deux passes n'est pas un choix de confort : cette machine a
+**7,21 Go** et il en restait **0,83 Go de libre** (la vague d'écran et ses navigateurs tournaient) ;
+la suite lancée d'un seul tenant s'est fait tuer deux fois de suite en cours de route
+(`lns-vert-3.log`, `lns-vert-3b.log`, exit 127, journaux tronqués à 30 et 75 Ko). Les deux passes se
+recouvrent exactement le dépôt et ne recouvrent rien d'autre.
+
+**`Tests 18945 passed (18945)` — sans « expected fail ».** C'est la ligne qui compte : au 05.09 elle
+disait `18271 passed | 19 expected fail`. Les dix-neuf attendus qui gardaient les quinze défauts sont
+tous devenus des mesures vertes.
+
+`npx eslint src` : **pas une ligne** (code de sortie 0). `npm run build` : **vert**
+(`✓ built in 4.33s`, Service Worker étampé `CN_pofE6`).
 
 ---
 
@@ -254,7 +280,8 @@ refermant les quinze, pas parce qu'ils en font partie.
 > Les 15 défauts du test allégé sont refermés ; les 19 `it.fails` ont tous été retirés et leurs
 > assertions sont vertes. Les **neuf** critères PASS du §20 sont tenus — l'application satisfait
 > désormais la condition que le cahier posait et que le bilan du 05.09 déclarait manquée sur deux
-> points.
+> points. Le dépôt entier est vert : **1 434 fichiers, 18 945 mesures, zéro rouge, zéro
+> « expected fail »** ; eslint muet, build vert.
 >
 > Trois fermetures ne sont **pas** des corrections mais des **décisions de Wilfrid**, câblées ensuite :
 > le VMA (décision 31 — ligne d'information, hors total, régime réglable et daté), la ventilation des
