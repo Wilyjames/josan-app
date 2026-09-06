@@ -44,6 +44,7 @@ describe("responsive browser defects", () => {
 
   it("summarizes uncovered shifts instead of rendering one giant sentence", () => {
     expect(durchfuehrung).toContain('<details className="hint pkx-unbesetzt"');
+    expect(durchfuehrung).toContain("onToggle={(e) => setUnbesetztOffen(e.currentTarget.open)}");
     expect(durchfuehrung).toContain('className="pkx-unbesetzt-liste"');
     expect(durchfuehrung).toContain('className="pkx-unbesetzt-z"');
     expect(durchfuehrung).not.toContain("unbesetzt.map((u) =>");

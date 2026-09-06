@@ -84,6 +84,8 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // aucun poste ne porte de nom disparaît sans un mot, et l'écran disait
   // alors « Keine zählenden Schichten » d'une semaine qui en portait une.
   const unbesetzt = useMemo(() => unbesetzteSchichten(week), [week]);
+  const [unbesetztOffen, setUnbesetztOffen] = useState(() => unbesetzt.length <= 3);
+  useEffect(() => { setUnbesetztOffen(unbesetzt.length <= 3); }, [wochenTag, unbesetzt.length]);
   // Le jour RÉEL d'un groupe (le magasin ne connaît que l'index du jour).
   const gruppenDatum = (g) => isoDay(dayDate(week && week.monday, g.tag));
   const monatZu = (m) => !!(abschluesse && abschluesse[m] && abschluesse[m].status === "geschlossen");
@@ -318,7 +320,8 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     {unbesetzt.length > 0 && (
       // Le constat reste visible, mais une semaine chargée ne devient plus une
       // phrase de plusieurs écrans. Chaque Schicht garde sa propre ligne.
-      <details className="hint pkx-unbesetzt" open={unbesetzt.length <= 3}>
+      <details className="hint pkx-unbesetzt" open={unbesetztOffen}
+        onToggle={(e) => setUnbesetztOffen(e.currentTarget.open)}>
         <summary>⚠ {tt("Schicht")} {tt("ohne Namen")} — {tt("Wochenplan")} › {tt("Gemeldet als")} ({unbesetzt.length})</summary>
         <div className="pkx-unbesetzt-liste">
           {unbesetzt.map((u, i) => (
