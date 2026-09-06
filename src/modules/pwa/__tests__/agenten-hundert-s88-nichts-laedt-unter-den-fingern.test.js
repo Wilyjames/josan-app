@@ -16,11 +16,9 @@
 //     pas une mesure.
 //
 //  CE QUE LE SCÉNARIO EXIGE, mot pour mot : « rien ne se recharge sous ses
-//  doigts » — Andrei tape trois champs sur cinq quand la nouvelle version
-//  arrive ; sa saisie ne doit pas mourir. Les trois lignes ci-dessus sont
-//  exactement le filet de cette phrase, aux trois endroits où le sol peut
-//  bouger : le chunk périmé (FaulerBildschirm), l'écran qui saisit
-//  (SakraLnBereich), et le bandeau qui propose la bascule (NeueVersionBanner).
+//  doigts » était l'ancienne règle. La décision du 06.09 impose désormais
+//  l'activation immédiate. Le registre reste utile au repli sur erreur de
+//  chunk, mais n'intervient plus dans le cycle normal du Service Worker.
 //
 //  À BLANC : aucune sonde, aucun navigateur. La règle est jouée sur le
 //  registre pur des saisies ; la chaîne est lue dans le texte des trois
@@ -37,7 +35,7 @@ import { versucheNeuLaden } from "../../../components/FaulerBildschirm.jsx";
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const FAUL = lis("../../../components/FaulerBildschirm.jsx");
 const SAKRA = lis("../../ln/components/SakraLnBereich.jsx");
-const BANNER = lis("../components/NeueVersionBanner.jsx");
+const APP = lis("../../../legacy/App.jsx");
 
 // L'erreur exacte de S88 : un module d'écran paresseux dont le chunk a été
 // balayé par le nouveau build. C'est CE message qui déclenche le rechargement.
@@ -111,29 +109,18 @@ describe("S88 ⑥ — l'écran qui saisit le DIT", () => {
   });
 });
 
-describe("S88 ⑧ — la bascule est une DÉCISION, jamais un clic distrait", () => {
-  it("KETTE · annehmen() passe par frage() avec okLabel ET abbrechenLabel", () => {
-    expect(BANNER).toContain('import { frage } from "../../../lib/frage.js"');
-    expect(BANNER).toContain("const ok = await frage({");
-    expect(BANNER).toContain('abbrechenLabel: tt("Später")');
-    expect(BANNER).toContain("if (!ok) return;");
+describe("Décision du 06.09 — la bascule ne demande plus l'avis de personne", () => {
+  it("l'ancien composant de confirmation n'est plus monté dans l'application", () => {
+    expect(APP).not.toContain("NeueVersionBanner");
   });
 
-  it("KETTE · le okLabel DIT ce qui va se passer — et il change avec la saisie", () => {
-    // Deux mots pour deux faits : « Nach der Eingabe aktualisieren » quand une
-    // saisie court, « Jetzt aktualisieren » sinon. Un seul mot pour les deux
-    // aurait menti dans un des deux cas.
-    expect(BANNER).toContain(
-      'okLabel: laeuft ? tt("Nach der Eingabe aktualisieren") : tt("Jetzt aktualisieren")');
-    expect(BANNER).toContain("const laeuft = saisieLaeuftIrgendwo();");
-  });
-
-  it("les trois mots de la décision vivent dans les cinq langues — aucun mot neuf non traduit", async () => {
-    const { default: auto } = await import("../../../i18n.auto.js");
-    for (const mot of ["Nach der Eingabe aktualisieren", "Jetzt aktualisieren", "Später"]) {
-      for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-        expect(auto[langue], `${langue} · ${mot}`).toHaveProperty(mot);
-      }
-    }
+  it("la présence d'une saisie n'entre plus dans la décision de mise à jour", () => {
+    const sw = lis("../../../../public/sw.js");
+    const install = sw.slice(
+      sw.indexOf('self.addEventListener("install"'),
+      sw.indexOf('self.addEventListener("activate"'),
+    );
+    expect(install).not.toContain("saisieLaeuftIrgendwo");
+    expect(install).toContain("await self.skipWaiting();");
   });
 });

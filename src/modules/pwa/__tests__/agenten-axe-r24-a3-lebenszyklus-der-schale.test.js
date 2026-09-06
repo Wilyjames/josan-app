@@ -45,7 +45,7 @@ function antwort({ status = 200, typ = "text/html", koerper = "" } = {}) {
  * @param netz    (url) => reponse feinte, ou une exception pour « hors ligne »
  * @param platte  quand elle jette, le telephone est plein : `put` echoue.
  */
-function coquille(netz, { plattePleine = false, fenster = [] } = {}) {
+function coquille(netz, { plattePleine = false, fenster = [], active = false } = {}) {
   const lager = new Map();
   const gesagt = [];
   const oeffne = (nom) => {
@@ -83,7 +83,7 @@ function coquille(netz, { plattePleine = false, fenster = [] } = {}) {
       matchAll: async () => fenster,
       openWindow: async () => ({}),
     },
-    registration: { showNotification: async () => {} },
+    registration: { active: active ? {} : null, showNotification: async () => {} },
   };
   const echteWarn = console.warn;
   console.warn = (...a) => gesagt.push(a.map(String).join(" "));
@@ -107,6 +107,7 @@ function coquille(netz, { plattePleine = false, fenster = [] } = {}) {
   };
   return {
     feuere, gesagt,
+    beruehrt,
     cacheNamen: () => [...lager.keys()],
     urls: (nom) => [...(lager.get(nom) || new Map()).keys()],
     setze: (nom, url, res) => { if (!lager.has(nom)) lager.set(nom, new Map()); lager.get(nom).set(abs(url), res); },
@@ -132,10 +133,11 @@ describe("R24 · A3 — le cycle de vie de la coquille", () => {
   it("A3① NEE — l'installation remplit le cache, et le worker prend la main a l'activation", async () => {
     const sw = coquille(brave);
     await sw.feuere("install");
-    expect(sw.cacheNamen(), "un seul cache, celui de cette version").toEqual([CACHE]);
+    expect(sw.cacheNamen(), "le noyau et le marqueur transitoire sont présents").toEqual([CACHE, "josan-sw-update-state"]);
     expect(sw.urls(CACHE).length, "le noyau entier est entre").toBeGreaterThanOrEqual(9);
     expect(sw.urls(CACHE)).toContain(abs("/index.html"));
     await sw.feuere("activate");
+    expect(sw.cacheNamen(), "le marqueur disparaît après activation").toEqual([CACHE]);
     // `claim` : le worker neuf sert les onglets DEJA ouverts, sans rechargement.
     // C'est ce qui fait qu'une mise a jour n'attend pas la fermeture de l'app.
     expect(sw.gesagt.join(" | ")).not.toContain("unvollstaendig");
@@ -212,22 +214,16 @@ describe("R24 · A5 — les bords de la coquille", () => {
     expect(sw.gesagt.join(" | ")).toContain("/favicon.svg (403)");
   });
 
-  it("A5⑧ LA MISE A JOUR PENDANT UNE SAISIE : le worker ne recharge personne, il se contente de servir", async () => {
-    // Le dossier, A4, VERBATIM : « la mise a jour detectee et proposee (jamais
-    // IMPOSEE en pleine saisie) ». La coquille n'a AUCUN pouvoir de recharger
-    // un onglet : elle ne dispose ni de `navigate` sur ses clients ici, ni
-    // d'un `postMessage` non sollicite. On le prouve sur le fichier livre.
+  it("A5⑧ LA MISE A JOUR : le worker prend la main et recharge les fenêtres sans question", async () => {
     expect(SW_QUELLE, "aucun rechargement force depuis le worker").not.toMatch(/location\s*\.\s*reload/);
-    expect(SW_QUELLE, "le worker ne pousse rien aux onglets de lui-meme")
-      .not.toMatch(/clients\s*\.\s*matchAll[\s\S]{0,400}?postMessage/);
-    // Il repond quand on lui demande : `postMessage("build?")` et rien d'autre.
-    const sw = coquille(brave);
-    let recu = null;
-    await sw.feuere("message", { data: "build?", source: { postMessage: (m) => { recu = m; } } });
-    expect(recu.cache).toBe(CACHE);
-    recu = null;
-    await sw.feuere("message", { data: "reload!", source: { postMessage: (m) => { recu = m; } } });
-    expect(recu, "un autre mot n'obtient rien : la surface est close").toBeNull();
+    const navigations = [];
+    const fenster = [{ url: abs("/planung"), navigate: async (u) => { navigations.push(u); } }];
+    const sw = coquille(brave, { active: true, fenster });
+    await sw.feuere("install");
+    await sw.feuere("activate");
+    expect(sw.beruehrt).toContain("skipWaiting");
+    expect(sw.beruehrt).toContain("claim");
+    expect(navigations, "chaque fenêtre ouverte recharge son URL courante").toEqual([abs("/planung")]);
   });
 });
 

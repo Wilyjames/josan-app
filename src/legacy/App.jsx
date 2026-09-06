@@ -62,10 +62,6 @@ import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
-// S88 (04.09.2026) — le bandeau « Neue Version verfügbar ». Il manquait :
-// un déploiement changeait le sol sous la main (skipWaiting dans `install`),
-// la saisie en cours partait avec le rechargement.
-import NeueVersionBanner from "../modules/pwa/components/NeueVersionBanner.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
@@ -1690,7 +1686,6 @@ export default function App({account,onSignOut}={}){
         incapables de dire ce qu'on perd, et validées d'un geste distrait. */}
     <FrageHost/>
     {/* S88 : la version neuve s'annonce et ATTEND le mot de la personne. */}
-    <NeueVersionBanner/>
     {demoOn&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
       {/* 03.09.2026 (14 h) — LE DERNIER REPLI « master » DE App.jsx S'EN VA.

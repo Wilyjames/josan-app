@@ -17,72 +17,44 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import {
-  UEBERNAHME_WORT,
-  bannerZustand,
   beobachteEingaben,
-  beobachteNeueVersion,
-  darfUebernehmen,
   eingabeBeginnt,
   eingabeEndet,
   eingabeImDom,
   eingabeLaeuft,
   eingabenVergessen,
   saisieLaeuftIrgendwo,
-  uebernahmeAusloesen,
-  versionWartet,
 } from "../neue-version.js";
 import { installiereChunkNeuladung } from "../../../lib/neuladung.js";
 
 // `public/sw.js` se lit relativement à CE fichier (import.meta) : ni
 // `__dirname` ni `process` n'existent dans le monde « browser » d'ESLint.
 const SW_DATEI = new URL("../../../../public/sw.js", import.meta.url);
+const APP_DATEI = new URL("../../../legacy/App.jsx", import.meta.url);
 
 beforeEach(() => eingabenVergessen());
 afterEach(() => eingabenVergessen());
 
-describe("S88 · le Service Worker ne prend pas la main sous les doigts", () => {
-  it("public/sw.js n'appelle plus skipWaiting() dans install", () => {
+describe("Décision du 06.09 · la mise à jour prend la main automatiquement", () => {
+  it("public/sw.js active le nouveau worker dès son installation", () => {
     const src = fs.readFileSync(SW_DATEI, "utf8");
     const install = src.slice(src.indexOf('addEventListener("install"'));
     const fin = install.indexOf('addEventListener("activate"');
     expect(fin).toBeGreaterThan(0);
-    expect(install.slice(0, fin)).not.toMatch(/skipWaiting/);
+    expect(install.slice(0, fin)).toContain("await self.skipWaiting();");
   });
 
-  it("public/sw.js n'accepte la bascule QUE sur le mot du bandeau", () => {
+  it("l'activation recharge les fenêtres ouvertes, mais pas une première installation", () => {
     const src = fs.readFileSync(SW_DATEI, "utf8");
-    // Un seul APPEL dans tout le fichier — les lignes de commentaire sont
-    // retirées d'abord : c'est le code qui se compte, pas la prose qui
-    // raconte le défaut réparé.
-    const code = src.split(/\r?\n/).filter((l) => !/^\s*\/\//.test(l)).join("\n");
-    expect(code.match(/self\.skipWaiting\(\)/g) || []).toHaveLength(1);
-    expect(src).toMatch(new RegExp(`e\\.data === "${UEBERNAHME_WORT}"[^\\n]*skipWaiting`));
+    expect(src).toContain('const istUpdate = !!self.registration.active;');
+    expect(src).toContain('await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));');
+    expect(src).toContain('if (istUpdate) {');
+    expect(src).toContain("await client.navigate(client.url);");
   });
 
-  it("darfUebernehmen : jamais pendant une saisie, jamais sans le mot", () => {
-    expect(darfUebernehmen({ wartend: true, angenommen: true, eingabe: false })).toBe(true);
-    expect(darfUebernehmen({ wartend: true, angenommen: true, eingabe: true })).toBe(false);
-    expect(darfUebernehmen({ wartend: true, angenommen: false, eingabe: false })).toBe(false);
-    expect(darfUebernehmen({ wartend: false, angenommen: true, eingabe: false })).toBe(false);
-    expect(darfUebernehmen()).toBe(false);
-  });
-});
-
-describe("S88 · le bandeau dit les trois états, et pas un de plus", () => {
-  it("rien tant qu'aucune version n'attend", () => {
-    expect(bannerZustand({ wartend: false })).toBe("");
-  });
-  it("16:03 — il s'annonce pendant la saisie, sans rien toucher", () => {
-    expect(bannerZustand({ wartend: true, eingabe: true })).toBe("angeboten");
-  });
-  it("accepté PENDANT la saisie : vorgemerkt, il attend et il le dit", () => {
-    expect(bannerZustand({ wartend: true, angenommen: true, eingabe: true })).toBe("vorgemerkt");
-  });
-  it("16:05 — la saisie finie, la bascule part toute seule", () => {
-    expect(bannerZustand({ wartend: true, angenommen: true, eingabe: false })).toBe("uebernimmt");
-  });
-  it("« Später » le retire sans annuler la version", () => {
-    expect(bannerZustand({ wartend: true, verworfen: true })).toBe("");
+  it("l'application ne monte plus de bannière ni de bouton de confirmation", () => {
+    const src = fs.readFileSync(APP_DATEI, "utf8");
+    expect(src).not.toContain("NeueVersionBanner");
   });
 });
 
@@ -135,53 +107,6 @@ describe("S88 · le registre des saisies", () => {
     expect(saisieLaeuftIrgendwo(vide)).toBe(true);
     fertig();
     expect(saisieLaeuftIrgendwo({ activeElement: { tagName: "TEXTAREA", value: "Ist-Zeit 10.09 fehlt" } })).toBe(true);
-  });
-});
-
-describe("S88 · la plomberie du Service Worker", () => {
-  it("versionWartet ne voit qu'un worker réellement en attente", () => {
-    expect(versionWartet(null)).toBe(null);
-    expect(versionWartet({})).toBe(null);
-    const w = { postMessage: () => {} };
-    expect(versionWartet({ waiting: w })).toBe(w);
-  });
-
-  it("uebernahmeAusloesen envoie le mot et ne recharge QU'APRÈS controllerchange", () => {
-    const posts = [];
-    const reg = { waiting: { postMessage: (m) => posts.push(m) } };
-    let ausloeser = null;
-    const nav = { serviceWorker: { addEventListener: (typ, fn) => { if (typ === "controllerchange") ausloeser = fn; } } };
-    const reloads = [];
-    const fenster = { location: { reload: () => reloads.push(1) } };
-
-    expect(uebernahmeAusloesen({ registrierung: reg, nav, fenster })).toBe(true);
-    expect(posts).toEqual([UEBERNAHME_WORT]);
-    expect(reloads).toHaveLength(0);        // pas avant que le worker ait pris la main
-    ausloeser();
-    ausloeser();                            // deux fois : un seul rechargement
-    expect(reloads).toHaveLength(1);
-  });
-
-  it("sans version en attente, rien ne part", () => {
-    expect(uebernahmeAusloesen({ registrierung: {}, nav: {}, fenster: {} })).toBe(false);
-  });
-
-  it("beobachteNeueVersion prévient quand une version attend déjà", async () => {
-    const reg = { waiting: { postMessage: () => {} }, addEventListener: () => {} };
-    const nav = { serviceWorker: { getRegistration: () => Promise.resolve(reg) } };
-    const vu = [];
-    const stop = beobachteNeueVersion({ nav, aufWartend: (r) => vu.push(r) });
-    await Promise.resolve(); await Promise.resolve();
-    expect(vu).toEqual([reg]);
-    stop();
-  });
-
-  it("sans Service Worker, le bandeau ne s'annonce jamais", () => {
-    const vu = [];
-    const stop = beobachteNeueVersion({ nav: {}, aufWartend: (r) => vu.push(r) });
-    expect(vu).toHaveLength(0);
-    expect(typeof stop).toBe("function");
-    stop();
   });
 });
 

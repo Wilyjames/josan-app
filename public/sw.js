@@ -93,21 +93,32 @@ async function kernVorladen() {
   return fehlt;
 }
 
-// S88 (04.09.2026) — `self.skipWaiting()` ÉTAIT ICI, sans condition. Le
-// nouveau build prenait donc la main sur TOUS les onglets ouverts à
-// l'instant du déploiement : le shell de l'ancien build redemandait ses
-// chunks, qui n'existaient plus, le serveur SPA répondait `index.html`
-// (« Failed to load module script … MIME type text/html », relevé à
-// l'écran le 04.09), et `lib/neuladung.js` rechargeait la page — avec,
-// dessous, les trois champs qu'Andrei venait de taper. La bascule est
-// désormais un ACTE : elle attend le mot de la personne (bandeau
-// « Neue Version verfügbar », `src/modules/pwa/neue-version.js`), et
-// jamais pendant une saisie. Sans contrôleur en place (toute première
-// visite), le navigateur active de lui-même : rien n'est ralenti.
+// Décision du 06.09.2026 : une mise à jour ne demande plus de confirmation.
+// Le marqueur distingue une vraie mise à jour de la toute première
+// installation, afin de ne recharger automatiquement que les fenêtres qui
+// tournaient déjà sur une ancienne version.
+const UPDATE_CACHE = "josan-sw-update-state";
+const UPDATE_MARKER = "/__josan-sw-update__";
 self.addEventListener("install", (e) => {
-  e.waitUntil(kernVorladen());
+  const istUpdate = !!self.registration.active;
+  e.waitUntil((async () => {
+    await kernVorladen();
+    try {
+      const c = await caches.open(UPDATE_CACHE);
+      await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));
+    } catch { /* le marqueur ne doit jamais empêcher l'installation */ }
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  let istUpdate = false;
+  try {
+    const c = await caches.open(UPDATE_CACHE);
+    const marker = await c.match(UPDATE_MARKER);
+    istUpdate = !!marker && (await marker.text()) === "1";
+    await caches.delete(UPDATE_CACHE);
+  } catch { /* sans marqueur, l'activation reste normale */ }
+
   // purge des anciennes versions de cache (v1 …)
   const alle = await caches.keys();
   await Promise.all(alle.filter((k) => k.startsWith("josan-cockpit-") && k !== CACHE).map((k) => caches.delete(k)));
@@ -115,16 +126,21 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await beschneideCache();
   seitLetztemSchnitt = 0;
   await self.clients.claim();
+
+  if (istUpdate) {
+    const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    await Promise.all(fenster.map(async (client) => {
+      try { await client.navigate(client.url); } catch { /* fenêtre déjà fermée */ }
+    }));
+  }
 })()));
 
 // Savoir de quel build vient le Service Worker actif — utile le jour où un
 // poste se comporte autrement que les autres. `postMessage("build?")`.
 self.addEventListener("message", (e) => {
   if (e.data === "build?" && e.source) e.source.postMessage({ sw: BUILD, cache: CACHE });
-  // S88 — LE SEUL chemin qui met le nouveau build aux commandes. Le mot
-  // vient du bandeau, donc de la personne, donc jamais au milieu d'une
-  // saisie. Il doit rester identique à `UEBERNAHME_WORT`
-  // (src/modules/pwa/neue-version.js) : les deux fichiers n'ont qu'un mot.
+  // Compatibilité avec une ancienne fenêtre qui affiche encore le bandeau :
+  // son clic éventuel ne doit pas rester bloqué pendant la transition.
   if (e.data === "uebernehmen") self.skipWaiting();
 });
 
