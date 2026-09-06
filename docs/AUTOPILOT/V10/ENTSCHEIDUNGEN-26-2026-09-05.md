@@ -71,3 +71,25 @@ Restent quatre chantiers, sans décision à prendre : S77 (les pièces d'un chan
 | # | Sujet | Décision |
 |---|---|---|
 | 31 | VMA (Verpflegungsmehraufwand, 14 € par jour à partir de 8 h nettes en déplacement) — Befund LNS-005 du test allégé : imprimé sur six Nachweise dans « Lohnkosten-Gesamt », versé par aucune porte | **B — Josan ne paie pas le VMA.** Le Nachweis ne l'affiche plus comme un montant versé : il reste une ligne d'information (« VMA — Hinweis, nicht ausgezahlt »), exclue de « Lohnkosten-Gesamt ». Un **réglage** `vma.modus` existe dans les Konditionen de la paie (défaut `hinweis` = B ; `auszahlung` = A : Lohnart steuerfrei, DATEV, Auszahlung, Statistik), avec « gültig ab », trace et cloche — un mois clos garde son régime ; rien ne change sans un geste humain de la GF ou du Lohn. |
+
+## Décisions 32 à 44 du 06.09 (02 h 30) — tranchées par la session sur mandat de Wilfrid (« de toutes les questions, tranche selon ta recommandation »)
+
+| # | Sujet | Décision |
+|---|---|---|
+| 32 | Grundlohn du jour — minutes exactes ou heures arrondies puis multipliées (S04 ; écart 0,06 €/Schicht) | **Minutes exactes** (`net/60 × taux`, l'app) ; le cahier se corrige. |
+| 33 | Beleg carburant contrôlé après la clôture du mois de l'Anfrage (LNS-009) | **Le coût corrigé va au mois du contrôle.** Un mois clos ne bouge jamais ; la position du mois clos garde l'avance, la différence contrôlée se date du jour de la Prüfung. |
+| 34 | Coût carburant du chantier — brut ou net du remboursement de l'homme (S11) | **Net** : le chantier porte l'argent réellement sorti ; la Belegdifferenz remboursée par l'homme diminue le coût du chantier, celle proposée au Lohn aussi une fois retenue. |
+| 35 | Nuit du 30.09 21 h → 01.10 05 h (S20) | **La maison** : une Schicht appartient entière au mois de sa date, jamais coupée (R01/A12) ; le cahier se corrige. |
+| 36 | Qui saisit un taux horaire (S08) | **L'app** : `lohnsatz` reste à lohn / chefin / master ; la Verwaltung ne touche pas à la paie ; le cahier se corrige (« Anja Weber saisit » devient « la Lohnbuchhaltung saisit »). |
+| 37 | Schichttausch déposé sans Schicht nommée (S29) | **Le dépôt exige Grund ET Schicht** — la porte `antragFehler` s'aligne sur `tauschUmsetzbarFehler` ; les deux `<select>` refusent le vide. |
+| 38 | La Meldung du Sakra (S05) — marquer un absent depuis le téléphone | **Trace oui (n°158), motif facultatif** : chaque Meldung laisse une ligne de Verlauf (qui, quand, qui est absent) ; le motif reste à l'Einsatzleitung. |
+| 39 | Nachweis — mois à cheval sur deux versions de Zuschlag | **Les deux lignes s'impriment** (125 % · heures · € et 200 % · heures · €), une ligne de Lohnart par majoration au DATEV. Le papier dit ce que la paie a fait. |
+| 40 | Bandeau « Lohn-Freigabe gesperrt » (S24) | **Ne nomme que les hommes qui ont une paie dans le mois affiché** ; les autres bloqués restent sur le radar « nicht planbar », pas sur la paie. |
+| 41 | Export CSV du Verlauf filtré (S18) | **Décision 27 étendue** : le fichier porte « teilweise — N von M Einträgen » quand un filtre est actif. |
+| 42 | Compteur « Einträge (aktuell) » plafonné à 500 (S18) | **Affiche « 500+ »** au plafond ; la valeur exacte reste lisible dans le journal complet. |
+| 43 | Barre des mois du Lohn (S20) | **Le mois suivant est toujours offert**, vide s'il n'a pas d'Einsatz — lecture seule tant qu'il est vide. |
+| 44 | Deux statuts le même jour dans un même Kasten (S17) | **Le cahier se corrige** (deux Kasten) ; le statut reste sur le jour du bloc. Descendre le statut sur l'homme est un chantier à part, non ouvert. |
+
+Découvert par l'agent du Vert, à corriger dans la même vague (pas une décision) : la Freigabe du Lohn ne lit pas le bloqueur `lohnBlocker.ohneSatz` du Prüfassistent — une Schicht à 0 € doit bloquer la Freigabe comme une Klärung ouverte (décision de forme : même garde, même phrase qui nomme l'homme).
+
+Rappel des règles déjà tranchées que les correcteurs avaient rouvertes : décision 2 (Lohnart 2000 unique), 5 (pause au prorata), 13 (`auch_fehlend`), 21 (« Was ist richtig ? » facultatif), 23 (cloches dans la langue de l'homme : après cette phase), 26a (statuts de la maison), 28 (dépôt des fichiers de paie — le PDF du Stundenzettel s'y enregistre aussi, comme les quatre portes d'export), S-116 (un chantier sans recette est « unvollständig », pas déficitaire).
