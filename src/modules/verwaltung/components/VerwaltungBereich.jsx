@@ -1465,7 +1465,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
   const rows = [...vw.kostenPositionen].sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
 
   return (
-    <section className="sec">
+    <section className="sec kos-bereich">
       <div className="sec-h"><span className="sec-n">💶</span>
         <span className="sec-t">{tt("KOSTEN")} ({vw.kostenPositionen.length})</span>
         <span className="grow" />
@@ -1502,7 +1502,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
           <div className="kf-item">
             <div className="kf-item-h"><b className="kf-item-t">🍽 {tt("VERPFLEGUNG JE BAUSTELLE")}</b>
               <span className="grow" /><span className="fns">{tt("direkt der Baustelle zugeordnet")}</span></div>
-            <div className="kf-liste">
+            <div className="kf-liste kos-vpf-liste">
               {baustellen.map((b) => (
                 <div key={b} className="kos-vpf-z">
                   {/* 04.09.2026, audit des cadres — le nom de Baustelle est

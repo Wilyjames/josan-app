@@ -1199,12 +1199,12 @@ function PostfachTab({ fp, toast }) {
         <span className="sec-t">{tt("FAHRZEUGPOSTFACH — JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jedes Fahrzeug hat sein Postfach: ALLE Dokumente des Autos an einem Ort — Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen.")}</div>
-        <div className="kf-liste" style={{ marginTop: 10 }}>
+        <div className="kf-liste fp-postfach-liste" style={{ marginTop: 10 }}>
           {fp.fahrzeuge.map((f) => {
             const n = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length;
             return (
               <div key={f.id} className="kf-item">
-                <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
+                <div className="kf-item-h fp-postfach-kopf"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   <span className="grow" />
                   <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt("Dokument(e)")}</span>
                   {/* n°406 : la SEULE porte vers les documents du véhicule —
@@ -1746,7 +1746,10 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
                       <tr key={fa.id}>
                         <td data-label={tt("Datum")}>{tagLbl(fa.datumIso)}</td>
                         <td className="b" data-label={tt("Mitarbeiter")}>{fa.name || "—"}</td>
-                        <td data-label={tt("Strecke / Zweck")}>{fa.von ? `${fa.von} → ${fa.nach || "—"}` : (fa.nach || fa.zweck || "—")}{fa.besonderheit ? <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("Besondere Fahrt")}</span> : ""}</td>
+                        <td data-label={tt("Strecke / Zweck")}><span className="fp-fahrt-strecke">
+                          <span className="fp-fahrt-route">{fa.von ? `${fa.von} → ${fa.nach || "—"}` : (fa.nach || fa.zweck || "—")}</span>
+                          {fa.besonderheit ? <span className="kf-chip orange">{tt("Besondere Fahrt")}</span> : ""}
+                        </span></td>
                         <td className="r" data-label={tt("km")}>{fa.km != null ? String(Math.round(fa.km * 10) / 10).replace(".", ",") : "—"}</td>
                         <td className="r" data-label={tt("Betrag")}>{fa.betrag != null && fa.betrag > 0 ? euro(fa.betrag) : "—"}</td>
                         <td data-label={tt("Quelle")}>{fa.quelle === "anfrage" ? <span className="kf-chip gruen">⛽ {tt("Anfrage")}</span> : <span className="kf-chip grau">🗓 {tt("Einsatzplan")}</span>}</td>

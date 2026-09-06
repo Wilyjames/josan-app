@@ -316,13 +316,19 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     {!gruppen.length && !unbesetzt.length
       && <div className="hint">{tt("Keine zählenden Schichten in dieser Woche.")}</div>}
     {unbesetzt.length > 0 && (
-      // La phrase est COMPOSÉE de clefs qui existent déjà dans les six langues
-      // (`Schicht`, `ohne Namen`, `Wochenplan`, `Gemeldet als`, `Name …`, `×`) :
-      // aucune clef neuve n'entre ici, donc rien n'attend une traduction — et
-      // la ligne se lit en turc et en roumain le jour où elle paraît.
-      <div className="hint">⚠ {`${tt("Schicht")} ${tt("ohne Namen")} — ${tt("Wochenplan")} › ${tt("Gemeldet als")}: `
-        + unbesetzt.map((u) => `${u.baustelle} · ${tt(DAYS_S[u.tag])}`
-          + `${u.uhrzeit ? " " + u.uhrzeit : ""} · ${u.posten}${tt("×")} ${tt("Name …")}`).join(" · ")}</div>)}
+      // Le constat reste visible, mais une semaine chargée ne devient plus une
+      // phrase de plusieurs écrans. Chaque Schicht garde sa propre ligne.
+      <details className="hint pkx-unbesetzt" open={unbesetzt.length <= 3}>
+        <summary>⚠ {tt("Schicht")} {tt("ohne Namen")} — {tt("Wochenplan")} › {tt("Gemeldet als")} ({unbesetzt.length})</summary>
+        <div className="pkx-unbesetzt-liste">
+          {unbesetzt.map((u, i) => (
+            <div className="pkx-unbesetzt-z" key={`${u.bi}|${u.tag}|${i}`}>
+              <b>{u.baustelle}</b> · {tt(DAYS_S[u.tag])}{u.uhrzeit ? " " + u.uhrzeit : ""}
+              {" · "}{u.posten}{tt("×")} {tt("Name …")}
+            </div>
+          ))}
+        </div>
+      </details>)}
     {gruppen.map((g) => {
       const kl = klaerungenVon(g.bi, g.tag);
       const e = (elk || {})[kontrollKey(week.tag, g.bi, g.tag)] || null;

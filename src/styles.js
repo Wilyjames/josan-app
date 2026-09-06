@@ -2187,6 +2187,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-vv{font-size:var(--fs-5xl);font-weight:900;color:${C.ink}}
 .kf-vh{font-size:var(--fs-xs);font-weight:700;color:${C.amber}}
 .kf-liste{display:flex;flex-direction:column;gap:9px}
+/* Une liste peut defiler, mais ses cartes gardent toujours leur hauteur
+   naturelle. Sans cette garde, overflow:hidden sur une carte la rendait
+   compressible et masquait son contenu (Material-QR, LN, Dokumente). */
+.kf-liste>.kf-item{flex:0 0 auto}
 /* P5 : grille de Kacheln (cockpit GF · Abteilungen, Berichte) */
 .gf-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .gf-kachel-haupt{font-size:var(--fs-3xl);font-weight:900;color:${C.ink};letter-spacing:-.3px;margin:2px 0}
@@ -2547,6 +2551,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .fp-einst .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
 .fp-einst .inp{width:130px}
 .btn-prim.fp-einst-btn{width:auto;padding:10px 18px;font-size:var(--fs-md)}
+.fp-fahrt-strecke{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.fp-fahrt-route{min-width:0;overflow-wrap:anywhere}
+.fp-fahrt-strecke>.kf-chip{flex:0 0 auto}
 .fp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .fp-form .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
 .fp-form .lbl:last-child{grid-column:1/-1}
@@ -3709,6 +3716,23 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .warn-gross-sub{display:block;font-size:var(--fs-sm);color:${C.body};font-weight:600}
 [data-theme=dark] .warn-gross{background:linear-gradient(135deg,rgba(162,51,47,.22),rgba(162,51,47,.08));color:#F0A9A5}
 [data-theme=dark] .warn-gross-sub{color:#B6C0CC}
+.mat-storno-warn{margin-top:12px}
+.mat-storno-warn-kopf{overflow-wrap:anywhere}
+.mat-storno-row{display:grid;grid-template-columns:minmax(140px,1fr) max-content minmax(180px,1.35fr) max-content max-content;
+  align-items:center;gap:8px 12px;padding:9px 0;border-top:1px solid rgba(162,51,47,.18)}
+.mat-storno-name,.mat-storno-meta{min-width:0;overflow-wrap:anywhere}
+.mat-storno-menge{white-space:nowrap;text-align:right}
+.mat-storno-row>.wchip{justify-self:start}
+.mat-storno-row>.linkbtn{justify-self:end}
+[data-theme=dark] .mat-storno-row{border-top-color:rgba(240,169,165,.2)}
+@media(max-width:620px){
+  .mat-storno-warn{padding:14px;gap:8px}
+  .mat-storno-row{grid-template-columns:minmax(0,1fr) max-content;gap:6px 10px;padding:12px 0;align-items:start}
+  .mat-storno-name{grid-column:1}.mat-storno-menge{grid-column:2}
+  .mat-storno-meta{grid-column:1/-1;line-height:1.45}
+  .mat-storno-row>.wchip{grid-column:1;align-self:center}
+  .mat-storno-row>.linkbtn{grid-column:2;min-height:44px;white-space:normal;text-align:center}
+}
 @media(prefers-reduced-motion:no-preference){
   .warn-gross{animation:warnPuls 2.4s ease-in-out 3}
   @keyframes warnPuls{0%,100%{box-shadow:0 4px 18px rgba(162,51,47,.15)}50%{box-shadow:0 4px 26px rgba(162,51,47,.4)}}
@@ -4190,11 +4214,20 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .kos-akt{margin:0 12px}
 .kos-summen .lbl{margin:0}
 .kos-vpf-z{display:flex;align-items:center;gap:8px;min-width:0}
-.kos-vpf-n{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kos-vpf-n{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}
 .kos-betrag,.kos-vpf-z .inp.w-betrag{text-align:right;font-variant-numeric:tabular-nums}
 .kos-zuord{overflow-wrap:anywhere;min-width:14ch}
 .kos-datum{white-space:nowrap;font-variant-numeric:tabular-nums}
 .kos-tab-akt{display:flex;gap:6px;justify-content:flex-end}
+.kos-bereich>.sec-b>.kf-liste{max-height:none;overflow:visible;padding-right:0}
+@media(max-width:620px){
+ .kos-vpf-z{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,132px) var(--tap);gap:var(--sp-2);align-items:center;padding:var(--sp-2) 0;border-bottom:var(--bd-soft)}
+ .kos-vpf-z:last-child{border-bottom:0}
+ .kos-vpf-n{grid-column:1/-1;white-space:normal;line-height:1.4}
+ .kos-vpf-z>.kf-chip{grid-column:1;grid-row:2;justify-self:start}
+ .kos-vpf-z>.inp.w-betrag{grid-column:2;grid-row:2;width:100%;min-width:0}
+ .kos-vpf-z>.btn-ghost{grid-column:3;grid-row:2;min-width:var(--tap);min-height:var(--tap);padding:0;justify-content:center}
+}
 /* 06.09.2026 (ordre de Wilfrid, 03 h 35) — LE PIED METTAIT TOUT EN 800. Le mot
    « Gesamt », le compte des lignes et le montant pesaient le meme poids : trois
    rangs, une seule graisse. Le poids revient a .b — le mot et l argent — et le
@@ -4967,6 +5000,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:620px){
  .uk-bereich .uk-karte .tbl.tbl-karten tbody tr,.uk-bereich .uk-beendete .tbl.tbl-karten tbody tr{background:${C.card};border:var(--bd);border-left:4px solid ${C.prim};border-radius:var(--r-s);padding:var(--sp-3);margin-bottom:var(--sp-2);box-shadow:var(--sh-1)}
  [data-theme=dark] .uk-bereich .uk-karte .tbl.tbl-karten tbody tr,[data-theme=dark] .uk-bereich .uk-beendete .tbl.tbl-karten tbody tr{background:#1B222D;border-color:#28323F;border-left-color:${C.prim}}
+ .uk-bereich .tbl.tbl-karten td>.datum-feld.inp{width:auto;max-width:none;min-width:0;flex:1 1 0}
+ .uk-bereich .tbl.tbl-karten td>.datum-feld.inp input[type=date]{min-width:0}
  .uk-bereich .uk-karte .tbl.tbl-karten td:last-child,.uk-bereich .uk-beendete .tbl.tbl-karten td:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:var(--sp-2);white-space:normal;padding-top:var(--sp-2)}
  .uk-bereich .tbl.tbl-karten td:last-child .linkbtn{min-height:var(--tap);display:inline-flex;align-items:center}
  .uk-bereich .tbl.tbl-karten td .inp{min-height:var(--tap)}
@@ -5768,6 +5803,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .pkx-zeit,.pkx-ist{font-variant-numeric:tabular-nums}
 .pkx-row{border-top-color:${C.lineSoft}}
 .pkx-actions{border-top:var(--bd-soft)}
+.pkx-unbesetzt{padding:0;overflow:hidden}
+.pkx-unbesetzt>summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.pkx-unbesetzt>summary:focus-visible{outline:2px solid ${C.prim};outline-offset:-2px}
+.pkx-unbesetzt-liste{display:grid;gap:var(--sp-1);max-height:280px;overflow:auto;padding:var(--sp-2) var(--sp-3) var(--sp-3);border-top:var(--bd-soft)}
+.pkx-unbesetzt-z{padding:var(--sp-2);border:var(--bd-soft);border-radius:var(--r-s);background:${C.card};line-height:1.45;overflow-wrap:anywhere}
+[data-theme=dark] .pkx-unbesetzt-z{background:#1B222D;border-color:#2A3442}
 .anw{border-width:1px;transition:background var(--tr),border-color var(--tr),color var(--tr),transform var(--tr)}
 .anw:active{transform:scale(.97)}
 .ln-panel{border:var(--bd-soft);border-left:3px solid ${C.slate2};
@@ -5837,6 +5878,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 @media(max-width:560px){
  .ub-main,.ub-rk-main,.bst-woche-txt,.nc-rueck-g,.nc-grund{min-width:0}
+ .ub-row{align-items:stretch}
+ .ub-main{flex:1 1 100%;width:100%}
+ .ub-btns{width:100%}
+ .ub-btns>*{flex:1 1 140px;min-height:var(--tap);justify-content:center}
  .bst-form .inp,.ub-erf-row .inp,.ub-erf-q .inp{min-width:0;flex:1 1 100%}
  .an-form-row>.an-lbl{flex:1 1 100%}
  .an-lbl .inp{min-width:0}
@@ -6463,6 +6508,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .fp-einst{gap:var(--sp-2)}
  .fp-einst .lbl,.fp-einst .inp{width:100%}
  .fp-einst>.btn-prim.fp-einst-btn{width:100%}
+ .fp-postfach-kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--sp-2)}
+ .fp-postfach-kopf>.kf-item-t{grid-column:1/-1}
+ .fp-postfach-kopf>.grow{display:none}
+ .fp-postfach-kopf>.kf-chip{grid-column:1;justify-self:start}
+ .fp-postfach-kopf>.fp-einst-btn{grid-column:1/-1;width:100%;justify-content:center}
+ .fp-fahrt-strecke{align-items:flex-start;flex-direction:column}
  .fp-periode-form>.lbl,.fp-periode-form .inp{width:100%}
  .kfs-recap{padding:var(--sp-3)}
  /* Deux montants face a face ne tiennent pas sur 360 px : ils s empilent,

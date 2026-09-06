@@ -10043,15 +10043,15 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
           kostenCt:Math.round((+((mat.inventar||[]).find(a=>normName(a.name)===normName(v.name))||{}).preis||0)
             *(mengeZahl(v.menge)||0)*100)})));
-        return(<div className="warn-gross" style={{marginTop:12}} role="alert">
-        <div>🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
+        return(<div className="warn-gross mat-storno-warn" role="alert">
+        <div className="mat-storno-warn-kopf">🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
         {k.kostenHinweis&&<div className="warn-gross-sub">
           {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
         {k.positionen.slice(0,12).map((v,i)=>(
-          <div key={i} className="drow" style={{background:"transparent",padding:"2px 0"}}>
-            <span className="b w150">{v.name}</span>
-            <span className="mono">{tt("Mg.")} {v.menge||"–"}</span>
-            <span className="grow fns">{v.baustelle} · {tt(DAYS[v.dtag]||"")}{v.dateIso?" "+v.dateIso:""}</span>
+          <div key={i} className="mat-storno-row">
+            <span className="b mat-storno-name">{v.name}</span>
+            <span className="mono mat-storno-menge">{tt("Mg.")} {v.menge||"–"}</span>
+            <span className="fns mat-storno-meta">{v.baustelle} · {tt(DAYS[v.dtag]||"")}{v.dateIso?" "+v.dateIso:""}</span>
             <span className={"wchip "+(v.handeln?"red":"slate")}>{tt(v.folge)}</span>
             {/* §6.5 — nommer la conséquence ne suffit pas : le geste est ici.
                 Ce qui n'est jamais sorti se retire du plan ; ce qui est
