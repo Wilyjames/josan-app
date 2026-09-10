@@ -59,7 +59,7 @@ export const probe = {
   konsoleErwartet: {
     muster: [/net::ERR_FAILED/i, /rest\/v1\/app_state/i],
     warum: "l'intercepteur de cette sonde avorte volontairement la seule ecriture que le geste declenche (PATCH app_state) — la ligne EST la preuve que zero octet n'a quitte la machine, pas un signe de defaut",
-    hoechstens: 3,
+    hoechstens: 8, // doctrine B : la file reessaie toutes les 10 s pendant la coupure (~20 s)
   },
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
@@ -218,41 +218,63 @@ export const probe = {
     o.ok(apres17s === SEMIS, `A ~18 s (au-dela de l'ancien SOLL « 15 s » du Wortlaut), l'ecran montre ENCORE le semis errone (lu : « ${apres17s} ») —`
       + " si le filet valait vraiment 15 s comme le dit K-0379, la convergence serait DEJA arrivee ici ; elle ne l'est pas");
 
-    // Le filet REEL (App.jsx, setInterval 120000 ms) : on attend jusqu'a
-    // ~130 s APRES LA POSE pour couvrir un cycle complet quelle que soit sa
-    // phase au moment du geste (deja ecoule : ~17,5 s ci-dessus).
-    const margeMs = 130000 - 17500;
-    await warten(margeMs);
-    const apresFilet = await page.evaluate(() => document.querySelector('input[list="k2-kunden"].k2-in, input.k2-in[list="k2-kunden"]')?.value || "");
-    o.mesure("k0336_valeur_apres_filet_130s", apresFilet);
-    const convergeVersOriginal = apresFilet === original;
-    o.ok(convergeVersOriginal, `LE FAIT CENTRAL DE K-0336 : ~130 s apres la pose, l'ecran a CONVERGE vers la valeur REELLE du serveur`
-      + ` (« ${original} »), jamais retenue sur le semis errone — lu : « ${apresFilet} ». Le mecanisme est bien le FILET`
-      + ` (setInterval 120000 ms, App.jsx), PAS les 15 s du Wortlaut de K-0379 : la convergence n'etait PAS encore arrivee`
-      + " a 18 s (assertion precedente) et EST arrivee apres le cycle de 120 s.");
+    // ============================================================
+    //  10.09.2026 — DOCTRINE B, tranchee par Wilfrid (« vas-y pour B »).
+    //  Apres une ecriture ECHOUEE, l'ecran GARDE la saisie et la barre
+    //  hors-ligne (OfflineLeiste) le DIT ; la file reessaie toute seule
+    //  (10 s) ; reseau revenu, c'est le SERVEUR qui converge vers la valeur
+    //  de l'utilisateur — jamais l'inverse. L'ancienne attente (K-0336 :
+    //  retour a la valeur du serveur en 130 s) est abandonnee : elle jetait le
+    //  travail d'un homme sur un chantier sans reseau.
+    // ============================================================
+    const leiste = await page.evaluate(() => {
+      const el = document.querySelector(".off-leiste");
+      return el ? (el.innerText || "").replace(/\s+/g, " ").trim() : null;
+    });
+    o.mesure("k0336_offline_leiste", leiste);
+    o.ok(!!leiste && /wartet|warten|gespeichert/i.test(leiste),
+      `LA SAISIE ATTEND, ET L'ECRAN LE DIT : la barre hors-ligne est rendue avec son message (lu : « ${leiste || "aucune barre"} »)`);
 
-    o.mesure("k0336_verdict_delai_wortlaut_15s", { annonce_par_k0379: "15 s", lu_dans_app_jsx: "120000 ms (120 s)", ecart: "le Wortlaut est perime, corrige au 03.09.2026 (App.jsx, commentaire au-dessus du setInterval)" });
-
-    // LE SOL : si la convergence naturelle n'a (pour une raison quelconque)
-    // pas suffi, on RETIRE l'intercepteur d'abord — sinon ce geste de
-    // rattrapage serait lui-meme avorte — puis on repose l'original par une
-    // VRAIE ecriture (celle-la doit reussir : plus aucune neutralisation).
+    // Le reseau revient : l'intercepteur est retire, la file reessaie.
     page.off("request", surRequete);
     try { await page.setRequestInterception(false); } catch { /* la page peut avoir navigue */ }
+    await warten(26000);
+    const apresNetz = await page.evaluate(() => document.querySelector('input[list="k2-kunden"].k2-in, input.k2-in[list="k2-kunden"]')?.value || "");
+    o.mesure("k0336_valeur_apres_retour_reseau", apresNetz);
+    o.ok(apresNetz === SEMIS, `reseau revenu, l'ecran porte TOUJOURS la saisie de l'utilisateur (lu : « ${apresNetz} »)`);
 
-    if (!convergeVersOriginal) {
-      const remis = await page.evaluate((val) => {
-        const champ = document.querySelector('input[list="k2-kunden"].k2-in, input.k2-in[list="k2-kunden"]');
-        if (!champ) return false;
-        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-        setter.call(champ, val);
-        champ.dispatchEvent(new Event("input", { bubbles: true }));
-        champ.dispatchEvent(new Event("change", { bubbles: true }));
-        champ.blur();
-        return true;
-      }, original);
-      await o.attendre(1200);
-      o.mesure("k0336_sol_remis_a_la_main", { tente: remis, note: "intercepteur retire avant ce geste : cette repose est une VRAIE ecriture, pour que le sol tienne reellement" });
-    }
+    // LA PREUVE COTE SERVEUR : un F5 ne lit que ce que le serveur a. Le Kasten
+    // se rouvre, le champ doit porter la saisie — la file a fait son travail.
+    await page.reload({ waitUntil: "networkidle2" }).catch(() => {});
+    await o.attendre(2500);
+    await aufDerMaison(page, o);
+    const nav2 = await naviZu(page, o, "PLANUNG", "Wochenplan");
+    await o.attendre(1200);
+    const rouvert = await page.evaluate((titre) => {
+      const cartes = [...document.querySelectorAll("[class*=wm-card], .wm-card")];
+      const c = cartes.find((x) => (x.innerText || "").trim().startsWith(String(titre).slice(0, 20))) || cartes.find((x) => (x.innerText || "").trim());
+      if (!c) return false;
+      const cible = c.querySelector(":scope > *:not(.wm-del)") || c;
+      cible.scrollIntoView({ block: "center" }); cible.click(); return true;
+    }, ouvert.texte);
+    await o.attendre(1200);
+    const serveur = await page.evaluate(() => document.querySelector('input[list="k2-kunden"].k2-in, input.k2-in[list="k2-kunden"]')?.value || "");
+    o.mesure("k0336_valeur_serveur_apres_f5", { nav: nav2.ok, rouvert, serveur });
+    o.ok(serveur === SEMIS, `LE FAIT CENTRAL (doctrine B) : apres F5, le SERVEUR porte la valeur de l'utilisateur (lu : « ${serveur} »)`);
+
+    // LE SOL : la valeur d'origine est reposee par une VRAIE ecriture.
+    const remis = await page.evaluate((val) => {
+      const champ = document.querySelector('input[list="k2-kunden"].k2-in, input.k2-in[list="k2-kunden"]');
+      if (!champ) return false;
+      champ.focus();
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      setter.call(champ, val);
+      champ.dispatchEvent(new Event("input", { bubbles: true }));
+      champ.dispatchEvent(new Event("change", { bubbles: true }));
+      champ.blur();
+      return true;
+    }, original);
+    await o.attendre(1500);
+    o.mesure("k0336_sol_remis", { tente: remis, original });
   },
 };

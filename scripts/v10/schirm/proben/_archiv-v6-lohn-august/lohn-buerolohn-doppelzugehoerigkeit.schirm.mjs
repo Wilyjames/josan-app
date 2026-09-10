@@ -93,7 +93,7 @@
 //  bilan vitest, mais quiconque relit son rapport à côté d'un run de la
 //  suite (~770 fichiers, ~10 700 tests, 6 à 10 min) doit le savoir.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 
 const MA = "P-R01-BUERO";
 //  ÉTALON DATÉ, PAS « LE MOIS COURANT » : le semis du TEST 50 est planté

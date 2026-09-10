@@ -70,12 +70,12 @@
 //  Verlauf (c'est le territoire de lohn-verlauf-temoin) ; elle le nomme
 //  pour que personne ne croie la trace manquante.
 // ============================================================
-import { klickText, menueBereit, warten } from "../../gemeinsam.mjs";
+import { klickText, menueBereit, warten } from "../../../gemeinsam.mjs";
 // 03.09.2026 — le mois courant se LIT à l'horloge, et il se lit par l'OUTIL
 // PARTAGÉ : `monatJetzt()` vit dans lohn-monat-suchen.mjs depuis le tick
 // schirm-monat du 03.09, précisément pour qu'aucune sonde ne réécrive ce
 // geste chez elle (banc v10.keine-sonde-friert-ein-datum-ein).
-import { monatMitZeileSuchen, monatFehlschlagSatz, monatJetzt } from "../lohn-monat-suchen.mjs";
+import { monatMitZeileSuchen, monatFehlschlagSatz, monatJetzt } from "../../lohn-monat-suchen.mjs";
 
 const NOM_TEST = "P-R01-INTEGRITE-EXPORT-TEST";
 

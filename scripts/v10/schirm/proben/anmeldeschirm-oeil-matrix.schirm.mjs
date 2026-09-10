@@ -48,7 +48,7 @@
 //  sens sur l'écran d'entrée ; la sonde ne les regarde pas. L'absence
 //  de tableau y est l'état NORMAL.
 // ============================================================
-import { MESURE_ECRAN } from "./lohn-ecran-oeil.schirm.mjs";
+import { MESURE_ECRAN } from "./_lohn-ecran-mesure.mjs";
 import { l2Urteil } from "./_a9-daumen.mjs";
 
 // Les deux tailles nommées par R23 · A9, point (1).

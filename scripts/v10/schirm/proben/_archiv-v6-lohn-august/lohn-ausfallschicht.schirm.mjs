@@ -102,10 +102,10 @@
 //  le sélecteur : choisir son mois AVANT de lire, et NOMMER ce qu'on a
 //  regardé quand on échoue.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 // 03.09.2026 — le mois courant se lit à l'horloge, et le geste est offert
 // UNE fois par l'outil partagé : aucune sonde ne réécrit le sien.
-import { monatJetzt } from "../lohn-monat-suchen.mjs";
+import { monatJetzt } from "../../lohn-monat-suchen.mjs";
 
 const MA = "P-R01-VOLLZEIT";
 // ÉTALON DATÉ — le mois du SEMIS (26.08 et 28.08.2026), pas « le mois

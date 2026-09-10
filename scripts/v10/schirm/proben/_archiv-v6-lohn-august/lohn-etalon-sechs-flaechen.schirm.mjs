@@ -93,15 +93,15 @@
 //  ne porte que des `o.ok(...)` au SOLL, et ses rouges se lisent au rapport du
 //  couloir, jamais dans un compte d'« expected fail ».
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 // 03.09.2026 — `monatFehlschlagSatz` vient de l'outil partagé : la phrase qui
 // distingue « le mois n'existe pas » de « l'instrument n'a pas su y aller » est
 // écrite UNE fois, à côté du geste (K-1414, enrichie le 03.09).
 // Le banc v10.die-sonde-waehlt-ihren-monat-bevor-sie-liest (test ⑤) lit CETTE
 // ligne au caractère près : elle reste seule sur son import.
-import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
-import { monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
-import { jugeEtalonZeile } from "./_lohn-urteil.mjs";
+import { monatSuchenNachLabel } from "../../lohn-monat-suchen.mjs";
+import { monatFehlschlagSatz } from "../../lohn-monat-suchen.mjs";
+import { jugeEtalonZeile } from "../_lohn-urteil.mjs";
 
 // 03.09.2026 — LE MOIS DE L'ÉTALON, UN SEUL GESTE POUR LES QUATRE SURFACES QUI
 // LISENT SOUS UNE BARRE DE MOIS. Il vit ici et non dans l'outil partagé : c'est

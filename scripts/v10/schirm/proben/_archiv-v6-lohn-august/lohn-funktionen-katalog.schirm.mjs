@@ -81,11 +81,11 @@
 //  Ce fichier est une sonde et rien d'autre : `proben/` ne contient que des
 //  `*.schirm.mjs` (K-0087).
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 // 03.09.2026 (ronde 4) : le geste « ouvrir le groupe, puis l'entree » et le
 // choix du role ont UN proprietaire — _a9-navi. Deux copies deriveraient.
-import { assurerAdministrator, naviZu } from "./_a9-navi.mjs";
-import { jugeKatalogTemoin } from "./_lohn-urteil.mjs";
+import { assurerAdministrator, naviZu } from "../_a9-navi.mjs";
+import { jugeKatalogTemoin } from "../_lohn-urteil.mjs";
 
 const MA_TEMOIN = "P-R01-VOLLZEIT";
 const MA_SANS_BAREME = "P-R01-GERING36";

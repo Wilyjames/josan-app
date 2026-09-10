@@ -99,7 +99,7 @@
 //  TEST 45. Le label « (offen) » est un LITTÉRAL du gabarit (il ne passe pas
 //  par `tt()`) — l'export reste allemand, comme « August » et « Krank ».
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

@@ -111,13 +111,13 @@
 //     comptage de lignes ne serait plus la même population qu'hier.
 //  ------------------------------------------------------------
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
-import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../../lohn-monat-suchen.mjs";
 // 03.09.2026 · K-1414 — l'étalon daté exige SON mois. Import SÉPARÉ à
 // dessein : le banc v10.die-sonde-waehlt-ihren-monat-bevor-sie-liest ④
 // épingle la ligne ci-dessus mot pour mot ; on ajoute à côté au lieu de
 // réécrire ce qu'un banc tient.
-import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
+import { monatSuchenNachLabel } from "../../lohn-monat-suchen.mjs";
 
 const MA = "T14-MA-B";
 // ÉTALON DATÉ, pas « le mois courant » : le semis de campagne vit le

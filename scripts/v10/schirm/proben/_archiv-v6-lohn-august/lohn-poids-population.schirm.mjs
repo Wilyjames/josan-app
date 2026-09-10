@@ -67,8 +67,8 @@
 //  fail » comptés par vitest ne sont donc PAS des rouges. Cette sonde-ci
 //  ne lit aucun bilan vitest : elle mesure l'écran.
 // ============================================================
-import { klickText, menueBereit } from "../../gemeinsam.mjs";
-import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { klickText, menueBereit } from "../../../gemeinsam.mjs";
+import { monatSuchenNachLabel, monatFehlschlagSatz } from "../../lohn-monat-suchen.mjs";
 
 // 03.09 — jamais une boucle sans borne : la barre des mois est finie
 // (K-1417 lui ajoute au plus un mois), 24 pas couvrent deux ans.

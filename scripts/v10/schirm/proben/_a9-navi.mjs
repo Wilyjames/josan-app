@@ -24,7 +24,7 @@
 //  telephone. (Lecon de lohn-ecran-oeil, meme geste.)
 // ============================================================
 import { klickText } from "../../gemeinsam.mjs";
-import { MESURE_ECRAN } from "./lohn-ecran-oeil.schirm.mjs";
+import { MESURE_ECRAN } from "./_lohn-ecran-mesure.mjs";
 import { l2Urteil } from "./_a9-daumen.mjs";
 
 /** Le role master/Administrator, actif — copie du geste de

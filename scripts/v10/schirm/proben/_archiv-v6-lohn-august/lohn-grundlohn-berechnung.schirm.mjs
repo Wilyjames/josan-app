@@ -87,12 +87,12 @@
 //  seule retenue) vivent au LOHN-MONAT, pas au barème : le Grundlohn et le
 //  Funktionszusatz mesurés ici sont des taux, jamais des versements.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 //  Le Grundlohn canonique ne se retape pas ici : il se lit au seul endroit
 //  du dépôt qui le porte (K-1443, semis-soll.mjs). La sonde LIT le taux à
 //  l'écran — c'est lui la matière de la preuve — mais elle vérifie que le
 //  sol sous elle est bien le sol du semis avant d'en tirer un calcul.
-import { sollGrundlohn } from "../semis-soll.mjs";
+import { sollGrundlohn } from "../../semis-soll.mjs";
 
 const MA = "P-R01-VOLLZEIT";
 const CODE = "325";

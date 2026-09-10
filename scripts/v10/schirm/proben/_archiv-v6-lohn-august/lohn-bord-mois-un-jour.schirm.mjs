@@ -76,7 +76,7 @@
 //  l'expiration de la session (Wortlaut 181, jeton à durée limitée). La
 //  sonde le DÉTECTE désormais toute seule le jour où ce mois existera.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 
 const MA = "P-R01-TZ80-OHNE-Z";
 

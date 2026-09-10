@@ -68,11 +68,11 @@
 //  Rien ici ne touche aux modèles du moteur, ni à src/, supabase/ ou
 //  package.json (lecture seule, pour s'aligner sur l'écran réel).
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
-import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../semis-soll.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
+import { grundlohnBasisHerstellen, grundlohnSolZurueckgeben } from "../../semis-soll.mjs";
 // 03.09.2026 · K-1414/K-1417 — le geste du mois est PARTAGÉ, jamais recopié
 // dans une sonde : `proben/` ne contient que des sondes (K-0087).
-import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../../lohn-monat-suchen.mjs";
 
 const MA_OFFLINE = "P-R01-TZ80-OHNE-Z";
 

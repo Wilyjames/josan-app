@@ -27,8 +27,8 @@
 //  Wilfrid le 04.09 à 10h20 (« sans faire les scénarios »). L'écran, le
 //  bouton et le rôle gardé restent mesurés dans tous les cas.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
-import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
+import { assurerAdministrator, naviZu, aufDerMaison } from "../_a9-navi.mjs";
 
 const attendreTexte = async (page, o, muster, essais = 15, pas = 500) => {
   for (let i = 0; i < essais; i++) {

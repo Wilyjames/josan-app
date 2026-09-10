@@ -107,11 +107,11 @@
 //  `AZK` (l.419), les libellés `Lohnkosten-Gesamt` (l.400) et
 //  `Sollstunden (Vertrag)` (l.427) sont inchangés, mot pour mot.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 import {
   sollGrundlohn, sollSteuerklasse,
   steuerklasseBasisHerstellen, steuerklasseSolZurueckgeben,
-} from "../semis-soll.mjs";
+} from "../../semis-soll.mjs";
 
 // n°431 — ni le Grundlohn ni la Lohnsteuerklasse canoniques ne se recopient
 // ici : ils se LISENT au seul endroit qui les porte (schirm/semis-soll.mjs).

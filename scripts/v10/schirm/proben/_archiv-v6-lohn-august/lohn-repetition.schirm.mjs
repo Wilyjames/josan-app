@@ -70,10 +70,10 @@
 //        le cas n'était jamais créé, sans un mot. Les gestes rendent
 //        maintenant une raison nommée, jamais un `false` muet.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 // 03.09.2026 · K-1414 : le geste « choisir son mois avant de lire » ne se
 // recopie pas — il vit une seule fois, hors de proben/ (K-0087).
-import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../../lohn-monat-suchen.mjs";
 
 const MARKER = "P-R01-A6-KLAERUNG-F5";
 const MA = "P-R01-TEILZEIT80";

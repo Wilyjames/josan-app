@@ -32,9 +32,9 @@
 //  LE THEME REVIENT AU CADRE dans un `finally` : les sondes qui suivent
 //  partagent ce navigateur et jugeraient un ecran qu'elles n'ont pas choisi.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
-import { assurerAdministrator, aufDerMaison, MESURE_TRONQUE } from "./_a9-navi.mjs";
-import { monatMitZeileSuchen, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
+import { assurerAdministrator, aufDerMaison, MESURE_TRONQUE } from "../_a9-navi.mjs";
+import { monatMitZeileSuchen, monatFehlschlagSatz } from "../../lohn-monat-suchen.mjs";
 
 const MA = "P-R01-VOLLZEIT";
 const LARGEURS = [

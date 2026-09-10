@@ -88,7 +88,7 @@
 //  que le défaut vit). Ici il n'existe aucun « expected fail » : un ROUGE
 //  du SCHIRM est un vrai rouge, à lire comme tel.
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 
 const MA_SAISI = "P-R01-TEILZEIT80";
 const MA_TEMOIN = "P-R01-GERING36";

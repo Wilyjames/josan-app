@@ -81,10 +81,10 @@
 //  SEMIS, un étalon daté — le banc v10.keine-sonde-friert-ein-datum-ein
 //  n'interdit que la date en dur donnée pour « le mois courant ».
 // ============================================================
-import { klickText } from "../../gemeinsam.mjs";
+import { klickText } from "../../../gemeinsam.mjs";
 // 03.09.2026 (K-1414) : le geste du mois est celui de l'outil partagé,
 // jamais une copie locale — il vit HORS de proben/ (K-0087).
-import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { monatSuchenNachLabel, monatFehlschlagSatz } from "../../lohn-monat-suchen.mjs";
 
 // Les mois du SEMIS, nommés une fois : l'étalon est daté, il le dit.
 const MOIS_ABSENZEN = "2026-08";
