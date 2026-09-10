@@ -44,6 +44,12 @@ export const FAMILIEN = [
   // le Drehbuch la range sous l'Einsatzleitung, le joueur est le Mitarbeiter.
   { profil: "einsatzleiter", re: /^Kraftstoff-Anfrage nr (\d+) pour (M\d\d), (VT2609-B\d\d)[^,]*, ([\d ]+) €/, familie: "ks-anfrage",
     pas: (g, m) => [{ profil: m[2].toLowerCase(), rezept: "rz-ma-kraftstoff-anfrage", params: { nr: Number(m[1]), maId: m[2].toLowerCase(), baustelle: m[3].slice(7), betrag: zahl(m[4]), fall: g.text.split("·").slice(-1)[0].trim() } }] },
+  // Les quatre Anfragen REFUSÉES (nr 28 à 31) : posées par le Mitarbeiter avec leur défaut (adresse invalide,
+  // TÜV expiré, Schicht non confirmée, offline sans km) ; le refus est le geste ks-ablehnen du Kraftstoff.
+  { profil: "einsatzleiter", re: /^Kraftstoff-Anfrage nr (\d+) pour (M\d\d), (VT2609-B\d\d) [^·]+ · (.+→ refus)$/, familie: "ks-anfrage",
+    pas: (g, m) => [{ profil: m[2].toLowerCase(), rezept: "rz-ma-kraftstoff-anfrage", params: { nr: Number(m[1]), maId: m[2].toLowerCase(), baustelle: m[3].slice(7), betrag: null, fall: m[4].trim() } }] },
+  { profil: "statistiker", re: /^Affecte la position « (.+?) » \(([\d ]+) €\) à (VT2609-B\d\d) [^,]+, manuell/, familie: "stat-zuordnung",
+    pas: (g, m) => [{ profil: "statistiker", rezept: "rz-stat-zuordnung", params: { bezeichnung: m[1], betrag: zahl(m[2]), baustelle: m[3].slice(7) } }] },
   { profil: "mitarbeiter", re: /^(M\d\d) confirme sa Schicht \((B\d\d) (\d\d:\d\d)-(\d\d:\d\d)\)/, familie: "ma-tag",
     pas: (g, m) => [
       { profil: m[1].toLowerCase(), rezept: "rz-ma-schicht", params: { maId: m[1].toLowerCase(), baustelle: m[2], von: m[3], bis: m[4] } },
@@ -175,19 +181,24 @@ if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
     }
     process.exit(0);
   }
-  // Les pas, regroupés par (profil joueur, recette) dans l'ordre du Drehbuch.
+  // Les pas, par PHASE (tous les premiers pas, puis tous les seconds : les quinze
+  // Durchführungen d'un jour se jouent en un lancement, après les quinze journées
+  // des Mitarbeiter), puis regroupés par (profil joueur, recette) dans l'ordre du Drehbuch.
   const groupes = [];
+  const phases = [];
   for (const g of alle) {
     if (g.familie === "frei") {
       registrieren(TAG, [{ id: g.id, tag: TAG, profil_geste: g.profil, spieler: null, rezept: null, familie: "frei", text: g.text, ref: g.ref, statut: "FREI", grund: "sans recette : à jouer par l'agent de la voie", zeit: new Date().toISOString() }]);
       continue;
     }
-    for (const p of g.pas) {
-      const dernier = groupes[groupes.length - 1];
-      const geste = { id: g.id, tag: TAG, profil: g.profil, text: g.text, ref: g.ref, familie: g.familie, params: p.params };
-      if (dernier && dernier.profil === p.profil && dernier.rezept === p.rezept) dernier.gesten.push(geste);
-      else groupes.push({ profil: p.profil, rezept: p.rezept, gesten: [geste] });
-    }
+    g.pas.forEach((p, i) => {
+      (phases[i] ||= []).push({ profil: p.profil, rezept: p.rezept, geste: { id: g.id, tag: TAG, profil: g.profil, text: g.text, ref: g.ref, familie: g.familie, params: p.params } });
+    });
+  }
+  for (const phase of phases) for (const p of phase) {
+    const dernier = groupes[groupes.length - 1];
+    if (dernier && dernier.profil === p.profil && dernier.rezept === p.rezept) dernier.gesten.push(p.geste);
+    else groupes.push({ profil: p.profil, rezept: p.rezept, gesten: [p.geste] });
   }
   let pass = 0, total = 0;
   for (const grp of groupes) {

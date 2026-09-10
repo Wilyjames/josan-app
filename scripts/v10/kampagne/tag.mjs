@@ -1,0 +1,72 @@
+// ============================================================
+//  VT2609 · L'ORCHESTRATEUR DE JOURNÉE (11.09.2026, temps compressé).
+//
+//  Joue un jour du Drehbuch par les voies, dans l'ordre des dépendances
+//  (KAMPAGNE.md §4) :
+//    A. l'Einsatzleitung pose les Schichten du jour ;
+//    B. les Mitarbeiter, un compte après l'autre : Anfragen Kraftstoff,
+//       journées (Bestätigung, Check-in, Feierabend), Anträge, Vorschüsse,
+//       Tankbelege, Rückgaben ; puis l'Einsatzleitung constate les
+//       Durchführungen (second pas de ma-tag) ;
+//    C. en parallèle, un processus par profil : gf, lohn, verwaltung,
+//       material, kraftstoff, fuhrpark, statistiker, lnb.
+//  Chaque voie est un `spielen.mjs --tag <jour> --profil <profil>` ; les
+//  gestes « frei » sont inscrits FREI au registre pour l'agent de la voie.
+//
+//    node scripts/v10/kampagne/tag.mjs --tag 2026-09-24
+//    node scripts/v10/kampagne/tag.mjs --von 2026-09-24 --bis 2026-09-28   (plusieurs jours à la suite)
+//  Journaux : docs/AUTOPILOT/VT2609/LAUF/<jour>-<profil>.log ; bilan sur la sortie.
+// ============================================================
+import { spawn } from "node:child_process";
+import { readFileSync, mkdirSync, createWriteStream, existsSync } from "node:fs";
+
+const REPO = "C:/Users/wilfr/josan-app";
+const LAUF = REPO + "/docs/AUTOPILOT/VT2609/LAUF";
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
+const TAG = arg("--tag", "");
+const VON = arg("--von", TAG);
+const BIS = arg("--bis", TAG);
+if (!VON) { console.error("--tag <jour> ou --von <jour> --bis <jour>"); process.exit(2); }
+
+const jours = (von, bis) => { const out = []; for (let d = new Date(von + "T12:00:00Z"); d.toISOString().slice(0, 10) <= bis; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10)); return out; };
+
+function voie(tag, profil, familie = null) {
+  return new Promise((resolve) => {
+    mkdirSync(LAUF, { recursive: true });
+    const log = createWriteStream(`${LAUF}/${tag}-${profil}${familie ? "-" + familie : ""}.log`, { flags: "a" });
+    const args = [REPO + "/scripts/v10/kampagne/spielen.mjs", "--tag", tag, "--profil", profil, ...(familie ? ["--familie", familie] : [])];
+    const t0 = Date.now();
+    const p = spawn(process.execPath, args, { cwd: REPO, env: process.env });
+    p.stdout.pipe(log, { end: false }); p.stderr.pipe(log, { end: false });
+    p.on("close", (code) => { log.end(); resolve({ profil, familie, code, s: Math.round((Date.now() - t0) / 1000) }); });
+  });
+}
+
+function bilan(tag) {
+  const f = `${REPO}/docs/AUTOPILOT/VT2609/BEWEIS-${tag}.jsonl`;
+  if (!existsSync(f)) return { total: 0 };
+  const lignes = readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  // la dernière ligne par id et pas (un rejeu remplace le verdict précédent)
+  const dernier = new Map();
+  for (const l of lignes) dernier.set(`${l.id}|${l.rezept || ""}`, l);
+  const compte = {};
+  for (const l of dernier.values()) compte[l.statut] = (compte[l.statut] || 0) + 1;
+  const rouges = [...dernier.values()].filter((l) => l.statut !== "PASS" && l.statut !== "FREI");
+  return { total: dernier.size, compte, rouges };
+}
+
+for (const tag of jours(VON, BIS)) {
+  console.log(`\n===== ${tag} =====`);
+  const t0 = Date.now();
+  const a = await voie(tag, "einsatzleiter", "schicht");
+  console.log(`A  einsatzleiter/schicht : exit ${a.code} (${a.s} s)`);
+  const b1 = await voie(tag, "einsatzleiter", "ks-anfrage");
+  console.log(`B1 Anfragen (Mitarbeiter) : exit ${b1.code} (${b1.s} s)`);
+  const b2 = await voie(tag, "mitarbeiter");
+  console.log(`B2 mitarbeiter (journées, Anträge, Belege, Rückgaben, puis Durchführungen) : exit ${b2.code} (${b2.s} s)`);
+  const c = await Promise.all(["gf", "lohn", "verwaltung", "material", "kraftstoff", "fuhrpark", "statistiker", "lnb", "master", "teamleiter", "projektmanager", "fahrgemeinschaft", "unterkunft"].map((p) => voie(tag, p)));
+  for (const r of c) console.log(`C  ${r.profil.padEnd(16)} : exit ${r.code} (${r.s} s)`);
+  const bl = bilan(tag);
+  console.log(`bilan ${tag} : ${JSON.stringify(bl.compte || {})} sur ${bl.total} pas, en ${Math.round((Date.now() - t0) / 60000)} min`);
+  for (const r of (bl.rouges || []).slice(0, 40)) console.log(`   ${r.statut.padEnd(7)} ${r.id}  ${String(r.text).slice(0, 60)}  — ${String(r.grund).slice(0, 120)}`);
+}
