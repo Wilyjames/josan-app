@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-09T23:24:52.262Z",
+  "joue_le": "2026-09-10T08:03:21.198Z",
   "rapport": "VT10F-SMOKE-STAGING.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre a9-r2",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -53,7 +53,7 @@
         },
         {
           "ok": true,
-          "phrase": "r20-notation @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 161 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r20-notation @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 169 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -74,7 +74,7 @@
         "r20_noten": {
           "tables": [],
           "cellules": [],
-          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baus",
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz B",
           "aucun_uuid": true
         },
         "r20-notation_arbeitsplatz1280": {
@@ -102,7 +102,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 161,
+            "ziele_nb": 169,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -116,13 +116,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 161,
+            "ziele": 169,
             "grund": null
           }
         },
         "r20-notation_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 161,
+          "ziele": 169,
           "grund": null
         }
       },
@@ -176,7 +176,7 @@
         },
         {
           "ok": true,
-          "phrase": "r21-postfach @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 155 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r21-postfach @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -192,7 +192,7 @@
         },
         {
           "ok": true,
-          "phrase": "r21-postfach @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 155 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r21-postfach @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -214,12 +214,51 @@
           "mots_des_cinq_volets": [
             "Leistungsnachweis",
             "Rechnung",
+            "Tankbeleg",
             "Material",
+            "Foto",
             "Ereignis"
           ],
-          "sections": [],
+          "sections": [
+            {
+              "titre": "🛠 P-KETTE-K7X-BS2-7cvun OFFEN",
+              "corps_longueur": 20
+            },
+            {
+              "titre": "➕ DOKUMENT HINZUFÜGEN",
+              "corps_longueur": 517
+            },
+            {
+              "titre": "✅ LEISTUNGSNACHWEISE & RECHNUNG OHNE LN: 7 · OHNE ",
+              "corps_longueur": 374
+            },
+            {
+              "titre": "RECHNUNG",
+              "corps_longueur": 246
+            },
+            {
+              "titre": "⛽ KRAFTSTOFF & TANKBELEGE 0,00 €",
+              "corps_longueur": 193
+            },
+            {
+              "titre": "📦 MATERIAL 0",
+              "corps_longueur": 104
+            },
+            {
+              "titre": "📷 FOTOS 0",
+              "corps_longueur": 92
+            },
+            {
+              "titre": "⟲ EREIGNISSE 0",
+              "corps_longueur": 88
+            },
+            {
+              "titre": "💬 KOMMUNIKATION",
+              "corps_longueur": 97
+            }
+          ],
           "sections_vides": [],
-          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baus"
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz B"
         },
         "r21-postfach_arbeitsplatz1280": {
           "L1": true,
@@ -235,7 +274,7 @@
           },
           "tronques": [],
           "cellulesMontant": 0,
-          "tables": 0,
+          "tables": 1,
           "montants_coupes": []
         },
         "r21-postfach_handy390": {
@@ -246,7 +285,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 155,
+            "ziele_nb": 175,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -256,17 +295,17 @@
           },
           "tronques": [],
           "cellulesMontant": 0,
-          "tables": 0,
+          "tables": 1,
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 155,
+            "ziele": 175,
             "grund": null
           }
         },
         "r21-postfach_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 155,
+          "ziele": 175,
           "grund": null
         },
         "r21-postfach_handy360": {
@@ -277,7 +316,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 155,
+            "ziele_nb": 175,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -287,17 +326,17 @@
           },
           "tronques": [],
           "cellulesMontant": 0,
-          "tables": 0,
+          "tables": 1,
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 155,
+            "ziele": 175,
             "grund": null
           }
         },
         "r21-postfach_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 155,
+          "ziele": 175,
           "grund": null
         }
       },
@@ -307,7 +346,7 @@
     {
       "nom": "a9-r22-datencenter-oeil",
       "origine": "R22 · A9 — Datencenter : le rapprochement s'ouvre, ne crie pas en rouge, et l'ecran tient les trois lois de l'Oeil",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -343,7 +382,7 @@
         },
         {
           "ok": true,
-          "phrase": "r22-datencenter @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 164 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r22-datencenter @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 233 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -359,11 +398,31 @@
         },
         {
           "ok": true,
-          "phrase": "r22-datencenter @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 164 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r22-datencenter @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 233 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
           "phrase": "r22-datencenter @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "le rapprochement (« PRÜFUNG », loupe) est offert et s'ouvre — libelle lu : \"⧉ 2 Dubletten\""
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau de rapprochement ne porte AUCUNE boite rouge (le module rapproche, il ne tranche pas) — fautifs : []"
+        },
+        {
+          "ok": false,
+          "phrase": "une dublette REELLE est au dossier : son groupe porte le motif « gleicher Lieferant und gleiche Belegnummer »"
+        },
+        {
+          "ok": false,
+          "phrase": "une dublette REELLE est au dossier : son groupe est ORANGE (oranges lus : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "une dublette REELLE est au dossier : chaque piece porte son « ansehen » (liens lus : 10)"
         }
       ],
       "mesures": {
@@ -391,7 +450,7 @@
           },
           "tronques": [],
           "cellulesMontant": 0,
-          "tables": 0,
+          "tables": 2,
           "montants_coupes": []
         },
         "r22-datencenter_handy390": {
@@ -402,7 +461,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 164,
+            "ziele_nb": 233,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -412,17 +471,17 @@
           },
           "tronques": [],
           "cellulesMontant": 0,
-          "tables": 0,
+          "tables": 2,
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 164,
+            "ziele": 233,
             "grund": null
           }
         },
         "r22-datencenter_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 164,
+          "ziele": 233,
           "grund": null
         },
         "r22-datencenter_handy360": {
@@ -433,7 +492,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 164,
+            "ziele_nb": 233,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -443,22 +502,22 @@
           },
           "tronques": [],
           "cellulesMontant": 0,
-          "tables": 0,
+          "tables": 2,
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 164,
+            "ziele": 233,
             "grund": null
           }
         },
         "r22-datencenter_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 164,
+          "ziele": 233,
           "grund": null
         },
         "r22_pruefung": {
-          "ouvert": false,
-          "libelle": null,
+          "ouvert": true,
+          "libelle": "⧉ 2 Dubletten",
           "boutons_lus": [
             {
               "t": "GESCHÄFTSFÜHRUNG"
@@ -512,7 +571,7 @@
               "t": "Defizit-Analyse"
             },
             {
-              "t": "PLANUNG"
+              "t": "PLANUNG 16"
             },
             {
               "t": "Wochenplan"
@@ -539,7 +598,7 @@
               "t": "Material-QR"
             },
             {
-              "t": "Leistungsnachweise"
+              "t": "Leistungsnachweise 16"
             },
             {
               "t": "Notation & Stellungnahme"
@@ -582,7 +641,17 @@
             }
           ]
         },
-        "r22_pruefung_absente": "le panneau PRÜFUNG n'est pas monte : l'ecran n'a AUCUNE dublette, piece incomplete, defaut ni document expire a signaler. Le geste qui le ferait naitre (deux Rechnungen jumelles sur deux Kaesten) est une ECRITURE — sans_mesure."
+        "r22_teintes_du_panneau": {
+          "rouges": [],
+          "oranges": [],
+          "lus": 554
+        },
+        "r22_dublette_au_dossier": {
+          "mot_dubletten": true,
+          "mot_motif": false,
+          "liens_ansehen": 10,
+          "extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 16 Notation & Stel"
+        }
       },
       "console_erreurs": [],
       "ladungen": 1
@@ -939,7 +1008,7 @@
         },
         {
           "ok": true,
-          "phrase": "r26-systemhealth @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 166 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r26-systemhealth @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 174 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -1022,7 +1091,7 @@
           ],
           "graves_replies": [],
           "details": [],
-          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baus"
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz B"
         },
         "r26-systemhealth_arbeitsplatz1280": {
           "L1": true,
@@ -1049,7 +1118,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 166,
+            "ziele_nb": 174,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -1063,13 +1132,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 166,
+            "ziele": 174,
             "grund": null
           }
         },
         "r26-systemhealth_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 166,
+          "ziele": 174,
           "grund": null
         }
       },
@@ -1077,26 +1146,26 @@
       "ladungen": 1
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
   "sitzung_schirm": {
     "gesetzt": true,
     "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 6.4,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 184.4,
     "gesehen": {
-      "seitenleiste": true,
-      "profilwahl": false,
+      "seitenleiste": false,
+      "profilwahl": true,
       "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "JOSAN · COCKPIT · ✕"
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
     },
     "profilwahlDurchschritten": true,
-    "lesefehler": null,
+    "lesefehler": "Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
     "ohneMessung": false,
@@ -1105,7 +1174,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-10T00:08:50.000Z",
+    "echeance": "2026-09-10T08:05:25.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -1124,12 +1193,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 7,
-    "garde": 1,
+    "app": 8,
+    "garde": 2,
     "fremd": 0,
     "sondes_die_luden": 5,
     "je_sonde": 1.2,
-    "hochrechnung_je_tag": 56,
+    "hochrechnung_je_tag": 64,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
