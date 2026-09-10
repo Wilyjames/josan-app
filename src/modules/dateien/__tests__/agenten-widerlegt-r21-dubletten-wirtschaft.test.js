@@ -54,7 +54,13 @@ const PRUEFUNG = readFileSync(
  *  source. C'est la porte : ce qui n'y figure pas n'atteint jamais la
  *  fonction, quel que soit le producteur de documents. */
 const MAP_ZEILE = (() => {
-  const i = PRUEFUNG.indexOf("dubletten(dokumente.map(");
+  // 10.09.2026 — la porte FILTRE d'abord (une version d'export archivée n'est
+  // pas un doublon, banc agenten-fix-datencenter-archivierte-exporte-keine-
+  // dubletten), puis recopie les mêmes sept champs : on ancre sur le `.map(`
+  // qui suit `dubletten(dokumente`, quel que soit le filtre posé devant.
+  const i0 = PRUEFUNG.indexOf("dubletten(dokumente");
+  expect(i0, "le map de DokumentPruefung est introuvable").toBeGreaterThan(-1);
+  const i = PRUEFUNG.indexOf(".map(", i0);
   expect(i, "le map de DokumentPruefung est introuvable").toBeGreaterThan(-1);
   return PRUEFUNG.slice(i, PRUEFUNG.indexOf("))", i));
 })();
