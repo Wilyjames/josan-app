@@ -107,7 +107,15 @@ export function stammdatenBauen() {
       id: m.id, name: m.name, personalnr: m.personalnr,
       vertrag: m.vertrag, steuerklasse: m.steuerklasse,
       sprache: m.sprache, funktionen: [...m.funktionen],
-      adresse: m.startpunkt, startpunkt: m.startpunkt,
+      // 11.09.2026 (campagne VT2609) — LE POINT DE DÉPART S'APPELLE `start`.
+      //  Le monde écrivait `adresse` et `startpunkt` ; l'application, elle, ne
+      //  lit QUE `m.start` : la colonne « Startpunkt » des Stammdaten y écrit
+      //  (App.jsx), et c'est ce champ que lisent la matrice des trajets, le
+      //  covoiturage (`startpunktVon`) et l'étape « Von wo startest du » de
+      //  la demande de carburant. Résultat mesuré à l'écran sur six comptes :
+      //  l'adresse de départ arrivait toujours vide, jamais préremplie. Ce
+      //  n'était pas un défaut de l'application, c'était le nom du champ.
+      start: m.startpunkt, adresse: m.startpunkt, startpunkt: m.startpunkt,
     })),
     kunden: [...new Set(DATENSATZ.baustellen.map((b) => b.kunde))],
     loehne,

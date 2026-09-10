@@ -162,10 +162,18 @@ export async function aufDerMaison(page, o, sekunden = 25) {
     const etat = await page.evaluate(() => ({
       form: !!document.querySelector("input[type=password]"),
       nav: !!document.querySelector(".side-nav"),
+      // 11.09.2026 (campagne VT2609) — LA COQUILLE DU MITARBEITER. Un compte
+      // `mitarbeiter` connecte ne rend ni barre laterale ni « Profil wählen » :
+      // il rend `.maapp` et sa `nav.tabbar`. Sans cette lecture, chaque recette
+      // qui passe par ici declarait la session morte sur les quinze comptes de
+      // la campagne. Meme correction que `schirmDeutung` (gemeinsam.mjs), qui
+      // ne l'avait pas recue ici.
+      maApp: !!document.querySelector(".maapp") || !!document.querySelector("nav.tabbar"),
       wahl: /Profil w[äa]hlen/i.test((document.body || {}).innerText || ""),
     }));
     if (etat.form) return { ok: false, grund: "formulaire de connexion — la session du couloir n'est pas vivante" };
     if (etat.nav) return { ok: true, wo: "barre laterale" };
+    if (etat.maApp) return { ok: true, wo: "coquille du Mitarbeiter (.maapp / nav.tabbar)" };
     if (etat.wahl) return { ok: true, wo: "porte « Profil wählen » — le role se choisit juste apres" };
     await o.attendre(500);
   }
