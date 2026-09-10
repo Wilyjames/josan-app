@@ -67,3 +67,15 @@ scripts/v10/couloirs/
 /*.png
 # puis le dossier ou elles naissent maintenant :
 docs/AUTOPILOT/V10/BILDER/
+
+# 10.09.2026 : les COPIES de depot posees a la racine et les sorties d'outils
+# locaux ne vont jamais au depot. Le miroir staging/prod du 07.09 (5 000
+# fichiers, 192 Mo de zip), les dossiers de synchronisation Codex (dont un
+# compare-secrets.mjs), les Scheine extraits par Mitarbeiter (donnees
+# personnelles) et les modeles OCR de Tesseract. vitest et eslint les
+# excluent deja (vite.config.js, eslint.config.js) ; git aussi, desormais.
+_staging-prod-mirror-*/
+_staging-prod-mirror-*.zip
+.codex_*/
+output/
+*.traineddata
