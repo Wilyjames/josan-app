@@ -230,7 +230,9 @@ async function zeugenSaeen(jeton, ref, S) {
   const vw = await sql(jeton, ref, `select key, value, version from ${APP_STATE} where key = ${sqlText("state:verwaltung")}`);
   const vwRow = vw[0] || null;
   const V = vwRow ? JSON.parse(vwRow.value) : { dokumentTypen: [], maDokumente: [] };
-  const pflicht = (V.dokumentTypen || []).filter((t) => t && t.pflicht && !t.deletedAt);
+  // Tous les types du catalogue, pas seulement les obligatoires : une sonde
+  // (lohn-a1-freigabe-gesperrt) lit aussi l'Arbeitserlaubnis du Werkstudent.
+  const pflicht = (V.dokumentTypen || []).filter((t) => t && !t.deletedAt);
   const maDoks = Array.isArray(V.maDokumente) ? V.maDokumente : [];
   const hat = new Set(maDoks.filter((d) => d && !d.deletedAt).map((d) => `${d.mitarbeiterId}|${d.typId}`));
   const doks = [];
