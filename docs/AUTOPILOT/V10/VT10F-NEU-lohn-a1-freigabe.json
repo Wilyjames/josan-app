@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-10T16:16:38.598Z",
+  "joue_le": "2026-09-10T17:41:16.302Z",
   "rapport": "VT10F-NEU-lohn-a1-freigabe.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre lohn-a1-freigabe",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,7 +17,7 @@
         },
         {
           "ok": true,
-          "phrase": "P-R01-WERKSTUDENT et son document Aufenthaltstitel und Arbeitserlaubnis existent (lu maId=p-r01-werkstudent, dokId=gk3woiol7yj1)"
+          "phrase": "P-R01-WERKSTUDENT et son document Prüfungsschein existent (lu maId=p-r01-werkstudent, dokId=0afa3nky3apn)"
         },
         {
           "ok": true,
@@ -37,7 +37,7 @@
         },
         {
           "ok": true,
-          "phrase": "le bandeau « Lohn-Freigabe gesperrt » ne cite PAS encore P-R01-WERKSTUDENT (lu: {\"vorhanden\":true,\"text\":\"🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): T01 Adrian Kessler (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T02 Camille Perrin (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T03 Oliver Grant (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T04 Emre Yıldız (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T05 Kamil Nowak (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T06 Andrei Popescu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.\"})"
+          "phrase": "le bandeau « Lohn-Freigabe gesperrt » ne cite PAS encore P-R01-WERKSTUDENT (lu: {\"vorhanden\":false,\"text\":null})"
         },
         {
           "ok": true,
@@ -53,7 +53,7 @@
         },
         {
           "ok": true,
-          "phrase": "le formulaire (crayon ✎ sur Aufenthaltstitel und Arbeitserlaubnis, champ Ablaufdatum, Speichern) a été utilisé"
+          "phrase": "le formulaire (crayon ✎ sur Prüfungsschein, champ Ablaufdatum, Speichern) a été utilisé"
         },
         {
           "ok": true,
@@ -65,7 +65,7 @@
         },
         {
           "ok": true,
-          "phrase": "P-R01-WERKSTUDENT apparaît maintenant dans WER IST NICHT PLANBAR, motif « abgelaufen » (lu: 👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Aufenthaltstitel und Arbeitserlaubnis (abgelaufen 11.08.2026))"
+          "phrase": "P-R01-WERKSTUDENT apparaît maintenant dans WER IST NICHT PLANBAR, motif « abgelaufen » (lu: 👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Prüfungsschein (abgelaufen 11.08.2026))"
         },
         {
           "ok": true,
@@ -93,7 +93,7 @@
         },
         {
           "ok": true,
-          "phrase": "L'ÉTAT D'ORIGINE EST RESTAURÉ AU CENTIME PRÈS — SOL RENDU (lu: {\"maId\":\"p-r01-werkstudent\",\"dokId\":\"gk3woiol7yj1\",\"typName\":\"Aufenthaltstitel und Arbeitserlaubnis\",\"typRang\":1,\"homonyme\":2,\"ablaufAm\":\"2028-12-31\",\"ausgestelltAm\":\"2026-01-15\",\"pruefStatus\":\"geprueft\"}, attendu ablaufAm: 2028-12-31)"
+          "phrase": "L'ÉTAT D'ORIGINE EST RESTAURÉ AU CENTIME PRÈS — SOL RENDU (lu: {\"maId\":\"p-r01-werkstudent\",\"dokId\":\"0afa3nky3apn\",\"typName\":\"Prüfungsschein\",\"typRang\":0,\"homonyme\":1,\"ablaufAm\":\"2028-12-31\",\"ausgestelltAm\":\"2026-01-15\",\"pruefStatus\":\"geprueft\"}, attendu ablaufAm: 2028-12-31)"
         },
         {
           "ok": true,
@@ -101,7 +101,7 @@
         },
         {
           "ok": true,
-          "phrase": "LE BANDEAU NE CITE PLUS P-R01-WERKSTUDENT APRÈS DÉBLOCAGE (lu: {\"vorhanden\":true,\"text\":\"🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): T01 Adrian Kessler (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T02 Camille Perrin (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T03 Oliver Grant (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T04 Emre Yıldız (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T05 Kamil Nowak (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T06 Andrei Popescu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.\"})"
+          "phrase": "LE BANDEAU NE CITE PLUS P-R01-WERKSTUDENT APRÈS DÉBLOCAGE (lu: {\"vorhanden\":false,\"text\":null})"
         },
         {
           "ok": true,
@@ -112,10 +112,10 @@
         "schirm_sprache": "de-DE",
         "dok_avant": {
           "maId": "p-r01-werkstudent",
-          "dokId": "gk3woiol7yj1",
-          "typName": "Aufenthaltstitel und Arbeitserlaubnis",
-          "typRang": 1,
-          "homonyme": 2,
+          "dokId": "0afa3nky3apn",
+          "typName": "Prüfungsschein",
+          "typRang": 0,
+          "homonyme": 1,
           "ablaufAm": "2028-12-31",
           "ausgestelltAm": "2026-01-15",
           "pruefStatus": "geprueft"
@@ -127,8 +127,8 @@
           "ablauf_origine": "2028-12-31"
         },
         "bandeau_avant": {
-          "vorhanden": true,
-          "text": "🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): T01 Adrian Kessler (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T02 Camille Perrin (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T03 Oliver Grant (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T04 Emre Yıldız (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T05 Kamil Nowak (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T06 Andrei Popescu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben."
+          "vorhanden": false,
+          "text": null
         },
         "choix_ma_unterlagenkasten": {
           "ok": true,
@@ -141,11 +141,11 @@
         },
         "crayon_2026-08-11": {
           "ok": true,
-          "cartes": 2,
-          "rang": 1,
+          "cartes": 1,
+          "rang": 0,
           "parDatum": true,
           "aktuellTag": "31.12.2028",
-          "texte": "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.28 ✓ GEPRÜFT · STAGING-SOL (SOL DE MESURE) · 10.09.20"
+          "texte": "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.28 ✓ GEPRÜFT · STAGING-SOL (SOL DE MESURE) · 10.09.2026, 13:57 ? unklar✕ ung"
         },
         "edition_blocage": {
           "ok": true,
@@ -153,10 +153,10 @@
         },
         "dok_apres_blocage": {
           "maId": "p-r01-werkstudent",
-          "dokId": "gk3woiol7yj1",
-          "typName": "Aufenthaltstitel und Arbeitserlaubnis",
-          "typRang": 1,
-          "homonyme": 2,
+          "dokId": "0afa3nky3apn",
+          "typName": "Prüfungsschein",
+          "typRang": 0,
+          "homonyme": 1,
           "ablaufAm": "2026-08-11",
           "ausgestelltAm": "2026-01-15",
           "pruefStatus": "geprueft"
@@ -164,11 +164,11 @@
         "gesperrt_panel_apres_blocage": {
           "section_trouvee": true,
           "candidat_liste": true,
-          "candidat_motif": "👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Aufenthaltstitel und Arbeitserlaubnis (abgelaufen 11.08.2026)"
+          "candidat_motif": "👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Prüfungsschein (abgelaufen 11.08.2026)"
         },
         "bandeau_apres_blocage": {
-          "vorhanden": true,
-          "text": "🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): T01 Adrian Kessler (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T02 Camille Perrin (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T03 Oliver Grant (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T04 Emre Yıldız (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T05 Kamil Nowak (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T06 Andrei Popescu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben."
+          "vorhanden": false,
+          "text": null
         },
         "bandeau_zeile_im_monat": false,
         "bandeau_sans_mesure": "P-R01-WERKSTUDENT n'a aucune ligne dans le mois affiché du Lohn-Monat : le bandeau ne peut pas le citer — sans mesure (sol sans Einsatz du témoin)",
@@ -183,7 +183,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 745
+          "dauer_ms": 734
         },
         "lohn_partie_sans_mesure": "P-R01-WERKSTUDENT n'a de ligne dans aucun mois de la barre (visités : September 2026 → Oktober 2026) — aucun Einsatz du témoin sur ce sol : la mesure (b) du refus d'écriture est sans mesure",
         "case_abgerechnet_avant_clic": null,
@@ -196,11 +196,11 @@
         },
         "crayon_2028-12-31": {
           "ok": true,
-          "cartes": 2,
-          "rang": 1,
+          "cartes": 1,
+          "rang": 0,
           "parDatum": true,
           "aktuellTag": "11.08.2026",
-          "texte": "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG ABGELAUFEN · 30 TAGE ÜBERFÄLLIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 11.08.26 ✓ GEPRÜFT · STAGING-SOL ("
+          "texte": "📄 Prüfungsschein ⚠ VORAUSSETZUNG ABGELAUFEN · 30 TAGE ÜBERFÄLLIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 11.08.26 ✓ GEPRÜFT · STAGING-SOL (SOL DE MESURE) · 10.09."
         },
         "edition_restauration": {
           "ok": true,
@@ -208,10 +208,10 @@
         },
         "dok_apres_restauration": {
           "maId": "p-r01-werkstudent",
-          "dokId": "gk3woiol7yj1",
-          "typName": "Aufenthaltstitel und Arbeitserlaubnis",
-          "typRang": 1,
-          "homonyme": 2,
+          "dokId": "0afa3nky3apn",
+          "typName": "Prüfungsschein",
+          "typRang": 0,
+          "homonyme": 1,
           "ablaufAm": "2028-12-31",
           "ausgestelltAm": "2026-01-15",
           "pruefStatus": "geprueft"
@@ -222,8 +222,8 @@
           "candidat_motif": null
         },
         "bandeau_final": {
-          "vorhanden": true,
-          "text": "🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): T01 Adrian Kessler (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T02 Camille Perrin (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T03 Oliver Grant (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T04 Emre Yıldız (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T05 Kamil Nowak (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T06 Andrei Popescu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben."
+          "vorhanden": false,
+          "text": null
         },
         "mois_porteur_apres": {
           "trouve": false,
@@ -236,7 +236,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 729
+          "dauer_ms": 736
         },
         "lohn_partie_sans_mesure_apres": "aucun Einsatz du témoin sur ce sol — la réouverture du mois porteur est sans mesure"
       },
@@ -252,7 +252,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.5,
+    "sekunden": 4.4,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,
@@ -272,7 +272,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-10T17:04:03.000Z",
+    "echeance": "2026-09-10T18:02:06.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

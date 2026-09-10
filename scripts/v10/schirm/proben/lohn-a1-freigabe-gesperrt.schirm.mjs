@@ -135,13 +135,23 @@ const lireDok = (page) => page.evaluate(async (nomCible, typCible) => {
   // Arbeitserlaubnis », et il le porte DEUX fois (un exemplaire Pflicht, un non).
   // On cherche le type qui CONTIENT le mot, on PRÉFÈRE l'exemplaire Pflicht (le
   // seul que `nichtPlanbar` et le verrou de Freigabe regardent), et on rend son nom entier.
-  const kandidaten = (v.maDokumente || []).filter((d) => !d.deletedAt && ma && d.mitarbeiterId === ma.id
-    && String((typById.get(d.typId) || {}).name || "").includes(typCible));
-  const dok = kandidaten.find((d) => (typById.get(d.typId) || {}).pflicht) || kandidaten[0] || null;
+  // 10.09.2026 (soir) — LE VERROU NE REGARDE QUE LES TYPES PFLICHT. Décision de
+  // Wilfrid : « Aufenthaltstitel und Arbeitserlaubnis » n'est PAS Pflicht — le
+  // faire expirer ne bloque donc rien, et c'est juste. La sonde mesure le
+  // MÉCANISME du blocage, pas un type : elle prend le document du témoin dont le
+  // type est Pflicht — celui qui porte `typCible` s'il l'est, sinon le premier
+  // Pflicht du catalogue (Prüfungsschein, en pratique).
+  const eigene = (v.maDokumente || []).filter((d) => !d.deletedAt && ma && d.mitarbeiterId === ma.id);
+  // …et hors médecine : une pièce médicale n'a pas de crayon ✎ (DSGVO, VerwaltungBereich.jsx
+  // `!istMedizinisch`) — la sonde ne pourrait pas la faire expirer par l'écran.
+  const pflichtDoks = eigene.filter((d) => { const t = typById.get(d.typId) || {}; return t.pflicht && !/medizin/i.test(t.kategorie || ""); });
+  const dok = pflichtDoks.find((d) => String((typById.get(d.typId) || {}).name || "").includes(typCible))
+    || pflichtDoks[0] || eigene.find((d) => String((typById.get(d.typId) || {}).name || "").includes(typCible)) || null;
+  const zielName = dok ? String((typById.get(dok.typId) || {}).name || "") : typCible;
   // Le RANG du type parmi ses homonymes, dans l'ordre du catalogue : c'est l'ordre
   // des cartes « 📄 … » de l'Unterlagenkasten — le crayon doit viser LA carte du
   // document qu'on relit ici, pas la première homonyme.
-  const homonyme = (v.dokumentTypen || []).filter((t) => t && !t.deletedAt && String(t.name || "").includes(typCible));
+  const homonyme = (v.dokumentTypen || []).filter((t) => t && !t.deletedAt && String(t.name || "") === zielName);
   const typRang = dok ? Math.max(0, homonyme.findIndex((t) => t.id === dok.typId)) : 0;
   return {
     maId: ma ? ma.id : null,
