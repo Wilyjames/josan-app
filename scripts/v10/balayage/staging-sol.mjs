@@ -190,6 +190,15 @@ const ZEUGE_VERTRAG = {
   "T14-MA-B": "vollzeit_168", "T14-MA-C": "vollzeit_168", "T4-MA-STORNO": "vollzeit_168",
 };
 const ZEUGE_ID = { "P-R01-VOLLZEIT": "w3a8s42" }; // le compte q26 le désigne (rollen-konten.mjs)
+// Les AIDES DE CAMPAGNE : des fiches que des sondes réutilisent par leur nom
+// (mesureur-konf2-voie2 : « on n'invente pas de nom, on réutilise un témoin
+// P-KETTE existant »). Elles n'existent plus nulle part depuis le reset.
+const KAMPAGNE_HELFER = ["P-KETTE-S15CONF"];
+// Sans ses documents obligatoires, un témoin n'est PAS planifiable
+// (dokumentRegel « auch_fehlend », chaîne C2) : chaque Pflicht-Typ du catalogue
+// reçoit une pièce contrôlée, valable loin devant.
+const DOK_AUSGESTELLT = "2026-01-15", DOK_ABLAUF = "2028-12-31", DOK_WER = "staging-sol (Sol de mesure)";
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const idVon = (name) => ZEUGE_ID[name] || name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 async function zeugenSaeen(jeton, ref, S) {
@@ -203,11 +212,11 @@ async function zeugenSaeen(jeton, ref, S) {
   const liste = Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : [];
   const vorhanden = new Map(liste.map((m) => [m && m.name, m]));
   const neu = []; const taux = [];
-  for (const name of MESSZEUGEN) {
+  for (const name of [...MESSZEUGEN, ...KAMPAGNE_HELFER]) {
     let m = vorhanden.get(name);
     if (!m) {
       m = { id: idVon(name), pin: "0000", tel: "", name, email: "", start: "", setupOk: true, sprache: "de",
-        vertrag: ZEUGE_VERTRAG[name], geburtstag: "", notfallTel: "", notfallName: "" };
+        vertrag: ZEUGE_VERTRAG[name] || "vollzeit_168", geburtstag: "", notfallTel: "", notfallName: "" };
       if (name in STEUERKLASSE_SOLL) m.steuerklasse = Number(STEUERKLASSE_SOLL[name]);
       liste.push(m); neu.push(name);
     }
@@ -217,11 +226,30 @@ async function zeugenSaeen(jeton, ref, S) {
       if (JSON.stringify(alt) !== JSON.stringify(soll)) { ls.loehne = { ...(ls.loehne || {}), [m.id]: soll }; taux.push(`${name} ${JSON.stringify(alt)} → ${JSON.stringify(soll)}`); }
     }
   }
-  console.log(`\n── TÉMOINS : ${S.zeugen.length}/${MESSZEUGEN.length} déjà là · ${neu.length} à semer${neu.length ? " (" + neu.join(", ") + ")" : ""} · ${taux.length} taux à poser`);
+  // ---------- les documents obligatoires des témoins ----------
+  const vw = await sql(jeton, ref, `select key, value, version from ${APP_STATE} where key = ${sqlText("state:verwaltung")}`);
+  const vwRow = vw[0] || null;
+  const V = vwRow ? JSON.parse(vwRow.value) : { dokumentTypen: [], maDokumente: [] };
+  const pflicht = (V.dokumentTypen || []).filter((t) => t && t.pflicht && !t.deletedAt);
+  const maDoks = Array.isArray(V.maDokumente) ? V.maDokumente : [];
+  const hat = new Set(maDoks.filter((d) => d && !d.deletedAt).map((d) => `${d.mitarbeiterId}|${d.typId}`));
+  const doks = [];
+  for (const name of [...MESSZEUGEN, ...KAMPAGNE_HELFER]) {
+    const m = vorhanden.get(name) || liste.find((x) => x && x.name === name);
+    if (!m) continue;
+    for (const t of pflicht) {
+      if (hat.has(`${m.id}|${t.id}`)) continue;
+      doks.push({ id: uid(), mitarbeiterId: m.id, typId: t.id, ausgestelltAm: DOK_AUSGESTELLT, ablaufAm: DOK_ABLAUF,
+        pruefung: { status: "geprueft", wer: DOK_WER, am: new Date().toISOString() }, deletedAt: null, createdAt: new Date().toISOString() });
+    }
+  }
+  console.log(`\n── TÉMOINS : ${S.zeugen.length}/${MESSZEUGEN.length} déjà là · ${neu.length} à semer${neu.length ? " (" + neu.join(", ") + ")" : ""} · ${taux.length} taux à poser · ${doks.length} document(s) obligatoire(s) à poser (${pflicht.length} Pflicht-Typ(en))`);
   for (const t of taux) console.log("   ± " + t);
   if (!ANWENDEN) { console.log("\n--pruefen : rien n'a été écrit. Relancer avec --zeugen --anwenden."); return; }
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
-  for (const [key, r, value] of [[STAMMDATEN_KEY, sdRow, { ...sd, mitarbeiter: liste }], ["state:lohnsaetze", lsRow, ls]]) {
+  const schreibungen = [[STAMMDATEN_KEY, sdRow, { ...sd, mitarbeiter: liste }], ["state:lohnsaetze", lsRow, ls]];
+  if (doks.length) schreibungen.push(["state:verwaltung", vwRow, { ...V, maDokumente: [...maDoks, ...doks] }]);
+  for (const [key, r, value] of schreibungen) {
     const texte = JSON.stringify(value);
     if (r) {
       await schreiben(jeton, ref, `insert into ${APP_STATE} (key, value) values (${sqlText(`${MEIN_PRAEFIX}:${key}:${ts}`)}, ${sqlText(r.value)}) on conflict (key) do nothing`);
@@ -232,7 +260,7 @@ async function zeugenSaeen(jeton, ref, S) {
     }
   }
   const S2 = await inventaire(jeton, ref);
-  console.log(`FAIT : témoins ${S2.zeugen.length}/${MESSZEUGEN.length} sur staging (${S2.mitarbeiter} Mitarbeiter) — sauvegardes ${MEIN_PRAEFIX}:*:${ts}.`);
+  console.log(`FAIT : témoins ${S2.zeugen.length}/${MESSZEUGEN.length} sur staging (${S2.mitarbeiter} Mitarbeiter), ${doks.length} document(s) posé(s) — sauvegardes ${MEIN_PRAEFIX}:*:${ts}.`);
 }
 
 main().catch((e) => { console.error("ROUGE :", e.message); process.exitCode = 1; });
