@@ -68,6 +68,7 @@ import { klickText } from "../../gemeinsam.mjs";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { freigabeFrageBeantworten } from "./_lohn-freigabe-frage.mjs";
 
 // Le TRONC des colonnes fixes, dans l'ordre où src/modules/lohn/logic.js
 // les écrit (relu le 03.09.2026). `Rundung` est la colonne de Q49.
@@ -205,6 +206,9 @@ export const probe = {
       o.ok(csvOk, "le bouton « CSV » (module) se clique");
       const datevOk = await klickButtonInSektion(page, "LOHN-MONAT — AUTOMATISCH", "DATEV");
       o.ok(datevOk, "le bouton « DATEV » (module) se clique");
+      // Décision 27 (05.09) : des lignes sans Lohn-Freigabe → la porte DATEV
+      // demande « Datei jetzt erstellen ». Sans réponse : ni fichier, ni toast.
+      o.mesure("frage_freigabe_datev", await freigabeFrageBeantworten(page));
 
       noms = await attendreFichiers(o, dossier, 2);
       for (const f of noms) {
@@ -247,8 +251,11 @@ export const probe = {
     const queueCsv = enteteCsv === null ? null : enteteCsv.split(";").slice(11).join(";");
     o.ok(troncCsv === ENTETE_CSV_MONAT,
       `le CSV du mois porte SES colonnes fixes en allemand exact, quelle que soit la langue affichée (${langueEcran}) — attendu «${ENTETE_CSV_MONAT}», lu «${troncCsv}»`);
-    o.ok(queueCsv === ENTETE_VERMERK,
-      `le CSV du mois porte la queue VERMERK_SPALTEN exacte (n°231/n°240) — attendu «${ENTETE_VERMERK}», lu «${queueCsv}»`);
+    // Décision 27 (05.09, logic.js FREIGABE_VERMERK_SPALTE) : un CSV AMPUTÉ
+    // (des lignes sans Freigabe) porte UNE colonne de plus en queue, « Freigabe » ;
+    // un mois entièrement freigegeben (ou vide) ne la porte pas. Les deux sont justes.
+    o.ok(queueCsv === ENTETE_VERMERK || queueCsv === ENTETE_VERMERK + ";Freigabe",
+      `le CSV du mois porte la queue VERMERK_SPALTEN exacte (n°231/n°240, « ;Freigabe » en plus seulement sur un fichier amputé) — attendu «${ENTETE_VERMERK}[;Freigabe]», lu «${queueCsv}»`);
 
     // ---- L'EN-TÊTE DU DATEV, MÊME EXIGENCE ----
     const enteteDatev = datevNom ? (fichiers[datevNom].entete || "") : null;

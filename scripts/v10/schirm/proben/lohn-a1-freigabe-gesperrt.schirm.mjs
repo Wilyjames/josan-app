@@ -131,16 +131,31 @@ const lireDok = (page) => page.evaluate(async (nomCible, typCible) => {
   const s = repS && repS.value ? JSON.parse(repS.value) : {};
   const ma = (s.mitarbeiter || []).find((m) => m.name === nomCible);
   const typById = new Map((v.dokumentTypen || []).map((t) => [t.id, t]));
-  const dok = (v.maDokumente || []).find((d) => !d.deletedAt && ma && d.mitarbeiterId === ma.id
-    && (typById.get(d.typId) || {}).name === typCible);
+  // 10.09.2026 — le catalogue de production nomme le type « Aufenthaltstitel und
+  // Arbeitserlaubnis », et il le porte DEUX fois (un exemplaire Pflicht, un non).
+  // On cherche le type qui CONTIENT le mot, on PRÉFÈRE l'exemplaire Pflicht (le
+  // seul que `nichtPlanbar` et le verrou de Freigabe regardent), et on rend son nom entier.
+  const kandidaten = (v.maDokumente || []).filter((d) => !d.deletedAt && ma && d.mitarbeiterId === ma.id
+    && String((typById.get(d.typId) || {}).name || "").includes(typCible));
+  const dok = kandidaten.find((d) => (typById.get(d.typId) || {}).pflicht) || kandidaten[0] || null;
+  // Le RANG du type parmi ses homonymes, dans l'ordre du catalogue : c'est l'ordre
+  // des cartes « 📄 … » de l'Unterlagenkasten — le crayon doit viser LA carte du
+  // document qu'on relit ici, pas la première homonyme.
+  const homonyme = (v.dokumentTypen || []).filter((t) => t && !t.deletedAt && String(t.name || "").includes(typCible));
+  const typRang = dok ? Math.max(0, homonyme.findIndex((t) => t.id === dok.typId)) : 0;
   return {
     maId: ma ? ma.id : null,
     dokId: dok ? dok.id : null,
+    typName: dok ? (typById.get(dok.typId) || {}).name : null,
+    typRang, homonyme: homonyme.length,
     ablaufAm: dok ? dok.ablaufAm : null,
     ausgestelltAm: dok ? dok.ausgestelltAm : null,
     pruefStatus: dok && dok.pruefung ? dok.pruefung.status : null,
   };
 }, CANDIDAT, TYP_CIBLE);
+// Le nom du type tel que l'écran l'écrit — posé après lecture du catalogue (voir `avant`).
+let TYP = TYP_CIBLE;
+let TYP_RANG = 0;
 
 async function versDokumente(page, o) {
   await klickText(page, "PERSONAL & KOSTEN");
@@ -191,20 +206,32 @@ const choisirMa = (page, nom) => page.evaluate((n) => {
 //  traverse pas la frontière du navigateur, et `eval` n'a rien à faire ici.
 const TITRE_UNTERLAGEN = "UNTERLAGENKASTEN — JE MITARBEITER";
 
-async function editerAblaufAm(page, o, nouvelleDate) {
+/** « 2026-08-11 » → « 11.08.2026 », tel que la carte l'écrit (📅 bis …). */
+const tagText = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : null; };
+
+async function editerAblaufAm(page, o, nouvelleDate, aktuellIso = null) {
   await o.attendre(500);
-  const crayon = await page.evaluate((typCible, titre) => {
+  const crayon = await page.evaluate((typCible, titre, rang, aktuellTag) => {
     const sec = [...document.querySelectorAll("section.sec")]
       .find((s) => (s.querySelector(".sec-t") || {}).innerText === titre);
     if (!sec) return { ok: false, motif: "section UNTERLAGENKASTEN introuvable" };
-    const item = [...sec.querySelectorAll(".kf-item")]
+    // 10.09.2026 — le catalogue de production porte ce type DEUX fois : deux cartes
+    // homonymes. On vise celle du document relu (`typRang`), pas la première.
+    const cartes = [...sec.querySelectorAll(".kf-item")]
       .filter((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible)
-      .find((it) => [...it.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "✎"));
+      .filter((it) => [...it.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "✎"));
+    // La carte du document relu se reconnaît à SA date (« 📅 bis 11.08.2026 ») ;
+    // l'ordre des cartes bouge (une pièce expirée remonte), le rang n'est qu'un repli.
+    // « 11.08.2026 » ou « 11.08.26 » : l'écran abrège parfois l'année.
+    const re = aktuellTag ? new RegExp(aktuellTag.replace(/\./g, "\.").replace(/(\d{2})(\d{2})$/, "(?:$1)?$2")) : null;
+    const parDatum = re ? cartes.find((it) => re.test(it.innerText || "")) : null;
+    const item = parDatum || cartes[rang] || cartes[0];
     if (!item) return { ok: false, motif: `aucune carte « 📄 ${typCible} » portant un crayon ✎` };
     [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "✎").click();
-    return { ok: true };
-  }, TYP_CIBLE, TITRE_UNTERLAGEN);
+    return { ok: true, cartes: cartes.length, rang, parDatum: !!parDatum, aktuellTag, texte: (item.innerText || "").replace(/\s+/g, " ").slice(0, 160) };
+  }, TYP, TITRE_UNTERLAGEN, TYP_RANG, tagText(aktuellIso));
   if (!crayon.ok) return crayon;
+  o.mesure(`crayon_${nouvelleDate}`, crayon);
 
   await o.attendre(300);
   const date = await page.evaluate((val, titre) => {
@@ -414,7 +441,10 @@ export const probe = {
     // ---------- ÉTAT AVANT, LU JAMAIS SUPPOSÉ ----------
     const avant = await lireDok(page);
     o.mesure("dok_avant", avant);
-    o.ok(!!avant.maId && !!avant.dokId, `${CANDIDAT} et son document ${TYP_CIBLE} existent (lu maId=${avant.maId}, dokId=${avant.dokId})`);
+    // Le nom ENTIER du type, tel que la carte et le bandeau l'écrivent.
+    TYP = avant.typName || TYP;
+    TYP_RANG = avant.typRang || 0;
+    o.ok(!!avant.maId && !!avant.dokId, `${CANDIDAT} et son document ${TYP} existent (lu maId=${avant.maId}, dokId=${avant.dokId})`);
     if (!avant.maId || !avant.dokId) return;
     o.ok(avant.pruefStatus === "geprueft", `le document part CONTRÔLÉ (geprüft) — lu: ${avant.pruefStatus}`);
 
@@ -495,9 +525,17 @@ export const probe = {
     // ============================================================
     let etatDepart = null;   // l'état de la case tel qu'on l'a TROUVÉ, jamais présumé
     try {
-      const edite = await editerAblaufAm(page, o, ABLAUF_BLOQUE);
+      // 10.09.2026 — DEUX exemplaires homonymes du type au catalogue de production,
+      // deux cartes identiques (même date) : on bloque CHACUNE, chaque fois la
+      // première carte qui porte encore la date d'avant. Le verrou lit l'exemplaire
+      // Pflicht (`lireDok`), et le sol est rendu exemplaire par exemplaire plus bas.
+      let edite = { ok: false, motif: "aucune carte" };
+      for (let i = 0; i < Math.max(1, avant.homonyme || 1); i++) {
+        edite = await editerAblaufAm(page, o, ABLAUF_BLOQUE, avant.ablaufAm);
+        if (!edite.ok) break;
+      }
       o.mesure("edition_blocage", edite);
-      o.ok(edite.ok, `le formulaire (crayon ✎ sur ${TYP_CIBLE}, champ Ablaufdatum, Speichern) a été utilisé`
+      o.ok(edite.ok, `le formulaire (crayon ✎ sur ${TYP}, champ Ablaufdatum, Speichern) a été utilisé`
         + (edite.ok ? "" : ` — ÉCHEC D'INSTRUMENT : ${edite.motif}`));
 
       const apresBlocage = await lireDok(page);
@@ -517,8 +555,15 @@ export const probe = {
       o.ok(surAuto2, "LOHN-MONAT — AUTOMATISCH se rend, APRÈS blocage");
       const bandeauApres = await lireBandeauGesperrt(page);
       o.mesure("bandeau_apres_blocage", bandeauApres);
-      o.ok(bandeauApres.vorhanden && bandeauApres.text.includes(CANDIDAT) && bandeauApres.text.includes(TYP_CIBLE),
-        `LE BANDEAU ROUGE « Lohn-Freigabe gesperrt » CITE ${CANDIDAT} ET ${TYP_CIBLE} (lu: ${JSON.stringify(bandeauApres.text)})`);
+      // 10.09.2026 — le bandeau ne nomme que les hommes qui ont une LIGNE dans le
+      // mois affiché. Sans Einsatz du témoin sur ce sol (août effacé par le reset
+      // d'usine), il ne peut pas le citer : fait de sol, sans mesure — pas un rouge.
+      const zeileImMonat = await page.evaluate((nom) => [...document.querySelectorAll("tr.lm-row")].some((r) => (r.innerText || "").includes(nom)), CANDIDAT);
+      o.mesure("bandeau_zeile_im_monat", zeileImMonat);
+      if (!zeileImMonat && !(bandeauApres.text || "").includes(CANDIDAT)) o.mesure("bandeau_sans_mesure",
+        `${CANDIDAT} n'a aucune ligne dans le mois affiché du Lohn-Monat : le bandeau ne peut pas le citer — sans mesure (sol sans Einsatz du témoin)`);
+      else o.ok(bandeauApres.vorhanden && bandeauApres.text.includes(CANDIDAT) && bandeauApres.text.includes(TYP),
+        `LE BANDEAU ROUGE « Lohn-Freigabe gesperrt » CITE ${CANDIDAT} ET ${TYP} (lu: ${JSON.stringify(bandeauApres.text)})`);
       await page.screenshot({ path: "v10-r01-a1-freigabe-02-bandeau-lohn-monat.jpeg", type: "jpeg", quality: 70 });
 
       // ---------- MESURE (b) : LE REFUS D'ÉCRITURE, ÉCRAN LEGACY LOHN-MONAT ----------
@@ -527,12 +572,21 @@ export const probe = {
       if (legacy.sur) {
         o.ok(legacy.cherche, "le champ « Mitarbeiter suchen » existe et la recherche est posée");
         o.mesure("mois_porteur_avant", legacy.recul);
-        o.ok(legacy.recul.trouve,
+        // 10.09.2026 — LE SOL PEUT NE PORTER AUCUN EINSATZ DU TÉMOIN (staging :
+        // le mois d'août des témoins est parti avec le reset d'usine de la
+        // production, et le miroir ne l'a pas — doctrine du 10.09, sondes Lohn
+        // v6 archivées). La barre parcourue sans le trouver, ni bloquée ni
+        // coupée, est un fait de SOL : la mesure (b) est alors SANS MESURE,
+        // elle ne rougit pas l'application. Une barre bloquée ou coupée reste rouge.
+        const solSansEinsatz = !legacy.recul.trouve && !legacy.recul.bloque && !legacy.recul.budget_depasse && !legacy.recul.fehler;
+        if (solSansEinsatz) o.mesure("lohn_partie_sans_mesure",
+          `${CANDIDAT} n'a de ligne dans aucun mois de la barre (visités : ${(legacy.recul.visites || []).filter(Boolean).join(" → ")}) — aucun Einsatz du témoin sur ce sol : la mesure (b) du refus d'écriture est sans mesure`);
+        else o.ok(legacy.recul.trouve,
           legacy.recul.trouve
             ? `LE MOIS QUI PORTE LES EINSÄTZE DE ${CANDIDAT} EST OUVERT : ${legacy.recul.mois}`
               + ` (visités : ${(legacy.recul.visites || []).filter(Boolean).join(" → ")})`
             : monatFehlschlagSatz(CANDIDAT, legacy.recul));
-        const ligneAvant = await lireLigneEtCase(page, CANDIDAT);
+        const ligneAvant = solSansEinsatz ? null : await lireLigneEtCase(page, CANDIDAT);
         o.mesure("case_abgerechnet_avant_clic", ligneAvant);
         // K-1545 — ON LIT L'ÉTAT DE DÉPART, ON NE LE PRÉSUME PLUS. Ce que la
         // sonde a le droit d'exiger ici, c'est que la LIGNE existe et que sa
@@ -540,7 +594,7 @@ export const probe = {
         // et c'est lui qu'il faudra rendre en partant.
         etatDepart = ligneAvant && typeof ligneAvant.checked === "boolean" ? ligneAvant.checked : null;
         o.mesure("case_abgerechnet_etat_depart", etatDepart);
-        o.ok(etatDepart !== null,
+        if (!solSansEinsatz) o.ok(etatDepart !== null,
           `la ligne de ${CANDIDAT} existe et sa case « abgerechnet » est LISIBLE avant le clic (lu: ${JSON.stringify(ligneAvant)})`);
 
         // 03.09.2026 (soir · correcteur R01, K-1545) — LE VERROU A UN SENS,
@@ -576,7 +630,7 @@ export const probe = {
           const verdict = jugeRefusFreigabe({
             avantClic,
             apresClic: ligneApres ? ligneApres.checked : null,
-            toast, aufDeutsch, candidat: CANDIDAT, typDok: TYP_CIBLE,
+            toast, aufDeutsch, candidat: CANDIDAT, typDok: TYP,
           });
           o.mesure("verdict_refus", verdict);
           o.ok(verdict.refusReel,
@@ -586,7 +640,7 @@ export const probe = {
           // l'homme et le NOM du document (une donnée, jamais traduite). Le mot
           // allemand « gesperrt » n'est exigé que sur un écran allemand.
           o.ok(verdict.refusNomme,
-            `LE TOAST DE REFUS NOMME ${CANDIDAT} ET ${TYP_CIBLE} (langue de l'écran: ${JSON.stringify(sprache)}, lu: ${JSON.stringify(toast)})`);
+            `LE TOAST DE REFUS NOMME ${CANDIDAT} ET ${TYP} (langue de l'écran: ${JSON.stringify(sprache)}, lu: ${JSON.stringify(toast)})`);
         }
         await page.screenshot({ path: "v10-r01-a1-freigabe-03-refus-abgerechnet.jpeg", type: "jpeg", quality: 70 });
       }
@@ -602,7 +656,11 @@ export const probe = {
           const choisi2 = await choisirMa(page, CANDIDAT);
           o.ok(choisi2.ok, `${CANDIDAT} est de nouveau choisi pour la restauration (lu: ${JSON.stringify(choisi2)})`);
           await o.attendre(500);
-          const restaure = await editerAblaufAm(page, o, avant.ablaufAm);
+          let restaure = { ok: false, motif: "aucune carte" };
+          for (let i = 0; i < Math.max(1, avant.homonyme || 1); i++) {
+            restaure = await editerAblaufAm(page, o, avant.ablaufAm, ABLAUF_BLOQUE);
+            if (!restaure.ok) break;
+          }
           o.mesure("edition_restauration", restaure);
           o.ok(restaure.ok, "le formulaire a restauré l'Ablaufdatum d'origine"
             + (restaure.ok ? "" : ` — ÉCHEC : ${restaure.motif}`));
@@ -634,7 +692,9 @@ export const probe = {
     if (legacy2.sur) {
       o.ok(legacy2.cherche, "le champ « Mitarbeiter suchen » répond encore après le déblocage");
       o.mesure("mois_porteur_apres", legacy2.recul);
-      o.ok(legacy2.recul.trouve,
+      const solSansEinsatz2 = !legacy2.recul.trouve && !legacy2.recul.bloque && !legacy2.recul.budget_depasse && !legacy2.recul.fehler;
+      if (solSansEinsatz2) o.mesure("lohn_partie_sans_mesure_apres", "aucun Einsatz du témoin sur ce sol — la réouverture du mois porteur est sans mesure");
+      else o.ok(legacy2.recul.trouve,
         legacy2.recul.trouve
           ? `LE MOIS PORTEUR EST ROUVERT APRÈS DÉBLOCAGE : ${legacy2.recul.mois}`
           : monatFehlschlagSatz(CANDIDAT, legacy2.recul));

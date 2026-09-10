@@ -181,6 +181,8 @@ async function segment(page, o, label) {
 // laissent DEUX .toast en même temps dans le DOM. Le dernier ajouté (donc
 // le dernier du DOM, l'ordre suit [...t, neuf]) est celui du clic qui vient
 // d'avoir lieu ; querySelector seul aurait pris le PREMIER (le plus vieux).
+import { freigabeFrageBeantworten, FREIGABE_FRAGE_MUSTER } from "./_lohn-freigabe-frage.mjs";
+
 const liesToast = (page) => page.evaluate(() => {
   const ts = [...document.querySelectorAll(".toast")];
   const t = ts[ts.length - 1];
@@ -341,6 +343,11 @@ export const probe = {
 
     const datevOk = await klickButtonInSektion(page, "LOHN-MONAT — AUTOMATISCH", "DATEV");
     o.ok(datevOk, "le bouton « DATEV » (module) se clique");
+    // Décision 27 (05.09) : des lignes sans Lohn-Freigabe → la porte demande
+    // d'abord « Datei jetzt erstellen ». La sonde répond ; sinon ni fichier ni toast.
+    const frageDatev = await freigabeFrageBeantworten(page);
+    o.mesure("frage_freigabe_datev", frageDatev);
+    if (frageDatev.gestellt) o.ok(FREIGABE_FRAGE_MUSTER.test(frageDatev.texte), `la porte DATEV a dit « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu ${JSON.stringify(frageDatev.texte)}`);
     await o.attendre(1200);
     const toastDatev = await liesToast(page);
     o.mesure("toast_datev_modul", toastDatev);
@@ -363,6 +370,7 @@ export const probe = {
       + JSON.stringify(hintsBuero));
     const datevBueroOk = await klickButtonInSektion(page, "BÜRO-STUNDEN", "⬇ DATEV (Büro)");
     o.ok(datevBueroOk, "le bouton « DATEV (Büro) » se clique — porte distincte du chantier");
+    o.mesure("frage_freigabe_buero", await freigabeFrageBeantworten(page));
     await o.attendre(1200);
     const toastBuero = await liesToast(page);
     o.mesure("toast_datev_buero", toastBuero);

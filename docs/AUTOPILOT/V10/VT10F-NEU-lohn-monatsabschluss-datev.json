@@ -1,0 +1,332 @@
+{
+  "joue_le": "2026-09-10T15:50:33.333Z",
+  "rapport": "VT10F-NEU-lohn-monatsabschluss-datev.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre lohn-monatsabschluss-datev",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "lohn-monatsabschluss-datev",
+      "origine": "R01 · TEST 53 (LOHN-MONAT, MONATSABSCHLUSS ET DATEV)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « LOHN-MONAT — AUTOMATISCH » (module) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le récapitulatif du module se rend (section « LOHN-MONAT — AUTOMATISCH »)"
+        },
+        {
+          "ok": true,
+          "phrase": "Q4 : la section LOHN-MONAT porte la mention « Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer. » — lu [\"Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.\",\"ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.\",\"🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): T01 Adrian Kessler (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T02 Camille Perrin (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T03 Oliver Grant (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T04 Emre Yıldız (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T05 Kamil Nowak (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T06 Andrei Popescu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.\",\"⚖ Lohn-Freigabe wartet auf Klärung: P-R01-BUERO (Klärung erforderlich) — erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le récapitulatif du mois (ligne « Summe ») porte ses 9 colonnes (Mitarbeiter, Einsätze, Netto h, Grundlohn, Zuschläge, Brutto, Abzüge, Auszahlung, —) — mois September 2026, lu [\"Summe\",\"50\",\"548:00\",\"13528,00 €\",\"277,20 €\",\"14323,60 €\",\"−25,00 €\",\"14298,60 €\",\"\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le mois de l'horloge (2026-09) est dans la barre des mois et s'ouvre — K-1417 : il y entre toujours, même vide. "
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau MONATSABSCHLUSS se rend sous le récapitulatif"
+        },
+        {
+          "ok": true,
+          "phrase": "le mois courant (September 2026) n'est PAS clôturé (chip ≠ « ✓ geschlossen ») — lu \"61 OFFEN\""
+        },
+        {
+          "ok": true,
+          "phrase": "la porte de clôture existe sur September 2026 (« Monat schließen » ou « Trotzdem schließen ») — jamais cliquée par cette sonde (action financière réelle, hors périmètre R01). Elle ne se rend QUE si le profil de la session a le domaine « abschluss » (roles.js : master/chefin/lohn par défaut, réglable depuis le 02.09 par « stammdaten.schreibrechte ») — lu[\"2 offen →\",\"52 offen →\",\"🔒 Trotzdem schließen\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « CSV » (module) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export CSV du module se déclenche sans erreur — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « DATEV » (module) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "la porte DATEV a dit « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen\""
+        },
+        {
+          "ok": true,
+          "phrase": "l'export DATEV du module se déclenche sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet « Büro » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "Q4 : l'onglet Büro porte AUSSI la mention d'arrondi des heures — lu [\"Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.\",\"ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « DATEV (Büro) » se clique — porte distincte du chantier"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export DATEV du Büro se déclenche sans erreur (fichier produit, ou motif « aucune heure validée » — jamais une exception) — lu {\"texte\":\"DATEV-Export Büro erzeugt · 1\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "l'entrée de la barre latérale « Lohn-Monat » (écran legacy) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « LOHN-GRUNDLAGE » (legacy) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le récapitulatif legacy (ligne « Summe ») porte ses 8 colonnes (sans Abzüge/Auszahlung — n°241 : cet écran est le BRUT seul) — mois September 2026, lu [\"Summe\",\"50\",\"548:00\",\"13528,00 €\",\"277,20 €\",\"14323,60 €\",\"\",\"\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "le Brutto du module et de l'écran legacy, pour le même mois (September 2026), sont IDENTIQUES — lu module=14323,60 € legacy=14323,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « CSV exportieren » (legacy) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export CSV de l'écran legacy se déclenche sans erreur — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « DATEV-Export » (legacy) se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export DATEV de l'écran legacy se déclenche sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        }
+      ],
+      "mesures": {
+        "modul_recap_atterrissage": {
+          "mois_atterri": "September 2026",
+          "mois_horloge": "2026-09",
+          "modul": {
+            "monat": "September 2026",
+            "tabelle": true,
+            "tds": [
+              "Summe",
+              "50",
+              "548:00",
+              "13528,00 €",
+              "277,20 €",
+              "14323,60 €",
+              "−25,00 €",
+              "14298,60 €",
+              ""
+            ],
+            "banniereFreigabe": [
+              "Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.",
+              "ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.",
+              "🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert): T01 Adrian Kessler (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T02 Camille Perrin (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T03 Oliver Grant (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T04 Emre Yıldız (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T05 Kamil Nowak (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) · T06 Andrei Popescu (Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Prüfungsschein (fehlt)) — erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.",
+              "⚖ Lohn-Freigabe wartet auf Klärung: P-R01-BUERO (Klärung erforderlich) — erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar."
+            ]
+          }
+        },
+        "mois_courant_atteint": {
+          "horloge": "2026-09",
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 6,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 1
+        },
+        "abschluss_mois_courant": {
+          "mois": "September 2026",
+          "abschlussAvant": {
+            "chip": "61 OFFEN",
+            "punkte": [
+              {
+                "label": "Alle Stunden bestätigt",
+                "marque": "•"
+              },
+              {
+                "label": "Ist-Zeiten entschieden",
+                "marque": "✓"
+              },
+              {
+                "label": "Tankbelege eingereicht",
+                "marque": "✓"
+              },
+              {
+                "label": "Leistungsnachweise vollständig",
+                "marque": "•"
+              },
+              {
+                "label": "Kosten-Vorschläge entschieden",
+                "marque": "✓"
+              },
+              {
+                "label": "Lohn ohne schwere Auffälligkeit",
+                "marque": "•"
+              },
+              {
+                "label": "Lohn-Klärungen erledigt",
+                "marque": "•"
+              }
+            ],
+            "boutons": [
+              "2 offen →",
+              "52 offen →",
+              "🔒 Trotzdem schließen"
+            ],
+            "geschlossenPhoto": null
+          }
+        },
+        "toast_csv_modul": {
+          "texte": "Lohn-CSV exportiert",
+          "type": "toast ok"
+        },
+        "frage_freigabe_datev": {
+          "gestellt": true,
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen"
+        },
+        "toast_datev_modul": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        },
+        "hints_buero_stunden": [
+          "Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.",
+          "ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer."
+        ],
+        "frage_freigabe_buero": {
+          "gestellt": false
+        },
+        "toast_datev_buero": {
+          "texte": "DATEV-Export Büro erzeugt · 1",
+          "type": "toast ok"
+        },
+        "legacy_alignement_mois": {
+          "cible": "September 2026",
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 6,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 0
+        },
+        "legacy_recap_courant": {
+          "titre": "LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER",
+          "monat": "September 2026",
+          "tds": [
+            "Summe",
+            "50",
+            "548:00",
+            "13528,00 €",
+            "277,20 €",
+            "14323,60 €",
+            "",
+            ""
+          ]
+        },
+        "brutto_module_vs_legacy": {
+          "mois": "September 2026",
+          "module": "14323,60 €",
+          "legacy": "14323,60 €"
+        },
+        "toast_csv_legacy": {
+          "texte": "Lohn-CSV exportiert",
+          "type": "toast ok"
+        },
+        "toast_datev_legacy": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        },
+        "mois_clos_trouve": {
+          "trouve": null,
+          "visites": [
+            "September 2026"
+          ],
+          "barre_bloquee": false
+        },
+        "mois_clos_absent_motif": "aucun des mois parcourus en arrière n'est clôturé — visités : September 2026 — rien à observer en lecture seule sur ce point, non actionné par cette sonde"
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T16:05:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

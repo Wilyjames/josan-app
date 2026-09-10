@@ -53,7 +53,15 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
   // annoncé sur un motif faux, ce qui est pire que pas d'alerte. Une pièce qui
   // a une partie descend l'échelle économique (②, à défaut ③) ; une pièce sans
   // partie — un LN, une photo, un Tankbeleg — garde le niveau ④.
-  const doppelt = useMemo(() => dubletten(dokumente.map((d) => ({
+  //   10.09.2026 — UNE VERSION REMPLACÉE N'EST PAS UN DOUBLON. Décision 28 :
+  // chaque export de paie refait (« Ersetzt die Datei vom … ») garde l'ancien
+  // fichier au centre, `archiviert`, « jamais détruit ». Sur staging, après une
+  // journée de sondes, le panneau annonçait « ⧉ 3 Dubletten · 28× Josan_Lohn_
+  // 2026-09.csv · SEHR WAHRSCHEINLICH » : vingt-huit versions archivées du même
+  // fichier, comptées comme des doubles. Une pièce archivée est, par définition,
+  // remplacée par une autre : elle sort du rapprochement (elle reste lisible au
+  // centre, avec sa date et son empreinte — rien n'est retiré).
+  const doppelt = useMemo(() => dubletten(dokumente.filter((d) => d.bearbStatus !== "archiviert").map((d) => ({
     id: d.id, name: d.name, hash: d.dateiId || "",
     lieferant: d.lieferant || "",
     referenz: d.belegNr || (d.lieferant ? "" : d.bezug),

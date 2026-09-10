@@ -162,9 +162,32 @@ async function administrateurEtAllemandForce(page, o) {
   return { ok: protokollLa, langueOriginale: langueAvant, langueCorrigee };
 }
 
+// 10.09.2026 — LA PORTE ÉCRIT PLUSIEURS FOIS AVANT DE PARLER (ereignisEntscheiden :
+// bewertungHinzufuegen, sSet, spure, notification) : sur staging le toast arrive
+// après 1,8 s. On l'ATTEND, jusqu'à 10 s, et on lit le DERNIER du DOM.
+async function toastAbwarten(page, muster, maxMs = 10000) {
+  const debut = Date.now();
+  let dernier = null;
+  while (Date.now() - debut < maxMs) {
+    dernier = await page.evaluate(() => { const ts = [...document.querySelectorAll(".toast")]; const t = ts[ts.length - 1]; return t ? t.innerText : null; });
+    if (dernier && muster.test(dernier)) return dernier;
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return dernier;
+}
+
 export const probe = {
   nom: "k001-k016-konf2-voie5",
   braucht: "sitzung",
+  // 10.09.2026 — LA PHASE 10 COUPE LE RÉSEAU EXPRÈS (Network.emulateNetworkConditions
+  // offline, l.1095) : les chargements que l'app tente pendant la coupure (le
+  // profil, rest/v1/profiles) meurent en ERR_INTERNET_DISCONNECTED. Ce sont les
+  // traces du geste de la sonde, pas un défaut de l'application.
+  konsoleErwartet: {
+    muster: [/net::ERR_INTERNET_DISCONNECTED/i],
+    warum: "la phase 10 met le navigateur hors ligne volontairement (K016 : l'écran reste cohérent sans réseau) — chaque chargement tenté pendant la coupure laisse cette ligne",
+    hoechstens: 6,
+  },
   origine: "KONF2 voie5 — confirmation a l'ecran de KORREKTUREN-REGISTER.json K001-K016 (territoire phase1-3 · vert)",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
@@ -670,7 +693,17 @@ export const probe = {
           return { ok: true };
         }, MA, motif, setNative, itemsDansSection.toString());
         o.mesure("p3_motif_saisi", remplitMotif);
-        await o.attendre(500);
+        await o.attendre(700);
+        // 10.09.2026 — CE QUE LA LIGNE PORTE APRÈS LA SAISIE : la valeur retenue par
+        // React et l'état du bouton. Un toast nul se lit ensuite sur ce brut.
+        o.mesure("p3_ligne_apres_saisie", await page.evaluate((maNom, fnSrc) => {
+          const itemsDansSection = eval("(" + fnSrc + ")");
+          const it = itemsDansSection().find((x) => (x.innerText || "").includes(maNom));
+          if (!it) return null;
+          const champ = it.querySelector("input[type=text], textarea, input:not([type])");
+          return { valeur: champ ? champ.value : null,
+            boutons: [...it.querySelectorAll("button")].map((b) => ({ t: (b.innerText || "").trim(), disabled: b.disabled })) };
+        }, MA, itemsDansSection.toString()));
         const clicAnnehmen2 = await page.evaluate((maNom, fnSrc) => {
           const itemsDansSection = eval("(" + fnSrc + ")");
           const it = itemsDansSection().find((x) => (x.innerText || "").includes(maNom));
@@ -680,8 +713,7 @@ export const probe = {
           btn.click(); return { ok: true };
         }, MA, itemsDansSection.toString());
         o.mesure("p3_clic_annehmen_avec_motif", clicAnnehmen2);
-        await o.attendre(1800);
-        const toastApres = await page.evaluate(() => (document.querySelector(".toast, .toasts") || {}).innerText || null);
+        const toastApres = await toastAbwarten(page, /angenommen/i);
         o.mesure("p3_toast_apres_annehmen", toastApres);
         vorschlagDecideOk = !!toastApres && /angenommen/i.test(toastApres);
         o.ok(vorschlagDecideOk, `K003 : ereignisEntscheiden("angenommen") aboutit reellement (toast « ${toastApres} »)`);
@@ -750,7 +782,9 @@ export const probe = {
       // OU "Tatsächliche Ankunft" (ouvert) — jamais l'un sans l'autre ici.
       const carteCheckinSrc = (function carteCheckin(maNom) {
         return [...document.querySelectorAll(".kf-item")].find((x) =>
-          (x.innerText || "").includes(maNom) && /Check-in korrigieren|Tatsächliche Ankunft/.test(x.innerText || ""));
+          // 10.09.2026 — le label « Tatsächliche Ankunft » est en CAPITALES par CSS
+          // (innerText le rend ainsi) : la casse ne compte pas.
+          (x.innerText || "").includes(maNom) && /Check-in korrigieren|Tatsächliche Ankunft/i.test(x.innerText || ""));
       }).toString();
       const ouvreKorrektur = await page.evaluate((maNom, fnSrc) => {
         const carteCheckin = eval("(" + fnSrc + ")");
@@ -762,6 +796,12 @@ export const probe = {
       }, MA, carteCheckinSrc);
       o.mesure("p5_ouvre_korrektur", ouvreKorrektur);
       await o.attendre(1000);
+      // 10.09.2026 — CE QUE LA CARTE MONTRE UNE FOIS OUVERTE : les .kf-item qui
+      // portent le nom, leur texte et leurs champs. Un « {ok:false} » nu se lit ensuite ici.
+      o.mesure("p5_cartes_apres_ouverture", await page.evaluate((maNom) => [...document.querySelectorAll(".kf-item")]
+        .filter((x) => (x.innerText || "").includes(maNom))
+        .map((x) => ({ text: (x.innerText || "").replace(/\s+/g, " ").slice(0, 220),
+          inputs: [...x.querySelectorAll("input, textarea")].map((i) => i.type || i.tagName.toLowerCase()) })).slice(0, 6), MA));
       let stornoOk = null;
       if (ouvreKorrektur.ok) {
         await page.screenshot({ path: BILD("p5-korrektur-ouverte") }).catch(() => {});
@@ -791,8 +831,7 @@ export const probe = {
           btn2.click(); return { ok: true };
         }, MA, carteCheckinSrc);
         o.mesure("p5_valide_korrektur", valideKorrektur);
-        await o.attendre(1800);
-        const toastKorrektur = await page.evaluate(() => (document.querySelector(".toast, .toasts") || {}).innerText || null);
+        const toastKorrektur = await toastAbwarten(page, /korrigiert/i);
         o.mesure("p5_toast_korrektur", toastKorrektur);
         stornoOk = !!toastKorrektur && /korrigiert/i.test(toastKorrektur);
         o.ok(stornoOk, `K004 : checkinKorrigieren aboutit (toast « ${toastKorrektur} ») — declenche puenktlichkeitStornieren puis re-Buchen`);

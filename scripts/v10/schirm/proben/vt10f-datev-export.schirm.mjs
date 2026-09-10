@@ -13,6 +13,7 @@
 import { naviZu } from "./_a9-navi.mjs";
 import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 import { ORAKEL, eur, norm, anfang } from "./_vt10f-gemeinsam.mjs";
+import { freigabeFrageBeantworten } from "./_lohn-freigabe-frage.mjs";
 
 const SEKTION = "LOHN-MONAT — AUTOMATISCH";
 
@@ -61,13 +62,7 @@ async function monatExportieren(page, o, monat, label) {
   // Les lignes VT10F ne sont pas « freigegeben » : la porte pose sa question
   // (« Zeilen ohne Lohn-Freigabe bleiben draußen ») et attend « Datei jetzt
   // erstellen ». La sonde répond oui — c'est l'export, pas la clôture.
-  const frage = await page.evaluate(() => {
-    const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "Datei jetzt erstellen");
-    if (!b) return { gestellt: false };
-    const txt = (b.closest(".modal, .m-box, .m-card, [role=dialog]") || b.parentElement.parentElement || {}).innerText || "";
-    b.click();
-    return { gestellt: true, texte: txt.replace(/\s+/g, " ").slice(0, 200) };
-  });
+  const frage = await freigabeFrageBeantworten(page, 0);
   o.mesure(`frage_${monat}`, frage);
   if (frage.gestellt) o.ok(/ohne Lohn-Freigabe/.test(frage.texte), `${monat} : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu ${JSON.stringify(frage.texte)}`);
   await o.attendre(1200);

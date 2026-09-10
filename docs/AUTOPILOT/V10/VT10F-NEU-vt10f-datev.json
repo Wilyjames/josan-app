@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-10T15:06:33.754Z",
+  "joue_le": "2026-09-10T15:51:12.273Z",
   "rapport": "VT10F-NEU-vt10f-datev.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-datev",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -37,7 +37,7 @@
         },
         {
           "ok": true,
-          "phrase": "2026-09 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei P\""
+          "phrase": "2026-09 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen\""
         },
         {
           "ok": true,
@@ -57,7 +57,7 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei P\""
+          "phrase": "2026-10 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen\""
         },
         {
           "ok": true,
@@ -80,7 +80,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 3
+          "dauer_ms": 2
         },
         "summe_2026-09": [
           "Summe",
@@ -101,7 +101,7 @@
         },
         "frage_2026-09": {
           "gestellt": true,
-          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei P"
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen"
         },
         "toast_2026-09": {
           "texte": "DATEV-Export erstellt",
@@ -118,7 +118,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 782
+          "dauer_ms": 784
         },
         "summe_2026-10": [
           "Summe",
@@ -139,7 +139,7 @@
         },
         "frage_2026-10": {
           "gestellt": true,
-          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei P"
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen"
         },
         "toast_2026-10": {
           "texte": "DATEV-Export erstellt",

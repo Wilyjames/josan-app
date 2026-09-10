@@ -78,7 +78,10 @@ const MESURE_TEINTES = () => {
       if (!t) continue;
       if (c.r >= 150 && c.r - c.g >= 60 && c.r - c.b >= 60 && c.g < 110)
         out.rouges.push({ quoi, rgb: [c.r, c.g, c.b], texte: t });
-      else if (c.r >= 170 && c.g >= 90 && c.g <= 190 && c.b < 110)
+      // 10.09.2026 — l'orange de la maison est l'AMBRE du chip « SEHR WAHRSCHEINLICH » :
+      // texte rgb(138, 81, 25) sur fond rgb(248, 239, 227). La borne d'avant (r >= 170,
+      // g >= 90) ne le voyait pas ; celle-ci le voit sans confondre le rouge (g < 60).
+      else if (c.r >= 120 && c.g >= 60 && c.r - c.g >= 40 && c.g - c.b >= 30 && c.b < 110)
         out.oranges.push({ quoi, rgb: [c.r, c.g, c.b], texte: t });
     }
   }
@@ -91,7 +94,10 @@ const MESURE_DUBLETTE = () => {
   const corps = (document.body.innerText || "").replace(/\s+/g, " ");
   return {
     mot_dubletten: /Dublette/i.test(corps),
-    mot_motif: /gleicher Lieferant und gleiche Belegnummer/i.test(corps),
+    // 10.09.2026 — LES QUATRE MOTIFS DE `dubletten()` (qualitaet.js), pas le seul
+    // ②. Sur staging les Dubletten sont les traces d'export du Lohn-Monat (④ :
+    // « gleicher Name, gleiche Zuordnung, gleicher Tag ») ; exiger ② rougissait l'instrument.
+    mot_motif: /identische Datei \(Prüfsumme\)|gleicher Lieferant und gleiche Belegnummer|gleicher Lieferant, gleicher Betrag, gleicher Tag|gleicher Name, gleiche Zuordnung, gleicher Tag/i.test(corps),
     liens_ansehen: [...document.querySelectorAll("button, a")]
       .filter((e) => /ansehen/i.test(e.innerText || "")).length,
     extrait: corps.slice(0, 400),
@@ -143,13 +149,30 @@ export const probe = {
     // ③ le panneau ne crie pas.
     const teintes = await page.evaluate(MESURE_TEINTES);
     const dub = await page.evaluate(MESURE_DUBLETTE);
+    // 10.09.2026 — CE QUE LE PANNEAU REND VRAIMENT : chaque `.kf-item` de la
+    // section PRÜFUNG, sa classe, son texte et ses couleurs calculées. Un
+    // verdict de couleur ou de motif doit pouvoir se relire sur ce brut.
+    const brut = await page.evaluate(() => {
+      const sek = [...document.querySelectorAll("section.sec")]
+        .find((x) => /^pr[üu]fung$/i.test(((x.querySelector(".sec-t") || {}).innerText || "").replace(/\s+/g, " ").trim()));
+      if (!sek) return { section: false };
+      const items = [...sek.querySelectorAll(".kf-item")].slice(0, 8).map((e) => {
+        const s = getComputedStyle(e); const chip = e.querySelector(".kf-chip"); const cs = chip ? getComputedStyle(chip) : null;
+        return { klasse: e.className, fond: s.backgroundColor, bord: s.borderTopColor, farbe: s.color,
+          chip: chip ? { klasse: chip.className, fond: cs.backgroundColor, farbe: cs.color, text: chip.innerText.trim() } : null,
+          text: (e.innerText || "").replace(/\s+/g, " ").slice(0, 200) };
+      });
+      const tabs = [...sek.querySelectorAll(".sec-h button")].map((b) => ({ t: (b.innerText || "").trim(), on: b.className.includes("on"), pressed: b.getAttribute("aria-pressed") }));
+      return { section: true, tabs, items, text: (sek.innerText || "").replace(/\s+/g, " ").slice(0, 600) };
+    });
+    o.mesure("r22_panneau_brut", brut);
     o.mesure("r22_teintes_du_panneau", teintes);
     o.mesure("r22_dublette_au_dossier", dub);
     o.ok(teintes.rouges.length === 0,
       "le panneau de rapprochement ne porte AUCUNE boite rouge (le module rapproche, il ne tranche pas)"
       + ` — fautifs : ${JSON.stringify(teintes.rouges)}`);
     if (dub.mot_dubletten) {
-      o.ok(dub.mot_motif, "une dublette REELLE est au dossier : son groupe porte le motif « gleicher Lieferant und gleiche Belegnummer »");
+      o.ok(dub.mot_motif, "une dublette REELLE est au dossier : son groupe porte l'un des quatre motifs de qualitaet.js (Prüfsumme · Lieferant+Belegnummer · Lieferant+Betrag+Tag · Name+Zuordnung+Tag)");
       o.ok(teintes.oranges.length > 0, `une dublette REELLE est au dossier : son groupe est ORANGE (oranges lus : ${teintes.oranges.length})`);
       o.ok(dub.liens_ansehen > 0, `une dublette REELLE est au dossier : chaque piece porte son « ansehen » (liens lus : ${dub.liens_ansehen})`);
     } else {
