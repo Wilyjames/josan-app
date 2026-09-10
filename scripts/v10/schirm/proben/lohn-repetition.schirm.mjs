@@ -337,12 +337,12 @@ async function circuitSchliessen(page, o) {
     await naviLohnAutomatisch(page, o);
     await segment(page, o, "Klärung");
     await warteAufTitel(page, o, "LOHN-KLÄRUNG");
-    const revealGekl = await klickExactInKarte(page, MARKER, "✔ geklärt …");
+    const revealGekl = (await klickExactInKarte(page, MARKER, "✔ Entscheidung festhalten") || await klickExactInKarte(page, MARKER, "✔ geklärt …"));
     if (revealGekl) {
       await o.attendre(500);
       await fuelleTextareaInKarte(page, MARKER, ENTSCHEIDUNG);
       await o.attendre(300);
-      await klickExactInKarte(page, MARKER, "✔ geklärt");
+      (await klickExactInKarte(page, MARKER, "✔ Speichern") || await klickExactInKarte(page, MARKER, "✔ geklärt"));
       await o.attendre(1800);
     }
     etapes.push({ etape: "geklaert", ok: !!revealGekl });

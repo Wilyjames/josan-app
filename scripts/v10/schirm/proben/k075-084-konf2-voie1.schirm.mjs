@@ -697,6 +697,12 @@ export const probe = {
     let k081CourantAvant = null, k081CourantApres = null, k081SuivantAvant = null, k081SuivantApres = null;
     if (c2.ok) {
       await allerRole(page, o, "Administrator");
+      // 10.09.2026 : le plan ne prend plus un nom qui n'est pas un Mitarbeiter
+      // (« kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen »),
+      // et l'Austritt se joue dans les Stammdaten : le porteur EX y est cree
+      // d'abord, comme A et B (K077).
+      const creEX = await creerMitarbeiter(page, o, MA_EX);
+      o.mesure("k081_mitarbeiter_cree", creEX);
       await naviZu(page, o, "PLANUNG", "Wochenplan");
       await o.attendre(1500);
       const ouvertBS2 = await ouvrirKasten(page, o, BS2);

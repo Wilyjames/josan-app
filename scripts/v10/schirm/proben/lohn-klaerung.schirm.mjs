@@ -561,13 +561,13 @@ export const probe = {
     // ---------- 7. Le Lohnmanager tranche — « geklärt » ----------
     await segment(page, o, "Klärung");
     await warteAufTitel(page, o, "LOHN-KLÄRUNG");
-    const revealGekl = await klickExactInKarte(page, MARKER, "✔ geklärt …");
+    const revealGekl = (await klickExactInKarte(page, MARKER, "✔ Entscheidung festhalten") || await klickExactInKarte(page, MARKER, "✔ geklärt …"));
     o.ok(revealGekl, "le bouton « geklärt … » se clique");
     await o.attendre(500);
     const remplGekl = await fuelleTextareaInKarte(page, MARKER, ENTSCHEIDUNG);
     o.ok(remplGekl, "la zone de texte de la décision se remplit");
     await o.attendre(300);
-    const envoiGekl = await klickExactInKarte(page, MARKER, "✔ geklärt");
+    const envoiGekl = (await klickExactInKarte(page, MARKER, "✔ Speichern") || await klickExactInKarte(page, MARKER, "✔ geklärt"));
     o.ok(envoiGekl, "la décision se soumet (bouton « geklärt » sans les points de suspension)");
     await o.attendre(1800);
 
@@ -661,11 +661,11 @@ export const probe = {
             spur.versuche.push(["freigeben", await klickExactInKarte(page, MARKER, "💶 für Lohn freigeben")]);
           } else {
             // « Klärung erforderlich » ou « Antwort erhalten » : trancher.
-            const r = await klickExactInKarte(page, MARKER, "✔ geklärt …");
+            const r = (await klickExactInKarte(page, MARKER, "✔ Entscheidung festhalten") || await klickExactInKarte(page, MARKER, "✔ geklärt …"));
             await o.attendre(400);
             const f = await fuelleTextareaInKarte(page, MARKER, ENTSCHEIDUNG + " [Rangement automatique de la sonde]");
             await o.attendre(300);
-            spur.versuche.push(["geklaert", r, f, await klickExactInKarte(page, MARKER, "✔ geklärt")]);
+            spur.versuche.push(["geklaert", r, f, (await klickExactInKarte(page, MARKER, "✔ Speichern") || await klickExactInKarte(page, MARKER, "✔ geklärt"))]);
           }
           await o.attendre(1800);
         }
