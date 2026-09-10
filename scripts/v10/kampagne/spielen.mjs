@@ -13,7 +13,7 @@
 //
 //  Registre : docs/AUTOPILOT/VT2609/BEWEIS-<tag>.jsonl, une ligne par pas.
 // ============================================================
-import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { readFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { homedir } from "node:os";
@@ -32,6 +32,12 @@ const FAMILIE = arg("--familie", "");
 const NUR = (arg("--nur", "") || "").split(",").map((x) => x.trim()).filter(Boolean).map(Number);
 const TROCKEN = drapeau("--trocken");
 const LISTE = drapeau("--liste");
+// 11.09.2026 — `--rouges` : ne rejouer QUE les pas dont le dernier verdict
+// n'est pas PASS (FAIL, BLOCKED, sans verdict, jamais joué). Rejouer un jour
+// entier coûte le temps de ce qui marchait déjà, et remet la main sur des
+// écritures réussies. Les gestes « frei » ne sont jamais rejoués : ils
+// n'appartiennent pas au joueur.
+const ROUGES = drapeau("--rouges");
 
 const zahl = (t) => Number(String(t).replace(/[ .]/g, "").replace(",", "."));
 
@@ -61,8 +67,12 @@ export const FAMILIEN = [
     pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-antrag", params: { maId: m[1].toLowerCase(), art: "krank", datum: m[2] } }] },
   { profil: "mitarbeiter", re: /^(M\d\d) : Urlaubsantrag du (\d\d\.\d\d\.)/, familie: "ma-antrag",
     pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-antrag", params: { maId: m[1].toLowerCase(), art: "urlaub", datum: m[2] } }] },
-  { profil: "mitarbeiter", re: /^(M\d\d) : Sicherheitsunterweisung \(UP\) du (\d\d\.\d\d\.)/, familie: "ma-antrag",
-    pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-antrag", params: { maId: m[1].toLowerCase(), art: "up", datum: m[2] } }] },
+  // 11.09.2026 — L'UP N'A PAS DE PORTE CÔTÉ MITARBEITER. Son écran Anträge
+  // n'ouvre que Kraftstoff, Leistungsnachweise, Urlaub, Krankmeldung, Gespräch,
+  // Sonstiger Antrag, Tausch, Vorschuss, Check-in : aucune ne dépose une
+  // Sicherheitsunterweisung, vérifié au code et à l'écran. Le MÊME fait est déjà
+  // joué par la Verwaltung, famille vw-schulung. Le classer ici fabriquait
+  // quinze blocages pour un geste qui n'existe pas ; il reste libre.
   { profil: "mitarbeiter", re: /^(M\d\d) demande un Vorschuss de ([\d ]+) €/, familie: "ma-vorschuss",
     pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-vorschuss", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]) } }] },
   { profil: "mitarbeiter", re: /^(M\d\d) rend (\d+) × (VT2609 [^(]+?) \((B\d\d)\)(.*)$/, familie: "ma-rueckgabe",
@@ -168,9 +178,25 @@ export function registrieren(tag, lignes) {
   return datei;
 }
 
+/** Le dernier verdict de chaque pas d'un jour, lu au registre. */
+export function verdikte(tag) {
+  const f = `${REGISTRE}/BEWEIS-${tag}.jsonl`;
+  const d = new Map();
+  if (!existsSync(f)) return d;
+  for (const ligne of readFileSync(f, "utf8").split("\n").filter(Boolean)) {
+    let l; try { l = JSON.parse(ligne); } catch { continue; }
+    d.set(`${l.id}|${l.rezept || ""}`, l.statut);
+  }
+  return d;
+}
+
 if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
   if (!TAG) { console.error("--tag <YYYY-MM-DD> est requis"); process.exit(2); }
-  const alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index));
+  let alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index));
+  if (ROUGES) {
+    const v = verdikte(TAG);
+    alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${g.id}|${p.rezept || ""}`) !== "PASS"));
+  }
   if (LISTE || !PROFIL) {
     const parFam = {};
     for (const g of alle) (parFam[g.familie] ||= []).push(g);
