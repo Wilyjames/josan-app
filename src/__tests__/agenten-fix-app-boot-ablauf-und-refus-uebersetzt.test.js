@@ -95,7 +95,11 @@ describe("K-1728 réparé — le déclencheur d'échéance est AU BOOT (App.jsx)
 
     // Sans stammdaten (boot avant les données) : la porte ne jette pas.
     await expect(ablaufAmBootMelden(null, now)).resolves.toBeTruthy();
-  });
+    // 10.09.2026 : ce banc importe App.jsx ENTIER (et supabase.js, les repositories) a froid ;
+    // dans la suite complete la transformation seule depasse les 20 s du plafond par defaut
+    // (vert seul en 9 s, rouge trois fois de suite en suite complete, machine vide). Le plafond
+    // suit le poids de l'import, comme les bancs VT10F (180 s) - la mesure, elle, ne change pas.
+  }, 60000);
 
   it("l'effet de démarrage est bien celui qui l'appelle (le branchement, pas seulement la porte)", () => {
     expect(APP).toMatch(/ablaufGemeldetRef\.current=true;\s*\n\s*ablaufAmBootMelden\(data\.stammdaten\)/);
