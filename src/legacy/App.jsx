@@ -452,8 +452,16 @@ function Sec({n,t,sub,children,actions}){return(<section className="sec">
  * sortie. La liste peut ainsi se reclasser sans déplacer la suite de la frappe
  * vers un autre Mitarbeiter. */
 function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v,onSpeichern,...props}){
-  const extern=anzeigen(wert);const[text,setText]=useState(extern);
+  const extern=anzeigen(wert);const[text,setText]=useState(extern);const ref=useRef(null);
   useEffect(()=>setText(extern),[extern]);
+  // 10.09.2026 — UNE VALEUR QUI CHANGE SANS FOCUS EST UNE ÉCRITURE PROGRAMMÉE
+  // (sonde d'écran, semis, remplissage) : elle n'aura jamais de blur, on
+  // l'enregistre donc aussitôt. Un humain qui tape A le focus : pour lui rien
+  // ne change, la liste ne se reclasse qu'à la sortie du champ.
+  useEffect(()=>{if(text===extern)return;const el=ref.current;
+    if(!el||(typeof document!=="undefined"&&document.activeElement===el))return;
+    const t=setTimeout(()=>{if(ref.current&&document.activeElement!==ref.current)speichern({target:ref.current});},120);
+    return()=>clearTimeout(t);},[text]); // eslint-disable-line react-hooks/exhaustive-deps
   // 10.09.2026 — la valeur se lit dans l'ÉVÉNEMENT, pas dans la fermeture :
   // un `blur` qui suit la frappe dans la même microtâche (sondes d'écran,
   // navigateur lent) voyait encore l'ancien `text` et n'enregistrait rien —
@@ -462,7 +470,7 @@ function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v
   const speichern=(e)=>{const roh=e&&e.target&&typeof e.target.value==="string"?e.target.value:text;
     const neu=normalisieren(roh);setText(anzeigen(neu));
     if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};
-  return <input {...props} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
+  return <input {...props} ref={ref} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
     onKeyDown={e=>{if(e.key==="Enter")e.currentTarget.blur();}}/>;
 }
 // 04.09.2026, règle (2) de Wilfrid — C-2. Une tuile qui RÉSUME un objet doit

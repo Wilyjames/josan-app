@@ -11,9 +11,18 @@ const MITARBEITER_COLLATOR = new Intl.Collator("de", {
 /** Rend une copie classée par nom pour tous les écrans qui consomment les
  *  Stammdaten. La base reste la seule source des personnes et aucun objet
  *  Mitarbeiter n'est recréé : seul l'ordre de la liste change. */
+// 10.09.2026 : une fiche qui n'a pas encore de nom (« Neuer Mitarbeiter »,
+// ou rien) reste EN BAS, dans l'ordre où elle a été créée. Triée parmi les N,
+// la ligne que l'on vient d'ajouter disparaissait au milieu de la liste — hors
+// de l'écran pour l'humain, hors de portée pour les sondes qui la nomment.
+export const NEUER_MITARBEITER_NAME = "Neuer Mitarbeiter";
+const ohneNamen = (m) => { const n = clean(m && m.name); return !n || n === NEUER_MITARBEITER_NAME; };
 export function mitarbeiterAlphabetisch(mitarbeiter = []) {
   if (!Array.isArray(mitarbeiter)) return [];
   return mitarbeiter.map((m, index) => ({ m, index })).sort((a, b) => {
+    const ao = ohneNamen(a.m), bo = ohneNamen(b.m);
+    if (ao !== bo) return ao ? 1 : -1;
+    if (ao && bo) return a.index - b.index;
     const an = clean(a.m && a.m.name);
     const bn = clean(b.m && b.m.name);
     if (!an && bn) return 1;
