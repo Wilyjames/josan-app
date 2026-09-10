@@ -1,14 +1,14 @@
 {
-  "joue_le": "2026-09-10T14:22:46.212Z",
+  "joue_le": "2026-09-10T14:42:06.081Z",
   "rapport": "VT10F-SCHIRM-STAGING-TEIL.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-material",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-statistik",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "vt10f-material-oracle",
-      "origine": "VT10F · datensatz.json material (artikel, ausgaben, rueckgaben) — CONTRAT.md §4 chaîne C4",
+      "nom": "vt10f-statistik-oracle",
+      "origine": "VT10F · orakel.json statistik (B01…B04, summe) — CONTRAT.md §2 (52 000 € Erlös)",
       "verdict": "VERT",
       "assertions": [
         {
@@ -21,96 +21,291 @@
         },
         {
           "ok": true,
-          "phrase": "écran Material atteint"
+          "phrase": "écran Rentabilität je Baustelle atteint"
         },
         {
           "ok": true,
-          "phrase": "l'onglet « Bestand & Radar » s'ouvre"
+          "phrase": "le tableau Baustelle · Erlös · Lohn · Kraftstoff · Material · … · Kosten · Gewinn est rendu"
         },
         {
           "ok": true,
-          "phrase": "article « VT10F ATWS-Bake » à l'écran"
+          "phrase": "VT10F-B01 Frankfurt : une ligne de Rentabilität"
         },
         {
           "ok": true,
-          "phrase": "« VT10F ATWS-Bake » porte son prix 200,00 €"
+          "phrase": "VT10F-B01 Frankfurt · erloes = 20000 (oracle) — lu 20000,00 €"
         },
         {
           "ok": true,
-          "phrase": "article « VT10F Funkgerät » à l'écran"
+          "phrase": "VT10F-B01 Frankfurt · lohn = 8000 (oracle) — lu 8000,00 €"
         },
         {
           "ok": true,
-          "phrase": "« VT10F Funkgerät » porte son prix 100,00 €"
+          "phrase": "VT10F-B01 Frankfurt · kraftstoff = 400 (oracle) — lu 400,00 €"
         },
         {
           "ok": true,
-          "phrase": "la ligne de la VT10F ATWS-Bake se lit dans le tableau du stock"
+          "phrase": "VT10F-B01 Frankfurt · material = 400 (oracle) — lu 400,00 €"
         },
         {
           "ok": true,
-          "phrase": "la Bake porte un stock lisible (attendu 30 disponibles, 40 posées ; lu [40,9,1,30,6,200])"
+          "phrase": "VT10F-B01 Frankfurt : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (10939.88)"
         },
         {
           "ok": true,
-          "phrase": "au moins un chantier qui a encore du matériel dehors se lit (B02 : 3 Baken, B04 : 1) — vus : VT10F-B02 Mannheim, VT10F-B04 Stuttgart"
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B01 Frankfurt : Gewinn = Erlös − Kosten à l'écran (9060.12)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim · erloes = 15000 (oracle) — lu 15000,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim · lohn = 7000 (oracle) — lu 7000,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim · kraftstoff = 700 (oracle) — lu 700,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim · material = 600 (oracle) — lu 600,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (11372.46)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim : Gewinn = Erlös − Kosten à l'écran (3627.54)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe · erloes = 9000 (oracle) — lu 9000,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe · lohn = 5000 (oracle) — lu 5000,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe · kraftstoff = 600 (oracle) — lu 600,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe · material = 800 (oracle) — lu 800,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (10515.64)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe : Gewinn = Erlös − Kosten à l'écran (-1515.64)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart · erloes = 8000 (oracle) — lu 8000,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart · lohn = 4000 (oracle) — lu 4000,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart · kraftstoff = 300 (oracle) — lu 300,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart · material = 200 (oracle) — lu 200,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (7049.21)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart : Gewinn = Erlös − Kosten à l'écran (950.79)"
+        },
+        {
+          "ok": true,
+          "phrase": "le total d'Erlös du monde, 52 000,00 €, se lit à l'écran"
         }
       ],
       "mesures": {
-        "navi_wahl_planung_material": {
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
           "wo": "gruppe",
-          "imGruppe": 10,
+          "imGruppe": 4,
           "imMenu": 61
         },
-        "texte_material": "Woche (bearbeiten) Verlauf Bestand & Radar 📷 QR-Verfolgung 📉 Lage & Analyse ARTIKEL IM LAGER 60 AKTUELL DRAUSSEN 9 UNTER MINDEST 1 LAGERWERT 10400,00 € 📦 INVENTAR — LAGERBESTAND (60) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. + Artikel Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar ARTIKEL KATEGORIE GRUPPE GESAMT DRAUSSEN DEFEKT VERFÜGBAR MINDEST WERT € STANDORT ATWS ZöllnerNACHBESTELLEN B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 1 – Lager ✎ 🗑 Akkus B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 – – Lager ✎ 🗑 🏢 Aktenschrank Büromöbel & Ausstattung Möbel 0 Stück – – 0 0 – Büro ✎ 🗑 ATWS SE B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS SE TD B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS Zollner TD B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS-Box B. ATWS inkl",
+        "periode": "Jahr (bouton)",
         "tabelle_kopf": [
-          "ARTIKEL",
-          "KATEGORIE",
-          "GRUPPE",
-          "GESAMT",
-          "DRAUSSEN",
-          "DEFEKT",
-          "VERFÜGBAR",
-          "MINDEST",
-          "WERT €",
-          "STANDORT",
+          "BAUSTELLE",
+          "KUNDE",
+          "ERLÖS",
+          "LOHN",
+          "KRAFTSTOFF",
+          "MATERIAL",
+          "SONSTIGE",
+          "PAUSCHAL-UMLAGE",
+          "KOSTEN",
+          "GEWINN",
+          "MARGE",
           ""
         ],
-        "zeile_bake": [
-          "VT10F ATWS-Bake",
-          "Sonstiges",
-          "Sonstiges",
-          "40 Stück",
-          "9",
-          "1",
-          "30",
-          "6",
-          "200,00 €",
-          "–",
-          "✎ 🗑"
-        ],
-        "zahlen_bake": [
-          40,
-          9,
-          1,
-          30,
-          6,
-          200
-        ],
-        "navi_wahl_planung_material_qr": {
-          "wo": "gruppe",
-          "imGruppe": 10,
-          "imMenu": 61
+        "colonnes": {
+          "erloes": 2,
+          "lohn": 3,
+          "kraftstoff": 4,
+          "material": 5,
+          "kosten": 8,
+          "gewinn": 9
         },
-        "nav_verfolgung": {
-          "ok": true,
-          "aktiv": "Material-QR",
-          "gewollt": "Material-QR"
+        "zeile_B01": [
+          "VT10F-B01 Frankfurt",
+          "DB Netz AG · RB Mitte",
+          "20000,00 €",
+          "8000,00 €",
+          "400,00 €",
+          "400,00 €",
+          "1532,38 €",
+          "607,50 €",
+          "10939,88 €",
+          "▲ 9060,12 €",
+          "45,3 %",
+          "Details"
+        ],
+        "arithmetik_B01": {
+          "lohn": 8000,
+          "ks": 400,
+          "mat": 400,
+          "sonst": 1532.38,
+          "pausch": 607.5,
+          "kosten": 10939.88,
+          "gewinn": 9060.12,
+          "erloes": 20000,
+          "oracle": {
+            "kosten": 10000,
+            "gewinn": 10000,
+            "sonstige": 1200
+          }
         },
-        "baustellen_dehors_vues": [
+        "zeile_B02": [
           "VT10F-B02 Mannheim",
-          "VT10F-B04 Stuttgart"
-        ]
+          "DB Netz AG · RB Südwest",
+          "15000,00 €",
+          "7000,00 €",
+          "700,00 €",
+          "600,00 €",
+          "2532,46 €",
+          "540,00 €",
+          "11372,46 €",
+          "▲ 3627,54 €",
+          "24,2 %",
+          "Details"
+        ],
+        "arithmetik_B02": {
+          "lohn": 7000,
+          "ks": 700,
+          "mat": 600,
+          "sonst": 2532.46,
+          "pausch": 540,
+          "kosten": 11372.46,
+          "gewinn": 3627.54,
+          "erloes": 15000,
+          "oracle": {
+            "kosten": 10000,
+            "gewinn": 5000,
+            "sonstige": 1700
+          }
+        },
+        "zeile_B03": [
+          "VT10F-B03 Karlsruhe",
+          "AVG Karlsruhe",
+          "9000,00 €",
+          "5000,00 €",
+          "600,00 €",
+          "800,00 €",
+          "3676,89 €",
+          "438,75 €",
+          "10515,64 €",
+          "▼ -1515,64 €",
+          "-16,8 %",
+          "Analysieren"
+        ],
+        "arithmetik_B03": {
+          "lohn": 5000,
+          "ks": 600,
+          "mat": 800,
+          "sonst": 3676.89,
+          "pausch": 438.75,
+          "kosten": 10515.64,
+          "gewinn": -1515.64,
+          "erloes": 9000,
+          "oracle": {
+            "kosten": 10000,
+            "gewinn": -1000,
+            "sonstige": 3600
+          }
+        },
+        "zeile_B04": [
+          "VT10F-B04 Stuttgart",
+          "SSB Stuttgart",
+          "8000,00 €",
+          "4000,00 €",
+          "300,00 €",
+          "200,00 €",
+          "2110,46 €",
+          "438,75 €",
+          "7049,21 €",
+          "▲ 950,79 €",
+          "11,9 %",
+          "Details"
+        ],
+        "arithmetik_B04": {
+          "lohn": 4000,
+          "ks": 300,
+          "mat": 200,
+          "sonst": 2110.46,
+          "pausch": 438.75,
+          "kosten": 7049.21,
+          "gewinn": 950.79,
+          "erloes": 8000,
+          "oracle": {
+            "kosten": 6000,
+            "gewinn": 2000,
+            "sonstige": 1500
+          }
+        },
+        "zeile_summe": null
       },
       "console_erreurs": [],
       "ladungen": 1
@@ -122,20 +317,20 @@
   "sitzung_schirm": {
     "gesetzt": true,
     "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 4.8,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 185.4,
     "gesehen": {
-      "seitenleiste": true,
-      "profilwahl": false,
+      "seitenleiste": false,
+      "profilwahl": true,
       "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "JOSAN · COCKPIT · ✕"
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
     },
     "profilwahlDurchschritten": true,
-    "lesefehler": null,
+    "lesefehler": "Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
     "ohneMessung": false,
@@ -163,12 +358,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
-    "garde": 1,
+    "app": 3,
+    "garde": 2,
     "fremd": 0,
     "sondes_die_luden": 1,
     "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
