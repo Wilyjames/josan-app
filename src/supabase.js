@@ -56,6 +56,14 @@ if (IST_STAGING && (!welt.url || !welt.key))
     + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
 export const supabase = createClient(welt.url, welt.key);
+// L'ŒIL SAIT OÙ IL EST, MÊME SANS SESSION : le monde choisi et l'adresse
+// publique de son projet sont lisibles sur la page (`window.__JOSAN_WELT__`).
+// Lu par les sondes « ohne Sitzung » et par toute vérification à l'écran
+// après une publication — la page de connexion ne parle pas encore à la
+// base, et sans ce marqueur rien ne disait à quel monde elle parlerait.
+// Rien de secret : la clé n'y est pas, seule l'adresse, déjà publique.
+if (typeof window !== "undefined")
+  window.__JOSAN_WELT__ = Object.freeze({ umgebung: UMGEBUNG, projekt: welt.url });
 
 // ============================================================
 //  COLLISIONS ENTRE NAVIGATEURS — compare-and-swap sur la table unique.

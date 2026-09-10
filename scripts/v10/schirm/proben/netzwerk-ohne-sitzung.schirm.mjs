@@ -539,9 +539,13 @@ export const probe = {
         try { return await (await fetch(u)).text(); } catch { return ""; }
       }))).join("\n");
       const urls = [...new Set(js.match(/https:\/\/[a-z0-9]+\.supabase\.co/g) || [])];
+      // Le monde choisi est écrit sur la page (`window.__JOSAN_WELT__`, supabase.js) ;
+      // à défaut, la ressource supabase.co déjà chargée ; à défaut, la première adresse.
+      const marker = (window.__JOSAN_WELT__ && window.__JOSAN_WELT__.projekt) || null;
       const gesprochen = (performance.getEntriesByType("resource").map((e) => e.name)
         .find((n) => /^https:\/\/[a-z0-9]+\.supabase\.co\//.test(n)) || "").match(/https:\/\/[a-z0-9]+\.supabase\.co/);
-      const url = (gesprochen && urls.includes(gesprochen[0]) ? gesprochen[0] : urls[0]) || null;
+      const url = (marker && urls.includes(marker) ? marker
+        : gesprochen && urls.includes(gesprochen[0]) ? gesprochen[0] : urls[0]) || null;
       const paar = url ? js.match(new RegExp(url.replace(/[./]/g, "\\$&") + "[^}]{0,160}?(sb_publishable_[A-Za-z0-9_-]+)")) : null;
       const cle = (paar && paar[1]) || (js.match(/sb_publishable_[A-Za-z0-9_-]+/) || [])[0] || null;
       return { url, cle, bundle: src.split("/").pop() };

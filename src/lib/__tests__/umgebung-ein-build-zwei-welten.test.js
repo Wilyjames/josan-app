@@ -62,6 +62,11 @@ describe("KETTE · les voisins portent l'aiguillage", () => {
     expect(supa).not.toMatch(/export const UMGEBUNG = import\.meta\.env\.VITE_UMGEBUNG/);
   });
 
+  it("la page dit son monde sans session : window.__JOSAN_WELT__ porte umgebung et projekt, jamais la clé", () => {
+    expect(supa).toMatch(/window\.__JOSAN_WELT__ = Object\.freeze\(\{ umgebung: UMGEBUNG, projekt: welt\.url \}\)/);
+    expect(supa).not.toMatch(/__JOSAN_WELT__[^\n]*welt\.key/);
+  });
+
   it("un hôte staging sans adresse staging refuse de démarrer, jamais de repli sur la production", () => {
     expect(supa).toMatch(/if \(IST_STAGING && \(!welt\.url \|\| !welt\.key\)\)\s*\n\s*throw new Error/);
   });
