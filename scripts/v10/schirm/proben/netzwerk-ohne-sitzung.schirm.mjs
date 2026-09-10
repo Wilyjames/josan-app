@@ -525,15 +525,26 @@ export const probe = {
     // navigateur vient d'exécuter : la sonde interroge le projet auquel
     // la page parle vraiment, jamais celui qu'un repli codé désignerait.
     const acces = await page.evaluate(async () => {
-      const src = [...document.querySelectorAll("script[src]")]
-        .map((s) => s.src).find((u) => /\/assets\/index-.*\.js$/.test(u));
+      // 10.09.2026 · UN SEUL BUILD, DEUX MONDES. L'adresse ne vit plus dans
+      // index-*.js mais dans le chunk supabase-*.js (modulepreload), et le
+      // bundle porte les DEUX mondes. On lit tous les chunks servis et on
+      // garde le monde auquel la page parle VRAIMENT (ressources supabase.co
+      // déjà chargées par le navigateur), avec la clé cuite à côté de lui.
+      const quellen = [...new Set([...document.querySelectorAll("script[src]")].map((s) => s.src)
+        .filter((u) => /\/assets\/.*\.js$/.test(u))
+        .concat([...document.querySelectorAll("link[rel=modulepreload][href]")].map((l) => l.href)))];
+      const src = quellen.find((u) => /\/assets\/index-.*\.js$/.test(u));
       if (!src) return null;
-      const js = await (await fetch(src)).text();
-      return {
-        url: (js.match(/https:\/\/[a-z0-9]+\.supabase\.co/) || [])[0] || null,
-        cle: (js.match(/sb_publishable_[A-Za-z0-9_-]+/) || [])[0] || null,
-        bundle: src.split("/").pop(),
-      };
+      const js = (await Promise.all(quellen.map(async (u) => {
+        try { return await (await fetch(u)).text(); } catch { return ""; }
+      }))).join("\n");
+      const urls = [...new Set(js.match(/https:\/\/[a-z0-9]+\.supabase\.co/g) || [])];
+      const gesprochen = (performance.getEntriesByType("resource").map((e) => e.name)
+        .find((n) => /^https:\/\/[a-z0-9]+\.supabase\.co\//.test(n)) || "").match(/https:\/\/[a-z0-9]+\.supabase\.co/);
+      const url = (gesprochen && urls.includes(gesprochen[0]) ? gesprochen[0] : urls[0]) || null;
+      const paar = url ? js.match(new RegExp(url.replace(/[./]/g, "\\$&") + "[^}]{0,160}?(sb_publishable_[A-Za-z0-9_-]+)")) : null;
+      const cle = (paar && paar[1]) || (js.match(/sb_publishable_[A-Za-z0-9_-]+/) || [])[0] || null;
+      return { url, cle, bundle: src.split("/").pop() };
     });
     o.ok(!!(acces && acces.url && acces.cle),
       "l'adresse du projet et la clé publiable sont lues dans le bundle servi");

@@ -57,41 +57,33 @@ const fichiers = [];
 })(dist);
 const code = fichiers.map((f) => fs.readFileSync(f, "utf8")).join("\n");
 
-// 1) QUELLE BASE le build embarque-t-il ? (on lit ce qui est cuit, pas .env)
+// ------------------------------------------------------------
+//  10.09.2026 · UN SEUL BUILD, DEUX MONDES. Le bundle ne porte plus UNE base
+//  et UN marqueur cuits pour une cible : il porte les DEUX adresses et
+//  l'aiguillage par nom d'hôte (src/lib/umgebung.js), et le même `dist`
+//  part vers les deux Workers. Ce que le garde-fou vérifie désormais :
+//   1) les deux mondes attendus sont dans le bundle, et aucun autre ;
+//   2) l'aiguillage par hôte y est (sinon un hôte staging parlerait à la
+//      production, sans un mot).
+//  La cible ne sert plus qu'à nommer le Worker qu'on publie.
+// ------------------------------------------------------------
 const hotes = [...new Set([...code.matchAll(/([a-z0-9]{20})\.supabase\.co/g)].map((m) => m[0]))];
 if (!hotes.length)
   stop("Aucune URL Supabase trouvée dans dist/ — build incomplet ou cassé ?");
-if (hotes.length > 1)
-  stop(`Le build contient PLUSIEURS bases : ${hotes.join(", ")}\n`
-    + "Un build ne doit parler qu'à une seule. Recompiler proprement.");
+const fehlen = Object.entries(ATTENDU).filter(([, v]) => !hotes.includes(v.hote));
+if (fehlen.length)
+  stop("Le build ne porte pas les DEUX mondes — il manque : "
+    + fehlen.map(([k, v]) => `${k} (${v.hote})`).join(", ") + "\n"
+    + "Un seul build sert staging ET production : .env doit porter\n"
+    + "VITE_SUPABASE_URL_PRODUKTION / _KEY_PRODUKTION et VITE_SUPABASE_URL_STAGING / _KEY_STAGING.\n"
+    + "→ Recompiler : npm run build");
+const fremd = hotes.filter((h) => !Object.values(ATTENDU).some((v) => v.hote === h));
+if (fremd.length)
+  stop(`Le build parle à une base INCONNUE : ${fremd.join(", ")} — recompiler proprement.`);
+if (!code.includes("josan-cockpit.de") || !code.includes(".workers.dev"))
+  stop("L'aiguillage par nom d'hôte (src/lib/umgebung.js) est INTROUVABLE dans le bundle —\n"
+    + "sans lui, un hôte staging parlerait à la production. Recompiler.");
 
-const hote = hotes[0];
 const attendu = ATTENDU[CIBLE];
-if (hote !== attendu.hote) {
-  const autre = Object.entries(ATTENDU).find(([, v]) => v.hote === hote);
-  stop(`Le build compilé parle à   ${hote}\n`
-    + `mais on s'apprête à publier ${CIBLE} (${attendu.worker}),\n`
-    + `qui doit parler à           ${attendu.hote}\n\n`
-    + (autre ? `→ Ce build est celui de « ${autre[0]} ».\n` : "")
-    + `→ Recompiler : npm run build${CIBLE === "staging" ? ":staging" : ""}`);
-}
-
-// 2) Le marqueur d'environnement dit-il la même chose ?
-//    Le minifieur réécrit les chaînes en ACCENTS GRAVES — les chercher entre
-//    guillemets ne trouvait jamais rien, et l'avertissement se déclenchait à
-//    chaque fois. Un garde-fou qui crie toujours n'est plus lu : on accepte
-//    les trois écritures.
-const entoure = (v) => [`"${v}"`, `'${v}'`, "`" + v + "`"].some((f) => code.includes(f));
-if (!entoure(CIBLE))
-  stop(`Le build parle bien à ${hote}, mais le marqueur VITE_UMGEBUNG=« ${CIBLE} »\n`
-    + "est INTROUVABLE dans le bundle. Soit .env" + (CIBLE === "staging" ? ".staging" : "")
-    + " ne le porte pas,\nsoit le build est plus ancien que ce fichier. Recompiler.");
-
-// Et surtout : l'AUTRE marqueur ne doit pas s'y trouver.
-const autre = Object.keys(ATTENDU).find((k) => k !== CIBLE);
-if (entoure(autre))
-  stop(`Le bundle contient AUSSI le marqueur « ${autre} ».\n`
-    + "Deux environnements dans un même build — recompiler proprement.");
-
-console.log(`✓ Build vérifié : il parle à ${hote} — cohérent avec « ${CIBLE} » `
-  + `(${attendu.worker}).`);
+console.log(`✓ Build unique vérifié : il porte les deux mondes (${hotes.join(", ")}) et choisit par l'hôte`
+  + ` — publication « ${CIBLE} » (${attendu.worker}).`);

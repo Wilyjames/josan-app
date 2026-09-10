@@ -11,8 +11,9 @@ import { IST_STAGING, UMGEBUNG } from "./supabase.js";
 //  ou, bien pire, on essaie une manœuvre sur les vraies données.
 //
 //  Le badge reste visible sans prendre la place du header ni recouvrir ses
-//  boutons. En production, il n'existe pas du tout : le code est éliminé au
-//  build (IST_STAGING est une constante fausse, la branche disparaît).
+//  boutons. 10.09.2026 : IST_STAGING se décide à l'EXÉCUTION par l'hôte
+//  (lib/umgebung.js) — ce code vit dans l'unique build servi aux deux
+//  mondes, et la branche n'est prise que sur un hôte staging.
 // ------------------------------------------------------------
 if (IST_STAGING && typeof document !== "undefined") {
   const b = document.createElement("div");

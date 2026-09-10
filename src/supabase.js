@@ -1,6 +1,7 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
 import { createClient } from "@supabase/supabase-js";
+import { umgebungVonHost } from "./lib/umgebung.js";
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.js";
@@ -8,41 +9,53 @@ import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js";
 
-// Configuration par variables d'environnement (`.env` local, cuites au `npm run build`).
-// Valeurs par défaut = clé PUBLIABLE Supabase (conçue pour être exposée côté
-// navigateur ; les données sont protégées par les règles RLS). Elles servent
-// de repli quand l'hébergeur ne fournit pas les variables d'environnement,
-// pour que le déploiement fonctionne sans configuration supplémentaire.
-const envUrl = import.meta.env.VITE_SUPABASE_URL;
-const envKey = import.meta.env.VITE_SUPABASE_KEY;
-if (!envUrl || !envKey) {
-  console.warn("Fallback Supabase intégré utilisé — configurer les variables d'environnement (VITE_SUPABASE_URL / VITE_SUPABASE_KEY)");
-}
-const url = envUrl || "https://uvtruhrykxkvjutbzkup.supabase.co";
-const key = envKey || "sb_publishable_rNpfDvgme61xLb1KDhi6UQ_dastRMte";
-
 // ------------------------------------------------------------
-//  QUEL MONDE ? (08.08.2026, mise en service du staging)
+//  UN SEUL BUILD, DEUX MONDES (10.09.2026).
 //
-//  `VITE_UMGEBUNG` vaut "produktion" (.env) ou "staging" (.env.staging).
-//  On la LIT ici — sans quoi Vite ne l'inline pas et elle n'existe nulle
-//  part dans le build. C'est ce qui rend possibles deux choses :
-//    · le bandeau visible ci-dessous (l'œil sait où il est) ;
-//    · la seconde vérification de scripts/deploy-guard.mjs.
+//  Jusqu'ici l'adresse Supabase, la clé publiable et le marqueur
+//  VITE_UMGEBUNG étaient CUITS dans le bundle : le build staging et le build
+//  production différaient (4 fichiers sur 78 : renommages du minifieur, badge
+//  présent d'un seul côté), et rien ne prouvait qu'un test joué sur staging
+//  parlait du code de production. Désormais les deux mondes sont cuits
+//  ENSEMBLE et le choix se fait À L'EXÉCUTION, par le nom d'hôte
+//  (lib/umgebung.js) : le même `dist` part vers les deux Workers, et les
+//  78 fichiers servis sont identiques à l'octet — le hash `index-*.js`
+//  servi par josan-cockpit.de et par le Worker staging est LE MÊME.
 //
-//  LE PIÈGE QUE CELA FERME. Le repli codé en dur ci-dessus pointe sur la
-//  PRODUCTION. Si un build de staging partait sans ses variables, il
-//  parlerait aux vraies données sans que rien ne le dise. Ici, ce cas
-//  n'est plus silencieux : il hurle, et le garde-fou de déploiement voit
-//  alors deux bases dans le bundle et refuse de publier.
+//  Le garde-fou de déploiement (scripts/deploy-guard.mjs) vérifie que le
+//  bundle porte bien les DEUX adresses et l'aiguillage par hôte. Les clés
+//  sont PUBLIABLES (faites pour le navigateur ; RLS protège les données) :
+//  embarquer les deux n'expose rien de plus qu'avant. Un hôte staging sans
+//  son adresse ne retombe JAMAIS sur la production : il refuse de démarrer,
+//  en le disant.
+//
+//  Variables (.env, cuites au `npm run build`) : VITE_SUPABASE_URL_PRODUKTION,
+//  VITE_SUPABASE_KEY_PRODUKTION, VITE_SUPABASE_URL_STAGING,
+//  VITE_SUPABASE_KEY_STAGING. Les anciennes VITE_SUPABASE_URL / _KEY restent
+//  lues comme repli du monde de production ; le repli codé en dur ci-dessous
+//  est la clé publiable de production, comme depuis le premier jour.
 // ------------------------------------------------------------
-export const UMGEBUNG = import.meta.env.VITE_UMGEBUNG || "produktion";
+const WELTEN = {
+  produktion: {
+    url: import.meta.env.VITE_SUPABASE_URL_PRODUKTION || import.meta.env.VITE_SUPABASE_URL
+      || "https://uvtruhrykxkvjutbzkup.supabase.co",
+    key: import.meta.env.VITE_SUPABASE_KEY_PRODUKTION || import.meta.env.VITE_SUPABASE_KEY
+      || "sb_publishable_rNpfDvgme61xLb1KDhi6UQ_dastRMte",
+  },
+  staging: {
+    url: import.meta.env.VITE_SUPABASE_URL_STAGING || "",
+    key: import.meta.env.VITE_SUPABASE_KEY_STAGING || "",
+  },
+};
+export const UMGEBUNG = umgebungVonHost(typeof location !== "undefined" ? location.hostname : "",
+  { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG });
 export const IST_STAGING = UMGEBUNG !== "produktion";
-if (IST_STAGING && !envUrl)
-  console.error(`[${UMGEBUNG}] SANS VARIABLES D'ENVIRONNEMENT — le repli pointe sur la `
-    + "PRODUCTION. Recompiler avec .env.staging avant de publier.");
+const welt = WELTEN[UMGEBUNG] || WELTEN.produktion;
+if (IST_STAGING && (!welt.url || !welt.key))
+  throw new Error(`[${UMGEBUNG}] Adresse oder Schlüssel fehlen im Build `
+    + "(VITE_SUPABASE_URL_STAGING / VITE_SUPABASE_KEY_STAGING) — kein Rückfall auf die Produktion.");
 
-export const supabase = createClient(url, key);
+export const supabase = createClient(welt.url, welt.key);
 
 // ============================================================
 //  COLLISIONS ENTRE NAVIGATEURS — compare-and-swap sur la table unique.
@@ -144,7 +157,7 @@ try {
 // ------------------------------------------------------------
 export function sitzungOertlichSchliessen() {
   const magazin = (() => { try { return window.localStorage; } catch { return null; } })();
-  return sitzungMagazinLeeren(magazin, sitzungsSchluessel(url));
+  return sitzungMagazinLeeren(magazin, sitzungsSchluessel(welt.url));
 }
 
 window.storage = {
