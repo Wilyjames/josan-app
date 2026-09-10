@@ -179,7 +179,7 @@ describe("③ Planung VT10F · garde négative — un Urlaub/Krank approuvé fer
 //     (§5 NEGATIVE RIGHTS) — DOCUMENTÉ, PAS RÉPARÉ (§1 du CONTRAT)
 // ============================================================
 describe("④ Planung VT10F · défaut réel — writeWeek n'a AUCUNE garde de rôle", () => {
-  it.fails("VT10F-G1-003 : un mauvais acteur (Mitarbeiter/Sakra) ne devrait pas pouvoir réécrire le plan d'un tiers", async () => {
+  it("VT10F-G1-003 (réparé 10.09) : un mauvais acteur (Mitarbeiter/Sakra) ne peut pas réécrire le plan d'un tiers", async () => {
     const week = await planungRepository.readWeek(TAG);
     const intrus = { name: maParRolle("T01").name, drole: "mitarbeiter" };
     // Attendu : la porte refuse un acteur sans droit Planung. Constaté :

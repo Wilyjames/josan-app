@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 
 const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-const styles = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
+// 10.09.2026 : l'arbre de travail Windows porte des CRLF (core.autocrlf) ; le
+// bloc mobile se cherche sur des `\n` nus, on normalise avant de lire.
+const styles = readFileSync(new URL("../../../styles.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 const start = app.indexOf('{stornoMat.length>0&&(()=>{');
 const end = app.indexOf("{matVorschau&&", start);

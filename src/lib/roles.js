@@ -966,6 +966,18 @@ export function darfSchreiben(bereich, drole, overrides) {
   return schreibRollen(bereich, overrides).includes(drole);
 }
 
+// ------------------------------------------------------------
+//  10.09.2026 · VT10F-G1-003/004 — LA SURCHARGE DES STAMMDATEN, LISIBLE PAR
+//  LES PORTES. Les écrans reçoivent `schreibRechte` en prop ; un repository
+//  n'a pas de prop, et relire les Stammdaten à chaque écriture coûterait un
+//  aller réseau (`sGet` en mode équipe). App.jsx pose donc la surcharge ici
+//  dès que les Stammdaten changent — même recette que `setVerlaufAkteur`.
+//  Null = pas de surcharge : `darfSchreiben` retombe sur le standard.
+// ------------------------------------------------------------
+let SCHREIBRECHTE_AKTUELL = null;
+export function setSchreibRechteAktuell(o) { SCHREIBRECHTE_AKTUELL = o && typeof o === "object" ? o : null; }
+export function schreibRechteAktuell() { return SCHREIBRECHTE_AKTUELL; }
+
 /** Une surcharge est-elle acceptable ? (message d'erreur, ou null si OK)
  *
  *  03.09.2026, agents (banc rollen-schreibrechte-ohne-schirm, défaut ⑤) —

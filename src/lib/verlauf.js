@@ -43,9 +43,16 @@ const ARCHIV_MAX = 4000;    // ce qui sort de la fenêtre part aux archives — 
 //  où l'appelant ne le passe pas explicitement. Même recette que les
 //  sidecars setBestaetigungsTor/setDurchfuehrung (woche.js).
 // ------------------------------------------------------------
-let AKTEUR = null; // { name, rolle } | null (hors session)
+let AKTEUR = null; // { name, rolle, drole } | null (hors session)
+// 10.09.2026 · VT10F-G1-003/004 — L'ACTEUR PORTE AUSSI SON CODE DE PROFIL.
+// `rolle` est une étiquette libre (« Einsatzplanung », « master »…) que les
+// bancs et App.jsx remplissent chacun à leur façon ; `drole` est le CODE de
+// la matrice (roles.js), le seul sur lequel une porte peut juger un droit.
+// Sans lui, `alsAkteur({ name, drole })` perdait le profil en route et aucune
+// garde de repository ne pouvait lire QUI pousse la porte.
 export function setVerlaufAkteur(a) {
-  AKTEUR = a && (a.name || a.rolle) ? { name: a.name || "", rolle: a.rolle || "" } : null;
+  AKTEUR = a && (a.name || a.rolle || a.drole)
+    ? { name: a.name || "", rolle: a.rolle || "", drole: a.drole || "" } : null;
 }
 export function verlaufAkteur() { return AKTEUR; }
 

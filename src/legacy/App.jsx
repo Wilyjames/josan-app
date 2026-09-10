@@ -102,7 +102,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -767,10 +767,16 @@ export default function App({account,onSignOut}={}){
   // l'appelant ne le précise pas. Déconnexion → acteur effacé.
   useEffect(()=>{
     if(!session){setVerlaufAkteur(null);return;}
-    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter"});
+    // 10.09.2026 · VT10F-G1-003/004 : `drole` est le CODE que les portes jugent
+    // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
+    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter"});
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||"",
-      rolle:session.drole||"dispo"});
+      rolle:session.drole||"dispo",drole:session.drole||""});
   },[session,account,dispoProfiles]);
+  // 10.09.2026 · VT10F-G1-003/004 — la surcharge SCHREIBRECHTE des Stammdaten
+  // voyage jusqu'aux portes : elles jugent le même droit que l'écran, retrait
+  // compris, sans reconnexion.
+  useEffect(()=>{setSchreibRechteAktuell((data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);},[data]);
 
   // Accueil premium une fois par connexion (l'app se remonte à chaque login)
   useEffect(()=>{

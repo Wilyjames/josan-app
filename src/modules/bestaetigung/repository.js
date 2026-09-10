@@ -31,7 +31,8 @@ import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } 
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
 import { tt } from "../../i18n.js";
 
@@ -55,6 +56,32 @@ export const CONF_KEY = "state:conf";   // v1 — lecture seule ici
 export const CONF2_KEY = "state:conf2"; // extension tri-état (sidecar)
 export const RUECK_KEY = "state:warueck";         // retours WhatsApp erfasst (sidecar v2)
 export const FAELLE_KEY = "state:planungsfaelle"; // miroir KV de planungs_faelle (table P1)
+// ============================================================
+//  10.09.2026 · VT10F-G1-004 — LA FRONTIÈRE NEGATIVE RIGHTS DE LA RÉPONSE.
+//  `antwort()` ne lisait ni le profil ni l'identité de l'appelant : n'importe
+//  quel acteur pouvait répondre au nom de `name`, sans procuration. Règle :
+//   · un Mitarbeiter répond pour SA Schicht (même nom, `gleicherName`) ;
+//     pour un autre, il faut la Einsatzplanung, « stellvertretend » ;
+//   · un profil de disposition répond à la place d'un Mitarbeiter s'il a le
+//     domaine `bestaetigung` (master, chefin, einsatzleiter, surcharge des
+//     Stammdaten comprise) ;
+//   · sans acteur ou sans code de profil, la porte passe comme avant — le
+//     doute ne refuse jamais (cloche du MA en rejeu, bancs, machine).
+//  La garde est posée sur le repository EXTERNE, avant la RPC : un refus
+//  n'écrit ni en KV ni sur le serveur.
+// ============================================================
+function antwortRechtFehler(name) {
+  const a = verlaufAkteur();
+  const drole = a && a.drole ? String(a.drole).trim() : "";
+  if (!drole) return null;
+  if (drole === "mitarbeiter") {
+    if (!a.name || !name || gleicherName(a.name, name)) return null;
+    return `Nur die eigene Schicht: ${a.name} kann nicht für ${name} antworten — stellvertretend antwortet die Einsatzplanung`;
+  }
+  if (darfSchreiben("bestaetigung", drole, schreibRechteAktuell())) return null;
+  return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Bestätigungen (stellvertretend)“`;
+}
+
 export const ERINNER_KEY = "state:erinner";       // relances par TAG_Name (stufe = 1 + länge)
 
 export function bestaetigungBackend() {
@@ -271,6 +298,9 @@ const _bestaetigungRepositoryRoh = {
   /** Réponse unitaire du MA. 'tables' : RPC en plus (best-effort), le
    *  sidecar KV reste le modèle de lecture jusqu'au câblage P3. */
   async antwort(args) {
+    // VT10F-G1-004 — le droit AVANT le magasin, et avant la RPC.
+    const rf = antwortRechtFehler(args && args.name);
+    if (rf) throw new Error(rf);
     if (dualSchreiben())
       await (async () => {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
@@ -287,6 +317,9 @@ const _bestaetigungRepositoryRoh = {
 
   /** « Ganze Woche bestätigen » — uniquement offen/pendeln (comme la RPC). */
   async wocheBestaetigen(args) {
+    // VT10F-G1-004 — même garde que `antwort` : la semaine entière aussi.
+    const rf = antwortRechtFehler(args && args.name);
+    if (rf) throw new Error(rf);
     if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
     const n = await kv.wocheBestaetigen(args);

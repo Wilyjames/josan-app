@@ -112,7 +112,7 @@ describe("② Bestätigung VT10F · garde négative — 'abgelehnt' sans motif e
 //     (§5 NEGATIVE RIGHTS) — DOCUMENTÉ, PAS RÉPARÉ (§1 du CONTRAT)
 // ============================================================
 describe("③ Bestätigung VT10F · défaut réel — antwort() n'a AUCUNE garde de rôle", () => {
-  it.fails("VT10F-G1-004 : un tiers ne devrait pas pouvoir répondre à la place d'un autre Mitarbeiter", async () => {
+  it("VT10F-G1-004 (réparé 10.09) : un tiers ne peut pas répondre à la place d'un autre Mitarbeiter", async () => {
     const AUTRE = maParRolle("T02");
     // Attendu : seul T01 (ou une procuration explicite, `stellvertretend`)
     // peut répondre pour SA Schicht. Constaté : `antwort()` ne lit ni

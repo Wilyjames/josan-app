@@ -26,6 +26,8 @@ import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
 import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
+import { verlaufAkteur } from "../../lib/verlauf.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Flag de sélection du backend
@@ -402,6 +404,28 @@ function queueTablesWrite(tag, week) {
   return next;
 }
 
+// ============================================================
+//  10.09.2026 · VT10F-G1-003 — LA FRONTIÈRE NEGATIVE RIGHTS DU PLAN.
+//  §5 du contrat : « chaque chemin d'écriture important a ≥ 1 mauvais acteur,
+//  refusé À LA FRONTIÈRE REPOSITORY ». `writeWeek` n'en avait aucune : un
+//  Mitarbeiter/Sakra pouvait réécrire le plan d'un tiers. Même modèle que
+//  Fuhrpark (S45), Kraftstoff (S71) et Fahrgemeinschaft (G4-001) :
+//    LE DOUTE NE REFUSE JAMAIS — sans acteur ou sans code de profil (machine,
+//    rejeu d'outbox, cascade, bancs anciens), la porte passe comme avant.
+//    CE QUI EST REFUSÉ, C'EST UN PROFIL NOMMÉ que la matrice `plan` (avec la
+//    surcharge SCHREIBRECHTE des Stammdaten) ne laisse pas écrire.
+//  L'acteur vient du journal (`setVerlaufAkteur`, posé par App.jsx au login
+//  et par `alsAkteur` dans les bancs) — cette porte a cinq appelants dans
+//  App.jsx et la cascade Baustelle, aucun ne passe de rôle.
+// ============================================================
+function planRechtFehler() {
+  const a = verlaufAkteur();
+  const drole = a && a.drole ? String(a.drole).trim() : "";
+  if (!drole) return null;
+  if (darfSchreiben("plan", drole, schreibRechteAktuell())) return null;
+  return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
+}
+
 export const planungRepository = {
   /** Semaine dépliée (unpackWeek) ou null. */
   /** En 'tables', une semaine SANS Schicht n'a aucune ligne → rowsToWeek rend
@@ -416,6 +440,9 @@ export const planungRepository = {
   /** `week` est la semaine dépliée. 'kv' = comportement historique exact ;
    *  'dual' = KV (vérité) puis tables best-effort ; 'tables' = tables seules. */
   async writeWeek(tag, week) {
+    // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
+    const rf = planRechtFehler();
+    if (rf) throw new Error(rf);
     const backend = planungBackend();
     if (backend === "tables") {
       // ORDRE VOULU : le KV D'ABORD (il ne peut pas échouer côté droits) —
