@@ -178,6 +178,8 @@ export const AKTION_LABEL = {
   dokumenttyp_geloescht: "Dokumentart gelöscht",
   dokumenttyp_endgueltig_geloescht: "Dokumentart endgültig gelöscht",
   dokumenttyp_pflicht_geaendert: "Pflicht der Dokumentart geändert",
+  // 10.09.2026 — fusion des doublons du catalogue (repository.dokumentTypenDublettenZusammenfuehren).
+  dokumenttypen_dubletten_zusammengefuehrt: "Dokumentarten zusammengeführt (Dubletten)",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",
