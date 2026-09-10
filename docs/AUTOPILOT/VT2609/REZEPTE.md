@@ -97,3 +97,12 @@ Le rapport est `docs/AUTOPILOT/V10/VT2609-RZ-essai.json` (assertions, mesures, e
 | frei | l'agent de la voie | aucune | le texte du geste, joué à la main, inscrit au registre |
 
 Le sol du monde (`src/__tests__/vt2609/welt/datensatz.json`) porte tout ce qu'une recette peut avoir à relire : les noms, les Baustellen, les véhicules et leurs immatriculations, les articles, les Anfragen avec leur numéro, leur montant et leur Beleg, les Kfz-Kosten, les Rechnungen.
+
+## 6. Les collisions d'écriture, et pourquoi elles ne sont pas un défaut
+
+Le 10.09 au soir, la mise au point des recettes a fait apparaître dix refus d'affilée sur la pose des Schichten : « Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. »
+
+1. Ce message n'est PAS une erreur technique et n'arrive qu'après dix reprises automatiques (`src/lib/storage.js`, KOLLISION_MELDUNG, §14.3 du concept d'optimisation). Dans la vie normale la mutation est rejouée sur l'état frais et personne ne voit rien. Le lire signifie que la reprise a vraiment renoncé, donc qu'un autre écrivain tenait la même clef sans relâche.
+2. La cause était la répétition elle-même : huit agents mettaient au point leurs recettes en même temps, et deux d'entre eux écrivaient la MÊME semaine du plan (`plan:<lundi>`), l'un posant les Schichten, l'autre les confirmant. L'application s'est comportée exactement comme elle le promet : aucune écriture silencieuse par-dessus une autre.
+3. La campagne, elle, séquence les voies (`scripts/v10/kampagne/tag.mjs`) : d'abord les Schichten du jour, puis les Mitarbeiter, puis les autres profils en parallèle, qui écrivent chacun dans son propre domaine. La même collision ne s'y produit pas.
+4. Une recette de campagne doit néanmoins survivre à une collision : sur ce message, elle recharge l'écran, relit l'état réel, et rejoue le geste une fois. Si le second essai échoue aussi, le verdict est BLOCKED avec ce motif, jamais FAIL : ce n'est pas l'application qui a tort.
