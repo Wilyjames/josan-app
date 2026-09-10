@@ -210,12 +210,18 @@ async function fallAnlegen(page, ma, schicht, grund) {
     const setterSel = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
     setterSel.call(sel, ma);
     sel.dispatchEvent(new Event("change", { bubbles: true }));
-    const inputs = [...formKarte.querySelectorAll("input.inp")];
+    // 10.09.2026 : le formulaire porte UN champ Schicht (input) et le Grund
+    // est un <textarea> (04.09, regle 3 : « un motif est un texte, pas une
+    // ligne ») — l'ancien `inputs[1]` etait undefined : « Illegal invocation ».
+    const inputs = [...formKarte.querySelectorAll("input.inp")].filter((i) => i.type !== "date");
+    const ta = formKarte.querySelector("textarea.inp");
+    if (!inputs[0] || !ta) return false;
     const setterInp = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setterInp.call(inputs[0], schicht);
     inputs[0].dispatchEvent(new Event("input", { bubbles: true }));
-    setterInp.call(inputs[1], grund);
-    inputs[1].dispatchEvent(new Event("input", { bubbles: true }));
+    const setterTa = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
+    setterTa.call(ta, grund);
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
     return true;
   }, ma, schicht, grund);
 }

@@ -172,16 +172,19 @@ async function fallAnlegen(page, ma, schicht, grund) {
     if (!noms.includes(ma)) {
       return { ok: false, grund: `le témoin ${ma} ne figure pas dans la liste des Mitarbeiter — proposés : ${JSON.stringify(noms.slice(0, 12))}` };
     }
-    const inputs = [...formKarte.querySelectorAll("input.inp")];
-    if (inputs.length < 2) return { ok: false, grund: `le formulaire porte ${inputs.length} champ(s) texte au lieu de 2 (Schicht, Grund)` };
+    // 10.09.2026 : Schicht = <input>, Grund = <textarea> (04.09, regle 3).
+    const inputs = [...formKarte.querySelectorAll("input.inp")].filter((i) => i.type !== "date");
+    const ta = formKarte.querySelector("textarea.inp");
+    if (inputs.length < 1 || !ta) return { ok: false, grund: `le formulaire porte ${inputs.length} champ(s) texte et ${ta ? 1 : 0} textarea au lieu de Schicht (input) + Grund (textarea)` };
     const setterSel = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
     setterSel.call(sel, ma);
     sel.dispatchEvent(new Event("change", { bubbles: true }));
     const setterInp = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     setterInp.call(inputs[0], schicht);
     inputs[0].dispatchEvent(new Event("input", { bubbles: true }));
-    setterInp.call(inputs[1], grund);
-    inputs[1].dispatchEvent(new Event("input", { bubbles: true }));
+    const setterTa = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
+    setterTa.call(ta, grund);
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
     return { ok: sel.value === ma, grund: sel.value === ma ? "rempli" : `le <select> n'a pas retenu ${ma} (lu « ${sel.value} »)` };
   }, ma, schicht, grund);
 }

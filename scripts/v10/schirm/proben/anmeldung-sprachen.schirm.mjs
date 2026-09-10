@@ -335,8 +335,11 @@ export const probe = {
       // c'est la faute exacte que la ligne nue du garde global avait commise.
       // Mesure du 03.09 au matin sur ttFor : 0 des 7 lignes visibles reste
       // allemande, dans les cinq langues.
+      // 10.09.2026 : le badge du monde de test (« ⚠ STAGING · TEST », main.jsx)
+      // n'est pas une ligne de l'ecran de connexion — il est le meme dans
+      // toutes les langues, par construction, et ne se traduit pas.
       const lignes = (t) => sansNomsDeLangue(t).split("\n").map((x) => x.trim())
-        .filter((x) => x.length > 3 && /[A-Za-zÀ-ž]/.test(x) && !/Josan|Romuald/.test(x));
+        .filter((x) => x.length > 3 && /[A-Za-zÀ-ž]/.test(x) && !/Josan|Romuald/.test(x) && !/^⚠\s/.test(x));
       const restees = (t) => { const de = new Set(lignes(allemand)); return lignes(t).filter((x) => de.has(x)); };
       const deTotal = lignes(allemand).length;
       o.mesure("lignes_restees_allemandes", {

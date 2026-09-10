@@ -454,7 +454,13 @@ function Sec({n,t,sub,children,actions}){return(<section className="sec">
 function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v,onSpeichern,...props}){
   const extern=anzeigen(wert);const[text,setText]=useState(extern);
   useEffect(()=>setText(extern),[extern]);
-  const speichern=()=>{const neu=normalisieren(text);setText(anzeigen(neu));
+  // 10.09.2026 — la valeur se lit dans l'ÉVÉNEMENT, pas dans la fermeture :
+  // un `blur` qui suit la frappe dans la même microtâche (sondes d'écran,
+  // navigateur lent) voyait encore l'ancien `text` et n'enregistrait rien —
+  // « P-KETTE créé et nommé, relu après F5 » rouge sur staging, PATCH jamais
+  // parti. Le champ du DOM porte toujours la frappe la plus récente.
+  const speichern=(e)=>{const roh=e&&e.target&&typeof e.target.value==="string"?e.target.value:text;
+    const neu=normalisieren(roh);setText(anzeigen(neu));
     if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};
   return <input {...props} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
     onKeyDown={e=>{if(e.key==="Enter")e.currentTarget.blur();}}/>;
