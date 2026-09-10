@@ -790,8 +790,13 @@ export function RentabilitaetTab({ ctx, goto }) {
   // 0,00 + 0,00 + 0,42 + 5074,06 = 5074,48, pour des Kosten affichés à
   // 6194,48 € — 1120 € introuvables sur la ligne. Un tableau de coûts dont
   // les colonnes ne font pas le total ne se vérifie pas.
+  // 10.09.2026 (sonde vt10f-statistik-oracle) — la colonne disait « davon
+  // Pauschal », « dont » : or le moteur AJOUTE la Pauschal-Umlage aux Sonstige
+  // (logic.js : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal).
+  // Un lecteur qui additionnait les colonnes ne retombait pas sur les Kosten.
+  // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
   const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
-    tt("Material"), tt("Sonstige"), tt("davon Pauschal"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
+    tt("Material"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
   const summeRow = res.summe;
   const kpis = () => [
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
@@ -1025,7 +1030,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                   <th className="r">{tt("Erlös")}</th><th className="r">{tt("Lohn")}</th>
                   <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Material")}</th>
                   <th className="r">{tt("Sonstige")}</th>
-                  <th className="r">{tt("davon Pauschal")}</th><th className="r">{tt("Kosten")}</th>
+                  <th className="r">{tt("Pauschal-Umlage")}</th><th className="r">{tt("Kosten")}</th>
                   <th className="r">{tt("Gewinn")}</th><th className="r">{tt("Marge")}</th><th />
                 </tr></thead>
                 <tbody>
@@ -1038,7 +1043,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(r.kraftstoff)}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(r.sonstige)}</td>
-                      <td className="r tnum muted" data-lbl={tt("davon Pauschal")}>{eur(r.pauschalUmlage)}</td>
+                      <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
                       <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}</td>
                       <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
@@ -1062,7 +1067,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                       sont plus les siennes. */}
                   <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
                   <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
-                  <td className="r tnum muted" data-lbl={tt("davon Pauschal")}>{eur(res.summe.pauschalUmlage)}</td>
+                  <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}</b></td>
                   <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
                     <b>{eur(res.summe.gewinn)}</b></td>

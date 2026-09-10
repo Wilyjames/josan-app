@@ -69,7 +69,7 @@ describe("n°77 · les colonnes font le total, dans toutes les sorties", () => {
   it("③ l'ÉCRAN montre chaque composante", () => {
     const entete = (SRC.match(/<thead>[\s\S]*?<\/thead>/) || [""])[0];
     const fehlt = KOMPONENTEN.filter((k) => {
-      const wort = { pauschal: "davon Pauschal", lohn: "Lohn", kraftstoff: "Kraftstoff",
+      const wort = { pauschal: "Pauschal-Umlage", lohn: "Lohn", kraftstoff: "Kraftstoff",
         material: "Material", sonstige: "Sonstige" }[k];
       return !entete.includes(`tt("${wort}")`);
     });
@@ -78,7 +78,7 @@ describe("n°77 · les colonnes font le total, dans toutes les sorties", () => {
 
   it("④ le PDF / Excel premium aussi", () => {
     const kopf = (FICHIER.match(/const kopf = \[[\s\S]*?\];/) || [""])[0];
-    for (const wort of ["Lohn", "Kraftstoff", "Material", "Sonstige", "davon Pauschal"])
+    for (const wort of ["Lohn", "Kraftstoff", "Material", "Sonstige", "Pauschal-Umlage"])
       expect(kopf, `${wort} manque au gabarit premium`).toContain(`tt("${wort}")`);
   });
 

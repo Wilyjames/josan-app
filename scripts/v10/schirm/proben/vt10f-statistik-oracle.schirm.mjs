@@ -59,7 +59,12 @@ export const probe = {
       const sonst = col("Sonstige"), pausch = col("Pauschal");
       const L = { lohn: zahl(z[C.lohn]), ks: zahl(z[C.kraftstoff]), mat: zahl(z[C.material]), sonst: zahl(z[sonst]), pausch: zahl(z[pausch]), kosten: zahl(z[C.kosten]), gewinn: zahl(z[C.gewinn]), erloes: zahl(z[C.erloes]) };
       o.mesure(`arithmetik_${key}`, { ...L, oracle: { kosten: S.kosten, gewinn: S.gewinn, sonstige: S.sonstige } });
-      o.ok(gleich(L.lohn + L.ks + L.mat + L.sonst, L.kosten, 0.02), `${name} : Kosten = Lohn + Kraftstoff + Material + Sonstige à l'écran (${L.kosten})`);
+      // Le moteur (statistik/logic.js) : Kosten = Lohn + Kraftstoff + Material
+      // + Sonstige + Pauschal-Umlage — la Pauschal s'AJOUTE aux Sonstige. La
+      // colonne disait « davon Pauschal » (« dont »), et les colonnes ne
+      // s'additionnaient plus : trouvé par cette sonde le 10.09.2026.
+      o.ok(gleich(L.lohn + L.ks + L.mat + L.sonst + (L.pausch || 0), L.kosten, 0.02), `${name} : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (${L.kosten})`);
+      o.ok(!/davon/i.test(t.kopf[pausch] || ""), `la colonne de la Pauschal ne dit plus « davon » (lu « ${t.kopf[pausch]} »)`);
       o.ok(gleich(L.erloes - L.kosten, L.gewinn, 0.02), `${name} : Gewinn = Erlös − Kosten à l'écran (${L.gewinn})`);
     }
     const summe = t.zeilen.find((r) => /summe|gesamt|total/i.test(r[0] || "")) || null;

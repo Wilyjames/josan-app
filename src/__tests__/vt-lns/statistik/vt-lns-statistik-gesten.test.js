@@ -559,7 +559,7 @@ describe("§16 · Export — les totaux du fichier sont ceux de l'écran", () =>
         tabelleBlock({
           titel: "RENTABILITÄT JE BAUSTELLE",
           kopf: ["Baustelle", "Kunde", "Erlös", "Lohn", "Kraftstoff", "Material",
-            "Sonstige", "davon Pauschal", "Kosten", "Gewinn", "Marge %"],
+            "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge %"],
           zeilen: W.rent.zeilen.map((r) => [r.baustelle, r.kunde, r.erloes, r.lohn,
             r.kraftstoff, r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge]),
           summe: ["Summe", "", W.rent.summe.erloes, W.rent.summe.lohn, W.rent.summe.kraftstoff,
@@ -960,7 +960,7 @@ describe("BEFUNDE — ce que les exports ont mis au jour", () => {
     // document se construit, le moteur PDF le rend, et le décalage ne se voit
     // qu'à l'œil, sur la feuille imprimée.
     const kopf = ["Baustelle", "Kunde", "Erlös", "Lohn", "Kraftstoff", "Material",
-      "Sonstige", "davon Pauschal", "Kosten", "Gewinn", "Marge %"];
+      "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge %"];
     const zeilen = W.rent.zeilen.map((r) => [r.baustelle, r.kunde, r.erloes, r.lohn,
       r.kraftstoff, r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge]);
     // Le pied tel que l'écran le compose aujourd'hui — Material manque.
