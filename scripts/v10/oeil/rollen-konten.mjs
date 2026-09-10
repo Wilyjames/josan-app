@@ -167,10 +167,25 @@ export const ALLE_ROLLEN = [...ROLLEN, ...ROLLEN_Q13];
 //  Il porte le MEME mot de passe que les comptes de role (un seul coffre,
 //  jamais deux secrets a tenir).
 // ============================================================
-export const MITARBEITER_KONTEN = [
+export const MITARBEITER_KONTEN_BASIS = [
   { mail: "p-rolle-mitarbeiter@josan-test.invalid", mitarbeiterId: "w3a8s42",
     was: "Mitarbeiter de test (q26) — temoin P-R01-VOLLZEIT" },
 ];
+// ============================================================
+//  10.09.2026 — LES QUINZE MITARBEITER DU CAHIER COMPLET (VT2609).
+//  `--vt2609` ajoute un compte par homme du sol src/__tests__/vt2609/welt/
+//  datensatz.json (ids m01…m15, tels que le semis les pose dans les
+//  Stammdaten du staging). Même coffre, même mot de passe, même profil
+//  Mitarbeiter (role mitarbeiter, drole null, mitarbeiter_id = l'id du sol).
+//  Ces comptes partent au cleanup de la campagne (cahier, bloc BG, étape 7).
+// ============================================================
+export const VT2609_KONTEN = Array.from({ length: 15 }, (_, i) => {
+  const nr = String(i + 1).padStart(2, "0");
+  return { mail: `p-vt2609-m${nr}@josan-test.invalid`, mitarbeiterId: `m${nr}`,
+    was: `VT2609 M${nr} — Mitarbeiter du cahier complet` };
+});
+export const MIT_VT2609 = process.argv.includes("--vt2609");
+export const MITARBEITER_KONTEN = MIT_VT2609 ? [...MITARBEITER_KONTEN_BASIS, ...VT2609_KONTEN] : MITARBEITER_KONTEN_BASIS;
 
 // ============================================================
 //  LE PROFIL POSE, ET LE MANQUE NOMME (03.09 — reparation de q26).
