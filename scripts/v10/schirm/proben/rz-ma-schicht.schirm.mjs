@@ -149,10 +149,20 @@ function lireCarte(page, baustelle, von, tag) {
  *  (« ✓ », « 🚗 », « 🟢 », « 🏁 » — jamais un mot, traduit selon la langue
  *  du Mitarbeiter) et clique dessus. Rend { ok:false, grund } si la
  *  carte, la zone ou le bouton manquent, ou si le bouton est désactivé. */
-function cliquerDansCarte(page, baustelle, von, zone, pictogramme) {
-  return page.evaluate(({ baustelle, von, zone, pictogramme }) => {
+function cliquerDansCarte(page, baustelle, von, zone, pictogramme, tag) {
+  return page.evaluate(({ baustelle, von, zone, pictogramme, tag }) => {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".mcard")];
+    // 11.09.2026 — MÊME RÈGLE QUE LA LECTURE : le clic se fait DANS LE JOUR du
+    // geste. La lecture avait reçu cette correction, le clic non : il visait la
+    // première carte du même chantier de la semaine, souvent déjà confirmée,
+    // et rendait « bouton ✓ absent » alors que la bonne carte l'offrait.
+    const quantieme = String(tag || "").slice(8, 10).replace(/^0/, "");
+    const jours = [...document.querySelectorAll(".mday")];
+    const jour = jours.find((j) => {
+      const q = j.querySelector(".mday-date b");
+      return q && String(q.textContent || "").trim().replace(/^0/, "") === quantieme;
+    }) || jours.find((j) => j.classList.contains("today")) || document;
+    const cartes = [...jour.querySelectorAll(".mcard")];
     const cible = cartes.find((k) => {
       const b = k.querySelector(".mc-t b"); const t = k.querySelector(".mc-time");
       return b && t && n(b.textContent).includes(baustelle) && n(t.textContent).includes(von);
@@ -167,7 +177,7 @@ function cliquerDansCarte(page, baustelle, von, zone, pictogramme) {
     bouton.scrollIntoView({ block: "center" });
     bouton.click();
     return { ok: true, texte: n(bouton.innerText) };
-  }, { baustelle, von, zone, pictogramme });
+  }, { baustelle, von, zone, pictogramme, tag });
 }
 
 /** La pastille de Bestätigung dit « bestätigt » par son pictogramme
@@ -278,18 +288,18 @@ export const probe = {
         const dejaBestaetigt = estBestaetigt(avant.bst_pill);
         const clicBst = dejaBestaetigt
           ? { ok: true, texte: "déjà bestätigt (rejeu)" }
-          : await cliquerDansCarte(page, baustelle, von, "bst", "✓");
+          : await cliquerDansCarte(page, baustelle, von, "bst", "✓", g.tag);
         o.ok(clicBst.ok, `${g.id} · Bestätigung${dejaBestaetigt ? " déjà acquise avant ce geste" : " : clic posé"}${clicBst.ok ? "" : " — " + clicBst.grund}`);
-        const apresBst = dejaBestaetigt ? avant : await lireCarteAttendue(page, baustelle, von, (l) => estBestaetigt(l.bst_pill));
+        const apresBst = dejaBestaetigt ? avant : await lireCarteAttendue(page, baustelle, von, (l) => estBestaetigt(l.bst_pill), 6000, 500, g.tag);
         const bstOk = estBestaetigt(apresBst.bst_pill);
         o.ok(bstOk, `${g.id} · la Schicht relit « ✓ bestätigt » (pastille lue : « ${apresBst.bst_pill} »)`);
 
         // (2) Le Check-in à l'heure von (unterwegs puis vor Ort, si présents).
         await uhrSetzen(page, berlin(g.tag, von));
         await warten(400);
-        const clicUnterwegs = await cliquerDansCarte(page, baustelle, von, "anw", "🚗");
+        const clicUnterwegs = await cliquerDansCarte(page, baustelle, von, "anw", "🚗", g.tag);
         if (clicUnterwegs.ok) await warten(1000);
-        const clicVorOrt = await cliquerDansCarte(page, baustelle, von, "anw", "🟢");
+        const clicVorOrt = await cliquerDansCarte(page, baustelle, von, "anw", "🟢", g.tag);
         if (clicVorOrt.ok) await warten(1000);
         const apresCheckin = await lireCarte(page, baustelle, von, g.tag);
         const checkinJoue = clicUnterwegs.ok || clicVorOrt.ok;
@@ -299,9 +309,9 @@ export const probe = {
         // (3) Le Feierabend à l'heure bis.
         await uhrSetzen(page, berlin(g.tag, bis));
         await warten(400);
-        const clicFeierabend = await cliquerDansCarte(page, baustelle, von, "anw", "🏁");
+        const clicFeierabend = await cliquerDansCarte(page, baustelle, von, "anw", "🏁", g.tag);
         const feierabendPredicat = (l) => (l.anw_boutons || []).some((b) => b.texte.startsWith("🏁") && b.on);
-        const apresFeierabend = await lireCarteAttendue(page, baustelle, von, feierabendPredicat);
+        const apresFeierabend = await lireCarteAttendue(page, baustelle, von, feierabendPredicat, 6000, 500, g.tag);
         const feierabendOk = feierabendPredicat(apresFeierabend);
         o.ok(feierabendOk, `${g.id} · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : ${JSON.stringify(apresFeierabend.anw_boutons)})`);
         await capture(page, `${maId}-feierabend`);
