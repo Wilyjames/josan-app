@@ -1,0 +1,106 @@
+// ============================================================
+//  VT2609 · LES PROFILS DE LA CAMPAGNE — un profil Chrome par compte de
+//  test, connecté une fois sur le staging, réutilisé sans mot de passe par
+//  chaque geste (`schirm.mjs --profil <chemin>`).
+//
+//  Comptes : les quatorze rôles p-rolle-* et les quinze Mitarbeiter
+//  p-vt2609-m01…m15 (rollen-konten.mjs). Le mot de passe partagé est lu
+//  au coffre DPAPI (%USERPROFILE%\JosanV10\rollen-konten.credential.xml)
+//  dans la mémoire du processus et tapé dans le champ : il ne sort jamais
+//  sur une sortie, un fichier ou un rapport.
+//
+//    node scripts/v10/oeil/vt2609-profile.mjs [--nur m03,lohn] [--url <staging>]
+//  Sortie : une ligne par compte, OK ou ECHEC avec le motif lisible.
+// ============================================================
+import puppeteer from "puppeteer-core";
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+import { homedir } from "node:os";
+import { pathToFileURL } from "node:url";
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { chromePfad } from "../gemeinsam.mjs";
+import { ALLE_ROLLEN, VT2609_KONTEN } from "./rollen-konten.mjs";
+
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
+const BASE = arg("--url", "https://josan-app-staging.josan-cockpit.workers.dev");
+const NUR = (arg("--nur", "") || "").split(",").map((x) => x.trim()).filter(Boolean);
+const WURZEL = join(homedir(), "JosanV10");
+const COFFRE = join(WURZEL, "rollen-konten.credential.xml");
+
+export const profilPfadVt2609 = (kurz) => join(WURZEL, `profil-vt2609-${kurz}`);
+export const KONTEN = [
+  ...ALLE_ROLLEN.map((r) => ({ kurz: r.drole, mail: r.mail, art: "rolle" })),
+  ...VT2609_KONTEN.map((m) => ({ kurz: m.mitarbeiterId, mail: m.mail, art: "mitarbeiter" })),
+];
+
+function geheimnisLesen() {
+  if (!existsSync(COFFRE)) throw new Error(`coffre absent (${COFFRE}) : rollen-konten.mjs --staging le pose`);
+  const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
+    $c = Import-Clixml '${COFFRE}'
+    $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($c.Password)
+    try { [Console]::Out.Write([Runtime.InteropServices.Marshal]::PtrToStringBSTR($b)) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }`], { encoding: "utf8", windowsHide: true });
+  if (!pw.trim()) throw new Error("coffre vide");
+  return pw.trim();
+}
+
+const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+async function etat(page) {
+  return page.evaluate(() => {
+    const t = (document.body && document.body.innerText) || "";
+    return {
+      formular: !!document.querySelector("form input[type=password]"),
+      abgelaufen: t.indexOf("Sitzung ist abgelaufen") >= 0,
+      keineRolle: t.indexOf("keiner Rolle zugeordnet") >= 0,
+      profilwahl: t.indexOf("Profil wählen") >= 0,
+      fehler: (document.querySelector(".jg-err, [role=alert]") || {}).innerText || "",
+      text: t.replace(/\s+/g, " ").slice(0, 160),
+    };
+  });
+}
+
+async function anmelden(konto, pw) {
+  const pfad = profilPfadVt2609(konto.kurz);
+  mkdirSync(pfad, { recursive: true });
+  const t0 = Date.now();
+  const nav = await puppeteer.launch({ executablePath: chromePfad(), headless: true, userDataDir: pfad, args: ["--no-first-run", "--window-size=1400,900"] });
+  try {
+    const page = await nav.newPage();
+    page.setDefaultNavigationTimeout(60000);
+    await page.goto(BASE, { waitUntil: "domcontentloaded" });
+    let e = null;
+    for (let i = 0; i < 40; i++) { await warten(500); e = await etat(page); if (e.formular || (!e.formular && e.text.length > 40 && i > 6)) break; }
+    if (!e.formular) {
+      // déjà connecté (profil réutilisé) : on relit seulement.
+      return { ok: !e.abgelaufen && !e.keineRolle, grund: `session déjà ouverte (${e.text.slice(0, 60)})`, s: (Date.now() - t0) / 1000 };
+    }
+    await page.click("form input[type=email]", { clickCount: 3 });
+    await page.type("form input[type=email]", konto.mail, { delay: 5 });
+    await page.click("form input[type=password]", { clickCount: 3 });
+    await page.type("form input[type=password]", pw, { delay: 5 });
+    await page.click("form button[type=submit]");
+    let apres = null;
+    for (let i = 0; i < 90; i++) { await warten(500); apres = await etat(page); if (!apres.formular || apres.fehler) break; }
+    if (apres.formular) return { ok: false, grund: `formulaire toujours là après 45 s${apres.fehler ? " : " + apres.fehler.slice(0, 100) : ""}`, s: (Date.now() - t0) / 1000 };
+    if (apres.keineRolle) return { ok: false, grund: "compte sans rôle (profiles)", s: (Date.now() - t0) / 1000 };
+    await warten(2500);
+    const fin = await etat(page);
+    writeFileSync(join(pfad, "JOSAN-VT2609.json"), JSON.stringify({ konto: konto.mail, kurz: konto.kurz, art: konto.art, url: BASE, angemeldet_am: new Date().toISOString() }, null, 1));
+    return { ok: !fin.abgelaufen, grund: fin.profilwahl ? "connecté, porte « Profil wählen »" : `connecté (${fin.text.slice(0, 50)})`, s: (Date.now() - t0) / 1000 };
+  } finally { await nav.close(); }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const pw = geheimnisLesen();
+  const liste = KONTEN.filter((k) => !NUR.length || NUR.includes(k.kurz));
+  let ok = 0;
+  for (const k of liste) {
+    let r;
+    try { r = await anmelden(k, pw); } catch (e) { r = { ok: false, grund: String((e && e.message) || e).slice(0, 120), s: 0 }; }
+    if (r.ok) ok++;
+    console.log(`${r.ok ? "OK    " : "ECHEC "} ${k.kurz.padEnd(16)} ${k.mail.padEnd(40)} ${r.s.toFixed(1).padStart(5)} s  ${r.grund}`);
+    await warten(15000);
+  }
+  console.log(`${ok}/${liste.length} profils connectés sous ${WURZEL}`);
+  process.exit(ok === liste.length ? 0 : 1);
+}

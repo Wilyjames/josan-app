@@ -1,0 +1,203 @@
+// ============================================================
+//  VT2609 · LE JOUEUR DE JOURNÉE (11.09.2026, temps compressé).
+//
+//  Lit le Drehbuch (docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json), classe
+//  chaque geste d'un jour et d'un profil dans une FAMILLE, et joue chaque
+//  famille par sa recette (scripts/v10/schirm/proben/rz-<famille>.schirm.mjs)
+//  sous le profil Chrome du compte qui pose le geste, avec l'horloge de test
+//  au jour du geste. Un geste sans recette (« frei ») est laissé à l'agent
+//  de la voie, qui le joue à la main et l'inscrit au registre.
+//
+//    node scripts/v10/kampagne/spielen.mjs --tag 2026-09-24 --profil einsatzleiter [--familie schicht] [--nur 0,1,2] [--trocken]
+//    node scripts/v10/kampagne/spielen.mjs --tag 2026-09-24 --liste            (classement seul, rien n'est joué)
+//
+//  Registre : docs/AUTOPILOT/VT2609/BEWEIS-<tag>.jsonl, une ligne par pas.
+// ============================================================
+import { readFileSync, appendFileSync, mkdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
+import { homedir } from "node:os";
+
+const REPO = "C:/Users/wilfr/josan-app";
+const DREHBUCH = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json", "utf8"));
+const REGISTRE = REPO + "/docs/AUTOPILOT/VT2609";
+const URL = process.env.JOSAN_V10_URL || "https://josan-app-staging.josan-cockpit.workers.dev";
+const PROFILE = join(homedir(), "JosanV10");
+
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
+const drapeau = (n) => process.argv.includes(n);
+const TAG = arg("--tag", "");
+const PROFIL = arg("--profil", "");
+const FAMILIE = arg("--familie", "");
+const NUR = (arg("--nur", "") || "").split(",").map((x) => x.trim()).filter(Boolean).map(Number);
+const TROCKEN = drapeau("--trocken");
+const LISTE = drapeau("--liste");
+
+const zahl = (t) => Number(String(t).replace(/[ .]/g, "").replace(",", "."));
+
+/** LE CLASSEMENT : profil + motif du texte → famille et pas (profil joueur, recette, paramètres).
+ *  Le profil joueur `mNN` est le Mitarbeiter du geste (profil Chrome profil-vt2609-mNN). */
+export const FAMILIEN = [
+  { profil: "einsatzleiter", re: /^Schicht (M\d\d) · (VT2609-B\d\d) [^·]+ · ([^·]+) · (\d\d:\d\d)-(\d\d:\d\d)/, familie: "schicht",
+    pas: (g, m) => [{ profil: "einsatzleiter", rezept: "rz-el-schicht", params: { maId: m[1].toLowerCase(), baustelle: m[2].slice(7), code: m[3].trim(), von: m[4], bis: m[5], sonntag: /SONNTAG/.test(g.text), samstag: /Samstag/.test(g.text), buero: /Büro am Vormittag/.test(g.text), nacht: /Nacht|NACHT/.test(g.text) } }] },
+  // À l'écran, l'Anfrage est le stepper du MITARBEITER (KraftstoffAnfrage.jsx, 5 étapes) :
+  // le Drehbuch la range sous l'Einsatzleitung, le joueur est le Mitarbeiter.
+  { profil: "einsatzleiter", re: /^Kraftstoff-Anfrage nr (\d+) pour (M\d\d), (VT2609-B\d\d)[^,]*, ([\d ]+) €/, familie: "ks-anfrage",
+    pas: (g, m) => [{ profil: m[2].toLowerCase(), rezept: "rz-ma-kraftstoff-anfrage", params: { nr: Number(m[1]), maId: m[2].toLowerCase(), baustelle: m[3].slice(7), betrag: zahl(m[4]), fall: g.text.split("·").slice(-1)[0].trim() } }] },
+  { profil: "mitarbeiter", re: /^(M\d\d) confirme sa Schicht \((B\d\d) (\d\d:\d\d)-(\d\d:\d\d)\)/, familie: "ma-tag",
+    pas: (g, m) => [
+      { profil: m[1].toLowerCase(), rezept: "rz-ma-schicht", params: { maId: m[1].toLowerCase(), baustelle: m[2], von: m[3], bis: m[4] } },
+      { profil: "einsatzleiter", rezept: "rz-el-durchfuehrung", params: { maId: m[1].toLowerCase(), baustelle: m[2], von: m[3], bis: m[4] } },
+    ] },
+  { profil: "mitarbeiter", re: /^(M\d\d) dépose le Tankbeleg de l'Anfrage nr (\d+) : ([\d ]+) €/, familie: "ma-tankbeleg",
+    pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-tankbeleg", params: { maId: m[1].toLowerCase(), nr: Number(m[2]), betrag: zahl(m[3]) } }] },
+  { profil: "mitarbeiter", re: /^(M\d\d) : Krankmeldung \(AU\) du (\d\d\.\d\d\.)/, familie: "ma-antrag",
+    pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-antrag", params: { maId: m[1].toLowerCase(), art: "krank", datum: m[2] } }] },
+  { profil: "mitarbeiter", re: /^(M\d\d) : Urlaubsantrag du (\d\d\.\d\d\.)/, familie: "ma-antrag",
+    pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-antrag", params: { maId: m[1].toLowerCase(), art: "urlaub", datum: m[2] } }] },
+  { profil: "mitarbeiter", re: /^(M\d\d) : Sicherheitsunterweisung \(UP\) du (\d\d\.\d\d\.)/, familie: "ma-antrag",
+    pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-antrag", params: { maId: m[1].toLowerCase(), art: "up", datum: m[2] } }] },
+  { profil: "mitarbeiter", re: /^(M\d\d) demande un Vorschuss de ([\d ]+) €/, familie: "ma-vorschuss",
+    pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-vorschuss", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]) } }] },
+  { profil: "mitarbeiter", re: /^(M\d\d) rend (\d+) × (VT2609 [^(]+?) \((B\d\d)\)(.*)$/, familie: "ma-rueckgabe",
+    pas: (g, m) => [
+      { profil: m[1].toLowerCase(), rezept: "rz-ma-rueckgabe", params: { maId: m[1].toLowerCase(), menge: Number(m[2]), artikel: m[3].trim(), baustelle: m[4], defekt: /DEFEKT/.test(m[5]) } },
+      { profil: "material", rezept: "rz-mat-rueckgabe-annehmen", params: { maId: m[1].toLowerCase(), menge: Number(m[2]), artikel: m[3].trim(), baustelle: m[4], defekt: /DEFEKT/.test(m[5]) } },
+    ] },
+  { profil: "gf", re: /^Krankmeldung \(AU\) de (M\d\d) : décision genehmigt/, familie: "gf-antrag",
+    pas: (g, m) => [{ profil: "chefin", rezept: "rz-gf-antrag", params: { maId: m[1].toLowerCase(), art: "krank" } }] },
+  { profil: "gf", re: /^Urlaubsantrag de (M\d\d) : décision genehmigt/, familie: "gf-antrag",
+    pas: (g, m) => [{ profil: "chefin", rezept: "rz-gf-antrag", params: { maId: m[1].toLowerCase(), art: "urlaub" } }] },
+  { profil: "gf", re: /^Vorschuss de (M\d\d) \(([\d ]+) €\) genehmigt/, familie: "gf-vorschuss",
+    pas: (g, m) => [{ profil: "chefin", rezept: "rz-gf-vorschuss", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]) } }] },
+  { profil: "lohn", re: /^Bürotag (M\d\d) (\d\d:\d\d)-(\d\d:\d\d)/, familie: "lohn-buero",
+    pas: (g, m) => [{ profil: "lohn", rezept: "rz-lohn-buero", params: { maId: m[1].toLowerCase(), von: m[2], bis: m[3] } }] },
+  { profil: "lohn", re: /^Vorschuss de (M\d\d) \(([\d ]+) €\) retenu sur (\d{4}-\d\d)/, familie: "lohn-vorschuss",
+    pas: (g, m) => [{ profil: "lohn", rezept: "rz-lohn-vorschuss", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]), monat: m[3] } }] },
+  { profil: "verwaltung", re: /^Schulung de (M\d\d) enregistrée \(([\d,]+) h\)/, familie: "vw-schulung",
+    pas: (g, m) => [{ profil: "verwaltung", rezept: "rz-vw-schulung", params: { maId: m[1].toLowerCase(), stunden: Number(m[2].replace(",", ".")) } }] },
+  { profil: "material", re: /^Ausgabe par QR : (\d+) × (VT2609 .+?) → (VT2609-B\d\d) [^,]+, destinataire (M\d\d)/, familie: "mat-ausgabe",
+    pas: (g, m) => [{ profil: "material", rezept: "rz-mat-ausgabe", params: { menge: Number(m[1]), artikel: m[2].trim(), baustelle: m[3].slice(7), maId: m[4].toLowerCase() } }] },
+  { profil: "material", re: /^Verlust : (\d+) × (VT2609 .+?) sur (VT2609-B\d\d)[^,]*, porteur (M\d\d)/, familie: "mat-verlust",
+    pas: (g, m) => [{ profil: "material", rezept: "rz-mat-verlust", params: { menge: Number(m[1]), artikel: m[2].trim(), baustelle: m[3].slice(7), maId: m[4].toLowerCase() } }] },
+  { profil: "kraftstoff", re: /^Anfrage nr (\d+) libérée : ([\d ]+) €/, familie: "ks-freigabe",
+    pas: (g, m) => [{ profil: "kraftstoff", rezept: "rz-ks-freigabe", params: { nr: Number(m[1]), betrag: zahl(m[2]) } }] },
+  { profil: "kraftstoff", re: /^Beleg nr (\d+) contrôlé : ([\d ]+) €(?: \(différence ([\d ]+) €\))?/, familie: "ks-beleg",
+    pas: (g, m) => [{ profil: "kraftstoff", rezept: "rz-ks-beleg-pruefen", params: { nr: Number(m[1]), betrag: zahl(m[2]), differenz: m[3] ? zahl(m[3]) : 0 } }] },
+  { profil: "kraftstoff", re: /^Lohnabzug proposé pour (M\d\d) : ([\d ]+) €/, familie: "ks-lohnabzug",
+    pas: (g, m) => [
+      { profil: "kraftstoff", rezept: "rz-ks-lohnabzug", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]) } },
+      { profil: "lohn", rezept: "rz-lohn-lohnabzug-bestaetigen", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]) } },
+    ] },
+  { profil: "kraftstoff", re: /^Rückzahlung demandée à (M\d\d) : ([\d ]+) €/, familie: "ks-rueckzahlung",
+    pas: (g, m) => [{ profil: "kraftstoff", rezept: "rz-ks-rueckzahlung", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]) } }] },
+  { profil: "kraftstoff", re: /^Anfrage nr (\d+) REFUSÉE : (.+)$/, familie: "ks-ablehnen",
+    pas: (g, m) => [{ profil: "kraftstoff", rezept: "rz-ks-ablehnen", params: { nr: Number(m[1]), grund: m[2].trim() } }] },
+  { profil: "fuhrpark", re: /^Kfz-Kosten (\S+) · (\S+ \S+) · (.+?) · ([\d ]+) €/, familie: "fp-kfzkosten",
+    pas: (g, m) => [{ profil: "fuhrpark", rezept: "rz-fp-kfzkosten", params: { kategorie: m[1], kennzeichen: m[2], bezeichnung: m[3].trim(), betrag: zahl(m[4]) } }] },
+  { profil: "fuhrpark", re: /^Ereignis (\S+) · (\S+ \S+) ([^·]+) · (.+?) · ([\d ]+) €/, familie: "fp-ereignis",
+    pas: (g, m) => [{ profil: "fuhrpark", rezept: "rz-fp-ereignis", params: { art: m[1], kennzeichen: m[2], fahrzeug: m[3].trim(), text: m[4].trim(), betrag: zahl(m[5]) } }] },
+  { profil: "lnb", re: /^Rechnung (RE-\S+) \(([\d ]+) €\) rattachée à (VT2609-B\d\d)/, familie: "lnb-rechnung",
+    pas: (g, m) => [{ profil: "lnb", rezept: "rz-lnb-rechnung", params: { nummer: m[1], betrag: zahl(m[2]), baustelle: m[3].slice(7), nachtrag: /Nachtrag/.test(g.text) } }] },
+];
+
+/** Classe un geste ; rend { familie, pas[] } ou { familie: "frei", pas: [] }. */
+export function klassifizieren(profil, g) {
+  for (const f of FAMILIEN) {
+    if (f.profil !== profil) continue;
+    const m = String(g.text).match(f.re);
+    if (m) return { familie: f.familie, pas: f.pas(g, m) };
+  }
+  return { familie: "frei", pas: [] };
+}
+
+export function gestenDesTages(tag, profil = null) {
+  const t = DREHBUCH.tage.find((x) => x.datum === tag);
+  if (!t) throw new Error(`jour ${tag} absent du Drehbuch`);
+  const out = [];
+  for (const [prof, gs] of Object.entries(t.profile)) {
+    if (profil && prof !== profil) continue;
+    gs.forEach((g, i) => out.push({ id: `${tag}|${prof}|${i}`, tag, profil: prof, index: i, text: g.text, ref: g.ref, ...klassifizieren(prof, g) }));
+  }
+  return out;
+}
+
+export const profilPfad = (kurz) => join(PROFILE, `profil-vt2609-${kurz}`);
+
+/** Joue une recette pour une liste de gestes (même profil joueur, même recette). */
+export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
+  const rapport = `VT2609-RZ-${profil}.json`;
+  const env = {
+    ...process.env, JOSAN_V10_KAMPAGNE: "1", JOSAN_V10_UHR: uhr || `${tag}T06:00:00+02:00`,
+    JOSAN_V10_GESTEN: JSON.stringify(gesten), JOSAN_V10_SCHIRM_RAPPORT: rapport,
+  };
+  const t0 = Date.now();
+  const r = spawnSync(process.execPath, [REPO + "/scripts/v10/schirm/schirm.mjs", "--url", URL, "--profil", profilPfad(profil), "--filtre", rezept], { env, encoding: "utf8", cwd: REPO, maxBuffer: 64 * 1024 * 1024 });
+  const dauer = Math.round((Date.now() - t0) / 1000);
+  let sonde = null;
+  try {
+    const j = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/V10/" + rapport, "utf8"));
+    sonde = (j.sondes || []).find((s) => s.nom === rezept) || null;
+  } catch { sonde = null; }
+  const lanceur = (r.stdout || "").split("\n").filter((l) => /SCHIRM:|profil :/.test(l)).slice(-2).join(" | ").slice(0, 300);
+  const lignes = [];
+  for (const g of gesten) {
+    const m = sonde && sonde.mesures && sonde.mesures[`geste:${g.id}`];
+    const asserts = sonde ? (sonde.assertions || []).filter((a) => String(a.phrase || "").startsWith(g.id + " ")) : [];
+    const statut = m ? m.statut : (sonde ? "OHNE" : "BLOCKED");
+    lignes.push({
+      id: g.id, tag: g.tag, profil_geste: g.profil, spieler: profil, rezept, familie: g.familie, text: g.text, ref: g.ref, params: g.params,
+      statut, grund: m ? m.grund : (sonde ? "la recette n'a pas rendu de verdict pour ce geste" : `le lanceur n'a pas joué la recette (exit ${r.status}) : ${lanceur}`),
+      lu: m ? m.lu : null, assertions: asserts.map((a) => ({ ok: a.ok, phrase: a.phrase })),
+      exit: r.status, dauer_s: dauer, zeit: new Date().toISOString(),
+    });
+  }
+  return { lignes, exit: r.status, stdout: r.stdout, stderr: r.stderr };
+}
+
+export function registrieren(tag, lignes) {
+  mkdirSync(REGISTRE, { recursive: true });
+  const datei = `${REGISTRE}/BEWEIS-${tag}.jsonl`;
+  for (const l of lignes) appendFileSync(datei, JSON.stringify(l) + "\n");
+  return datei;
+}
+
+if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
+  if (!TAG) { console.error("--tag <YYYY-MM-DD> est requis"); process.exit(2); }
+  const alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index));
+  if (LISTE || !PROFIL) {
+    const parFam = {};
+    for (const g of alle) (parFam[g.familie] ||= []).push(g);
+    for (const [fam, gs] of Object.entries(parFam)) {
+      console.log(`== ${fam} : ${gs.length} geste(s)`);
+      for (const g of gs.slice(0, fam === "frei" ? 200 : 4)) console.log(`   ${g.id}  ${g.text.slice(0, 110)}`);
+      if (gs.length > 4 && fam !== "frei") console.log(`   … ${gs.length - 4} de plus`);
+    }
+    process.exit(0);
+  }
+  // Les pas, regroupés par (profil joueur, recette) dans l'ordre du Drehbuch.
+  const groupes = [];
+  for (const g of alle) {
+    if (g.familie === "frei") {
+      registrieren(TAG, [{ id: g.id, tag: TAG, profil_geste: g.profil, spieler: null, rezept: null, familie: "frei", text: g.text, ref: g.ref, statut: "FREI", grund: "sans recette : à jouer par l'agent de la voie", zeit: new Date().toISOString() }]);
+      continue;
+    }
+    for (const p of g.pas) {
+      const dernier = groupes[groupes.length - 1];
+      const geste = { id: g.id, tag: TAG, profil: g.profil, text: g.text, ref: g.ref, familie: g.familie, params: p.params };
+      if (dernier && dernier.profil === p.profil && dernier.rezept === p.rezept) dernier.gesten.push(geste);
+      else groupes.push({ profil: p.profil, rezept: p.rezept, gesten: [geste] });
+    }
+  }
+  let pass = 0, total = 0;
+  for (const grp of groupes) {
+    console.log(`▶ ${grp.rezept} sous ${grp.profil} : ${grp.gesten.length} geste(s)`);
+    if (TROCKEN) { for (const g of grp.gesten) console.log(`   ${g.id}  ${JSON.stringify(g.params)}`); continue; }
+    const r = rezeptSpielen({ tag: TAG, profil: grp.profil, rezept: grp.rezept, gesten: grp.gesten });
+    const datei = registrieren(TAG, r.lignes);
+    for (const l of r.lignes) { total++; if (l.statut === "PASS") pass++; console.log(`   ${l.statut.padEnd(7)} ${l.id}  ${l.text.slice(0, 70)}${l.statut !== "PASS" ? "  — " + String(l.grund).slice(0, 160) : ""}`); }
+    console.log(`   registre : ${datei} (${r.lignes.length} ligne(s), ${r.lignes[0] ? r.lignes[0].dauer_s : "?"} s)`);
+  }
+  if (!TROCKEN) console.log(`${pass}/${total} PASS`);
+  process.exit(TROCKEN || pass === total ? 0 : 1);
+}

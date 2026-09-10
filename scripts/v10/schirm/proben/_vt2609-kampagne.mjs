@@ -1,0 +1,144 @@
+// ============================================================
+//  VT2609 · LE MODULE PARTAGÉ DES RECETTES DE CAMPAGNE (11.09.2026).
+//
+//  Une recette est une sonde `rz-<famille>.schirm.mjs` jouée par le lanceur
+//  (schirm.mjs) sous le profil Chrome du compte qui pose le geste, avec
+//  l'horloge de test au jour du geste (JOSAN_V10_UHR). Elle reçoit ses
+//  gestes dans JOSAN_V10_GESTEN (un tableau JSON : {id, tag, profil, text,
+//  ref, params}) et rend, pour CHAQUE geste, un verdict par gesteErgebnis().
+//  Le joueur (scripts/v10/kampagne/spielen.mjs) relit le rapport du lanceur
+//  et écrit le registre BEWEIS-<date>.jsonl.
+//
+//  Doctrine : un geste est PASS quand l'écran RELIT ce qui vient d'être
+//  posé (la ligne dans la liste, le statut, le Verlauf), jamais quand un
+//  bouton a été cliqué sans erreur. FAIL quand l'écran contredit ; BLOCKED
+//  quand l'écran ne permet pas le geste (porte absente, droit refusé).
+// ============================================================
+import { DATENSATZ, NAME, BAUSTELLE, norm, seitenText, eur, hatBetrag, zahl } from "./_vt2609-gemeinsam.mjs";
+
+export { DATENSATZ, NAME, BAUSTELLE, norm, seitenText, eur, hatBetrag, zahl };
+
+/** Les gestes de ce lauf, tels que le joueur les a posés dans l'environnement. */
+export function gestenLesen() {
+  const brut = (process.env.JOSAN_V10_GESTEN || "").trim();
+  if (!brut) return [];
+  try { const l = JSON.parse(brut); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+
+/** Le verdict d'un geste : une mesure `geste:<id>` et une assertion nommée. */
+export function gesteErgebnis(o, g, statut, lu, grund) {
+  o.mesure(`geste:${g.id}`, { statut, lu: lu === undefined ? null : lu, grund: grund || "" });
+  o.ok(statut === "PASS", `${g.id} · ${String(g.text || "").slice(0, 70)} : ${statut}${grund ? " — " + grund : ""}`);
+}
+
+/** L'horloge de la page : la pose (et la garde au rechargement). */
+export async function uhrSetzen(page, iso) {
+  return page.evaluate((z) => (window.__josanUhr ? window.__josanUhr.setzen(z) : null), iso);
+}
+export const uhrLesen = (page) => page.evaluate(() => new Date().toISOString());
+/** L'instant ISO (heure de Berlin, été) d'un jour et d'une heure « hh:mm ». */
+export const berlin = (tag, hhmm) => `${tag}T${hhmm || "06:00"}:00+02:00`;
+
+/** Le nom d'affichage d'un Mitarbeiter du monde (« M01 Jonas Weber »). */
+export const maName = (maId) => NAME[maId] || maId;
+export const maKurz = (maId) => String(maId || "").toUpperCase();
+export const baustelleName = (key) => BAUSTELLE[key] || key;
+
+export const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Clic sur le premier élément dont le texte visible contient `txt`
+ *  (boutons, liens, tuiles, entrées de menu). Rend true si cliqué. */
+export async function klick(page, txt, { tag = "button, a, [role=button], [role=menuitem], .menu-item, li, div, span, label", genau = false, nth = 0 } = {}) {
+  return page.evaluate(({ txt, tag, genau, nth }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const cible = n(txt);
+    const els = [...document.querySelectorAll(tag)].filter((e) => {
+      const t = n(e.innerText || e.textContent);
+      if (!t) return false;
+      if (genau ? t !== cible : !t.includes(cible)) return false;
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
+    // le plus petit élément qui porte le texte (le bouton, pas la section)
+    els.sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
+    const el = els[nth];
+    if (!el) return false;
+    el.scrollIntoView({ block: "center" });
+    el.click();
+    return true;
+  }, { txt, tag, genau, nth });
+}
+
+/** Attend qu'un texte apparaisse dans la page (ou pas), jusqu'à `sekunden`. */
+export async function wartenAufText(page, txt, sekunden = 15, { abwesend = false } = {}) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    let da = false;
+    try { da = await page.evaluate((t) => (document.body.innerText || "").replace(/\s+/g, " ").includes(t), norm(txt)); } catch { da = false; }
+    if (abwesend ? !da : da) return true;
+    if (Date.now() > fin) return false;
+    await warten(400);
+  }
+}
+
+/** Pose une valeur dans un champ trouvé par son label, son placeholder,
+ *  son aria-label ou son name ; déclenche les événements React. */
+export async function feld(page, marque, wert, { nth = 0 } = {}) {
+  return page.evaluate(({ marque, wert, nth }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const m = n(marque);
+    const champs = [...document.querySelectorAll("input, textarea, select")].filter((el) => {
+      const r = el.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0)) return false;
+      const lab = el.id ? document.querySelector(`label[for="${el.id}"]`) : null;
+      const parent = el.closest("label");
+      const textes = [el.placeholder, el.getAttribute("aria-label"), el.name, el.id, lab && lab.innerText, parent && parent.innerText, el.getAttribute("data-lbl"), el.title];
+      return textes.some((t) => t && n(t).includes(m));
+    });
+    const el = champs[nth];
+    if (!el) return false;
+    el.scrollIntoView({ block: "center" });
+    const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    if (el.type === "checkbox" || el.type === "radio") { if (!!el.checked !== !!wert) el.click(); return true; }
+    if (el.tagName === "SELECT") {
+      const opt = [...el.options].find((o) => n(o.text) === n(wert) || o.value === String(wert) || n(o.text).includes(n(wert)));
+      if (!opt) return false;
+      setter.call(el, opt.value); el.dispatchEvent(new Event("change", { bubbles: true })); return true;
+    }
+    el.focus(); setter.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, { marque, wert, nth });
+}
+
+/** Tape au clavier dans un champ (pour les saisies masquées ou datées). */
+export async function tippen(page, selecteur, texte) {
+  await page.click(selecteur, { clickCount: 3 });
+  await page.type(selecteur, String(texte), { delay: 8 });
+}
+
+/** Le texte de la page, normalisé. */
+export const texte = async (page) => norm(await seitenText(page));
+
+/** Ouvre une entrée du menu latéral par son libellé exact. */
+export async function menue(page, eintrag) {
+  const ok = await page.evaluate((eintrag) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const nav = document.querySelector("nav.side-nav") || document;
+    const els = [...nav.querySelectorAll("a, button, li, div, span")].filter((e) => n(e.innerText) === n(eintrag) && e.getBoundingClientRect().height > 0);
+    els.sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
+    const el = els[0]; if (!el) return false;
+    el.scrollIntoView({ block: "center" }); el.click(); return true;
+  }, eintrag);
+  await warten(1200);
+  return ok;
+}
+
+/** Le Verlauf de la page (les dernières lignes), s'il est rendu. */
+export async function verlauf(page, n = 8) {
+  return page.evaluate((n) => {
+    const s = [...document.querySelectorAll("section, div")].find((x) => /VERLAUF/i.test(((x.querySelector(".sec-t") || {}).innerText || "")));
+    if (!s) return null;
+    return (s.innerText || "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, n);
+  }, n);
+}

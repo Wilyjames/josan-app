@@ -107,8 +107,13 @@ const POLL_MIN_MS = 250;
 // reprenable ; cinq minutes suffisent a le prendre au tour d'apres.
 const WARTEN_MARGE_MS = 5 * 60000;
 
+// 11.09.2026 — l'écluse PAR PROFIL de la campagne VT2609 : « CHROME-<profil> »
+// dérive de CHROME (même plafond), avec son propre fichier de verrou. Cinq
+// voies, cinq profils Chrome, cinq navigateurs en même temps (schirm.mjs,
+// JOSAN_V10_KAMPAGNE=1). Toute autre écluse inconnue reste refusée.
+const regel = (art) => REGELN[art] || (String(art).startsWith("CHROME-") ? { datei: `${art}.lock`, maxMin: REGELN.CHROME.maxMin } : null);
 const chemin = (art) => {
-  const r = REGELN[art];
+  const r = regel(art);
   if (!r) throw new Error(`Ecluse inconnue : ${art}`);
   return join(MAISON, r.datei);
 };
@@ -160,7 +165,7 @@ export function lebtProzess(pid) {
 
 /** Le verdict, a l'instant : { frei, verwaist?, wer?, alterMin? }. */
 export function pruefe(art, jetztMs = Date.now(), lebtPid = lebtProzess) {
-  return schleuseVerdikt(liesLock(art), jetztMs, REGELN[art].maxMin, lebtPid);
+  return schleuseVerdikt(liesLock(art), jetztMs, regel(art).maxMin, lebtPid);
 }
 
 /** Prendre l'ecluse. Rend true si prise (ou reprise d'un verrou
@@ -249,7 +254,7 @@ export function gib(art, wer, marke = MEINE_MARKEN.get(art)) {
     } catch (e2) {
       if (!e2 || e2.code !== "ENOENT") {
         console.error(`schleuse: ${art} NON RENDUE (${(e && e.code) || e}) — le verrou reste au sol jusqu'a son plafond `
-          + `(${REGELN[art].maxMin} min), ou il sera repris comme orphelin. Rien n'est leve : le travail garde son resultat.`);
+          + `(${regel(art).maxMin} min), ou il sera repris comme orphelin. Rien n'est leve : le travail garde son resultat.`);
         return false;
       }
     }
@@ -263,7 +268,7 @@ export function gib(art, wer, marke = MEINE_MARKEN.get(art)) {
  *  avant que le verrou ne devienne reprenable (D avouait son orphelin a
  *  90 min quand l'attente abandonnait a 30). */
 export function standardWartenMs(art) {
-  const r = REGELN[art];
+  const r = regel(art);
   return (r ? r.maxMin * 60000 : 30 * 60000) + WARTEN_MARGE_MS;
 }
 

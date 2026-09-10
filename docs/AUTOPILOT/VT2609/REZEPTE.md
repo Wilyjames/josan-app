@@ -1,0 +1,99 @@
+# VT2609 : les recettes d'écran de la campagne (contrat, 11.09.2026)
+
+Ce document est le contrat entre le pupitre et les agents qui écrivent et jouent les recettes. Il dit ce qu'est une recette, comment elle reçoit ses gestes, comment elle rend son verdict, et ce qui est interdit.
+
+## 1. Le cadre
+
+1. La campagne se joue sur le staging (`https://josan-app-staging.josan-cockpit.workers.dev`), en temps compressé : l'horloge de la page est décalée au jour du geste par le lanceur (`JOSAN_V10_UHR`), le serveur reste au temps réel. Décision de Wilfrid du 10.09 au soir.
+2. Le monde de départ est le J0 du cahier (`WELT-D0-DUMP.json`, semé le 10.09 à 20:57) : les quinze Mitarbeiter M01 à M15, les sept Baustellen VT2609-B01 à B07, les véhicules, les logements, l'inventaire, les Rechnungen de l'acte 1. Tout le mouvement des 14 jours se joue à l'écran, jamais par la base.
+3. Chaque geste est posé sous le compte de celui qui le pose dans la maison : les profils Chrome `C:\Users\wilfr\JosanV10\profil-vt2609-<kurz>` sont connectés (14 rôles : master, chefin, lohn, einsatzleiter, verwaltung, kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, projektmanager, teamleiter, material, statistiker, lnb ; 15 Mitarbeiter : m01 à m15). Aucun mot de passe n'est jamais tapé, lu ni écrit par une recette.
+4. Le Drehbuch (`DREHBUCH-14-TAGE.json`) nomme 714 gestes par jour et par profil. Le joueur (`scripts/v10/kampagne/spielen.mjs`) classe chaque geste dans une famille (table `FAMILIEN`) et le confie à une recette avec ses paramètres. Un geste sans famille est « frei » : l'agent de la voie le joue à la main.
+
+## 2. Ce qu'est une recette
+
+Une recette est une sonde du lanceur, `scripts/v10/schirm/proben/rz-<nom>.schirm.mjs`, de la forme :
+
+```js
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, klick, feld, menue, wartenAufText, texte, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
+import { anfang } from "./_vt2609-gemeinsam.mjs";
+
+export const probe = {
+  nom: "rz-el-schicht",
+  braucht: "sitzung",
+  origine: "VT2609 · famille schicht (Drehbuch, profil einsatzleiter)",
+  joue: async (page, o) => {
+    if (!(await anfang(page, o))) return;
+    for (const g of gestenLesen()) {
+      try {
+        // 1. aller à l'écran ; 2. poser le geste ; 3. RELIRE à l'écran ce qui vient d'être posé.
+        gesteErgebnis(o, g, "PASS", { lu: "…ce que l'écran a rendu…" });
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String(e && e.message || e).slice(0, 200));
+      }
+    }
+  },
+};
+```
+
+1. `gestenLesen()` rend la liste des gestes du lauf : `{ id, tag, profil, text, ref, familie, params }`. `params` vient de la table `FAMILIEN` du joueur (par exemple `{ maId: "m01", baustelle: "B05", code: "100 SI", von: "06:00", bis: "18:00", sonntag: false, buero: false }`).
+2. `gesteErgebnis(o, g, statut, lu, grund)` rend le verdict d'UN geste : `PASS`, `FAIL` ou `BLOCKED`, avec ce que l'écran a rendu (`lu`) et le motif. Le joueur relit ces verdicts dans le rapport du lanceur et écrit le registre `BEWEIS-<date>.jsonl`.
+3. Le verdict obéit à la doctrine « un banc n'est pas un navigateur » : PASS seulement quand l'écran RELIT le fait posé (la ligne dans la liste, le statut, le montant, le Verlauf). Un bouton cliqué sans erreur n'est pas un PASS. FAIL quand l'écran contredit (la ligne manque, le montant diffère, un message d'erreur). BLOCKED quand l'écran n'offre pas le geste (porte absente, droit refusé, écran inconnu) : le motif dit exactement ce qui manque.
+4. L'horloge : le lanceur pose la page au jour du geste à 06:00 (`JOSAN_V10_UHR`). Une recette qui doit être « plus tard dans la journée » appelle `await uhrSetzen(page, berlin(g.tag, "18:00"))` ; la cible survit au rechargement de la page. Une recette ne remonte jamais le temps.
+5. Une recette joue TOUS ses gestes dans une seule session de page (le lanceur coûte quinze secondes par ouverture). Elle revient à l'écran de départ entre deux gestes si besoin.
+6. Les noms : `maName("m01")` rend le nom d'affichage du Mitarbeiter (« M01 Jonas Weber »), `baustelleName("B05")` le nom de la Baustelle (« VT2609-B05 Darmstadt »). Les montants à l'écran s'écrivent « 300,00 € » (espace insécable possible : `hatBetrag(texte, 300)` les lit).
+
+## 3. Jouer et prouver
+
+1. Voir les gestes d'un jour et leurs paramètres, sans rien jouer : `node scripts/v10/kampagne/spielen.mjs --tag 2026-09-24 --profil einsatzleiter --familie schicht --trocken`.
+2. Jouer une famille pour un jour : la même commande sans `--trocken`. Le joueur lance le lanceur sous le bon profil, avec l'horloge, et écrit le registre. `--nur 0,1` limite aux gestes d'index 0 et 1 du profil.
+3. Jouer la recette directement, pour la mettre au point :
+
+```
+JOSAN_V10_KAMPAGNE=1 JOSAN_V10_UHR=2026-09-24T06:00:00+02:00 JOSAN_V10_GESTEN='[{"id":"essai|einsatzleiter|0","tag":"2026-09-24","profil":"einsatzleiter","text":"Schicht M01 …","params":{"maId":"m01","baustelle":"B05","code":"100 SI","von":"06:00","bis":"18:00"}}]' JOSAN_V10_SCHIRM_RAPPORT=VT2609-RZ-essai.json node scripts/v10/schirm/schirm.mjs --url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\Users\wilfr\JosanV10\profil-vt2609-einsatzleiter --filtre rz-el-schicht
+```
+
+Le rapport est `docs/AUTOPILOT/V10/VT2609-RZ-essai.json` (assertions, mesures, erreurs de console). Une capture se prend par `page.screenshot({ path: "v10-rz-<nom>-<quoi>.jpeg" })` et se lit dans `docs/AUTOPILOT/V10/`.
+4. Pour comprendre un écran : lire le composant (le menu latéral est dans `src/legacy/App.jsx`, les modules dans `src/modules/<module>/components/`), puis lire la page (`texte(page)`, `page.evaluate`), jamais deviner. Les sondes existantes montrent des chemins : `_a9-navi.mjs` (naviZu par groupe et entrée de menu), `m8-k0345-schicht-lebenszyklus.schirm.mjs` (le Kasten du Wochenplan), les `vt2609-*.schirm.mjs` (lecture des écrans Lohn, Kraftstoff, Material, Statistik, Rechnungen).
+5. La mise au point d'une recette se fait sur les gestes du jour 1 du Drehbuch (le J0 est semé). Ces essais sont une répétition : le staging sera re-semé au J0 avant la campagne, et le jour 1 rejoué proprement.
+
+## 4. Les interdits
+
+1. Jamais la production (`josan-cockpit.de`) : seule l'adresse du staging est jouée.
+2. Jamais d'écriture dans la base autrement que par l'écran : pas de semis, pas de SQL, pas de clé service.
+3. Jamais un mot de passe, un jeton ou une clé dans un fichier, un rapport, un registre ou une sortie.
+4. Jamais de modification du code de l'application dans une recette. Un défaut de l'application se consigne dans `docs/AUTOPILOT/VT2609/BEFUNDE.jsonl` (une ligne JSON : `{ "wann", "geste", "modul", "datei", "zeile", "befund", "vorschlag", "klasse": "A|B|C|D" }`) et le geste est FAIL avec ce motif ; le pupitre décide du correctif.
+5. Jamais deux lanceurs sur le même profil Chrome en même temps : l'écluse du lanceur les met en file, une recette n'ouvre pas Chrome elle-même.
+6. Les fichiers de la campagne restent dans `scripts/v10/schirm/proben/rz-*.schirm.mjs`, `scripts/v10/kampagne/`, `docs/AUTOPILOT/VT2609/`. Rien d'autre n'est touché sans le dire.
+7. Rédaction : pas de tiret cadratin « — » ni de listes « - » dans les documents rendus à Wilfrid ; les commentaires de code parlent français, les libellés d'écran restent en allemand tels que l'app les rend.
+
+## 5. Les familles et leurs recettes
+
+| Famille | Profil joueur | Recette | Paramètres |
+|---|---|---|---|
+| schicht | einsatzleiter | rz-el-schicht | maId, baustelle, code, von, bis, sonntag, samstag, buero, nacht |
+| ma-tag (pas 1) | mNN | rz-ma-schicht | maId, baustelle, von, bis : Bestätigung, Check-in à `von`, Feierabend à `bis` |
+| ma-tag (pas 2) | einsatzleiter | rz-el-durchfuehrung | maId, baustelle, von, bis : le constat de la Schicht, à l'heure de fin |
+| ks-anfrage | mNN | rz-ma-kraftstoff-anfrage | nr, maId, baustelle, betrag, fall : le stepper du Mitarbeiter |
+| ks-freigabe | kraftstoff | rz-ks-freigabe | nr, betrag : libérer l'Anfrage au montant du monde |
+| ma-tankbeleg | mNN | rz-ma-tankbeleg | maId, nr, betrag : déposer le Beleg (montant, pièce) |
+| ks-beleg | kraftstoff | rz-ks-beleg-pruefen | nr, betrag, differenz |
+| ks-lohnabzug | kraftstoff puis lohn | rz-ks-lohnabzug, rz-lohn-lohnabzug-bestaetigen | maId, betrag |
+| ks-rueckzahlung | kraftstoff | rz-ks-rueckzahlung | maId, betrag : demander, puis erledigt |
+| ks-ablehnen | kraftstoff | rz-ks-ablehnen | nr, grund |
+| ma-antrag | mNN | rz-ma-antrag | maId, art (krank, urlaub, up), datum |
+| gf-antrag | chefin | rz-gf-antrag | maId, art : la décision genehmigt |
+| vw-schulung | verwaltung | rz-vw-schulung | maId, stunden : l'UP enregistrée |
+| ma-vorschuss | mNN | rz-ma-vorschuss | maId, betrag |
+| gf-vorschuss | chefin | rz-gf-vorschuss | maId, betrag |
+| lohn-buero | lohn | rz-lohn-buero | maId, von, bis : saisir puis contrôler le Bürotag |
+| lohn-vorschuss | lohn | rz-lohn-vorschuss | maId, betrag, monat : la retenue se lit au Lohn |
+| mat-ausgabe | material | rz-mat-ausgabe | menge, artikel, baustelle, maId : l'Ausgabe par QR |
+| ma-rueckgabe | mNN puis material | rz-ma-rueckgabe, rz-mat-rueckgabe-annehmen | maId, menge, artikel, baustelle, defekt |
+| mat-verlust | material | rz-mat-verlust | menge, artikel, baustelle, maId |
+| fp-kfzkosten | fuhrpark | rz-fp-kfzkosten | kategorie, kennzeichen, bezeichnung, betrag |
+| fp-ereignis | fuhrpark | rz-fp-ereignis | art, kennzeichen, fahrzeug, text, betrag |
+| lnb-rechnung | lnb | rz-lnb-rechnung | nummer, betrag, baustelle, nachtrag |
+| statistik (à classer) | statistiker | rz-stat-* | à définir depuis les textes du Drehbuch |
+| frei | l'agent de la voie | aucune | le texte du geste, joué à la main, inscrit au registre |
+
+Le sol du monde (`src/__tests__/vt2609/welt/datensatz.json`) porte tout ce qu'une recette peut avoir à relire : les noms, les Baustellen, les véhicules et leurs immatriculations, les articles, les Anfragen avec leur numéro, leur montant et leur Beleg, les Kfz-Kosten, les Rechnungen.

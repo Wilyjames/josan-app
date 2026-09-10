@@ -133,7 +133,7 @@ const MOI_SCHIRM = `schirm-${process.pid}`;
 //      pourquoi : le motif part sur stderr, la ou un handler de sortie
 //      peut encore ecrire.
 const jetonZurueck = (ev) => {
-  try { gib("CHROME", MOI_SCHIRM); } catch (e) {
+  try { gib(SCHLEUSE_ART, MOI_SCHIRM); } catch (e) {
     process.stderr.write(`SCHIRM: jeton CHROME NON rendu a la sortie (${ev}) — ${String(e).slice(0, 160)}\n`);
   }
 };
@@ -176,6 +176,62 @@ const PROFIL = lireArg("--profil", null);
 //  (klickText sur le profil), et le profil choisi est NOMME au rapport.
 // ============================================================
 const PROFIL_NAME = lireArg("--profilname", "Administrator");
+//  11.09.2026 — L'ÉCLUSE PAR PROFIL (campagne VT2609). La ressource
+//  physiquement exclusive est le DOSSIER de profil Chrome, pas Chrome :
+//  cinq voies de campagne, cinq profils, cinq navigateurs en même temps.
+//  JOSAN_V10_KAMPAGNE=1 clé l'écluse sur le nom du profil et retire les deux
+//  arguments de cache (--disk-cache-size=1 laissait un compte de rôle sur
+//  « WIRD GELADEN » sans fin, mesuré le 10.09 au soir) ;
+//  sans lui, l'écluse reste « CHROME » pour tous (les couloirs d'avant).
+const KAMPAGNE = process.env.JOSAN_V10_KAMPAGNE === "1";
+const SCHLEUSE_ART = (KAMPAGNE && lireArg("--profil", null))
+  ? `CHROME-${String(lireArg("--profil", "")).replace(/[^A-Za-z0-9_-]+/g, "_").slice(-60)}`
+  : "CHROME";
+//  11.09.2026 — L'HORLOGE DE TEST (VT2609). `--uhr <ISO>` ou JOSAN_V10_UHR
+//  décale l'horloge de la PAGE (Date.now, new Date()) au jour et à l'heure
+//  du geste ; le serveur, lui, reste au temps réel. La bibliothèque
+//  d'authentification (chunk assets/supabase-*.js) lit l'heure RÉELLE :
+//  avec l'heure feinte elle croyait le jeton périmé, le rafraîchissait en
+//  boucle (33 fois en 8 s), recevait un 429 et fermait la session (preuve
+//  du 10.09 au soir). La page expose window.__josanUhr.setzen(iso) pour
+//  qu'une sonde avance l'heure en cours de geste (la Durchführung se
+//  constate à l'heure de fin, jamais avant).
+const UHR = (process.env.JOSAN_V10_UHR || lireArg("--uhr", "") || "").trim();
+if (UHR && Number.isNaN(new Date(UHR).getTime())) {
+  console.error(`SCHIRM: --uhr REFUSE (« ${UHR} ») — une date ISO est attendue, par exemple 2026-09-24T06:00:00+02:00.`);
+  process.exit(2);
+}
+const uhrQuelle = (offsetMs) => `(() => {
+  const RealDate = Date; let offset = ${Math.round(offsetMs)};
+  try { const z = sessionStorage.getItem("__josanUhrZiel"); if (z) offset = new RealDate(z).getTime() - RealDate.now(); } catch (e) {}
+  const NL = String.fromCharCode(10);
+  const __josanUhrFremd = () => {
+    const lim = Error.stackTraceLimit; Error.stackTraceLimit = 8;
+    const s = String(new Error().stack || ""); Error.stackTraceLimit = lim;
+    const lignes = s.split(NL).slice(1).filter((l) => l.indexOf("__josanUhr") < 0);
+    return lignes.length > 0 && lignes[0].indexOf("/assets/supabase-") >= 0;
+  };
+  const __josanUhrNow = () => RealDate.now() + (__josanUhrFremd() ? 0 : offset);
+  function __josanUhrDate(...a) {
+    if (!new.target) return new RealDate(__josanUhrNow()).toString();
+    return a.length === 0 ? new RealDate(__josanUhrNow()) : new RealDate(...a);
+  }
+  __josanUhrDate.prototype = RealDate.prototype;
+  __josanUhrDate.now = __josanUhrNow;
+  __josanUhrDate.parse = RealDate.parse; __josanUhrDate.UTC = RealDate.UTC;
+  Object.defineProperty(__josanUhrDate, "name", { value: "Date" });
+  window.Date = __josanUhrDate;
+  window.__josanUhr = {
+    setzen: (iso) => { offset = new RealDate(iso).getTime() - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} return offset; },
+    offset: () => offset, echt: () => RealDate.now(), ziel: () => new RealDate(RealDate.now() + offset).toISOString(),
+  };
+})();`;
+async function uhrInstallieren(page) {
+  if (!UHR) return;
+  await page.evaluateOnNewDocument(uhrQuelle(new Date(UHR).getTime() - Date.now()));
+}
+if (UHR) console.log(`  horloge : la page croira être le ${UHR} (le serveur reste au temps réel)`);
+
 let profilwahlGeklickt = null;   // null = jamais rencontree ; true/false = clic rendu
 const durchDieProfilwahl = async (page) => {
   profilwahlGeklickt = await klickText(page, PROFIL_NAME);
@@ -340,7 +396,7 @@ try {
   // rouge qui NOMME l'ecluse, donc sans que le motif vrai atteigne le journal.
   // Le chiffre a maintenant UN proprietaire (logik.mjs) et l'appelant DERIVE
   // le sien du sien : attente + une minute par sonde + reserve.
-  const jetonSchirm = await nimmWennFrei("CHROME", MOI_SCHIRM, { pollMs: 10000, maxWartenMs: SCHIRM_ECLUSE_WARTEN_MIN * 60000 });
+  const jetonSchirm = await nimmWennFrei(SCHLEUSE_ART, MOI_SCHIRM, { pollMs: 10000, maxWartenMs: SCHIRM_ECLUSE_WARTEN_MIN * 60000 });
   if (!jetonSchirm.genommen) {
     throw new Error("PAS PU MESURER A L'ECRAN : l'ecluse du navigateur est tenue depuis "
       + `${jetonSchirm.alterMin ?? "?"} min par ${jetonSchirm.wer ?? "un autre mesureur"}, `
@@ -380,7 +436,7 @@ try {
     // Un profil de mesure est JETABLE : il ne doit rien telecharger ni rien
     // garder (29.08 — 66 Mo de composants Chrome par couloir neuf).
     args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu",
-      "--disable-component-update", "--disk-cache-size=1", "--media-cache-size=1"],
+      "--disable-component-update", ...(KAMPAGNE ? [] : ["--disk-cache-size=1", "--media-cache-size=1"])],
   });
 
   // ============================================================
@@ -421,6 +477,7 @@ try {
     let karte = { karte: null, befund: "carte de couloir non lue (la page n'a pas repondu)" };
     let anmeldung = { ja: false, versucht: false, grund: "la page de garde n'a pas pu etre lue : rien n'a ete tente" };
     const sonde = await navigateur.newPage();
+    await uhrInstallieren(sonde);
     sonde.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);   // K-0395
     // 03.09 — LA PAGE DE GARDE CHARGE L'APP, ELLE AUSSI. L'oublier ferait
     // dire au rapport un chargement de moins que ce que le quota a paye.
@@ -654,6 +711,7 @@ try {
     // du profil, qui est tout son sens.
     const contexteIsole = probe.braucht === "oeffentlich" ? await navigateur.createBrowserContext() : null;
     const page = contexteIsole ? await contexteIsole.newPage() : await navigateur.newPage();
+    await uhrInstallieren(page);
     // K-0395 (schirm|plafond-de-navigation) : le plafond Puppeteer par defaut
     // (30 s) est ATTEIGNABLE sous la charge reelle d'une campagne — mesure
     // 46-50 s sur domcontentloaded, 3 fois sur 3 — et franchi, la sonde meurt
@@ -899,7 +957,7 @@ try {
       console.error(`SCHIRM: le navigateur n'a pas pu etre referme — ${String(e).slice(0, 200)}`);
     }
   }
-  gib("CHROME", MOI_SCHIRM);   // le jeton part AVEC le navigateur
+  gib(SCHLEUSE_ART, MOI_SCHIRM);   // le jeton part AVEC le navigateur
   if (serveur) serveur.kill();
 }
 
