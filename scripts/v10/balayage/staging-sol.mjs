@@ -26,8 +26,18 @@
 //  de balayage. Les comptes p-rolle-* se posent avec rollen-konten.mjs
 //  --staging (mot de passe du coffre DPAPI, jamais imprimé).
 //
+//    --zeugen --anwenden : sème sur staging les 9 témoins de mesure
+//        (MESSZEUGEN) qui n'y sont pas : fiche Mitarbeiter (contrat d'après
+//        le nom, Lohnsteuerklasse canonique) et Grundlohn canonique
+//        (schirm/semis-soll.mjs). Depuis le reset d'usine de la production,
+//        ils n'existent plus nulle part : ils se sèment, ils ne se copient
+//        pas. P-R01-VOLLZEIT garde l'id `w3a8s42` que le compte q26
+//        (rollen-konten.mjs) désigne. Une fiche déjà présente n'est pas
+//        touchée ; les taux canoniques sont (re)posés.
+//
 //  Usage :
 //    node scripts/v10/balayage/staging-sol.mjs                  (inventaire)
+//    node scripts/v10/balayage/staging-sol.mjs --zeugen --anwenden
 //    node scripts/v10/balayage/staging-sol.mjs --spiegel        (plan de copie, rien d'écrit)
 //    node scripts/v10/balayage/staging-sol.mjs --spiegel --anwenden
 // ============================================================
@@ -46,7 +56,8 @@ const MEIN_PRAEFIX = "backup:staging-sol";
 const args = process.argv.slice(2);
 const ANWENDEN = args.includes("--anwenden");
 const SPIEGEL = args.includes("--spiegel");
-const inconnu = args.find((x) => !["--anwenden", "--pruefen", "--spiegel"].includes(x));
+const ZEUGEN = args.includes("--zeugen");
+const inconnu = args.find((x) => !["--anwenden", "--pruefen", "--spiegel", "--zeugen"].includes(x));
 if (inconnu) { console.error(`drapeau inconnu « ${inconnu} »`); process.exit(2); }
 
 // ---------- LES CLEFS QUI FONT LE SOL (et rien d'autre) ----------
@@ -133,7 +144,8 @@ const main = async () => {
     console.log(`   Mitarbeiter dans app:stammdaten : ${I.mitarbeiter} · témoins présents : ${I.zeugen.length}/${MESSZEUGEN.length}${I.zeugen.length ? " (" + I.zeugen.join(", ") + ")" : ""}`);
     console.log(`   comptes p-rolle-* (auth.users) : ${I.konten.length}${I.konten.length ? " — " + I.konten.join(", ") : ""}`);
   }
-  if (!SPIEGEL) { console.log("\n(inventaire seul — --spiegel pour le plan de copie, --spiegel --anwenden pour l'appliquer)"); return; }
+  if (ZEUGEN) { await zeugenSaeen(jeton, R.staging, S); return; }
+  if (!SPIEGEL) { console.log("\n(inventaire seul — --spiegel pour le plan de copie, --zeugen pour les témoins, --anwenden pour appliquer)"); return; }
 
   // ---------- LE PLAN DE COPIE ----------
   const prodMap = new Map(P.rows.map((r) => [r.key, r]));
@@ -170,5 +182,57 @@ const main = async () => {
   console.log(`STAGING après : ${S2.rows.length} clef(s) · Mitarbeiter ${S2.mitarbeiter} · témoins ${S2.zeugen.length}/${MESSZEUGEN.length}`);
   void prodMap;
 };
+
+// ---------- LES TÉMOINS : semés depuis leur définition, jamais copiés ----------
+const ZEUGE_VERTRAG = {
+  "P-R01-VOLLZEIT": "vollzeit_168", "P-R01-TEILZEIT80": "teilzeit_80", "P-R01-TZ80-OHNE-Z": "teilzeit_80_oz",
+  "P-R01-GERING36": "geringfuegig_36", "P-R01-WERKSTUDENT": "werkstudent_80", "P-R01-BUERO": "vollzeit_168",
+  "T14-MA-B": "vollzeit_168", "T14-MA-C": "vollzeit_168", "T4-MA-STORNO": "vollzeit_168",
+};
+const ZEUGE_ID = { "P-R01-VOLLZEIT": "w3a8s42" }; // le compte q26 le désigne (rollen-konten.mjs)
+const idVon = (name) => ZEUGE_ID[name] || name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+async function zeugenSaeen(jeton, ref, S) {
+  const { GRUNDLOHN_SOLL, STEUERKLASSE_SOLL } = await import("../schirm/semis-soll.mjs");
+  const g = await sql(jeton, ref, `select key, value, version from ${APP_STATE} where key in (${sqlText(STAMMDATEN_KEY)}, ${sqlText("state:lohnsaetze")})`);
+  const row = (k) => g.find((x) => x.key === k);
+  const sdRow = row(STAMMDATEN_KEY), lsRow = row("state:lohnsaetze");
+  if (!sdRow) throw new Error("app:stammdaten absente de staging — poser le miroir d'abord (--spiegel --anwenden)");
+  const sd = JSON.parse(sdRow.value);
+  const ls = lsRow ? JSON.parse(lsRow.value) : { loehne: {}, zuschlaege: {}, funktionsZusaetze: {} };
+  const liste = Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : [];
+  const vorhanden = new Map(liste.map((m) => [m && m.name, m]));
+  const neu = []; const taux = [];
+  for (const name of MESSZEUGEN) {
+    let m = vorhanden.get(name);
+    if (!m) {
+      m = { id: idVon(name), pin: "0000", tel: "", name, email: "", start: "", setupOk: true, sprache: "de",
+        vertrag: ZEUGE_VERTRAG[name], geburtstag: "", notfallTel: "", notfallName: "" };
+      if (name in STEUERKLASSE_SOLL) m.steuerklasse = Number(STEUERKLASSE_SOLL[name]);
+      liste.push(m); neu.push(name);
+    }
+    if (name in GRUNDLOHN_SOLL) {
+      const alt = (ls.loehne && ls.loehne[m.id]) || {};
+      const soll = name === "P-R01-GERING36" ? { std: Number(GRUNDLOHN_SOLL[name]) } : { ...alt, std: Number(GRUNDLOHN_SOLL[name]) };
+      if (JSON.stringify(alt) !== JSON.stringify(soll)) { ls.loehne = { ...(ls.loehne || {}), [m.id]: soll }; taux.push(`${name} ${JSON.stringify(alt)} → ${JSON.stringify(soll)}`); }
+    }
+  }
+  console.log(`\n── TÉMOINS : ${S.zeugen.length}/${MESSZEUGEN.length} déjà là · ${neu.length} à semer${neu.length ? " (" + neu.join(", ") + ")" : ""} · ${taux.length} taux à poser`);
+  for (const t of taux) console.log("   ± " + t);
+  if (!ANWENDEN) { console.log("\n--pruefen : rien n'a été écrit. Relancer avec --zeugen --anwenden."); return; }
+  const ts = new Date().toISOString().replace(/[:.]/g, "-");
+  for (const [key, r, value] of [[STAMMDATEN_KEY, sdRow, { ...sd, mitarbeiter: liste }], ["state:lohnsaetze", lsRow, ls]]) {
+    const texte = JSON.stringify(value);
+    if (r) {
+      await schreiben(jeton, ref, `insert into ${APP_STATE} (key, value) values (${sqlText(`${MEIN_PRAEFIX}:${key}:${ts}`)}, ${sqlText(r.value)}) on conflict (key) do nothing`);
+      const u = await schreiben(jeton, ref, `update ${APP_STATE} set value = ${sqlText(texte)}, version = ${Number(r.version) + 1}, updated_at = now() where key = ${sqlText(key)} and version = ${Number(r.version)} returning key`);
+      if (!Array.isArray(u) || u.length !== 1) throw new Error(`COLLISION sur ${key} — relancer`);
+    } else {
+      await schreiben(jeton, ref, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(key)}, ${sqlText(texte)}, 1, now())`);
+    }
+  }
+  const S2 = await inventaire(jeton, ref);
+  console.log(`FAIT : témoins ${S2.zeugen.length}/${MESSZEUGEN.length} sur staging (${S2.mitarbeiter} Mitarbeiter) — sauvegardes ${MEIN_PRAEFIX}:*:${ts}.`);
+}
 
 main().catch((e) => { console.error("ROUGE :", e.message); process.exitCode = 1; });
