@@ -1,0 +1,270 @@
+// ============================================================
+//  VT2609 · KRAFTSTOFF — l'Anfrage du Mitarbeiter (famille ks-anfrage,
+//  Drehbuch profil mNN). Le Drehbuch range le geste sous l'Einsatzleitung
+//  mais, à l'écran, l'Anfrage est le stepper 5 étapes du MITARBEITER
+//  (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx : Schicht,
+//  Start, Umwege, Fahrzeug, Senden) — le joueur (spielen.mjs, table
+//  FAMILIEN) confie donc ce geste au profil mNN, jamais à einsatzleiter.
+//
+//  PRÉALABLE (Bloc 17, KraftstoffAnfrage.jsx#bestaetigungFehlt) : « une
+//  Tank-Anfrage ne peut être créée que pour une Schicht CONFIRMÉE » — un
+//  geste de la famille ma-tag (rz-ma-schicht), étranger à cette recette.
+//  Si la Schicht manque ou n'est pas confirmée, le geste est BLOCKED avec
+//  un motif qui le nomme, jamais une confirmation faite à sa place.
+//
+//  CHAQUE MITARBEITER A SA PROPRE LANGUE (datensatz.json mitarbeiter[].sprache :
+//  m03 fr, m09 tr, m11 en, m13 pl, m01/m14 de, …) et `tt()` traduit TOUT
+//  libellé d'écran — « Anträge », « Weiter », « eingereicht » ne sont lisibles
+//  QUE sous un compte germanophone. Cette recette ne cherche donc AUCUN
+//  libellé traduit : elle vise les tuiles par POSITION/classe/emoji (le
+//  tabbar, garanti par App.jsx l.13155 : Plan·Stunden·Chat·Material·
+//  Anträge·Profil, dans cet ordre, quelle que soit la langue), et lit les
+//  statuts par leur COULEUR de puce (kf-chip orange = eingereicht,
+//  statusInfo() dans logic.js), jamais par leur mot.
+//
+//  11.09.2026 — LA GARDE PARTAGÉE DE schirm.mjs NE VOIT JAMAIS UN COMPTE
+//  mNN COMME CONNECTÉ. `schirmDeutung` (scripts/v10/gemeinsam.mjs) ne
+//  reconnaît « angemeldet » qu'à `nav.side-nav` (la coquille des comptes
+//  de rôle) ; le Mitarbeiter rend `nav.tabbar` (App.jsx l.13154-13159), que
+//  la garde ne lit nulle part. Mesuré : `vt2609-uhr` sous profil-vt2609-m03
+//  reste « unentschieden » 150 s puis rend SANS MESURE, alors que l'écran
+//  affiche correctement le tabbar MA (BEFUNDE.jsonl). Cette recette porte
+//  donc son PROPRE constat de session (`verbunden`) au lieu d'`anfang()` /
+//  `aufDerMaison` (_vt2609-gemeinsam.mjs / _a9-navi.mjs) ; en mise au point,
+//  scripts/v10/kampagne/rz-direkt.mjs contourne cette garde le temps
+//  qu'elle soit réparée.
+// ============================================================
+import { gestenLesen, gesteErgebnis, texte, maName, baustelleName, warten, DATENSATZ } from "./_vt2609-kampagne.mjs";
+
+/** logic.js#adresseGenau (n°76) exige un NUMÉRO de rue — « Im Hauptbahnhof,
+ *  60329 Frankfurt » (startpunkt du sol, adresse de la Baustelle) n'en porte
+ *  pas et est refusée avant même Nominatim (mesuré : « L'adresse de départ
+ *  doit être exacte »). On reprend le PLZ + Ort réels du sol et on y ajoute
+ *  une rue réelle et numérotée — Bahnhofstraße existe dans la quasi-totalité
+ *  des villes allemandes desservies par un train — plutôt que d'inventer une
+ *  adresse hors du monde. */
+const avecNumero = (adresseBrute) => {
+  const m = String(adresseBrute || "").match(/(\d{5})\s+(.+)$/);
+  return m ? `Bahnhofstraße 1, ${m[1]} ${m[2]}` : adresseBrute;
+};
+const adresseMa = (maId) => { const m = (DATENSATZ.mitarbeiter || []).find((x) => x.id === maId); return avecNumero((m && m.startpunkt) || ""); };
+const adresseBaustelle = (key) => { const b = (DATENSATZ.baustellen || []).find((x) => x.key === key); return avecNumero((b && b.adresse) || ""); };
+
+/** Pose une valeur dans le Nᵉ champ .inp de .kfs-body — jamais son label
+ *  traduit (Start et Ziel partagent la même classe, seul l'ORDRE les distingue,
+ *  KraftstoffAnfrage.jsx étape ②). */
+const remplirChampNieme = (page, index, valeur) => page.evaluate(({ i, v }) => {
+  const el = document.querySelectorAll(".kfs-body input.inp")[i];
+  if (!el) return false;
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  el.focus(); setter.call(el, String(v));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  el.blur();
+  return true;
+}, { i: index, v: valeur });
+
+/** Le geste tabbar (Mitarbeiter) OU side-nav (rôle) — jamais l'un sans l'autre
+ *  (voir l'en-tête : la garde du cadre ne connaît que side-nav). */
+async function verbunden(page, o) {
+  await page.goto(o.base, { waitUntil: "networkidle2" });
+  for (let i = 0; i < 50; i++) {
+    const etat = await page.evaluate(() => ({
+      form: !!document.querySelector("input[type=password]"),
+      bar: !!document.querySelector(".side-nav") || !!document.querySelector("nav.tabbar"),
+    }));
+    if (etat.form) return { ok: false, grund: "formulaire de connexion — session non vivante" };
+    if (etat.bar) return { ok: true };
+    await warten(500);
+  }
+  return { ok: false, grund: "ni .side-nav ni nav.tabbar après 25 s" };
+}
+
+const errbox = (page) => page.evaluate(() => {
+  const e = document.querySelector(".errbox");
+  return e ? (e.innerText || "").trim() : null;
+});
+
+/** Le Ne-ième bouton d'un conteneur du tabbar/segment — jamais son libellé
+ *  traduit. Rend true si trouvé et cliqué. */
+const cliquerNieme = (page, selecteurConteneur, index) => page.evaluate(({ sel, i }) => {
+  const conteneur = document.querySelector(sel);
+  if (!conteneur) return false;
+  const boutons = [...conteneur.querySelectorAll(":scope > button")];
+  const b = boutons[i];
+  if (!b) return false;
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return true;
+}, { sel: selecteurConteneur, i: index });
+
+async function wartenAufSelector(page, sel, sekunden = 12) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    const da = await page.evaluate((s) => !!document.querySelector(s), sel);
+    if (da) return true;
+    if (Date.now() > fin) return false;
+    await warten(400);
+  }
+}
+
+export const probe = {
+  nom: "rz-ma-kraftstoff-anfrage",
+  braucht: "sitzung",
+  origine: "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
+  joue: async (page, o) => {
+    const v = await verbunden(page, o);
+    o.ok(v.ok, `session Mitarbeiter connectée à l'écran${v.ok ? "" : " — " + v.grund}`);
+    if (!v.ok) return;
+
+    for (const g of gestenLesen()) {
+      const { nr, maId, baustelle, betrag, fall } = g.params || {};
+      const bName = baustelleName(baustelle);
+      try {
+        // ---- Le brouillon (localStorage v2:kraftstoff:entwurf:<maId>) survit
+        // à un essai précédent interrompu et ferait démarrer le stepper à une
+        // étape déjà avancée (ersteOffeneStufe) — jamais à l'étape ① Schicht
+        // que cette recette attend. On l'efface AVANT de monter l'écran : un
+        // vrai premier passage n'en porte aucun non plus.
+        await page.evaluate((id) => { try { localStorage.removeItem("v2:kraftstoff:entwurf:" + id); } catch (e) { /* indisponible */ } }, maId);
+
+        // ---- Retour au point de départ : tabbar → 5ᵉ tuile (Anträge, App.jsx
+        // l.13155 : Plan, Stunden, Chat, Material, Anträge, Profil — position
+        // fixe, quelle que soit la langue).
+        const surAntraege = await cliquerNieme(page, "nav.tabbar", 4);
+        if (!surAntraege) { gesteErgebnis(o, g, "BLOCKED", null, "nav.tabbar absent ou sans 5ᵉ bouton — l'écran Mitarbeiter n'est pas celui attendu"); continue; }
+        await warten(900);
+
+        // ---- La tuile Kraftstoff (⛽, App.jsx l.14396) — jamais son libellé.
+        const kfClique = await page.evaluate(() => {
+          const b = [...document.querySelectorAll(".kf-entry")].find((x) => (x.innerText || "").trim().startsWith("⛽"));
+          if (!b) return false;
+          b.scrollIntoView({ block: "center" }); b.click(); return true;
+        });
+        if (!kfClique) { gesteErgebnis(o, g, "BLOCKED", null, "aucune tuile « ⛽ » (Kraftstoff) sur l'écran Anträge du Mitarbeiter"); continue; }
+        await warten(900);
+
+        // ---- Le sous-onglet « Neue Anfrage » — le SECOND des deux boutons du
+        // segment (KraftstoffBereich.jsx : Meine Anfragen, puis Neue Anfrage).
+        const neueAnfrage = await cliquerNieme(page, ".kf-bereich .seg2.wide", 1);
+        if (!neueAnfrage) { gesteErgebnis(o, g, "BLOCKED", null, "le sous-onglet « Neue Anfrage » (2ᵉ bouton du segment) est introuvable"); continue; }
+        await warten(900);
+
+        // ---- ① Schicht : la carte doit exister ET être confirmée (Bloc 17).
+        // Une Schicht non confirmée porte toujours le chip ⛔ (kf-chip rot),
+        // quelle que soit la langue du compte.
+        const schichtEtat = await page.evaluate((cible) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const cartes = [...document.querySelectorAll(".kfs-schicht")];
+          const carte = cartes.find((c) => n(c.innerText).includes(cible));
+          if (!carte) return { trouve: false, cartes: cartes.map((c) => n(c.innerText).slice(0, 80)) };
+          return { trouve: true, bestaetigt: !carte.innerText.includes("⛔"), texte: n(carte.innerText).slice(0, 120) };
+        }, bName);
+        o.mesure(`geste:${g.id}:schicht_etat`, schichtEtat);
+        if (!schichtEtat.trouve) {
+          gesteErgebnis(o, g, "BLOCKED", { cartes: schichtEtat.cartes }, `aucune Schicht « ${bName} » dans l'étape ① — elle n'existe pas encore à l'écran (famille schicht, rz-el-schicht)`);
+          continue;
+        }
+        if (!schichtEtat.bestaetigt) {
+          gesteErgebnis(o, g, "BLOCKED", schichtEtat, `la Schicht « ${bName} » existe mais n'est PAS confirmée (Bloc 17, chip ⛔) — geste de la famille ma-tag (rz-ma-schicht), préalable à celui-ci`);
+          continue;
+        }
+        const choisie = await page.evaluate((cible) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const c = [...document.querySelectorAll(".kfs-schicht")].find((x) => n(x.innerText).includes(cible));
+          if (!c) return false;
+          c.scrollIntoView({ block: "center" }); c.click(); return true;
+        }, bName);
+        if (!choisie) { gesteErgebnis(o, g, "FAIL", schichtEtat, "la carte Schicht trouvée n'a pas pu être cliquée"); continue; }
+        await warten(500);
+        const e1 = await errbox(page);
+        if (e1) { gesteErgebnis(o, g, "FAIL", { e1 }, `étape ① refusée par l'écran : ${e1}`); continue; }
+        await page.evaluate(() => { const b = document.querySelector(".kfs-weiter"); if (b) b.click(); });
+        await warten(800);
+
+        // ---- ② Start / Ziel. Le préremplissage (profil / Schicht) rend parfois
+        // l'adresse BRUTE du sol (« Im Hauptbahnhof, 60329 Frankfurt »), sans le
+        // NUMÉRO de rue que l'écran exige (logic.js#adresseGenau, n°76) — mesuré :
+        // « L'adresse de départ doit être exacte ». On pose donc, dans les deux
+        // champs, une adresse réelle allemande et NUMÉROTÉE du même PLZ/Ort
+        // (`avecNumero`), toujours — la valider deux fois ne coûte rien.
+        const champs2 = await page.evaluate(() => [...document.querySelectorAll(".kfs-body input.inp")].map((el) => el.value || ""));
+        const startCible = adresseMa(maId), zielCible = adresseBaustelle(baustelle);
+        await remplirChampNieme(page, 0, startCible);
+        await remplirChampNieme(page, 1, zielCible);
+        await warten(400);
+        o.mesure(`geste:${g.id}:adresses`, { avant: champs2, start_pose: startCible, ziel_pose: zielCible });
+        const e2 = await errbox(page);
+        if (e2) { gesteErgebnis(o, g, "FAIL", { e2 }, `étape ② Start/Ziel refusée par l'écran : ${e2}`); continue; }
+        await page.evaluate(() => { const b = document.querySelector(".kfs-weiter"); if (b) b.click(); });
+        await warten(800);
+
+        // ---- ③ Umwege : aucun — on continue.
+        const e3 = await errbox(page);
+        if (e3) { gesteErgebnis(o, g, "FAIL", { e3 }, `étape ③ Umwege refusée par l'écran : ${e3}`); continue; }
+        await page.evaluate(() => { const b = document.querySelector(".kfs-weiter"); if (b) b.click(); });
+        await warten(800);
+
+        // ---- ④ Fahrzeug : celui zugeordnet au Mitarbeiter est proposé d'office (⭐).
+        const fahrzeugEtat = await page.evaluate(() => {
+          const sperre = document.querySelector(".okrow.warte");
+          const choisi = document.querySelector(".kfs-schicht.on");
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          return { sperre: sperre ? n(sperre.innerText).slice(0, 160) : null, choisi: choisi ? n(choisi.innerText).slice(0, 120) : null };
+        });
+        o.mesure(`geste:${g.id}:fahrzeug_etat`, fahrzeugEtat);
+        if (fahrzeugEtat.sperre) { gesteErgebnis(o, g, "BLOCKED", fahrzeugEtat, `véhicule bloqué à l'étape ④ (TÜV) : ${fahrzeugEtat.sperre}`); continue; }
+        if (!fahrzeugEtat.choisi) { gesteErgebnis(o, g, "FAIL", fahrzeugEtat, "aucun véhicule sélectionné à l'étape ④ — le Fuhrpark n'a proposé aucune ligne « zugeordnet »"); continue; }
+        const e4 = await errbox(page);
+        if (e4) { gesteErgebnis(o, g, "FAIL", { e4 }, `étape ④ refusée par l'écran : ${e4}`); continue; }
+        await page.evaluate(() => { const b = document.querySelector(".kfs-weiter"); if (b) b.click(); });
+        await warten(800);
+
+        // ---- ⑤ Récapitulatif : la Baustelle doit s'y relire, puis envoi
+        // (le SEUL .btn-prim de .kfs-body à cette étape — « Weiter » a disparu,
+        // les autres boutons de la page sont .btn-ghost).
+        const recap = await texte(page);
+        o.mesure(`geste:${g.id}:recap`, recap.slice(0, 600));
+        if (!recap.includes(bName)) { gesteErgebnis(o, g, "FAIL", { recap: recap.slice(0, 300) }, `le récapitulatif ⑤ ne relit pas « ${bName} »`); continue; }
+        const envoye = await page.evaluate(() => {
+          const b = document.querySelector(".kfs-body .btn-prim");
+          if (!b || b.disabled) return false;
+          b.scrollIntoView({ block: "center" }); b.click(); return true;
+        });
+        if (!envoye) { gesteErgebnis(o, g, "FAIL", null, "le bouton d'envoi (.kfs-body .btn-prim) est introuvable ou désactivé à l'étape ⑤"); continue; }
+        await wartenAufSelector(page, ".kf-saldo", 15);
+        await warten(1200);
+
+        // ---- PASS : « Meine Anfragen » relit l'Anfrage envoyée (doctrine « un
+        // banc n'est pas un navigateur ») — le statut se lit par COULEUR de
+        // puce (kf-chip orange = eingereicht, logic.js#statusInfo), pas par mot.
+        const releve = await page.evaluate((cible) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => n(c.innerText).includes(cible));
+          if (!cartes.length) return { trouve: false };
+          const carte = cartes.find((c) => c.querySelector(".kf-chip.orange")) || cartes[0];
+          const vorschlagM = carte.innerText.match(/([-\d.,\s]+)\s*€/g);
+          return {
+            trouve: true, texte: n(carte.innerText).slice(0, 220),
+            eingereicht: !!carte.querySelector(".kf-chip.orange"),
+            montants_vus: vorschlagM || [],
+          };
+        }, bName);
+        o.mesure(`geste:${g.id}:meine_anfragen`, releve);
+        if (!releve.trouve) { gesteErgebnis(o, g, "FAIL", releve, `« Meine Anfragen » ne relit aucune carte « ${bName} » après l'envoi`); continue; }
+
+        // L'écran ne porte pas de numéro : la correspondance avec le monde (nr,
+        // betrag) se fait par (Mitarbeiter, Baustelle, jour) — jamais un ID recopié.
+        gesteErgebnis(o, g, "PASS", {
+          identifiant_ecran: `Mitarbeiter=${maName(maId)} · Baustelle=${bName} · jour=${g.tag} — pas de nr à l'écran, la correspondance se fait par ce triplet`,
+          statut_eingereicht: releve.eingereicht,
+          montants_vus: releve.montants_vus,
+          betrag_monde: betrag, nr_monde: nr, fall,
+          carte: releve.texte,
+        });
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
+      }
+    }
+  },
+};

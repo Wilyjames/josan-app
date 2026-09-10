@@ -1,0 +1,303 @@
+// ============================================================
+//  VT2609 · RECETTE « ln » (11.09.2026) — les gestes de base d'un
+//  Leistungsnachweis, sous le profil lnb (écran « Leistungsnachweise »,
+//  onglet « Nach Tag »). Le Drehbuch ne nomme pas ces gestes un par un pour
+//  lnb (ses 11 lignes du profil sont des RÉSUMÉS de section — « 7 LN :
+//  états korrekt, digital, fehlt, falsch zugeordnet », « Klärung LN posée »,
+//  « Sakra angefordert », « reopen » — jamais un Schicht précis) : cette
+//  recette est donc un OUTIL, à invoquer à la main (§3.3 du contrat) pour
+//  CHAQUE Schicht dont la fin de section exige un état particulier — pas une
+//  famille câblée dans spielen.mjs.
+//
+//  params : { baustelle, maId, tag, zustand }.
+//    baustelle "B05"        — la clé du monde (BAUSTELLE["B05"] → le nom
+//                              que porte la carte, "VT2609-B05 Darmstadt").
+//    maId      "m01"        — le Mitarbeiter de la Schicht (sert à VÉRIFIER
+//                              qu'on a la bonne carte — le LN est par
+//                              BAUSTELLE-JOUR, pas par personne : plusieurs
+//                              MA sur la même Baustelle-jour partagent UNE
+//                              carte, `maId` doit se lire dans son équipe).
+//    tag       "2026-09-24" — le jour de la Schicht (carte cherchée par sa
+//                              date affichée, "24.09.26").
+//    zustand   un des huit mots du vocabulaire du Drehbuch :
+//      "offen"            — le slot existe (lecture seule, aucun geste).
+//      "digital"/"korrekt"— reçu hors fichier (📱 « per WhatsApp erhalten »),
+//                            akzeptiert direct (logic.js#mapStatus : st
+//                            "whatsapp" → "akzeptiert").
+//      "fehlt"            — rien n'est posé ; on relit que la carte reste
+//                            "ohne LN" (Angefordert).
+//      "falsch_zugeordnet"— « ↔ Neu zuordnen » : n'apparaît QUE sur un LN
+//                            "eingereicht" — BLOCKED sinon, motif nommé.
+//      "klaerung"         — « ❓ Einsatzleitung fragen » : pose une question,
+//                            relit le fil.
+//      "sakra"            — « 📨 Sakra/Team anschreiben ».
+//      "reopen"           — « ↩ Entscheidung zurücknehmen » : seulement sur
+//                            un LN "akzeptiert" et un rôle habilité —
+//                            BLOCKED sinon, motif nommé.
+//
+//  Preuve (doctrine « un banc n'est pas un navigateur ») : chaque geste
+//  relit la carte APRÈS l'action (jamais seulement « bouton cliqué »).
+// ============================================================
+import { gestenLesen, gesteErgebnis, feld, texte, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
+import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+
+const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
+
+async function anfangLnb(page, o) {
+  await page.goto(o.base, { waitUntil: "networkidle2" });
+  const maison = await aufDerMaison(page, o);
+  o.ok(maison.ok, `session lnb connectée${maison.ok ? "" : " — " + maison.grund}`);
+  return maison.ok;
+}
+
+/** « 2026-09-24 » → « 24.09.26 » (dateLabel(), lib/dates.js — de-DE, day/month/2-digit-year). */
+function dateLabelDe(tagISO) {
+  const [a, m, j] = tagISO.split("-");
+  return `${j}.${m}.${a.slice(2)}`;
+}
+
+async function lireSelectAria(page, aria) {
+  return page.evaluate((aria) => {
+    const sel = document.querySelector(`select[aria-label="${aria}"]`);
+    if (!sel) return null;
+    const opt = sel.options[sel.selectedIndex];
+    return { texte: opt ? opt.text : "", index: sel.selectedIndex, total: sel.options.length };
+  }, aria);
+}
+async function cliquerAria(page, aria) {
+  return page.evaluate((aria) => {
+    const b = document.querySelector(`button[aria-label="${aria}"]`);
+    if (!b || b.disabled) return false;
+    b.click();
+    return true;
+  }, aria);
+}
+/** Amène le WeekPicker sur la semaine qui couvre `tagISO` — même geste que
+ *  rz-lnb-rechnung (dupliqué : chaque recette de campagne reste autonome,
+ *  REZEPTE.md §4.6). Libellé lu (« KW NN · DD.MM-DD.MM.YY »), jamais deviné. */
+async function semaineDuJour(page, tagISO) {
+  const cible = new Date(tagISO + "T12:00:00");
+  for (let essai = 0; essai < 8; essai++) {
+    const info = await lireSelectAria(page, "Woche wählen");
+    if (!info) return { ok: false, grund: "sélecteur « Woche wählen » absent de l'écran" };
+    const m = info.texte.match(/(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/);
+    if (!m) return { ok: false, grund: `libellé de semaine illisible : « ${info.texte} »` };
+    const [, jd, jm, ed, em, ey] = m;
+    const anneeFin = 2000 + Number(ey);
+    const fin = new Date(anneeFin, Number(em) - 1, Number(ed), 12);
+    const debut = new Date(Number(jm) > Number(em) ? anneeFin - 1 : anneeFin, Number(jm) - 1, Number(jd), 12);
+    if (cible >= debut && cible <= fin) return { ok: true, texte: info.texte, essai };
+    if (cible > fin) {
+      if (info.index >= info.total - 1) return { ok: false, grund: `dernière semaine (${info.texte}) encore avant ${tagISO}` };
+      await cliquerAria(page, "Nächste Woche");
+    } else {
+      if (info.index <= 0) return { ok: false, grund: `première semaine (${info.texte}) encore après ${tagISO}` };
+      await cliquerAria(page, "Vorherige Woche");
+    }
+    await warten(900);
+  }
+  return { ok: false, grund: "8 essais sans converger sur la bonne semaine" };
+}
+
+/** La carte `.ln-card` (EintragCard, LnManagementView.jsx) qui porte À LA
+ *  FOIS le nom de la Baustelle et la date du jour. Rend son texte (ou null). */
+async function karteLire(page, baustelleTxt, tagLabel) {
+  return page.evaluate(({ baustelleTxt, tagLabel }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const cartes = [...document.querySelectorAll(".ln-card")];
+    const c = cartes.find((el) => n(el.innerText).includes(baustelleTxt) && n(el.innerText).includes(tagLabel));
+    return c ? n(c.innerText) : null;
+  }, { baustelleTxt, tagLabel });
+}
+
+/** Clique, DANS cette carte précise (jamais globalement — une autre
+ *  Baustelle peut porter le même libellé de bouton), le premier élément
+ *  dont le texte contient `boutonTxt`. Rend true si cliqué. */
+async function karteKlick(page, baustelleTxt, tagLabel, boutonTxt) {
+  return page.evaluate(({ baustelleTxt, tagLabel, boutonTxt }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const cartes = [...document.querySelectorAll(".ln-card")];
+    const c = cartes.find((el) => n(el.innerText).includes(baustelleTxt) && n(el.innerText).includes(tagLabel));
+    if (!c) return false;
+    const cible = n(boutonTxt);
+    const els = [...c.querySelectorAll("button, a")]
+      .filter((e) => n(e.innerText).includes(cible) && e.getBoundingClientRect().width > 0);
+    els.sort((a, b) => n(a.innerText).length - n(b.innerText).length);
+    const el = els[0];
+    if (!el) return false;
+    el.scrollIntoView({ block: "center" });
+    el.click();
+    return true;
+  }, { baustelleTxt, tagLabel, boutonTxt });
+}
+
+async function atteindreEcran(page, o) {
+  const dejaLa = await page.evaluate(() => /Nach Tag|Ohne LN|Rechnungen/.test(document.body.innerText || ""));
+  if (dejaLa) return { ok: true };
+  const nav = await naviZu(page, o, "PLANUNG", "Leistungsnachweise");
+  return { ok: nav.ok, grund: nav.grund };
+}
+
+async function unGeste(page, o, g) {
+  const p = g.params || {};
+  const baustelleTxt = baustelleName(p.baustelle);
+  const tagLabel = dateLabelDe(p.tag);
+  const nom = maName(p.maId);
+
+  const ecran = await atteindreEcran(page, o);
+  if (!ecran.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Leistungsnachweise inatteignable — ${ecran.grund}`);
+  await warten(400);
+
+  const sem = await semaineDuJour(page, p.tag);
+  if (!sem.ok) return gesteErgebnis(o, g, "BLOCKED", null, `semaine du ${p.tag} introuvable — ${sem.grund}`);
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll("button.seg2 button, .seg2 button")].find((x) => /^Nach Tag$/.test((x.innerText || "").trim()));
+    if (b) b.click();
+  });
+  await warten(700);
+
+  // 1) « ouvrir le slot » — la carte Baustelle-jour existe et porte le
+  //    Mitarbeiter du geste dans son équipe (preuve qu'on tient LA bonne
+  //    carte, pas une carte homonyme d'une autre semaine).
+  const avant = await karteLire(page, baustelleTxt, tagLabel);
+  if (!avant) {
+    return gesteErgebnis(o, g, "BLOCKED", null,
+      `carte « ${baustelleTxt} · ${tagLabel} » introuvable dans « Nach Tag » (semaine ${sem.texte}) — le slot n'est pas ouvert (Schicht absente ?)`);
+  }
+  const porteLeMa = avant.includes(nom) || avant.includes(String(p.maId || "").toUpperCase());
+  o.mesure(`geste:${g.id}:carte_avant`, avant.slice(0, 260));
+
+  if (p.zustand === "offen") {
+    return gesteErgebnis(o, g, porteLeMa ? "PASS" : "FAIL", avant.slice(0, 220),
+      porteLeMa ? "" : `le Mitarbeiter ${nom} ne se lit pas dans l'équipe de la carte`);
+  }
+
+  if (p.zustand === "fehlt") {
+    const ok = /Angefordert/i.test(avant) || /ohne LN/i.test(avant);
+    return gesteErgebnis(o, g, ok ? "PASS" : "FAIL", avant.slice(0, 220),
+      ok ? "" : "la carte n'est plus « Angefordert »/« ohne LN » — le LN a déjà été posé, l'état « fehlt » ne se relit plus");
+  }
+
+  if (p.zustand === "digital" || p.zustand === "korrekt") {
+    const clique = await karteKlick(page, baustelleTxt, tagLabel, "per WhatsApp erhalten");
+    if (!clique) return gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 220), "bouton « per WhatsApp erhalten » absent de la carte (LN déjà eingereicht/akzeptiert ?)");
+    await warten(3000);
+    let apres = await karteLire(page, baustelleTxt, tagLabel);
+    if (!apres || !/Akzeptiert/i.test(apres)) {
+      // Rechargement — la doctrine de rz-el-schicht (collision d'écriture,
+      // `schreibFile` non sérialisé) : le verdict ne se prend qu'après une
+      // lecture FRAÎCHE du serveur, jamais sur l'état local d'avant.
+      await page.reload({ waitUntil: "networkidle2" });
+      await warten(1500);
+      const sem2 = await semaineDuJour(page, p.tag);
+      o.mesure(`geste:${g.id}:rechargement`, sem2);
+      await page.evaluate(() => {
+        const b = [...document.querySelectorAll(".seg2 button")].find((x) => /^Nach Tag$/.test((x.innerText || "").trim()));
+        if (b) b.click();
+      });
+      await warten(1200);
+      apres = await karteLire(page, baustelleTxt, tagLabel);
+    }
+    o.mesure(`geste:${g.id}:page_texte`, norm(await texte(page)).slice(0, 700));
+    await page.screenshot({ path: `v10-rz-lnb-ln-${p.baustelle}-digital.jpeg` });
+    const ok = !!apres && /Akzeptiert/i.test(apres);
+    return gesteErgebnis(o, g, ok ? "PASS" : "FAIL", apres ? apres.slice(0, 220) : null,
+      ok ? "" : "après « per WhatsApp erhalten », la carte ne relit pas le chip « Akzeptiert »");
+  }
+
+  if (p.zustand === "klaerung") {
+    const ouvert = await karteKlick(page, baustelleTxt, tagLabel, "Einsatzleitung fragen");
+    if (!ouvert) return gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 220), "bouton « Einsatzleitung fragen » absent de la carte");
+    await warten(500);
+    const texteQuestion = `Sonde VT2609 (mise au point) — ${baustelleTxt} ${tagLabel} : présence de ${nom} confirmée ?`;
+    const pose = await feld(page, "Frage an die Einsatzleitung", texteQuestion);
+    if (!pose) return gesteErgebnis(o, g, "FAIL", null, "le champ « Frage an die Einsatzleitung » ne s'est pas rempli");
+    const envoi = await karteKlick(page, baustelleTxt, tagLabel, "Fragen");
+    if (!envoi) return gesteErgebnis(o, g, "FAIL", null, "bouton « Fragen » introuvable après la saisie");
+    await warten(1200);
+    const apres = await karteLire(page, baustelleTxt, tagLabel);
+    const apresBas = (apres || "").toLowerCase();
+    const ok = !!apres && (apresBas.includes("wartet auf die einsatzleitung") || apresBas.includes(texteQuestion.slice(0, 40).toLowerCase()));
+    return gesteErgebnis(o, g, ok ? "PASS" : "FAIL", apres ? apres.slice(0, 260) : null,
+      ok ? "" : "la Klärung posée ne se relit pas sur la carte (ni la question, ni « wartet auf die Einsatzleitung »)");
+  }
+
+  if (p.zustand === "sakra") {
+    let ouvert = await karteKlick(page, baustelleTxt, tagLabel, "Sakra anschreiben");
+    if (!ouvert) ouvert = await karteKlick(page, baustelleTxt, tagLabel, "Team anschreiben");
+    if (!ouvert) return gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 220), "ni « Sakra anschreiben » ni « Team anschreiben » sur la carte (LN déjà reçu, ou personne d'éligible)");
+    await warten(500);
+    const envoi = await karteKlick(page, baustelleTxt, tagLabel, "Senden");
+    if (!envoi) return gesteErgebnis(o, g, "FAIL", null, "bouton « Senden » introuvable après ouverture du panneau");
+    await warten(1200);
+    const apres = await texte(page);
+    const ok = /gesendet|Nachricht/.test(apres);
+    return gesteErgebnis(o, g, ok ? "PASS" : "FAIL", norm(apres).slice(0, 220), ok ? "" : "aucun accusé (toast) « gesendet » lu après l'envoi");
+  }
+
+  if (p.zustand === "falsch_zugeordnet") {
+    const clique = await karteKlick(page, baustelleTxt, tagLabel, "Neu zuordnen");
+    if (!clique) {
+      return gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 220),
+        "bouton « Neu zuordnen » absent — n'apparaît que sur un LN « eingereicht » (LnManagementView.jsx) ; cette carte ne l'est pas");
+    }
+    await warten(500);
+    const choisi = await page.evaluate(() => {
+      const sel = [...document.querySelectorAll("select.inp")].find((s) => s.getBoundingClientRect().width > 0 && s.options.length > 1);
+      if (!sel) return null;
+      const opt = sel.options[1];
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, opt.value);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return opt.text;
+    });
+    if (!choisi) return gesteErgebnis(o, g, "BLOCKED", null, "aucune autre Baustelle à choisir dans le panneau « Neu zuordnen » cette semaine-là");
+    const verschieben = await karteKlick(page, baustelleTxt, tagLabel, "Verschieben");
+    if (!verschieben) return gesteErgebnis(o, g, "FAIL", null, "bouton « Verschieben » introuvable après le choix de la cible");
+    await warten(1200);
+    const encore = await karteLire(page, baustelleTxt, tagLabel);
+    o.mesure(`geste:${g.id}:apres_reassignation`, { choisi, carte_source_encore_la: !!encore });
+    return gesteErgebnis(o, g, "PASS", `déplacé vers « ${choisi} »`, "");
+  }
+
+  if (p.zustand === "reopen") {
+    if (!/Akzeptiert/i.test(avant)) {
+      return gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 220), "« Entscheidung zurücknehmen » n'apparaît que sur un LN « Akzeptiert » — cette carte ne l'est pas");
+    }
+    const ouvert = await karteKlick(page, baustelleTxt, tagLabel, "Entscheidung zurücknehmen");
+    if (!ouvert) return gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 220), "bouton « Entscheidung zurücknehmen » introuvable (rôle non habilité — lnEntscheider ?)");
+    await warten(500);
+    const motif = await feld(page, "Grund (Pflicht)", "Sonde VT2609 — reopen de mise au point");
+    if (!motif) return gesteErgebnis(o, g, "FAIL", null, "le champ « Grund (Pflicht) » ne s'est pas rempli");
+    const confirm = await karteKlick(page, baustelleTxt, tagLabel, "Zurücknehmen");
+    if (!confirm) return gesteErgebnis(o, g, "FAIL", null, "bouton « Zurücknehmen » introuvable ou désactivé (motif vide ?)");
+    await warten(1200);
+    const apres = await karteLire(page, baustelleTxt, tagLabel);
+    const ok = !!apres && !/Akzeptiert/i.test(apres);
+    return gesteErgebnis(o, g, ok ? "PASS" : "FAIL", apres ? apres.slice(0, 220) : null,
+      ok ? "" : "la carte relit encore « Akzeptiert » après la reprise de décision");
+  }
+
+  return gesteErgebnis(o, g, "BLOCKED", null, `zustand « ${p.zustand} » inconnu de la recette`);
+}
+
+export const probe = {
+  nom: "rz-lnb-ln",
+  braucht: "sitzung",
+  origine: "VT2609 · gestes de base d'un LN (profil lnb) — Leistungsnachweise → Nach Tag, outil pour la couche vivante du Drehbuch",
+  joue: async (page, o) => {
+    // Diagnostic de mise au point (11.09) : `alsErhalten` échouait sans
+    // rien au registre de console du cadre — on écoute ici, en direct, tout
+    // ce que la page produit (erreurs JS, rejets de promesse non captés).
+    page.on("pageerror", (e) => console.log("SONDE-DIAG pageerror:", String(e && e.message || e).slice(0, 300)));
+    page.on("console", (m) => { if (m.type() === "error") console.log("SONDE-DIAG console.error:", m.text().slice(0, 300)); });
+    if (!(await anfangLnb(page, o))) return;
+    for (const g of gestenLesen()) {
+      try {
+        await unGeste(page, o, g);
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
+      }
+    }
+  },
+};

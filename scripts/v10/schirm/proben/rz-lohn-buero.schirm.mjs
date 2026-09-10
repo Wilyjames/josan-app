@@ -1,0 +1,304 @@
+// ============================================================
+//  VT2609 · RECETTE — BÜRO DU LOHN : SAISIR PUIS CONTRÔLER UN BÜROTAG.
+//
+//  Bloc 15 (BueroTab.jsx) : le Lohn-Manager SAISIT le Bürotag d'un
+//  Mitarbeiter (Mitarbeiter, Datum, von/bis) dans la carte « Büro-Tag
+//  erfassen », puis le CONTRÔLE (bouton « Validieren » sur la ligne du
+//  mois) — deux gestes distincts à l'écran, jamais confondus (doctrine du
+//  fichier : « SAISIR, CORRIGER, VALIDER »). Cette recette pose les deux à
+//  la suite pour CHAQUE geste du lauf, puis relit la ligne : PASS seulement
+//  si le Mitarbeiter, la date, les heures ET l'état contrôlé (chip verte
+//  « ✓ ») se lisent ENSEMBLE à l'écran (doctrine « un banc n'est pas un
+//  navigateur »).
+//
+//  params : { maId, von, bis } — la DATE du Bürotag est `g.tag` (le jour du
+//  geste dans le Drehbuch), jamais un paramètre séparé (table FAMILIEN de
+//  scripts/v10/kampagne/spielen.mjs, famille « lohn-buero »).
+//
+//  Chaque champ se pose par un appel SÉPARÉ (comme `feld()` du module
+//  partagé) : React ne rend l'état posé visible au geste suivant qu'après
+//  avoir flushé son rendu entre deux appels `page.evaluate` — tout faire
+//  dans UN seul bloc synchrone ferait lire à chaque `onChange` le `form`
+//  d'AVANT les poses précédentes (fermeture React périmée), et seul le
+//  DERNIER champ posé survivrait.
+// ============================================================
+import { gestenLesen, gesteErgebnis, maName, klick } from "./_vt2609-kampagne.mjs";
+import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+
+/** Le début de la sonde, SOUS LE COMPTE DU LOHN — jamais l'Administrator
+ *  (contrat §1.3 : un geste de campagne se pose sous son propre compte).
+ *  Le compte de campagne ne porte qu'un seul rôle : la porte
+ *  « Profil wählen » (multi-profils par compte, App.jsx) ne devrait pas se
+ *  poser ici ; si l'écran la montre quand même, on choisit
+ *  « Lohnbuchhaltung » (DROLE_LABEL.lohn) et rien d'autre. */
+async function anfangLohn(page, o) {
+  await page.goto(o.base, { waitUntil: "networkidle2" });
+  const maison = await aufDerMaison(page, o);
+  o.ok(maison.ok, `session connectée${maison.ok ? "" : " — " + maison.grund}`);
+  if (!maison.ok) return false;
+  const surChoix = await page.evaluate(() => /Profil w[äa]hlen/i.test((document.body || {}).innerText || ""));
+  if (surChoix) { await klick(page, "Lohnbuchhaltung"); await o.attendre(1500); }
+  return true;
+}
+
+/** Pose UN champ de la carte « Büro-Tag erfassen », par le texte DIRECT de
+ *  son label (Mitarbeiter, von, bis, Notiz) ou par `input[type=date]`
+ *  (Datum, sans label utile — DatumFeld peint son propre texte dessus).
+ *  Rend { ok, grund? } : jamais une devinette, le motif nomme ce qui manque.
+ *
+ *  « texte DIRECT » : les seuls nœuds texte d'un élément, jamais ceux d'un
+ *  enfant. Sans ça, le label « Mitarbeiter » (qui enveloppe un <select>
+ *  portant les quinze options) rend un textContent qui concatène les
+ *  quinze noms : une égalité stricte sur ce texte ne matche jamais. */
+function bueroKarteChamp(page, { labelExact = null, dateInput = false, wert }) {
+  return page.evaluate(({ labelExact, dateInput, wert }) => {
+    const directText = (el) => [...el.childNodes].filter((no) => no.nodeType === 3)
+      .map((no) => no.textContent).join(" ").replace(/\s+/g, " ").trim();
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const karte = [...document.querySelectorAll(".uk-karte")]
+      .find((k) => { const h = k.querySelector(".uk-name"); return h && /Büro-Tag erfassen/.test(h.innerText || ""); });
+    if (!karte) return { ok: false, grund: "carte « Büro-Tag erfassen » absente — droit refusé (domaine buero) ou mois clos" };
+    let el = null;
+    if (dateInput) {
+      el = karte.querySelector('input[type="date"]');
+    } else {
+      const lab = [...karte.querySelectorAll(".fgrid > label")].find((l) => n(directText(l)) === n(labelExact));
+      el = lab && lab.querySelector("input, select");
+    }
+    if (!el) return { ok: false, grund: `champ « ${labelExact || "Datum"} » absent de la carte` };
+    if (el.tagName === "SELECT") {
+      const opt = [...el.options].find((o) => o.value === wert);
+      if (!opt) {
+        return { ok: false, grund: `Mitarbeiter « ${wert} » absent du select (options : ${[...el.options].map((o) => o.value).filter(Boolean).join(", ") || "aucune"})` };
+      }
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(el, wert);
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, texte: opt.text };
+    }
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    setter.call(el, wert);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  }, { labelExact, dateInput, wert });
+}
+
+/** Diagnostic : ce que la carte « Büro-Tag erfassen » affiche EN CE MOMENT
+ *  dans ses champs (le `.value` réel des éléments du DOM) — pour distinguer
+ *  un champ mal posé d'une porte qui refuse en silence (toast). */
+function bueroKarteLire(page) {
+  return page.evaluate(() => {
+    const karte = [...document.querySelectorAll(".uk-karte")]
+      .find((k) => { const h = k.querySelector(".uk-name"); return h && /Büro-Tag erfassen/.test(h.innerText || ""); });
+    if (!karte) return { ok: false };
+    const sel = karte.querySelector("select");
+    const dateInp = karte.querySelector('input[type="date"]');
+    const textInps = [...karte.querySelectorAll('input:not([type="date"])')];
+    return {
+      ok: true,
+      maId: sel ? sel.value : null,
+      datum: dateInp ? dateInp.value : null,
+      texteInputs: textInps.map((i) => i.value),
+    };
+  });
+}
+
+/** Clique « Erfassen » dans la carte « Büro-Tag erfassen ». */
+function bueroErfassenKlick(page) {
+  return page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const karte = [...document.querySelectorAll(".uk-karte")]
+      .find((k) => { const h = k.querySelector(".uk-name"); return h && /Büro-Tag erfassen/.test(h.innerText || ""); });
+    if (!karte) return { ok: false, grund: "carte « Büro-Tag erfassen » absente" };
+    const btn = [...karte.querySelectorAll("button")].find((b) => n(b.textContent) === "erfassen");
+    if (!btn) return { ok: false, grund: "bouton « Erfassen » absent de la carte" };
+    btn.click();
+    return { ok: true };
+  });
+}
+
+/** Les toasts visibles à l'instant (« .toast », App.jsx) — un message
+ *  d'erreur de la porte (`bueroRepository.eintragen`) ne jette jamais
+ *  jusqu'ici, il passe par un toast que le clic seul ne peut pas voir. */
+const toastsLire = (page) => page.evaluate(() => [...document.querySelectorAll(".toast")].map((t) => t.textContent || ""));
+
+/** Les lignes du tableau du mois (BÜRO-STUNDEN) qui portent CE datum et CE
+ *  Mitarbeiter — dans l'ordre du DOM (l'ordre de stockage : buero.js#eintragen
+ *  APPEND toujours en fin de liste, donc la dernière ligne d'un même jour est
+ *  la plus récente saisie). Chaque ligne porte ses colonnes, si elle est déjà
+ *  contrôlée (chip verte) et si elle offre encore le bouton « Validieren ». */
+const bueroLignesLire = (page, { maNom, datum }) => page.evaluate(({ maNom, datum }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")]
+    .find((s) => /BÜRO-STUNDEN/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+  if (!sec) return { section: false, lignes: [] };
+  const table = [...sec.querySelectorAll("table")]
+    .find((t) => /Validiert/i.test((t.querySelector("thead") || {}).innerText || ""));
+  if (!table) {
+    return {
+      section: true, table: false, lignes: [],
+      diagnostic: n((sec.innerText || "").slice(0, 1200)),
+      tablesDansSection: [...sec.querySelectorAll("table")].map((t) => n((t.querySelector("thead") || {}).innerText || "").slice(0, 120)),
+    };
+  }
+  const rows = [...table.querySelectorAll("tbody > tr")].filter((tr) => tr.querySelectorAll("td").length >= 6);
+  const candidats = rows.filter((tr) => {
+    const tds = tr.querySelectorAll("td");
+    return n(tds[0].innerText) === datum && n(tds[1].innerText).includes(maNom);
+  });
+  return {
+    section: true, table: true,
+    lignes: candidats.map((tr) => {
+      const tds = [...tr.querySelectorAll("td")].map((td) => n(td.innerText));
+      const chip = tr.querySelector(".wchip.green");
+      const aBoutonValider = [...tr.querySelectorAll("button")].some((b) => n(b.textContent) === "Validieren");
+      return { tds, valide: !!chip, chipTexte: chip ? n(chip.innerText) : null, aBoutonValider };
+    }),
+  };
+}, { maNom, datum });
+
+/** Clique « Validieren » sur la DERNIÈRE ligne (datum, Mitarbeiter) qui
+ *  offre encore ce bouton — la plus récente saisie, pas encore contrôlée. */
+const bueroValidierenKlick = (page, { maNom, datum }) => page.evaluate(({ maNom, datum }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")]
+    .find((s) => /BÜRO-STUNDEN/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+  if (!sec) return { ok: false, grund: "section BÜRO-STUNDEN absente" };
+  const table = [...sec.querySelectorAll("table")]
+    .find((t) => /Validiert/i.test((t.querySelector("thead") || {}).innerText || ""));
+  if (!table) return { ok: false, grund: "tableau des écritures du mois absent" };
+  const rows = [...table.querySelectorAll("tbody > tr")].filter((tr) => tr.querySelectorAll("td").length >= 6);
+  const candidats = rows.filter((tr) => {
+    const tds = tr.querySelectorAll("td");
+    return n(tds[0].innerText) === datum && n(tds[1].innerText).includes(maNom);
+  });
+  const nonValidees = candidats.filter((tr) => [...tr.querySelectorAll("button")].some((b) => n(b.textContent) === "Validieren"));
+  const cible = nonValidees[nonValidees.length - 1];
+  if (!cible) {
+    return { ok: false, grund: candidats.length ? "toutes les lignes de ce jour pour ce Mitarbeiter sont déjà contrôlées" : "aucune ligne à contrôler" };
+  }
+  const btn = [...cible.querySelectorAll("button")].find((b) => n(b.textContent) === "Validieren");
+  btn.click();
+  return { ok: true };
+}, { maNom, datum });
+
+/** Les heures nettes d'un Bürotag von→bis — même Pausenregel PAR DÉFAUT que
+ *  netMinutes()/lib/lohn.js (ab 5h→30, ab 9h→45, ab 10h→60 min). Sert
+ *  seulement à savoir QUOI CHERCHER à l'écran, jamais à décider seul du
+ *  verdict : le PASS reste conditionné à ce que l'écran affiche réellement. */
+function heuresNettesAttendues(von, bis) {
+  const m = (s) => { const r = /^(\d{1,2}):(\d{2})$/.exec(String(s || "").trim()); return r ? (+r[1]) * 60 + (+r[2]) : null; };
+  const a = m(von); const b = m(bis);
+  if (a == null || b == null) return null;
+  let d = b - a; if (d === 0) return 0; if (d < 0) d += 1440;
+  const gh = d / 60;
+  const regeln = [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }];
+  let p = 0; for (const r of regeln) if (gh >= r.h) p = r.min;
+  return Math.round(Math.max(0, d - p)) / 60;
+}
+
+export const probe = {
+  nom: "rz-lohn-buero",
+  braucht: "sitzung",
+  origine: "VT2609 · famille lohn-buero (Drehbuch, profil lohn) — Bloc 15 : Bürotag saisi puis contrôlé (BueroTab.jsx)",
+  joue: async (page, o) => {
+    if (!(await anfangLohn(page, o))) return;
+    const nav = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+    o.ok(nav.ok, `écran Lohn (automatisch) atteint${nav.ok ? "" : " — " + nav.grund}`);
+    if (!nav.ok) return;
+    await o.attendre(1500);
+
+    const ongletBuero = await klick(page, "Büro", { genau: true });
+    o.ok(ongletBuero, `onglet « Büro » ${ongletBuero ? "cliqué" : "introuvable"} sur l'écran Lohn (automatisch)`);
+    if (!ongletBuero) {
+      for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null, "onglet « Büro » introuvable sur l'écran Lohn (automatisch)");
+      return;
+    }
+    await o.attendre(1500);
+
+    for (const g of gestenLesen()) {
+      try {
+        const { maId, von, bis } = g.params;
+        const datum = g.tag;
+        const nom = maName(maId);
+
+        const pMa = await bueroKarteChamp(page, { labelExact: "Mitarbeiter", wert: maId });
+        o.mesure(`champ_mitarbeiter_${g.id}`, pMa);
+        if (!pMa.ok) { gesteErgebnis(o, g, "BLOCKED", null, pMa.grund); continue; }
+        await o.attendre(300);
+
+        const pDatum = await bueroKarteChamp(page, { dateInput: true, wert: datum });
+        o.mesure(`champ_datum_${g.id}`, pDatum);
+        if (!pDatum.ok) { gesteErgebnis(o, g, "BLOCKED", null, pDatum.grund); continue; }
+        await o.attendre(300);
+
+        const pVon = await bueroKarteChamp(page, { labelExact: "von", wert: von });
+        if (!pVon.ok) { gesteErgebnis(o, g, "BLOCKED", null, pVon.grund); continue; }
+        await o.attendre(300);
+
+        const pBis = await bueroKarteChamp(page, { labelExact: "bis", wert: bis });
+        if (!pBis.ok) { gesteErgebnis(o, g, "BLOCKED", null, pBis.grund); continue; }
+        await o.attendre(300);
+
+        // Notiz : traçabilité, jamais bloquant si le champ manquait.
+        await bueroKarteChamp(page, { labelExact: "Notiz", wert: "VT2609" });
+        await o.attendre(300);
+
+        const avantClic = await bueroKarteLire(page);
+        o.mesure(`avant_clic_${g.id}`, avantClic);
+
+        const clicErfassen = await bueroErfassenKlick(page);
+        o.mesure(`clic_erfassen_${g.id}`, clicErfassen);
+        if (!clicErfassen.ok) { gesteErgebnis(o, g, "BLOCKED", null, clicErfassen.grund); continue; }
+
+        const toastsApresErfassen = await toastsLire(page);
+        o.mesure(`toasts_erfassen_${g.id}`, toastsApresErfassen);
+
+        // Le succès de l'écriture (toast) n'est pas le succès du REFETCH — la
+        // requête invalidée relit le dépôt en tâche de fond, avec sa latence
+        // réseau propre. On relit le tableau en sondant jusqu'à 8 s, pas sur
+        // une seule attente fixe : la latence réelle varie d'un tour à l'autre.
+        let apresSaisie = null;
+        for (let tour = 0; tour < 16; tour++) {
+          await o.attendre(500);
+          apresSaisie = await bueroLignesLire(page, { maNom: nom, datum });
+          if ((apresSaisie.lignes || []).length) break;
+        }
+        o.mesure(`apres_saisie_${g.id}`, apresSaisie);
+        const ligneFraiche = (apresSaisie.lignes || []).filter((l) => l.aBoutonValider).slice(-1)[0];
+        if (!ligneFraiche) {
+          const motifToast = toastsApresErfassen.length ? ` — toast(s) : ${JSON.stringify(toastsApresErfassen)}` : " — aucun toast visible";
+          gesteErgebnis(o, g, "FAIL", apresSaisie, `la ligne ${datum} / ${nom} n'apparaît pas dans le tableau du mois après « Erfassen »${motifToast}`);
+          continue;
+        }
+        const attendu = heuresNettesAttendues(von, bis);
+        const luStunden = Number(String(ligneFraiche.tds[2] || "").replace(",", "."));
+        if (attendu != null && Number.isFinite(luStunden) && Math.abs(luStunden - attendu) > 0.02) {
+          gesteErgebnis(o, g, "FAIL", ligneFraiche, `heures lues « ${ligneFraiche.tds[2]} » — attendu ${attendu} h pour ${von}-${bis}`);
+          continue;
+        }
+
+        const clicValider = await bueroValidierenKlick(page, { maNom: nom, datum });
+        o.mesure(`clic_validieren_${g.id}`, clicValider);
+        if (!clicValider.ok) { gesteErgebnis(o, g, "BLOCKED", ligneFraiche, clicValider.grund); continue; }
+
+        let apresControle = null;
+        for (let tour = 0; tour < 16; tour++) {
+          await o.attendre(500);
+          apresControle = await bueroLignesLire(page, { maNom: nom, datum });
+          if ((apresControle.lignes || []).some((l) => l.valide)) break;
+        }
+        o.mesure(`apres_controle_${g.id}`, apresControle);
+        const controlee = (apresControle.lignes || []).filter((l) => l.valide).slice(-1)[0];
+        if (!controlee) {
+          gesteErgebnis(o, g, "FAIL", apresControle, `le contrôle (chip verte) n'apparaît pas après « Validieren » pour ${datum} / ${nom}`);
+          continue;
+        }
+        gesteErgebnis(o, g, "PASS", { ligne: controlee.tds, controle: controlee.chipTexte }, "");
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
+      }
+    }
+  },
+};

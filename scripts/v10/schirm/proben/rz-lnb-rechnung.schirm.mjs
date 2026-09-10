@@ -1,0 +1,256 @@
+// ============================================================
+//  VT2609 · RECETTE « lnb-rechnung » (11.09.2026) — rattacher une Rechnung
+//  de l'acte 3 (numéro, montant, Baustelle) au jour g.tag, sous le profil
+//  lnb (écran « Leistungsnachweise » → onglet « Rechnungen », mode « Manuell
+//  (eine Baustelle) », cahier §12/§13, Wortlaut §133).
+//
+//  params attendus (posés par le classement de spielen.mjs pour la famille
+//  « lnb-rechnung ») : { nummer, betrag, baustelle, nachtrag }.
+//    nummer    "RE-VT2609-9005"  — repris TEL QUEL de l'Ausgangstabelle (§90) ;
+//              une Rechnung ne se saisit jamais à la main ici.
+//    betrag    21000             — le montant attendu (comparé à l'écran).
+//    baustelle "B05"             — la clé du monde (BAUSTELLE["B05"] rend
+//              "VT2609-B05 Darmstadt", le nom que porte l'écran).
+//    nachtrag  true|false        — vrai pour le Nachtrag de B03
+//              (RE-VT2609-9003-N1) : même geste, la Baustelle porte alors
+//              DEUX Rechnungen (l'original de l'acte 1 + celle-ci) — la
+//              recette vérifie qu'elle s'AJOUTE et n'écrase pas l'autre.
+//
+//  Doctrine (REZEPTE.md §2.3) : PASS seulement quand l'écran RELIT la
+//  Rechnung rattachée à SA Baustelle avec SON montant (section « ZUGEORDNET »).
+//  BLOCKED quand l'écran ne permet pas le geste (Ausgangstabelle absente,
+//  Rechnung absente du registre, Baustelle absente de la semaine) — jamais
+//  deviné, toujours lu.
+//
+//  Nettoyage : Wilfrid a demandé un geste D'ESSAI, annulé ensuite (storno/
+//  löschen) si l'écran le permet. Une Rechnung tout juste rattachée PAR CETTE
+//  RECETTE est donc « aufheben »-ée en fin de geste ; une Rechnung DÉJÀ là au
+//  début (semée par le monde) n'est jamais touchée — seul ce qu'on a soi-même
+//  posé se reprend.
+// ============================================================
+import { gestenLesen, gesteErgebnis, klick, texte, baustelleName, warten, hatBetrag } from "./_vt2609-kampagne.mjs";
+import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+
+const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
+
+/** Le début propre à cette recette : PAS d'`assurerAdministrator` — le profil
+ *  Chrome `profil-vt2609-lnb` est DÉJÀ connecté comme lnb, jamais comme
+ *  Administrator (contraire à `_vt2609-gemeinsam.mjs#anfang`, écrit pour les
+ *  sondes-oracle qui lisent, elles, sous le master). */
+async function anfangLnb(page, o) {
+  await page.goto(o.base, { waitUntil: "networkidle2" });
+  const maison = await aufDerMaison(page, o);
+  o.ok(maison.ok, `session lnb connectée${maison.ok ? "" : " — " + maison.grund}`);
+  return maison.ok;
+}
+
+/** Choisit, dans le <select> visible qui porte une option contenant `teil`,
+ *  cette option — et rend son texte (ou null si aucun select ne la porte). */
+async function choisirOptionContenant(page, teil) {
+  return page.evaluate((teil) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sels = [...document.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0);
+    for (const sel of sels) {
+      const opt = [...sel.options].find((o) => n(o.text).includes(teil));
+      if (opt) {
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+        setter.call(sel, opt.value);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return n(opt.text);
+      }
+    }
+    return null;
+  }, teil);
+}
+
+async function lireSelectAria(page, aria) {
+  return page.evaluate((aria) => {
+    const sel = document.querySelector(`select[aria-label="${aria}"]`);
+    if (!sel) return null;
+    const opt = sel.options[sel.selectedIndex];
+    return { texte: opt ? opt.text : "", index: sel.selectedIndex, total: sel.options.length };
+  }, aria);
+}
+
+async function cliquerAria(page, aria) {
+  return page.evaluate((aria) => {
+    const b = document.querySelector(`button[aria-label="${aria}"]`);
+    if (!b || b.disabled) return false;
+    b.click();
+    return true;
+  }, aria);
+}
+
+/** Amène le WeekPicker (`aria-label="Woche wählen"`) sur la semaine qui
+ *  couvre `tagISO`. Le libellé de l'option est celui de `weekLabel()`
+ *  (lib/dates.js) : « KW NN · DD.MM-DD.MM.YY » — LU, jamais deviné. */
+async function semaineDuJour(page, tagISO) {
+  const cible = new Date(tagISO + "T12:00:00");
+  for (let essai = 0; essai < 8; essai++) {
+    const info = await lireSelectAria(page, "Woche wählen");
+    if (!info) return { ok: false, grund: "sélecteur « Woche wählen » absent de l'écran" };
+    const m = info.texte.match(/(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/);
+    if (!m) return { ok: false, grund: `libellé de semaine illisible : « ${info.texte} »` };
+    const [, jd, jm, ed, em, ey] = m;
+    const anneeFin = 2000 + Number(ey);
+    const fin = new Date(anneeFin, Number(em) - 1, Number(ed), 12);
+    const debut = new Date(Number(jm) > Number(em) ? anneeFin - 1 : anneeFin, Number(jm) - 1, Number(jd), 12);
+    if (cible >= debut && cible <= fin) return { ok: true, texte: info.texte, essai };
+    if (cible > fin) {
+      if (info.index >= info.total - 1) return { ok: false, grund: `dernière semaine (${info.texte}) encore avant ${tagISO}` };
+      await cliquerAria(page, "Nächste Woche");
+    } else {
+      if (info.index <= 0) return { ok: false, grund: `première semaine (${info.texte}) encore après ${tagISO}` };
+      await cliquerAria(page, "Vorherige Woche");
+    }
+    await warten(900);
+  }
+  return { ok: false, grund: "8 essais sans converger sur la bonne semaine" };
+}
+
+/** La section « ZUGEORDNET » (RechnungAbgleich.jsx) : lignes {baustelle, nr}. */
+async function lignesZugeordnet(page) {
+  return page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => /^ZUGEORDNET/.test(n((s.querySelector(".sec-t") || {}).innerText || "")));
+    if (!sec) return null;
+    return [...sec.querySelectorAll(".drow")].map((d) => n(d.innerText || ""));
+  });
+}
+
+async function unGeste(page, o, g) {
+  const p = g.params || {};
+  const baustelleTxt = baustelleName(p.baustelle); // ex. "VT2609-B05 Darmstadt"
+  const nachtragTxt = p.nachtrag ? " (Nachtrag)" : "";
+
+  // 1) Atteindre l'écran « Leistungsnachweise » (landing de lnb — n'échoue
+  //    que si la session a repris ailleurs) puis l'onglet « Rechnungen ».
+  const dejaLa = await page.evaluate(() => /BAUSTELLEN\s*·\s*|Ohne LN|Rechnungen|BAUSTELLEN OHNE/.test(document.body.innerText || ""));
+  let atteint = dejaLa;
+  if (!atteint) {
+    const nav = await naviZu(page, o, "PLANUNG", "Leistungsnachweise");
+    atteint = nav.ok;
+    if (!atteint) return gesteErgebnis(o, g, "BLOCKED", null, `écran Leistungsnachweise inatteignable — ${nav.grund}`);
+  }
+  await warten(500);
+  await klick(page, "Rechnungen");
+  await warten(900);
+
+  // 2) Le préalable de TOUT le module : l'Ausgangstabelle (Rechnungsausgang)
+  //    doit être chargée. Sans elle, ni le Vorschlag ni le mode « Manuell »
+  //    n'offrent la moindre Rechnung — ce n'est pas un geste raté, c'est la
+  //    porte qui manque (Wortlaut §90 : la Nr. est TOUJOURS reprise du
+  //    registre, jamais saisie à la main).
+  let page1 = await texte(page);
+  if (/Noch kein Rechnungsausgang geladen/.test(page1)) {
+    await page.screenshot({ path: `v10-rz-lnb-rechnung-${p.baustelle}-ausgang-absent.jpeg` });
+    const debut = page1.indexOf("Noch kein Rechnungsausgang");
+    return gesteErgebnis(o, g, "BLOCKED", debut >= 0 ? page1.slice(debut, debut + 200) : norm(page1).slice(0, 200),
+      "Ausgangstabelle (Rechnungsausgang) non chargée — l'onglet « Rechnungen » n'offre alors aucune Rechnung à rattacher, ni en Vorschlag ni en mode Manuel (RechnungAbgleich.jsx exige rechnreg.stand). Le profil lnb n'a par ailleurs pas accès à l'écran « Kosten & Erlöse » (Finanzen) qui l'importe.");
+  }
+
+  // 3) La bonne semaine — celle qui couvre g.tag (la Rechnung se rattache
+  //    « au jour g.tag », et le mode Manuel liste les Baustellen de la
+  //    semaine AFFICHÉE, `alleBaustellen = eintraege` de `week` seul).
+  const sem = await semaineDuJour(page, g.tag);
+  if (!sem.ok) return gesteErgebnis(o, g, "BLOCKED", null, `semaine du ${g.tag} introuvable — ${sem.grund}`);
+  await klick(page, "Rechnungen"); // la vue peut être retombée sur un autre onglet au changement de semaine
+  await warten(900);
+
+  // 4) Déjà rattachée (idempotence — ne jamais reposer un geste déjà posé,
+  //    ne jamais toucher à ce qu'on n'a pas soi-même posé) ?
+  const zAvant = await lignesZugeordnet(page);
+  const dejaBonne = (zAvant || []).some((l) => l.includes(baustelleTxt) && l.includes(p.nummer));
+  if (dejaBonne) {
+    return gesteErgebnis(o, g, "PASS", (zAvant.find((l) => l.includes(baustelleTxt)) || "").slice(0, 200),
+      `déjà rattachée avant ce geste (monde/semis) — non re-posée, non touchée${nachtragTxt}`);
+  }
+
+  // 5) Mode « Manuell (eine Baustelle) » — direct 1:1, sans Leistungszeitraum
+  //    (Wortlaut §133). C'est le mode par défaut de l'écran ; on le clique
+  //    quand même, geste explicite plutôt que supposé.
+  await klick(page, "Manuell (eine Baustelle)");
+  await warten(400);
+
+  // 6) ① la Rechnung — reprise TELLE QUELLE de l'Ausgangstabelle.
+  const nrChoisi = await choisirOptionContenant(page, `Nr. ${p.nummer}`);
+  if (!nrChoisi) {
+    return gesteErgebnis(o, g, "BLOCKED", norm(await texte(page)).slice(0, 200),
+      `« Nr. ${p.nummer} » absente du menu « Rechnung aus dem Ausgang » — la Rechnung n'est pas (encore) dans le Rechnungsausgang importé`);
+  }
+  // ② la Baustelle — celle de la semaine affichée.
+  const bstChoisi = await choisirOptionContenant(page, `🏗 ${baustelleTxt}`);
+  if (!bstChoisi) {
+    return gesteErgebnis(o, g, "BLOCKED", norm(await texte(page)).slice(0, 200),
+      `« ${baustelleTxt} » absente du menu « Baustelle wählen » de la semaine ${sem.texte} — la Rechnung ${p.nummer} a été trouvée dans le registre, la Baustelle non`);
+  }
+  o.mesure(`geste:${g.id}:choix`, { nrChoisi, bstChoisi, semaine: sem.texte });
+
+  // 7) Le geste — « Rechnung dieser Baustelle zuordnen » (sans confirmation :
+  //    hooks.js#rechnungManuellZuordnen exécute directement).
+  const pose = await klick(page, "Rechnung dieser Baustelle zuordnen");
+  if (!pose) return gesteErgebnis(o, g, "BLOCKED", null, "bouton « Rechnung dieser Baustelle zuordnen » introuvable ou désactivé");
+  await warten(1500);
+
+  // 8) PREUVE — l'écran RELIT la Rechnung rattachée à SA Baustelle, avec SON
+  //    montant, dans la section « ZUGEORDNET ». Un bouton cliqué sans erreur
+  //    n'est pas un PASS (doctrine « un banc n'est pas un navigateur »).
+  await page.screenshot({ path: `v10-rz-lnb-rechnung-${p.baustelle}-${p.nachtrag ? "nachtrag" : "pose"}.jpeg` });
+  const zApres = await lignesZugeordnet(page);
+  const ligne = (zApres || []).find((l) => l.includes(baustelleTxt) && l.includes(p.nummer)) || null;
+  const betragLu = ligne ? hatBetrag(ligne, p.betrag) : false;
+  const pass = !!ligne && betragLu;
+  gesteErgebnis(o, g, pass ? "PASS" : "FAIL", ligne ? ligne.slice(0, 220) : norm(await texte(page)).slice(0, 220),
+    pass ? "" : !ligne
+      ? `« ${baustelleTxt} · Nr. ${p.nummer} » ne se relit pas dans la section ZUGEORDNET après le clic`
+      : `la ligne existe mais son montant ne relit pas ${p.betrag} € : « ${ligne}»`);
+
+  // 9) Si c'est B03 (Nachtrag), vérifier que l'ORIGINAL n'a pas été écrasé —
+  //    la Baustelle doit porter maintenant DEUX lignes ZUGEORDNET distinctes
+  //    (une par semaine, chacune sa Nr.), pas une seule qui aurait remplacé
+  //    l'autre. Mesure seule (pas de 2ᵉ geste dédié dans le Drehbuch) : un
+  //    écrasement silencieux serait un défaut à consigner.
+  if (p.nachtrag) {
+    const autres = (zApres || []).filter((l) => l.includes(baustelleTxt));
+    o.mesure(`geste:${g.id}:lignes_baustelle_apres_nachtrag`, autres);
+  }
+
+  // 10) Nettoyage — geste d'essai, annulé ensuite (storno/löschen) : « ✕
+  //     aufheben » puis confirmer la question de la maison (frage(), pas de
+  //     fenêtre système) par son okLabel exact.
+  if (pass) {
+    const aufheben = await klick(page, "aufheben");
+    let annule = false, motifAnnulation = "bouton « aufheben » introuvable";
+    if (aufheben) {
+      await warten(500);
+      const confirm = await klick(page, "Zuordnung aufheben");
+      if (confirm) {
+        await warten(1200);
+        const zFinal = await lignesZugeordnet(page);
+        const encoreLa = (zFinal || []).some((l) => l.includes(baustelleTxt) && l.includes(p.nummer));
+        annule = !encoreLa;
+        motifAnnulation = annule ? "" : "la ligne se relit encore après « aufheben »";
+      } else motifAnnulation = "la question de confirmation (« Zuordnung aufheben ») ne s'est pas présentée";
+    }
+    o.mesure(`geste:${g.id}:nettoyage`, { tente: true, reussi: annule, motif: motifAnnulation });
+  } else {
+    o.mesure(`geste:${g.id}:nettoyage`, { tente: false, motif: "geste principal non PASS — rien à annuler" });
+  }
+}
+
+export const probe = {
+  nom: "rz-lnb-rechnung",
+  braucht: "sitzung",
+  origine: "VT2609 · famille lnb-rechnung (Drehbuch, profil lnb) — Leistungsnachweise → Rechnungen → Manuell (eine Baustelle)",
+  joue: async (page, o) => {
+    if (!(await anfangLnb(page, o))) return;
+    for (const g of gestenLesen()) {
+      try {
+        await unGeste(page, o, g);
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
+      }
+    }
+  },
+};
