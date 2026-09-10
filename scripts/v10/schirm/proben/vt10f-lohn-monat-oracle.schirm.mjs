@@ -19,7 +19,10 @@ import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.
 const ORAKEL = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../src/__tests__/vt10f/welt/orakel.json", import.meta.url)), "utf8"));
 const DATENSATZ = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../src/__tests__/vt10f/welt/datensatz.json", import.meta.url)), "utf8"));
 const NAME = Object.fromEntries((DATENSATZ.mitarbeiter || []).map((m) => [m.id, m.name]));
-const eur = (n) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(Number(n));
+// L'écran écrit « 2915,20 € » (sans séparateur de milliers) et « −25,00 € » (signe moins typographique).
+const eur = (n) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", useGrouping: false }).format(Number(n));
+const norm = (t) => String(t || "").replace(/[\s  ]+/g, " ").trim();
+const sansSigne = (t) => norm(t).replace(/^[−-]\s*/, "");
 
 const lieLmRow = (page, nomMuster) => page.evaluate((nomMuster) => {
   const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
@@ -42,10 +45,10 @@ async function moisPruefen(page, o, monat, label) {
     const aus = eur(ORAKEL.auszahlung[id][monat]);
     o.ok(Array.isArray(ligne) && ligne.length >= 8, `${nom} · ${monat} : la ligne du Lohn-Monat porte ses colonnes (lu ${ligne ? ligne.length : "aucune ligne"})`);
     if (!Array.isArray(ligne)) continue;
-    o.ok(ligne[5] === brutto, `${nom} · ${monat} : Brutto = ${brutto} (oracle) — lu ${ligne[5]}`);
-    o.ok(ligne[7] === aus, `${nom} · ${monat} : Auszahlung = ${aus} (oracle) — lu ${ligne[7]}`);
+    o.ok(norm(ligne[5]) === norm(brutto), `${nom} · ${monat} : Brutto = ${brutto} (oracle) — lu ${ligne[5]}`);
+    o.ok(norm(ligne[7]) === norm(aus), `${nom} · ${monat} : Auszahlung = ${aus} (oracle) — lu ${ligne[7]}`);
     const abz = (ORAKEL.abzuege[id] && ORAKEL.abzuege[id].monat === monat) ? Object.values(ORAKEL.abzuege[id]).find((v) => typeof v === "number") : 0;
-    if (abz) o.ok(new RegExp(String(eur(abz)).replace(/[.,€\s]/g, (c) => c === "," ? "," : "\\" + c)).test(ligne[6] || ""), `${nom} · ${monat} : Abzüge = ${eur(abz)} (oracle) — lu ${ligne[6]}`);
+    if (abz) o.ok(sansSigne(ligne[6]) === norm(eur(abz)), `${nom} · ${monat} : Abzüge = ${eur(abz)} (oracle) — lu ${ligne[6]}`);
   }
 }
 
