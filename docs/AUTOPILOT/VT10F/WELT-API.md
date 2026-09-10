@@ -7,7 +7,7 @@ import { kalenderSpielen, kalenderEntfalten, torenNeuSetzen, IST_KEY } from "../
 
 vi.useFakeTimers({ now: new Date(2026, 8, 20), toFake: ["Date"] });   // le temps est PILOTÉ
 await weltBauen();                    // le SOL, idempotent (vide MEM, démo locale)
-await kalenderSpielen("2026-10-11");  // le MOUVEMENT, par les portes, jour par jour
+await kalenderSpielen(DATENSATZ.periode.bis);  // le MOUVEMENT, par les portes, jour par jour (07.10.2026 — 14 jours)
 ```
 
 `weltBauen()` rend `{ ids, akteure, datensatz, kalender, phasen }` et pose le STOCK (Stammdaten,
@@ -28,9 +28,9 @@ Rechnung de B04**.
 - **Fahrzeuge / Unterkünfte / Artikel** — `DATENSATZ.fahrzeuge` · `.unterkuenfte` ·
   `.material.artikel` ; les ids frappés par les portes sont dans `weltBauen().ids`.
 ## Avancer le temps par phase
-`PHASEN` = P1 SETUP 21–24.09 · P2 MITARBEITER 25–29.09 · P3 CASCADES 30.09–03.10 · P4 WIRTSCHAFT
-04–08.10 · P5 FINAL 09–11.10. `kalenderSpielen(phaseBis("P3"))` arrête le monde au 03.10 : B04 y est
-encore **unvollständig** (`erloesFehlt: true`, `defizit: false`) ; sa Rechnung tombe le 09.10.
+`PHASEN` = P1 SETUP 24–25.09 · P2 MITARBEITER 26–29.09 · P3 CASCADES 30.09–03.10 · P4 WIRTSCHAFT
+04–06.10 · P5 FINAL 07.10 (14 jours depuis le 10.09 au soir, voir 14-TAGE.md). `kalenderSpielen(phaseBis("P3"))` arrête le monde au 03.10 : B04 y est
+encore **unvollständig** (`erloesFehlt: true`, `defizit: false`) ; sa Rechnung tombe le 07.10.
 Rejouer une phase = `weltBauen()` puis `kalenderSpielen(...)`.
 ## Trois pièges
 1. `abgeleiteteKosten({ … })` **exige `bisMonat: "2026-10"`** — sans lui `kostenAusUnterkunft` rend

@@ -243,7 +243,7 @@ describe("profils · Statistiker, Projektmanager, GF — input d'un domaine, out
   it("Statistiker : reçoit le coût agrégé d'un autre domaine, agit (Eigene Kosten), l'output nourrit la Rentabilität lue par la GF", async () => {
     const pos = await alsAkteur(STATISTIKER, () => statistikRepository.eigeneKostenSpeichern({
       kategorie: "material", bezeichnung: "VT10F G3 — profil Statistiker",
-      betrag: 250, datum: "2026-10-09", akteur: STATISTIKER.name, drole: "statistiker",
+      betrag: 250, datum: "2026-10-06", akteur: STATISTIKER.name, drole: "statistiker",
     }));
     try {
       const S = await statistikRepository.uebersicht();

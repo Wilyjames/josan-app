@@ -38,8 +38,7 @@ import { abgeleiteteKosten } from "../../../modules/statistik/sammler.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
-import { weltBauen, stammdatenLesenNorm, alsAkteur, AKTEURE, DATENSATZ,
-  baustelleName } from "../welt/welt.js";
+import { weltBauen, stammdatenLesenNorm, alsAkteur, AKTEURE, DATENSATZ, baustelleName, phaseBis } from "../welt/welt.js";
 import { kalenderSpielen } from "../welt/kalender.js";
 
 let ORAKEL = null;
@@ -130,14 +129,14 @@ async function mondeJusqua(bis) {
 }
 
 // ============================================================
-//  ① LE MONDE COMPLET (21.09 → 11.10.2026, les 5 phases du contrat §2)
+//  ① LE MONDE COMPLET (24.09 → 07.10.2026 depuis la refonte 14 jours, les 5 phases du contrat §2)
 // ============================================================
 describe("§8 · l'oracle du monde complet, au centime", () => {
   let W = null;
 
   beforeAll(async () => {
     vi.useFakeTimers({ now: new Date(2026, 8, 1), toFake: ["Date"] });
-    W = await mondeJusqua("2026-10-11");
+    W = await mondeJusqua(DATENSATZ.periode.bis);
     W.monat = { "2026-09": await lohnMonat(W, "2026-09"), "2026-10": await lohnMonat(W, "2026-10") };
   }, 120000);
 
@@ -200,7 +199,7 @@ describe("§8 · B04 est d'abord unvollständig, puis la Rechnung la complète",
     vi.useFakeTimers({ now: new Date(2026, 8, 1), toFake: ["Date"] });
     try {
       // P1..P3 seulement — avant que P4/P5 ne posent la Rechnung de B04.
-      const W = await mondeJusqua("2026-10-03");
+      const W = await mondeJusqua(phaseBis("P3"));
       const z = zeile(W.rent, "B04");
       expect(z.erloesFehlt, "B04 : encore aucune facture à ce stade").toBe(true);
       // S-116/S-120 (maison) : « erloesFehlt » n'est PAS « defizit » — une
@@ -212,7 +211,7 @@ describe("§8 · B04 est d'abord unvollständig, puis la Rechnung la complète",
   it("après le calendrier complet : B04 a sa Rechnung, +2.000 € — au centime, sans faux double-compte", async () => {
     vi.useFakeTimers({ now: new Date(2026, 8, 1), toFake: ["Date"] });
     try {
-      const W = await mondeJusqua("2026-10-11");
+      const W = await mondeJusqua(DATENSATZ.periode.bis);
       const z = zeile(W.rent, "B04");
       expect(z.erloesFehlt, "la facture est posée").toBe(false);
       expect(E2(z.erloes)).toBe(8000);
@@ -231,7 +230,7 @@ describe("§8 · vérification croisée avec l'oracle dérivé (welt/orakel.json
     if (!ORAKEL || !ORAKEL.statistik) return; // orakel.json pas encore semé — ce banc attend le monde.
     vi.useFakeTimers({ now: new Date(2026, 8, 1), toFake: ["Date"] });
     try {
-      const W = await mondeJusqua("2026-10-11");
+      const W = await mondeJusqua(DATENSATZ.periode.bis);
       for (const key of KEYS) {
         const o = ORAKEL.statistik[key];
         if (!o) continue;

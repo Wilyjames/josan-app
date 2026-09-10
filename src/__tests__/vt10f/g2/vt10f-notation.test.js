@@ -28,7 +28,7 @@ let T02 = null;
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 20), toFake: ["Date"] });
   await weltBauen();
-  await kalenderSpielen("2026-10-11");
+  await kalenderSpielen(DATENSATZ.periode.bis);
   T01 = maParRolle("T01");
   T02 = maParRolle("T02");
 }, 180000);

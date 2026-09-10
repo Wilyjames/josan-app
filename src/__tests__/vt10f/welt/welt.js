@@ -49,7 +49,7 @@ import { materialRepository } from "../../../modules/material/repository.js";
 
 export const DATENSATZ = JSON.parse(
   readFileSync(new URL("./datensatz.json", import.meta.url), "utf8"));
-/** Le calendrier des 21 jours — il vit DANS le sol (`datensatz.json`) pour
+/** Le calendrier des 14 jours (24.09 → 07.10.2026) — il vit DANS le sol (`datensatz.json`) pour
  *  qu'un seul fichier porte le monde, et il s'exporte ici pour que `welt.js`
  *  reste l'unique porte d'entrée d'un banc (voir WELT-API.md). */
 export const KALENDER = DATENSATZ.kalender;

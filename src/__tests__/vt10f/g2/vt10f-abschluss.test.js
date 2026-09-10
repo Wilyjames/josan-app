@@ -78,7 +78,7 @@ const glockenVom = async (typ) => notificationsRepository.meldungenVomTyp([typ])
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 20), toFake: ["Date"] });
   await weltBauen();
-  await kalenderSpielen("2026-10-11");
+  await kalenderSpielen(DATENSATZ.periode.bis);
   await weltLesen();
   T01 = maParRolle("T01");
   SCHICHT = W.einsaetze.find((e) => e.name && e.name.startsWith(T01.name.split(" ")[0])

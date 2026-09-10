@@ -31,112 +31,32 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { sGet } from "../../../lib/storage.js";
-import { allEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { isoDay } from "../../../lib/dates.js";
 import { FUNKTIONS_KATALOG, funktionsCode } from "../../../lib/funktionen.js";
-import { normFin, buildGeld } from "../../../lib/geld.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
-import { planungRepository } from "../../../data/repositories/planung.js";
-import { berechneLohnMonat, mitAbzuegen, abzuegeJeMitarbeiter } from "../../../modules/lohn/logic.js";
 import { kategorienAusDaten, nachweisReihe } from "../../../modules/lohn/nachweis.js";
-import { bueroRepository } from "../../../modules/lohn/buero.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
-import { statistikRepository } from "../../../modules/statistik/repository.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { unterkunftRepository } from "../../../modules/unterkunft/repository.js";
 import { materialRepository } from "../../../modules/material/repository.js";
-import { baustellenBasis, rentabilitaetJeBaustelle, ct } from "../../../modules/statistik/logic.js";
-import { abgeleiteteKosten } from "../../../modules/statistik/sammler.js";
-import { weltBauen, stammdatenLesenNorm, DATENSATZ, KALENDER, PHASEN, phaseBis,
+import { ct } from "../../../modules/statistik/logic.js";
+import { weltBauen, DATENSATZ, KALENDER, PHASEN, phaseBis,
   AKTEURE, baustelleName, maVon } from "./welt.js";
-import { kalenderSpielen, kalenderEntfalten } from "./kalender.js";
+import { kalenderEntfalten } from "./kalender.js";
+// Les LECTEURS du monde (mondeJusqua, lohnMonat, basis, zeile) vivent dans
+// messung.js : la dérivation de l'oracle (_orakel-ableiten.test.js) lit les
+// moteurs par EXACTEMENT le même code que ce banc.
+import { mondeJusqua, mondeMitLohn, basis, zeile, KEYS, MONATE, E2 } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
-const KEYS = ["B01", "B02", "B03", "B04"];
-const MONATE = DATENSATZ.periode.monate;
-/** L'ancre de la période : « jahr » 2026 couvre septembre ET octobre. */
-const ANKER = new Date(2026, 9, 15);
-const E2 = (x) => Math.round((+x || 0) * 100) / 100;
-
-/** Bâtit le monde, joue le calendrier jusqu'à `bis`, et rend l'état que
- *  l'écran composerait — exactement le geste de VT-LNS. */
-async function mondeJusqua(bis) {
-  await weltBauen();
-  await kalenderSpielen(bis);
-  const index = await planungRepository.listWeeks();
-  const weeks = [];
-  for (const tag of index || []) weeks.push(await planungRepository.readWeek(tag));
-  const sd = await stammdatenLesenNorm();
-  const data = { weeks, stammdaten: sd };
-  const einsaetze = allEinsaetze(data)
-    .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date);
-  const u = await verwaltungRepository.uebersicht();
-  const stat = await statistikRepository.uebersicht();
-  const W = {
-    weeks, sd, data, einsaetze, uebersichtV: u, stat,
-    ist: await sGet("state:ist", {}),
-    konfig: await sGet("state:lohnkonfig", {}),
-    merk: await sGet("state:nachweis", {}),
-    antraege: await sGet("state:antraege", []),
-    sonstige: (await sonstigeAntraegeRepository.uebersicht()).antraege || [],
-    schulungen: u.schulungen || [],
-    buero: await bueroRepository.liste(),
-    fin: normFin(await sGet("state:finanzen", null)),
-  };
-  W.geld = buildGeld(data, W.fin, { ist: W.ist, fuelwk: {} });
-  W.kostenPositionen = [
-    ...abgeleiteteKosten({
-      material: await sGet("state:material", {}),
-      fuelreq: await sGet("state:fuelreq", {}),
-      verwaltung: u,
-      fuhrpark: await sGet("state:fuhrpark", {}),
-      unterkunft: await sGet("state:unterkunft", {}),
-      bisMonat: MONATE[MONATE.length - 1],
-      mitarbeiter: sd.mitarbeiter,
-    }),
-    ...(u.kostenPositionen || []),
-    ...(stat.eigeneKosten || []),
-  ];
-  W.rent = rentabilitaetJeBaustelle({
-    einsaetze: W.geld.all, lohnBy: W.geld.lohnBy, fuelBy: {}, erloes: W.geld.erloes,
-    lohnTeile: W.geld.lohnTeileBy, kostenPositionen: W.kostenPositionen,
-    decisions: stat.zuordnungen, periode: "jahr", ankerIso: ANKER,
-    einstellungen: stat.einstellungen,
-  });
-  return W;
-}
-
-/** Le Lohn-Monat de la surface CHANTIER, tel que l'écran de la paie le
- *  construit : les Einsätze, les catégories payées, puis les retenues. */
-async function lohnMonat(W, monat) {
-  const kats = new Map();
-  for (const m of DATENSATZ.mitarbeiter) {
-    const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
-    kats.set(ma.name, kategorienAusDaten({ monat, ma, antraege: W.antraege,
-      schulungen: W.schulungen, einsaetze: W.einsaetze,
-      feiertage: W.sd.zuschlaege.feiertage }));
-  }
-  const res = berechneLohnMonat({ einsaetze: W.einsaetze, sd: W.sd, konfig: W.konfig,
-    ist: W.ist, monat, kategorienJeMa: kats });
-  const kraftstoff = await kraftstoffRepository.lohnabzuege(monat);
-  return mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: W.sonstige, kraftstoff, monat }));
-}
-
-/** Le Lohn agrégé PAR BAUSTELLE, tel que le Statistiker le reçoit. */
-const basis = (W) => baustellenBasis({ einsaetze: W.geld.all, lohnBy: W.geld.lohnBy,
-  fuelBy: {}, erloes: W.geld.erloes, lohnTeile: W.geld.lohnTeileBy,
-  periode: "jahr", ankerIso: ANKER });
-const zeile = (W, key) => W.rent.zeilen.find((z) => z.baustelle === baustelleName(key));
 
 let W = null;
 
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 20), toFake: ["Date"] });
-  W = await mondeJusqua(DATENSATZ.periode.bis);
-  W.monat = {};
-  for (const m of MONATE) W.monat[m] = await lohnMonat(W, m);
+  W = await mondeMitLohn(DATENSATZ.periode.bis);
 }, 180000);
 
 afterAll(() => vi.useRealTimers());
@@ -594,9 +514,7 @@ describe("§2 oracle · B03 est ROUGE, B04 est d'abord UNVOLLSTÄNDIG", () => {
       .toEqual(DATENSATZ.baustellen.filter((b) => b.rechnung.phase === "P1")
         .map((b) => b.rechnung.nr).sort());
     // …et le monde du banc est remis en place derrière nous.
-    W = await mondeJusqua(DATENSATZ.periode.bis);
-    W.monat = {};
-    for (const m of MONATE) W.monat[m] = await lohnMonat(W, m);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
   }, 180000);
 
   it("après P5 : la Rechnung est posée, B04 rend +2 000 € — et rien n'est compté deux fois", () => {
@@ -619,7 +537,7 @@ describe("§2 · le monde est IDEMPOTENT et rejouable", () => {
   it("`kalenderEntfalten` est pur : deux lectures rendent le même calendrier", () => {
     const a = kalenderEntfalten(); const b = kalenderEntfalten();
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
-    expect(a.schichten.length, "les Schichten des 21 jours").toBe(ORAKEL.welt.schichten);
+    expect(a.schichten.length, "les Schichten des 14 jours").toBe(ORAKEL.welt.schichten);
     expect(W.einsaetze).toHaveLength(ORAKEL.welt.schichten);
     // La fenêtre est bien celle du contrat, et rien n'en sort.
     const tage = W.einsaetze.map((e) => isoDay(e.date)).sort();
@@ -654,9 +572,7 @@ describe("§2 · le monde est IDEMPOTENT et rejouable", () => {
     expect(Object.keys(b.ids.mitarbeiter)).toEqual(["t01", "t02", "t03", "t04", "t05", "t06"]);
     expect(Object.keys(b.ids.baustellen)).toEqual(KEYS);
     // …et le monde reconstruit reste utilisable : on remet celui du banc.
-    W = await mondeJusqua(DATENSATZ.periode.bis);
-    W.monat = {};
-    for (const m of MONATE) W.monat[m] = await lohnMonat(W, m);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
     expect([...basis(W).values()].reduce((s, r) => s + r.lohnCt, 0)).toBe(ct(ORAKEL.lohnTotal));
   }, 180000);
 

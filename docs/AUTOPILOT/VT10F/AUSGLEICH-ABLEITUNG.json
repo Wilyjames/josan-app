@@ -1,0 +1,118 @@
+{
+  "erzeugt": "2026-09-10",
+  "periode": {
+    "von": "2026-09-24",
+    "bis": "2026-10-07",
+    "monate": [
+      "2026-09",
+      "2026-10"
+    ],
+    "tage": 14
+  },
+  "grundloehne": {
+    "t01": 44.4,
+    "t02": 34.8,
+    "t03": 36,
+    "t04": 36,
+    "t05": 34.8,
+    "t06": 32.4
+  },
+  "baustellen": {
+    "B01": {
+      "fest": 7464.7,
+      "ziel": 8000,
+      "luecke": 535.3,
+      "maxMoeglich": 884.4,
+      "ausgleich": [
+        {
+          "maId": "t01",
+          "funktion": "100 SI",
+          "datum": "2026-10-07",
+          "satz": 44.4,
+          "ctMin": 74,
+          "minuten": 395
+        },
+        {
+          "maId": "t02",
+          "funktion": "250 BE",
+          "datum": "2026-10-07",
+          "satz": 36,
+          "ctMin": 60,
+          "minuten": 405
+        }
+      ]
+    },
+    "B02": {
+      "fest": 6435,
+      "ziel": 7000,
+      "luecke": 565,
+      "maxMoeglich": 831.6,
+      "ausgleich": [
+        {
+          "maId": "t03",
+          "funktion": "300 SAS",
+          "datum": "2026-10-05",
+          "satz": 38.4,
+          "ctMin": 64,
+          "minuten": 443
+        },
+        {
+          "maId": "t03",
+          "funktion": "325 BÜP",
+          "datum": "2026-10-06",
+          "satz": 37.2,
+          "ctMin": 62,
+          "minuten": 454
+        }
+      ]
+    },
+    "B03": {
+      "fest": 4698.6,
+      "ziel": 5000,
+      "luecke": 301.4,
+      "maxMoeglich": 831.6,
+      "ausgleich": [
+        {
+          "maId": "t04",
+          "funktion": "350 HBÜP",
+          "datum": "2026-10-07",
+          "satz": 38.4,
+          "ctMin": 64,
+          "minuten": 252
+        },
+        {
+          "maId": "t05",
+          "funktion": "400 ATWS B",
+          "datum": "2026-10-07",
+          "satz": 37.2,
+          "ctMin": 62,
+          "minuten": 226
+        }
+      ]
+    },
+    "B04": {
+      "fest": 3564,
+      "ziel": 4000,
+      "luecke": 436,
+      "maxMoeglich": 778.8,
+      "ausgleich": [
+        {
+          "maId": "t05",
+          "funktion": "400 ATWS B",
+          "datum": "2026-10-06",
+          "satz": 37.2,
+          "ctMin": 62,
+          "minuten": 360
+        },
+        {
+          "maId": "t06",
+          "funktion": "425 WS HFE",
+          "datum": "2026-10-07",
+          "satz": 33.6,
+          "ctMin": 56,
+          "minuten": 380
+        }
+      ]
+    }
+  }
+}

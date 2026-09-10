@@ -3,6 +3,9 @@
 Source : `C:\Users\wilfr\Downloads\Josan_V10_FAST_Staging_AutoFix_Prod_Test.pdf` (résumé ici — NE PAS relire le PDF).
 Run-Präfix : **VT10F**. Tout objet semé porte `VT10F-` dans son id ou son nom.
 
+## 0. Refonte sur 14 jours (10.09.2026, soir — ordre de Wilfrid)
+« Le test sur 21 jours, transforme-le pour un test à 14 jours sans rien perdre en information ; le test doit être un test d'entreprise ; garde la même vision du test de 21 jours. » Le monde vit désormais du 24.09 au 07.10.2026 (14 jours), mêmes six hommes, mêmes quatre chantiers, mêmes quinze profils, mêmes 28 modules et six chaînes, MÊMES cibles d'argent (§7–§8) ; chaque fait nommé des 21 jours a sa date dans `14-TAGE.md`. Les Grundlöhne ont monté d'environ moitié pour que dix jours ouvrés rendent les 24 000 € du contrat ; l'oracle a été re-dérivé par les moteurs (`_orakel-ableiten.test.js`).
+
 ## 1. Le moule : VT-LNS (05.09) — copier le pattern, pas le réinventer
 - Monde **à blanc**, dans `MEM` (`src/lib/storage.js`) : `setDemo(true)`, `setGlobalDemo(false)`, aucune base, aucun réseau, aucun navigateur.
 - On n'écrit **que par les PORTES** (`src/modules/<modul>/repository.js`, `src/lib/*.js`), sous un acteur (`alsAkteur`, n°159). Jamais un `sSet` direct sur une clef métier (les 2 exceptions nommées de VT-LNS : `state:finanzen`, `state:nachweis`).
@@ -12,7 +15,7 @@ Run-Präfix : **VT10F**. Tout objet semé porte `VT10F-` dans son id ou son nom.
 - Un test n'est PASS que si Expected, Actual, **Verlauf/Audit** (`verlaufListe`) et effet aval (downstream) concordent. « Page ouverte » ≠ vert.
 
 ## 2. Le monde VT10F (`src/__tests__/vt10f/welt/`)
-Fichiers : `datensatz.json`, `welt.js` (`weltBauen()` idempotent → `{ ids }`), `kalender.js` (les 21 jours 21.09–11.10.2026 en 5 phases), `orakel.json` (DÉRIVÉ par les moteurs, jamais posé), `vt10f-welt.test.js`.
+Fichiers : `datensatz.json`, `welt.js` (`weltBauen()` idempotent → `{ ids }`), `kalender.js` (les 14 jours 24.09–07.10.2026 en 5 phases — refonte du 10.09 au soir, voir 14-TAGE.md ; le cahier disait 21 jours 21.09–11.10), `orakel.json` (DÉRIVÉ par les moteurs, jamais posé), `vt10f-welt.test.js`.
 
 | ID | Sprache | Rolle test | Schwerpunkt | Funktionen |
 |---|---|---|---|---|
@@ -33,7 +36,7 @@ Semis P1 : 6 MA, 4 Baustellen/Projekte, 3 Fahrzeuge, 2 Unterkünfte, Material, D
 - Ergebnis : B01 +10 000 · B02 +5 000 · B03 **−1 000** · B04 +2 000 (après Rechnung) ; total +16 000, marge 30,77 %.
 - T01 Nachweis-Matrix : 5 codes, von/bis/Pause/Ist-Korrektur, UEZ/NZ/SZ/FZ selon config active, Krank/Urlaub/UP/Feiertag/Büro, Reise/VMA, AZK Vormonat→Aufbau→Abbau, Abzüge Vorschuss + Kraftstoffdifferenz, Klärung → Freigabe.
 
-Phases (temps métier) : P1 SETUP 21–24.09 · P2 MITARBEITER 25–29.09 · P3 CASCADES 30.09–03.10 (Dokumentablauf, Panne, Schaden/Verlust, Fuel-Belege/OCR, LN, Sept-Lohn/Nachweis, Feiertag 03.10) · P4 WIRTSCHAFT 04–08.10 · P5 FINAL 09–11.10 (Okt-Lohn/Nachweis, Monatsabschluss/Reopen, Diagnose).
+Phases (temps métier, 14 jours depuis le 10.09 au soir) : P1 SETUP 24–25.09 · P2 MITARBEITER 26–29.09 · P3 CASCADES 30.09–03.10 (Dokumentablauf, Panne, Schaden/Verlust, Fuel-Belege/OCR, LN, Sept-Lohn/Nachweis, Feiertag 03.10 — inchangée) · P4 WIRTSCHAFT 04–06.10 · P5 FINAL 07.10 (Okt-Lohn/Nachweis, Monatsabschluss/Reopen, Rechnung B04, Diagnose). Les 21 jours du cahier (P1 21–24.09 · P2 25–29.09 · P3 30.09–03.10 · P4 04–08.10 · P5 09–11.10) et la correspondance fait par fait : `docs/AUTOPILOT/VT10F/14-TAGE.md`.
 
 ## 3. Les 28 modules (au moins 1 preuve positive + 1 garde négative chacun)
 1 Planung/MA · 2 Abschluss · 3 Abwesenheit · 4 Anschläge · 5 Anträge (Kraftstoff, Urlaub, Krank, Tausch, Vorschuss, Gespräch, Sonstiges) · 6 Bestätigung · 7 Chat · 8 Dateien/Postfach · 9 Datencenter · 10 Demo (guards, aucun commit destructif) · 11 Diagnose/Admin · 12 Durchführung · 13 Fahrgemeinschaft · 14 Fuhrpark · 15 Koordination · 16 Kraftstoff · 17 LN · 18 Lohn · 19 Material · 20 Notation/Stellungnahme · 21 Notifications (Empfänger, Sprache, Priorität, Idempotenz) · 22 Projekte/Nachträge · 23 PWA/Offline/Session · 24 Statistik/Wirtschaft · 25 Todo/Aufgaben/Ziele · 26 Unterkunft · 27 Verlauf (audit de chaque chaîne critique, kein Fake-Success) · 28 Verwaltung.

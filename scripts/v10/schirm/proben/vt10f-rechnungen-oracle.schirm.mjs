@@ -4,7 +4,7 @@
 //
 //  Le monde pose quatre Rechnungen MANUELLES (state:finanzen.rechnungen :
 //  RE-VT10F-8001…8004, A-VT10F-800x) de 20 000 / 15 000 / 9 000 / 8 000 € sur
-//  B01…B04, période 21.09–11.10.2026, toutes bezahlt. Elles ne viennent PAS
+//  B01…B04, période 24.09–07.10.2026 (14 jours), toutes bezahlt. Elles ne viennent PAS
 //  du Rechnungsausgang (aucun register n'est chargé sur staging) : la section
 //  « RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG) » ne se rend donc pas, et
 //  c'est juste. Elles se lisent sur Kosten & Erlöse, carte de la Baustelle,

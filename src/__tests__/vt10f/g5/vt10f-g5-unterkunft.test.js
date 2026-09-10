@@ -66,7 +66,7 @@ describe("① Unterkunft · Vertrag — un logement et son contrat se posent par
 describe("② Unterkunft · Belegung/Konflikt — un lit double alerte, ne bloque pas", () => {
   it("belegen (T05, B3) réussit sans conflit", async () => {
     const r = await alsAkteur(AKTEURE.unterkunft, () => unterkunftRepository.belegen(HAUS.id, {
-      maId: t05().id, name: t05().name, von: "2026-09-25", bis: "2026-10-10", bett: "B3",
+      maId: t05().id, name: t05().name, von: "2026-09-25", bis: "2026-10-07", bett: "B3",
     }, AKTEURE.unterkunft.name));
     expect(r.bettKonflikte).toHaveLength(0);
   });

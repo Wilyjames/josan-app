@@ -49,7 +49,7 @@ async function einsatzVon(name) {
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 20), toFake: ["Date"] });
   await weltBauen();
-  await kalenderSpielen("2026-10-11");
+  await kalenderSpielen(DATENSATZ.periode.bis);
   SAKRA = maParRolle("T01");
   EINSATZ = await einsatzVon(SAKRA.name);
   expect(EINSATZ).toBeTruthy();

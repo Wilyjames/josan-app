@@ -72,12 +72,12 @@ let ANTRAG_ID = null;
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 20), toFake: ["Date"] });
   await weltBauen();
-  await kalenderSpielen("2026-10-11");
+  await kalenderSpielen(DATENSATZ.periode.bis);
   TITULAIRE = maParRolle("T01");
   ERSATZ = maParRolle("T02");
   const W = await weltLesen();
   SCHICHT = W.einsaetze.find((e) => e.name === TITULAIRE.name && e.date >= "2026-09-24" && e.date <= "2026-09-29");
-  expect(SCHICHT, "T01 a une Schicht en semaine P2 (25–29.09) que le congé va toucher").toBeTruthy();
+  expect(SCHICHT, "T01 a une Schicht entre le 24 et le 29.09 (P1/P2) que le congé va toucher").toBeTruthy();
 }, 180000);
 
 afterAll(() => vi.useRealTimers());

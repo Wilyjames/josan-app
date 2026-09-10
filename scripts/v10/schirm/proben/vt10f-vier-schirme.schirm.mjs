@@ -2,7 +2,7 @@
 //  VT10F · LES QUATRE ÉCRANS — le monde prouvé à blanc se voit sur staging.
 //
 //  10.09.2026. `semis-staging.mjs` a versé la photo du monde VT10F
-//  (WELT-DUMP.json : T01…T06, VT10F-B01…B04, plans du 21.09 au 11.10.2026)
+//  (WELT-DUMP.json : T01…T06, VT10F-B01…B04, plans du 24.09 au 07.10.2026 — 14 jours ; la première semaine de plan reste celle du 21.09)
 //  dans le staging. Cette sonde ne sème rien et ne juge pas l'application :
 //  elle relit, sous la session du couloir, que chacun des quatre écrans
 //  porte ce que les bancs ont prouvé — sinon un vert à blanc ne dit rien

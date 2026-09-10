@@ -153,7 +153,7 @@ describe("la frontière Statistik ↔ Lohn/Nachweis — une porte à sens unique
   });
 
   it("le Statistiker ne voit NI nom NI taux individuel — seulement la masse par Baustelle", async () => {
-    await kalenderSpielen("2026-10-11");
+    await kalenderSpielen(DATENSATZ.periode.bis);
     const { planungRepository } = await import("../../../data/repositories/planung.js");
     const { buildGeld, normFin } = await import("../../../lib/geld.js");
     const { stammdatenLesenNorm } = await import("../welt/welt.js");

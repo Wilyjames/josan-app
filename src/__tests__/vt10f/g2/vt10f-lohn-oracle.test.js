@@ -52,7 +52,7 @@ const maParRolle = (code) => {
   if (!m) throw new Error(`Mitarbeiter ${code} introuvable dans DATENSATZ.mitarbeiter`);
   return m;
 };
-const ANKER = new Date(2026, 9, 11); // dans la période du monde (21.09–11.10.2026)
+const ANKER = new Date(2026, 9, 7); // dans la période du monde (24.09–07.10.2026, 14 jours)
 
 let W = null;
 let T01 = null;

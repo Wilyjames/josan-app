@@ -17,7 +17,7 @@ import { vi } from "vitest";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
 import { defizitAnalyse, POSTEN } from "../../../modules/statistik/logic.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
-import { weltBauen, alsAkteur, AKTEURE, baustelleName } from "../welt/welt.js";
+import { weltBauen, alsAkteur, AKTEURE, baustelleName, DATENSATZ } from "../welt/welt.js";
 
 const E2 = (x) => Math.round((+x || 0) * 100) / 100;
 const PROJEKTMANAGER = { name: "VT10F Projektmanager · Beweis G3", drole: "projektmanager" };
@@ -200,7 +200,7 @@ describe("la Defizit-Analyse détecte B03 et NOMME ce qui a creusé le trou", ()
     // par la porte du Statistiker, comme le cahier VT-LNS §16 le fait.
     const pos = await alsAkteur(AKTEURE.statistiker, () => statistikRepository.eigeneKostenSpeichern({
       kategorie: "fremdleistung", bezeichnung: "VT10F G3 — Defizit-Test B03",
-      betrag: 3000, datum: "2026-10-08", baustelle: baustelleName("B03"),
+      betrag: 3000, datum: "2026-10-06", baustelle: baustelleName("B03"),
       wirkung: "direkt", rhythmus: "einmalig",
       akteur: AKTEURE.statistiker.name, drole: "statistiker",
     }));
@@ -214,7 +214,7 @@ describe("la Defizit-Analyse détecte B03 et NOMME ce qui a creusé le trou", ()
       const { kalenderSpielen } = await import("../welt/kalender.js");
       const { stammdatenLesenNorm } = await import("../welt/welt.js");
 
-      await kalenderSpielen("2026-10-11");
+      await kalenderSpielen(DATENSATZ.periode.bis);
       const idx = await planungRepository.listWeeks();
       const weeks = [];
       for (const tag of idx || []) weeks.push(await planungRepository.readWeek(tag));

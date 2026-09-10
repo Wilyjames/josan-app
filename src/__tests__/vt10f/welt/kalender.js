@@ -1,24 +1,29 @@
 // ============================================================
 //  VT10F · LE CALENDRIER — `kalenderSpielen(bisDatum)`
 //
-//  Rejoue les VINGT ET UN JOURS du contrat §2 (21.09 → 11.10.2026) PAR LES
-//  PORTES, dans l'ordre où la maison les pousse : plan → Bestätigung →
+//  Rejoue les QUATORZE JOURS du contrat §2 recoupé (24.09 → 07.10.2026) PAR
+//  LES PORTES, dans l'ordre où la maison les pousse : plan → Bestätigung →
 //  Durchführung/Ist → absences décidées → Büro → Material → Kraftstoff →
 //  Fuhrpark → Abzüge → Rechnung de B04. Le temps est PILOTÉ
 //  (`vi.setSystemTime`) jour par jour : `today0()` et `jetzt()` lisent
 //  `new Date()`, et une porte qui refuse « un mois dans le futur » doit être
 //  jouée à sa date.
 //
-//  LES CINQ PHASES (temps métier) — `kalenderSpielen(phaseBis("P3"))` arrête
-//  le monde au 03.10 :
-//    P1 SETUP        21–24.09   le plan, les premières Bestätigungen
-//    P2 MITARBEITER  25–29.09   UP, Urlaub, samedi, dimanche, le Fahrer
-//    P3 CASCADES     30.09–03.10 Dokumentablauf, Panne, Wartung, Nacht,
-//                                Krank, Feiertag 03.10
-//    P4 WIRTSCHAFT   04–08.10   dimanche, TÜV, Material rendu et cassé,
-//                                Fremdleistungen, les Ausgleich dérivés
-//    P5 FINAL        09–11.10   Abzüge du mois, RECHNUNG DE B04 (l'Erlös
+//  LES CINQ PHASES (temps métier, 14 jours) — `kalenderSpielen(phaseBis("P3"))`
+//  arrête le monde au 03.10 :
+//    P1 SETUP        24–25.09    le plan, les premières Bestätigungen, les
+//                                Ausgaben de Material, le Vorschuss demandé
+//    P2 MITARBEITER  26–29.09    samedi, dimanche (SZ), Urlaub, UP, le Fahrer
+//                                et sa chaîne de Tankbeleg
+//    P3 CASCADES     30.09–03.10 Dokumentablauf, Panne, Wartung, Nacht (NZ),
+//                                Krank, Feiertag 03.10 (FZ) — inchangée
+//    P4 WIRTSCHAFT   04–06.10    dimanche (SZ), TÜV, Fremdleistungen, Material
+//                                rendu intact, premiers Ausgleich dérivés
+//    P5 FINAL        07.10       Abzüge du mois, Material rendu cassé, les
+//                                derniers Ausgleich, RECHNUNG DE B04 (l'Erlös
 //                                arrive : B04 cesse d'être unvollständig)
+//  Les 21 jours d'origine (21.09 → 11.10) et la correspondance fait par fait
+//  sont dans docs/AUTOPILOT/VT10F/14-TAGE.md.
 //
 //  LA FORME DU PLAN. Un Kasten (bloc) = UNE Baustelle × UN Mitarbeiter, avec
 //  une seule ligne de personnel (pi = 0). MOTIF : `days[d].uhrzeit` est
@@ -407,15 +412,19 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         // Prüfung → Lohnabzug), pas une dette posée à la main. Le chantier
         // porte l'avance PUIS la Belegdifferenz, datée du jour du contrôle
         // (décisions 33 et 34) : au total, l'argent réellement dépensé.
-        if (!bis(`${abz.monat}-28`)) continue;
-        vi.setSystemTime(D(`${abz.monat}-22`));
+        // Les cinq dates de la chaîne vivent dans le SOL (kraftstoffAbzugKette.tage),
+        // plus dans ce fichier : sur 14 jours elles ne peuvent plus être « le
+        // 22 du mois », et le sol est l'unique endroit où une date se lit.
+        const T = KETTE.tage;
+        if (!bis(T.vorschlag)) continue;
+        vi.setSystemTime(D(T.anfrage));
         const anfrage = await alsAkteur(AKTEURE.einsatzleiter, () => kraftstoffRepository.einreichen({
           maId: m.id, maName: m.name, name: m.name, betragVorschlag: KETTE.freigegeben,
           besonderheit: true, grund: "Tanken Werkstattfahrt",
           schichtInfo: { baustelle: baustelleName(abz.baustelle) },
           anr: (baustelleVonKey(abz.baustelle) || {}).anr || "",
         }));
-        vi.setSystemTime(D(`${abz.monat}-23`));
+        vi.setSystemTime(D(T.freigabe));
         await alsAkteur(AKTEURE.kraftstoff, () => kraftstoffRepository.annehmen({
           anfrageId: anfrage.id, betragFreigegeben: KETTE.freigegeben, notiz: "Vorkasse Tanken",
           bearbeiter: AKTEURE.kraftstoff.name, rolle: "kraftstoff",
@@ -423,7 +432,7 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         const ueber = await kraftstoffRepository.uebersicht(m.id);
         const tx = ((ueber.anfragen || []).find((a) => a.id === anfrage.id) || {}).transaktion;
         if (!tx) throw new Error("Kraftstoff: keine Transaktion zur Freigabe");
-        vi.setSystemTime(D(`${abz.monat}-24`));
+        vi.setSystemTime(D(T.beleg));
         await alsAkteur(AKTEURE.ma[m.id], () => kraftstoffRepository.belegEinreichen({
           maId: m.id, transaktionId: tx.id, belegBetrag: KETTE.beleg,
           tankstelle: "Shell A5",
@@ -431,11 +440,11 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         const ueber2 = await kraftstoffRepository.uebersicht(m.id);
         const beleg = ((ueber2.anfragen || []).find((a) => a.id === anfrage.id) || {}).beleg;
         if (!beleg) throw new Error("Kraftstoff: kein Tankbeleg zur Prüfung");
-        vi.setSystemTime(D(`${abz.monat}-25`));
+        vi.setSystemTime(D(T.pruefung));
         await alsAkteur(AKTEURE.kraftstoff, () => kraftstoffRepository.belegPruefen({
           belegId: beleg.id, betragFinal: KETTE.beleg, bearbeiter: AKTEURE.kraftstoff.name,
         }));
-        vi.setSystemTime(D(`${abz.monat}-27`));
+        vi.setSystemTime(D(T.vorschlag));
         const vorschlag = await alsAkteur(AKTEURE.kraftstoff, () => kraftstoffRepository.lohnabzugVorschlagen({
           maId: m.id, maName: m.name, monat: abz.monat,
           bearbeiter: AKTEURE.kraftstoff.name, grund: abz.grund,

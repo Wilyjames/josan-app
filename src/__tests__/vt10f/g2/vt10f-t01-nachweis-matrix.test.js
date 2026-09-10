@@ -76,7 +76,7 @@ const t01Doks = (monat) => nachweisReihe({ name: T01.name, sd: W.sd, einsaetze: 
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 20), toFake: ["Date"] });
   await weltBauen();
-  await kalenderSpielen("2026-10-11");
+  await kalenderSpielen(DATENSATZ.periode.bis);
   await weltLesen();
   T01 = maParRolle("T01");
 }, 180000);
