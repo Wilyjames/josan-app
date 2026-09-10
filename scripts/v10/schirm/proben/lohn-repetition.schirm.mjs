@@ -346,7 +346,7 @@ async function circuitSchliessen(page, o) {
       await o.attendre(1800);
     }
     etapes.push({ etape: "geklaert", ok: !!revealGekl });
-    const freiOk = await klickExactInKarte(page, MARKER, "💶 für Lohn freigeben");
+    const freiOk = await freigebenMitBestaetigung(page, MARKER);
     if (freiOk) await o.attendre(1800);
     etapes.push({ etape: "fuer_lohn_freigegeben", ok: !!freiOk });
 
@@ -364,6 +364,23 @@ async function circuitSchliessen(page, o) {
   }
 }
 
+
+// 10.09.2026 — « ON DEMANDE AVANT DE LIBERER » (04.09, regle 1) : le bouton
+// ouvre une question ; la liberation part au bouton du dialogue qui porte
+// le meme libelle. Sans ce second clic, le cas restait « geklaert ».
+async function freigebenMitBestaetigung(page, marker) {
+  const klick = await klickExactInKarte(page, marker, "💶 für Lohn freigeben");
+  if (!klick) return false;
+  await new Promise((r) => setTimeout(r, 600));
+  const ja = await page.evaluate(() => {
+    const box = document.querySelector(".modal-bg[role=dialog] .frage-box");
+    if (!box) return { ok: false, grund: "aucun dialogue" };
+    const b = [...box.querySelectorAll(".m-actions button")].find((x) => /für Lohn freigeben/i.test(x.innerText || ""));
+    if (!b) return { ok: false, boutons: [...box.querySelectorAll(".m-actions button")].map((x) => x.innerText.trim()) };
+    b.click(); return { ok: true };
+  });
+  return !!(ja && ja.ok);
+}
 export const probe = {
   nom: "lohn-repetition",
   braucht: "sitzung",

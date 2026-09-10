@@ -373,6 +373,23 @@ async function fuelleTextareaDansDurchfuehrungKarte(page, marker, texte) {
   }, marker, texte);
 }
 
+
+// 10.09.2026 — « ON DEMANDE AVANT DE LIBERER » (04.09, regle 1) : le bouton
+// ouvre une question ; la liberation part au bouton du dialogue qui porte
+// le meme libelle. Sans ce second clic, le cas restait « geklaert ».
+async function freigebenMitBestaetigung(page, marker) {
+  const klick = await klickExactInKarte(page, marker, "💶 für Lohn freigeben");
+  if (!klick) return false;
+  await new Promise((r) => setTimeout(r, 600));
+  const ja = await page.evaluate(() => {
+    const box = document.querySelector(".modal-bg[role=dialog] .frage-box");
+    if (!box) return { ok: false, grund: "aucun dialogue" };
+    const b = [...box.querySelectorAll(".m-actions button")].find((x) => /für Lohn freigeben/i.test(x.innerText || ""));
+    if (!b) return { ok: false, boutons: [...box.querySelectorAll(".m-actions button")].map((x) => x.innerText.trim()) };
+    b.click(); return { ok: true };
+  });
+  return !!(ja && ja.ok);
+}
 export const probe = {
   nom: "lohn-klaerung",
   braucht: "sitzung",
@@ -588,7 +605,7 @@ export const probe = {
     // ---------- 9. Libération — « für Lohn freigegeben » ----------
     await segment(page, o, "Klärung");
     await warteAufTitel(page, o, "LOHN-KLÄRUNG");
-    const freiOk = await klickExactInKarte(page, MARKER, "💶 für Lohn freigeben");
+    const freiOk = await freigebenMitBestaetigung(page, MARKER);
     o.ok(freiOk, "le bouton « für Lohn freigeben » se clique");
     await o.attendre(1800);
 
@@ -658,7 +675,7 @@ export const probe = {
             return spur;
           }
           if (k.status === "geklärt") {
-            spur.versuche.push(["freigeben", await klickExactInKarte(page, MARKER, "💶 für Lohn freigeben")]);
+            spur.versuche.push(["freigeben", await freigebenMitBestaetigung(page, MARKER)]);
           } else {
             // « Klärung erforderlich » ou « Antwort erhalten » : trancher.
             const r = (await klickExactInKarte(page, MARKER, "✔ Entscheidung festhalten") || await klickExactInKarte(page, MARKER, "✔ geklärt …"));
