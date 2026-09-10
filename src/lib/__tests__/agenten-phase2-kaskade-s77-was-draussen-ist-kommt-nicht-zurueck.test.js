@@ -33,7 +33,7 @@
 //  = TOUT est exclu ») n'est pas contredit : ce qui survit n'appartient pas
 //  au chantier, il appartient au LAGER et se trouve dehors.
 // ============================================================
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MEM, sGet, sSet, setDemo } from "../storage.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../baustelleCascade.js";
 import { offeneRueckgaben, artikelStand, RUECKGABE_GRUND, ueberfaelligGrundLabel,
@@ -59,7 +59,15 @@ async function sol(bewegungen) {
 }
 
 describe("S77 · la suppression du Kasten n'efface pas le matériel qui est dehors", () => {
-  beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
+  // 10.09.2026 : la sortie est datée du 11.09 en dur ; sans horloge figée le
+  // banc dépendait du jour où il tourne (vert jusqu'au 10.09 10 h, rouge après,
+  // « alter » ayant rattrapé « entfallen »). La suppression se joue le 11.09 à
+  // 11 h de Berlin, une heure après la sortie — le scénario du tableau S77.
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date("2026-09-11T09:00:00.000Z"), toFake: ["Date"] });
+    setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]);
+  });
+  afterEach(() => vi.useRealTimers());
 
   it("① LE ROUGE : trois sorties encore dehors SURVIVENT à la cascade", async () => {
     await sol([

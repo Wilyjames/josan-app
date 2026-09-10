@@ -1840,10 +1840,15 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
         baustelleEntfallen: !!entfallenAm, entfallenAm,
         entfallenFrist: entfallenFrist ? entfallenFrist.toISOString() : null,
         ueberfaellig: einsatzVorbei || zuLangeDraussen || entfallenFaellig,
+        // 10.09.2026 : un chantier SUPPRIMÉ est le motif le plus utile à
+        // l'écran — il dit pourquoi le retour est dû maintenant. Il passe
+        // donc devant « älter als 7 Tage » quand les deux tiennent (le banc
+        // S77 ③ l'attendait, et ne verdissait que tant que sa sortie datée
+        // du 11.09 était encore dans le futur). `ueberfaellig` reste l'union.
         grund: einsatzVorbei
           ? (zuLangeDraussen ? RUECKGABE_GRUND.beides : RUECKGABE_GRUND.einsatz)
-          : (zuLangeDraussen ? RUECKGABE_GRUND.alter
-            : (entfallenFaellig ? RUECKGABE_GRUND.entfallen : null)) });
+          : (entfallenFaellig ? RUECKGABE_GRUND.entfallen
+            : (zuLangeDraussen ? RUECKGABE_GRUND.alter : null)) });
     }
   }
   return out.sort((x, y) => (y.ueberfaellig - x.ueberfaellig) || String(x.seit || "").localeCompare(String(y.seit || "")));
