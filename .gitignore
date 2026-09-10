@@ -79,3 +79,6 @@ _staging-prod-mirror-*.zip
 .codex_*/
 output/
 *.traineddata
+
+# 10.09.2026 : les documents personnels poses a la racine (courriers, prises de position) ne vont pas au depot.
+/*.docx
