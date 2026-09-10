@@ -138,8 +138,14 @@ async function supprimerMitarbeiter(page, o, nom) {
   const champCherche = await page.$(".inp.search");
   if (champCherche) { await champCherche.click({ clickCount: 3 }); await champCherche.type(nom, { delay: 8 }); await o.attendre(700); }
   const ouvre = await page.evaluate((n) => {
-    const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => (r.innerText || "").includes(n));
-    const b = tr && [...tr.querySelectorAll("button")].find((x) => /🗑|L.schen/i.test(x.innerText || ""));
+    // 10.09.2026 : le nom vit dans un <input> (StammTextFeld) — il n'est PAS
+    // dans innerText ; la ligne se designe par `tr[data-ma]` (S75/S45), et le
+    // bouton de retrait est `.edp-del` (« × »), pas un « 🗑 Löschen ».
+    const tr = document.querySelector(`tr[data-ma="${String(n).replace(/"/g, '\\"')}"]`)
+      || [...document.querySelectorAll("table tbody tr")].find((r) => (r.innerText || "").includes(n)
+        || [...r.querySelectorAll("input")].some((i) => i.value === n));
+    const b = tr && (tr.querySelector("button.edp-del")
+      || [...tr.querySelectorAll("button")].find((x) => /🗑|L.schen|^×$/i.test((x.innerText || "").trim())));
     if (!b) return false; b.click(); return true;
   }, nom);
   if (!ouvre) return { ok: false, grund: "bouton suppression introuvable sur la ligne" };

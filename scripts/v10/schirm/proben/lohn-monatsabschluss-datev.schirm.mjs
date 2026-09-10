@@ -366,7 +366,9 @@ export const probe = {
     await o.attendre(1200);
     const toastBuero = await liesToast(page);
     o.mesure("toast_datev_buero", toastBuero);
-    o.ok(!!toastBuero && /DATEV-Export Büro erzeugt|Keine validierten Bürostunden/.test(toastBuero.texte) && !/err/.test(toastBuero.type),
+    // 10.09.2026 : un second export du meme jour dit « Ersetzt die Datei vom … »
+    // (dateien/lohnexport.js#ersetztText) — c'est un fichier PRODUIT, pas une erreur.
+    o.ok(!!toastBuero && /DATEV-Export Büro erzeugt|Keine validierten Bürostunden|Ersetzt die (Datei|vorherige)/.test(toastBuero.texte) && !/err/.test(toastBuero.type),
       `l'export DATEV du Büro se déclenche sans erreur (fichier produit, ou motif « aucune heure validée » — jamais une exception) — lu ${JSON.stringify(toastBuero)}`);
 
     // ---------- 5. L'écran legacy « Lohn-Monat » (LOHN-GRUNDLAGE) — rechargement franc pour éviter la collision de libellé avec l'onglet du module (leçon TEST 51) ----------

@@ -59,7 +59,20 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
   }, gruppe);
 
   const groupeLa = await ouvrirGroupe();
-  if (!groupeLa) return { ok: false, grund: `groupe « ${gruppe} » absent du menu`, groupes: await groupes(page) };
+  //  10.09.2026 — LE GROUPE PEUT AVOIR CHANGE DE NOM, L'ENTREE EST TOUJOURS LA.
+  //  Le menu du master range desormais Lohn-Monat sous « VERWALTUNG » ; une
+  //  vingtaine de sondes nomment encore « LOHN ». Un groupe absent n'est plus
+  //  un verdict : on ouvre tous les groupes et on laisse le repli 3 (menu
+  //  entier) trouver l'entree — le chemin emprunte reste mesure (`wo`).
+  if (!groupeLa) {
+    await page.evaluate(() => {
+      for (const h of document.querySelectorAll(".side-grp:not(.mvs-grp) .side-grp-h")) {
+        const items = h.nextElementSibling && h.nextElementSibling.querySelector("button");
+        if (!items || items.getClientRects().length === 0) h.click();
+      }
+    });
+    if (o && typeof o.mesure === "function") o.mesure(`navi_gruppe_fehlt_${String(gruppe).toLowerCase()}`, await groupes(page));
+  }
   await o.attendre(700);
 
   //  04.09 — UNE ENTREE QUI COMPTE SES AFFAIRES OUVERTES PORTE SON CHIFFRE
