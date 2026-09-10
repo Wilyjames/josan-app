@@ -93,17 +93,52 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
     return n;
   };
 
-  /** Écrit MAINTENANT ce qui attend sous cette clé. Ne lève jamais. */
+  // ============================================================
+  //  11.09.2026 · VT2609 — LA FILE RETARDAIT, ELLE NE SÉRIALISAIT PAS.
+  //
+  //  Trouvé par la campagne : quinze Schichten posées d'affilée dans la même
+  //  semaine, cinq passent, dix se font refuser « Daten wurden zwischenzeitlich
+  //  geändert ». Ce message n'arrive qu'APRÈS les dix reprises de la garde de
+  //  version (storage.js, KOLLISION_MELDUNG) : quelque chose se battait avec
+  //  lui-même sans relâche.
+  //
+  //  C'était cette file. `jetztSchreiben` est asynchrone et n'avait AUCUNE
+  //  garde d'écriture en cours : pendant qu'une requête réseau volait pour une
+  //  clé, le minuteur suivant de la MÊME clé en lançait une seconde. Les deux
+  //  partaient avec la version lue avant le vol de la première ; la seconde
+  //  arrivait donc toujours périmée, et la reprise s'épuisait à courir après
+  //  une version que sa jumelle bougeait sous elle.
+  //
+  //  LA GARDE : une écriture en vol PAR CLÉ. Une seconde demande ne part pas
+  //  en parallèle ; elle attend la fin de la première, puis écrit la DERNIÈRE
+  //  valeur en attente — ce que l'utilisateur a tapé en dernier, jamais une
+  //  valeur intermédiaire. La règle « une clé ne porte qu'une valeur en
+  //  attente » est conservée, et rien ne se sérialise entre clés différentes :
+  //  deux modules qui écrivent chacun le sien ne s'attendent pas.
+  // ============================================================
+  const laeuft = new Map();   // clé → promesse de l'écriture en vol
+
+  /** Écrit MAINTENANT ce qui attend sous cette clé. Ne lève jamais.
+   *  Rend `true` si une valeur est partie (ou partira au tour d'après, une
+   *  écriture de la même clé étant déjà en vol). */
   const jetztSchreiben = async (k) => {
     stoppen(k);
+    // Une écriture de CETTE clé vole déjà : on attend sa fin plutôt que d'en
+    // lancer une seconde à côté. C'est la seule ligne qui manquait.
+    if (laeuft.has(k)) { try { await laeuft.get(k); } catch { /* la voix a déjà parlé */ } }
     if (!wartend.has(k)) return false;
     const wert = wartend.get(k);
     // On retire AVANT d'écrire : si l'écriture prend du temps et qu'une
     // nouvelle frappe arrive entre-temps, elle repose sa propre attente et
-    // ne se fait pas manger par la fin de celle-ci.
+    // ne se fait pas manger par la fin de celle-ci. Cette frappe-là garde son
+    // repos de 400 ms (banc ⑨ du 05.09) : la garde ne la précipite pas.
     wartend.delete(k);
-    try { await schreiben(k, wert); }
-    catch (e) { if (aufFehler) { try { aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }
+    const vol = (async () => {
+      try { await schreiben(k, wert); }
+      catch (e) { if (aufFehler) { try { aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }
+    })();
+    laeuft.set(k, vol);
+    try { await vol; } finally { if (laeuft.get(k) === vol) laeuft.delete(k); }
     return true;
   };
 

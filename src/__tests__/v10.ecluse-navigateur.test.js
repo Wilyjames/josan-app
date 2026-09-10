@@ -38,8 +38,18 @@ function lanceurs() {
       if (!/puppeteer\.launch\(/.test(t)) continue;
       trouve.push({
         chemin: p.split("\\").join("/").replace(/^.*\/scripts\//, "scripts/"),
-        ecluse: /nimmWennFrei\("CHROME"/.test(t),
-        rend: /gib\("CHROME"/.test(t),
+        // 11.09.2026 (campagne VT2609) — l'écluse peut être « CHROME » pour
+        // tous, ou « CHROME-<profil> » quand chaque voie tient SON profil
+        // Chrome (JOSAN_V10_KAMPAGNE=1). La ressource physiquement exclusive
+        // est le dossier de profil, jamais Chrome en soi : cinq voies, cinq
+        // profils, cinq navigateurs, et jamais deux sur le même dossier. Le
+        // banc accepte donc la forme nommée `SCHLEUSE_ART`, et rien d'autre :
+        // un lanceur qui n'appelle pas nimmWennFrei reste fautif.
+        // `mitSchleuse(art, …)` prend ET rend le jeton dans un `finally` : il
+        // vaut la paire nimmWennFrei/gib, et vaut mieux qu'elle (rien ne fuit
+        // si le corps lève).
+        ecluse: /nimmWennFrei\(\s*(?:"CHROME"|SCHLEUSE_ART|art\b)/.test(t) || /mitSchleuse\(/.test(t),
+        rend: /gib\(\s*(?:"CHROME"|SCHLEUSE_ART)/.test(t) || /mitSchleuse\(/.test(t),
       });
     }
   })(join(repo, "scripts", "v10"));

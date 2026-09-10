@@ -220,7 +220,12 @@ describe("K-1715 §1 · le profil que les sondes authentifiées ouvrent", () => 
       .replace(/^[ \t]*[/][/].*$/gm, "");
     const porte = readFileSync(new URL("../../scripts/v10/porte/porte.mjs", import.meta.url), "utf8")
       .replace(/^[ \t]*[/][/].*$/gm, "");
-    expect(schirm).toMatch(/nimmWennFrei\("CHROME", MOI_SCHIRM/);
+    // 11.09.2026 — l'écluse du lauf s'appelle `SCHLEUSE_ART` : « CHROME » pour
+    // tous les couloirs d'avant, « CHROME-<profil> » quand la campagne VT2609
+    // tient un profil Chrome par voie (JOSAN_V10_KAMPAGNE=1). Ce qui compte ici
+    // n'a pas changé : le lauf mesure SOUS une écluse, il ne l'ouvre pas sans.
+    expect(schirm).toMatch(/nimmWennFrei\(SCHLEUSE_ART, MOI_SCHIRM/);
+    expect(schirm, "et l'écluse par défaut reste « CHROME » hors campagne").toMatch(/:\s*"CHROME";/);
     expect(schirm, "le profil du lauf va bien au navigateur").toMatch(/userDataDir: PROFIL \|\| undefined/);
     expect(porte, "P7 passe le profil MAÎTRE à SCHIRM").toMatch(/"--profil", PROFIL_V10/);
     expect(porte).toMatch(/const PROFIL_V10 = meisterProfil\(\);/);

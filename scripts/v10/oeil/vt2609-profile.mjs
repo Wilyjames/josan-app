@@ -19,6 +19,11 @@ import { homedir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { chromePfad } from "../gemeinsam.mjs";
+// 11.09.2026 — l'écluse PAR PROFIL : ce script ouvre Chrome sur le dossier de
+// profil d'un compte, et une recette de campagne peut vouloir le même au même
+// moment. Deux navigateurs sur un seul dossier de profil l'abîment. Même
+// convention que le lanceur et que rz-direkt : « CHROME-<profil> ».
+import { mitSchleuse } from "../moteur/schleuse.mjs";
 import { ALLE_ROLLEN, VT2609_KONTEN } from "./rollen-konten.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
@@ -63,6 +68,13 @@ async function anmelden(konto, pw) {
   const pfad = profilPfadVt2609(konto.kurz);
   mkdirSync(pfad, { recursive: true });
   const t0 = Date.now();
+  const art = `CHROME-${String(pfad).replace(/[^A-Za-z0-9_-]+/g, "_").slice(-60)}`;
+  const jeton = await mitSchleuse(art, `vt2609-profile-${process.pid}`, () => anmeldenImProfil(konto, pw, pfad, t0), { pollMs: 5000, maxWartenMs: 10 * 60000 });
+  if (!jeton.genommen) return { ok: false, grund: `l'écluse du profil est tenue par ${jeton.wer || "un autre"} — rien tenté`, s: (Date.now() - t0) / 1000 };
+  return jeton.wert;
+}
+
+async function anmeldenImProfil(konto, pw, pfad, t0) {
   const nav = await puppeteer.launch({ executablePath: chromePfad(), headless: true, userDataDir: pfad, args: ["--no-first-run", "--window-size=1400,900"] });
   try {
     const page = await nav.newPage();
