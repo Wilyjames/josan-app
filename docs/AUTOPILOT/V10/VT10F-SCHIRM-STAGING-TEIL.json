@@ -1,14 +1,14 @@
 {
-  "joue_le": "2026-09-10T14:08:14.880Z",
+  "joue_le": "2026-09-10T14:22:46.212Z",
   "rapport": "VT10F-SCHIRM-STAGING-TEIL.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-lohn-monat",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "vt10f-lohn-monat-oracle",
-      "origine": "VT10F · orakel.json (bruttoJeMitarbeiter, abzuege, auszahlung) — CONTRAT.md §2/§3 module Lohn",
+      "nom": "vt10f-material-oracle",
+      "origine": "VT10F · datensatz.json material (artikel, ausgaben, rueckgaben) — CONTRAT.md §4 chaîne C4",
       "verdict": "VERT",
       "assertions": [
         {
@@ -21,331 +21,95 @@
         },
         {
           "ok": true,
-          "phrase": "écran Lohn (automatisch) atteint"
+          "phrase": "écran Material atteint"
         },
         {
           "ok": true,
-          "phrase": "la barre des mois s'ouvre sur September 2026"
+          "phrase": "l'onglet « Bestand & Radar » s'ouvre"
         },
         {
           "ok": true,
-          "phrase": "T01 Adrian Kessler · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+          "phrase": "article « VT10F ATWS-Bake » à l'écran"
         },
         {
           "ok": true,
-          "phrase": "T01 Adrian Kessler · 2026-09 : Brutto = 2915,20 € (oracle) — lu 2915,20 €"
+          "phrase": "« VT10F ATWS-Bake » porte son prix 200,00 €"
         },
         {
           "ok": true,
-          "phrase": "T01 Adrian Kessler · 2026-09 : Auszahlung = 2915,20 € (oracle) — lu 2915,20 €"
+          "phrase": "article « VT10F Funkgerät » à l'écran"
         },
         {
           "ok": true,
-          "phrase": "T02 Camille Perrin · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+          "phrase": "« VT10F Funkgerät » porte son prix 100,00 €"
         },
         {
           "ok": true,
-          "phrase": "T02 Camille Perrin · 2026-09 : Brutto = 2455,20 € (oracle) — lu 2455,20 €"
+          "phrase": "la ligne de la VT10F ATWS-Bake se lit dans le tableau du stock"
         },
         {
           "ok": true,
-          "phrase": "T02 Camille Perrin · 2026-09 : Auszahlung = 2430,20 € (oracle) — lu 2430,20 €"
+          "phrase": "la Bake porte un stock lisible (attendu 30 disponibles, 40 posées ; lu [40,9,1,30,6,200])"
         },
         {
           "ok": true,
-          "phrase": "T02 Camille Perrin · 2026-09 : Abzüge = 25,00 € (oracle) — lu −25,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T03 Oliver Grant · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T03 Oliver Grant · 2026-09 : Brutto = 1993,20 € (oracle) — lu 1993,20 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T03 Oliver Grant · 2026-09 : Auszahlung = 1993,20 € (oracle) — lu 1993,20 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T04 Emre Yıldız · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T04 Emre Yıldız · 2026-09 : Brutto = 2680,80 € (oracle) — lu 2680,80 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T04 Emre Yıldız · 2026-09 : Auszahlung = 2680,80 € (oracle) — lu 2680,80 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T05 Kamil Nowak · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T05 Kamil Nowak · 2026-09 : Brutto = 2428,80 € (oracle) — lu 2428,80 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T05 Kamil Nowak · 2026-09 : Auszahlung = 2428,80 € (oracle) — lu 2428,80 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T06 Andrei Popescu · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T06 Andrei Popescu · 2026-09 : Brutto = 1850,40 € (oracle) — lu 1850,40 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T06 Andrei Popescu · 2026-09 : Auszahlung = 1850,40 € (oracle) — lu 1850,40 €"
-        },
-        {
-          "ok": true,
-          "phrase": "la barre des mois s'ouvre sur Oktober 2026"
-        },
-        {
-          "ok": true,
-          "phrase": "T01 Adrian Kessler · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T01 Adrian Kessler · 2026-10 : Brutto = 1877,40 € (oracle) — lu 1877,40 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T01 Adrian Kessler · 2026-10 : Auszahlung = 1577,40 € (oracle) — lu 1577,40 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T01 Adrian Kessler · 2026-10 : Abzüge = 300,00 € (oracle) — lu −300,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T02 Camille Perrin · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T02 Camille Perrin · 2026-10 : Brutto = 2284,00 € (oracle) — lu 2284,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T02 Camille Perrin · 2026-10 : Auszahlung = 2284,00 € (oracle) — lu 2284,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T03 Oliver Grant · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T03 Oliver Grant · 2026-10 : Brutto = 1343,80 € (oracle) — lu 1343,80 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T03 Oliver Grant · 2026-10 : Auszahlung = 1343,80 € (oracle) — lu 1343,80 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T04 Emre Yıldız · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T04 Emre Yıldız · 2026-10 : Brutto = 1772,00 € (oracle) — lu 1772,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T04 Emre Yıldız · 2026-10 : Auszahlung = 1772,00 € (oracle) — lu 1772,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T05 Kamil Nowak · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T05 Kamil Nowak · 2026-10 : Brutto = 2055,00 € (oracle) — lu 2055,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T05 Kamil Nowak · 2026-10 : Auszahlung = 2055,00 € (oracle) — lu 2055,00 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T06 Andrei Popescu · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
-        },
-        {
-          "ok": true,
-          "phrase": "T06 Andrei Popescu · 2026-10 : Brutto = 1611,40 € (oracle) — lu 1611,40 €"
-        },
-        {
-          "ok": true,
-          "phrase": "T06 Andrei Popescu · 2026-10 : Auszahlung = 1611,40 € (oracle) — lu 1611,40 €"
+          "phrase": "au moins un chantier qui a encore du matériel dehors se lit (B02 : 3 Baken, B04 : 1) — vus : VT10F-B02 Mannheim, VT10F-B04 Stuttgart"
         }
       ],
       "mesures": {
-        "navi_wahl_verwaltung_lohn_automatisch_": {
+        "navi_wahl_planung_material": {
           "wo": "gruppe",
-          "imGruppe": 6,
+          "imGruppe": 10,
           "imMenu": 61
         },
-        "monat_2026-09": {
-          "trouve": true,
-          "mois": "September 2026",
-          "zeilen": 6,
-          "visites": [
-            "September 2026"
-          ],
-          "bloque": false,
-          "budget_depasse": false,
-          "fehler": null,
-          "dauer_ms": 4
+        "texte_material": "Woche (bearbeiten) Verlauf Bestand & Radar 📷 QR-Verfolgung 📉 Lage & Analyse ARTIKEL IM LAGER 60 AKTUELL DRAUSSEN 9 UNTER MINDEST 1 LAGERWERT 10400,00 € 📦 INVENTAR — LAGERBESTAND (60) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. + Artikel Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar ARTIKEL KATEGORIE GRUPPE GESAMT DRAUSSEN DEFEKT VERFÜGBAR MINDEST WERT € STANDORT ATWS ZöllnerNACHBESTELLEN B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 1 – Lager ✎ 🗑 Akkus B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 – – Lager ✎ 🗑 🏢 Aktenschrank Büromöbel & Ausstattung Möbel 0 Stück – – 0 0 – Büro ✎ 🗑 ATWS SE B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS SE TD B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS Zollner TD B. ATWS inkl. Komponenten B. ATWS inkl. Komponenten 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS-Box B. ATWS inkl",
+        "tabelle_kopf": [
+          "ARTIKEL",
+          "KATEGORIE",
+          "GRUPPE",
+          "GESAMT",
+          "DRAUSSEN",
+          "DEFEKT",
+          "VERFÜGBAR",
+          "MINDEST",
+          "WERT €",
+          "STANDORT",
+          ""
+        ],
+        "zeile_bake": [
+          "VT10F ATWS-Bake",
+          "Sonstiges",
+          "Sonstiges",
+          "40 Stück",
+          "9",
+          "1",
+          "30",
+          "6",
+          "200,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_bake": [
+          40,
+          9,
+          1,
+          30,
+          6,
+          200
+        ],
+        "navi_wahl_planung_material_qr": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
         },
-        "ligne_2026-09_t01": [
-          "T01 Adrian Kessler",
-          "10",
-          "108:00",
-          "2770,00 €",
-          "145,20 €",
-          "2915,20 €",
-          "–",
-          "2915,20 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-09_t02": [
-          "T02 Camille Perrin",
-          "9",
-          "99:00",
-          "2455,20 €",
-          "–",
-          "2455,20 €",
-          "−25,00 €",
-          "2430,20 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-09_t03": [
-          "T03 Oliver Grant",
-          "7",
-          "77:00",
-          "1993,20 €",
-          "–",
-          "1993,20 €",
-          "–",
-          "1993,20 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-09_t04": [
-          "T04 Emre Yıldız🎓 1 UPABW. BEZ. 172,80 €",
-          "9",
-          "99:00",
-          "2376,00 €",
-          "132,00 €",
-          "2680,80 €",
-          "–",
-          "2680,80 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-09_t05": [
-          "T05 Kamil Nowak",
-          "9",
-          "99:00",
-          "2428,80 €",
-          "–",
-          "2428,80 €",
-          "–",
-          "2428,80 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-09_t06": [
-          "T06 Andrei Popescu🏖 2 URLAUBABW. BEZ. 345,60 €",
-          "6",
-          "66:00",
-          "1504,80 €",
-          "–",
-          "1850,40 €",
-          "–",
-          "1850,40 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "monat_2026-10": {
-          "trouve": true,
-          "mois": "Oktober 2026",
-          "zeilen": 6,
-          "visites": [
-            "September 2026",
-            "Oktober 2026"
-          ],
-          "bloque": false,
-          "budget_depasse": false,
-          "fehler": null,
-          "dauer_ms": 775
+        "nav_verfolgung": {
+          "ok": true,
+          "aktiv": "Material-QR",
+          "gewollt": "Material-QR"
         },
-        "ligne_2026-10_t01": [
-          "T01 Adrian Kessler🤒 2 KRANKABW. BEZ. 403,20 €",
-          "6",
-          "58:30",
-          "1474,20 €",
-          "–",
-          "1877,40 €",
-          "−300,00 €",
-          "1577,40 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-10_t02": [
-          "T02 Camille Perrin",
-          "9",
-          "85:52",
-          "2100,40 €",
-          "183,60 €",
-          "2284,00 €",
-          "–",
-          "2284,00 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-10_t03": [
-          "T03 Oliver Grant",
-          "6",
-          "52:10",
-          "1343,80 €",
-          "–",
-          "1343,80 €",
-          "–",
-          "1343,80 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-10_t04": [
-          "T04 Emre Yıldız",
-          "7",
-          "73:50",
-          "1772,00 €",
-          "–",
-          "1772,00 €",
-          "–",
-          "1772,00 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-10_t05": [
-          "T05 Kamil Nowak",
-          "8",
-          "69:30",
-          "1725,00 €",
-          "330,00 €",
-          "2055,00 €",
-          "–",
-          "2055,00 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
-        ],
-        "ligne_2026-10_t06": [
-          "T06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 345,60 €",
-          "6",
-          "57:50",
-          "1265,80 €",
-          "–",
-          "1611,40 €",
-          "–",
-          "1611,40 €",
-          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        "baustellen_dehors_vues": [
+          "VT10F-B02 Mannheim",
+          "VT10F-B04 Stuttgart"
         ]
       },
       "console_erreurs": [],
@@ -360,7 +124,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.4,
+    "sekunden": 4.8,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,
