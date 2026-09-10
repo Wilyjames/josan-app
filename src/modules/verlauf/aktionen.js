@@ -176,6 +176,7 @@ export const AKTION_LABEL = {
   dokumenttyp_angelegt: "Dokumentart angelegt",
   dokumenttyp_geaendert: "Dokumentart geändert",
   dokumenttyp_geloescht: "Dokumentart gelöscht",
+  dokumenttyp_endgueltig_geloescht: "Dokumentart endgültig gelöscht",
   dokumenttyp_pflicht_geaendert: "Pflicht der Dokumentart geändert",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.

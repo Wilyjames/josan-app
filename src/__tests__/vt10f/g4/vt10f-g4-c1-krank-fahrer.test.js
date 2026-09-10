@@ -146,7 +146,7 @@ describe("① C1 · avant Krank — T02 tient le véhicule, la FG et le Fuel", (
     //  VALIDE et le drapeau « conducteur manquant » toujours levé — état
     //  contradictoire, exactement ce que le §4 interdit.
     // ============================================================
-    it.fails("BEFUND VT10F-G4-003 — aendern DEVRAIT effacer fahrerFehlt quand un nouveau fahrerId arrive", async () => {
+    it("BEFUND VT10F-G4-003 — aendern DEVRAIT effacer fahrerFehlt quand un nouveau fahrerId arrive", async () => {
       const f2 = await alsAkteur(AKT_EINSATZ, () => fahrgemeinschaftRepository.anlegen({
         datum: "2026-10-03", baustelle: BAUSTELLE, abfahrtOrt: "VT10F-G4-C1-BEFUND",
         abfahrtZeit: "06:00", fahrerId: t02().id, fahrerName: t02().name, plaetze: 1,

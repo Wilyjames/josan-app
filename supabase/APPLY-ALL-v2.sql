@@ -6598,6 +6598,7 @@ create type public.dokument_kategorie as enum (
   'pruefung',      -- Prüfungsnachweis
   'medizinisch',   -- Art. 9 DSGVO — accès restreint + loggé
   'vertrag',
+  'aufenthalt_arbeit', -- Aufenthaltstitel und Arbeitserlaubnis
   'psa_quittung',  -- quittance PSA (migration state:psaq)
   'sonstiges'
 );

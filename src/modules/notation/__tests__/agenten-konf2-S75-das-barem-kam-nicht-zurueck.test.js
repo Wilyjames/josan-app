@@ -246,7 +246,7 @@ describe("S75/KONF2 ③ — « kf-item orange » à 97 avec le seuil à 98 est l
 describe("S75/KONF2 ④ — le « × » de Stammdaten : le bouton était là, la ligne était introuvable", () => {
   it("le nom d'un Mitarbeiter vit dans un <input> : il n'est PAS du texte", () => {
     expect(APP, "table MITARBEITER, cellule Name")
-      .toMatch(/<td data-lbl=\{tt\("Name"\)\}><input className="inp cell" value=\{m\.name\}/);
+      .toMatch(/<td data-lbl=\{tt\("Name"\)\}><StammTextFeld className="inp cell" wert=\{m\.name\}/);
     // Et le leurre du même écran, celui qui a fait dire « il est là » à la
     // garde de présence pendant que la ligne restait introuvable.
     expect(APP, "STUNDENLÖHNE, elle, écrit le nom en TEXTE").toMatch(/<td className="b">\{m\.name\}/);

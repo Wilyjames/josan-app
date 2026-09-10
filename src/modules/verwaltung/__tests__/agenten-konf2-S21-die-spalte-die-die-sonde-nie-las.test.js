@@ -147,7 +147,7 @@ function ecranStammdaten({ nom = "Elena Popa", sprache = "ro", spracheEnColonne 
 describe("S21/KONF2 ① — les faits de l'ecran, lus dans App.jsx (le faux-ecran du banc n'invente rien)", () => {
   it("le nom d'un Mitarbeiter vit dans un <input> : il n'est PAS du texte", () => {
     expect(APP, "table MITARBEITER, cellule Name — la valeur d'un input n'appartient pas a innerText")
-      .toMatch(/<td data-lbl=\{tt\("Name"\)\}><input className="inp cell" value=\{m\.name\}/);
+      .toMatch(/<td data-lbl=\{tt\("Name"\)\}><StammTextFeld className="inp cell" wert=\{m\.name\}/);
   });
 
   it("la table STUNDENLÖHNE, elle, ecrit le nom en TEXTE — c'est le leurre", () => {
@@ -282,9 +282,11 @@ describe("S21/KONF2 ③ — L5 : pourquoi 100 ne pouvait pas voir le bouton", ()
 
 describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se rejoue a chaque passage", () => {
   it("« + Mitarbeiter » ajoute une ligne « Neuer Mitarbeiter » — ni modal, ni Speichern", () => {
-    const ligneAdd = APP.split("\n").find((l) => l.includes("const add=()=>setStammdaten({...sd,mitarbeiter:"));
-    expect(ligneAdd, "le geste entier tient sur une ligne").toBeTruthy();
-    expect(ligneAdd, "aucune boite ne s'interpose").not.toMatch(/frage\(|Speichern/);
+    const iAdd = APP.indexOf("const add=()=>{const m=neuerMitarbeiterMitSpur();mitarbeiterSchreiben(");
+    expect(iAdd, "le geste demarre bien par un appel direct, sans etape intermediaire").toBeGreaterThan(-1);
+    const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>{", iAdd);
+    const blocAdd = APP.slice(iAdd, finAdd);
+    expect(blocAdd, "aucune boite ne s'interpose").not.toMatch(/frage\(|Speichern/);
     expect(APP).toMatch(/const m=\{id:uid\(\),name:"Neuer Mitarbeiter",start:"",tel:"",email:""\}/);
     expect(APP, "et la creation porte sa premiere borne au Verlauf").toMatch(/aktion:"mitarbeiter_angelegt"/);
   });

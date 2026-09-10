@@ -40,7 +40,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
-import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
+import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
@@ -48,11 +48,12 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, u
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
-import { istTeamModus, DEMO, setDemo, sGet, sSet, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
+import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
 // 05.09.2026 · S97 — les phrases du conflit et de la file d'attente (module pur).
 import { schreibFehlerSatz, haltZeile, schluesselText, zeitText } from "../lib/kollisionsText.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
 import { schreibFile } from "../lib/schreibfile.js";
+import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
@@ -106,6 +107,7 @@ import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, se
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
+import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js";
 // 03.09.2026, agents — R22 · A10, second volet du n°168 : `verwaisteLohnsaetze`
 // (lib/stammdaten.js:80) savait déjà NOMMER les salaires sans porteur, et son
 // propre commentaire disait servir « à DIRE ce qu'un magasin traîne déjà » —
@@ -446,6 +448,17 @@ function Sec({n,t,sub,children,actions}){return(<section className="sec">
   <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
   {sub&&<div className="sec-sub">{tt(sub)}</div>}<div className="sec-b">{children}</div></section>);}
+/** Champ texte qui garde la frappe locale et sauvegarde automatiquement à la
+ * sortie. La liste peut ainsi se reclasser sans déplacer la suite de la frappe
+ * vers un autre Mitarbeiter. */
+function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v,onSpeichern,...props}){
+  const extern=anzeigen(wert);const[text,setText]=useState(extern);
+  useEffect(()=>setText(extern),[extern]);
+  const speichern=()=>{const neu=normalisieren(text);setText(anzeigen(neu));
+    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};
+  return <input {...props} value={text} onChange={e=>setText(e.target.value)} onBlur={speichern}
+    onKeyDown={e=>{if(e.key==="Enter")e.currentTarget.blur();}}/>;
+}
 // 04.09.2026, règle (2) de Wilfrid — C-2. Une tuile qui RÉSUME un objet doit
 // s'ouvrir. `Kpi` n'acceptait aucun clic : le chiffre « 7 offene Anträge »
 // restait un chiffre. `onOpen` est facultatif — une KPI sans destination reste
@@ -1351,9 +1364,51 @@ export default function App({account,onSignOut}={}){
   // ne changent pas) ; c'est la porte du magasin qui sépare les deux clés.
   // Un échec de la clé de paie remonte ici : le blob n'est alors pas écrit
   // du tout, et la personne l'apprend au lieu de perdre un taux en silence.
-  const setStammdaten=(sd)=>{setData(d=>({...d,stammdaten:sd}));
-    stammdatenSchreiben(sd,{schreiben:spiegelSchreiben,drole:session?.drole})
-      .catch(e=>{console.warn("[stammdaten]",e);toast(tt(schreibFehlerText(e)),"err");});};
+  // Une fiche Mitarbeiter émet à chaque caractère. Jusqu'ici toutes ces
+  // sauvegardes partaient en parallèle : la première avançait la version du
+  // blob, les suivantes se heurtaient à cette version et l'app accusait à
+  // tort « un autre appareil » — une pile de toasts pour une seule saisie.
+  //
+  // La file sérialise le GESTE ENTIER (paie éventuelle puis blob), et coalesce
+  // les états intermédiaires. Une vraie collision n'est jamais rejouée : on
+  // abandonne les instantanés issus de la vue périmée et on relit réellement
+  // les deux clés. `queryClient.invalidateQueries()` seul ne rechargeait pas
+  // ce state React legacy, malgré le texte « Ansicht wird aktualisiert ».
+  const stammdatenFolge=useMemo(()=>letzteSchreibfolge({
+    schreiben:(wert)=>stammdatenSchreiben(wert,{schreiben:spiegelSchreiben,drole:session?.drole}),
+    aufFehler:(e)=>{console.warn("[stammdaten]",e);
+      if(!e?.bereitsGemeldet)toast(tt(schreibFehlerText(e)),"err");},
+    aufAbbruch:async()=>{const frisch=await stammdatenLesen();
+      setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);},
+  }),[spiegelSchreiben,session?.drole,toast]);
+  const setStammdaten=(sd)=>{const geordnet={...(sd||{}),
+      mitarbeiter:mitarbeiterAlphabetisch((sd&&sd.mitarbeiter)||[])};
+    setData(d=>({...d,stammdaten:geordnet}));
+    stammdatenFolge.plane(geordnet);};
+  // La Mitarbeiterliste n'écrit plus un instantané périmé. Chaque geste est
+  // rejoué sur une lecture fraîche, dans la file CAS de la clé. Une collision
+  // réelle relit puis réapplique donc la modification par id au lieu de faire
+  // revenir la valeur supprimée après actualisation.
+  const mutiereStammdaten=useCallback((mutation)=>{
+    if(typeof mutation!=="function")return Promise.reject(new TypeError("Stammdaten-Mutation fehlt"));
+    const ordnen=(roh)=>{const neu=mutation(roh||{});return{...(neu||{}),
+      mitarbeiter:mitarbeiterAlphabetisch((neu&&neu.mitarbeiter)||[])};};
+    // Optimiste : la saisie reste immédiate. La même mutation pure sera
+    // appliquée à la vérité fraîche dans la file réseau.
+    setData(d=>d?{...d,stammdaten:ordnen(d.stammdaten)}:d);
+    return sSeriell("app:stammdaten",async()=>{
+      const frisch=normSd(await stammdatenLesen());
+      const geordnet=ordnen(frisch);
+      await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});
+      setData(d=>d?{...d,stammdaten:geordnet}:d);
+      return geordnet;
+    }).catch(async(e)=>{
+      // Après dix collisions ou un refus définitif, l'écran redevient la
+      // vérité du serveur et l'appelant reçoit l'erreur explicite.
+      try{const frisch=await stammdatenLesen();setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);}catch{/* message d'origine */}
+      throw e;
+    });
+  },[session?.drole]);
   // ============================================================
   //  13.08 · DÉFAUT n°131 — « ELLE EXISTE DÉJÀ », ET C'ÉTAIT FAUX.
   //
@@ -1602,7 +1657,7 @@ export default function App({account,onSignOut}={}){
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
-    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,toast,setStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
+    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
 
   setActiveLang((screen==="ma"&&session?.name)
     // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
@@ -8363,7 +8418,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
         {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={36}/>
           <div className="th-info">
             <b className="th-name">{selMa.name}</b>
-            <span className="th-meta">{selMa.tel?"+"+selMa.tel:tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
+            <span className="th-meta">{selMa.tel?formatTel(selMa.tel):tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
           </div></>}
       </div>
       <div className="bubbles">
@@ -12115,7 +12170,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       </Sec>}
   </div>);
 }
-function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek}){
+function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek}){
   const sd=data.stammdaten;
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
@@ -12266,10 +12321,15 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     onBlur:e=>{const v0=pauseVorherRef.current[k];
       if(v0!==undefined)pauseJournal(aktion,ref,v0,e.target.value);
       delete pauseVorherRef.current[k];}});
-  const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();
-    const alt=list[i]&&list[i][f];
-    list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
-    setStammdaten({...sd,mitarbeiter:list});
+  const mitarbeiterSchreiben=(mutation)=>mutiereStammdaten
+    ?mutiereStammdaten(mutation)
+    :Promise.resolve(setStammdaten(mutation(sd)));
+  const upd=(id,f,v)=>{const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);
+    if(!aktuell)return;
+    const alt=aktuell[f];const wert=f==="tel"?normTel(v):v;
+    if((alt??"")===(wert??""))return;
+    mitarbeiterSchreiben(frisch=>({...frisch,mitarbeiter:(frisch.mitarbeiter||[]).map(x=>
+      x&&x.id===id?{...x,[f]:wert}:x)})).catch(e=>toast(tt(schreibFehlerText(e)),"err"));
     // U4.3 · UNE ADRESSE QUI CHANGE PERIME SES DISTANCES.
     // Tant que la matrice etait vide, ca ne se voyait pas. Maintenant qu'elle
     // se remplit, une adresse modifiee laisserait derriere elle des trajets
@@ -12284,7 +12344,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     // se redemande (`fehlendeStrecken` la remet dans la file) ; une case
     // fausse, non.
     if(f==="start"){
-      distanzRepository.adresseGeaendert({alt,neu:v},"stammdaten")
+      distanzRepository.adresseGeaendert({alt,neu:wert},"stammdaten")
         .then(n2=>{if(n2)toast(`${n2} ${tt("Strecken verworfen — Adresse geändert")}`,"warn");})
         .catch(e=>console.warn("[distanz] invalidierung",e));
     }
@@ -12296,11 +12356,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     // (lib/verlauf.js:17-24) — c'est exactement la question pour laquelle un
     // Verlauf existe. a===b reste muet, comme `pauseJournal` trente lignes
     // plus haut ; le journal ne bloque jamais une saisie.
-    {const a0=alt==null||alt===""?"—":String(alt);const b0=v==null||v===""?"—":String(list[i][f]);
+    {const a0=alt==null||alt===""?"—":String(alt);const b0=wert==null||wert===""?"—":String(wert);
       if(a0!==b0)logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_geaendert",
-        ref:(list[i]&&list[i].id)||"",vorher:a0,nachher:b0,
-        details:{feld:f,name:(list[i]&&list[i].name)||""}}).catch(()=>{});}};
-  const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,neuerMitarbeiterMitSpur()]});
+        ref:id||"",vorher:a0,nachher:b0,
+        details:{feld:f,name:aktuell.name||""}}).catch(()=>{});}};
+  const add=()=>{const m=neuerMitarbeiterMitSpur();mitarbeiterSchreiben(frisch=>({...frisch,
+    mitarbeiter:[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err"));};
   // 02.09.2026, agents — « Créer un Mitarbeiter n'entre pas au journal » :
   // A3 (« un homme : créé, complété, actif, retiré ») n'avait pas de première
   // borne. La fiche apparaît aussitôt dans le plan, la paie et l'Unterkunft ;
@@ -12382,7 +12443,10 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
         +"\n"+tt("Dieser Schritt ist unwiderruflich."),
       wort:tt("LÖSCHEN")})){
-      setStammdaten(mitarbeiterEntfernen(sd,i));
+      try{
+        await mitarbeiterSchreiben(frisch=>{const fi=(frisch.mitarbeiter||[]).findIndex(x=>x&&x.id===m.id);
+          return mitarbeiterEntfernen(frisch,fi,stichtag);});
+      }catch(e){toast(tt(schreibFehlerText(e)),"err");return;}
       // S33 — UNE CASE, UNE LIGNE DE VERLAUF. Le scénario range « une seule
       // ligne de Verlauf pour dix conséquences » parmi ses signatures
       // d'échec : `aus_schicht_entfernt` s'écrit par case, avec sa
@@ -12661,7 +12725,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           champs empiles, cibles a 44 px. Au-dessus de 620 px : la table
           d'origine, inchangee, colonne pour colonne.
           ============================================================ */}
-      <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
+      <div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
         <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
@@ -12680,11 +12744,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
         <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i} data-ma={m.name||""}>
-          <td data-lbl={tt("Name")}><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
-          <td data-lbl={tt("Startpunkt")}><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
-          <td data-lbl={tt("Telefon")}><input className="inp cell" value={m.tel||""} onChange={e=>upd(i,"tel",e.target.value)}/></td>
-          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
-          <td data-lbl="E-Mail"><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
+          <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} onSpeichern={v=>upd(m.id,"name",v)}/></td>
+          <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
+          <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" inputMode="tel" autoComplete="tel" wert={m.tel||""}
+            anzeigen={formatTel} normalisieren={normTel} placeholder="+49 …" onSpeichern={v=>upd(m.id,"tel",v)}/></td>
+          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/></td>
+          <td data-lbl="E-Mail"><StammTextFeld className="inp cell" type="email" wert={m.email||""} title={m.email||undefined} placeholder="—" onSpeichern={v=>upd(m.id,"email",v)}/></td>
           {/* ============================================================
               05.09.2026 — S21 · LA LANGUE DE L'HOMME N'AVAIT PAS DE PORTE DU
               COTE DE LA MAISON.
@@ -12701,11 +12766,11 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
               est cree, tracee comme les autres champs (`upd` ecrit
               `mitarbeiter_geaendert` au Verlauf).
               ============================================================ */}
-          <td data-lbl={tt("Sprache / Language")}><select className="inp cell w-menge" title={tt("Sprache der App (Mitarbeiter-Ansicht)")} value={m.sprache||"de"} onChange={e=>upd(i,"sprache",e.target.value)}>
+          <td data-lbl={tt("Sprache / Language")}><select className="inp cell w-menge" title={tt("Sprache der App (Mitarbeiter-Ansicht)")} value={m.sprache||"de"} onChange={e=>upd(m.id,"sprache",e.target.value)}>
             {LANGS.map(([k])=><option key={k} value={k}>{k.toUpperCase()}</option>)}</select></td>
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
-          <td data-lbl={tt("Urlaub/J.")}><input className="inp cell w-menge" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(i,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
+          <td data-lbl={tt("Urlaub/J.")}><input className="inp cell w-menge" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(m.id,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
           {isAdmin&&<td data-lbl={tt("Konto")}>{(()=>{const a=accOf(m);
             if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?tt("✓ Aktiv"):tt("⏳ Eingel.")}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
@@ -14488,7 +14553,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <input className="inp" defaultValue={me.start||""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld}
           onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.start||"")){updMe({start:v});toast(tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));}}}/></label>
       <label className="lbl">{tt("Telefon")}
-        <input className="inp" inputMode="tel" defaultValue={me.tel?"+"+me.tel:""} placeholder={tt("+49 …")} {...nurLesenFeld}
+        <input className="inp" inputMode="tel" defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} {...nurLesenFeld}
           onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
     <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">

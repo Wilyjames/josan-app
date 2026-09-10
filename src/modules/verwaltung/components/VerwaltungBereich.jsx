@@ -67,8 +67,8 @@ function StatusChip({ status, tage }) {
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false }) {
-  // Bloc 9 (mission 48) : les 4 types nommés par la mission existent
-  // toujours au catalogue — idempotent, n'ajoute que les manquants.
+  // Les quatre types standard sont semés une seule fois. Le marqueur persistant
+  // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   useEffect(() => { vw.standardTypenSicherstellen && vw.standardTypenSicherstellen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // n°403 : ce que state:verwaltung porte encore de sensible part dans la
   // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
@@ -519,6 +519,15 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                         erfolg="Dokumenttyp wiederhergestellt — im Verlauf dokumentiert"
                         toast={toast}
                         onGrund={(g) => vw.dokumentTypWiederherstellen({ id: t.id, grund: g, akteur, drole: rolle })} />
+                      <RueckwegKnopf darf={darfRueckweg} testId={"dokumenttyp-endgueltig-" + t.id}
+                        label="🗑 Endgültig löschen" gefahr className="linkbtn del"
+                        titel="Dokumenttyp endgültig löschen — Grund ist Pflicht"
+                        text={t.name}
+                        details="Der Dokumenttyp verschwindet endgültig und kann nicht wiederhergestellt werden. Dokumente dieses Typs müssen vorher ebenfalls endgültig gelöscht sein."
+                        okLabel="Endgültig löschen"
+                        erfolg="Dokumenttyp endgültig gelöscht — im Verlauf dokumentiert"
+                        toast={toast}
+                        onGrund={(g) => vw.dokumentTypEndgueltigLoeschen({ id: t.id, grund: g, akteur, drole: rolle })} />
                     </td>
                   </tr>))}
               </tbody></table>

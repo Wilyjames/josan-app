@@ -32,6 +32,7 @@ import { tsLabel } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
 import { MEM, DEMO, modus, dualSchreiben, sGet } from "../../../lib/storage.js";
+import { supabase } from "../../../supabase.js";
 // 03.09.2026, agents (R26 · A7/A13) : la ligne du toast du Werksreset — logique
 // pure, hors de l'écran (Wortlaut 44), bancée dans src/lib/__tests__.
 import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
@@ -62,7 +63,7 @@ import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZ
   letzteBackupSpur } from "../../../lib/backup.js";
 import { verwaisteBaustellendatenBereinigen, verwaisteBaustellenFinden } from "../../../lib/baustelleCascade.js";
 import {
-  STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
+  STUFE, schlimmsteStufe, speicherStatistik, supabaseSpeicherStatistik, fmtBytes,
   anomalienKarten, anomalienGesamt, anomalienNachStufe, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §13.2 — les onze contrôles + le partage
@@ -238,6 +239,23 @@ export default function DiagnoseView(props) {
     letzteBackupSpur().then(setLetztesBk).catch(()=>{});},[]);
   const { week, lnState, mitarbeiter, antraege, toast } = props;
   const [bump, setBump] = useState(0);
+  const [serverSpeicher, setServerSpeicher] = useState({ status: "laedt", daten: null, fehler: "" });
+
+  useEffect(() => {
+    let lebt = true;
+    supabase.rpc("app_speicher_statistik").then(({ data, error }) => {
+      if (!lebt) return;
+      if (error) {
+        setServerSpeicher({ status: "fehler", daten: null, fehler: error.message || "Server nicht erreichbar" });
+        return;
+      }
+      setServerSpeicher({ status: "ok", daten: supabaseSpeicherStatistik(data), fehler: "" });
+    }).catch((error) => {
+      if (lebt) setServerSpeicher({ status: "fehler", daten: null,
+        fehler: error?.message || "Server nicht erreichbar" });
+    });
+    return () => { lebt = false; };
+  }, [bump]);
 
   // ---- Sources d'anomalies : mêmes hooks/logic que le coin todo (source unique) ----
   const lt = useLeitstand({ enabled: true });
@@ -867,12 +885,24 @@ export default function DiagnoseView(props) {
 
       {/* (c) + (d) Speicher & Synchro côte à côte */}
       <div className="dg-cards">
-        <StatusKarte stufe={speicher.stufe} ic="💾" titel="Speicher / Quota"
-          wert={`${fmtBytes(speicher.bytes)} · ${speicher.prozent}%`}
-          hint={speicher.stufe === STUFE.OK ? "Ausreichend Platz." : "Nahe an der Grenze — Upload-Dateien im „Speicher“ freigeben."}>
-          <div className="dg-kv"><span>{tt("Einträge gesamt")}</span><b>{speicher.eintraege}</b></div>
-          <div className="dg-kv"><span>{tt("app_state-Einträge")}</span><b>{speicher.appStateEintraege}</b></div>
-          <div className="dg-kv"><span>{tt("Limit (Richtwert)")}</span><b>{fmtBytes(speicher.limit)}</b></div>
+        <StatusKarte stufe={serverSpeicher.status === "fehler" ? STUFE.WARN : STUFE.OK}
+          ic="💾" titel="Supabase-Speicher"
+          wert={serverSpeicher.status === "laedt" ? "Wird geladen …"
+            : serverSpeicher.status === "fehler" ? "Nicht verfügbar"
+              : `${fmtBytes(serverSpeicher.daten.dokumentBytes)} Dokumente`}
+          hint={serverSpeicher.status === "fehler" ? serverSpeicher.fehler
+            : "Live vom Server — der lokale Browser-Cache wird getrennt ausgewiesen."}>
+          {serverSpeicher.daten && <>
+            <div className="dg-kv"><span>{tt("Dokumente in der App")}</span><b>{serverSpeicher.daten.dateien}</b></div>
+            <div className="dg-kv"><span>{tt("Dokumentdaten")}</span><b>{fmtBytes(serverSpeicher.daten.dateiBytes)}</b></div>
+            <div className="dg-kv"><span>{tt("Dateiindex-Einträge")}</span><b>{serverSpeicher.daten.dateiindexEintraege}</b></div>
+            <div className="dg-kv"><span>{tt("Storage-Bucket")}</span><b>{serverSpeicher.daten.storageObjekte} · {fmtBytes(serverSpeicher.daten.storageBytes)}</b></div>
+            <div className="dg-kv"><span>{tt("app_state auf Supabase")}</span><b>{serverSpeicher.daten.appStateEintraege} · {fmtBytes(serverSpeicher.daten.appStateBytes)}</b></div>
+            <div className="dg-kv"><span>{tt("Supabase-Datenbank gesamt")}</span><b>{fmtBytes(serverSpeicher.daten.datenbankBytes)}</b></div>
+          </>}
+          <div className="dg-kv"><span>{tt("Lokaler Offline-Cache")}</span><b>{fmtBytes(speicher.bytes)} · {speicher.prozent}%</b></div>
+          <div className="dg-kv"><span>{tt("Lokale Einträge")}</span><b>{speicher.eintraege}</b></div>
+          <div className="dg-kv"><span>{tt("Lokaler Richtwert")}</span><b>{fmtBytes(speicher.limit)}</b></div>
         </StatusKarte>
 
         <StatusKarte stufe={sync.stufe} ic="🔄" titel="Synchronisation / Echtzeit"

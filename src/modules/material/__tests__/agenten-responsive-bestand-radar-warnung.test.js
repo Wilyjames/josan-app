@@ -20,7 +20,7 @@ describe("Material · Bestand & Radar · avertissement mobile", () => {
 
   it("ne comprime plus le chantier en colonne de caractères sur téléphone", () => {
     expect(styles).toMatch(/\.mat-storno-row\{[^}]*display:grid[^}]*grid-template-columns:minmax\(140px,1fr\)/);
-    const mobile = styles.match(/@media\(max-width:620px\)\{\n  \.mat-storno-warn[\s\S]*?\n\}/)?.[0] || "";
+    const mobile = styles.match(/@media\(max-width:620px\)\{\n {2}\.mat-storno-warn[\s\S]*?\n\}/)?.[0] || "";
     expect(mobile).toContain(".mat-storno-row{grid-template-columns:minmax(0,1fr) max-content");
     expect(mobile).toContain(".mat-storno-meta{grid-column:1/-1");
     expect(mobile).toContain(".mat-storno-row>.linkbtn{grid-column:2;min-height:44px");

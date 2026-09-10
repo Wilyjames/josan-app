@@ -84,8 +84,17 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // aucun poste ne porte de nom disparaît sans un mot, et l'écran disait
   // alors « Keine zählenden Schichten » d'une semaine qui en portait une.
   const unbesetzt = useMemo(() => unbesetzteSchichten(week), [week]);
-  const [unbesetztOffen, setUnbesetztOffen] = useState(() => unbesetzt.length <= 3);
-  useEffect(() => { setUnbesetztOffen(unbesetzt.length <= 3); }, [wochenTag, unbesetzt.length]);
+  // 10.09.2026 (P1, react-hooks/set-state-in-effect) : le volet se rouvre ou
+  // se replie quand le JOUR ou le COMPTE change — sans effet. Schéma « état
+  // dérivé du rendu précédent » de la doc React : l'état mémorise la clef qui
+  // l'a posé ; une clef neuve repose la valeur par défaut pendant le rendu.
+  const unbesetztSchluessel = `${wochenTag}|${unbesetzt.length}`;
+  const [unbesetztZustand, setUnbesetztZustand] = useState(() => ({ schluessel: unbesetztSchluessel, offen: unbesetzt.length <= 3 }));
+  if (unbesetztZustand.schluessel !== unbesetztSchluessel) {
+    setUnbesetztZustand({ schluessel: unbesetztSchluessel, offen: unbesetzt.length <= 3 });
+  }
+  const unbesetztOffen = unbesetztZustand.schluessel === unbesetztSchluessel ? unbesetztZustand.offen : unbesetzt.length <= 3;
+  const setUnbesetztOffen = (offen) => setUnbesetztZustand({ schluessel: unbesetztSchluessel, offen });
   // Le jour RÉEL d'un groupe (le magasin ne connaît que l'index du jour).
   const gruppenDatum = (g) => isoDay(dayDate(week && week.monday, g.tag));
   const monatZu = (m) => !!(abschluesse && abschluesse[m] && abschluesse[m].status === "geschlossen");

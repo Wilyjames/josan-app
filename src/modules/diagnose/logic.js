@@ -46,6 +46,25 @@ export function speicherStatistik(snapshot, { limit = SPEICHER_LIMIT } = {}) {
   return { bytes: total, eintraege: eintraege.length, appStateEintraege: appState, limit, prozent, stufe };
 }
 
+/** Normalise les compteurs renvoyés par l'agrégat Supabase administrateur. */
+export function supabaseSpeicherStatistik(raw = {}) {
+  const zahl = (wert) => {
+    const n = Number(wert);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  };
+  return {
+    appStateEintraege: zahl(raw.appStateEintraege),
+    appStateBytes: zahl(raw.appStateBytes),
+    dateien: zahl(raw.dateien),
+    dateiBytes: zahl(raw.dateiBytes),
+    dateiindexEintraege: zahl(raw.dateiindexEintraege),
+    storageObjekte: zahl(raw.storageObjekte),
+    storageBytes: zahl(raw.storageBytes),
+    dokumentBytes: zahl(raw.dokumentBytes),
+    datenbankBytes: zahl(raw.datenbankBytes),
+  };
+}
+
 /** Octets → libellé lisible (KB/MB). */
 export function fmtBytes(b) {
   const n = Number(b) || 0;

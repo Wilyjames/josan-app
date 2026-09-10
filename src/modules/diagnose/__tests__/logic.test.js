@@ -2,7 +2,7 @@
 // mémoire/quota, cartes d'anomalies des Bereiche, résumé du journal, synchro.
 import { describe, it, expect } from "vitest";
 import {
-  STUFE, schlimmsteStufe, speicherStatistik, fmtBytes, SPEICHER_LIMIT,
+  STUFE, schlimmsteStufe, speicherStatistik, supabaseSpeicherStatistik, fmtBytes, SPEICHER_LIMIT,
   anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
 } from "../logic.js";
 
@@ -43,6 +43,25 @@ describe("fmtBytes", () => {
     expect(fmtBytes(2048)).toBe("2 KB");
     expect(fmtBytes(1572864)).toBe("1.5 MB");
     expect(fmtBytes(null)).toBe("0 B");
+  });
+});
+
+describe("supabaseSpeicherStatistik", () => {
+  it("normalise les compteurs réels du serveur", () => {
+    expect(supabaseSpeicherStatistik({
+      appStateEintraege: 7, appStateBytes: "2048", dateien: 2, dateiBytes: 1200,
+      dateiindexEintraege: 2, storageObjekte: 1, storageBytes: 300,
+      dokumentBytes: 1500, datenbankBytes: 9000,
+    })).toEqual({
+      appStateEintraege: 7, appStateBytes: 2048, dateien: 2, dateiBytes: 1200,
+      dateiindexEintraege: 2, storageObjekte: 1, storageBytes: 300,
+      dokumentBytes: 1500, datenbankBytes: 9000,
+    });
+  });
+
+  it("ramène les valeurs absentes ou invalides à zéro", () => {
+    expect(supabaseSpeicherStatistik({ dateien: -1, appStateBytes: "x" }))
+      .toMatchObject({ dateien: 0, appStateBytes: 0, storageObjekte: 0 });
   });
 });
 

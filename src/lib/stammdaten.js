@@ -3,6 +3,27 @@ import { isoDay, revDate } from "./dates.js";
 
 export const KUNDEN_STANDARD = ["InfraGo", "Fwd", "DB Bahnbau", "Spitzke", "Leonhard Weiss", "Sonstige"];
 
+const MITARBEITER_COLLATOR = new Intl.Collator("de", {
+  sensitivity: "base",
+  numeric: true,
+});
+
+/** Rend une copie classée par nom pour tous les écrans qui consomment les
+ *  Stammdaten. La base reste la seule source des personnes et aucun objet
+ *  Mitarbeiter n'est recréé : seul l'ordre de la liste change. */
+export function mitarbeiterAlphabetisch(mitarbeiter = []) {
+  if (!Array.isArray(mitarbeiter)) return [];
+  return mitarbeiter.map((m, index) => ({ m, index })).sort((a, b) => {
+    const an = clean(a.m && a.m.name);
+    const bn = clean(b.m && b.m.name);
+    if (!an && bn) return 1;
+    if (an && !bn) return -1;
+    return MITARBEITER_COLLATOR.compare(an, bn)
+      || MITARBEITER_COLLATOR.compare(String((a.m && a.m.id) || ""), String((b.m && b.m.id) || ""))
+      || a.index - b.index;
+  }).map(({ m }) => m);
+}
+
 // ============================================================
 //  AUDIT 08.08 — LA LISTE DES MITARBEITER A QUITTÉ LE CODE.
 //
@@ -35,7 +56,8 @@ export const KUNDEN_STANDARD = ["InfraGo", "Fwd", "DB Bahnbau", "Spitzke", "Leon
  *  viennent de la base, et d'elle seule. */
 export function mitStandardStammdaten(sd = {}) {
   const kunden = [...new Set([...KUNDEN_STANDARD, ...((sd && sd.kunden) || [])].map(clean).filter(Boolean))];
-  return { ...(sd || {}), kunden, mitarbeiter: ((sd && sd.mitarbeiter) || []) };
+  return { ...(sd || {}), kunden,
+    mitarbeiter: mitarbeiterAlphabetisch((sd && sd.mitarbeiter) || []) };
 }
 
 // ============================================================

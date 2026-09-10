@@ -119,7 +119,7 @@ describe("S41/KONF2 SOURCE — le mot du bandeau et le fait qu'il raconte", () =
   it("① les DEUX gestes lisent le MOTIF de l'arrêt, plus jamais un compte", () => {
     expect(LEISTE, "le motif est nommé une fois, pour les deux gestes")
       .toContain('const sitzungTotBeimGeste = (r) => r.abbruchGrund === "sitzung_tot"');
-    for (const nom of ["const senden = async () => {", "const bestaetigen = async () => {"]) {
+    for (const nom of ["const automatischSenden = async () => {", "const bestaetigen = async () => {"]) {
       const i = LEISTE.indexOf(nom);
       expect(i, nom).toBeGreaterThan(0);
       expect(LEISTE.slice(i, i + 1200), "geste muet sur son propre échec : " + nom)

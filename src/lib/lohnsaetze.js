@@ -240,7 +240,13 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   if (darfLohnsaetze(drole)) {
     const neu = lohnTeil(sd);
     const ok = await schreiben(LOHNSAETZE_KEY, neu);
-    if (ok === false) throw new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
+    if (ok === false) {
+      // `spiegelSchreiben` a déjà montré la vraie collision. Marquer l'erreur
+      // évite qu'un appelant ajoute un deuxième toast pour le même refus.
+      const e = new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
+      e.bereitsGemeldet = true;
+      throw e;
+    }
     lohnsaetzeMerken(neu);
   }
   const blob = ohneLohnTeil(sd);

@@ -33,7 +33,13 @@ export function tageBis(iso, now = new Date()) {
 //  1) Dokumente / Scheine (§2.5)
 // ============================================================
 // Miroir de l'enum dokument_kategorie (medizinisch = Art. 9 DSGVO).
-export const DOKUMENT_KATEGORIEN = ["schein", "pruefung", "medizinisch", "vertrag", "psa_quittung", "sonstiges"];
+export const DOKUMENT_KATEGORIEN = [
+  "schein", "pruefung", "medizinisch", "vertrag",
+  // Aufenthaltstitel + Arbeitserlaubnis ne sont ni un examen, ni un Schein
+  // professionnel. Leur catégorie propre permet de les filtrer et de les
+  // modifier sans les confondre avec les habilitations ferroviaires.
+  "aufenthalt_arbeit", "psa_quittung", "sonstiges",
+];
 export const WARNUNG_STANDARD = [30, 7];
 
 /** 05.09.2026 — S22 « DIE ABLAUF-TREPPE » : L'ESCALIER AVAIT TROIS MARCHES,
@@ -77,6 +83,7 @@ export function kategorieLabel(k) {
     case "pruefung":     return "Prüfungsnachweis";
     case "medizinisch":  return "Medizinisch";
     case "vertrag":      return "Vertrag";
+    case "aufenthalt_arbeit": return "Aufenthalt & Arbeitserlaubnis";
     case "psa_quittung": return "PSA-Quittung";
     case "sonstiges":
     default:             return "Sonstiges";

@@ -22,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import * as Stammdaten from "../stammdaten.js";
-import { KUNDEN_STANDARD, mitStandardStammdaten } from "../stammdaten.js";
+import { KUNDEN_STANDARD, mitarbeiterAlphabetisch, mitStandardStammdaten } from "../stammdaten.js";
 
 const RACINE = path.resolve(process.cwd(), "src");
 
@@ -83,6 +83,19 @@ describe("Aucune donnée personnelle dans le code livré", () => {
 });
 
 describe("mitStandardStammdaten — les clients oui, les personnes non", () => {
+  it("classe tous les Mitarbeiter par nom sans modifier la liste source", () => {
+    const source = [
+      { id: "3", name: "Öztürk" },
+      { id: "2", name: "alain" },
+      { id: "1", name: "Änne" },
+      { id: "4", name: "" },
+    ];
+    expect(mitarbeiterAlphabetisch(source).map((m) => m.id)).toEqual(["2", "1", "3", "4"]);
+    expect(source.map((m) => m.id)).toEqual(["3", "2", "1", "4"]);
+    expect(mitStandardStammdaten({ mitarbeiter: source }).mitarbeiter.map((m) => m.id))
+      .toEqual(["2", "1", "3", "4"]);
+  });
+
   it("ajoute les clients standard sans perdre les vôtres", () => {
     const sd = mitStandardStammdaten({ kunden: ["Eigenkunde"] });
     expect(sd.kunden).toEqual(expect.arrayContaining([...KUNDEN_STANDARD, "Eigenkunde"]));

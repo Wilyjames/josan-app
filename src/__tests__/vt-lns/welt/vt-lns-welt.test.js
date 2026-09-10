@@ -104,7 +104,7 @@ describe("décision 13 · les trois dossiers portent TOUS leurs documents Pflich
   it("chaque type Pflicht du catalogue a sa pièce, contrôlée, pour chacun des trois", async () => {
     const u = await verwaltungRepository.uebersicht();
     const pflicht = (u.dokumentTypen || []).filter((t) => t.pflicht);
-    expect(pflicht.length, "le catalogue standard de la maison doit être là").toBeGreaterThanOrEqual(5);
+    expect(pflicht.length, "les quatre standards de la maison doivent être là").toBe(4);
     for (const m of DATENSATZ.mitarbeiter) {
       for (const t of pflicht) {
         const dok = (u.maDokumente || []).find((d) => d.mitarbeiterId === m.id && d.typId === t.id);

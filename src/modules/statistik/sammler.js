@@ -364,10 +364,24 @@ export function kostenAusSchulungen(verwaltung = {}, { mitarbeiter = [] } = {}) 
 // ------------------------------------------------------------
 const EREIGNIS_LABEL = { panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV", sonstiges: "Ereignis" };
 
+// VT10F-G4-002 (10.09.2026) — LE COÛT D'UNE PANNE COMPTAIT DEUX FOIS.
+//
+// `kostenAusEreignissen` dérive une position depuis `fuhrpark.ereignisse[].
+// kosten` (posé par `panneStatusSetzen`, étape « geschätzt ») ; `hooks.js#
+// kostenAusFuhrpark` en dérive une AUTRE, indépendamment, depuis
+// `fuhrpark.kfzKosten[]` (posé par `kfzKostenSpeichern`, avec `ereignisId`
+// qui relie EXPLICITEMENT la ligne à SON Ereignis). Ni l'une ni l'autre ne
+// consultait le magasin de l'autre — la déduplication de `kostenAusFuhrpark`
+// (`bereitsGebucht`) ne compare que les `versicherungen`, jamais les
+// `ereignisse`. Même logique, étendue ici : un `ereignis` déjà FACTURÉ au
+// ledger Kfz-Kosten (une entrée `kfzKosten` dont `ereignisId` le désigne) ne
+// se compte plus une seconde fois via l'Ereignis lui-même.
 export function kostenAusEreignissen(fuhrpark = {}) {
   const fz = new Map((fuhrpark.fahrzeuge || []).map((f) => [f.id, f]));
+  const dejaImLedger = new Set((fuhrpark.kfzKosten || [])
+    .map((k) => k && k.ereignisId).filter(Boolean));
   return (fuhrpark.ereignisse || [])
-    .filter((e) => e && zahl(e.kosten) > 0)
+    .filter((e) => e && zahl(e.kosten) > 0 && !dejaImLedger.has(e.id))
     .map((e) => {
       const f = fz.get(e.fahrzeugId);
       const kfz = f ? `${f.kennzeichen || ""}${f.name ? " · " + f.name : ""}`.trim() : "";

@@ -92,6 +92,10 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  (`sitzungTotBeimGeste`) et `storage.js`, `abbruchGrund`.
   // ============================================================
   const [nichtGesendet, setNichtGesendet] = useState(false);
+  // Le motif est nommé UNE fois, pour les trois gestes (rejeu automatique,
+  // « Prüfen & senden ») — voir le pavé S41 plus bas ; déclaré avant l'effet
+  // qui s'en sert.
+  const sitzungTotBeimGeste = (r) => r.abbruchGrund === "sitzung_tot";
 
   useEffect(() => {
     if (modus() !== "team") return undefined;
@@ -130,11 +134,37 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // Chaque écriture peut faire varier la file : on recompte à la source.
     const abHorcher = aufSchreiben(() => zaehlen());
     const timer = setInterval(zaehlen, 5000);
+    // Le bouton « Jetzt senden » faisait porter à la personne un travail que
+    // l'app promet déjà d'effectuer automatiquement. Tant que la saisie attend
+    // seulement le réseau (jamais une vraie collision/refus retenu), on retente
+    // calmement en arrière-plan. Le verrou d'ausstandSenden empêche les doubles
+    // envois avec l'événement `online` ou le démarrage.
+    // S41, 10.09.2026 (VT10F, régression trouvée au banc) : le rejeu
+    // automatique est un GESTE comme « Prüfen & senden » — il lit le motif
+    // de SON arrêt. Sans cela, une session morte pendant ce rejeu-ci
+    // redevenait un silence : la file restait pleine, aucun compte ne
+    // bougeait, et la phrase du bandeau n'avait plus personne pour la poser.
+    // Le mot ne se lève que sur une session morte, et ne se retire que
+    // quand quelque chose est réellement parti (`gesendet > 0`) — un tunnel
+    // qui dure ou un rejeu déjà en route (`schonUnterwegs`) ne touchent pas
+    // à ce qu'un geste précédent a établi.
+    const automatischSenden = async () => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      const liste = ausstehendeSchreibungen();
+      if (!liste.some((x) => !x.wartetAufBestaetigung)) return;
+      try {
+        const r = await ausstandSenden();
+        zaehlen();
+        if (sitzungTotBeimGeste(r) || (r && r.gesendet > 0)) setNichtGesendet(sitzungTotBeimGeste(r));
+      } catch { /* toujours coupé — le bandeau reste */ }
+    };
+    const autoTimer = setInterval(automatischSenden, 10000);
     return () => {
       window.removeEventListener("online", auf);
       window.removeEventListener("offline", ab);
       try { abHorcher && abHorcher(); } catch { /* déjà libéré */ }
       clearInterval(timer);
+      clearInterval(autoTimer);
     };
   }, []);
 
@@ -165,13 +195,8 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  comme avant ; une collision n'est pas une session expirée et n'emprunte
   //  plus ce mot-là (elle garde sa ligne « wartet auf dein OK » et son bouton).
   // ============================================================
-  const sitzungTotBeimGeste = (r) => r.abbruchGrund === "sitzung_tot";
-  const senden = async () => {
-    setBusy(true);
-    try { const r = await ausstandSenden(); setOffen(r.offen); setNichtGesendet(sitzungTotBeimGeste(r)); }
-    catch { /* toujours coupé — le bandeau reste */ }
-    setBusy(false);
-  };
+  // (`sitzungTotBeimGeste` vit au-dessus de l'effet depuis le 10.09 — même
+  //  lecture pour le rejeu automatique et pour le geste de la personne.)
   // n°404-suite : la reconfirmation est un GESTE — la personne relit, puis
   // dit oui ; alors seulement ce qu'une session morte a refusé repart.
   const bestaetigen = async () => {
@@ -236,9 +261,6 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {online && wartend > 0 &&
         <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={bestaetigen}>
           {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
-      {online && offen > 0 &&
-        <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={senden}>
-          {busy ? tt("Wird gesendet …") : tt("Jetzt senden")}</button>}
     </div>
   );
 }

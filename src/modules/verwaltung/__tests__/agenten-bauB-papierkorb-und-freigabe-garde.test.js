@@ -163,6 +163,38 @@ describe("dokumentTypLoeschen → corbeille, et le retour", () => {
       id: t.id, grund: "nochmal", akteur: "Anna", drole: "verwaltung" })).rejects.toThrow();
     expect((await lesen()).dokumentTypen.filter((x) => x.id === t.id).length).toBe(1);
   });
+
+  it("la corbeille permet la suppression définitive du type, avec droit et motif", async () => {
+    const t = await typAnlegen();
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "doppelt");
+    await expect(verwaltungRepository.dokumentTypEndgueltigLoeschen({
+      id: t.id, grund: "wirklich weg", akteur: "X", drole: "lohn",
+    })).rejects.toThrow(/Berechtigung/);
+    await expect(verwaltungRepository.dokumentTypEndgueltigLoeschen({
+      id: t.id, grund: " ", akteur: "Anna", drole: "verwaltung",
+    })).rejects.toThrow(/Grund/);
+    await expect(verwaltungRepository.dokumentTypEndgueltigLoeschen({
+      id: t.id, grund: "nicht mehr benötigt", akteur: "Anna", drole: "verwaltung",
+    })).resolves.toEqual({ id: t.id, endgueltig: true });
+    const S = await lesen();
+    expect(S.dokumentTypenPapierkorb.some((x) => x.id === t.id)).toBe(false);
+    const spur = (await verlaufListe("verwaltung"))
+      .find((e) => e.aktion === "dokumenttyp_endgueltig_geloescht");
+    expect(spur && spur.grund).toBe("nicht mehr benötigt");
+  });
+
+  it("un type ne peut être purgé tant qu'un document, même archivé, le référence", async () => {
+    const t = await typAnlegen();
+    const d = await verwaltungRepository.dokumentSpeichern({
+      mitarbeiterId: "ma-typ", typId: t.id, ablaufAm: "2028-01-01",
+    });
+    await verwaltungRepository.dokumentLoeschen(d.id);
+    await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung", "aufräumen");
+    await expect(verwaltungRepository.dokumentTypEndgueltigLoeschen({
+      id: t.id, grund: "aufräumen", akteur: "Anna", drole: "verwaltung",
+    })).rejects.toThrow(/erst endgültig löschen/);
+    expect((await lesen()).dokumentTypenPapierkorb.some((x) => x.id === t.id)).toBe(true);
+  });
 });
 
 // ------------------------------------------------------------

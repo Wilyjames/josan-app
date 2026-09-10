@@ -63,6 +63,7 @@ export function useVerwaltung() {
       dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
       dokumentTypLoeschen: aktion((a, b, g) => verwaltungRepository.dokumentTypLoeschen(a, b, g)),
       dokumentTypWiederherstellen: aktion((a) => verwaltungRepository.dokumentTypWiederherstellen(a)),
+      dokumentTypEndgueltigLoeschen: aktion((a) => verwaltungRepository.dokumentTypEndgueltigLoeschen(a)),
       // 04.09.2026 — LE BOUTON EXISTAIT, LA PORTE EXISTAIT, LE HOOK NE LES
       // PRÉSENTAIT PAS L'UN À L'AUTRE (audit SZENARIEN, « fonctions sans
       // écran » n°176, verdict PARTIEL).

@@ -120,7 +120,7 @@ describe("S21 — la langue de l'homme se regle la ou l'homme est cree", () => {
   });
 
   it("⑦ elle ecrit par `upd` — donc au Verlauf, comme le nom et le telephone", () => {
-    expect(APP).toMatch(/onChange=\{e=>upd\(i,"sprache",e\.target\.value\)\}/);
+    expect(APP).toMatch(/onChange=\{e=>upd\(m\.id,"sprache",e\.target\.value\)\}/);
     // `upd` porte deja la trace `mitarbeiter_geaendert` (n°158) : aucune
     // seconde ecriture de journal n'est ajoutee pour ce champ.
     expect(APP).toMatch(/aktion:"mitarbeiter_geaendert"/);
@@ -148,7 +148,7 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
   });
 
   it("⑩ `add` cree une fiche ET sa premiere borne au Verlauf", () => {
-    expect(APP).toMatch(/const add=\(\)=>setStammdaten\(\{\.\.\.sd,mitarbeiter:\[\.\.\.sd\.mitarbeiter,neuerMitarbeiterMitSpur\(\)\]\}\)/);
+    expect(APP).toMatch(/const add=\(\)=>\{const m=neuerMitarbeiterMitSpur\(\);mitarbeiterSchreiben\(frisch=>\(\{\.\.\.frisch,\s*mitarbeiter:\[\.\.\.\(frisch\.mitarbeiter\|\|\[\]\),m\]\}\)\)/);
     expect(APP).toMatch(/aktion:"mitarbeiter_angelegt"/);
   });
 });

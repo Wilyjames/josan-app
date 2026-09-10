@@ -55,15 +55,28 @@ const korpus = (von, bis) => {
   return APP.slice(i, j > i ? j : i + 2000);
 };
 
-const UPD = korpus("const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();", "const add=()=>setStammdaten");
-const ADD = korpus("const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,", "const del=async(i)=>");
+// 09.09.2026, agents — BORNES REFAITES SUR LE CODE ÉCRIT LE MÊME JOUR.
+// L'écriture est passée au CAS-sériel (`mitarbeiterSchreiben`, voir
+// src/lib/letzteSchreibfolge.js et `sSeriell` dans src/supabase.js) : `upd`
+// garde son corps propre, mais `add` ne crée plus la fiche elle-même — il
+// délègue à `neuerMitarbeiterMitSpur` (juste en dessous), qui porte
+// désormais « Neuer Mitarbeiter » ET son `logEreignis`. Le corps de `ADD`
+// englobe donc les DEUX, pour lire le même fait qu'avant : « créer un
+// homme trace sa création ».
+const UPD = korpus("const upd=(id,f,v)=>{const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);", "const add=()=>{const m=neuerMitarbeiterMitSpur();");
+const ADD = korpus("const add=()=>{const m=neuerMitarbeiterMitSpur();", "const del=async(i)=>{const m=sd.mitarbeiter[i];");
 const DEL = korpus("const del=async(i)=>{const m=sd.mitarbeiter[i];", "// ---- Gestion des comptes");
 
 describe("R22 · garde-fou du banc — on lit bien les trois gestes de l'écran", () => {
   it("les trois corps sont trouvés, et ce sont bien eux", () => {
-    expect(UPD, "upd — modifier une fiche").toContain("setStammdaten({...sd,mitarbeiter:list})");
+    // 09.09.2026, agents — mêmes faits, nouvelle écriture (CAS-sériel) :
+    // `upd` persiste via `mitarbeiterSchreiben`, plus par
+    // `setStammdaten({...sd,mitarbeiter:list})` ; `del` appelle la règle
+    // avec l'index retrouvé sur le magasin frais (`frisch,fi,stichtag`),
+    // plus `mitarbeiterEntfernen(sd,i)`.
+    expect(UPD, "upd — modifier une fiche").toContain("mitarbeiterSchreiben(frisch=>({...frisch,mitarbeiter:");
     expect(ADD, "add — créer un homme").toContain("Neuer Mitarbeiter");
-    expect(DEL, "del — retirer un homme").toContain("mitarbeiterEntfernen(sd,i)");
+    expect(DEL, "del — retirer un homme").toContain("mitarbeiterEntfernen(frisch,fi,stichtag)");
     expect(DEL, "le mot LÖSCHEN est bien demandé").toContain("LÖSCHEN");
   });
 

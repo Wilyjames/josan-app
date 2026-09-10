@@ -72,7 +72,7 @@ describe("K036 · ① la porte savait déjà nommer la voiture — ce n'est pas 
     // cheveu — c'est la garantie que ce geste n'abîme pas l'existant.
     const vide = await fuhrparkRepository.fahrzeugAnfrageStellen({
       maId: "P-KETTE-MA2", maName: "P-Kette Zwei", grund: "Brauche ein Auto für Montag",
-      fahrzeugId: "" || null });
+      fahrzeugId: null });   // = ce que `anfrage.fahrzeugId || null` rend pour un select vide (P1, 10.09 : expression constante interdite par eslint)
     expect(vide.fahrzeugId).toBe(null);
     expect(vide.kennzeichen).toBe(null);
   });

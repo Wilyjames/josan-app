@@ -34,8 +34,12 @@ const ECHTE_LOKALE_SCHLUESSEL = [
   "spiegel:plan:week:03.08-09.08.26",
   "spiegel:app:ui",
   "spiegel:app:demoglobal",
+  "spiegelstand:state:fuhrpark",
+  "spiegelstand:chat:konv:b_31-08-06-09-26_b11",
   "diag:errors",
   "sb-uvtruhrykxkvjutbzkup-auth-token",
+  "josan_login_lang",
+  "josan_profil_offline",
   "ausstand:schreiben",
   "v2:read_from",
   "v2:write_to",
@@ -80,5 +84,12 @@ describe("Contrôle des clés — l'app ne se dénonce plus elle-même", () => {
     for (const alt of LEGACY_PREFIXE)
       expect(ERLAUBTE_PREFIXE, alt + " ne doit pas devenir admissible")
         .not.toContain(alt);
+  });
+
+  it("ne prend pas les clés de connexion actuelles pour l'ancien format", () => {
+    const d = diagnoseDaten({
+      schluessel: ["josan_login_lang", "josan_profil_offline", "josan_ancien_format"],
+    });
+    expect(d.legacySchluessel).toEqual(["josan_ancien_format"]);
   });
 });

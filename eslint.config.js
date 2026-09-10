@@ -15,7 +15,12 @@ export default defineConfig([
   // scripts/v10/oeil/_tmp-check-protokoll.mjs pendant que la Porte lintait
   // (ENOENT, P1 rouge, 19:59 le 29.08). Une sonde jetable se reconnait a son
   // nom (_tmp-*), ou qu'elle vive : elle ne garde pas la Porte.
-  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs']),
+  // 10.09.2026 : docs/AUTOPILOT/local (brouillons, ignoré par git) et les
+  // copies de dépôt (_staging-prod-mirror-*, .codex_*) ne sont pas du code
+  // à tenir — les linter faisait rougir P1 sur 5 000 lignes qui ne partent
+  // jamais en production.
+  // (une seule ligne : le banc v10.moteur ㊼ lit cette liste telle quelle.)
+  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs', 'docs/AUTOPILOT/local', '_staging-prod-mirror-*', '.codex_*', '.claude']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

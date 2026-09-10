@@ -193,7 +193,19 @@ export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
 export const fmtH=(min)=>`${Math.floor((min||0)/60)}:${String((min||0)%60).padStart(2,"0")}`;
 export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-export function normTel(t){let s=String(t||"").replace(/[+\s\-./()]/g,"");if(!s)return"";if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);return s;}
+export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);return s;}
+
+/** Formate un numéro canonique pour l'écran sans changer sa valeur stockée.
+ * Les numéros allemands sont rendus sous la forme `+49 170 123 4567` ; les
+ * autres gardent leur préfixe international et sont groupés pour rester
+ * lisibles. `normTel` reste l'autorité pour les liens tel:/WhatsApp. */
+export function formatTel(t){
+  const d=normTel(t);if(!d)return"";
+  const gruppen=(rest)=>{const out=[];while(rest.length>4){out.push(rest.slice(0,3));rest=rest.slice(3);}if(rest)out.push(rest);return out.join(" ");};
+  if(d.startsWith("49")&&d.length>2){const national=d.slice(2);const vor=national.slice(0,Math.min(3,national.length));const rest=national.slice(vor.length);return `+49 ${vor}${rest?" "+gruppen(rest):""}`;}
+  const land=d.length>10?d.slice(0,2):d.slice(0,1);const rest=d.slice(land.length);
+  return `+${land}${rest?" "+gruppen(rest):""}`;
+}
 // ============================================================
 //  TEST 9 · DÉFAUT n°167 — LE LIEN WHATSAPP ÉTAIT CONSTRUIT SUR UN NUMÉRO BRUT.
 //

@@ -296,8 +296,20 @@ const LEER = {
   // fournisseur, un montant et une date — de l'argent et une preuve. Les
   // trois déménagent maintenant d'étagère au lieu de disparaître.
   dokumentTypenPapierkorb: [], psaArtikelPapierkorb: [], psaBestellungenPapierkorb: [],
+  // Les types standard sont un point de départ, pas une règle qui répare le
+  // catalogue à chaque ouverture. Une version persistée distingue le premier
+  // semis des choix ultérieurs de la Verwaltung (renommer/supprimer inclus).
+  dokumentTypenStandardVersion: 0,
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
+
+const DOKUMENT_TYPEN_STANDARD_VERSION = 2;
+export const DOKUMENT_TYPEN_STANDARD = [
+  { name: "Psychologische Untersuchung", kategorie: "medizinisch" },
+  { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" },
+  { name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit" },
+  { name: "Prüfungsschein", kategorie: "pruefung" },
+];
 
 // ---------- n°403 : la Personalakte, à part ----------
 /** Ce qui, d'un document, ne sert PAS à planifier : le fichier, son nom, la note. */
@@ -526,6 +538,31 @@ const kv = {
     } catch (err) { console.warn("[verwaltung] Glocke Dokumenttyp-Rückweg", err); }
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
+  },
+
+  /** Suppression définitive d'un type déjà placé dans la corbeille. Les
+   *  documents actifs OU archivés qui le référencent doivent partir d'abord :
+   *  autrement leur dossier perdrait son libellé et deviendrait orphelin. */
+  async dokumentTypEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
+    rueckwegRolleWache(drole);
+    const g = rueckwegGrundWache(grund);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
+    const alt = korb.find((x) => x && x.id === id) || null;
+    if (!alt) throw new Error("Dokumenttyp nicht im Papierkorb");
+    if (S.dokumentTypen.some((t) => t.id === id))
+      throw new Error("Erst entfernen, dann endgültig löschen — der Dokumenttyp ist noch aktiv");
+    const traeger = (S.maDokumente || []).filter((d) => d && d.typId === id).length;
+    if (traeger > 0)
+      throw new Error(`Noch ${traeger} Dokument(e) dieses Typs in den Akten — erst endgültig löschen, dann den Dokumenttyp endgültig löschen.`);
+    await sSet(VERWALTUNG_KEY, { ...S,
+      dokumentTypenPapierkorb: korb.filter((x) => x && x.id !== id) });
+    await spure({ aktion: "dokumenttyp_endgueltig_geloescht", akteur: akteur || null, ref: id,
+      vorher: alt.name || "Papierkorb", nachher: "endgültig gelöscht", grund: g,
+      details: { name: alt.name || null, kategorie: alt.kategorie || null,
+        entferntAm: alt.deletedAt || null, rolle: clean(drole) } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { id, endgueltig: true };
   },
 
   // ---------- Documents d'un MA (status dérivé par la logic) ----------
@@ -967,40 +1004,83 @@ const kv = {
     return pruefung;
   },
 
-  /** Bloc 9 : les types de documents nommés par la mission existent TOUJOURS
-   *  au catalogue — Psychologische Untersuchung, Bahnarzt, Aufenthaltstitel,
-   *  Arbeitserlaubnis. Idempotent : n'ajoute que les manquants, ne touche
-   *  jamais un type existant. La Verwaltung décide ensuite pour quelles
-   *  fonctions chacun est une Voraussetzung (réglable, rien n'est bloqué
-   *  d'office — un citoyen allemand n'a pas d'Aufenthaltstitel). */
+  /** Pose les quatre types standard UNE FOIS. Auparavant, cette méthode
+   *  cherchait les noms à chaque montage et recréait donc un standard supprimé
+   *  ou renommé au prochain F5. La version vit dans le même état partagé : une
+   *  fois le catalogue initialisé, les choix de la Verwaltung sont souverains.
+   *
+   *  Passage v1 -> v2 : les deux anciennes lignes Aufenthaltstitel et
+   *  Arbeitserlaubnis sont réunies sans perdre leurs documents ; l'ancien id
+   *  secondaire reste dans la corbeille pour garder un chemin de retour. */
   async standardTypenSicherstellen() {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
-    const vorhanden = new Set(S.dokumentTypen.map((t) => clean(t.name).toLowerCase()));
-    const STANDARD = [
-      { name: "Psychologische Untersuchung", kategorie: "medizinisch" },
-      { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" },
-      // DÉFAUT 21.08 : ces deux-là naissaient `kategorie: "aufenthalt"`, une
-      // valeur qui n'existe NI dans DOKUMENT_KATEGORIEN, NI dans l'enum
-      // `public.dokument_kategorie`. Conséquence invisible puis bloquante :
-      // l'écran repliait l'affichage sur « Sonstiges », mais surtout
-      // `dokumentTypSpeichern` valide AVANT d'écrire et rendait « Unbekannte
-      // Kategorie » — donc le bouton « Pflicht », qui réenregistre le type
-      // tel quel, échouait en silence. Ces deux types ne pouvaient plus
-      // JAMAIS être modifiés. `schein` est la catégorie juste : un titre de
-      // séjour et une autorisation de travail sont des pièces officielles.
-      { name: "Aufenthaltstitel", kategorie: "schein" },
-      { name: "Arbeitserlaubnis", kategorie: "schein" },
-      // n°75 : « le document typ c est prüfungsschein » — le certificat
-      // d'examen porte SON nom au catalogue.
-      { name: "Prüfungsschein", kategorie: "schein" },
-    ];
-    const neue = STANDARD.filter((t) => !vorhanden.has(t.name.toLowerCase()))
-      .map((t) => ({ id: uid(), name: t.name, kategorie: t.kategorie,
-        voraussetzungFuerFunktionen: [], pflicht: false, warnungTage: [30, 7] }));
-    if (!neue.length) return { angelegt: 0 };
-    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen: [...S.dokumentTypen, ...neue] });
+    if (+S.dokumentTypenStandardVersion >= DOKUMENT_TYPEN_STANDARD_VERSION)
+      return { angelegt: 0 };
+
+    let dokumentTypen = [...S.dokumentTypen];
+    let maDokumente = [...(S.maDokumente || [])];
+    let korb = [...(S.dokumentTypenPapierkorb || [])];
+    let angelegt = 0;
+
+    const bekannteStandardNamen = new Set([
+      ...DOKUMENT_TYPEN_STANDARD.map((t) => t.name.toLowerCase()),
+      "aufenthaltstitel", "arbeitserlaubnis",
+    ]);
+    const hatStandardSpur = [...dokumentTypen, ...korb]
+      .some((t) => bekannteStandardNamen.has(clean(t && t.name).toLowerCase()));
+
+    // Registre réellement neuf — ou ancien registre purement personnalisé qui
+    // n'a jamais reçu le semis : poser exactement les quatre valeurs demandées.
+    // Une trace active/corbeille d'un ancien standard prouve au contraire que
+    // l'initialisation a déjà eu lieu ; les absences sont alors des choix.
+    if (!hatStandardSpur) {
+      const neue = DOKUMENT_TYPEN_STANDARD.map((t) => ({ id: uid(), ...t,
+        voraussetzungFuerFunktionen: [], pflicht: true, warnungTage: [30, 7] }));
+      dokumentTypen = [...dokumentTypen, ...neue];
+      angelegt = neue.length;
+    } else {
+      const exakt = (name) => dokumentTypen.find((t) => clean(t && t.name).toLowerCase() === name.toLowerCase());
+      // L'ancien semis exact (5 lignes, toutes optionnelles) n'était pas une
+      // personnalisation : on le reconnaît avant de le migrer et on arme ses
+      // quatre successeurs comme règles de planification. Dès que le catalogue
+      // diffère de ce semis, les choix humains restent intacts.
+      const altstandardVollstaendig = ["Psychologische Untersuchung", "Bahnarzt-Untersuchung",
+        "Aufenthaltstitel", "Arbeitserlaubnis", "Prüfungsschein"].every((name) => !!exakt(name));
+      let gemeinsam = exakt("Aufenthaltstitel und Arbeitserlaubnis");
+      const aufenthalt = exakt("Aufenthaltstitel");
+      const arbeit = exakt("Arbeitserlaubnis");
+      if (!gemeinsam && aufenthalt && arbeit) {
+        gemeinsam = { ...aufenthalt, name: "Aufenthaltstitel und Arbeitserlaubnis",
+          kategorie: "aufenthalt_arbeit" };
+        dokumentTypen = dokumentTypen
+          .filter((t) => t.id !== arbeit.id)
+          .map((t) => (t.id === gemeinsam.id ? gemeinsam : t));
+        maDokumente = maDokumente.map((d) => d && d.typId === arbeit.id
+          ? { ...d, typId: gemeinsam.id } : d);
+        korb = [...korb.filter((t) => t && t.id !== arbeit.id),
+          { ...arbeit, geloescht: true, deletedAt: new Date().toISOString(),
+            geloeschtVon: "Systemmigration",
+            geloeschtGrund: "Mit Aufenthaltstitel zusammengeführt" }];
+      } else if (gemeinsam && gemeinsam.kategorie !== "aufenthalt_arbeit") {
+        dokumentTypen = dokumentTypen.map((t) => t.id === gemeinsam.id
+          ? { ...t, kategorie: "aufenthalt_arbeit" } : t);
+      }
+      const pruefung = exakt("Prüfungsschein");
+      if (pruefung && pruefung.kategorie === "schein")
+        dokumentTypen = dokumentTypen.map((t) => t.id === pruefung.id
+          ? { ...t, kategorie: "pruefung" } : t);
+      if (altstandardVollstaendig) {
+        const standardNamen = new Set(DOKUMENT_TYPEN_STANDARD.map((t) => t.name.toLowerCase()));
+        dokumentTypen = dokumentTypen.map((t) => standardNamen.has(clean(t.name).toLowerCase())
+          ? { ...t, pflicht: true } : t);
+      }
+    }
+
+    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente,
+      dokumentTypenPapierkorb: korb,
+      dokumentTypenStandardVersion: DOKUMENT_TYPEN_STANDARD_VERSION });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { angelegt: neue.length };
+    return { angelegt };
   },
 
   // ---------- Ouverture d'un document MÉDICAL — accès LOGGÉ (DSGVO) ----------
@@ -2315,6 +2395,20 @@ async function tUpsert(table, row, konflikt = "source_key") {
     if (error) throw new Error(error.message);
   } catch (e) { console.error("[verwaltung] tables " + table, e); }
 }
+async function tAktivSetzen(table, sourceKey, aktiv) {
+  try {
+    const supabase = await sb();
+    const { error } = await supabase.from(table).update({ aktiv }).eq("source_key", sourceKey);
+    if (error) throw new Error(error.message);
+  } catch (e) { console.error("[verwaltung] tables " + table, e); }
+}
+async function tEndgueltigLoeschen(table, sourceKey) {
+  try {
+    const supabase = await sb();
+    const { error } = await supabase.from(table).delete().eq("source_key", sourceKey);
+    if (error) throw new Error(error.message);
+  } catch (e) { console.error("[verwaltung] tables " + table, e); }
+}
 
 // ============================================================
 //  Façade
@@ -2332,8 +2426,21 @@ const _verwaltungRepositoryRoh = {
     return neu;
   },
   // n°70 : le registre est frei programmierbar — löschen inclus.
-  async dokumentTypLoeschen(id, akteur, grund) { return kv.dokumentTypLoeschen(id, akteur, grund); },
-  async dokumentTypWiederherstellen(a) { return kv.dokumentTypWiederherstellen(a); },
+  async dokumentTypLoeschen(id, akteur, grund) {
+    const r = await kv.dokumentTypLoeschen(id, akteur, grund);
+    if (dualSchreiben()) await tAktivSetzen("dokument_typen", id, false);
+    return r;
+  },
+  async dokumentTypWiederherstellen(a) {
+    const r = await kv.dokumentTypWiederherstellen(a);
+    if (dualSchreiben()) await tAktivSetzen("dokument_typen", r.id, true);
+    return r;
+  },
+  async dokumentTypEndgueltigLoeschen(a) {
+    const r = await kv.dokumentTypEndgueltigLoeschen(a);
+    if (dualSchreiben()) await tEndgueltigLoeschen("dokument_typen", r.id);
+    return r;
+  },
   // n°402 : la bascule Pflicht se calcule sur l'état écrit, jamais sur l'écran.
   async dokumentTypPflichtUmschalten(id, akteur) {
     const neu = await kv.dokumentTypPflichtUmschalten(id, akteur);

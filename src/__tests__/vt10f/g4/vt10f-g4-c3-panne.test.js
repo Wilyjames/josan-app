@@ -140,14 +140,17 @@ describe("③ C3 · FG neu / Fuel neu — la suite roule sur le véhicule de sec
 //  lecture confondus, est 480,00 € — UNE fois.
 // ============================================================
 describe("④ C3 · Statistik — BEFUND VT10F-G4-002, le coût compte deux fois", () => {
-  it.fails("le coût de la Panne ne devrait remonter qu'UNE fois au Statistiker", async () => {
+  it("le coût de la Panne ne devrait remonter qu'UNE fois au Statistiker", async () => {
     const fp = await sGet(FUHRPARK_KEY, null);
 
     // Chemin ① — l'Ereignis (kostenAusEreignissen, via abgeleiteteKosten).
+    // CORRIGÉ (VT10F-G4-002, 10.09) : le patch_vorschlag du BEFUND fait
+    // EXCLURE, côté Ereignis, ce que le Ledger a déjà compté (même
+    // `ereignisId`) — ce chemin ne produit donc plus aucune position pour
+    // une Panne déjà facturée au ledger Kfz-Kosten.
     const abgeleitet = abgeleiteteKosten({ fuhrpark: fp });
     const viaEreignis = abgeleitet.filter((p) => p.quelle === "fuhrpark_ereignis" && p.quelleId === panne.id);
-    expect(viaEreignis, "une position dérivée de l'Ereignis").toHaveLength(1);
-    expect(viaEreignis[0].betrag).toBe(KOSTEN_PANNE);
+    expect(viaEreignis, "l'Ereignis ne produit plus de position — le Ledger porte déjà ce coût").toHaveLength(0);
 
     // Chemin ② — le Ledger (même transformation que
     // `modules/statistik/hooks.js#kostenAusFuhrpark`, l.52-69 : chaque entrée
@@ -156,24 +159,26 @@ describe("④ C3 · Statistik — BEFUND VT10F-G4-002, le coût compte deux fois
     expect(viaLedger, "une position dérivée du Ledger, pour LA MÊME Panne").toHaveLength(1);
     expect(viaLedger[0].betrag).toBe(KOSTEN_PANNE);
 
-    // `alleKosten` (hooks.js l.151) concatène les deux chemins sans jamais
-    // les confronter — le total imputable à cette Panne y vaut donc 2×480 €.
+    // `alleKosten` (hooks.js l.151) concatène les deux chemins — désormais
+    // sans doublon : le total imputable à cette Panne vaut 480,00 €.
     const total = viaEreignis.reduce((s, p) => s + p.betrag, 0)
       + viaLedger.reduce((s, k) => s + (Number(k.betrag) || 0), 0);
-    // L'ATTENDU, gardé pour la vague de correction : UNE fois, 480,00 €.
     expect(total, "le coût compté une fois").toBe(KOSTEN_PANNE);
   });
 
-  // …et la mesure sans fard, pour ne rien cacher au JSONL : le doublon.
-  it("mesure : sans correction, la Panne pèse 2× 480,00 € dans les deux chemins réunis", async () => {
+  // …et la mesure sans fard, pour ne rien cacher au JSONL : la correction
+  // VT10F-G4-002 (10.09) — `kostenAusEreignissen` exclut désormais un
+  // Ereignis déjà facturé au ledger Kfz-Kosten (même `ereignisId`).
+  it("mesure : après correction, la Panne pèse 480,00 € une seule fois dans les deux chemins réunis", async () => {
     const fp = await sGet(FUHRPARK_KEY, null);
     const abgeleitet = abgeleiteteKosten({ fuhrpark: fp });
     const viaEreignis = abgeleitet.filter((p) => p.quelle === "fuhrpark_ereignis" && p.quelleId === panne.id);
     const viaLedger = (fp.kfzKosten || []).filter((k) => k.ereignisId === panne.id);
     const total = viaEreignis.reduce((s, p) => s + p.betrag, 0)
       + viaLedger.reduce((s, k) => s + (Number(k.betrag) || 0), 0);
-    expect(total).toBe(KOSTEN_PANNE * 2);
-    // Vérification directe de la fonction réelle citée en commentaire.
-    expect(kostenAusEreignissen(fp).some((p) => p.quelleId === panne.id)).toBe(true);
+    expect(total).toBe(KOSTEN_PANNE);
+    // Vérification directe de la fonction réelle citée en commentaire : elle
+    // n'émet plus de position pour un Ereignis déjà porté par le Ledger.
+    expect(kostenAusEreignissen(fp).some((p) => p.quelleId === panne.id)).toBe(false);
   });
 });

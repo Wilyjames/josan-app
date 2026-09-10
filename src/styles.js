@@ -186,7 +186,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .side-nav button.on svg{opacity:1;color:${C.primSoft}}
 .side-nav button.on:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,${C.primSoft},${C.prim});box-shadow:0 0 10px rgba(194,154,75,.55)}
 .side-nav .badge{margin-left:auto;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;min-width:17px;height:17px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
-.side-foot{display:flex;flex-direction:column;gap:8px;padding:8px 4px 0;margin-top:auto;flex-shrink:0;border-top:1px solid rgba(255,255,255,.07)}
+.side-foot{display:flex;flex-direction:column;gap:8px;padding:8px 4px 0;margin-top:auto;flex-shrink:0;border-top:1px solid rgba(255,255,255,.07);min-width:0;max-width:100%}
 .mode-pill{font-size:var(--fs-xxs);font-weight:900;text-transform:uppercase;letter-spacing:.5px;padding:6px 10px;border-radius:9px;text-align:center}
 .mode-pill.team{background:rgba(47,107,51,.25);color:#A5DBAA}.mode-pill.lokal{background:rgba(255,255,255,.08);color:#9BA6B2}
 .side-out{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid #2A3140;color:#9BA6B2;padding:9px 12px;border-radius:11px;font-size:var(--fs-sm);font-weight:700}
@@ -1093,7 +1093,7 @@ html{scroll-behavior:smooth}
 .tchip:hover{border-color:${C.prim};color:${C.ink}}
 .tchip.on{background:${C.ink};border-color:${C.ink};color:#fff}
 .tchip-n{background:${C.red};color:#fff;border-radius:9px;font-size:var(--fs-3xs);min-width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
-.msearch{margin:2px 6px 8px;width:calc(100% - 12px);border-radius:10px;background:${C.paper}}
+.msgs-list>.inp.msearch{margin:2px 6px 8px;width:calc(100% - 12px);max-width:calc(100% - 12px);border-radius:10px;background:${C.paper}}
 .mi-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:auto}
 .mi-meta time{font-size:var(--fs-xxs);color:${C.slate};font-weight:700}
 .mi-dot{width:8px;height:8px;border-radius:50%}
@@ -4090,6 +4090,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .fuss-korb{margin:4px 0}
 .fuss-korb-kopf{width:100%;text-align:left;padding:4px 8px;border:0;background:transparent;color:inherit;font-size:var(--fs-xs);opacity:.8;cursor:pointer}
 .fuss-grund{font-size:var(--fs-3xs);opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Les avis de la file vivent DANS la grille du pied de menu. Un texte long
+   (« verweigert — wartet auf dein OK ») utilisait sa largeur min-content comme
+   largeur de colonne et étirait le fond du menu jusque sur la page. Chaque
+   avis occupe sa propre ligne et se replie dans la largeur réelle du tiroir. */
+.side-foot>.fuss-warte,.side-foot>.fuss-halt,.side-foot>.fuss-korb,.side-foot>.fuss-fremd{
+  grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}
+.side-foot .fuss-warte-halt,.side-foot .fuss-grund{white-space:normal;overflow-wrap:anywhere}
 .vw-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}
 .vw-archiv summary{cursor:pointer;color:${C.slate};font-size:var(--fs-sm);font-weight:800}
 .vw-archiv .kf-liste{margin-top:9px}
@@ -4165,6 +4172,9 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:11ch;cursor:pointer}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
+/* The native control fills the frame instead of adding its height to the frame's padding. */
+.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;
+  min-width:0;padding:0;padding-inline:inherit;border-radius:inherit;box-sizing:border-box}
 .datum-feld input[type=date]:focus{color:inherit;background:#fff}
 .datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
 .datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}
@@ -4286,10 +4296,10 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 [data-theme=dark] .inp.korr{background:#26221A}
 @media(max-width:640px){.pj-zahl{margin-left:0;align-items:flex-start;text-align:left}}
 /* Wilfrid 18 h 25 : « toutes les colonnes ou il y a des dates : trop d espace, trop large, grossier » — un champ de date a LA LARGEUR D UNE DATE, jamais celle de sa colonne */
-.datum-feld.inp{width:calc(12ch + 44px);max-width:100%;flex:0 0 auto}
+.datum-feld.inp{width:calc(16ch + 44px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
 .datum-feld.inp.w-text,.datum-feld.inp.grow,.datum-feld.inp.voll{width:100%;flex:1 1 auto}
-.datum-feld.inp.cell,.datum-feld.inp.mini{width:calc(11ch + 36px);min-height:40px}
-.inp.w-datum{width:calc(12ch + 44px)}
+.datum-feld.inp.cell,.datum-feld.inp.mini{width:calc(16ch + 36px);min-height:40px}
+.inp.w-datum{width:calc(16ch + 44px)}
 .datum-anzeige{left:11px;right:34px;font-size:var(--fs-md);letter-spacing:.1px}
 .datum-icon{right:9px;font-size:var(--fs-sm)}
 input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100%}
@@ -5642,6 +5652,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    ecrit en dur dans le JSX — un bleu froid etranger a l ivoire de la maison.
    Meme intention, teinte de la palette, et la cellule collante suit. */
 .vw-ma-zeile{cursor:pointer}
+/* VT10F 10.09.2026 (SCHIRM a9-r07 @ handy390, loi du pouce L2) : la ligne
+   d'un homme dans « Dokumente & Scheine » est une cible tactile (elle ouvre
+   son dossier) et ne faisait que 34-40 px sur téléphone. >= 44 px au doigt. */
+@media(max-width:620px){.tbl .vw-ma-zeile>td{padding-top:11px;padding-bottom:11px}}
 .vw-ma-zeile.on>td{background:${C.primPale}}
 .table-scroll .tbl .vw-ma-zeile.on td.b:first-child{background:${C.primPale}}
 [data-theme=dark] .vw-ma-zeile.on>td,[data-theme=dark] .table-scroll .tbl .vw-ma-zeile.on td.b:first-child{background:#26221A}
@@ -6206,6 +6220,29 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   .tbl.tbl-karten td[data-lbl]:before{margin-bottom:var(--sp-1)}
 }
 [data-theme=dark] .tbl.tbl-karten tbody tr{box-shadow:var(--sh-2)}
+
+/* Editable employee cards need full-width fields, unlike label/value tables. */
+@media(max-width:620px){
+  .tbl.tbl-karten.stamm-mitarbeiter tbody td[data-lbl]{display:block;min-width:0;
+    padding:var(--sp-2) 0;text-align:left}
+  .tbl.tbl-karten.stamm-mitarbeiter tbody td[data-lbl]:before{content:attr(data-lbl);
+    display:block;margin:0 0 var(--sp-1);font-weight:800}
+  .tbl.tbl-karten.stamm-mitarbeiter tbody td[data-lbl]>.inp{width:100%;max-width:100%;
+    min-width:0;min-height:var(--tap);font-size:var(--fs-md)}
+  .tbl.tbl-karten.stamm-mitarbeiter .datum-feld input[type=date]{min-width:0}
+  .tbl.tbl-karten.stamm-mitarbeiter .konto-st{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+  .tbl.tbl-karten.stamm-mitarbeiter td[data-lbl]>.btn-ghost{min-height:var(--tap)}
+}
+@media(min-width:621px){
+  .stamm-mitarbeiter td:nth-child(1)>.inp{min-width:28ch}
+  .stamm-mitarbeiter td:nth-child(2)>.inp{min-width:22ch}
+  .stamm-mitarbeiter td:nth-child(3)>.inp{min-width:17ch}
+  .stamm-mitarbeiter td:nth-child(4)>.datum-feld{min-width:calc(16ch + 36px)}
+  .stamm-mitarbeiter td:nth-child(5)>.inp{min-width:30ch}
+}
+@media(max-width:820px){
+  .datum-feld.inp,.tbl td .datum-feld.inp{min-height:var(--tap)}
+}
 
 /* — 9 · LA LIGNE-CARTE ET LA FICHE : les six etats, y compris celui qui
      n existe pas au doigt — hover. L etat actif ECRASE, il ne colore pas. */

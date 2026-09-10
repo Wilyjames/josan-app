@@ -86,5 +86,15 @@ export default defineConfig({
     testTimeout: 20000,
     hookTimeout: 20000,
     maxWorkers: 4,
+    // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
+    // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
+    // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).
+    // La liste par défaut de vitest est reprise telle quelle, puis étendue.
+    exclude: [
+      '**/node_modules/**', '**/dist/**', '**/cypress/**',
+      '**/.{idea,git,cache,output,temp}/**',
+      '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
+      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
+    ],
   },
 })

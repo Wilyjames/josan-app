@@ -35,13 +35,17 @@ export const ERLAUBTE_PREFIXE = [
   "state:", "plan:", "app:", "chat:", "file:", "foto:", "backup:", "demo:",
   // — le poste de travail —
   "spiegel:",    // miroir local d'une clé KV
+  "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
   "ausstand:",   // file des écritures en attente (hors ligne)
   "diag:",       // journal d'erreurs de l'écran Diagnose
   "v2:",         // drapeaux et brouillons du palier v2
   "sb-",         // session Supabase — écrite par la librairie, pas par nous
+  "josan_login_lang",     // langue choisie sur l'écran de connexion
+  "josan_profil_offline", // profil minimal mémorisé pour un démarrage hors ligne
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
+const AKTIVE_JOSAN_SCHLUESSEL = new Set(["josan_login_lang", "josan_profil_offline"]);
 
 /**
  * @param {object} q les sources déjà chargées par l'écran
@@ -61,7 +65,8 @@ export function diagnoseDaten(q = {}) {
       .map((k) => ({ schluessel: k }));
     daten.istProd = !!q.istProd;
     daten.legacySchluessel = schluessel.filter((k) =>
-      LEGACY_PREFIXE.some((p) => String(k).startsWith(p)));
+      !AKTIVE_JOSAN_SCHLUESSEL.has(String(k))
+      && LEGACY_PREFIXE.some((p) => String(k).startsWith(p)));
   }
 
   // les Schichten de toutes les semaines chargées : doublons et

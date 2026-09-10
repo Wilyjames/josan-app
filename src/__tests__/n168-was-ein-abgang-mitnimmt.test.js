@@ -158,7 +158,16 @@ describe("n°168 · KETTE — l'écran appelle la règle, et dit ce qu'elle fait
   it("⑨ le retrait de l'écran passe par la règle, plus par un filtre à la main", () => {
     expect(APP).toMatch(/import \{ mitarbeiterEntfernen \} from "\.\.\/lib\/stammdaten\.js"/);
     const del = maDel();
-    expect(del, "le retrait doit appeler la règle").toMatch(/setStammdaten\(mitarbeiterEntfernen\(sd,i\)\)/);
+    // 09.09.2026, agents — L'ÉCRITURE EST PASSÉE AU CAS-SÉRIEL. `del` ne
+    // pose plus `setStammdaten(mitarbeiterEntfernen(sd,i))` : il ouvre
+    // `mitarbeiterSchreiben(frisch=>…)` (CAS-serial, voir
+    // src/lib/letzteSchreibfolge.js et `sSeriell` dans src/supabase.js) et
+    // c'est SON callback qui retrouve l'index sur le magasin FRAIS
+    // (`fi=(frisch.mitarbeiter||[]).findIndex(...)`) avant d'appeler la
+    // même règle pure. Le fait mesuré ne change pas — le retrait passe par
+    // `mitarbeiterEntfernen`, jamais par un filtre à la main — seule la
+    // façon d'écrire le résultat a changé.
+    expect(del, "le retrait doit appeler la règle").toMatch(/mitarbeiterSchreiben\(frisch=>\{[\s\S]*?return mitarbeiterEntfernen\(frisch,fi,stichtag\);/);
     expect(del, "le filtre à la main était le défaut").not.toMatch(/mitarbeiter:sd\.mitarbeiter\.filter/);
   });
 

@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import {
   clean, isX, euro, parseHM, splitUhrzeit, fmtH, initials,
-  normTel, slug, fmtCountdown, emLow,
+  normTel, formatTel, slug, fmtCountdown, emLow,
 } from "../format.js";
 
 describe("euro — format monétaire", () => {
@@ -89,6 +89,21 @@ describe("normTel — normalisation E.164 sans +", () => {
   });
   it("vide → vide", () => {
     expect(normTel("")).toBe("");
+  });
+  it("retire aussi les séparateurs non usuels sans garder de texte", () => {
+    expect(normTel("Tel. +49 (170) 123 45 67")).toBe("491701234567");
+  });
+});
+
+describe("formatTel — affichage lisible, stockage inchangé", () => {
+  it("formate un portable allemand canonique", () => {
+    expect(formatTel("491701234567")).toBe("+49 170 123 4567");
+  });
+  it("formate aussi les anciennes valeurs 0049", () => {
+    expect(formatTel("0049 170 1234567")).toBe("+49 170 123 4567");
+  });
+  it("rend le vide vraiment vide", () => {
+    expect(formatTel("")).toBe("");
   });
 });
 

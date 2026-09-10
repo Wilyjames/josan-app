@@ -10,18 +10,21 @@ import { IST_STAGING, UMGEBUNG } from "./supabase.js";
 //  sous les yeux. On saisit alors un vrai planning dans le bac à sable —
 //  ou, bien pire, on essaie une manœuvre sur les vraies données.
 //
-//  Volontairement laid et impossible à manquer. En production, il n'existe
-//  pas du tout : le code est éliminé au build (IST_STAGING est une
-//  constante fausse, la branche disparaît).
+//  Le badge reste visible sans prendre la place du header ni recouvrir ses
+//  boutons. En production, il n'existe pas du tout : le code est éliminé au
+//  build (IST_STAGING est une constante fausse, la branche disparaît).
 // ------------------------------------------------------------
 if (IST_STAGING && typeof document !== "undefined") {
   const b = document.createElement("div");
-  b.textContent = `⚠ ${UMGEBUNG.toUpperCase()} — Testumgebung · keine echten Daten`;
+  b.textContent = `⚠ ${UMGEBUNG.toUpperCase()} · TESTDATEN`;
+  b.setAttribute("aria-label", `${UMGEBUNG} — Testumgebung · keine echten Daten`);
   b.setAttribute("style", [
-    "position:fixed", "top:0", "left:0", "right:0", "z-index:2147483647",
-    "background:repeating-linear-gradient(45deg,#B06A22,#B06A22 12px,#8a5119 12px,#8a5119 24px)",
-    "color:#fff", "font:600 12px/22px system-ui,sans-serif", "text-align:center",
-    "letter-spacing:.04em", "pointer-events:none", "user-select:none",
+    "position:fixed", "right:8px", "bottom:8px", "z-index:30",
+    "max-width:calc(100vw - 16px)", "box-sizing:border-box",
+    "background:rgba(138,81,25,.88)", "border:1px solid rgba(255,255,255,.38)",
+    "border-radius:999px", "box-shadow:0 2px 8px rgba(19,26,38,.16)",
+    "color:#fff", "font:700 10px/16px system-ui,sans-serif", "padding:2px 7px",
+    "letter-spacing:.04em", "pointer-events:none", "user-select:none", "opacity:.78",
   ].join(";"));
   const poser = () => document.body && document.body.appendChild(b);
   if (document.body) poser();

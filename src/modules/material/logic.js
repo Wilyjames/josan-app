@@ -187,7 +187,23 @@ export function geplanteNamenAuf(weeks, baustelle, mitarbeiter = []) {
 // qui relèvent de la Verwaltung ; pas de carburant, qui relève de Kraftstoff).
 // 23.07 : + catégories BÜRO (2e Lager « Büro & Firmen-Inventar » — ordis,
 // chaises, tables… tout le matériel de l'entreprise, avec QR comme le reste).
-export const MAT_KATEGORIEN = ["atws", "absperrung", "signalmittel", "werkzeug", "verbrauch", "buero_it", "buero_moebel", "sonstiges"];
+export const MAT_KATEGORIEN = [
+  "erdungsgarnitur",
+  "atws_komponenten",
+  "sh2_scheiben",
+  "el6_signale",
+  "lf_signale",
+  "feste_absperrung",
+  "buep",
+  "atws",
+  "absperrung",
+  "signalmittel",
+  "werkzeug",
+  "verbrauch",
+  "buero_it",
+  "buero_moebel",
+  "sonstiges",
+];
 
 // ---------- 2 Lager : Baustellen-Material et Büro/Firmen-Inventar ----------
 export const MAT_LAGER = [["baustelle", "Baustellen-Lager"], ["buero", "Büro & Firmen-Inventar"]];
@@ -231,6 +247,13 @@ export const MATERIAL_STAMMDATEN = [
 }));
 export function matKategorieLabel(k) {
   switch (k) {
+    case "erdungsgarnitur": return "A. Erdungsgarnitur";
+    case "atws_komponenten": return "B. ATWS inkl. Komponenten";
+    case "sh2_scheiben": return "C. Sh2-Scheiben";
+    case "el6_signale":  return "D. El6-Signale";
+    case "lf_signale":   return "E. Lf";
+    case "feste_absperrung": return "F. Feste Absperrung (FA)";
+    case "buep":         return "G. BÜP";
     case "atws":        return "ATWS / Warnsysteme";
     case "absperrung":  return "Absperrung";
     case "signalmittel": return "Signalmittel";
@@ -245,6 +268,13 @@ export function matKategorieLabel(k) {
 /** Icône (emoji) d'une catégorie — badge central des QR + puces de liste. */
 export function matKategorieIcon(k) {
   switch (k) {
+    case "erdungsgarnitur": return "⚡";
+    case "atws_komponenten": return "🚨";
+    case "sh2_scheiben": return "⛔";
+    case "el6_signale":  return "🚩";
+    case "lf_signale":   return "🚩";
+    case "feste_absperrung": return "🚧";
+    case "buep":         return "🚦";
     case "atws":        return "🚨";
     case "absperrung":  return "🚧";
     case "signalmittel": return "🚩";

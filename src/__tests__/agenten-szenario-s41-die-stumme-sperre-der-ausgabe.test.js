@@ -205,7 +205,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
   // deux gestes doivent lire, c'est le motif de l'arrêt de CE rejeu-ci.
   // Détail et preuve d'exécution : `agenten-konf2-S41-…`.
   it("⑧ les DEUX gestes lisent le MOTIF de l'arrêt — le fait que la phrase nomme", () => {
-    for (const nom of ["const senden = async () => {", "const bestaetigen = async () => {"]) {
+    for (const nom of ["const automatischSenden = async () => {", "const bestaetigen = async () => {"]) {
       const i = LEISTE.indexOf(nom);
       expect(i, nom).toBeGreaterThan(0);
       const bloc = LEISTE.slice(i, i + 900);
@@ -229,7 +229,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
     // Garde étroit, comme S89 l'a posé pour la trace du rejeu coupé : un
     // `gesendet: 0` hors ligne n'est pas un refus. Seul `zurueckgehalten`
     // — session morte ou collision — retient une saisie pour de bon.
-    const bloc = LEISTE.slice(LEISTE.indexOf("const senden = async () => {"));
+    const bloc = LEISTE.slice(LEISTE.indexOf("const automatischSenden = async () => {"));
     expect(bloc.slice(0, 900), "un simple hors-ligne ne doit pas lever le mot")
       .not.toContain("setNichtGesendet(r.gesendet");
     expect(LEISTE, "la promesse P8 tient toujours à côté (n°117)")

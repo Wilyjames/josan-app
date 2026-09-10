@@ -9,6 +9,6 @@ export {
   seedeDemoDiagnose, DIAG_KEY, DIAG_MAX,
 } from "./errorLog.js";
 export {
-  STUFE, schlimmsteStufe, speicherStatistik, fmtBytes, SPEICHER_LIMIT,
+  STUFE, schlimmsteStufe, speicherStatistik, supabaseSpeicherStatistik, fmtBytes, SPEICHER_LIMIT,
   anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
 } from "./logic.js";

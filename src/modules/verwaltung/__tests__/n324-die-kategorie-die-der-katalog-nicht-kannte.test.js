@@ -111,12 +111,13 @@ describe("UNIT · le catalogue, l'enum et la fiche illisible", () => {
 
   it("le semis ne fabrique QUE des categories que la base accepterait", async () => {
     const { angelegt } = await verwaltungRepository.standardTypenSicherstellen();
-    expect(angelegt, "cinq types standard sur un registre vide").toBe(5);
+    expect(angelegt, "quatre types standard sur un registre vide").toBe(4);
     const u = await verwaltungRepository.uebersicht();
     for (const t of u.dokumentTypen)
       expect(DOKUMENT_KATEGORIEN, `categorie de « ${t.name} »`).toContain(t.kategorie);
-    const titel = u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel");
-    expect(titel.kategorie, "un titre de sejour est une piece officielle : schein").toBe("schein");
+    const titel = u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis");
+    expect(titel.kategorie, "le séjour et le permis de travail ont leur catégorie propre")
+      .toBe("aufenthalt_arbeit");
   });
 
   it("la fiche deja ecrite avec une categorie illisible redevient modifiable", async () => {

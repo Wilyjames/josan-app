@@ -11,6 +11,7 @@
 //  Lancement explicite seulement :
 //    npx vitest run src/__tests__/vt10f/welt/_semis-export.test.js
 // ============================================================
+import process from "node:process";
 import { describe, it, expect, vi } from "vitest";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";

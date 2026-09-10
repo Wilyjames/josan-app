@@ -260,7 +260,8 @@ describe("S45 · le ROUGE de la confirmation, nommé pour ce qu'il est", () => {
     // Pourquoi « les 10 premières options » ne pouvaient PAS contenir le témoin :
     // `add()` concatène à la FIN, et le select du Fuhrpark rend `mitarbeiter`
     // dans l'ordre reçu, sans tri ni filtre.
-    expect(APP).toContain("mitarbeiter:[...sd.mitarbeiter,neuerMitarbeiterMitSpur()]");
+    expect(APP).toContain("const add=()=>{const m=neuerMitarbeiterMitSpur();mitarbeiterSchreiben(frisch=>({...frisch,");
+    expect(APP).toContain("mitarbeiter:[...(frisch.mitarbeiter||[]),m]}))");
     expect(APP, "la fiche naît sans nom propre et se remplit ensuite")
       .toContain('name:"Neuer Mitarbeiter"');
     expect(BEREICH, "aucun tri, aucun filtre : l'ordre du magasin est l'ordre du select")

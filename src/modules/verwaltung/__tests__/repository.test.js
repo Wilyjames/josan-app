@@ -321,17 +321,59 @@ describe("Bloc 9 — Prüfung des documents", () => {
     expect(ev.rolle).toBe("verwaltung");
   });
 
-  it("standardTypenSicherstellen : les types nommés existent (+ Prüfungsschein n°75), idempotent", async () => {
+  it("standardTypenSicherstellen : les 4 standards sont posés une fois et restent librement modifiables", async () => {
     const r1 = await verwaltungRepository.standardTypenSicherstellen();
-    expect(r1.angelegt).toBe(5);
+    expect(r1.angelegt).toBe(4);
     const r2 = await verwaltungRepository.standardTypenSicherstellen();
     expect(r2.angelegt, "déjà là → rien").toBe(0);
     const u = await verwaltungRepository.uebersicht();
     const namen = u.dokumentTypen.map((t) => t.name);
-    for (const n of ["Psychologische Untersuchung", "Bahnarzt-Untersuchung", "Aufenthaltstitel", "Arbeitserlaubnis", "Prüfungsschein"])
+    for (const n of ["Psychologische Untersuchung", "Bahnarzt-Untersuchung", "Aufenthaltstitel und Arbeitserlaubnis", "Prüfungsschein"])
       expect(namen).toContain(n);
-    expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel").pflicht,
-      "rien n'est bloqué d'office — la Verwaltung décide (Pflicht à la main)").toBe(false);
+    expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis").kategorie)
+      .toBe("aufenthalt_arbeit");
+    expect(u.dokumentTypen.every((t) => t.pflicht),
+      "les quatre documents standard bloquent la planification").toBe(true);
+    const pruefung = u.dokumentTypen.find((t) => t.name === "Prüfungsschein");
+    const abgelaufen = { id: "std-alt", mitarbeiterId: "ma-std", typId: pruefung.id,
+      ablaufAm: "2020-01-01", pruefung: { status: "geprueft", wer: "V", am: "2020-01-01" } };
+    expect(maPlanbar([abgelaufen], u.dokumentTypen, []).planbar,
+      "un document standard expiré ferme bien la planification").toBe(false);
+  });
+
+  it("un standard renommé ou supprimé ne revient jamais après la réinitialisation de l'écran", async () => {
+    await verwaltungRepository.standardTypenSicherstellen();
+    let u = await verwaltungRepository.uebersicht();
+    const psych = u.dokumentTypen.find((t) => t.name === "Psychologische Untersuchung");
+    const bahn = u.dokumentTypen.find((t) => t.name === "Bahnarzt-Untersuchung");
+    await verwaltungRepository.dokumentTypSpeichern({ ...psych, name: "Psychologischer Eignungstest" });
+    await verwaltungRepository.dokumentTypLoeschen(bahn.id, "Verwaltung", "Hausstandard geändert");
+    expect(await verwaltungRepository.standardTypenSicherstellen()).toEqual({ angelegt: 0 });
+    u = await verwaltungRepository.uebersicht();
+    expect(u.dokumentTypen.some((t) => t.name === "Psychologische Untersuchung")).toBe(false);
+    expect(u.dokumentTypen.some((t) => t.name === "Bahnarzt-Untersuchung")).toBe(false);
+    expect(u.dokumentTypenPapierkorb.some((t) => t.id === bahn.id)).toBe(true);
+  });
+
+  it("la migration réunit Aufenthaltstitel + Arbeitserlaubnis sans perdre les documents", async () => {
+    await sSet(VERWALTUNG_KEY, {
+      dokumentTypen: [
+        { id: "psy", name: "Psychologische Untersuchung", kategorie: "medizinisch", pflicht: false },
+        { id: "bahn", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: false },
+        { id: "auf", name: "Aufenthaltstitel", kategorie: "schein", pflicht: false },
+        { id: "arb", name: "Arbeitserlaubnis", kategorie: "schein", pflicht: false },
+        { id: "prf", name: "Prüfungsschein", kategorie: "schein", pflicht: false },
+      ],
+      maDokumente: [{ id: "dok-arb", mitarbeiterId: "ma-1", typId: "arb", ablaufAm: "2028-01-01" }],
+    });
+    await verwaltungRepository.standardTypenSicherstellen();
+    const u = await verwaltungRepository.uebersicht();
+    expect(u.dokumentTypen).toHaveLength(4);
+    const gemeinsam = u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis");
+    expect(gemeinsam).toMatchObject({ id: "auf", kategorie: "aufenthalt_arbeit", pflicht: true });
+    expect(u.maDokumente[0].typId, "la pièce de travail suit le type réuni").toBe("auf");
+    expect(u.dokumentTypenPapierkorb.find((t) => t.id === "arb")).toBeTruthy();
+    expect(u.dokumentTypen.every((t) => t.pflicht)).toBe(true);
   });
 
   // ============================================================

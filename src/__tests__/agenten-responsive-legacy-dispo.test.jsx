@@ -93,7 +93,7 @@ describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
     const src = CORPS.Stammdaten;
     // Le cadre porte les deux classes : l'ancienne (les sondes lisent
     // `.table-scroll table`) et la neuve qui libere la hauteur en carte.
-    expect(src).toMatch(/className="table-scroll ts-karten"><table className="tbl tbl-karten"/);
+    expect(src).toMatch(/className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter"/);
     // Chaque colonne rend son en-tete a la cellule : c'est l'etiquette de la
     // carte. Huit colonnes, sept portent une donnee (la huitieme est le ×).
     const lbls = [...src.matchAll(/data-lbl=(?:\{tt\("([^"]+)"\)\}|"([^"]+)")/g)]
@@ -214,7 +214,7 @@ describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
     // `chrome-handy-daumen` et `_lohn-urteil` lisent ces selecteurs.
     expect(CORPS.LohnSaetze).toMatch(/<table className="tbl loehne">/);
     expect(CORPS.LohnSaetze).toMatch(/className="inp cell lohn"/);
-    expect(CORPS.Stammdaten).toMatch(/<table className="tbl tbl-karten">/);
+    expect(CORPS.Stammdaten).toMatch(/<table className="tbl tbl-karten(?: [^"]+)?">/);
     expect(CORPS.LohnMonatView).toMatch(/className="seg2"/);
     // Mitteilungen : la bascule liste ↔ fil du telephone (≤ 820 px).
     expect(CORPS.MsgsView).toMatch(/className=\{"msgs-layout m-"\+mobV\}/);
