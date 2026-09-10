@@ -1,0 +1,882 @@
+{
+  "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
+  "erzeugt": "2026-09-10",
+  "lauf": "VT2609",
+  "runId": "VT2609-V10-360-14T",
+  "periode": {
+    "von": "2026-09-24",
+    "bis": "2026-10-07",
+    "monate": [
+      "2026-09",
+      "2026-10"
+    ],
+    "tage": 14
+  },
+  "ziel": {
+    "_": "Les cibles du cahier CAHIER-V10-14-TAGE.md, recopiées ici POUR ÊTRE COMPARÉES — jamais pour être crues.",
+    "lohnBaustelle": {
+      "B01": 14800,
+      "B02": 13600,
+      "B03": 14900,
+      "B04": 12400,
+      "B05": 10200,
+      "B06": 16700,
+      "B07": 8900
+    },
+    "lohnJeMitarbeiter": {
+      "m01": 6500,
+      "m02": 6200,
+      "m03": 6100,
+      "m04": 6400,
+      "m05": 6000,
+      "m06": 5900,
+      "m07": 6800,
+      "m08": 6100,
+      "m09": 5800,
+      "m10": 6000,
+      "m11": 6700,
+      "m12": 5900,
+      "m13": 5600,
+      "m14": 7200,
+      "m15": 4300
+    },
+    "lohnTotal": 91500,
+    "kostenQuellen": {
+      "lohn": 91500,
+      "kraftstoff": 8400,
+      "material": 5950,
+      "unterkunft": 6500,
+      "fuhrpark": 4910,
+      "verwaltung": 7290,
+      "statistiker": 6280
+    },
+    "kostenTotal": 130830,
+    "kostenJeBaustelle": {
+      "B01": 18332.41,
+      "B02": 18339.9,
+      "B03": 21832.84,
+      "B04": 20443.72,
+      "B05": 12385.13,
+      "B06": 26956.27,
+      "B07": 12539.73
+    },
+    "erloes": {
+      "B01": 34400,
+      "B02": 27500,
+      "B03": 30600,
+      "B04": 18500,
+      "B05": 21000,
+      "B06": 38600,
+      "B07": 18700
+    },
+    "erloesTotal": 189300,
+    "ergebnis": {
+      "B01": 16067.59,
+      "B02": 9160.1,
+      "B03": 8767.16,
+      "B04": -1943.72,
+      "B05": 8614.87,
+      "B06": 11643.73,
+      "B07": 6160.27
+    },
+    "ergebnisTotal": 58470,
+    "marge": 30.89,
+    "margeJeBaustelle": {
+      "B01": 46.71,
+      "B02": 33.31,
+      "B03": 28.65,
+      "B04": -10.51,
+      "B05": 41.02,
+      "B06": 30.17,
+      "B07": 32.94
+    },
+    "quellenJeBaustelle": {
+      "B01": {
+        "fuel": 1100,
+        "material": 650,
+        "unterkunft": 0,
+        "fuhrpark": 350,
+        "verwaltung": 700,
+        "statistik": 732.41
+      },
+      "B02": {
+        "fuel": 1300,
+        "material": 900,
+        "unterkunft": 1100,
+        "fuhrpark": 400,
+        "verwaltung": 700,
+        "statistik": 339.9
+      },
+      "B03": {
+        "fuel": 1500,
+        "material": 1200,
+        "unterkunft": 1200,
+        "fuhrpark": 500,
+        "verwaltung": 1200,
+        "statistik": 1332.84
+      },
+      "B04": {
+        "fuel": 1200,
+        "material": 800,
+        "unterkunft": 1500,
+        "fuhrpark": 350,
+        "verwaltung": 1600,
+        "statistik": 2593.72
+      },
+      "B05": {
+        "fuel": 600,
+        "material": 400,
+        "unterkunft": 0,
+        "fuhrpark": 450,
+        "verwaltung": 400,
+        "statistik": 335.13
+      },
+      "B06": {
+        "fuel": 1900,
+        "material": 1300,
+        "unterkunft": 1900,
+        "fuhrpark": 2200,
+        "verwaltung": 2190,
+        "statistik": 766.27
+      },
+      "B07": {
+        "fuel": 800,
+        "material": 700,
+        "unterkunft": 800,
+        "fuhrpark": 660,
+        "verwaltung": 500,
+        "statistik": 179.73
+      }
+    },
+    "nachweisDelta": 0
+  },
+  "lohnBaustelle": {
+    "B01": 14800,
+    "B02": 13600,
+    "B03": 14900,
+    "B04": 12400,
+    "B05": 10200,
+    "B06": 16700,
+    "B07": 8900
+  },
+  "lohnTotal": 91500,
+  "lohnEinsatzJeMitarbeiter": {
+    "_": "Le même argent, tranché par homme : les Lohnkosten cible du cahier (§2 B).",
+    "m01": 6500,
+    "m02": 6200,
+    "m03": 6100,
+    "m04": 6400,
+    "m05": 6000,
+    "m06": 5900,
+    "m07": 6800,
+    "m08": 6100,
+    "m09": 5800,
+    "m10": 6000,
+    "m11": 6700,
+    "m12": 5900,
+    "m13": 5600,
+    "m14": 7200,
+    "m15": 4300,
+    "summe": 91500
+  },
+  "transport": {
+    "_": "La matrice homme × chantier ; ses lignes font §2 B, ses colonnes §5 I.",
+    "m01": {
+      "B01": 2500,
+      "B05": 4000
+    },
+    "m02": {
+      "B05": 6200
+    },
+    "m03": {
+      "B01": 6100
+    },
+    "m04": {
+      "B01": 3000,
+      "B07": 3400
+    },
+    "m05": {
+      "B01": 3200,
+      "B07": 2800
+    },
+    "m06": {
+      "B02": 5900
+    },
+    "m07": {
+      "B06": 5200,
+      "B07": 1600
+    },
+    "m08": {
+      "B03": 6100
+    },
+    "m09": {
+      "B02": 4900,
+      "B04": 900
+    },
+    "m10": {
+      "B02": 2800,
+      "B03": 3200
+    },
+    "m11": {
+      "B03": 5600,
+      "B07": 1100
+    },
+    "m12": {
+      "B04": 5900
+    },
+    "m13": {
+      "B04": 5600
+    },
+    "m14": {
+      "B06": 7200
+    },
+    "m15": {
+      "B06": 4300
+    }
+  },
+  "bruttoJeMitarbeiter": {
+    "_": "Le Brutto de la surface chantier (berechneLohnMonat) : Schichten + absences payées au Grundlohn.",
+    "m01": {
+      "2026-09": 3743.52,
+      "2026-10": 3937.28,
+      "kumuliert": 7680.8
+    },
+    "m02": {
+      "2026-09": 3300.2,
+      "2026-10": 4023,
+      "kumuliert": 7323.2
+    },
+    "m03": {
+      "2026-09": 3460.72,
+      "2026-10": 3733.68,
+      "kumuliert": 7194.4
+    },
+    "m04": {
+      "2026-09": 4104.3,
+      "2026-10": 3534.1,
+      "kumuliert": 7638.4
+    },
+    "m05": {
+      "2026-09": 3581.7,
+      "2026-10": 3541.5,
+      "kumuliert": 7123.2
+    },
+    "m06": {
+      "2026-09": 3202.24,
+      "2026-10": 3763.36,
+      "kumuliert": 6965.6
+    },
+    "m07": {
+      "2026-09": 3895.1,
+      "2026-10": 4143.3,
+      "kumuliert": 8038.4
+    },
+    "m08": {
+      "2026-09": 3367,
+      "2026-10": 3827.4,
+      "kumuliert": 7194.4
+    },
+    "m09": {
+      "2026-09": 3322.7,
+      "2026-10": 3542.9,
+      "kumuliert": 6865.6
+    },
+    "m10": {
+      "2026-09": 3251.52,
+      "2026-10": 3958.08,
+      "kumuliert": 7209.6
+    },
+    "m11": {
+      "2026-09": 3863.6,
+      "2026-10": 4103.6,
+      "kumuliert": 7967.2
+    },
+    "m12": {
+      "2026-09": 2784.68,
+      "2026-10": 3806.52,
+      "kumuliert": 6591.2
+    },
+    "m13": {
+      "2026-09": 3118.8,
+      "2026-10": 3460.4,
+      "kumuliert": 6579.2
+    },
+    "m14": {
+      "2026-09": 4390.7,
+      "2026-10": 4249.3,
+      "kumuliert": 8640
+    },
+    "m15": {
+      "2026-09": 2961.96,
+      "2026-10": 2374.84,
+      "kumuliert": 5336.8
+    },
+    "summeKumuliert": 108348
+  },
+  "absenzenBezahlt": {
+    "_": "Krank / Urlaub / UP au Grundlohn nu (katBetrag) — Krank NON payé pour un Teilzeit (n°64, M12).",
+    "m01": {
+      "2026-09": 393.6,
+      "2026-10": 787.2
+    },
+    "m02": {
+      "2026-09": 748.8,
+      "2026-10": 374.4
+    },
+    "m03": {
+      "2026-09": 364.8,
+      "2026-10": 729.6
+    },
+    "m04": {
+      "2026-09": 0,
+      "2026-10": 1238.4
+    },
+    "m05": {
+      "2026-09": 374.4,
+      "2026-10": 748.8
+    },
+    "m06": {
+      "2026-09": 710.4,
+      "2026-10": 355.2
+    },
+    "m07": {
+      "2026-09": 412.8,
+      "2026-10": 825.6
+    },
+    "m08": {
+      "2026-09": 364.8,
+      "2026-10": 729.6
+    },
+    "m09": {
+      "2026-09": 355.2,
+      "2026-10": 710.4
+    },
+    "m10": {
+      "2026-09": 403.2,
+      "2026-10": 806.4
+    },
+    "m11": {
+      "2026-09": 844.8,
+      "2026-10": 422.4
+    },
+    "m12": {
+      "2026-09": 345.6,
+      "2026-10": 345.6
+    },
+    "m13": {
+      "2026-09": 326.4,
+      "2026-10": 652.8
+    },
+    "m14": {
+      "2026-09": 960,
+      "2026-10": 480
+    },
+    "m15": {
+      "2026-09": 1036.8,
+      "2026-10": 0
+    },
+    "summe": 16848
+  },
+  "zuschlaege": {
+    "_": "Les majorations par homme et par mois : deux dimanches (27.09, 04.10), trois nuits (M03 01.10, M09 29.09, M14 02.10), le Feiertag 03.10.",
+    "2026-09": {
+      "m01": {
+        "Sonntagszuschlag": 283.8
+      },
+      "m02": {
+        "Sonntagszuschlag": 270.6
+      },
+      "m03": {
+        "Sonntagszuschlag": 257.4
+      },
+      "m04": {
+        "Sonntagszuschlag": 297
+      },
+      "m05": {
+        "Sonntagszuschlag": 270.6
+      },
+      "m06": {
+        "Sonntagszuschlag": 250.8
+      },
+      "m07": {
+        "Sonntagszuschlag": 297
+      },
+      "m08": {
+        "Sonntagszuschlag": 257.4
+      },
+      "m09": {
+        "Sonntagszuschlag": 250.8,
+        "Nachtzuschlag": 85.5
+      },
+      "m10": {
+        "Sonntagszuschlag": 283.8
+      },
+      "m11": {
+        "Sonntagszuschlag": 303.6
+      },
+      "m12": {
+        "Sonntagszuschlag": 250.8
+      },
+      "m13": {
+        "Sonntagszuschlag": 231
+      },
+      "m14": {
+        "Sonntagszuschlag": 343.2
+      },
+      "m15": {
+        "Sonntagszuschlag": 244.2
+      }
+    },
+    "2026-10": {
+      "m01": {
+        "Feiertagszuschlag": 693,
+        "Sonntagszuschlag": 283.8
+      },
+      "m02": {
+        "Feiertagszuschlag": 660,
+        "Sonntagszuschlag": 270.6
+      },
+      "m03": {
+        "Nachtzuschlag": 85.5,
+        "Feiertagszuschlag": 627,
+        "Sonntagszuschlag": 264
+      },
+      "m04": {
+        "Feiertagszuschlag": 742.5,
+        "Sonntagszuschlag": 105.6
+      },
+      "m05": {
+        "Feiertagszuschlag": 676.5,
+        "Sonntagszuschlag": 270.6
+      },
+      "m06": {
+        "Feiertagszuschlag": 627,
+        "Sonntagszuschlag": 250.8
+      },
+      "m07": {
+        "Feiertagszuschlag": 742.5,
+        "Sonntagszuschlag": 297
+      },
+      "m08": {
+        "Feiertagszuschlag": 660,
+        "Sonntagszuschlag": 257.4
+      },
+      "m09": {
+        "Feiertagszuschlag": 621.5,
+        "Sonntagszuschlag": 250.8
+      },
+      "m10": {
+        "Sonntagszuschlag": 290.4,
+        "Feiertagszuschlag": 693
+      },
+      "m11": {
+        "Feiertagszuschlag": 759,
+        "Sonntagszuschlag": 303.6
+      },
+      "m12": {
+        "Feiertagszuschlag": 605,
+        "Sonntagszuschlag": 250.8
+      },
+      "m13": {
+        "Feiertagszuschlag": 577.5,
+        "Sonntagszuschlag": 231
+      },
+      "m14": {
+        "Nachtzuschlag": 112.5,
+        "Feiertagszuschlag": 825,
+        "Sonntagszuschlag": 334.4
+      },
+      "m15": {
+        "Feiertagszuschlag": 610.5,
+        "Sonntagszuschlag": 237.6
+      }
+    },
+    "summe": 18393.9
+  },
+  "auszahlung": {
+    "_": "Brutto − Abzüge (Vorschüsse d'octobre, Kraftstoff-Abzüge de septembre).",
+    "m01": {
+      "2026-09": 3743.52,
+      "2026-10": 3637.28
+    },
+    "m02": {
+      "2026-09": 3300.2,
+      "2026-10": 4023
+    },
+    "m03": {
+      "2026-09": 3410.72,
+      "2026-10": 3733.68
+    },
+    "m04": {
+      "2026-09": 4104.3,
+      "2026-10": 3334.1
+    },
+    "m05": {
+      "2026-09": 3556.7,
+      "2026-10": 3541.5
+    },
+    "m06": {
+      "2026-09": 3202.24,
+      "2026-10": 3763.36
+    },
+    "m07": {
+      "2026-09": 3895.1,
+      "2026-10": 3893.3
+    },
+    "m08": {
+      "2026-09": 3367,
+      "2026-10": 3827.4
+    },
+    "m09": {
+      "2026-09": 3322.7,
+      "2026-10": 3542.9
+    },
+    "m10": {
+      "2026-09": 3251.52,
+      "2026-10": 3958.08
+    },
+    "m11": {
+      "2026-09": 3828.6,
+      "2026-10": 4103.6
+    },
+    "m12": {
+      "2026-09": 2784.68,
+      "2026-10": 3656.52
+    },
+    "m13": {
+      "2026-09": 3118.8,
+      "2026-10": 3460.4
+    },
+    "m14": {
+      "2026-09": 4390.7,
+      "2026-10": 3849.3
+    },
+    "m15": {
+      "2026-09": 2961.96,
+      "2026-10": 2374.84
+    }
+  },
+  "abzuege": {
+    "_": "Vorschüsse (n°115 : demandés après le 15, retenus en octobre) et Kraftstoff-Abzüge (110 € au total, septembre) — deux portes, deux motifs.",
+    "m01": {
+      "vorschuss": 300,
+      "monat_vorschuss": "2026-10"
+    },
+    "m03": {
+      "kraftstoff": 50,
+      "monat_kraftstoff": "2026-09"
+    },
+    "m04": {
+      "vorschuss": 200,
+      "monat_vorschuss": "2026-10"
+    },
+    "m05": {
+      "kraftstoff": 25,
+      "monat_kraftstoff": "2026-09"
+    },
+    "m07": {
+      "vorschuss": 250,
+      "monat_vorschuss": "2026-10"
+    },
+    "m11": {
+      "kraftstoff": 35,
+      "monat_kraftstoff": "2026-09"
+    },
+    "m12": {
+      "vorschuss": 150,
+      "monat_vorschuss": "2026-10"
+    },
+    "m14": {
+      "vorschuss": 400,
+      "monat_vorschuss": "2026-10"
+    },
+    "summe": 1410
+  },
+  "nachweis": {
+    "_": "Le Stundenzettel imprimé contre le Brutto, document par document : 15 hommes × 2 mois = 30, delta 0,00.",
+    "delta": 0,
+    "dokumente": 30,
+    "stdUndZulagen": {
+      "m01": {
+        "2026-09": 3743.52,
+        "2026-10": 3937.28
+      },
+      "m02": {
+        "2026-09": 3300.2,
+        "2026-10": 4023
+      },
+      "m03": {
+        "2026-09": 3460.72,
+        "2026-10": 3733.68
+      },
+      "m04": {
+        "2026-09": 4104.3,
+        "2026-10": 3534.1
+      },
+      "m05": {
+        "2026-09": 3581.7,
+        "2026-10": 3541.5
+      },
+      "m06": {
+        "2026-09": 3202.24,
+        "2026-10": 3763.36
+      },
+      "m07": {
+        "2026-09": 3895.1,
+        "2026-10": 4143.3
+      },
+      "m08": {
+        "2026-09": 3367,
+        "2026-10": 3827.4
+      },
+      "m09": {
+        "2026-09": 3322.7,
+        "2026-10": 3542.9
+      },
+      "m10": {
+        "2026-09": 3251.52,
+        "2026-10": 3958.08
+      },
+      "m11": {
+        "2026-09": 3863.6,
+        "2026-10": 4103.6
+      },
+      "m12": {
+        "2026-09": 2784.68,
+        "2026-10": 3806.52
+      },
+      "m13": {
+        "2026-09": 3118.8,
+        "2026-10": 3460.4
+      },
+      "m14": {
+        "2026-09": 4390.7,
+        "2026-10": 4249.3
+      },
+      "m15": {
+        "2026-09": 2961.96,
+        "2026-10": 2374.84
+      }
+    }
+  },
+  "kosten": {
+    "_": "130 830 € par SEPT sources (cahier §5 H), chacune entrée par la porte de SON domaine.",
+    "lohn": 91500,
+    "kraftstoff": 8400,
+    "material": 5950,
+    "unterkunft": 6500,
+    "fuhrpark": 4910,
+    "verwaltung": 7290,
+    "statistiker": 6280,
+    "summe": 130830,
+    "jeKategorie": {
+      "material": 6100,
+      "kraftstoff": 8400,
+      "unterkunft": 6900,
+      "frei": 3600,
+      "leasing": 1800,
+      "steuern": 1760,
+      "verpflegung": 3750,
+      "ausbildung": 1440,
+      "psa_kleidung": 850,
+      "fremdleistung": 4480,
+      "verwaltung": 250
+    }
+  },
+  "statistik": {
+    "_": "La Rentabilität par Baustelle (période « jahr », ancre 15.10.2026) — la matrice §5 I/J du cahier, au centime.",
+    "B01": {
+      "erloes": 34400,
+      "kosten": 18332.41,
+      "lohn": 14800,
+      "kraftstoff": 1100,
+      "material": 671.03,
+      "sonstige": 1761.38,
+      "unterkunft": 0,
+      "kfz": 720.12,
+      "gewinn": 16067.59,
+      "marge": 46.7,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B02": {
+      "erloes": 27500,
+      "kosten": 18339.9,
+      "lohn": 13600,
+      "kraftstoff": 1300,
+      "material": 928.33,
+      "sonstige": 2511.57,
+      "unterkunft": 1100,
+      "kfz": 794.42,
+      "gewinn": 9160.1,
+      "marge": 33.3,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B03": {
+      "erloes": 30600,
+      "kosten": 21832.84,
+      "lohn": 14900,
+      "kraftstoff": 1500,
+      "material": 1219.4,
+      "sonstige": 4213.44,
+      "unterkunft": 1200,
+      "kfz": 564.68,
+      "gewinn": 8767.16,
+      "marge": 28.7,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B04": {
+      "erloes": 18500,
+      "kosten": 20443.72,
+      "lohn": 12400,
+      "kraftstoff": 1200,
+      "material": 816.14,
+      "sonstige": 6027.58,
+      "unterkunft": 1900,
+      "kfz": 403.81,
+      "gewinn": -1943.72,
+      "marge": -10.5,
+      "defizit": true,
+      "erloesFehlt": false
+    },
+    "B05": {
+      "erloes": 21000,
+      "kosten": 12385.13,
+      "lohn": 10200,
+      "kraftstoff": 600,
+      "material": 427.93,
+      "sonstige": 1157.2,
+      "unterkunft": 0,
+      "kfz": 393.1,
+      "gewinn": 8614.87,
+      "marge": 41,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B06": {
+      "erloes": 38600,
+      "kosten": 26956.27,
+      "lohn": 16700,
+      "kraftstoff": 1900,
+      "material": 1322.19,
+      "sonstige": 7034.08,
+      "unterkunft": 1900,
+      "kfz": 373.97,
+      "gewinn": 11643.73,
+      "marge": 30.2,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B07": {
+      "erloes": 18700,
+      "kosten": 12539.73,
+      "lohn": 8900,
+      "kraftstoff": 800,
+      "material": 714.98,
+      "sonstige": 2124.75,
+      "unterkunft": 800,
+      "kfz": 309.9,
+      "gewinn": 6160.27,
+      "marge": 32.9,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "summe": {
+      "lohn": 91500,
+      "kraftstoff": 8400,
+      "material": 6100,
+      "sonstige": 24830,
+      "unterkunft": 6900,
+      "kfz": 3560,
+      "sonstigeRest": 14370,
+      "pauschalUmlage": 0,
+      "kosten": 130830,
+      "erloes": 189300,
+      "gewinn": 58470,
+      "marge": 30.9,
+      "margeGenau": 30.89,
+      "defizitaer": 1,
+      "erloesFehlt": 0
+    },
+    "_spalten": {
+      "_": "Les colonnes d'écran attendues, modélisées depuis le sol (voir le commentaire de la dérivation).",
+      "B01": {
+        "material": 671.03,
+        "unterkunft": 0,
+        "kfz": 720.12
+      },
+      "B02": {
+        "material": 928.33,
+        "unterkunft": 1100,
+        "kfz": 794.42
+      },
+      "B03": {
+        "material": 1219.4,
+        "unterkunft": 1200,
+        "kfz": 564.68
+      },
+      "B04": {
+        "material": 816.14,
+        "unterkunft": 1900,
+        "kfz": 403.81
+      },
+      "B05": {
+        "material": 427.93,
+        "unterkunft": 0,
+        "kfz": 393.1
+      },
+      "B06": {
+        "material": 1322.19,
+        "unterkunft": 1900,
+        "kfz": 373.97
+      },
+      "B07": {
+        "material": 714.98,
+        "unterkunft": 800,
+        "kfz": 309.9
+      }
+    }
+  },
+  "vorRechnungen": {
+    "_": "Au 2026-10-03 (fin de l'acte 2) : B05 et B07 ont des Kosten et aucune Rechnung — erloesFehlt, jamais un déficit artificiel (cahier §4 T).",
+    "bis": "2026-10-03",
+    "B05": {
+      "erloes": 0,
+      "erloesFehlt": true,
+      "defizit": false,
+      "lohn": 7429.04,
+      "kosten": 9814.17
+    },
+    "B07": {
+      "erloes": 0,
+      "erloesFehlt": true,
+      "defizit": false,
+      "lohn": 6610.6,
+      "kosten": 9710.33
+    }
+  },
+  "welt": {
+    "_": "La forme du sol, en nombres.",
+    "mitarbeiter": 15,
+    "baustellen": 7,
+    "fahrzeuge": 8,
+    "unterkuenfte": 4,
+    "artikel": 8,
+    "profile": 15,
+    "funktionsCodes": 13,
+    "schichten": 162,
+    "bueroTage": 30,
+    "abwesenheiten": {
+      "krank": 15,
+      "urlaub": 15,
+      "up": 15
+    },
+    "kraftstoffAnfragen": 32,
+    "materialAusgaben": 24,
+    "rechnungen": 8,
+    "phasen": 3,
+    "tage": 14
+  }
+}

@@ -1,0 +1,334 @@
+// ============================================================
+//  VT2609 · LE MONDE — `weltBauen()` — le cahier V10 complet sur 14 jours
+//
+//  docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md : 15 Mitarbeiter (M01…M15,
+//  six langues, cinq fonctions chacun), 7 Baustellen (189 300 € d'Erlös),
+//  8 Fahrzeuge, 4 Unterkünfte, 8 articles de Material, les sept sources de
+//  Kosten, 15 profils. Le sol est GÉNÉRÉ (generieren.mjs → datensatz.json) ;
+//  ce module le bâtit dans MEM par les PORTES de la maison, exactement comme
+//  welt.js de VT10F, dont il reprend la règle : jamais un `sSet` direct sur
+//  une clef métier, hors les deux exceptions nommées de VT-LNS
+//  (`state:finanzen` via la GARDE du Statistiker, `state:nachweis` pour le
+//  Vormonat AZK) et la troisième de VT10F (`state:ist`, dans kalender.js).
+//
+//  CE QUE `weltBauen()` POSE : le STOCK — Stammdaten, dossiers Pflicht,
+//  congés, véhicules et permis, logements et leurs répartitions par
+//  Baustelle, inventaire, Kosten saisies (Verwaltung, Statistiker en direct
+//  et en « aufteilen »), les Rechnungen de l'acte 1, la Konfig du Lohn, le
+//  Vormonat AZK.
+//  CE QU'IL NE POSE PAS : le MOUVEMENT — Schichten, Bestätigungen, Ist,
+//  absences, Büro, sorties de Material et ce qu'il en advient, chaînes de
+//  carburant, Vorschüsse, Kfz-Kosten et leur affectation, les Rechnungen
+//  de l'acte 3 (B03 Nachtrag, B05 d'abord absente, B07 après le storno
+//  refusé). Tout cela a une DATE : kalender.js le joue.
+//
+//  IDEMPOTENT : deux appels rendent le même monde.
+// ============================================================
+import { readFileSync } from "node:fs";
+import { MEM, sGet, sSet, setDemo, setGlobalDemo } from "../../../lib/storage.js";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { _resetDemo } from "../../../modules/notifications/repository.js";
+import { stammdatenSchreiben, lohnsaetzeVergessen } from "../../../lib/lohnsaetze.js";
+import { normSd } from "../../../lib/lohn.js";
+import { setBestaetigungsTor } from "../../../lib/woche.js";
+import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
+import { statistikRepository } from "../../../modules/statistik/repository.js";
+import { lohnRepository } from "../../../modules/lohn/repository.js";
+import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
+import { unterkunftRepository, unterkunftZuordnungRepository } from "../../../modules/unterkunft/repository.js";
+import { materialRepository } from "../../../modules/material/repository.js";
+
+export const DATENSATZ = JSON.parse(
+  readFileSync(new URL("./datensatz.json", import.meta.url), "utf8"));
+/** Le jour par jour des 14 jours — dans le sol, exporté d'ici. */
+export const KALENDER = DATENSATZ.kalender;
+/** Les trois actes du cahier (BB) — le temps métier. */
+export const PHASEN = DATENSATZ.phasen;
+export const phaseBis = (id) => (PHASEN.find((p) => p.id === id) || {}).bis || DATENSATZ.periode.bis;
+/** Les trois Leistungsabschnitte des LN (AE). */
+export const ABSCHNITTE = DATENSATZ.abschnitte;
+
+export const NACHWEIS_KEY = "state:nachweis";
+export const FINANZ_KEY = "state:finanzen";
+
+/** Les acteurs — les quinze profils du cahier et les quinze hommes. */
+export const AKTEURE = Object.freeze(Object.fromEntries([
+  ...DATENSATZ.profile
+    .filter((p) => p.drole !== "mitarbeiter")
+    .map((p) => [p.id, { name: p.name, drole: p.drole, email: p.email }]),
+  ["sakra", (() => {
+    const p = DATENSATZ.profile.find((x) => x.drole === "mitarbeiter");
+    return { name: p.name, drole: "mitarbeiter", email: p.email, maId: p.maId };
+  })()],
+  ["ma", Object.fromEntries(DATENSATZ.mitarbeiter.map((m) =>
+    [m.id, { name: m.name, drole: "mitarbeiter", maId: m.id }]))],
+]));
+
+export async function alsAkteur(akteur, fn) {
+  setVerlaufAkteur({ name: akteur.name, drole: akteur.drole });
+  try { return await fn(); }
+  finally { setVerlaufAkteur(null); }
+}
+
+export const baustelleVon = (key) => {
+  const k = String(key || "").trim();
+  const K = k.toUpperCase();
+  return DATENSATZ.baustellen.find((b) =>
+    b.key === k || b.key.toUpperCase() === K
+    || b.name === k || b.name.toUpperCase() === K
+    || b.anr === k) || null;
+};
+export const baustelleName = (key) => (baustelleVon(key) || {}).name || key;
+export const maVon = (id) => {
+  const k = String(id || "").trim();
+  const K = k.toLowerCase();
+  return DATENSATZ.mitarbeiter.find((m) =>
+    m.id === k || m.id === K || m.name === k || m.testRolle === k
+    || String(m.testRolle).toLowerCase() === K) || null;
+};
+/** Le taux effectif d'un homme sur une fonction — la lecture du DATENSATZ, pas du moteur. */
+export const satzVon = (maId, funktion) => {
+  const m = maVon(maId);
+  const code = String(funktion || "").split(" ")[0];
+  const zusatz = m.zusaetze && m.zusaetze[code] != null ? +m.zusaetze[code] : (+DATENSATZ.funktionsZusaetze[code] || 0);
+  return Math.round((m.grundlohn + zusatz) * 100) / 100;
+};
+
+export function stammdatenBauen() {
+  const loehne = {};
+  for (const m of DATENSATZ.mitarbeiter) {
+    const rec = { std: m.grundlohn };
+    // Le barème INDIVIDUEL par code (Bloc 11, l'exemple de Lili) : M09 et M13 y gagnent un second taux.
+    if (m.zusaetze && Object.keys(m.zusaetze).length) rec.zusaetze = { ...m.zusaetze };
+    loehne[m.id] = rec;
+  }
+  return {
+    mitarbeiter: DATENSATZ.mitarbeiter.map((m) => ({
+      id: m.id, name: m.name, personalnr: m.personalnr,
+      vertrag: m.vertrag, steuerklasse: m.steuerklasse,
+      sprache: m.sprache, funktionen: [...m.funktionen],
+      adresse: m.startpunkt, startpunkt: m.startpunkt,
+    })),
+    kunden: [...new Set(DATENSATZ.baustellen.map((b) => b.kunde))],
+    loehne,
+    funktionsZusaetze: { ...DATENSATZ.funktionsZusaetze },
+    zuschlaege: {
+      regeln: DATENSATZ.zuschlaege.regeln.map((r) => ({ ...r })),
+      feiertage: [...DATENSATZ.zuschlaege.feiertage],
+    },
+    vma: { ...DATENSATZ.vma },
+    nachweisSaetze: { ...DATENSATZ.nachweisSaetze },
+    baustellenAdr: Object.fromEntries(DATENSATZ.baustellen.map((b) => [b.name, b.adresse])),
+    dokumentRegel: DATENSATZ.regeln.dokumentRegel,
+  };
+}
+
+export async function stammdatenLesenNorm() {
+  const [sd, ls] = await Promise.all([sGet("app:stammdaten", null), sGet("state:lohnsaetze", null)]);
+  return normSd({ ...(sd || {}), ...(ls || {}) });
+}
+
+// ------------------------------------------------------------
+//  LE MONDE
+// ------------------------------------------------------------
+export async function weltBauen() {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+  setGlobalDemo(false);
+  if (_resetDemo) _resetDemo();
+  lohnsaetzeVergessen();
+  setBestaetigungsTor(null);
+
+  const ids = {
+    mitarbeiter: {}, baustellen: {}, profile: {},
+    dokumente: [], fahrzeuge: {}, unterkuenfte: {}, unterkunftZuordnungen: [], artikel: {},
+    kosten: [], eigeneKosten: [], rechnungen: [],
+  };
+  for (const m of DATENSATZ.mitarbeiter) ids.mitarbeiter[m.id] = m.id;
+  for (const b of DATENSATZ.baustellen) ids.baustellen[b.key] = b.name;
+  for (const p of DATENSATZ.profile) ids.profile[p.id] = p.drole;
+
+  // ② les Stammdaten des quinze — par la porte de la paie.
+  await alsAkteur(AKTEURE.master, async () => {
+    await stammdatenSchreiben(stammdatenBauen(), {
+      schreiben: async (k, v) => { await sSet(k, v); return true; },
+      drole: "master",
+    });
+  });
+
+  // ③ le régime documentaire (décision 13) : tous les types Pflicht, une pièce
+  //    contrôlée par homme et par type ; les pièces qui expirent EXPRÈS sont
+  //    nommées dans le sol (M06 le 30.09 — la graine de la chaîne C2 et de la
+  //    Klärung « Dokument » —, M12 le 04.10, pour le seuil J-7 dans la fenêtre).
+  const D = DATENSATZ.dokumente;
+  await alsAkteur(AKTEURE.verwaltung, async () => {
+    await verwaltungRepository.standardTypenSicherstellen();
+    const uebersicht = await verwaltungRepository.uebersicht();
+    for (const typ of uebersicht.dokumentTypen || []) {
+      if (!typ.pflicht) await verwaltungRepository.dokumentTypPflichtUmschalten(typ.id, AKTEURE.verwaltung.name);
+    }
+    const typen = (await verwaltungRepository.uebersicht()).dokumentTypen || [];
+    for (const m of DATENSATZ.mitarbeiter) {
+      for (let i = 0; i < typen.length; i++) {
+        const typ = typen[i];
+        const ablauf = (D.ablaufend || []).find((a) => a.maId === m.id && a.typIndex === i);
+        const dok = await verwaltungRepository.dokumentSpeichern({
+          mitarbeiterId: m.id, typId: typ.id,
+          ausgestelltAm: D.ausgestelltAm,
+          ablaufAm: ablauf ? ablauf.ablaufAm : D.ablaufAm,
+          fname: `${m.personalnr}-${typ.name}.pdf`,
+          pruefung: { status: "geprueft", wer: AKTEURE.verwaltung.name },
+        });
+        ids.dokumente.push(dok.id);
+      }
+      await verwaltungRepository.urlaubSpeichern(m.id, { ...m.urlaubKonto }, AKTEURE.verwaltung.name);
+    }
+  });
+
+  // ⑤ les HUIT Fahrzeuge, les permis des huit conducteurs, les Zuordnungen.
+  await alsAkteur(AKTEURE.fuhrpark, async () => {
+    for (const f of DATENSATZ.fahrzeuge) {
+      const fz = await fuhrparkRepository.speichern({ ...f, rolle: "fuhrpark" });
+      ids.fahrzeuge[f.id] = fz.id;
+    }
+    for (const z of DATENSATZ.fahrzeugZuordnung || []) {
+      const ma = maVon(z.maId);
+      await fuhrparkRepository.fuehrerscheinSetzen(ma.id, {
+        nummer: `FS-VT2609-${ma.testRolle}`, klasse: "B",
+        gueltigBis: "2029-12-31", geprueftVon: AKTEURE.fuhrpark.name, rolle: "fuhrpark",
+      });
+      await fuhrparkRepository.zuordnen({
+        fahrzeugId: ids.fahrzeuge[z.fahrzeugId], mitarbeiterId: ma.id,
+        mitarbeiterName: ma.name, akteur: AKTEURE.fuhrpark.name, rolle: "fuhrpark",
+      });
+    }
+  });
+
+  // ⑥ les QUATRE Unterkünfte et leur répartition par Baustelle (§5 O et la
+  //    matrice §5 I) : chaque logement nomme ses chantiers et leur part en
+  //    pourcentage — `aufteilungJeBaustelle` en fait des positions par mois.
+  await alsAkteur(AKTEURE.unterkunft, async () => {
+    for (const u of DATENSATZ.unterkuenfte) {
+      const hauptBaustelle = Object.entries(u.aufteilung).sort((a, b) => b[1] - a[1])[0][0];
+      const neu = await unterkunftRepository.anlegen({
+        name: u.name, adresse: u.adresse, baustelle: baustelleName(hauptBaustelle),
+        plaetze: u.plaetze, kostenMonat: u.kostenMonat,
+        vertragsBeginn: "2026-09-01", typ: u.typ, kontakt: u.kontakt,
+      }, AKTEURE.unterkunft.name);
+      ids.unterkuenfte[u.id] = neu.id;
+      // Le moteur des coûts (sammler.js → aufteilungJeBaustelle, méthode
+      // « personen ») répartit le loyer par TÊTES prévues, et impute tout le
+      // loyer dès que les têtes couvrent la capacité (nuits-places, AUDIT G05).
+      // Les effectifs du sol sont dans le rapport EXACT des parts du cahier
+      // (11 : 5 = 68,75 % : 31,25 %) et dépassent la capacité : aucun Leerstand.
+      // (Les parts manuelles `anteilProzent` exigent 100 % à CHAQUE écriture —
+      // Q24 — ce qu'une création une par une ne peut pas satisfaire.)
+      for (const [bs, koepfe] of Object.entries(u.koepfe)) {
+        const z = await unterkunftZuordnungRepository.anlegen({
+          unterkunftId: neu.id, baustelle: baustelleName(bs),
+          von: "2026-09-01", bis: "2026-10-31", geplant: koepfe,
+        }, AKTEURE.unterkunft.name);
+        ids.unterkunftZuordnungen.push(z.id);
+      }
+    }
+  });
+
+  // ⑦ l'inventaire — huit articles, les mouvements sont au calendrier.
+  await alsAkteur(AKTEURE.material, async () => {
+    for (const a of DATENSATZ.material.artikel) {
+      const art = await materialRepository.inventarSpeichern({ ...a });
+      ids.artikel[a.id] = art.id;
+    }
+  });
+
+  // ⑧ les Kosten SAISIES : la Verwaltung (7 290 €) par sa porte, le
+  //    Statistiker (6 280 €) par la sienne — en direct pour la Fremdleistung,
+  //    en « aufteilen » à quatre décimales pour les huit positions d'Umlage.
+  await alsAkteur(AKTEURE.verwaltung, async () => {
+    for (const k of DATENSATZ.kosten.filter((x) => x.quelle === "verwaltung")) {
+      const pos = await verwaltungRepository.kostenSpeichern({
+        kategorie: k.kategorie, kategorieFrei: k.kategorieFrei || null,
+        bezeichnung: k.bezeichnung, betrag: k.betrag,
+        datum: k.datum, baustelle: baustelleName(k.baustelle),
+        verteilungsregel: "direkt", erstelltRolle: "verwaltung",
+      });
+      ids.kosten.push(pos.id);
+    }
+  });
+  await alsAkteur(AKTEURE.statistiker, async () => {
+    for (const k of DATENSATZ.kosten.filter((x) => x.quelle === "statistik")) {
+      const pos = await statistikRepository.eigeneKostenSpeichern({
+        kategorie: k.kategorie, kategorieFrei: k.kategorieFrei || null,
+        bezeichnung: k.bezeichnung, betrag: k.betrag, datum: k.datum,
+        baustelle: k.wirkung === "aufteilen" ? null : baustelleName(k.baustelle),
+        wirkung: k.wirkung, verteilungsregel: k.wirkung, rhythmus: "einmalig",
+        aufteilung: k.wirkung === "aufteilen"
+          ? k.aufteilung.map((a) => ({ baustelle: baustelleName(a.baustelle), prozent: a.prozent })) : null,
+        akteur: AKTEURE.statistiker.name, drole: "statistiker",
+      });
+      ids.eigeneKosten.push(pos.id);
+    }
+  });
+
+  // ⑨ les Rechnungen de l'acte 1 — par la GARDE du Statistiker, puis le magasin.
+  await rechnungenSchreiben(DATENSATZ.rechnungen.filter((r) => r.phase === "A1"));
+  for (const r of DATENSATZ.rechnungen) if (r.phase === "A1") ids.rechnungen.push(r.nr);
+
+  // ⑩ la Konfig du Lohn.
+  await alsAkteur(AKTEURE.lohn, async () => {
+    await lohnRepository.konfigSetzen({
+      rundung: DATENSATZ.regeln.arrondi_lohnkonfig,
+      nurBestaetigt: !!DATENSATZ.regeln.nurBestaetigt,
+      ausfallBezahltZuschlaege: false,
+    });
+  });
+
+  // ⑪ le Vormonat AZK de septembre.
+  const merk = {};
+  for (const m of DATENSATZ.mitarbeiter) {
+    for (const [monat, wert] of Object.entries(m.azkVormonat || {})) {
+      if (!wert) continue;
+      merk[`${m.id}|${monat}`] = {
+        azkVormonat: wert, autor: AKTEURE.lohn.name,
+        datum: `${monat}-01`, grund: "AZK Vormonat — Übernahme aus dem Altsystem",
+      };
+    }
+  }
+  await sSet(NACHWEIS_KEY, merk);
+
+  return { ids, akteure: AKTEURE, datensatz: DATENSATZ, kalender: KALENDER, phasen: PHASEN };
+}
+
+// ------------------------------------------------------------
+//  LES RECHNUNGEN — la GARDE d'abord, l'écriture ensuite (VT-LNS, VT10F)
+// ------------------------------------------------------------
+export async function rechnungenSchreiben(rechnungen) {
+  if (!rechnungen || !rechnungen.length) return [];
+  const fin = (await sGet(FINANZ_KEY, null)) || {};
+  const liste = [...(fin.rechnungen || [])];
+  const regZeit = { ...(fin.regZeit || {}) };
+  const neu = [];
+  await alsAkteur(AKTEURE.statistiker, async () => {
+    for (const r of rechnungen) {
+      if (liste.some((x) => x.nr === r.nr)) continue;
+      const b = baustelleVon(r.baustelle);
+      regZeit[r.nr] = await statistikRepository.rechnungZeitraumSetzen({
+        nr: r.nr, von: r.von, bis: r.bis,
+        akteur: AKTEURE.statistiker.name, drole: "statistiker", akzeptiert: true,
+      });
+      liste.push({
+        id: `re-${r.nr}`, nr: r.nr, anr: b.anr, baustelle: b.name,
+        von: r.von, bis: r.bis, betrag: r.betrag, bezahlt: !!r.bezahlt,
+        datum: r.gestelltAm || r.bis, kunde: b.kunde,
+        nachtrag: r.nachtrag || null,
+      });
+      neu.push(r.nr);
+    }
+  });
+  await sSet(FINANZ_KEY, {
+    ...fin, rechnungen: liste, ausgaben: fin.ausgaben || [], margeZiel: fin.margeZiel ?? 20,
+    matpreise: fin.matpreise || {}, kostenmodell: fin.kostenmodell || [],
+    reglinks: fin.reglinks || {}, regZeit,
+  });
+  return neu;
+}

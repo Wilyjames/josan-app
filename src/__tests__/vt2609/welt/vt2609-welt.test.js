@@ -1,0 +1,330 @@
+// ============================================================
+//  VT2609 · LE MONDE TIENT — le cahier V10 complet sur 14 jours, au banc
+//
+//  docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md. Ce banc mesure que le SOL est
+//  là et que l'ORACLE est ATTEINT PAR LES MOTEURS — jamais recopié :
+//   · §1 A : 15 Mitarbeiter en six langues, 14 profils + Sakra, 7 Baustellen,
+//     8 Fahrzeuge, 4 Unterkünfte, 8 articles, les sept sources de Kosten ;
+//   · §2 C : 75/75 couples homme × fonction réellement travaillés ;
+//   · §3 D/E : Krank, Urlaub, UP, Büro pour chacun des quinze, deux mois ;
+//     30 Nachweise à delta 0,00 ; §AJ Lohn = Statistik au centime ;
+//   · §4 F, §5 H/I/J : Erlös 189 300, Kosten 130 830 par sept sources, la
+//     matrice par Baustelle au centime, B04 déficitaire (−1 943,72) ;
+//   · §4 T : B05 et B07 unvollständig avant leurs Rechnungen, jamais un
+//     déficit artificiel ; puis complètes ;
+//   · §5 K/M/N/O/P/Q : Material, Fuhrpark, Kraftstoff (32 Anfragen, 8 690 de
+//     Vorschüsse, 8 400 de Belege, 180 remboursés, 110 au Lohn), Unterkunft,
+//     Verwaltung, Statistiker — chacun par la porte de son domaine.
+//
+//  À BLANC : MEM, démo locale, aucun réseau. Le temps est PILOTÉ.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { sGet } from "../../../lib/storage.js";
+import { isoDay } from "../../../lib/dates.js";
+import { FUNKTIONS_KATALOG, funktionsCode } from "../../../lib/funktionen.js";
+import { kategorienAusDaten, nachweisReihe } from "../../../modules/lohn/nachweis.js";
+import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
+import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
+import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
+import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
+import { unterkunftRepository } from "../../../modules/unterkunft/repository.js";
+import { materialRepository } from "../../../modules/material/repository.js";
+import { ct } from "../../../modules/statistik/logic.js";
+import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
+import { kalenderEntfalten } from "./kalender.js";
+import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2 } from "./messung.js";
+
+const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
+const Z = ORAKEL.ziel;
+let W = null;
+
+beforeAll(async () => {
+  vi.useFakeTimers({ now: new Date(2026, 8, 23), toFake: ["Date"] });
+  W = await mondeMitLohn(DATENSATZ.periode.bis);
+}, 300000);
+afterAll(() => vi.useRealTimers());
+
+describe("cahier · l'oracle dérivé et les cibles disent le même euro", () => {
+  it("chaque cible du cahier se retrouve, au centime, dans l'oracle DÉRIVÉ", () => {
+    for (const key of KEYS) {
+      expect(ORAKEL.lohnBaustelle[key], `${key} · Lohn`).toBe(Z.lohnBaustelle[key]);
+      expect(ORAKEL.statistik[key].erloes, `${key} · Erlös`).toBe(Z.erloes[key]);
+      expect(ORAKEL.statistik[key].kosten, `${key} · Kosten`).toBe(Z.kostenJeBaustelle[key]);
+      expect(ORAKEL.statistik[key].gewinn, `${key} · Ergebnis`).toBe(Z.ergebnis[key]);
+    }
+    for (const m of DATENSATZ.mitarbeiter) expect(ORAKEL.lohnEinsatzJeMitarbeiter[m.id], m.testRolle).toBe(Z.lohnJeMitarbeiter[m.id]);
+    expect(ORAKEL.lohnTotal).toBe(91500);
+    expect(ORAKEL.kosten.summe).toBe(130830);
+    for (const [q, b] of Object.entries(Z.kostenQuellen)) expect(ORAKEL.kosten[q], q).toBe(b);
+    expect(ORAKEL.statistik.summe.erloes).toBe(189300);
+    expect(ORAKEL.statistik.summe.gewinn).toBe(58470);
+    expect(ORAKEL.statistik.summe.margeGenau).toBe(30.89);
+    expect(ORAKEL.nachweis.delta).toBe(0);
+  });
+});
+
+describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 voitures, 4 logements", () => {
+  it("quinze Mitarbeiter, six langues, cinq fonctions chacun, un Teilzeit et un Austritt", () => {
+    expect(W.sd.mitarbeiter).toHaveLength(15);
+    expect(new Set(DATENSATZ.mitarbeiter.map((m) => m.sprache)).size, "six langues").toBe(6);
+    for (const m of DATENSATZ.mitarbeiter) {
+      const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
+      expect(ma.funktionen, `${m.testRolle} · cinq fonctions`).toHaveLength(5);
+      expect(ma.funktionen).toEqual(m.funktionen);
+    }
+    expect(maVon("M12").vertrag, "M12 : Vertragsgrenze — un Teilzeit").toBe("teilzeit_100");
+    expect(maVon("M15").austritt, "M15 : Austritt le 05.10").toBe("2026-10-05");
+  });
+
+  it("les quinze profils du cahier sont des ACTEURS, chacun avec son drole", () => {
+    expect(DATENSATZ.profile).toHaveLength(15);
+    expect(new Set(DATENSATZ.profile.map((p) => p.drole)).size).toBe(15);
+    for (const p of DATENSATZ.profile) {
+      const a = p.drole === "mitarbeiter" ? AKTEURE.sakra : AKTEURE[p.id];
+      expect(a && a.drole, p.id).toBe(p.drole);
+    }
+  });
+
+  it("sept chantiers dans le plan, avec A-Nummer et client ; huit voitures ; quatre logements ; huit articles", async () => {
+    const namen = new Set(W.einsaetze.map((e) => e.baustelle));
+    expect(namen.size).toBe(7);
+    for (const b of DATENSATZ.baustellen) {
+      const eins = W.einsaetze.filter((e) => e.baustelle === b.name);
+      expect(eins.length, b.name).toBeGreaterThan(0);
+      expect(eins.every((e) => e.anr === b.anr && e.kunde === b.kunde), `${b.name} : A-Nummer ou client perdu`).toBe(true);
+    }
+    const fz = await fuhrparkRepository.liste();
+    expect(fz).toHaveLength(8);
+    const uk = await unterkunftRepository.liste();
+    expect(uk).toHaveLength(4);
+    const inv = (await materialRepository.uebersicht()).inventar || [];
+    expect(DATENSATZ.material.artikel.every((a) => inv.some((x) => x.name === a.name && x.preis === a.preis))).toBe(true);
+  });
+
+  it("chaque type Pflicht a sa pièce contrôlée pour les quinze ; deux pièces expirent exprès (M06 30.09, M12 04.10)", async () => {
+    const u = await verwaltungRepository.uebersicht();
+    const pflicht = (u.dokumentTypen || []).filter((t) => t.pflicht);
+    expect(pflicht.length).toBeGreaterThan(0);
+    for (const m of DATENSATZ.mitarbeiter) {
+      for (const t of pflicht) {
+        const dok = (u.maDokumente || []).find((d) => d.mitarbeiterId === m.id && d.typId === t.id);
+        expect(dok && dok.pruefung && dok.pruefung.status, `${m.testRolle} · ${t.name}`).toBe("geprueft");
+      }
+    }
+    const laufenAb = (u.maDokumente || []).filter((d) => d.ablaufAm <= DATENSATZ.periode.bis);
+    expect(laufenAb.map((d) => [d.mitarbeiterId, d.ablaufAm]).sort()).toEqual([["m06", "2026-09-30"], ["m12", "2026-10-04"]]);
+  });
+});
+
+describe("§2 C · 75/75 couples homme × fonction, et les treize codes", () => {
+  it("chaque homme travaille réellement ses cinq codes — Planung → Bestätigung → Durchführung → Lohn", () => {
+    let couples = 0;
+    for (const m of DATENSATZ.mitarbeiter) {
+      const sien = new Set(W.einsaetze.filter((e) => e.name === m.name).map((e) => funktionsCode(e.funktion)));
+      for (const f of m.funktionen) expect(sien.has(funktionsCode(f)), `${m.testRolle} · ${f} jamais travaillé`).toBe(true);
+      couples += m.funktionen.length;
+    }
+    expect(couples).toBe(75);
+    const codes = new Set(W.einsaetze.map((e) => funktionsCode(e.funktion)));
+    expect(codes.size).toBe(FUNKTIONS_KATALOG.length);
+    expect(W.einsaetze.filter((e) => e.unbestaetigt), "tout est confirmé").toHaveLength(0);
+    expect(W.einsaetze.filter((e) => !e.durchgefuehrt), "tout est constaté").toHaveLength(0);
+  });
+});
+
+describe("§3 D/E · les cas nommés : Krank, Urlaub, UP, Büro, nuits, dimanches, Feiertag — pour les quinze", () => {
+  it("chacun des quinze a un Krank, un Urlaub, un UP et un Büro par mois ; les Zuweisungen sont celles du sol", async () => {
+    const ent = kalenderEntfalten();
+    for (const m of DATENSATZ.mitarbeiter) {
+      for (const typ of ["krank", "urlaub", "up"])
+        expect(ent.abwesenheiten.some((a) => a.maId === m.id && a.typ === typ), `${m.testRolle} · ${typ}`).toBe(true);
+      for (const monat of MONATE)
+        expect(W.buero.some((b) => b.maId === m.id && b.geprueft && String(b.datum).startsWith(monat)), `${m.testRolle} · Büro ${monat}`).toBe(true);
+    }
+    const antraege = await sGet("state:antraege", []);
+    expect(antraege.every((a) => a.status === "genehmigt")).toBe(true);
+    expect(antraege).toHaveLength(30);
+    expect(W.schulungen).toHaveLength(15);
+    expect(ent.schichten).toHaveLength(ORAKEL.welt.schichten);
+    expect(W.einsaetze).toHaveLength(ORAKEL.welt.schichten);
+  });
+
+  it("le Feiertag 03.10, les deux dimanches et trois nuits sont travaillés — et payés par la règle, jamais par un pourcentage recopié", () => {
+    const tage = new Set(W.einsaetze.map((e) => isoDay(e.date)));
+    expect(tage.has("2026-10-03") && tage.has("2026-09-27") && tage.has("2026-10-04")).toBe(true);
+    const ent = kalenderEntfalten();
+    expect(ent.schichten.filter((s) => s.von === "22:00" && s.bis === "06:00").map((s) => s.maId).sort()).toEqual(["m03", "m09", "m14"]);
+    let summe = 0;
+    for (const monat of MONATE) for (const A of W.monat[monat].rows) {
+      const attendu = (ORAKEL.zuschlaege[monat] || {})[A.maId] || {};
+      const je = {}; for (const [k, v] of Object.entries(A.zuschlaege || {})) je[v.name || k] = E2(v.eur);
+      expect(je, `${A.maId} ${monat}`).toEqual(attendu);
+      summe = E2(summe + A.zuschlagSum);
+    }
+    expect(summe).toBe(ORAKEL.zuschlaege.summe);
+  });
+});
+
+describe("§AJ · Lohn = Statistik au centime, par chantier et par homme", () => {
+  it("baustellenBasis rend les sept parts du cahier et 91 500 €", () => {
+    const bs = basis(W);
+    for (const key of KEYS) expect(bs.get(baustelleName(key)).lohnCt, key).toBe(ct(Z.lohnBaustelle[key]));
+    expect([...bs.values()].reduce((s, r) => s + r.lohnCt, 0)).toBe(ct(91500));
+  });
+  it("la même masse par homme : les Lohnkosten cible de chacun des quinze, et la matrice de transport", () => {
+    const je = {};
+    for (const monat of MONATE) for (const A of W.monat[monat].rows) je[A.maId] = E2((je[A.maId] || 0) + A.grund + A.zuschlagSum);
+    for (const m of DATENSATZ.mitarbeiter) expect(je[m.id], m.testRolle).toBe(Z.lohnJeMitarbeiter[m.id]);
+    const T = transportMatrix(W);
+    for (const m of DATENSATZ.mitarbeiter) for (const [, z] of Object.entries(m.zellen))
+      expect(E2(T[`${m.id}|${baustelleName(z.baustelle)}`]), `${m.testRolle} → ${z.baustelle}`).toBe(z.ziel);
+  });
+  it("les Abzüge : cinq Vorschüsse retenus en octobre (n°115), trois Kraftstoff-Abzüge en septembre (110 €)", async () => {
+    const v = (await sonstigeAntraegeRepository.uebersicht()).antraege.filter((a) => a.typ === "vorschuss");
+    expect(v).toHaveLength(5);
+    expect(v.every((a) => a.status === "abgezogen")).toBe(true);
+    const kraft = (await kraftstoffRepository.lohnabzuege("2026-09") || []).filter((l) => l.status === "bestaetigt");
+    expect(kraft).toHaveLength(3);
+    expect(E2(kraft.reduce((s, l) => s + l.betrag, 0))).toBe(110);
+    for (const m of DATENSATZ.mitarbeiter) for (const monat of MONATE) {
+      const A = W.monat[monat].rows.find((x) => x.maId === m.id);
+      const erwartet = E2((m.abzuege || []).filter((x) => x.monat === monat).reduce((s, x) => s + x.betrag, 0));
+      expect(E2(A.brutto - A.auszahlung), `${m.testRolle} ${monat}`).toBe(erwartet);
+    }
+  });
+});
+
+describe("§3 E · trente Nachweise, delta 0,00", () => {
+  it("quinze hommes × deux mois : le Stundenzettel imprime exactement le Brutto", () => {
+    let n = 0;
+    for (const m of DATENSATZ.mitarbeiter) {
+      const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
+      const reihe = nachweisReihe({ name: ma.name, sd: W.sd, einsaetze: W.einsaetze, maId: m.id, monate: MONATE, ist: W.ist, merk: W.merk,
+        kategorienVon: (monat) => kategorienAusDaten({ monat, ma, antraege: W.antraege, schulungen: W.schulungen, buero: W.buero, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage }) });
+      for (const d of reihe.filter((x) => x.bereich === "baustelle")) {
+        const A = W.monat[d.kopf.monat].rows.find((x) => x.maId === m.id);
+        expect(E2(d.lohnkosten.stdUndZulagen), `${m.testRolle} ${d.kopf.monat}`).toBe(ORAKEL.nachweis.stdUndZulagen[m.id][d.kopf.monat]);
+        expect(E2(d.lohnkosten.stdUndZulagen - A.brutto)).toBe(0);
+        n++;
+      }
+    }
+    expect(n).toBe(30);
+  });
+});
+
+describe("§4 F, §5 H/I/J · Erlös 189 300 · Kosten 130 830 par sept sources · la matrice au centime", () => {
+  it("l'Erlös vient de huit Rechnungen (B03 en deux : la seconde est le Nachtrag), toutes bezahlt", () => {
+    expect(W.fin.rechnungen).toHaveLength(8);
+    expect(E2(W.fin.rechnungen.reduce((s, r) => s + r.betrag, 0))).toBe(189300);
+    expect(W.fin.rechnungen.filter((r) => r.baustelle === baustelleName("B03"))).toHaveLength(2);
+    expect(W.geld.unmatched).toHaveLength(0);
+    for (const key of KEYS) expect(E2(zeile(W, key).erloes), key).toBe(Z.erloes[key]);
+  });
+  it("les sept sources, chacune par la porte de son domaine, et leur total", () => {
+    const rollen = (kat) => [...new Set(W.kostenPositionen.filter((k) => k.kategorie === kat).map((k) => k.erstelltRolle))];
+    expect(rollen("kraftstoff")).toEqual(["kraftstoff"]);
+    expect(rollen("unterkunft").sort()).toEqual(["verwaltung"]);
+    expect(W.kostenPositionen.filter((k) => k.quelle === "fuhrpark_kosten")).toHaveLength(23);
+    expect(W.kostenPositionen.filter((k) => k.quelle === "fuhrpark_ereignis"), "la Panne est dans le ledger — comptée une fois").toHaveLength(0);
+    expect(W.kostenPositionen.filter((k) => k.eigen)).toHaveLength(12);
+    expect(W.kostenPositionen.filter((k) => k.erstelltRolle === "verwaltung" && !k.abgeleitet)).toHaveLength(19);
+    expect(E2(W.rent.summe.kosten)).toBe(130830);
+    expect(W.rent.pauschal.gesamt, "rien en Pauschal-Umlage").toBe(0);
+    expect(W.rent.pauschal.nichtZugeordnet).toBe(0);
+    for (const [q, b] of Object.entries(Z.kostenQuellen)) expect(ORAKEL.kosten[q], q).toBe(b);
+  });
+  it("Ergebnis = Erlös − Kosten chantier par chantier, la marge du cahier, B04 déficitaire", () => {
+    for (const key of KEYS) {
+      const z = zeile(W, key); const o = ORAKEL.statistik[key];
+      expect(E2(z.kosten), `${key} Kosten`).toBe(Z.kostenJeBaustelle[key]);
+      expect(E2(z.gewinn), `${key} Ergebnis`).toBe(Z.ergebnis[key]);
+      expect(E2(z.lohn), `${key} Lohn`).toBe(o.lohn);
+      expect(E2(z.kraftstoff), `${key} Kraftstoff`).toBe(Z.quellenJeBaustelle[key].fuel);
+      expect(E2(z.material), `${key} colonne Material`).toBe(o.material);
+      expect(E2(z.unterkunft), `${key} colonne Unterkunft`).toBe(o.unterkunft);
+      expect(E2(z.kfz), `${key} colonne Kfz`).toBe(o.kfz);
+      expect(E2(z.lohn + z.kraftstoff + z.material + z.sonstige + z.pauschalUmlage), `${key} : les colonnes font le total`).toBe(E2(z.kosten));
+      expect(z.defizit, key).toBe(key === "B04");
+    }
+    expect(E2(W.rent.summe.gewinn)).toBe(58470);
+    expect(E2((W.rent.summe.gewinn / W.rent.summe.erloes) * 100)).toBe(30.89);
+    expect(W.rent.summe.defizitaer).toBe(1);
+  });
+  it("Kraftstoff (§5 N) : 32 Anfragen — 27 libérées et prouvées par Beleg, 4 refusées ; 8 690 € libérés, 8 400 € acceptés, 180 € remboursés, 110 € au Lohn", async () => {
+    const fr = await sGet("state:fuelreq", {});
+    const anfragen = fr.anfragen || [];
+    expect(anfragen).toHaveLength(31);
+    expect(anfragen.filter((a) => a.status === "abgelehnt")).toHaveLength(4);
+    const frei = E2(anfragen.reduce((s, a) => s + (+a.betragFreigegeben || 0), 0));
+    expect(frei).toBe(8690);
+    const belege = (fr.belege || []).filter((b) => !b.geloescht);
+    expect(belege).toHaveLength(27);
+    expect(E2(belege.reduce((s, b) => s + (+b.belegBetrag || 0), 0))).toBe(8400);
+    const rz = (fr.rueckzahlungen || []).filter((r) => r.status === "erledigt");
+    expect(rz).toHaveLength(3);
+    expect(E2(rz.reduce((s, r) => s + r.betrag, 0))).toBe(180);
+  });
+  it("Material (§5 K) : 24 sorties, six retours intacts, deux Schaden, deux Verlust — 5 950 € et les huit articles du cahier", async () => {
+    const mat = await sGet("state:material", {});
+    const bew = mat.bewegungen || [];
+    expect(bew.filter((b) => b.typ === "ausgabe")).toHaveLength(24);
+    expect(bew.filter((b) => b.typ === "verlust")).toHaveLength(2);
+    // Un Verlust ne fait pas de position à part : la sortie jamais revenue reste « consommée » (material_ausgabe) ; le Schaden fait material_defekt.
+    const pos = W.kostenPositionen.filter((k) => String(k.quelle || "").startsWith("material_"));
+    expect(E2(pos.reduce((s, k) => s + k.betrag, 0))).toBe(5950);
+    for (const key of KEYS)
+      expect(E2(pos.filter((k) => k.baustelle === baustelleName(key)).reduce((s, k) => s + k.betrag, 0)), key).toBe(Z.quellenJeBaustelle[key].material);
+  });
+  it("Fuhrpark (§5 M) et Unterkunft (§5 O) : chaque ligne affectée à SA Baustelle, aucun Leerstand", () => {
+    const kfz = W.kostenPositionen.filter((k) => k.quelle === "fuhrpark_kosten");
+    expect(kfz.every((k) => W.stat.zuordnungen[k.id] && W.stat.zuordnungen[k.id].status === "manuell")).toBe(true);
+    for (const key of KEYS) {
+      const s = E2(kfz.filter((k) => (W.stat.zuordnungen[k.id] || {}).baustelle === baustelleName(key)).reduce((t, k) => t + k.betrag, 0));
+      expect(s, `${key} Fuhrpark`).toBe(Z.quellenJeBaustelle[key].fuhrpark);
+      const u = E2(W.kostenPositionen.filter((k) => k.quelle === "unterkunft" && k.baustelle === baustelleName(key)).reduce((t, k) => t + k.betrag, 0));
+      expect(u, `${key} Unterkunft`).toBe(Z.quellenJeBaustelle[key].unterkunft);
+    }
+    expect(W.kostenPositionen.filter((k) => k.leerstand), "aucun Leerstand : les têtes couvrent la capacité").toHaveLength(0);
+  });
+});
+
+describe("§4 T · B05 et B07 sont UNVOLLSTÄNDIG avant leurs Rechnungen, puis complètes", () => {
+  it("à la fin de l'acte 2 (03.10) : Kosten sans Erlös, erloesFehlt, et aucun faux rouge", async () => {
+    const W2 = await mondeJusqua(phaseBis("A2"));
+    for (const key of ["B05", "B07"]) {
+      const z = W2.rent.zeilen.find((x) => x.baustelle === baustelleName(key));
+      expect(z && z.erloesFehlt, `${key} sans facture au 03.10`).toBe(true);
+      expect(z.defizit, `${key} : pas de faux rouge`).toBe(false);
+      expect(E2(z.kosten)).toBe(ORAKEL.vorRechnungen[key].kosten);
+    }
+    expect(W2.fin.rechnungen.map((r) => r.nr).sort()).toEqual(DATENSATZ.rechnungen.filter((r) => r.phase === "A1").map((r) => r.nr).sort());
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+  it("après l'acte 3 : B05 rend +8 614,87, B07 +6 160,27, et le Nachtrag de B03 est dans son Erlös", () => {
+    expect(E2(zeile(W, "B05").gewinn)).toBe(8614.87);
+    expect(E2(zeile(W, "B07").gewinn)).toBe(6160.27);
+    expect(E2(zeile(W, "B03").erloes)).toBe(30600);
+  });
+});
+
+describe("le monde est rejouable", () => {
+  it("kalenderEntfalten est pur, la fenêtre est celle du cahier, les trois actes et les trois Abschnitte", () => {
+    expect(JSON.stringify(kalenderEntfalten())).toBe(JSON.stringify(kalenderEntfalten()));
+    const tage = W.einsaetze.map((e) => isoDay(e.date)).sort();
+    expect(tage[0] >= KALENDER.von && tage[tage.length - 1] <= KALENDER.bis).toBe(true);
+    expect(PHASEN.map((p) => p.id)).toEqual(["A1", "A2", "A3"]);
+    expect(ABSCHNITTE).toHaveLength(3);
+    expect(PHASEN[0].von).toBe(DATENSATZ.periode.von);
+    expect(PHASEN[2].bis).toBe(DATENSATZ.periode.bis);
+    expect(DATENSATZ.periode.tage).toBe(14);
+  });
+  it("weltBauen() est idempotent", async () => {
+    const a = await weltBauen(); const b = await weltBauen();
+    expect(Object.keys(b.ids.mitarbeiter)).toEqual(Object.keys(a.ids.mitarbeiter));
+    expect(b.ids.rechnungen).toEqual(a.ids.rechnungen);
+    expect(b.ids.dokumente.length).toBe(a.ids.dokumente.length);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+    expect([...basis(W).values()].reduce((s, r) => s + r.lohnCt, 0)).toBe(ct(91500));
+  }, 300000);
+});

@@ -1,0 +1,535 @@
+{
+  "erzeugt": "2026-09-10",
+  "bericht": [
+    {
+      "ma": "M01",
+      "zelle": "H",
+      "baustelle": "B05",
+      "ziel": 4000,
+      "fest": 3742.2,
+      "luecke": 257.8,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "100 SI",
+        "ctMin": 82
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "250 BE",
+        "ctMin": 84
+      },
+      "minuten": 298,
+      "delta": 16
+    },
+    {
+      "ma": "M01",
+      "zelle": "S",
+      "baustelle": "B01",
+      "ziel": 2500,
+      "fest": 1960.2,
+      "luecke": 539.8,
+      "ausgleich": {
+        "datum": "2026-10-06",
+        "funktion": "100 SI",
+        "ctMin": 82
+      },
+      "justierbar": {
+        "datum": "2026-09-25",
+        "funktion": "150 SA",
+        "ctMin": 84
+      },
+      "minuten": 646,
+      "delta": 12
+    },
+    {
+      "ma": "M02",
+      "zelle": "H",
+      "baustelle": "B05",
+      "ziel": 6200,
+      "fest": 5863.8,
+      "luecke": 336.2,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "100 SI",
+        "ctMin": 78
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "250 BE",
+        "ctMin": 80
+      },
+      "minuten": 430,
+      "delta": 1
+    },
+    {
+      "ma": "M03",
+      "zelle": "H",
+      "baustelle": "B01",
+      "ziel": 6100,
+      "fest": 5707.5,
+      "luecke": 392.5,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "150 SA",
+        "ctMin": 78
+      },
+      "justierbar": {
+        "datum": "2026-09-25",
+        "funktion": "200 ARB",
+        "ctMin": 76
+      },
+      "minuten": 511,
+      "delta": -8
+    },
+    {
+      "ma": "M04",
+      "zelle": "H",
+      "baustelle": "B01",
+      "ziel": 3000,
+      "fest": 2644.4,
+      "luecke": 355.6,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "175 SA W",
+        "ctMin": 88
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "300 SAS",
+        "ctMin": 90
+      },
+      "minuten": 400,
+      "delta": 4
+    },
+    {
+      "ma": "M04",
+      "zelle": "S",
+      "baustelle": "B07",
+      "ziel": 3400,
+      "fest": 3087.7,
+      "luecke": 312.3,
+      "ausgleich": {
+        "datum": "2026-10-04",
+        "funktion": "175 SA W",
+        "ctMin": 132
+      },
+      "justierbar": {
+        "datum": "2026-09-29",
+        "funktion": "300 SAS",
+        "ctMin": 90
+      },
+      "minuten": 240,
+      "delta": -5
+    },
+    {
+      "ma": "M05",
+      "zelle": "H",
+      "baustelle": "B01",
+      "ziel": 3200,
+      "fest": 2821.5,
+      "luecke": 378.5,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "100 SI",
+        "ctMin": 78
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "275 MO LF",
+        "ctMin": 82
+      },
+      "minuten": 480,
+      "delta": 5
+    },
+    {
+      "ma": "M05",
+      "zelle": "S",
+      "baustelle": "B07",
+      "ziel": 2800,
+      "fest": 2666.4,
+      "luecke": 133.6,
+      "ausgleich": {
+        "datum": "2026-10-05",
+        "funktion": "100 SI",
+        "ctMin": 78
+      },
+      "justierbar": {
+        "datum": "2026-09-25",
+        "funktion": "150 SA",
+        "ctMin": 80
+      },
+      "minuten": 160,
+      "delta": 11
+    },
+    {
+      "ma": "M06",
+      "zelle": "H",
+      "baustelle": "B02",
+      "ziel": 5900,
+      "fest": 5616.6,
+      "luecke": 283.4,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "200 ARB",
+        "ctMin": 74
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "250 BE",
+        "ctMin": 76
+      },
+      "minuten": 384,
+      "delta": -1
+    },
+    {
+      "ma": "M07",
+      "zelle": "H",
+      "baustelle": "B06",
+      "ziel": 5200,
+      "fest": 4860.9,
+      "luecke": 339.1,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "100 SI",
+        "ctMin": 86
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "300 SAS",
+        "ctMin": 90
+      },
+      "minuten": 410,
+      "delta": -15
+    },
+    {
+      "ma": "M07",
+      "zelle": "S",
+      "baustelle": "B07",
+      "ziel": 1600,
+      "fest": 1148.4,
+      "luecke": 451.6,
+      "ausgleich": {
+        "datum": "2026-10-06",
+        "funktion": "100 SI",
+        "ctMin": 86
+      },
+      "justierbar": {
+        "datum": "2026-09-28",
+        "funktion": "425 WS HFE",
+        "ctMin": 88
+      },
+      "minuten": 520,
+      "delta": 5
+    },
+    {
+      "ma": "M08",
+      "zelle": "H",
+      "baustelle": "B03",
+      "ziel": 6100,
+      "fest": 5751.6,
+      "luecke": 348.4,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "150 SA",
+        "ctMin": 78
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "275 MO LF",
+        "ctMin": 80
+      },
+      "minuten": 460,
+      "delta": -13
+    },
+    {
+      "ma": "M09",
+      "zelle": "H",
+      "baustelle": "B02",
+      "ziel": 4900,
+      "fest": 4566.8,
+      "luecke": 333.2,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "175 SA W",
+        "ctMin": 76
+      },
+      "justierbar": {
+        "datum": "2026-09-24",
+        "funktion": "425 WS HFE",
+        "ctMin": 78
+      },
+      "minuten": 422,
+      "delta": 16
+    },
+    {
+      "ma": "M09",
+      "zelle": "S",
+      "baustelle": "B04",
+      "ziel": 900,
+      "fest": 514.8,
+      "luecke": 385.2,
+      "ausgleich": {
+        "datum": "2026-10-06",
+        "funktion": "175 SA W",
+        "ctMin": 76
+      },
+      "justierbar": {
+        "datum": "2026-09-28",
+        "funktion": "425 WS HFE",
+        "ctMin": 78
+      },
+      "minuten": 513,
+      "delta": -6
+    },
+    {
+      "ma": "M10",
+      "zelle": "H",
+      "baustelle": "B02",
+      "ziel": 2800,
+      "fest": 2290.2,
+      "luecke": 509.8,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "100 SI",
+        "ctMin": 84
+      },
+      "justierbar": {
+        "datum": "2026-09-28",
+        "funktion": "150 SA",
+        "ctMin": 86
+      },
+      "minuten": 611,
+      "delta": -4
+    },
+    {
+      "ma": "M10",
+      "zelle": "S",
+      "baustelle": "B03",
+      "ziel": 3200,
+      "fest": 2950.2,
+      "luecke": 249.8,
+      "ausgleich": {
+        "datum": "2026-10-06",
+        "funktion": "100 SI",
+        "ctMin": 84
+      },
+      "justierbar": {
+        "datum": "2026-09-30",
+        "funktion": "150 SA",
+        "ctMin": 86
+      },
+      "minuten": 281,
+      "delta": 16
+    },
+    {
+      "ma": "M11",
+      "zelle": "H",
+      "baustelle": "B03",
+      "ziel": 5600,
+      "fest": 5286.6,
+      "luecke": 313.4,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "175 SA W",
+        "ctMin": 90
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "275 MO LF",
+        "ctMin": 92
+      },
+      "minuten": 338,
+      "delta": 10
+    },
+    {
+      "ma": "M11",
+      "zelle": "S",
+      "baustelle": "B07",
+      "ziel": 1100,
+      "fest": 904.2,
+      "luecke": 195.8,
+      "ausgleich": {
+        "datum": "2026-10-02",
+        "funktion": "175 SA W",
+        "ctMin": 90
+      },
+      "justierbar": {
+        "datum": "2026-10-06",
+        "funktion": "400 ATWS B",
+        "ctMin": 92
+      },
+      "minuten": 238,
+      "delta": -20
+    },
+    {
+      "ma": "M12",
+      "zelle": "H",
+      "baustelle": "B04",
+      "ziel": 5900,
+      "fest": 5480.2,
+      "luecke": 419.8,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "100 SI",
+        "ctMin": 72
+      },
+      "justierbar": {
+        "datum": "2026-09-28",
+        "funktion": "375 HIB",
+        "ctMin": 74
+      },
+      "minuten": 581,
+      "delta": 2
+    },
+    {
+      "ma": "M13",
+      "zelle": "H",
+      "baustelle": "B04",
+      "ziel": 5600,
+      "fest": 5223.9,
+      "luecke": 376.1,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "150 SA",
+        "ctMin": 70
+      },
+      "justierbar": {
+        "datum": "2026-09-28",
+        "funktion": "425 WS HFE",
+        "ctMin": 72
+      },
+      "minuten": 527,
+      "delta": 10
+    },
+    {
+      "ma": "M14",
+      "zelle": "H",
+      "baustelle": "B06",
+      "ziel": 7200,
+      "fest": 6833.3,
+      "luecke": 366.7,
+      "ausgleich": {
+        "datum": "2026-10-07",
+        "funktion": "100 SI",
+        "ctMin": 100
+      },
+      "justierbar": {
+        "datum": "2026-09-26",
+        "funktion": "275 MO LF",
+        "ctMin": 102
+      },
+      "minuten": 382,
+      "delta": -15
+    },
+    {
+      "ma": "M15",
+      "zelle": "H",
+      "baustelle": "B06",
+      "ziel": 4300,
+      "fest": 3989.7,
+      "luecke": 310.3,
+      "ausgleich": {
+        "datum": "2026-10-02",
+        "funktion": "150 SA",
+        "ctMin": 74
+      },
+      "justierbar": {
+        "datum": "2026-09-24",
+        "funktion": "200 ARB",
+        "ctMin": 72
+      },
+      "minuten": 431,
+      "delta": -12
+    }
+  ],
+  "loesung": {
+    "m01|H": {
+      "minuten": 298,
+      "delta": 16
+    },
+    "m01|S": {
+      "minuten": 646,
+      "delta": 12
+    },
+    "m02|H": {
+      "minuten": 430,
+      "delta": 1
+    },
+    "m03|H": {
+      "minuten": 511,
+      "delta": -8
+    },
+    "m04|H": {
+      "minuten": 400,
+      "delta": 4
+    },
+    "m04|S": {
+      "minuten": 240,
+      "delta": -5
+    },
+    "m05|H": {
+      "minuten": 480,
+      "delta": 5
+    },
+    "m05|S": {
+      "minuten": 160,
+      "delta": 11
+    },
+    "m06|H": {
+      "minuten": 384,
+      "delta": -1
+    },
+    "m07|H": {
+      "minuten": 410,
+      "delta": -15
+    },
+    "m07|S": {
+      "minuten": 520,
+      "delta": 5
+    },
+    "m08|H": {
+      "minuten": 460,
+      "delta": -13
+    },
+    "m09|H": {
+      "minuten": 422,
+      "delta": 16
+    },
+    "m09|S": {
+      "minuten": 513,
+      "delta": -6
+    },
+    "m10|H": {
+      "minuten": 611,
+      "delta": -4
+    },
+    "m10|S": {
+      "minuten": 281,
+      "delta": 16
+    },
+    "m11|H": {
+      "minuten": 338,
+      "delta": 10
+    },
+    "m11|S": {
+      "minuten": 238,
+      "delta": -20
+    },
+    "m12|H": {
+      "minuten": 581,
+      "delta": 2
+    },
+    "m13|H": {
+      "minuten": 527,
+      "delta": 10
+    },
+    "m14|H": {
+      "minuten": 382,
+      "delta": -15
+    },
+    "m15|H": {
+      "minuten": 431,
+      "delta": -12
+    }
+  }
+}
