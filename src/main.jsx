@@ -17,7 +17,7 @@ import { IST_STAGING, UMGEBUNG } from "./supabase.js";
 // ------------------------------------------------------------
 if (IST_STAGING && typeof document !== "undefined") {
   const b = document.createElement("div");
-  b.textContent = `⚠ ${UMGEBUNG.toUpperCase()} · TESTDATEN`;
+  b.textContent = `⚠ ${UMGEBUNG.toUpperCase()} · TEST`;
   b.setAttribute("aria-label", `${UMGEBUNG} — Testumgebung · keine echten Daten`);
   b.setAttribute("style", [
     "position:fixed", "right:8px", "bottom:8px", "z-index:30",
