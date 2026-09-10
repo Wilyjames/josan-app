@@ -1,0 +1,399 @@
+{
+  "joue_le": "2026-09-10T15:05:46.406Z",
+  "rapport": "VT10F-NEU-vt10f-zuschlaege.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-zuschlaege",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt10f-zuschlaege-absenzen-oracle",
+      "origine": "VT10F · orakel.json zuschlaege (790,80 €), absenzenBezahlt (1 267,20 €) — CONTRAT.md §3",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur September 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "T01 Adrian Kessler · 2026-09 : Zuschläge = 145,20 € (oracle) — lu 145,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "T01 Adrian Kessler · 2026-09 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T01 Adrian Kessler »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T01 Adrian Kessler · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "T01 Adrian Kessler · 2026-09 : « Sonntagszuschlag » porte 145,20 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-09 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-09 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T02 Camille Perrin »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T03 Oliver Grant · 2026-09 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T03 Oliver Grant · 2026-09 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T03 Oliver Grant »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T04 Emre Yıldız · 2026-09 : Zuschläge = 132,00 € (oracle) — lu 132,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "T04 Emre Yıldız · 2026-09 : la puce « Abw. bez. 172,80 € » est à l'écran (oracle absenzenBezahlt) — lu « T04 Emre Yıldız🎓 1 UPABW. BEZ. 172,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "T04 Emre Yıldız · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "T04 Emre Yıldız · 2026-09 : « Sonntagszuschlag » porte 132,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "T05 Kamil Nowak · 2026-09 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T05 Kamil Nowak · 2026-09 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T05 Kamil Nowak »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T06 Andrei Popescu · 2026-09 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T06 Andrei Popescu · 2026-09 : la puce « Abw. bez. 345,60 € » est à l'écran (oracle absenzenBezahlt) — lu « T06 Andrei Popescu🏖 2 URLAUBABW. BEZ. 345,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur Oktober 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "T01 Adrian Kessler · 2026-10 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T01 Adrian Kessler · 2026-10 : la puce « Abw. bez. 403,20 € » est à l'écran (oracle absenzenBezahlt) — lu « T01 Adrian Kessler🤒 2 KRANKABW. BEZ. 403,20 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-10 : Zuschläge = 183,60 € (oracle) — lu 183,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-10 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T02 Camille Perrin »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-10 : la Lohnart « Nachtzuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-10 : « Nachtzuschlag » porte 45,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin · 2026-10 : « Sonntagszuschlag » porte 138,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "T03 Oliver Grant · 2026-10 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T03 Oliver Grant · 2026-10 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T03 Oliver Grant »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T04 Emre Yıldız · 2026-10 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T04 Emre Yıldız · 2026-10 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T04 Emre Yıldız »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T05 Kamil Nowak · 2026-10 : Zuschläge = 330,00 € (oracle) — lu 330,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "T05 Kamil Nowak · 2026-10 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « T05 Kamil Nowak »)"
+        },
+        {
+          "ok": true,
+          "phrase": "T05 Kamil Nowak · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "T05 Kamil Nowak · 2026-10 : « Feiertagszuschlag » porte 330,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "T06 Andrei Popescu · 2026-10 : aucun Zuschlag (oracle) — la colonne écrit « – » (lu –)"
+        },
+        {
+          "ok": true,
+          "phrase": "T06 Andrei Popescu · 2026-10 : la puce « Abw. bez. 345,60 € » est à l'écran (oracle absenzenBezahlt) — lu « T06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 345,60 € »"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "monat_2026-09": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 6,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 2
+        },
+        "ligne_2026-09_t01": [
+          "T01 Adrian Kessler",
+          "10",
+          "108:00",
+          "2770,00 €",
+          "145,20 €",
+          "2915,20 €",
+          "–",
+          "2915,20 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_t01": "Mo 21.09.26 · VT10F-B01 Frankfurt 100 SI 06:00-18:00 · 11:00 277,20 € 25,20 €/h · 25,20 € geerbt – 277,20 € Di 22.09.26 · VT10F-B01 Frankfurt 150 SA 06:00-18:00 · 11:00 290,40 € 26,40 €/h · 25,20 € geerbt + 1,20 € Ausgangswert – 290,40 € Mi 23.09.26 · VT10F-B01 Frankfurt 175 SA W 06:00-18:00 · 11:00 290,40 € 26,40 €/h · 25,20 € geerbt + 1,20 € Ausgangswert – 290,40 € Do 24.09.26 · VT10F-B01 Frankf",
+        "ligne_2026-09_t02": [
+          "T02 Camille Perrin",
+          "9",
+          "99:00",
+          "2455,20 €",
+          "–",
+          "2455,20 €",
+          "−25,00 €",
+          "2430,20 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_t03": [
+          "T03 Oliver Grant",
+          "7",
+          "77:00",
+          "1993,20 €",
+          "–",
+          "1993,20 €",
+          "–",
+          "1993,20 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_t04": [
+          "T04 Emre Yıldız🎓 1 UPABW. BEZ. 172,80 €",
+          "9",
+          "99:00",
+          "2376,00 €",
+          "132,00 €",
+          "2680,80 €",
+          "–",
+          "2680,80 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_t04": "Mo 21.09.26 · VT10F-B03 Karlsruhe 350 HBÜP 06:00-18:00 · 11:00 264,00 € 24,00 €/h · 21,60 € geerbt + 2,40 € Ausgangswert – 264,00 € Di 22.09.26 · VT10F-B03 Karlsruhe 350 HBÜP 06:00-18:00 · 11:00 264,00 € 24,00 €/h · 21,60 € geerbt + 2,40 € Ausgangswert – 264,00 € Mi 23.09.26 · VT10F-B03 Karlsruhe 350 HBÜP 06:00-18:00 · 11:00 264,00 € 24,00 €/h · 21,60 € geerbt + 2,40 € Ausgangswert – 264,00 € Do 2",
+        "ligne_2026-09_t05": [
+          "T05 Kamil Nowak",
+          "9",
+          "99:00",
+          "2428,80 €",
+          "–",
+          "2428,80 €",
+          "–",
+          "2428,80 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_t06": [
+          "T06 Andrei Popescu🏖 2 URLAUBABW. BEZ. 345,60 €",
+          "6",
+          "66:00",
+          "1504,80 €",
+          "–",
+          "1850,40 €",
+          "–",
+          "1850,40 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "monat_2026-10": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 6,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 750
+        },
+        "ligne_2026-10_t01": [
+          "T01 Adrian Kessler🤒 2 KRANKABW. BEZ. 403,20 €",
+          "6",
+          "58:30",
+          "1474,20 €",
+          "–",
+          "1877,40 €",
+          "−300,00 €",
+          "1577,40 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▴"
+        ],
+        "ligne_2026-10_t02": [
+          "T02 Camille Perrin",
+          "9",
+          "85:52",
+          "2100,40 €",
+          "183,60 €",
+          "2284,00 €",
+          "–",
+          "2284,00 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-10_t02": "So 04.10.26 · VT10F-B02 Mannheim 275 MO LF 06:00-18:00 · 11:00 277,20 € 25,20 €/h · 22,80 € geerbt + 2,40 € Ausgangswert Sonntagszuschlag 138,60 € 415,80 € Do 01.10.26 · VT10F-B01 Frankfurt 250 BE 22:00-06:00 · 7:30 180,00 € 24,00 €/h · 22,80 € geerbt + 1,20 € Ausgangswert Nachtzuschlag 45,00 € 225,00 € Fr 02.10.26 · VT10F-B01 Frankfurt 250 BE 12:00-18:00 · 5:30 132,00 € 24,00 €/h · 22,80 € geerbt",
+        "ligne_2026-10_t03": [
+          "T03 Oliver Grant",
+          "6",
+          "52:10",
+          "1343,80 €",
+          "–",
+          "1343,80 €",
+          "–",
+          "1343,80 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_t04": [
+          "T04 Emre Yıldız",
+          "7",
+          "73:50",
+          "1772,00 €",
+          "–",
+          "1772,00 €",
+          "–",
+          "1772,00 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▴"
+        ],
+        "ligne_2026-10_t05": [
+          "T05 Kamil Nowak",
+          "8",
+          "69:30",
+          "1725,00 €",
+          "330,00 €",
+          "2055,00 €",
+          "–",
+          "2055,00 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-10_t05": "Sa 03.10.26 · VT10F-B03 Karlsruhe 375 HIB 06:00-18:00 · 11:00 264,00 € 24,00 €/h · 22,80 € geerbt + 1,20 € Ausgangswert Feiertagszuschlag 330,00 € 594,00 € Do 01.10.26 · VT10F-B04 Stuttgart 400 ATWS B 06:00-18:00 · 11:00 277,20 € 25,20 €/h · 22,80 € geerbt + 2,40 € Ausgangswert – 277,20 € Fr 02.10.26 · VT10F-B04 Stuttgart 400 ATWS B 06:00-18:00 · 11:00 277,20 € 25,20 €/h · 22,80 € geerbt + 2,40 € ",
+        "ligne_2026-10_t06": [
+          "T06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 345,60 €",
+          "6",
+          "57:50",
+          "1265,80 €",
+          "–",
+          "1611,40 €",
+          "–",
+          "1611,40 €",
+          "🔒 PSYCHOLOGISCHE UNTERSUCHUNG +2💶 Lohn freigeben ▾"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T16:05:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}
