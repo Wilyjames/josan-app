@@ -64,8 +64,18 @@ for (const tag of jours(VON, BIS)) {
   console.log(`B1 Anfragen (Mitarbeiter) : exit ${b1.code} (${b1.s} s)`);
   const b2 = await voie(tag, "mitarbeiter");
   console.log(`B2 mitarbeiter (journées, Anträge, Belege, Rückgaben, puis Durchführungen) : exit ${b2.code} (${b2.s} s)`);
-  const c = await Promise.all(["gf", "lohn", "verwaltung", "material", "kraftstoff", "fuhrpark", "statistiker", "lnb", "master", "teamleiter", "projektmanager", "fahrgemeinschaft", "unterkunft"].map((p) => voie(tag, p)));
-  for (const r of c) console.log(`C  ${r.profil.padEnd(16)} : exit ${r.code} (${r.s} s)`);
+  // 11.09.2026 — TROIS NAVIGATEURS À LA FOIS, PAS TREIZE. Chaque voie ouvre
+  // son Chrome ; la machine a 7,2 Go et l'écluse d'origine existait justement
+  // parce qu'au-delà le worker manque de mémoire et rend « vert » ce qu'il n'a
+  // pas joué. Les profils écrivent chacun son domaine, donc rien ne les oblige
+  // à se suivre : ce plafond est une affaire de mémoire, pas de dépendance.
+  const PROFILE_C = ["gf", "lohn", "verwaltung", "material", "kraftstoff", "fuhrpark", "statistiker", "lnb", "master", "teamleiter", "projektmanager", "fahrgemeinschaft", "unterkunft"];
+  const PLAFOND = Number(process.env.JOSAN_V10_VOIES || 3);
+  const c = [];
+  for (let i = 0; i < PROFILE_C.length; i += PLAFOND) {
+    const paquet = await Promise.all(PROFILE_C.slice(i, i + PLAFOND).map((p) => voie(tag, p)));
+    for (const r of paquet) { c.push(r); console.log(`C  ${r.profil.padEnd(16)} : exit ${r.code} (${r.s} s)`); }
+  }
   const bl = bilan(tag);
   console.log(`bilan ${tag} : ${JSON.stringify(bl.compte || {})} sur ${bl.total} pas, en ${Math.round((Date.now() - t0) / 60000)} min`);
   for (const r of (bl.rouges || []).slice(0, 40)) console.log(`   ${r.statut.padEnd(7)} ${r.id}  ${String(r.text).slice(0, 60)}  — ${String(r.grund).slice(0, 120)}`);
