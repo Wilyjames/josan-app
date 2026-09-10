@@ -60,10 +60,14 @@ for (const tag of jours(VON, BIS)) {
   const t0 = Date.now();
   const a = await voie(tag, "einsatzleiter", "schicht");
   console.log(`A  einsatzleiter/schicht : exit ${a.code} (${a.s} s)`);
-  const b1 = await voie(tag, "einsatzleiter", "ks-anfrage");
-  console.log(`B1 Anfragen (Mitarbeiter) : exit ${b1.code} (${b1.s} s)`);
-  const b2 = await voie(tag, "mitarbeiter");
-  console.log(`B2 mitarbeiter (journées, Anträge, Belege, Rückgaben, puis Durchführungen) : exit ${b2.code} (${b2.s} s)`);
+  // 11.09.2026 — L'ORDRE DE LA MATINÉE, MESURÉ LE PREMIER JOUR. La demande de
+  // carburant exige une Schicht CONFIRMÉE (bloc 17 : « confirmed shift
+  // obligatoire ») : jouée avant la Bestätigung, elle est refusée six fois sur
+  // six, et l'app a raison. Le Mitarbeiter confirme d'abord, il demande ensuite.
+  const b1 = await voie(tag, "mitarbeiter");
+  console.log(`B1 mitarbeiter (journées, Anträge, Belege, Rückgaben, puis Durchführungen) : exit ${b1.code} (${b1.s} s)`);
+  const b2 = await voie(tag, "einsatzleiter", "ks-anfrage");
+  console.log(`B2 Anfragen de carburant (posées par le Mitarbeiter, Schicht confirmée) : exit ${b2.code} (${b2.s} s)`);
   // 11.09.2026 — TROIS NAVIGATEURS À LA FOIS, PAS TREIZE. Chaque voie ouvre
   // son Chrome ; la machine a 7,2 Go et l'écluse d'origine existait justement
   // parce qu'au-delà le worker manque de mémoire et rend « vert » ce qu'il n'a
