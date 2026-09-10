@@ -25,8 +25,12 @@ import { join } from "node:path";
 import process from "node:process";
 
 const DOSSIER = join(process.cwd(), "scripts", "v10", "schirm", "proben");
-const SONDES = readdirSync(DOSSIER).filter((f) => f.endsWith(".schirm.mjs"));
-const lies = (f) => readFileSync(join(DOSSIER, f), "utf8");
+// 10.09.2026 : les sondes Lohn v6 sont archivées (proben/_archiv-v6-lohn-august) ;
+// la loi « aucune sonde ne fige une date » vaut aussi pour elles.
+const ARCHIV = join(DOSSIER, "_archiv-v6-lohn-august");
+const SONDES = [...readdirSync(DOSSIER).filter((f) => f.endsWith(".schirm.mjs")),
+  ...readdirSync(ARCHIV).filter((f) => f.endsWith(".schirm.mjs")).map((f) => join("_archiv-v6-lohn-august", f))];
+const lies = (f) => { try { return readFileSync(join(DOSSIER, f), "utf8"); } catch { return readFileSync(join(ARCHIV, f), "utf8"); } };
 
 describe("aucune sonde ne fige une date pour dire « le mois courant »", () => {
   it("① aucune sonde ne compare monatCourant à une date écrite en dur", () => {

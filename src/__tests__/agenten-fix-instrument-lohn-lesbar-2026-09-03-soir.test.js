@@ -128,8 +128,11 @@ describe("K-1569 · la table des taux se rend sous DEUX noms, la sonde les conna
   });
 
   it("le motif repare est bien present dans les sondes qui cherchent la section", () => {
-    const porteurs = readdirSync(PROBEN).filter((f) => f.endsWith(".mjs"))
-      .filter((f) => readFileSync(join(PROBEN, f), "utf8").includes("STUNDENSÄTZE"));
+    // 10.09.2026 : les sondes Lohn de la campagne v6 vivent dans l'archive
+    // (proben/_archiv-v6-lohn-august) — elles restent des porteurs lisibles.
+    const liesProbe = (f) => { try { return readFileSync(join(PROBEN, f), "utf8"); } catch { return readFileSync(join(PROBEN, "_archiv-v6-lohn-august", f), "utf8"); } };
+    const porteurs = [...readdirSync(PROBEN), ...readdirSync(join(PROBEN, "_archiv-v6-lohn-august"))].filter((f) => f.endsWith(".mjs"))
+      .filter((f) => liesProbe(f).includes("STUNDENSÄTZE"));
     // Sept sondes du couloir A cherchent cette table : toutes la voient.
     expect(porteurs.length).toBeGreaterThanOrEqual(7);
     expect(porteurs).toContain("lohn-funktionen-katalog.schirm.mjs");

@@ -63,7 +63,7 @@ describe("K-1797 · sept sondes aveugles au titre STUNDENSÄTZE", () => {
 
   it("le motif corrige (les deux titres) vit dans les sondes executables, jamais l'ancien motif aveugle", () => {
     const source = readFileSync(
-      join(REPO, "scripts/v10/schirm/proben/lohn-funktionen-katalog.schirm.mjs"),
+      join(REPO, "scripts/v10/schirm/proben/_archiv-v6-lohn-august/lohn-funktionen-katalog.schirm.mjs"),
       "utf8"
     );
     expect(source).toMatch(/\(STUNDENLÖHNE\|STUNDENSÄTZE\)\.\*JE MITARBEITER/);

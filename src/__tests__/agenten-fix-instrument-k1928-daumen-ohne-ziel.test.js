@@ -41,7 +41,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { laufVerdikt, messungVerdikt, daumenVerdikt } from "../../scripts/v10/schirm/verdikt.mjs";
-import { MESURE_ECRAN } from "../../scripts/v10/schirm/proben/lohn-ecran-oeil.schirm.mjs";
+import { MESURE_ECRAN } from "../../scripts/v10/schirm/proben/_lohn-ecran-mesure.mjs";
 
 const SCHIRM = readFileSync(new URL("../../scripts/v10/schirm/schirm.mjs", import.meta.url), "utf8");
 // Les gardes de cablage lisent le CODE, jamais les commentaires — ce

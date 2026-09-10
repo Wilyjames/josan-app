@@ -48,7 +48,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { daumenVerdikt } from "../../scripts/v10/schirm/verdikt.mjs";
-import { MESURE_ECRAN } from "../../scripts/v10/schirm/proben/lohn-ecran-oeil.schirm.mjs";
+import { MESURE_ECRAN } from "../../scripts/v10/schirm/proben/_lohn-ecran-mesure.mjs";
 import { l2Urteil } from "../../scripts/v10/schirm/proben/_a9-daumen.mjs";
 
 const ohneKommentar = (s) => s.replace(/^[ \t]*[/][/].*$/gm, "");

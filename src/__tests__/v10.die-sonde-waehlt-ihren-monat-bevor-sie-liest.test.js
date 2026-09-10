@@ -30,8 +30,8 @@ import process from "node:process";
 
 const lies = (...p) => readFileSync(join(process.cwd(), ...p), "utf8");
 const OUTIL = lies("scripts", "v10", "schirm", "lohn-monat-suchen.mjs");
-const ZUSCHLAEGE = lies("scripts", "v10", "schirm", "proben", "lohn-zuschlaege-kumul.schirm.mjs");
-const ETALON = lies("scripts", "v10", "schirm", "proben", "lohn-etalon-sechs-flaechen.schirm.mjs");
+const ZUSCHLAEGE = lies("scripts", "v10", "schirm", "proben", "_archiv-v6-lohn-august", "lohn-zuschlaege-kumul.schirm.mjs");
+const ETALON = lies("scripts", "v10", "schirm", "proben", "_archiv-v6-lohn-august", "lohn-etalon-sechs-flaechen.schirm.mjs");
 
 describe("la sonde choisit son mois avant de lire (K-1414)", () => {
   it("① l'outil partagé existe et recule de mois en mois, borné", () => {
