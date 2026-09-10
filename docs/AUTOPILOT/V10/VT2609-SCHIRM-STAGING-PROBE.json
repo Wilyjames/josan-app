@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-10T18:19:00.206Z",
+  "joue_le": "2026-09-10T18:35:06.328Z",
   "rapport": "VT2609-SCHIRM-STAGING-PROBE.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt2609",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -118,7 +118,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 758
+          "dauer_ms": 763
         },
         "summe_2026-10": [
           "Summe",
@@ -152,7 +152,7 @@
     {
       "nom": "vt2609-kraftstoff-oracle",
       "origine": "VT2609 · datensatz.json kosten[quelle=kraftstoff] (32 Anfragen), orakel.json kosten.kraftstoff = 8 400 €",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -167,8 +167,36 @@
           "phrase": "écran Kraftstoff (Leitstand) atteint"
         },
         {
-          "ok": false,
-          "phrase": "le total Kraftstoff du monde, 8400,00 € (oracle kosten.kraftstoff), se lit dans une vue du Leitstand — lu non"
+          "ok": true,
+          "phrase": "Σ Freigegeben gesamt du Bericht = 8690,00 €, la somme des 27 Anfragen libérées du monde — lu oui"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Belege porte un Beleg par Anfrage libérée : 27 attendus, 27 lus"
+        },
+        {
+          "ok": true,
+          "phrase": "la somme des Belege lus, 8400,00 €, est le coût Kraftstoff du monde, 8400,00 € (oracle kosten.kraftstoff, ce qui arrive en Statistik)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écart Freigegeben moins Belege, 290,00 €, est la somme des Rückzahlungen et Lohnabzüge du monde"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Rückzahlungen compte 3 quittances erledigt (le monde en a 3)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız : la Rückzahlung de 100,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński : la Rückzahlung de 50,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya : la Rückzahlung de 30,00 € est quittancée dans l'onglet Rückzahlungen"
         },
         {
           "ok": true,
@@ -254,11 +282,37 @@
           "ok": true,
           "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht Σ BERICHT — BAUSTELLEN vs BESONDERHEITEN Tag Woche Monat Jahr 0,00 € 🛠 BAUSTELLEN (MIT SCHICHT) 0 ANFRAGEN · VORSCHLAG 0,00 € 8690,00 € ⭐ BESONDERHEITEN 27 ANFRAGEN · VORSCHLAG 8690,00 € 8690,00 € Σ FREIGEGEBEN GESAMT 0 NOCH OHNE FREIGABE ZEITRAUM 🛠 BAUSTELLEN ⭐ BESONDERHEITEN Σ FREIGEGEBEN N VORSCHLAG FREIGEGEBEN N VORSCHLAG FREIGEGEBEN ▸ KW 41/2026 – – – 2 800"
         },
+        "onglet_rckzahlungen": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK (0) Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant. ✓ Kein offener Fall — alles sauber. 🧾 BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO (3) Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als "
+        },
         "onglet_anfragen": {
           "ok": true,
           "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (0 offen) 6040,00 € bisher diesen Monat 18120,00 € hochgerechnet auf den Monat Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. M11 Sarah Collins ABGESCHLOSSEN 05.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 500,00 € FREIGEGEBEN 500,00 € 📝 Umweg M07 Kamil Nowak "
         },
+        "welt_freigegeben": 8690,
         "oracle_kraftstoff": 8400,
+        "belege_gelesen": {
+          "n": 27,
+          "summe": 8400
+        },
+        "rueckzahlungen": {
+          "welt": [
+            [
+              "m09",
+              100
+            ],
+            [
+              "m13",
+              50
+            ],
+            [
+              "m02",
+              30
+            ]
+          ],
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK (0) Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant. ✓ Kein offener Fall — alles sauber. 🧾 BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO (3) Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie"
+        },
         "mitarbeiter_impliques": [
           "m03",
           "m05",
@@ -914,7 +968,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 762
+          "dauer_ms": 761
         },
         "ligne_2026-10_m01": [
           "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
@@ -2916,7 +2970,7 @@
     {
       "nom": "vt2609-zuschlaege-absenzen-oracle",
       "origine": "VT2609 · orakel.json zuschlaege (18 393,90 €), absenzenBezahlt (16 848 €) — cahier §3",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -3175,11 +3229,11 @@
           "phrase": "M15 Burak Şahin · 2026-09 : la puce « Abw. bez. 1036,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M15 Burak Şahin🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1036,80 € »"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "M15 Burak Şahin · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "M15 Burak Şahin · 2026-09 : « Sonntagszuschlag » porte 244,20 € (oracle)"
         },
         {
@@ -3547,19 +3601,19 @@
           "phrase": "M15 Burak Şahin · 2026-10 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « M15 Burak Şahin »)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "M15 Burak Şahin · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "M15 Burak Şahin · 2026-10 : « Feiertagszuschlag » porte 610,50 € (oracle)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "M15 Burak Şahin · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "M15 Burak Şahin · 2026-10 : « Sonntagszuschlag » porte 237,60 € (oracle)"
         }
       ],
@@ -3579,7 +3633,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 2
+          "dauer_ms": 1
         },
         "ligne_2026-09_m01": [
           "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €",
@@ -3760,7 +3814,7 @@
           "2961,96 €",
           "💶 Lohn freigeben ▾"
         ],
-        "detail_2026-09_m15": "Summe 85 824:29 40529,64 € 4177,50 € 52348,74 € −110,00 € 52238,74 €",
+        "detail_2026-09_m15": "Do 24.09.26 · VT2609-B06 Nürnberg 200 ARB 06:00-17:48 · 10:48 466,56 € 43,20 €/h · 43,20 € geerbt – 466,56 € Fr 25.09.26 · VT2609-B06 Nürnberg 200 ARB 13:00-19:00 · 5:30 237,60 € 43,20 €/h · 43,20 € geerbt – 237,60 € Sa 26.09.26 · VT2609-B06 Nürnberg 250 BE 06:00-18:00 · 11:00 488,40 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert – 488,40 € So 27.09.26 · VT2609-B06 Nürnberg 375 HIB 06:00-18:00",
         "monat_2026-10": {
           "trouve": true,
           "mois": "Oktober 2026",
@@ -3772,7 +3826,7 @@
           "bloque": false,
           "budget_depasse": false,
           "fehler": null,
-          "dauer_ms": 768
+          "dauer_ms": 779
         },
         "ligne_2026-10_m01": [
           "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
@@ -3951,15 +4005,15 @@
           "2374,84 €",
           "–",
           "2374,84 €",
-          "💶 Lohn freigeben ▾"
+          "💶 Lohn freigeben ▴"
         ],
-        "detail_2026-10_m15": "Summe 77 669:33 32576,46 € 14216,40 € 55999,26 € −1300,00 € 54699,26 €"
+        "detail_2026-10_m15": "Do 01.10.26 · VT2609-B06 Nürnberg 425 WS HFE 13:00-19:00 · 5:30 244,20 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert – 244,20 € Fr 02.10.26 · VT2609-B06 Nürnberg 150 SA 08:00-15:41 · 7:11 318,94 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert – 318,94 € Sa 03.10.26 · VT2609-B06 Nürnberg 150 SA 06:00-18:00 · 11:00 488,40 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert Feiertagszuschlag 6"
       },
       "console_erreurs": [],
       "ladungen": 1
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
   "sitzung_schirm": {
@@ -3967,7 +4021,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.4,
+    "sekunden": 3.4,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,

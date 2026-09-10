@@ -36,7 +36,10 @@ const detailAufklappen = (page, nomMuster) => page.evaluate((nomMuster) => {
   const i = rows.findIndex((r) => r.classList.contains("lm-row") && ((r.querySelector("td") || {}).innerText || "").includes(nomMuster));
   if (i < 0) return null;
   const tr = rows[i];
-  const dejaOffen = rows[i + 1] && !rows[i + 1].classList.contains("lm-row");
+  // Un détail ouvert est une suite de tr.lm-det. Tester « pas une lm-row » ne
+  // suffit pas : la ligne Summe (tr.st-sum) suit le DERNIER homme dans le même
+  // tbody, et la sonde le croyait déjà déplié (M15, répétition du 10.09).
+  const dejaOffen = !!(rows[i + 1] && rows[i + 1].classList.contains("lm-det"));
   if (!dejaOffen) { tr.scrollIntoView({ block: "center" }); tr.click(); }
   return { geklickt: !dejaOffen };
 }, nomMuster);
@@ -47,7 +50,7 @@ const detailText = (page, nomMuster) => page.evaluate((nomMuster) => {
   const i = rows.findIndex((r) => r.classList.contains("lm-row") && ((r.querySelector("td") || {}).innerText || "").includes(nomMuster));
   if (i < 0) return null;
   let t = "";
-  for (let j = i + 1; j < rows.length && !rows[j].classList.contains("lm-row"); j++) t += " " + rows[j].innerText;
+  for (let j = i + 1; j < rows.length && rows[j].classList.contains("lm-det"); j++) t += " " + rows[j].innerText;
   return t.replace(/\s+/g, " ").trim();
 }, nomMuster);
 

@@ -38,20 +38,43 @@ export const probe = {
     // s'ajoute au libelle : « ⛽ Anfragen32 »). Le texte de chaque vue s'ajoute.
     let txt = norm(await seitenText(page));
     o.mesure("texte_leitstand", txt.slice(0, 2500));
-    for (const pref of ["🧾 Belege", "🛠 Zuordnung", "Σ Bericht", "⛽ Anfragen"]) {
+    const vues = {};
+    for (const pref of ["🧾 Belege", "🛠 Zuordnung", "Σ Bericht", "↩ Rückzahlungen", "⛽ Anfragen"]) {
       const ok = await page.evaluate((pref) => { const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").trim().startsWith(pref)); if (b) { b.click(); return true; } return false; }, pref);
       await o.attendre(1300);
       const t = norm(await seitenText(page));
       o.mesure(`onglet_${pref.replace(/[^a-zA-Z]+/g, "").toLowerCase()}`, { ok, texte: t.slice(0, 500) });
-      txt += " " + t;
+      vues[pref] = t; txt += " " + t;
     }
     const anfragen = (DATENSATZ.kosten || []).filter((k) => k.quelle === "kraftstoff");
-    // LE FAIT CENTRAL : le total qui arrive en Statistik (l'oracle, pas un
-    // recalcul manuel — les Anfragen refusées/en brouillon pèsent 0 €, les
-    // écarts de Beleg partent en Lohnabzug ou Rückzahlung).
+    // LE FAIT CENTRAL, en deux lectures que le Leitstand distingue (VT10F les
+    // confondait : là-bas chaque Beleg valait sa Freigabe). Le Bericht somme ce
+    // qui a été LIBÉRÉ (« Σ Freigegeben gesamt ») ; le Beleg dit ce qui a été
+    // DÉPENSÉ, et c'est lui qui arrive en Statistik (oracle kosten.kraftstoff,
+    // relu à l'écran Rentabilität par vt2609-statistik-oracle). L'écart entre
+    // les deux est la somme des Rückzahlungen et des Lohnabzüge du monde.
+    const acceptees = anfragen.filter((a) => !a.refus && !a.entwurf && Number(a.betrag) > 0);
+    const freigegeben = acceptees.reduce((s, a) => s + Number(a.betrag), 0);
     const total = ORAKEL.kosten.kraftstoff;
+    o.mesure("welt_freigegeben", freigegeben);
     o.mesure("oracle_kraftstoff", total);
-    o.ok(hatBetrag(txt, total), `le total Kraftstoff du monde, ${eur(total)} (oracle kosten.kraftstoff), se lit dans une vue du Leitstand — lu ${hatBetrag(txt, total) ? "oui" : "non"}`);
+    o.ok(hatBetrag(vues["Σ Bericht"] || "", freigegeben), `Σ Freigegeben gesamt du Bericht = ${eur(freigegeben)}, la somme des ${acceptees.length} Anfragen libérées du monde — lu ${hatBetrag(vues["Σ Bericht"] || "", freigegeben) ? "oui" : "non"}`);
+    // L'onglet « Belege & Konten » porte un Beleg par Anfrage libérée ; leur
+    // somme, lue Beleg par Beleg, est le coût du monde.
+    const belegeLu = [...(vues["🧾 Belege"] || "").matchAll(/Beleg: ([0-9.]+,[0-9]{2}) €/g)].map((m) => Number(m[1].split(".").join("").replace(",", ".")));
+    const belegeSumme = Math.round(belegeLu.reduce((s, v) => s + v, 0) * 100) / 100;
+    o.mesure("belege_gelesen", { n: belegeLu.length, summe: belegeSumme });
+    o.ok(belegeLu.length === acceptees.length, `l'onglet Belege porte un Beleg par Anfrage libérée : ${acceptees.length} attendus, ${belegeLu.length} lus`);
+    o.ok(Math.abs(belegeSumme - total) < 0.005, `la somme des Belege lus, ${eur(belegeSumme)}, est le coût Kraftstoff du monde, ${eur(total)} (oracle kosten.kraftstoff, ce qui arrive en Statistik)`);
+    o.ok(Math.abs((freigegeben - total) - anfragen.reduce((s, a) => s + Number(a.rueckzahlung || 0) + Number(a.lohnabzug || 0), 0)) < 0.005, `l'écart Freigegeben moins Belege, ${eur(freigegeben - total)}, est la somme des Rückzahlungen et Lohnabzüge du monde`);
+    // L'onglet Rückzahlungen : chaque Rückzahlung du monde y est quittancée
+    // (toutes sont ERLEDIGT au 07.10 ; l'écran garde les douze dernières).
+    const rueck = anfragen.filter((a) => Number(a.rueckzahlung) > 0);
+    const rv = vues["↩ Rückzahlungen"] || "";
+    o.mesure("rueckzahlungen", { welt: rueck.map((a) => [a.maId, a.rueckzahlung]), texte: rv.slice(0, 600) });
+    const nErledigt = Math.min(rueck.length, 12);
+    o.ok(rv.toUpperCase().includes(`ERLEDIGTE RÜCKZAHLUNGEN (${nErledigt})`), `l'onglet Rückzahlungen compte ${nErledigt} quittances erledigt (le monde en a ${rueck.length})`);
+    for (const a of rueck) o.ok(rv.includes(NAME[a.maId]) && hatBetrag(rv, a.rueckzahlung), `${NAME[a.maId]} : la Rückzahlung de ${eur(a.rueckzahlung)} est quittancée dans l'onglet Rückzahlungen`);
     // Les Mitarbeiter IMPLIQUÉS (auteurs d'au moins une Anfrage) — dérivés du
     // monde, jamais une paire écrite en dur (VT10F n'en comptait que deux).
     const impliques = [...new Set(anfragen.map((a) => a.maId))];
@@ -60,7 +83,6 @@ export const probe = {
     // Les montants acceptés (Beleg déposé, ni refusés ni en brouillon),
     // dédupliqués — beaucoup de Anfragen partagent le même montant rond, et
     // une seule occurrence à l'écran suffirait à toutes les faire compter.
-    const acceptees = anfragen.filter((a) => !a.refus && !a.entwurf && Number(a.betrag) > 0);
     const distincts = [...new Set(acceptees.map((a) => a.betrag))];
     const vus = distincts.filter((betrag) => hatBetrag(txt, betrag));
     o.mesure("betraege_distincts", distincts);
