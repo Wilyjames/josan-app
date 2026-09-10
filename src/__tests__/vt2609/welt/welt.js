@@ -274,6 +274,18 @@ export async function weltBauen() {
   await rechnungenSchreiben(DATENSATZ.rechnungen.filter((r) => r.phase === "A1"));
   for (const r of DATENSATZ.rechnungen) if (r.phase === "A1") ids.rechnungen.push(r.nr);
 
+  // ⑨ bis · LE REGISTRE DU RECHNUNGSAUSGANG (11.09.2026, campagne VT2609).
+  //  L'écran « Leistungsnachweise · Rechnungen » ne propose AUCUNE facture à
+  //  rattacher tant que le registre n'est pas chargé : la Rechnungs-Nr se
+  //  reprend toujours du registre, jamais à la main (Wortlaut §90). Ce
+  //  registre vient de la comptabilité, par un import Excel que le profil LNB
+  //  n'a pas le droit de faire : c'est un STOCK du J0, pas un geste de la
+  //  campagne. Sans lui, les trois Rechnungen de l'acte 3 étaient
+  //  structurellement injouables (mesuré à l'écran le 11.09).
+  //  Les HUIT lignes du monde y sont, celles de l'acte 3 comprises : la
+  //  comptabilité les a émises, le LNB les rattachera à leur jour.
+  await rechnungsregisterSchreiben(DATENSATZ.rechnungen);
+
   // ⑩ la Konfig du Lohn.
   await alsAkteur(AKTEURE.lohn, async () => {
     await lohnRepository.konfigSetzen({
@@ -331,4 +343,21 @@ export async function rechnungenSchreiben(rechnungen) {
     reglinks: fin.reglinks || {}, regZeit,
   });
   return neu;
+}
+
+/** Le registre du Rechnungsausgang (`state:rechnreg`) : ce que la comptabilité
+ *  a importé. Une ligne par facture du monde, avec son Leistungszeitraum ;
+ *  `stand` doit être renseigné, sinon l'écran se dit « pas de registre ». */
+export async function rechnungsregisterSchreiben(rechnungen) {
+  const rows = (rechnungen || []).map((r) => {
+    const b = baustelleVon(r.baustelle);
+    return {
+      nr: r.nr, kunde: b.kunde, anr: b.anr,
+      eingNetto: r.betrag, brutto: Math.round(r.betrag * 1.19 * 100) / 100,
+      status: "", datum: r.gestelltAm || r.bis, von: r.von, bis: r.bis,
+      bezahlt: !!r.bezahlt,
+    };
+  });
+  await sSet("state:rechnreg", { stand: DATENSATZ.periode.von, rows });
+  return rows.length;
 }

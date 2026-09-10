@@ -1076,6 +1076,16 @@ export function kostenKategorieLabel(k) {
     case "material":     return "Material";
     case "unterkunft":   return "Unterkunft";
     case "frei":         return "Freie Kategorie";
+    // 11.09.2026 (campagne VT2609) — DEUX CATÉGORIES SANS NOM. La Verwaltung
+    // ne saisit que les sept de `KOSTEN_KATEGORIEN`, mais l'écran Statistik
+    // importe CETTE fonction pour nommer AUSSI les catégories propres du
+    // Statistiker (`EIGEN_KATEGORIEN`, statistik/kostenKategorien.js) : une
+    // position en « fremdleistung » ou « verwaltung » s'affichait donc en
+    // clé brute et en minuscule, dans la liste comme dans le menu déroulant.
+    // Mesuré à l'écran par un agent de la campagne. Les libellés reprennent
+    // mot pour mot ceux de `KAT_LABEL`, la table du Statistiker.
+    case "fremdleistung": return "Fremdleistung";
+    case "verwaltung":   return "Verwaltung";
     default:             return k || "—";
   }
 }

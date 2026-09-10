@@ -251,3 +251,24 @@ describe("PSA & Kleidung — validations & récap (correction 18.07)", () => {
     expect(psaBestellungenSumme(best, { nur: "geliefert" })).toBe(450);
   });
 });
+
+// ============================================================
+//  VT2609 (11.09.2026) — L'écran Statistik nomme AUSSI les catégories
+//  propres du Statistiker avec cette fonction. Deux d'entre elles n'avaient
+//  pas de cas et sortaient en clé brute, minuscule, dans la liste comme
+//  dans le menu déroulant. Les deux tables doivent dire le même mot.
+// ============================================================
+describe("VT2609 · les catégories du Statistiker ont un nom ici aussi", () => {
+  it("fremdleistung et verwaltung ne sortent jamais en clé brute", async () => {
+    const { kostenKategorieLabel } = await import("../logic.js");
+    expect(kostenKategorieLabel("fremdleistung")).toBe("Fremdleistung");
+    expect(kostenKategorieLabel("verwaltung")).toBe("Verwaltung");
+  });
+  it("et elles disent le même mot que la table du Statistiker", async () => {
+    const { kostenKategorieLabel } = await import("../logic.js");
+    const { KAT_LABEL } = await import("../../statistik/kostenKategorien.js");
+    for (const k of ["fremdleistung", "verwaltung", "material", "verpflegung", "psa_kleidung"]) {
+      expect(kostenKategorieLabel(k), `${k} : les deux tables doivent concorder`).toBe(KAT_LABEL[k]);
+    }
+  });
+});
