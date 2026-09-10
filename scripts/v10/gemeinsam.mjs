@@ -251,8 +251,17 @@ export async function schirmLesen(page) {
     const txt = (document.body && document.body.innerText) || "";
     const formulare = [...document.querySelectorAll("form")];
     return {
-      // `nav.side-nav` : la coquille de l'app authentifiée (App.jsx).
+      // `nav.side-nav` : la coquille de l'app authentifiée (App.jsx) — celle
+      // de la DISPOSITION. Un compte Mitarbeiter n'en a jamais.
       seitenleiste: !!document.querySelector("nav.side-nav"),
+      // 11.09.2026 (campagne VT2609) — LA COQUILLE DU MITARBEITER. Un compte
+      // `mitarbeiter` connecté ne rend ni barre latérale ni « Profil wählen » :
+      // il rend `.maapp` et sa `nav.tabbar` (App.jsx l.13060 et l.13154). Le
+      // pré-contrôle le lisait donc « unentschieden » et sautait toutes les
+      // sondes, session vivante ou non : les quinze comptes de la campagne
+      // étaient injouables. Ces deux marques n'existent que sur un écran
+      // Mitarbeiter authentifié, jamais sur la page de garde.
+      maApp: !!document.querySelector(".maapp") || !!document.querySelector("nav.tabbar"),
       // `.pw-h1` : l'écran « Profil wählen » — une session VIT, la porte
       // du profil reste à traverser (choix rangé en sessionStorage).
       profilwahl: !!document.querySelector(".pw-h1"),
@@ -275,6 +284,9 @@ export function schirmDeutung(vue) {
   const v = vue || {};
   if (v.profilwahl) return "profilwahl";
   if (v.seitenleiste) return "angemeldet";
+  // La coquille du Mitarbeiter vaut la barre latérale : c'est l'app rendue
+  // pour un compte authentifié, sous une autre forme (VT2609, 11.09.2026).
+  if (v.maApp) return "angemeldet_ma";
   if (v.keinZugang) return "kein_zugang";
   if (v.keinNetz) return "kein_netz";
   if (v.neuesPasswort) return "neues_passwort";
@@ -289,6 +301,8 @@ export function schirmUrteil(zustand) {
   switch (zustand) {
     case "angemeldet":
       return { gesetzt: true, lebt: true, grund: "la barre laterale est rendue : l'app ne se rend pas sans session" };
+    case "angemeldet_ma":
+      return { gesetzt: true, lebt: true, grund: "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session" };
     case "profilwahl":
       return { gesetzt: true, lebt: true, grund: "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir" };
     case "anmeldeformular":
