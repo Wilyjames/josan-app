@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
-import { uid, gleicherName } from "../../../lib/format.js";
+import { uid, gleicherName, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
@@ -389,7 +389,13 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
                 <div key={a.id} className={"kf-item " + st.farbe}>
                   <div className="kf-item-h"><b className="kf-item-t">{ti.ic} {tt(ti.label)}</b>
                     <span className="grow" />
-                    {a.betrag != null && <span className="kf-chip grau">{a.betrag} €</span>}
+                    {/* 11.09.2026 (campagne VT2609) — LE MÊME EURO, DEUX FORMES.
+                        Ici le montant sortait brut (« 300 € », « 249.5 € ») alors
+                        que la décision de la GF et le Lohn le rendent formaté
+                        (« 300,00 € »). Le Mitarbeiter lisait son avance autrement
+                        que celui qui la décide. Un montant s'écrit d'une seule
+                        façon dans la maison. */}
+                    {a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
                     <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></div>
                   {a.grund && <div className="kf-item-g">{a.grund}</div>}
                   {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}

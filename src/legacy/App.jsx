@@ -8253,7 +8253,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                       dessus (→ offen, → stornieren). */}
                   {st!=="genehmigt"&&st!=="storniert"&&<button className="linkbtn" onClick={async()=>{
                     if(!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(label)||""}`,
-                      details:tt("Die beantragten Tage werden vom Urlaubskonto abgezogen. Der Mitarbeiter wird benachrichtigt."),
+                      /* Même défaut, même bloc : approuver un Vorschuss ou un
+                         Tausch n'a jamais retiré un jour d'un compte de congés. */
+                      details:a.typ==="urlaub"
+                        ?tt("Die beantragten Tage werden vom Urlaubskonto abgezogen. Der Mitarbeiter wird benachrichtigt.")
+                        :tt("Der Antrag wird genehmigt. Der Mitarbeiter wird benachrichtigt."),
                       gefahr:true,okLabel:tt("Ja, genehmigen")}))return;
                     setStatus(a.id,"genehmigt");}}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
@@ -8263,7 +8267,17 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                       question est obligatoire, la raison aussi. */}
                   {st==="genehmigt"&&<button className="linkbtn" style={{color:C.red}} onClick={async()=>{
                     const r=await frage({titel:tt("Genehmigten Antrag stornieren?"),text:`${a.name||""} · ${tt(label)||""}`,
-                      details:tt("Die Urlaubstage werden dem Konto wieder gutgeschrieben. Der Mitarbeiter wird benachrichtigt."),
+                      /* 11.09.2026 (campagne VT2609) — LA PHRASE PARLAIT TOUJOURS
+                         DE CONGÉS. Ce bouton annule un Antrag GENEHMIGT de
+                         N'IMPORTE QUEL type : un Vorschuss, un Tausch, une
+                         Krankmeldung. La question annonçait pourtant, chaque
+                         fois, que « les jours de congé sont recrédités » —
+                         faux pour un Vorschuss, et un motif obligatoire se
+                         donne devant une conséquence exacte, pas devant une
+                         phrase de congé. */
+                      details:a.typ==="urlaub"
+                        ?tt("Die Urlaubstage werden dem Konto wieder gutgeschrieben. Der Mitarbeiter wird benachrichtigt.")
+                        :tt("Der genehmigte Antrag wird zurückgenommen. Der Mitarbeiter wird benachrichtigt."),
                       gefahr:true,okLabel:tt("Ja, stornieren"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
                     if(!r||!r.ok)return;
                     setStatus(a.id,"storniert");}}>{tt("→ stornieren")}</button>}
