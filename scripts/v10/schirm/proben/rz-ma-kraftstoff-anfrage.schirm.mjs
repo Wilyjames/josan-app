@@ -214,6 +214,29 @@ export const probe = {
         });
         o.mesure(`geste:${g.id}:fahrzeug_etat`, fahrzeugEtat);
         if (fahrzeugEtat.sperre) { gesteErgebnis(o, g, "BLOCKED", fahrzeugEtat, `véhicule bloqué à l'étape ④ (TÜV) : ${fahrzeugEtat.sperre}`); continue; }
+        // 11.09.2026 (campagne) — SEPT HOMMES SUR QUINZE N'ONT PAS DE VÉHICULE.
+        //  Le monde n'en attribue que huit ; l'étape ④ ne présélectionne alors
+        //  rien, et la recette concluait « aucun véhicule » alors que l'écran en
+        //  offrait plusieurs. Dans la maison, un homme sans véhicule attitré
+        //  prend une voiture libre : on choisit donc la première ligne offerte
+        //  qui ne porte pas de blocage. L'étoile « Dir zugeordnet » reste
+        //  préférée quand elle existe, elle est déjà cochée d'office.
+        if (!fahrzeugEtat.choisi) {
+          const repli = await page.evaluate(() => {
+            const lignes = [...document.querySelectorAll(".kfs-schicht")]
+              .filter((l) => l.getBoundingClientRect().height > 0 && !/⛔/.test(l.innerText || ""));
+            if (!lignes.length) return null;
+            lignes[0].scrollIntoView({ block: "center" });
+            lignes[0].click();
+            return String(lignes[0].innerText || "").replace(/\s+/g, " ").trim().slice(0, 120);
+          });
+          await warten(700);
+          o.mesure(`geste:${g.id}:fahrzeug_repli`, repli);
+          fahrzeugEtat.choisi = await page.evaluate(() => {
+            const c = document.querySelector(".kfs-schicht.on");
+            return c ? String(c.innerText || "").replace(/\s+/g, " ").trim().slice(0, 120) : null;
+          });
+        }
         if (!fahrzeugEtat.choisi) { gesteErgebnis(o, g, "FAIL", fahrzeugEtat, "aucun véhicule sélectionné à l'étape ④ — le Fuhrpark n'a proposé aucune ligne « zugeordnet »"); continue; }
         const e4 = await errbox(page);
         if (e4) { gesteErgebnis(o, g, "FAIL", { e4 }, `étape ④ refusée par l'écran : ${e4}`); continue; }
