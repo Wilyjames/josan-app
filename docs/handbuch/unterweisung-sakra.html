@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="Unterweisung für das Profil Sakra in Josan Cockpit: Pflichten, Fristen, Nachweis.">
+<title>Unterweisung Sakra · Josan Cockpit</title>
+<link rel="icon" href="bilder/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body style="--acc:#B0893C">
+<nav class="topnav"><div class="topnav-in">
+    <a class="marque" href="index.html">JOSAN COCKPIT</a>
+    <a href="index.html">Alle Unterweisungen</a>
+    <a href="guide-general.html">Handbücher</a>
+  </div></nav>
+<header class="cover"><div class="cover-in">
+  <div class="cover-marque">
+    <img src="bilder/logo.png" alt="Josan-Bahnbetrieb">
+    <span><b>JOSAN</b><i>COCKPIT</i></span>
+  </div>
+  <span class="cover-academy">Unterweisung</span>
+  <h1>Unterweisung <em>Sakra</em></h1>
+  <div class="cover-rule"></div>
+  <p class="claim">Josan Cockpit</p>
+  <p class="sous">Der Leistungsnachweis der Baustelle: aufnehmen, zuordnen, hochladen, nachbessern.</p>
+  <div class="cover-meta">
+    <div><span>Unterweisung</span><b>Version 1.0</b></div>
+    <div><span>Anwendung</span><b>Version 2.0</b></div>
+    <div><span>Stand</span><b>10. September 2026</b></div>
+    <div><span>Referenz</span><b>v2-socle · 4a65a72a</b></div>
+  </div>
+  <figure class="cover-shot"><img src="bilder/uw__antrag_ln.webp" alt="Der Leistungsnachweis der Baustelle: aufnehmen, zuordnen, hochladen, nachbessern."><figcaption>Der Bereich Leistungsnachweise im Reiter Anträge.</figcaption></figure>
+</div></header>
+<main class="page">
+<style>
+.uw-tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:16px 0 20px}
+.uw-tel figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px;text-align:center;break-inside:avoid}
+.uw-tel img{width:100%;max-width:230px;height:auto;border-radius:9px;display:inline-block}
+.uw-tel figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:left;line-height:1.45}
+.uw-breit{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:10px;break-inside:avoid}
+.uw-breit img{width:100%;height:auto;border-radius:9px;display:block}
+.uw-breit figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.uw-schritte{counter-reset:uws;list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}
+.uw-schritte li{position:relative;padding-left:40px;break-inside:avoid}
+.uw-schritte li::before{counter-increment:uws;content:counter(uws);position:absolute;left:0;top:0;
+  width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;
+  font-size:14px;display:grid;place-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.uw-schritte li b{display:block}
+.uw-schritte li span{color:var(--muted);font-size:14.5px}
+.uw-fragen{counter-reset:uwf;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+.uw-fragen li{counter-increment:uwf;break-inside:avoid}
+.uw-fragen li b{display:block;margin-bottom:7px}
+.uw-fragen li b::before{content:counter(uwf) ". "}
+.uw-linie{border-bottom:1px dotted var(--line-strong,#c9c2b4);height:19px}
+.uw-linie + .uw-linie{margin-top:4px}
+.uw-nachweis table{width:100%}
+.uw-nachweis td{height:34px}
+.uw-kopf{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:0 0 14px;
+  border-bottom:2px solid var(--acc)}
+.uw-kopf img{height:46px;width:auto}
+.uw-kopf b{font-size:17px;display:block}
+.uw-kopf span{font-size:13px;color:var(--muted)}
+/* Le gabarit colle la liste au paragraphe qui la suit dans un encadre. */
+.bq ul.pts + p,.att ul.pts + p,.ok ul.pts + p,.info ul.pts + p{margin-top:11px}
+/* La couverture d'un profil telephone porte une capture verticale : sans
+   limite elle chasse le pied de couverture sur une deuxieme page. */
+.cover-shot img{max-height:430px;width:auto;margin:0 auto;display:block}
+@media print{
+  .cover-shot img{max-height:105mm}
+  .uw-tel img{max-height:118mm;width:auto;max-width:100%}
+  .uw-tel figure{padding:6px}
+  .uw-breit img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}
+  .uw-fragen li{break-inside:avoid}
+  .uw-nachweis{break-inside:avoid}
+}
+</style><div class="uw-kopf">
+  <img src="bilder/logo.png" alt="Josan GmbH, Josan-Bahnbetrieb">
+  <div><b>Josan GmbH, Josan-Bahnbetrieb</b><span>Unterweisung Sakra · Version 1.0 · Stand 10. September 2026</span></div>
+</div><section class="sec">
+  <div class="sec-h"><span class="n">01</span><h2>Zweck und Geltungsbereich</h2><span class="sub">warum du das hier liest</span></div>
+  <p class="lead">Als Sakra einer Schicht trägst du den Leistungsnachweis. Ohne ihn kann die Baustelle nicht abgerechnet werden, auch dann nicht, wenn jede Stunde gearbeitet und jede Stunde bestätigt wurde. Dieses Heft sagt dir, was dazu gehört.</p><div class="tw"><table><thead><tr><th>Punkt</th><th>Regelung</th></tr></thead>
+<tbody><tr><td><b>Für wen</b></td><td>alle Mitarbeiter, die auf einer Schicht als Sakra eingeteilt sind, und jedes Team, dessen Schicht keinen Sakra hat.</td></tr><tr><td><b>Ab wann</b></td><td>ab dem Tag der Unterschrift, für jede Arbeit, die danach in der App entsteht.</td></tr><tr><td><b>Wie oft</b></td><td>einmal im Jahr, und zusätzlich, wenn sich die App wesentlich ändert.</td></tr><tr><td><b>Nachweis</b></td><td>die Unterschriftenliste am Ende dieses Hefts, dazu die Bestätigung „gelesen &amp; verstanden“ am Schwarzen Brett der App.</td></tr><tr><td><b>Was sie nicht ersetzt</b></td><td>den Arbeitsvertrag, die Sicherheitsunterweisung der Baustelle und die Regeln des Auftraggebers.</td></tr><tr><td><b>Zugehöriges Handbuch</b></td><td>das ausführliche Handbuch deines Profils erklärt jeden Bildschirm. Dieses Heft nennt nur die Pflichten.</td></tr></tbody></table></div><div class="info"><div class="t">Kurz gesagt</div><p>Was in der App steht, gilt. Was nicht in der App steht, hat für die Planung, für die Abrechnung und für den Lohn nie stattgefunden. Deshalb ist jede Meldung, die hier verlangt wird, Teil deiner Arbeit und nicht Verwaltungskram nebenbei.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">02</span><h2>Dein Zugang und dein Gerät</h2><span class="sub">anmelden, geheim halten, melden</span></div>
+  <p>Die App läuft im Browser deines Telefons. Du brauchst keine Installation aus einem Store, du öffnest die Adresse, die du von der Verwaltung bekommen hast.</p><div class="uw-tel"><figure><img src="bilder/uw__login.webp" alt="Der Anmeldebildschirm auf dem Telefon. Oben rechts stellst du deine Sprache ein." loading="lazy">
+   <figcaption>Der Anmeldebildschirm auf dem Telefon. Oben rechts stellst du deine Sprache ein.</figcaption></figure></div><ol class="uw-schritte"><li><b>Adresse öffnen</b><span>die Adresse der App im Browser deines Telefons, dann auf den Startbildschirm legen.</span></li><li><b>Reiter Mitarbeiter wählen</b><span>der zweite Reiter, Disposition, gehört dem Büro.</span></li><li><b>E-Mail und Passwort eingeben</b><span>die E-Mail, die im Betrieb hinterlegt ist. Beim ersten Mal vergibst du dein eigenes Passwort.</span></li><li><b>Anmelden</b><span>danach bleibst du auf deinem Telefon angemeldet.</span></li><li><b>Sprache prüfen</b><span>oben rechts. Die App spricht sechs Sprachen, die Planung sieht trotzdem deutsch.</span></li></ol><div class="att"><div class="t">⚠ Dein Zugang ist deine Unterschrift</div><ul class="pts "><li>Gib dein Passwort niemandem, auch keinem Kollegen und keinem Vorgesetzten. Wer sich mit deinem Zugang anmeldet, handelt in deinem Namen.</li><li>Jede Eingabe wird mit deinem Namen und der Uhrzeit protokolliert. Das Protokoll ist einsehbar für die Geschäftsführung, die Teamleitung und den Administrator.</li><li>Sichere dein Telefon mit Code, Fingerabdruck oder Gesicht. Verlust oder Diebstahl meldest du sofort der Verwaltung, damit der Zugang gesperrt wird.</li><li>Passwort vergessen: „Passwort vergessen?“ auf dem Anmeldebildschirm, du bekommst eine E-Mail. Frage nie einen Kollegen nach seinem Zugang.</li></ul></div><div class="ok"><div class="t">✓ Ohne Netz geht es weiter</div><p>Die App funktioniert auch ohne Empfang. Was du eingibst, wird gespeichert und geht raus, sobald du wieder Netz hast. Prüfe danach, ob deine Meldung wirklich angekommen ist, bevor du das Telefon weglegst.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">03</span><h2>Daten: deine und die der anderen</h2><span class="sub">was gespeichert wird, was du damit nicht tun darfst</span></div>
+  <p>Die App verarbeitet Daten, die zu der Arbeit gehören. Du sollst wissen, welche das sind, und du sollst wissen, was du mit dem, was du siehst, nicht machen darfst.</p><div class="tw"><table><thead><tr><th>Was die App führt</th><th>Wofür</th></tr></thead>
+<tbody><tr><td>Stammdaten, Funktion, Qualifikationen, Sprache</td><td>Planung der Einsätze, Prüfung der Nachweise.</td></tr><tr><td>geplante Schichten, Antworten, Ist-Zeiten</td><td>Planung, Nachweis der Leistung, Lohn.</td></tr><tr><td>Anträge und ihre Bearbeitung</td><td>Urlaub, Krankmeldung, Vorschuss, Kraftstoff, Tausch.</td></tr><tr><td>hochgeladene Dateien</td><td>Leistungsnachweise, Tankbelege, Bescheinigungen, Dokumente.</td></tr><tr><td>Nachrichten und Lesebestätigungen</td><td>Nachweis, dass eine Anweisung angekommen ist.</td></tr><tr><td>Protokoll aller Entscheidungen</td><td>wer hat was wann getan.</td></tr><tr><td>Leistungsnachweise mit Baustelle, A-Nummer und Zeitraum</td><td>Abrechnung gegenüber dem Auftraggeber.</td></tr><tr><td>Zuverlässigkeit (interne Kennzahl)</td><td>ein verspäteter oder abgelehnter Nachweis wirkt darauf. Für dich nicht sichtbar.</td></tr></tbody></table></div><div class="att"><div class="t">⚠ Was niemand tun darf</div><ul class="pts non"><li>Bildschirmfotos weitergeben, auf denen Namen, Telefonnummern, Adressen oder Daten von Kollegen, Kunden oder Baustellen stehen.</li><li>Angaben aus der App in private Gruppen stellen, egal in welchem Messenger.</li><li>Unterlagen anderer Menschen anfordern, kopieren oder weiterreichen, wenn die eigene Aufgabe sie nicht braucht.</li><li>Daten aus der App für etwas anderes benutzen als für die Arbeit, für die sie erhoben wurden.</li></ul></div><div class="info"><div class="t">Deine eigenen Rechte</div><p>Du kannst Auskunft über die zu dir gespeicherten Daten verlangen und Falsches berichtigen lassen. Wende dich dafür an die Verwaltung. Die App zeigt dir <b>Netto-Stunden</b>, niemals einen Betrag: Fragen zum Geld gehen an die Lohnbuchhaltung.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">04</span><h2>Was ein Sakra schuldet</h2><span class="sub">eine Rolle, die an der Schicht hängt, nicht an der Person</span></div>
+  <p class="lead">Sakra ist keine Beförderung und kein Titel, sondern eine Aufgabe für eine bestimmte Schicht: du bist derjenige, der den unterschriebenen Leistungsnachweis von der Baustelle mitbringt. In der Karte der Schicht steht, wer Sakra ist. Steht dort niemand, ist das ganze Team zuständig, und dann bringt ihn derjenige, der als erster daran denkt.</p>
+<div class="uw-tel"><figure><img src="bilder/uw__schicht_ablehnen.webp" alt="In der Karte steht, wer Sakra dieser Schicht ist." loading="lazy">
+   <figcaption>In der Karte steht, wer Sakra dieser Schicht ist.</figcaption></figure><figure><img src="bilder/uw__antrag_ln.webp" alt="Der Bereich, in dem der Nachweis hochgeladen wird." loading="lazy">
+   <figcaption>Der Bereich, in dem der Nachweis hochgeladen wird.</figcaption></figure></div>
+<ul class="pts "><li>Lass den Nachweis auf der Baustelle unterschreiben, bevor ihr auseinandergeht. Ein Nachweis, der am nächsten Tag geholt werden muss, kostet zwei Menschen einen halben Tag.</li><li>Prüfe vor dem Fotografieren, ob Datum, Uhrzeiten, Anzahl der Leute und die Unterschrift des Auftraggebers wirklich darauf stehen.</li><li>Fotografiere gerade, vollständig und lesbar. Ein schiefes Foto mit abgeschnittener Ecke wird abgelehnt und muss noch einmal gemacht werden.</li></ul>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">05</span><h2>Hochladen und richtig zuordnen</h2><span class="sub">die drei Angaben, ohne die der Nachweis nicht landen kann</span></div>
+  <p>Ein Nachweis ohne Zuordnung ist eine Datei, kein Nachweis. Die App braucht drei Angaben, um ihn an die richtige Baustelle zu hängen.</p>
+<ol class="uw-schritte"><li><b>Reiter Anträge öffnen</b><span>dort den Bereich Leistungsnachweise.</span></li><li><b>Baustelle wählen</b><span>genau die Baustelle der Schicht, nicht die des Nachbartags.</span></li><li><b>A-Nummer eintragen</b><span>die Auftragsnummer des Kunden. Sie ist der Schlüssel, an dem später Nachweis und Rechnung zusammenfinden.</span></li><li><b>Leistungszeitraum angeben</b><span>von und bis. Deckt ein Nachweis mehrere Tage ab, gilt der ganze Zeitraum.</span></li><li><b>Foto anhängen und senden</b><span>danach steht der Nachweis als hochgeladen in deiner Liste.</span></li></ol>
+<div class="att"><div class="t">⚠ Frist</div><p>innerhalb von 2 Werktagen nach dem Ende des Leistungszeitraums.</p></div>
+<div class="att"><div class="t">⚠ Solange er fehlt, steht die Warnung</div><p>Oben im Reiter Plan steht „Leistungsnachweis fehlt“, mit Baustelle und Datum. Diese Warnung verschwindet nicht durch Wegtippen, sondern erst, wenn die Datei bearbeitet ist. Sie ist keine Schikane, sie ist die einzige Erinnerung, die den Betrieb vor einer unbezahlten Baustelle schützt.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">06</span><h2>Wenn das LN-Management ablehnt</h2><span class="sub">eine Ablehnung ist eine Bitte um Korrektur</span></div>
+  <p>Das LN-Management prüft jeden Nachweis. Es kann ihn ablehnen, und es muss dabei schreiben, warum. Dieser Grund steht in deiner Liste, und du bist derjenige, der nachbessert.</p>
+<ul class="pts "><li>Lies den Grund, bevor du etwas neu hochlädst. Meist fehlt eine Unterschrift, eine Uhrzeit oder die richtige A-Nummer.</li><li>Korrigiere und sende erneut, so schnell wie möglich. Ein zweimal abgelehnter Nachweis blockiert eine ganze Rechnung.</li><li>Kannst du den Grund nicht beheben, weil der Kunde die Unterschrift verweigert oder das Papier verloren ging, melde das sofort schriftlich. Eine ehrliche Meldung ist besser als ein Nachweis, der nie kommt.</li><li>Wird ein Nachweis vom LN-Management angefordert, erscheint die Anfrage in deiner Liste der Anträge, mit dem Zeitraum und dem Hinweis, ob das ganze Team zuständig ist.</li></ul>
+<div class="ok"><div class="t">✓ Wenn du dich verzettelt hast</div><p>Ein falsch zugeordneter Nachweis ist kein Drama: das LN-Management kann ihn auf die richtige Baustelle schieben. Ein fehlender Nachweis dagegen kann von niemandem repariert werden.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">07</span><h2>Deine übrigen Pflichten als Mitarbeiter</h2><span class="sub">sie gelten weiter, Sakra kommt nur dazu</span></div>
+  <p>Die Rolle Sakra ersetzt nichts. Alles, was für jeden Mitarbeiter gilt, gilt auch für dich.</p>
+<div class="uw-tel"><figure><img src="bilder/uw__plan.webp" alt="Antworten auf jede Schicht, bestätigen, ablehnen mit Grund oder „Noch unsicher“." loading="lazy">
+   <figcaption>Antworten auf jede Schicht, bestätigen, ablehnen mit Grund oder „Noch unsicher“.</figcaption></figure><figure><img src="bilder/uw__zeiten_erfassen.webp" alt="Ist-Zeiten erfassen, Abweichungen über 15 Minuten werden geprüft." loading="lazy">
+   <figcaption>Ist-Zeiten erfassen, Abweichungen über 15 Minuten werden geprüft.</figcaption></figure></div>
+<ul class="pts "><li>Jede geplante Schicht bekommt deine Antwort, spätestens 48 Stunden nach Erhalt des Plans.</li><li>Ist-Zeiten am Ende der Schicht, spätestens am nächsten Tag.</li><li>Tankbeleg zu jeder freigegebenen Kraftstoff-Anfrage, innerhalb von 3 Tagen.</li><li>Krankmeldung vor Schichtbeginn, in der App und telefonisch.</li><li>Material scannen bei Mitnahme und Rückgabe, Schaden sofort melden.</li></ul>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">08</span><h2>Was nicht dein Teil ist</h2><span class="sub">die Grenze deines Profils</span></div>
+  <p>Jedes Profil hat seinen Teil. Was hier steht, gehört einem anderen, und wer es trotzdem tut, erzeugt zwei Wahrheiten in derselben App.</p><ul class="pts non"><li>Einen Nachweis für eine Baustelle hochladen, auf der du nicht warst.</li><li>Die Zuordnung eines Nachweises im Nachhinein selbst korrigieren, wenn er bereits angenommen wurde. Das ist Sache des LN-Managements.</li><li>Einen abgelehnten Nachweis unverändert erneut senden.</li><li>Nachweise anderer Baustellen ansehen oder weiterreichen.</li></ul><div class="ok"><div class="t">✓ Wenn du etwas brauchst, das dir nicht gehört</div><p>Frage die zuständige Stelle über die Mitteilungen, statt es selbst zu ändern. Die Antwort dauert Minuten, ein doppelter Eintrag kostet Tage.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">09</span><h2>Reden, fragen, melden</h2><span class="sub">der kurze Weg ist der richtige</span></div>
+  <div class="tw"><table><thead><tr><th>Anliegen</th><th>Wohin</th></tr></thead>
+<tbody><tr><td>Unfall, Gefahr, Sperrung, akute Störung</td><td>sofort telefonisch, danach schriftlich in der App.</td></tr><tr><td>Frage zu einer Schicht, einem Treffpunkt, einem Team</td><td>Chat der Baustelle.</td></tr><tr><td>Frage zu Stunden, Urlaubsstand oder Lohn</td><td>Mitteilungen an die Lohnbuchhaltung.</td></tr><tr><td>Persönliches Anliegen</td><td>Antrag „Gespräch“.</td></tr><tr><td>Etwas, wofür es keinen Knopf gibt</td><td>Antrag „Sonstiger Antrag“, damit es nicht mündlich verloren geht.</td></tr><tr><td>Kunde verweigert die Unterschrift</td><td>sofort schriftlich an das LN-Management, dazu die Einsatzleitung informieren.</td></tr><tr><td>Nachweis verloren oder unlesbar</td><td>LN-Management, mit Baustelle, Datum und A-Nummer.</td></tr><tr><td>Frage zur A-Nummer oder zum Zeitraum</td><td>Einsatzleitung, sie kennt den Auftrag.</td></tr></tbody></table></div><div class="ok"><div class="t">✓ Aushänge und Lesebestätigung</div><p>Am Schwarzen Brett stehen Ankündigungen und Unterweisungen. Verlangt ein Aushang eine Lesebestätigung, erscheint ein Hinweis, bis du auf <b>„gelesen &amp; verstanden ✓“</b> getippt hast. Diese Bestätigung ist datiert und gilt als Nachweis, genau wie eine Unterschrift auf Papier.</p></div><div class="info"><div class="t">Frist</div><p>Lesebestätigung: Lesebestätigung noch am Tag, an dem der Aushang erscheint.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">10</span><h2>Was ein Versäumnis kostet</h2><span class="sub">die Zuverlässigkeit, offen erklärt</span></div>
+  <p>Der Betrieb führt zu jedem Mitarbeiter eine interne Kennzahl der Zuverlässigkeit. Sie beginnt bei 100 und ist eine einfache Summe: jedes Ereignis hat einen festen Wert, der hier steht. Nichts daran ist geheim, deshalb steht die Tabelle in diesem Heft.</p><div class="tw"><table><thead><tr><th>Ereignis</th><th>Wirkung auf die Kennzahl</th></tr></thead>
+<tbody><tr><td>Startwert</td><td><b>100</b></td></tr><tr><td>Leistungsnachweis verspätet</td><td>−3</td></tr><tr><td>Leistungsnachweis abgelehnt</td><td>−3</td></tr><tr><td>Tankbeleg fehlt</td><td>−2</td></tr><tr><td>Dokument verspätet</td><td>−2</td></tr><tr><td>Stellungnahme, bei der die Schuldfrage gegen den Mitarbeiter entschieden wurde</td><td>−5</td></tr><tr><td>Pünktlichkeit: pünktlich oder früher</td><td>+1</td></tr><tr><td>Pünktlichkeit: bis 5 Minuten später</td><td>0, das ist Toleranz</td></tr><tr><td>Pünktlichkeit: bis 15 Minuten später</td><td>−2</td></tr><tr><td>Pünktlichkeit: mehr als 15 Minuten später</td><td>−5</td></tr></tbody></table></div><div class="bq"><div class="t">Drei Dinge, die dazugehören</div><ul class="pts "><li><b>Genannt zu werden ist keine Schuld.</b> Wird dein Name in einer Stellungnahme genannt, bewegt sich die Kennzahl um keinen Punkt, solange kein Mensch entschieden hat, dass du im Unrecht warst. Diese Entscheidung ist umkehrbar, und wird sie zurückgenommen, ist auch der Abzug weg.</li><li><b>Du wirst gehört.</b> Zu einer Stellungnahme, die dich betrifft, kannst du deine eigene Darstellung schreiben. Sie gehört zum Vorgang, in deiner Sprache.</li><li><b>Kein Punkt fällt automatisch.</b> Auch eine gemessene Verspätung ist zunächst nur ein Vorschlag. Erst wenn ein Verantwortlicher ihn annimmt, wird daraus ein Punkt.</li></ul></div><div class="info"><div class="t">Wo die Kennzahl bleibt</div><p>Sie ist intern und wird dir in der App nicht angezeigt. Du hast das Recht, Auskunft zu verlangen und Falsches berichtigen zu lassen. Der Betrieb kann die Werte ändern, eine Änderung gilt aber nur für die Zukunft: dein Verlauf wird nicht neu gerechnet.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">11</span><h2>Fristen auf einen Blick</h2><span class="sub">die Seite zum Aufhängen</span></div>
+  <div class="tw"><table><thead><tr><th>Was</th><th>Bis wann</th></tr></thead>
+<tbody><tr><td>Leistungsnachweis hochladen</td><td>innerhalb von 2 Werktagen nach dem Leistungszeitraum</td></tr><tr><td>Abgelehnten Nachweis nachbessern</td><td>am selben oder am nächsten Arbeitstag</td></tr><tr><td>Anforderung des LN-Managements beantworten</td><td>innerhalb eines Arbeitstages</td></tr><tr><td>Schicht beantworten</td><td>spätestens 48 Stunden nach Erhalt des Plans</td></tr><tr><td>Ist-Zeiten erfassen</td><td>am Ende der Schicht, spätestens am nächsten Tag</td></tr><tr><td>Tankbeleg hochladen</td><td>innerhalb von 3 Tagen nach dem Tanken</td></tr><tr><td>Krankmeldung</td><td>vor Schichtbeginn, App und Anruf</td></tr><tr><td>Aushang bestätigen</td><td>noch am Tag, an dem er erscheint</td></tr></tbody></table></div><div class="ok"><div class="t">✓ Dein täglicher Blick, zweimal am Tag</div><ul class="check"><li>Habe ich für jede beendete Schicht, auf der ich Sakra war, den Nachweis hochgeladen?</li><li>Steht eine Warnung „Leistungsnachweis fehlt“ oben im Plan?</li><li>Liegt eine Anforderung des LN-Managements in meinen Anträgen?</li><li>Wurde einer meiner Nachweise abgelehnt, und habe ich den Grund gelesen?</li><li>Sind alle Tage dieser Woche beantwortet?</li></ul></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">12</span><h2>Verständnisfragen</h2><span class="sub">bitte vor der Unterschrift beantworten</span></div>
+  <p>Zehn kurze Fragen. Sie werden nicht benotet, sie zeigen nur, ob etwas unklar geblieben ist. Wer eine Frage nicht beantworten kann, fragt nach, dafür ist die Unterweisung da.</p><ol class="uw-fragen"><li><b>Woran erkennst du, dass du auf einer Schicht Sakra bist?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Wer ist zuständig, wenn eine Schicht keinen Sakra hat?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Welche drei Angaben braucht die App, damit ein Nachweis der richtigen Baustelle zugeordnet wird?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Bis wann muss der Leistungsnachweis hochgeladen sein?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Was prüfst du auf dem Papier, bevor du es fotografierst?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Das LN-Management lehnt deinen Nachweis ab. Was ist dein erster Schritt?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Der Kunde verweigert die Unterschrift. Was tust du?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Was passiert mit der Warnung im Plan, wenn du sie ignorierst?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Warum ist die A-Nummer so wichtig?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Welche Pflichten hast du als Sakra zusätzlich zu denen jedes Mitarbeiters, und welche entfallen dadurch?</b><div class="uw-linie"></div><div class="uw-linie"></div></li></ol>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">13</span><h2>Unterweisungsnachweis</h2><span class="sub">Kenntnisnahme und Unterschrift</span></div>
+  <p>Mit meiner Unterschrift bestätige ich, dass ich diese Unterweisung erhalten habe, dass sie mir in einer Sprache erklärt wurde, die ich verstehe, dass ich Gelegenheit hatte, Fragen zu stellen, und dass ich die genannten Pflichten und Fristen einhalte.</p><div class="uw-nachweis">
+  <div class="tw"><table>
+    <thead><tr><th style="width:34%">Name in Druckbuchstaben</th><th style="width:16%">Datum</th>
+      <th style="width:28%">Unterschrift</th><th>Sprache der Erklärung</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Unterweisung durchgeführt von</th><th>Funktion</th><th>Ort und Datum</th><th>Unterschrift</th></tr></thead>
+<tbody><tr><td>Geschäftsführung</td><td></td><td></td><td></td></tr></tbody></table></div>
+</div>
+</section>
+<footer class="pied">
+  <span>Josan Cockpit · Unterweisung Sakra</span>
+  <span>Unterweisung 1.0 · Anwendung 2.0 · September 2026</span>
+</footer>
+</main>
+</body>
+</html>

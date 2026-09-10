@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="Unterweisung für das Profil Fuhrpark in Josan Cockpit: Pflichten, Fristen, Nachweis.">
+<title>Unterweisung Fuhrpark · Josan Cockpit</title>
+<link rel="icon" href="bilder/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body style="--acc:#5B3E7A">
+<nav class="topnav"><div class="topnav-in">
+    <a class="marque" href="index.html">JOSAN COCKPIT</a>
+    <a href="index.html">Alle Unterweisungen</a>
+    <a href="guide-general.html">Handbücher</a>
+  </div></nav>
+<header class="cover"><div class="cover-in">
+  <div class="cover-marque">
+    <img src="bilder/logo.png" alt="Josan-Bahnbetrieb">
+    <span><b>JOSAN</b><i>COCKPIT</i></span>
+  </div>
+  <span class="cover-academy">Unterweisung</span>
+  <h1>Unterweisung <em>Fuhrpark</em></h1>
+  <div class="cover-rule"></div>
+  <p class="claim">Josan Cockpit</p>
+  <p class="sous">Fahrzeuge, Fristen, Führerscheine und Übergaben. Was hier fehlt, fehlt auf der Straße.</p>
+  <div class="cover-meta">
+    <div><span>Unterweisung</span><b>Version 1.0</b></div>
+    <div><span>Anwendung</span><b>Version 2.0</b></div>
+    <div><span>Stand</span><b>10. September 2026</b></div>
+    <div><span>Referenz</span><b>v2-socle · 4a65a72a</b></div>
+  </div>
+  <figure class="cover-shot"><img src="bilder/uwd__fuhrpark__fzliste.webp" alt="Fahrzeuge, Fristen, Führerscheine und Übergaben. Was hier fehlt, fehlt auf der Straße."><figcaption>Die Fahrzeugliste: der Zustand des Parks auf einer Seite.</figcaption></figure>
+</div></header>
+<main class="page">
+<style>
+.uw-tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:16px 0 20px}
+.uw-tel figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px;text-align:center;break-inside:avoid}
+.uw-tel img{width:100%;max-width:230px;height:auto;border-radius:9px;display:inline-block}
+.uw-tel figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:left;line-height:1.45}
+.uw-breit{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:10px;break-inside:avoid}
+.uw-breit img{width:100%;height:auto;border-radius:9px;display:block}
+.uw-breit figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.uw-schritte{counter-reset:uws;list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}
+.uw-schritte li{position:relative;padding-left:40px;break-inside:avoid}
+.uw-schritte li::before{counter-increment:uws;content:counter(uws);position:absolute;left:0;top:0;
+  width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;
+  font-size:14px;display:grid;place-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.uw-schritte li b{display:block}
+.uw-schritte li span{color:var(--muted);font-size:14.5px}
+.uw-fragen{counter-reset:uwf;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+.uw-fragen li{counter-increment:uwf;break-inside:avoid}
+.uw-fragen li b{display:block;margin-bottom:7px}
+.uw-fragen li b::before{content:counter(uwf) ". "}
+.uw-linie{border-bottom:1px dotted var(--line-strong,#c9c2b4);height:19px}
+.uw-linie + .uw-linie{margin-top:4px}
+.uw-nachweis table{width:100%}
+.uw-nachweis td{height:34px}
+.uw-kopf{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:0 0 14px;
+  border-bottom:2px solid var(--acc)}
+.uw-kopf img{height:46px;width:auto}
+.uw-kopf b{font-size:17px;display:block}
+.uw-kopf span{font-size:13px;color:var(--muted)}
+/* Le gabarit colle la liste au paragraphe qui la suit dans un encadre. */
+.bq ul.pts + p,.att ul.pts + p,.ok ul.pts + p,.info ul.pts + p{margin-top:11px}
+/* La couverture d'un profil telephone porte une capture verticale : sans
+   limite elle chasse le pied de couverture sur une deuxieme page. */
+.cover-shot img{max-height:430px;width:auto;margin:0 auto;display:block}
+@media print{
+  .cover-shot img{max-height:105mm}
+  .uw-tel img{max-height:118mm;width:auto;max-width:100%}
+  .uw-tel figure{padding:6px}
+  .uw-breit img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}
+  .uw-fragen li{break-inside:avoid}
+  .uw-nachweis{break-inside:avoid}
+}
+</style><div class="uw-kopf">
+  <img src="bilder/logo.png" alt="Josan GmbH, Josan-Bahnbetrieb">
+  <div><b>Josan GmbH, Josan-Bahnbetrieb</b><span>Unterweisung Fuhrpark · Version 1.0 · Stand 10. September 2026</span></div>
+</div><section class="sec">
+  <div class="sec-h"><span class="n">01</span><h2>Zweck und Geltungsbereich</h2><span class="sub">warum du das hier liest</span></div>
+  <p class="lead">Der Fuhrpark verantwortet Fahrzeuge, die von Menschen auf öffentlichen Straßen bewegt werden. Ein übersehenes Datum ist hier kein Schönheitsfehler, sondern eine Haftungsfrage. Dieses Heft nennt die Pflichten, die daran hängen.</p><div class="tw"><table><thead><tr><th>Punkt</th><th>Regelung</th></tr></thead>
+<tbody><tr><td><b>Für wen</b></td><td>alle Mitarbeiter mit dem Profil Fuhrpark, auch vertretungsweise.</td></tr><tr><td><b>Ab wann</b></td><td>ab dem Tag der Unterschrift, für jede Arbeit, die danach in der App entsteht.</td></tr><tr><td><b>Wie oft</b></td><td>einmal im Jahr, und zusätzlich, wenn sich die App wesentlich ändert.</td></tr><tr><td><b>Nachweis</b></td><td>die Unterschriftenliste am Ende dieses Hefts, dazu die Bestätigung „gelesen &amp; verstanden“ am Schwarzen Brett der App.</td></tr><tr><td><b>Was sie nicht ersetzt</b></td><td>den Arbeitsvertrag, die Sicherheitsunterweisung der Baustelle und die Regeln des Auftraggebers.</td></tr><tr><td><b>Zugehöriges Handbuch</b></td><td>das ausführliche Handbuch deines Profils erklärt jeden Bildschirm. Dieses Heft nennt nur die Pflichten.</td></tr></tbody></table></div><div class="info"><div class="t">Kurz gesagt</div><p>Was in der App steht, gilt. Was nicht in der App steht, hat für die Planung, für die Abrechnung und für den Lohn nie stattgefunden. Deshalb ist jede Meldung, die hier verlangt wird, Teil deiner Arbeit und nicht Verwaltungskram nebenbei.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">02</span><h2>Dein Zugang und dein Gerät</h2><span class="sub">anmelden, geheim halten, melden</span></div>
+  <p>Die App läuft im Browser. Dein Zugang ist persönlich und an deine Rolle gebunden: er öffnet genau die Bildschirme, die zu deiner Aufgabe gehören, und keinen anderen.</p><figure class="uw-breit">
+  <img src="bilder/login__de.webp" alt="Der Anmeldebildschirm. Für das Büro gilt der Reiter **Disposition**." loading="lazy">
+  <figcaption>Der Anmeldebildschirm. Für das Büro gilt der Reiter <b>Disposition</b>.</figcaption></figure><ol class="uw-schritte"><li><b>Adresse öffnen</b><span>die Adresse der App im Browser deines Arbeitsrechners.</span></li><li><b>Reiter Disposition wählen</b><span>der Reiter Mitarbeiter führt in die Ansicht der Baustelle.</span></li><li><b>E-Mail und Passwort eingeben</b><span>dein persönlicher Zugang, niemals ein geteilter Bürozugang.</span></li><li><b>Anmelden</b><span>die App öffnet den Startbildschirm deines Profils.</span></li><li><b>Bildschirm sperren</b><span>wenn du den Platz verlässt. Auf deinem Bildschirm stehen Daten anderer Menschen.</span></li></ol><div class="att"><div class="t">⚠ Dein Zugang ist deine Unterschrift</div><ul class="pts "><li>Gib dein Passwort niemandem, auch keinem Kollegen und keinem Vorgesetzten. Wer sich mit deinem Zugang anmeldet, handelt in deinem Namen.</li><li>Jede Eingabe wird mit deinem Namen und der Uhrzeit protokolliert. Das Protokoll ist einsehbar für die Geschäftsführung, die Teamleitung und den Administrator.</li><li>Sperre den Bildschirm, wenn du den Arbeitsplatz verlässt, und melde dich auf fremden Geräten wieder ab.</li><li>Passwort vergessen: „Passwort vergessen?“ auf dem Anmeldebildschirm, du bekommst eine E-Mail. Frage nie einen Kollegen nach seinem Zugang.</li></ul></div><div class="ok"><div class="t">✓ Zwei Umgebungen, nicht verwechseln</div><p>Neben der echten Anwendung gibt es eine Testumgebung mit erfundenen Daten. Entscheidungen, die dort getroffen werden, erreichen niemanden. Prüfe im Zweifel, in welcher Umgebung du arbeitest, bevor du etwas freigibst.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">03</span><h2>Daten: deine und die der anderen</h2><span class="sub">was gespeichert wird, was du damit nicht tun darfst</span></div>
+  <p>Die App verarbeitet Daten, die zu der Arbeit gehören. Du sollst wissen, welche das sind, und du sollst wissen, was du mit dem, was du siehst, nicht machen darfst.</p><div class="tw"><table><thead><tr><th>Was die App führt</th><th>Wofür</th></tr></thead>
+<tbody><tr><td>Stammdaten, Funktion, Qualifikationen, Sprache</td><td>Planung der Einsätze, Prüfung der Nachweise.</td></tr><tr><td>geplante Schichten, Antworten, Ist-Zeiten</td><td>Planung, Nachweis der Leistung, Lohn.</td></tr><tr><td>Anträge und ihre Bearbeitung</td><td>Urlaub, Krankmeldung, Vorschuss, Kraftstoff, Tausch.</td></tr><tr><td>hochgeladene Dateien</td><td>Leistungsnachweise, Tankbelege, Bescheinigungen, Dokumente.</td></tr><tr><td>Nachrichten und Lesebestätigungen</td><td>Nachweis, dass eine Anweisung angekommen ist.</td></tr><tr><td>Protokoll aller Entscheidungen</td><td>wer hat was wann getan.</td></tr><tr><td>Fahrzeuge, Zulassung, Versicherung, Kosten</td><td>Betrieb und Kostenrechnung.</td></tr><tr><td>Führerscheine der Mitarbeiter und ihre Prüfung</td><td>Nachweis der Halterpflichten.</td></tr><tr><td>Übergabe-Protokolle mit Zustand und Kilometerstand</td><td>Klärung von Schäden.</td></tr><tr><td>Ereignisse: Panne, Unfall, Wartung</td><td>Instandhaltung und Versicherung.</td></tr></tbody></table></div><div class="att"><div class="t">⚠ Was niemand tun darf</div><ul class="pts non"><li>Bildschirmfotos weitergeben, auf denen Namen, Telefonnummern, Adressen oder Daten von Kollegen, Kunden oder Baustellen stehen.</li><li>Angaben aus der App in private Gruppen stellen, egal in welchem Messenger.</li><li>Unterlagen anderer Menschen anfordern, kopieren oder weiterreichen, wenn die eigene Aufgabe sie nicht braucht.</li><li>Daten aus der App für etwas anderes benutzen als für die Arbeit, für die sie erhoben wurden.</li></ul></div><div class="bq"><div class="t">Dein Profil sieht mehr als andere</div><ul class="pts "><li>Du siehst Führerscheindaten, also amtliche Dokumente einzelner Mitarbeiter.</li><li>Du siehst Unfälle und Schäden, die einer Person zugerechnet werden können.</li></ul><p>Wer mehr sieht, schuldet mehr Verschwiegenheit. Sieh nur an, was deine Aufgabe braucht, und sprich außerhalb des Betriebs über nichts davon.</p></div><div class="info"><div class="t">Deine eigenen Rechte</div><p>Du kannst Auskunft über die zu dir gespeicherten Daten verlangen und Falsches berichtigen lassen. Wende dich dafür an die Verwaltung. </p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">04</span><h2>Fahrzeuge und Fristen</h2><span class="sub">ein abgelaufenes Datum ist ein Fahrverbot</span></div>
+  <p class="lead">Hauptuntersuchung, Wartung, Versicherung: jedes dieser Daten hat einen Tag, an dem es endet. Danach darf das Fahrzeug entweder nicht mehr fahren oder es fährt ohne Schutz.</p>
+<figure class="uw-breit">
+  <img src="bilder/uwd__fuhrpark__fzliste.webp" alt="Fahrzeugliste mit Zustand und Fristen." loading="lazy">
+  <figcaption>Fahrzeugliste mit Zustand und Fristen.</figcaption></figure>
+<ul class="pts "><li>Sieh die Fristen wöchentlich durch und plane Termine, solange noch Zeit ist. Eine Werkstatt hat selten am selben Tag frei.</li><li>Ist ein Datum abgelaufen, nimm das Fahrzeug aus der Planung und sage der Einsatzleitung Bescheid. Ein Fahrzeug, das nicht fahren darf, darf auch nicht eingeplant werden.</li><li>Trage jede Wartung mit Datum, Werkstatt und Kilometerstand ein, damit die nächste Frist auf einer Tatsache beruht.</li></ul>
+<figure class="uw-breit">
+  <img src="bilder/uwd__fuhrpark__fzwartung.webp" alt="TÜV und Wartung: die Termine, die niemand vergessen darf." loading="lazy">
+  <figcaption>TÜV und Wartung: die Termine, die niemand vergessen darf.</figcaption></figure>
+<div class="att"><div class="t">⚠ Frist</div><p>Fristen wöchentlich prüfen, Termin spätestens vier Wochen vor Ablauf vereinbaren.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">05</span><h2>Führerscheine</h2><span class="sub">eine Pflicht des Halters, keine Formsache</span></div>
+  <p>Der Betrieb überlässt Fahrzeuge nur Menschen, die eine gültige Fahrerlaubnis haben. Wer das nicht prüft, haftet mit, wenn etwas passiert.</p>
+<figure class="uw-breit">
+  <img src="bilder/uwd__fuhrpark__fzfuehrerschein.webp" alt="Führerscheine: wer welche Klasse hat, und wann zuletzt geprüft wurde." loading="lazy">
+  <figcaption>Führerscheine: wer welche Klasse hat, und wann zuletzt geprüft wurde.</figcaption></figure>
+<ul class="pts "><li>Prüfe den Führerschein im Original, bevor jemand zum ersten Mal ein Fahrzeug bekommt, und danach in regelmäßigem Abstand.</li><li>Halte jede Prüfung mit Datum fest. Eine Prüfung, die nicht dokumentiert ist, gilt als nicht erfolgt.</li><li>Achte auf Klasse und Befristung, nicht nur auf das Vorhandensein einer Karte.</li><li>Wird ein Führerschein entzogen oder abgegeben, wird das Fahrzeug sofort entzogen, und die Einsatzleitung erfährt es am selben Tag.</li></ul>
+<div class="att"><div class="t">⚠ Im Zweifel fährt niemand</div><p>Solange eine Fahrerlaubnis nicht nachgewiesen ist, wird kein Fahrzeug übergeben. Das ist keine Härte gegen den Mitarbeiter, sondern der Schutz aller Beteiligten.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">06</span><h2>Übergabe und Rückgabe</h2><span class="sub">das Protokoll entscheidet später, wer den Schaden trägt</span></div>
+  <figure class="uw-breit">
+  <img src="bilder/uwd__fuhrpark__fzprotokoll.webp" alt="Übergabe-Protokolle mit Zustand und Kilometerstand." loading="lazy">
+  <figcaption>Übergabe-Protokolle mit Zustand und Kilometerstand.</figcaption></figure>
+<ul class="pts "><li>Nimm bei jeder Übergabe und jeder Rückgabe ein Protokoll auf, mit Kilometerstand, Zustand und Fotos vorhandener Schäden.</li><li>Ohne Protokoll gibt es später nur zwei Erinnerungen und keinen Beweis.</li><li>Prüfe bei der Rückgabe gegen das letzte Protokoll, nicht gegen dein Gedächtnis.</li><li>Ein neuer Schaden wird als Ereignis erfasst, mit Datum und Beschreibung, bevor über Verantwortung gesprochen wird.</li></ul>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">07</span><h2>Ereignisse, Versicherung, Kosten</h2><span class="sub">melden, bevor es teuer wird</span></div>
+  <ul class="pts "><li>Unfälle meldest du der Versicherung unverzüglich, und du hältst den Vorgang in der Anwendung fest.</li><li>Pannen und Reparaturen gehören als Ereignis erfasst, auch die kleinen. Sie erklären später, warum ein Fahrzeug teuer ist.</li><li>Kosten trägst du zeitnah ein, damit die Statistik einer Baustelle nicht zwei Monate später einbricht.</li><li>Ein Fahrzeug, das ohne Erklärung viel verbraucht, meldest du dem Kraftstoff-Bereich, damit beide Seiten dieselbe Sache anschauen.</li></ul>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">08</span><h2>Was nicht dein Teil ist</h2><span class="sub">die Grenze deines Profils</span></div>
+  <p>Jedes Profil hat seinen Teil. Was hier steht, gehört einem anderen, und wer es trotzdem tut, erzeugt zwei Wahrheiten in derselben App.</p><ul class="pts non"><li>Kraftstoff-Beträge freigeben oder Tankbelege bewerten.</li><li>Einsätze planen oder Fahrer zuweisen. Du sagst, welches Fahrzeug verfügbar ist, die Einsatzleitung plant.</li><li>Ein Fahrzeug trotz abgelaufener Frist freigeben, auch nicht für eine einzige Fahrt.</li><li>Über die Schuld an einem Schaden entscheiden, bevor der Vorgang aufgenommen ist.</li><li>Führerscheindaten für etwas anderes verwenden als für die Prüfung der Fahrberechtigung.</li></ul><div class="ok"><div class="t">✓ Wenn du etwas brauchst, das dir nicht gehört</div><p>Frage die zuständige Stelle über die Mitteilungen, statt es selbst zu ändern. Die Antwort dauert Minuten, ein doppelter Eintrag kostet Tage.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">09</span><h2>Reden, fragen, melden</h2><span class="sub">der kurze Weg ist der richtige</span></div>
+  <div class="tw"><table><thead><tr><th>Anliegen</th><th>Wohin</th></tr></thead>
+<tbody><tr><td>Unfall, Gefahr, Sperrung, akute Störung</td><td>sofort telefonisch, danach schriftlich in der App.</td></tr><tr><td>Frage zu einer Schicht, einem Treffpunkt, einem Team</td><td>Chat der Baustelle.</td></tr><tr><td>Frage zu Stunden, Urlaubsstand oder Lohn</td><td>Mitteilungen an die Lohnbuchhaltung.</td></tr><tr><td>Persönliches Anliegen</td><td>Antrag „Gespräch“.</td></tr><tr><td>Etwas, wofür es keinen Knopf gibt</td><td>Antrag „Sonstiger Antrag“, damit es nicht mündlich verloren geht.</td></tr><tr><td>Fahrzeug fällt aus</td><td>Einsatzleitung, sofort, mit Datum und voraussichtlicher Dauer.</td></tr><tr><td>Führerschein fehlt oder ist entzogen</td><td>Einsatzleitung und Verwaltung, am selben Tag.</td></tr><tr><td>Unfall mit Personenschaden</td><td>sofort telefonisch an die Geschäftsführung, danach schriftlich.</td></tr><tr><td>Auffälliger Verbrauch</td><td>Kraftstoff-Bereich.</td></tr></tbody></table></div><div class="ok"><div class="t">✓ Aushänge und Lesebestätigung</div><p>Am Schwarzen Brett stehen Ankündigungen und Unterweisungen. Verlangt ein Aushang eine Lesebestätigung, erscheint ein Hinweis, bis du auf <b>„gelesen &amp; verstanden ✓“</b> getippt hast. Diese Bestätigung ist datiert und gilt als Nachweis, genau wie eine Unterschrift auf Papier.</p></div><div class="info"><div class="t">Frist</div><p>Lesebestätigung: Lesebestätigung noch am Tag, an dem der Aushang erscheint.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">10</span><h2>Verantwortung für die Bewertung anderer</h2><span class="sub">eine Note ist eine Entscheidung, kein Nebenprodukt</span></div>
+  <p>Dein Profil entscheidet über die Arbeit anderer: du gibst frei, du lehnst ab, du benennst. Diese Entscheidungen wirken auf die Zuverlässigkeits-Kennzahl eines Menschen, die bei 100 beginnt. Sie steht hier offen, weil man nur verantworten kann, was man kennt.</p><div class="tw"><table><thead><tr><th>Ereignis</th><th>Wirkung auf die Kennzahl des Mitarbeiters</th></tr></thead>
+<tbody><tr><td>Startwert</td><td><b>100</b></td></tr><tr><td>Leistungsnachweis verspätet</td><td>−3</td></tr><tr><td>Leistungsnachweis abgelehnt</td><td>−3</td></tr><tr><td>Tankbeleg fehlt</td><td>−2</td></tr><tr><td>Dokument verspätet</td><td>−2</td></tr><tr><td>Stellungnahme, bei der die Schuldfrage gegen den Mitarbeiter entschieden wurde</td><td>−5</td></tr><tr><td>Pünktlichkeit: pünktlich oder früher</td><td>+1</td></tr><tr><td>Pünktlichkeit: bis 5 Minuten später</td><td>0, das ist Toleranz</td></tr><tr><td>Pünktlichkeit: bis 15 Minuten später</td><td>−2</td></tr><tr><td>Pünktlichkeit: mehr als 15 Minuten später</td><td>−5</td></tr></tbody></table></div><div class="att"><div class="t">⚠ Drei Regeln, die für dich gelten</div><ul class="pts "><li><b>Jede Ablehnung nennt ihren Grund.</b> Ein abgelehnter Nachweis, ein abgelehnter Antrag, eine abgelehnte Zeit: der Mensch gegenüber muss lesen können, was er ändern soll. Ein Nein ohne Grund ist im Betrieb keine Entscheidung, sondern ein Hindernis.</li><li><b>Jemanden zu nennen ist keine Verurteilung.</b> Eine Stellungnahme, die einen Namen trägt, senkt keine Kennzahl. Erst wenn ein Verantwortlicher die Schuldfrage ausdrücklich entscheidet, entsteht ein Abzug. Die Entscheidung ist umkehrbar, und dann fällt der Abzug weg.</li><li><b>Nichts wird still gebucht.</b> Auch eine gemessene Verspätung ist nur ein Vorschlag, bis ein Mensch ihn annimmt. Nimm ihn nicht an, ohne den Fall zu kennen.</li></ul></div><div class="ok"><div class="t">✓ Was der Mitarbeiter sieht</div><p>Er sieht seine Kennzahl nicht, und er sieht keine Beträge, nur Netto-Stunden. Er sieht aber alles, was du ihm schreibst: Ablehnungsgründe, Nachfragen, Aufforderungen. Schreibe deshalb so, dass es ohne dich verständlich ist.</p></div><div class="info"><div class="t">Der Betrieb kann das Barem ändern</div><p>Die Werte oben sind einstellbar. Eine Änderung gilt nur für die Zukunft: bereits eingetragene Ereignisse behalten ihren Wert, damit niemandes Vergangenheit nachträglich umgeschrieben wird.</p></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">11</span><h2>Fristen auf einen Blick</h2><span class="sub">die Seite zum Aufhängen</span></div>
+  <div class="tw"><table><thead><tr><th>Was</th><th>Bis wann</th></tr></thead>
+<tbody><tr><td>Fristen der Fahrzeuge prüfen</td><td>wöchentlich</td></tr><tr><td>Werkstatttermin vereinbaren</td><td>spätestens vier Wochen vor Ablauf</td></tr><tr><td>Führerschein prüfen</td><td>vor der ersten Übergabe, danach regelmäßig, jede Prüfung dokumentiert</td></tr><tr><td>Übergabe-Protokoll aufnehmen</td><td>bei jeder Übergabe und jeder Rückgabe</td></tr><tr><td>Unfall melden</td><td>unverzüglich</td></tr><tr><td>Kosten eintragen</td><td>im Monat des Anfalls</td></tr><tr><td>Aushang bestätigen</td><td>noch am Tag, an dem er erscheint</td></tr></tbody></table></div><div class="ok"><div class="t">✓ Dein täglicher Blick</div><ul class="check"><li>Läuft in den nächsten vier Wochen eine Frist ab?</li><li>Ist ein Fahrzeug eingeplant, das nicht fahren darf?</li><li>Fehlt zu einer Übergabe von gestern das Protokoll?</li><li>Ist ein Ereignis gemeldet worden, das noch niemand erfasst hat?</li><li>Steht eine Führerscheinprüfung an?</li></ul></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">12</span><h2>Verständnisfragen</h2><span class="sub">bitte vor der Unterschrift beantworten</span></div>
+  <p>Zehn kurze Fragen. Sie werden nicht benotet, sie zeigen nur, ob etwas unklar geblieben ist. Wer eine Frage nicht beantworten kann, fragt nach, dafür ist die Unterweisung da.</p><ol class="uw-fragen"><li><b>Was tust du, wenn die Hauptuntersuchung eines eingeplanten Fahrzeugs abgelaufen ist?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Warum genügt es nicht, den Führerschein einmal gesehen zu haben?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Was gehört in ein Übergabe-Protokoll?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Ein Mitarbeiter gibt ein Fahrzeug mit einem neuen Kratzer zurück. Wie gehst du vor?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Wem meldest du den Entzug einer Fahrerlaubnis, und wie schnell?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Warum werden auch kleine Reparaturen als Ereignis erfasst?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Welche Entscheidungen gehören zum Kraftstoff-Bereich und nicht zu dir?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Wann darf ein Fahrzeug trotz abgelaufener Frist eine einzige Fahrt machen?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Wofür darfst du Führerscheindaten verwenden, und wofür nicht?</b><div class="uw-linie"></div><div class="uw-linie"></div></li><li><b>Was meldest du der Einsatzleitung, wenn ein Fahrzeug ausfällt?</b><div class="uw-linie"></div><div class="uw-linie"></div></li></ol>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">13</span><h2>Unterweisungsnachweis</h2><span class="sub">Kenntnisnahme und Unterschrift</span></div>
+  <p>Mit meiner Unterschrift bestätige ich, dass ich diese Unterweisung erhalten habe, dass sie mir in einer Sprache erklärt wurde, die ich verstehe, dass ich Gelegenheit hatte, Fragen zu stellen, und dass ich die genannten Pflichten und Fristen einhalte.</p><div class="uw-nachweis">
+  <div class="tw"><table>
+    <thead><tr><th style="width:34%">Name in Druckbuchstaben</th><th style="width:16%">Datum</th>
+      <th style="width:28%">Unterschrift</th><th>Sprache der Erklärung</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Unterweisung durchgeführt von</th><th>Funktion</th><th>Ort und Datum</th><th>Unterschrift</th></tr></thead>
+<tbody><tr><td>Geschäftsführung</td><td></td><td></td><td></td></tr></tbody></table></div>
+</div>
+</section>
+<footer class="pied">
+  <span>Josan Cockpit · Unterweisung Fuhrpark</span>
+  <span>Unterweisung 1.0 · Anwendung 2.0 · September 2026</span>
+</footer>
+</main>
+</body>
+</html>

@@ -288,7 +288,15 @@ function portail() {
     sec(5, "Autres langues", "l'application parle six langues, les notices suivent",
       p("Une notice existe aussi dans la langue de l'application. Le contenu est identique, les captures sont prises dans la langue concernée : le texte nomme les choses exactement comme l'écran les nomme.") +
       `<div class="portail">${cartesEditions}</div>`),
-    sec(6, "Structure d'une notice", "identique pour tous les profils",
+    sec(6, "Unterweisungen", "les consignes qui se signent, une par profil, en allemand",
+      p("À côté des notices, quatorze **Unterweisungen** disent ce qu'un profil doit faire, dans quel délai, et ce qu'un manquement coûte. Elles se terminent par dix questions de compréhension et une feuille de signatures. Elles sont en allemand, avec les écrans allemands, et se reconstruisent par `node scripts/handbuch/unterweisung.mjs`.") +
+      `<div class="portail"><div class="tuile-g" style="--acc:#3C6598">
+        <span class="ic">✍️</span>
+        <a href="unterweisungen.html" class="titre"><b>Unterweisungen je Profil</b></a>
+        <p>${t("Quatorze consignes signées : pflichten, fristen, Verständnisfragen, Unterweisungsnachweis.")}</p>
+        <span class="liens"><a href="unterweisungen.html">Sommaire</a><a href="pdf/unterweisungen.pdf">PDF</a></span>
+      </div></div>`),
+    sec(7, "Structure d'une notice", "identique pour tous les profils",
       tableau(["Section", "Contenu"], [
         ["**Index par tâche**", "renvoi direct vers la section correspondant à un geste."],
         ["**Prise en main**", "écrans utilisés, contrôles quotidiens, cinq règles, blocages courants."],

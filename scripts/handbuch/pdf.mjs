@@ -23,6 +23,14 @@ const CHROMES = [
 const CHROME = process.env.CHROME_PATH || CHROMES.find((c) => existsSync(c));
 if (!CHROME) { console.error("Chrome introuvable — renseignez CHROME_PATH."); process.exit(1); }
 
+// Largeur de re-encodage. Les notices sont prises en 2400 px : 1100 suffit
+// sur une page A4. Les captures de telephone font 1075 px de large mais
+// 2250 de haut, elles passaient donc SOUS le seuil et partaient entieres :
+// un document a 9 Mo. `JOSAN_PDF_BREITE` permet de les ramener a la taille
+// reelle d'impression sans toucher aux seize notices.
+const LARGE_MAX = +process.env.JOSAN_PDF_BREITE || 1100;
+const QUALITE = +process.env.JOSAN_PDF_QUALITAET || 0.74;
+
 const filtre = process.argv[2];
 const pages = readdirSync(HTML).filter((f) => f.endsWith(".html") && (!filtre || f.startsWith(filtre)));
 
@@ -83,7 +91,7 @@ for (const f of pages) {
     }
     await Promise.all([...document.images].filter((i) => !i.complete)
       .map((i) => new Promise((r2) => { i.onload = i.onerror = r2; })));
-  }, 1100, 0.74, { timeout: 300000 });
+  }, LARGE_MAX, QUALITE, { timeout: 300000 });
   const { acc, fond, titre } = await p.evaluate(() => {
     const cs = getComputedStyle(document.body);
     // teinte réellement calculée (color-mix) : on la relit sur un témoin

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="Vierzehn Unterweisungen, eine je Profil, mit Fristen, Verständnisfragen und Unterschriftenliste.">
+<title>Unterweisungen · Josan Cockpit</title>
+<link rel="icon" href="bilder/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<nav class="topnav"><div class="topnav-in">
+    <a class="marque" href="index.html">JOSAN COCKPIT</a>
+    <a href="index.html">Alle Unterweisungen</a>
+    <a href="guide-general.html">Handbücher</a>
+  </div></nav>
+<header class="cover"><div class="cover-in">
+  <div class="cover-marque">
+    <img src="bilder/logo.png" alt="Josan-Bahnbetrieb">
+    <span><b>JOSAN</b><i>COCKPIT</i></span>
+  </div>
+  <span class="cover-academy">Unterweisungen</span>
+  <h1>Unterweisungen <em>je Profil</em></h1>
+  <div class="cover-rule"></div>
+  <p class="claim">Josan Cockpit</p>
+  <p class="sous">Vierzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis.</p>
+  <div class="cover-meta">
+    <div><span>Unterweisung</span><b>Version 1.0</b></div>
+    <div><span>Anwendung</span><b>Version 2.0</b></div>
+    <div><span>Stand</span><b>10. September 2026</b></div>
+    <div><span>Referenz</span><b>v2-socle · 4a65a72a</b></div>
+  </div>
+  <figure class="cover-shot"><img src="bilder/uw__login.webp" alt="Vierzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis."><figcaption>Ein Zugang, vierzehn Verantwortungen.</figcaption></figure>
+</div></header>
+<main class="page">
+<style>
+.uw-tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:16px 0 20px}
+.uw-tel figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px;text-align:center;break-inside:avoid}
+.uw-tel img{width:100%;max-width:230px;height:auto;border-radius:9px;display:inline-block}
+.uw-tel figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:left;line-height:1.45}
+.uw-breit{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:10px;break-inside:avoid}
+.uw-breit img{width:100%;height:auto;border-radius:9px;display:block}
+.uw-breit figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.uw-schritte{counter-reset:uws;list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}
+.uw-schritte li{position:relative;padding-left:40px;break-inside:avoid}
+.uw-schritte li::before{counter-increment:uws;content:counter(uws);position:absolute;left:0;top:0;
+  width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;
+  font-size:14px;display:grid;place-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.uw-schritte li b{display:block}
+.uw-schritte li span{color:var(--muted);font-size:14.5px}
+.uw-fragen{counter-reset:uwf;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+.uw-fragen li{counter-increment:uwf;break-inside:avoid}
+.uw-fragen li b{display:block;margin-bottom:7px}
+.uw-fragen li b::before{content:counter(uwf) ". "}
+.uw-linie{border-bottom:1px dotted var(--line-strong,#c9c2b4);height:19px}
+.uw-linie + .uw-linie{margin-top:4px}
+.uw-nachweis table{width:100%}
+.uw-nachweis td{height:34px}
+.uw-kopf{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:0 0 14px;
+  border-bottom:2px solid var(--acc)}
+.uw-kopf img{height:46px;width:auto}
+.uw-kopf b{font-size:17px;display:block}
+.uw-kopf span{font-size:13px;color:var(--muted)}
+/* Le gabarit colle la liste au paragraphe qui la suit dans un encadre. */
+.bq ul.pts + p,.att ul.pts + p,.ok ul.pts + p,.info ul.pts + p{margin-top:11px}
+/* La couverture d'un profil telephone porte une capture verticale : sans
+   limite elle chasse le pied de couverture sur une deuxieme page. */
+.cover-shot img{max-height:430px;width:auto;margin:0 auto;display:block}
+@media print{
+  .cover-shot img{max-height:105mm}
+  .uw-tel img{max-height:118mm;width:auto;max-width:100%}
+  .uw-tel figure{padding:6px}
+  .uw-breit img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}
+  .uw-fragen li{break-inside:avoid}
+  .uw-nachweis{break-inside:avoid}
+}
+</style><section class="sec">
+  <div class="sec-h"><span class="n">01</span><h2>Wozu diese Hefte</h2><span class="sub">und wie sie sich von den Handbüchern unterscheiden</span></div>
+  <p>Ein <b>Handbuch</b> erklärt, was die App kann. Eine <b>Unterweisung</b> sagt, was ein Mensch tun muss, bis wann, und was passiert, wenn es ausbleibt. Sie wird unterschrieben, sie wird datiert, sie wird einmal im Jahr wiederholt.</p><div class="tw"><table><thead><tr><th>Teil</th><th>Inhalt</th></tr></thead>
+<tbody><tr><td><b>Zweck und Geltungsbereich</b></td><td>für wen das Heft gilt, ab wann, wie oft es wiederholt wird.</td></tr><tr><td><b>Zugang und Gerät</b></td><td>Anmeldung, Passwort, Verlust des Geräts.</td></tr><tr><td><b>Daten</b></td><td>was die App speichert, was damit nicht getan werden darf.</td></tr><tr><td><b>Pflichten des Profils</b></td><td>die Handgriffe, die dieses Profil schuldet, mit Bildschirmen und Fristen.</td></tr><tr><td><b>Grenzen</b></td><td>was einem anderen Profil gehört.</td></tr><tr><td><b>Meldewege</b></td><td>wohin ein Anliegen geht, und wann telefoniert wird.</td></tr><tr><td><b>Verantwortung</b></td><td>die Zuverlässigkeit, offen erklärt, mit dem Barem des Betriebs.</td></tr><tr><td><b>Fristen</b></td><td>eine Seite, zum Aufhängen.</td></tr><tr><td><b>Verständnisfragen</b></td><td>zehn Fragen vor der Unterschrift.</td></tr><tr><td><b>Unterweisungsnachweis</b></td><td>die Unterschriftenliste.</td></tr></tbody></table></div>
+</section>
+<section class="sec">
+  <div class="sec-h"><span class="n">02</span><h2>Die vierzehn Hefte</h2><span class="sub">ein Heft je Profil</span></div>
+  <div class="portail"><div class="tuile-g" style="--acc:#3C6598">
+    <span class="ic">👷</span>
+    <a href="unterweisung-mitarbeiter.html" class="titre"><b>Mitarbeiter</b></a>
+    <p>Josan Cockpit ist das Arbeitsmittel, mit dem die Einsatzleitung dich erreicht, und mit dem du meldest, was du gearbeitet hast. Dieses Heft sagt dir, was du damit tun musst, bis wann, und was passiert, wenn eine Meldung ausbleibt.</p>
+    <span class="liens"><a href="unterweisung-mitarbeiter.html">Unterweisung</a><a href="pdf/unterweisung-mitarbeiter.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#B0893C">
+    <span class="ic">⭐</span>
+    <a href="unterweisung-sakra.html" class="titre"><b>Sakra</b></a>
+    <p>Als Sakra einer Schicht trägst du den Leistungsnachweis. Ohne ihn kann die Baustelle nicht abgerechnet werden, auch dann nicht, wenn jede Stunde gearbeitet und jede Stunde bestätigt wurde. Dieses Heft sagt dir, was dazu gehört.</p>
+    <span class="liens"><a href="unterweisung-sakra.html">Unterweisung</a><a href="pdf/unterweisung-sakra.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#2E6B5E">
+    <span class="ic">🧭</span>
+    <a href="unterweisung-einsatzleiter.html" class="titre"><b>Einsatzleitung</b></a>
+    <p>Die Einsatzleitung entscheidet, wer wann wohin fährt. Jede Zeile im Wochenplan wird für einen Menschen zu einem Arbeitstag, für den Kunden zu einer Leistung und für die Buchhaltung zu einer Stunde. Dieses Heft nennt die Pflichten, die daran hängen.</p>
+    <span class="liens"><a href="unterweisung-einsatzleiter.html">Unterweisung</a><a href="pdf/unterweisung-einsatzleiter.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#A2622F">
+    <span class="ic">🎯</span>
+    <a href="unterweisung-teamleiter.html" class="titre"><b>Teamleiter</b></a>
+    <p>Der Teamleiter sorgt dafür, dass in jeder Abteilung die Arbeit vorankommt: er setzt Ziele, verteilt Aufgaben, sieht nach, was hängt, und holt zurück, was liegen bleibt. Dieses Heft nennt die Pflichten, die an dieser Übersicht hängen.</p>
+    <span class="liens"><a href="unterweisung-teamleiter.html">Unterweisung</a><a href="pdf/unterweisung-teamleiter.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#7A2F3E">
+    <span class="ic">💼</span>
+    <a href="unterweisung-chefin.html" class="titre"><b>Geschäftsführung</b></a>
+    <p>Die Geschäftsführung sieht in dieser Anwendung alles: jede Zahl, jede Entscheidung, jeden Menschen. Wer alles sieht, trägt zwei Pflichten zugleich, die Pflicht zu entscheiden und die Pflicht zu schweigen. Dieses Heft nennt beide.</p>
+    <span class="liens"><a href="unterweisung-chefin.html">Unterweisung</a><a href="pdf/unterweisung-chefin.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#3A4A5E">
+    <span class="ic">👑</span>
+    <a href="unterweisung-master.html" class="titre"><b>Administrator</b></a>
+    <p>Der Administrator hält die Anwendung selbst in Ordnung: Zugänge, Rollen, Stammdaten, Protokoll, Speicher, Zustand des Systems. Fast alles, was hier getan wird, wirkt auf alle anderen gleichzeitig. Dieses Heft nennt die Vorsichtsregeln, die daran hängen.</p>
+    <span class="liens"><a href="unterweisung-master.html">Unterweisung</a><a href="pdf/unterweisung-master.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#B06A22">
+    <span class="ic">⛽</span>
+    <a href="unterweisung-kraftstoff.html" class="titre"><b>Kraftstoff</b></a>
+    <p>Im Kraftstoff-Bereich wird über Geld entschieden, das ein Mitarbeiter vorher bekommt und hinterher belegen muss. Jede Freigabe ist eine Zahlung, jeder fehlende Beleg eine offene Forderung. Dieses Heft nennt die Pflichten, die daran hängen.</p>
+    <span class="liens"><a href="unterweisung-kraftstoff.html">Unterweisung</a><a href="pdf/unterweisung-kraftstoff.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#5B3E7A">
+    <span class="ic">🚐</span>
+    <a href="unterweisung-fuhrpark.html" class="titre"><b>Fuhrpark</b></a>
+    <p>Der Fuhrpark verantwortet Fahrzeuge, die von Menschen auf öffentlichen Straßen bewegt werden. Ein übersehenes Datum ist hier kein Schönheitsfehler, sondern eine Haftungsfrage. Dieses Heft nennt die Pflichten, die daran hängen.</p>
+    <span class="liens"><a href="unterweisung-fuhrpark.html">Unterweisung</a><a href="pdf/unterweisung-fuhrpark.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#6E7B33">
+    <span class="ic">📦</span>
+    <a href="unterweisung-material.html" class="titre"><b>Materialwirtschaft</b></a>
+    <p>Die Materialwirtschaft sorgt dafür, dass auf jeder Baustelle liegt, was gebraucht wird, und dass jedes Teil einen Namen trägt, solange es unterwegs ist. Dieses Heft nennt die Pflichten, die daran hängen.</p>
+    <span class="liens"><a href="unterweisung-material.html">Unterweisung</a><a href="pdf/unterweisung-material.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#3E7A4C">
+    <span class="ic">✅</span>
+    <a href="unterweisung-lnb.html" class="titre"><b>LN-Management</b></a>
+    <p>Das LN-Management entscheidet, ob eine geleistete Arbeit auch eine abrechenbare Arbeit ist. Jede Baustelle braucht ihren Leistungsnachweis und ihre Rechnung. Fehlt der Nachweis, hat der Betrieb gearbeitet und wird nicht bezahlt.</p>
+    <span class="liens"><a href="unterweisung-lnb.html">Unterweisung</a><a href="pdf/unterweisung-lnb.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#9A4E6B">
+    <span class="ic">🗂️</span>
+    <a href="unterweisung-verwaltung.html" class="titre"><b>Verwaltung</b></a>
+    <p>Die Verwaltung führt die Unterlagen der Menschen: Scheine, Schulungen, Urlaub, Gesundheitsnachweise, Schutzkleidung. Kaum ein anderes Profil arbeitet so nah an Daten, die besonders geschützt sind, und kaum eines hält so viele Fristen, von denen Einsätze abhängen.</p>
+    <span class="liens"><a href="unterweisung-verwaltung.html">Unterweisung</a><a href="pdf/unterweisung-verwaltung.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#2F6B7A">
+    <span class="ic">💶</span>
+    <a href="unterweisung-lohn.html" class="titre"><b>Lohnbuchhaltung</b></a>
+    <p>Die Lohnbuchhaltung verwandelt Stunden in Geld. Was hier eingetragen wird, steht am Monatsende auf der Abrechnung eines Menschen und in der Meldung an das Finanzamt. Fehler treffen hier zuerst den Einzelnen, dann den Betrieb.</p>
+    <span class="liens"><a href="unterweisung-lohn.html">Unterweisung</a><a href="pdf/unterweisung-lohn.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#7A4E2E">
+    <span class="ic">📊</span>
+    <a href="unterweisung-statistiker.html" class="titre"><b>Statistiker</b></a>
+    <p>Der Statistiker sagt dem Haus, welche Baustelle trägt und welche zusetzt. Seine Zahlen werden zu Entscheidungen über Aufträge und Menschen, deshalb hängt an jeder Zuordnung mehr als eine Zeile.</p>
+    <span class="liens"><a href="unterweisung-statistiker.html">Unterweisung</a><a href="pdf/unterweisung-statistiker.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#4A5B8C">
+    <span class="ic">📁</span>
+    <a href="unterweisung-projektmanager.html" class="titre"><b>Projektmanager</b></a>
+    <p>Der Projektmanager führt die Aufträge und ihre Nachträge. Eine zusätzliche Leistung, die nur mündlich vereinbart wurde, wird nicht bezahlt. Dieses Heft nennt die Pflichten, die daran hängen.</p>
+    <span class="liens"><a href="unterweisung-projektmanager.html">Unterweisung</a><a href="pdf/unterweisung-projektmanager.pdf">PDF</a></span>
+  </div></div>
+</section>
+<footer class="pied">
+  <span>Josan Cockpit · Unterweisungen</span>
+  <span>Unterweisung 1.0 · Anwendung 2.0 · September 2026</span>
+</footer>
+</main>
+</body>
+</html>
