@@ -300,10 +300,13 @@ const LEER = {
   // catalogue à chaque ouverture. Une version persistée distingue le premier
   // semis des choix ultérieurs de la Verwaltung (renommer/supprimer inclus).
   dokumentTypenStandardVersion: 0,
+  // 10.09.2026 — la fusion des doublons du catalogue s'est jouée une fois.
+  dokumentTypenDublettenVersion: 0,
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 
 const DOKUMENT_TYPEN_STANDARD_VERSION = 2;
+const DOKUMENT_TYPEN_DUBLETTEN_VERSION = 1;
 export const DOKUMENT_TYPEN_STANDARD = [
   { name: "Psychologische Untersuchung", kategorie: "medizinisch" },
   { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" },
@@ -1081,6 +1084,67 @@ const kv = {
       dokumentTypenStandardVersion: DOKUMENT_TYPEN_STANDARD_VERSION });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { angelegt };
+  },
+
+  // ---------- 10.09.2026 · LES DOUBLONS DU CATALOGUE ----------
+  //  Constaté en production (lu en lecture seule, par le miroir staging) : les
+  //  quatre types standard existaient DEUX fois, deux identifiants par nom —
+  //  huit cartes « 📄 » par Mitarbeiter au lieu de quatre, un document saisi
+  //  sur l'une des deux cartes invisible depuis l'autre, un verrou de Freigabe
+  //  et un « Wer ist nicht planbar » qui regardaient chaque exemplaire
+  //  séparément. Décision de Wilfrid (10.09.2026) : fusionner, et
+  //  « Aufenthaltstitel und Arbeitserlaubnis » reste NON Pflicht. La règle
+  //  générale qui la porte : un type fusionné n'est Pflicht que si TOUS ses
+  //  exemplaires l'étaient.
+  //  Ce qui survit : l'exemplaire qui porte le plus de documents (à égalité,
+  //  le premier du catalogue). Les documents des autres exemplaires sont
+  //  rattachés au survivant (`typIdAlt` garde l'origine) ; les exemplaires
+  //  retirés vont à la corbeille des types, jamais effacés (chemin de retour).
+  //  Joué UNE fois (`dokumentTypenDublettenVersion`), tracé au Verlauf.
+  async dokumentTypenDublettenZusammenfuehren() {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    if (+S.dokumentTypenDublettenVersion >= DOKUMENT_TYPEN_DUBLETTEN_VERSION) return { zusammengefuehrt: 0, fusionen: [] };
+    const typen = (S.dokumentTypen || []).filter((t) => t && !t.deletedAt);
+    const maDoks = Array.isArray(S.maDokumente) ? S.maDokumente : [];
+    const schluessel = (t) => clean(t && t.name).toLowerCase();
+    const gruppen = new Map();
+    for (const t of typen) {
+      const k = schluessel(t); if (!k) continue;
+      if (!gruppen.has(k)) gruppen.set(k, []);
+      gruppen.get(k).push(t);
+    }
+    const anzahlDoks = (typId) => maDoks.filter((d) => d && !d.deletedAt && d.typId === typId).length;
+    let dokumentTypen = [...(S.dokumentTypen || [])];
+    let maDokumente = [...maDoks];
+    let korb = [...(S.dokumentTypenPapierkorb || [])];
+    const fusionen = [];
+    const jetzt = new Date().toISOString();
+    for (const [, exemplare] of gruppen) {
+      if (exemplare.length < 2) continue;
+      // Tri stable : à égalité de documents, l'ordre du catalogue décide.
+      const ueberlebt = [...exemplare].sort((a, b) => anzahlDoks(b.id) - anzahlDoks(a.id))[0];
+      const andere = exemplare.filter((t) => t.id !== ueberlebt.id);
+      const pflicht = exemplare.every((t) => !!t.pflicht);
+      const voraussetzungFuerFunktionen = [...new Set(exemplare.flatMap((t) => t.voraussetzungFuerFunktionen || []))];
+      const neu = { ...ueberlebt, pflicht, voraussetzungFuerFunktionen };
+      const alteIds = new Set(andere.map((t) => t.id));
+      let umgehaengt = 0;
+      maDokumente = maDokumente.map((d) => {
+        if (!d || !alteIds.has(d.typId)) return d;
+        umgehaengt += 1;
+        return { ...d, typId: neu.id, typIdAlt: d.typId };
+      });
+      dokumentTypen = dokumentTypen.filter((t) => !(t && alteIds.has(t.id))).map((t) => (t && t.id === neu.id ? neu : t));
+      korb = [...korb.filter((t) => t && !alteIds.has(t.id)),
+        ...andere.map((t) => ({ ...t, geloescht: true, deletedAt: jetzt, geloeschtVon: "Systemmigration",
+          geloeschtGrund: `Dublette — zusammengeführt mit ${neu.id}` }))];
+      fusionen.push({ name: neu.name, behalten: neu.id, entfernt: andere.map((t) => t.id), pflicht, dokumenteUmgehaengt: umgehaengt });
+    }
+    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente, dokumentTypenPapierkorb: korb,
+      dokumentTypenDublettenVersion: DOKUMENT_TYPEN_DUBLETTEN_VERSION });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    if (fusionen.length) await spure({ aktion: "dokumenttypen_dubletten_zusammengefuehrt", akteur: "Systemmigration", details: { fusionen } });
+    return { zusammengefuehrt: fusionen.length, fusionen };
   },
 
   // ---------- Ouverture d'un document MÉDICAL — accès LOGGÉ (DSGVO) ----------
@@ -2473,6 +2537,7 @@ const _verwaltungRepositoryRoh = {
   // Bloc 9 : contrôle des documents + types nommés de la mission.
   async dokumentPruefen(args) { return kv.dokumentPruefen(args); },
   async standardTypenSicherstellen() { return kv.standardTypenSicherstellen(); },
+  async dokumentTypenDublettenZusammenfuehren() { return kv.dokumentTypenDublettenZusammenfuehren(); },
   async medizinischOeffnen(args) { return kv.medizinischOeffnen(args); },
 
   async schulungSpeichern(s) {

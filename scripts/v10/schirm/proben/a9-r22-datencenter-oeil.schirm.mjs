@@ -145,6 +145,19 @@ export const probe = {
     }
     o.ok(p.ouvert, `le rapprochement (« PRÜFUNG », loupe) est offert et s'ouvre — libelle lu : ${JSON.stringify(p.libelle)}`);
     await o.attendre(2200);
+    // 10.09.2026 — SANS DUBLETTE, PAS D'ONGLET « DUBLETTEN » (DokumentPruefung.jsx :
+    // `doppelt.length > 0 &&`). Le panneau s'ouvre alors sur son premier onglet —
+    // « Qualität » — dont les pièces « nicht verwendbar » sont ROUGES par
+    // construction (une pièce inutilisable se dit en rouge). La loi « aucune
+    // boîte rouge » est celle du RAPPROCHEMENT, pas de la qualité : elle ne se
+    // juge que sur l'onglet Dubletten. Depuis le fix du 10.09 (les versions
+    // archivées d'un export ne sont plus des doublons), staging n'a plus de
+    // Dublette : le fait est DIT, il ne se maquille ni en vert ni en rouge.
+    if (!/dubletten/i.test(p.libelle || "")) {
+      o.mesure("r22_dubletten_absentes",
+        `le panneau PRÜFUNG n'offre pas d'onglet « Dubletten » (ouvert : ${JSON.stringify(p.libelle)}) — aucune dublette au dossier ; la loi du rapprochement (ni rouge, motif, orange) est sans mesure`);
+      return;
+    }
 
     // ③ le panneau ne crie pas.
     const teintes = await page.evaluate(MESURE_TEINTES);

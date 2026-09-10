@@ -97,6 +97,7 @@ export function useVerwaltung() {
       uebertragVerfallBuchen: aktion((a) => verwaltungRepository.uebertragVerfallBuchen(a)),
       uebertragVerfallAufheben: aktion((a) => verwaltungRepository.uebertragVerfallAufheben(a)),
       standardTypenSicherstellen: aktion(() => verwaltungRepository.standardTypenSicherstellen()),
+      dokumentTypenDublettenZusammenfuehren: aktion(() => verwaltungRepository.dokumentTypenDublettenZusammenfuehren()),
       medizinischOeffnen: aktion((a) => verwaltungRepository.medizinischOeffnen(a)),
       personalakteTrennen: aktion(() => verwaltungRepository.personalakteTrennen()),
       // 03.09.2026 — LE DÉCLENCHEUR D'ÉCHÉANCE, sorti du `useEffect` de

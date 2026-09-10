@@ -69,7 +69,14 @@ function StatusChip({ status, tage }) {
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false }) {
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
-  useEffect(() => { vw.standardTypenSicherstellen && vw.standardTypenSicherstellen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
+  // de Wilfrid — voir repository.dokumentTypenDublettenZusammenfuehren).
+  useEffect(() => {
+    if (!vw.standardTypenSicherstellen) return;
+    vw.standardTypenSicherstellen().catch(() => {})
+      .then(() => vw.dokumentTypenDublettenZusammenfuehren && vw.dokumentTypenDublettenZusammenfuehren())
+      .catch(() => {});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // n°403 : ce que state:verwaltung porte encore de sensible part dans la
   // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
   useEffect(() => { vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
