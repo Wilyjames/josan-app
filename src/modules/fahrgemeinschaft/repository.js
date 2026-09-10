@@ -12,6 +12,9 @@ import { isoDay } from "../../lib/dates.js";
 import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
+// VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
+// (`fuhrparkRechtFehler`) et Kraftstoff (`entscheidungsRechtFehler`).
+import { darfSchreiben } from "../../lib/roles.js";
 // 04.09.2026, constructeur R6 — le verrou du mois clos (audit
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG, § « LE MOIS CLOS » : 1 domaine sur 26 le
 // consultait). Une Fahrgemeinschaft d'un mois PAYÉ ne se rejuge plus en
@@ -72,6 +75,28 @@ function fahrzeugPruefen(fahrzeugId, fahrzeuge) {
   if (fehler) throw new Error(fehler);
 }
 
+// ============================================================
+//  10.09.2026 · VT10F-G4-001 — LA FRONTIÈRE NEGATIVE RIGHTS QUI MANQUAIT.
+//
+//  §5 du contrat : « chaque chemin d'écriture important a ≥ 1 mauvais
+//  acteur, refusé À LA FRONTIÈRE REPOSITORY (pas seulement bouton caché) ».
+//  Fuhrpark (`fuhrpark/repository.js#fuhrparkRechtFehler`) et Kraftstoff
+//  (`kraftstoff/repository.js#entscheidungsRechtFehler`) posent déjà cette
+//  garde ; ce module — géré à DEUX MAINS (Einsatzplanung + Fuhrpark, l.4) —
+//  ne la posait nulle part : `schreibRechte` n'apparaissait que dans le
+//  commentaire du §23 (« ① rôle (l'écran, darfSchreiben) »), jamais lu par
+//  un magasin. MÊME MODÈLE, mot pour mot :
+//    LE DOUTE NE REFUSE JAMAIS — un appel SANS rôle (écrans existants, bancs,
+//    machine) passe comme avant, aucun appelant ne casse.
+//    CE QUI EST REFUSÉ, C'EST UN RÔLE NOMMÉ à qui la maison a retiré le
+//    domaine `fahrgemeinschaft`.
+// ============================================================
+function fahrgemeinschaftRechtFehler(rolle, schreibRechte) {
+  if (rolle == null || String(rolle).trim() === "") return null;
+  return darfSchreiben("fahrgemeinschaft", clean(rolle), schreibRechte) ? null
+    : "Kein Schreibrecht „Fahrgemeinschaft“ — die Freigabe wurde entzogen";
+}
+
 const _roh = {
   async liste() {
     const s = await sGet(FAHRG_KEY, {});
@@ -79,6 +104,9 @@ const _roh = {
   },
 
   async anlegen(daten, akteur) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfAnlegen = fahrgemeinschaftRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
+    if (rfAnlegen) throw new Error(rfAnlegen);
     const fehler = fahrtFehler(daten);
     if (fehler) throw new Error(fehler);
     fahrzeugPruefen(daten.fahrzeugId, daten.fahrzeuge);
@@ -111,10 +139,31 @@ const _roh = {
   },
 
   async aendern(id, patch, akteur) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfAendern = fahrgemeinschaftRechtFehler(patch && patch.rolle, patch && patch.schreibRechte);
+    if (rfAendern) throw new Error(rfAendern);
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
     const neu = { ...f, ...patch, id: f.id, mitfahrer: f.mitfahrer };
+    // Le rôle/droit est un PARAMÈTRE du contrôle, pas une donnée de la Fahrt —
+    // exactement comme `fahrzeuge`/`fuehrerscheine` juste en dessous.
+    delete neu.rolle;
+    delete neu.schreibRechte;
+    // VT10F-G4-003 (10.09.2026) — poser un NOUVEAU fahrerId non-nul efface
+    // toute ancienne trace de défaillance : même geste que `fahrerZurueck`
+    // (l. plus bas), mais déclenché ici par le changement de `fahrerId`
+    // lui-même — pas seulement par le retour du MÊME conducteur. Sans quoi
+    // une Fahrt réassignée à un Ersatz pouvait porter à la fois un `fahrerId`
+    // valide ET `fahrerFehlt:true` — état contradictoire (§4, T5). Un simple
+    // retrait (`fahrerId` posé à null) ne déclenche rien : ce n'est pas une
+    // réassignation.
+    if (patch && "fahrerId" in patch && patch.fahrerId != null) {
+      neu.fahrerFehlt = false;
+      neu.fahrerFehltGrund = null;
+      neu.fahrerFehltSeit = null;
+      neu.fahrerAusgefallenId = null;
+    }
     const fehler = fahrtFehler(neu);
     if (fehler) throw new Error(fehler);
     // Changer le véhicule d'une Fahrt existante passe par le même contrôle :
@@ -157,7 +206,10 @@ const _roh = {
     return neu;
   },
 
-  async loeschen(id, akteur, grund) {
+  async loeschen(id, akteur, grund, { rolle = null, schreibRechte = null } = {}) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfLoeschen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+    if (rfLoeschen) throw new Error(rfLoeschen);
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) return false;
@@ -198,7 +250,10 @@ const _roh = {
 
   /** Monter dans une voiture — refusé quand elle est pleine : une place
    *  promise qui n'existe pas laisse un homme au bord de la route. */
-  async einsteigen(id, { maId, name }, akteur) {
+  async einsteigen(id, { maId, name, rolle = null, schreibRechte = null } = {}, akteur) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfEinsteigen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+    if (rfEinsteigen) throw new Error(rfEinsteigen);
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
@@ -217,7 +272,10 @@ const _roh = {
     return neu;
   },
 
-  async aussteigen(id, maIdOderName, akteur) {
+  async aussteigen(id, maIdOderName, akteur, { rolle = null, schreibRechte = null } = {}) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfAussteigen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+    if (rfAussteigen) throw new Error(rfAussteigen);
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
@@ -260,7 +318,10 @@ const _roh = {
    *  Un jour dont le mois est CLOS ne se ressuscite pas en silence : la
    *  Statistik a compté ce mois-là sans cette Fahrt, la remettre changerait
    *  l'économie d'un mois payé. */
-  async wiederherstellen(id, akteur, grund) {
+  async wiederherstellen(id, akteur, grund, { rolle = null, schreibRechte = null } = {}) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfWieder = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+    if (rfWieder) throw new Error(rfWieder);
     const korb = await sGet(FAHRG_PAPIERKORB_KEY, []);
     const weg = (Array.isArray(korb) ? korb : []).find((x) => x && x.id === id);
     if (!weg) throw new Error("Diese Fahrt ist nicht im Papierkorb.");
@@ -355,7 +416,10 @@ const _roh = {
   //  Le NOM du conducteur reste, comme chez sa voisine : savoir qui devait
   //  conduire est un fait. C'est le LIEN qui se coupe.
   // ------------------------------------------------------------
-  async fahrerAusgefallen(maId, datum, { grund, akteur } = {}) {
+  async fahrerAusgefallen(maId, datum, { grund, akteur, rolle = null, schreibRechte = null } = {}) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfAusgefallen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+    if (rfAusgefallen) throw new Error(rfAusgefallen);
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
     const alt = await _roh.liste();
@@ -382,7 +446,10 @@ const _roh = {
    *  place. On ne rend QUE ce que cette porte-ci a retiré (`fahrerAusgefallenId`) :
    *  un conducteur retiré parce qu'il a quitté la maison ne revient pas
    *  parce qu'une Schicht a été rectifiée. */
-  async fahrerZurueck(maId, datum, { akteur } = {}) {
+  async fahrerZurueck(maId, datum, { akteur, rolle = null, schreibRechte = null } = {}) {
+    // VT10F-G4-001 — le droit AVANT le magasin.
+    const rfZurueck = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
+    if (rfZurueck) throw new Error(rfZurueck);
     const tag = String(datum || "").slice(0, 10);
     if (!maId || !tag) return { fahrten: 0 };
     const alt = await _roh.liste();

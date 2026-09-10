@@ -3135,7 +3135,8 @@ function Dispo(props){
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} weeks={data.weeks}
           baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}
-          akteur={DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}/>}
+          akteur={DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}
+          schreibRechte={data.stammdaten.schreibrechte||null}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
         {["dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch"].includes(view)&&

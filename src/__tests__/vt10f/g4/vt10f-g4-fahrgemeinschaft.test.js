@@ -235,7 +235,7 @@ describe("⑤ Fahrgemeinschaft · Wiederherstellung — la pièce revient, enti�
 //  repository, comme chez ses deux voisins du même groupe.
 // ============================================================
 describe("BEFUND VT10F-G4-001 — Fahrgemeinschaft : pas de garde de droit au repository", () => {
-  it.fails("anlegen DEVRAIT refuser un acteur sans droit d'écriture fahrgemeinschaft", async () => {
+  it("anlegen DEVRAIT refuser un acteur sans droit d'écriture fahrgemeinschaft", async () => {
     await expect(fahrgemeinschaftRepository.anlegen({
       datum: "2026-10-01", baustelle: BAUSTELLE, abfahrtOrt: "VT10F-G4 Betrieb",
       abfahrtZeit: "06:00", fahrerId: t02().id, fahrerName: t02().name, plaetze: 1,

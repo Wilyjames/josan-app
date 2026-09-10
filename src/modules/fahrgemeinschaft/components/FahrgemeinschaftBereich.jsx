@@ -36,7 +36,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben } from "../../../lib/roles.js";
 
 
-export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege" }) {
+export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) {
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
@@ -52,7 +52,18 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const [bearbeiten, setBearbeiten] = useState(null);
   // Le droit d'écrire dans le domaine, lu à la matrice (roles.js:784) et non
   // recopié : le geste NEUF de cet écran s'efface quand elle dit non.
-  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole);
+  // ============================================================
+  //  10.09.2026 · VT10F-G4-001 — LE DROIT VOYAGE JUSQU'À LA PORTE, PAS
+  //  SEULEMENT JUSQU'AU BOUTON. Le repository garde désormais ses portes
+  //  (`repository.js#fahrgemeinschaftRechtFehler`) ; il ne peut refuser que ce
+  //  qu'il REÇOIT. Même geste que FuhrparkBereich après S45 : le rôle de la
+  //  session VIVANTE et la surcharge SCHREIBRECHTE des Stammdaten voyagent
+  //  avec chaque écriture — le retrait mord sans reconnexion. L'écran lit la
+  //  même surcharge pour cacher ses commandes : bouton et magasin disent
+  //  la même chose.
+  // ============================================================
+  const recht = { rolle: drole, schreibRechte };
+  const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
 
   // Les cinq clés du module + l'Unterkunft (point de départ §5C) + le
   // Kraftstoff (§16) — invalidées par le préfixe "fahrgemeinschaft".
@@ -81,7 +92,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       okLabel: tt("Wiederherstellen") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
     try {
-      await fahrgemeinschaftRepository.wiederherstellen(f.id, akteur, a.text);
+      await fahrgemeinschaftRepository.wiederherstellen(f.id, akteur, a.text, recht);
       q.refetch(); qK.refetch();
       toast && toast(tt("Fahrt wiederhergestellt ✓"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -168,6 +179,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       abfahrtZeit: bearbeiten.abfahrtZeit || "",
       abfahrtOrt: bearbeiten.abfahrtOrt || "",
       fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {},
+      ...recht,
     };
     try {
       await fahrgemeinschaftRepository.aendern(f.id, patch, akteur);
@@ -186,12 +198,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
         fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
         plaetze: fahrer.art === "privat" ? sitzplaetze({ typ: "auto" })
           : sitzplaetze(fahrzeuge.find((z) => z.id === fahrer.fahrzeugId) || { typ: "auto" }),
-        fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {} }, akteur);
+        fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {}, ...recht }, akteur);
       const passagiere = v.mitglieder.filter((p) => p.maId !== fahrer.maId);
       const passen = passagiere.slice(0, Math.max(0, +neu.plaetze || 0));
       const draussen = passagiere.slice(passen.length);
       for (const p of passen)
-        await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name }, akteur);
+        await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name, ...recht }, akteur);
       toast && toast(tt("Fahrgemeinschaft angelegt ✓") + ` — ${1 + passen.length} 👥`
         + (draussen.length ? ` · ${draussen.length} ${tt("ohne Platz — zweites Auto nötig")}` : ""),
       draussen.length ? "warn" : undefined);
@@ -218,7 +230,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       // — il n'est donc pas bloqué, seulement les absents et les périmés.
       const neuF = await fahrgemeinschaftRepository.anlegen({ ...form, datum,
         fahrerName: maName(form.fahrerId) || form.fahrerId, fahrzeuge,
-        fuehrerscheine: fpk.fuehrerscheine || {} }, akteur);
+        fuehrerscheine: fpk.fuehrerscheine || {}, ...recht }, akteur);
       // n°151, seconde face — DOCTRINE CORRIGÉE le 03.09.2026 (R14, batterie
       // A15/clause 170). Ce commentaire disait : « un permis ABSENT du dossier
       // ne peut pas l'être [refusé] — on ne sait rien, et bloquer sur une
@@ -361,7 +373,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     </select></label>
                     <button className="btn-prim fp-einst-btn" onClick={async () => {
                       try {
-                        await fahrgemeinschaftRepository.einsteigen(f.id, { maId: zustieg.maId, name: maName(zustieg.maId) }, akteur);
+                        await fahrgemeinschaftRepository.einsteigen(f.id, { maId: zustieg.maId, name: maName(zustieg.maId), ...recht }, akteur);
                         setZustieg(null); toast && toast(tt("Eingestiegen ✓"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>{tt("Einsteigen")}</button>
@@ -376,7 +388,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                       // Le refus se montre, comme celui de la montée juste
                       // au-dessus — il ne part pas en promesse non tenue.
                       try {
-                        await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur);
+                        await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur, recht);
                         toast && toast(tt("Ausgestiegen"));
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>
@@ -409,7 +421,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
                   if (!a || !a.ok) return;
                   try {
-                    await fahrgemeinschaftRepository.loeschen(f.id, akteur, a.text);
+                    await fahrgemeinschaftRepository.loeschen(f.id, akteur, a.text, recht);
                     toast && toast(tt("Fahrt gelöscht — Akt im Verlauf."));
                   } catch (err) { toast && toast(err.message, "err"); }
                 }}>🗑</button>
