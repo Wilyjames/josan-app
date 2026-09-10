@@ -239,11 +239,19 @@ function jetonLesen() {
   return j;
 }
 
+// 10.09.2026 — UN SEUL BUILD, DEUX MONDES : .env porte les deux adresses.
+// `--staging` vise la base de test (VITE_SUPABASE_URL_STAGING) ; sans lui,
+// la production (VITE_SUPABASE_URL_PRODUKTION, repli VITE_SUPABASE_URL),
+// exactement comme avant. Le sol de staging se pose avec les MÊMES comptes
+// et le MÊME mot de passe du coffre : les sondes n'ont rien à savoir.
+export const IST_STAGING = process.argv.includes("--staging");
 function refLesen() {
   const env = readFileSync(join(repo, ".env"), "utf8");
-  const m = env.match(/VITE_SUPABASE_URL\s*=\s*"?https:\/\/([a-z0-9]+)\.supabase\.co/);
-  if (!m) throw new Error("ref projet introuvable dans .env");
-  return m[1];
+  const lire = (n) => { const m = env.match(new RegExp(n + "\\s*=\\s*\"?https://([a-z0-9]+)\\.supabase\\.co")); return m ? m[1] : null; };
+  const ref = IST_STAGING ? lire("VITE_SUPABASE_URL_STAGING")
+    : (lire("VITE_SUPABASE_URL_PRODUKTION") || lire("VITE_SUPABASE_URL"));
+  if (!ref) throw new Error(`ref projet ${IST_STAGING ? "STAGING" : "production"} introuvable dans .env`);
+  return ref;
 }
 
 /** La cle service_role, EN MEMOIRE SEULEMENT — jamais ecrite, jamais imprimee. */
@@ -291,6 +299,7 @@ const auth = (url, key, methode, corps) => fetch(url, {
 const main = async () => {
   const jeton = jetonLesen();
   const ref = refLesen();
+  console.log(`cible ${IST_STAGING ? "STAGING" : "PRODUCTION"} · projet ${ref.slice(0, 4)}…`);
   const key = await serviceKey(jeton, ref);
   const base = `https://${ref}.supabase.co`;
 
