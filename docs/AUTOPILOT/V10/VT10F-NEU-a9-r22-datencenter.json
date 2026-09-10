@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-10T15:53:23.795Z",
+  "joue_le": "2026-09-10T17:18:24.086Z",
   "rapport": "VT10F-NEU-a9-r22-datencenter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre a9-r22-datencenter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -45,7 +45,7 @@
         },
         {
           "ok": true,
-          "phrase": "r22-datencenter @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 573 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r22-datencenter @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 616 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -61,7 +61,7 @@
         },
         {
           "ok": true,
-          "phrase": "r22-datencenter @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 573 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+          "phrase": "r22-datencenter @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 616 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
         },
         {
           "ok": true,
@@ -69,23 +69,7 @@
         },
         {
           "ok": true,
-          "phrase": "le rapprochement (« PRÜFUNG », loupe) est offert et s'ouvre — libelle lu : \"⧉ 3 Dubletten\""
-        },
-        {
-          "ok": true,
-          "phrase": "le panneau de rapprochement ne porte AUCUNE boite rouge (le module rapproche, il ne tranche pas) — fautifs : []"
-        },
-        {
-          "ok": true,
-          "phrase": "une dublette REELLE est au dossier : son groupe porte l'un des quatre motifs de qualitaet.js (Prüfsumme · Lieferant+Belegnummer · Lieferant+Betrag+Tag · Name+Zuordnung+Tag)"
-        },
-        {
-          "ok": true,
-          "phrase": "une dublette REELLE est au dossier : son groupe est ORANGE (oranges lus : 7)"
-        },
-        {
-          "ok": true,
-          "phrase": "une dublette REELLE est au dossier : chaque piece porte son « ansehen » (liens lus : 47)"
+          "phrase": "le rapprochement (« PRÜFUNG », loupe) est offert et s'ouvre — libelle lu : \"⚠ 78 Qualität\""
         }
       ],
       "mesures": {
@@ -124,7 +108,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 573,
+            "ziele_nb": 616,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -138,13 +122,13 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 573,
+            "ziele": 616,
             "grund": null
           }
         },
         "r22-datencenter_handy390_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 573,
+          "ziele": 616,
           "grund": null
         },
         "r22-datencenter_handy360": {
@@ -155,7 +139,7 @@
             "fautifs": [],
             "hors_cible": [],
             "fautifs_roh_nb": 0,
-            "ziele_nb": 573,
+            "ziele_nb": 616,
             "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
           },
           "L2_nicht_angewandt": null,
@@ -169,18 +153,18 @@
           "montants_coupes": [],
           "L2_urteil": {
             "zustand": "OUI",
-            "ziele": 573,
+            "ziele": 616,
             "grund": null
           }
         },
         "r22-datencenter_handy360_L2_urteil": {
           "zustand": "OUI",
-          "ziele": 573,
+          "ziele": 616,
           "grund": null
         },
         "r22_pruefung": {
           "ouvert": true,
-          "libelle": "⧉ 3 Dubletten",
+          "libelle": "⚠ 78 Qualität",
           "boutons_lus": [
             {
               "t": "GESCHÄFTSFÜHRUNG"
@@ -234,7 +218,7 @@
               "t": "Defizit-Analyse"
             },
             {
-              "t": "PLANUNG 56"
+              "t": "PLANUNG 64"
             },
             {
               "t": "Wochenplan"
@@ -252,7 +236,7 @@
               "t": "Datencenter"
             },
             {
-              "t": "Kraftstoff 5"
+              "t": "Kraftstoff 6"
             },
             {
               "t": "Material"
@@ -261,7 +245,7 @@
               "t": "Material-QR"
             },
             {
-              "t": "Leistungsnachweise 51"
+              "t": "Leistungsnachweise 58"
             },
             {
               "t": "Notation & Stellungnahme"
@@ -304,138 +288,7 @@
             }
           ]
         },
-        "r22_panneau_brut": {
-          "section": true,
-          "tabs": [
-            {
-              "t": "⧉ 3 Dubletten",
-              "on": true,
-              "pressed": "true"
-            },
-            {
-              "t": "⚠ 71 Qualität",
-              "on": false,
-              "pressed": "false"
-            }
-          ],
-          "items": [
-            {
-              "klasse": "kf-item orange",
-              "fond": "rgb(255, 255, 255)",
-              "bord": "rgb(234, 229, 219)",
-              "farbe": "rgb(26, 39, 56)",
-              "chip": {
-                "klasse": "kf-chip orange",
-                "fond": "rgb(248, 239, 227)",
-                "farbe": "rgb(138, 81, 25)",
-                "text": "SEHR WAHRSCHEINLICH"
-              },
-              "text": "⧉ 14× Josan_DATEV_Lohn_2026-09.csv SEHR WAHRSCHEINLICH gleicher Name, gleiche Zuordnung, gleicher Tag ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen an"
-            },
-            {
-              "klasse": "kf-item orange",
-              "fond": "rgb(255, 255, 255)",
-              "bord": "rgb(234, 229, 219)",
-              "farbe": "rgb(26, 39, 56)",
-              "chip": {
-                "klasse": "kf-chip orange",
-                "fond": "rgb(248, 239, 227)",
-                "farbe": "rgb(138, 81, 25)",
-                "text": "SEHR WAHRSCHEINLICH"
-              },
-              "text": "⧉ 30× Josan_Lohn_2026-09.csv SEHR WAHRSCHEINLICH gleicher Name, gleiche Zuordnung, gleicher Tag ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen "
-            },
-            {
-              "klasse": "kf-item orange",
-              "fond": "rgb(255, 255, 255)",
-              "bord": "rgb(234, 229, 219)",
-              "farbe": "rgb(26, 39, 56)",
-              "chip": {
-                "klasse": "kf-chip orange",
-                "fond": "rgb(248, 239, 227)",
-                "farbe": "rgb(138, 81, 25)",
-                "text": "SEHR WAHRSCHEINLICH"
-              },
-              "text": "⧉ 3× Josan_DATEV_Lohn_2026-10.csv SEHR WAHRSCHEINLICH gleicher Name, gleiche Zuordnung, gleicher Tag ansehen ansehen ansehen"
-            }
-          ],
-          "text": "🔍 PRÜFUNG ⧉ 3 Dubletten ⚠ 71 Qualität Nichts wird automatisch gelöscht. Zwei Einträge auf dieselbe Datei können zwei gewollte Zuordnungen sein — entscheiden muss, wer den Vorgang kennt. ⧉ 14× Josan_DATEV_Lohn_2026-09.csv SEHR WAHRSCHEINLICH gleicher Name, gleiche Zuordnung, gleicher Tag ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ⧉ 30× Josan_Lohn_2026-09.csv SEHR WAHRSCHEINLICH gleicher Name, gleiche Zuordnung, gleicher Tag ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen ansehen"
-        },
-        "r22_teintes_du_panneau": {
-          "rouges": [],
-          "oranges": [
-            {
-              "quoi": "bord",
-              "rgb": [
-                138,
-                81,
-                25
-              ],
-              "texte": "SEHR WAHRSCHEINLICH"
-            },
-            {
-              "quoi": "texte",
-              "rgb": [
-                138,
-                81,
-                25
-              ],
-              "texte": "SEHR WAHRSCHEINLICH"
-            },
-            {
-              "quoi": "bord",
-              "rgb": [
-                138,
-                81,
-                25
-              ],
-              "texte": "SEHR WAHRSCHEINLICH"
-            },
-            {
-              "quoi": "texte",
-              "rgb": [
-                138,
-                81,
-                25
-              ],
-              "texte": "SEHR WAHRSCHEINLICH"
-            },
-            {
-              "quoi": "bord",
-              "rgb": [
-                138,
-                81,
-                25
-              ],
-              "texte": "SEHR WAHRSCHEINLICH"
-            },
-            {
-              "quoi": "texte",
-              "rgb": [
-                138,
-                81,
-                25
-              ],
-              "texte": "SEHR WAHRSCHEINLICH"
-            },
-            {
-              "quoi": "fond",
-              "rgb": [
-                138,
-                81,
-                25
-              ],
-              "texte": "⚠ STAGING · TEST"
-            }
-          ],
-          "lus": 1124
-        },
-        "r22_dublette_au_dossier": {
-          "mot_dubletten": true,
-          "mot_motif": true,
-          "liens_ansehen": 47,
-          "extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 56 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 Material Material-QR Leistungsnachweise 51 Notation & St"
-        }
+        "r22_dubletten_absentes": "le panneau PRÜFUNG n'offre pas d'onglet « Dubletten » (ouvert : \"⚠ 78 Qualität\") — aucune dublette au dossier ; la loi du rapprochement (ni rouge, motif, orange) est sans mesure"
       },
       "console_erreurs": [],
       "ladungen": 1
@@ -449,7 +302,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.5,
+    "sekunden": 3.4,
     "gesehen": {
       "seitenleiste": true,
       "profilwahl": false,
@@ -469,7 +322,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-10T16:05:48.000Z",
+    "echeance": "2026-09-10T18:02:06.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

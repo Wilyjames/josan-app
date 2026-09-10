@@ -831,7 +831,9 @@ export const probe = {
           btn2.click(); return { ok: true };
         }, MA, carteCheckinSrc);
         o.mesure("p5_valide_korrektur", valideKorrektur);
-        const toastKorrektur = await toastAbwarten(page, /korrigiert/i);
+        // La correction enchaîne storno, re-Buchen, Verlauf et Mitteilung : en fin de
+        // tour complet, staging a mis plus de 10 s. On lui laisse 25 s.
+        const toastKorrektur = await toastAbwarten(page, /korrigiert/i, 25000);
         o.mesure("p5_toast_korrektur", toastKorrektur);
         stornoOk = !!toastKorrektur && /korrigiert/i.test(toastKorrektur);
         o.ok(stornoOk, `K004 : checkinKorrigieren aboutit (toast « ${toastKorrektur} ») — declenche puenktlichkeitStornieren puis re-Buchen`);

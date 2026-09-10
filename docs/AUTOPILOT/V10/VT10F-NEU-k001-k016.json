@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-10T16:08:27.870Z",
+  "joue_le": "2026-09-10T17:12:02.553Z",
   "rapport": "VT10F-NEU-k001-k016.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre k001-k016",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -41,11 +41,11 @@
         },
         {
           "ok": true,
-          "phrase": "K015 : le texte exact « Notenpunkt vorgeschlagen » est rendu en en-tete de section (Notenpunkt vorgeschlagen (1))"
+          "phrase": "K015 : le texte exact « Notenpunkt vorgeschlagen » est rendu en en-tete de section (Notenpunkt vorgeschlagen (2))"
         },
         {
           "ok": true,
-          "phrase": "K002/K003 : une ligne de Vorschlag existe pour P-R01-VOLLZEIT DANS la section « Notenpunkt vorgeschlagen » (nait du VRAI check-in tardif de la phase 1) — check-in confirme fait"
+          "phrase": "K002/K003 : une ligne de Vorschlag existe pour P-R01-VOLLZEIT DANS la section « Notenpunkt vorgeschlagen » (nait du VRAI check-in tardif de la phase 1) — check-in NON confirme fait en phase 1"
         },
         {
           "ok": true,
@@ -57,7 +57,7 @@
         },
         {
           "ok": true,
-          "phrase": "K005 : le Verlauf affiche les libelles « Notenpunkt vorgeschlagen »/« Notenpunkt entschieden », jamais le jeton brut (propres=8, bruts=0)"
+          "phrase": "K005 : le Verlauf affiche les libelles « Notenpunkt vorgeschlagen »/« Notenpunkt entschieden », jamais le jeton brut (propres=7, bruts=0)"
         },
         {
           "ok": true,
@@ -85,7 +85,7 @@
         },
         {
           "ok": true,
-          "phrase": "Organisation proposee (01.09.2026, passee) sur la carte du porteur (true) — 📌 P-KETTE-K5-FRIST-202609101610 — Frist opposable, decision 22 WICHTIG IN BEARBEITUNG › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) Organisation aktualisieren: Di., 01.09.2026 📅 📤 An Auftraggeber:in melden ✓ Erledigt 💬 Nachrichten"
+          "phrase": "Organisation proposee (01.09.2026, passee) sur la carte du porteur (true) — 📌 P-KETTE-K5-FRIST-202609101713 — Frist opposable, decision 22 WICHTIG IN BEARBEITUNG › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) Organisation aktualisieren: Di., 01.09.2026 📅 📤 An Auftraggeber:in melden ✓ Erledigt 💬 Nachrichten"
         },
         {
           "ok": true,
@@ -190,10 +190,10 @@
         "p1_etat_apres_login": {
           "form": false,
           "erreurTxt": [],
-          "corps": "P Guten Abend, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 1 P Plan Stunden Chat Material Anträge Profil ‹ KW 37 · 07.09-13.09.26 KW 38 · 14.09-20.09.26 KW 39 · 21.09-27.09.26 KW 40 · 28.09-04.10.26 KW 41 · 05.10-11.10.26 › 1 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Browser-Erinnerung antippen 🌿 Freie Tage: Mo 07.09.26 Di 08.09.26 Mi 09.09.26 Fr 11.09.26 Sa 12.09.26 So 13.09.26 10 Do DONNERSTAGHEUTE P-K"
+          "corps": "P Guten Abend, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 P Plan Stunden Chat Material Anträge Profil ‹ KW 37 · 07.09-13.09.26 KW 38 · 14.09-20.09.26 KW 39 · 21.09-27.09.26 KW 40 · 28.09-04.10.26 KW 41 · 05.10-11.10.26 › 1 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Browser-Erinnerung antippen 🌿 Freie Tage: Mo 07.09.26 Di 08.09.26 Mi 09.09.26 Fr 11.09.26 Sa 12.09.26 So 13.09.26 10 Do DONNERSTAGHEUTE P-K"
         },
         "p1_onglet_antraege": true,
-        "p1_ma_antraege_dump": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 1 P Plan Stunden Chat Material Anträge Profil ⛽ Kraftstoff ⭐ Leistungsnachweise 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🏖 Urlaub / Abwesenheit Urlaub · 2026-09-21→2026-09-23 EINGEREICHT ⚠ STAGING · TEST",
+        "p1_ma_antraege_dump": "P Guten Abend, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 P Plan Stunden Chat Material Anträge Profil ⛽ Kraftstoff ⭐ Leistungsnachweise 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🏖 Urlaub / Abwesenheit Urlaub · 2026-09-21→2026-09-23 EINGEREICHT ⚠ STAGING · TEST",
         "p1_urlaub1_bouton_ouvre": true,
         "p1_urlaub1_champs_modal": [
           {
@@ -221,21 +221,23 @@
           "ok": true
         },
         "p1_urlaub1_toast": "21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal",
-        "p1_urlaub1_dump_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 1 P Plan Stunden Chat Material Anträge Profil ⛽ Kraftstoff ⭐ Leistungsnachweise 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🏖 Urlaub / Abwesenheit Urlaub · 2026-09-21→2026-09-23 EINGEREICHT 🏖 Urlaub / Abwesenheit × 📄 Urlaubsantrag-Formular herunterladen / drucken ART Urlaub Unbezahlt frei Fortbildung Sonstiges VON Mo., 21.09.2026 📅 BIS Mi., 23.09.2026 📅 ANMERKUNG (OPTIONAL) DOKUMENT (OPTIONAL — Z. B. NACHWEIS / BUCHUNG) Foto / PDF auswählen Abbrechen Senden 21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal ⚠ STAGING · TEST",
+        "p1_urlaub1_dump_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 P Plan Stunden Chat Material Anträge Profil ⛽ Kraftstoff ⭐ Leistungsnachweise 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🏖 Urlaub / Abwesenheit Urlaub · 2026-09-21→2026-09-23 EINGEREICHT 🏖 Urlaub / Abwesenheit × 📄 Urlaubsantrag-Formular herunterladen / drucken ART Urlaub Unbezahlt frei Fortbildung Sonstiges VON Mo., 21.09.2026 📅 BIS Mi., 23.09.2026 📅 ANMERKUNG (OPTIONAL) DOKUMENT (OPTIONAL — Z. B. NACHWEIS / BUCHUNG) Foto / PDF auswählen Abbrechen Senden 21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal ⚠ STAGING · TEST",
         "p1_retour_apres_urlaub": true,
         "p1_checkin_bouton_ouvre": true,
-        "p1_checkin_dump": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 1 P Plan Stunden Chat Material Anträge Profil 📍 CHECK-IN — ICH BIN VOR ORT ← Zurück Donnerstag · P-KETTE-K5-NOTE 07:00 📍 Ich bin vor Ort 21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal ⚠ STAGING · TEST",
+        "p1_checkin_dump": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 P Plan Stunden Chat Material Anträge Profil 📍 CHECK-IN — ICH BIN VOR ORT ← Zurück Donnerstag · P-KETTE-K5-NOTE 07:00 🟢 Vor Ort gemeldet · 09.09.26 21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal ⚠ STAGING · TEST",
         "p1_clic_checkin": {
-          "ok": true
+          "ok": false,
+          "motif": "deja coche ou bouton absent",
+          "texte": "Donnerstag · P-KETTE-K5-NOTE\n07:00\n🟢 Vor Ort gemeldet · 09.09.26"
         },
         "p1_checkin_toast": "21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal",
-        "p1_checkin_dump_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 1 P Plan Stunden Chat Material Anträge Profil 📍 CHECK-IN — ICH BIN VOR ORT ← Zurück Donnerstag · P-KETTE-K5-NOTE 07:00 🔴 Vor Ort gemeldet · 10.09.26 (+669′) 21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal ⚠ STAGING · TEST",
+        "p1_checkin_dump_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 P Plan Stunden Chat Material Anträge Profil 📍 CHECK-IN — ICH BIN VOR ORT ← Zurück Donnerstag · P-KETTE-K5-NOTE 07:00 🟢 Vor Ort gemeldet · 09.09.26 21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal ⚠ STAGING · TEST",
         "navi_wahl_kommunikation_antr_ge": {
           "wo": "gruppe",
           "imGruppe": 6,
           "imMenu": 61
         },
-        "p2_antraege_dump_avant": "Anträge 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (1) 🏖 P-R01-VOLLZEIT · Urlaub / Abwesenheit Urlaub 10.9.2026 · 2026-09-21 → 2026-09-23 → in Prüfung Genehmigen Ablehnen · IN PRÜFUNG (0) Keine Einträge. · RÜCKFRAGE (0) Keine Einträge. · GENEHMIGT (4) 🏖 P-KETTE-K17-V1 · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Administrator · K017 confirm voie1 — Antrag A 10.9.2026 · 2027-04-12 → 2027-04-14 GENEHMIGT → ablehnen → stornieren → offen 🤒 T01 Adrian Kessler · Krankmeldung (AU) Invalid Date · 2026-10-05 → 2026-10-06 GENEHMIGT → ablehnen → stornieren → offen 🏖 T06 Andrei Popescu · Urlaub / Abwesenheit Invalid Date · 2026-09-28 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 T06 Andrei Popescu · Krankmeldung (AU) Invalid Date · 2026-10-02 → 2026-10-02 GENEHMIGT → ablehnen → stornieren → offen · ABGELEHNT (0) Keine Einträge. · STORNIERT (0) Keine Einträge. Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt. 🔄 SCHICHT-TAUSCH (0 offen) Eigener Tausch-Bereich — zuständig ist die Einsatzleitung. Keine offenen Tauschanträge. 💶 VORSCHÜSSE (0 offen) Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter. Keine offenen Vorschüsse. ✓ Bearbeitet (1) 🟢 CHECK-IN-PROTOKOLL (1) „Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein. 🔴 P-R01-VOLLZEIT P-KETTE-K5-NOTE VERSPÄTET +669′ 🕒 10.09.26 ↩ Check-in korrigieren",
+        "p2_antraege_dump_avant": "Anträge 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (1) 🏖 P-R01-VOLLZEIT · Urlaub / Abwesenheit Urlaub 10.9.2026 · 2026-09-21 → 2026-09-23 → in Prüfung Genehmigen Ablehnen · IN PRÜFUNG (0) Keine Einträge. · RÜCKFRAGE (0) Keine Einträge. · GENEHMIGT (4) 🏖 P-KETTE-K17-V1 · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Administrator · K017 confirm voie1 — Antrag A 10.9.2026 · 2027-04-12 → 2027-04-14 GENEHMIGT → ablehnen → stornieren → offen 🤒 T01 Adrian Kessler · Krankmeldung (AU) Invalid Date · 2026-10-05 → 2026-10-06 GENEHMIGT → ablehnen → stornieren → offen 🏖 T06 Andrei Popescu · Urlaub / Abwesenheit Invalid Date · 2026-09-28 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 T06 Andrei Popescu · Krankmeldung (AU) Invalid Date · 2026-10-02 → 2026-10-02 GENEHMIGT → ablehnen → stornieren → offen · ABGELEHNT (0) Keine Einträge. · STORNIERT (0) Keine Einträge. Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt. 🔄 SCHICHT-TAUSCH (0 offen) Eigener Tausch-Bereich — zuständig ist die Einsatzleitung. Keine offenen Tauschanträge. 💶 VORSCHÜSSE (0 offen) Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter. Keine offenen Vorschüsse. ✓ Bearbeitet (1) 🟢 CHECK-IN-PROTOKOLL (1) „Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein. 🟢 P-R01-VOLLZEIT P-KETTE-K5-NOTE PÜNKTLICH 🕒 09.09.26 ↩ KORRIGIERT ↩ 10.09.26 → 09.09.26 — K5 — mesure K004, correction de test · master ↩ Check-in korrigieren",
         "p2_ligne_urlaub1_trouvee": {
           "trouve": false
         },
@@ -246,10 +248,10 @@
           "imGruppe": 10,
           "imMenu": 61
         },
-        "p3_entete_notenpunkt_vorgeschlagen": "Notenpunkt vorgeschlagen (1)",
+        "p3_entete_notenpunkt_vorgeschlagen": "Notenpunkt vorgeschlagen (2)",
         "p3_ligne_vorschlag_ma": {
           "trouve": true,
-          "texte": "👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) -5 +669′ P-KETTE-K5-NOTE 10.09.26 ✓ Annehmen ✕ Ablehnen"
+          "texte": "👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) +1 0′ P-KETTE-K5-NOTE 09.09.26 ✓ Annehmen ✕ Ablehnen"
         },
         "p3_clic_annehmen_sans_motif": {
           "ok": true
@@ -276,8 +278,8 @@
           "ok": true
         },
         "p3_toast_apres_annehmen": "✓ Vorschlag angenommen",
-        "p3_dump_apres_decision": "Notation & Stellungnahme 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📝 STELLUNGNAHMEN (0 offen) ＋ Erfassen Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen. ⚙ Bewertungsregeln 📝 Keine offenen Stellungnahmen. ★ NOTEN-ÜBERSICHT (1) Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente. P-R01-VOLLZEIT OBJEKTIV: 0 BESTÄTIGUNGS-QUOTE: 0% (0/1) GESAMT: 80 PÜNKTLICHKEIT (CHECK-IN): -20 ✎ Bearbeiten (4) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 ☆ Noch keine Bewertungen. (96) Mitarbeiter auswählen … Alain Pierre Nguemnang Alex Nguefack Annie Begue Antoine Kamdem Artem Zuentin Aziz Daoudi Bashar Behzad Khairi Bertan Bogazkaya Besjan Berisha Christian Tekoh Daniel Deniz Kevin Bubrowski Dino Islamovic Edem Sleima Emmanuele Waffo Engin Muhacir Ephraim Okbai Fahad Ahmad Flaubert Patio Franck Nami Franck Tobi Manga Ndi Garcia Lontsi Gaspard Ngameleu Gökhan Boybeyi Hayreddin Öztürk Hazir Aliaj Hiruy Mehari Honnore Nzoupet Kaptuemen Iljas Pirzada Ishaq Gran Job Franck Njanwouo Jojo Marco Taguela Vougmo Juri Karavasileiadis Georgios Khodr Khodr Kolbasar Alparslan Lili Nidelle Diffo Eya´ane Lulzim Marc Aurel Tatchim Kamgne Mehmet Bozkurt Melih Müfettisoglu Mesut Akbas Michel Noute Mohamed Yusuf mohammad Aitmad Ahmad Khan Mohammad Haqnwaz Khan Mustafa Al Baroodi Nazarius Ndong Njuhu Nietcho Callicles Merlo Nour Mieri P-KETTE-K2V2-fxhff P-KETTE-K2V2-i644z P-KETTE-K2V2-oeyyl P-KETTE-K17-V1 P-KETTE-K77-B-g36up P-KETTE-S15CONF P-R01-BUERO P-R01-GERING36 P-R01-TEILZEIT80 P-R01-TZ80-OHNE-Z P-R01-WERKSTUDENT Patherson Yonkeu Reza Ansari Roman Sayeedi Saad Mohammed Simon Ntoumba Ngosso T01 Adrian Kessler T02 Camille Perrin T03 Oliver Grant T04 Emre Yıldız T4-MA-STORNO T05 Kamil Nowak T06",
-        "p3_encore_dans_vorgeschlagen_apres_decision": null,
+        "p3_dump_apres_decision": "Notation & Stellungnahme 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📝 STELLUNGNAHMEN (0 offen) ＋ Erfassen Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen. ⚙ Bewertungsregeln 📝 Keine offenen Stellungnahmen. ⚖ Notenpunkt vorgeschlagen (1) VORGESCHLAGEN 👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) +1 0′ P-KETTE-K5-NOTE 09.09.26 ✓ Annehmen ✕ Ablehnen ★ NOTEN-ÜBERSICHT (1) Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente. P-R01-VOLLZEIT OBJEKTIV: 0 BESTÄTIGUNGS-QUOTE: 0% (0/1) GESAMT: 86 PÜNKTLICHKEIT (CHECK-IN): -14 ✎ Bearbeiten (4) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 ☆ Noch keine Bewertungen. (98) Mitarbeiter auswählen … Alain Pierre Nguemnang Alex Nguefack Annie Begue Antoine Kamdem Artem Zuentin Aziz Daoudi Bashar Behzad Khairi Bertan Bogazkaya Besjan Berisha Christian Tekoh Daniel Deniz Kevin Bubrowski Dino Islamovic Edem Sleima Emmanuele Waffo Engin Muhacir Ephraim Okbai Fahad Ahmad Flaubert Patio Franck Nami Franck Tobi Manga Ndi Garcia Lontsi Gaspard Ngameleu Gökhan Boybeyi Hayreddin Öztürk Hazir Aliaj Hiruy Mehari Honnore Nzoupet Kaptuemen Iljas Pirzada Ishaq Gran Job Franck Njanwouo Jojo Marco Taguela Vougmo Juri Karavasileiadis Georgios Khodr Khodr Kolbasar Alparslan Lili Nidelle Diffo Eya´ane Lulzim Marc Aurel Tatchim Kamgne Mehmet Bozkurt Melih Müfettisoglu Mesut Akbas Michel Noute Mohamed Yusuf mohammad Aitmad Ahmad Khan Mohammad Haqnwaz Khan Mustafa Al Baroodi Nazarius Ndong Njuhu Nietcho Callicles Merlo Nour Mieri P-KETTE-K2V2-fxhff P-KETTE-K2V2-i644z P-KETTE-K2V2-oeyyl P-KETTE-K2V2-rl9l2 P-KETTE-K17-V1 P-KETTE-K77-B-g36up P-KETTE-S15CONF P-R01-BUERO P-R01-GERING36 P-R01-TEILZEIT80 P-R01-TZ80-OHNE-Z P-R01-WERKSTUDENT Patherson Yonkeu Reza",
+        "p3_encore_dans_vorgeschlagen_apres_decision": true,
         "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
           "wo": "gruppe",
           "imGruppe": 1,
@@ -287,35 +289,34 @@
           "ok": true
         },
         "p4_lignes_notenvorschlag": [
-          "🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 500+ EINTRÄGE (AKTUELL) 231 HEUTE 18 BEREICHE 2194 IM ARCHIV BEREICH alle Bereiche 📨 Anträge",
-          "10.09.2026, 18:09 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen 10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P",
-          "10.09.2026, 18:09 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
-          "👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6 — → Notenpunkt vorgeschlagen",
-          "notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6",
+          "🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 500+ EINTRÄGE (AKTUELL) 231 HEUTE 18 BEREICHE 2292 IM ARCHIV BEREICH alle Bereiche 📨 Anträge",
+          "10.09.2026, 18:53 ⛽ Kraftstoff Anfrage eingereicht 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiter: P-R01-VOLLZEIT · betrag: 8,13 € · besonderheit: true · #f051465a — → eingereicht ✎ Diese Eintragung richtigstellen 10.09.2026, 18:53 • notifications Mitteilung gese",
+          "10.09.2026, 18:48 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:27dbf2d6-fcd4-4bd4-bcab-149fe4c7a75d — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
+          "👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:27dbf2d6-fcd4-4bd4-bcab-149fe4c7a75d — → Notenpunkt vorgeschlagen",
+          "notenvorschlag:27dbf2d6-fcd4-4bd4-bcab-149fe4c7a75d",
           "— → Notenpunkt vorgeschlagen",
           "— → Notenpunkt vorgeschlagen",
-          "10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 669 · refId: bf93ab7c-9962-4339-8c95-6ef03587383a · erneuert: false · #a56ea7fd 0 → 1 ✎ Die",
-          "10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen",
+          "10.09.2026, 18:48 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 708 · refId: 4d12374a-3411-4e1d-abc7-47a62cf4ddbd · erneuert: false · #27dbf2d6 1 → 2 ✎ Die",
+          "10.09.2026, 18:48 ⭐ Bewertung Notenpunkt vorgeschlagen",
           "Notenpunkt vorgeschlagen"
         ],
         "p4_labels_propres": [
-          "10.09.2026, 18:09 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen 10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P",
-          "10.09.2026, 18:09 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
-          "👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6 — → Notenpunkt vorgeschlagen",
+          "10.09.2026, 18:48 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:27dbf2d6-fcd4-4bd4-bcab-149fe4c7a75d — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
+          "👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:27dbf2d6-fcd4-4bd4-bcab-149fe4c7a75d — → Notenpunkt vorgeschlagen",
           "— → Notenpunkt vorgeschlagen",
           "— → Notenpunkt vorgeschlagen",
-          "10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 669 · refId: bf93ab7c-9962-4339-8c95-6ef03587383a · erneuert: false · #a56ea7fd 0 → 1 ✎ Die",
-          "10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen",
+          "10.09.2026, 18:48 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 708 · refId: 4d12374a-3411-4e1d-abc7-47a62cf4ddbd · erneuert: false · #27dbf2d6 1 → 2 ✎ Die",
+          "10.09.2026, 18:48 ⭐ Bewertung Notenpunkt vorgeschlagen",
           "Notenpunkt vorgeschlagen"
         ],
         "p4_jetons_bruts_restants": [],
-        "p5_dump_avant": "Anträge 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (1) 🏖 P-R01-VOLLZEIT · Urlaub / Abwesenheit Urlaub 10.9.2026 · 2026-09-21 → 2026-09-23 → in Prüfung Genehmigen Ablehnen · IN PRÜFUNG (0) Keine Einträge. · RÜCKFRAGE (0) Keine Einträge. · GENEHMIGT (4) 🏖 P-KETTE-K17-V1 · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Administrator · K017 confirm voie1 — Antrag A 10.9.2026 · 2027-04-12 → 2027-04-14 GENEHMIGT → ablehnen → stornieren → offen 🤒 T01 Adrian Kessler · Krankmeldung (AU) Invalid Date · 2026-10-05 → 2026-10-06 GENEHMIGT → ablehnen → stornieren → offen 🏖 T06 Andrei Popescu · Urlaub / Abwesenheit Invalid Date · 2026-09-28 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 T06 Andrei Popescu · Krankmeldung (AU) Invalid Date · 2026-10-02 → 2026-10-02 GENEHMIGT → ablehnen → stornieren → offen · ABGELEHNT (0) Keine Einträge. · STORNIERT (0) Keine Einträge. Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt. 🔄 SCHICHT-TAUSCH (0 offen) Eigener Tausch-Bereich — zuständig ist die Einsatzleitung. Keine offenen Tauschanträge. 💶 VORSCHÜSSE (0 offen) Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter. Keine offenen Vorschüsse. ✓ Bearbeitet (1) 🟢 CHECK-IN-PROTOKOLL (1) „Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein. 🔴 P-R01-VOLLZEIT P-KETTE-K5-NOTE VERSPÄTET +669′ 🕒 10.09.26 ↩ Check-in korrigieren",
+        "p5_dump_avant": "Anträge 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (1) 🏖 P-R01-VOLLZEIT · Urlaub / Abwesenheit Urlaub 10.9.2026 · 2026-09-21 → 2026-09-23 → in Prüfung Genehmigen Ablehnen · IN PRÜFUNG (0) Keine Einträge. · RÜCKFRAGE (0) Keine Einträge. · GENEHMIGT (4) 🏖 P-KETTE-K17-V1 · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Administrator · K017 confirm voie1 — Antrag A 10.9.2026 · 2027-04-12 → 2027-04-14 GENEHMIGT → ablehnen → stornieren → offen 🤒 T01 Adrian Kessler · Krankmeldung (AU) Invalid Date · 2026-10-05 → 2026-10-06 GENEHMIGT → ablehnen → stornieren → offen 🏖 T06 Andrei Popescu · Urlaub / Abwesenheit Invalid Date · 2026-09-28 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 T06 Andrei Popescu · Krankmeldung (AU) Invalid Date · 2026-10-02 → 2026-10-02 GENEHMIGT → ablehnen → stornieren → offen · ABGELEHNT (0) Keine Einträge. · STORNIERT (0) Keine Einträge. Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt. 🔄 SCHICHT-TAUSCH (0 offen) Eigener Tausch-Bereich — zuständig ist die Einsatzleitung. Keine offenen Tauschanträge. 💶 VORSCHÜSSE (0 offen) Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter. Keine offenen Vorschüsse. ✓ Bearbeitet (1) 🟢 CHECK-IN-PROTOKOLL (1) „Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein. 🟢 P-R01-VOLLZEIT P-KETTE-K5-NOTE PÜNKTLICH 🕒 09.09.26 ↩ KORRIGIERT ↩ 10.09.26 → 09.09.26 — K5 — mesure K004, correction de test · master ↩ Check-in korrigieren",
         "p5_ouvre_korrektur": {
           "ok": true
         },
         "p5_cartes_apres_ouverture": [
           {
-            "text": "🔴 P-R01-VOLLZEIT P-KETTE-K5-NOTE VERSPÄTET +669′ 🕒 10.09.26 TATSÄCHLICHE ANKUNFT GRUND (PFLICHT) ↩ Korrigieren Abbrechen Der alte Punkt der Pünktlichkeitsnote wird zurückgenommen, der neue gesetzt. Der Mitarbeiter wird",
+            "text": "🟢 P-R01-VOLLZEIT P-KETTE-K5-NOTE PÜNKTLICH 🕒 09.09.26 ↩ KORRIGIERT ↩ 10.09.26 → 09.09.26 — K5 — mesure K004, correction de test · master TATSÄCHLICHE ANKUNFT GRUND (PFLICHT) ↩ Korrigieren Abbrechen Der alte Punkt der P",
             "inputs": [
               "datetime-local",
               "textarea"
@@ -342,9 +343,9 @@
           "imGruppe": 4,
           "imMenu": 60
         },
-        "p6_alle_aufgaben_corps": "Alle Aufgaben 21 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📋 ALLE AUFGABEN — ALLE ABTEILUNGEN 9 OFFEN · 9 ÜBERFÄLLIG 📅 Kalender ≣ Liste ＋ Aufgabe zuweisen OFFEN 9 100 % von 9 ÜBERFÄLLIG 9 100 % von 9 KRITISCH 0 0 % von 9 ERLEDIGT 0 0 % von 9 ABTEILUNG alle Abteilungen Einsatzleitung Statistiker Lohnbuchhaltung Kraftstoff Fuhrpark Verwaltung Materialwirtschaft LN-Management Teamleiter Geschäftsführung Administrator Unterkunft Fahrgemeinschaft Projektmanager STATUS alle Status offen zugewiesen in Bearbeitung blockiert erledigt unzureichend geprüft storniert verworfen QUELLE alle Quellen System-Vorschlag Zugewiesen Selbst erstellt PRIORITÄT alle Prioritäten Info Wichtig Kritisch MITARBEITER SUCHE FRIST VON Datum wählen 📅 FRIST BIS Datum wählen 📅 ERSTELLT AB Datum wählen 📅 ✅ LN-Management 9 AUFGABEN 9 OFFEN 9 ÜBERFÄLLIG IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609101603 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-10 16:03 ⛔ Blockiert ✓ Erledigt ✕ Stornieren 💬 Kommentare 📎 Anhang 🗑 IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609101555 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-10 15:55 ⛔ Blockiert ✓ Erledigt ✕ Stornieren 💬 Kommentare 📎 Anhang 🗑 IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609101520 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-10 15:20 ⛔ Blockiert ✓ Erledigt ✕ ",
+        "p6_alle_aufgaben_corps": "Alle Aufgaben 24 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📋 ALLE AUFGABEN — ALLE ABTEILUNGEN 11 OFFEN · 11 ÜBERFÄLLIG 📅 Kalender ≣ Liste ＋ Aufgabe zuweisen OFFEN 11 100 % von 11 ÜBERFÄLLIG 11 100 % von 11 KRITISCH 0 0 % von 11 ERLEDIGT 0 0 % von 11 ABTEILUNG alle Abteilungen Einsatzleitung Statistiker Lohnbuchhaltung Kraftstoff Fuhrpark Verwaltung Materialwirtschaft LN-Management Teamleiter Geschäftsführung Administrator Unterkunft Fahrgemeinschaft Projektmanager STATUS alle Status offen zugewiesen in Bearbeitung blockiert erledigt unzureichend geprüft storniert verworfen QUELLE alle Quellen System-Vorschlag Zugewiesen Selbst erstellt PRIORITÄT alle Prioritäten Info Wichtig Kritisch MITARBEITER SUCHE FRIST VON Datum wählen 📅 FRIST BIS Datum wählen 📅 ERSTELLT AB Datum wählen 📅 ✅ LN-Management 11 AUFGABEN 11 OFFEN 11 ÜBERFÄLLIG IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609101649 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-10 16:49 ⛔ Blockiert ✓ Erledigt ✕ Stornieren 💬 Kommentare 📎 Anhang 🗑 IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609101610 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-10 16:10 ⛔ Blockiert ✓ Erledigt ✕ Stornieren 💬 Kommentare 📎 Anhang 🗑 IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609101603 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-10 16:03 ⛔ Blockiert ✓ ",
         "p6_alle_aufgaben_boutons": [
-          "21",
+          "24",
           "🔎",
           "🌙",
           "🔑",
@@ -395,7 +396,15 @@
           "✓ Erledigt",
           "✕ Stornieren",
           "💬 Kommentare",
-          "🗑"
+          "🗑",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren",
+          "💬 Kommentare",
+          "🗑",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren"
         ],
         "p6_bouton_nouvelle_aufgabe": "＋ Aufgabe zuweisen",
         "p6_saisie_aufgabe": {
@@ -412,7 +421,7 @@
         "p6_todoecke_visible": true,
         "p6_carte_todoecke": {
           "ok": true,
-          "texte": "📌 P-KETTE-K5-FRIST-202609101610 — Frist opposable, decision 22 WICHTIG OFFEN › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 📌 Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein. Organisation vorschlagen: Mi., 16.09.2026 📅 📤 An Auftraggeber:in melden ▶ In Arbeit ✓ Erledigt 💬 Nachrichten",
+          "texte": "📌 P-KETTE-K5-FRIST-202609101713 — Frist opposable, decision 22 WICHTIG OFFEN › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 📌 Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein. Organisation vorschlagen: Mi., 16.09.2026 📅 📤 An Auftraggeber:in melden ▶ In Arbeit ✓ Erledigt 💬 Nachrichten",
           "aTdOrg": true,
           "boutons": [
             "📤 An Auftraggeber:in melden",
@@ -429,21 +438,21 @@
           "ok": true,
           "texte": "📤 An Auftraggeber:in melden"
         },
-        "p6_dump_apres_organisation": "📌 P-KETTE-K5-FRIST-202609101610 — Frist opposable, decision 22 WICHTIG IN BEARBEITUNG › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) Organisation aktualisieren: Di., 01.09.2026 📅 📤 An Auftraggeber:in melden ✓ Erledigt 💬 Nachrichten",
+        "p6_dump_apres_organisation": "📌 P-KETTE-K5-FRIST-202609101713 — Frist opposable, decision 22 WICHTIG IN BEARBEITUNG › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) Organisation aktualisieren: Di., 01.09.2026 📅 📤 An Auftraggeber:in melden ✓ Erledigt 💬 Nachrichten",
         "navi_wahl_koordination_berwachung": {
           "wo": "gruppe",
           "imGruppe": 4,
           "imMenu": 60
         },
-        "p6_ligne_avant_acceptation": "📌 P-KETTE-K5-FRIST-202609101610 — Frist opposable, decision 22 LN-MANAGEMENT IN BEARBEITUNG 📅 Deadline: 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) ✓ Organisation akzeptieren",
+        "p6_ligne_avant_acceptation": "📌 P-KETTE-K5-FRIST-202609101713 — Frist opposable, decision 22 LN-MANAGEMENT IN BEARBEITUNG 📅 Deadline: 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) ✓ Organisation akzeptieren",
         "p6_ueberfaellig_avant_acceptation": false,
         "p6_clic_organisation_akzeptieren": {
           "ok": true
         },
-        "p6_ligne_apres_acceptation": "📌 P-KETTE-K5-FRIST-202609101610 — Frist opposable, decision 22 LN-MANAGEMENT IN BEARBEITUNG ⏰ ÜBERFÄLLIG 📅 Deadline: 16.09.26 🗂 Organisation: akzeptiert (01.09.26) ↺ Organisation",
+        "p6_ligne_apres_acceptation": "📌 P-KETTE-K5-FRIST-202609101713 — Frist opposable, decision 22 LN-MANAGEMENT IN BEARBEITUNG ⏰ ÜBERFÄLLIG 📅 Deadline: 16.09.26 🗂 Organisation: akzeptiert (01.09.26) ↺ Organisation",
         "p6_ueberfaellig_apres_acceptation": true,
         "p6_bilan": {
-          "aufgabeId": "P-KETTE-K5-FRIST-202609101610",
+          "aufgabeId": "P-KETTE-K5-FRIST-202609101713",
           "aufgabeCreee": true
         },
         "p7_stammdaten_corps": "Stammdaten 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎭 DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📲 App-Datei mit Daten (für Mitarbeiter) Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → Min Pause × ab Std → Min Pause × ab Std → Min Pause × ＋ Stufe hinzufügen Standard Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 📋 NACHWEISE — SPERRREGEL FÜR DIE PLANUNG Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nach",
@@ -556,9 +565,9 @@
           "imGruppe": 4,
           "imMenu": 31
         },
-        "p7_koord_teamleiter_corps": "Koordination 8 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎯 KOORDINATION — LAGE HEUTE ＋ Aufgabe zuweisen Läuft alles reibungslos? Ziele erreicht, alle Anfragen beantwortet, keine Eskalation offen. ZIELE HEUTE 0/0 ZIELE WOCHE 0/0 AUFGABEN OFFEN 10 ÜBERFÄLLIG 10 Nicht alle Anfragen beantwortet: 5 Kraftstoff · 51 LN offen 🚨 ESKALATIONEN & RADAR (5) 📄 LN fehlt (9) Öffnen P-KETTE-K7X-BS2-c5sch · P-KETTE-K7X-BS2-ea3q0 · P-KETTE-K7X-BS2-g36up · P-KETTE-K7X-BS2-h17wu · +5 ⛔ Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (87) ⏰ 10 Aufgabe(n) überfällig Öffnen ⛽ 5 Kraftstoff-Anfrage(n) offen Öffnen 🧾 4 Tankbeleg(e) fehlen Öffnen 📥 BERICHTE DER ABTEILUNGEN (0) Alle Berichte Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen. 📥 Keine Berichte. 🗂 ARCHIV (0) ▸ Aufklappen",
+        "p7_koord_teamleiter_corps": "Koordination 9 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎯 KOORDINATION — LAGE HEUTE ＋ Aufgabe zuweisen Läuft alles reibungslos? Ziele erreicht, alle Anfragen beantwortet, keine Eskalation offen. ZIELE HEUTE 0/0 ZIELE WOCHE 0/0 AUFGABEN OFFEN 12 ÜBERFÄLLIG 12 Nicht alle Anfragen beantwortet: 6 Kraftstoff · 58 LN offen 🚨 ESKALATIONEN & RADAR (5) 📄 LN fehlt (10) Öffnen P-KETTE-K7X-BS2-c5sch · P-KETTE-K7X-BS2-ea3q0 · P-KETTE-K7X-BS2-g36up · P-KETTE-K7X-BS2-h17wu · +6 ⛔ Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (89) ⏰ 12 Aufgabe(n) überfällig Öffnen ⛽ 6 Kraftstoff-Anfrage(n) offen Öffnen 🧾 4 Tankbeleg(e) fehlen Öffnen 📥 BERICHTE DER ABTEILUNGEN (0) Alle Berichte Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen. 📥 Keine Berichte. 🗂 ARCHIV (0) ▸ Aufklappen",
         "p7_koord_teamleiter_boutons": [
-          "8",
+          "9",
           "🔎",
           "🌙",
           "🔑",
@@ -751,7 +760,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-10T17:04:03.000Z",
+    "echeance": "2026-09-10T18:02:06.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
