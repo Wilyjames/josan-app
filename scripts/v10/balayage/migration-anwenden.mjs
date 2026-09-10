@@ -75,10 +75,11 @@
 //  import.meta.url : la leçon K-0997 (un chemin relatif a fabriqué R08/ et
 //  UserswilfrJosanV10profil/ à la racine du dépôt) vaut ici aussi.
 //
-//  Usage : node scripts/v10/balayage/migration-anwenden.mjs <version> [--pruefen]
+//  Usage : node scripts/v10/balayage/migration-anwenden.mjs <version> [--pruefen] [--staging]
 //          <version> : les 14 chiffres, OU le nom de fichier entier
 //                      (20260902190000_q23_lohn_lesen_einsatzleitung.sql).
 //          --pruefen : dit ce qui serait fait, n'écrit rien.
+//          --staging : lit .env.staging et vise exclusivement la base de test.
 // ============================================================
 import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -90,6 +91,7 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const DIR = join(repo, "supabase", "migrations");
 const NUR_PRUEFEN = process.argv.includes("--pruefen");
+const IST_STAGING = process.argv.includes("--staging");
 
 // 03.09.2026 — l'argument se lisait en argv[2] et se nettoyait par
 // replace(/[^0-9]/g,"") : deux pièges mesurés sur les noms du dépôt.
@@ -119,9 +121,10 @@ function jetonLesen() {
   return j;
 }
 function refLesen() {
-  const m = readFileSync(join(repo, ".env"), "utf8")
+  const envDatei = IST_STAGING ? ".env.staging" : ".env";
+  const m = readFileSync(join(repo, envDatei), "utf8")
     .match(/VITE_SUPABASE_URL\s*=\s*"?https:\/\/([a-z0-9]+)\.supabase\.co/);
-  if (!m) throw new Error("reference du projet introuvable dans .env");
+  if (!m) throw new Error(`reference du projet introuvable dans ${envDatei}`);
   return m[1];
 }
 async function sql(jeton, ref, query) {
@@ -175,7 +178,7 @@ export function tagWaehlen(text, max = 1000) {
 }
 
 const main = async () => {
-  if (!VERSION) throw new Error("usage : node scripts/v10/balayage/migration-anwenden.mjs <version|fichier.sql> [--pruefen]");
+  if (!VERSION) throw new Error("usage : node scripts/v10/balayage/migration-anwenden.mjs <version|fichier.sql> [--pruefen] [--staging]");
   const datei = readdirSync(DIR).find((f) => f.startsWith(VERSION + "_") && f.endsWith(".sql"));
   if (!datei) throw new Error(`aucune migration ${VERSION}_*.sql dans supabase/migrations`);
   const nom = datei.replace(/^\d+_/, "").replace(/\.sql$/, "");
@@ -183,7 +186,7 @@ const main = async () => {
 
   const jeton = jetonLesen();
   const ref = refLesen();
-  console.log(`projet ${ref.slice(0, 4)}… · migration ${datei} (${migration.length} caracteres)`);
+  console.log(`cible ${IST_STAGING ? "STAGING" : "PRODUCTION"} · projet ${ref.slice(0, 4)}… · migration ${datei} (${migration.length} caracteres)`);
 
   const deja = await sql(jeton, ref, `select version from supabase_migrations.schema_migrations where version = '${VERSION}'`);
   if (Array.isArray(deja) && deja.length) { console.log("DEJA APPLIQUEE en base — rien a faire."); return; }

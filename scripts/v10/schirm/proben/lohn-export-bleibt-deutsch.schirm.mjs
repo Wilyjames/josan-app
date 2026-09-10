@@ -77,6 +77,11 @@ const ENTETE_CSV_DATEV = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeich
 // (`VERMERK_SPALTEN`, n°231 puis n°240). Elle est en queue exprès : un
 // lecteur positionnel (l'import du Steuerberater) garde ses colonnes 1..n.
 const ENTETE_VERMERK = "MonatStatus;MonatAbschlussBrutto;MonatAbweichung;MonatAbschlussAuszahlung;MonatAbweichungAuszahlung";
+// 10.09.2026 (VT10F) : depuis les decisions du 05.09 (629f83a2, src/modules/lohn/
+// logic.js), le DATEV porte DEUX colonnes de plus en queue — la Freigabe du
+// mois. Le CSV du mois, lui, ne les porte pas. Une sonde mesure la regle
+// NOUVELLE, jamais l'ancienne.
+const ENTETE_VERMERK_DATEV = ENTETE_VERMERK + ";FreigabeGeprueft;OhneFreigabe";
 
 // ------------------------------------------------------------
 //  03.09.2026 — L'ATTENDU DE L'ÉCRAN SUIT LA LANGUE DE L'ÉCRAN.
@@ -251,8 +256,8 @@ export const probe = {
     const queueDatev = enteteDatev === null ? null : enteteDatev.split(";").slice(8).join(";");
     o.ok(troncDatev === ENTETE_CSV_DATEV,
       `le DATEV du mois porte SES colonnes fixes en allemand exact, quelle que soit la langue affichée (${langueEcran}) — attendu «${ENTETE_CSV_DATEV}», lu «${troncDatev}»`);
-    o.ok(queueDatev === ENTETE_VERMERK,
-      `le DATEV du mois porte la queue VERMERK_SPALTEN exacte (n°231/n°240) — attendu «${ENTETE_VERMERK}», lu «${queueDatev}»`);
+    o.ok(queueDatev === ENTETE_VERMERK_DATEV,
+      `le DATEV du mois porte la queue VERMERK_SPALTEN exacte (n°231/n°240, + Freigabe 05.09) — attendu «${ENTETE_VERMERK_DATEV}», lu «${queueDatev}»`);
 
     // La contre-épreuve à l'écran, dans la MÊME minute : le toast du même
     // geste passe par tt() (LohnBereich.jsx l.331) — preuve que l'ÉCRAN et le
