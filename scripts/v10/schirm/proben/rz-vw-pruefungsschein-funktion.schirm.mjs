@@ -828,7 +828,20 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   o.ok(!!regel.regel, `le régime de blocage se lit à l'écran (${regel.regel || "illisible"})`);
   const streng = regel.regel === "auch_fehlend";
 
-  const typen = await typenLesen(page);
+  // 11.09.2026, 17 h 20 (premier lauf sur le build cwRzQsHN) : le semis v3 tourne AU
+  // MONTAGE de cet écran et son écriture met quelques secondes ; lire le registre
+  // aussitôt rendait « manquent : les treize » alors que la base les portait cinq
+  // secondes plus tard. On attend le FAIT jusqu'à 90 s (les treize noms, ou au moins
+  // un registre stable qui les refuse), et on mesure le temps qu'il a mis.
+  let typen = await typenLesen(page);
+  const t0Typen = Date.now();
+  for (let i = 0; i < 180; i++) {
+    const noms = new Set((typen.zeilen || []).map((z) => norm(z.name)));
+    if (KATALOG.every((f) => noms.has(norm(scheinName(f.code))))) break;
+    await new Promise((r) => setTimeout(r, 500));
+    typen = await typenLesen(page);
+  }
+  o.mesure("vw_typen_wartezeit_s", Math.round((Date.now() - t0Typen) / 100) / 10);
   o.mesure("vw_typen", { anzahl: typen.anzahl, zeilen: (typen.zeilen || []).map((z) => ({ name: z.name, voraussetzung: z.voraussetzung, pflicht: z.pflicht })) });
 
   // ---------- PREUVE 1 · LE REGISTRE DES TYPES ----------
