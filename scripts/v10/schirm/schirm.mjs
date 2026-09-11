@@ -557,7 +557,12 @@ try {
     // La bissection du même jour (drapeaux Chrome seuls, polyfill jsQR seul,
     // les deux, sans caméra : VT2609-KAMERA-BISSEKT-*.json) n'a rien reproduit,
     // page de garde décidée en 2 à 6 s dans les quatre cas : accident isolé.
-    protocolTimeout: SITZUNG_SCHIRM_SEKUNDEN.mitJeton * 1000,
+    // 11.09.2026, LAUF 2 — la page se fige parfois plus de 150 s (mémoire de la machine
+    // à 0,5 Go, Defender sur le profil, horloge de test qui capture une pile à chaque
+    // Date.now) puis repart : deux libérations Kraftstoff perdues sur « callFunctionOn
+    // timed out » alors que la suivante passait. On laisse à un appel de page jusqu'à
+    // sept minutes avant de le déclarer perdu ; un geste lent vaut mieux qu'un faux rouge.
+    protocolTimeout: Math.max(420, SITZUNG_SCHIRM_SEKUNDEN.mitJeton) * 1000,
     // Un profil de mesure est JETABLE : il ne doit rien telecharger ni rien
     // garder (29.08 — 66 Mo de composants Chrome par couloir neuf).
     args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu",
