@@ -554,7 +554,7 @@ td.r,th.r{white-space:nowrap}
    la meme ligne que la croix de suppression (juste apres elle, cote a cote)
    -- c'est ce partage qui ecrasait le mot avant meme que min-width n'entre
    en jeu. Elle passe sur sa propre ligne, sous la croix. */
-.k2-mat td.c .wchip{display:block;margin:4px 0 0}
+.k2-mat td.c .wchip{display:block;margin:4px 0 0;white-space:nowrap}   /* 11.09 17 h 20, mesure d écran : 2,8 lignes à 108 px de colonne ; la colonne grandit, le mot ne se coupe plus */
 .k2-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;background:${C.lineSoft};border-top:1px solid ${C.line}}
 .k2-chk{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-sm);font-weight:800;color:${C.body};background:#fff;border:1px solid ${C.line};padding:5px 10px;border-radius:20px;cursor:pointer}
 .k2-chk.kr.on{color:${C.red};border-color:${C.red}}
@@ -1361,7 +1361,16 @@ html{scroll-behavior:smooth}
 }
 
 /* ===== V16 · Responsive impeccable + menu mobile raffiné (accordéon) ===== */
-html,body{max-width:100vw;overflow-x:hidden}
+/* 11.09.2026, 17 h 20 — mesuré à l'écran (recette rz-el-css-pastille-und-side-nav) :
+   la barre latérale DÉFILAIT avec le contenu (top −1131 px) malgré position:sticky.
+   Cause : un overflow-x hidden posé à la fois sur html ET sur body fait de body un CONTENEUR DE DÉFILEMENT
+   (un overflow non visible sur un axe rend l'autre axe auto) ; le sticky se colle
+   alors au scrollport de body, qui ne défile jamais (c'est html qui défile), et
+   n'engage donc jamais. body coupe désormais par overflow-x:clip, qui ne crée
+   aucun conteneur de défilement ; html garde hidden (le viewport reste le seul
+   à défiler). */
+html{max-width:100vw;overflow-x:hidden}
+body{max-width:100vw;overflow-x:clip}
 img,svg,canvas,video{max-width:100%;height:auto}
 .shell,.content,.login,.lg-brand,.lg-brand-in,.lg-form,.sec,.sec-b,.mainbar,.kpis,.cock-cols,.msgs-layout,.bcard{min-width:0}
 .burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid rgba(19,26,38,.14);background:rgba(255,255,255,.92);font-size:var(--fs-2xl);line-height:1;cursor:pointer;color:#12253D;flex:0 0 auto;padding:0}

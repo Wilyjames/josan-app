@@ -57,7 +57,10 @@ describe("11.09 — la colonne d'action du Material grandit au lieu de replier u
   });
 
   it("la pastille rouge du Material passe sur sa PROPRE ligne, sous la croix de suppression", () => {
-    expect(styles).toMatch(/\.k2-mat td\.c \.wchip\{display:block;margin:4px 0 0\}/);
+    // 11.09.2026, 17 h 20 (mesure d'écran sur le staging, recette rz-el-css-pastille-und-side-nav) :
+    // la pastille tenait encore sur 2,8 lignes dans une colonne de 108 px. Elle ne se coupe plus
+    // (white-space:nowrap) : c'est la colonne qui grandit, le mot reste entier.
+    expect(styles).toMatch(/\.k2-mat td\.c \.wchip\{display:block;margin:4px 0 0;white-space:nowrap\}/);
   });
 
   it("le precedent copie (.absenz-tbl) reste intact — meme motif, deja en place ailleurs dans le fichier", () => {

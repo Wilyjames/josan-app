@@ -67,6 +67,17 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
     expect(styles).toMatch(/\.shell\{display:grid;grid-template-columns:236px 1fr;min-height:100vh\}/);
   });
 
+  it("body n'est PAS un conteneur de defilement : overflow-x:clip, jamais hidden (mesure d'ecran du 11.09, 17 h 20 : la barre defilait avec le contenu)", () => {
+    // Un sticky ne tient que par rapport au scrollport le plus proche. Avec
+    // « html,body{overflow-x:hidden} », body devenait un conteneur de defilement
+    // qui ne defile jamais (c'est html qui defile) : top −1131 px apres 1131 px de
+    // defilement, mesure par rz-el-css-pastille-und-side-nav sur le staging.
+    expect(styles).not.toMatch(/html,body\{[^}]*overflow-x:hidden/);
+    expect(styles).not.toMatch(/(^|[\s}])body\{[^}]*overflow(-x|-y)?:hidden/m);
+    expect(styles).toMatch(/(^|[\s}])body\{max-width:100vw;overflow-x:clip\}/m);
+    expect(styles).toMatch(/(^|[\s}])html\{max-width:100vw;overflow-x:hidden\}/m);
+  });
+
   it("le panneau .side est position:sticky, colle en haut, sur toute la hauteur de la fenetre, avec un z-index explicite", () => {
     const r = regle(".side{background:linear-gradient(180deg,#17212F 0%,#111A28 58%,#0C131E 100%)");
     expect(r, "la regle desktop de .side existe").toBeTruthy();

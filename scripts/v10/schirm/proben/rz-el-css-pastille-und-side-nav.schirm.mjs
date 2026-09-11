@@ -50,7 +50,19 @@ const seiteLesen = (page) => page.evaluate(() => {
   const grp = document.querySelector(".side-grp-h");
   const gr = grp ? grp.getBoundingClientRect() : null;
   const mitte = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.min(Math.round(r.top + 200), innerHeight - 1));
+  // 11.09.2026, 17 h 20 (premier lauf) : la barre a DÉFILÉ avec le contenu (top −1131 px)
+  // malgré position:sticky. Un sticky ne tient que si aucun ancêtre ne porte un overflow
+  // autre que visible et si son conteneur est plus haut que lui : on relève donc la
+  // lignée complète de .side, pour corriger la bonne règle et non une supposée.
+  const ahnen = [];
+  for (let el = s.parentElement; el; el = el.parentElement) {
+    const c = getComputedStyle(el); const rr = el.getBoundingClientRect();
+    ahnen.push({ tag: el.tagName.toLowerCase(), klasse: String(el.className || "").slice(0, 40), id: el.id || "",
+      overflow: c.overflow, overflowX: c.overflowX, overflowY: c.overflowY, display: c.display, position: c.position,
+      transform: c.transform, height: Math.round(rr.height), alignItems: c.alignItems });
+  }
   return {
+    ahnen, alignSelf: cs.alignSelf,
     position: cs.position, top: cs.top, height: cs.height, zIndex: cs.zIndex, transform: cs.transform,
     rect: { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) },
     nav: cn ? { overflowY: cn.overflowY, flex: cn.flex, minHeight: cn.minHeight } : null,
