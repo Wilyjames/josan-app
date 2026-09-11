@@ -8,6 +8,8 @@ export {
   archivName, postfachVerzeichnis,
   // 11.09.2026, reprise — la règle de l'Einsatzleitung couvre AUSSI le journal.
   MASKE_TEXT, namenMaskieren,
+  // 11.09.2026, 16 h 35 — l'année rend le journal en résumé, et le dit.
+  VERLAUF_JAHR_SPALTEN, JAHR_HINWEIS, verlaufZusammenfassung,
 } from "./logic.js";
 export {
   dokumentationRepository, DOKU_DOMAENE, faktenFuer, verlaufFuer,

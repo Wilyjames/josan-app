@@ -20,6 +20,8 @@ import {
   einsatzZeilen, dokumentBauen, dokuDateiname, archivName, postfachVerzeichnis,
   // 11.09.2026, reprise — la règle de l'Einsatzleitung couvre aussi le journal.
   MASKE_TEXT, namenMaskieren,
+  // 11.09.2026, 16 h 35 — l'année rend le journal en résumé, et le dit.
+  VERLAUF_SPALTEN, VERLAUF_JAHR_SPALTEN, JAHR_HINWEIS, verlaufZusammenfassung,
 } from "../logic.js";
 import { DISPO_ALLOW, SCHREIB_BEREICHE, unentziehbar } from "../../../lib/roles.js";
 
@@ -426,5 +428,204 @@ describe("⑧ Verlaufs-Archiv — le document dit d'où vient son journal", () =
     const kpi = dok.bloecke.find((b) => b.typ === "kpis");
     expect(kpi.kpis.map((k) => k.label)).not.toContain("Davon aus dem Archiv");
     expect(JSON.stringify(dok)).not.toContain("Verlaufs-Archiv");
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑨ L'ANNÉE RÉSUME, ET ELLE LE DIT — décision de Wilfrid du 11.09.2026,
+//     16 h 35.
+//
+//  « Une documentation ANNUELLE (Zeitraum = Jahr) rend le journal en RÉSUMÉ
+//  par action et par personne, avec les comptes ; le détail complet (chaque
+//  acte avec personne, heure, avant, après, motif, pièces) reste réservé au
+//  Tag et au Monat. Les tableaux des faits du repository et les Kennzahlen
+//  restent tels quels pour l'année. Le document annuel DIT en tête qu'il est
+//  un résumé et où trouver le détail. »
+//
+//  Ce que ce groupe exige, et pourquoi chaque mesure est là :
+//   · le résumé compte JUSTE — un résumé qui perd des actes est pire qu'un
+//     listing, parce qu'il a l'air complet ;
+//   · il porte les DEUX BORNES de chaque action : sans elles, « 412 fois »
+//     ne dit pas si c'était en janvier ou toute l'année ;
+//   · l'ordre est celui de la question qu'on pose à une pièce annuelle — ce
+//     qui revient le plus souvent d'abord ;
+//   · le Tag et le Monat ne bougent PAS d'un caractère (non-régression) ;
+//   · et la règle de l'Einsatzleitung tient : l'acteur reste lisible, le
+//     SUJET écarté n'entre pas — le résumé ne rouvre pas la porte que la
+//     reprise du 11.09 a fermée.
+// ------------------------------------------------------------
+describe("⑨ Jahr — der Verlauf als Zusammenfassung je Aktion und Person", () => {
+  const JAHR = periodeSpanne({ art: "jahr", datum: "2026" });
+  const NOM = { a: "Angelegt", b: "Bestätigt", c: "Geändert" };
+  const nomme = (code) => NOM[code] || code;
+
+  // Sept actes, trois groupes. L'ordre de PREMIÈRE apparition est
+  // (Angelegt, Geändert, Bestätigt) : le tri devra remettre « Bestätigt »
+  // devant « Geändert », sinon il ne trie pas, il conserve.
+  const ANNEE = [
+    { id: "1", ts: "2026-02-03T08:00:00.000Z", aktion: "a", akteur: "Nina Kessler",
+      rolle: "Einsatzleitung", dateien: ["f1"] },
+    { id: "2", ts: "2026-03-04T08:00:00.000Z", aktion: "c", akteur: "Nina Kessler", rolle: "Einsatzleitung" },
+    { id: "3", ts: "2026-04-05T08:00:00.000Z", aktion: "b", akteur: "Zoe Brandt", rolle: "Teamleiter" },
+    { id: "4", ts: "2026-05-06T08:00:00.000Z", aktion: "a", akteur: "Nina Kessler", rolle: "Einsatzleitung" },
+    { id: "5", ts: "2026-06-07T08:00:00.000Z", aktion: "c", akteur: "Nina Kessler", rolle: "Einsatzleitung" },
+    { id: "6", ts: "2026-07-08T08:00:00.000Z", aktion: "b", akteur: "Zoe Brandt", rolle: "Teamleiter" },
+    { id: "7", ts: "2026-11-09T08:00:00.000Z", aktion: "a", akteur: "Nina Kessler",
+      rolle: "Einsatzleitung", dateien: ["f2", "f3"] },
+  ];
+
+  const jahrDok = (zusatz = {}) => dokumentBauen({
+    abteilung: EL, spanne: JAHR, verlauf: ANNEE, aktionName: nomme,
+    dateiNamen: { f1: "AU.pdf" }, ...zusatz,
+  });
+  const journal = (dok) => dok.bloecke.filter((b) => b.typ === "tabelle").pop();
+
+  it("le journal annuel est un RÉSUMÉ, avec ses sept colonnes", () => {
+    const tab = journal(jahrDok());
+    expect(tab.titel).toBe("Verlauf — Zusammenfassung je Aktion und Person");
+    expect(tab.kopf).toEqual(["Aktion", "Person", "Rolle", "Anzahl",
+      "Erster Vorgang", "Letzter Vorgang", "Mit Dateien"]);
+    expect(tab.kopf).toEqual(VERLAUF_JAHR_SPALTEN.map((s) => s[0]));
+    // …et plus une ligne par acte : sept actes, trois lignes.
+    expect(tab.zeilen.length).toBe(3);
+  });
+
+  it("les comptes sont JUSTES — un résumé qui perd un acte a l'air complet", () => {
+    const tab = journal(jahrDok());
+    expect(tab.zeilen.map((z) => [z[0], z[3]]))
+      .toEqual([["Angelegt", "3"], ["Bestätigt", "2"], ["Geändert", "2"]]);
+    // la somme des comptes = le nombre d'actes résumés. Rien ne tombe.
+    expect(tab.zeilen.reduce((s, z) => s + Number(z[3]), 0)).toBe(ANNEE.length);
+  });
+
+  it("le tri : Anzahl DÉCROISSANT d'abord, l'action ensuite", () => {
+    const tab = journal(jahrDok());
+    expect(tab.zeilen.map((z) => z[0])).toEqual(["Angelegt", "Bestätigt", "Geändert"]);
+    // « Geändert » est apparu AVANT « Bestätigt » dans le journal : s'il
+    // restait devant, le tableau conserverait l'ordre au lieu de trier.
+    expect(tab.zeilen[1][0]).toBe("Bestätigt");
+  });
+
+  it("chaque ligne dit sa personne, son rôle, et ses DEUX bornes de date", () => {
+    const [angelegt, bestaetigt] = journal(jahrDok()).zeilen;
+    expect(angelegt.slice(1, 3)).toEqual(["Nina Kessler", "Einsatzleitung"]);
+    expect([angelegt[4], angelegt[5]]).toEqual(["03.02.2026", "09.11.2026"]);
+    expect(bestaetigt.slice(1, 3)).toEqual(["Zoe Brandt", "Teamleiter"]);
+    expect([bestaetigt[4], bestaetigt[5]]).toEqual(["05.04.2026", "08.07.2026"]);
+  });
+
+  it("« Mit Dateien » compte les ACTES qui portent des pièces, pas les pièces", () => {
+    const tab = journal(jahrDok());
+    // Angelegt : deux actes sur trois portent des pièces (une, puis deux).
+    expect(tab.zeilen[0][6]).toBe("2");
+    expect(tab.zeilen[1][6]).toBe("0");   // un zéro se dit : la colonne n'est pas vide
+  });
+
+  it("la Kennzahl « Vorgänge zusammengefasst » dit combien d'actes sont repliés", () => {
+    const kpis = jahrDok().bloecke.find((b) => b.typ === "kpis").kpis;
+    const par = Object.fromEntries(kpis.map((k) => [k.label, k.wert]));
+    expect(par["Vorgänge zusammengefasst"]).toBe(String(ANNEE.length));
+    // …et elle s'accorde avec le compte des actes : si les deux divergeaient,
+    // le résumé aurait perdu quelque chose en route.
+    expect(par["Vorgänge zusammengefasst"]).toBe(par["Vorgänge im Verlauf"]);
+  });
+
+  it("la pièce DIT en tête qu'elle résume, et où trouver le détail", () => {
+    const textes = jahrDok().bloecke.filter((b) => b.typ === "text").map((b) => b.text);
+    expect(textes).toContain(JAHR_HINWEIS);
+    expect(JAHR_HINWEIS).toContain("Details je Vorgang: Tages- oder Monatsdokumentation");
+    // « en tête » : la phrase passe AVANT le tableau du journal.
+    const bloecke = jahrDok().bloecke;
+    const iHinweis = bloecke.findIndex((b) => b.typ === "text" && b.text === JAHR_HINWEIS);
+    const iTabelle = bloecke.findIndex((b) => b.typ === "tabelle"
+      && b.titel === "Verlauf — Zusammenfassung je Aktion und Person");
+    expect(iHinweis).toBeGreaterThanOrEqual(0);
+    expect(iHinweis).toBeLessThan(iTabelle);
+  });
+
+  it("les faits du domaine et les autres Kennzahlen ne changent PAS pour l'année", () => {
+    const dok = jahrDok({ abschnitte: [{ titel: "Schichten je Tag",
+      spalten: [["Datum", "datum", "datum"], ["Abgerechnet als", "name"]],
+      objekte: [{ datum: "2026-02-03", name: "Marek Nowak" }] }] });
+    const fakten = dok.bloecke.find((b) => b.typ === "tabelle" && b.titel === "Schichten je Tag");
+    expect(fakten.kopf).toEqual(["Datum", "Abgerechnet als"]);
+    expect(fakten.zeilen).toEqual([["03.02.2026", "Marek Nowak"]]);
+    const labels = dok.bloecke.find((b) => b.typ === "kpis").kpis.map((k) => k.label);
+    expect(labels.slice(0, 4)).toEqual(["Vorgänge im Verlauf", "Erfasste Datensätze",
+      "Beteiligte Personen", "Zeitraum"]);
+  });
+
+  // ---- NON-RÉGRESSION : le Tag et le Monat ne bougent pas d'un caractère ----
+  it("Tag et Monat rendent le tableau DÉTAILLÉ, exactement comme avant", () => {
+    for (const art of ["tag", "monat"]) {
+      const dok = dokumentBauen({ abteilung: EL, spanne: periodeSpanne({ art, datum: "2026-02-03" }),
+        verlauf: ANNEE, aktionName: nomme, dateiNamen: { f1: "AU.pdf" } });
+      const tab = journal(dok);
+      expect(tab.titel, art).toBe("Verlauf — jeder Vorgang mit Person, Zeit, Grund und Belegen");
+      expect(tab.kopf, art).toEqual(VERLAUF_SPALTEN.map((s) => s[0]));
+      expect(tab.zeilen.length, art).toBe(ANNEE.length);   // un acte, une ligne
+      expect(tab.zeilen[0].join(" | "), art).toContain("AU.pdf");
+      const labels = dok.bloecke.find((b) => b.typ === "kpis").kpis.map((k) => k.label);
+      expect(labels, art).not.toContain("Vorgänge zusammengefasst");
+      expect(dok.bloecke.filter((b) => b.typ === "text").map((b) => b.text).join(" "), art)
+        .not.toContain("Jahresdokumentation");
+    }
+  });
+
+  // ---- LA RÈGLE DE L'EINSATZLEITUNG TIENT AUSSI DANS LE RÉSUMÉ ----
+  it("le nom seulement gemeldet n'entre pas — et l'acteur, lui, reste lisible", () => {
+    const dok = jahrDok({
+      verlauf: [{ ts: "2026-04-02T08:00:00.000Z", aktion: "schicht_zugewiesen",
+        akteur: "Nina Kessler", rolle: "Einsatzleitung",
+        vorher: "Daniel Hebinger", nachher: "Marek Nowak",
+        grund: "Daniel Hebinger krank", ref: { name: "Daniel Hebinger" },
+        details: { ersetzt: "Daniel Hebinger" } }],
+      maskieren: ["Daniel Hebinger"],
+    });
+    const texte = JSON.stringify(dok);
+    expect(texte, "le gemeldet revenait par le journal : le résumé ne rouvre pas cette porte")
+      .not.toContain("Daniel Hebinger");
+    expect(texte, "l'acteur du geste reste lisible : sans lui, plus de « qui a fait quoi »")
+      .toContain("Nina Kessler");
+    // La pièce dit sa règle, et elle dit ce qui s'est VRAIMENT passé : le
+    // résumé ne remplace aucun nom, il n'en porte simplement aucun.
+    expect(texte).toContain("Anordnung vom 11.09.2026");
+    expect(texte).toContain("1 Name(n)");
+    expect(texte).toContain("nur den Handelnden");
+    expect(texte, "rien n'a été remplacé : la maske n'a pas à paraître").not.toContain(MASKE_TEXT);
+  });
+
+  it("un nom écarté qui est l'ACTEUR reste lisible — au Jahr comme au Tag", () => {
+    const acte = { ts: "2026-04-02T08:00:00.000Z", aktion: "schicht_bestaetigt",
+      akteur: "Teddy Noumsi", rolle: "Mitarbeiter" };
+    for (const spanne of [JAHR, periodeSpanne({ art: "tag", datum: "2026-04-02" })]) {
+      const dok = dokumentBauen({ abteilung: EL, spanne, verlauf: [acte],
+        maskieren: ["Teddy Noumsi"] });
+      expect(JSON.stringify(dok), spanne.art).toContain("Teddy Noumsi");
+    }
+  });
+
+  // ---- LE COLLECTEUR PUR ----
+  it("`verlaufZusammenfassung` : le rôle fait partie de la clé, et rien ne tombe", () => {
+    const r = verlaufZusammenfassung([
+      { ts: "2026-01-02T08:00:00.000Z", aktion: "a", akteur: "Nina", rolle: "Einsatzleitung" },
+      { ts: "2026-01-03T08:00:00.000Z", aktion: "a", akteur: "Nina", rolle: "Teamleiter" },
+      { ts: "2026-01-04T08:00:00.000Z", aktion: "a", akteur: "Nina", rolle: "Einsatzleitung" },
+    ]);
+    expect(r.map((g) => [g._rolle, g._anzahl]))
+      .toEqual([["Einsatzleitung", 2], ["Teamleiter", 1]]);
+  });
+
+  it("`verlaufZusammenfassung` : un acte sans `ts` garde sa date d'un autre champ", () => {
+    const [g] = verlaufZusammenfassung([{ aktion: "a", akteur: "Nina", datum: "2026-05-04" }]);
+    expect([g._erster, g._letzter]).toEqual(["2026-05-04", "2026-05-04"]);
+  });
+
+  it("`verlaufZusammenfassung` : un code sans libellé garde son code, et le vide ne tombe pas", () => {
+    expect(verlaufZusammenfassung([{ aktion: "lohn_freigegeben", akteur: "Bea" }])[0]._aktion)
+      .toBe("lohn_freigegeben");
+    expect(verlaufZusammenfassung([])).toEqual([]);
+    expect(verlaufZusammenfassung(null)).toEqual([]);
+    expect(verlaufZusammenfassung([null, undefined])).toEqual([]);
   });
 });

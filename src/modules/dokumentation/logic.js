@@ -309,6 +309,10 @@ export function tabelleAus({ titel = "", spalten = [], objekte = [], akzent = nu
 //  QUOI · d'où VERS où · POURQUOI · quelles PIÈCES. Rien n'est résumé : les
 //  `details` partent en toutes lettres, parce que « tous les détails » est
 //  écrit dans l'ordre.
+//
+//  CE TABLEAU-CI EST CELUI DU TAG ET DU MONAT. L'année, elle, rend le journal
+//  en résumé (`verlaufZusammenfassung`, décision de Wilfrid du 11.09.2026,
+//  16 h 35) et le DIT en tête de la pièce.
 // ------------------------------------------------------------
 export const VERLAUF_SPALTEN = [
   ["Datum", "ts", "datum"], ["Zeit", "ts", "zeit"], ["Aktion", "_aktion"],
@@ -351,6 +355,91 @@ export function verlaufZeile(e, { aktionName = (c) => c, dateiNamen = {}, maskie
     _dateien: (Array.isArray(e && e.dateien) ? e.dateien : [])
       .map((id) => clean(dateiNamen[id] || id)).filter(Boolean).join(", "),
   };
+}
+
+// ------------------------------------------------------------
+//  LE JOURNAL D'UNE ANNÉE — UN RÉSUMÉ, ET LA PIÈCE LE DIT.
+//
+//  DÉCISION DE WILFRID (11.09.2026, 16 h 35). Une documentation ANNUELLE rend
+//  le journal en RÉSUMÉ par action et par personne, avec les comptes ; le
+//  détail complet — chaque acte avec sa personne, son heure, l'avant, l'après,
+//  le motif et les pièces — reste réservé au Tag et au Monat. Les tableaux des
+//  faits du domaine et les Kennzahlen, eux, ne changent pas pour l'année.
+//
+//  POURQUOI. Une année de journal, ce sont des milliers de lignes : rendues
+//  une à une, elles ne se lisent pas, et la pièce cesse d'être une pièce pour
+//  devenir un listing. Le résumé répond à la question qu'on pose vraiment à un
+//  document annuel — qui a fait quoi, combien de fois, du quand au quand — et
+//  il DIT où aller chercher le reste. Un document qui résume sans le dire
+//  serait un document qui ment par omission ; celui-ci porte sa phrase en tête.
+//
+//  L'ACTEUR RESTE LISIBLE. La colonne « Person » porte le « Wer » du détail,
+//  c'est-à-dire l'ACTEUR de l'acte. La règle de l'Einsatzleitung (Wortlaut
+//  n°189, reprise du 11.09) couvre les noms qui sont le SUJET d'un acte —
+//  jamais celui qui l'a accompli : effacer l'acteur détruirait « qui a fait
+//  quoi ». Le résumé ne garde d'ailleurs AUCUNE colonne de sujet (ni `vorher`,
+//  ni `nachher`, ni `grund`, ni le renvoi, ni les détails) : c'est par là que
+//  le nom écarté revenait avant la reprise, et le résumé ne rouvre pas cette
+//  porte.
+// ------------------------------------------------------------
+/** Les colonnes du résumé annuel. « Anzahl » et « Mit Dateien » sont des
+ *  nombres (alignés à droite par `tabelleAus`), les deux bornes des dates. */
+export const VERLAUF_JAHR_SPALTEN = [
+  ["Aktion", "_aktion"], ["Person", "_person"], ["Rolle", "_rolle"],
+  ["Anzahl", "_anzahl", "zahl"], ["Erster Vorgang", "_erster", "datum"],
+  ["Letzter Vorgang", "_letzter", "datum"], ["Mit Dateien", "_mitDateien", "zahl"],
+];
+
+/** La phrase que porte TOUTE documentation annuelle, en tête : elle dit que le
+ *  journal est résumé, et où le détail se trouve. */
+export const JAHR_HINWEIS = "Jahresdokumentation: Der Verlauf ist hier je Aktion und Person "
+  + "zusammengefasst — mit Anzahl, erstem und letztem Vorgang. Die Fachdaten der Abteilung "
+  + "bleiben vollständig. Details je Vorgang: Tages- oder Monatsdokumentation.";
+
+/**
+ *  Le journal d'une année, groupé par (action · personne · rôle).
+ *
+ *  Rend une ligne par groupe : `_anzahl` (combien d'actes), `_erster` et
+ *  `_letzter` (les deux bornes, en jours ISO — `FORMAT.datum` les met en forme
+ *  allemande), `_mitDateien` (combien de ces actes portent des pièces).
+ *
+ *  Tri : `Anzahl` DÉCROISSANT d'abord — ce qu'une Abteilung fait le plus
+ *  souvent est ce qu'on vient regarder — puis l'action, puis la personne, pour
+ *  qu'un même journal rende toujours le même tableau.
+ *
+ *  `aktionName` est injecté, comme pour `verlaufZeile` : ce module reste
+ *  lisible sans React ni i18n.
+ */
+export function verlaufZusammenfassung(eintraege = [], { aktionName = (c) => c } = {}) {
+  const gruppen = new Map();
+  for (const e of (Array.isArray(eintraege) ? eintraege : []).filter(Boolean)) {
+    const aktion = clean(aktionName(e.aktion)) || clean(e.aktion);
+    // « Wer » — l'ACTEUR. Il n'est jamais masqué (voir l'en-tête de section).
+    const person = clean(e.akteur);
+    const rolle = clean(e.rolle);
+    // UN SÉPARATEUR QU'AUCUN LIBELLÉ NE PEUT PORTER. Avec un espace ou une
+    // barre, « Schicht zugewiesen » + « Nina » et « Schicht » + « zugewiesen
+    // Nina » tomberaient dans le même seau : deux actions distinctes comptées
+    // pour une seule, et un résumé faux qui a l'air juste.
+    const schluessel = `${aktion}\u0000${person}\u0000${rolle}`;
+    let g = gruppen.get(schluessel);
+    if (!g) {
+      g = { _aktion: aktion, _person: person, _rolle: rolle,
+        _anzahl: 0, _erster: "", _letzter: "", _mitDateien: 0 };
+      gruppen.set(schluessel, g);
+    }
+    g._anzahl += 1;
+    if (Array.isArray(e.dateien) && e.dateien.length) g._mitDateien += 1;
+    // `datumVon` et non `e.ts` seul : le dépôt n'écrit pas toujours `ts`, et
+    // une borne vide ferait croire à une action sans date.
+    const tag = datumVon(e);
+    if (tag) {
+      if (!g._erster || tag < g._erster) g._erster = tag;
+      if (!g._letzter || tag > g._letzter) g._letzter = tag;
+    }
+  }
+  return [...gruppen.values()].sort((a, b) => b._anzahl - a._anzahl
+    || a._aktion.localeCompare(b._aktion) || a._person.localeCompare(b._person));
 }
 
 // ------------------------------------------------------------
@@ -433,6 +522,11 @@ export const LEER_TEXT = "In diesem Zeitraum wurde in dieser Abteilung nichts er
 /**
  *  Assemble le document complet.
  *
+ *  LE JOURNAL SUIT LA PÉRIODE (décision du 11.09.2026, 16 h 35) : `tag` et
+ *  `monat` rendent chaque acte en détail, `jahr` rend le résumé par action et
+ *  par personne et l'annonce en tête. Les faits du domaine (`abschnitte`) et
+ *  les Kennzahlen, eux, sont les mêmes pour les trois périodes.
+ *
  *  @param abteilung   une entrée d'`ABTEILUNGEN`
  *  @param spanne      `periodeSpanne(...)`
  *  @param verlauf     les entrées du journal DÉJÀ filtrées (domaine + période)
@@ -466,12 +560,24 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
   }
 
   // Puis le journal — qui a fait quoi, quand, pourquoi, avec quelles pièces.
+  //
+  // DÉCISION DE WILFRID (11.09.2026, 16 h 35) : l'ANNÉE le rend en RÉSUMÉ par
+  // action et par personne ; le Tag et le Monat gardent le détail complet, mot
+  // pour mot comme avant. Les deux tableaux sortent du même `tabelleAus` et
+  // portent donc la même discipline de colonne vide.
   const namen = [...new Set((maskieren || []).map(clean).filter(Boolean))];
-  const jz = tabelleAus({
-    titel: "Verlauf — jeder Vorgang mit Person, Zeit, Grund und Belegen",
-    spalten: VERLAUF_SPALTEN,
-    objekte: eintraege.map((e) => verlaufZeile(e, { aktionName, dateiNamen, maskieren: namen })),
-  });
+  const istJahr = spanne.art === "jahr";
+  const jz = istJahr
+    ? tabelleAus({
+      titel: "Verlauf — Zusammenfassung je Aktion und Person",
+      spalten: VERLAUF_JAHR_SPALTEN,
+      objekte: verlaufZusammenfassung(eintraege, { aktionName }),
+    })
+    : tabelleAus({
+      titel: "Verlauf — jeder Vorgang mit Person, Zeit, Grund und Belegen",
+      spalten: VERLAUF_SPALTEN,
+      objekte: eintraege.map((e) => verlaufZeile(e, { aktionName, dateiNamen, maskieren: namen })),
+    });
   bloecke.push(jz.block);
 
   const archiv = Math.max(0, Number(ausArchiv) || 0);
@@ -490,8 +596,19 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
   // sinon il ne peut pas distinguer « rien ne s'est passé » de « on n'a pas
   // regardé ». C'est un KPI, pas une note de bas de page.
   if (archiv > 0) kpis.push({ label: "Davon aus dem Archiv", wert: String(archiv) });
+  // 11.09.2026, 16 h 35 — LE RÉSUMÉ DIT COMBIEN D'ACTES IL RÉSUME.
+  // Sans ce compte, « quatorze lignes » pourrait aussi bien vouloir dire
+  // quatorze actes que quatorze mille : le lecteur ne saurait pas ce qu'il
+  // tient. « Vorgänge im Verlauf » compte les actes, celui-ci dit qu'ils ont
+  // tous été repliés dans le tableau au-dessous — et les deux doivent
+  // s'accorder, sinon le résumé a perdu quelque chose en route.
+  if (istJahr) kpis.push({ label: "Vorgänge zusammengefasst", wert: String(eintraege.length) });
 
   const kopf = [kpiBlock(kpis)];
+  // La phrase du résumé vient EN TÊTE, avant tout le reste : celui qui ouvre la
+  // pièce doit savoir avant de lire qu'il ne verra pas chaque acte, et où le
+  // détail se trouve.
+  if (istJahr) kopf.push(textBlock(JAHR_HINWEIS, "hinweis"));
   if (!eintraege.length && !fakten) kopf.push(textBlock(LEER_TEXT, "hinweis"));
   if (archiv > 0)
     kopf.push(textBlock(`${archiv} der aufgeführten Vorgänge stammen aus dem Verlaufs-Archiv: `
@@ -504,7 +621,14 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
     kopf.push(textBlock("Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der "
       + "Mitarbeiter, der in „Abgerechnet als“ steht. "
       + `${namen.length} Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, `
-      + `sind im Verlauf durch „${MASKE_TEXT}“ ersetzt.`, "hinweis"));
+      // La phrase doit dire ce qui S'EST PASSÉ, pas ce qui se passe d'habitude :
+      // le résumé annuel ne remplace aucun nom, il n'en porte simplement aucun.
+      // Annoncer un remplacement qui n'a pas eu lieu serait le même mensonge,
+      // d'un cran plus petit, que le filtre muet que cette phrase dénonce.
+      + (istJahr
+        ? "erscheinen in diesem Dokument nicht: die Jahres-Zusammenfassung nennt je Vorgang "
+          + "nur den Handelnden, keinen Betroffenen."
+        : `sind im Verlauf durch „${MASKE_TEXT}“ ersetzt.`), "hinweis"));
   if (warnungen.length)
     kopf.push(textBlock("Spalten ohne jeden Inhalt in diesem Zeitraum — "
       + warnungen.join(" | "), "hinweis"));
