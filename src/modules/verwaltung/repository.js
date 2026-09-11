@@ -168,7 +168,11 @@ import {
   // S39 (05.09.2026) — la règle « ce type est médical » vit à UN endroit
   // (logic.js) ; la trace de saisie la lit au lieu de comparer une chaîne.
   istMedizinisch,
+  // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
+  // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
+  funktionenVon, funktionsSchluessel,
   jahresUebergang } from "./logic.js";
+import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
@@ -1175,15 +1179,55 @@ const kv = {
     if (generischEntpflichtet)
       dokumentTypen = dokumentTypen.map((t) => (t.id === generisch.id ? { ...t, pflicht: false } : t));
 
+    // ============================================================
+    //  11.09.2026, 17 h (pupitre) — LES EXEMPLAIRES SUIVENT LES TYPES.
+    //  Sous le régime strict (`auch_fehlend`, celui du monde VT2609 et de toute
+    //  maison qui l'a choisi), treize types neufs SANS exemplaire ferment chaque
+    //  homme sur chacune de ses fonctions le matin même du semis. Le Prüfungsschein
+    //  générique valait jusqu'ici pour TOUTES les fonctions de l'homme : le semis
+    //  en dérive donc, une fois, un exemplaire par fonction inscrite (mêmes dates,
+    //  même Prüfung, même pièce), rattaché au générique (`abgeleitetVon`). Rien
+    //  n'est perdu, la Verwaltung retouche ensuite homme par homme — c'est l'ordre
+    //  du CEO. Idempotent : un homme qui porte déjà un exemplaire vivant du type
+    //  n'en reçoit pas un second ; un générique supprimé ne dérive rien ; une
+    //  fonction que le catalogue ne connaît pas n'a pas de type et ne dérive rien.
+    // ============================================================
+    const abgeleitete = [];
+    if (generisch) {
+      let sd = null;
+      try { sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
+      const leute = (sd && sd.mitarbeiter) || [];
+      const typJeFunktion = new Map();
+      for (const t of dokumentTypen) {
+        if (!t || t.deletedAt || t.kategorie !== "pruefung") continue;
+        for (const k of funktionsSchluessel(t.voraussetzungFuerFunktionen || [])) if (!typJeFunktion.has(k)) typJeFunktion.set(k, t);
+      }
+      const lebend = (maId, typId) => maDokumente.some((x) => x && !x.deletedAt && x.mitarbeiterId === maId && x.typId === typId);
+      const jetzt = new Date().toISOString();
+      for (const d of maDokumente) {
+        if (!d || d.deletedAt || d.typId !== generisch.id) continue;
+        const ma = leute.find((m) => m && m.id === d.mitarbeiterId) || { id: d.mitarbeiterId };
+        for (const k of funktionsSchluessel(funktionenVon(ma, S.maFunktionen || {}))) {
+          const t = typJeFunktion.get(k);
+          if (!t || lebend(d.mitarbeiterId, t.id) || abgeleitete.some((x) => x.mitarbeiterId === d.mitarbeiterId && x.typId === t.id)) continue;
+          const { id: _id, typId: _typ, ...rest } = d;
+          abgeleitete.push({ ...rest, id: uid(), typId: t.id, abgeleitetVon: d.id, createdAt: jetzt, updatedAt: jetzt });
+        }
+      }
+      if (abgeleitete.length) maDokumente = [...maDokumente, ...abgeleitete];
+    }
+
     await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente,
       dokumentTypenPapierkorb: korb,
       dokumentTypenStandardVersion: DOKUMENT_TYPEN_STANDARD_VERSION });
-    if (neueScheine.length || generischEntpflichtet)
+    if (neueScheine.length || generischEntpflichtet || abgeleitete.length)
       await spure({ aktion: "dokumenttypen_pruefungsscheine_je_funktion", akteur: "Systemmigration",
         vorher: generischEntpflichtet ? "Prüfungsschein = Pflicht (alle Funktionen)" : null,
         nachher: generischEntpflichtet ? "Prüfungsschein = ohne Funktion, kein Pflicht" : null,
         details: { angelegt: neueScheine.map((t) => t.name),
-          generischEntpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION } });
+          generischEntpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION,
+          abgeleitet: abgeleitete.length,
+          abgeleitetJeMitarbeiter: abgeleitete.reduce((acc, x) => { acc[x.mitarbeiterId] = (acc[x.mitarbeiterId] || 0) + 1; return acc; }, {}) } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { angelegt };
   },

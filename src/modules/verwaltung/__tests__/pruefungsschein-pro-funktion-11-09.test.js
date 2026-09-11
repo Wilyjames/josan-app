@@ -34,8 +34,8 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { MEM, setDemo } from "../../../lib/storage.js";
-import { verwaltungRepository, pruefungsscheinName, PRUEFUNGSSCHEIN_TYPEN_STANDARD } from "../repository.js";
+import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
+import { verwaltungRepository, pruefungsscheinName, PRUEFUNGSSCHEIN_TYPEN_STANDARD, VERWALTUNG_KEY } from "../repository.js";
 import {
   istVoraussetzung, betroffeneFunktionen, voraussetzungsFunktionen, funktionsSchluessel,
   maPlanbar, maPlanbarFuerEinsaetze, nichtPlanbar, sperrGrundText, sperrGruendeText,
@@ -229,6 +229,68 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
       ablaufAm: "2026-08-31", deletedAt: null, pruefung: geprueft }];
     expect(maPlanbar(perime, u.dokumentTypen, FUNKTIONEN, NOW).planbar,
       "périmé, il ne bloque plus personne — le blocage est passé aux treize").toBe(true);
+  });
+
+  it("⑩d LE SEMIS DÉRIVE du Prüfungsschein générique un exemplaire par fonction inscrite — personne ne se réveille bloqué sous le régime strict", async () => {
+    // 11.09.2026, 17 h (pupitre). Le monde VT2609 règle `dokumentRegel:
+    // "auch_fehlend"` : treize types neufs SANS exemplaire auraient fermé les
+    // quinze hommes sur chacune de leurs fonctions au premier écran ouvert
+    // après le déploiement. Le générique valait pour toutes les fonctions :
+    // le semis en dérive un exemplaire par fonction, mêmes dates, même Prüfung.
+    await verwaltungRepository.standardTypenSicherstellen();
+    let u = await verwaltungRepository.uebersicht();
+    const generisch = u.dokumentTypen.find((t) => t.name === "Prüfungsschein");
+    await verwaltungRepository.funktionenSetzen(MA.id, FUNKTIONEN);
+    const S = await sGet(VERWALTUNG_KEY, null);
+    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypenStandardVersion: 2,
+      maDokumente: [...(S.maDokumente || []), { id: "d-gen", mitarbeiterId: MA.id, typId: generisch.id,
+        ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", deletedAt: null, pruefung: geprueft }] });
+    await verwaltungRepository.standardTypenSicherstellen();
+    u = await verwaltungRepository.uebersicht();
+    const typ = (code) => u.dokumentTypen.find((t) => t.name === pruefungsscheinName(FUNKTIONS_KATALOG.find((f) => f.code === code)));
+    const meine = u.maDokumente.filter((d) => d.mitarbeiterId === MA.id && !d.deletedAt);
+    expect(meine.map((d) => d.typId).sort(), "le générique reste, un exemplaire par fonction s'ajoute")
+      .toEqual([generisch.id, typ("100").id, typ("375").id].sort());
+    for (const code of ["100", "375"]) {
+      const d = meine.find((x) => x.typId === typ(code).id);
+      expect(d, `Prüfungsschein ${code}`).toMatchObject({ ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", abgeleitetVon: "d-gen" });
+      expect(d.pruefung, "la Prüfung du générique voyage avec").toMatchObject({ status: "geprueft" });
+    }
+    // Sous le régime strict, seules les pièces Pflicht que cet homme de banc n'a
+    // pas (Bahnarzt, Psychologische Untersuchung, Aufenthaltstitel) peuvent encore
+    // le fermer : AUCUN motif ne nomme un Prüfungsschein, aucune fonction n'est
+    // fermée pour elle-même.
+    const streng = maPlanbar(meine, u.dokumentTypen, FUNKTIONEN, NOW, { dokumentRegel: "auch_fehlend" });
+    expect(streng.gruende.map((g) => g.typName).filter((n) => /Prüfungsschein/.test(n)),
+      "aucun Prüfungsschein ne manque plus, ni SI ni HIB").toEqual([]);
+    expect(streng.gruende.every((g) => !(g.funktionen || []).length), "ce qui reste ferme tout (Pflicht), jamais une fonction").toBe(true);
+    // Rejoué (version remise à 2), le semis ne double rien.
+    const S2 = await sGet(VERWALTUNG_KEY, null);
+    await sSet(VERWALTUNG_KEY, { ...S2, dokumentTypenStandardVersion: 2 });
+    await verwaltungRepository.standardTypenSicherstellen();
+    u = await verwaltungRepository.uebersicht();
+    expect(u.maDokumente.filter((d) => d.mitarbeiterId === MA.id && !d.deletedAt), "idempotent").toHaveLength(3);
+  });
+
+  it("⑩e LE SEMIS NE DÉRIVE RIEN d'un générique supprimé, ni pour un homme qui n'en a pas, ni pour une fonction hors catalogue", async () => {
+    await verwaltungRepository.standardTypenSicherstellen();
+    let u = await verwaltungRepository.uebersicht();
+    const generisch = u.dokumentTypen.find((t) => t.name === "Prüfungsschein");
+    await verwaltungRepository.funktionenSetzen(MA.id, ["100 SI", "999 XYZ"]);
+    await verwaltungRepository.funktionenSetzen("ma-ohne", ["375 HIB"]);
+    const S = await sGet(VERWALTUNG_KEY, null);
+    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypenStandardVersion: 2,
+      maDokumente: [...(S.maDokumente || []),
+        { id: "d-weg", mitarbeiterId: MA.id, typId: generisch.id, ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", deletedAt: "2026-09-01T00:00:00.000Z", pruefung: geprueft },
+        { id: "d-gen2", mitarbeiterId: MA.id, typId: generisch.id, ausgestelltAm: "2026-02-01", ablaufAm: "2027-06-30", deletedAt: null, pruefung: geprueft }] });
+    await verwaltungRepository.standardTypenSicherstellen();
+    u = await verwaltungRepository.uebersicht();
+    const typ = (code) => u.dokumentTypen.find((t) => t.name === pruefungsscheinName(FUNKTIONS_KATALOG.find((f) => f.code === code)));
+    const meine = u.maDokumente.filter((d) => d.mitarbeiterId === MA.id && !d.deletedAt);
+    expect(meine.map((d) => d.typId).sort(), "un seul exemplaire dérivé : 100 SI ; « 999 XYZ » n'a pas de type ; le générique supprimé ne compte pas")
+      .toEqual([generisch.id, typ("100").id].sort());
+    expect(meine.find((d) => d.typId === typ("100").id).abgeleitetVon).toBe("d-gen2");
+    expect(u.maDokumente.filter((d) => d.mitarbeiterId === "ma-ohne"), "sans générique, rien").toHaveLength(0);
   });
 
   it("⑪ LA MESURE DE L'ORDRE : une Schicht Sipo passe, la Schicht HIB du même jour est refusée", async () => {

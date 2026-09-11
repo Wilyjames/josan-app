@@ -4282,6 +4282,9 @@ ouvertes, après ré-explication.)
    logic.js (istVoraussetzung(typ, funktionen), maPlanbar, funktionsLage),
    repository.js, VerwaltungBereich.jsx, einsatzsteuerung/logic.js, lohn/
    repository.js#gearbeiteteFunktionen, App.jsx (LohnMonatView.toggleAb).
-   Reste à trancher : le Prüfungsschein générique perd son Pflicht le jour du
-   semis (un clic sur sa pastille le rétablit) ; le régime strict
-   `auch_fehlend` bloque tout le monde le matin même du semis.]
+   Le jour du semis, le Prüfungsschein générique perd son Pflicht (un clic sur
+   sa pastille le rétablit) et le semis DÉRIVE de chaque générique vivant un
+   exemplaire par fonction inscrite de l homme (mêmes dates, même Prüfung,
+   `abgeleitetVon`), pour que personne ne se réveille « nicht planbar » sous
+   le régime strict `auch_fehlend` ; la Verwaltung retouche ensuite homme par
+   homme. Décision du pupitre du 11.09 (17 h), sous réserve de Wilfrid.]
