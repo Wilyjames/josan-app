@@ -46,7 +46,7 @@ async function starten(profil, kamera) {
     protocolTimeout: Math.max(420, SITZUNG_SCHIRM_SEKUNDEN.mitJeton) * 1000,
     args: argsFuer(kamera),
   });
-  const e = { browser, ws: browser.wsEndpoint(), kamera: kamera || null, seit: new Date().toISOString(), benutzt: 0 };
+  const e = { browser, ws: browser.wsEndpoint(), kamera: kamera || null, seit: new Date().toISOString(), benutzt: 0, belegt: 0, zuletzt: Date.now() };
   browser.on("disconnected", () => { if (browsers.get(profil) === e) browsers.delete(profil); });
   browsers.set(profil, e);
   console.log(`[pool] ouvert : ${profil}${kamera ? " (caméra)" : ""}`);
@@ -62,15 +62,45 @@ async function schliessen(profil) {
   return true;
 }
 
+// 11.09.2026, 15 h — ORDRE DE WILFRID : « prends en compte la RAM ». Vingt-six Chrome
+// ouverts à la fois (0,08 Go libre) gelaient les pages et perdaient des écritures. Le
+// pool garde au plus JOSAN_V10_POOL_MAX navigateurs (8) : quand un profil de plus est
+// demandé, le navigateur LIBRE le moins récemment utilisé se ferme d'abord. Un
+// navigateur est OCCUPÉ entre `/ws` (prise) et `/frei` (rendu par le lanceur) ; une
+// prise jamais rendue (lanceur mort) redevient libre après 15 min. Un navigateur
+// occupé ne se ferme jamais : si tous le sont, on dépasse le plafond et on le dit.
+const MAX = Number(process.env.JOSAN_V10_POOL_MAX || 8);
+const BELEGT_MAX_MS = 15 * 60 * 1000;
+const istFrei = (e) => e.belegt <= 0 || Date.now() - e.zuletzt > BELEGT_MAX_MS;
+
+async function platzMachen(fuer) {
+  while (browsers.size >= MAX) {
+    const frei = [...browsers.entries()].filter(([p, e]) => p !== fuer && istFrei(e)).sort((a, b) => a[1].zuletzt - b[1].zuletzt);
+    if (!frei.length) { console.log(`[pool] plafond ${MAX} atteint et tous occupés — on ouvre quand même ${fuer}`); return; }
+    console.log(`[pool] plafond ${MAX} : on ferme le moins récent, ${frei[0][0]}`);
+    await schliessen(frei[0][0]);
+  }
+}
+
 async function fuerProfil(profil, kamera) {
   let e = browsers.get(profil);
   if (e && kamera && e.kamera !== kamera) { await schliessen(profil); e = null; }
-  if (!e) e = await starten(profil, kamera);
+  if (!e) { await platzMachen(profil); e = await starten(profil, kamera); }
   e.benutzt++;
+  e.belegt = (e.belegt || 0) + 1;
+  e.zuletzt = Date.now();
   return e;
 }
 
-const liste = () => [...browsers.entries()].map(([profil, e]) => ({ profil, ws: e.ws, kamera: e.kamera, seit: e.seit, benutzt: e.benutzt }));
+function freigeben(profil) {
+  const e = browsers.get(profil);
+  if (!e) return false;
+  e.belegt = Math.max(0, (e.belegt || 0) - 1);
+  e.zuletzt = Date.now();
+  return true;
+}
+
+const liste = () => [...browsers.entries()].map(([profil, e]) => ({ profil, ws: e.ws, kamera: e.kamera, seit: e.seit, benutzt: e.benutzt, belegt: e.belegt || 0, zuletzt: e.zuletzt ? new Date(e.zuletzt).toISOString() : null }));
 
 async function serveurStarten() {
   const server = http.createServer(async (req, res) => {
@@ -84,7 +114,8 @@ async function serveurStarten() {
         const e = await fuerProfil(profil, kamera || null);
         return antwort(200, { ws: e.ws, seit: e.seit, kamera: e.kamera, benutzt: e.benutzt });
       }
-      if (u.pathname === "/liste") return antwort(200, { pid: process.pid, seit: SEIT, navigateurs: liste() });
+      if (u.pathname === "/frei") return antwort(200, { frei: freigeben(u.searchParams.get("profil") || "") });
+      if (u.pathname === "/liste") return antwort(200, { pid: process.pid, seit: SEIT, max: MAX, navigateurs: liste() });
       if (u.pathname === "/schliessen") {
         const profil = u.searchParams.get("profil") || "alle";
         if (profil === "alle") { for (const p of [...browsers.keys()]) await schliessen(p); return antwort(200, { geschlossen: "alle" }); }

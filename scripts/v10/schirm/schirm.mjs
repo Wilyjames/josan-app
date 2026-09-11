@@ -510,7 +510,7 @@ async function poolVerbinden(profil, kamera) {
     const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 90000);
     const u = `http://127.0.0.1:${karte.port}/ws?profil=${encodeURIComponent(profil)}${kamera ? "&kamera=" + encodeURIComponent(kamera) : ""}`;
     const r = await fetch(u, { signal: ac.signal }).then((x) => x.json()).finally(() => clearTimeout(t));
-    return r && r.ws ? r : null;
+    return r && r.ws ? { ...r, port: karte.port, profil } : null;
   } catch (e) {
     console.log(`  pool : injoignable (${String((e && e.message) || e).slice(0, 80)}) — lancement classique`);
     return null;
@@ -1175,6 +1175,13 @@ try {
       for (const p of await navigateur.pages()) if (p !== leer) { try { await p.close(); } catch { /* déjà fermée */ } }
     } catch (e) { console.error(`SCHIRM: pages du pool non refermées — ${String(e).slice(0, 160)}`); }
     try { navigateur.disconnect(); } catch { /* déjà déconnecté */ }
+    // 11.09.2026, 15 h (« prends en compte la RAM ») : on rend le navigateur au pool,
+    // qui peut alors le fermer si son plafond l'exige. Un rendu manqué se répare
+    // seul côté pool après 15 min.
+    try {
+      const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 5000);
+      await fetch(`http://127.0.0.1:${poolVerbindung.port}/frei?profil=${encodeURIComponent(poolVerbindung.profil)}`, { signal: ac.signal }).finally(() => clearTimeout(t));
+    } catch { /* le pool le libérera de lui-même */ }
   } else if (navigateur) {
     try { await navigateur.close(); } catch (e) {
       console.error(`SCHIRM: le navigateur n'a pas pu etre referme — ${String(e).slice(0, 200)}`);
