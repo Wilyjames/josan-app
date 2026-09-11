@@ -35,7 +35,7 @@
 //  complet, et il est vide.
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { isoDay, monthLabel, revDate } from "../../lib/dates.js";
+import { isoDay, isoWeek, monthLabel, revDate } from "../../lib/dates.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { DROLE_LABEL, istProfil, schreibRollen } from "../../lib/roles.js";
 
@@ -45,8 +45,31 @@ export const DOKU_BEREICH = "dokumentation";
 // ------------------------------------------------------------
 //  LES PÉRIODES — « par jour, par mois ou par an ».
 // ------------------------------------------------------------
-export const PERIODEN = ["tag", "monat", "jahr"];
-export const PERIODE_LABEL = { tag: "Tag", monat: "Monat", jahr: "Jahr" };
+// 12.09.2026 — DÉCISION 7 (concept KONZEPT-DOKUMENTATION-2026-09-12 §8, sur
+// recommandation suivie par Wilfrid) : la WOCHE entre le jour et le mois. Le
+// Wochenplan est l'unité de l'Einsatzleitung et la Wochenbilanz existe déjà ;
+// un Einsatzleiter documente sa semaine.
+export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+export const PERIODE_LABEL = { tag: "Tag", woche: "Woche", monat: "Monat", jahr: "Jahr" };
+
+/** Le lundi (ISO, `YYYY-MM-DD`) de la semaine qui contient `iso`. */
+export function montagVon(iso) {
+  const d = revDate(iso);
+  if (!d) return "";
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  t.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  return isoDay(t);
+}
+
+/** `2026-W37` — la clé ISO d'une semaine, avec SON année (la semaine 1 peut
+ *  commencer en décembre, la semaine 53 finir en janvier). */
+export function wochenSchluessel(iso) {
+  const d = revDate(iso);
+  if (!d) return "";
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));   // le jeudi de la semaine
+  return `${t.getFullYear()}-W${zwei(isoWeek(d))}`;
+}
 
 const zwei = (n) => String(n).padStart(2, "0");
 
@@ -84,6 +107,21 @@ export function periodeSpanne({ art = "tag", datum = null } = {}, jetzt = new Da
   const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (a === "tag" ? heute : `${jahr}-${monat}-01`);
 
   if (a === "tag") return { art: a, von: tag, bis: tag, schluessel: tag, label: tagLabel(tag) };
+  if (a === "woche") {
+    // Une clé `2026-W37` est acceptée telle quelle (l'écran garde un jour ; une
+    // recette ou une archive peut porter la clé) : on retombe sur son lundi.
+    const mW = /^(\d{4})-W(\d{1,2})$/.exec(roh);
+    let montag = "";
+    if (mW) {
+      const jan4 = new Date(Number(mW[1]), 0, 4);
+      jan4.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (Number(mW[2]) - 1) * 7);
+      montag = isoDay(jan4);
+    } else montag = montagVon(tag) || montagVon(heute);
+    const so = new Date(Number(montag.slice(0, 4)), Number(montag.slice(5, 7)) - 1, Number(montag.slice(8, 10)) + 6);
+    const k = wochenSchluessel(montag);
+    return { art: a, von: montag, bis: isoDay(so), schluessel: k,
+      label: `KW ${Number(k.slice(6))}/${k.slice(0, 4)}` };
+  }
   if (a === "monat") {
     const von = `${jahr}-${monat}-01`;
     // Le 0 du mois suivant = le dernier jour de celui-ci (aucun tableau de 31/30/28).
@@ -232,10 +270,15 @@ export const empfaengerVon = (id) => EMPFAENGER.find((e) => e.id === id) || null
 //  fichier dit par quelle porte il est sorti »).
 //    Josan_Dokumentation_Einsatzleitung_Tag_2026-09-11.pdf
 // ------------------------------------------------------------
-export function dokuDateiname({ abteilungId, spanne, endung = "pdf" } = {}) {
+export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = "", fokus = "" } = {}) {
   const ab = abteilungVon(abteilungId);
   const teile = ["Josan", "Dokumentation", (ab && ab.label) || abteilungId || "Abteilung",
     PERIODE_LABEL[(spanne && spanne.art) || "tag"] || "Tag", (spanne && spanne.schluessel) || ""];
+  // 12.09.2026, décision 4 : la variante pour le client dit son nom dans le
+  // fichier ; le Fokus (un seul objet, concept §5) aussi.
+  if (variante === "auftraggeber" || variante === "kunde") teile.push("fuer-den-Auftraggeber");
+  else if (variante) teile.push(String(variante));
+  if (fokus) teile.push("Fokus-" + String(fokus).slice(0, 40));
   return teile.filter(Boolean).join("_").replace(/[^\w.-]+/g, "-") + "." + endung;
 }
 
@@ -744,8 +787,8 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
 //  même Abteilung, même période, même date, n'a pas été montrée.
 // ============================================================
 /** La clé de ce que l'écran a montré : Abteilung, période et date du choix. */
-export const vorschauSchluessel = ({ abteilungId, art, datum } = {}) =>
-  `${clean(abteilungId)}|${clean(art) || "tag"}|${clean(datum)}`;
+export const vorschauSchluessel = ({ abteilungId, art, datum, fokus = "", mitProtokoll = false, mitBelegen = false } = {}) =>
+  `${clean(abteilungId)}|${clean(art) || "tag"}|${clean(datum)}|${clean(fokus).toLowerCase()}|${mitProtokoll ? "p" : ""}|${mitBelegen ? "b" : ""}`;
 
 /** Télécharger ou envoyer n'est permis qu'après avoir VU cette documentation-là. */
 export function ausgabeFreigegeben(vorschau, auswahl) {

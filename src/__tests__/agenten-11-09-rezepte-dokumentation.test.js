@@ -285,8 +285,8 @@ describe("⑤ ce que les recettes croient du catalogue est ce que le catalogue d
     expect(REZEPTE.lohn).toContain("WORTE.abtLohn");
   });
 
-  it("les trois périodes et les trois destinataires du Wortlaut", () => {
-    expect(PERIODEN.map((p) => PERIODE_LABEL[p])).toEqual(["Tag", "Monat", "Jahr"]);
+  it("les quatre périodes (la Woche depuis la décision ⑦ du 12.09.2026) et les trois destinataires du Wortlaut", () => {
+    expect(PERIODEN.map((p) => PERIODE_LABEL[p])).toEqual(["Tag", "Woche", "Monat", "Jahr"]);
     expect(EMPFAENGER.map((e) => e.label))
       .toEqual([WORTE.empfaengerGf, WORTE.empfaengerTl, WORTE.empfaengerAdmin]);
     expect(EMPFAENGER[0].an).toBe("dispo:chefin");
@@ -420,8 +420,12 @@ describe("⑦ les deux téléchargements passent par le navigateur, jamais par u
   });
 
   it("l'archive sort par un Blob et une ancre `download`, l'URL révoquée après", () => {
-    expect(ECRAN).toContain("const blob = new Blob([r.daten], { type: \"application/zip\" });");
-    expect(ECRAN).toContain("a.download = r.name;");
+    // 12.09.2026 : le geste vit dans `blobLaden`, partagé par le Postfach et
+    // l'archive « mit Belegen » — un seul Blob, une seule ancre, une seule révocation.
+    expect(ECRAN).toContain("blobLaden(new Blob([r.daten], { type: \"application/zip\" }), r.name);");
+    expect(ECRAN).toContain("function blobLaden(blob, name) {");
+    expect(ECRAN).toContain("a.href = URL.createObjectURL(blob);");
+    expect(ECRAN).toContain("a.download = name;");
     expect(ECRAN).toContain("URL.revokeObjectURL(a.href)");
   });
 

@@ -166,6 +166,43 @@ export async function baueDokument(dok) {
         doc.text(zeilen, M, y + 9);
       }
       y += bh;
+    } else if (block.typ === "abschnitt") {
+      // 12.09.2026 — le titre d'un objet du livre (chantier, véhicule, article,
+      // homme). Un titre ne reste jamais seul en bas de page : s'il ne tient
+      // pas avec trois lignes de suite, il passe à la page suivante.
+      const ebene = block.ebene || 1;
+      const groesse = ebene === 1 ? 12.5 : ebene === 2 ? 10.5 : 9.5;
+      const hoehe = (ebene === 1 ? 30 : 22) + (block.untertitel ? 11 : 0);
+      if (y + hoehe + 36 > pageBottom) { doc.addPage(); y = marginTopCont; }
+      if (ebene === 1) {
+        doc.setDrawColor(...rgb(FARBEN.goldSoft));
+        doc.setLineWidth(0.8);
+        doc.line(M, y + 4, M + contentW, y + 4);
+        y += 10;
+      }
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(groesse);
+      doc.setTextColor(...rgb(ebene === 1 ? FARBEN.navy : FARBEN.navy3));
+      doc.text(String(block.titel), M, y + 12, { maxWidth: contentW });
+      y += ebene === 1 ? 20 : 16;
+      if (block.untertitel) {
+        doc.setFont("helvetica", "italic");
+        doc.setFontSize(8.5);
+        doc.setTextColor(...rgb(FARBEN.slate));
+        doc.text(String(block.untertitel), M, y + 6, { maxWidth: contentW });
+        y += 13;
+      }
+    } else if (block.typ === "absatz") {
+      // 12.09.2026 — une phrase du livre (« 14:10, X hat die Schicht an Y
+      // vergeben »). Même corps que le texte courant, avec un retrait.
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      const zeilen = doc.splitTextToSize(String(block.text || ""), contentW - 14);
+      const bh = zeilen.length * 11 + 5;
+      if (y + bh > pageBottom) { doc.addPage(); y = marginTopCont; }
+      doc.setTextColor(...rgb(FARBEN.body));
+      doc.text(zeilen, M + 14, y + 9);
+      y += bh;
     } else if (block.typ === "tabelle") {
       if (block.titel) {
         if (y + 24 > pageBottom) { doc.addPage(); y = marginTopCont; }

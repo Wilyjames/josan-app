@@ -7,40 +7,38 @@
 //  de chaque Abteilung doit pouvoir être envoyée à la Chefin, au Teamleiter ou
 //  au Master … La documentation doit pouvoir être téléchargeable. »
 //
-//  TROIS GESTES, ET RIEN D'AUTRE : choisir (Abteilung · Tag/Monat/Jahr ·
-//  date), VOIR ce que la pièce contiendra avant de la produire, puis
-//  TÉLÉCHARGER ou ENVOYER.
+//  12.09.2026 — LE LIVRE DE BORD (Wortlaut 195, les quinze décisions du n°197).
+//  Le choix garde ses trois champs et en reçoit un quatrième, le Fokus (UN
+//  objet : une Baustelle, un Fahrzeug, un Artikel, un Mitarbeiter) ; deux cases
+//  disent ce qui part en plus (« mit Belegen (ZIP) », « mit Vorgangsprotokoll »,
+//  décochée à l'ouverture — décision ⑨) ; la Woche est la quatrième période
+//  (décision ⑦) ; l'Einsatzleitung a une quatrième sortie, le Bautagebuch
+//  « für den Auftraggeber » (décision ④) ; la Geschäftsführung règle les seuils
+//  des Auffälligkeiten (décision ⑥). La feuille porte un sommaire par objet.
 //
-//  L'APERÇU N'EST PAS UN ORNEMENT. Sans lui, on télécharge une pièce de
-//  trente pages pour découvrir qu'elle est vide — et une pièce vide qui part
-//  à la Geschäftsführung est pire qu'un silence. L'aperçu compte les lignes
-//  de chaque section AVANT le PDF, et il dit quand la période n'a rien vu.
+//  TROIS GESTES, ET RIEN D'AUTRE : choisir, VOIR ce que la pièce contiendra
+//  (Wortlaut 191 : rien ne part sans avoir été lu), puis TÉLÉCHARGER ou ENVOYER.
 //
 //  AUCUN react-query ICI, à dessein : cet écran n'observe aucun magasin, il
 //  fabrique une pièce à la demande. Il se rend donc hors ligne
 //  (react-dom/server) sans Provider — c'est ce que le banc mesure.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { dokumentAbschnitte } from "../../../lib/export/dokument.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   PERIODEN, PERIODE_LABEL, EMPFAENGER, abteilungenFuer, periodeSpanne,
   dokuDateiname, tagLabel,
-  // 11.09.2026, reprise — la phrase de la période vide était RECOPIÉE dans le
-  // JSX à côté de la constante qui la porte. Deux vérités sur le même mot :
-  // celle du document et celle de l'aperçu, libres de diverger au premier
-  // correctif (et le dictionnaire, lui, n'a qu'une entrée).
   LEER_TEXT,
 } from "../logic.js";
-import { dokumentationRepository } from "../repository.js";
+import { dokumentationRepository, hatBuch } from "../repository.js";
 import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
+import { SCHWELLEN } from "../regeln.js";
 
-/** Le mois et l'année se saisissent au même champ que le jour : une seule
- *  date vit dans l'écran, et changer de granularité ne la perd pas
- *  (`periodeSpanne` ne lit que ce dont elle a besoin). */
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
@@ -51,25 +49,47 @@ function Sec({ ic, t, sub, chip, children }) {
     </section>);
 }
 
+/** Les profils qui règlent les seuils (décision ⑥) — la même porte que le dépôt. */
+const REGELT_SCHWELLEN = ["master", "chefin"];
+
 export default function DokumentationBereich({ drole = "", akteur = "",
   schreibRechte = null, toast = null }) {
   const meine = useMemo(() => abteilungenFuer(drole, schreibRechte), [drole, schreibRechte]);
   const [abteilungId, setAbteilungId] = useState(() => (meine[0] ? meine[0].id : ""));
   const [art, setArt] = useState("tag");
   const [datum, setDatum] = useState(() => heuteIso());
+  const [fokus, setFokus] = useState("");
+  const [mitVerlauf, setMitVerlauf] = useState(false);
+  const [mitBelegen, setMitBelegen] = useState(false);
   const [an, setAn] = useState("chefin");
   const [busy, setBusy] = useState("");
   const [vorschau, setVorschau] = useState(null);
+  // Les seuils : le catalogue standard tout de suite (l'écran se rend hors
+  // ligne), puis ce que la Geschäftsführung a réglé, dès que la porte répond.
+  const [regeln, setRegeln] = useState(() => ({ roh: {}, schwellen: Object.fromEntries(SCHWELLEN.map((s) => [s.id, s.standard])), katalog: SCHWELLEN }));
+  const [regelnOffen, setRegelnOffen] = useState(false);
 
   const spanne = useMemo(() => periodeSpanne({ art, datum }), [art, datum]);
   const gewaehlt = meine.find((a) => a.id === abteilungId) || null;
-  const dateiname = gewaehlt ? dokuDateiname({ abteilungId, spanne }) : "";
+  const dateiname = gewaehlt ? dokuDateiname({ abteilungId, spanne, fokus }) : "";
   const sagen = (txt, stil) => { if (toast) toast(stil ? tt(txt) : "✓ " + tt(txt), stil); };
+  const darfRegeln = REGELT_SCHWELLEN.includes(drole);
+  const kundenVariante = abteilungId === "einsatzleitung";
 
+  useEffect(() => {
+    if (!darfRegeln) return;
+    let lebt = true;
+    dokumentationRepository.regelnLesen().then((r) => { if (lebt) setRegeln(r); }).catch(() => { /* la porte dit son motif à l'écriture */ });
+    return () => { lebt = false; };
+  }, [darfRegeln]);
+
+  const wahl = () => ({ abteilungId, art, datum, fokus: clean(fokus), mitProtokoll: mitVerlauf, mitBelegen });
   const gemeinsam = () => ({
     abteilungId, art, datum, drole, akteur,
     schreibRechte: schreibRechte || null,
+    fokus: clean(fokus), mitVerlauf,
   });
+  const zuruecksetzen = () => setVorschau(null);
 
   const anzeigen = async () => {
     if (!gewaehlt) return;
@@ -79,20 +99,25 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       // Wortlaut 191 : le document ENTIER (le même objet que le PDF) est montré,
       // et sa clé dit pour quel choix ; télécharger et envoyer s'ouvrent après.
       setVorschau({
-        schluessel: vorschauSchluessel(gemeinsam()),
+        schluessel: vorschauSchluessel(wahl()),
         dok: r.dok,
         abteilung: r.abteilung.label,
         zeitraum: r.spanne.label || r.spanne.schluessel,
         vorgaenge: r.eintraege.length,
         ausArchiv: r.ausArchiv,
-        abschnitte: r.abschnitte.map((a) => ({ titel: a.titel, anzahl: (a.objekte || []).length })),
+        stand: r.stand,
+        hatBuch: r.hatBuch,
+        anlagen: (r.buch && r.buch.anlagen) || [],
+        abschnitte: r.abschnitte,
+        auffaelligkeiten: (r.buch && r.buch.auffaelligkeiten ? r.buch.auffaelligkeiten.length : 0),
+        offen: (r.buch && r.buch.offen ? r.buch.offen.length : 0),
       });
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
   };
 
   // Wortlaut 191 : sans la documentation lue à l'écran pour CE choix, ni PDF ni envoi.
-  const freigegeben = ausgabeFreigegeben(vorschau, { abteilungId, art, datum });
+  const freigegeben = ausgabeFreigegeben(vorschau, wahl());
 
   const herunterladen = async () => {
     if (!gewaehlt) return;
@@ -100,11 +125,34 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     setBusy("pdf");
     try {
       const r = await dokumentationRepository.erstellen(gemeinsam());
-      // Le moteur PDF de la maison — le MÊME gabarit que le Nachweis et la
-      // Rentabilität ; il déclenche lui-même le téléchargement du navigateur.
+      if (mitBelegen) {
+        // Décision ⑭ : les pièces partent en ZIP à côté du PDF — le PDF, puis
+        // chaque Beleg nommé dans « Anlagen », avec l'inventaire.
+        const a = await dokumentationRepository.archivMitBelegen({ dok: r.dok, anlagen: (r.buch && r.buch.anlagen) || [], akteur, drole });
+        blobLaden(new Blob([a.daten], { type: "application/zip" }), a.name);
+        sagen("Dokumentation mit Belegen heruntergeladen");
+      } else {
+        // Le moteur PDF de la maison — le MÊME gabarit que le Nachweis et la
+        // Rentabilität ; il déclenche lui-même le téléchargement du navigateur.
+        const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
+        await erzeugePremiumPdf(r.dok);
+        sagen("Dokumentation heruntergeladen");
+      }
+    } catch (e) { sagen(e.message, "err"); }
+    setBusy("");
+  };
+
+  // Décision ④ : la quatrième sortie de l'Einsatzleitung, sans données internes.
+  const fuerAuftraggeber = async () => {
+    if (!gewaehlt || !kundenVariante) return;
+    if (!freigegeben) { sagen(AUSGABE_SPERRE_TEXT, "warn"); return; }
+    setBusy("kunde");
+    try {
+      const r = await dokumentationRepository.erstellen({ ...gemeinsam(), variante: "kunde" });
+      if (!r.varianten || !r.varianten.kunde) throw new Error("Für diese Abteilung gibt es keine Fassung für den Auftraggeber");
       const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
-      await erzeugePremiumPdf(r.dok);
-      sagen("Dokumentation heruntergeladen");
+      await erzeugePremiumPdf(r.varianten.kunde);
+      sagen("Bautagebuch für den Auftraggeber heruntergeladen");
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
   };
@@ -129,6 +177,18 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     setBusy("");
   };
 
+  const regelnSpeichern = async () => {
+    if (!regeln) return;
+    setBusy("regeln");
+    try {
+      const r = await dokumentationRepository.regelnSpeichern({ schwellen: regeln.roh, drole, akteur });
+      setRegeln({ ...regeln, schwellen: r.schwellen, roh: r.roh });
+      sagen("Schwellen gespeichert");
+      zuruecksetzen();
+    } catch (e) { sagen(e.message, "err"); }
+    setBusy("");
+  };
+
   if (!meine.length) {
     return (
       <Sec ic="📘" t="DOKUMENTATION">
@@ -137,9 +197,11 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       </Sec>);
   }
 
+  const sommaire = vorschau ? dokumentAbschnitte(vorschau.dok).filter((a) => a.ebene === 1) : [];
+
   return (
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
-      sub="Alles, was in diesem Zeitraum getan wurde: die Fachdaten der Abteilung und jeder Vorgang des Verlaufs mit Person, Uhrzeit, Grund und Belegen."
+      sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
       chip={<span className="kf-chip grau">{DROLE_LABEL[drole] || drole}</span>}>
 
       {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Wilfrid) :
@@ -147,7 +209,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           l'écran, pas 3 la sortie (PDF ou envoi), qui ne s'ouvre qu'après le pas 2. */}
       <div className="dok-schritte no-print">
         <div className={"dok-schritt " + (vorschau ? "done" : "on")}>
-          <span className="nr">1</span><span>{tt("Auswahl")}: {tt("Abteilung")} · {tt("Zeitraum")} · {tt("Datum")}</span></div>
+          <span className="nr">1</span><span>{tt("Auswahl")}: {tt("Abteilung")} · {tt("Zeitraum")} · {tt("Datum")} · {tt("Fokus")}</span></div>
         <div className={"dok-schritt " + (freigegeben ? "done" : vorschau ? "on" : "")}>
           <span className="nr">2</span><span>{tt("Vorschau")}: {tt("Inhalt anzeigen")}</span></div>
         <div className={"dok-schritt " + (freigegeben ? "on" : "")}>
@@ -156,20 +218,31 @@ export default function DokumentationBereich({ drole = "", akteur = "",
 
       <div className="dok-wahl">
         <label className="lbl">{tt("Abteilung")}
-          <select className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); setVorschau(null); }}>
+          <select className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); zuruecksetzen(); }}>
             {meine.map((a) => <option key={a.id} value={a.id}>{a.ikone} {tt(a.label)}</option>)}
           </select></label>
         <label className="lbl">{tt("Zeitraum")}
-          <select className="inp" value={art} onChange={(e) => { setArt(e.target.value); setVorschau(null); }}>
+          <select className="inp" value={art} onChange={(e) => { setArt(e.target.value); zuruecksetzen(); }}>
             {PERIODEN.map((p) => <option key={p} value={p}>{tt(PERIODE_LABEL[p])}</option>)}
           </select></label>
         <label className="lbl">{tt("Datum")}
-          <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); setVorschau(null); }} /></label>
+          <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); zuruecksetzen(); }} /></label>
+        <label className="lbl">{tt("Fokus")}
+          <input className="inp" value={fokus} placeholder={tt("Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles")}
+            onChange={(e) => { setFokus(e.target.value); zuruecksetzen(); }} /></label>
+        <label className="lbl dok-check">
+          <input type="checkbox" checked={mitVerlauf} onChange={(e) => { setMitVerlauf(e.target.checked); zuruecksetzen(); }} />
+          <span>{tt("mit Vorgangsprotokoll (Anhang)")}</span></label>
+        <label className="lbl dok-check">
+          <input type="checkbox" checked={mitBelegen} onChange={(e) => { setMitBelegen(e.target.checked); zuruecksetzen(); }} />
+          <span>{tt("mit Belegen (ZIP)")}</span></label>
       </div>
 
       <div className="dok-meta">
-        <span>{tt("Erfasster Zeitraum")}: <b>{tagLabel(spanne.von)} – {tagLabel(spanne.bis)}</b></span>
+        <span>{tt("Erfasster Zeitraum")}: <b>{tagLabel(spanne.von)} – {tagLabel(spanne.bis)}</b>{art === "woche" ? <> · <b>{spanne.label}</b></> : null}</span>
         <span>{tt("Datei")}: <b className="fns">{dateiname}</b></span>
+        {gewaehlt && !hatBuch(gewaehlt.id) &&
+          <span className="kf-chip grau">{tt("Fachdaten (Buch folgt)")}</span>}
       </div>
 
       {/* La règle propre à l'Einsatzleitung se lit AVANT de produire la pièce,
@@ -179,6 +252,23 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         <div className="dok-hinweis">
           {tt("In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht.")}
         </div>}
+
+      {darfRegeln && regeln && (
+        <details className="dok-regeln no-print" open={regelnOffen} onToggle={(e) => setRegelnOffen(e.target.open)}>
+          <summary>⚙ {tt("Schwellen der Auffälligkeiten")} <span className="fns">{tt("Standardwerte, von der Geschäftsführung regelbar")}</span></summary>
+          <div className="dok-regeln-felder">
+            {SCHWELLEN.map((s) => (
+              <label key={s.id} className="lbl">{tt(s.label)}
+                <input className="inp" type="number" min="0" step="1" value={regeln.roh[s.id] == null ? "" : regeln.roh[s.id]}
+                  placeholder={String(s.standard)}
+                  onChange={(e) => setRegeln({ ...regeln, roh: { ...regeln.roh, [s.id]: e.target.value } })} />
+              </label>))}
+          </div>
+          <div className="dok-aktion">
+            <button className="btn-prim" disabled={!!busy} onClick={regelnSpeichern}>💾 {busy === "regeln" ? tt("…") : tt("Schwellen speichern")}</button>
+            <span className="fns">{tt("Leer = Standardwert. Eine Änderung gilt für jede neue Dokumentation.")}</span>
+          </div>
+        </details>)}
 
       <div className="dok-aktion no-print">
         <button className="btn-dark" disabled={!!busy} onClick={anzeigen}>
@@ -193,12 +283,23 @@ export default function DokumentationBereich({ drole = "", akteur = "",
             <div className="kf-item-h">
               <b className="kf-item-t">📘 {tt(vorschau.abteilung)} · {vorschau.zeitraum}</b>
               <span className="grow" />
-              <span className={"kf-chip " + (vorschau.vorgaenge ? "blau" : "grau")}>
-                {vorschau.vorgaenge} {tt("Vorgänge im Verlauf")}</span>
-              {vorschau.ausArchiv > 0 &&
+              <span className={"kf-chip " + (vorschau.stand === "endgueltig" ? "gruen" : "grau")}>{vorschau.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</span>
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.auffaelligkeiten ? "orange" : "grau")}>{vorschau.auffaelligkeiten} {tt("Auffälligkeiten")}</span>}
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.offen ? "blau" : "grau")}>{vorschau.offen} {tt("offene Posten")}</span>}
+              {vorschau.anlagen.length > 0 && <span className="kf-chip grau">{vorschau.anlagen.length} {tt("Belege")}</span>}
+              {mitVerlauf && <span className={"kf-chip " + (vorschau.vorgaenge ? "blau" : "grau")}>
+                {vorschau.vorgaenge} {tt("Vorgänge im Verlauf")}</span>}
+              {vorschau.ausArchiv > 0 && mitVerlauf &&
                 <span className="kf-chip grau">{vorschau.ausArchiv} {tt("aus dem Archiv")}</span>}
             </div>
           </div>
+          {sommaire.length > 0 && (
+            <div className="kf-item dok-nav">
+              <b className="kf-item-t">{tt("Inhalt")}</b>
+              <div className="dok-nav-links">
+                {sommaire.map((a) => <a key={a.anker} href={"#dok-" + a.anker}>{a.titel}</a>)}
+              </div>
+            </div>)}
           {vorschau.abschnitte.map((a) => (
             <div key={a.titel} className="kf-item">
               <div className="kf-item-h">
@@ -218,7 +319,13 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         <button className="btn-prim" disabled={!!busy || !freigegeben}
           title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
           onClick={herunterladen}>
-          📄 {busy === "pdf" ? tt("…") : tt("Als PDF herunterladen")}</button>
+          📄 {busy === "pdf" ? tt("…") : mitBelegen ? tt("Mit Belegen herunterladen (ZIP)") : tt("Als PDF herunterladen")}</button>
+        {kundenVariante &&
+          <button className="btn-ghost" disabled={!!busy || !freigegeben}
+            title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.")
+              : tt("Das Bautagebuch ohne interne Angaben — für den Auftraggeber.")}
+            onClick={fuerAuftraggeber}>
+            🏗 {busy === "kunde" ? tt("…") : tt("Für den Auftraggeber (PDF)")}</button>}
         <span className="grow" />
         <label className="lbl">{tt("Senden an")}
           <select className="inp w-kurz" value={an} onChange={(e) => setAn(e.target.value)}>
@@ -231,6 +338,18 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       </div>
     </Sec>
   );
+}
+
+/** Le téléchargement d'un Blob par le mécanisme de la maison (un <a download>,
+ *  une URL révoquée) — le même geste que le Postfach. */
+function blobLaden(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
 }
 
 // ------------------------------------------------------------
@@ -254,14 +373,7 @@ export function PostfachDownload({ art = "baustelle", titel = "", stuecke = [],
       // Le téléchargement passe par le mécanisme de la maison — un Blob, un
       // <a download>, une URL révoquée (`lib/files.js#downloadText` fait de
       // même pour le texte ; ici le contenu est binaire).
-      const blob = new Blob([r.daten], { type: "application/zip" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = r.name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 500);
+      blobLaden(new Blob([r.daten], { type: "application/zip" }), r.name);
       if (toast) toast("✓ " + tt("Postfach heruntergeladen") + " — " + r.anzahl + " " + tt("Datei(en)")
         + (r.fehlend ? " · " + r.fehlend + " " + tt("ohne Datei im Speicher") : ""));
     } catch (e) { if (toast) toast(tt(clean(e.message)), "err"); }
@@ -279,15 +391,17 @@ export function PostfachDownload({ art = "baustelle", titel = "", stuecke = [],
 // ============================================================
 //  11.09.2026, 22 h 45 — WORTLAUT 191 : LE DOCUMENT LUI-MÊME, SUR LA PAGE.
 //  Wilfrid : « il faut qu'on puisse voir d'abord cette documentation sur la
-//  page […] elle n'est pas visible ». L'aperçu ne montrait que des comptes.
-//  Cette vue rend le MÊME objet que le PDF (`dok` de dokumentBauen : titre,
-//  bornes, KPIs, remarques, chaque table avec ses colonnes et ses lignes),
+//  page […] elle n'est pas visible ». Cette vue rend le MÊME objet que le PDF
+//  (`dok` de buchZuDokument : titre, bornes, KPIs, remarques, les titres
+//  d'objets, les paragraphes, chaque table avec ses colonnes et ses lignes),
 //  bloc par bloc, dans l'ordre du fichier. Rien n'est recalculé ici : ce que
-//  l'homme lit est ce qui partira.
+//  l'homme lit est ce qui partira. 12.09.2026 : les titres de section portent
+//  une ancre (le sommaire de la feuille saute d'un objet à l'autre).
 // ============================================================
 export function DokumentAnsicht({ dok }) {
   if (!dok || !Array.isArray(dok.bloecke)) return null;
   const rechts = (b, j) => (b.ausrichtung && b.ausrichtung[j] === "r");
+  let ankerNr = 0;
   return (
     <div className="dok-blatt" data-testid="dok-ansicht">
       <div className="dok-blatt-kopf">
@@ -305,8 +419,20 @@ export function DokumentAnsicht({ dok }) {
             return (
               <div key={i} className="dok-kpis">
                 {(b.kpis || []).map((k) => (
-                  <div key={k.label} className="dok-kpi"><span>{tt(k.label)}</span><b>{k.wert}</b></div>))}
+                  <div key={k.label} className="dok-kpi"><span>{tt(k.label)}</span><b>{k.wert}</b>{k.sub ? <small>{k.sub}</small> : null}</div>))}
               </div>);
+          }
+          if (b.typ === "abschnitt") {
+            const anker = "dok-" + (b.anker || `abschnitt-${ankerNr++}`);
+            const H = b.ebene === 1 ? "h3" : b.ebene === 2 ? "h4" : "h5";
+            return (
+              <div key={i} id={anker} className={"dok-objekt e" + (b.ebene || 1)}>
+                <H>{b.titel}</H>
+                {b.untertitel ? <div className="dok-objekt-unter">{b.untertitel}</div> : null}
+              </div>);
+          }
+          if (b.typ === "absatz" || (b.typ === "text" && b.stil === "absatz")) {
+            return <p key={i} className="dok-absatz">{b.text}</p>;
           }
           if (b.typ === "text") {
             return <div key={i} className={b.stil === "hinweis" ? "dok-hinweis" : "dok-text"}>{b.text}</div>;
@@ -316,10 +442,11 @@ export function DokumentAnsicht({ dok }) {
             const zeilen = b.zeilen || [];
             return (
               <div key={i} className="dok-abschnitt">
-                <div className="dok-abschnitt-h">
-                  <h4>{b.titel ? tt(b.titel) : tt("Tabelle")}</h4>
-                  <span className={"dok-zahl" + (zeilen.length ? " voll" : "")}>{zeilen.length}</span>
-                </div>
+                {b.titel ? (
+                  <div className="dok-abschnitt-h">
+                    <h4>{tt(b.titel)}</h4>
+                    <span className={"dok-zahl" + (zeilen.length ? " voll" : "")}>{zeilen.length}</span>
+                  </div>) : null}
                 <div className="tbl-wrap">
                   <table className="tbl">
                     <thead><tr>{kopf.map((h, j) => <th key={j} className={rechts(b, j) ? "r" : ""}>{tt(h)}</th>)}</tr></thead>

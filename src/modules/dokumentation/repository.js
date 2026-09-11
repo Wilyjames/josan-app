@@ -20,15 +20,24 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet } from "../../lib/storage.js";
+import { sGet, sSet } from "../../lib/storage.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import {
-  abteilungVon, dokuFehler, periodeSpanne, dokumentBauen, dokuDateiname,
+  abteilungVon, dokuFehler, periodeSpanne, dokuDateiname,
   imZeitraum, datumVon, einsatzZeilen, empfaengerVon, archivName, postfachVerzeichnis,
 } from "./logic.js";
+// 12.09.2026 — LE LIVRE DE BORD (Wortlaut 195, décisions 197 ① à ⑮).
+import { buchZuDokument, neuesBuch, objekt, tabelle as buchTabelle } from "./buch.js";
+import { schwellen, schwellenFehler, SCHWELLEN } from "./regeln.js";
+import { bautagebuch, EL_DOMAENEN } from "./buecher/einsatzleitung.js";
+import { tankbuch, KS_DOMAENEN } from "./buecher/kraftstoff.js";
+import { bestandsbuch, MAT_DOMAENEN } from "./buecher/material.js";
+import { fahrzeugakte, FP_DOMAENEN } from "./buecher/fuhrpark.js";
+import { montagVonWeekTag } from "../../lib/dates.js";
+import { DROLE_LABEL as ROLLEN_LABEL } from "../../lib/roles.js";
 
 export const DOKU_DOMAENE = "dokumentation";
 
@@ -515,37 +524,228 @@ async function dateiNamenFuer(eintraege) {
 // ============================================================
 //  LA PORTE
 // ============================================================
+// ============================================================
+//  12.09.2026 — LES LECTEURS DES LIVRES (I/O). Chacun lit, pour son livre, ce
+//  que les magasins des modules rangent — par la constante du module qui les
+//  possède (règle ②), sans en recopier une seule. Le constructeur pur
+//  (`buecher/<abteilung>.js`) reçoit ce `welt` et rend le livre.
+// ============================================================
+export const DOKU_REGELN_KEY = "state:dokumentation_regeln";
+
+/** Les semaines du plan dont le lundi tombe dans [von − rueckstandTage − 7, bis]. */
+async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
+  const { planungRepository } = await import("../../data/repositories/planung.js");
+  const tags = leer(await planungRepository.listWeeks());
+  const von = new Date(spanne.von + "T00:00:00"); von.setDate(von.getDate() - rueckstandTage - 7);
+  const untere = isoDay(von);
+  const weeks = [];
+  for (const tag of tags) {
+    const montag = montagVonWeekTag(tag);
+    const m = montag ? isoDay(new Date(montag)) : "";
+    if (m && (m < untere || m > spanne.bis)) continue;
+    let week;
+    try { week = await planungRepository.readWeek(tag); } catch { continue; }
+    if (week) weeks.push(week);
+  }
+  return weeks;
+}
+
+/** Les chats des Schichten de ces semaines, EN NOMBRES seulement (décision ②) :
+ *  { konvId → { anzahl, angepinnt } }. Jamais un texte de message. */
+async function chatsZaehlen(weeks) {
+  const { schichtKonvId } = await import("../chat/logic.js");
+  const { CHAT_KONV_KEY } = await import("../chat/repository.js");
+  const index = new Set(leer(await sGet("state:chatindex", [])));
+  const out = {};
+  for (const w of weeks) {
+    if (!w || !Array.isArray(w.blocks)) continue;
+    for (let bi = 0; bi < w.blocks.length; bi++) {
+      for (let d = 0; d < 7; d++) {
+        const id = schichtKonvId(w.tag, bi, d);
+        if (index.size && !index.has(id)) continue;
+        let store = null;
+        try { store = await sGet(CHAT_KONV_KEY(id), null); } catch { store = null; }
+        const msgs = store && Array.isArray(store.messages) ? store.messages : [];
+        if (!msgs.length) continue;
+        out[id] = { anzahl: msgs.length, angepinnt: msgs.filter((m) => m && m.gepinnt).length };
+      }
+    }
+  }
+  return out;
+}
+
+const LESER = {
+  async einsatzleitung(spanne) {
+    const [{ CONF2_KEY }, { DURCH_KEY }, { LN_KEY }, { BAUSTELLENFOTOS_KEY }, { NOTATION_KEY }, { SONSTIGE_KEY },
+      { MATERIAL_KEY }, { FUELREQ_KEY }, { TANKBELEG_ZUORDNUNG_KEY }, { FAHRG_KEY }] = await Promise.all([
+      import("../bestaetigung/repository.js"), import("../durchfuehrung/logic.js"), import("../ln/repository.js"),
+      import("../dateien/repository.js"), import("../notation/repository.js"), import("../antraege/repository.js"),
+      import("../material/repository.js"), import("../kraftstoff/repository.js"), import("../ln/managementRepository.js"),
+      import("../fahrgemeinschaft/repository.js")]);
+    const weeks = await wochenLesen(spanne, { rueckstandTage: 120 });
+    const [conf2, durch, ist, lnState, fotos, notation, sonstige, materialStore, fuelreq, tbZuordnung, fahrg] = await Promise.all([
+      sGet(CONF2_KEY, {}), sGet(DURCH_KEY, {}), sGet("state:ist", {}), sGet(LN_KEY, {}), sGet(BAUSTELLENFOTOS_KEY, {}),
+      sGet(NOTATION_KEY, {}), sGet(SONSTIGE_KEY, {}), sGet(MATERIAL_KEY, {}), sGet(FUELREQ_KEY, {}), sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
+      sGet(FAHRG_KEY, {})]);
+    const grenze = new Date(spanne.von + "T00:00:00"); grenze.setDate(grenze.getDate() - 7);
+    const chats = await chatsZaehlen(weeks.filter((w) => w && w.monday && isoDay(new Date(w.monday)) >= isoDay(grenze)));
+    const inv = new Map(leer(materialStore && materialStore.inventar).map((a) => [a.id, a]));
+    const bew = leer(materialStore && materialStore.bewegungen).map((b) => ({ ...b, artikelName: (inv.get(b.artikelId) || {}).name || b.artikelId }));
+    return {
+      weeks, conf2: conf2 || {}, durch: durch || {}, ist: ist || {}, lnState: lnState || {}, fotos: fotos || {},
+      stellungnahmen: leer(notation && notation.stellungnahmen),
+      tausch: leer(sonstige && (Array.isArray(sonstige) ? sonstige : sonstige.antraege)),
+      materialStore: { ...(materialStore || {}), bewegungen: bew },
+      fuelreq: fuelreq || {}, tbZuordnung: tbZuordnung || {},
+      fahrten: leer(fahrg && fahrg.fahrten), chats,
+    };
+  },
+  async kraftstoff(spanne) {
+    const [{ FUELREQ_KEY }, { TANKBELEG_ZUORDNUNG_KEY }, { FUHRPARK_KEY }] = await Promise.all([
+      import("../kraftstoff/repository.js"), import("../ln/managementRepository.js"), import("../fuhrpark/repository.js")]);
+    const [fuelreq, tbZuordnung, fp] = await Promise.all([sGet(FUELREQ_KEY, {}), sGet(TANKBELEG_ZUORDNUNG_KEY, {}), sGet(FUHRPARK_KEY, {})]);
+    return { fuelreq: fuelreq || {}, tbZuordnung: tbZuordnung || {}, fahrzeuge: leer(fp && fp.fahrzeuge), spanne };
+  },
+  async material(spanne) {
+    const { MATERIAL_KEY } = await import("../material/repository.js");
+    const [material, weeks] = await Promise.all([sGet(MATERIAL_KEY, {}), wochenLesen(spanne)]);
+    return { material: material || {}, weeks };
+  },
+  async fuhrpark(spanne) {
+    const [{ FUHRPARK_KEY }, { FUELREQ_KEY }, { FAHRG_KEY }] = await Promise.all([
+      import("../fuhrpark/repository.js"), import("../kraftstoff/repository.js"), import("../fahrgemeinschaft/repository.js")]);
+    const [fp, fuelreq, fahrg] = await Promise.all([sGet(FUHRPARK_KEY, {}), sGet(FUELREQ_KEY, {}), sGet(FAHRG_KEY, {})]);
+    return { fuhrpark: fp || {}, fuelreq: fuelreq || {}, fahrten: leer(fahrg && fahrg.fahrten), spanne };
+  },
+};
+LESER.bestaetigung = LESER.einsatzleitung;
+LESER.durchfuehrung = LESER.einsatzleitung;
+
+/** Les livres qui existent (phase A). Les autres Abteilungen rendent leurs
+ *  Fachdaten (phase B à venir), et le document le dit. */
+export const BUECHER = {
+  einsatzleitung: { bauen: (welt, o) => bautagebuch(welt, { ...o, sicht: "einsatzleitung" }), domaenen: EL_DOMAENEN, varianten: ["kunde"] },
+  bestaetigung: { bauen: (welt, o) => bautagebuch(welt, { ...o, sicht: "bestaetigung" }), domaenen: EL_DOMAENEN, varianten: [] },
+  durchfuehrung: { bauen: (welt, o) => bautagebuch(welt, { ...o, sicht: "durchfuehrung" }), domaenen: EL_DOMAENEN, varianten: [] },
+  kraftstoff: { bauen: (welt, o) => tankbuch(welt, o), domaenen: KS_DOMAENEN, varianten: [] },
+  material: { bauen: (welt, o) => bestandsbuch(welt, o), domaenen: MAT_DOMAENEN, varianten: [] },
+  fuhrpark: { bauen: (welt, o) => fahrzeugakte(welt, o), domaenen: FP_DOMAENEN, varianten: [] },
+};
+export const hatBuch = (abteilungId) => !!BUECHER[abteilungId];
+
+/** Le Stand d'une pièce : endgültig quand CHAQUE mois de la période est clos
+ *  (Monatsabschluss), vorläufig sinon (règle transversale 2 du concept). */
+async function standVon(spanne) {
+  const { ABSCHLUSS_KEY } = await import("../abschluss/repository.js");
+  const monate = (await sGet(ABSCHLUSS_KEY, {})) || {};
+  const liste = [];
+  let m = spanne.von.slice(0, 7);
+  let schutz = 0;
+  while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
+    liste.push(m);
+    const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));
+    m = mo === 12 ? `${j + 1}-01` : `${j}-${String(mo + 1).padStart(2, "0")}`;
+  }
+  const zu = liste.every((mk) => { const r = monate[mk]; return r && typeof r === "object" && r.status === "geschlossen"; });
+  return liste.length && zu ? "endgueltig" : "vorlaeufig";
+}
+
+/** Le livre générique d'une Abteilung sans constructeur (phase B) : ses
+ *  Fachdaten en un objet, un chiffre par table — et il le DIT. */
+function fachdatenBuch(abschnitte, spanne, abteilungId) {
+  const buch = neuesBuch({ abteilungId, spanne });
+  const tabellen = (abschnitte || []).filter(Boolean);
+  buch.kennzahlen = tabellen.slice(0, 5).map((a) => ({ label: a.titel, wert: (a.objekte || []).length }));
+  buch.kennzahlen.push({ label: "Datensätze gesamt", wert: tabellen.reduce((s, a) => s + (a.objekte || []).length, 0) });
+  buch.hinweise.push("Dieses Buch zeigt die Fachdaten der Abteilung im Zeitraum. Der Soll-Ist-Abgleich mit "
+    + "Auffälligkeiten und offenen Posten ist für diese Abteilung noch nicht angebunden (Phase B des Konzepts vom 12.09.2026).");
+  for (const a of tabellen) if (a.hinweis) buch.hinweise.push(a.hinweis);
+  buch.objekte = [objekt({ art: "fachdaten", id: "fachdaten", titel: "Fachdaten der Abteilung",
+    bloecke: tabellen.map((a) => buchTabelle(buch, { titel: a.titel, spalten: a.spalten, objekte: a.objekte, akzent: a.akzent })) })];
+  buch.leer = !tabellen.some((a) => (a.objekte || []).length);
+  buch.maskieren = tabellen.flatMap((a) => (a && a.maskieren) || []);
+  return buch;
+}
+
+// ============================================================
+//  LA PORTE
+// ============================================================
 export const dokumentationRepository = {
+  /** Les seuils des Auffälligkeiten (décision ⑥) : le standard, recouvert par
+   *  ce que la Geschäftsführung a réglé. */
+  async regelnLesen() {
+    const roh = (await sGet(DOKU_REGELN_KEY, null)) || {};
+    const werte = roh && typeof roh === "object" && roh.schwellen && typeof roh.schwellen === "object" ? roh.schwellen : {};
+    return { schwellen: schwellen(werte), roh: werte, katalog: SCHWELLEN };
+  },
+
+  /** Régler les seuils — Geschäftsführung et Administrator seulement, avec la
+   *  trace. Un refus dit son motif. */
+  async regelnSpeichern({ schwellen: werte = {}, drole = null, akteur = null } = {}) {
+    if (!["master", "chefin"].includes(clean(drole))) throw new Error("Nur Geschäftsführung und Administrator dürfen die Schwellen regeln");
+    const fehler = schwellenFehler(werte);
+    if (fehler) throw new Error(fehler);
+    const alt = (await sGet(DOKU_REGELN_KEY, null)) || {};
+    const neu = { ...((alt && alt.schwellen) || {}) };
+    for (const [k, v] of Object.entries(werte || {})) {
+      if (v == null || v === "") delete neu[k]; else neu[k] = Number(v);
+    }
+    await sSet(DOKU_REGELN_KEY, { ...alt, schwellen: neu, ts: new Date().toISOString(), akteur: clean(akteur) || null });
+    await spure({ aktion: "dokumentation_regeln_geaendert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
+      vorher: JSON.stringify((alt && alt.schwellen) || {}), nachher: JSON.stringify(neu), details: { schwellen: neu } });
+    return { schwellen: schwellen(neu), roh: neu };
+  },
+
   /** Assemble SANS rien écrire — c'est ce que l'écran montre avant de
    *  télécharger, et ce que le banc mesure. Rend `{ dok, abteilung, spanne,
-   *  eintraege, ausArchiv, abschnitte }`. Jette avec le motif exact quand le
-   *  profil n'a pas le droit. */
-  async zusammenstellen({ abteilungId, art = "tag", datum = null,
-    drole = null, akteur = null, schreibRechte = null, jetzt = new Date() } = {}) {
+   *  eintraege, ausArchiv, abschnitte, maskieren, buch, varianten, stand }`.
+   *  Jette avec le motif exact quand le profil n'a pas le droit.
+   *
+   *  12.09.2026 — LE LIVRE DE BORD : pour une Abteilung qui a son livre
+   *  (`BUECHER`), le lecteur lit les magasins, le constructeur pur rend le
+   *  livre, `buchZuDokument` en fait la pièce ; le Verlauf n'entre qu'en
+   *  annexe, sur demande (`mitVerlauf`, décision ⑨) ; `variante: "kunde"`
+   *  rend AUSSI le Bautagebuch pour l'Auftraggeber (décision ④, Einsatzleitung). */
+  async zusammenstellen({ abteilungId, art = "tag", datum = null, drole = null, akteur = null, schreibRechte = null,
+    jetzt = new Date(), fokus = "", mitVerlauf = false, variante = null } = {}) {
     const fehler = dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
     const abteilung = abteilungVon(abteilungId);
     const spanne = periodeSpanne({ art, datum }, jetzt);
-    const [abschnitte, { eintraege, ausArchiv }] = await Promise.all([
-      faktenFuer(abteilungId, spanne),
-      verlaufFuer(abteilung.domaenen, spanne),
-    ]);
-    const [dateiNamen, aktionen] = await Promise.all([
-      dateiNamenFuer(eintraege),
-      import("../verlauf/aktionen.js"),
-    ]);
+    const buchDef = BUECHER[abteilungId] || null;
+    const domaenen = buchDef ? [...new Set([...abteilung.domaenen, ...buchDef.domaenen])] : abteilung.domaenen;
+    const [{ eintraege, ausArchiv }, regeln, stand] = await Promise.all([verlaufFuer(domaenen, spanne), this.regelnLesen(), standVon(spanne)]);
+    const [dateiNamen, aktionen] = await Promise.all([dateiNamenFuer(eintraege), import("../verlauf/aktionen.js")]);
     const { tt } = await import("../../i18n.js");
-    // Les noms que cette Abteilung n'a pas le droit de prendre en compte
-    // voyagent avec la section qui les connaît (aujourd'hui l'Einsatzleitung,
-    // seule que le Wortlaut restreint) — aucune liste gravée ici.
-    const maskieren = abschnitte.flatMap((a) => (a && a.maskieren) || []);
-    const dok = dokumentBauen({
-      abteilung, spanne, verlauf: eintraege, abschnitte,
-      erstelltVon: { name: clean(akteur) || "—", rolle: DROLE_LABEL[drole] || clean(drole) || "—" },
-      aktionName: (c) => aktionen.aktionLabel(c, tt),
-      dateiNamen, ausArchiv, maskieren,
-    });
-    return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren };
+    const aktionName = (c) => aktionen.aktionLabel(c, tt);
+    const datenstand = eintraege.length ? eintraege.map((e) => String(e.ts || "")).sort().pop() : "";
+    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
+    const gemeinsam = { abteilung, spanne, erstelltVon, stand, datenstand, aktionName, dateiNamen };
+
+    let buch, maskieren = [], abschnitte = [];
+    const varianten = {};
+    if (buchDef) {
+      const welt = await LESER[abteilungId](spanne);
+      welt.verlauf = eintraege;
+      const r = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName });
+      buch = r.buch; maskieren = r.maskieren || [];
+      buch.verlauf = { eintraege, ausArchiv };
+      abschnitte = buch.objekte.map((o) => ({ titel: o.titel, anzahl: o.bloecke.filter((b) => b.typ === "tabelle").reduce((s, b) => s + (b.zeilen || []).length, 0) }));
+      if (variante === "kunde" && buchDef.varianten.includes("kunde")) {
+        const k = bautagebuch(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, sicht: "kunde" });
+        k.buch.verlauf = { eintraege: [], ausArchiv: 0 };
+        varianten.kunde = buchZuDokument(k.buch, { ...gemeinsam, optionen: { mitVerlauf: false, variante: "kunde", fokus: fokus ? { label: fokus } : null } });
+      }
+    } else {
+      const roh = await faktenFuer(abteilungId, spanne);
+      buch = fachdatenBuch(roh, spanne, abteilungId);
+      maskieren = buch.maskieren;
+      buch.verlauf = { eintraege, ausArchiv };
+      abschnitte = roh.map((a) => ({ titel: a.titel, anzahl: (a.objekte || []).length }));
+    }
+    const dok = buchZuDokument(buch, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: null, fokus: fokus ? { label: fokus } : null } });
+    return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, varianten, stand, datenstand,
+      schwellen: regeln.schwellen, hatBuch: !!buchDef, hatKundenVariante: !!(buchDef && buchDef.varianten.includes("kunde")) };
   },
 
   /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit. */
@@ -560,7 +760,7 @@ export const dokumentationRepository = {
         abteilung: r.abteilung.label, zeitraum: r.spanne.label,
         von: r.spanne.von, bis: r.spanne.bis,
         vorgaenge: r.eintraege.length, ausArchiv: r.ausArchiv,
-        datensaetze: r.abschnitte.reduce((s, a) => s + (a.objekte || []).length, 0),
+        datensaetze: r.abschnitte.reduce((s, a) => s + (a.anzahl != null ? Number(a.anzahl) || 0 : (a.objekte || []).length), 0),
         datei: r.dok.dateiname,
       },
     });
@@ -624,6 +824,46 @@ export const dokumentationRepository = {
       },
     });
     return { dateiId, an: ziel, meldung, titel };
+  },
+
+  // ------------------------------------------------------------
+  //  12.09.2026, DÉCISION ⑭ — « MIT BELEGEN » : le PDF du livre, puis chaque
+  //  Beleg nommé dans « Anlagen », dans une archive avec son inventaire. Le
+  //  même écrivain ZIP que les Postfächer ; une pièce dont le binaire a
+  //  disparu reste au verzeichnis avec sa raison, jamais comme un fichier vide.
+  // ------------------------------------------------------------
+  async archivMitBelegen({ dok, anlagen = [], akteur = null, drole = null, jetzt = new Date() } = {}) {
+    if (!dok || !dok.titel) throw new Error("Kein Dokument für das Archiv");
+    const { getFile } = await import("../../lib/files.js");
+    const { zipBauen, dataUrlBytes } = await import("./zip.js");
+    const { pdfBytes } = await import("../../lib/export/pdf.js");
+    const gesehen = new Set();
+    const dateien = {};
+    const zeilen = [];
+    let fehlend = 0;
+    const basis = String(dok.dateiname || "Josan_Dokumentation.pdf").replace(/\.pdf$/i, "");
+    dateien[archivName(basis + ".pdf", 0, gesehen)] = await pdfBytes(dok);
+    for (const [i, a] of leer(anlagen).entries()) {
+      const rang = i + 1;
+      let bin = null;
+      let name = clean(a && a.name) || "";
+      try {
+        const f = a && a.dateiId ? await getFile(a.dateiId) : null;
+        if (f && f.data) { bin = dataUrlBytes(f.data); name = name || clean(f.name); }
+      } catch (e) { console.warn("[dokumentation] Beleg", e); }
+      const eintrag = { datei: name || `Datei-${rang}`, art: clean(a && a.art), datum: (a && a.datum) || null, wer: clean(a && a.wer), notiz: clean(a && a.objekt) };
+      if (bin && bin.length) dateien[archivName(eintrag.datei, rang, gesehen)] = bin;
+      else { fehlend += 1; eintrag.notiz = [eintrag.notiz, "Datei nicht mehr im Speicher — nur als Eintrag geführt"].filter(Boolean).join(" · "); }
+      zeilen.push(eintrag);
+    }
+    const verzeichnis = postfachVerzeichnis({ art: "dokumentation", titel: dok.titel, stuecke: zeilen,
+      erstelltVon: { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || drole || "—" } });
+    try { dateien["000_Inhaltsverzeichnis.pdf"] = await pdfBytes(verzeichnis); } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
+    const { daten, motor } = await zipBauen(dateien, jetzt);
+    const name = basis + "_mit-Belegen.zip";
+    await spure({ aktion: "dokumentation_mit_belegen", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
+      ref: basis, details: { belege: zeilen.length, fehlend, motor, datei: name } });
+    return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis };
   },
 
   // ------------------------------------------------------------

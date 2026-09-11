@@ -183,3 +183,41 @@ describe("Wortlaut 191 · voir d'abord, télécharger ou envoyer ensuite", () =>
     expect(renderToStaticMarkup(createElement(DokumentAnsicht, { dok: null }))).toBe("");
   });
 });
+
+// ---- 12.09.2026 : le livre de bord à l'écran (Wortlaut 195, décisions 197) ----
+describe("Le livre de bord à l'écran : Woche, Fokus, annexes, Auftraggeber, Schwellen", () => {
+  it("la Woche est offerte (⑦), le Fokus aussi (§5), et les deux cases sont décochées à l'ouverture (⑨)", () => {
+    const html = rendre({ drole: "kraftstoff", akteur: "Rita" });
+    for (const p of ["Tag", "Woche", "Monat", "Jahr"]) expect(html, p).toContain(">" + p + "<");
+    expect(sansBalise(html)).toMatch(/Fokus/);
+    const kaestchen = html.match(/<input type="checkbox"[^>]*>/g) || [];
+    expect(kaestchen.length).toBe(2);
+    for (const k of kaestchen) expect(k, "décochée à l'ouverture").not.toContain("checked");
+    expect(sansBalise(html)).toMatch(/mit Vorgangsprotokoll/);
+    expect(sansBalise(html)).toMatch(/mit Belegen/);
+  });
+
+  it("la quatrième sortie « für den Auftraggeber » (④) n'existe que sous l'Einsatzleitung", () => {
+    expect(sansBalise(rendre({ drole: "einsatzleiter", akteur: "Nina" }))).toMatch(/Für den Auftraggeber/);
+    expect(sansBalise(rendre({ drole: "material", akteur: "Silke" }))).not.toMatch(/Für den Auftraggeber/);
+  });
+
+  it("le panneau des seuils (⑥) existe pour la Geschäftsführung et l'Administrator, pas pour les autres", () => {
+    for (const drole of ["chefin", "master"]) expect(sansBalise(rendre({ drole, akteur: "X" })), drole).toMatch(/Schwellen der Auffälligkeiten/);
+    for (const drole of ["kraftstoff", "einsatzleiter", "teamleiter"]) expect(sansBalise(rendre({ drole, akteur: "X" })), drole).not.toMatch(/Schwellen der Auffälligkeiten/);
+  });
+
+  it("la feuille rend les titres d'objets avec une ancre, et les paragraphes", () => {
+    const dok = { titel: "Dokumentation — Kraftstoff", untertitel: "Tag: 11.09.2026", meta: [], bloecke: [
+      { typ: "kpis", kpis: [{ label: "Vorgänge", wert: "2" }] },
+      { typ: "abschnitt", titel: "Marek Nowak", ebene: 1, untertitel: "2 Vorgänge", anker: "mitarbeiter-1" },
+      { typ: "text", text: "Umplanung: 09:00, Nina: Schicht zugewiesen", stil: "absatz" },
+      { typ: "tabelle", titel: "", kopf: ["Anfrage am", "Beleg"], zeilen: [["02.09.2026", "44,50 €"]], ausrichtung: ["l", "r"] },
+    ] };
+    const html = renderToStaticMarkup(createElement(DokumentAnsicht, { dok }));
+    expect(html).toContain('id="dok-mitarbeiter-1"');
+    expect(html).toContain("<h3>Marek Nowak</h3>");
+    expect(html).toContain('class="dok-absatz"');
+    expect(sansBalise(html)).toMatch(/Umplanung: 09:00/);
+  });
+});

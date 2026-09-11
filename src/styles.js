@@ -7568,4 +7568,26 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .dok-blatt-meta,[data-theme=dark] .dok-kpi,[data-theme=dark] .dok-ausgabe{background:${C.shell3};border-color:${C.shell3}}
 [data-theme=dark] .dok-blatt table.tbl tbody tr:nth-child(even) td{background:${C.shell3}}
 [data-theme=dark] .dok-meta b,[data-theme=dark] .dok-kpi b,[data-theme=dark] .dok-blatt-meta b{color:#F2EBDD}
+.dok-check{display:flex;align-items:center;gap:8px;flex-direction:row}
+.dok-check input{width:18px;height:18px;margin:0}
+.dok-regeln{margin-top:12px;border:1px solid ${C.line};border-radius:14px;background:${C.paper};padding:8px 14px}
+.dok-regeln summary{cursor:pointer;font-weight:700;color:${C.ink};display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.dok-regeln-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px;margin-top:10px}
+.dok-regeln-felder .lbl{margin:0}
+.dok-nav{display:block}
+.dok-nav-links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
+.dok-nav-links a{font-size:var(--fs-sm);color:${C.prim};text-decoration:none;border:1px solid ${C.lineSoft};border-radius:999px;padding:3px 10px;background:${C.card}}
+.dok-nav-links a:hover{border-color:${C.prim}}
+.dok-objekt{margin-top:22px;scroll-margin-top:80px}
+.dok-objekt.e1{border-top:2px solid var(--gold);padding-top:10px}
+.dok-objekt.e1 h3{margin:0;font-size:var(--fs-lg);color:var(--navy)}
+.dok-objekt.e2{margin-top:14px}
+.dok-objekt.e2 h4{margin:0;font-size:var(--fs-md);color:${C.shell3}}
+.dok-objekt.e3 h5{margin:0;font-size:var(--fs-sm);color:${C.slate};text-transform:uppercase;letter-spacing:.3px}
+.dok-objekt-unter{color:${C.slate};font-size:var(--fs-sm);font-style:italic;margin-top:2px}
+.dok-absatz{margin:6px 0 6px 14px;color:${C.body};font-size:var(--fs-sm);border-left:2px solid ${C.lineSoft};padding-left:10px}
+.dok-kpi small{display:block;font-size:var(--fs-xs);color:${C.slate};margin-top:2px}
+[data-theme=dark] .dok-regeln{background:${C.shell2};border-color:${C.shell3};color:#D8DEE6}
+[data-theme=dark] .dok-objekt.e1 h3{color:${C.primSoft}}
+[data-theme=dark] .dok-nav-links a{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 `;

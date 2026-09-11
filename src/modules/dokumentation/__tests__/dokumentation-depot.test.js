@@ -196,10 +196,16 @@ describe("③ Verlauf — le domaine, la période, et les ARCHIVES", () => {
   });
 
   it("les pièces jointes du journal sont NOMMÉES par leur nom de fichier", async () => {
+    // 12.09.2026, décision ⑨ : le journal n'est plus le corps — il entre en
+    // annexe, sur demande (`mitVerlauf`), et c'est la dernière table de la pièce.
     const r = await dokumentationRepository.zusammenstellen({
-      abteilungId: "material", art: "tag", datum: T, drole: "material", akteur: "Silke Braun" });
+      abteilungId: "material", art: "tag", datum: T, drole: "material", akteur: "Silke Braun", mitVerlauf: true });
     const tab = r.dok.bloecke.filter((b) => b.typ === "tabelle").pop();
     expect(JSON.stringify(tab.zeilen), "l'identifiant brut au lieu du nom").toContain("Uebergabe.jpg");
+    // …et sans la demande, aucune table du journal n'entre dans la pièce.
+    const ohne = await dokumentationRepository.zusammenstellen({
+      abteilungId: "material", art: "tag", datum: T, drole: "material", akteur: "Silke Braun" });
+    expect(ohne.dok.bloecke.some((b) => b.typ === "tabelle" && b.kopf.includes("Aktion") && b.kopf.includes("Vorher"))).toBe(false);
   });
 });
 
@@ -411,20 +417,23 @@ describe("⑦ Reprise — la règle de l'Einsatzleitung tient aussi dans le Verl
         akteur: "Silke Braun", nachher: "Daniel Hebinger" },
     ]);
     const r = await dokumentationRepository.zusammenstellen({
-      abteilungId: "material", art: "tag", datum: T, drole: "material", akteur: "Silke Braun" });
+      abteilungId: "material", art: "tag", datum: T, drole: "material", akteur: "Silke Braun", mitVerlauf: true });
     expect(r.maskieren).toEqual([]);
     expect(JSON.stringify(r.dok)).toContain("Daniel Hebinger");
   });
 
   it("une pièce ANNUELLE dit combien de ses entrées viennent des archives", async () => {
+    // 12.09.2026, décision ⑨ : le journal est une annexe sur demande ; le
+    // compte des archives voyage avec elle, en toutes lettres, et dit « 500 ».
     const r = await dokumentationRepository.zusammenstellen({
       abteilungId: "einsatzleitung", art: "jahr", datum: "2026",
-      drole: "einsatzleiter", akteur: "Nina Kessler" });
+      drole: "einsatzleiter", akteur: "Nina Kessler", mitVerlauf: true });
     expect(r.ausArchiv, "le monde sème une entrée archivée en février").toBe(1);
-    const kpi = r.dok.bloecke.find((b) => b.typ === "kpis");
-    const ligne = kpi.kpis.find((k) => k.label === "Davon aus dem Archiv");
-    expect(ligne, "le compte des archives n'atteint pas la pièce").toBeTruthy();
-    expect(ligne.wert).toBe("1");
-    expect(JSON.stringify(r.dok)).toContain("500");
+    const texte = JSON.stringify(r.dok);
+    expect(texte, "le compte des archives n'atteint pas la pièce").toContain("1 der Vorgänge stammen aus dem Verlaufs-Archiv");
+    expect(texte).toContain("500");
+    // …et l'annexe est la DERNIÈRE partie de la pièce (concept §3, partie 8).
+    const titel = r.dok.bloecke.filter((b) => b.typ === "abschnitt" && b.ebene === 1).map((b) => b.titel);
+    expect(titel[titel.length - 1]).toBe("Anhang: Vorgangsprotokoll");
   });
 });

@@ -12,6 +12,14 @@
 //   · { typ:"tabelle", titel?, kopf:[…], zeilen:[[…]], summe?:[…],
 //                        ausrichtung?:["l"|"r"|"c", …], akzent?:hex }
 //   · { typ:"text",    text, stil?:"hinweis"|"normal" }
+//   · { typ:"abschnitt", titel, ebene:1|2|3, untertitel?, anker? }   (12.09.2026)
+//   · { typ:"absatz",  text }                                        (12.09.2026)
+//
+//  12.09.2026 — LE LIVRE DE BORD (Wortlaut 195, concept KONZEPT-DOKUMENTATION-
+//  2026-09-12 §9) demande deux blocs de plus : un TITRE DE SECTION (le chantier,
+//  le véhicule, l'article, l'homme : le document se lit objet par objet) et un
+//  PARAGRAPHE narratif (« 14:10, X hat die Schicht an Y vergeben »). Le PDF les
+//  dessine, la feuille à l'écran les rend avec une ancre pour naviguer.
 // ============================================================
 import { FIRMA, exJetzt } from "./brand.js";
 
@@ -53,6 +61,26 @@ export function tabelleBlock({ titel = "", kopf, zeilen, summe = null, ausrichtu
 /** Freitext / Hinweis-Block. */
 export function textBlock(text, stil = "normal") {
   return { typ: "text", text: String(text || ""), stil };
+}
+
+/** Titre de section (12.09.2026) — `ebene` 1 = l'objet (chantier, véhicule…),
+ *  2 = le jour ou la sous-partie, 3 = un détail. `anker` sert à la navigation
+ *  sur la feuille à l'écran ; le PDF l'ignore. */
+export function abschnittBlock({ titel, ebene = 1, untertitel = "", anker = "" } = {}) {
+  if (!titel) throw new Error("Abschnitt braucht einen Titel");
+  return { typ: "abschnitt", titel: String(titel), ebene: [1, 2, 3].includes(ebene) ? ebene : 1,
+    untertitel: String(untertitel || ""), anker: String(anker || "") };
+}
+
+/** Paragraphe narratif (12.09.2026) — une phrase du livre, jamais une table. */
+export function absatzBlock(text) {
+  return { typ: "absatz", text: String(text || "") };
+}
+
+/** Les titres de section d'un document, dans l'ordre — le sommaire de la feuille. */
+export function dokumentAbschnitte(dok) {
+  return ((dok && dok.bloecke) || []).filter((b) => b && b.typ === "abschnitt")
+    .map((b, i) => ({ titel: b.titel, ebene: b.ebene, anker: b.anker || `abschnitt-${i}` }));
 }
 
 /** Zählt die Datenzeilen aller Tabellen-Blöcke (für Tests/Sanity). */
