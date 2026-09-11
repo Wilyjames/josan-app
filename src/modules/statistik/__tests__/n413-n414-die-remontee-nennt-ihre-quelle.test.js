@@ -42,8 +42,10 @@ describe("n°414 — la source d'un coût se lit sur ce qu'il porte", () => {
 });
 
 describe("n°413 — les coûts Fuhrpark remontent au Kostenmodell", () => {
-  it("④ KETTE — la section REMONTÉES lit aussi st.fuhrparkKosten", () => {
-    const i = JSX.indexOf('REMONTÉES AUS DEN ABTEILUNGEN');
+  it("④ KETTE — la section KOSTEN AUS DEN ABTEILUNGEN (ex-REMONTÉES) lit aussi st.fuhrparkKosten", () => {
+    // 11.09.2026 (examen général) : le titre est devenu « KOSTEN AUS DEN ABTEILUNGEN » (une clé
+    // i18n est du texte allemand) ; l'ancien mot ne survit que dans un commentaire, qui n'est pas la section.
+    const i = JSX.indexOf('tt("KOSTEN AUS DEN ABTEILUNGEN")');
     expect(i).toBeGreaterThan(0);
     const section = JSX.slice(i, i + 1600);
     expect(section, "le compte les inclut").toContain("st.verwaltungKosten.length + (st.fuhrparkKosten || []).length");

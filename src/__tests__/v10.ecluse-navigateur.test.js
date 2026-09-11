@@ -34,6 +34,11 @@ function lanceurs() {
       const p = join(d, e);
       if (statSync(p).isDirectory()) { if (e !== "tmp") walk(p); continue; }
       if (!e.endsWith(".mjs")) continue;
+      // 11.09.2026 — LE POOL N'EST PAS UN LANCEUR : chrome-pool.mjs garde un Chrome par
+      // profil et le PRÊTE ; c'est le lanceur qui prend l'écluse CHROME-<profil> avant de
+      // s'y connecter (schirm.mjs#poolVerbinden). Le seul `puppeteer.launch` du daemon
+      // ouvre un navigateur que personne d'autre n'ouvre : l'exclusivité tient au profil.
+      if (e === "chrome-pool.mjs") continue;
       const t = readFileSync(p, "utf8");
       if (!/puppeteer\.launch\(/.test(t)) continue;
       trouve.push({

@@ -161,8 +161,11 @@ describe("① R13 · A4 — la bannière voit TOUS les cas que le module sait pr
 //     Q20 avait posé la relecture ; trois trous restaient.
 // ============================================================
 describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'écriture", () => {
-  it("MESURE — le coût est le même qu'à 15 h : 19 vues, et `abschluss` dedans", () => {
-    expect(DISPO_ALLOW.lohn).toHaveLength(19);
+  it("MESURE — le coût est le même qu'à 15 h : 20 vues (19, plus « dokumentation » depuis le 11.09.2026, Wortlaut 189), et `abschluss` dedans", () => {
+    // 11.09.2026 — « CHAQUE Abteilung doit pouvoir télécharger une documentation » :
+    // la vue `dokumentation` entre au socle commun (STATS_BASE), donc chez le Lohn aussi.
+    expect(DISPO_ALLOW.lohn).toHaveLength(20);
+    expect(DISPO_ALLOW.lohn).toContain("dokumentation");
     expect(darfSchreiben("abschluss", "lohn")).toBe(true);
     // C'est ce domaine-là qui fige la photo de la paie.
     expect(SCHREIB_BEREICHE.abschluss.standard).toContain("lohn");

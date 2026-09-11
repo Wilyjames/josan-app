@@ -179,8 +179,10 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     const jetzt = ansichtenVon("teamleiter");
     for (const v of AVANT_TEAMLEITER)
       expect(jetzt, `le Teamleiter a PERDU « ${v} »`).toContain(v);
+    // 11.09.2026 — « dokumentation » entre au socle commun de TOUS les profils
+    // (Wortlaut 189) : ce n'est pas un gain du Teamleiter, c'est celui de la maison.
     expect(jetzt.filter((v) => !AVANT_TEAMLEITER.includes(v)),
-      "un seul ajout, nommé").toEqual(["stamm"]);
+      "deux ajouts, nommés : le socle commun (dokumentation, 11.09) et stamm").toEqual(["dokumentation", "stamm"]);
   });
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {

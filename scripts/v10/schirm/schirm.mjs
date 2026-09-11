@@ -1172,6 +1172,7 @@ try {
     // fenêtre) et on se déconnecte.
     try {
       const leer = await navigateur.newPage();
+      leer.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);   // K-0395 : toute page née ici porte le plafond
       for (const p of await navigateur.pages()) if (p !== leer) { try { await p.close(); } catch { /* déjà fermée */ } }
     } catch (e) { console.error(`SCHIRM: pages du pool non refermées — ${String(e).slice(0, 160)}`); }
     try { navigateur.disconnect(); } catch { /* déjà déconnecté */ }
