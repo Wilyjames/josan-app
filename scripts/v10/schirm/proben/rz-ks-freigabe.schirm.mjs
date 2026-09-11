@@ -36,16 +36,24 @@ const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
  *  bascule en « angenommen » pendant qu'on traite les six du jour, TOUTES les
  *  cartes qui suivent glissent d'un rang. On retrouve donc la carte par son
  *  CONTENU (nom + Baustelle) à CHAQUE geste sur elle, jamais par un index gardé. */
-const carteAnfrage = (page, nom, baustelle) => page.evaluate(({ nom, baustelle }) => {
+// 11.09.2026 — LAUF 2, jour 3 (nr 21, M14/B06, 400 €) : DEUX cartes OUVERTES du même homme
+// sur le même chantier (nr 20 du 24.09, restée ouverte après un gel ; nr 21 du 26.09). La
+// recette libérait la première ouverte, nr 20, avec le montant de nr 21. Le fait qui
+// distingue deux Anfragen d'un homme sur un chantier est la DATE DE LA SCHICHT que la
+// carte porte (« Samstag 26.09.26 » ou « 26/09/26 » selon la langue) : on la préfère,
+// ouverte d'abord, puis n'importe quelle ouverte, puis la carte de la date, puis la première.
+const tagLabelsVon = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; };
+const carteAnfrage = (page, nom, baustelle, tagLabels = []) => page.evaluate(({ nom, baustelle, tagLabels }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const cartes = [...document.querySelectorAll(".kf-item")];
   // La carte encore OUVERTE d'abord (voir plus bas : deux cartes peuvent porter
   // le même homme et le même chantier, une close et une à traiter).
   const candidates = cartes.map((c, i) => ({ c, i })).filter(({ c }) => n(c.innerText).includes(nom) && n(c.innerText).includes(baustelle));
-  const ouverte = candidates.find(({ c }) => c.querySelector(".bst-ok"));
+  const tagPasst = ({ c }) => (tagLabels || []).some((t) => n(c.innerText).includes(t));
+  const ouverte = candidates.find((k) => k.c.querySelector(".bst-ok") && tagPasst(k)) || candidates.find(({ c }) => c.querySelector(".bst-ok"));
   const idx = ouverte ? ouverte.i : (candidates.length ? candidates[0].i : -1);
   return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length, anzahl: candidates.length, offen: !!ouverte };
-}, { nom, baustelle });
+}, { nom, baustelle, tagLabels });
 
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
 // 11.09.2026 — COMBIEN DE CARTES CET HOMME DOIT-IL AVOIR SUR CE CHANTIER ce jour-là ?
@@ -73,10 +81,11 @@ export const probe = {
       const monde = anfrageDuMonde(nr);
       if (!monde) { gesteErgebnis(o, g, "BLOCKED", null, `nr ${nr} absent de datensatz.json kosten[quelle=kraftstoff]`); continue; }
       const nom = maName(monde.maId), bName = baustelleName(monde.baustelle);
+      const tagLabels = tagLabelsVon(monde.datum);
       try {
         await ongletParEmoji(page, "⛽");
         await warten(1000);
-        const av = await carteAnfrage(page, nom, bName);
+        const av = await carteAnfrage(page, nom, bName, tagLabels);
         const attendu = cartesAttendues(monde, g.tag);
         // 11.09.2026 — nr 6 (M09/B02, 25.09) : nr 5 de la veille n'avait pas été déposée
         // (lanceur), l'écran portait UNE carte pour deux attendues, et c'était bien nr 6,
@@ -89,7 +98,7 @@ export const probe = {
         }
         if (av.idx < 0) { gesteErgebnis(o, g, "BLOCKED", av, `aucune carte « ${nom} · ${bName} » dans l'onglet Anfragen (${av.total} carte(s) au total) — l'Anfrage n'a pas été déposée, ou déjà traitée`); continue; }
 
-        const accepte = await page.evaluate(({ nom, baustelle }) => {
+        const accepte = await page.evaluate(({ nom, baustelle, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
           // première trouvée était celle d'une Anfrage déjà close, et la recette
@@ -97,11 +106,11 @@ export const probe = {
           // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
           // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
           // défaut une carte déjà tranchée.
-          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); const tagPasst = (x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)); return l.find((x) => x.querySelector(".bst-ok") && tagPasst(x)) || l.find((x) => x.querySelector(".bst-ok")) || l.find(tagPasst) || l[0]; })();
           const b = c && c.querySelector(".bst-ok");
           if (!b) return false;
           b.scrollIntoView({ block: "center" }); b.click(); return true;
-        }, { nom, baustelle: bName });
+        }, { nom, baustelle: bName, tagLabels });
         if (!accepte) {
           // Déjà tranchée (un essai précédent, ou une Anfrage qui a depuis
           // avancé jusqu'au Beleg/Prüfung — kf-chip GRIS « abgeschlossen »,
@@ -111,7 +120,7 @@ export const probe = {
           // betragFreigegeben est posé, quel que soit le statut qui a suivi
           // (AnfrageKarte.jsx, .kf-lt-b.frei) — c'est CE fait-là qu'on vérifie,
           // jamais un mot de statut traduit.
-          const dejaAcceptee = await page.evaluate(({ nom, baustelle }) => {
+          const dejaAcceptee = await page.evaluate(({ nom, baustelle, tagLabels }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
           // première trouvée était celle d'une Anfrage déjà close, et la recette
@@ -119,9 +128,9 @@ export const probe = {
           // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
           // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
           // défaut une carte déjà tranchée.
-          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); const tagPasst = (x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)); return l.find((x) => x.querySelector(".bst-ok") && tagPasst(x)) || l.find((x) => x.querySelector(".bst-ok")) || l.find(tagPasst) || l[0]; })();
             return !!(c && !c.querySelector(".bst-ok") && !c.querySelector(".bst-nein"));
-          }, { nom, baustelle: bName });
+          }, { nom, baustelle: bName, tagLabels });
           if (dejaAcceptee && hatBetrag(av.texte, betrag)) {
             gesteErgebnis(o, g, "PASS", { carte: av.texte, montant_freigegeben: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom} · Baustelle=${bName}`, deja_traitee: true });
           } else {
@@ -137,7 +146,7 @@ export const probe = {
         // modus === "annehmen") — deux conteneurs distincts sur la même carte.
         // La carte se retrouve à CHAQUE étape par son contenu, jamais un index
         // gardé (leitstandSortiert la déplace dès qu'une autre bascule).
-        const betragPose = await page.evaluate(({ nom, baustelle, betrag }) => {
+        const betragPose = await page.evaluate(({ nom, baustelle, betrag, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
           // première trouvée était celle d'une Anfrage déjà close, et la recette
@@ -145,7 +154,7 @@ export const probe = {
           // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
           // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
           // défaut une carte déjà tranchée.
-          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); const tagPasst = (x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)); return l.find((x) => x.querySelector(".bst-ok") && tagPasst(x)) || l.find((x) => x.querySelector(".bst-ok")) || l.find(tagPasst) || l[0]; })();
           const champ = c && c.querySelector("input.kf-betrag");
           const notiz = c && c.querySelector(".kf-lt-form textarea");
           if (!champ || !notiz) return false;
@@ -158,11 +167,11 @@ export const probe = {
           notiz.dispatchEvent(new Event("input", { bubbles: true }));
           notiz.dispatchEvent(new Event("change", { bubbles: true }));
           return true;
-        }, { nom, baustelle: bName, betrag });
+        }, { nom, baustelle: bName, betrag, tagLabels });
         if (!betragPose) { gesteErgebnis(o, g, "FAIL", av, "le formulaire de Freigabe (montant + notiz) ne s'est pas ouvert sur la carte"); continue; }
         await warten(400);
 
-        const envoye = await page.evaluate(({ nom, baustelle }) => {
+        const envoye = await page.evaluate(({ nom, baustelle, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
           // première trouvée était celle d'une Anfrage déjà close, et la recette
@@ -170,11 +179,11 @@ export const probe = {
           // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
           // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
           // défaut une carte déjà tranchée.
-          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); const tagPasst = (x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)); return l.find((x) => x.querySelector(".bst-ok") && tagPasst(x)) || l.find((x) => x.querySelector(".bst-ok")) || l.find(tagPasst) || l[0]; })();
           const b = c && c.querySelector(".kf-lt-form .bst-ok");
           if (!b) return false;
           b.scrollIntoView({ block: "center" }); b.click(); return true;
-        }, { nom, baustelle: bName });
+        }, { nom, baustelle: bName, tagLabels });
         if (!envoye) { gesteErgebnis(o, g, "FAIL", null, "le bouton « Annehmen & senden » est introuvable dans le formulaire"); continue; }
         await warten(900);
 
@@ -196,7 +205,7 @@ export const probe = {
         let apres = null; const toastsVus = []; const t0 = Date.now();
         for (let i = 0; i < 90; i++) {
           await warten(500);
-          apres = await page.evaluate(({ nom, baustelle, betragTxt }) => {
+          apres = await page.evaluate(({ nom, baustelle, betragTxt, tagLabels }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
           // première trouvée était celle d'une Anfrage déjà close, et la recette
@@ -204,7 +213,7 @@ export const probe = {
           // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
           // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
           // défaut une carte déjà tranchée.
-          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); const tagPasst = (x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)); return l.find((x) => x.querySelector(".bst-ok") && tagPasst(x)) || l.find((x) => x.querySelector(".bst-ok")) || l.find(tagPasst) || l[0]; })();
             // 11.09.2026 — FAUX VERT (nr 26, M04) : le texte de la carte portait « FREIGEGEBEN »
             // (le libellé du champ) et « 300,00 € » (le bouton « Annehmen & senden · 300,00 € »)
             // alors que le formulaire était encore OUVERT et la base encore « eingereicht ».
@@ -221,7 +230,7 @@ export const probe = {
             const refermeeMitBetrag = alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && nbsp(n(x.innerText)).includes(betragTxt));
             const cc = refermeeMitBetrag || c;
             return cc ? { texte: n(cc.innerText).slice(0, 600), formOffen: !!cc.querySelector(".kf-lt-form"), offen: !!cc.querySelector(".bst-ok"), toasts } : { texte: null, formOffen: false, offen: false, toasts };
-          }, { nom, baustelle: bName, betragTxt: eur(betrag).replace(/ /g, " ") });
+          }, { nom, baustelle: bName, betragTxt: eur(betrag).replace(/ /g, " "), tagLabels });
           if (apres && apres.toasts.length) toastsVus.push(...apres.toasts.filter((t) => !toastsVus.includes(t)));
           if (apres && apres.texte && !apres.formOffen && !apres.offen && hatBetrag(apres.texte, betrag)) break;
         }
