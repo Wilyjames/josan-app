@@ -1,0 +1,157 @@
+// ============================================================
+//  VT2609 · PREUVE D'ÉCRAN — L'ANNÉE VA CHERCHER DANS LES ARCHIVES
+//  (profil kraftstoff, preuve n°5 du développeur, 11.09.2026).
+//
+//  CE QU'ELLE PROUVE : sur « Zeitraum = Jahr », l'aperçu du Kraftstoff porte
+//  la pastille « N aus dem Archiv », et la pièce produite porte la Kennzahl
+//  « Davon aus dem Archiv » — les deux nombres disent la MÊME chose.
+//
+//  CE QUI A ÉTÉ LU, JAMAIS DEVINÉ (commit 5f206781) :
+//   · lib/verlauf.js : le journal VIF ne garde que les 500 dernières entrées,
+//     le reste part aux archives. repository.js#verlaufFuer l.479 lit les DEUX
+//     sources, dédoublonne par `id`, et compte ce qui vient de l'archive
+//     (`ausArchiv`).
+//   · DokumentationBereich.jsx : `{vorschau.ausArchiv > 0 && <span
+//     className="kf-chip grau">{vorschau.ausArchiv} {tt("aus dem Archiv")}</span>}`
+//     — la pastille N'EXISTE PAS quand le compte est nul.
+//   · logic.js#dokumentBauen l.505 : `if (archiv > 0) kpis.push({ label:
+//     "Davon aus dem Archiv", … })`, plus un paragraphe qui explique la
+//     fenêtre des 500. Même condition, même nombre : c'est l'invariant que
+//     cette recette mesure — la pastille et la Kennzahl vivent ou manquent
+//     ENSEMBLE. Cet invariant se mesure dans les DEUX mondes, celui qui a des
+//     archives et celui qui n'en a pas ; le nombre, lui, ne se prouve que si
+//     l'archive porte quelque chose.
+//   · logic.js l.166 : `{ id:"kraftstoff", label:"Kraftstoff", ikone:"⛽",
+//     domaenen:["kraftstoff"], profile:["kraftstoff"] }` — une seule Abteilung
+//     pour ce profil. repository.js l.151-186 : SEPT sections, dont
+//     « Tankbelege » et « Lohnabzüge ».
+//
+//  CE QUE LE MONDE PORTAIT AU 11.09 (WELT-VOLL-DUMP.json, relevé de 09:40,
+//  et c'est pourquoi la recette prévoit les deux cas) : le journal vif
+//  portait 128 entrées du domaine « kraftstoff » sur ses 500 ; le journal
+//  ARCHIVÉ (267 entrées) n'en portait AUCUNE — ses domaines étaient
+//  verwaltung (109), lohn (60), bestaetigung (28), fuhrpark (24), unterkunft
+//  (21), statistik (17), material (8). Si la campagne n'a pas fait tourner
+//  davantage d'entrées d'ici au lauf, la pastille sera légitimement ABSENTE :
+//  la recette rend alors SANS MESURE, en nommant le motif, et prouve quand
+//  même l'invariant. Le témoin sous material (`rz-dok-material`, période
+//  « Jahr ») joue le même mécanisme là où le monde porte des archives.
+//
+//  CE QU'ELLE ÉCRIT DANS LE MONDE : rien du métier. Le bouton PDF journalise
+//  « Dokumentation erstellt » (repository.js l.552), comme prévu par le module.
+//
+//  Se joue sous profil-vt2609-kraftstoff, horloge APRÈS la fenêtre du cahier :
+//    JOSAN_V10_UHR=2026-10-08T09:00:00+02:00 node scripts/v10/schirm/schirm.mjs
+//      --url <staging> --profil C:\Users\wilfr\JosanV10\profil-vt2609-kraftstoff
+//      --filtre rz-dok-kraftstoff
+// ============================================================
+import {
+  WORTE, anfangRolle, zumDokumentation, schirmLesen,
+  zeitraumWaehlen, datumSetzen, inhaltAnzeigen,
+  fangeDownload, ablage, pdfLesen, klick,
+  KAMPAGNE_TAGE, KAMPAGNE_JAHR, dateinameFuer, enthaelt, ohneAnfuehrung, warten,
+} from "./_rz-dok-gemeinsam.mjs";
+
+const ROLLE = "Kraftstoff";
+const TAG = process.env.JOSAN_V10_DOK_TAG || KAMPAGNE_TAGE[0];
+const zahlAus = (s) => { const m = /(-?\d+)/.exec(String(s || "")); return m ? Number(m[1]) : null; };
+
+export const probe = {
+  nom: "rz-dok-kraftstoff",
+  braucht: "sitzung",
+  origine: "Wortlaut n°189 (11.09.2026) · preuve 5 : « Jahr » va chercher dans les archives du journal, à l'écran et dans la pièce",
+  joue: async (page, o) => {
+    await page.setViewport({ width: 1280, height: 900 });
+    const a = await anfangRolle(page, o, ROLLE);
+    o.mesure("anfang", a);
+    o.ok(a.ok, `session ${ROLLE}${a.ok ? "" : " — " + a.grund}`);
+    if (!a.ok) return;
+
+    const nav = await zumDokumentation(page, o);
+    o.ok(nav.ok, `écran « ${WORTE.menuGruppe} › ${WORTE.menuEintrag} » atteint${nav.ok ? "" : " — " + nav.grund}`);
+    if (!nav.ok) return;
+
+    const schirm = await schirmLesen(page);
+    o.mesure("schirm", schirm);
+    if (!schirm) { o.ok(false, "la section 📘 de la Dokumentation est rendue"); return; }
+    const libelles = (schirm.abteilungen || []).map((x) => x.text);
+    o.mesure("abteilungen_angeboten", libelles);
+    o.ok(libelles.length === 1 && libelles[0] === WORTE.abtKraftstoff,
+      `le profil ne documente que « ${WORTE.abtKraftstoff} » (lu : ${JSON.stringify(libelles)})`);
+
+    // ---------- la période « Jahr » ----------
+    o.ok(await datumSetzen(page, TAG), `le jour du monde ${TAG} est posé (il fixe l'année ${KAMPAGNE_JAHR})`);
+    o.ok(await zeitraumWaehlen(page, "Jahr"), "la période « Jahr » est choisie");
+    await warten(700);
+    const kopf = await schirmLesen(page);
+    const erwarteterName = dateinameFuer("Kraftstoff", "Jahr", KAMPAGNE_JAHR);
+    o.mesure("kopfzeile", { hinweise: kopf && kopf.hinweise, dateiname: kopf && kopf.dateiname });
+    o.ok(!!kopf && kopf.dateiname === erwarteterName,
+      `l'écran annonce « ${erwarteterName} » (lu : « ${kopf && kopf.dateiname} »)`);
+
+    // Une année de journal et sept magasins : on lui laisse trois minutes.
+    const vor = await inhaltAnzeigen(page, { sekunden: 200 });
+    o.mesure("vorschau_jahr", vor);
+    o.ok(vor.ok, `« 👁 ${WORTE.anzeigen} » monte l'aperçu de l'année${vor.ok ? ` en ${vor.dauer_s}s` : " — " + vor.grund}`);
+    if (!vor.ok) return;
+
+    const v = vor.vorschau;
+    const titres = (v.abschnitte || []).map((s) => s.titel);
+    o.mesure("abschnitte", v.abschnitte);
+    for (const attendu of WORTE.abschnitteKraftstoff) {
+      o.ok(titres.some((t) => enthaelt(t, attendu)), `la section « ${attendu} » est dans l'aperçu`);
+    }
+
+    const chipArchiv = (v.kopfChips || []).find((c) => enthaelt(c.text, WORTE.ausArchiv));
+    const chipVorgaenge = (v.kopfChips || []).find((c) => enthaelt(c.text, WORTE.vorgaenge));
+    const nArchiv = chipArchiv ? zahlAus(chipArchiv.text) : null;
+    o.mesure("kopfchips", (v.kopfChips || []).map((c) => c.text));
+    o.mesure("aus_dem_archiv", nArchiv);
+    o.ok(!!chipVorgaenge, `la pastille « N ${WORTE.vorgaenge} » est là (lu : ${JSON.stringify((v.kopfChips || []).map((c) => c.text))})`);
+    if (chipArchiv) {
+      o.ok(nArchiv !== null && nArchiv > 0,
+        `la pastille « ${nArchiv} ${WORTE.ausArchiv} » dit combien de Vorgänge viennent du journal archivé`);
+    } else {
+      o.ohneMessung(`aucune pastille « ${WORTE.ausArchiv} » sur l'année ${KAMPAGNE_JAHR} : le journal archivé ne porte`
+        + " aucun Vorgang du domaine « kraftstoff » (au relevé du 11.09 il n'en portait aucun non plus ; le journal vif,"
+        + " lui, en portait 128 sur ses 500). Le nombre ne peut pas être prouvé ; l'invariant pastille ⇔ Kennzahl,"
+        + " lui, est mesuré juste en dessous.");
+    }
+
+    // ---------- la pièce ----------
+    const ordner = ablage("kraftstoff");
+    const fang = await fangeDownload(page, o, {
+      ordner, mindestens: 1, sekunden: 200,
+      tun: () => klick(page, WORTE.pdf, { tag: "button" }),
+    });
+    o.mesure("download", fang);
+    o.ok(fang.ok, `« 📄 ${WORTE.pdf} » dépose un fichier${fang.ok ? ` en ${fang.dauer_s}s` : " — " + fang.grund + " · toasts : " + JSON.stringify(fang.toasts)}`);
+    if (!fang.ok) return;
+    const datei = fang.dateien[0];
+    o.ok(datei.name === erwarteterName, `le fichier porte le nom promis « ${erwarteterName} » (lu : « ${datei.name} »)`);
+
+    const lu = await pdfLesen(`${ordner}/${datei.name}`);
+    o.mesure("pdf", { groesse: lu.groesse, kopf: lu.kopf, seiten: lu.seitenZahl || 0, fehler: lu.fehler });
+    o.ok(lu.kopf.slice(0, 4) === "%PDF", `le fichier est un vrai PDF (en-tête « ${lu.kopf} », ${datei.groesse} octets)`);
+    if (lu.fehler) { o.ok(false, `le texte du PDF se lit (pdfjs) — ${lu.fehler}`); return; }
+
+    const texte = ohneAnfuehrung(lu.text);
+    const kpiDa = enthaelt(texte, WORTE.kpiArchiv);
+    o.mesure("kennzahl_davon_aus_dem_archiv", kpiDa);
+    o.ok(kpiDa === !!chipArchiv,
+      `l'aperçu et la pièce disent la MÊME chose de l'archive : pastille ${chipArchiv ? "présente" : "absente"},`
+      + ` Kennzahl « ${WORTE.kpiArchiv} » ${kpiDa ? "présente" : "absente"} (logic.js l.505 : une seule et même condition)`);
+    if (chipArchiv) {
+      o.ok(kpiDa, `la Kennzahl « ${WORTE.kpiArchiv} » est dans la pièce`);
+      // Le nombre de la pièce doit être celui de l'écran : on lit l'item qui suit la Kennzahl.
+      const items = (lu.seiten || []).flat().map((s) => String(s).replace(/\s+/g, " ").trim());
+      const i = items.findIndex((s) => enthaelt(s, WORTE.kpiArchiv));
+      const rund = i >= 0 ? items.slice(Math.max(0, i - 2), i + 3) : [];
+      const zahlen = rund.map(zahlAus).filter((x) => x !== null);
+      o.mesure("kennzahl_umgebung", { items: rund, zahlen, erwartet: nArchiv });
+      o.ok(zahlen.includes(nArchiv),
+        `le nombre de la pièce est celui de l'écran (${nArchiv}) — lu autour de la Kennzahl : ${JSON.stringify(rund)}`);
+    }
+    o.ok(enthaelt(texte, WORTE.kpiVorgaenge), `la pièce porte aussi le KPI « ${WORTE.kpiVorgaenge} »`);
+  },
+};
