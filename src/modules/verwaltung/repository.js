@@ -26,6 +26,9 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+// 11.09.2026 — le catalogue des fonctions est la SOURCE des treize
+// Prüfungsscheine : ajouter une fonction au Nachweis ajoutera son Schein.
+import { FUNKTIONS_KATALOG, funktionsKuerzel } from "../../lib/funktionen.js";
 // 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
 // `notifications/ereignisse.js` (l'endroit des payloads de la maison), pas
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
@@ -305,14 +308,41 @@ const LEER = {
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 
-const DOKUMENT_TYPEN_STANDARD_VERSION = 2;
+// 11.09.2026 — v2 → v3 : LE PRÜFUNGSSCHEIN SE DÉCLINE PAR FONCTION.
+const DOKUMENT_TYPEN_STANDARD_VERSION = 3;
 const DOKUMENT_TYPEN_DUBLETTEN_VERSION = 1;
-export const DOKUMENT_TYPEN_STANDARD = [
-  { name: "Psychologische Untersuchung", kategorie: "medizinisch" },
-  { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" },
-  { name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit" },
-  { name: "Prüfungsschein", kategorie: "pruefung" },
+
+/** Les quatre pièces de base — celles qui ne nomment aucune fonction.
+ *  Trois sont Pflicht (elles se demandent à tout le monde) ; le
+ *  « Prüfungsschein » générique, lui, ne l'est pas : voir le bloc du semis
+ *  v2 → v3 plus bas, où la raison est écrite au long. */
+export const DOKUMENT_TYPEN_BASIS = [
+  { name: "Psychologische Untersuchung", kategorie: "medizinisch", pflicht: true },
+  { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: true },
+  { name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit", pflicht: true },
+  { name: "Prüfungsschein", kategorie: "pruefung", pflicht: false },
 ];
+
+/** Le nom d'un Prüfungsschein de fonction, tel que la Verwaltung le lit dans
+ *  son catalogue : « Prüfungsschein 375 HIB Hilfsbediener ». Le code, le sigle
+ *  et le nom complet y sont, dans l'ordre du Nachweis — on ne demande à
+ *  personne de connaître par cœur ce que vaut « 375 ». */
+export const pruefungsscheinName = (f) => `Prüfungsschein ${f.code} ${f.kuerzel} ${f.name}`;
+
+/** ORDRE DU CEO, 11.09.2026 : « Tu as toutes les fonctions possibles : adapte
+ *  le blocage et le Prüfungsschein pro Fonction ». Treize types, un par ligne
+ *  du catalogue officiel, chacun Voraussetzung pour SA fonction et pour elle
+ *  seule. Aucun n'est Pflicht : un homme qui n'est pas Hilfsbediener n'a rien
+ *  à prouver comme Hilfsbediener. */
+export const PRUEFUNGSSCHEIN_TYPEN_STANDARD = FUNKTIONS_KATALOG.map((f) => ({
+  name: pruefungsscheinName(f),
+  kategorie: "pruefung",
+  pflicht: false,
+  voraussetzungFuerFunktionen: [f.code],
+  warnungTage: [30, 7],
+}));
+
+export const DOKUMENT_TYPEN_STANDARD = [...DOKUMENT_TYPEN_BASIS, ...PRUEFUNGSSCHEIN_TYPEN_STANDARD];
 
 // ---------- n°403 : la Personalakte, à part ----------
 /** Ce qui, d'un document, ne sert PAS à planifier : le fichier, son nom, la note. */
@@ -414,11 +444,19 @@ const kv = {
       name: clean(gereinigt.name),
       kategorie: gereinigt.kategorie,
       voraussetzungFuerFunktionen: Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [],
-      // n°75 : PFLICHT ou pas — un Pflicht-Dokument manquant/abgelaufen
-      // bloque le Mitarbeiter pour TOUTES les fonctions. Rétrocompatible :
-      // sans champ, un type qui portait des fonctions vaut Pflicht.
-      pflicht: typ.pflicht != null ? !!typ.pflicht
-        : (Array.isArray(typ.voraussetzungFuerFunktionen) && typ.voraussetzungFuerFunktionen.length > 0),
+      // n°75 : PFLICHT = exigé de tout le monde — un Pflicht-Dokument
+      // manquant/abgelaufen bloque le Mitarbeiter pour TOUTES les fonctions.
+      //
+      // 11.09.2026 — CE CHAMP NE SE DEVINE PLUS À PARTIR DES FONCTIONS. Il se
+      // déduisait de `voraussetzungFuerFunktionen.length > 0` : un type exigé
+      // pour la seule fonction HIB devenait donc Pflicht à l'enregistrement, et
+      // fermait toutes les fonctions — la liste qu'on venait d'écrire ne
+      // servait plus à rien. Depuis l'ordre du CEO du 11.09, ce sont deux
+      // régimes distincts : Pflicht (tout le monde) OU une liste de fonctions
+      // (celles-là seulement). Sans champ, un type n'est pas Pflicht ; s'il
+      // porte des fonctions, ce sont elles qui décident (verwaltung/logic.js
+      // `istVoraussetzung`).
+      pflicht: !!typ.pflicht,
       warnungTage: warnungTage.length ? warnungTage : [...WARNUNG_STANDARD],
     };
     const alt = typ.id && S.dokumentTypen.find((t) => t.id === typ.id);
@@ -466,11 +504,10 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const typ = S.dokumentTypen.find((t) => t.id === id);
     if (!typ) throw new Error("Dokumenttyp nicht gefunden");
-    // La même lecture que dokumentTypSpeichern (n°75) : sans champ, un type qui
-    // porte des fonctions vaut Pflicht.
-    const istPflicht = typ.pflicht != null ? !!typ.pflicht
-      : (Array.isArray(typ.voraussetzungFuerFunktionen) && typ.voraussetzungFuerFunktionen.length > 0);
-    return kv.dokumentTypSpeichern({ ...typ, pflicht: !istPflicht, akteur });
+    // La même lecture que dokumentTypSpeichern. 11.09.2026 : la bascule porte
+    // sur le SEUL drapeau « exigé de tout le monde » — la liste de fonctions
+    // vit à côté, et deux clics ne doivent pas l'effacer ni la contredire.
+    return kv.dokumentTypSpeichern({ ...typ, pflicht: !typ.pflicht, akteur });
   },
 
   /** n°70 : le registre est FREI programmierbar — löschen inclus. Un typ
@@ -1007,14 +1044,18 @@ const kv = {
     return pruefung;
   },
 
-  /** Pose les quatre types standard UNE FOIS. Auparavant, cette méthode
-   *  cherchait les noms à chaque montage et recréait donc un standard supprimé
-   *  ou renommé au prochain F5. La version vit dans le même état partagé : une
-   *  fois le catalogue initialisé, les choix de la Verwaltung sont souverains.
+  /** Pose les types standard UNE FOIS. Auparavant, cette méthode cherchait les
+   *  noms à chaque montage et recréait donc un standard supprimé ou renommé au
+   *  prochain F5. La version vit dans le même état partagé : une fois le
+   *  catalogue initialisé, les choix de la Verwaltung sont souverains.
    *
    *  Passage v1 -> v2 : les deux anciennes lignes Aufenthaltstitel et
    *  Arbeitserlaubnis sont réunies sans perdre leurs documents ; l'ancien id
-   *  secondaire reste dans la corbeille pour garder un chemin de retour. */
+   *  secondaire reste dans la corbeille pour garder un chemin de retour.
+   *
+   *  Passage v2 -> v3 (11.09.2026, ordre du CEO) : les treize Prüfungsscheine
+   *  de fonction entrent au catalogue, et le Prüfungsschein générique rend son
+   *  Pflicht. Rien n'est renommé, rien de supprimé ne revient. */
   async standardTypenSicherstellen() {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     if (+S.dokumentTypenStandardVersion >= DOKUMENT_TYPEN_STANDARD_VERSION)
@@ -1026,19 +1067,24 @@ const kv = {
     let angelegt = 0;
 
     const bekannteStandardNamen = new Set([
-      ...DOKUMENT_TYPEN_STANDARD.map((t) => t.name.toLowerCase()),
+      ...DOKUMENT_TYPEN_BASIS.map((t) => t.name.toLowerCase()),
       "aufenthaltstitel", "arbeitserlaubnis",
     ]);
     const hatStandardSpur = [...dokumentTypen, ...korb]
       .some((t) => bekannteStandardNamen.has(clean(t && t.name).toLowerCase()));
 
     // Registre réellement neuf — ou ancien registre purement personnalisé qui
-    // n'a jamais reçu le semis : poser exactement les quatre valeurs demandées.
+    // n'a jamais reçu le semis : poser exactement les valeurs demandées.
     // Une trace active/corbeille d'un ancien standard prouve au contraire que
     // l'initialisation a déjà eu lieu ; les absences sont alors des choix.
     if (!hatStandardSpur) {
-      const neue = DOKUMENT_TYPEN_STANDARD.map((t) => ({ id: uid(), ...t,
-        voraussetzungFuerFunktionen: [], pflicht: true, warnungTage: [30, 7] }));
+      // Le catalogue déclare lui-même son Pflicht et ses fonctions : trois
+      // pièces de base sont exigées de tout le monde, les treize Scheine de
+      // chacun sur SA fonction. Les valeurs du catalogue passent APRÈS les
+      // défauts, sinon un semis neuf effacerait ce que le n°75 et l'ordre du
+      // 11.09 ont chacun réglé (c'était le défaut : `pflicht: true` écrasait).
+      const neue = DOKUMENT_TYPEN_STANDARD.map((t) => ({ id: uid(),
+        voraussetzungFuerFunktionen: [], pflicht: true, warnungTage: [30, 7], ...t }));
       dokumentTypen = [...dokumentTypen, ...neue];
       angelegt = neue.length;
     } else {
@@ -1073,15 +1119,71 @@ const kv = {
         dokumentTypen = dokumentTypen.map((t) => t.id === pruefung.id
           ? { ...t, kategorie: "pruefung" } : t);
       if (altstandardVollstaendig) {
-        const standardNamen = new Set(DOKUMENT_TYPEN_STANDARD.map((t) => t.name.toLowerCase()));
+        const standardNamen = new Set(DOKUMENT_TYPEN_BASIS.map((t) => t.name.toLowerCase()));
         dokumentTypen = dokumentTypen.map((t) => standardNamen.has(clean(t.name).toLowerCase())
           ? { ...t, pflicht: true } : t);
       }
     }
 
+    // ============================================================
+    //  v2 -> v3, 11.09.2026 — LES TREIZE PRÜFUNGSSCHEINE DE FONCTION.
+    //
+    //  Ordre du CEO, mot pour mot : « Un Mitarbeiter peut avoir plusieurs
+    //  Prüfungsscheine : il peut être OK sur son Prüfungsschein en tant que
+    //  Sipo et ne pas être OK sur son Prüfungsschein en tant que HiBa ; il
+    //  doit être planifiable sur sa fonction qui est OK mais bloqué sur son
+    //  Prüfungsschein en tant que HiBa. »
+    //
+    //  Ce que ce passage FAIT, et ce qu'il ne fait pas :
+    //   · il AJOUTE les treize types qui n'existent pas encore — ni au
+    //     catalogue, ni à la corbeille. Un type que la Verwaltung a supprimé
+    //     porte son nom dans la corbeille : il ne revient pas (n°70, le
+    //     registre est souverain) ;
+    //   · il ne RENOMME rien et ne touche à aucun réglage existant. Un
+    //     « Prüfungsschein 375 HIB Hilfsbediener » déjà créé à la main par la
+    //     Verwaltung est reconnu par son nom et laissé tel quel ;
+    //   · il ne DÉPLACE aucun document. Les exemplaires déjà saisis restent
+    //     sur le type qui les porte.
+    //
+    //  LE PRÜFUNGSSCHEIN GÉNÉRIQUE. Il reste, avec son id et SON NOM — la
+    //  précision du Wortlaut 04.08 (« sipo n est pas un schein le ducument typ
+    //  c est prüfungsschein ») nomme ce type, et le renommer ferait mentir la
+    //  clause. Ce qu'il perd, c'est son Pflicht : un Prüfungsschein qui ne dit
+    //  PAS de quelle fonction il est la preuve ne peut fermer aucune fonction
+    //  en particulier, et le laisser fermer TOUTES les fonctions est très
+    //  exactement le défaut que le 11.09 fait corriger. Le retrait est tracé
+    //  au Verlauf (aucune écriture muette, n°158) et se rattrape d'un clic sur
+    //  la pastille « Pflicht » de l'écran — c'est une décision d'exploitation
+    //  qui revient à la maison, pas une porte qu'on soude.
+    //  Le geste ne vise QUE le type encore intact : nom exact
+    //  « Prüfungsschein », catégorie « pruefung ». Renommé, il appartient à la
+    //  Verwaltung et on n'y touche pas.
+    // ============================================================
+    const belegt = new Set([...dokumentTypen, ...korb]
+      .map((t) => clean(t && t.name).toLowerCase()).filter(Boolean));
+    const neueScheine = PRUEFUNGSSCHEIN_TYPEN_STANDARD
+      .filter((t) => !belegt.has(t.name.toLowerCase()))
+      .map((t) => ({ id: uid(), ...t }));
+    if (neueScheine.length) {
+      dokumentTypen = [...dokumentTypen, ...neueScheine];
+      angelegt += neueScheine.length;
+    }
+
+    const generisch = dokumentTypen.find((t) => clean(t && t.name) === "Prüfungsschein"
+      && (t.kategorie === "pruefung" || t.kategorie === "schein"));
+    const generischEntpflichtet = !!(generisch && generisch.pflicht);
+    if (generischEntpflichtet)
+      dokumentTypen = dokumentTypen.map((t) => (t.id === generisch.id ? { ...t, pflicht: false } : t));
+
     await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen, maDokumente,
       dokumentTypenPapierkorb: korb,
       dokumentTypenStandardVersion: DOKUMENT_TYPEN_STANDARD_VERSION });
+    if (neueScheine.length || generischEntpflichtet)
+      await spure({ aktion: "dokumenttypen_pruefungsscheine_je_funktion", akteur: "Systemmigration",
+        vorher: generischEntpflichtet ? "Prüfungsschein = Pflicht (alle Funktionen)" : null,
+        nachher: generischEntpflichtet ? "Prüfungsschein = ohne Funktion, kein Pflicht" : null,
+        details: { angelegt: neueScheine.map((t) => t.name),
+          generischEntpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { angelegt };
   },
@@ -2486,6 +2588,12 @@ const _verwaltungRepositoryRoh = {
       await tUpsert("dokument_typen", {
         source_key: neu.id, name: neu.name, kategorie: neu.kategorie,
         voraussetzung_fuer_funktionen: neu.voraussetzungFuerFunktionen, warnung_tage: neu.warnungTage,
+        // 11.09.2026 — LE DRAPEAU QUI NE TRAVERSAIT PAS. `pflicht` existe dans
+        // l'app depuis le n°75 et n'a JAMAIS été écrit au miroir : la colonne
+        // n'existait pas. La migration du 11.09 l'ajoute (elle n'est PAS
+        // appliquée — geste de Wilfrid) ; jusque-là le miroir est coupé, et
+        // `tUpsert` journalise sans jamais jeter.
+        pflicht: !!neu.pflicht,
       });
     return neu;
   },
@@ -2512,6 +2620,12 @@ const _verwaltungRepositoryRoh = {
       await tUpsert("dokument_typen", {
         source_key: neu.id, name: neu.name, kategorie: neu.kategorie,
         voraussetzung_fuer_funktionen: neu.voraussetzungFuerFunktionen, warnung_tage: neu.warnungTage,
+        // 11.09.2026 — LE DRAPEAU QUI NE TRAVERSAIT PAS. `pflicht` existe dans
+        // l'app depuis le n°75 et n'a JAMAIS été écrit au miroir : la colonne
+        // n'existait pas. La migration du 11.09 l'ajoute (elle n'est PAS
+        // appliquée — geste de Wilfrid) ; jusque-là le miroir est coupé, et
+        // `tUpsert` journalise sans jamais jeter.
+        pflicht: !!neu.pflicht,
       });
     return neu;
   },
@@ -2709,7 +2823,23 @@ export async function dokumentRegelSetzen(regel, {
         typ: "nicht_planbar", prioritaet: "wichtig",
         id: "nicht-planbar:" + neu + ":" + m.id,
         titel: "Nicht planbar — Nachweis fehlt",
-        text: (m.gruende || []).map((g) => g.typName).filter(Boolean).join(", "),
+        // 11.09.2026 — LA CLOCHE DIT AUSSI POUR QUELLE FONCTION. Depuis
+        // l'ordre du CEO, un homme peut être fermé comme Hilfsbediener et
+        // rester ouvert comme Sicherungsposten : un texte qui ne nomme que le
+        // type lui fait croire sa semaine perdue.
+        //
+        // POURQUOI PAS `sperrGrundText` ICI, alors que les quatre écrans
+        // l'appellent (S24) : cette phrase-là passe par `tt()`, donc par la
+        // langue de CELUI QUI CLIQUE — la Verwaltung. La cloche, elle, part
+        // chez le Mitarbeiter et se traduit à l'arrivée (le titre le dit juste
+        // au-dessus). Le sigle du catalogue, lui, ne se traduit pas : « HIB »
+        // s'écrit HIB dans les six langues.
+        text: (m.gruende || []).map((g) => {
+          const typ = clean(g && g.typName);
+          if (!typ) return "";
+          const fn = ((g && g.funktionen) || []).map(funktionsKuerzel);
+          return fn.length ? `${typ} (${fn.join(", ")})` : typ;
+        }).filter(Boolean).join(", "),
         // « profil » : l'onglet Mitarbeiter qui porte sa Personalakte et ses
         // Nachweise — « konto » n'existe pas (interaktion.notif-ziele-existent).
         ziel: { tab: "profil" } });

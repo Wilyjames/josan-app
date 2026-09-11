@@ -100,12 +100,27 @@ describe("régime STRICT — un justificatif absent bloque aussi", () => {
     expect(maPlanbar(docs, TYPEN, FUNKTIONEN, new Date(), streng).planbar).toBe(true);
   });
 
-  it("n°75 : un Pflicht-Typ bloque quelle que soit la fonction", () => {
-    // Avant : « une fonction sans exigence ne bloque personne ». Le n°75
-    // renverse : les Voraussetzungen ne sont plus « je Funktion » — un
-    // Pflicht-Dokument manquant bloque TOUTES les fonctions.
+  // ============================================================
+  //  11.09.2026 — CE BANC FIGEAIT LE BLOCAGE GLOBAL, ET C'EST LUI QUE L'ORDRE
+  //  DU CEO RENVERSE.
+  //
+  //  Il lisait `TYPEN`, dont les deux premières lignes portent
+  //  `voraussetzungFuerFunktionen: ["150 SA"]` et AUCUN `pflicht`. Le n°75 les
+  //  tenait pour Pflicht : un homme planifié « 200 ARB » était donc bloqué par
+  //  des Scheine qui ne nomment que le Sakra. L'ordre du 11.09 : « le blocage
+  //  du Mitarbeiter doit concerner la fonction concernée ».
+  //
+  //  Les DEUX moitiés sont mesurées : la liste ne ferme que sa fonction, le
+  //  vrai Pflicht (drapeau posé) les ferme toutes.
+  // ============================================================
+  it("11.09.2026 : une liste de fonctions ne ferme QUE les siennes ; un Pflicht les ferme toutes", () => {
     expect(maPlanbar([], TYPEN, ["200 ARB"], new Date(), streng).planbar,
-      "les types Pflicht manquent — bloqué, même pour 200 ARB").toBe(false);
+      "Bahnarzt et Sehtest ne sont exigés que du Sakra — l'Arbeiter travaille").toBe(true);
+    expect(maPlanbar([], TYPEN, ["150 SA"], new Date(), streng).planbar,
+      "…et le Sakra, lui, doit les produire").toBe(false);
+    const echterPflicht = [...TYPEN, { id: "t-bahnarzt", name: "Bahnarzt-Untersuchung", pflicht: true }];
+    expect(maPlanbar([], echterPflicht, ["200 ARB"], new Date(), streng).planbar,
+      "un type Pflicht manquant bloque, même pour 200 ARB — n°75 intact").toBe(false);
   });
 });
 

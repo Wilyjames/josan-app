@@ -26,6 +26,9 @@ import { clean } from "../../lib/format.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
 // l'appelle — la dupliquer ici recreerait le probleme qu'elle ferme.
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
+// 11.09.2026 — le motif d'un document dit POUR QUELLE FONCTION il ferme : le
+// sigle vient du catalogue officiel, jamais d'une chaîne recopiée.
+import { funktionsKuerzel } from "../../lib/funktionen.js";
 // U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 // U2.3 : la note evenementielle vient du module Notation et y RESTE.
@@ -506,8 +509,11 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
     for (const g of (p.gruende || [])) {
       // S35 : `ablaufAm` vient de `maPlanbar` et traverse la porte tel quel —
       // la porte ne fabrique aucune date, elle transporte celle du dossier.
+      // 11.09.2026 : `funktionen` voyage de la même façon — les codes des
+      // fonctions que ce papier ferme (vide pour un Pflicht, qui les ferme
+      // toutes). La porte ne les calcule pas : elle les porte.
       gruende.push({ code: SPERRE.DOKUMENT, text: g.typName || "Dokument",
-        pruef: g.pruef, fehlt: g.fehlt, ablaufAm: g.ablaufAm });
+        pruef: g.pruef, fehlt: g.fehlt, ablaufAm: g.ablaufAm, funktionen: g.funktionen });
     }
   }
 
@@ -549,7 +555,15 @@ export const sperrText = (gruende, tt = (x) => x, datumLabel = null) => {
       // l'appelant a passé son formateur de date (`datumLabel`). Les lecteurs
       // qui appellent sans ce formateur lisent donc exactement le texte
       // d'avant — aucun banc voisin n'est désarmé.
-      return `${t} (${d}${g.fehlt ? "" : zeit(g.ablaufAm, g.ablaufAm)})`;
+      //
+      // 11.09.2026 — ET POUR QUELLE FONCTION. Sans cette queue, la cellule du
+      // plan dit « Prüfungsschein (abgelaufen) » et l'Einsatzleitung croit
+      // l'homme perdu pour la journée, alors qu'il tient sa Schicht comme
+      // Sipo. Un motif qui ne nomme aucune fonction se tait : c'est un
+      // Pflicht, il les ferme toutes.
+      const als = (g.funktionen || []).length
+        ? ` — ${tt("nicht planbar als")} ${g.funktionen.map(funktionsKuerzel).join(", ")}` : "";
+      return `${t} (${d}${g.fehlt ? "" : zeit(g.ablaufAm, g.ablaufAm)})${als}`;
     }
     return t;
   }).join(", ");

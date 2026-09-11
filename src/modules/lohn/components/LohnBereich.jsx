@@ -48,7 +48,10 @@ import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
 // Cahier §12 (Bloc 4.5) : « document manquant, expiré, invalide ou non
 // vérifié → ni planification, NI LIBÉRATION DU SALAIRE ».
 import { verwaltungRepository } from "../../verwaltung/repository.js";
-import { nichtPlanbar } from "../../verwaltung/logic.js";
+// 11.09.2026 — l'ecran et la porte lisent LA MEME regle du mois travaille
+// (voir le bloc de `lohnSperren`). `nichtPlanbar` n'a plus de lecteur ici : il
+// jugeait l'homme AUJOURD'HUI, la paie juge le mois qui a ete fait.
+import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 import { useLohnKonfig } from "../hooks.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
@@ -68,7 +71,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText } from "../repository.js";
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js";
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js";
@@ -490,6 +493,22 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  `maIdVon(name)`, et un nom qui n'a pas de ligne dans le mois n'a ni bouton
   //  ni jeton. Une seule carte, une seule vérité pour les trois lecteurs.
   // ============================================================
+  // ============================================================
+  //  11.09.2026 — LE BANDEAU JUGE LE MOIS TRAVAILLÉ, COMME LA PORTE.
+  //
+  //  Il appelait `nichtPlanbar`, qui juge l'homme AUJOURD'HUI sur les fonctions
+  //  INSCRITES à son registre, puis filtrait sur « a-t-il une ligne ce mois-ci »
+  //  (décision 40). Depuis l'ordre du CEO du 11.09, la porte de la paie
+  //  (`lohnRepository.dokumentSperre`) ne juge plus ainsi : elle lit les
+  //  fonctions RÉELLEMENT exercées et juge chaque journée À SA DATE. Deux
+  //  lectures différentes de la même question, c'est la divergence que S24
+  //  nomme — l'écran finirait par montrer un 🔒 que le clic ne rencontre pas.
+  //
+  //  La MÊME règle sert donc ici : `maPlanbarFuerEinsaetze`, alimentée par les
+  //  Einsätze du mois de cet homme (`gearbeiteteFunktionen`, l'autorité de la
+  //  porte). Le filtre « seulement ceux qui ont une ligne ce mois » reste :
+  //  c'est `imMonat` qui le porte, et il n'a pas bougé.
+  // ============================================================
   const lohnSperren = useMemo(() => {
     const vw = vwQ.data;
     if (!vw) return new Map();
@@ -498,10 +517,18 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     // `maId` d'abord parce que `berechneLohnMonat` l'a déjà résolu.
     const imMonat = new Set((res.rows || [])
       .map((r) => r && (r.maId || lohnMaId(sd, r.name))).filter(Boolean));
-    return new Map(nichtPlanbar(sd.mitarbeiter || [], vw.maDokumente, vw.dokumentTypen,
-      vw.maFunktionen, new Date(), sd)
-      .filter((x) => imMonat.has(x.id))
-      .map((x) => [x.id, { name: x.name, gruende: x.gruende }]));
+    const jetzt = new Date();
+    const eintraege = [];
+    for (const m of (sd.mitarbeiter || [])) {
+      if (!m || !imMonat.has(m.id)) continue;
+      const docs = (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
+      const p = maPlanbarFuerEinsaetze(docs, vw.dokumentTypen,
+        gearbeiteteFunktionen(res, m.id, m.name), sd, jetzt);
+      if (p.planbar) continue;
+      eintraege.push([m.id, { name: m.name, gruende: p.gruende,
+        gesperrteFunktionen: p.gesperrteFunktionen, alleFunktionen: p.alleFunktionen }]);
+    }
+    return new Map(eintraege);
   }, [vwQ.data, sd, res]);
 
   // n°231 : la clôture du mois voyage avec les exports. MÊME queryKey que le

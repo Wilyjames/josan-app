@@ -60,6 +60,7 @@ import path from "node:path";
 import process from "node:process";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
+import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
   DOKUMENT_KATEGORIEN, dokumentTypFehler, istVoraussetzung,
   maPlanbar, nichtPlanbar } from "../logic.js";
@@ -111,7 +112,10 @@ describe("UNIT · le catalogue, l'enum et la fiche illisible", () => {
 
   it("le semis ne fabrique QUE des categories que la base accepterait", async () => {
     const { angelegt } = await verwaltungRepository.standardTypenSicherstellen();
-    expect(angelegt, "quatre types standard sur un registre vide").toBe(4);
+    // 11.09.2026 : quatre pièces de base + treize Prüfungsscheine de fonction.
+    // Ce que ce banc garde est la CATÉGORIE de chacun, pas leur nombre — les
+    // treize naissent « pruefung », valeur que l'enum SQL connaît.
+    expect(angelegt, "les types standard sur un registre vide").toBe(4 + FUNKTIONS_KATALOG.length);
     const u = await verwaltungRepository.uebersicht();
     for (const t of u.dokumentTypen)
       expect(DOKUMENT_KATEGORIEN, `categorie de « ${t.name} »`).toContain(t.kategorie);

@@ -136,8 +136,13 @@ describe("R07 · A8 — les six langues", () => {
       createdAt: "2026-09-01T00:00:00.000Z", deletedAt: null }];
     const g = maPlanbar(dok, [typ], [], NOW).gruende[0];
     expect(g).toMatchObject({ typName: "P-A8-Bahnarzt", pruef: "ungeprueft" });
+    // 11.09.2026 : le motif porte une DONNEE de plus — `funktionen`, les codes
+    // des fonctions qu'il ferme, vides pour un Pflicht qui les ferme toutes.
+    // Ce sont des codes du catalogue (« 375 »), pas une phrase : la traduction
+    // reste possible, et c'est ce que ce banc protege.
     expect(Object.keys(g).sort(), "le motif ne transporte aucune phrase toute faite")
-      .toEqual(["dokumentId", "pruef", "typName"]);
+      .toEqual(["dokumentId", "funktionen", "pruef", "typName"]);
+    expect(g.funktionen, "un Pflicht ne nomme aucune fonction").toEqual([]);
   });
 
   it("③ les etats du blocage que la maison SAIT dire, elle les dit dans les six langues", () => {

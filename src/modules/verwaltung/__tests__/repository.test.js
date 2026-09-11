@@ -4,7 +4,8 @@
 // démo (Bertan non planbar par BÜP expiré, Daniel SiPO à J-15, coûts & Urlaub).
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
-import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY } from "../repository.js";
+import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY, pruefungsscheinName } from "../repository.js";
+import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { nichtPlanbar, maPlanbar, dokumentStatus, kostenSumme, kostenNachKategorie, psaUnterMindest, DOKUMENT_KATEGORIEN } from "../logic.js";
 
 const iso = (t) => {
@@ -321,24 +322,35 @@ describe("Bloc 9 — Prüfung des documents", () => {
     expect(ev.rolle).toBe("verwaltung");
   });
 
-  it("standardTypenSicherstellen : les 4 standards sont posés une fois et restent librement modifiables", async () => {
+  // 11.09.2026 — LE SEMIS COMPTE DÉSORMAIS 4 + 13. L'attente « 4 » figeait le
+  // catalogue d'avant l'ordre du CEO ; la question posée ici ne change pas
+  // (« le semis se pose une fois, et la Verwaltung reste souveraine »), seul
+  // le nombre bouge, et le Schein de fonction remplace le générique comme
+  // pièce qui ferme la planification.
+  it("standardTypenSicherstellen : les 4 + 13 standards sont posés une fois et restent librement modifiables", async () => {
     const r1 = await verwaltungRepository.standardTypenSicherstellen();
-    expect(r1.angelegt).toBe(4);
+    expect(r1.angelegt, "quatre pièces de base et treize Prüfungsscheine de fonction").toBe(17);
     const r2 = await verwaltungRepository.standardTypenSicherstellen();
     expect(r2.angelegt, "déjà là → rien").toBe(0);
     const u = await verwaltungRepository.uebersicht();
     const namen = u.dokumentTypen.map((t) => t.name);
     for (const n of ["Psychologische Untersuchung", "Bahnarzt-Untersuchung", "Aufenthaltstitel und Arbeitserlaubnis", "Prüfungsschein"])
       expect(namen).toContain(n);
+    for (const f of FUNKTIONS_KATALOG) expect(namen).toContain(pruefungsscheinName(f));
     expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis").kategorie)
       .toBe("aufenthalt_arbeit");
-    expect(u.dokumentTypen.every((t) => t.pflicht),
-      "les quatre documents standard bloquent la planification").toBe(true);
-    const pruefung = u.dokumentTypen.find((t) => t.name === "Prüfungsschein");
-    const abgelaufen = { id: "std-alt", mitarbeiterId: "ma-std", typId: pruefung.id,
+    expect(u.dokumentTypen.filter((t) => t.pflicht).map((t) => t.name).sort(),
+      "trois pièces se demandent à tout le monde ; les Scheine, non — chacun ne vaut que pour sa fonction")
+      .toEqual(["Aufenthaltstitel und Arbeitserlaubnis", "Bahnarzt-Untersuchung", "Psychologische Untersuchung"]);
+    const hib = u.dokumentTypen.find((t) => t.name === pruefungsscheinName(
+      FUNKTIONS_KATALOG.find((f) => f.code === "375")));
+    expect(hib.voraussetzungFuerFunktionen).toEqual(["375"]);
+    const abgelaufen = { id: "std-alt", mitarbeiterId: "ma-std", typId: hib.id,
       ablaufAm: "2020-01-01", pruefung: { status: "geprueft", wer: "V", am: "2020-01-01" } };
-    expect(maPlanbar([abgelaufen], u.dokumentTypen, []).planbar,
-      "un document standard expiré ferme bien la planification").toBe(false);
+    expect(maPlanbar([abgelaufen], u.dokumentTypen, ["375 HIB"]).planbar,
+      "un Schein de fonction expiré ferme SA fonction").toBe(false);
+    expect(maPlanbar([abgelaufen], u.dokumentTypen, ["100 SI"]).planbar,
+      "…et laisse passer l'autre fonction du même homme, le même jour").toBe(true);
   });
 
   it("un standard renommé ou supprimé ne revient jamais après la réinitialisation de l'écran", async () => {
@@ -368,12 +380,17 @@ describe("Bloc 9 — Prüfung des documents", () => {
     });
     await verwaltungRepository.standardTypenSicherstellen();
     const u = await verwaltungRepository.uebersicht();
-    expect(u.dokumentTypen).toHaveLength(4);
+    // 11.09.2026 : la migration v1 → v2 réunit toujours les deux lignes ; le
+    // passage v2 → v3 ajoute les treize Scheine de fonction dans la foulée.
+    expect(u.dokumentTypen).toHaveLength(4 + FUNKTIONS_KATALOG.length);
     const gemeinsam = u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis");
     expect(gemeinsam).toMatchObject({ id: "auf", kategorie: "aufenthalt_arbeit", pflicht: true });
     expect(u.maDokumente[0].typId, "la pièce de travail suit le type réuni").toBe("auf");
     expect(u.dokumentTypenPapierkorb.find((t) => t.id === "arb")).toBeTruthy();
-    expect(u.dokumentTypen.every((t) => t.pflicht)).toBe(true);
+    // L'ancien semis complet arme ses trois successeurs ; le Prüfungsschein
+    // générique, lui, ne ferme plus aucune fonction (il n'en nomme aucune).
+    expect(u.dokumentTypen.filter((t) => t.pflicht).map((t) => t.id).sort()).toEqual(["auf", "bahn", "psy"]);
+    expect(u.dokumentTypen.find((t) => t.id === "prf").pflicht).toBe(false);
   });
 
   // ============================================================

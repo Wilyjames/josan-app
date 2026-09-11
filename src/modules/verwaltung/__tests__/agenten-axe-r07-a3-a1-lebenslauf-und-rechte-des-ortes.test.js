@@ -86,15 +86,33 @@ describe("R07 · A3 — le cycle de vie, du depot au retrait", () => {
     expect(u.dokumentTypen).toHaveLength(0);
   });
 
-  it("③ retrocompatibilite : un ANCIEN type qui portait des fonctions vaut Pflicht (n75), meme sans le champ", async () => {
+  // ============================================================
+  //  11.09.2026 — LE SOLL DE CE BANC CHANGE DE CÔTÉ.
+  //
+  //  Il vérifiait le n°75 : un ancien type qui portait des fonctions valait
+  //  Pflicht, et fermait donc « une fonction qu'il ne nommait meme pas ».
+  //  L'ordre du CEO du 11.09 dit l'inverse pour ce régime-là : « le blocage du
+  //  Mitarbeiter doit concerner la fonction concernée ». La liste de fonctions
+  //  redevient ce que son nom dit — la liste des fonctions concernées.
+  //
+  //  La question ne change pas (« que fait la maison d'un type ancien, écrit
+  //  sans le champ `pflicht` ? »), la réponse oui, et elle est mesurée des
+  //  deux côtés : fermé pour SA fonction, ouvert pour l'autre.
+  // ============================================================
+  it("③ un ANCIEN type qui portait des fonctions ne ferme QUE ces fonctions (ordre du 11.09.2026)", async () => {
     // Un type ecrit avant le n75 : pas de `pflicht`, une liste de fonctions.
     await sSet(VERWALTUNG_KEY, { dokumentTypen: [{ id: "P-A3-alt", name: "P-A3-Alt", kategorie: "schein",
       voraussetzungFuerFunktionen: ["100 SI"] }], maDokumente: [], schulungen: [], kostenPositionen: [],
       urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [], psaArtikel: [], psaBestellungen: [] });
     const u = await verwaltungRepository.uebersicht();
-    expect(istVoraussetzung(u.dokumentTypen[0]), "n75 : il bloque TOUTES les fonctions, plus « je Funktion »").toBe(true);
-    const p = maPlanbar([], u.dokumentTypen, ["200 BÜP"], new Date(), { dokumentRegel: "auch_fehlend" });
-    expect(p.planbar, "et pour une fonction qu'il ne nommait meme pas").toBe(false);
+    expect(istVoraussetzung(u.dokumentTypen[0]),
+      "sans second argument : oui, ce type peut bloquer quelqu'un — c'est ce que l'ecran affiche").toBe(true);
+    const streng = { dokumentRegel: "auch_fehlend" };
+    expect(maPlanbar([], u.dokumentTypen, ["200 BÜP"], new Date(), streng).planbar,
+      "pour une fonction qu'il ne nomme pas : rien a produire, rien a bloquer").toBe(true);
+    const gesperrt = maPlanbar([], u.dokumentTypen, ["100 SI"], new Date(), streng);
+    expect(gesperrt.planbar, "pour la fonction qu'il nomme : bloque").toBe(false);
+    expect(gesperrt.gruende[0].funktionen, "et le motif la nomme").toEqual(["100"]);
   });
 });
 

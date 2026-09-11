@@ -33,11 +33,15 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
   dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel, sperrGruendeText,
+  // 11.09.2026 — le blocage est PRO FUNKTION : les fonctions qu'un type
+  // conditionne, et la pastille du radar (qui NOMME ce qui est ferme).
+  voraussetzungsFunktionen, sperrChipText, funktionsLage,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
@@ -47,7 +51,28 @@ import {
   warnungTageParsen, warnungTageText,
 } from "../logic.js";
 // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+// 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
+// repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
+// `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
 const istVoraussetzungTyp = (t) => istVoraussetzung(t);
+// ============================================================
+//  11.09.2026 — DEUX QUESTIONS, DEUX PRÉDICATS.
+//
+//  `istVoraussetzungTyp` répond « ce type peut-il bloquer quelqu'un ? » : elle
+//  sert au danger de la corbeille et à la pastille du dossier. Elle dit OUI
+//  aussi bien du Bahnarzt (exigé de tous) que du Prüfungsschein 375 HIB (exigé
+//  du seul Hilfsbediener).
+//
+//  La colonne, elle, s'appelle « Pflicht (sperrt alles) ». Y peindre le
+//  premier prédicat afficherait « ⚠ Pflicht » enfoncé sur un Schein qui ne
+//  ferme QU'UNE fonction — un écran qui promet un blocage que la règle ne fait
+//  pas, et un bouton qui semble déjà enfoncé quand on le presse. La bascule
+//  lit donc le drapeau, et lui seul.
+// ============================================================
+const pflichtFuerAlle = (t) => !!(t && t.pflicht);
+/** Les fonctions qu'un type conditionne, en sigles lisibles — « SI, HIB ». */
+const typFunktionenText = (t) => voraussetzungsFunktionen(t)
+  .map((c) => `${c} ${funktionsKuerzel(c)}`).join(" · ");
 
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
@@ -138,8 +163,16 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
               {gesperrt.map((m) => (
                 <div key={m.id} className="kf-item rot klickbar" title={tt("Unterlagenkasten öffnen")}
                   {...klickbar(() => setMaId(m.id))}>
+                  {/* 11.09.2026 — LA PASTILLE NOMME CE QUI EST FERMÉ. Un
+                      « gesperrt » nu faisait croire la journée perdue pour un
+                      homme dont le seul Prüfungsschein HIB avait expiré, alors
+                      qu'il tient sa Schicht comme Sipo. La phrase se fabrique
+                      chez la règle (`sperrChipText`), jamais ici — S24. Elle
+                      reste MUETTE sur les fonctions encore ouvertes : les
+                      congés et les formations se jugent à la porte, pas au
+                      radar, et un radar ne promet pas ce qu'il ne vérifie pas. */}
                   <div className="kf-item-h"><b className="kf-item-t">👤 {m.name}</b>
-                    <span className="kf-chip rot">{tt("gesperrt")}</span></div>
+                    <span className="kf-chip rot">{sperrChipText(m)}</span></div>
                   {/* ============================================================
                       05.09.2026 · S24 (CONFIRMATION KONF2) — CE RADAR DISAIT LE
                       TYPE, JAMAIS DEPUIS QUAND.
@@ -222,8 +255,12 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
         </div>
         <div className="sec-b">
           {!maId && <div className="hint">{tt("Erst einen Mitarbeiter wählen.")}</div>}
+          {/* 11.09.2026 — `einstellungen` descend jusqu'ici : l'état par
+              fonction se juge sous le MÊME régime de blocage que la porte
+              (strict ou non). Sans lui, le dossier jugerait au défaut de la
+              maison et pourrait contredire le Wochenplan. */}
           {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast}
-            akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />}
+            akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} einstellungen={einstellungen} />}
         </div>
       </section>
     </div>
@@ -237,7 +274,11 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 // ============================================================
 function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
   const now = new Date();
-  const gesperrtIds = useMemo(() => new Set((gesperrt || []).map((m) => m.id)), [gesperrt]);
+  // 11.09.2026 — LA MATRICE AUSSI NOMME CE QUI EST FERMÉ. Elle portait un
+  // `Set` d'identifiants, donc une pastille « gesperrt » nue : le même défaut
+  // que le radar juste au-dessus. Une `Map` garde l'entrée complète et
+  // `sperrChipText` en fait la phrase — la même que le radar, mot pour mot.
+  const gesperrtJeMa = useMemo(() => new Map((gesperrt || []).map((m) => [m.id, m])), [gesperrt]);
   const zeilen = useMemo(() => mitarbeiter.map((m) => {
     const docs = dokumenteVon(vw.maDokumente, vw.dokumentTypen, m.id, now);
     const jeTyp = new Map();
@@ -308,7 +349,8 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
                 {/* 04.09 (22 h 40), Wilfrid : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
                 <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
-                  {gesperrtIds.has(ma.id) && <span className="kf-chip rot">{tt("gesperrt")}</span>}</span></td>
+                  {gesperrtJeMa.has(ma.id)
+                    && <span className="kf-chip rot">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span></td>
                 {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
             {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns">{tt("Keine Mitarbeiter.")}</td></tr>}
@@ -361,6 +403,17 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
   // n°402 (K-0151) : deux clics coup sur coup lisaient le même `t` capturé
   // par la closure et écrivaient la même valeur. La cible se calcule désormais
   // sur l'état écrit, dans le repository (sérialisé par clé).
+  // 11.09.2026 — cocher/decocher une fonction du type en cours d'edition.
+  // La liste est ecrite en CODES (« 375 ») : c'est l'ecriture officielle du
+  // catalogue, et `funktionsCode` reconnait les anciennes quand un type en
+  // porte encore.
+  const funktionUmschalten = (code) => setForm((f) => {
+    const liste = Array.isArray(f && f.voraussetzungFuerFunktionen) ? f.voraussetzungFuerFunktionen : [];
+    return { ...f, voraussetzungFuerFunktionen: liste.some((x) => funktionsCode(x) === code)
+      ? liste.filter((x) => funktionsCode(x) !== code)
+      : [...liste, code] };
+  });
+
   const pflichtUmschalten = async (t) => {
     try { await vw.dokumentTypPflichtUmschalten(t.id, verlaufAkteur()); }
     catch (e) { toast && toast(tt(e.message), "err"); }
@@ -404,6 +457,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,
+            voraussetzungFuerFunktionen: [],
             warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}
       </div>
       <div className="sec-b">
@@ -434,6 +488,39 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                   onChange={(e) => setForm({ ...form, pflicht: e.target.checked })} />
                 {tt("Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen")}</label>
             </div>
+            {/* ============================================================
+                11.09.2026 — LA MAIN QUI MANQUAIT SOUS LA RÈGLE.
+                `voraussetzungFuerFunktionen` existe au magasin depuis la
+                migration P5 et c'est LUI que la règle lit depuis l'ordre du
+                CEO ; aucun écran ne l'écrivait. La Verwaltung pouvait donc
+                lire treize Prüfungsscheine de fonction sans jamais pouvoir en
+                créer un quatorzième, ni corriger la fonction d'un type.
+                ============================================================ */}
+            {!form.pflicht && (
+              <div className="kf-item-g" style={{ marginTop: 8 }}>
+                <div className="fns" style={{ marginBottom: 4 }}>
+                  ⚙ {tt("Voraussetzung für Funktionen")} — {tt("Ohne Pflicht sperrt dieses Dokument nur die angekreuzten Funktionen.")}</div>
+                <div className="reihe" style={{ flexWrap: "wrap", gap: 8 }}>
+                  {FUNKTIONS_KATALOG.map((f) => (
+                    <label className="chk" key={f.code}>
+                      <input type="checkbox" data-testid={"dokumenttyp-funktion-" + f.code}
+                        checked={(form.voraussetzungFuerFunktionen || []).some((x) => funktionsCode(x) === f.code)}
+                        onChange={() => funktionUmschalten(f.code)} />
+                      {f.code} {f.kuerzel}</label>))}
+                </div>
+                {/* 11.09.2026 — LE TYPE QUI NE FERME RIEN LE DIT LUI-MÊME.
+                    Ni Pflicht, ni fonction cochée : ce papier se suit, il
+                    s'archive, il alarme à l'échéance… et il ne bloque
+                    personne. C'est un réglage légitime (le Führerschein vit
+                    ainsi), mais il doit se VOIR au moment où on l'écrit —
+                    sinon la Verwaltung croit avoir posé une condition, et le
+                    manque reste caché derrière un écran d'accord. */}
+                {!(form.voraussetzungFuerFunktionen || []).length && (
+                  <div className="hint" style={{ marginTop: 6 }}>
+                    {tt("Keine Funktion angekreuzt: dieses Dokument sperrt niemanden.")}</div>
+                )}
+              </div>
+            )}
             <div className="hint" style={{ marginTop: 6 }}>
               {tt("Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woche vor Ablauf. Leer = 30, 7.")}
               {" "}<b>{tt("Vorschau")} :</b>{" "}
@@ -461,7 +548,22 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
           </tr></thead><tbody>
             {vw.dokumentTypen.map((t) => (
               <tr key={t.id}>
-                <td className="b" data-lbl={tt("Dokumenttyp")}>{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}</td>
+                <td className="b" data-lbl={tt("Dokumenttyp")}>{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}
+                  {/* 11.09.2026 — LE TYPE DIT POUR QUELLES FONCTIONS IL VAUT.
+                      Sans cette ligne, treize Prüfungsscheine se ressemblent au
+                      catalogue et rien ne dit lequel ferme quoi.
+
+                      …MAIS PAS QUAND IL EST PFLICHT. Un type coché Pflicht ferme
+                      TOUTES les fonctions et n'en nomme aucune (`betroffene
+                      Funktionen` rend [] pour lui) : une liste laissée là par un
+                      réglage antérieur promettrait « condition pour 375 HIB » sur
+                      la ligne même où « ⚠ Pflicht » dit l'inverse. On ne montre
+                      donc que ce que la règle applique vraiment. La liste n'est
+                      pas effacée pour autant : décocher Pflicht la rend telle
+                      quelle, et aucun réglage ne se perd en chemin. */}
+                  {!pflichtFuerAlle(t) && !!typFunktionenText(t)
+                    && <div className="fns" data-testid={"dokumenttyp-funktionen-" + t.id}>
+                      ⚙ {tt("Voraussetzung für")} {typFunktionenText(t)}</div>}</td>
                 <td data-lbl={tt("Kategorie")}><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
                 {/* S22 — l'escalier se LIT au registre : autant de marches que
                     le type en porte, du plus large au plus serré. */}
@@ -480,14 +582,14 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                       styles.js) et `aria-pressed` porte le même fait au
                       lecteur d'écran. La classe, elle, ne bouge pas — le banc
                       a9-ronde8 la lit mot pour mot. */}
-                  <button className={"btn-ghost sm no-print" + (istVoraussetzungTyp(t) ? " fp-typ-on" : "")}
-                    aria-pressed={!!istVoraussetzungTyp(t)}
-                    title={istVoraussetzungTyp(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
-                    onClick={() => pflichtUmschalten(t)}>{istVoraussetzungTyp(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
-                  <span className="print-only">{istVoraussetzungTyp(t) ? "⚠" : ""}</span>
+                  <button className={"btn-ghost sm no-print" + (pflichtFuerAlle(t) ? " fp-typ-on" : "")}
+                    aria-pressed={!!pflichtFuerAlle(t)}
+                    title={pflichtFuerAlle(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
+                    onClick={() => pflichtUmschalten(t)}>{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
+                  <span className="print-only">{pflichtFuerAlle(t) ? "⚠" : ""}</span>
                 </td>
                 <td className="no-print" style={{ whiteSpace: "nowrap" }}>
-                  <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: istVoraussetzungTyp(t),
+                  <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: pflichtFuerAlle(t),
                     warnungTage: warnungTageText(t.warnungTage) })}>✎</button>
                   <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)}>🗑</button>
                 </td>
@@ -545,7 +647,8 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
   );
 }
 
-function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
+function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false,
+  einstellungen = null }) {
   const ma = mitarbeiter.find((m) => m.id === maId) || {};
   const fn = funktionenVon(ma, vw.maFunktionen);
   const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
@@ -560,6 +663,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     .map((d) => ({ ...d, typName: ((vw.dokumentTypen || []).find((t) => t.id === d.typId) || {}).name || d.typId || "—" }))
     .sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt))),
   [vw.maDokumente, vw.dokumentTypen, maId]);
+  // 11.09.2026 — l'état de CHAQUE fonction de cet homme, à la date du jour.
+  // La liste suit son registre : la vider revient à n'avoir aucune fonction,
+  // et le bloc disparaît alors de lui-même.
+  const lage = useMemo(() => funktionsLage(
+    (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
+    vw.dokumentTypen, fn, new Date(), einstellungen),
+  [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
   const [form, setForm] = useState(null);
@@ -704,6 +814,35 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
         </div>
       )}
 
+      {/* ============================================================
+          11.09.2026 — L'ÉTAT, FONCTION PAR FONCTION.
+
+          Le dossier montrait deux listes qui ne se parlaient pas : ses
+          fonctions (sans état) et ses papiers (sans dire quelle fonction
+          chacun ouvre). Depuis l'ordre du CEO, un homme peut être ouvert
+          comme Sicherungsposten et fermé comme Hilfsbediener LE MÊME JOUR :
+          c'est cette phrase-là que la Verwaltung doit lire avant de décrocher
+          son téléphone, et non la déduire de deux listes.
+
+          La règle n'est pas recopiée ici (S24) : `funktionsLage` pose à
+          `maPlanbar` la même question que la porte de planification, une fois
+          par fonction, et le motif est la phrase de `sperrGruendeText` — la
+          même mot pour mot que la cellule du Wochenplan.
+          ============================================================ */}
+      {!!lage.length && (
+        <div className="kf-liste" data-testid="funktions-lage" style={{ marginBottom: 10 }}>
+          {lage.map((f) => (
+            <div key={f.funktion} className={"kf-item " + (f.planbar ? "gruen" : "rot")}>
+              <div className="kf-item-h">
+                <b className="kf-item-t">🧩 {f.label}</b>
+                <span className={"kf-chip " + (f.planbar ? "gruen" : "rot")}>
+                  {f.planbar ? tt("einsatzbereit") : tt("gesperrt")}</span>
+              </div>
+              {!f.planbar && <div className="kf-item-g">🔒 {sperrGruendeText(f.gruende)}</div>}
+            </div>))}
+        </div>
+      )}
+
       <div className="kf-lt-akt no-print" style={{ marginBottom: 8 }}>
         {/* 05.09.2026, S21 — le TYPE non plus ne se choisit pas tout seul.
             L'incident du 05.09 a enregistre deux « Bahnarzt-Untersuchung »
@@ -752,7 +891,18 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
           <div key={d.id} className={"kf-item " + statusInfo(d.status).farbe}>
             <div className="kf-item-h">
               <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
-              {d.istVoraussetzung && <span className="kf-chip orange" title={tt("Voraussetzung — sperrt bei Ablauf")}>⚠ {tt("Voraussetzung")}</span>}
+              {/* 11.09.2026 — LA PASTILLE DIT POUR QUOI. Un homme peut porter
+                  plusieurs Prüfungsscheine ; « ⚠ Voraussetzung » sur chacun ne
+                  distinguait pas celui qui ferme sa Schicht de Sipo de celui
+                  qui ferme sa Schicht de Hilfsbediener. Un Pflicht se tait sur
+                  les fonctions : il les ferme toutes, et c'est ce que dit
+                  l'infobulle restée en place. */}
+              {d.istVoraussetzung && <span className="kf-chip orange"
+                title={d.pflichtFuerAlle ? tt("Voraussetzung — sperrt bei Ablauf")
+                  : `${tt("Voraussetzung für")} ${(d.fuerFunktionen || []).map((c) => `${c} ${funktionsKuerzel(c)}`).join(" · ")}`}>
+                ⚠ {tt("Voraussetzung")}
+                {!d.pflichtFuerAlle && (d.fuerFunktionen || []).length
+                  ? " · " + d.fuerFunktionen.map(funktionsKuerzel).join(", ") : ""}</span>}
               <StatusChip status={d.status} tage={d.tage} />
               <span className="grow" />
               {!istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => setForm({ ...d })}>✎</button>}

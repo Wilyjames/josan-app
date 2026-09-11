@@ -71,12 +71,21 @@ const NAME = "P-KETTE-K2S24 (Daniel Frei)";
 const TYP = "typ-kette-k2s24-buep";
 const TYP_NAME = "BÜP-Schein";
 const FKT = "325 BÜP";
-// Le 15.09.2026 : l'exemplaire du 14.09.2026 est périmé de la veille.
+// Le 15.09.2026 : l'exemplaire du 06.09.2026 est périmé depuis neuf jours.
+//
+// 11.09.2026 — POURQUOI L'ÉCHÉANCE A RECULÉ DU 14 AU 06. Sur ordre du CEO, la
+// porte de la paie juge LE MOIS TRAVAILLÉ : les fonctions réellement exercées,
+// chacune à SA date (`maPlanbarFuerEinsaetze`). La semaine jouée par ce banc va
+// du 07 au 11.09 ; un papier périmé le 14.09 était donc VALABLE chacune de ces
+// cinq journées, et arrêter l'argent d'un travail fait en règle serait une
+// faute. Les QUATRE exigences de phrase du 05.09 (l'homme, le type, la DATE,
+// le code technique qui ne sort pas) sont toutes reprises telles quelles — sur
+// un dossier qui est réellement en défaut aux jours travaillés.
 const JETZT = new Date("2026-09-15T09:05:00.000Z");
 
 /** L'exemplaire PÉRIMÉ, contrôlé en son temps — celui qui bloque. */
 const ALT = { id: "dok-k2s24-alt", mitarbeiterId: MA, typId: TYP,
-  ablaufAm: "2026-09-14", createdAt: "2024-03-14T09:00:00.000Z",
+  ablaufAm: "2026-09-06", createdAt: "2024-03-14T09:00:00.000Z",
   pruefung: { status: "geprueft" } };
 /** Un exemplaire VALABLE mais déclaré invalide au contrôle — le cas (b). */
 const UNGUELTIG = { id: "dok-k2s24-ung", mitarbeiterId: MA, typId: TYP,
@@ -177,7 +186,7 @@ describe("KONF2 · S24 ① — le bandeau parle du mois affiché (décision 40)"
     expect(html, "il n'a pas un euro dans ce mois : la paie n'a rien à lui dire")
       .not.toContain("Lohn-Freigabe gesperrt");
     expect(html, "…et son dossier reste entier ailleurs — le radar « nicht planbar » de la Verwaltung")
-      .not.toContain("abgelaufen 14.09.2026");
+      .not.toContain("abgelaufen 06.09.2026");
   });
 
   it("SIGNATURE DU ROUGE — le bandeau NOMME l'homme, le TYPE et LA DATE", () => {
@@ -187,7 +196,7 @@ describe("KONF2 · S24 ① — le bandeau parle du mois affiché (décision 40)"
     expect(html).toContain(NAME);
     expect(html, "le type — signature d'échec n°3 du scénario").toContain(TYP_NAME);
     expect(html, "S35 : le motif dit le type ET DEPUIS QUAND — c'est ce qui manquait")
-      .toContain("abgelaufen 14.09.2026");
+      .toContain("abgelaufen 06.09.2026");
   });
 
   it("le code technique `ungueltig` ne sort plus à l'écran — « ungültig »", () => {
@@ -208,7 +217,7 @@ describe("KONF2 · S24 ① — le bandeau parle du mois affiché (décision 40)"
     const html = rendre({ mitarbeiter: UN, dokumente: [ALT], gemeldet: NAME });
     // La phrase du bandeau est celle que `lohnSperrGrundText` produit : type,
     // parenthèse, état, date. L'ancienne était « BÜP-Schein abgelaufen » nu.
-    expect(html).toContain(`${TYP_NAME} (abgelaufen 14.09.2026)`);
+    expect(html).toContain(`${TYP_NAME} (abgelaufen 06.09.2026)`);
   });
 });
 
@@ -225,7 +234,7 @@ describe("KONF2 · S24 ② — sur une VRAIE ligne, le jeton et le bouton", () =
 
   it("le motif COMPLET voyage dans le `title` du jeton — type ET date", () => {
     const html = rendre({ mitarbeiter: UN, dokumente: [ALT], gemeldet: NAME });
-    expect(html).toMatch(/title="[^"]*Lohn-Freigabe gesperrt[^"]*14\.09\.2026/);
+    expect(html).toMatch(/title="[^"]*Lohn-Freigabe gesperrt[^"]*06\.09\.2026/);
   });
 
   it("le bouton « Lohn freigeben » reste offert — la porte refuse, l'écran ne cache rien", () => {
@@ -269,7 +278,7 @@ describe("KONF2 · S24 ③ — la carte des verrous s'indexe sur l'HOMME, pas su
       [{ id: TYP, name: TYP_NAME, pflicht: true }],
       { [A.id]: [FKT], [B.id]: [FKT] }, JETZT, SD([A, B]));
     const parId = new Map(gesperrt.map((x) => [x.id, x.gruende]));
-    expect(parId.get(A.id)[0].ablaufAm, "A : l'exemplaire périmé, avec sa date").toBe("2026-09-14");
+    expect(parId.get(A.id)[0].ablaufAm, "A : l'exemplaire périmé, avec sa date").toBe("2026-09-06");
     expect(parId.get(B.id)[0].fehlt, "B : rien au dossier").toBe(true);
     // Sous l'ancienne clé, l'un des deux aurait porté le motif de l'autre —
     // un refus à l'écran nommant un papier qui n'est pas le sien.

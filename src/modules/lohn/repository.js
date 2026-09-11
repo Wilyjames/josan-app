@@ -52,7 +52,10 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // recopie pas (même refus de duplication que `darfEingeplantWerden`).
 // `PRUEF_LABEL` n'est plus lu ici : il est consommé par `sperrGrundText`, chez
 // la règle — c'était le dernier morceau de la phrase recopié de ce côté-ci.
-import { maPlanbar, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";
+// 11.09.2026 — la paie juge le mois TRAVAILLÉ, fonction par fonction et jour
+// par jour : `maPlanbarFuerEinsaetze` est cette règle, et elle vit chez la
+// Verwaltung comme tout le reste du dossier.
+import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";
 import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsaetze.js";
 
 export const LOHN_KONFIG_KEY = "state:lohnkonfig";
@@ -284,6 +287,22 @@ export const lohnZeilenVon = (lohnRes, mitarbeiterId, name = null) => {
     && ((id && clean(r.maId) === id) || (clean(name) && gleicherName(r.name, name))));
 };
 
+/** 11.09.2026 — LES FONCTIONS RÉELLEMENT EXERCÉES DANS LE MOIS, DATÉES.
+ *
+ *  Chaque ligne de paie porte ses Einsätze (`A.rows`, `berechneLohnMonat`), et
+ *  chaque Einsatz porte SA fonction et SA date. C'est la seule matière qui
+ *  permette de dire « cet homme a travaillé comme Hilfsbediener le 12 » — le
+ *  registre des fonctions, lui, dit seulement ce qu'il SAIT faire.
+ *
+ *  Les journées d'absence payée (`katTage` : Urlaub, Krank, UP) n'entrent PAS :
+ *  personne n'exerce une fonction en congé, et exiger un Schein pour un jour de
+ *  maladie bloquerait une paie sans qu'aucune voie n'ait été foulée. */
+export const gearbeiteteFunktionen = (lohnRes, mitarbeiterId, name = null) =>
+  lohnZeilenVon(lohnRes, mitarbeiterId, name)
+    .flatMap((a) => (a && a.rows) || [])
+    .map((e) => ({ funktion: clean(e && e.funktion), datum: (e && e.date) || null }))
+    .filter((x) => x.funktion && x.datum);
+
 /** LA PHRASE DU REFUS — elle nomme l'homme ET le document. Une phrase muette
  *  (« gesperrt » tout court) ne vaut rien : la sonde `jugeRefusFreigabe`
  *  (scripts/v10/schirm/proben/_lohn-urteil.mjs) la juge sur ces deux noms. */
@@ -400,8 +419,17 @@ const _lohnRepositoryRoh = {
    *
    *  Elle ne JETTE jamais : la lecture des documents est faillible (hors
    *  ligne, 401), et un magasin muet ne doit pas rendre la paie impossible.
-   *  Il rend la paie NON BLOQUÉE — le bandeau, lui, reste rouge à l'écran. */
-  async dokumentSperre({ mitarbeiterId, stammdaten = null, jetzt = null } = {}) {
+   *  Il rend la paie NON BLOQUÉE — le bandeau, lui, reste rouge à l'écran.
+   *
+   *  11.09.2026 — ELLE JUGE LE MOIS TRAVAILLÉ, PLUS « L'HOMME EN GÉNÉRAL ».
+   *  Quand l'appelant tend le mois calculé (`lohnRes`, qu'il a toujours en
+   *  main puisqu'il le passe déjà à `ohneSatzSperre`), le verrou lit les
+   *  fonctions RÉELLEMENT exercées et juge chaque journée À SA DATE. Sans ce
+   *  mois, il retombe sur ce qu'il faisait avant — les fonctions du registre,
+   *  à la date du jour : une garde qui s'ouvrirait parce qu'on ne lui a pas
+   *  passé le dossier ne serait pas une garde (même prudence que S24). */
+  async dokumentSperre({ mitarbeiterId, stammdaten = null, jetzt = null,
+    lohnRes = null, name = null } = {}) {
     const id = clean(mitarbeiterId);
     if (!id) return null;
     let sd = stammdaten;
@@ -416,8 +444,11 @@ const _lohnRepositoryRoh = {
     } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
-    const p = maPlanbar(docs, (vw && vw.dokumentTypen) || [],
-      funktionenVon(ma, vw && vw.maFunktionen), jetzt || new Date(), sd);
+    const typen = (vw && vw.dokumentTypen) || [];
+    const p = lohnRes
+      ? maPlanbarFuerEinsaetze(docs, typen,
+        gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date())
+      : maPlanbar(docs, typen, funktionenVon(ma, vw && vw.maFunktionen), jetzt || new Date(), sd);
     if (!p || p.planbar) return null;
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },
@@ -466,7 +497,10 @@ const _lohnRepositoryRoh = {
     // Cahier §12 (Bloc 4.5) : « … NI LIBÉRATION DU SALAIRE ». Après le mois
     // clos, avant l'écriture : le geste refusé ne laisse aucune trace de
     // Freigabe, aucune cloche, aucun euro parti.
-    const ds = await _lohnRepositoryRoh.dokumentSperre({ mitarbeiterId, stammdaten });
+    // 11.09.2026 : le mois calculé traverse la porte — le verrou documentaire
+    // juge les fonctions VRAIMENT exercées, chacune à sa date (voir
+    // `dokumentSperre`). Il est déjà en main : `ohneSatzSperre` le lit plus bas.
+    const ds = await _lohnRepositoryRoh.dokumentSperre({ mitarbeiterId, stammdaten, lohnRes, name });
     if (ds) throw new Error(ds);
     // BEFUND LNS-L01 · cahier §10 — la QUATRIÈME question, la dernière avant
     // que l'argent ne parte : ce mois a-t-il encore un point contesté ? Elle

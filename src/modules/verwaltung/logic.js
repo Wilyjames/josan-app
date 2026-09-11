@@ -11,6 +11,10 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
+// 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
+// passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
+// « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
+import { funktionsCode, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
 // S24 (CONFIRMATION KONF2, 05.09.2026) — la PHRASE du motif vit à côté de la
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
@@ -159,17 +163,81 @@ export function dokumentPruefung(d) {
 }
 
 // ---------- Voraussetzung & planbar (miroir mitarbeiter_planbar_setzen) ----------
-/** n°75 (04.08) : « les Dokumenttypen ne doivent pas être je Funktion —
- *  si les Voraussetzungen ne sont pas respectées, ce sont TOUTES les
- *  fonctions qui sont bloquées. » Un type est PFLICHT ou il ne l'est pas ;
- *  un Pflicht-Dokument manquant/abgelaufen/non contrôlé bloque le
- *  Mitarbeiter entièrement. Rétrocompatibilité : un ancien type qui
- *  portait des fonctions vaut Pflicht. Le paramètre `funktionen` reste
- *  dans la signature (appelants inchangés) mais ne décide plus rien. */
-export function istVoraussetzung(typ) {
+// ============================================================
+//  11.09.2026 — LE BLOCAGE REDEVIENT « PRO FUNKTION », PAR ORDRE DU CEO.
+//
+//  CE QUI ÉTAIT ÉCRIT ICI, ET POURQUOI ÇA NE TIENT PLUS. Le n°75 (04.08)
+//  disait : « les document type ou les register ne doivent pas etre je
+//  funktion .. parceque si les voraussetzung ne sont pas respecter c est
+//  tout les fonctions qui sont bloqué ». La règle lisait donc UN seul
+//  paramètre — `typ.pflicht` — et jetait les fonctions qu'on lui passait.
+//
+//  ORDRE DU 11.09.2026, mot pour mot : « le Prüfungsschein doit bloquer PRO
+//  FUNKTION, et le blocage du Mitarbeiter doit concerner la fonction
+//  concernée. Un Mitarbeiter peut avoir plusieurs Prüfungsscheine : il peut
+//  être OK sur son Prüfungsschein en tant que Sipo et ne pas être OK sur son
+//  Prüfungsschein en tant que HiBa ; il doit être planifiable sur sa fonction
+//  qui est OK mais bloqué sur son Prüfungsschein en tant que HiBa. »
+//
+//  LES DEUX RÉGIMES COHABITENT, ET C'EST LA CLEF DE LA RELECTURE DU n°75 :
+//   · `pflicht: true` — le papier est exigé de TOUT LE MONDE (Bahnarzt,
+//     Aufenthaltstitel). Il n'a aucune fonction à nommer : son absence ou sa
+//     péremption ferme toutes les fonctions. Le n°75 vit intact ici.
+//   · sinon, `voraussetzungFuerFunktionen` décide, et SEULEMENT pour les
+//     fonctions qu'il nomme. C'est le Prüfungsschein : un par fonction.
+//
+//  LE PARAMÈTRE ABSENT N'EST PAS UNE LISTE VIDE. `istVoraussetzung(typ)` sans
+//  second argument répond à une AUTRE question — « ce type peut-il bloquer
+//  quelqu'un ? » — que lisent la pastille « Pflicht » de l'écran et le dossier
+//  du Mitarbeiter. `istVoraussetzung(typ, [])` répond « pour un homme qui
+//  n'exerce aucune fonction » : seul un Pflicht le concerne. Confondre les
+//  deux rendrait l'écran muet ou la porte aveugle.
+// ============================================================
+/** La clef de comparaison d'une fonction. Le catalogue normalise « 100 SI »,
+ *  « SIPO » et « 100 » sur le même code ; une écriture que le catalogue ne
+ *  connaît PAS garde sa forme nue (majuscules, espaces repliés) au lieu de
+ *  disparaître — sinon un libellé maison cesserait de bloquer en silence,
+ *  exactement la forme du défaut « le garde-fou qui cache le manque ». */
+const fnSchluessel = (x) => funktionsCode(x)
+  || clean(x).toUpperCase().replace(/\s+/g, " ");
+
+/** Les fonctions d'une liste, en clefs comparables et sans doublon. Accepte
+ *  une chaîne seule (la porte passe `[funktion]`, mais un appelant distrait
+ *  passerait la chaîne). */
+export function funktionsSchluessel(funktionen) {
+  const liste = Array.isArray(funktionen) ? funktionen
+    : (funktionen == null ? [] : [funktionen]);
+  return [...new Set(liste.map(fnSchluessel).filter(Boolean))];
+}
+
+/** Les fonctions pour lesquelles un type est exigé — clefs normalisées.
+ *  Vide = le type ne vise aucune fonction en particulier. */
+export function voraussetzungsFunktionen(typ) {
+  return funktionsSchluessel((typ && typ.voraussetzungFuerFunktionen) || []);
+}
+
+/** Ce type est-il une Voraussetzung ? Sans `funktionen` : « pour quelqu'un »
+ *  (la pastille de l'écran). Avec : « pour CET homme sur CES fonctions ». */
+export function istVoraussetzung(typ, funktionen) {
   if (!typ) return false;
-  if (typ.pflicht != null) return !!typ.pflicht;
-  return ((typ.voraussetzungFuerFunktionen || []).length > 0);
+  // Pflicht = exigé de tout le monde, quelle que soit la fonction (n°75).
+  if (typ.pflicht) return true;
+  const fuer = voraussetzungsFunktionen(typ);
+  if (!fuer.length) return false;
+  if (funktionen === undefined || funktionen === null) return true;
+  const hat = new Set(funktionsSchluessel(funktionen));
+  return fuer.some((c) => hat.has(c));
+}
+
+/** Les fonctions que CE type ferme pour un homme qui exerce `funktionen`.
+ *  `[]` pour un Pflicht : il les ferme toutes, il n'en nomme aucune. */
+export function betroffeneFunktionen(typ, funktionen) {
+  if (!typ || typ.pflicht) return [];
+  const fuer = voraussetzungsFunktionen(typ);
+  if (!fuer.length) return [];
+  const hat = funktionsSchluessel(funktionen);
+  if (!hat.length) return fuer;
+  return fuer.filter((c) => hat.includes(c));
 }
 
 /** Bloqué = au moins un document Voraussetzung EXPIRÉ (miroir du serveur :
@@ -222,7 +290,9 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
     // on garde l'exemplaire qui SATISFAIT s'il existe ; sinon le plus récent
     if (!bisher || (zaehlt && !bisher.zaehlt)
       || (zaehlt === bisher.zaehlt && String(d.ablaufAm || "") > String(bisher.dok.ablaufAm || "")))
-      jeTyp.set(d.typId, { dok: d, gueltig, pruef, zaehlt, typName: t.name });
+      jeTyp.set(d.typId, { dok: d, gueltig, pruef, zaehlt, typName: t.name,
+        // 11.09.2026 : le motif dit AUSSI pour QUELLES fonctions il ferme.
+        funktionen: betroffeneFunktionen(t, funktionen) });
   }
   // S35 (04.09.2026) — LE MOTIF DIT LE TYPE **ET DEPUIS QUAND**. Le scénario
   // attend « T3 Erste-Hilfe — abgelaufen 12.09.2026 » ; le type seul oblige
@@ -233,7 +303,7 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
   // exemplaire valable mais non contrôlé se juge sur son contrôle.
   const gruende = [...jeTyp.values()]
     .filter((x) => !x.zaehlt)
-    .map((x) => ({ dokumentId: x.dok.id, typName: x.typName,
+    .map((x) => ({ dokumentId: x.dok.id, typName: x.typName, funktionen: x.funktionen,
       ...(x.gueltig ? { pruef: x.pruef } : {}),
       ...(!x.gueltig && x.dok.ablaufAm ? { ablaufAm: x.dok.ablaufAm } : {}) }));
   // Régime strict : un type EXIGÉ pour ses fonctions dont aucun exemplaire
@@ -241,10 +311,68 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
   if (dokumentRegel(einstellungen) === "auch_fehlend") {
     for (const t of dokumentTypen || []) {
       if (!istVoraussetzung(t, funktionen) || jeTyp.has(t.id)) continue;
-      gruende.push({ dokumentId: null, typName: t.name, fehlt: true });
+      gruende.push({ dokumentId: null, typName: t.name, fehlt: true,
+        funktionen: betroffeneFunktionen(t, funktionen) });
     }
   }
-  return { planbar: gruende.length === 0, gruende };
+  // 11.09.2026 — CE QUI RESTE OUVERT SE DIT AUSSI. Les fonctions fermées sont
+  // l'union des motifs ; un motif Pflicht (aucune fonction nommée) ferme tout,
+  // et `alleFunktionen` le dit à ceux qui n'ont pas à relire la liste.
+  const alleFunktionen = gruende.some((g) => !(g.funktionen || []).length);
+  const gesperrteFunktionen = alleFunktionen ? []
+    : [...new Set(gruende.flatMap((g) => g.funktionen || []))];
+  return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen };
+}
+
+// ============================================================
+//  11.09.2026 — JUGER UN MOIS DÉJÀ TRAVAILLÉ, PAS UN HOMME EN GÉNÉRAL.
+//
+//  La porte de la paie demandait `maPlanbar` avec les fonctions INSCRITES au
+//  registre et la date d'AUJOURD'HUI. Deux fautes se cachaient dedans, et la
+//  seconde coûte de l'argent :
+//   · un homme inscrit HIB au registre mais qui n'a fait que du Sipo en
+//     septembre voyait sa paie de septembre bloquée par un Schein HIB qu'il
+//     n'a pas utilisé une seule journée ;
+//   · un Schein périmé le 30.09 fermait la paie d'un mois entièrement
+//     travaillé AVANT cette date — on refusait l'argent d'un travail fait en
+//     règle.
+//
+//  La paie regarde donc ce qui S'EST PASSÉ : chaque journée travaillée, avec
+//  la fonction qu'elle portait, jugée À SA DATE. Les motifs sont dédoublonnés
+//  (un Schein manquant sur vingt journées reste UN motif).
+//
+//  LISTE VIDE = AUCUNE FONCTION EXERCÉE. On ne juge alors que les Pflicht :
+//  un homme qui n'a pas mis le pied sur la voie ce mois-là n'a aucun Schein de
+//  fonction à produire, mais son Bahnarzt reste dû.
+// ============================================================
+export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
+  einstellungen = null, jetzt = new Date()) {
+  // Une seule mesure par couple (fonction, jour) : vingt Schichten de Sipo le
+  // même jour posent la même question vingt fois.
+  const paare = new Map();
+  for (const e of einsaetze || []) {
+    const fn = clean(e && e.funktion);
+    if (!fn) continue;
+    const d = (e && e.datum) || jetzt;
+    paare.set(`${fnSchluessel(fn)}§${isoDay(new Date(d)) || String(d)}`, { fn, d });
+  }
+  if (!paare.size) return maPlanbar(maDokumente, dokumentTypen, [], jetzt, einstellungen);
+
+  const gesehen = new Set();
+  const gruende = [];
+  for (const { fn, d } of paare.values()) {
+    for (const g of maPlanbar(maDokumente, dokumentTypen, [fn], d, einstellungen).gruende) {
+      const k = [g.typName, g.ablaufAm || "", g.pruef || "", g.fehlt ? 1 : 0,
+        (g.funktionen || []).join("|")].join("§");
+      if (gesehen.has(k)) continue;
+      gesehen.add(k);
+      gruende.push(g);
+    }
+  }
+  const alleFunktionen = gruende.some((g) => !(g.funktionen || []).length);
+  const gesperrteFunktionen = alleFunktionen ? []
+    : [...new Set(gruende.flatMap((g) => g.funktionen || []))];
+  return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen };
 }
 
 // ============================================================
@@ -277,13 +405,26 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
 // ============================================================
 /** Le motif d'UN document, tel que tout écran et toute porte le nomment : le
  *  type, son état, et la DATE quand l'exemplaire est périmé. */
+/** 11.09.2026 — LA QUEUE DE LA PHRASE : POUR QUELLES FONCTIONS.
+ *  Un motif qui ne nomme AUCUNE fonction ferme tout (un Pflicht) : il se tait,
+ *  et son silence veut dire « partout ». Un motif qui en nomme le dit, sigles
+ *  du catalogue à l'appui — « — nicht planbar als HIB ». Sans cette queue,
+ *  l'Einsatzleitung lit « Prüfungsschein (abgelaufen) » et croit l'homme
+ *  perdu pour la journée, alors qu'il tient sa Schicht comme Sipo. */
+const alsFunktionText = (g) => {
+  const fn = (g && g.funktionen) || [];
+  if (!fn.length) return "";
+  return ` — ${tt("nicht planbar als")} ${fn.map(funktionsKuerzel).join(", ")}`;
+};
+
 export const sperrGrundText = (g) => {
   const typ = clean(g && g.typName) || tt("Dokument");
-  if (g && g.fehlt) return `${typ} (${tt("fehlt")})`;
+  const als = alsFunktionText(g);
+  if (g && g.fehlt) return `${typ} (${tt("fehlt")})${als}`;
   // « ungueltig » est un CODE de la base, pas une phrase : `PRUEF_LABEL`.
-  if (g && g.pruef) return `${typ} (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})`;
+  if (g && g.pruef) return `${typ} (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})${als}`;
   const bis = g && g.ablaufAm ? " " + berlinDatum(g.ablaufAm) : "";
-  return `${typ} (${tt("abgelaufen")}${bis})`;
+  return `${typ} (${tt("abgelaufen")}${bis})${als}`;
 };
 
 /** Tous les motifs d'un homme, dans l'ordre où `maPlanbar` les rend.
@@ -296,16 +437,77 @@ export function funktionenVon(ma, maFunktionen) {
   return ((maFunktionen || {})[ma && ma.id]) || (ma && ma.funktionen) || [];
 }
 
-/** « Wer ist nicht planbar » — MA bloqués par un document Voraussetzung expiré. */
+/** « Wer ist nicht planbar » — MA bloqués par un document Voraussetzung expiré.
+ *
+ *  11.09.2026 : le radar ne dit plus seulement QUI, il dit SUR QUOI. Un homme
+ *  dont le Prüfungsschein HIB a expiré alors que son Prüfungsschein Sipo est
+ *  valable n'est pas « gesperrt » tout court : il est gesperrt COMME HIB, et
+ *  il monte sur la voie comme Sipo le même jour. `gesperrteFunktionen` porte
+ *  les fonctions fermées et `alleFunktionen` vaut true quand un Pflicht les
+ *  ferme toutes.
+ *
+ *  CE QU'IL NE REND PAS, ET POURQUOI : la liste des fonctions ENCORE OUVERTES.
+ *  Un radar de blocage qui promettrait « il reste planifiable comme Sipo »
+ *  ferait une promesse que lui seul ne peut pas tenir — les congés, les
+ *  formations et la disponibilité se jugent à la porte, pas ici. Il nomme ce
+ *  qu'il ferme, et se tait sur le reste. */
 export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktionen, now = new Date(), einstellungen = null) {
   return (mitarbeiter || [])
     .map((m) => {
       const fn = funktionenVon(m, maFunktionen);
       const docs = (maDokumente || []).filter((d) => d.mitarbeiterId === m.id && !d.deletedAt);
       const p = maPlanbar(docs, dokumentTypen, fn, now, einstellungen);
-      return { id: m.id, name: m.name, funktionen: fn, planbar: p.planbar, gruende: p.gruende };
+      return { id: m.id, name: m.name, funktionen: fn, planbar: p.planbar, gruende: p.gruende,
+        gesperrteFunktionen: p.gesperrteFunktionen || [], alleFunktionen: !!p.alleFunktionen };
     })
     .filter((x) => !x.planbar);
+}
+
+/** La pastille du radar, en une phrase : « gesperrt » quand tout est fermé,
+ *  « gesperrt für HIB » quand seule une fonction l'est. Elle vit ICI, à côté
+ *  de la règle, pour la même raison que `sperrGrundText` (S24) : une phrase
+ *  recopiée dans un écran est une phrase qui divergera. */
+export const sperrChipText = (eintrag) => {
+  const fn = (eintrag && !eintrag.alleFunktionen && eintrag.gesperrteFunktionen) || [];
+  return fn.length
+    ? `${tt("gesperrt für")} ${fn.map(funktionsKuerzel).join(", ")}`
+    : tt("gesperrt");
+};
+
+// ============================================================
+//  11.09.2026 — L'ÉTAT DE CHAQUE FONCTION, POUR UN HOMME.
+//
+//  Ordre du CEO : « il peut être OK sur son Prüfungsschein en tant que Sipo et
+//  il n'est pas OK sur son Prüfungsschein en tant que HiBa ». La Verwaltung qui
+//  ouvre le dossier d'un homme doit donc lire CETTE phrase-là, fonction par
+//  fonction, et pas un « gesperrt » global qui ne dit ni quoi ni jusqu'où.
+//
+//  CE QUI MANQUAIT SANS ELLE. Le dossier montrait deux choses : la liste crue
+//  de ses fonctions (« 100 SI · 375 HIB », sans état) et la liste de ses
+//  papiers (avec leur état, mais sans dire quelle fonction chacun ouvre). La
+//  jonction — « il monte comme Sipo, il est refusé comme Hilfsbediener » — se
+//  faisait dans la tête du lecteur, et c'est exactement la jonction qu'un
+//  planificateur n'a pas le temps de faire.
+//
+//  ELLE NE CALCULE RIEN DE NEUF : elle pose à `maPlanbar` la MÊME question que
+//  la porte de planification, une fois par fonction (S24 — une seule règle,
+//  jamais recopiée). Un Pflicht périmé ferme donc chaque ligne, comme il ferme
+//  chaque Schicht.
+//
+//  `now` EST LA DATE DU JUGEMENT. Le dossier la pose à aujourd'hui ; la porte,
+//  elle, juge à la date de la Schicht (revue E0). Les deux peuvent donc
+//  diverger sur un papier qui expire entre-temps, et c'est voulu : le dossier
+//  dit l'état du jour, pas celui d'un mardi de novembre.
+// ============================================================
+/** L'état de chaque fonction d'un homme : `[{ funktion, label, planbar,
+ *  gruende }]`, dans l'ordre de son registre. Une fonction que le catalogue
+ *  ne connaît pas garde son écriture nue plutôt que de disparaître. */
+export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null) {
+  return funktionsSchluessel(funktionen).map((code) => {
+    const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen);
+    return { funktion: code, label: funktionsLabel(code),
+      planbar: p.planbar, gruende: p.gruende };
+  });
 }
 
 /** « Läuft demnächst ab » — documents laeuft_ab (+ abgelaufen), plus urgent d'abord. */
@@ -419,7 +621,15 @@ export function dokumenteVon(maDokumente, dokumentTypen, mitarbeiterId, now = ne
         // ordinaire dans le dossier du Mitarbeiter — alors que `maPlanbar` le
         // bloquait bel et bien. L'écran disait « facultatif », l'app disait non.
         // On lit désormais la règle canonique, celle que la planification lit.
+        // 11.09.2026 : SANS second argument — la question du dossier est « ce
+        // papier peut-il bloquer quelqu'un ? ». POUR QUI, c'est la ligne
+        // suivante qui le dit, et l'écran la montre à côté de la pastille.
         istVoraussetzung: istVoraussetzung(t),
+        // Les fonctions que ce papier conditionne (vide pour un Pflicht : il
+        // les conditionne toutes). C'est ce qui distingue les Prüfungsscheine
+        // d'un même homme les uns des autres dans son dossier.
+        fuerFunktionen: voraussetzungsFunktionen(t),
+        pflichtFuerAlle: !!(t && t.pflicht),
         status: dokumentStatus(d.ablaufAm, t && t.warnungTage, now),
         tage: tageBis(d.ablaufAm, now),
       };

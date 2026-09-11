@@ -16,6 +16,13 @@ export {
   // grammaire du champ « Warnung (Tage vor Ablauf) » du registre.
   warnStufe, warnungTageParsen, warnungTageText,
   istVoraussetzung, maPlanbar, funktionenVon, nichtPlanbar, laeuftAbListe, dokumenteVon,
+  // 11.09.2026 — le blocage est PRO FUNKTION : la liste des fonctions qu'un
+  // type conditionne, et celles qu'un motif ferme réellement.
+  voraussetzungsFunktionen, betroffeneFunktionen, funktionsSchluessel,
+  // …et l'état de CHAQUE fonction d'un homme, pour son dossier.
+  funktionsLage,
+  // …et le jugement d'un MOIS DÉJÀ TRAVAILLÉ (la porte de la paie).
+  maPlanbarFuerEinsaetze, sperrChipText,
   dokumentPruefung, PRUEF_STATUS, PRUEF_LABEL, PRUEF_STICHTAG,
   dokumentFehler, dokumentTypFehler,
   // S23 (05.09.2026) — l'argent de la formation s'impute : `ALLGEMEIN` est le

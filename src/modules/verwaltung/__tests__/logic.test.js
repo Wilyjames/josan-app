@@ -63,15 +63,42 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
     { id: "t-buep", name: "BÜP", kategorie: "schein", voraussetzungFuerFunktionen: ["325 BÜP"], warnungTage: [30, 7] },
     { id: "t-fs", name: "Führerschein", kategorie: "schein", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
   ];
-  it("n°75 : istVoraussetzung = PFLICHT — les fonctions ne décident plus rien", () => {
-    expect(istVoraussetzung(typen[0], ["100 SI", "325 BÜP"])).toBe(true);
+  // ============================================================
+  //  11.09.2026 — CE BANC FIGEAIT LE BLOCAGE GLOBAL. IL DISAIT LE FAUX.
+  //
+  //  Il portait le n°75 (04.08) : « les document type ne doivent pas etre je
+  //  funktion .. si les voraussetzung ne sont pas respecter c est tout les
+  //  fonctions qui sont bloqué », et vérifiait donc que les fonctions passées
+  //  à la règle ne décidaient RIEN.
+  //
+  //  L'ordre du CEO du 11.09.2026 renverse la moitié de cette clause : « le
+  //  Prüfungsschein doit bloquer PRO FUNKTION … il peut être OK sur son
+  //  Prüfungsschein en tant que Sipo et ne pas être OK sur son Prüfungsschein
+  //  en tant que HiBa ; il doit être planifiable sur sa fonction qui est OK ».
+  //  L'autre moitié tient : un Pflicht ferme tout, comme avant.
+  //
+  //  Le banc est donc remis au vrai, il n'est pas supprimé : c'est la MÊME
+  //  question (« qui bloque quoi »), avec la réponse du 11.09.
+  // ============================================================
+  it("11.09.2026 : istVoraussetzung lit les FONCTIONS — Pflicht ferme tout, une liste ferme la sienne", () => {
+    expect(istVoraussetzung(typen[0], ["100 SI", "325 BÜP"]),
+      "le SiPO est exigé de celui qui exerce 100 SI").toBe(true);
     expect(istVoraussetzung(typen[1], ["100 SI"]),
-      "un ancien type à fonctions vaut Pflicht — quel que soit le MA").toBe(true);
-    expect(istVoraussetzung(typen[2], ["100 SI"]), "sans Pflicht : libre").toBe(false);
-    expect(istVoraussetzung({ pflicht: true, voraussetzungFuerFunktionen: [] }),
-      "le drapeau pflicht prime").toBe(true);
-    expect(istVoraussetzung({ pflicht: false, voraussetzungFuerFunktionen: ["100 SI"] }),
-      "pflicht:false désarme même un ancien type à fonctions").toBe(false);
+      "le BÜP ne se demande PAS à un homme planifié comme Sipo").toBe(false);
+    expect(istVoraussetzung(typen[1], ["325 BÜP"]),
+      "…et se demande à celui qui est planifié comme BÜP").toBe(true);
+    expect(istVoraussetzung(typen[2], ["100 SI"]), "sans Pflicht ni fonction : libre").toBe(false);
+    expect(istVoraussetzung({ pflicht: true, voraussetzungFuerFunktionen: [] }, ["100 SI"]),
+      "le drapeau pflicht ferme toutes les fonctions — n°75 intact").toBe(true);
+    expect(istVoraussetzung({ pflicht: true }, []),
+      "…même pour un homme sans aucune fonction au registre").toBe(true);
+    expect(istVoraussetzung(typen[1], []),
+      "un homme sans fonction n'a aucun Schein de fonction à produire").toBe(false);
+    expect(istVoraussetzung(typen[1]),
+      "SANS second argument, la question est « ce type peut-il bloquer quelqu'un ? » — l'écran la pose")
+      .toBe(true);
+    expect(istVoraussetzung(typen[1], ["BÜP"]),
+      "l'écriture ancienne désigne la même fonction que « 325 BÜP »").toBe(true);
   });
   it("un doc Voraussetzung expiré → planbar false, avec le motif", () => {
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(-1) }];
@@ -84,10 +111,32 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(15) }];
     expect(maPlanbar(docs, typen, ["325 BÜP"], NOW).planbar).toBe(true);
   });
-  it("n°75 : un Pflicht-Doc expiré bloque TOUTES les fonctions — même 100 SI", () => {
+  // 11.09.2026 — CE BANC AUSSI DISAIT LE FAUX : il exigeait qu'un BÜP expiré
+  // ferme la Schicht Sipo du même homme. C'est le défaut que le CEO décrit
+  // (« il doit être planifiable sur sa fonction qui est OK »). La mesure reste
+  // la même, le SOLL change de côté — et la seconde moitié de la clause n°75
+  // (un Pflicht ferme tout) est vérifiée juste en dessous, pour qu'aucune des
+  // deux ne parte sans témoin.
+  it("11.09.2026 : un Schein de fonction expiré ne ferme QUE sa fonction", () => {
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(-5) }];
     expect(maPlanbar(docs, typen, ["100 SI"], NOW).planbar,
-      "le BÜP expiré bloque le MA entier, pas seulement la fonction BÜP").toBe(false);
+      "le BÜP expiré ne dit rien du Sipo : l'homme monte sur la voie comme Sipo").toBe(true);
+    const bloque = maPlanbar(docs, typen, ["325 BÜP"], NOW);
+    expect(bloque.planbar, "…et il est refusé comme BÜP, le même jour").toBe(false);
+    expect(bloque.gruende[0].funktionen, "le motif NOMME la fonction fermée").toEqual(["325"]);
+    expect(bloque.gesperrteFunktionen).toEqual(["325"]);
+    expect(bloque.alleFunktionen, "rien n'est fermé au-delà de ce que le motif nomme").toBe(false);
+  });
+  it("n°75 tient pour un Pflicht : expiré, il ferme TOUTES les fonctions", () => {
+    const pflichtTyp = [{ id: "t-bahn", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch",
+      pflicht: true, warnungTage: [30, 7] }];
+    const docs = [{ id: "d1", typId: "t-bahn", ablaufAm: inTagen(-5) }];
+    for (const fn of [["100 SI"], ["375 HIB"], []])
+      expect(maPlanbar(docs, pflichtTyp, fn, NOW).planbar,
+        `le Bahnarzt périmé ferme aussi ${JSON.stringify(fn)}`).toBe(false);
+    const p = maPlanbar(docs, pflichtTyp, ["100 SI"], NOW);
+    expect(p.gruende[0].funktionen, "un Pflicht ne nomme aucune fonction : il les ferme toutes").toEqual([]);
+    expect(p.alleFunktionen).toBe(true);
   });
   it("un doc sans Voraussetzung (Führerschein) expiré ne bloque jamais", () => {
     const docs = [{ id: "d1", typId: "t-fs", ablaufAm: inTagen(-10) }];

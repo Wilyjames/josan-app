@@ -53,7 +53,18 @@ vi.mock("../../notifications/repository.js", async (orig) => {
 const TYP = "typ-e40-buep";
 const TYP_NAME = "BÜP-Schein";
 const FKT = "325 BÜP";
-// Le 15.09.2026 : l'exemplaire du 14.09.2026 est périmé de la veille.
+// Le 15.09.2026 : l'exemplaire du 06.09.2026 est périmé depuis neuf jours.
+//
+// 11.09.2026 — POURQUOI CETTE DATE A RECULÉ DU 14 AU 06. Sur ordre du CEO, la
+// porte de la paie ne juge plus « l'homme aujourd'hui » mais LE MOIS TRAVAILLÉ :
+// les fonctions réellement exercées, chacune à SA date. La semaine jouée ici va
+// du 07 au 11.09 ; un Schein périmé le 14.09 était donc VALABLE chacun de ces
+// cinq jours, et refuser la paie d'un travail fait en règle serait une faute.
+// La mesure de ce banc (« le bandeau nomme celui qui a une paie dans le mois,
+// et LUI SEUL ») ne change pas d'un mot : on déplace l'échéance AVANT la semaine
+// travaillée, pour que le dossier soit réellement en défaut ces jours-là. La
+// moitié neuve — un Schein périmé APRÈS la semaine ne ferme rien — est mesurée
+// dans le bloc ④, en bas de ce fichier.
 const JETZT = new Date("2026-09-15T09:05:00.000Z");
 
 /** GEZAHLT a une Schicht de septembre ; STILL n'en a aucune. Les DEUX ont un
@@ -63,7 +74,7 @@ const STILL = { id: "ma-e40-still", name: "P-E40-STILL (Bogdan)", funktionen: [F
 const ALLE = [GEZAHLT, STILL];
 
 const dok = (ma) => ({ id: "dok-e40-" + ma.id, mitarbeiterId: ma.id, typId: TYP,
-  ablaufAm: "2026-09-14", createdAt: "2024-03-14T09:00:00.000Z",
+  ablaufAm: "2026-09-06", createdAt: "2024-03-14T09:00:00.000Z",
   pruefung: { status: "geprueft" } });
 
 const SD = {
@@ -134,7 +145,7 @@ describe("DÉCISION 40 ② · le bandeau du Lohn-Monat, lui, regarde le mois aff
 
   it("le motif reste ENTIER pour celui qui est nommé — type et date (S35)", () => {
     const html = rendre(GEZAHLT.name);
-    expect(html, "décision 40 ne raccourcit aucune phrase").toContain(`${TYP_NAME} (abgelaufen 14.09.2026)`);
+    expect(html, "décision 40 ne raccourcit aucune phrase").toContain(`${TYP_NAME} (abgelaufen 06.09.2026)`);
   });
 
   it("aucune paie dans le mois : le bandeau se tait entièrement", () => {
@@ -166,8 +177,14 @@ describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affich
     expect(ECRAN).toContain("const imMonat = new Set((res.rows || [])");
     expect(ECRAN, "la MÊME identité que la Freigabe — jamais le nom brut")
       .toContain(".map((r) => r && (r.maId || lohnMaId(sd, r.name))).filter(Boolean));");
+    // 11.09.2026 : le filtre n'est plus un `.filter` posé sur `nichtPlanbar` —
+    // l'écran construit sa carte EN NE REGARDANT QUE les hommes du mois, et
+    // pose sur chacun la règle de la porte (`maPlanbarFuerEinsaetze`). Le fait
+    // mesuré est le même : la CARTE filtre, pas seulement l'affichage.
     expect(ECRAN, "et c'est la carte qui est filtrée, avant tout affichage")
-      .toContain(".filter((x) => imMonat.has(x.id))");
+      .toContain("if (!m || !imMonat.has(m.id)) continue;");
+    expect(ECRAN, "…avec la MÊME règle que la porte de la paie")
+      .toContain("maPlanbarFuerEinsaetze(docs, vw.dokumentTypen,");
   });
 
   it("le `useMemo` dépend du mois calculé — sinon la carte vieillirait d'un mois", () => {
@@ -178,5 +195,62 @@ describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affich
     expect(ECRAN, "le pré-contrôle du clic et le jeton de ligne")
       .toContain("const s = lohnSperren.get(maIdVon(name));");
     expect(ECRAN, "le bandeau").toContain("{[...lohnSperren.values()].map(({ name, gruende }) =>");
+  });
+});
+
+// ============================================================
+//  ④ 11.09.2026 — LA PAIE JUGE LE MOIS TRAVAILLÉ, PAS L'HOMME AUJOURD'HUI.
+//
+//  Ordre du CEO (11.09.2026), branche de la paie : « la Lohnfreigabe ne bloque
+//  que si l'homme a TRAVAILLÉ dans le mois une fonction dont le Prüfungsschein
+//  manque ou est expiré à ces dates ».
+//
+//  DEUX CONSÉQUENCES, toutes deux mesurées ici :
+//   (a) un Schein périmé APRÈS la semaine travaillée ne ferme plus la paie de
+//       cette semaine — l'homme a travaillé avec un papier valable, son argent
+//       part. Le dossier reste en défaut, et le radar de la Verwaltung
+//       continue de le dire : c'est LÀ que le rattrapage se demande.
+//   (b) un Schein qui ne vise QU'UNE fonction ne ferme la paie que si cette
+//       fonction a été exercée dans le mois.
+// ============================================================
+describe("④ la paie regarde les journées faites, et leurs dates", () => {
+  it("(a) périmé APRÈS la semaine travaillée : la paie de cette semaine part", () => {
+    // L'échéance revient au 14.09 — le lendemain des cinq journées jouées.
+    const VW_SPAET = { ...VW, maDokumente: ALLE.map((m) => ({ ...dok(m), ablaufAm: "2026-09-14" })) };
+    queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
+    queryClient.setQueryData(LOHN_FREIGABE_QK, {});
+    queryClient.setQueryData(["verwaltung", "lohnsperre"], VW_SPAET);
+    queryClient.setQueryData(["antraege", "lohn"], []);
+    const html = renderToStaticMarkup(createElement(
+      QueryClientProvider, { client: queryClient },
+      createElement(LohnBereich, {
+        data: { weeks: [woche(GEZAHLT.name)], stammdaten: SD },
+        ist: {}, setStammdaten: () => {}, toast: () => {}, drole: "lohn", goto: () => {},
+      })));
+    expect(html, "les cinq journées ont été faites avec un papier valable")
+      .not.toContain("Lohn-Freigabe gesperrt");
+    // Le dossier, lui, reste en défaut — le radar de la Verwaltung le dit.
+    expect(nichtPlanbar(ALLE, VW_SPAET.maDokumente, VW_SPAET.dokumentTypen,
+      VW_SPAET.maFunktionen, JETZT, SD), "…et le rattrapage se demande là-bas").toHaveLength(2);
+  });
+
+  it("(b) un Schein de fonction ne ferme la paie que si la fonction a été exercée", () => {
+    // Le type ne vise plus tout le monde : il est la Voraussetzung du seul
+    // Hilfsbediener (375), fonction que personne n'a exercée cette semaine —
+    // les cinq journées sont des 325 BÜP.
+    const VW_HIB = { ...VW,
+      dokumentTypen: [{ id: TYP, name: TYP_NAME, pflicht: false, voraussetzungFuerFunktionen: ["375"] }] };
+    queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
+    queryClient.setQueryData(LOHN_FREIGABE_QK, {});
+    queryClient.setQueryData(["verwaltung", "lohnsperre"], VW_HIB);
+    queryClient.setQueryData(["antraege", "lohn"], []);
+    const html = renderToStaticMarkup(createElement(
+      QueryClientProvider, { client: queryClient },
+      createElement(LohnBereich, {
+        data: { weeks: [woche(GEZAHLT.name)], stammdaten: SD },
+        ist: {}, setStammdaten: () => {}, toast: () => {}, drole: "lohn", goto: () => {},
+      })));
+    expect(html, "aucune journée de Hilfsbediener dans ce mois")
+      .not.toContain("Lohn-Freigabe gesperrt");
   });
 });

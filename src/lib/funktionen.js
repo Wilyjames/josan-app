@@ -101,6 +101,22 @@ export const funktionsLabel = (code) => {
   return f ? `${f.code} ${f.kuerzel}` : String(code || "");
 };
 
+/** Le SIGLE seul d'une fonction : « HIB », « SI ». C'est ce que dit un motif
+ *  de blocage (« nicht planbar als HIB », ordre du 11.09.2026) : le code y est
+ *  déjà, porté par le nom du type, et le répéter alourdirait la phrase. Un
+ *  code inconnu du catalogue rend sa propre écriture — jamais rien de vide,
+ *  sinon la phrase perdrait ce qu'elle nomme. */
+export const funktionsKuerzel = (code) => {
+  const f = FUNKTIONS_KATALOG.find((x) => x.code === String(code));
+  return f ? f.kuerzel : String(code || "");
+};
+
+/** Le nom complet d'une fonction : « Hilfsbediener ». */
+export const funktionsName = (code) => {
+  const f = FUNKTIONS_KATALOG.find((x) => x.code === String(code));
+  return f ? f.name : "";
+};
+
 /** La liste telle que les menus déroulants la présentent. */
 export const FUNKTIONEN = FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`);
 
