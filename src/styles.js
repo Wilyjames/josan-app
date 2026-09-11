@@ -138,7 +138,20 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 
 /* ---------- Dispo Shell ---------- */
 .shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
-.side{background:linear-gradient(180deg,#17212F 0%,#111A28 58%,#0C131E 100%);box-shadow:inset -1px 0 0 rgba(194,154,75,.11);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh}
+/* Capture du 11.09.2026 : "le menu doit rester accessible meme en defilant".
+   La coquille est deja pensee pour ca -- position:sticky + height:100vh ici,
+   .side-nav plus bas garde son propre defilement interne (flex:1;
+   min-height:0;overflow-y:auto) quand la liste depasse la fenetre, et
+   .shell reserve la colonne (grid-template-columns:236px 1fr) : le contenu
+   ne peut pas passer dessous puisque sticky ne sort jamais du flux normal,
+   contrairement a fixed. Ce qui manquait reellement : un z-index explicite
+   -- sans lui .side n'est prioritaire sur RIEN de positionne dans le
+   contenu (aucun z-index n'est "au-dessus" par defaut, seul l'ordre du DOM
+   deciderait). Il passe desormais au-dessus de l'entete (.mainbar,
+   z-index:20) et rejoint la meme famille que la barre Mitarbeiter (.tabbar,
+   z-index:30 -- "toujours visible"), tout en restant sous les tiroirs,
+   voiles et modales (side-ov, side-schleier, k2-modal : 1000 et plus). */
+.side{background:linear-gradient(180deg,#17212F 0%,#111A28 58%,#0C131E 100%);box-shadow:inset -1px 0 0 rgba(194,154,75,.11);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
 .side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
 .side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
@@ -520,13 +533,28 @@ td.r,th.r{white-space:nowrap}
 .k2-teamwrap{overflow-x:auto}
 .k2-team{width:100%;border-collapse:collapse;min-width:540px}
 .k2-team th{font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800;text-align:left;padding:0 8px 7px;border-bottom:2px solid ${C.prim}}
-.k2-team th.c{text-align:center;width:46px}
+.k2-team th.c{text-align:center;min-width:46px}
 .k2-team td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}
-.k2-team td.c{text-align:center;width:46px}
+/* Capture du 11.09.2026 : cette colonne d'action ne porte presque toujours
+   qu'une croix de suppression -- "width:46px" (une largeur FIXE) lui allait
+   donc. Le Material y ajoute EN PLUS, parfois, un jeton de statut rouge
+   ("nicht im Bestand", "fehlt X") : force dans 46px avec l'overflow-wrap
+   anywhere du jeton (.wchip), le mot se repliait lettre par lettre --
+   "NI / CHT / IM / BEST / AN / D" a l'ecran de Wilfrid -- au lieu de revenir
+   a la ligne entre deux MOTS. min-width (au lieu de width) laisse la colonne
+   grandir jusqu'au mot le plus long quand il le faut, comme .absenz-tbl le
+   fait deja plus bas dans ce fichier ; les lignes qui n'ont que la croix ne
+   changent pas. Jamais d'abreviation : le libelle reste entier. */
+.k2-team td.c{text-align:center;min-width:46px}
 .k2-in.cell{width:100%}
 .k2-team td .wchip{margin-left:6px}
 .k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800}
 .k2-mat{min-width:460px}
+/* Meme capture : dans cette colonne du Material, la pastille rouge partageait
+   la meme ligne que la croix de suppression (juste apres elle, cote a cote)
+   -- c'est ce partage qui ecrasait le mot avant meme que min-width n'entre
+   en jeu. Elle passe sur sa propre ligne, sous la croix. */
+.k2-mat td.c .wchip{display:block;margin:4px 0 0}
 .k2-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;background:${C.lineSoft};border-top:1px solid ${C.line}}
 .k2-chk{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-sm);font-weight:800;color:${C.body};background:#fff;border:1px solid ${C.line};padding:5px 10px;border-radius:20px;cursor:pointer}
 .k2-chk.kr.on{color:${C.red};border-color:${C.red}}
