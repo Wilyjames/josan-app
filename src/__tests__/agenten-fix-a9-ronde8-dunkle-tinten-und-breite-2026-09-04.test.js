@@ -74,7 +74,13 @@ describe("K-1924 / K-1926 / K-1927 · la LARGEUR de pouce, la ou seule la hauteu
   it("le « · » de la matrice Dokumente (btn-ghost sm) fait au moins 44 px de large (K-1924)", () => {
     expect(bloc).toMatch(/\.btn-ghost\.sm\{min-width:44px\}/);
     const vw = lire("src/modules/verwaltung/components/VerwaltungBereich.jsx");
-    expect(vw).toMatch(/className=\{"btn-ghost sm no-print" \+ \(istVoraussetzungTyp\(t\) \? " fp-typ-on" : ""\)\}/);
+    // 11.09.2026 — le PRÉDICAT du bouton a changé de nom, pas sa forme. La
+    // colonne s'appelle « Pflicht (sperrt alles) » et lit désormais le seul
+    // drapeau `pflicht` : depuis l'ordre du CEO, un Prüfungsschein de fonction
+    // est une Voraussetzung SANS être Pflicht, et le peindre enfoncé
+    // promettrait un blocage global que la règle ne fait plus. La mesure de ce
+    // banc ne bouge pas : c'est la largeur de pouce du `.btn-ghost.sm`.
+    expect(vw).toMatch(/className=\{"btn-ghost sm no-print" \+ \(pflichtFuerAlle\(t\) \? " fp-typ-on" : ""\)\}/);
   });
   // 04.09 (08 h), ronde 9 — la croix « × » des Mitteilungen n est PAS un .linkbtn : la sonde a lu
   // la classe « edp-del » (K-1947), qui n avait ses 44 px que sous .pause-row.

@@ -181,7 +181,7 @@ import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
-import { seedeDemoVerwaltung, useVerwaltung, nichtPlanbar } from "../modules/verwaltung/index.js";
+import { seedeDemoVerwaltung, useVerwaltung, maPlanbarFuerEinsaetze } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
@@ -295,6 +295,8 @@ const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 const StellungnahmeBereich=faul(()=>import("../modules/notation/components/StellungnahmeBereich.jsx"));
 const DiagnoseView=faul(()=>import("../modules/diagnose/components/DiagnoseView.jsx"));
 const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
+// 11.09.2026 · ORDRE DE WILFRID — la documentation téléchargeable de CHAQUE Abteilung.
+const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
 const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx")); // n°108
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
@@ -1990,7 +1992,13 @@ const NAVG=[
  // un écran. Le groupe n'apparaît que pour ces trois profils (allow).
  // n°108 : le Projektmanagement — Projekte je Kunde/Nummern, Soll/Ist, Nachträge.
  ["PROJEKTMANAGEMENT",[["projekte","Projekte & Nachträge",I.chart]]],
- ["PROTOKOLL",[["verlauf","Verlauf (wer hat was getan)",I.doc]]],
+ // 11.09.2026 · ORDRE DE WILFRID — « chaque Abteilung doit pouvoir télécharger
+ // une documentation de tout ce qui se fait dans son Abteilung ». L'entrée est
+ // dans le groupe PROTOKOLL, à côté du Verlauf : c'est la même matière — qui a
+ // fait quoi — sous une autre forme, celle qui SORT de la maison. Elle est au
+ // socle commun (STATS_BASE) ; la vue `verlauf`, elle, reste aux trois profils
+ // que la matrice nomme.
+ ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
 // Multi-profils par compte (Wortlaut 18.07) : page de CHOIX DU PROFIL, affichée
@@ -3183,6 +3191,14 @@ function Dispo(props){
         {/* n°99 : le journal global — lecture seule, filtres, archives, CSV.
             La garde `allow` (roles.js) le réserve à Admin/GF/Teamleiter. */}
         {view==="verlauf"&&<VerlaufView toast={props.toast}/>}
+        {/* 11.09.2026 · ORDRE DE WILFRID — la documentation de SON Abteilung,
+            par jour / par mois / par an, téléchargeable en PDF et envoyable à
+            la Geschäftsführung, au Teamleiter ou à l'Administrator. L'écran
+            est au socle commun ; ce qu'on y voit dépend du catalogue des
+            Abteilungen et de la matrice `SCHREIB_BEREICHE.dokumentation`. */}
+        {view==="dokumentation"&&<DokumentationBereich drole={drole}
+          akteur={dispoVorname(props.account?.email,props.dispoProfiles)||""}
+          schreibRechte={data.stammdaten.schreibrechte||null} toast={props.toast}/>}
         {/* n°108 : Projekte & Nachträge — le Projektmanager (et la direction). */}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole} toast={props.toast}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
@@ -5734,9 +5750,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // pris ce jour-la. U0.2 — c'etait la TROISIEME copie de la regle
               // (apres l'assistant et setP), et elle divergeait deja : elle
               // ignorait les formations. Elle passe par la porte.
+              // 11.09.2026 — LE REMPLAÇANT SE JUGE SUR LA FONCTION À TENIR.
+              // La porte etait interrogee avec une fonction VIDE : elle jugeait
+              // alors l'homme sur TOUTES ses fonctions, si bien qu'un
+              // Prüfungsschein HIB perime le retirait de la liste des
+              // remplacants d'un poste de Sicherungsposten qu'il peut tenir.
+              // Depuis l'ordre du CEO, le blocage est pro Funktion : on demande
+              // donc a la porte ce que la Schicht a reellement besoin de tenir.
+              const schichtFunktionen=[...new Set(personen.map(pp=>clean(pp.funktion)).filter(Boolean))];
               const ersatz=dd?(data.stammdaten.mitarbeiter||[])
                 .filter(m=>clean(m&&m.name))
-                .filter(m=>tuer(m,dd,"").erlaubt&&!(dayCount[clean(m.name)+"|"+d]>0))
+                .filter(m=>!(dayCount[clean(m.name)+"|"+d]>0)
+                  &&(schichtFunktionen.length
+                    ?schichtFunktionen.some(fn=>tuer(m,dd,fn).erlaubt)
+                    :tuer(m,dd,"").erlaubt))
                 .map(m=>clean(m.name))
                 :[];
               const ukFrei=dd?unterkuenfte.filter(u=>u&&u.aktiv!==false)
@@ -10570,8 +10597,18 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // DÉCOCHER reste permis : retirer une libération n'est pas en accorder une.
     if(!abM[id]){
       const m=maByName(sd,name);
-      const gesperrt=m&&nichtPlanbar([m],vwLohn.maDokumente||[],vwLohn.dokumentTypen||[],vwLohn.maFunktionen||{},new Date(),sd)
-        .find(x=>!x.planbar);
+      // 11.09.2026 · PRÜFUNGSSCHEIN PAR FONCTION (ordre de Wilfrid) — cette case
+      // jugeait encore le registre des fonctions à la date du JOUR (`nichtPlanbar`) :
+      // un Schein HIB périmé le 30.09 fermait la paie d'un mois de Sipo. Elle juge
+      // désormais le MOIS TRAVAILLÉ, chaque journée avec sa fonction, à sa date —
+      // même porte que le module (lohn/repository.js#gearbeiteteFunktionen) et que
+      // son bandeau ; un Pflicht ferme toujours tout.
+      const gesperrt=m&&(()=>{
+        const A=rows[namensSchluessel(m.name)]||rows[namensSchluessel(name)];
+        const eins=((A&&A.rows)||[]).map(r=>({funktion:clean(r.funktion),datum:r.date||null})).filter(x=>x.funktion&&x.datum);
+        const docs=(vwLohn.maDokumente||[]).filter(d=>d&&d.mitarbeiterId===m.id&&!d.deletedAt);
+        const p=maPlanbarFuerEinsaetze(docs,vwLohn.dokumentTypen||[],eins,sd,new Date());
+        return p&&!p.planbar?p:null;})();
       if(gesperrt){
         // n°377 : ce refus est nommé à l'homme — il portait la clé
         // minuscule, comme la ligne au-dessus de lui. `m` EST la fiche

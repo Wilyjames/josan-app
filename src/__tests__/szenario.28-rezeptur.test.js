@@ -173,15 +173,27 @@ describe("5 · les anciennes données restent lisibles", () => {
     expect(Number.isNaN(urlaubRest(null, new Date("2026-08-06")))).toBe(false);
   });
 
-  it("5.5 · un ancien Dokumenttyp « je Funktion » bloque comme un Pflicht (n°75)", async () => {
+  // 11.09.2026 — ORDRE DU CEO : « le blocage du Mitarbeiter doit concerner la
+  // fonction concernée ». Un ancien type « je Funktion » ne vaut plus un
+  // Pflicht ; il retrouve le sens de son nom, et ferme les fonctions qu'il
+  // nomme — celles-là, et pas les autres. La question de cette rubrique ne
+  // change pas (« les anciennes données restent lisibles ») : le type écrit
+  // avant le champ `pflicht` est toujours lu, et il bloque toujours.
+  it("5.5 · un ancien Dokumenttyp « je Funktion » ferme SA fonction (ordre du 11.09.2026)", async () => {
     const typ = await verwaltungRepository.dokumentTypSpeichern({
       name: "Alt-Schein", voraussetzungFuerFunktionen: ["150 SA"] });
     await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: "ma-1", typId: typ.id, ablaufAm: "2020-01-01" });
+    await verwaltungRepository.dokumentSpeichern({
+      mitarbeiterId: "ma-2", typId: typ.id, ablaufAm: "2020-01-01" });
+    await verwaltungRepository.funktionenSetzen("ma-1", ["150 SA"]);
+    await verwaltungRepository.funktionenSetzen("ma-2", ["200 ARB"]);
     const vw = await verwaltungRepository.uebersicht();
     const { nichtPlanbar } = await import("../modules/verwaltung/logic.js");
-    expect(nichtPlanbar([{ id: "ma-1", name: "Alt" }], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen))
-      .toHaveLength(1);
+    const gesperrt = nichtPlanbar([{ id: "ma-1", name: "Alt" }, { id: "ma-2", name: "Neu" }],
+      vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
+    expect(gesperrt.map((x) => x.id), "le Sakra est fermé, l'Arbeiter travaille").toEqual(["ma-1"]);
+    expect(gesperrt[0].gesperrteFunktionen).toEqual(["150"]);
   });
 });
 

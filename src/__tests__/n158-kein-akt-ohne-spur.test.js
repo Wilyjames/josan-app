@@ -190,8 +190,23 @@ function balayeAlleRepositories() {
 //
 // La clause ⑩ (plus bas) empêche désormais cette liste de re-vieillir : elle
 // rougit sur toute entrée BEKANNT dont la méthode trace de nouveau.
-const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen",
-  "rueckgabeEinreichen", "rueckgabeEntscheiden"];
+// 11.09.2026 · ORDRE DE WILFRID (« l'app doit être programmée de telle sorte
+// que TOUT soit documentable ») — DEUX NOMS SORTENT, et ce sont les deux
+// écritures les plus fréquentes de la maison : `bewegungBuchen` (la sortie et
+// le retour de matériel) et `rueckgabeEinreichen` (le dépôt d'une Rückgabe).
+// Elles n'existaient que dans l'`audit` INTERNE du module — que seul l'écran
+// Material-QR sait lire —, donc ni le Verlauf, ni le Baustellen-Postfach, ni
+// la documentation d'une Abteilung ne les trouvaient là où toutes les autres
+// se trouvent. Elles écrivent maintenant au journal universel
+// (`ausgabe_gebucht` / `rueckgabe_gebucht` / `rueckgabe_eingereicht`), et la
+// clause ⑩ exige justement que leur nom quitte cette liste.
+//
+// `uebersicht` RESTE, et ce n'est pas une dette : c'est une normalisation qui
+// se répare elle-même (`mitStammdaten`), pas un acte de quelqu'un.
+// `rueckgabeEntscheiden` reste aussi — c'est la FAÇADE, dont le détecteur
+// large de ce banc avale la queue du fichier (voir l'en-tête ci-dessus) ;
+// l'implémentation kv, elle, trace.
+const BEKANNT_MATERIAL = ["uebersicht", "rueckgabeEntscheiden"];
 // 04.09.2026, ronde 7 (constructeur « app-jsx », propriétaire de cette liste) —
 // UN NOM SORT, UN NOM ENTRE, ET LE SECOND N'EST PAS UNE DETTE.
 //
@@ -218,7 +233,14 @@ const BEKANNT_MATERIAL = ["uebersicht", "bewegungBuchen",
 //    APRÈS la façade ; le détecteur lit désormais un `spure(` dans la queue
 //    qu'il attribue à `psaLieferungStornieren`, la clause ⑩ l'a réclamé la
 //    nuit même (huit correcteurs l'ont vu rougir) — le nom SORT.
-const BEKANNT_VERWALTUNG = ["standardTypenSicherstellen"];
+//  · 11.09.2026 : `standardTypenSicherstellen` SORT À SON TOUR. Le semis du
+//    catalogue écrivait en silence depuis toujours ; le passage v2 → v3
+//    (les treize Prüfungsscheine de fonction, et le Pflicht retiré au
+//    Prüfungsschein générique) change QUI PEUT ÊTRE PLANIFIÉ — un tel acte ne
+//    peut pas rester muet. Il pose désormais sa ligne
+//    (`dokumenttypen_pruefungsscheine_je_funktion`, avant → après), et la
+//    clause ⑩ réclame donc son nom hors de cette liste.
+const BEKANNT_VERWALTUNG = [];
 const BEKANNT = {
   material: BEKANNT_MATERIAL,
   verwaltung: BEKANNT_VERWALTUNG,

@@ -103,6 +103,13 @@ export const AKTION_LABEL = {
   aufrechnung_freigeschaltet: "Aufrechnung freigeschaltet",
   aus_schicht_entfernt: "Aus der Schicht entfernt",
   ausgabe_fehlgeschlagen: "Ausgabe fehlgeschlagen",
+  // 11.09.2026 — les deux écritures les plus fréquentes du Material, muettes
+  // au journal universel jusqu'ici : elles n'existaient que dans l'`audit`
+  // interne du module (material/repository.js#bewegungBuchen,
+  // #rueckgabeEinreichen).
+  ausgabe_gebucht: "Material ausgegeben",
+  rueckgabe_gebucht: "Material zurückgenommen",
+  rueckgabe_eingereicht: "Rückgabe eingereicht",
   ausgabe_storniert: "Ausgabe storniert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
@@ -177,9 +184,25 @@ export const AKTION_LABEL = {
   dokumenttyp_geaendert: "Dokumentart geändert",
   dokumenttyp_geloescht: "Dokumentart gelöscht",
   dokumenttyp_endgueltig_geloescht: "Dokumentart endgültig gelöscht",
+  // 11.09.2026 · ORDRE DE WILFRID — la documentation d'une Abteilung. Trois
+  // actes, trois noms : on la PRODUIT, on l'ENVOIE (à la Geschäftsführung, au
+  // Teamleiter ou à l'Administrator — la pièce voyage avec la cloche), et on
+  // EMPORTE un Postfach entier. Sans libellé, le journal rendrait le jeton
+  // brut hors tt(), pour les six langues (le défaut K-1676 lui-même).
+  dokumentation_erstellt: "Dokumentation erstellt",
+  dokumentation_gesendet: "Dokumentation gesendet",
+  postfach_heruntergeladen: "Postfach heruntergeladen",
   dokumenttyp_pflicht_geaendert: "Pflicht der Dokumentart geändert",
   // 10.09.2026 — fusion des doublons du catalogue (repository.dokumentTypenDublettenZusammenfuehren).
   dokumenttypen_dubletten_zusammengefuehrt: "Dokumentarten zusammengeführt (Dubletten)",
+  // 11.09.2026 — DETTE TROUVÉE EN PASSANT, et payée ici. La migration du
+  // catalogue (verwaltung/repository.js#standardTypenSicherstellen, l.1182)
+  // émet ce code depuis le 10.09 et la table ne le nommait pas : le banc ②
+  // de K-1676 rougissait, et l'écran Verlauf rendait le jeton brut
+  // (« dokumenttypen pruefungsscheine je funktion ») hors tt(), dans les six
+  // langues — sur l'acte qui décide quel Prüfungsschein est obligatoire pour
+  // quelle fonction, donc qui peut être planifié.
+  dokumenttypen_pruefungsscheine_je_funktion: "Prüfungsscheine je Funktion eingerichtet",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",
@@ -274,6 +297,13 @@ export const AKTION_LABEL = {
   ln_abgelehnt: "Leistungsnachweis abgelehnt",
   ln_akzeptiert: "Leistungsnachweis akzeptiert",
   ln_anr_zugeordnet: "Leistungsnachweis der ANR zugeordnet",
+  // 11.09.2026 — les deux portes de la RÉCLAMATION d'un Leistungsnachweis
+  // (ln/anfrageRepository.js), muettes jusqu'ici : la cloche partait au Sakra
+  // et rien n'en restait. Trois codes, trois faits distincts — la première
+  // demande, la relance (avec son rang), et la fermeture.
+  ln_angefordert: "Leistungsnachweis angefordert",
+  ln_anfrage_erinnert: "An den Leistungsnachweis erinnert",
+  ln_anfrage_erledigt: "Anforderung des Leistungsnachweises erledigt",
   ln_eingereicht: "Leistungsnachweis eingereicht",
   ln_entfernt: "Leistungsnachweis entfernt",
   ln_erhalten: "Leistungsnachweis erhalten",
@@ -531,6 +561,11 @@ export const AKTION_LABEL = {
   ln_akzeptanz_zurueckgenommen: "Annahme des Leistungsnachweises zurückgenommen",
   lohnabzug_storniert: "Lohnabzug storniert",
   nachricht_bearbeitet: "Nachricht bearbeitet",
+  // 11.09.2026 — l'épinglage au canal Sakra (ln/kanalRepository.js#pinnen) :
+  // une annonce de la direction passe en tête pour toute l'équipe. L'envoi
+  // laissait sa ligne, la mise en avant non.
+  nachricht_gepinnt: "Nachricht angeheftet",
+  nachricht_entpinnt: "Nachricht nicht mehr angeheftet",
   nachricht_zurueckgenommen: "Nachricht zurückgenommen",
   problem_wieder_geoeffnet: "Problem wieder geöffnet",
   zugang_aktiviert: "Zugang aktiviert",

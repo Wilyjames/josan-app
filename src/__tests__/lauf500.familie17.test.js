@@ -98,7 +98,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // atteignaient — master, chefin, lohn : le compte monte, les droits ne
   // bougent pas. Deux domaines et non un, parce que retenir sur la paie d'UN
   // homme et faire sortir la paie de TOUS ne sont pas le meme acte.
-  it("les dix-neuf domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  it("les vingt-trois domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
     // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
@@ -107,7 +107,12 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // peuvent être lus que par ceux qui ont le droit de lire les Berichte » ;
     // la liste `BERICHT_LESER` gravée à côté de la porte entre dans la matrice
     // sans changer d'un nom, et devient réglable ; 22 domaines.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","lohn","lohn_abzuege","lohn_export","berichte_lesen"]);
+    // 11.09 (ordre de Wilfrid) : + dokumentation — « chaque Abteilung doit
+    // pouvoir télécharger une documentation de tout ce qui se fait dans son
+    // Abteilung … et pouvoir l'envoyer à la Chefin, au Teamleiter ou au
+    // Master ». Produire une pièce et la faire SORTIR de la maison est un
+    // acte : il se règle et se lit au tableau des droits ; 23 domaines.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","einsatz_freigabe","buero","kraftstoff","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

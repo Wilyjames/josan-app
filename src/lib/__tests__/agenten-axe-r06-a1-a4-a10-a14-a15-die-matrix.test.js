@@ -165,6 +165,18 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // Deux ecrans le rendent — `berichte` pour la Geschaeftsfuehrung,
       // `koord` pour le Teamleiter, qui n a pas le premier.
       berichte_lesen: ["berichte", "koord"],
+      // 11.09.2026, ORDRE DE WILFRID — LE VINGTIEME DOMAINE : « CHAQUE
+      // Abteilung doit pouvoir telecharger une documentation de tout ce qui se
+      // fait dans son Abteilung … et pouvoir l envoyer a la Chefin, au
+      // Teamleiter ou au Master ». Produire une piece et la faire sortir de la
+      // maison est un ACTE : il entre donc dans la matrice, lisible et
+      // reglable par la Geschaeftsfuehrung, au lieu d une liste gravee.
+      // Son unique ecran est `dokumentation`, qui rejoint STATS_BASE — les
+      // quatorze profils l ont, parce qu il n existe pas de profil sans
+      // Abteilung. Ce que CHACUN y voit reste borne par le catalogue
+      // (`modules/dokumentation/logic.js#abteilungenFuer`) : la matrice dit
+      // QUI documente, le catalogue dit QUOI.
+      dokumentation: ["dokumentation"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -367,7 +379,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // teamleiter) entre dans la matrice SANS changer d un nom ; ce qui change,
     // c est que la Geschaeftsfuehrung peut desormais l ouvrir ou la fermer, et
     // que la porte de lecture des Berichte s y adosse au lieu d une constante.
-    expect(BEREICHE.length).toBe(22);
+    // 11.09.2026, ordre de Wilfrid : + `dokumentation` — vingt-trois. Meme
+    // clause, meme retenue : produire la documentation de son Abteilung et la
+    // faire SORTIR de la maison est un acte, il se lit et se regle au tableau
+    // des droits comme les vingt-deux autres. La liste standard porte les
+    // quatorze profils — « CHAQUE Abteilung », mot pour mot — et le catalogue
+    // des Abteilungen borne ce que chacun documente.
+    expect(BEREICHE.length).toBe(23);
     expect(BEREICHE).toContain("anschlaege");
     expect(BEREICHE).toContain("berichte_lesen");
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
@@ -425,7 +443,17 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 05.09.2026 (09 h 05), ordre de Wilfrid : vingt-deux depuis `berichte_lesen` —
     // meme clause, et elle tient : le Teamleiter, troisieme lecteur des Berichte,
     // n en tire qu un domaine de plus, pas la matrice entiere.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(22);
-    expect(audit.filter((a) => a.schreibt === 22).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 11.09.2026, ordre de Wilfrid : vingt-trois depuis `dokumentation` — et
+    // ici la clause SE DEPLACE, en toutes lettres : ce domaine-la, les QUATORZE
+    // profils le portent (« chaque Abteilung doit pouvoir telecharger une
+    // documentation »). L Administrator ecrit toujours partout ; ce qui cesse
+    // d etre vrai, c est que lui seul ecrive partout SUR CE DOMAINE — et c est
+    // l ordre qui le veut. Ce que chacun documente reste borne par le catalogue.
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(23);
+    // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
+    expect(audit.filter((a) => a.schreibt === 23).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // …et personne d autre ne s en approche : le troisieme au classement reste
+    // loin derriere,  ne lui ayant valu qu UN domaine de plus.
+    expect(Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt))).toBeLessThan(23);
   });
 });

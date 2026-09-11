@@ -109,8 +109,15 @@ describe("S337 · Führerschein expiré · S338 · TÜV expiré — les bons BLO
       [{ id: "t-sakra", name: "Nice-to-have", pflicht: false }], [], HEUTE);
     expect(r.planbar).toBe(true);
     expect(istVoraussetzung({ pflicht: false })).toBe(false);
+    // 11.09.2026, ordre du CEO : un type à fonctions n'est plus « Pflicht »,
+    // il est la Voraussetzung des fonctions qu'il NOMME. Sans second argument,
+    // la question posée reste « peut-il bloquer quelqu'un ? » — oui.
     expect(istVoraussetzung({ voraussetzungFuerFunktionen: ["SAKRA"] }),
-      "rétrocompatibilité : un ancien type à fonctions vaut Pflicht").toBe(true);
+      "il peut bloquer quelqu'un : celui qui exerce le Sakra").toBe(true);
+    expect(istVoraussetzung({ voraussetzungFuerFunktionen: ["SAKRA"] }, ["100 SI"]),
+      "…et personne d'autre").toBe(false);
+    expect(istVoraussetzung({ voraussetzungFuerFunktionen: ["SAKRA"] }, ["150 SA"]),
+      "« SAKRA » et « 150 SA » désignent la même fonction").toBe(true);
   });
   it("la règle de blocage est RÉGLABLE — deux régimes, tous deux défendables", () => {
     expect(DOKUMENT_REGELN).toEqual(["nur_abgelaufen", "auch_fehlend"]);
@@ -335,7 +342,11 @@ describe("S349 · suppression d'un document encore RÉFÉRENCÉ · S350 · réf�
     expect(r.planbar, "on ne bloque pas sur une exigence qui n'existe plus").toBe(true);
   });
   it("aucun document, aucun type : rien à reprocher", () => {
-    expect(maPlanbar([], [], [], HEUTE)).toEqual({ planbar: true, gruende: [] });
+    // 11.09.2026 : le verdict porte DEUX champs de plus — les fonctions que
+    // les motifs ferment, et « tout est fermé ». Sur un dossier vide ils sont
+    // vides, et c'est ce que ce banc garde : rien à reprocher, rien à fermer.
+    expect(maPlanbar([], [], [], HEUTE))
+      .toEqual({ planbar: true, gruende: [], gesperrteFunktionen: [], alleFunktionen: false });
     expect(maPlanbar(null, null, null, HEUTE).planbar).toBe(true);
   });
 });

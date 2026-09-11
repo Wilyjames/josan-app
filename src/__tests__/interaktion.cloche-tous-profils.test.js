@@ -115,10 +115,15 @@ describe("n°53 · aucun profil n'a une cloche qui ne sonne jamais", () => {
     expect(muets,
       "ces profils n'apparaissent nulle part comme destinataires : leur cloche "
       + "ne peut sonner que si quelqu'un leur assigne une tâche à la main")
-      .toEqual(["master"]);
-    // `master` est le seul admis : l'Administrator n'a pas de métier propre et
-    // voit tout par ailleurs. Le jour où un autre profil le rejoint dans cette
-    // liste, ce banc tombe — et c'est exactement le but.
+      .toEqual([]);
+    // 11.09.2026 — LA LISTE EST VIDE, ET C'EST UN GAIN. `master` était le seul
+    // admis ici (« l'Administrator n'a pas de métier propre et voit tout par
+    // ailleurs ») ; l'ordre de Wilfrid du 11.09 lui donne son premier avis
+    // adressé — « la documentation de chaque Abteilung doit pouvoir être
+    // envoyée à la Chefin, au Teamleiter ou AU MASTER » (`dispo:master`,
+    // modules/dokumentation). Le seuil que ce banc garde ne change pas d'un
+    // mot : le jour où un profil retombe dans cette liste, il tombe — et c'est
+    // exactement le but.
   });
 });
 

@@ -188,8 +188,8 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // clause gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus
     // prouve qu'aucun domaine PREEXISTANT n'a change de profil.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen`")
-      .toBe(Object.keys(AVANT).length + NEU.length + 2);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation`")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

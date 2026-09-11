@@ -233,7 +233,14 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
   it("le coût de la question est CHIFFRÉ — 19 vues et 4 domaines d'écriture restent ouverts", () => {
     // Ce que garde, jusqu'à la fermeture de l'onglet, quelqu'un dont on
     // vient de retirer `lohn`. Ces nombres sont ceux portés à Wilfrid.
-    expect(DISPO_ALLOW.lohn).toHaveLength(19);
+    // 11.09.2026 (ordre de Wilfrid) : DE 19 A 20. L ecran `dokumentation`
+    // rejoint STATS_BASE — « chaque Abteilung doit pouvoir telecharger une
+    // documentation de tout ce qui se fait dans son Abteilung ». Le chiffre
+    // porte a Wilfrid monte d une vue, et c est bien une vue de plus qui reste
+    // ouverte jusqu a la fermeture de l onglet : ce que cette vue MONTRE, en
+    // revanche, depend de `schreibRechte` relu a chaque geste, pas du menu.
+    expect(DISPO_ALLOW.lohn).toHaveLength(20);
+    expect(DISPO_ALLOW.lohn).toContain("dokumentation");
     expect(DISPO_ALLOW.lohn).toContain("loehne");
     expect(DISPO_ALLOW.lohn).toContain("lohnmonat");
     expect(DISPO_ALLOW.lohn).toContain("lohnauto");
@@ -254,7 +261,14 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // 04.09 (ronde ABC, decision C5 sur recommandation) : lohn_abzuege et lohn_export — des droits que la
     // Lohnbuchhaltung exercait DEJA a l ecran (LohnabzuegeTab, les quatre exports) entrent dans la matrice.
     // + « lohn » (13 h) : la Freigabe du salaire entre dans la matrice (superviseur ABC).
-    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien", "lohn", "lohn_abzuege", "lohn_export"]);
+    // 11.09.2026 (ordre de Wilfrid) : + « dokumentation ». Produire la
+    // documentation de SON Abteilung et la faire sortir de la maison est un
+    // acte : il entre dans la matrice, réglable, pour les quatorze profils —
+    // « CHAQUE Abteilung doit pouvoir télécharger une documentation ». Le
+    // chiffre porté à Wilfrid monte donc d'un domaine ici aussi ; ce que la
+    // Lohnbuchhaltung peut documenter, en revanche, reste SA seule Abteilung.
+    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien",
+      "lohn", "lohn_abzuege", "lohn_export", "dokumentation"]);
   });
 
   // ------------------------------------------------------------

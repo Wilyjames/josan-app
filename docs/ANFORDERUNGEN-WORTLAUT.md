@@ -4184,3 +4184,104 @@ ouvertes, après ré-explication.)
    meme au timeout deux fois sur le MEME dossier sans avoir su le
    decouper, la serie le met de cote avec ce motif et prend le suivant.
    La 188 est la regle, ce filet est le dernier recours.]
+
+« Chaque Abteilung doit pouvoir télécharger une documentation de tout ce qui se fait dans son Abteilung, télécharger la documentation par jour, par mois ou par an. La documentation de chaque Abteilung doit pouvoir être envoyée à la Chefin, au Teamleiter ou au Master, et la documentation doit couvrir tout ce qui s'est fait pendant le travail et tous les détails. La documentation doit pouvoir être téléchargeable. La documentation dans l'Abteilung Einsatzleitung ne doit prendre en compte que le Mitarbeiter qui est sur „abgerechnet als". Le Baustellen-Postfach doit pouvoir être téléchargeable ainsi que le Fahrzeug-Postfach. L'app doit être programmée de telle sorte que tout soit documentable. » (11.09.2026, Wilfrid, CEO)
+
+[→ (189) LA DOCUMENTATION D'UNE ABTEILUNG.
+   Module `src/modules/dokumentation/` : `logic.js` (pur), `repository.js`
+   (les quatorze collecteurs, la trace, la cloche), `zip.js` (l'archive
+   d'un Postfach), `components/DokumentationBereich.jsx` (l'écran, plus le
+   bouton `PostfachDownload` que les deux Postfächer importent).
+
+   LES DEUX SOURCES. Une documentation = les FAITS du domaine sur la
+   période (lus dans le magasin de chaque module) PLUS le journal
+   universel de ses domaines, archives comprises — un journal seul ne
+   montre pas l'état, un état seul ne montre pas l'histoire. Le document
+   sort par le moteur PDF de la maison (`lib/export/pdf.js`), en
+   allemand, sous un nom qui dit l'Abteilung et la période.
+
+   L'EINSATZLEITUNG. Clause tenue à la lettre : seules les Schichten qui
+   portent réellement un « Abgerechnet als » entrent, et c'est CE nom qui
+   est cité — jamais le « Gemeldet als ». Ce qui est écarté est COMPTÉ et
+   dit sous le tableau : un filtre muet serait un mensonge d'écran.
+
+   L'ENVOI. Trois destinataires, ceux que le Wortlaut nomme :
+   Geschäftsführung, Teamleiter, Administrator. La pièce est DÉPOSÉE au
+   magasin (`file:<id>` + ligne d'index) AVANT que la cloche ne parte
+   avec elle — une cloche qui annonce une pièce introuvable est pire que
+   pas de cloche. Le journal garde `dokumentation_erstellt` et
+   `dokumentation_gesendet`.
+
+   LES DROITS. `SCHREIB_BEREICHE.dokumentation` dit QUI documente (les
+   quatorze profils : « chaque Abteilung »), et la Geschäftsführung peut
+   y fermer la porte à un profil. Le catalogue des Abteilungen dit QUOI,
+   et ne se règle pas : un profil ne documente jamais une autre
+   Abteilung ; master et chefin les documentent toutes.
+
+   « TOUT DOIT ÊTRE DOCUMENTABLE ». Cinq portes qui écrivaient sans rien
+   laisser au journal universel en laissent une désormais : la sortie et
+   le retour de matériel (`ausgabe_gebucht` / `rueckgabe_gebucht`), le
+   dépôt d'une Rückgabe (`rueckgabe_eingereicht`), la réclamation d'un
+   Leistungsnachweis et sa clôture (`ln_angefordert`,
+   `ln_anfrage_erinnert`, `ln_anfrage_erledigt`), l'épinglage au canal
+   Sakra (`nachricht_gepinnt` / `nachricht_entpinnt`). Les deux premières
+   RENVERSENT une décision du 15.08 (« une Bewegung n'écrit pas au
+   Verlauf central ») ; le renversement est écrit dans les bancs qui la
+   gardaient, et il se défait en une ligne.]
+
+[→ (189 bis) REPRISE DU 11.09.2026, 15 h. Le chantier avait été laissé
+   inachevé ; quatre manques ont été levés, et ils tenaient tous à la
+   même clause.
+   ① LA RÈGLE DE L'EINSATZLEITUNG NE COUVRAIT QUE LA MOITIÉ DE LA PIÈCE.
+   Le tableau des Schichten écartait bien le « Gemeldet als », mais le
+   journal imprimé juste en dessous le citait encore : l'acte
+   `schicht_zugewiesen` porte `vorher: gemeldet`, le nom de celui qu'on a
+   remplacé. Le document sortait donc avec deux vérités sur une seule
+   page. Les noms qui, sur la période, ne sont jamais « abgerechnet als »
+   sont désormais couverts dans les colonnes qui parlent du sujet de
+   l'acte (Vorher, Nachher, Grund, Bezug, Details), jamais dans la
+   colonne de l'acteur : effacer l'acteur détruirait le « qui a fait
+   quoi ». La pièce dit la règle et compte les noms couverts.
+   ② UNE ANNÉE NE DISAIT PAS QU'ELLE AVAIT LU LES ARCHIVES. Le journal
+   vif ne garde que 500 entrées ; la porte allait déjà chercher les
+   archives et comptait ce qu'elle en ramenait, mais ce compte n'entrait
+   pas dans le document. Il y entre, en indicateur, avec la phrase qui
+   l'explique. Sans lui, « il ne s'est rien passé » et « on n'a pas
+   regardé assez loin » se ressemblent.
+   ③ LA PIÈCE ENVOYÉE N'ÉTAIT PAS OUVRABLE. Le PDF partait bien au
+   magasin et la cloche partait bien avec son identifiant, mais aucun
+   écran ne lisait ce champ : le destinataire recevait une annonce, pas
+   un document. La cloche montre maintenant sa pièce jointe et l'ouvre
+   dans l'aperçu de la maison. Cela vaut pour toute cloche qui en porte
+   une, pas seulement pour la documentation.
+   ④ LA DATE DES TANKBELEGE DU BAUSTELLEN-POSTFACH VENAIT D'UN CHAMP QUI
+   N'EXISTE PAS. L'inventaire de l'archive affichait un tiret sur chaque
+   ticket de carburant, et la colonne échappait à l'avertissement des
+   colonnes vides parce que les lignes de Leistungsnachweis, elles,
+   portaient une date. L'horodatage est repris à sa source.
+   Trois traductions manquaient aussi à l'écran (titre, sous titre,
+   pièce jointe) : les six langues sont complètes, et le garde des
+   diacritiques est redevenu vert.]
+
+« il y a un grand problème énorme sur l'application au niveau de document et Scheine. Au niveau du Prüfungsschein. On doit update encore, parce que le Prüfungsschein doit bloquer pro Funktion, et le blocage du Mitarbeiter doit concerner la fonction concernée. Un Mitarbeiter peut avoir plusieurs Prüfungsscheine : il peut être ok sur son Prüfungsschein en tant que Sipo et il n'est pas ok sur son Prüfungsschein en tant que HiBa ; il doit être planifiable sur sa fonction qui est ok mais bloqué sur son Prüfungsschein en tant que HiBa (c'est un exemple). Tu as toutes les fonctions possibles, essaye d'adapter le blocage et le Prüfungsschein pro Fonction (prends cela déjà dans la base de données). » (Wilfrid, 11.09.2026)
+
+[→ (190) LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié
+   du n°75 (04.08) : un document de catégorie Prüfung qui nomme des fonctions
+   ne ferme QUE ces fonctions, et le refus les nomme (« nicht planbar als
+   HIB ») ; un document Pflicht ne nomme aucune fonction et ferme tout,
+   comme avant. Treize types « Prüfungsschein <code> <sigle> <nom> » dérivés
+   du catalogue des fonctions (src/lib/funktionen.js), semis versionné qui
+   ajoute sans renommer ; le dossier d'un homme montre l'état PAR FONCTION
+   (einsatzbereit / gesperrt avec le motif) ; le Wochenplan accepte l'homme
+   dans une cellule de sa fonction en règle et le refuse dans l'autre ; la
+   paie juge le mois TRAVAILLÉ (chaque journée avec sa fonction, à sa date),
+   plus le registre à la date du jour. Base : migration
+   supabase/migrations/20260911100000_pruefungsschein_pro_funktion.sql
+   (funktions_code(text), ma_voraussetzung_offen(uuid)), à appliquer par
+   Wilfrid avant tout rebranchement du miroir. Code : src/modules/verwaltung/
+   logic.js (istVoraussetzung(typ, funktionen), maPlanbar, funktionsLage),
+   repository.js, VerwaltungBereich.jsx, einsatzsteuerung/logic.js, lohn/
+   repository.js#gearbeiteteFunktionen, App.jsx (LohnMonatView.toggleAb).
+   Reste à trancher : le Prüfungsschein générique perd son Pflicht le jour du
+   semis (un clic sur sa pastille le rétablit) ; le régime strict
+   `auch_fehlend` bloque tout le monde le matin même du semis.]

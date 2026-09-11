@@ -67,10 +67,18 @@ describe("A · les Dokumenttypen (n°75)", () => {
     const vw = await repo.uebersicht();
     expect(vw.dokumentTypen.some((t) => t.name === "Prüfungsschein")).toBe(true);
   });
-  it("A5 · rétrocompat : un ancien type « je Funktion » bloque comme un Pflicht", async () => {
+  // 11.09.2026 — ORDRE DU CEO : « le blocage du Mitarbeiter doit concerner la
+  // fonction concernée ». Un ancien type « je Funktion » ne vaut plus un
+  // Pflicht : il ferme les fonctions qu'il NOMME. La rétrocompatibilité
+  // mesurée ici tient toujours — le type écrit sans le champ `pflicht` est lu
+  // et il bloque —, mais il bloque celui qu'il vise.
+  it("A5 · rétrocompat : un ancien type « je Funktion » ferme SA fonction (11.09.2026)", async () => {
     const typ = await repo.dokumentTypSpeichern({ name: "Alt-Schein", voraussetzungFuerFunktionen: ["150 SA"] });
     await repo.dokumentSpeichern({ mitarbeiterId: ANNA.id, typId: typ.id, ablaufAm: "2020-01-01" });
+    await repo.funktionenSetzen(ANNA.id, ["150 SA"]);
     expect(await gesperrtIds(ANNA)).toContain(ANNA.id);
+    await repo.funktionenSetzen(ANNA.id, ["200 ARB"]);
+    expect(await gesperrtIds(ANNA), "Arbeiter : le Schein du Sakra ne la regarde pas").not.toContain(ANNA.id);
   });
   it("A6 · un type ne se supprime PAS tant que des documents le portent — puis la voie propre débloque", async () => {
     const { typ, dok } = await pflichtDok({ ablaufAm: "2020-01-01", geprueft: true });
@@ -358,13 +366,23 @@ describe("F · Kosten & PSA/Kleidung", () => {
 //  G · INTERCONNEXION & SYNCHRO (6)
 // ============================================================
 describe("G · interconnexion & synchro (n°85)", () => {
-  it("G1 · n°75 mot à mot : un Pflicht-Dokument manquant bloque TOUTES les fonctions — la Funktion du MA n'exempte pas", async () => {
-    const typ = await repo.dokumentTypSpeichern({ name: "Alt-Regel", voraussetzungFuerFunktionen: ["150 SA"] });
-    await repo.dokumentSpeichern({ mitarbeiterId: ANNA.id, typId: typ.id, ablaufAm: "2020-01-01" });
-    await repo.funktionenSetzen(ANNA.id, ["200 ARB"]); // même une autre Funktion ne sauve pas
+  // 11.09.2026 — LA CLAUSE n°75 SE SÉPARE EN DEUX, ET LES DEUX SONT MESURÉES.
+  // Le drapeau `pflicht` ferme toujours TOUTES les fonctions (n°75 intact) ;
+  // une liste de fonctions ne ferme que les siennes (ordre du CEO du 11.09 :
+  // « il doit être planifiable sur sa fonction qui est OK »).
+  it("G1 · Pflicht ferme TOUTES les fonctions ; une liste de fonctions ne ferme que les siennes", async () => {
+    const pflicht = await repo.dokumentTypSpeichern({ name: "Alt-Regel-Pflicht", pflicht: true });
+    await repo.dokumentSpeichern({ mitarbeiterId: ANNA.id, typId: pflicht.id, ablaufAm: "2020-01-01" });
+    await repo.funktionenSetzen(ANNA.id, ["200 ARB"]); // aucune Funktion ne sauve d'un Pflicht
     expect(await gesperrtIds(ANNA)).toContain(ANNA.id);
     const vw = await repo.uebersicht();
     expect(vw.maFunktionen[ANNA.id]).toEqual(["200 ARB"]); // le mapping Verwaltung fait foi
+
+    // …et le même dossier, avec un type qui NOMME une autre fonction, la laisse travailler.
+    await repo.dokumentLoeschen((await repo.uebersicht()).maDokumente.find((d) => d.typId === pflicht.id).id);
+    const jeFunktion = await repo.dokumentTypSpeichern({ name: "Alt-Regel-Sakra", voraussetzungFuerFunktionen: ["150 SA"] });
+    await repo.dokumentSpeichern({ mitarbeiterId: ANNA.id, typId: jeFunktion.id, ablaufAm: "2020-01-01" });
+    expect(await gesperrtIds(ANNA)).not.toContain(ANNA.id);
   });
   it("G2 · le document expiré d'Anna ne bloque JAMAIS Bernd", async () => {
     await pflichtDok({ ma: ANNA, ablaufAm: "2020-01-01" });

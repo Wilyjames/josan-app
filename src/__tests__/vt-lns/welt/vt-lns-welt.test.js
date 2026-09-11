@@ -104,7 +104,14 @@ describe("décision 13 · les trois dossiers portent TOUS leurs documents Pflich
   it("chaque type Pflicht du catalogue a sa pièce, contrôlée, pour chacun des trois", async () => {
     const u = await verwaltungRepository.uebersicht();
     const pflicht = (u.dokumentTypen || []).filter((t) => t.pflicht);
-    expect(pflicht.length, "les quatre standards de la maison doivent être là").toBe(4);
+    // 11.09.2026 — le catalogue de la maison ne compte plus quatre lignes mais
+    // quatre pièces de base et un Prüfungsschein PAR FONCTION (ordre du CEO).
+    // Le monde VT-LNS rend obligatoire CHAQUE type qu'il trouve (welt.js ③) :
+    // le nombre se lit donc au catalogue, il ne se recopie plus à la main.
+    expect(pflicht.length, "le monde rend obligatoire chaque type du catalogue")
+      .toBe((u.dokumentTypen || []).length);
+    expect(pflicht.length, "quatre pièces de base + un Prüfungsschein par fonction")
+      .toBe(4 + FUNKTIONS_KATALOG.length);
     for (const m of DATENSATZ.mitarbeiter) {
       for (const t of pflicht) {
         const dok = (u.maDokumente || []).find((d) => d.mitarbeiterId === m.id && d.typId === t.id);
