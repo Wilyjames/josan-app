@@ -73,6 +73,10 @@ const ROLLE_GF = process.env.JOSAN_V10_DOK_ROLLE || "Geschäftsführung";
 const ROLLE_MA = "Materialwirtschaft";
 /** Le rôle dont on retire le droit : celui de la preuve n°11. */
 const ZIEL_ROLLE = process.env.JOSAN_V10_DOK_ZIEL || WORTE.rolleMaterial;
+// 11.09.2026, 19 h 40 : les rôles de la matrice vivent en capitales CSS et innerText les rend
+// telles quelles ; toute comparaison de rôle se fait en casse neutre, blancs repliés.
+const klR = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+const hatR = (liste, r) => (liste || []).some((x) => klR(x) === klR(r));
 
 // ------------------------------------------------------------
 //  LA MATRICE DES DROITS
@@ -168,14 +172,11 @@ async function entzug(page, o) {
 
   o.mesure("vorher_eigene_regel", m.matrix.eigeneRegel);
   o.mesure("vorher_an", m.matrix.an);
-  // 11.09.2026, 19 h 40 : les rôles de la matrice vivent en capitales CSS (innerText), on compare en casse neutre.
-  const kl = (s) => String(s || "").replace(/s+/g, " ").trim().toLowerCase();
-  const hatK = (liste, r) => (liste || []).some((x) => kl(x) === kl(r));
-  o.ok(hatK(m.matrix.an, ZIEL_ROLLE),
+  o.ok(hatR(m.matrix.an, ZIEL_ROLLE),
     `« ${ZIEL_ROLLE} » a le droit avant l'essai (cochés : ${JSON.stringify(m.matrix.an)})`);
   const gesperrt = (m.matrix.rollen || []).filter((r) => r.gesperrt).map((r) => r.rolle);
   o.mesure("unentziehbar", gesperrt);
-  o.ok(WORTE.rechteUnentziehbar.every((r) => hatK(gesperrt, r)),
+  o.ok(WORTE.rechteUnentziehbar.every((r) => hatR(gesperrt, r)),
     `les trois destinataires du Wortlaut gardent leur droit de force (verrouillés : ${JSON.stringify(gesperrt)})`);
 
   const geklickt = await rechtUmschalten(page, WORTE.rechteZeile, ZIEL_ROLLE, false);
@@ -191,7 +192,7 @@ async function entzug(page, o) {
   await aufDerMaison(page, o, 30);
   const nach = await zurMatrix(page, o);
   o.mesure("matrix_nachher", nach.matrix || nach);
-  o.ok(nach.ok && nach.matrix.gefunden && !nach.matrix.an.includes(ZIEL_ROLLE),
+  o.ok(nach.ok && nach.matrix.gefunden && !hatR(nach.matrix.an, ZIEL_ROLLE),
     `après rechargement, « ${ZIEL_ROLLE} » n'a plus le droit (cochés : ${JSON.stringify(nach.ok && nach.matrix.an)})`);
   o.ok(nach.ok && nach.matrix.eigeneRegel,
     "la ligne porte désormais une surcharge (le lien « Standard » est apparu) — c'est lui qui rendra la règle du Wortlaut");
@@ -253,8 +254,7 @@ async function rueckgabe(page, o) {
   // surcharge : sinon le monde garderait une règle propre qui dit la même
   // chose que le standard, et personne ne saurait pourquoi elle est là.
   const jetzt = await matrixLesen(page, WORTE.rechteZeile);
-  const klS = (s) => String(s || "").replace(/s+/g, " ").trim().toLowerCase();
-  const wieStandard = WORTE.rechteStandardRollen.every((r) => (jetzt.an || []).some((x) => klS(x) === klS(r)))
+  const wieStandard = WORTE.rechteStandardRollen.every((r) => hatR(jetzt.an, r))
     && (jetzt.an || []).length === WORTE.rechteStandardRollen.length;
   o.mesure("wie_standard", { wieStandard, an: jetzt.an, erwartet: WORTE.rechteStandardRollen });
   const vorherEigen = String(process.env.JOSAN_V10_DOK_RECHT_VORHER || "").toLowerCase() === "eigen";
@@ -273,7 +273,7 @@ async function rueckgabe(page, o) {
   await aufDerMaison(page, o, 30);
   const nach = await zurMatrix(page, o);
   o.mesure("matrix_nach_rueckgabe", nach.matrix || nach);
-  o.ok(nach.ok && nach.matrix.gefunden && nach.matrix.an.includes(ZIEL_ROLLE),
+  o.ok(nach.ok && nach.matrix.gefunden && hatR(nach.matrix.an, ZIEL_ROLLE),
     `NETTOYAGE MESURÉ : après rechargement, « ${ZIEL_ROLLE} » a de nouveau le droit (cochés : ${JSON.stringify(nach.ok && nach.matrix.an)})`);
   if (!vorherEigen) {
     o.ok(nach.ok && !nach.matrix.eigeneRegel,
