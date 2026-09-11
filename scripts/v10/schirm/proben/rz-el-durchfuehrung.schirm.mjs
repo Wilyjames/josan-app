@@ -253,6 +253,22 @@ export const probe = {
               schritte.ist_bis = await istSetzen(page, treffer.ci, treffer.ri, 1, g.params.bis);
               await o.attendre(SCHREIBEN_MS);
             }
+            // 11.09.2026 — LAUF 2, jour 2 : quatre Schichten de l'après-midi (13:00-19:00)
+            // relisaient « —–— » après le constat alors que les deux poses avaient été
+            // faites. `state:ist` part par un sSet nu : une écriture concurrente (le
+            // Feierabend de l'homme à la même heure de test) la refuse en compare-and-swap.
+            // On RELIT la ligne avant le constat et on repose UNE fois ce qui manque, tant
+            // que les champs sont encore ouverts.
+            const relu = findePraesenz(await praesenzLesen(page), g);
+            if (relu && relu.zeile.ist_felder) {
+              const fehltVon = norm(relu.zeile.ist.von) !== norm(g.params.von);
+              const fehltBis = norm(relu.zeile.ist.bis) !== norm(g.params.bis);
+              if (fehltVon || fehltBis) {
+                schritte.ist_nachgesetzt = { von: fehltVon, bis: fehltBis };
+                if (fehltVon) { await istSetzen(page, relu.ci, relu.ri, 0, g.params.von); await o.attendre(SCHREIBEN_MS); }
+                if (fehltBis) { await istSetzen(page, relu.ci, relu.ri, 1, g.params.bis); await o.attendre(SCHREIBEN_MS); }
+              }
+            }
           }
         }
 
