@@ -45,7 +45,27 @@ const zahl = (t) => Number(String(t).replace(/[ .]/g, "").replace(",", "."));
  *  Le profil joueur `mNN` est le Mitarbeiter du geste (profil Chrome profil-vt2609-mNN). */
 export const FAMILIEN = [
   { profil: "einsatzleiter", re: /^Schicht (M\d\d) · (VT2609-B\d\d) [^·]+ · ([^·]+) · (\d\d:\d\d)-(\d\d:\d\d)/, familie: "schicht",
-    pas: (g, m) => [{ profil: "einsatzleiter", rezept: "rz-el-schicht", params: { maId: m[1].toLowerCase(), baustelle: m[2].slice(7), code: m[3].trim(), von: m[4], bis: m[5], sonntag: /SONNTAG/.test(g.text), samstag: /Samstag/.test(g.text), buero: /Büro am Vormittag/.test(g.text), nacht: /Nacht|NACHT/.test(g.text) } }] },
+    pas: (g, m) => {
+      const p = { maId: m[1].toLowerCase(), baustelle: m[2].slice(7), code: m[3].trim(), von: m[4], bis: m[5],
+        sonntag: /SONNTAG/.test(g.text), samstag: /Samstag/.test(g.text), buero: /Büro am Vormittag/.test(g.text), nacht: /Nacht|NACHT/.test(g.text) };
+      const pas = [{ profil: "einsatzleiter", rezept: "rz-el-schicht", params: p }];
+      // 11.09.2026 — LES VINGT-DEUX AUSGLEICH N'AVAIENT PERSONNE POUR LES
+      //  CONFIRMER. Le Drehbuch écrit une journée de Mitarbeiter (« MNN
+      //  confirme sa Schicht … ») pour les 140 Schichten nommées, mais pas pour
+      //  les 22 Ausgleich, qui n'existent que comme ligne de plan. Or la Konfig
+      //  du Lohn de ce monde compte SEULEMENT le confirmé (`nurBestaetigt`) :
+      //  ces 22 journées étaient posées, lues au Kasten, et invisibles à la
+      //  paie. Mesuré sur M01 : 646 + 298 minutes manquantes, soit 774,08 € sur
+      //  les 3 937,28 € que l'oracle attend pour son mois d'octobre. Un
+      //  Ausgleich se confirme comme toute autre Schicht : on lui rend sa
+      //  journée de Mitarbeiter et son constat.
+      if (/Ausgleich/.test(g.text)) {
+        const q = { maId: p.maId, baustelle: p.baustelle, von: p.von, bis: p.bis };
+        pas.push({ profil: p.maId, rezept: "rz-ma-schicht", params: q });
+        pas.push({ profil: "einsatzleiter", rezept: "rz-el-durchfuehrung", params: q });
+      }
+      return pas;
+    } },
   // À l'écran, l'Anfrage est le stepper du MITARBEITER (KraftstoffAnfrage.jsx, 5 étapes) :
   // le Drehbuch la range sous l'Einsatzleitung, le joueur est le Mitarbeiter.
   { profil: "einsatzleiter", re: /^Kraftstoff-Anfrage nr (\d+) pour (M\d\d), (VT2609-B\d\d)[^,]*, ([\d ]+) €/, familie: "ks-anfrage",

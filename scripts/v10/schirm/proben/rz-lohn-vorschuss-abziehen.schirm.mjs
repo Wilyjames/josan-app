@@ -41,7 +41,13 @@ function ligneVorschuss(page, nom, betrag) {
     return {
       gefunden: true, texte: n(cible.innerText).slice(0, 260), boutons,
       rechtVerweigert: refus ? n(refus.innerText).slice(0, 120) : null,
-      abgezogen: /✂/.test(n(cible.innerText)),
+      // 11.09.2026 — LE FAUX VERT QUE J AI FABRIQUÉ MOI-MÊME. Chercher « ✂ »
+      // dans le texte de la LIGNE attrapait le BOUTON « ✂ am 15. abgezogen »,
+      // qui est là justement tant que la retenue N EST PAS posée : la recette
+      // rendait PASS sur cinq lignes restées « genehmigt » au serveur. Le
+      // statut vit dans sa pastille (.kf-chip.blau), jamais dans un bouton.
+      abgezogen: [...cible.querySelectorAll(".kf-chip")].some((c) => /✂/.test(n(c.innerText)) && !c.closest("button")),
+      pastillen: [...cible.querySelectorAll(".kf-chip")].map((c) => n(c.innerText)).slice(0, 4),
     };
   }, { nom, betrag });
 }
@@ -69,16 +75,25 @@ function cliquerAbziehen(page, nom, betrag) {
 
 /** La question du domaine : « Abzug ... bestätigen ? ». On la confirme. */
 async function confirmer(page) {
-  await warten(700);
-  return page.evaluate(() => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const boites = [...document.querySelectorAll(".frage, .modal, [role=dialog]")];
-    for (const b of boites) {
-      const ok = [...b.querySelectorAll("button")].find((x) => /abzug|bestätig|ja,/i.test(n(x.innerText)) && !/abbrechen|nein/i.test(n(x.innerText)));
-      if (ok) { ok.click(); return { ok: true, texte: n(ok.innerText) }; }
-    }
-    return { ok: false };
-  });
+  // La boîte du domaine est « .modal.frage-box » dans « .modal-bg », et son
+  // bouton de validation est le « button.btn-prim » du pied (Bestaetigen.jsx).
+  // Son libellé est traduit ; sa CLASSE ne l est pas.
+  for (let i = 0; i < 12; i++) {
+    await warten(500);
+    const r = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/s+/g, " ").trim();
+      const boite = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector("[role=dialog] .modal.frage-box");
+      if (!boite) return { da: false };
+      const ok = boite.querySelector("button.btn-prim");
+      if (!ok) return { da: true, ok: false, boutons: [...boite.querySelectorAll("button")].map((b) => n(b.innerText)) };
+      if (ok.disabled) return { da: true, ok: false, grund: "bouton désactivé (champ obligatoire ?)", titre: n((boite.querySelector(".modal-h") || {}).innerText).slice(0, 120) };
+      ok.scrollIntoView({ block: "center" });
+      ok.click();
+      return { da: true, ok: true, texte: n(ok.innerText), titre: n((boite.querySelector(".modal-h") || {}).innerText).slice(0, 120) };
+    });
+    if (r.da) return r;
+  }
+  return { da: false, ok: false, grund: "aucune boîte de confirmation en 6 s" };
 }
 
 export const probe = {
