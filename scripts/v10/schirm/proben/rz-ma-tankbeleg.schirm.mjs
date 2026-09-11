@@ -69,12 +69,23 @@ export const probe = {
         const surAntraege = await cliquerNieme(page, "nav.tabbar", 4);
         if (!surAntraege) { gesteErgebnis(o, g, "BLOCKED", null, "nav.tabbar absent ou sans 5ᵉ bouton — l'écran Mitarbeiter n'est pas celui attendu"); continue; }
         await warten(900);
-        const kfClique = await page.evaluate(() => {
-          const b = [...document.querySelectorAll(".kf-entry")].find((x) => (x.innerText || "").trim().startsWith("⛽"));
-          if (!b) return false;
-          b.scrollIntoView({ block: "center" }); b.click(); return true;
-        });
-        if (!kfClique) { gesteErgebnis(o, g, "BLOCKED", null, "aucune tuile « ⛽ » (Kraftstoff) sur l'écran Anträge du Mitarbeiter"); continue; }
+        // 11.09.2026 — LAUF 2, jour 9 (M01, nr 19) : la tuile s'attend jusqu'à 10 s et,
+        // à défaut, l'écran est mesuré (voir rz-ma-kraftstoff-anfrage, même raison).
+        let kfClique = false;
+        for (let i = 0; i < 20 && !kfClique; i++) {
+          kfClique = await page.evaluate(() => {
+            const b = [...document.querySelectorAll(".kf-entry")].find((x) => (x.innerText || "").trim().startsWith("⛽"));
+            if (!b) return false;
+            b.scrollIntoView({ block: "center" }); b.click(); return true;
+          });
+          if (!kfClique) await warten(500);
+        }
+        if (!kfClique) {
+          const schirm = await page.evaluate(() => ({ text: (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 300), modal: !!document.querySelector(".k2-modal, .modal, [role=dialog]"), kfEntries: document.querySelectorAll(".kf-entry").length }));
+          o.mesure(`geste:${g.id}:schirm_ohne_kachel`, schirm);
+          gesteErgebnis(o, g, "BLOCKED", schirm, `aucune tuile « ⛽ » (Kraftstoff) sur l'écran Anträge du Mitarbeiter en 10 s — l'écran montre : « ${schirm.text.slice(0, 120)} »`);
+          continue;
+        }
         await warten(900);
         // « Meine Anfragen » est le segment par défaut (seg==="liste") — on n'a
         // rien à cliquer de plus, sauf si un essai précédent a laissé « Neue
