@@ -1,0 +1,141 @@
+{
+  "joue_le": "2026-09-11T14:40:28.469Z",
+  "rapport": "VT2609-RZ-kraftstoff-rz-ks-beleg-pruefen.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-ks-beleg-pruefen",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ks-beleg-pruefen",
+      "origine": "VT2609 · famille ks-beleg (Drehbuch, profil kraftstoff) — LeitstandBelege.jsx#BelegPruefung",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|kraftstoff|0 · Beleg nr 12 contrôlé : 500 € : BLOCKED — le Beleg nr 12 n'est pas à l'écran : 1 carte(s) « M11 Sarah Collins · VT2609-B03 Karlsruhe » pour 3 attendue(s) au 2026-10-07 — l'Anfrage n'a pas été déposée ou libérée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|kraftstoff|1 · Beleg nr 27 contrôlé : 300 € : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-10-07|kraftstoff|0:karte_wahl": {
+          "idx": -1,
+          "total": 22,
+          "offen": 0,
+          "parTag": 0,
+          "parBetrag": 0,
+          "texte": null
+        },
+        "geste:2026-10-07|kraftstoff|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "texte": "M11 Sarah Collins 🛠 VT2609-B03 Karlsruhe 26.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 335,00 € Gesendet: 335,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 28.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+            "abgeschlossen": true,
+            "anzahl": 1,
+            "amTag": 0
+          },
+          "grund": "le Beleg nr 12 n'est pas à l'écran : 1 carte(s) « M11 Sarah Collins · VT2609-B03 Karlsruhe » pour 3 attendue(s) au 2026-10-07 — l'Anfrage n'a pas été déposée ou libérée"
+        },
+        "geste:2026-10-07|kraftstoff|1:karte_wahl": {
+          "idx": 1,
+          "total": 22,
+          "offen": 1,
+          "parTag": 0,
+          "parBetrag": 1,
+          "texte": "M07 Kamil Nowak 🛠 VT2609-B07 Kaiserslautern 05.10.2026 06:00 Vorschlag: 97,22 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € 🔍 Prüfung — du entscheidest, welcher Betrag gilt EINGABE MITARBEITER 300,00 € = OCR GELESEN — ⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen: vt2609-tankbeleg-27-1789136446087.png 🛠 VT2609-B07 Kaiserslautern Gesendet: 300,00 € 📎 Beleg 1 ▾ 🎫 vt2609-tankbeleg-27-1789136446087.png — nichts erkannt · ⚠ unsicher: betrag, datum, station, kraf"
+        },
+        "geste:2026-10-07|kraftstoff|1:carte_apres": {
+          "texte": "M07 Kamil Nowak 🛠 VT2609-B07 Kaiserslautern 05.10.2026 06:00 Vorschlag: 97,22 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "abgeschlossen": true,
+          "pruefungEncore": false
+        },
+        "geste:2026-10-07|kraftstoff|1": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "M07 Kamil Nowak 🛠 VT2609-B07 Kaiserslautern 05.10.2026 06:00 Vorschlag: 97,22 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+            "betrag_retenu": "300,00 €",
+            "differenz": "0,00 €",
+            "identifiant_ecran": "Mitarbeiter=M07 Kamil Nowak · Baustelle=VT2609-B07 Kaiserslautern"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T14:23:10.000Z",
+    "perime": true,
+    "relevable": true,
+    "motif": "jeton perime, mais son refresh_token permet de le relever"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

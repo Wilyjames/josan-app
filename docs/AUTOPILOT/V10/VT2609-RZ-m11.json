@@ -1,163 +1,65 @@
 {
-  "joue_le": "2026-09-11T02:44:12.911Z",
+  "joue_le": "2026-09-11T09:04:31.570Z",
   "rapport": "VT2609-RZ-m11.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11 --filtre rz-ma-schicht",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11 --filtre rz-ma-kraftstoff-anfrage",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-ma-schicht",
-      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
       "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
-          "phrase": "écran Mitarbeiter atteint"
+          "phrase": "session Mitarbeiter connectée à l'écran"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|10 · Bestätigung : clic posé"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|10 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmed »)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|10 · Check-in joué (unterwegs oui, vor Ort oui)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|10 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 on the road\",\"on\":false},{\"texte\":\"🟢 on site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|10 · Schicht M11 · VT2609-B03 Karlsruhe · 175 SA W · 08:00-14:08 · Ausgleic : PASS"
+          "phrase": "2026-09-24|einsatzleiter|17 · Kraftstoff-Anfrage nr 9 pour M11, VT2609-B03 Karlsruhe, 300 € · exact : PASS"
         }
       ],
       "mesures": {
-        "ecran_mitarbeiter": {
-          "ok": true
+        "geste:2026-09-24|einsatzleiter|17:schicht_etat": {
+          "trouve": true,
+          "duJour": true,
+          "bestaetigt": true,
+          "texte": "24/09/26 THURSDAY VT2609-B03 Karlsruhe 06:00-18:00 · 175 SA W"
         },
-        "ma_header_nom": "M11 Sarah Collins",
-        "erst_login_ferme": {
-          "present": false
+        "geste:2026-09-24|einsatzleiter|17:adresses": {
+          "avant": [
+            "Bahnhofplatz 1a, 76137 Karlsruhe",
+            "Bahnhofplatz 1a, 76137 Karlsruhe"
+          ],
+          "start_pose": "Bahnhofstraße 1, 76137 Karlsruhe",
+          "ziel_pose": "Bahnhofstraße 1, 76137 Karlsruhe"
         },
-        "geste:2026-10-07|einsatzleiter|10": {
+        "geste:2026-09-24|einsatzleiter|17:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "KA-VT 2603 · Pritsche Karlsruhe 8,2 l/100 km · ⭐ Assigned to you ✓"
+        },
+        "geste:2026-09-24|einsatzleiter|17:recap": "M11 Sarah Collins Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 MS Plan Hours Chat Equipment Requests Profile ‹ Back to requests ⛽ My requests + New request ✓ SHIFT ✓ START ✓ DETOURS ✓ VEHICLE 5 SEND Check everything & send 🛠 SHIFT VT2609-B03 Karlsruhe · Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … and back 🚗 VEHICLE Car · KA-VT 2603 · 8,2 l/100 km 📏 KM ≈ 0 km ESTIMATED AMOUNT 0,00 € 💡 Proposal — will be checked by dispatch 📎 Attach document (optional) ⛽ Send request ‹ Back ⚠ STAGING · TEST",
+        "geste:2026-09-24|einsatzleiter|17:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B03 Karlsruhe SUBMITTED 06:00 Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-09-24|einsatzleiter|17": {
           "statut": "PASS",
           "lu": {
-            "avant": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B03 Karlsruhe",
-              "horaire_lu": "08:00-14:08",
-              "bst_pill": "· pending",
-              "bst_boutons": [
-                "✓ Confirm",
-                "✕ Reject"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 on the road",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 on site",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_bestaetigung": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B03 Karlsruhe",
-              "horaire_lu": "08:00-14:08",
-              "bst_pill": "✓ confirmed",
-              "bst_boutons": [
-                "✕ Reject"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 on the road",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 on site",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_checkin": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B03 Karlsruhe",
-              "horaire_lu": "08:00-14:08",
-              "bst_pill": "✓ confirmed",
-              "bst_boutons": [
-                "✕ Reject"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 on the road",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 on site",
-                  "on": true
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_feierabend": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B03 Karlsruhe",
-              "horaire_lu": "08:00-14:08",
-              "bst_pill": "✓ confirmed",
-              "bst_boutons": [
-                "✕ Reject"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 on the road",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 on site",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": true
-                }
-              ]
-            },
-            "clics": {
-              "bestaetigen": {
-                "ok": true,
-                "texte": "✓ Confirm"
-              },
-              "unterwegs": {
-                "ok": true,
-                "texte": "🚗 on the road"
-              },
-              "vor_ort": {
-                "ok": true,
-                "texte": "🟢 on site"
-              },
-              "feierabend": {
-                "ok": true,
-                "texte": "🏁 feierabend"
-              }
-            }
+            "identifiant_ecran": "Mitarbeiter=M11 Sarah Collins · Baustelle=VT2609-B03 Karlsruhe · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 300,
+            "nr_monde": 9,
+            "fall": "exact",
+            "carte": "🛠 VT2609-B03 Karlsruhe SUBMITTED 06:00 Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €"
           },
           "grund": ""
         }
@@ -167,6 +69,7 @@
     }
   ],
   "verdict": "VERT",
+  "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11",
   "sitzung_schirm": {
@@ -174,7 +77,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 8.1,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -195,7 +98,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T03:36:00.000Z",
+    "echeance": "2026-09-11T09:49:25.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

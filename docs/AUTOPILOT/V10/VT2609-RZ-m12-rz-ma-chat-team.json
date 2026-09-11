@@ -1,0 +1,207 @@
+{
+  "joue_le": "2026-09-11T14:20:50.127Z",
+  "rapport": "VT2609-RZ-m12-rz-ma-chat-team.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12 --filtre rz-ma-chat-team",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-chat-team",
+      "origine": "VT2609 · famille chat-team, pas 1 (Drehbuch, profil mNN) — l'homme écrit au chat de groupe et en privé, joint une pièce, édite et supprime sous 30 min, se voit refuser au-delà",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter sur l'onglet Chat"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|16 · M13 Piotr Zieliński apparaît dans l'équipe du fil (pastilles lues : [\"MP M13 ✉\"])"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · le message de groupe se relit dans le fil (« [VT2609 2026-10-06|mitarbeiter|16] Bonjour equipe, Schicht V… ») — non relu"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · le fil privé s'ouvre avec M13 Piotr Zieliński et le premier message s'y relit"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · la pièce jointe se relit sur la bulle (« [VT2609 2026-10-06|mitarbeiter|16] Photo pour ce chantier. ») — bulle non relue"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · la bulle fraîche offre ✎ et 🗑 (moins de 30 minutes)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · l'édition se relit (texte corrigé + marque « bearbeitet ») — bouton ✎ absent sur la dernière bulle mienne"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · la suppression se relit (« Gelöscht ») — édition non conclue, suppression non tentée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · le message chrono offre encore ✎ juste après l'envoi"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · après rechargement et 35 minutes simulées, ✎/🗑 ont disparu de la bulle chrono (refus lu pendant la tentative : « aucun — voir apres30 »)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|mitarbeiter|16 · M12 écrit au chat d'équipe (B04 06:00-18:00) avec M13 : message de gro : FAIL — groupe envoyé=false relu=false ; prive ouvert=true envoyé=false relu=false ; piece_jointe envoyee=false relue=false visible=false ; edition impossible : bouton ✎ absent sur la dernière bulle mienne ; suppression ok=false relue=false"
+        }
+      ],
+      "mesures": {
+        "chat_team_depart": {
+          "ok": true
+        },
+        "geste:2026-10-06|mitarbeiter|16:cartes": [
+          "VT2609-B04 Saarbrücken ARHIVAT 04.10. · 06:00-18:00 SO · 06:00-18:00 MP M13",
+          "VT2609-B04 Saarbrücken ARHIVAT 03.10. · 06:00-18:00 SA · 06:00-18:00 MP M13",
+          "VT2609-B04 Saarbrücken ARHIVAT 02.10. · 06:00-18:00 FR · 06:00-18:00 Doar tu pe acest șantier.",
+          "VT2609-B04 Saarbrücken ARHIVAT 01.10. · 13:00-19:00 DO · 13:00-19:00 MP M13",
+          "VT2609-B04 Saarbrücken ARHIVAT 28.09. · 06:00-18:02 MO · 06:00-18:02 Doar tu pe acest șantier.",
+          "VT2609-B04 Saarbrücken ARHIVAT 27.09. · 06:00-18:00 SO · 06:00-18:00 MP M13",
+          "VT2609-B04 Saarbrücken ARHIVAT 26.09. · 06:00-18:00 SA · 06:00-18:00 MP M13",
+          "VT2609-B04 Saarbrücken ARHIVAT 25.09. · 13:00-19:00 FR · 13:00-19:00 MP M13",
+          "VT2609-B04 Saarbrücken ARHIVAT 24.09. · 06:00-18:00 DO · 06:00-18:00 MP M13"
+        ],
+        "geste:2026-10-06|mitarbeiter|16:titre_groupe": "VT2609-B04 Saarbrücken",
+        "geste:2026-10-06|mitarbeiter|16:pastilles_equipe": [
+          "MP M13 ✉"
+        ],
+        "geste:2026-10-06|mitarbeiter|16:titre_prive": {
+          "clic_pille": true,
+          "titrePrive": "M13 Piotr Zieliński",
+          "attendu": "M13 Piotr Zieliński",
+          "ouvreDirect": true
+        },
+        "geste:2026-10-06|mitarbeiter|16:avant_edition": null,
+        "geste:2026-10-06|mitarbeiter|16:avant_30min": null,
+        "geste:2026-10-06|mitarbeiter|16:refus_tardif_texte": {
+          "refusTexte": null,
+          "refusTimeout": false
+        },
+        "geste:2026-10-06|mitarbeiter|16:apres_30min": {
+          "d2ok": true,
+          "apres30": null
+        },
+        "geste:2026-10-06|mitarbeiter|16": {
+          "statut": "FAIL",
+          "lu": {
+            "groupe": {
+              "titreGroupe": "VT2609-B04 Saarbrücken",
+              "posteGroupe": false,
+              "luGroupe": null
+            },
+            "prive": {
+              "titrePrive": "M13 Piotr Zieliński",
+              "posteInitial": false,
+              "luInitial": null
+            },
+            "piece_jointe": {
+              "annexeVisible": false,
+              "bulle": null
+            },
+            "edition": {
+              "avantBoutons": null,
+              "apresEdit": null
+            },
+            "suppression": {
+              "supp": {
+                "ok": false,
+                "grund": "édition non conclue, suppression non tentée"
+              }
+            },
+            "refus_30min": {
+              "refusTexte": null,
+              "refusTimeout": false,
+              "boutonsDisparus": false,
+              "apres30": null
+            }
+          },
+          "grund": "groupe envoyé=false relu=false ; prive ouvert=true envoyé=false relu=false ; piece_jointe envoyee=false relue=false visible=false ; edition impossible : bouton ✎ absent sur la dernière bulle mienne ; suppression ok=false relue=false"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        },
+        {
+          "zeile": "[realtime] chat:b_28-09-04-10-26_b51 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        },
+        {
+          "zeile": "[realtime] chat:d_b_28-09-04-10-26_b51_m12-ioana-dumitru__m13-piotr-zielinski : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have  @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Bună dimineața, M12 👋 · M12 Ioana Dumitru"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T15:19:08.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

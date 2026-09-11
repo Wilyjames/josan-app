@@ -1,14 +1,14 @@
 {
-  "joue_le": "2026-09-11T06:54:23.189Z",
+  "joue_le": "2026-09-11T09:05:07.136Z",
   "rapport": "VT2609-RZ-m01.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-ma-tankbeleg",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-ma-kraftstoff-anfrage",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-ma-tankbeleg",
-      "origine": "VT2609 · famille ma-tankbeleg (Drehbuch, profil mNN) — MeineAnfragen.jsx#BelegUpload",
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
       "verdict": "VERT",
       "assertions": [
         {
@@ -17,25 +17,49 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-02|mitarbeiter|13 · M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 € : PASS"
+          "phrase": "2026-09-24|einsatzleiter|19 · Kraftstoff-Anfrage nr 17 pour M01, VT2609-B05 Darmstadt, 200 € · exact : PASS"
         }
       ],
       "mesures": {
-        "geste:2026-10-02|mitarbeiter|13:carte": {
-          "idx": 0,
-          "total": 3,
-          "texte": "🛠 VT2609-B05 Darmstadt ANGENOMMEN 🧾 TANKBELEG FEHLT 01.10.2026 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64372 Ober-Ramstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 23,8 km ⇄ Vorschlag: 4,66 € ✓ Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Tankbeleg fehlt — bitte Foto + Betrag einreichen 📷 Beleg oder PDF hinzufügen FÜR WELCHE BAUSTELLE(N) WAR DIESE TANKFÜLLUNG? VT2609-B05 Darmstadt"
+        "geste:2026-09-24|einsatzleiter|19:schicht_etat": {
+          "trouve": true,
+          "duJour": true,
+          "bestaetigt": true,
+          "texte": "24.09.26 DONNERSTAG VT2609-B05 Darmstadt 06:00-18:00 · 100 SI"
         },
-        "geste:2026-10-02|mitarbeiter|13:carte_apres": {
-          "apres": "🛠 VT2609-B05 Darmstadt BELEG ERHALTEN 01.10.2026 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64372 Ober-Ramstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 23,8 km ⇄ Vorschlag: 4,66 € ✓ Freigegeben: 200,00 € Gesendet: 200,00 € 💬 Nachrichten zum Tankbeleg (0) ▾ 🧾 Beleg: 200,00 €📎 1➕ Beleg nachreichen",
-          "formulaireParti": true
+        "geste:2026-09-24|einsatzleiter|19:adresses": {
+          "avant": [
+            "Rheinstr. 5, 64293 Darmstadt",
+            "Am Hauptbahnhof 20, 64293 Darmstadt"
+          ],
+          "start_pose": "Bahnhofstraße 1, 64293 Darmstadt",
+          "ziel_pose": "Bahnhofstraße 1, 64293 Darmstadt"
         },
-        "geste:2026-10-02|mitarbeiter|13": {
+        "geste:2026-09-24|einsatzleiter|19:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "DA-VT 2605 · Transporter Darmstadt 9,8 l/100 km · ⭐ Dir zugeordnet ✓"
+        },
+        "geste:2026-09-24|einsatzleiter|19:recap": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 MJ Plan Stunden Chat Material Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden 🛠 SCHICHT VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚗 ",
+        "geste:2026-09-24|einsatzleiter|19:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-09-24|einsatzleiter|19": {
           "statut": "PASS",
           "lu": {
-            "carte": "🛠 VT2609-B05 Darmstadt BELEG ERHALTEN 01.10.2026 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64372 Ober-Ramstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 23,8 km ⇄ Vorschlag: 4,66 € ✓ Freigegeben: 200,00 € Gesendet: 200,00 € 💬 Nachrichten zum Tankbeleg (0) ▾ 🧾 Beleg: 200,00 €📎 1➕ Beleg nachreichen",
-            "beleg": "200,00 €",
-            "identifiant_ecran": "Mitarbeiter=M01 Jonas Weber · Baustelle=VT2609-B05 Darmstadt"
+            "identifiant_ecran": "Mitarbeiter=M01 Jonas Weber · Baustelle=VT2609-B05 Darmstadt · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 200,
+            "nr_monde": 17,
+            "fall": "exact",
+            "carte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 €"
           },
           "grund": ""
         }
@@ -45,6 +69,7 @@
     }
   ],
   "verdict": "VERT",
+  "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
   "sitzung_schirm": {
@@ -52,7 +77,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1.2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -61,7 +86,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "M · Guten Morgen, M01 👋 · M01 Jonas Weber"
+      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -73,7 +98,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T07:09:05.000Z",
+    "echeance": "2026-09-11T09:28:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

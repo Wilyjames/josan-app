@@ -1,0 +1,170 @@
+{
+  "joue_le": "2026-09-11T09:23:36.265Z",
+  "rapport": "VT2609-RZ-essai-chat-kollege-2509.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-m14 --filtre rz-ma-chat-kollege",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-chat-kollege",
+      "origine": "VT2609 · famille chat-team, pas 2 (Drehbuch, profil mNN — le coéquipier) — relit le message de groupe et y répond, relit le message privé, la pièce jointe et le retrait, chacun sous SA propre session Chrome",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter (collègue) sur l'onglet Chat"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · M14 Stefan Huber relit, dans SA session, le message de groupe de M07 Kamil Nowak (« [VT2609 2026-09-25|mitarbeiter|24] … »)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|mitarbeiter|24 · la réponse du collègue se relit dans le fil de groupe"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · le fil privé ouvert par M07 Kamil Nowak apparaît chez le collègue (pastilles vues : [\"MK M07 ✉\",\"MB M15 ✉\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · le collègue relit le premier message privé (« relu par lui »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · le collègue relit la pièce jointe dans le fil privé"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · le collègue relit « Gelöscht » sur le message retiré par l'homme — le retrait n'est pas qu'une vue locale chez l'auteur"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|mitarbeiter|24 · M07 écrit au chat d'équipe (B06 13:00-19:00) avec M14 : message de gro : FAIL — groupe lu=true reponse_postee=true reponse_relue=false ; prive ouvert=true initial_lu=true annexe_visible=true retrait_lu=true"
+        }
+      ],
+      "mesures": {
+        "chat_kollege_depart": {
+          "ok": true
+        },
+        "geste:2026-09-25|mitarbeiter|24:groupe_lu": {
+          "mine": false,
+          "texte": "[VT2609 2026-09-25|mitarbeiter|24] Bonjour equipe, Schicht VT2609-B06 Nürnberg 13:00-19:00. Merci de confirmer.",
+          "geloescht": false,
+          "aPieceJointe": false
+        },
+        "geste:2026-09-25|mitarbeiter|24:pastilles_vues_par_collegue": [
+          "MK M07 ✉",
+          "MB M15 ✉"
+        ],
+        "geste:2026-09-25|mitarbeiter|24": {
+          "statut": "FAIL",
+          "lu": {
+            "groupe": {
+              "luGroupe": {
+                "mine": false,
+                "texte": "[VT2609 2026-09-25|mitarbeiter|24] Bonjour equipe, Schicht VT2609-B06 Nürnberg 13:00-19:00. Merci de confirmer.",
+                "geloescht": false,
+                "aPieceJointe": false
+              },
+              "posteReponse": true,
+              "luReponse": null
+            },
+            "prive": {
+              "pills": [
+                "MK M07 ✉",
+                "MB M15 ✉"
+              ],
+              "cible": "MK M07 ✉",
+              "luInitial": {
+                "mine": false,
+                "texte": "[VT2609 2026-09-25|mitarbeiter|24] Message prive : on se retrouve au meme point ?",
+                "geloescht": false,
+                "aPieceJointe": false
+              },
+              "annexeVisible": true,
+              "luRetrait": {
+                "mine": false,
+                "texte": "Gelöscht",
+                "geloescht": true,
+                "aPieceJointe": false
+              }
+            }
+          },
+          "grund": "groupe lu=true reponse_postee=true reponse_relue=false ; prive ouvert=true initial_lu=true annexe_visible=true retrait_lu=true"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        },
+        {
+          "zeile": "[realtime] chat:b_21-09-27-09-26_b16 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m14",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Guten Morgen, M14 👋 · M14 Stefan Huber"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:55:18.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m14\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

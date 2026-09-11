@@ -1,15 +1,15 @@
 {
-  "joue_le": "2026-09-10T22:45:30.379Z",
+  "joue_le": "2026-09-11T09:05:40.890Z",
   "rapport": "VT2609-RZ-chefin.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-gf-antrag",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-gf-vorschuss",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-gf-antrag",
-      "origine": "VT2609 · famille gf-antrag (Drehbuch, profil chefin) — décision genehmigt",
-      "verdict": "VERT",
+      "nom": "rz-gf-vorschuss",
+      "origine": "VT2609 · famille gf-vorschuss (Drehbuch, profil chefin) — décision genehmigt",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -21,15 +21,11 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-06|gf|0 · Urlaubsantrag de M03 : décision genehmigt : PASS"
+          "phrase": "2026-09-24|gf|0 · Vorschuss de M01 (300 €) genehmigt : PASS"
         },
         {
-          "ok": true,
-          "phrase": "2026-10-06|gf|1 · Urlaubsantrag de M04 : décision genehmigt : PASS"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-06|gf|2 · Urlaubsantrag de M05 : décision genehmigt : PASS"
+          "ok": false,
+          "phrase": "2026-09-24|gf|1 · Vorschuss de M14 (400 €) genehmigt : FAIL — l'écran ne relit pas le statut « genehmigt » pour M14 Stefan Huber · 400,00 €"
         }
       ],
       "mesures": {
@@ -38,42 +34,31 @@
           "imGruppe": 6,
           "imMenu": 60
         },
-        "geste:2026-10-06|gf|0": {
+        "geste:2026-09-24|gf|0": {
           "statut": "PASS",
           "lu": {
             "gefunden": true,
-            "texte": "🏖 M03 Camille Perrin · Urlaub / Abwesenheit Urlaub 6.10.2026 · 2026-10-06 → 2026-10-06 GENEHMIGT → ablehnen → stornieren → offen",
-            "entschieden": true,
-            "pillText": "GENEHMIGT"
+            "texte": "💶 Vorschuss — M01 Jonas Weber 300,00 € GENEHMIGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 24.09.26 EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT GRUND (PFLICHT) ↩ Entscheidung zurücknehmen",
+            "statusChip": "GENEHMIGT"
           },
           "grund": ""
         },
-        "geste:2026-10-06|gf|1": {
-          "statut": "PASS",
+        "geste:2026-09-24|gf|1": {
+          "statut": "FAIL",
           "lu": {
             "gefunden": true,
-            "texte": "🏖 M04 Oliver Grant · Urlaub / Abwesenheit Urlaub 6.10.2026 · 2026-10-06 → 2026-10-06 GENEHMIGT → ablehnen → stornieren → offen",
-            "entschieden": true,
-            "pillText": "GENEHMIGT"
+            "texte": "💶 Vorschuss — M14 Stefan Huber 400,00 € BEANTRAGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 24.09.26 EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT NOTIZ (DOKUMENTATION) 👁 In Prüfung nehmen ✓ Genehmigen ✕ Ablehnen",
+            "statusChip": "BEANTRAGT"
           },
-          "grund": ""
-        },
-        "geste:2026-10-06|gf|2": {
-          "statut": "PASS",
-          "lu": {
-            "gefunden": true,
-            "texte": "🏖 M05 Lukas Brandt · Urlaub / Abwesenheit Urlaub 6.10.2026 · 2026-10-06 → 2026-10-06 GENEHMIGT → ablehnen → stornieren → offen",
-            "entschieden": true,
-            "pillText": "GENEHMIGT"
-          },
-          "grund": ""
+          "grund": "l'écran ne relit pas le statut « genehmigt » pour M14 Stefan Huber · 400,00 €"
         }
       },
       "console_erreurs": [],
       "ladungen": 1
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
+  "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
   "sitzung_schirm": {
@@ -81,7 +66,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 2.3,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -102,7 +87,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-10T23:13:56.000Z",
+    "echeance": "2026-09-11T10:05:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

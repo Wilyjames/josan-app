@@ -1,0 +1,113 @@
+{
+  "joue_le": "2026-09-11T11:40:22.700Z",
+  "rapport": "VT2609-RZ-m04-rz-ma-chat-team.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04 --filtre rz-ma-chat-team",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-chat-team",
+      "origine": "VT2609 · famille chat-team, pas 1 (Drehbuch, profil mNN) — l'homme écrit au chat de groupe et en privé, joint une pièce, édite et supprime sous 30 min, se voit refuser au-delà",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter sur l'onglet Chat"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|mitarbeiter|21 · M05 Lukas Brandt apparaît dans l'équipe du fil (pastilles lues : [])"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|mitarbeiter|21 · M04 écrit au chat d'équipe (B07 06:00-18:00) avec M05 : message de gro : BLOCKED — le coéquipier M05 Lukas Brandt n'apparaît pas dans .chat-team-liste — le Kasten de ce jour ne porte peut-être pas encore cette équipe"
+        }
+      ],
+      "mesures": {
+        "chat_team_depart": {
+          "ok": true
+        },
+        "geste:2026-09-30|mitarbeiter|21:cartes": [
+          "VT2609-B07 Kaiserslautern ACTIVE 30.09. · 06:00-18:00 MI · 06:00-18:00 ML M05 MK M07",
+          "VT2609-B07 Kaiserslautern ARCHIVED 29.09. · 06:00-17:55 DI · 06:00-17:55 Only you on this construction site.",
+          "VT2609-B07 Kaiserslautern ARCHIVED 28.09. · 06:00-18:00 MO · 06:00-18:00 Only you on this construction site.",
+          "VT2609-B01 Frankfurt ARCHIVED 27.09. · 06:00-18:00 SO · 06:00-18:00 MJ M01 MC M03",
+          "VT2609-B01 Frankfurt ARCHIVED 26.09. · 06:00-18:04 SA · 06:00-18:04 Only you on this construction site.",
+          "VT2609-B01 Frankfurt ARCHIVED 25.09. · 13:00-19:00 FR · 13:00-19:00 Only you on this construction site.",
+          "VT2609-B01 Frankfurt ARCHIVED 24.09. · 06:00-18:00 DO · 06:00-18:00 MC M03"
+        ],
+        "geste:2026-09-30|mitarbeiter|21:titre_groupe": null,
+        "geste:2026-09-30|mitarbeiter|21:pastilles_equipe": [],
+        "geste:2026-09-30|mitarbeiter|21": {
+          "statut": "BLOCKED",
+          "lu": {
+            "titreGroupe": null,
+            "pills": []
+          },
+          "grund": "le coéquipier M05 Lukas Brandt n'apparaît pas dans .chat-team-liste — le Kasten de ce jour ne porte peut-être pas encore cette équipe"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Good morning, M04 👋 · M04 Oliver Grant"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T12:39:58.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,163 +1,65 @@
 {
-  "joue_le": "2026-09-11T02:42:47.266Z",
+  "joue_le": "2026-09-11T09:04:04.542Z",
   "rapport": "VT2609-RZ-m03.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03 --filtre rz-ma-schicht",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03 --filtre rz-ma-kraftstoff-anfrage",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-ma-schicht",
-      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
       "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
-          "phrase": "écran Mitarbeiter atteint"
+          "phrase": "session Mitarbeiter connectée à l'écran"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|2 · Bestätigung : clic posé"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|2 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmé »)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|2 · Check-in joué (unterwegs oui, vor Ort oui)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|2 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 en route\",\"on\":false},{\"texte\":\"🟢 sur place\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|2 · Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 08:00-17:16 · Ausgleich  : PASS"
+          "phrase": "2026-09-24|einsatzleiter|15 · Kraftstoff-Anfrage nr 1 pour M03, VT2609-B01 Frankfurt, 300 € · Beleg  : PASS"
         }
       ],
       "mesures": {
-        "ecran_mitarbeiter": {
-          "ok": true
+        "geste:2026-09-24|einsatzleiter|15:schicht_etat": {
+          "trouve": true,
+          "duJour": true,
+          "bestaetigt": true,
+          "texte": "24/09/26 JEUDI VT2609-B01 Frankfurt 06:00-18:00 · 150 SA"
         },
-        "ma_header_nom": "M03 Camille Perrin",
-        "erst_login_ferme": {
-          "present": false
+        "geste:2026-09-24|einsatzleiter|15:adresses": {
+          "avant": [
+            "Im Hauptbahnhof, 60329 Frankfurt",
+            "Im Hauptbahnhof, 60329 Frankfurt"
+          ],
+          "start_pose": "Bahnhofstraße 1, 60329 Frankfurt",
+          "ziel_pose": "Bahnhofstraße 1, 60329 Frankfurt"
         },
-        "geste:2026-10-07|einsatzleiter|2": {
+        "geste:2026-09-24|einsatzleiter|15:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "F-VT 2601 · Transporter Frankfurt 9,5 l/100 km · ⭐ Attribué à toi ✓"
+        },
+        "geste:2026-09-24|einsatzleiter|15:recap": "M03 Camille Perrin Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 MC Planning Heures Chat Matériel Demandes Profil ‹ Retour aux demandes ⛽ Mes demandes + Nouvelle demande ✓ MISSION ✓ DÉPART ✓ DÉTOURS ✓ VÉHICULE 5 ENVOYER Tout vérifier & envoyer 🛠 MISSION VT2609-B01 Frankfurt · Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … et retour 🚗 VÉHICULE Bus · F-VT 2601 · 9,5 l/100 km 📏KM ≈ 0 km MONTANT ESTIMÉ 0,00 € 💡 Proposition — sera vérifiée par le dispatching 📎 Joindre un document (optionnel) ⛽ Envoyer la demand",
+        "geste:2026-09-24|einsatzleiter|15:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B01 Frankfurt SOUMIS 06:00 Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ≈ 0 km ⇄ Proposition: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-09-24|einsatzleiter|15": {
           "statut": "PASS",
           "lu": {
-            "avant": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "08:00-17:16",
-              "bst_pill": "· en attente",
-              "bst_boutons": [
-                "✓ Confirmer",
-                "✕ Refuser"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 en route",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 sur place",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_bestaetigung": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "08:00-17:16",
-              "bst_pill": "✓ confirmé",
-              "bst_boutons": [
-                "✕ Refuser"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 en route",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 sur place",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_checkin": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "08:00-17:16",
-              "bst_pill": "✓ confirmé",
-              "bst_boutons": [
-                "✕ Refuser"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 en route",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 sur place",
-                  "on": true
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_feierabend": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B01 Frankfurt",
-              "horaire_lu": "08:00-17:16",
-              "bst_pill": "✓ confirmé",
-              "bst_boutons": [
-                "✕ Refuser"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 en route",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 sur place",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": true
-                }
-              ]
-            },
-            "clics": {
-              "bestaetigen": {
-                "ok": true,
-                "texte": "✓ Confirmer"
-              },
-              "unterwegs": {
-                "ok": true,
-                "texte": "🚗 en route"
-              },
-              "vor_ort": {
-                "ok": true,
-                "texte": "🟢 sur place"
-              },
-              "feierabend": {
-                "ok": true,
-                "texte": "🏁 feierabend"
-              }
-            }
+            "identifiant_ecran": "Mitarbeiter=M03 Camille Perrin · Baustelle=VT2609-B01 Frankfurt · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 300,
+            "nr_monde": 1,
+            "fall": "Beleg inférieur, dette → Lohnabzug",
+            "carte": "🛠 VT2609-B01 Frankfurt SOUMIS 06:00 Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ≈ 0 km ⇄ Proposition: 0,00 €"
           },
           "grund": ""
         }
@@ -167,6 +69,7 @@
     }
   ],
   "verdict": "VERT",
+  "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03",
   "sitzung_schirm": {
@@ -174,7 +77,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -195,7 +98,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T03:42:47.000Z",
+    "echeance": "2026-09-11T09:34:23.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

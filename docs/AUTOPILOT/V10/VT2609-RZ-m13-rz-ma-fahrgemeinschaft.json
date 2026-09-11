@@ -1,0 +1,98 @@
+{
+  "joue_le": "2026-09-11T13:11:40.097Z",
+  "rapport": "VT2609-RZ-m13-rz-ma-fahrgemeinschaft.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m13 --filtre rz-ma-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-fahrgemeinschaft",
+      "origine": "VT2609 · famille fg-team, pas du Mitarbeiter (App.jsx MaFahrgemeinschaftPanel)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|fahrgemeinschaft|2 · Fahrgemeinschaft VT2609-B04 Saarbrücken · 13:00 · Fahrer M13 (SB-VT 26 : BLOCKED — l'écran de M13 ne porte aucune Fahrgemeinschaft « VT2609-B04 Saarbrücken · 2026-10-01 » — elle n'a pas été confirmée par le profil fahrgemeinschaft (premier pas de la famille fg-team) ; cartes lues : 🚗 SB-VT 2604 · Kombi Saarbrücken | 🏠 VT2609-U03 Saarbrücken"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-01|fahrgemeinschaft|2": {
+          "statut": "BLOCKED",
+          "lu": {
+            "gefunden": false,
+            "titel": [
+              "🚗 SB-VT 2604 · Kombi Saarbrücken",
+              "🏠 VT2609-U03 Saarbrücken"
+            ]
+          },
+          "grund": "l'écran de M13 ne porte aucune Fahrgemeinschaft « VT2609-B04 Saarbrücken · 2026-10-01 » — elle n'a pas été confirmée par le profil fahrgemeinschaft (premier pas de la famille fg-team) ; cartes lues : 🚗 SB-VT 2604 · Kombi Saarbrücken | 🏠 VT2609-U03 Saarbrücken"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m13",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Dzień dobry, M13 👋 · M13 Piotr Zieliński"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T14:11:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m13\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

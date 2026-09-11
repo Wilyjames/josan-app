@@ -1,15 +1,15 @@
 {
-  "joue_le": "2026-09-11T08:04:45.642Z",
+  "joue_le": "2026-09-11T09:05:40.890Z",
   "rapport": "VT2609-RZ-lohn.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-lohn-lohnabzug-bestaetigen",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-lohn-buero",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-lohn-lohnabzug-bestaetigen",
-      "origine": "VT2609 · famille ks-lohnabzug, pas 2/2 (Drehbuch, profil lohn) — LohnabzuegeTab.jsx#AbzugZeile, section KRAFTSTOFF-ABZÜGE",
-      "verdict": "ROUGE",
+      "nom": "rz-lohn-buero",
+      "origine": "VT2609 · famille lohn-buero (Drehbuch, profil lohn) — Bloc 15 : Bürotag saisi puis contrôlé (BueroTab.jsx)",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -21,11 +21,15 @@
         },
         {
           "ok": true,
-          "phrase": "onglet « Abzüge » cliqué sur l'écran Lohn (automatisch)"
+          "phrase": "onglet « Büro » cliqué sur l'écran Lohn (automatisch)"
         },
         {
-          "ok": false,
-          "phrase": "2026-10-01|kraftstoff|3 · Lohnabzug proposé pour M02 : 30 € ; le Lohn confirme : BLOCKED — aucune ligne Kraftstoff-Abzüge pour M02 Emre Kaya — la chaîne Kraftstoff (Anfrage → Freigabe → Beleg → Lohnabzug proposé) n'a pas encore atteint cette étape"
+          "ok": true,
+          "phrase": "2026-09-24|lohn|0 · Bürotag M05 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|lohn|1 · Bürotag M10 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15) : PASS"
         }
       ],
       "mesures": {
@@ -34,18 +38,176 @@
           "imGruppe": 4,
           "imMenu": 19
         },
-        "avant_2026-10-01|kraftstoff|3": [],
-        "geste:2026-10-01|kraftstoff|3": {
-          "statut": "BLOCKED",
-          "lu": [],
-          "grund": "aucune ligne Kraftstoff-Abzüge pour M02 Emre Kaya — la chaîne Kraftstoff (Anfrage → Freigabe → Beleg → Lohnabzug proposé) n'a pas encore atteint cette étape"
+        "champ_mitarbeiter_2026-09-24|lohn|0": {
+          "ok": true,
+          "texte": "M05 Lukas Brandt"
+        },
+        "champ_datum_2026-09-24|lohn|0": {
+          "ok": true
+        },
+        "avant_clic_2026-09-24|lohn|0": {
+          "ok": true,
+          "maId": "m05",
+          "datum": "2026-09-24",
+          "texteInputs": [
+            "08:00",
+            "12:00",
+            "",
+            "VT2609"
+          ]
+        },
+        "clic_erfassen_2026-09-24|lohn|0": {
+          "ok": true
+        },
+        "toasts_erfassen_2026-09-24|lohn|0": [],
+        "apres_saisie_2026-09-24|lohn|0": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M05 Lukas Brandt",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "Validieren",
+                "✎ Korrigieren×"
+              ],
+              "valide": false,
+              "chipTexte": null,
+              "aBoutonValider": true
+            }
+          ]
+        },
+        "clic_validieren_2026-09-24|lohn|0": {
+          "ok": true
+        },
+        "apres_controle_2026-09-24|lohn|0": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M05 Lukas Brandt",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "valide": true,
+              "chipTexte": "✓ LOHNBÜRO",
+              "aBoutonValider": false
+            }
+          ]
+        },
+        "geste:2026-09-24|lohn|0": {
+          "statut": "PASS",
+          "lu": {
+            "ligne": [
+              "2026-09-24",
+              "M05 Lukas Brandt",
+              "4",
+              "VT2609",
+              "Lohnbüro",
+              "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+              "✎ Korrigieren×"
+            ],
+            "controle": "✓ LOHNBÜRO"
+          },
+          "grund": ""
+        },
+        "champ_mitarbeiter_2026-09-24|lohn|1": {
+          "ok": true,
+          "texte": "M10 Tobias Reim"
+        },
+        "champ_datum_2026-09-24|lohn|1": {
+          "ok": true
+        },
+        "avant_clic_2026-09-24|lohn|1": {
+          "ok": true,
+          "maId": "m10",
+          "datum": "2026-09-24",
+          "texteInputs": [
+            "08:00",
+            "12:00",
+            "",
+            "VT2609"
+          ]
+        },
+        "clic_erfassen_2026-09-24|lohn|1": {
+          "ok": true
+        },
+        "toasts_erfassen_2026-09-24|lohn|1": [
+          "Validiert ✓"
+        ],
+        "apres_saisie_2026-09-24|lohn|1": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M10 Tobias Reim",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "Validieren",
+                "✎ Korrigieren×"
+              ],
+              "valide": false,
+              "chipTexte": null,
+              "aBoutonValider": true
+            }
+          ]
+        },
+        "clic_validieren_2026-09-24|lohn|1": {
+          "ok": true
+        },
+        "apres_controle_2026-09-24|lohn|1": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M10 Tobias Reim",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "valide": true,
+              "chipTexte": "✓ LOHNBÜRO",
+              "aBoutonValider": false
+            }
+          ]
+        },
+        "geste:2026-09-24|lohn|1": {
+          "statut": "PASS",
+          "lu": {
+            "ligne": [
+              "2026-09-24",
+              "M10 Tobias Reim",
+              "4",
+              "VT2609",
+              "Lohnbüro",
+              "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+              "✎ Korrigieren×"
+            ],
+            "controle": "✓ LOHNBÜRO"
+          },
+          "grund": ""
         }
       },
       "console_erreurs": [],
       "ladungen": 1
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
@@ -54,7 +216,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.3,
+    "sekunden": 2.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -63,7 +225,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · ?"
+      "titel": "? · Guten Morgen 👋 · JOSAN"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -75,7 +237,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T08:14:07.000Z",
+    "echeance": "2026-09-11T10:05:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

@@ -1,14 +1,14 @@
 {
-  "joue_le": "2026-09-10T22:49:53.618Z",
+  "joue_le": "2026-09-11T09:06:08.370Z",
   "rapport": "VT2609-RZ-material.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-mat-rueckgabe-annehmen",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-mat-ausgabe-qr",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-mat-rueckgabe-annehmen",
-      "origine": "VT2609 · famille ma-rueckgabe, second pas (Drehbuch, profil material) — le Material accepte la Rückgabe en Prüfung",
+      "nom": "rz-mat-ausgabe-qr",
+      "origine": "VT2609 · mission caméra — Ausgabe du Material par scan RÉEL du QR (caméra factice Chrome + BarcodeDetector polyfillé par jsQR, JOSAN_V10_KAMERA)",
       "verdict": "ROUGE",
       "assertions": [
         {
@@ -25,19 +25,31 @@
         },
         {
           "ok": true,
-          "phrase": "onglet « Prüfung » ouvert"
+          "phrase": "2026-09-24|material|0 · Ausgabe par QR : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, de : PASS"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|mitarbeiter|0 · M11 rend 1 × VT2609 Werkzeugkoffer (B03), intact, photo ; le Material  : PASS"
+          "phrase": "2026-09-24|material|1 · Ausgabe par QR : 3 × VT2609 Signalmittel → VT2609-B01 Frankfurt, desti : PASS"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|mitarbeiter|1 · M02 rend 2 × VT2609 Absperrmaterial (B05), intact, photo ; le Material : PASS"
+          "phrase": "2026-09-24|material|2 · Ausgabe par QR : 1 × VT2609 BE-Set → VT2609-B02 Mannheim, destinataire : PASS"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|mitarbeiter|2 · M10 rend 2 × VT2609 Signalmittel (B07), intact, photo ; le Material ac : PASS"
+          "phrase": "2026-09-24|material|3 · Ausgabe par QR : 1 × VT2609 ATWS-Set → VT2609-B03 Karlsruhe, destinata : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|4 · Ausgabe par QR : 4 × VT2609 Funkgerät → VT2609-B04 Saarbrücken, destin : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|5 · Ausgabe par QR : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, destina : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|6 · Ausgabe par QR : 1 × VT2609 Werkzeugkoffer → VT2609-B06 Nürnberg, dest : PASS"
         }
       ],
       "mesures": {
@@ -47,28 +59,46 @@
           "imGruppe": 7,
           "imMenu": 12
         },
-        "geste:2026-10-07|mitarbeiter|0": {
+        "camera:2026-09-24|material|0:mouvements": 1,
+        "geste:2026-09-24|material|0": {
           "statut": "PASS",
-          "lu": {
-            "texte": "📦 VT2609 Werkzeugkoffer FREIGEGEBEN 1 Stück 👤 M11 Sarah Collins 🚧 VT2609-B03 Karlsruhe ✅ p-rolle-material@josan-test.invalid ↩ Entscheidung ändern",
-            "chip": "freigegeben"
-          },
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Absperrmaterial · 3 · VT2609-B01 Frankfurt · M03 Camille Perrin · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
           "grund": ""
         },
-        "geste:2026-10-07|mitarbeiter|1": {
+        "camera:2026-09-24|material|1:mouvements": 1,
+        "geste:2026-09-24|material|1": {
           "statut": "PASS",
-          "lu": {
-            "texte": "📦 VT2609 Absperrmaterial FREIGEGEBEN 2 Paket 👤 M02 Emre Kaya 🚧 VT2609-B05 Darmstadt ✅ p-rolle-material@josan-test.invalid ↩ Entscheidung ändern",
-            "chip": "freigegeben"
-          },
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Signalmittel · 3 · VT2609-B01 Frankfurt · M03 Camille Perrin · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
           "grund": ""
         },
-        "geste:2026-10-07|mitarbeiter|2": {
+        "camera:2026-09-24|material|2:mouvements": 1,
+        "geste:2026-09-24|material|2": {
           "statut": "PASS",
-          "lu": {
-            "texte": "📦 VT2609 Signalmittel FREIGEGEBEN 2 Satz 👤 M10 Tobias Reim 🚧 VT2609-B07 Kaiserslautern ✅ p-rolle-material@josan-test.invalid ↩ Entscheidung ändern",
-            "chip": "freigegeben"
-          },
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 BE-Set · 1 · VT2609-B02 Mannheim · M06 Andrei Popescu · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|3:mouvements": 1,
+        "geste:2026-09-24|material|3": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 ATWS-Set · 1 · VT2609-B03 Karlsruhe · M11 Sarah Collins · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|4:mouvements": 1,
+        "geste:2026-09-24|material|4": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Funkgerät · 4 · VT2609-B04 Saarbrücken · M13 Piotr Zieliński · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|5:mouvements": 1,
+        "geste:2026-09-24|material|5": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Warnmittel · 4 · VT2609-B05 Darmstadt · M02 Emre Kaya · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|6:mouvements": 1,
+        "geste:2026-09-24|material|6": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Werkzeugkoffer · 1 · VT2609-B06 Nürnberg · M14 Stefan Huber · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
           "grund": ""
         }
       },
@@ -77,6 +107,10 @@
     }
   ],
   "verdict": "ROUGE",
+  "kamera": {
+    "datei": "C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\kamera-material-1789117567801.y4m",
+    "effektiv": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material\\josan-v10-kamera.y4m"
+  },
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material",
   "sitzung_schirm": {
@@ -84,7 +118,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -105,7 +139,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-10T23:45:14.000Z",
+    "echeance": "2026-09-11T09:31:48.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

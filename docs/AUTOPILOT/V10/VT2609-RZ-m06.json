@@ -1,162 +1,98 @@
 {
-  "joue_le": "2026-09-11T02:43:16.563Z",
+  "joue_le": "2026-09-11T09:00:54.004Z",
   "rapport": "VT2609-RZ-m06.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06 --filtre rz-ma-schicht",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-ma-schicht",
-      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "nom": "rz-ma-fahrgemeinschaft",
+      "origine": "VT2609 · famille fg-team, pas du Mitarbeiter (App.jsx MaFahrgemeinschaftPanel)",
       "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
-          "phrase": "écran Mitarbeiter atteint"
+          "phrase": "session Mitarbeiter connectée"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|5 · Bestätigung : clic posé"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|5 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmat »)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|5 · Check-in joué (unterwegs oui, vor Ort oui)"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|5 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 pe drum\",\"on\":false},{\"texte\":\"🟢 pe site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|5 · Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-14:54 · Ausgleich  : PASS"
+          "phrase": "2026-09-24|fahrgemeinschaft|1 · Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) : PASS"
         }
       ],
       "mesures": {
-        "ecran_mitarbeiter": {
-          "ok": true
-        },
-        "ma_header_nom": "M06 Andrei Popescu",
-        "erst_login_ferme": {
-          "present": false
-        },
-        "geste:2026-10-07|einsatzleiter|5": {
+        "geste:2026-09-24|fahrgemeinschaft|1": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-14:54",
-              "bst_pill": "· în așteptare",
-              "bst_boutons": [
-                "✓ Confirmă",
-                "✕ Respinge"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 pe drum",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 pe site",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_bestaetigung": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-14:54",
-              "bst_pill": "✓ confirmat",
-              "bst_boutons": [
-                "✕ Respinge"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 pe drum",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 pe site",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_checkin": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-14:54",
-              "bst_pill": "✓ confirmat",
-              "bst_boutons": [
-                "✕ Respinge"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 pe drum",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 pe site",
-                  "on": true
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": false
-                }
-              ]
-            },
-            "apres_feierabend": {
-              "gefunden": true,
-              "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-14:54",
-              "bst_pill": "✓ confirmat",
-              "bst_boutons": [
-                "✕ Respinge"
-              ],
-              "anw_boutons": [
-                {
-                  "texte": "🚗 pe drum",
-                  "on": false
-                },
-                {
-                  "texte": "🟢 pe site",
-                  "on": false
-                },
-                {
-                  "texte": "🏁 feierabend",
-                  "on": true
-                }
-              ]
-            },
-            "clics": {
-              "bestaetigen": {
-                "ok": true,
-                "texte": "✓ Confirmă"
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "MERGI CU ALȚII"
               },
-              "unterwegs": {
-                "ok": true,
-                "texte": "🚗 pe drum"
+              "fakten": [
+                "🕓 Plecare: 05:41",
+                "📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim",
+                "🚙 MA-VT 2602",
+                "👤 Șofer: M09 Mehmet Yıldız"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ Vin",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Raportează o problemă",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nu pot merge",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-09-24 MERGI CU ALȚII 🕓 Plecare: 05:41 📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 👤 Șofer: M09 Mehmet Yıldız ✓ Vin ⚠ Raportează o problemă ✗ Nu pot merge"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "MERGI CU ALȚII"
               },
-              "vor_ort": {
-                "ok": true,
-                "texte": "🟢 pe site"
-              },
-              "feierabend": {
-                "ok": true,
-                "texte": "🏁 feierabend"
-              }
+              "fakten": [
+                "🕓 Plecare: 05:41",
+                "📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim",
+                "🚙 MA-VT 2602",
+                "👤 Șofer: M09 Mehmet Yıldız"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "↩",
+                  "text": "↩ Totuși nu vin",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Raportează o problemă",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nu pot merge",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-09-24 MERGI CU ALȚII 🕓 Plecare: 05:41 📍 Punct de întâlnire: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 👤 Șofer: M09 Mehmet Yıldız ↩ Totuși nu vin ⚠ Raportează o problemă ✗ Nu pot merge"
             }
           },
           "grund": ""
@@ -167,6 +103,7 @@
     }
   ],
   "verdict": "VERT",
+  "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06",
   "sitzung_schirm": {
@@ -174,7 +111,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -195,7 +132,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T03:43:17.000Z",
+    "echeance": "2026-09-11T09:34:23.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

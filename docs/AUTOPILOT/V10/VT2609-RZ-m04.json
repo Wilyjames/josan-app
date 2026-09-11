@@ -1,41 +1,99 @@
 {
-  "joue_le": "2026-09-11T07:44:24.342Z",
+  "joue_le": "2026-09-11T09:00:42.083Z",
   "rapport": "VT2609-RZ-m04.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04 --filtre rz-ma-tankbeleg",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-ma-tankbeleg",
-      "origine": "VT2609 · famille ma-tankbeleg (Drehbuch, profil mNN) — MeineAnfragen.jsx#BelegUpload",
+      "nom": "rz-ma-fahrgemeinschaft",
+      "origine": "VT2609 · famille fg-team, pas du Mitarbeiter (App.jsx MaFahrgemeinschaftPanel)",
       "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
-          "phrase": "session Mitarbeiter connectée à l'écran"
+          "phrase": "session Mitarbeiter connectée"
         },
         {
           "ok": true,
-          "phrase": "2026-09-30|mitarbeiter|19 · M04 dépose le Tankbeleg de l'Anfrage nr 26 : 300 € : PASS"
+          "phrase": "2026-09-24|fahrgemeinschaft|0 · Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) : PASS"
         }
       ],
       "mesures": {
-        "geste:2026-09-30|mitarbeiter|19:carte": {
-          "idx": 0,
-          "total": 1,
-          "texte": "🛠 VT2609-B07 Kaiserslautern ACCEPTED 🧾 FUEL RECEIPT MISSING 29.09.2026 06:00 Monday 28/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 55116 Mainz ◉ Bahnhofstraße 1, 67655 Kaiserslautern ≈ 158,6 km ⇄ Proposal: 25,38 € ✓ Approved: 300,00 € Sent: 300,00 € 🧾 Fuel receipt missing — please submit photo + amount 📷 Add receipt or PDF WHICH CONSTRUCTION SITE(S) WAS THIS TANK FILLING FOR? VT2609-B07 Kaiserslaut"
-        },
-        "geste:2026-09-30|mitarbeiter|19:carte_apres": {
-          "apres": "🛠 VT2609-B07 Kaiserslautern RECEIPT RECEIVED 29.09.2026 06:00 Monday 28/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 55116 Mainz ◉ Bahnhofstraße 1, 67655 Kaiserslautern ≈ 158,6 km ⇄ Proposal: 25,38 € ✓ Approved: 300,00 € Sent: 300,00 € 💬 Fuel receipt messages (0) ▾ 🧾 Receipt: 300,00 €📎 1➕ Add another receipt",
-          "formulaireParti": true
-        },
-        "geste:2026-09-30|mitarbeiter|19": {
+        "geste:2026-09-24|fahrgemeinschaft|0": {
           "statut": "PASS",
           "lu": {
-            "carte": "🛠 VT2609-B07 Kaiserslautern RECEIPT RECEIVED 29.09.2026 06:00 Monday 28/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 55116 Mainz ◉ Bahnhofstraße 1, 67655 Kaiserslautern ≈ 158,6 km ⇄ Proposal: 25,38 € ✓ Approved: 300,00 € Sent: 300,00 € 💬 Fuel receipt messages (0) ▾ 🧾 Receipt: 300,00 €📎 1➕ Add another receipt",
-            "beleg": "300,00 €",
-            "identifiant_ecran": "Mitarbeiter=M04 Oliver Grant · Baustelle=VT2609-B07 Kaiserslautern"
+            "avant": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B01 Frankfurt · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "YOU RIDE ALONG"
+              },
+              "fakten": [
+                "🕓 Departure: 05:44",
+                "📍 Meeting point: Sammelplatz VT2609 Frankfurt",
+                "🚙 F-VT 2601",
+                "👤 Driver: M03 Camille Perrin"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ I am coming",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Report a problem",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Can't ride along",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B01 Frankfurt · 2026-09-24 YOU RIDE ALONG 🕓 Departure: 05:44 📍 Meeting point: Sammelplatz VT2609 Frankfurt 🚙 F-VT 2601 👤 Driver: M03 Camille Perrin ✓ I am coming ⚠ Report a problem ✗ Can't ride along"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B01 Frankfurt · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "YOU RIDE ALONG"
+              },
+              "fakten": [
+                "🕓 Departure: 05:44",
+                "📍 Meeting point: Sammelplatz VT2609 Frankfurt",
+                "🚙 F-VT 2601",
+                "👤 Driver: M03 Camille Perrin"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "↩",
+                  "text": "↩ Not coming after all",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Report a problem",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Can't ride along",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B01 Frankfurt · 2026-09-24 YOU RIDE ALONG 🕓 Departure: 05:44 📍 Meeting point: Sammelplatz VT2609 Frankfurt 🚙 F-VT 2601 👤 Driver: M03 Camille Perrin ↩ Not coming after all ⚠ Report a problem ✗ Can't ride along"
+            }
           },
           "grund": ""
         }
@@ -45,6 +103,7 @@
     }
   ],
   "verdict": "VERT",
+  "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04",
   "sitzung_schirm": {
@@ -52,7 +111,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -73,7 +132,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T08:11:26.000Z",
+    "echeance": "2026-09-11T09:34:33.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

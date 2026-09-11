@@ -1,46 +1,173 @@
 {
-  "joue_le": "2026-09-11T06:46:30.873Z",
+  "joue_le": "2026-09-11T08:49:08.119Z",
   "rapport": "VT2609-RZ-m10.json",
-  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m10 --filtre rz-ma-tankbeleg",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m10 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
   "mode": "LOKAL",
   "geplant": 1,
   "sondes": [
     {
-      "nom": "rz-ma-tankbeleg",
-      "origine": "VT2609 · famille ma-tankbeleg (Drehbuch, profil mNN) — MeineAnfragen.jsx#BelegUpload",
-      "verdict": "ROUGE",
+      "nom": "rz-ma-schicht",
+      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
-          "phrase": "session Mitarbeiter connectée à l'écran"
+          "phrase": "écran Mitarbeiter atteint"
         },
         {
-          "ok": false,
-          "phrase": "2026-10-03|mitarbeiter|16 · M10 dépose le Tankbeleg de l'Anfrage nr 16 : 300 € : BLOCKED — aucune carte « VT2609-B04 Saarbrücken » avec un formulaire de Tankbeleg (« Beleg fehlt ») pour M10 Tobias Reim — l'Anfrage n'est peut-être pas encore libérée, ou le Beleg déjà déposé"
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|10 · Bestätigung : clic posé"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|10 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|10 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|10 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|10 · M10 confirme sa Schicht (B02 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
         }
       ],
       "mesures": {
-        "geste:2026-10-03|mitarbeiter|16:carte": {
-          "idx": -1,
-          "total": 1,
-          "texte": null
+        "ecran_mitarbeiter": {
+          "ok": true
         },
-        "geste:2026-10-03|mitarbeiter|16": {
-          "statut": "BLOCKED",
+        "ma_header_nom": "M10 Tobias Reim",
+        "erst_login_ferme": {
+          "present": true
+        },
+        "geste:2026-09-24|mitarbeiter|10": {
+          "statut": "PASS",
           "lu": {
-            "idx": -1,
-            "total": 1,
-            "texte": null
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "· offen",
+              "bst_boutons": [
+                "✓ Bestätigen",
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "✓ Bestätigen"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 unterwegs"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 vor Ort"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
           },
-          "grund": "aucune carte « VT2609-B04 Saarbrücken » avec un formulaire de Tankbeleg (« Beleg fehlt ») pour M10 Tobias Reim — l'Anfrage n'est peut-être pas encore libérée, ou le Beleg déjà déposé"
+          "grund": ""
         }
       },
       "console_erreurs": [],
       "ladungen": 1
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
+  "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m10",
   "sitzung_schirm": {
@@ -48,7 +175,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1,
+    "sekunden": 4,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -69,7 +196,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T07:09:14.000Z",
+    "echeance": "2026-09-11T09:49:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
