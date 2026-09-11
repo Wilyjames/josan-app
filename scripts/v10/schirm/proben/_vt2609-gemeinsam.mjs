@@ -43,12 +43,29 @@ export const seitenText = (page) => page.evaluate(() => {
   return (c.innerText || "").replace(/\s+/g, " ");
 });
 
-/** Le début commun : la maison, puis Administrator. Rend false si la session manque. */
+/** Le début commun : la maison, puis le profil. Rend false si la session manque.
+ *  11.09.2026 — UN COMPTE DE RÔLE N'A PAS DE BASCULE. Les profils de la campagne
+ *  (material, kraftstoff, lohn, m01…m15) sont des comptes à profil unique : ni
+ *  « Profil wechseln », ni groupe PROTOKOLL. « Administrator actif » y était faux à
+ *  CHAQUE lauf (VT2609-RZ-mat-*.json : sonde ROUGE avec tous les gestes PASS), un
+ *  rouge de cadre qui masque les vrais. Bascule présente → Administrator doit être
+ *  actif ; bascule absente sous une barre latérale rendue → le compte EST son profil,
+ *  et c'est un fait mesuré (`profil_einzig`), pas un défaut. */
 export async function anfang(page, o) {
   await page.goto(o.base, { waitUntil: "networkidle2" });
   const maison = await aufDerMaison(page, o);
   o.ok(maison.ok, `session connectée${maison.ok ? "" : " — " + maison.grund}`);
   if (!maison.ok) return false;
+  const profil = await page.evaluate(() => ({
+    nav: !!document.querySelector(".side-nav"),
+    protokoll: [...document.querySelectorAll(".side-grp-h")].some((b) => /PROTOKOLL/.test((b.innerText || "").trim())),
+    bascule: /Profil wechseln/.test(document.body.innerText || ""),
+  }));
+  if (profil.nav && !profil.protokoll && !profil.bascule) {
+    o.mesure("profil_einzig", true);
+    o.ok(true, "compte à profil unique : aucune bascule « Profil wechseln », rien à assurer");
+    return true;
+  }
   o.ok(await assurerAdministrator(page, o), "Administrator actif");
   return true;
 }
@@ -62,3 +79,24 @@ export const tabelleLesen = (page, kopfMuster) => page.evaluate((muster) => {
   const zeilen = [...t.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("td,th")].map((td) => td.innerText.replace(/\s+/g, " ").trim()));
   return { kopf, zeilen };
 }, kopfMuster);
+
+/** Relit une table EN BOUCLE jusqu'à ce que `filtre` y trouve au moins une ligne, ou
+ *  jusqu'au plafond. Doctrine B (10.09) : la saisie reste et attend, la file réessaie,
+ *  le serveur converge — une ligne du Journal peut n'apparaître que quelques secondes
+ *  après le clic. Mesuré le 11.09 (26.09|material|1) : une lecture unique 2,4 s après
+ *  « Ausgabe verbindlich buchen » rendait FAIL pour une Ausgabe qui existait, relue à
+ *  l'écran dix-sept minutes plus tard. Rend { t, zeilen, gewartet_s } : `zeilen` = les
+ *  lignes filtrées (vide si rien n'est venu), `t` = la dernière table lue (null si
+ *  aucune table ne porte cet en-tête), `gewartet_s` = le temps réellement attendu. */
+export async function tabelleAbwarten(page, kopfMuster, filtre, { sekunden = 15, pas = 1000 } = {}) {
+  const depart = Date.now();
+  const fin = depart + sekunden * 1000;
+  let t = null, zeilen = [];
+  for (;;) {
+    t = await tabelleLesen(page, kopfMuster);
+    zeilen = t ? t.zeilen.filter(filtre) : [];
+    if (zeilen.length || Date.now() >= fin) break;
+    await new Promise((r) => setTimeout(r, pas));
+  }
+  return { t, zeilen, gewartet_s: Math.round((Date.now() - depart) / 100) / 10 };
+}

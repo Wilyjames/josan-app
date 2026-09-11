@@ -86,6 +86,33 @@ export async function klick(page, txt, { tag = "button, a, [role=button], [role=
   }, { txt, tag, genau, nth });
 }
 
+/** Comme `klick`, mais PATIENT : réessaie toutes les `pas` ms jusqu'à `sekunden`.
+ *  11.09.2026 — une fiche qui vient de s'ouvrir (MaterialAktionSheet) rend son bouton
+ *  un instant après son titre ; un clic unique tombait dans ce creux et la recette
+ *  rendait BLOCKED « absent ou désactivé » (26.09|material|2 : PASS au rejeu vingt
+ *  minutes plus tard, rien n'avait changé côté app). Un bouton désactivé reste
+ *  écarté par `klick` : la patience ne force rien, elle laisse le temps au rendu. */
+export async function klickGeduldig(page, txt, { sekunden = 6, pas = 500, ...opts } = {}) {
+  const fin = Date.now() + sekunden * 1000;
+  for (;;) {
+    if (await klick(page, txt, opts)) return true;
+    if (Date.now() >= fin) return false;
+    await warten(pas);
+  }
+}
+
+/** Le texte de ce que l'homme a SOUS LES YEUX : le modal ouvert (.modal-bg) s'il y en a
+ *  un, sinon la page. `texte()` (seitenText, borné à .content/.main) ne voit JAMAIS un
+ *  modal : les recettes Material lisaient le fond de l'écran derrière la fiche — ni
+ *  « Fehlt: … », ni « Warum NICHT ein Eingeplanter », ni le bouton manquant n'y
+ *  étaient (11.09.2026, BLOCKED de 26.09|material|2 dont le `lu` listait les onglets). */
+export const modalTexte = async (page) => norm(await page.evaluate(() => {
+  const m = document.querySelector(".modal-bg");
+  if (m) return m.innerText || "";
+  const c = document.querySelector(".content") || document.querySelector(".main") || document.body;
+  return c.innerText || "";
+}));
+
 /** Attend qu'un texte apparaisse dans la page (ou pas), jusqu'à `sekunden`. */
 export async function wartenAufText(page, txt, sekunden = 15, { abwesend = false } = {}) {
   const fin = Date.now() + sekunden * 1000;

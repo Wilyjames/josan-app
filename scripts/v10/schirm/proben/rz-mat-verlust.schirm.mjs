@@ -25,8 +25,8 @@
 //  mouvement scénarisé dans le Drehbuch (vérifié à la main avant la mise au
 //  point), pour que la répétition ne collisionne pas avec le jour réel.
 // ============================================================
-import { gestenLesen, gesteErgebnis, feld, klick, texte, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
-import { anfang, tabelleLesen } from "./_vt2609-gemeinsam.mjs";
+import { gestenLesen, gesteErgebnis, feld, klick, modalTexte, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
+import { anfang, tabelleAbwarten } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 
 async function tabKlick(page, label) {
@@ -124,7 +124,7 @@ export const probe = {
         // Boîte 3/3 : le porteur (optionnel, déjà préposé — on le confirme).
         await feld(page, "Empfänger", maNameStr).catch(() => {});
         await warten(200);
-        const avant = await texte(page);
+        const avant = await modalTexte(page);
         const okBuchen = await klick(page, "Verlust buchen");
         if (!okBuchen) {
           gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 300), "bouton « Verlust buchen » absent ou désactivé");
@@ -134,10 +134,16 @@ export const probe = {
         }
         await warten(1300);
 
-        const t = await tabelleLesen(page, "Wann|Aktion|Material");
-        const ligne = t && t.zeilen.find((z) => z.some((c) => /Verlust/.test(c)) && z.some((c) => c.includes(artikel)) && z.some((c) => c.includes(bsName)));
-        const lu = ligne ? ligne.join(" · ") : (t ? "table lue, aucune ligne Verlust " + artikel + "/" + bsName : "table « Journal » introuvable");
-        const ok = !!ligne && ligne.some((c) => c.includes(String(menge)));
+        // 11.09.2026 — LE JOURNAL SE RELIT AVEC PATIENCE (doctrine B : l'écriture
+        // converge parfois quelques secondes après le clic), sur le tuple complet et daté.
+        const wann = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
+        const tuple = (z) => z.some((c) => /Verlust/.test(c)) && z.some((c) => c.includes(artikel)) && z.some((c) => c.includes(bsName))
+          && z.some((c) => c.includes(String(menge))) && (!wann || z.some((c) => c.includes(wann)));
+        const { t, zeilen, gewartet_s } = await tabelleAbwarten(page, "Wann|Aktion|Material", tuple, { sekunden: 15 });
+        const ligne = zeilen[0] || null;
+        const lu = ligne ? ligne.join(" · ") : (t ? "table lue en " + gewartet_s + " s, aucune ligne Verlust " + artikel + "/" + bsName : "table « Journal » introuvable");
+        const ok = !!ligne;
+        o.mesure(`journal:${g.id}:gewartet_s`, gewartet_s);
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `le Journal ne relit pas le Verlust posé (attendu ✖ Verlust ${menge} × ${artikel} sur ${bsName})`);
 

@@ -41,8 +41,8 @@
 //                        booker — mise au point / diagnostic, sans risque
 //                        d'écriture (REZEPTE.md §3.5).
 // ============================================================
-import { gestenLesen, gesteErgebnis, klick, feld, texte, maName, baustelleName, warten, wartenAufText, DATENSATZ } from "./_vt2609-kampagne.mjs";
-import { anfang, tabelleLesen } from "./_vt2609-gemeinsam.mjs";
+import { gestenLesen, gesteErgebnis, klick, klickGeduldig, feld, modalTexte, maName, baustelleName, warten, wartenAufText, DATENSATZ } from "./_vt2609-kampagne.mjs";
+import { anfang, tabelleLesen, tabelleAbwarten } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 // n°(caméra multi-articles) : Chrome relit le fichier .y4m DEPUIS LE DISQUE
 // à chaque nouvel appel de getUserMedia — mesuré le 11.09 : rouvrir la
@@ -189,10 +189,14 @@ async function gesteAusgabe(page, o, g) {
   // continuer, et on vérifiera au Journal qu'UN SEUL mouvement en est né.
   await warten(1500);
 
-  const okStart = await klick(page, "Materialausgabe starten");
+  // 11.09.2026 — clic PATIENT (klickGeduldig) : la fiche rend son bouton un instant
+  // après son titre ; 26.09|material|2 rendait BLOCKED sur un clic unique et PASS au
+  // rejeu, rien n'ayant changé côté app. Le QR de la recette ne porte aucun numéro
+  // d'unité : la règle einheitFehler ne peut pas désactiver ce bouton.
+  const okStart = await klickGeduldig(page, "Materialausgabe starten", { sekunden: 6 });
   if (!okStart) {
-    const t = await texte(page);
-    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), "bouton « Materialausgabe starten » absent ou désactivé (unité déjà dehors ?)");
+    const t = await modalTexte(page);
+    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), "bouton « Materialausgabe starten » introuvable ou désactivé pendant 6 s — la fiche n'a pas rendu son bouton, ou une règle d'unité (einheitFehler) le tient");
     await modalFermer(page); await warten(400);
     return;
   }
@@ -204,7 +208,7 @@ async function gesteAusgabe(page, o, g) {
   await warten(250);
   const okEmpf = await feld(page, "Wer nimmt es mit", maNameStr);
   if (!okEmpf) {
-    const t = await texte(page);
+    const t = await modalTexte(page);
     gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300),
       `« ${maNameStr} » introuvable dans « Wer nimmt es mit? » — la Baustelle « ${bsName} » n'existe peut-être pas (encore) dans l'Einsatzplanung`);
     await modalFermer(page); await warten(400);
@@ -212,13 +216,13 @@ async function gesteAusgabe(page, o, g) {
   }
   await warten(300);
 
-  const txtForm = await texte(page);
+  const txtForm = await modalTexte(page);
   if (txtForm.includes("Warum NICHT ein Eingeplanter")) {
     await feld(page, "Warum NICHT ein Eingeplanter", "VT2609 Kampagne · preuve caméra Material-QR");
     await warten(250);
   }
 
-  const avant = await texte(page);
+  const avant = await modalTexte(page);
   const sperre = /Fehlt: [^\n.]+|Nicht genügend Bestand[^\n.]*|existiert nicht mehr[^\n.]*/i.exec(avant);
 
   const okBuchen = await klick(page, "Ausgabe verbindlich buchen");
@@ -233,15 +237,31 @@ async function gesteAusgabe(page, o, g) {
   const onJournal = await tabKlick(page, "Journal");
   if (!onJournal) throw new Error("onglet « Journal » introuvable après la Buchung");
   await warten(1000);
-  const t = await tabelleLesen(page, "Wann|Aktion|Material");
-  // Tuple COMPLET (article + baustelle + menge + destinataire) : un simple
+  // Tuple COMPLET (article + baustelle + menge + destinataire + JOUR) : un simple
   // article+baustelle collisionnerait avec le sol du monde, qui porte déjà
   // d'autres Ausgaben du même article vers la même Baustelle pour d'AUTRES
-  // Mitarbeiter (ex. a04, VT2609 Verbrauchsmaterial → B01, M04).
-  const lignes = t ? t.zeilen.filter((z) => z.some((c) => /Ausgabe/.test(c)) && z.some((c) => c.includes(artikel))
-    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))) && z.some((c) => c.includes(maNameStr))) : [];
-  const lu = lignes[0] ? lignes[0].join(" · ") : (t ? `table lue, aucune ligne ${artikel}/${bsName}/${maNameStr}` : "table « Journal » introuvable");
+  // Mitarbeiter (ex. a04, VT2609 Verbrauchsmaterial → B01, M04) — et le jour du
+  // geste (« 26.09.2026 » dans Wann, l'horloge de test est à ce jour) écarte les
+  // Ausgaben identiques d'un autre jour, qui compteraient comme des doublons.
+  const wann = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
+  const tuple = (z) => z.some((c) => /Ausgabe/.test(c)) && z.some((c) => c.includes(artikel))
+    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))) && z.some((c) => c.includes(maNameStr))
+    && (!wann || z.some((c) => c.includes(wann)));
+  // 11.09.2026 — LE JOURNAL SE RELIT AVEC PATIENCE (doctrine B : l'écriture converge,
+  // parfois quelques secondes après le clic). Une lecture unique à 2,4 s rendait FAIL
+  // pour une Ausgabe qui existait (26.09|material|1, relue à l'écran à 12:01).
+  let { t, zeilen: lignes, gewartet_s } = await tabelleAbwarten(page, "Wann|Aktion|Material", tuple, { sekunden: 15 });
+  // Anti-double-scan : la ligne vue, on laisse passer encore un cycle de détection
+  // (350 ms côté app) et on RECOMPTE — un second mouvement né du même scan ne
+  // naîtrait qu'après la première ligne, jamais avant.
+  if (lignes.length) {
+    await warten(1500);
+    const nochmal = await tabelleLesen(page, "Wann|Aktion|Material");
+    if (nochmal) { t = nochmal; lignes = nochmal.zeilen.filter(tuple); }
+  }
+  const lu = lignes[0] ? lignes[0].join(" · ") : (t ? `table lue en ${gewartet_s} s, aucune ligne ${artikel}/${bsName}/${maNameStr}${wann ? " du " + wann : ""}` : "table « Journal » introuvable");
   o.mesure(`camera:${g.id}:mouvements`, lignes.length);
+  o.mesure(`camera:${g.id}:journal_gewartet_s`, gewartet_s);
   const ok = lignes.length === 1;
   gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
     ok ? "" : (lignes.length === 0
@@ -266,12 +286,12 @@ async function gesteRueckgabe(page, o, g) {
   if (!okRecherche) throw new Error("champ « Artikel / Code suchen » introuvable");
   await warten(600);
   const okOuvrir = await klick(page, "Ausgeben / Zurücknehmen");
-  if (!okOuvrir) { gesteErgebnis(o, g, "BLOCKED", (await texte(page)).slice(0, 300), `carte « ${artikel} » introuvable`); return; }
+  if (!okOuvrir) { gesteErgebnis(o, g, "BLOCKED", (await modalTexte(page)).slice(0, 300), `carte « ${artikel} » introuvable`); return; }
   await warten(700);
 
   const okModeRueckgabe = await klick(page, "Zurücknehmen (zurück ins Lager)");
   if (!okModeRueckgabe) {
-    const t = await texte(page);
+    const t = await modalTexte(page);
     gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), "bouton « Zurücknehmen (zurück ins Lager) » absent ou désactivé");
     await modalFermer(page); await warten(400);
     return;
@@ -280,7 +300,7 @@ async function gesteRueckgabe(page, o, g) {
 
   const okBaustelle = await feld(page, "Von welcher Baustelle zurück", bsName);
   if (!okBaustelle) {
-    const t = await texte(page);
+    const t = await modalTexte(page);
     gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), `« ${bsName} » absente de « Von welcher Baustelle zurück? » (rien à annuler à cette Baustelle ?)`);
     await modalFermer(page); await warten(400);
     return;
@@ -289,7 +309,7 @@ async function gesteRueckgabe(page, o, g) {
   await feld(page, "Menge", String(menge));
   await warten(250);
 
-  const avant = await texte(page);
+  const avant = await modalTexte(page);
   const okBuchen = await klick(page, "Zurücknehmen");
   if (!okBuchen) {
     gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 300), "bouton « ✓ Zurücknehmen » absent ou désactivé — l'Ausgabe d'essai n'a pas pu être annulée");
@@ -301,10 +321,14 @@ async function gesteRueckgabe(page, o, g) {
   const onJournal = await tabKlick(page, "Journal");
   if (!onJournal) throw new Error("onglet « Journal » introuvable après la Buchung");
   await warten(1000);
-  const t = await tabelleLesen(page, "Wann|Aktion|Material");
-  const ligne = t && t.zeilen.find((z) => z.some((c) => /Rückgabe/.test(c)) && z.some((c) => c.includes(artikel))
-    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))));
-  const lu = ligne ? ligne.join(" · ") : (t ? `table lue, aucune Rückgabe ${artikel}/${bsName}` : "table « Journal » introuvable");
+  // 11.09.2026 — même patience que l'Ausgabe (doctrine B), même tuple daté.
+  const wann = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
+  const { t, zeilen, gewartet_s } = await tabelleAbwarten(page, "Wann|Aktion|Material",
+    (z) => z.some((c) => /Rückgabe/.test(c)) && z.some((c) => c.includes(artikel)) && z.some((c) => c.includes(bsName))
+      && z.some((c) => c.includes(String(menge))) && (!wann || z.some((c) => c.includes(wann))),
+    { sekunden: 15 });
+  const ligne = zeilen[0] || null;
+  const lu = ligne ? ligne.join(" · ") : (t ? `table lue en ${gewartet_s} s, aucune Rückgabe ${artikel}/${bsName}` : "table « Journal » introuvable");
   gesteErgebnis(o, g, ligne ? "PASS" : "FAIL", lu, ligne ? "" : `le Journal ne relit pas la Rückgabe d'annulation (attendu ${menge} × ${artikel} ← ${bsName})`);
   await tabKlick(page, "Artikel");
   await warten(400);

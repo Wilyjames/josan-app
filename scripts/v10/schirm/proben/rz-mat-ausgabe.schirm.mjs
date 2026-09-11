@@ -19,8 +19,8 @@
 //  Mitarbeiter (nom complet) — jamais seulement « le clic n'a pas fait
 //  d'erreur ».
 // ============================================================
-import { gestenLesen, gesteErgebnis, klick, feld, texte, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
-import { anfang, tabelleLesen } from "./_vt2609-gemeinsam.mjs";
+import { gestenLesen, gesteErgebnis, klick, klickGeduldig, feld, modalTexte, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
+import { anfang, tabelleAbwarten } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 
 /** Clique un onglet du segment (.plan-toolbar .seg2) de MaterialVerfolgung —
@@ -86,18 +86,20 @@ export const probe = {
         // 2. ouvrir la fiche de l'article (sans caméra, sans code : la carte).
         const okOuvrir = await klick(page, "Ausgeben / Zurücknehmen");
         if (!okOuvrir) {
-          gesteErgebnis(o, g, "BLOCKED", (await texte(page)).slice(0, 300),
+          gesteErgebnis(o, g, "BLOCKED", (await modalTexte(page)).slice(0, 300),
             `carte « ${artikel} » introuvable dans l'onglet Artikel après recherche`);
           continue;
         }
         await warten(700);
 
         // 3. entrer en mode Ausgabe.
-        const okStart = await klick(page, "Materialausgabe starten");
+        // 11.09.2026 — clic PATIENT (klickGeduldig) : la fiche rend son bouton un
+        // instant après son titre (26.09|material|2, BLOCKED puis PASS au rejeu).
+        const okStart = await klickGeduldig(page, "Materialausgabe starten", { sekunden: 6 });
         if (!okStart) {
-          const t = await texte(page);
+          const t = await modalTexte(page);
           gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300),
-            "bouton « Materialausgabe starten » absent ou désactivé (unité déjà dehors ?)");
+            "bouton « Materialausgabe starten » introuvable ou désactivé pendant 6 s — la fiche n'a pas rendu son bouton, ou une règle d'unité (einheitFehler) le tient");
           await modalFermer(page);
           await warten(400);
           continue;
@@ -111,7 +113,7 @@ export const probe = {
         await warten(250);
         const okEmpf = await feld(page, "Wer nimmt es mit", maNameStr);
         if (!okEmpf) {
-          const t = await texte(page);
+          const t = await modalTexte(page);
           gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300),
             `« ${maNameStr} » introuvable dans « Wer nimmt es mit? » — la Baustelle « ${bsName} » n'existe peut-être pas (encore) dans l'Einsatzplanung`);
           await modalFermer(page);
@@ -121,13 +123,13 @@ export const probe = {
         await warten(300);
 
         // n°310 : un destinataire qui n'est pas « eingeplant » exige un motif.
-        const txtForm = await texte(page);
+        const txtForm = await modalTexte(page);
         if (txtForm.includes("Warum NICHT ein Eingeplanter")) {
           await feld(page, "Warum NICHT ein Eingeplanter", "VT2609 Kampagne · Material-Ausgabe");
           await warten(250);
         }
 
-        const avant = await texte(page);
+        const avant = await modalTexte(page);
         const sperre = /Fehlt: [^\n.]+|Nicht genügend Bestand[^\n.]*|existiert nicht mehr[^\n.]*/i.exec(avant);
 
         // 5. buchen, puis relire.
@@ -144,11 +146,18 @@ export const probe = {
         const onJournal = await tabKlick(page, "Journal");
         if (!onJournal) throw new Error("onglet « Journal » introuvable après la Buchung");
         await warten(1000);
-        const t = await tabelleLesen(page, "Wann|Aktion|Material");
-        const ligne = t && t.zeilen.find((z) => z.some((c) => c.includes(artikel)) && z.some((c) => c.includes(bsName)));
-        const lu = ligne ? ligne.join(" · ") : (t ? "table lue, aucune ligne " + artikel + "/" + bsName : "table « Journal » introuvable");
-        const ok = !!ligne && ligne.some((c) => /Ausgabe/.test(c)) && ligne.some((c) => c.includes(String(menge)))
-          && ligne.some((c) => c.includes(maNameStr));
+        // 11.09.2026 — LE JOURNAL SE RELIT AVEC PATIENCE (doctrine B), sur le tuple
+        // COMPLET et DATÉ : la première ligne article+Baustelle pouvait être une Ausgabe
+        // plus ancienne vers un AUTRE Mitarbeiter, et faire dire FAIL à une Buchung réussie.
+        const wann = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
+        const tuple = (z) => z.some((c) => /Ausgabe/.test(c)) && z.some((c) => c.includes(artikel))
+          && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))) && z.some((c) => c.includes(maNameStr))
+          && (!wann || z.some((c) => c.includes(wann)));
+        const { t, zeilen, gewartet_s } = await tabelleAbwarten(page, "Wann|Aktion|Material", tuple, { sekunden: 15 });
+        const ligne = zeilen[0] || null;
+        const lu = ligne ? ligne.join(" · ") : (t ? "table lue en " + gewartet_s + " s, aucune ligne " + artikel + "/" + bsName + "/" + maNameStr : "table « Journal » introuvable");
+        const ok = !!ligne;
+        o.mesure(`journal:${g.id}:gewartet_s`, gewartet_s);
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `le Journal ne relit pas l'Ausgabe posée (attendu ${menge} × ${artikel} → ${bsName} / ${maNameStr})`);
 
