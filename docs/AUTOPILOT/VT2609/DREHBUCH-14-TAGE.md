@@ -73,6 +73,15 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 5. Anfrage nr 17 libérée : 200 €
 6. Anfrage nr 20 libérée : 500 €
 
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt
+2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
+3. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+4. Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken
+5. Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
+6. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
+
 ### VT2609 LN-Management · Carla Ihde
 
 1. Les 7 slots LN de l'Abschnitt 1 ouverts (24. au 28.09.)
@@ -161,6 +170,10 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 ### VT2609 Fahrgemeinschaft · Nils Broder
 
 1. Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif ; après confirmation, les adresses privées disparaissent, seul le Treffpunkt reste
+2. Fahrgemeinschaft VT2609-B02 Mannheim · 13:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
+3. Fahrgemeinschaft VT2609-B03 Karlsruhe · 13:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+4. Fahrgemeinschaft VT2609-B04 Saarbrücken · 13:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken
+5. Fahrgemeinschaft VT2609-B06 Nürnberg · 13:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
 ### VT2609 Projektmanager · Ruben Alt
 
@@ -235,6 +248,15 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 9. Anfrage nr 21 libérée : 400 €
 10. Beleg inférieur → dette au Kraftstoff-Konto (nr 1, nr 6) ; la retenue se propose au Lohn (décision n°7 : jamais de Rückzahlung pour un écart de Beleg)
 
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
+2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
+3. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+4. Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken
+5. Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
+6. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
+
 ### mitarbeiter
 
 1. M01 confirme sa Schicht (B05 06:00-18:16), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)
@@ -287,6 +309,14 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 2. Beleg nr 6 contrôlé : 300 € (différence 100 €)
 3. Beleg nr 14 contrôlé : 300 € (différence 50 €)
 4. Beleg nr 25 contrôlé : 200 € (différence 25 €)
+
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt
+2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
+3. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+4. Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken
+5. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
 ### VT2609 LN-Management · Carla Ihde
 
@@ -363,6 +393,12 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 7. Beleg nr 21 contrôlé : 400 €
 8. Lohnabzug proposé pour M05 : 25 € ; le Lohn confirme
 9. Tankbelege > 3 Tage : rappel
+
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
+2. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+3. Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken · Problem : M12 meldet
 
 ### VT2609 LN-Management · Carla Ihde
 
@@ -541,6 +577,10 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 
 1. Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter
 
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B07 Kaiserslautern · 06:00 · Fahrer M05 (KL-VT 2607) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt
+
 ### VT2609 Statistik · Jonas Reuter
 
 1. Affecte la position « Kfz-Steuer » (80 €) à VT2609-B03 Karlsruhe, manuell
@@ -655,6 +695,14 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 7. Anfrage nr 23 libérée : 250 €
 8. Beleg nr 26 contrôlé : 300 €
 9. Anfrage nr 29 REFUSÉE : véhicule TÜV expiré → refus
+
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B01 Frankfurt · 13:00 · Fahrer M05 (KL-VT 2607) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt
+2. Fahrgemeinschaft VT2609-B03 Karlsruhe · 13:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+3. Fahrgemeinschaft VT2609-B04 Saarbrücken · 13:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken
+4. Fahrgemeinschaft VT2609-B05 Darmstadt · 13:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
+5. Fahrgemeinschaft VT2609-B06 Nürnberg · 13:00 · Fahrer M07 (AB-VT 2608) · Mitfahrer M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
 ### VT2609 Statistik · Jonas Reuter
 
@@ -798,6 +846,14 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 4. Anfrage nr 30 REFUSÉE : confirmed shift obligatoire → refus
 5. Confirmed shift obligatoire : refus (nr 30) ; Tankbelege > 3 Tage traités
 
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
+2. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim
+3. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+4. Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
+5. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
+
 ### VT2609 LN-Management · Carla Ihde
 
 1. Fin de l'Abschnitt 2 : 7 LN — abgelehnt, deuxième refus, reopen, Sakra angefordert
@@ -863,6 +919,13 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 3. Beleg nr 24 contrôlé : 500 €
 4. Anfrage nr 31 REFUSÉE : offline sans km → refus
 5. Offline sans km : refus (nr 31)
+
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, M10 · Treffpunkt Sammelplatz VT2609 Mannheim
+2. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+3. Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
+4. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
 
 ### VT2609 Projektmanager · Ruben Alt
 
@@ -1070,6 +1133,14 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 
 1. Beleg nr 12 contrôlé : 500 €
 2. Beleg nr 27 contrôlé : 300 €
+
+### VT2609 Fahrgemeinschaft · Nils Broder
+
+1. Fahrgemeinschaft VT2609-B01 Frankfurt · 08:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt
+2. Fahrgemeinschaft VT2609-B02 Mannheim · 08:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, M10 · Treffpunkt Sammelplatz VT2609 Mannheim
+3. Fahrgemeinschaft VT2609-B03 Karlsruhe · 08:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
+4. Fahrgemeinschaft VT2609-B05 Darmstadt · 08:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt
+5. Fahrgemeinschaft VT2609-B06 Nürnberg · 08:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M07 meldet
 
 ### VT2609 Statistik · Jonas Reuter
 

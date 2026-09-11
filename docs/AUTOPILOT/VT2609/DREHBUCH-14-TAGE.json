@@ -325,6 +325,50 @@
       }
      }
     ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B01",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim",
+      "ref": {
+       "baustelle": "B02",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken",
+      "ref": {
+       "baustelle": "B04",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt",
+      "ref": {
+       "baustelle": "B05",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "06:00"
+      }
+     }
+    ],
     "lnb": [
      {
       "text": "Les 7 slots LN de l'Abschnitt 1 ouverts (24. au 28.09.)",
@@ -756,6 +800,34 @@
      {
       "text": "Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif ; après confirmation, les adresses privées disparaissent, seul le Treffpunkt reste",
       "ref": null
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 13:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim",
+      "ref": {
+       "baustelle": "B02",
+       "uhrzeit": "13:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 13:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "13:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 13:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken",
+      "ref": {
+       "baustelle": "B04",
+       "uhrzeit": "13:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 13:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "13:00"
+      }
      }
     ],
     "projektmanager": [
@@ -1145,6 +1217,50 @@
       "ref": null
      }
     ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B01",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim",
+      "ref": {
+       "baustelle": "B02",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken",
+      "ref": {
+       "baustelle": "B04",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt",
+      "ref": {
+       "baustelle": "B05",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "06:00"
+      }
+     }
+    ],
     "mitarbeiter": [
      {
       "text": "M01 confirme sa Schicht (B05 06:00-18:16), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)",
@@ -1430,6 +1546,43 @@
       "text": "Beleg nr 25 contrôlé : 200 € (différence 25 €)",
       "ref": {
        "maId": "m05"
+      }
+     }
+    ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B01",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim",
+      "ref": {
+       "baustelle": "B02",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken",
+      "ref": {
+       "baustelle": "B04",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "06:00"
       }
      }
     ],
@@ -1804,6 +1957,29 @@
      {
       "text": "Tankbelege > 3 Tage : rappel",
       "ref": null
+     }
+    ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B01",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken · Problem : M12 meldet",
+      "ref": {
+       "baustelle": "B04",
+       "uhrzeit": "06:00"
+      }
      }
     ],
     "lnb": [
@@ -2515,6 +2691,15 @@
       "ref": null
      }
     ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B07 Kaiserslautern · 06:00 · Fahrer M05 (KL-VT 2607) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B07",
+       "uhrzeit": "06:00"
+      }
+     }
+    ],
     "statistiker": [
      {
       "text": "Affecte la position « Kfz-Steuer » (80 €) à VT2609-B03 Karlsruhe, manuell",
@@ -3045,6 +3230,43 @@
       "text": "Anfrage nr 29 REFUSÉE : véhicule TÜV expiré → refus",
       "ref": {
        "maId": "m13"
+      }
+     }
+    ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 13:00 · Fahrer M05 (KL-VT 2607) · Mitfahrer M04 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B01",
+       "uhrzeit": "13:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 13:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "13:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 13:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken",
+      "ref": {
+       "baustelle": "B04",
+       "uhrzeit": "13:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 13:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt",
+      "ref": {
+       "baustelle": "B05",
+       "uhrzeit": "13:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 13:00 · Fahrer M07 (AB-VT 2608) · Mitfahrer M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "13:00"
       }
      }
     ],
@@ -3685,6 +3907,43 @@
       "ref": null
      }
     ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B01",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim",
+      "ref": {
+       "baustelle": "B02",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt",
+      "ref": {
+       "baustelle": "B05",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "06:00"
+      }
+     }
+    ],
     "lnb": [
      {
       "text": "Fin de l'Abschnitt 2 : 7 LN — abgelehnt, deuxième refus, reopen, Sakra angefordert",
@@ -3997,6 +4256,36 @@
      {
       "text": "Offline sans km : refus (nr 31)",
       "ref": null
+     }
+    ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, M10 · Treffpunkt Sammelplatz VT2609 Mannheim",
+      "ref": {
+       "baustelle": "B02",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt",
+      "ref": {
+       "baustelle": "B05",
+       "uhrzeit": "06:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "06:00"
+      }
      }
     ],
     "projektmanager": [
@@ -4828,6 +5117,43 @@
       "text": "Beleg nr 27 contrôlé : 300 €",
       "ref": {
        "maId": "m07"
+      }
+     }
+    ],
+    "fahrgemeinschaft": [
+     {
+      "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 08:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+      "ref": {
+       "baustelle": "B01",
+       "uhrzeit": "08:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 08:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, M10 · Treffpunkt Sammelplatz VT2609 Mannheim",
+      "ref": {
+       "baustelle": "B02",
+       "uhrzeit": "08:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 08:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+      "ref": {
+       "baustelle": "B03",
+       "uhrzeit": "08:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 08:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt",
+      "ref": {
+       "baustelle": "B05",
+       "uhrzeit": "08:00"
+      }
+     },
+     {
+      "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 08:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M07 meldet",
+      "ref": {
+       "baustelle": "B06",
+       "uhrzeit": "08:00"
       }
      }
     ],

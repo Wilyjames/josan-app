@@ -77,7 +77,7 @@
 //      de son lauf PRECEDENT et le prenait pour celui du jour — c'est
 //      la mecanique meme de K-0087, sous un autre nom de fichier.
 // ============================================================
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { join, dirname, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -91,7 +91,7 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 // donne sont le MEME fait vu de deux cotes ; ils se disent une fois, dans
 // logik.mjs, et la ronde derive le sien du nombre de sondes de proben/.
 import { RONDE_A_TAKT_MIN, SCHIRM_ECLUSE_WARTEN_MIN } from "../moteur/logik.mjs";
-import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText } from "../gemeinsam.mjs";
+import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
 // K-1715 §2 : le geste de connexion et la question « le coffre est-il
 // pose ? » vivent dans le module du coffre, jamais ici (le secret ne
 // traverse aucun autre fichier — n°379, Wortlaut 181).
@@ -232,6 +232,117 @@ async function uhrInstallieren(page) {
 }
 if (UHR) console.log(`  horloge : la page croira être le ${UHR} (le serveur reste au temps réel)`);
 
+// ============================================================
+//  11.09.2026 — LA CAMÉRA DE TEST (VT2609, mission « QR du Material »).
+//  `JOSAN_V10_KAMERA=<fichier.y4m>` remplace la vraie caméra par un fichier
+//  vidéo, par les trois drapeaux Chrome que Puppeteer pose au lancement
+//  (--use-fake-device-for-media-stream, --use-fake-ui-for-media-stream,
+//  --use-file-for-fake-video-capture) — cherchés plus bas, à côté de
+//  `KAMPAGNE`. Un scan de QR exige aussi un DÉTECTEUR : Chrome sous Windows
+//  n'a pas de BarcodeDetector natif (src/modules/material/components/
+//  MaterialScan.jsx, `hatDetector` resterait faux et la caméra ne
+//  s'offrirait même pas). `kameraInstallieren` pose donc un polyfill de
+//  CETTE API standard — jsQR (déjà dans node_modules, déjà celle du banc
+//  src/lib/__tests__/qr-lesbarkeit.test.js) fait le décodage réel, jamais
+//  un texte reposé d'avance : la caméra factice montre un vrai QR, l'app
+//  le lit avec son propre code, exactement comme sur un téléphone.
+//
+//  Absente, la variable ne change RIEN : ni les drapeaux Chrome (plus
+//  bas), ni cette fonction (elle rend la main à la première ligne). C'est
+//  ainsi que le scénario du cahier « caméra indisponible » se joue tel
+//  quel — aucun repli n'est câblé ici pour ce cas, c'est l'ABSENCE de
+//  branchement qui EST le scénario.
+// ============================================================
+const KAMERA = (process.env.JOSAN_V10_KAMERA || "").trim();
+if (KAMERA && !isAbsolute(KAMERA)) {
+  console.error(`SCHIRM: JOSAN_V10_KAMERA REFUSE (« ${KAMERA} ») — un chemin ABSOLU est attendu (même exigence que --profil, K-0997) :`
+    + " un chemin relatif ne rate pas forcément, mais il ne désigne pas le même fichier selon le cwd du lanceur.");
+  process.exit(2);
+}
+if (KAMERA && !existsSync(KAMERA)) {
+  console.error(`SCHIRM: JOSAN_V10_KAMERA REFUSE — le fichier « ${KAMERA} » n'existe pas. Il se fabrique AVANT ce lancement,`
+    + " par scripts/v10/kampagne/qr-video.mjs (Chrome lit le fichier une seule fois, au démarrage : il ne peut pas naître après).");
+  process.exit(2);
+}
+// ============================================================
+//  11.09.2026 (apres-midi) — TROUVE PAR BISSECTION MANUELLE (hors de ce
+//  fichier) : LE FICHIER SE LIT, MAIS PAS SES OCTETS.
+//
+//  Chrome ACCEPTE le fichier donne a --use-file-for-fake-video-capture (le
+//  label du peripherique et la resolution negociee reprennent exactement
+//  ce que porte SON en-tete .y4m — verifie en tracant a la main le
+//  parseur de media/capture/video/file_video_capture_device.cc), mais le
+//  FLUX LIVRE au <video> n'est PAS le contenu du fichier : c'est une video
+//  de demonstration figee dans Chrome, la MEME quel que soit le fichier,
+//  la meme resolution demandee ou non, en fenetre comme en headless.
+//
+//  Un fichier IDENTIQUE, copie DANS le dossier de profil (--user-data-dir),
+//  se lit correctement (QR net, verifie a l'oeil et par jsQR). Le service
+//  de capture video de Chrome tourne hors-processus, isole par un jeton
+//  restreint sous Windows : il lit ce qui est SOUS le profil, jamais un
+//  chemin quelconque du disque, et l'echec ne remonte NULLE PART (ni
+//  refus de getUserMedia, ni erreur console) — la CHECK() du parseur ne
+//  voit que l'en-tete, jamais ce silence-la.
+//
+//  La copie se fait donc ICI, une fois, avant le lancement : l'appelant
+//  peut fabriquer son .y4m n'importe ou (scripts/v10/tmp/, un scratchpad),
+//  jamais dans le dossier de profil lui-meme.
+// ============================================================
+let KAMERA_EFFECTIVE = KAMERA;
+if (KAMERA && PROFIL) {
+  try {
+    mkdirSync(PROFIL, { recursive: true });
+    KAMERA_EFFECTIVE = join(PROFIL, "josan-v10-kamera.y4m");
+    copyFileSync(KAMERA, KAMERA_EFFECTIVE);
+  } catch (e) {
+    console.error(`SCHIRM: JOSAN_V10_KAMERA n'a pas pu etre copiee dans le profil (« ${PROFIL} ») — ${String(e).slice(0, 200)}`
+      + " : sans cette copie, le service de capture video de Chrome ne lit fiablement AUCUN fichier hors du profil (mesure du 11.09).");
+    process.exit(2);
+  }
+}
+let jsQrQuelleCache = null;
+function kameraQuelle() {
+  // Lu au premier appel seulement, et seulement si KAMERA est posée : une
+  // sonde SANS caméra ne touche jamais au disque pour ce fichier.
+  if (jsQrQuelleCache == null) jsQrQuelleCache = readFileSync(join(repo, "node_modules", "jsqr", "dist", "jsQR.js"), "utf8");
+  return `(() => {
+  // jsQR est un bundle UMD : sans module/exports/define (le cas normal
+  // d'une page de l'app, qui n'a aucun de ces globaux), il pose
+  // self.jsQR = factory(). On l'isole quand même explicitement, pour ne
+  // JAMAIS dépendre de ce que la page pourrait par ailleurs définir.
+  const module = undefined, exports = undefined, define = undefined;
+  ${jsQrQuelleCache}
+  const jsQrFn = self.jsQR;
+  let toile = null, plume = null;
+  class BarcodeDetector {
+    constructor(opts) { this.formats = (opts && opts.formats) || ["qr_code"]; }
+    static async getSupportedFormats() { return ["qr_code"]; }
+    async detect(source) {
+      try {
+        const l = source.videoWidth || source.naturalWidth || source.width || 0;
+        const h = source.videoHeight || source.naturalHeight || source.height || 0;
+        if (!l || !h || !jsQrFn) return [];
+        if (!toile) { toile = document.createElement("canvas"); plume = toile.getContext("2d", { willReadFrequently: true }); }
+        if (toile.width !== l) toile.width = l;
+        if (toile.height !== h) toile.height = h;
+        plume.drawImage(source, 0, 0, l, h);
+        const image = plume.getImageData(0, 0, l, h);
+        const res = jsQrFn(image.data, l, h);
+        return (res && res.data) ? [{ rawValue: res.data, format: "qr_code" }] : [];
+      } catch (e) { return []; }
+    }
+  }
+  window.BarcodeDetector = BarcodeDetector;
+})();`;
+}
+async function kameraInstallieren(page) {
+  if (!KAMERA) return;
+  await page.evaluateOnNewDocument(kameraQuelle());
+}
+if (KAMERA) console.log(`  caméra : factice depuis ${KAMERA}`
+  + (KAMERA_EFFECTIVE !== KAMERA ? ` (copiée dans le profil : ${KAMERA_EFFECTIVE} — seul chemin que le service de capture lit fiablement)` : "")
+  + ` (BarcodeDetector polyfillé par jsQR — décodage réel, aucun texte reposé d'avance)`);
+
 let profilwahlGeklickt = null;   // null = jamais rencontree ; true/false = clic rendu
 const durchDieProfilwahl = async (page) => {
   profilwahlGeklickt = await klickText(page, PROFIL_NAME);
@@ -326,7 +437,11 @@ let serveur = null;
 // Le rapport porte SON nom et l'appel qui l'a produit : celui qui le
 // retrouve plus tard sait de qui il est, sans avoir a le deduire du
 // fichier qui le contient (K-0087).
-const rapport = { joue_le: new Date().toISOString(), rapport: NOM_RAPPORT, aufruf: args.join(" "), base: BASE, mode: PROD ? "PRODUKTION" : "LOKAL", geplant: choisis.length, sondes: [], verdict: "VERT" };
+const rapport = { joue_le: new Date().toISOString(), rapport: NOM_RAPPORT, aufruf: args.join(" "), base: BASE, mode: PROD ? "PRODUKTION" : "LOKAL", geplant: choisis.length, sondes: [], verdict: "VERT",
+  // 11.09.2026 — la caméra factice est un FAIT du lauf : le fichier demandé et
+  // celui que Chrome lit réellement (la copie dans le profil, KAMERA_EFFECTIVE).
+  // null = vraie caméra, le scénario « caméra indisponible » du cahier.
+  kamera: KAMERA ? { datei: KAMERA, effektiv: KAMERA_EFFECTIVE } : null };
 
 // ============================================================
 //  03.09.2026 — CE QU'UN TOUR COUTE, EN CHARGEMENTS DE L'APP.
@@ -433,10 +548,26 @@ try {
   navigateur = await puppeteer.launch({
     executablePath: chromePfad(), headless: brauchtFenster ? false : "new",
     userDataDir: PROFIL || undefined,
+    // 11.09.2026 — UN APPEL CDP NE SURVIT PAS AU BUDGET. Puppeteer attend 180 s
+    // par défaut avant de déclarer un appel perdu (protocolTimeout) : la page
+    // de garde du lauf caméra est ainsi restée « unentschieden » 184 s sur les
+    // 150 accordées (VT2609-RZ-mat-camera-check.json, lesefehler « Runtime.
+    // callFunctionOn timed out »). Le plafond suit la plus longue patience de
+    // la page de garde — un seul propriétaire, gemeinsam.mjs — soit 150 s.
+    // La bissection du même jour (drapeaux Chrome seuls, polyfill jsQR seul,
+    // les deux, sans caméra : VT2609-KAMERA-BISSEKT-*.json) n'a rien reproduit,
+    // page de garde décidée en 2 à 6 s dans les quatre cas : accident isolé.
+    protocolTimeout: SITZUNG_SCHIRM_SEKUNDEN.mitJeton * 1000,
     // Un profil de mesure est JETABLE : il ne doit rien telecharger ni rien
     // garder (29.08 — 66 Mo de composants Chrome par couloir neuf).
     args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu",
-      "--disable-component-update", ...(KAMPAGNE ? [] : ["--disk-cache-size=1", "--media-cache-size=1"])],
+      "--disable-component-update", ...(KAMPAGNE ? [] : ["--disk-cache-size=1", "--media-cache-size=1"]),
+      // 11.09.2026 — LA CAMÉRA DE TEST (VT2609) : rien de tout cela n'existe
+      // quand KAMERA est vide (voir sa garde plus haut, à côté de uhrInstallieren).
+      ...(KAMERA ? ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
+        // KAMERA_EFFECTIVE, jamais KAMERA : la copie dans le profil (plus haut)
+        // est ce que le service de capture video peut reellement lire.
+        `--use-file-for-fake-video-capture=${KAMERA_EFFECTIVE}`] : [])],
   });
 
   // ============================================================
@@ -478,6 +609,7 @@ try {
     let anmeldung = { ja: false, versucht: false, grund: "la page de garde n'a pas pu etre lue : rien n'a ete tente" };
     const sonde = await navigateur.newPage();
     await uhrInstallieren(sonde);
+    await kameraInstallieren(sonde);
     sonde.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);   // K-0395
     // 03.09 — LA PAGE DE GARDE CHARGE L'APP, ELLE AUSSI. L'oublier ferait
     // dire au rapport un chargement de moins que ce que le quota a paye.
@@ -712,6 +844,7 @@ try {
     const contexteIsole = probe.braucht === "oeffentlich" ? await navigateur.createBrowserContext() : null;
     const page = contexteIsole ? await contexteIsole.newPage() : await navigateur.newPage();
     await uhrInstallieren(page);
+    await kameraInstallieren(page);
     // K-0395 (schirm|plafond-de-navigation) : le plafond Puppeteer par defaut
     // (30 s) est ATTEIGNABLE sous la charge reelle d'une campagne — mesure
     // 46-50 s sur domcontentloaded, 3 fois sur 3 — et franchi, la sonde meurt
@@ -769,6 +902,16 @@ try {
 
     const o = {
       base: BASE,
+      // 11.09.2026 — LE FICHIER QUE CHROME LIT VRAIMENT (mission caméra).
+      // Chrome relit ce fichier DEPUIS LE DISQUE à chaque nouvel appel de
+      // getUserMedia (mesuré : rouvrir la caméra reprend TOUJOURS à la
+      // première frame, jamais où une ouverture précédente s'était
+      // arrêtée). Une recette qui doit montrer des articles DIFFÉRENTS à
+      // des gestes successifs peut donc réécrire ce même fichier entre
+      // deux gestes (scripts/v10/kampagne/qr-video.mjs, schreibeY4M) : la
+      // prochaine ouverture verra le nouveau contenu. null si KAMERA est
+      // absente (aucun repli caché — le geste le constate lui-même).
+      kameraChemin: KAMERA ? KAMERA_EFFECTIVE : null,
       ok: (cond, phrase) => { ligne.assertions.push({ ok: !!cond, phrase }); if (!cond) ligne.verdict = "ROUGE"; },
       mesure: (nom, valeur) => { ligne.mesures[nom] = valeur; },
       // ============================================================

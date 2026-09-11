@@ -109,7 +109,16 @@ function sammleDateien(wurzel, endung, aus = []) {
  *  la vie ne s'arrête pas ») et « seulement » (kraftstoff:1538). Une
  *  garde qui invente des noms ne se relit pas deux fois. L'état du bloc
  *  se porte donc d'une ligne à l'autre. */
-function nacktAlle(zeilen) {
+//  11.09.2026 — ORDRE DE WILFRID : le Gate Sweep des portes (cahier §16,
+//  bloc BF) doit exister et se lire à l'écran. Son banc
+//  (src/__tests__/gate-sweep.test.js) a besoin des DEUX outils de lecture
+//  ci-dessous, déjà éprouvés ici depuis le 04.09 : `nacktAlle` (le code sans
+//  ses chaînes ni ses commentaires, blocs multilignes compris) et
+//  `methodenVonObjekt` (les méthodes de premier niveau d'un objet littéral,
+//  avec leur corps). Ils passent de privés à exportés, et rien d'autre ne
+//  change : recopier ce découpage dans un second fichier, c'est se préparer
+//  deux vérités sur la même source.
+export function nacktAlle(zeilen) {
   let imBlock = false;
   return zeilen.map((z) => {
     let l = z;
@@ -134,7 +143,7 @@ function nacktAlle(zeilen) {
 
 /** Les méthodes de PREMIER niveau d'un objet littéral qui commence à la
  *  ligne `startIdx` (celle qui porte le `{` ouvrant), avec leur corps. */
-function methodenVonObjekt(zeilen, nz, startIdx) {
+export function methodenVonObjekt(zeilen, nz, startIdx) {
   const raus = [];
   let tiefe = 0;
   let begonnen = false;

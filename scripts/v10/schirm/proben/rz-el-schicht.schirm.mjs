@@ -315,7 +315,22 @@ export const probe = {
       return { ok: true, nav, woche: w };
     };
 
-    const ankunft = await zumPlan();
+    // 11.09.2026 — LAUF 2, jour 1 : « Runtime.callFunctionOn timed out » pendant la
+    // création de la première semaine sur un J0 tout neuf (quinze gestes) ; le même
+    // geste, seul, deux minutes plus tard, passait. Une page figée n'est pas un
+    // verdict : on la recharge UNE fois et on refait le chemin ; si elle se fige
+    // encore, tout est BLOCKED avec ce motif exact, jamais « OHNE ».
+    const zumPlanSicher = async () => {
+      try { return await zumPlan(); }
+      catch (e) {
+        o.mesure("rz_ankunft_fehler", String((e && e.message) || e).slice(0, 160));
+        try { await page.reload({ waitUntil: "networkidle2", timeout: 60000 }); } catch { /* la page reviendra, ou le second essai le dira */ }
+        await o.attendre(3000);
+        try { return await zumPlan(); }
+        catch (e2) { return { ok: false, grund: `la page s'est figée deux fois en atteignant le Wochenplan (${String((e2 && e2.message) || e2).slice(0, 120)})` }; }
+      }
+    };
+    const ankunft = await zumPlanSicher();
     o.mesure("rz_ankunft", ankunft);
     o.ok(ankunft.ok, `le Wochenplan de la semaine du ${tag} est ouvert${ankunft.ok ? ` (${ankunft.woche.wie})` : " — " + ankunft.grund}`);
     if (!ankunft.ok) { alleBlockiert(ankunft.grund); return; }

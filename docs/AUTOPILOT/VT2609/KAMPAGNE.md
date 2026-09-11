@@ -82,3 +82,13 @@ Le Drehbuch nomme 714 gestes. Chaque geste appartient à une famille, et chaque 
 2. Le cleanup par le manifeste VT2609-* (bloc BG), puis la Diagnose zéro résidu.
 3. Le bilan pour Wilfrid : verts, rouges, défauts corrigés, défauts ouverts.
 4. Le déploiement en production du build sorti de la campagne, tests verts et build propre.
+
+## 9. Le deuxième lauf (11.09.2026)
+
+Le premier lauf (10.09 au soir, 11.09 au matin) a joué 828 pas sur quatorze jours et porté l'oracle à 93,5 %. Son registre est archivé dans `PROBE/LAUF-1-2026-09-10/` (les quatorze `BEWEIS-<date>.jsonl` et les journaux `LAUF/`). Ce qu'il a appris est dans `BEFUNDE.jsonl` et dans les décisions 11 à 14 de `REZEPTE.md` : le clic qui tombait sur l'emballage, la colonne dédiée du LN-Manager dans le plan, les faux verts « déjà traitée », l'écran qui attend la journalisation.
+
+Ordre de Wilfrid du 11.09 : tout au vert d'abord (carburant, factures, équipes de chantier dans un seul Kasten, covoiturage, logements, caméra QR, oracle, bilan sans rouge), puis le déploiement de tout ce qui est vert, et il ne doit rester qu'un chantier après ce déploiement : le Gate Sweep des 604 portes et le registre des 191 pages à l'écran.
+
+Le monde du deuxième lauf (commit addb020c) : les écarts de Beleg passent par la paie (décision n°7, six Lohnabzüge, 290 €), l'Anfrage nr 16 est portée par M12, les adresses des quinze sont regroupées par ville pour que le covoiturage propose des équipes, dix lits sont occupés dans les quatre logements dès le J0. L'oracle n'a pas bougé : 91 500 / 130 830 / 189 300.
+
+Le lauf se joue par `tag.mjs --von 2026-09-24 --bis 2026-10-07` après le semis du J0 (`WELT-D0-DUMP.json`) et sur le build du commit déployé sur le staging (arbre propre). Trois familles nouvelles s'écrivent pendant qu'il tourne : Fahrgemeinschaft, Unterkunft, chat d'équipe ; la caméra factice porte le scan QR du matériel. Puis les sondes, le bilan, les gestes libres restants, le déploiement, et le dernier chantier.

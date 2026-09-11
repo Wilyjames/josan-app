@@ -74,6 +74,11 @@ import { diagnoseDaten } from "../sammler.js";
 // Sentinelle (les constats, dont le centime de la paie), Datei-Integrität
 // (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
 import SystemLupe from "./SystemLupe.jsx";
+// 11.09.2026 — ORDRE DE WILFRID : les deux registres du cahier V10 (§16,
+// blocs BF et BE) doivent EXISTER et se LIRE À L'ÉCRAN, par le Master. Ils
+// sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
+// sections les affichent, sans rien recalculer.
+import GateSweepTafel from "./GateSweepTafel.jsx";
 
 // 05.09.2026, ronde PREMIUM — LA TEINTE DU FEU EST UNE CLASSE, PLUS UNE
 // COULEUR EN LIGNE. `farbe` reste (bordure, fond doux : deux propriétés que
@@ -1006,6 +1011,17 @@ export default function DiagnoseView(props) {
           haut pour la carte Quota, sert à la seconde (l'autre sens de
           l'invariant R21 : un binaire que plus aucun magasin ne nomme). */}
       <SystemLupe schnappschuss={speicherSnapshot()} />
+
+      {/* 11.09.2026 — LES DEUX REGISTRES DU CAHIER V10 (§16, blocs BF et BE).
+          Le Gate Sweep des portes de repository et la couverture des 191 pages
+          du PDF d'Abbildung ne vivaient que dans une phrase du cahier : aucun
+          banc ne les produisait, aucun écran ne les montrait, et la sonde du
+          master rendait BLOCKED en le disant. Ils sont désormais mesurés au
+          banc, déposés dans src/diagnose/*.json, et LUS ici — jamais
+          recalculés dans le navigateur. Leur place est celle de SystemLupe :
+          sous la Diagnose que seul le master ouvre, et sans une seule
+          écriture. */}
+      <GateSweepTafel />
 
       {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"

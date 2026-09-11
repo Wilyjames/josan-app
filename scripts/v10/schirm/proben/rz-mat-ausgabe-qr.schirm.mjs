@@ -1,0 +1,391 @@
+// ============================================================
+//  VT2609 · RECETTE « mat-ausgabe-qr » — la MÊME Ausgabe que rz-mat-ausgabe,
+//  mais posée par le VRAI chemin du cahier : le scan de la caméra, jouée par
+//  le code même de l'app (src/modules/material/components/MaterialScan.jsx,
+//  BarcodeDetector, formats qr_code), jamais la saisie manuelle du code
+//  court ni la sélection dans la liste.
+//
+//  Ce que le lanceur fournit (schirm.mjs, JOSAN_V10_KAMERA) : une caméra
+//  Chrome FACTICE qui lit un fichier .y4m (fabriqué par
+//  scripts/v10/kampagne/qr-video.mjs — un vrai QR, dessiné par `qrcode`,
+//  jamais un texte reposé d'avance) et un polyfill de BarcodeDetector qui
+//  décode ce QR avec jsQR (un vrai décodeur, le même que le banc
+//  src/lib/__tests__/qr-lesbarkeit.test.js). L'app ne sait pas qu'elle
+//  regarde une caméra factice : elle appelle getUserMedia, reçoit un flux
+//  vidéo, et lit ses frames comme n'importe quel téléphone.
+//
+//  Chrome ouvre le fichier .y4m UNE fois au lancement, mais le RELIT DEPUIS
+//  LE DISQUE à chaque nouvel appel de getUserMedia — mesuré le 11.09 :
+//  rouvrir la caméra reprend TOUJOURS à la première frame du fichier,
+//  jamais où une ouverture précédente s'était arrêtée. Une boucle de
+//  plusieurs QR dans un seul fichier ne se traverse donc PAS en fermant et
+//  rouvrant le scanner (on reverrait sans fin le premier article). La
+//  manœuvre qui marche : `posterQrPourArticle` RÉÉCRIT ce même fichier
+//  (via `o.kameraChemin`, posé par schirm.mjs) avec le QR de l'article
+//  attendu, juste AVANT chaque ouverture — la prochaine lecture du fichier
+//  voit le nouveau contenu. Une recette qui joue plusieurs gestes pour des
+//  articles différents dans le MÊME lauf (schirm.mjs n'ouvre Chrome
+//  qu'une fois, REZEPTE.md §2.5) n'a donc besoin que d'UN fichier, réécrit
+//  au fil des gestes — jamais un dossier de fichiers ni un second lancement.
+//
+//  Quatre cas par geste (`g.params.fall`, défaut "ausgabe") :
+//    · "ausgabe"      : scanner → article attendu → Materialausgabe → Journal.
+//    · "rueckgabe"    : annule une Ausgabe d'essai (recherche par nom, pas
+//                        besoin de la caméra — la preuve caméra est déjà
+//                        faite par le geste "ausgabe" qui précède).
+//    · "unbekannt"    : le QR ne désigne aucun article — refus lisible,
+//                        aucune fiche ne s'ouvre.
+//    · "kamera_fehlt" : JOSAN_V10_KAMERA est ABSENTE sur CE lancement —
+//                        aucun bouton caméra, le repli manuel s'affiche.
+//    · "camera_check" : ouvre le scanner et rend l'article lu, SANS rien
+//                        booker — mise au point / diagnostic, sans risque
+//                        d'écriture (REZEPTE.md §3.5).
+// ============================================================
+import { gestenLesen, gesteErgebnis, klick, feld, texte, maName, baustelleName, warten, wartenAufText, DATENSATZ } from "./_vt2609-kampagne.mjs";
+import { anfang, tabelleLesen } from "./_vt2609-gemeinsam.mjs";
+import { naviZu } from "./_a9-navi.mjs";
+// n°(caméra multi-articles) : Chrome relit le fichier .y4m DEPUIS LE DISQUE
+// à chaque nouvel appel de getUserMedia — mesuré le 11.09 : rouvrir la
+// caméra reprend TOUJOURS à la première frame du fichier, jamais où une
+// ouverture précédente s'était arrêtée. Une boucle de plusieurs QR dans un
+// seul fichier ne se traverse donc PAS en fermant/rouvrant le scanner (on
+// revoit sans fin le premier article). La bonne manœuvre est d'écrire, ICI,
+// le fichier que Chrome va relire — avant chaque geste, jamais pendant
+// qu'une caméra le lit. Autorité unique du format : qr-video.mjs (déjà
+// utilisée par le joueur, scripts/v10/kampagne/spielen.mjs) ; autorité
+// unique de l'URL du QR : src/lib/qr.js, celle que l'app utilise elle-même.
+import { schreibeY4M } from "../../kampagne/qr-video.mjs";
+import { matDeepLink } from "../../../../src/lib/qr.js";
+
+/** Clique un onglet du segment (.plan-toolbar .seg2) de MaterialVerfolgung —
+ *  jamais un klick() de pleine page (même garde que rz-mat-ausgabe). */
+async function tabKlick(page, label) {
+  return page.evaluate((label) => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = [...document.querySelectorAll(".plan-toolbar .seg2 button")]
+      .find((x) => nu(x.innerText).includes(label));
+    if (!b) return false;
+    b.click();
+    return true;
+  }, label);
+}
+
+/** Ferme une fiche modale ouverte (MaterialAktionSheet OU MaterialScan) —
+ *  les deux partagent `.modal-bg .m-x`, et un seul est ouvert à la fois. */
+async function modalFermer(page) {
+  return page.evaluate(() => {
+    const b = document.querySelector(".modal-bg .m-x");
+    if (b) { b.click(); return true; }
+    return false;
+  });
+}
+
+/** Le titre de la FICHE ARTICLE (MaterialAktionSheet), si elle est ouverte —
+ *  jamais celui du scanner lui-même (`.modal-h b` existe aussi pendant que
+ *  MaterialScan affiche « 📷 Material scannen », AVANT toute détection : le
+ *  confondre avec un article fermait la boucle d'attente avant que la
+ *  caméra ait eu sa chance). */
+async function ficheArticleTexte(page) {
+  return page.evaluate(() => {
+    const h = document.querySelector(".mat-aktion-sheet .modal-h b");
+    return h ? h.innerText.replace(/\s+/g, " ").trim() : null;
+  });
+}
+
+/** Écrit, sur le fichier que Chrome relira à la PROCHAINE ouverture de la
+ *  caméra (`o.kameraChemin`, posé par schirm.mjs), le QR de `artikelName` —
+ *  celui même que l'app dessine (matDeepLink, src/lib/qr.js). Rend un motif
+ *  quand ce n'est pas possible (pas de chemin fourni, article inconnu du
+ *  sol du monde) : l'appelant retombe alors sur ce que le fichier montre
+ *  déjà, jamais un échec silencieux. */
+function posterQrPourArticle(o, artikelName) {
+  if (!o || !o.kameraChemin) return { ok: false, grund: "aucun o.kameraChemin (JOSAN_V10_KAMERA absente sur ce lancement ?)" };
+  const art = (DATENSATZ.material && DATENSATZ.material.artikel || []).find((a) => a && a.name === artikelName);
+  if (!art) return { ok: false, grund: `article « ${artikelName} » absent de src/__tests__/vt2609/welt/datensatz.json` };
+  try {
+    schreibeY4M(o.kameraChemin, [{ text: matDeepLink(art.id, o.base), sekunden: 6 }]);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, grund: `écriture du QR impossible : ${String(e).slice(0, 150)}` };
+  }
+}
+
+/** Ouvre le scanner (bouton global « 📷 Scannen »), PUIS démarre la caméra
+ *  (bouton interne « 📸 Kamera-Scanner öffnen » — MaterialScan.jsx n'ouvre
+ *  le flux vidéo qu'à CE second clic, jamais à l'ouverture de la fiche
+ *  seule ; l'oublier laisse la fiche affichée sans qu'aucune image ne soit
+ *  jamais lue, et une attente qui n'aboutit jamais). */
+async function scannerOuvrir(page) {
+  if (!(await klick(page, "Scannen"))) return { ok: false, grund: "bouton « 📷 Scannen » introuvable" };
+  await warten(500);
+  if (!(await klick(page, "Kamera-Scanner öffnen"))) {
+    return { ok: false, grund: "bouton « 📸 Kamera-Scanner öffnen » introuvable — caméra absente (hatDetector faux ?) ou fiche non ouverte" };
+  }
+  return { ok: true };
+}
+
+/** ÉCRIT le QR de `artikelName` sur le fichier caméra (si `o.kameraChemin`
+ *  le permet), PUIS attend que sa fiche s'ouvre — en rejouant le scan si
+ *  jamais le fichier montrait encore un autre article (fichier fourni tel
+ *  quel par l'appelant, sans passer par `o.kameraChemin`). Ne booke rien :
+ *  elle rend seulement ce que la caméra + le détecteur ont lu. */
+async function attendreArticleOuvertParCamera(page, o, artikelName, { timeoutMs = 20000 } = {}) {
+  const pose = posterQrPourArticle(o, artikelName);
+  const fin = Date.now() + timeoutMs;
+  const premier = await scannerOuvrir(page);
+  if (!premier.ok) return { ok: false, lu: null, grund: premier.grund };
+  let dernierLu = null;
+  let tentatives = 0;
+  for (;;) {
+    await warten(500);
+    const h = await ficheArticleTexte(page);
+    if (h) {
+      dernierLu = h;
+      if (h.includes(artikelName)) return { ok: true, lu: h };
+      // La fiche ouverte n'est pas celle attendue. IMPORTANT (mesuré le
+      // 11.09) : refermer puis rouvrir la caméra ne fait PAS avancer la
+      // lecture du fichier — Chrome le relit depuis sa toute première
+      // frame à CHAQUE nouvel appel de getUserMedia. Sans `o.kameraChemin`
+      // pour réécrire le fichier, une deuxième ouverture montrerait donc
+      // EXACTEMENT la même chose : une seule relance suffit à le
+      // constater, jamais une boucle qui « finirait par y repasser ».
+      await modalFermer(page);
+      await warten(300);
+      if (!pose.ok || tentatives >= 2 || Date.now() > fin) break;
+      tentatives++;
+      const relance = await scannerOuvrir(page);
+      if (!relance.ok) return { ok: false, lu: dernierLu, grund: relance.grund + " (relance)" };
+      continue;
+    }
+    if (Date.now() > fin) break;
+  }
+  return { ok: false, lu: dernierLu, grund: !pose.ok
+    ? `le fichier caméra n'a pas pu être réglé sur « ${artikelName} » (${pose.grund})`
+      + (dernierLu ? ` — dernier article vu : « ${dernierLu} »` : "")
+    : `délai dépassé (${Math.round(timeoutMs / 1000)} s) en attendant « ${artikelName} » via la caméra`
+      + (dernierLu ? ` — dernier article vu : « ${dernierLu} »` : " — aucune fiche article ne s'est jamais ouverte") };
+}
+
+async function gesteCameraCheck(page, o, g) {
+  const artikel = (g.params && g.params.artikel) || "";
+  const scan = await attendreArticleOuvertParCamera(page, o, artikel, { timeoutMs: (g.params && g.params.timeoutMs) || 15000 });
+  gesteErgebnis(o, g, scan.ok ? "PASS" : "FAIL", scan.lu, scan.ok ? "" : `caméra/détecteur : ${scan.grund}`);
+  await modalFermer(page);
+  await warten(300);
+}
+
+async function gesteAusgabe(page, o, g) {
+  const { menge, artikel, baustelle, maId } = g.params || {};
+  if (!menge || !artikel || !baustelle || !maId) throw new Error(`params incomplets : ${JSON.stringify(g.params)}`);
+  const bsName = baustelleName(baustelle);
+  const maNameStr = maName(maId);
+
+  const scan = await attendreArticleOuvertParCamera(page, o, artikel);
+  if (!scan.ok) { gesteErgebnis(o, g, "BLOCKED", scan.lu, `caméra : ${scan.grund}`); return; }
+
+  // n°(anti-double-scan) : le QR de cet article reste visible en boucle
+  // pendant toute l'ouverture du scanner — on laisse volontairement passer
+  // le temps de plusieurs cycles de détection (350 ms côté app) avant de
+  // continuer, et on vérifiera au Journal qu'UN SEUL mouvement en est né.
+  await warten(1500);
+
+  const okStart = await klick(page, "Materialausgabe starten");
+  if (!okStart) {
+    const t = await texte(page);
+    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), "bouton « Materialausgabe starten » absent ou désactivé (unité déjà dehors ?)");
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(500);
+
+  await feld(page, "Baustelle (aus der Einsatzplanung)", bsName);
+  await warten(250);
+  await feld(page, "Menge", String(menge));
+  await warten(250);
+  const okEmpf = await feld(page, "Wer nimmt es mit", maNameStr);
+  if (!okEmpf) {
+    const t = await texte(page);
+    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300),
+      `« ${maNameStr} » introuvable dans « Wer nimmt es mit? » — la Baustelle « ${bsName} » n'existe peut-être pas (encore) dans l'Einsatzplanung`);
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(300);
+
+  const txtForm = await texte(page);
+  if (txtForm.includes("Warum NICHT ein Eingeplanter")) {
+    await feld(page, "Warum NICHT ein Eingeplanter", "VT2609 Kampagne · preuve caméra Material-QR");
+    await warten(250);
+  }
+
+  const avant = await texte(page);
+  const sperre = /Fehlt: [^\n.]+|Nicht genügend Bestand[^\n.]*|existiert nicht mehr[^\n.]*/i.exec(avant);
+
+  const okBuchen = await klick(page, "Ausgabe verbindlich buchen");
+  if (!okBuchen) {
+    gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 300),
+      `bouton « Ausgabe verbindlich buchen » absent ou désactivé${sperre ? " — " + sperre[0] : ""}`);
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(1400);
+
+  const onJournal = await tabKlick(page, "Journal");
+  if (!onJournal) throw new Error("onglet « Journal » introuvable après la Buchung");
+  await warten(1000);
+  const t = await tabelleLesen(page, "Wann|Aktion|Material");
+  // Tuple COMPLET (article + baustelle + menge + destinataire) : un simple
+  // article+baustelle collisionnerait avec le sol du monde, qui porte déjà
+  // d'autres Ausgaben du même article vers la même Baustelle pour d'AUTRES
+  // Mitarbeiter (ex. a04, VT2609 Verbrauchsmaterial → B01, M04).
+  const lignes = t ? t.zeilen.filter((z) => z.some((c) => /Ausgabe/.test(c)) && z.some((c) => c.includes(artikel))
+    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))) && z.some((c) => c.includes(maNameStr))) : [];
+  const lu = lignes[0] ? lignes[0].join(" · ") : (t ? `table lue, aucune ligne ${artikel}/${bsName}/${maNameStr}` : "table « Journal » introuvable");
+  o.mesure(`camera:${g.id}:mouvements`, lignes.length);
+  const ok = lignes.length === 1;
+  gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
+    ok ? "" : (lignes.length === 0
+      ? `le Journal ne relit pas l'Ausgabe posée (attendu ${menge} × ${artikel} → ${bsName} / ${maNameStr})`
+      : `${lignes.length} lignes identiques pour ce SEUL scan — anti-double-scan en défaut (un seul mouvement était attendu)`));
+  await tabKlick(page, "Artikel");
+  await warten(400);
+}
+
+async function gesteRueckgabe(page, o, g) {
+  const { menge, artikel, baustelle } = g.params || {};
+  if (!menge || !artikel || !baustelle) throw new Error(`params incomplets : ${JSON.stringify(g.params)}`);
+  const bsName = baustelleName(baustelle);
+
+  // Annule l'essai — pas besoin de la caméra ici : la preuve caméra est
+  // déjà faite par le geste "ausgabe" qui précède celui-ci dans le lauf.
+  // Même chemin que rz-mat-ausgabe.schirm.mjs (recherche + carte).
+  const onArtikel = await tabKlick(page, "Artikel");
+  if (!onArtikel) throw new Error("onglet « Artikel » introuvable pour la Rückgabe");
+  await warten(800);
+  const okRecherche = await feld(page, "Artikel / Code suchen", artikel);
+  if (!okRecherche) throw new Error("champ « Artikel / Code suchen » introuvable");
+  await warten(600);
+  const okOuvrir = await klick(page, "Ausgeben / Zurücknehmen");
+  if (!okOuvrir) { gesteErgebnis(o, g, "BLOCKED", (await texte(page)).slice(0, 300), `carte « ${artikel} » introuvable`); return; }
+  await warten(700);
+
+  const okModeRueckgabe = await klick(page, "Zurücknehmen (zurück ins Lager)");
+  if (!okModeRueckgabe) {
+    const t = await texte(page);
+    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), "bouton « Zurücknehmen (zurück ins Lager) » absent ou désactivé");
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(500);
+
+  const okBaustelle = await feld(page, "Von welcher Baustelle zurück", bsName);
+  if (!okBaustelle) {
+    const t = await texte(page);
+    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), `« ${bsName} » absente de « Von welcher Baustelle zurück? » (rien à annuler à cette Baustelle ?)`);
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(250);
+  await feld(page, "Menge", String(menge));
+  await warten(250);
+
+  const avant = await texte(page);
+  const okBuchen = await klick(page, "Zurücknehmen");
+  if (!okBuchen) {
+    gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 300), "bouton « ✓ Zurücknehmen » absent ou désactivé — l'Ausgabe d'essai n'a pas pu être annulée");
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(1400);
+
+  const onJournal = await tabKlick(page, "Journal");
+  if (!onJournal) throw new Error("onglet « Journal » introuvable après la Buchung");
+  await warten(1000);
+  const t = await tabelleLesen(page, "Wann|Aktion|Material");
+  const ligne = t && t.zeilen.find((z) => z.some((c) => /Rückgabe/.test(c)) && z.some((c) => c.includes(artikel))
+    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))));
+  const lu = ligne ? ligne.join(" · ") : (t ? `table lue, aucune Rückgabe ${artikel}/${bsName}` : "table « Journal » introuvable");
+  gesteErgebnis(o, g, ligne ? "PASS" : "FAIL", lu, ligne ? "" : `le Journal ne relit pas la Rückgabe d'annulation (attendu ${menge} × ${artikel} ← ${bsName})`);
+  await tabKlick(page, "Artikel");
+  await warten(400);
+}
+
+async function gesteCodeUnbekannt(page, o, g) {
+  const ouverture = await scannerOuvrir(page);
+  if (!ouverture.ok) { gesteErgebnis(o, g, "BLOCKED", null, ouverture.grund); return; }
+  await warten(800);
+  const refusLu = await wartenAufText(page, "Kein Artikel zu diesem Code gefunden", 10);
+  const ficheOuverte = await page.evaluate(() => !!document.querySelector(".mat-aktion-sheet"));
+  // Le toast, comme le modal du scanner, vit hors de .content/.main : `texte()`
+  // ne l'aurait jamais montré dans le registre (même lacune que gesteKameraFehlt).
+  const lu = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").trim());
+  const ok = refusLu && !ficheOuverte;
+  gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu.slice(0, 300),
+    ok ? "" : (ficheOuverte ? "une fiche article s'est quand même ouverte pour un code qui ne désigne aucun article"
+      : "le refus « Kein Artikel zu diesem Code gefunden » n'est jamais apparu à l'écran"));
+  await modalFermer(page);
+  await warten(400);
+}
+
+async function gesteKameraFehlt(page, o, g) {
+  const okScan = await klick(page, "Scannen");
+  if (!okScan) { gesteErgebnis(o, g, "BLOCKED", null, "bouton « 📷 Scannen » introuvable"); return; }
+  await warten(800);
+  // n°(lecture du modal) : MaterialScan.jsx se rend dans .modal-bg, un
+  // conteneur que `texte()` (seitenText, borné à .content/.main) ne voit
+  // JAMAIS — il lisait donc le fond de l'écran derrière la fiche, jamais
+  // la fiche elle-même. On lit ICI le modal en direct, comme `boutonCamera`
+  // le fait déjà pour son propre test juste en dessous.
+  const modal = await page.evaluate(() => {
+    const m = document.querySelector(".modal-bg");
+    return m ? (m.innerText || "").replace(/\s+/g, " ").trim() : null;
+  });
+  const boutonCamera = await page.evaluate(() => [...document.querySelectorAll(".modal-bg button")]
+    .some((b) => /Kamera-Scanner öffnen/i.test(b.innerText || "")));
+  // Le libellé se rend en CAPITALES CSS (text-transform), pas dans le DOM
+  // (memoire du poste, « Sondes : montants et casse a l'ecran ») : une
+  // comparaison sensible a la casse contre le texte source du JSX rate ici
+  // TOUJOURS, meme quand le champ est bel et bien present a l'ecran.
+  const champManuel = !!modal && /oder code manuell eingeben/i.test(modal);
+  const ok = !!modal && !boutonCamera && champManuel;
+  gesteErgebnis(o, g, ok ? "PASS" : "FAIL", modal ? modal.slice(0, 300) : "(modal « Material scannen » introuvable)",
+    ok ? "" : (!modal ? "le modal « Material scannen » ne s'est jamais ouvert"
+      : `bouton caméra ${boutonCamera ? "PRÉSENT (inattendu : JOSAN_V10_KAMERA devrait être absente sur ce lancement)" : "absent (attendu)"}`
+        + ` ; repli manuel ${champManuel ? "présent" : "ABSENT (défaut : aucun moyen de saisir le code)"}`));
+  await modalFermer(page);
+  await warten(400);
+}
+
+export const probe = {
+  nom: "rz-mat-ausgabe-qr",
+  braucht: "sitzung",
+  origine: "VT2609 · mission caméra — Ausgabe du Material par scan RÉEL du QR (caméra factice Chrome + BarcodeDetector polyfillé par jsQR, JOSAN_V10_KAMERA)",
+  joue: async (page, o) => {
+    if (!(await anfang(page, o))) return;
+    const gestes = gestenLesen();
+    const nav = await naviZu(page, o, "PLANUNG", "Material-QR");
+    o.ok(nav.ok, `écran Material-QR atteint${nav.ok ? "" : " — " + nav.grund}`);
+    if (!nav.ok) {
+      for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", null, `écran Material-QR non atteint — ${nav.grund}`);
+      return;
+    }
+    await warten(1200);
+
+    for (const g of gestes) {
+      const fall = (g.params && g.params.fall) || "ausgabe";
+      try {
+        if (fall === "camera_check") await gesteCameraCheck(page, o, g);
+        else if (fall === "ausgabe") await gesteAusgabe(page, o, g);
+        else if (fall === "rueckgabe") await gesteRueckgabe(page, o, g);
+        else if (fall === "unbekannt") await gesteCodeUnbekannt(page, o, g);
+        else if (fall === "kamera_fehlt") await gesteKameraFehlt(page, o, g);
+        else throw new Error(`fall inconnu : « ${fall} »`);
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
+        await modalFermer(page);
+        await tabKlick(page, "Artikel").catch(() => {});
+        await warten(500);
+      }
+    }
+  },
+};

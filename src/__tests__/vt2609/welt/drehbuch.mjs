@@ -210,6 +210,111 @@ for (const r of DATENSATZ.rechnungen.filter((x) => x.phase !== "A1")) {
 }
 for (const [iso, liste] of Object.entries(LEBENDIG)) for (const [profil, text] of liste) geste(iso, profil, text);
 
+// ------------------------------------------------------------
+//  LES ÉQUIPES DE COVOITURAGE (ajout du 11.09.2026).
+//
+//  POURQUOI. Le profil `fahrgemeinschaft` n'avait qu'UNE ligne dans tout le
+//  Drehbuch (le 25.09, en prose) : le covoiturage n'était donc jamais joué,
+//  et son écran restait une promesse. Ces gestes-ci sont DÉRIVÉS DU SOL,
+//  exactement comme les Schichten : rien n'est inventé, et un jour où le sol
+//  ne réunit personne n'en reçoit aucun.
+//
+//  CE QUE L'APPLICATION APPELLE UNE ÉQUIPE (lu dans
+//  src/modules/fahrgemeinschaft/logic.js#fgAnalyse avant d'écrire ici) :
+//   ① une Baustelle et un jour ;
+//   ② une grappe d'heures de 60 minutes d'AMPLITUDE depuis le premier départ
+//      (`zeitGrappen`, tolérance FG_REGELN_STANDARD.zeitToleranzMin) ;
+//   ③ un pot de départ commun. Dans ce monde la ville du domicile suffit à le
+//      nommer : chacune des quatre Unterkünfte est dans la ville même des
+//      hommes qu'elle héberge, si bien que « même ville » et « même porte »
+//      désignent le même groupe. C'est l'app qui décide ensuite du point de
+//      départ réel (§5C : l'Unterkunft active prime sur le domicile) ;
+//   ④ quelqu'un du groupe au volant : une voiture de service attribuée
+//      (`fahrzeugZuordnung`) dont le TÜV tient encore LE JOUR DU TRAJET —
+//      la règle du Fuhrpark, au jour où la voiture roule ;
+//   ⑤ personne dans deux équipages le même jour (règles 9/10 du module).
+//  À capacité égale l'app préfère la plus grande voiture : le bus (8 places)
+//  avant la voiture (4). Le conducteur nommé ici est donc celui que l'analyse
+//  proposera, sauf si le Fuhrpark a immobilisé sa voiture entre-temps — la
+//  recette lit alors ce que l'écran propose et le dit.
+//
+//  UN ÉQUIPAGE PAR JOUR SIGNALE UN PROBLÈME. §13 : « le refus n'annule jamais
+//  la Schicht, seulement la Fahrgemeinschaft ». Le dernier passager du dernier
+//  équipage d'une journée qui en compte au moins trois le joue, pour que ce
+//  chemin-là existe aussi dans la campagne sans dissoudre tous les autres.
+//
+//  ILS SONT ÉCRITS EN DERNIER, donc en fin de liste du profil : les index des
+//  gestes déjà présents ne bougent pas d'un cran.
+// ------------------------------------------------------------
+const SITZE_FG = { bus: 8, auto: 4 };
+const FZ_VON_MA = Object.fromEntries((DATENSATZ.fahrzeugZuordnung || [])
+  .map((z) => [z.maId, DATENSATZ.fahrzeuge.find((f) => f.id === z.fahrzeugId)]).filter(([, f]) => f));
+/** La ville d'une adresse « Rue 5, 64293 Darmstadt » — le nom du pot de départ. */
+const ortVonAdresse = (adr) => { const m = String(adr || "").match(/\b\d{5}\s+(.+)$/); return m ? m[1].trim() : ""; };
+/** Le TÜV tient-il le jour du trajet ? (fuhrpark/logic.js#fahrzeugNutzungssperre) */
+const tuevHaelt = (fz, iso) => !fz || !fz.tuevBis || iso <= fz.tuevBis;
+
+/** Toutes les lignes de plan du sol, par jour : { maId, baustelle, von }. */
+const planJeTag = {};
+for (const [maId, kal] of Object.entries(DATENSATZ.kalender.mitarbeiter)) {
+  for (const s of kal.sonder) (planJeTag[s.datum] ||= []).push({ maId, baustelle: s.baustelle, von: s.von });
+  for (const g of kal.ausgleich) (planJeTag[g.datum] ||= []).push({ maId, baustelle: g.baustelle, von: g.von });
+}
+
+for (const iso of TAGE) {
+  const linien = planJeTag[iso] || [];
+  if (!linien.length) continue;
+  const schonUnterwegs = new Set();       // règles 9/10 : un homme, un équipage
+  const equipes = [];
+  const keys = [...new Set(linien.map((l) => l.baustelle))].sort();
+  for (const key of keys) {
+    // une ligne par personne : le début le plus TÔT fait foi (il décide du départ)
+    const jePerson = new Map();
+    for (const l of linien.filter((x) => x.baustelle === key)) {
+      const alt = jePerson.get(l.maId);
+      if (!alt || minuten(l.von) < minuten(alt.von)) jePerson.set(l.maId, l);
+    }
+    const sortiert = [...jePerson.values()].sort((a, b) => minuten(a.von) - minuten(b.von));
+    const grappen = [];
+    for (const p of sortiert) {
+      const g = grappen[grappen.length - 1];
+      if (!g || minuten(p.von) - g.start > 60) grappen.push({ start: minuten(p.von), leute: [p] });
+      else g.leute.push(p);
+    }
+    for (const gr of grappen) {
+      const toepfe = new Map();
+      for (const p of gr.leute) {
+        const o = ortVonAdresse(ma(p.maId).startpunkt);
+        if (!toepfe.has(o)) toepfe.set(o, []);
+        toepfe.get(o).push(p);
+      }
+      for (const [ort, topf] of toepfe) {
+        const frei = topf.filter((p) => !schonUnterwegs.has(p.maId));
+        if (frei.length < 2) continue;
+        const kandidaten = frei.map((p) => ({ p, fz: FZ_VON_MA[p.maId] }))
+          .filter((k) => k.fz && tuevHaelt(k.fz, iso))
+          .sort((a, b) => (SITZE_FG[b.fz.typ] || 4) - (SITZE_FG[a.fz.typ] || 4));
+        if (!kandidaten.length) continue;
+        const fahrer = kandidaten[0];
+        const mitfahrer = frei.filter((p) => p !== fahrer.p).slice(0, SITZE_FG[fahrer.fz.typ] || 4);
+        if (!mitfahrer.length) continue;
+        for (const p of [fahrer.p, ...mitfahrer]) schonUnterwegs.add(p.maId);
+        equipes.push({ baustelle: key, uhrzeit: fahrer.p.von, ort,
+          fahrer: ma(fahrer.p.maId).testRolle, kennzeichen: fahrer.fz.kennzeichen,
+          mitfahrer: mitfahrer.map((p) => ma(p.maId).testRolle) });
+      }
+    }
+  }
+  equipes.forEach((e, i) => {
+    const melder = (equipes.length >= 3 && i === equipes.length - 1)
+      ? ` · Problem : ${e.mitfahrer[e.mitfahrer.length - 1]} meldet` : "";
+    geste(iso, "fahrgemeinschaft",
+      `Fahrgemeinschaft ${bs(e.baustelle).name} · ${e.uhrzeit} · Fahrer ${e.fahrer} (${e.kennzeichen})`
+      + ` · Mitfahrer ${e.mitfahrer.join(", ")} · Treffpunkt Sammelplatz VT2609 ${e.ort}${melder}`,
+      { baustelle: e.baustelle, uhrzeit: e.uhrzeit });
+  });
+}
+
 // — l'écriture
 const ORDNUNG = ["master", "gf", "teamleiter", "einsatzleiter", "lohn", "verwaltung", "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft", "statistiker", "lnb", "projektmanager", "mitarbeiter"];
 const akt1 = DATENSATZ.phasen;

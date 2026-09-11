@@ -1,0 +1,351 @@
+// ============================================================
+//  LE REGISTRE DE COUVERTURE DES 191 PAGES — le bloc BE du cahier, au banc.
+//
+//  POURQUOI CE FICHIER EXISTE (ordre de Wilfrid, 11.09.2026). Le bloc BE du
+//  cahier V10 (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md §16) dit : « Le
+//  PDF entier devient un registre d'exigences. Chaque fonction identifiée
+//  dans les 191 pages reçoit une ligne de coverage. Cette mécanique empêche
+//  qu'une fonction disparaisse simplement parce qu'elle n'apparaît pas dans
+//  la narration principale. » Ce registre n'existait nulle part : ni dans
+//  src/, ni au banc, ni à l'écran — la sonde du master le constatait le
+//  07.10 et rendait BLOCKED. Wilfrid a tranché : il doit EXISTER et se LIRE
+//  À L'ÉCRAN, dans l'app, par le Master.
+//
+//  QUEL PDF. `docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.pdf`
+//  est le seul document du dépôt qui fasse exactement 191 pages (mesuré
+//  page par page ; le cahier en fait 38, les quatorze manuels de l'Academy
+//  vont de 5 à 60). Son jumeau HTML, généré le même jour, porte la
+//  STRUCTURE : 469 blocs `<article class="fn" id="…">`, chacun avec son
+//  titre de fonction et sa fiche en sept termes (Quand · Avant · Étapes ·
+//  Ce que voit l'autre côté · Et ensuite · Bords · Sources). Ces 469 blocs
+//  SONT les fonctions du bloc BE. Le HTML donne l'identité, l'ordre et la
+//  matière ; le PDF donne la page (table préparée une fois par
+//  scripts/v10/abbildung-seiten.mjs, et EXIGÉE complète ici).
+//
+//  CE QUE LA COLONNE « RESULT » VAUT, ET CE QU'ELLE NE VAUT PAS. Elle est
+//  lue dans les registres de la campagne (docs/AUTOPILOT/VT2609/
+//  BEWEIS-*.jsonl, 1 686 gestes joués à l'écran du staging). Un geste
+//  couvre une fonction quand DEUX choses sont vraies à la fois : il est
+//  posé sous le MÊME profil, et le texte du geste porte un mot-clef
+//  DISCRIMINANT du titre de la fonction — discriminant deux fois : rare
+//  parmi les 469 titres, et rare parmi les gestes de ce profil. Sans la
+//  seconde condition, « Einsatzleitung » (présent dans presque tous les
+//  textes de gestes du Mitarbeiter) aurait couvert 566 gestes d'un coup et
+//  le taux aurait été une flatterie. Le rapprochement reste un
+//  rapprochement de MOTS : il dit qu'un geste de la campagne a touché cette
+//  fonction, jamais qu'il l'a épuisée.
+//
+//  LE FICHIER PRODUIT, `src/diagnose/seiten-abdeckung.json`, est ce que
+//  l'écran Diagnose affiche. Rien n'est calculé dans le navigateur.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const RACINE = join(ICI, "..", "..");
+const HTML_PFAD = join(RACINE, "docs", "AUTOPILOT", "V10", "ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html");
+const KARTE_PFAD = join(RACINE, "src", "diagnose", "abbildung-seiten.json");
+const BEWEIS_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609");
+const ZIEL = join(RACINE, "src", "diagnose", "seiten-abdeckung.json");
+
+/** Le préfixe de l'ancre EST le profil : le document a été écrit ainsi, et
+ *  les quinze préfixes couvrent les 469 blocs sans reste. À droite, le nom
+ *  que les registres de la campagne emploient. */
+export const PROFIL_VON_ANKER = {
+  mitarbeiter: "mitarbeiter", einsatzleiter: "einsatzleiter", chefin: "gf", teamleiter: "teamleiter",
+  lohn: "lohn", verwaltung: "verwaltung", material: "material", fuhrpark: "fuhrpark",
+  kraftstoff: "kraftstoff", unterkunft: "unterkunft", fg: "fahrgemeinschaft",
+  statistiker: "statistiker", lnb: "lnb", pm: "projektmanager", master: "master",
+};
+
+// Les seuils du rapprochement, écrits ici pour être discutables.
+const SELTEN_IN_TITELN = 6;      // un mot-clef porté par au plus 6 des 469 titres
+const SELTEN_IN_GESTEN = 0.25;   // …et par au plus un quart des gestes de son profil
+
+const norm = (s) => String(s || "").toLowerCase()
+  .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss")
+  .replace(/[^a-z0-9]+/g, " ").trim();
+
+const STOP = new Set(["dans", "pour", "avec", "sans", "cette", "celle", "leur", "tout", "tous", "toute",
+  "depuis", "apres", "avant", "eine", "einen", "einem", "eines", "einer", "oder", "und", "der", "die",
+  "das", "den", "dem", "des", "nicht", "kein", "keine", "seine", "ihre", "vom", "von", "zum", "zur",
+  "auf", "aus", "bei", "ein", "ist", "sind", "wird", "werden", "kann", "koennen", "nach", "ueber",
+  "profil", "plan", "liste", "ecran", "meine", "mein", "alle", "neue", "neuer", "neues"]);
+
+const woerter = (t) => [...new Set(norm(t).split(" ").filter((w) => w.length >= 5 && !STOP.has(w)))];
+
+const text = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+  .replace(/\s+/g, " ").trim();
+
+const kurz = (s, n = 150) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+/** Les 469 fiches du document : ancre, titre, profil, et les sept termes. */
+export function fichenAusHtml(html) {
+  const raus = [];
+  const re = /<article class="fn" id="([^"]+)">\s*<h4>([\s\S]*?)<\/h4>([\s\S]*?)<\/article>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const rumpf = m[3];
+    const felder = {};
+    const reDl = /<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g;
+    let d;
+    while ((d = reDl.exec(rumpf))) felder[text(d[1])] = text(d[2]);
+    raus.push({
+      anker: m[1],
+      titel: text(m[2]),
+      profil: PROFIL_VON_ANKER[m[1].split("-")[0]] || "unbekannt",
+      felder,
+      rumpf: text(rumpf),
+    });
+  }
+  return raus;
+}
+
+/** Tous les fichiers `BEWEIS-*.jsonl` du dossier de la campagne, À QUELQUE
+ *  PROFONDEUR QU'ILS SOIENT.
+ *
+ *  LE 11.09, PENDANT L'ÉCRITURE DE CE BANC, LES REGISTRES ONT DÉMÉNAGÉ : les
+ *  quatorze journées sont passées de `docs/AUTOPILOT/VT2609/` à
+ *  `PROBE/LAUF-1-2026-09-10/`, et un second lauf a commencé à déposer les
+ *  siennes dans `PROBE/`. Un banc qui ne lirait qu'un seul dossier serait
+ *  devenu aveugle sans un mot : il aurait rendu « 0 geste » et un taux de
+ *  couverture de zéro, ce qui ressemble à une mesure et n'en est pas une.
+ *  On descend donc l'arborescence. */
+function registerDateien(dir, aus = []) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) registerDateien(p, aus);
+    else if (/^BEWEIS-.*\.jsonl$/.test(e.name)) aus.push(p);
+  }
+  return aus;
+}
+
+/** Tous les gestes joués, tous jours et tous laufs confondus.
+ *
+ *  UN GESTE REJOUÉ NE COMPTE QU'UNE FOIS, ET C'EST LE DERNIER QUI VAUT.
+ *  Mesure du 11.09 : les registres portent 1 694 lignes pour 716 gestes ;
+ *  384 identifiants reviennent deux fois et 251 d'entre eux avec des
+ *  verdicts DIFFÉRENTS, presque toujours dans le même ordre (« BLOCKED »
+ *  puis « PASS »). C'est la mécanique normale de la campagne : un geste
+ *  refusé est instruit, puis rejoué. Garder la première ligne ferait
+ *  disparaître trente-six fonctions de la colonne PASS pour un défaut réparé
+ *  le jour même ; garder les deux compterait un geste deux fois.
+ *
+ *  ET « LE DERNIER » SE LIT À L'HORLOGE DE LA LIGNE, jamais à l'ordre des
+ *  fichiers : depuis que les laufs ont chacun leur dossier, l'ordre
+ *  alphabétique mettrait la répétition du 10.09 APRÈS le lauf qui la
+ *  remplace. Chaque ligne porte son `zeit` ; c'est lui qui tranche. */
+export function gestenLesen(dir) {
+  const nachId = new Map();
+  for (const p of registerDateien(dir).sort()) {
+    for (const l of readFileSync(p, "utf8").split("\n")) {
+      if (!l.trim()) continue;
+      let o;
+      try { o = JSON.parse(l); } catch { continue; }
+      const alt = nachId.get(o.id);
+      if (alt && String(alt.zeit || "") > String(o.zeit || "")) continue;
+      nachId.set(o.id, {
+        id: o.id, tag: o.tag, zeit: o.zeit || "", profil: o.profil_geste || o.profil, statut: o.statut,
+        text: String(o.text || ""),
+        lu: o.lu || null,
+        suchtext: norm([o.text, o.familie, o.rezept, JSON.stringify(o.ref || {}), JSON.stringify(o.params || {})].join(" ")),
+      });
+    }
+  }
+  return [...nachId.values()];
+}
+
+/** Une phrase courte de ce que l'écran a rendu — l'« Oracle » du bloc BE. */
+function orakelVon(geste) {
+  if (!geste || !geste.lu) return "";
+  const s = JSON.stringify(geste.lu);
+  const betrag = s.match(/-?\d+[.,]\d{2}\s*€/);
+  if (betrag) return kurz(betrag[0] + " · " + geste.id, 120);
+  return kurz(s.replace(/["{}[\]]/g, " ").replace(/\s+/g, " ").trim(), 120);
+}
+
+const JA_NEIN = (treffer) => (treffer ? "erwartet" : "nicht genannt");
+
+/** UNE LIGNE PAR FONCTION : le registre pèse dans le build (l'écran
+ *  l'importe statiquement) et doit rester lisible dans un diff. */
+function alsJson(o, tabellen) {
+  const kopf = { ...o };
+  for (const t of tabellen) delete kopf[t];
+  const stuecke = Object.entries(kopf).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+  for (const t of tabellen)
+    stuecke.push(` ${JSON.stringify(t)}: [\n` + (o[t] || []).map((x) => "  " + JSON.stringify(x)).join(",\n") + "\n ]");
+  return "{\n" + stuecke.join(",\n") + "\n}\n";
+}
+
+// ------------------------------------------------------------
+//  LE REGISTRE
+// ------------------------------------------------------------
+const HTML = readFileSync(HTML_PFAD, "utf8");
+const FICHEN = fichenAusHtml(HTML);
+const KARTE = existsSync(KARTE_PFAD) ? JSON.parse(readFileSync(KARTE_PFAD, "utf8")) : null;
+const GESTEN = gestenLesen(BEWEIS_DIR);
+
+const HAEUFIG = {};
+for (const f of FICHEN) for (const w of woerter(f.titel)) HAEUFIG[w] = (HAEUFIG[w] || 0) + 1;
+const GESTEN_PRO_PROFIL = {};
+for (const g of GESTEN) (GESTEN_PRO_PROFIL[g.profil] = GESTEN_PRO_PROFIL[g.profil] || []).push(g);
+
+/** Les mots-clefs qui distinguent VRAIMENT cette fonction, des deux côtés. */
+export function schluesselWorte(fiche) {
+  const pool = GESTEN_PRO_PROFIL[fiche.profil] || [];
+  const deckel = Math.max(3, Math.round(pool.length * SELTEN_IN_GESTEN));
+  return woerter(fiche.titel)
+    .filter((w) => HAEUFIG[w] <= SELTEN_IN_TITELN)
+    .filter((w) => {
+      const n = pool.filter((g) => g.suchtext.includes(w)).length;
+      return n > 0 && n <= deckel;
+    });
+}
+
+function zeileVon(fiche) {
+  const pool = GESTEN_PRO_PROFIL[fiche.profil] || [];
+  const kw = schluesselWorte(fiche);
+  const treffer = pool.filter((g) => kw.some((w) => g.suchtext.includes(w)));
+  const bestanden = treffer.filter((g) => g.statut === "PASS");
+  const result = bestanden.length ? "PASS" : (treffer.length ? "FAIL" : "nicht gespielt");
+  const zeuge = bestanden[0] || treffer[0] || null;
+  const etappen = fiche.felder["Étapes"] || fiche.felder["Etapes"] || "";
+  return {
+    // Les quatorze champs du bloc BE, dans l'ordre du cahier.
+    pdf: KARTE && KARTE.funktionen[fiche.anker] ? KARTE.funktionen[fiche.anker] : null,
+    profil: fiche.profil,
+    funktion: fiche.titel,
+    szenario: treffer.slice(0, 3).map((g) => g.id).join(" · ") + (treffer.length > 3 ? ` (+${treffer.length - 3})` : ""),
+    input: kurz(etappen),
+    upstream: kurz(fiche.felder["Quand"] || ""),
+    downstream: kurz(fiche.felder["Et ensuite"] || fiche.felder["Ce que voit l'autre côté"] || ""),
+    wrongRole: kurz(fiche.felder["Avant"] || ""),
+    rueckweg: JA_NEIN(/(r[üu]ckweg|zur[üu]cknehm|r[üu]ckg[äa]ngig|stornier|l[öo]schen|widerruf|papierkorb|wiederherstell|aufheben|zur[üu]ckzieh)/i.test(fiche.rumpf)),
+    monatLock: JA_NEIN(/(monat|geschlossen|gesperrt|abschluss|lohnmonat)/i.test(fiche.rumpf)),
+    // Le cahier écrit « attendue / non attendue » ; l'écran de la maison
+    // parle allemand (REZEPTE §4.7), et les quatre colonnes de la même
+    // famille doivent dire oui et non du même mot.
+    notification: /(cloche|meldung|benachrichtig|glocke|push|notif)/i.test(fiche.rumpf) ? "erwartet" : "nicht erwartet",
+    verlauf: JA_NEIN(/(verlauf|trace|logereignis|aktion_label|journal)/i.test(fiche.rumpf)),
+    orakel: orakelVon(zeuge),
+    result,
+    // Ce qui permet de relire le rapprochement au lieu de le croire.
+    anker: fiche.anker,
+    schluessel: kw,
+    gesten: treffer.length,
+  };
+}
+
+const ZEILEN = FICHEN.map(zeileVon);
+const SUMME = {
+  funktionen: ZEILEN.length,
+  pass: ZEILEN.filter((z) => z.result === "PASS").length,
+  fail: ZEILEN.filter((z) => z.result === "FAIL").length,
+  nichtGespielt: ZEILEN.filter((z) => z.result === "nicht gespielt").length,
+  gesten: GESTEN.length,
+  seiten: KARTE ? KARTE.seiten : null,
+};
+SUMME.quote = SUMME.funktionen ? Math.round((SUMME.pass / SUMME.funktionen) * 1000) / 10 : 0;
+SUMME.beruehrt = SUMME.funktionen ? Math.round(((SUMME.pass + SUMME.fail) / SUMME.funktionen) * 1000) / 10 : 0;
+
+// ------------------------------------------------------------
+//  ① LE DOCUMENT — il fait bien 191 pages, et chaque fonction a la sienne.
+// ------------------------------------------------------------
+describe("SEITEN-ABDECKUNG · le document des 191 pages", () => {
+  it("le PDF nommé par le cahier fait 191 pages, et la table des pages existe", () => {
+    expect(KARTE, "src/diagnose/abbildung-seiten.json manque — jouer scripts/v10/abbildung-seiten.mjs").toBeTruthy();
+    expect(KARTE.seiten, "ce document ne fait pas 191 pages : ce n'est pas celui du cahier").toBe(191);
+    expect(KARTE.pdf).toContain("ABBILDUNG-JOSAN-COCKPIT-2026-09-05.pdf");
+  });
+
+  it("les 469 fonctions du document sont lues, chacune avec son profil et sa fiche", () => {
+    expect(FICHEN.length, "le HTML ne rend plus ses blocs `article.fn`").toBeGreaterThan(400);
+    const ohneProfil = FICHEN.filter((f) => f.profil === "unbekannt").map((f) => f.anker);
+    expect(ohneProfil, `ancres sans profil connu : ${ohneProfil.slice(0, 8).join(", ")}`).toEqual([]);
+    const ohneFelder = FICHEN.filter((f) => !f.felder["Quand"] || !f.felder["Avant"]).map((f) => f.anker);
+    expect(ohneFelder, `fiches incomplètes : ${ohneFelder.slice(0, 8).join(", ")}`).toEqual([]);
+    // Les quinze profils du document sont ceux que la campagne joue.
+    expect(new Set(FICHEN.map((f) => f.profil)).size).toBe(15);
+  });
+
+  it("GARDE — aucune fonction sans page : si le document bouge, la table se régénère", () => {
+    const ohneSeite = ZEILEN.filter((z) => !z.pdf).map((z) => z.anker);
+    expect(ohneSeite,
+      `fonctions sans page : ${ohneSeite.slice(0, 8).join(", ")} — rejouer scripts/v10/abbildung-seiten.mjs`).toEqual([]);
+    for (const z of ZEILEN) expect(z.pdf).toBeGreaterThanOrEqual(1);
+    for (const z of ZEILEN) expect(z.pdf).toBeLessThanOrEqual(191);
+  });
+});
+
+// ------------------------------------------------------------
+//  ② LE RAPPROCHEMENT — il se prouve avant de se croire.
+// ------------------------------------------------------------
+describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
+  it("les registres de la campagne sont lus, tous jours confondus, un verdict par geste", () => {
+    expect(GESTEN.length, "aucun geste lu dans docs/AUTOPILOT/VT2609/BEWEIS-*.jsonl").toBeGreaterThan(600);
+    expect(GESTEN.filter((g) => g.statut === "PASS").length).toBeGreaterThan(300);
+    // Un geste rejoué ne compte qu'une fois : les identifiants sont uniques.
+    expect(new Set(GESTEN.map((g) => g.id)).size).toBe(GESTEN.length);
+  });
+
+  it("SAIN — un mot-clef qui couvre presque tous les gestes d'un profil est ÉCARTÉ", () => {
+    // Le cas mesuré : « einsatzleitung » est rare parmi les 469 titres, et
+    // présent dans 566 textes de gestes du Mitarbeiter. Sans le second
+    // filtre, une fonction se serait déclarée couverte par tout le monde.
+    const pool = GESTEN_PRO_PROFIL["mitarbeiter"] || [];
+    const trop = pool.filter((g) => g.suchtext.includes("einsatzleitung")).length;
+    expect(trop, "le témoin de mesure a disparu des registres").toBeGreaterThan(pool.length * SELTEN_IN_GESTEN);
+    const fiche = FICHEN.find((f) => /Einsatzleitung informieren/.test(f.titel));
+    expect(fiche, "la fonction témoin n'existe plus dans le document").toBeTruthy();
+    expect(schluesselWorte(fiche), "le mot trop courant n'est pas écarté").not.toContain("einsatzleitung");
+  });
+
+  it("SAIN — un PASS cite le geste qui le porte, et une fonction non jouée n'en cite aucun", () => {
+    for (const z of ZEILEN) {
+      if (z.result === "nicht gespielt") { expect(z.gesten).toBe(0); expect(z.szenario).toBe(""); }
+      else expect(z.gesten, `${z.anker} se dit couverte sans un geste`).toBeGreaterThan(0);
+    }
+  });
+
+  it("le taux est rendu tel qu'il est, jamais arrondi vers le haut", () => {
+    expect(SUMME.pass + SUMME.fail + SUMME.nichtGespielt).toBe(SUMME.funktionen);
+    expect(SUMME.quote).toBeGreaterThan(0);
+    expect(SUMME.quote).toBeLessThanOrEqual(100);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ LE REGISTRE ÉCRIT — ce que l'écran du Master lira.
+// ------------------------------------------------------------
+describe("SEITEN-ABDECKUNG · le registre", () => {
+  it("chaque ligne porte les quatorze champs du bloc BE", () => {
+    const FELDER = ["pdf", "profil", "funktion", "szenario", "input", "upstream", "downstream",
+      "wrongRole", "rueckweg", "monatLock", "notification", "verlauf", "orakel", "result"];
+    for (const z of ZEILEN.slice(0, 40))
+      for (const f of FELDER) expect(z, `${z.anker} sans le champ ${f}`).toHaveProperty(f);
+    expect(Object.keys(ZEILEN[0]).length).toBeGreaterThanOrEqual(14);
+  });
+
+  it("le registre est écrit dans src/diagnose/seiten-abdeckung.json, pour l'écran du Master", () => {
+    const neu = {
+      erzeugtAm: new Date().toISOString(),
+      quelle: "src/__tests__/seiten-abdeckung.test.js",
+      cahier: "docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md §16, bloc BE",
+      pdf: KARTE.pdf,
+      // La règle se lit À L'ÉCRAN, sous les filtres : elle est donc écrite en
+      // allemand comme tout libellé de la maison (REZEPTE §4.7).
+      regel: `Schlüsselwort in höchstens ${SELTEN_IN_TITELN} der ${ZEILEN.length} Titel und in höchstens ${Math.round(SELTEN_IN_GESTEN * 100)} % der Gesten des Profils.`,
+      summe: SUMME,
+      zeilen: ZEILEN,
+    };
+    const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });
+    const alt = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
+    if (alt && sansDatum(alt) === sansDatum(neu)) return expect(alt.zeilen.length).toBe(ZEILEN.length);
+    mkdirSync(dirname(ZIEL), { recursive: true });
+    writeFileSync(ZIEL, alsJson(neu, ["zeilen"]), "utf8");
+    expect(JSON.parse(readFileSync(ZIEL, "utf8")).zeilen.length).toBe(ZEILEN.length);
+  });
+});

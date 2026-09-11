@@ -17,12 +17,20 @@ import { readFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { homedir } from "node:os";
+// 11.09.2026 — MISSION CAMÉRA : `rz-mat-ausgabe-qr` a besoin d'une vidéo
+// factice AVANT que schirm.mjs ouvre Chrome (celui-ci ne rouvre pas le
+// navigateur en cours de recette, REZEPTE.md §2.5). Le générateur et l'URL
+// du QR viennent de LEUR autorité — jamais recopiés ici (qr-video.mjs,
+// src/lib/qr.js : la même fonction que l'app utilise pour ses vrais QR).
+import { schreibeY4M } from "./qr-video.mjs";
+import { matDeepLink } from "../../../src/lib/qr.js";
 
 const REPO = "C:/Users/wilfr/josan-app";
 const DREHBUCH = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json", "utf8"));
 const REGISTRE = REPO + "/docs/AUTOPILOT/VT2609";
 const URL = process.env.JOSAN_V10_URL || "https://josan-app-staging.josan-cockpit.workers.dev";
 const PROFILE = join(homedir(), "JosanV10");
+const MATERIAL_ARTIKEL = JSON.parse(readFileSync(REPO + "/src/__tests__/vt2609/welt/datensatz.json", "utf8")).material?.artikel || [];
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
 const drapeau = (n) => process.argv.includes(n);
@@ -120,7 +128,11 @@ export const FAMILIEN = [
   { profil: "verwaltung", re: /^Schulung de (M\d\d) enregistrée \(([\d,]+) h\)/, familie: "vw-schulung",
     pas: (g, m) => [{ profil: "verwaltung", rezept: "rz-vw-schulung", params: { maId: m[1].toLowerCase(), stunden: Number(m[2].replace(",", ".")) } }] },
   { profil: "material", re: /^Ausgabe par QR : (\d+) × (VT2609 .+?) → (VT2609-B\d\d) [^,]+, destinataire (M\d\d)/, familie: "mat-ausgabe",
-    pas: (g, m) => [{ profil: "material", rezept: "rz-mat-ausgabe", params: { menge: Number(m[1]), artikel: m[2].trim(), baustelle: m[3].slice(7), maId: m[4].toLowerCase() } }] },
+    // 11.09.2026 — ordre de Wilfrid (« le scan par caméra, arrange-toi à y mettre ») : la
+    // sortie de matériel se joue par la CAMÉRA (rz-mat-ausgabe-qr : caméra factice de
+    // Chrome nourrie d'un vrai QR, BarcodeDetector polyfillé par jsqr, l'app scanne
+    // elle-même). La recette manuelle rz-mat-ausgabe reste le repli explicite (`--rezept`).
+    pas: (g, m) => [{ profil: "material", rezept: "rz-mat-ausgabe-qr", params: { fall: "ausgabe", menge: Number(m[1]), artikel: m[2].trim(), baustelle: m[3].slice(7), maId: m[4].toLowerCase() } }] },
   { profil: "material", re: /^Verlust : (\d+) × (VT2609 .+?) sur (VT2609-B\d\d)[^,]*, porteur (M\d\d)/, familie: "mat-verlust",
     pas: (g, m) => [{ profil: "material", rezept: "rz-mat-verlust", params: { menge: Number(m[1]), artikel: m[2].trim(), baustelle: m[3].slice(7), maId: m[4].toLowerCase() } }] },
   { profil: "kraftstoff", re: /^Anfrage nr (\d+) libérée : ([\d ]+) €/, familie: "ks-freigabe",
@@ -142,6 +154,39 @@ export const FAMILIEN = [
     pas: (g, m) => [{ profil: "fuhrpark", rezept: "rz-fp-ereignis", params: { art: m[1], kennzeichen: m[2], fahrzeug: m[3].trim(), text: m[4].trim(), betrag: zahl(m[5]) } }] },
   { profil: "lnb", re: /^Rechnung (RE-\S+) \(([\d ]+) €\) rattachée à (VT2609-B\d\d)/, familie: "lnb-rechnung",
     pas: (g, m) => [{ profil: "lnb", rezept: "rz-lnb-rechnung", params: { nummer: m[1], betrag: zahl(m[2]), baustelle: m[3].slice(7), nachtrag: /Nachtrag/.test(g.text) } }] },
+  // ------------------------------------------------------------
+  //  LE COVOITURAGE (11.09.2026) — 44 équipages, dérivés du sol par
+  //  `drehbuch.mjs` : « Fahrgemeinschaft <Baustelle> · <heure> · Fahrer <MNN>
+  //  (<Kennzeichen>) · Mitfahrer <MNN[, MNN]> · Treffpunkt <lieu>[ · Problem :
+  //  <MNN> meldet] ».
+  //
+  //  DEUX FAMILLES D'ÉCRAN POUR UN SEUL FAIT, donc plusieurs pas :
+  //   ① le profil `fahrgemeinschaft` analyse, confirme, pose le Treffpunkt et
+  //      relit après rechargement (rz-fg-team) ;
+  //   ② CHAQUE homme de l'équipage ouvre SON application et répond : il vient
+  //      (✓), ou — pour celui que le Drehbuch nomme — il se décommande avec
+  //      son motif (✗), ce qui met la Fahrgemeinschaft en « Problem » sans
+  //      toucher à sa Schicht (rz-ma-fahrgemeinschaft).
+  //  Le joueur range les pas par PHASE : le premier lancement pose tous les
+  //  équipages du jour d'un coup sous le profil fahrgemeinschaft, les suivants
+  //  ouvrent l'app de chaque homme. Le conducteur répond avant ses passagers :
+  //  c'est lui qui attend au Treffpunkt.
+  // ------------------------------------------------------------
+  { profil: "fahrgemeinschaft", re: /^Fahrgemeinschaft (VT2609-B\d\d) ([^·]+?) · (\d\d:\d\d) · Fahrer (M\d\d) \(([^)]+)\) · Mitfahrer ([^·]+?) · Treffpunkt ([^·]+?)(?: · Problem : (M\d\d) meldet)?$/,
+    familie: "fg-team",
+    pas: (g, m) => {
+      const fahrer = m[4].toLowerCase();
+      const mitfahrer = m[6].split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+      const melder = m[8] ? m[8].toLowerCase() : null;
+      const p = { baustelle: m[1].slice(7), uhrzeit: m[3], fahrer, kennzeichen: m[5].trim(),
+        mitfahrer, treffpunkt: m[7].trim(), melder };
+      return [
+        { profil: "fahrgemeinschaft", rezept: "rz-fg-team", params: p },
+        ...[fahrer, ...mitfahrer].map((maId) => ({ profil: maId, rezept: "rz-ma-fahrgemeinschaft",
+          params: { ...p, maId, rolle: maId === fahrer ? "fahrer" : "mitfahrer",
+            aktion: maId === melder ? "problem" : "zusage" } })),
+      ];
+    } },
 ];
 
 /** Classe un geste ; rend { familie, pas[] } ou { familie: "frei", pas: [] }. */
@@ -167,12 +212,51 @@ export function gestenDesTages(tag, profil = null) {
 
 export const profilPfad = (kurz) => join(PROFILE, `profil-vt2609-${kurz}`);
 
+// ------------------------------------------------------------------
+//  MISSION CAMÉRA (11.09.2026) — L'OPTION MINIMALE POUR rz-mat-ausgabe-qr.
+//
+//  Cette fonction ne fait plus que SEMER le fichier avant le tout premier
+//  lancement (JOSAN_V10_KAMERA doit désigner un fichier qui existe déjà,
+//  schirm.mjs le refuse sinon). Le contenu réel, geste par geste, est posé
+//  PENDANT le lauf par la recette elle-même (rz-mat-ausgabe-qr.schirm.mjs,
+//  posterQrPourArticle, via o.kameraChemin) : mesuré le 11.09, Chrome relit
+//  ce fichier DEPUIS LE DISQUE à chaque nouvel appel de getUserMedia — une
+//  boucle de plusieurs QR ne se traverse PAS en fermant/rouvrant le
+//  scanner (on reverrait sans fin la première frame). Semer plusieurs
+//  folies ici ne nuit pas (la première sert de repli tant que la recette
+//  n'a pas encore écrit la sienne), mais une seule suffirait tout autant.
+//
+//  N'existe QUE pour cette recette — les autres n'appellent jamais cette
+//  fonction, et `rezeptSpielen` ne pose JOSAN_V10_KAMERA que si le rezept
+//  demandé est celui-ci. Le classement FAMILIEN (mat-ausgabe → rz-mat-
+//  ausgabe) n'est pas touché : c'est au pupitre de décider, un jour, si
+//  la campagne doit jouer le QR réel plutôt que la liste — pas à cette
+//  option d'en décider en douce.
+// ------------------------------------------------------------------
+export function kameraFuerGesten(gesten, { profil = "kamera", sekundenProFolie = 8, base = URL } = {}) {
+  const vus = new Set();
+  const folien = [];
+  for (const g of gesten || []) {
+    const nom = g && g.params && g.params.artikel;
+    if (!nom || vus.has(nom)) continue;
+    const art = MATERIAL_ARTIKEL.find((a) => a && a.name === nom);
+    if (!art) continue;   // un article que le sol du monde ne connaît pas ne peut pas avoir de QR
+    vus.add(nom);
+    folien.push({ text: matDeepLink(art.id, base), sekunden: sekundenProFolie });
+  }
+  if (!folien.length) return null;
+  const chemin = join(REPO, "scripts", "v10", "tmp", `kamera-${profil}-${Date.now()}.y4m`);
+  return schreibeY4M(chemin, folien);
+}
+
 /** Joue une recette pour une liste de gestes (même profil joueur, même recette). */
 export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
   const rapport = `VT2609-RZ-${profil}.json`;
+  const kamera = rezept === "rz-mat-ausgabe-qr" ? kameraFuerGesten(gesten, { profil }) : null;
   const env = {
     ...process.env, JOSAN_V10_KAMPAGNE: "1", JOSAN_V10_UHR: uhr || `${tag}T06:00:00+02:00`,
     JOSAN_V10_GESTEN: JSON.stringify(gesten), JOSAN_V10_SCHIRM_RAPPORT: rapport,
+    ...(kamera ? { JOSAN_V10_KAMERA: kamera } : {}),
   };
   const t0 = Date.now();
   const r = spawnSync(process.execPath, [REPO + "/scripts/v10/schirm/schirm.mjs", "--url", URL, "--profil", profilPfad(profil), "--filtre", rezept], { env, encoding: "utf8", cwd: REPO, maxBuffer: 64 * 1024 * 1024 });
