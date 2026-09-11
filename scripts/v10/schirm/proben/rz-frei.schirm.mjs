@@ -1,0 +1,492 @@
+// ============================================================
+//  VT2609 · rz-frei — dispatcher générique pour jouer À LA MAIN les 24
+//  gestes « frei » du profil mitarbeiter (REZEPTE.md §8). Chaque geste
+//  RÉEL du registre (id "<jour>|mitarbeiter|<index>") nomme souvent
+//  PLUSIEURS faits ; on les joue ici comme des SOUS-GESTES synthétiques
+//  (un id "<id-réel>#<sous-fait>"), chacun avec son propre verdict et sa
+//  propre preuve — l'agent qui inscrit le registre les recombine ensuite
+//  en un seul verdict par id réel (doctrine §8.4 : PASS seulement si TOUT
+//  est posé et relu).
+//
+//  Usage (par rz-direkt.mjs, un profil mNN par lancement — jamais deux
+//  Mitarbeiter dans la même session) :
+//    JOSAN_V10_GESTEN='[{"id":"...#psa","tag":"2026-09-24","profil":"mitarbeiter",
+//      "text":"...","params":{"aktion":"psa_vollstaendig","baustelle":"B05","von":"06:00"}}]'
+// ============================================================
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, maName, baustelleName } from "./_vt2609-kampagne.mjs";
+import * as F from "./_vt2609-frei-gemeinsam.mjs";
+
+async function fermerErstLogin(page) {
+  return page.evaluate(() => { const b = document.querySelector(".fl-skip"); if (!b) return false; b.click(); return true; });
+}
+
+/** Un banc n'est pas un navigateur (doctrine REZEPTE.md §7.7) : on attend le
+ *  FAIT (jusqu'à maxMs), jamais une durée devinée — un refresh TanStack après
+ *  une écriture réseau réelle (staging) prend parfois plus d'une seconde. */
+async function attendreFait(fn, maxMs = 15000, pasMs = 500) {
+  const fin = Date.now() + maxMs;
+  let v = await fn();
+  while (!v && Date.now() < fin) { await warten(pasMs); v = await fn(); }
+  return v;
+}
+
+async function capture(page, nom) {
+  try { await page.screenshot({ path: `v10-rz-frei-${nom}.jpeg`, type: "jpeg", quality: 65 }); } catch { /* confort seulement */ }
+}
+
+// ---------- les vérificateurs (un par « aktion ») ----------
+
+const AKTIONEN = {
+
+  // Sicherheitsunterweisung (UP) : l'écran Mitarbeiter n'ouvre aucune porte
+  // (REZEPTE.md §7.9 ; confirmé au code, ANTRAG_META n'a pas de type "up").
+  up_bloque: async (page) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const boutons = await F.antrBoutonsLire(page);
+    return { statut: "BLOCKED", lu: { boutons }, grund: "l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)" };
+  },
+
+  // « ganze Woche bestätigen » — le bouton unique .cbtn (App.jsx l.14078).
+  woche_bestaetigen: async (page) => {
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(500);
+    const avant = await F.wocheBestaetigenLesen(page);
+    if (avant.deja_confirme) return { statut: "PASS", lu: { avant }, grund: "" };
+    if (!avant.bouton_actif) return { statut: "BLOCKED", lu: { avant }, grund: `bouton « Wochenplan bestätigen » absent ou inactif (lu : ${JSON.stringify(avant)})` };
+    const clique = await F.wocheBestaetigenKlicken(page);
+    if (!clique) return { statut: "FAIL", lu: { avant }, grund: "clic sur le bouton .cbtn refusé" };
+    let apres = null;
+    for (let i = 0; i < 12; i++) { await warten(500); apres = await F.wocheBestaetigenLesen(page); if (apres.deja_confirme || !apres.bouton_actif) break; }
+    const ok = apres.deja_confirme || !apres.bouton_actif;
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "après le clic, le bouton reste actif — la confirmation groupée n'est pas relue" };
+  },
+
+  // « PSA vollständig » — case à cocher dans l'accordéon 🦺 de la carte du jour.
+  psa_vollstaendig: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(400);
+    const avant = await F.planCarteLesen(page, p);
+    if (!avant.gefunden) return { statut: "BLOCKED", lu: { avant }, grund: `carte du ${p.tag} (${p.baustelle} ${p.von}) introuvable — cartes vues : ${JSON.stringify(avant.cartes_vues)}` };
+    const ouv = await F.planPsaOuvrir(page, p);
+    if (!ouv.ok) return { statut: "BLOCKED", lu: { avant }, grund: ouv.grund };
+    await warten(300);
+    const coche = await F.planPsaCocher(page, p, true);
+    if (!coche.ok) return { statut: "FAIL", lu: { avant }, grund: coche.grund };
+    await warten(300);
+    const apres = await F.planCarteLesen(page, p);
+    const ok = apres.gefunden && apres.psa_checked === true;
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "la case PSA ne relit pas « coché »" };
+  },
+
+  // Relit la case PSA après un rechargement (persistance — spiegelSchreiben immédiat).
+  psa_persistance: async (page, p) => {
+    await page.reload({ waitUntil: "networkidle2" });
+    await warten(1200);
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(400);
+    const apres = await F.planCarteLesen(page, p);
+    const ok = apres.gefunden && apres.psa_checked === true;
+    return { statut: ok ? "PASS" : "FAIL", lu: { apres }, grund: ok ? "" : "après rechargement, la case PSA ne relit plus « coché »" };
+  },
+
+  // Antrag Urlaub / Fortbildung (même modale "urlaub", art différent).
+  antrag_urlaub: async (page, p) => {
+    return antragUrlaubArt(page, p, "Urlaub", "🏖");
+  },
+  antrag_fortbildung: async (page, p) => {
+    return antragUrlaubArt(page, p, "Fortbildung", "🏖");
+  },
+
+  // Antrag Gespräch (modale "gespraech", pas de date : un seul textarea).
+  antrag_gespraech: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const avant = await F.antrListeLire(page);
+    const ouvert = await F.klickIcone(page, ".antr-btns", "💬");
+    if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 💬 » (Gespräch) absente de l'écran Anträge" };
+    await warten(700);
+    await F.modalTextarea(page, 0, p.texte || "Gespräch — test VT2609 (geste libre)");
+    await warten(200);
+    const envoye = await F.modalSenden(page);
+    if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Gespräch introuvable ou inactif" };
+    await warten(1800);
+    const apres = await F.antrListeLire(page);
+    const ok = apres.lignes.length > avant.lignes.length && apres.lignes.some((l) => l.includes("💬"));
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "la liste des Anträge ne relit pas une nouvelle ligne 💬" };
+  },
+
+  // Sonstiger Antrag (modale "sonstige", data-testid stable).
+  antrag_sonstige: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const avant = await F.antrListeLire(page);
+    const ouvert = await F.klickIcone(page, ".antr-btns", "📝");
+    if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 📝 » (Sonstiger Antrag) absente de l'écran Anträge" };
+    await warten(700);
+    const pose = await F.modalParTestId(page, "sonstige-text", p.texte || "Sonstiger Antrag — test VT2609 (geste libre)");
+    if (!pose) return { statut: "FAIL", lu: { avant }, grund: "champ data-testid=sonstige-text introuvable" };
+    await warten(200);
+    const envoye = await F.modalSenden(page);
+    if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Sonstiger Antrag introuvable ou inactif" };
+    await warten(1800);
+    const apres = await F.antrListeLire(page);
+    const ok = apres.lignes.length > avant.lignes.length && apres.lignes.some((l) => l.includes("📝"));
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "la liste des Anträge ne relit pas une nouvelle ligne 📝" };
+  },
+
+  // Krankmeldung SANS AU — mêmes portes que rz-ma-antrag, mais on vérifie EN
+  // PLUS qu'aucun fichier n'est nécessaire (le champ AU reste vide) et que la
+  // ligne ne porte pas "📎".
+  krankmeldung_sans_au: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const avant = await F.antrListeLire(page);
+    const iso = p.datumIso;
+    const ouvert = await F.klickIcone(page, ".antr-btns", "🤒");
+    if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 🤒 » (Krankmeldung) absente de l'écran Anträge" };
+    await warten(700);
+    const pose = await F.modalDatum(page, 0, iso);
+    if (!pose) return { statut: "FAIL", lu: { avant }, grund: "champ date « Krank von » introuvable" };
+    await warten(200);
+    const envoye = await F.modalSenden(page);
+    if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Krankmeldung introuvable ou inactif (aucun fichier AU n'a été joint, volontairement)" };
+    await warten(1800);
+    const apres = await F.antrListeLire(page);
+    const ligne = apres.lignes.find((l) => l.includes(iso) && l.includes("🤒"));
+    const ok = !!ligne;
+    const sansAu = ligne ? !ligne.includes("📎") : null;
+    return { statut: ok && sansAu ? "PASS" : ok ? "FAIL" : "FAIL", lu: { avant, apres, ligne },
+      grund: ok ? (sansAu ? "" : "la ligne porte quand même un 📎 AU alors qu'aucun fichier n'a été joint") : "l'écran Anträge ne relit pas la Krankmeldung déposée" };
+  },
+
+  // Demande de Tausch (Schicht-Tausch), écran dédié (module antraege,
+  // MaSonstigeAntraege.jsx) — nomme un collègue (Décision 37, obligatoire).
+  tausch_anfrage: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const ouvert = await F.klickIcone(page, ".antr-btns", "🔄");
+    if (!ouvert) return { statut: "BLOCKED", lu: null, grund: "porte « 🔄 » (Schicht-Tausch) absente de l'écran Anträge" };
+    await warten(900);
+    const schicht = await F.selectParIndex(page, ".fp-form select", 0);
+    if (!schicht.ok) return { statut: "BLOCKED", lu: { schicht }, grund: `select « Welche Schicht » : ${schicht.grund}` };
+    const kollege = await F.selectParIndex(page, ".fp-form select", 1, p.kollegeNom || null);
+    if (!kollege.ok) return { statut: "BLOCKED", lu: { schicht, kollege }, grund: `select « Tausch mit » : ${kollege.grund}` };
+    const grund = p.grund || "Tausch — test VT2609 (geste libre)";
+    await F.tauschGrundEcrire(page, grund);
+    await warten(400);
+    const envoye = await F.klickTestId(page, "antrag-senden");
+    if (!envoye) return { statut: "FAIL", lu: { schicht, kollege }, grund: "bouton [data-testid=antrag-senden] introuvable ou inactif" };
+    await warten(2000);
+    const apres = await F.meineTauschAntraegeLire(page);
+    const ligne = apres.find((l) => l.includes(grund));
+    const ok = !!ligne;
+    return { statut: ok ? "PASS" : "FAIL", lu: { schicht, kollege, apres, ligne }, grund: ok ? "" : "la carte « Meine Tauschanträge » ne relit pas la demande déposée" };
+  },
+
+  // Le collègue nommé accepte (le « premier anneau », MaSonstigeAntraege
+  // « TAUSCH-ANFRAGEN AN MICH », bouton .bst-ok).
+  tausch_akzeptieren: async (page) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const ouvert = await F.klickIcone(page, ".antr-btns", "🔄");
+    if (!ouvert) return { statut: "BLOCKED", lu: null, grund: "porte « 🔄 » (Schicht-Tausch) absente de l'écran Anträge" };
+    await warten(900);
+    const avant = await F.tauschAnMichLire(page);
+    if (!avant.length) return { statut: "BLOCKED", lu: { avant }, grund: "section « Tausch-Anfragen an mich » vide — aucune demande à accepter" };
+    const clique = await F.tauschAnMichAccepter(page);
+    if (!clique) return { statut: "FAIL", lu: { avant }, grund: "bouton « ✓ Ich tausche mit dir » (.bst-ok) introuvable ou inactif" };
+    await warten(1800);
+    const apres = await F.tauschAnMichLire(page);
+    const ok = apres.length < avant.length;
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "la demande reste listée dans « an mich » après acceptation" };
+  },
+
+  // Coexistence Krank + Arbeit (M02) : une Krankmeldung couvrant le jour ET
+  // une Schicht affichée ce même jour — la Klärung AH elle-même vit côté
+  // Verwaltung, hors d'atteinte de l'écran Mitarbeiter.
+  krank_arbeit_beobachtung: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    await warten(400);
+    const antrage = await F.antrListeLire(page);
+    const krankLigne = antrage.lignes.find((l) => l.includes("🤒") && l.includes(p.tag));
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(400);
+    const carte = await F.planCarteLesen(page, { tag: p.tag, baustelle: p.baustelle, von: p.von });
+    const ok = !!krankLigne && carte.gefunden;
+    return { statut: ok ? "PASS" : "BLOCKED", lu: { antrage, krankLigne, carte },
+      grund: ok ? "" : `${!krankLigne ? "aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; " : ""}${!carte.gefunden ? "la carte de la Schicht de ce jour n'apparaît pas" : ""}` };
+  },
+
+  // Coexistence UP + Schicht (M03) : aucune porte ni aucun affichage
+  // Mitarbeiter ne nomme la Sicherheitsunterweisung (vérifié au code : la
+  // Schulung est un objet Verwaltung, jamais rendu dans MaPlan/MaAntraege).
+  up_schicht_beobachtung: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(400);
+    const carte = await F.planCarteLesen(page, { tag: p.tag, baustelle: p.baustelle, von: p.von });
+    const texteEcran = await page.evaluate(() => (document.querySelector(".macontent") || document.body).innerText.replace(/\s+/g, " "));
+    const mentionneUP = /Schulung|Unterweisung|Sicherheitsunterweisung/i.test(texteEcran);
+    return { statut: "BLOCKED", lu: { carte, mentionne_up_a_l_ecran: mentionneUP },
+      grund: `la Schicht du jour est${carte.gefunden ? " bien" : " pas"} affichée, mais aucune porte ni aucun affichage Mitarbeiter ne nomme la Sicherheitsunterweisung (mentionneUP=${mentionneUP}) — la Schulung reste un objet Verwaltung (REZEPTE.md §7.9), sa coexistence avec la Schicht n'est donc pas un fait observable depuis cet écran` };
+  },
+
+  // Problème d'Unterkunft (MaUnterkunftPanel, App.jsx l.13246-13303).
+  unterkunft_problem: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.profil);
+    await warten(500);
+    const avant = await F.unterkunftPanelLire(page);
+    if (!avant.present) return { statut: "BLOCKED", lu: { avant }, grund: "section « 🏠 MEINE UNTERKUNFT » absente du Profil" };
+    if (!avant.aBoutonProblem) return { statut: "BLOCKED", lu: { avant }, grund: "bouton « ⚠ Problem melden » absent de la section Unterkunft" };
+    const ouvert = await F.unterkunftProblemOuvrir(page);
+    if (!ouvert) return { statut: "FAIL", lu: { avant }, grund: "clic sur « ⚠ Problem melden » sans effet" };
+    await warten(500);
+    const frageOuverte = await F.frageOuverte(page);
+    if (!frageOuverte) return { statut: "FAIL", lu: { avant }, grund: "la boîte frage() « Problem in der Unterkunft melden » ne s'ouvre pas" };
+    await F.frageEingeben(page, p.texte || "Heizung funktioniert seit gestern nicht mehr (VT2609 geste libre)");
+    await warten(300);
+    const ok = await F.frageOk(page);
+    if (!ok) return { statut: "FAIL", lu: { avant }, grund: "bouton OK de la boîte frage() introuvable ou inactif" };
+    // La boîte frage() se ferme DÈS le clic (résolution synchrone côté
+    // FrageHost) — ça ne prouve rien sur l'écriture async qui suit
+    // (unterkunftProblemMelden). On attend le TOAST lui-même, seul fait qui
+    // relit l'issue réelle (succès OU refus — les deux DOIVENT en porter un).
+    let toasts = [];
+    await attendreFait(async () => { toasts = await F.toastLire(page); return toasts.length > 0; }, 8000);
+    const toastVu = toasts.find((x) => /Gemeldet|informiert|Reported|Bildirildi|Zgłoszono|Raportat/i.test(x)) || null;
+    const ok2 = !!toastVu;
+    return { statut: ok2 ? "PASS" : (toasts.length ? "FAIL" : "FAIL"), lu: { avant, toasts }, grund: ok2 ? "" : (toasts.length ? `un toast est apparu mais ne confirme rien : ${JSON.stringify(toasts)}` : "AUCUN toast (ni succès ni erreur) après l'envoi, alors que le code prévoit toujours l'un ou l'autre (App.jsx problemMelden)") };
+  },
+
+  // Problème sur la Baustelle du jour (bouton .btn-problem de la carte,
+  // App.jsx l.14025) — relu dans le fil Disposition (même state:msgs).
+  baustelle_problem: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(400);
+    const avant = await F.planCarteLesen(page, p);
+    if (!avant.gefunden) return { statut: "BLOCKED", lu: { avant }, grund: `carte du ${p.tag} (${p.baustelle} ${p.von}) introuvable` };
+    const ouvert = await F.planBaustelleProblemOeffnen(page, p);
+    if (!ouvert.ok) return { statut: "BLOCKED", lu: { avant, ouvert }, grund: ouvert.grund };
+    await warten(500);
+    const texte = p.texte || "Sicherungsmaterial defekt (VT2609 geste libre)";
+    const pose = await F.modalTextarea(page, 0, texte);
+    if (!pose) return { statut: "FAIL", lu: { avant }, grund: "textarea de la modale Problem introuvable" };
+    await warten(300);
+    const envoye = await F.modalSenden(page);
+    if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton « Jetzt melden » introuvable ou inactif" };
+    await warten(1500);
+    // Relecture : le fil Disposition (même chat, topic "Problem").
+    await F.maTab(page, F.MA_TAB.chat);
+    await warten(400);
+    await page.evaluate(() => { const b = [...document.querySelectorAll("nav.seg2 button, .seg2 button")].find((x) => /Disposition/i.test(x.innerText) || x.className.includes("")); });
+    // Le segment "Disposition" est le second bouton de .seg2 (App.jsx l.14324).
+    await page.evaluate(() => { const btns = document.querySelectorAll(".seg2 button"); if (btns[1]) btns[1].click(); });
+    await warten(700);
+    const bulles = await attendreFait(async () => {
+      const b = await F.chatBullesLire(page);
+      const trouve = b.filter((x) => x.mine && x.texte.includes(texte));
+      return trouve.length ? trouve : null;
+    }, 6000);
+    return { statut: bulles ? "PASS" : "FAIL", lu: { avant, bulles }, grund: bulles ? "" : "le message de problème n'est pas relu dans le fil Disposition" };
+  },
+
+  // Notfall : 112 (lien tel:), Geschäftsführung anrufen, Standort senden
+  // (succès GPS puis échec GPS/permission refusée).
+  notfall_complet: async (page) => {
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(400);
+    const bloc = await F.notfallLesen(page);
+    if (!bloc.present) return { statut: "BLOCKED", lu: { bloc }, grund: "bloc .notfall absent de l'écran Plan" };
+    if (bloc.lien112_href !== "tel:112") return { statut: "FAIL", lu: { bloc }, grund: `le lien 112 ne pointe pas vers tel:112 (lu : ${bloc.lien112_href})` };
+    const urlAvant = page.url();
+    await F.notfall112Cliquer(page);
+    await warten(500);
+    const urlApres = page.url();
+    const pageStable = urlAvant === urlApres;
+
+    // GPS disponible : geolocation accordée, position simulée.
+    let gpsOk = null, msgAvant = null;
+    try {
+      const ctx = page.browserContext ? page.browserContext() : page.browser().defaultBrowserContext();
+      await ctx.overridePermissions(new URL(page.url()).origin, ["geolocation"]);
+      await page.setGeolocation({ latitude: 49.4875, longitude: 8.4660 });
+      const avantToast = await F.toastLire(page);
+      msgAvant = avantToast.length;
+      const clique = await F.notfallStandortCliquer(page);
+      if (!clique) return { statut: "FAIL", lu: { bloc, pageStable }, grund: "bouton Standort senden introuvable" };
+      const toastGps = await attendreFait(async () => {
+        const t = await F.toastLire(page);
+        return t.length > msgAvant ? t[t.length - 1] : null;
+      }, 6000);
+      gpsOk = toastGps;
+    } catch (e) { gpsOk = { erreur: String(e && e.message || e).slice(0, 200) }; }
+
+    // GPS indisponible : permission retirée.
+    let gpsIndispo = null;
+    try {
+      const ctx = page.browserContext ? page.browserContext() : page.browser().defaultBrowserContext();
+      await ctx.overridePermissions(new URL(page.url()).origin, []);
+      const avantToast = await F.toastLire(page);
+      const n0 = avantToast.length;
+      await F.notfallStandortCliquer(page);
+      const toastRefus = await attendreFait(async () => {
+        const t = await F.toastLire(page);
+        return t.length > n0 ? t[t.length - 1] : null;
+      }, 6000);
+      gpsIndispo = toastRefus;
+    } catch (e) { gpsIndispo = { erreur: String(e && e.message || e).slice(0, 200) }; }
+
+    const ok = pageStable && !!gpsOk && !!gpsIndispo;
+    return {
+      statut: ok ? "PASS" : "FAIL",
+      lu: { bloc, pageStable, gpsOk, gpsIndispo },
+      grund: ok ? "" : `${!pageStable ? "le clic sur 112 a navigué hors de l'app ; " : ""}${!gpsOk ? "aucun toast après Standort senden (GPS dispo) ; " : ""}${!gpsIndispo ? "aucun toast après Standort senden (GPS refusé)" : ""}`,
+    };
+  },
+
+  // Diagnostic seul : la liste des cartes de chat par Baustelle, sans rien
+  // ouvrir ni écrire — sert à repérer où un coéquipier apparaît.
+  diag_chat_cartes: async (page) => {
+    await F.maTab(page, F.MA_TAB.chat);
+    await warten(800);
+    const cartes = await F.chatSchichtCartesLire(page);
+    return { statut: "PASS", lu: { cartes }, grund: "" };
+  },
+
+  // Chat groupe (par Baustelle) ET privé (coéquipier) : envoi + pièce jointe
+  // + édition + suppression, dans la fenêtre des 30 minutes (MaChatSchichten.jsx).
+  chat_gruppe_prive: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.chat);
+    await warten(600);
+    const cartes = await F.chatSchichtCartesLire(page);
+    const ouvertG = await F.chatSchichtOuvrir(page, p.baustelle);
+    if (!ouvertG) return { statut: "BLOCKED", lu: { cartes }, grund: `aucune carte de chat-schicht ne contient « ${p.baustelle} » (cartes vues : ${JSON.stringify(cartes)})` };
+    let diag = null;
+    for (let i = 0; i < 16; i++) {
+      await warten(400);
+      diag = await page.evaluate(() => ({
+        filOuvert: !!document.querySelector(".chat-fil-head"),
+        bubblesPresent: !!document.querySelector(".bubbles"),
+        texteEcran: (document.querySelector(".chatwrap") ? document.querySelector(".chatwrap").innerText : document.body.innerText || "").replace(/\s+/g, " ").slice(0, 400),
+      }));
+      if (diag.filOuvert) break;
+    }
+    if (!diag.filOuvert) return { statut: "FAIL", lu: { cartes, diag }, grund: "le clic sur la carte de groupe n'a pas ouvert le fil (.chat-fil-head absent après 6,4 s)" };
+
+    // ---- groupe ----
+    const texteG = p.texteGroupe || "Message groupe — test VT2609 (geste libre)";
+    const avantG = await F.chatBullesLire(page);
+    const envoyeG = await F.chatEnvoyer(page, texteG, { pieceJointe: p.pieceJointe });
+    if (!envoyeG) return { statut: "FAIL", lu: { avantG }, grund: "envoi du message de groupe refusé (bouton inactif)" };
+    await warten(1800);
+    const apresG = await F.chatBullesLire(page);
+    const bulleG = apresG.find((b) => b.mine && b.texte.includes(texteG));
+    if (!bulleG) return { statut: "FAIL", lu: { avantG, apresG }, grund: "la bulle de groupe envoyée n'est pas relue" };
+    if (p.pieceJointe && !bulleG.aPieceJointe) return { statut: "FAIL", lu: { avantG, apresG, bulleG }, grund: "la pièce jointe n'apparaît pas sur la bulle de groupe" };
+    const editTexteG = texteG + " (modifié)";
+    const editG = await F.chatDerniereBulleEditer(page, editTexteG);
+    if (!editG.ok) return { statut: "FAIL", lu: { apresG, bulleG, editG }, grund: `édition du message de groupe impossible : ${editG.grund || "bouton Speichern absent"}` };
+    let apresEditG = null;
+    const bulleEditG = await attendreFait(async () => {
+      apresEditG = await F.chatBullesLire(page);
+      return apresEditG.find((b) => b.mine && b.texte.includes(editTexteG)) || null;
+    });
+    if (!bulleEditG) return { statut: "FAIL", lu: { apresEditG }, grund: "la bulle de groupe éditée n'est pas relue avec son nouveau texte après 8 s" };
+    const suppG = await F.chatDerniereBulleSupprimer(page);
+    if (!suppG.ok) return { statut: "FAIL", lu: { apresEditG }, grund: "bouton 🗑 (groupe) introuvable" };
+    await warten(400);
+    await F.frageOk(page);
+    let apresSuppG = null;
+    const supprimeeG = await attendreFait(async () => {
+      apresSuppG = await F.chatBullesLire(page);
+      return apresSuppG.some((b) => b.mine && /Gelöscht|Silindi|Usunięto|Șters|Supprimé|Deleted/i.test(b.texte));
+    });
+    if (!supprimeeG) return { statut: "FAIL", lu: { apresSuppG }, grund: "aucune bulle de groupe ne relit un état « supprimé » après confirmation (8 s)" };
+
+    // ---- privé (coéquipier) ----
+    const ouvertP = await F.chatPriveOuvrir(page, p.collegue || null);
+    if (!ouvertP) return { statut: "BLOCKED", lu: { groupe_ok: true }, grund: `bouton .chat-team-pill absent — aucun coéquipier${p.collegue ? " nommé « " + p.collegue + " »" : ""} sur cette Baustelle pour ouvrir un fil privé` };
+    await warten(1200);
+    const texteP = p.textePrive || "Message privé — test VT2609 (geste libre)";
+    const avantP = await F.chatBullesLire(page);
+    const envoyeP = await F.chatEnvoyer(page, texteP, {});
+    if (!envoyeP) return { statut: "FAIL", lu: { groupe_ok: true, avantP }, grund: "envoi du message privé refusé (bouton inactif)" };
+    await warten(1800);
+    const apresP = await F.chatBullesLire(page);
+    const bulleP = apresP.find((b) => b.mine && b.texte.includes(texteP));
+    if (!bulleP) return { statut: "FAIL", lu: { groupe_ok: true, avantP, apresP }, grund: "la bulle privée envoyée n'est pas relue" };
+    const editTexteP = texteP + " (modifié)";
+    const editP = await F.chatDerniereBulleEditer(page, editTexteP);
+    if (!editP.ok) return { statut: "FAIL", lu: { groupe_ok: true, apresP, editP }, grund: `édition du message privé impossible : ${editP.grund || "bouton Speichern absent"}` };
+    let apresEditP = null;
+    const bulleEditP = await attendreFait(async () => {
+      apresEditP = await F.chatBullesLire(page);
+      return apresEditP.find((b) => b.mine && b.texte.includes(editTexteP)) || null;
+    });
+    if (!bulleEditP) return { statut: "FAIL", lu: { groupe_ok: true, apresEditP }, grund: "la bulle privée éditée n'est pas relue avec son nouveau texte après 8 s" };
+    const suppP = await F.chatDerniereBulleSupprimer(page);
+    if (!suppP.ok) return { statut: "FAIL", lu: { groupe_ok: true, apresEditP }, grund: "bouton 🗑 (privé) introuvable" };
+    await warten(400);
+    await F.frageOk(page);
+    let apresSuppP = null;
+    const supprimeeP = await attendreFait(async () => {
+      apresSuppP = await F.chatBullesLire(page);
+      return apresSuppP.some((b) => b.mine && /Gelöscht|Silindi|Usunięto|Șters|Supprimé|Deleted/i.test(b.texte));
+    });
+    if (!supprimeeP) return { statut: "FAIL", lu: { groupe_ok: true, apresSuppP }, grund: "aucune bulle privée ne relit un état « supprimé » après confirmation (8 s)" };
+
+    return {
+      statut: "PASS",
+      lu: { groupe: { bulleG, bulleEditG, apresSuppG }, prive: { bulleP, bulleEditP, apresSuppP } },
+      grund: "",
+    };
+  },
+};
+
+/** urlaub/Fortbildung partagent la modale "urlaub" — seule la valeur du
+ *  <select> "Art" change (App.jsx l.14804 : Urlaub/Unbezahlt frei/
+ *  Fortbildung/Sonstiges — valeur brute, jamais traduite). */
+async function antragUrlaubArt(page, p, art, icone) {
+  await F.maTab(page, F.MA_TAB.antr);
+  const avant = await F.antrListeLire(page);
+  const ouvert = await F.klickIcone(page, ".antr-btns", icone);
+  if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: `porte « ${icone} » (Urlaub) absente de l'écran Anträge` };
+  await warten(700);
+  if (art !== "Urlaub") {
+    const artOk = await F.modalSelect(page, 0, art);
+    if (!artOk) return { statut: "FAIL", lu: { avant }, grund: `option Art="${art}" introuvable dans le <select>` };
+  }
+  const pose = await F.modalDatum(page, 0, p.datumIso);
+  if (!pose) return { statut: "FAIL", lu: { avant }, grund: "champ date « Von » introuvable" };
+  await warten(200);
+  const envoye = await F.modalSenden(page);
+  if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Urlaub introuvable ou inactif" };
+  await warten(1800);
+  const apres = await F.antrListeLire(page);
+  const ligne = apres.lignes.find((l) => l.includes(p.datumIso) && l.includes(icone) && (art === "Urlaub" || l.includes(art)));
+  const ok = !!ligne;
+  return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres, ligne }, grund: ok ? "" : `l'écran Anträge ne relit pas la demande (${art}, ${p.datumIso})` };
+}
+
+export const probe = {
+  nom: "rz-frei",
+  braucht: "sitzung",
+  origine: "VT2609 · gestes libres (frei), joués à la main sous compte mNN, contrat §8",
+  joue: async (page, o) => {
+    const s = await F.sessionMitarbeiter(page, o);
+    o.ok(s.ok, `session Mitarbeiter connectée${s.ok ? "" : " — " + s.grund}`);
+    if (!s.ok) {
+      for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null, "session absente : " + s.grund);
+      return;
+    }
+    await fermerErstLogin(page);
+    await warten(500);
+    for (const g of gestenLesen()) {
+      try {
+        const aktion = g.params && g.params.aktion;
+        const fn = AKTIONEN[aktion];
+        if (!fn) { gesteErgebnis(o, g, "BLOCKED", null, `aktion inconnue de rz-frei : « ${aktion} »`); continue; }
+        if (g.uhr) { await uhrSetzen(page, g.uhr); await warten(200); }
+        const res = await fn(page, g.params || {}, g);
+        await capture(page, g.id.replace(/[^a-z0-9]+/gi, "_").slice(0, 60));
+        gesteErgebnis(o, g, res.statut, res.lu, res.grund);
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));
+      }
+    }
+  },
+};

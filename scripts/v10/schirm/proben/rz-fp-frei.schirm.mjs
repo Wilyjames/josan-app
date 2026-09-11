@@ -1,0 +1,519 @@
+// ============================================================
+//  VT2609 · LES GESTES LIBRES DU FUHRPARK (11.09.2026).
+//
+//  Quatre gestes « frei » du Drehbuch, joués dans UNE session sous le
+//  profil `fuhrpark`, jour après jour, l'horloge avançant toujours.
+//
+//  LU AVANT D'ÉCRIRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx,
+//  FahrzeugProtokollSheet.jsx, repository.js) :
+//   · EreignisseTab l.1467-1662 — le formulaire « ＋ Ereignis » (dans
+//     `.kf-item.blau`, deux <select> : Fahrzeug puis Ereignistyp) et le
+//     CYCLE DE LA PANNE. Ce cycle ne se rend que si la carte porte un
+//     `panneStatus` (l.1625 : `e.typ === "panne" && e.panneStatus`) — et
+//     `ereignisSpeichern` (repository.js) n'en pose AUCUN : seul
+//     `panneMelden`, la porte du MITARBEITER, ouvre le cycle. Une panne
+//     saisie par le Fuhrpark lui-même n'offre donc ni « Kosten schätzen »
+//     ni « Rechnung an die Leitung senden ».
+//   · FahrzeuglisteTab l.268-356 — la fiche du véhicule : « TÜV bis »
+//     (DatumFeld), « Status » (verfuegbar / unterwegs / werkstatt /
+//     stillgelegt), « Notiz », bouton « Fahrzeug speichern ».
+//   · ProtokollTab l.1102-1195 — « FAHRZEUG-ANFRAGEN DER MITARBEITER »
+//     (rendue SEULEMENT s'il existe une demande ouverte) et, par véhicule,
+//     « 📝 Protokoll unterschreiben ».
+//   · FahrzeugProtokollSheet — Übernahme/Rückgabe : Kilometerstand*,
+//     Tankstand, Zustand*, Mängel, et la SIGNATURE au doigt (canvas
+//     `.signatur-pad`, pointer events). Une Übernahme est refusée par le
+//     TÜV périmé (`tuevSperrGrund`) et par le permis (`fuehrerscheinSperre`).
+//     Une Rückgabe rend le véhicule sans conducteur : la recette rejoue
+//     donc l'Übernahme derrière, pour laisser le parc tel qu'elle l'a pris.
+// ============================================================
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, texte, maName } from "./_vt2609-kampagne.mjs";
+import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+
+const jetzt = (page) => page.evaluate(() => new Date().toISOString());
+
+async function tagSetzen(page, o, iso) {
+  await uhrSetzen(page, iso);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+  return jetzt(page);
+}
+
+const toasts = (page) => page.evaluate(() => [...document.querySelectorAll(".toast")]
+  .map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 6));
+
+async function dialog(page, { text = "", wort = "" } = {}) {
+  await warten(700);
+  return page.evaluate(({ text, wort }) => {
+    const box = document.querySelector(".modal.frage-box");
+    if (!box) return { da: false };
+    const corps = (box.innerText || "").replace(/\s+/g, " ").trim().slice(0, 260);
+    const setzen = (el, v) => {
+      const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    const champs = [...box.querySelectorAll(".inp.frage-voll")];
+    let i = 0;
+    if (text && champs[i]) { setzen(champs[i], text); i++; }
+    if (wort && champs[i]) setzen(champs[i], wort);
+    const ok = box.querySelector(".m-actions .btn-prim");
+    if (!ok || ok.disabled) return { da: true, corps, ok_gesperrt: true };
+    ok.click();
+    return { da: true, corps, geklickt: "ok" };
+  }, { text, wort });
+}
+
+async function glocke(page) {
+  const ouvert = await page.evaluate(() => { const b = document.querySelector(".nbell"); if (!b) return false; b.click(); return true; });
+  if (!ouvert) return { cloche: false };
+  await warten(1200);
+  const lu = await page.evaluate(() => {
+    const p = document.querySelector(".nbell-panel");
+    return p ? { panneau: true, texte: (p.innerText || "").replace(/\s+/g, " ").trim().slice(0, 2200) } : { panneau: false };
+  });
+  await page.evaluate(() => { const b = document.querySelector(".nbell"); if (b) b.click(); });
+  return { cloche: true, ...lu };
+}
+
+/** Les cartes de l'écran « Ereignisse », texte brut. */
+const ereignisse = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const entete = (document.body.innerText || "").match(/EREIGNISSE\s*\((\d+)\)/);
+  const kosten = (document.body.innerText || "").replace(/\s+/g, " ").match(/Kosten gesamt: ([\d .,]+ €)/);
+  return {
+    n: entete ? Number(entete[1]) : null,
+    kosten_gesamt: kosten ? kosten[1] : null,
+    karten: [...document.querySelectorAll(".kf-liste .kf-item")].map((e) => n(e.innerText).slice(0, 240)),
+  };
+});
+
+/** La carte d'un véhicule dans la Fahrzeugliste. */
+const fahrzeugKarte = (page, kz) => page.evaluate((kz) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const e = [...document.querySelectorAll(".kf-liste .kf-item")].find((x) => (x.innerText || "").includes(kz));
+  return e ? n(e.innerText).slice(0, 260) : null;
+}, kz);
+
+/** Ouvre la fiche d'un véhicule (« ✎ Bearbeiten » sur sa carte). */
+const fahrzeugBearbeiten = (page, kz) => page.evaluate((kz) => {
+  const e = [...document.querySelectorAll(".kf-liste .kf-item")].find((x) => (x.innerText || "").includes(kz));
+  if (!e) return false;
+  const b = [...e.querySelectorAll("button")].find((x) => /Bearbeiten/.test(x.innerText || ""));
+  if (!b) return false;
+  b.scrollIntoView({ block: "center" }); b.click(); return true;
+}, kz);
+
+/** Remplit un champ du formulaire ouvert, repéré par son `<label>`. */
+const feldSetzen = (page, label, wert, { dans = ".kf-item.blau" } = {}) => page.evaluate(({ label, wert, dans }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const box = document.querySelector(dans);
+  if (!box) return { ok: false, grund: `formulaire ${dans} absent` };
+  const lab = [...box.querySelectorAll("label")].find((l) => n(l.innerText).startsWith(n(label)));
+  const el = lab ? lab.querySelector("input, textarea, select") : null;
+  if (!el) return { ok: false, grund: `champ « ${label} » absent`, labels: [...box.querySelectorAll("label")].map((l) => n(l.innerText).slice(0, 40)) };
+  el.scrollIntoView({ block: "center" });
+  if (el.tagName === "SELECT") {
+    const opt = [...el.options].find((op) => (op.textContent || "").trim() === String(wert) || op.value === String(wert)
+      || (op.textContent || "").trim().includes(String(wert)));
+    if (!opt) return { ok: false, grund: `option « ${wert} » absente`, offert: [...el.options].map((op) => (op.textContent || "").trim()).slice(0, 12) };
+    Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(el, opt.value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  }
+  if (el.type === "checkbox") { if (!!el.checked !== !!wert) el.click(); return { ok: true }; }
+  const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+  el.focus();
+  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { label, wert, dans });
+
+const knopf = (page, motif) => page.evaluate((motif) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const els = [...document.querySelectorAll("button, [role=button]")]
+    .filter((e) => !e.closest(".side-nav") && n(e.innerText).includes(motif) && e.getBoundingClientRect().height > 0 && !e.disabled);
+  els.sort((a, b) => n(a.innerText).length - n(b.innerText).length);
+  if (!els[0]) return false;
+  els[0].scrollIntoView({ block: "center" }); els[0].click(); return true;
+}, motif);
+
+/* ---------- les gestes ---------- */
+
+/** 29.09 — la panne du Sprinter de Nürnberg, son coût, l'atelier, la facture. */
+async function gestePanne(page, o, g) {
+  const KZ = "N-VT 2606";
+  const lu = { uhr: await jetzt(page) };
+  let nav = await naviZu(page, o, "FUHRPARK", "Ereignisse");
+  await warten(2200);
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Ereignisse » hors d'atteinte : ${nav.grund || nav.aktiv}` };
+  lu.ereignisse = await ereignisse(page);
+  lu.karte_panne = (lu.ereignisse.karten || []).find((k) => k.includes("Panne") && k.includes(KZ)) || null;
+  // Le cycle de la panne : il ne se rend que sur une carte qui porte un
+  // `panneStatus`. On mesure donc CE QUE LA CARTE OFFRE, sans le deviner.
+  lu.zyklus = await page.evaluate((kz) => {
+    const e = [...document.querySelectorAll(".kf-liste .kf-item")].find((x) => (x.innerText || "").includes(kz) && (x.innerText || "").includes("Panne"));
+    if (!e) return null;
+    return {
+      knoepfe: [...e.querySelectorAll("button")].map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean),
+      chips: [...e.querySelectorAll(".kf-chip")].map((c) => (c.innerText || "").replace(/\s+/g, " ").trim()),
+    };
+  }, KZ);
+  lu.kosten_schaetzen_angeboten = !!(lu.zyklus && lu.zyklus.knoepfe.some((b) => /Kosten schätzen/.test(b)));
+  lu.rechnung_an_leitung_angeboten = !!(lu.zyklus && lu.zyklus.knoepfe.some((b) => /Rechnung an die Leitung/.test(b)));
+
+  // « Werkstatt » : la seule main du Fuhrpark sur l'état du véhicule.
+  nav = await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
+  await warten(2400);
+  lu.fahrzeug_vorher = await fahrzeugKarte(page, KZ);
+  if (!(await fahrzeugBearbeiten(page, KZ))) return { statut: "BLOCKED", lu, grund: `« ✎ Bearbeiten » introuvable sur la carte ${KZ}` };
+  await warten(900);
+  lu.form_status = await feldSetzen(page, "Status", "Werkstatt");
+  lu.form_notiz = await feldSetzen(page, "Notiz", "Getriebeschaden — Werkstatt Nürnberg, Reparatur 2200 € (VT2609)");
+  await knopf(page, "Fahrzeug speichern");
+  await warten(2600);
+  lu.toast = await toasts(page);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+  await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
+  await warten(2200);
+  lu.fahrzeug_nachher = await fahrzeugKarte(page, KZ);
+  lu.werkstatt_gelesen = /Werkstatt/i.test(String(lu.fahrzeug_nachher));
+  lu.glocke = await glocke(page);
+  lu.glocke_rechnung = /Reparatur-Rechnung zur Freigabe/i.test(String((lu.glocke || {}).texte || ""));
+
+  const pass = !!lu.karte_panne && lu.werkstatt_gelesen && lu.rechnung_an_leitung_angeboten && lu.glocke_rechnung;
+  const manque = [];
+  if (!lu.karte_panne) manque.push("la carte de la Panne");
+  if (!lu.werkstatt_gelesen) manque.push("l'état « Werkstatt » du véhicule");
+  if (!lu.kosten_schaetzen_angeboten) manque.push("le bouton « 💶 Kosten schätzen »");
+  if (!lu.rechnung_an_leitung_angeboten) manque.push("le bouton « ➡ Rechnung an die Leitung senden »");
+  return { statut: pass ? "PASS" : "BLOCKED", lu,
+    grund: pass ? "" : `l'écran n'offre pas : ${manque.join(" ; ")} — le cycle de la panne (gemeldet → geschaetzt → an_leitung) ne se rend que sur un Ereignis portant un « panneStatus », et seule la porte du Mitarbeiter (panneMelden) en pose un ; l'Ereignis saisi par le Fuhrpark (ereignisSpeichern) n'en a aucun` };
+}
+
+/** 01.10 — le TÜV du Kombi de Saarbrücken, le refus du Kraftstoff, la demande de véhicule. */
+async function gesteTuevSb(page, o, g) {
+  const KZ = "SB-VT 2604";
+  const lu = { uhr: await jetzt(page) };
+  lu.menue = await page.evaluate(() => [...document.querySelectorAll(".side-grp-items button")]
+    .map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()));
+  let nav = await naviZu(page, o, "FUHRPARK", "TÜV & Wartung");
+  await warten(2200);
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « TÜV & Wartung » hors d'atteinte : ${nav.grund || nav.aktiv}` };
+  const t = await texte(page);
+  lu.tuev_ecran = t.slice(0, 1400);
+  lu.tuev_sb = (t.match(new RegExp(KZ + "[^🚗🚐]*")) || [])[0] || null;
+  nav = await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
+  await warten(2200);
+  lu.fahrzeug_sb = await fahrzeugKarte(page, KZ);
+
+  // Le refus du Kraftstoff (nr 29) se lit à l'écran Kraftstoff — s'il est au
+  // menu de ce profil.
+  lu.kraftstoff_im_menue = (lu.menue || []).some((x) => /Kraftstoff/i.test(x));
+  if (lu.kraftstoff_im_menue) {
+    const n2 = await naviZu(page, o, "PLANUNG", "Kraftstoff");
+    await warten(2600);
+    const tk = n2.ok ? await texte(page) : "";
+    lu.kraftstoff_ecran = n2.ok;
+    lu.kraftstoff_29 = (tk.match(/(Nr\.?\s*29|#29)[^]{0,240}/i) || [])[0] || null;
+    lu.kraftstoff_tuev = /TÜV/i.test(tk) ? (tk.match(/[^.]{0,120}TÜV[^.]{0,160}/i) || [])[0] : null;
+  }
+
+  // La Fahrzeug-Anfrage : le Fuhrpark ne peut que RÉPONDRE ; la demande se
+  // pose du côté du Mitarbeiter (App.jsx `fahrzeugAnfrageStellen`).
+  nav = await naviZu(page, o, "FUHRPARK", "Übergabe-Protokolle");
+  await warten(2400);
+  const tp = nav.ok ? await texte(page) : "";
+  lu.anfragen_abschnitt = /FAHRZEUG-ANFRAGEN DER MITARBEITER/.test(tp)
+    ? (tp.match(/FAHRZEUG-ANFRAGEN DER MITARBEITER[^]{0,400}/) || [])[0] : null;
+  lu.anfragen_offen = !!lu.anfragen_abschnitt;
+
+  const manque = [];
+  if (!lu.tuev_sb) manque.push(`la ligne TÜV de ${KZ}`);
+  if (!lu.kraftstoff_im_menue) manque.push("l'écran Kraftstoff (hors du menu du profil fuhrpark : le refus nr 29 se lit sous le profil kraftstoff)");
+  if (!lu.anfragen_offen) manque.push("une « Fahrzeug-Anfrage » ouverte à traiter (aucune n'a été posée : ce geste appartient au Mitarbeiter, App.jsx « 🙋 Fahrzeug anfragen »)");
+  const pass = manque.length === 0;
+  return { statut: pass ? "PASS" : "BLOCKED", lu, grund: pass ? "" : `l'écran du Fuhrpark n'offre pas : ${manque.join(" ; ")}` };
+}
+
+/** 05.10 — l'Ereignis « tuev » du Kombi de Kaiserslautern. */
+async function gesteEreignisTuev(page, o, g) {
+  const p = g.params || {};
+  const lu = { uhr: await jetzt(page) };
+  const nav = await naviZu(page, o, "FUHRPARK", "Ereignisse");
+  await warten(2200);
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Ereignisse » hors d'atteinte : ${nav.grund || nav.aktiv}` };
+  lu.vorher = await ereignisse(page);
+  const deja = (lu.vorher.karten || []).find((k) => k.includes(p.kennzeichen) && k.includes(p.text));
+  if (deja) return { statut: "PASS", lu: { ...lu, karte: deja }, grund: "" };
+
+  if (!(await knopf(page, "Ereignis"))) return { statut: "BLOCKED", lu, grund: "bouton « ＋ Ereignis » introuvable" };
+  await warten(900);
+  const rempli = await page.evaluate(({ kennzeichen, art, text }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const box = document.querySelector(".kf-item.blau");
+    if (!box) return { ok: false, grund: "formulaire absent" };
+    const selects = [...box.querySelectorAll("select")];
+    if (selects.length < 2) return { ok: false, grund: `${selects.length} select(s), 2 attendus` };
+    const set = (sel, w) => {
+      const opt = [...sel.options].find((op) => op.value === String(w) || n(op.textContent).includes(n(w)));
+      if (!opt) return false;
+      Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    };
+    const ta = box.querySelector("textarea");
+    if (ta) {
+      ta.focus();
+      Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set.call(ta, text);
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+      ta.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return { ok: set(selects[0], kennzeichen) && set(selects[1], art) && !!ta };
+  }, { kennzeichen: p.kennzeichen, art: p.art, text: p.text });
+  lu.formulaire = rempli;
+  if (!rempli.ok) return { statut: "FAIL", lu, grund: `le formulaire « ＋ Ereignis » n'a pas reçu ses champs : ${rempli.grund || ""}` };
+  await feldSetzen(page, "Datum", g.tag);
+  await knopf(page, "Speichern");
+  await warten(2800);
+  lu.toast = await toasts(page);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+  await naviZu(page, o, "FUHRPARK", "Ereignisse");
+  await warten(2200);
+  lu.nachher = await ereignisse(page);
+  const carte = (lu.nachher.karten || []).find((k) => k.includes(p.kennzeichen) && k.includes(p.text));
+  lu.karte = carte || null;
+  const compteur = lu.vorher.n == null || lu.nachher.n === lu.vorher.n + 1;
+  const pass = !!carte && compteur;
+  return { statut: pass ? "PASS" : "FAIL", lu,
+    grund: pass ? "" : `compteur EREIGNISSE ${lu.vorher.n} → ${lu.nachher.n} ; carte ${carte ? "lue" : "absente"}` };
+}
+
+/** Signe dans le pad : des mouvements de pointeur sur le canvas. */
+async function unterschreiben(page) {
+  const boite = await page.evaluate(() => {
+    const c = document.querySelector(".signatur-pad");
+    if (!c) return null;
+    c.scrollIntoView({ block: "center" });
+    const r = c.getBoundingClientRect();
+    return { x: r.left, y: r.top, w: r.width, h: r.height };
+  });
+  if (!boite) return { ok: false, grund: "canvas .signatur-pad absent" };
+  await warten(400);
+  const b2 = await page.evaluate(() => { const c = document.querySelector(".signatur-pad"); const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+  const y0 = b2.y + b2.h / 2;
+  await page.mouse.move(b2.x + 20, y0);
+  await page.mouse.down();
+  for (let i = 1; i <= 12; i++) await page.mouse.move(b2.x + 20 + i * (b2.w - 50) / 12, y0 + (i % 2 ? -18 : 18));
+  await page.mouse.up();
+  await warten(500);
+  const etat = await page.evaluate(() => {
+    const f = document.querySelector(".signatur-fuss");
+    return f ? (f.innerText || "").replace(/\s+/g, " ").trim() : null;
+  });
+  return { ok: /unterschrieben/.test(String(etat)) && !/Hier mit dem Finger/.test(String(etat)), etat };
+}
+
+/** Remplit et signe UN protocole (art = uebernahme | rueckgabe). */
+async function protokoll(page, { art, maName: nom, km, tank, zustand }) {
+  const out = { art };
+  out.umschalten = await page.evaluate((art) => {
+    const seg = document.querySelector(".seg2");
+    if (!seg) return false;
+    const b = [...seg.querySelectorAll("button")].find((x) => new RegExp(art === "uebernahme" ? "Übernahme" : "Rückgabe").test(x.innerText || ""));
+    if (!b) return false;
+    b.click(); return true;
+  }, art);
+  await warten(700);
+  out.sperren = await page.evaluate(() => [...document.querySelectorAll(".modal .okrow")]
+    .map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()).slice(0, 4));
+  const setz = (label, wert) => feldSetzen(page, label, wert, { dans: ".modal.ma-mat-sheet" });
+  out.ma = await setz("Mitarbeiter", nom);
+  out.km = await setz("Kilometerstand", String(km));
+  out.tank = await setz("Tankstand", tank);
+  out.zustand = await setz("Zustand des Fahrzeugs", zustand);
+  await setz("Mängel", "keine neuen Schäden festgestellt");
+  if (art === "uebernahme") {
+    out.bedingungen = await setz("Schriftliche Bedingungen", "Nutzung dienstlich, VT2609");
+    out.check1 = await page.evaluate(() => {
+      const ch = [...document.querySelectorAll(".modal .fz-prot-check input[type=checkbox]")];
+      ch.forEach((c) => { if (!c.checked) c.click(); });
+      return ch.length;
+    });
+  }
+  out.signatur = await unterschreiben(page);
+  await warten(400);
+  out.knopf = await page.evaluate(() => {
+    const b = [...document.querySelectorAll(".modal .kf-lt-akt button.btn-prim")][0];
+    if (!b) return { da: false };
+    if (b.disabled) return { da: true, gesperrt: true, text: (b.innerText || "").trim() };
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { da: true, text: (b.innerText || "").trim() };
+  });
+  await warten(3000);
+  out.fehler = await page.evaluate(() => {
+    const f = document.querySelector(".fp-form-fehler");
+    return f ? (f.innerText || "").replace(/\s+/g, " ").trim() : null;
+  });
+  out.offen = await page.evaluate(() => !!document.querySelector(".modal.ma-mat-sheet"));
+  return out;
+}
+
+/** 05.10 — la contre-visite du Kombi, l'efficacité du véhicule, remise et reprise. */
+async function gesteNachuntersuchung(page, o, g) {
+  const KZ = "KL-VT 2607";
+  const NOM = maName("m05");
+  const lu = { uhr: await jetzt(page) };
+
+  // ① la contre-visite : la nouvelle échéance de TÜV, sur la fiche du véhicule
+  let nav = await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
+  await warten(2400);
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Fahrzeugliste » hors d'atteinte : ${nav.grund || nav.aktiv}` };
+  lu.karte_vorher = await fahrzeugKarte(page, KZ);
+  if (!(await fahrzeugBearbeiten(page, KZ))) return { statut: "BLOCKED", lu, grund: `« ✎ Bearbeiten » introuvable sur la carte ${KZ}` };
+  await warten(900);
+  lu.tuev_gesetzt = await feldSetzen(page, "TÜV bis", "2028-10-05");
+  await feldSetzen(page, "Notiz", "TÜV-Nachuntersuchung bestanden am 05.10.2026 (VT2609)");
+  await knopf(page, "Fahrzeug speichern");
+  await warten(2800);
+  lu.toast_tuev = await toasts(page);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+  await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
+  await warten(2400);
+  lu.karte_nachher = await fahrzeugKarte(page, KZ);
+  lu.tuev_gelesen = /05\.10\.28|TÜV 05\.10\.28/.test(String(lu.karte_nachher));
+
+  // ② l'efficacité du véhicule : ce que le parc coûte pour rien
+  const tf = await texte(page);
+  lu.effizienz = (tf.match(/WAS DER FUHRPARK UNNÖTIG KOSTET[^]{0,900}/) || [])[0] || null;
+  lu.effizienz_kl = (String(lu.effizienz || "").match(new RegExp(KZ + "[^🚗🚐]{0,160}")) || [])[0] || null;
+  const nf = await naviZu(page, o, "FUHRPARK", "Fahrten je Fahrzeug");
+  await warten(2600);
+  const tff = nf.ok ? await texte(page) : "";
+  lu.fahrten_kl = (tff.match(new RegExp(KZ + "[^]{0,300}")) || [])[0] || null;
+
+  // ③ remise et reprise, signées
+  nav = await naviZu(page, o, "FUHRPARK", "Übergabe-Protokolle");
+  await warten(2600);
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Übergabe-Protokolle » hors d'atteinte : ${nav.grund || nav.aktiv}` };
+  // IDEMPOTENCE : un procès-verbal signé est un fait, il ne se rejoue pas.
+  // Si la table des protocoles porte déjà la Rückgabe ET l'Übernahme du jour,
+  // la recette se contente de les RELIRE (contrat §2.3 : le verdict se prend
+  // sur ce que l'écran rend, pas sur le nombre de clics).
+  const tabelle = () => page.evaluate((kz) => [...document.querySelectorAll("table tbody tr")]
+    .map((tr) => (tr.innerText || "").replace(/\s+/g, " ").trim()).filter((x) => x.includes(kz)).slice(0, 8), KZ);
+  lu.protokolle_vorher = await tabelle();
+  const schonDa = (l) => (l || []).some((x) => /Rückgabe/.test(x)) && (l || []).some((x) => /Übernahme/.test(x));
+
+  const ouvrir = schonDa(lu.protokolle_vorher) ? "schon" : await page.evaluate((kz) => {
+    const e = [...document.querySelectorAll(".kf-liste .kf-item, .sec-b .kf-item")].find((x) => (x.innerText || "").includes(kz));
+    if (!e) return false;
+    const b = [...e.querySelectorAll("button")].find((x) => /Protokoll unterschreiben/.test(x.innerText || ""));
+    if (!b) return false;
+    b.scrollIntoView({ block: "center" }); b.click(); return true;
+  }, KZ);
+  if (ouvrir === "schon") {
+    lu.rueckgabe = { art: "rueckgabe", schon_da: true, offen: false, fehler: null };
+    lu.uebernahme = { art: "uebernahme", schon_da: true, offen: false, fehler: null };
+    lu.protokoll_tabelle = lu.protokolle_vorher;
+    const pass0 = lu.tuev_gelesen && !!lu.effizienz && lu.protokoll_tabelle.length >= 2;
+    return { statut: pass0 ? "PASS" : "FAIL", lu,
+      grund: pass0 ? "" : "la contre-visite ou l'écran d'efficacité manque, les deux procès-verbaux étant déjà au dossier" };
+  }
+  if (!ouvrir) return { statut: "BLOCKED", lu, grund: `« 📝 Protokoll unterschreiben » introuvable pour ${KZ}` };
+  await warten(1600);
+
+  // La Rückgabe d'abord (le Kombi revient pour la contre-visite), l'Übernahme
+  // ensuite (il repart chez le même conducteur) : le parc reste tel quel.
+  lu.rueckgabe = await protokoll(page, { art: "rueckgabe", maName: NOM, km: 84200, tank: "voll", zustand: "sauber, keine neuen Kratzer, Warnweste vorhanden — Rückgabe zur TÜV-Nachuntersuchung" });
+  await warten(1800);
+  if (lu.rueckgabe.offen) { await page.evaluate(() => { const x = document.querySelector(".modal .m-x"); if (x) x.click(); }); await warten(900); }
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+  await naviZu(page, o, "FUHRPARK", "Übergabe-Protokolle");
+  await warten(2600);
+  lu.protokolle_nach_rueckgabe = await page.evaluate(() => {
+    const t = (document.body.innerText || "").replace(/\s+/g, " ");
+    return (t.match(/LETZTE PROTOKOLLE[^]{0,600}/) || [])[0] || (t.match(/ÜBERGABE \/ RÜCKGABE JE FAHRZEUG[^]{0,500}/) || [])[0] || null;
+  });
+  const ouvrir2 = await page.evaluate((kz) => {
+    const e = [...document.querySelectorAll(".kf-liste .kf-item, .sec-b .kf-item")].find((x) => (x.innerText || "").includes(kz));
+    if (!e) return false;
+    const b = [...e.querySelectorAll("button")].find((x) => /Protokoll unterschreiben/.test(x.innerText || ""));
+    if (!b) return false;
+    b.scrollIntoView({ block: "center" }); b.click(); return true;
+  }, KZ);
+  if (ouvrir2) {
+    await warten(1600);
+    lu.uebernahme = await protokoll(page, { art: "uebernahme", maName: NOM, km: 84210, tank: "voll", zustand: "TÜV-Nachuntersuchung bestanden, Fahrzeug einsatzbereit" });
+    await warten(1800);
+    if (lu.uebernahme.offen) { await page.evaluate(() => { const x = document.querySelector(".modal .m-x"); if (x) x.click(); }); await warten(900); }
+  } else { lu.uebernahme = { ok: false, grund: "le bouton du protocole n'est pas revenu après la Rückgabe" }; }
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+  await naviZu(page, o, "FUHRPARK", "Übergabe-Protokolle");
+  await warten(2600);
+  const tpp = await texte(page);
+  lu.protokolle_schluss = (tpp.match(new RegExp(KZ + "[^]{0,260}")) || [])[0] || null;
+  lu.protokoll_tabelle = await page.evaluate((kz) => [...document.querySelectorAll("table tbody tr")]
+    .map((tr) => (tr.innerText || "").replace(/\s+/g, " ").trim()).filter((x) => x.includes(kz)).slice(0, 6), KZ);
+
+  // LE VERDICT SE PREND SUR LA TABLE DES PROTOCOLES, PAS SUR LA FENÊTRE.
+  // 11.09 — premier lauf : les deux PV étaient ENREGISTRÉS (la table les
+  // relisait, avec km, Tankstand et « ✍ Unterschrift ») alors que le modal
+  // était encore dans le DOM à l'instant de la mesure. Juger sur `offen`
+  // rendait donc FAIL un geste que l'écran avait bel et bien inscrit : un
+  // rouge d'INSTRUMENT. Ce qui compte est le refus ÉCRIT (`.fp-form-fehler`)
+  // et ce que la table rend après rechargement.
+  const zeile = (art) => (lu.protokoll_tabelle || []).find((x) => new RegExp(art).test(x)) || null;
+  lu.zeile_rueckgabe = zeile("Rückgabe");
+  lu.zeile_uebernahme = zeile("Übernahme");
+  const rOk = !lu.rueckgabe.fehler && !!lu.zeile_rueckgabe && /Unterschrift/.test(lu.zeile_rueckgabe);
+  const uOk = lu.uebernahme && !lu.uebernahme.fehler && !!lu.zeile_uebernahme && /Unterschrift/.test(lu.zeile_uebernahme);
+  const pass = lu.tuev_gelesen && !!lu.effizienz && rOk && uOk;
+  const manque = [];
+  if (!lu.tuev_gelesen) manque.push("la nouvelle échéance de TÜV ne se relit pas sur la carte du véhicule");
+  if (!lu.effizienz) manque.push("l'écran d'efficacité du parc");
+  if (!rOk) manque.push(`la Rückgabe signée (${lu.rueckgabe.fehler || "absente de la table des protocoles"})`);
+  if (!uOk) manque.push(`l'Übernahme signée (${(lu.uebernahme && (lu.uebernahme.fehler || lu.uebernahme.grund)) || "absente de la table des protocoles"})`);
+  return { statut: pass ? "PASS" : "FAIL", lu, grund: pass ? "" : manque.join(" ; ") };
+}
+
+/* ---------- la sonde ---------- */
+
+export const probe = {
+  nom: "rz-fp-frei",
+  braucht: "sitzung",
+  origine: "VT2609 · gestes libres du Fuhrpark (panne B06, TÜV Saarbrücken, Ereignis tuev, Nachuntersuchung)",
+  joue: async (page, o) => {
+    await page.goto(o.base, { waitUntil: "networkidle2" });
+    const maison = await aufDerMaison(page, o);
+    o.ok(maison.ok, `session Fuhrpark connectée${maison.ok ? "" : " — " + maison.grund}`);
+    if (!maison.ok) { for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null, "session absente : " + maison.grund); return; }
+
+    const gestes = [...gestenLesen()].sort((a, b) => String(a.tag).localeCompare(String(b.tag)) || String(a.id).localeCompare(String(b.id)));
+    for (const g of gestes) {
+      try {
+        const uhr = await tagSetzen(page, o, berlin(g.tag, "06:00"));
+        o.mesure(`uhr:${g.id}`, uhr);
+        const was = (g.params || {}).was;
+        let r;
+        if (was === "panne") r = await gestePanne(page, o, g);
+        else if (was === "tuev-sb") r = await gesteTuevSb(page, o, g);
+        else if (was === "ereignis-tuev") r = await gesteEreignisTuev(page, o, g);
+        else if (was === "nachuntersuchung") r = await gesteNachuntersuchung(page, o, g);
+        else r = { statut: "BLOCKED", grund: `geste « ${was} » inconnu de cette recette` };
+        gesteErgebnis(o, g, r.statut, r.lu === undefined ? null : r.lu, r.grund || "");
+      } catch (e) {
+        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));
+      }
+    }
+  },
+};
