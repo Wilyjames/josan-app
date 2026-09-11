@@ -32,19 +32,26 @@ import { readFileSync } from "node:fs";
 
 import { FUNKTIONS_KATALOG } from "../lib/funktionen.js";
 import { dateLabel } from "../lib/dates.js";
-import { pruefungsscheinName, PRUEFUNGSSCHEIN_TYPEN_STANDARD, DOKUMENT_TYPEN_BASIS } from "../modules/verwaltung/repository.js";
-import { maPlanbar, sperrGrundText, sperrGruendeText, sperrChipText } from "../modules/verwaltung/logic.js";
+import { pruefungsscheinName, pruefungsscheinNameVon, pruefungsscheinFunktionen,
+  PRUEFUNGSSCHEIN_TYPEN_STANDARD, PRUEFUNGSSCHEIN_FUSIONEN, DOKUMENT_TYPEN_BASIS }
+  from "../modules/verwaltung/repository.js";
+import { maPlanbar, sperrGrundText, sperrGruendeText, sperrChipText, PRUEF_LABEL } from "../modules/verwaltung/logic.js";
 import { zellenRefusText, SPERRE } from "../modules/einsatzsteuerung/logic.js";
 import auto from "../i18n.auto.js";
 
 import {
   probe, KATALOG, label, kuerzel, scheinName, mannWaehlen,
+  FUSIONEN, SCHEINE, voraussetzungText, codesVon,
   PFLICHT_TYP, SCHEIN_OK, SCHEIN_TOT, PLAN_TAG,
+  // 11.09.2026 (reprise du soir) — les trois pièces neuves de la recette :
+  // la casse de l'écran, le repère d'un exemplaire, et la décision du ménage.
+  bisLabel, bisVollJahr, istGeprueft, marke, gleicheMarkeK, aufraeumPlan,
 } from "../../scripts/v10/schirm/proben/rz-vw-pruefungsschein-funktion.schirm.mjs";
 
 const DATENSATZ = JSON.parse(readFileSync(new URL("./vt2609/welt/datensatz.json", import.meta.url), "utf8"));
 const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const ECRAN = src("../modules/verwaltung/components/VerwaltungBereich.jsx");
+const STIL = src("../styles.js");
 const REGEL = src("../modules/verwaltung/logic.js");
 const PORTE = src("../modules/einsatzsteuerung/logic.js");
 const APP = src("../legacy/App.jsx");
@@ -87,12 +94,45 @@ describe("② les types que la recette cherche sont ceux que le magasin sème", 
     expect(scheinName("100")).toBe("Prüfungsschein 100 SI Sicherungsposten");
   });
 
-  it("les treize types standard ne sont Pflicht pour personne et ne nomment que LEUR fonction", () => {
-    expect(PRUEFUNGSSCHEIN_TYPEN_STANDARD).toHaveLength(13);
+  it("les ONZE types standard ne sont Pflicht pour personne et ne nomment que LEURS fonctions", () => {
+    // 11.09.2026, 17 h 50 — « fusionne SA / SA W également ARB et ARB W dans
+    // les Prüfungsscheine ». Treize fonctions, onze papiers.
+    expect(PRUEFUNGSSCHEIN_TYPEN_STANDARD).toHaveLength(11);
     for (const t of PRUEFUNGSSCHEIN_TYPEN_STANDARD) {
       expect(t.pflicht, `${t.name} n'est exigé de personne d'autre`).toBe(false);
-      expect(t.voraussetzungFuerFunktionen, `${t.name} ne nomme qu'une fonction`).toHaveLength(1);
+      const zwei = /Prüfungsschein (150|200) /.test(t.name);
+      expect(t.voraussetzungFuerFunktionen,
+        `${t.name} nomme ${zwei ? "ses deux fonctions" : "sa fonction"}`).toHaveLength(zwei ? 2 : 1);
     }
+    expect(pruefungsscheinFunktionen("150")).toEqual(["150", "175"]);
+    expect(pruefungsscheinFunktionen("200")).toEqual(["200", "225"]);
+    expect(pruefungsscheinFunktionen("375"), "les autres gardent la leur").toEqual(["375"]);
+    // Les deux absorbés n'ont plus de type : leur nom ne doit plus être semé.
+    for (const code of Object.keys(PRUEFUNGSSCHEIN_FUSIONEN))
+      expect(PRUEFUNGSSCHEIN_TYPEN_STANDARD.map((t) => t.name))
+        .not.toContain(pruefungsscheinNameVon(code));
+  });
+
+  it("la table des fusions de la recette est celle du magasin, et ses onze lignes aussi", () => {
+    // Même raison que pour le catalogue : la sonde en garde une COPIE, et
+    // c'est ici qu'une divergence rougit — avant tout navigateur.
+    expect(FUSIONEN).toEqual(PRUEFUNGSSCHEIN_FUSIONEN);
+    expect(FUSIONEN).toEqual({ "175": "150", "225": "200" });
+    expect(SCHEINE.map((s) => s.name)).toEqual(PRUEFUNGSSCHEIN_TYPEN_STANDARD.map((t) => t.name));
+    expect(SCHEINE.map((s) => s.codes))
+      .toEqual(PRUEFUNGSSCHEIN_TYPEN_STANDARD.map((t) => t.voraussetzungFuerFunktionen));
+    expect(codesVon("150")).toEqual(["150", "175"]);
+    expect(codesVon("375")).toEqual(["375"]);
+  });
+
+  it("le sous-titre que la recette attend est celui que l'écran fabrique", () => {
+    // `typFunktionenText` (VerwaltungBereich.jsx) : chaque code suivi de son
+    // sigle, joints par « · ». La recette doit dire EXACTEMENT cette chaîne,
+    // sinon P1 rougirait sur un écran juste.
+    expect(voraussetzungText(["150", "175"])).toBe("⚙ Voraussetzung für 150 SA · 175 SA W");
+    expect(voraussetzungText(["375"])).toBe("⚙ Voraussetzung für 375 HIB");
+    expect(ECRAN, "l'écran joint bien par « · », code puis sigle")
+      .toMatch(/typFunktionenText = \(t\) => voraussetzungsFunktionen\(t\)[\s\S]{0,160}join\(" · "\)/);
   });
 
   it("le type de la contre-épreuve est bien un Pflicht du socle", () => {
@@ -184,8 +224,10 @@ describe("③ chaque libellé allemand attendu par la recette existe dans le cod
     //    l'infobulle « Voraussetzung — sperrt bei Ablauf », les deux champs du
     //    formulaire de type que la recette ne remplit pas).
     // On les NOMME, plutôt que de les taire : la liste est le contrat.
+    // 11.09.2026 (soir) — « Dokument als ungültig markieren? » A QUITTÉ CETTE
+    // LISTE : le semis ferme désormais la fonction par le CONTRÔLE, et il nomme
+    // la boîte qu'il attend quand elle ne s'ouvre pas.
     expect(nichtImRezept.sort()).toEqual([
-      "Dokument als ungültig markieren?",
       "Dokument wirklich entfernen?",
       "Kategorie",
       "Klick macht dieses Dokument zur Pflicht",
@@ -291,6 +333,32 @@ describe("④ la règle et la porte produisent, mot pour mot, ce que la recette 
     expect(pflicht).not.toMatch(/nicht planbar als/);
   });
 
+  it("un Schein FUSIONNÉ refuse en nommant la fonction DEMANDÉE, jamais les deux", () => {
+    // Le type « Prüfungsschein 150 SA Sakra » couvre SA *et* SA W depuis le
+    // 11.09 (17 h 50). Périmé, il ferme les deux — mais la cellule qui demande
+    // SA W s'entend refuser « nicht planbar als SA W », pas « als SA, SA W » :
+    // c'est la fonction DEMANDÉE qui est nommée (`betroffeneFunktionen` fait
+    // l'intersection), et c'est elle que l'Einsatzleitung a sous les yeux.
+    const typ = { id: "t-sa", name: pruefungsscheinNameVon("150"), kategorie: "pruefung",
+      pflicht: false, voraussetzungFuerFunktionen: ["150", "175"], warnungTage: [30, 7] };
+    const d = { id: "d-sa", mitarbeiterId: "m02", typId: "t-sa",
+      ausgestelltAm: SCHEIN_TOT.ausgestellt, ablaufAm: SCHEIN_TOT.ablauf, deletedAt: null,
+      pruefung: { status: "geprueft", wer: "Verwaltung", am: "2026-01-10T09:00:00.000Z" } };
+    for (const [fn, sigle] of [["150 SA", "SA"], ["175 SA W", "SA W"]]) {
+      const p = maPlanbar([d], [typ], [fn], JETZT);
+      expect(p.planbar, `${fn} est fermé par le même papier`).toBe(false);
+      expect(sperrGruendeText(p.gruende))
+        .toBe(`Prüfungsschein 150 SA Sakra (abgelaufen 30.09.2026) — nicht planbar als ${sigle}`);
+    }
+    // Le radar, lui, voit l'homme entier : les deux fonctions y sont nommées.
+    expect(sperrChipText(maPlanbar([d], [typ], ["150 SA", "175 SA W"], JETZT)))
+      .toBe("gesperrt für SA, SA W");
+    // Et valable, le même papier ouvre les deux.
+    const gut = { ...d, ablaufAm: SCHEIN_OK.ablauf };
+    for (const fn of ["150 SA", "175 SA W"])
+      expect(maPlanbar([gut], [typ], [fn], JETZT).planbar, `${fn} tient sur un seul papier`).toBe(true);
+  });
+
   it("plusieurs motifs se joignent par « · » — la recette lit donc la QUEUE, pas le tout", () => {
     expect(sperrGruendeText([GRUND_PFLICHT, GRUND_SCHEIN]))
       .toBe("Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (abgelaufen 30.09.2026) — nicht planbar als HIB");
@@ -321,12 +389,16 @@ describe("⑤ l'homme choisi et le régime de blocage viennent du sol, pas d'un 
     expect(DATENSATZ.regeln.dokumentRegel).toBe("auch_fehlend");
     const typen = PRUEFUNGSSCHEIN_TYPEN_STANDARD.map((t, i) => ({ ...t, id: "std-" + i }));
     const streng = { dokumentRegel: "auch_fehlend" };
-    // Les treize types arrivent vides : chaque autre fonction de l'homme est
+    // Les onze types arrivent vides : chaque autre fonction de l'homme est
     // fermée « (fehlt) », et la pastille les nomme toutes. C'est pourquoi la
     // recette LIT le régime à l'écran avant de choisir sa forme d'assertion.
+    // « 175 SA W » y figure toujours : c'est une FONCTION de l'homme, fermée
+    // désormais par le Schein SA — le papier a fusionné, pas la fonction.
     const p = maPlanbar([], typen, ["175 SA W"], JETZT, streng);
     expect(p.planbar).toBe(false);
     expect(p.gesperrteFunktionen).toEqual(["175"]);
+    expect(p.gruende.map((g) => g.typName), "et le motif nomme le papier qui la couvre")
+      .toEqual([pruefungsscheinNameVon("150")]);
     // …et sous le régime par défaut, rien de tout cela ne ferme.
     expect(maPlanbar([], typen, ["175 SA W"], JETZT).planbar).toBe(true);
   });
@@ -373,6 +445,66 @@ describe("⑥ pourquoi la contre-épreuve passe par le contrôle et non par un d
 
   it("et le geste est réversible : rendu « geprüft », l'homme repasse", () => {
     expect(maPlanbar([gueltig], [T], ["100 SI"], JETZT).planbar).toBe(true);
+  });
+
+  // ============================================================
+  //  11.09.2026 (soir) — ET LE MÊME RAISONNEMENT VAUT POUR LE SCHEIN DE
+  //  FONCTION, DEPUIS LA DÉRIVATION DU SEMIS v3 (commit 817079ea).
+  //
+  //  Chaque homme porte désormais un exemplaire VALABLE et contrôlé de chaque
+  //  Schein de ses fonctions. Le semis de la preuve ne peut donc plus « poser
+  //  un exemplaire périmé à côté » : `maPlanbar` garderait celui qui satisfait,
+  //  la fonction resterait OUVERTE, et la recette accuserait un écran qui a
+  //  raison. C'est ce qui a été LU le 11.09 à 17 h 46 : « 375 HIB » rendu
+  //  EINSATZBEREIT alors que le Schein périmé venait d'être posé.
+  // ============================================================
+  it("un Schein de fonction périmé posé à côté d'un exemplaire dérivé VALABLE ne ferme rien", () => {
+    const tHib = { id: "t-hib", name: scheinName("375"), kategorie: "pruefung", pflicht: false,
+      voraussetzungFuerFunktionen: ["375"], warnungTage: [30, 7] };
+    // L'exemplaire DÉRIVÉ : mêmes dates que le Prüfungsschein générique de
+    // l'homme (15.01.2026 → 31.12.2027), même Prüfung.
+    const abgeleitet = { id: "d-abg", mitarbeiterId: "m02", typId: "t-hib",
+      ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", deletedAt: null, pruefung: geprueft };
+    const totesExemplar = { id: "d-tot", mitarbeiterId: "m02", typId: "t-hib",
+      ausgestelltAm: SCHEIN_TOT.ausgestellt, ablaufAm: SCHEIN_TOT.ablauf, deletedAt: null, pruefung: geprueft };
+    expect(maPlanbar([abgeleitet, totesExemplar], [tHib], ["375 HIB"], JETZT).planbar,
+      "l'exemplaire qui SATISFAIT l'emporte : la fonction reste ouverte").toBe(true);
+  });
+
+  it("marquer l'exemplaire dérivé « ungültig » ferme la fonction, et le motif la NOMME", () => {
+    const tHib = { id: "t-hib", name: scheinName("375"), kategorie: "pruefung", pflicht: false,
+      voraussetzungFuerFunktionen: ["375"], warnungTage: [30, 7] };
+    const gesperrt = { id: "d-abg", mitarbeiterId: "m02", typId: "t-hib",
+      ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", deletedAt: null,
+      pruefung: { status: "ungueltig", wer: "Verwaltung", am: "2026-10-08T09:00:00.000Z" } };
+    const p = maPlanbar([gesperrt], [tHib], ["375 HIB"], JETZT);
+    expect(p.planbar).toBe(false);
+    expect(p.alleFunktionen, "ce n'est PAS un Pflicht : il ne ferme pas tout").toBe(false);
+    expect(p.gesperrteFunktionen).toEqual(["375"]);
+    // C'est la phrase que P2 attend maintenant : « (ungültig) » et non
+    // « (abgelaufen 30.09.2026) ». La recette la déduit du geste qu'elle a fait.
+    expect(sperrGruendeText(p.gruende))
+      .toBe("Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB");
+    // …et la fonction VOISINE, dont le Schein compte, reste ouverte.
+    const tSi = { id: "t-si", name: scheinName("100"), kategorie: "pruefung", pflicht: false,
+      voraussetzungFuerFunktionen: ["100"], warnungTage: [30, 7] };
+    const dSi = { id: "d-si", mitarbeiterId: "m02", typId: "t-si",
+      ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", deletedAt: null, pruefung: geprueft };
+    expect(maPlanbar([gesperrt, dSi], [tHib, tSi], ["100 SI"], JETZT).planbar).toBe(true);
+    // Et le radar de l'homme entier nomme la seule fonction fermée.
+    expect(sperrChipText(maPlanbar([gesperrt, dSi], [tHib, tSi], ["100 SI", "375 HIB"], JETZT)))
+      .toBe("gesperrt für HIB");
+  });
+
+  it("le refus de la cellule dit « (ungültig) » et garde sa queue de fonction", () => {
+    const g = { typName: scheinName("375"), pruef: "ungueltig", funktionen: ["375"] };
+    const txt = zellenRefusText({ erlaubt: false, grund: "tuer", name: "M02 Emre Kaya",
+      gruende: [{ code: SPERRE.DOKUMENT, text: g.typName, pruef: g.pruef, funktionen: g.funktionen }] },
+    (x) => x, dateLabel);
+    expect(txt).toContain("kann nicht eingeplant werden");
+    expect(txt).toContain(scheinName("375"));
+    expect(txt.endsWith("nicht planbar als HIB"),
+      `la passe « el » lit CETTE queue, quel que soit le geste du semis — lu « ${txt} »`).toBe(true);
   });
 
   it("le Schein de fonction, lui, ne ferme QUE sa fonction", () => {
@@ -430,5 +562,229 @@ describe("⑦ la sonde a la forme d'une recette de campagne", () => {
   it("son ménage est gardé par une variable d'environnement — jamais joué par surprise", () => {
     expect(REZEPT).toContain("JOSAN_V10_AUFRAEUMEN");
     expect(REZEPT).toContain("JOSAN_V10_SCHRITT");
+  });
+});
+
+// ============================================================
+//  ⑧ LA CASSE DE L'ÉCRAN — « UN STATUT SE LIT DANS SA PASTILLE, EN CASSE
+//     NEUTRE » (11.09.2026, 17 h 46).
+//
+//  `.kf-chip` porte `text-transform:uppercase` et `innerText` rend le texte
+//  TRANSFORMÉ : l'écran écrit `tt("einsatzbereit")`, la sonde lit
+//  « EINSATZBEREIT ». Six assertions justes ont rougi pour cela seul, et deux
+//  attentes ont tourné soixante secondes à côté d'un fait déjà vrai.
+//  Ce banc garde LE FAIT sur lequel la doctrine repose (la feuille de style),
+//  et les deux formes de comparaison de la recette.
+// ============================================================
+describe("⑧ les pastilles vivent en capitales, et la recette les compare en casse neutre", () => {
+  it("la feuille de style met bien `.kf-chip` en capitales", () => {
+    // Le jour où cette règle disparaît, la casse neutre reste juste — mais la
+    // RAISON écrite dans la recette devient fausse, et ce banc le dira.
+    expect(STIL, "`.kf-chip` doit porter text-transform:uppercase")
+      .toMatch(/\.kf-chip\{[^}]*text-transform:uppercase/);
+    // Le motif et le titre d'une carte, EUX, ne sont pas transformés : c'est
+    // pourquoi la recette y garde une comparaison exacte, « mot pour mot ».
+    expect(STIL).toMatch(/\.kf-item-g\{(?![^}]*text-transform)[^}]*\}/);
+    expect(STIL).toMatch(/\.kf-item-t\{(?![^}]*text-transform)[^}]*\}/);
+    // La fonction d'une ligne de carte du Wochenplan l'est, elle.
+    expect(STIL, "`.wm-ci em` porte aussi text-transform:uppercase")
+      .toMatch(/\.wm-ci em\{[^}]*text-transform:uppercase/);
+  });
+
+  it("`istGeprueft` lit le MOT de la pastille, en capitales comme en minuscules", () => {
+    expect(istGeprueft("✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00")).toBe(true);
+    expect(istGeprueft("✓ geprüft")).toBe(true);
+    expect(istGeprueft("⚠ UNGÜLTIG · VT2609 VERWALTUNG · 08.10.2026, 09:00")).toBe(false);
+    expect(istGeprueft("⚠ UNKLAR")).toBe(false);
+    // Le piège du mot dans le mot : « noch nicht kontrolliert » est le libellé
+    // de `ungeprueft` (PRUEF_LABEL) et ne doit surtout pas passer pour un
+    // contrôle fait.
+    expect(istGeprueft("⚠ NOCH NICHT KONTROLLIERT")).toBe(false);
+    expect(istGeprueft("")).toBe(false);
+  });
+
+  it("les quatre libellés de contrôle que la pastille peut porter sont ceux de la règle", () => {
+    expect(Object.values(PRUEF_LABEL).sort())
+      .toEqual(["geprüft", "noch nicht kontrolliert", "unklar", "ungültig"].sort());
+    // Un seul d'entre eux contient le mot « geprüft » : c'est ce qui rend
+    // `istGeprueft` sûr, et ce banc le vérifie au lieu de le supposer.
+    expect(Object.values(PRUEF_LABEL).filter((w) => /gepr[üu]ft/i.test(w))).toEqual(["geprüft"]);
+  });
+
+  it("aucune comparaison de pastille ne reste sensible à la casse dans la recette", () => {
+    // La forme fautive, mot pour mot : `norm(<quelque chose>.pastille) === "…"`.
+    // Elle rendait « lu EINSATZBEREIT » sur une attente de « einsatzbereit ».
+    expect(REZEPT, "une pastille ne se compare plus par `norm(...) === ...`")
+      .not.toMatch(/norm\([^)]*pastille[^)]*\)\s*===/);
+    // Et la reconnaissance de la pastille « ⚠ Voraussetzung · SI » passe par
+    // une casse abaissée des deux côtés.
+    expect(REZEPT).toContain('kl(c).startsWith("⚠ voraussetzung")');
+    // Les trois outils de la casse neutre existent, et la recette les emploie.
+    for (const w of ["const kl = (t) => norm(t).toLowerCase()",
+      "const gleichK = (a, b) => kl(a) === kl(b)",
+      "const enthaeltK = (t, x) => kl(t).includes(kl(x))"])
+      expect(REZEPT, `la recette doit porter « ${w} »`).toContain(w);
+  });
+
+  it("les libellés attendus, eux, n'ont pas bougé d'un caractère", () => {
+    // La casse neutre ne doit JAMAIS servir à relâcher un libellé : ce sont
+    // toujours les mots de la règle que la recette attend.
+    for (const w of ["einsatzbereit", "gesperrt", "gesperrt für", "⚠ Voraussetzung · "])
+      expect(REZEPT, `« ${w} » reste écrit tel quel dans la recette`).toContain(w);
+  });
+});
+
+// ============================================================
+//  ⑨ LE MÉNAGE NE RETIRE QUE CE QUE LA RECETTE A CRÉÉ.
+//
+//  CE QUI EST ARRIVÉ. La passe 5 du 11.09.2026 (AUFRAEUMEN=1) a archivé les
+//  deux exemplaires DÉRIVÉS de M02 en les prenant pour les siens : elle visait
+//  « la carte de ce type », et un type ne distingue pas deux exemplaires. M02
+//  est devenu « nicht planbar », et il a fallu une main pour les ramener
+//  (BEFUNDE du 11.09, 18 h 20).
+//
+//  LA DÉCISION VIT MAINTENANT DANS UNE FONCTION PURE, `aufraeumPlan`, et c'est
+//  ici qu'elle se joue — sans navigateur, sans base, sans écran.
+// ============================================================
+describe("⑨ `aufraeumPlan` : ce qui s'archive, ce qui se rend, ce qui reste", () => {
+  const TYP_HIB = scheinName("375");
+  const TYP_SI = scheinName("100");
+  const GEPRUEFT = "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00";
+  const UNGUELTIG = "⚠ UNGÜLTIG · VT2609 VERWALTUNG · PETRA SOMMER · 08.10.2026, 09:00";
+  /** L'exemplaire DÉRIVÉ du semis v3 : mêmes dates que le Prüfungsschein
+   *  générique de l'homme, lues à l'écran en année sur deux chiffres. */
+  const abgeleitet = (typName, pruefung = GEPRUEFT) =>
+    ({ typName, ausgestellt: "15.01.26", bis: "31.12.27", pruefung });
+  /** L'exemplaire que la recette POSE quand le dossier est vide. */
+  const gelegtTot = { typName: TYP_HIB, ausgestellt: bisLabel(SCHEIN_TOT.ausgestellt),
+    bis: bisLabel(SCHEIN_TOT.ablauf), pruefung: GEPRUEFT };
+
+  it("les deux dates se lisent comme l'écran les écrit, et se relisent en entier", () => {
+    expect(bisLabel("2026-09-30")).toBe("30.09.26");
+    expect(bisLabel("2027-12-31")).toBe("31.12.27");
+    expect(bisLabel("")).toBe("");
+    expect(bisVollJahr("30.09.26")).toBe("30.09.2026");
+    expect(bisVollJahr("30.09.2026")).toBe("30.09.2026");
+    expect(bisVollJahr("")).toBe("");
+    // C'est la chaîne que P2 compose pour un exemplaire périmé, et c'est celle
+    // que `berlinDatum` écrit dans le motif.
+    expect(bisVollJahr(bisLabel(SCHEIN_TOT.ablauf))).toBe("30.09.2026");
+  });
+
+  it("LE PIÈGE : l'exemplaire dérivé échoit LE MÊME JOUR que celui que la recette poserait", () => {
+    // 31.12.2027 des deux côtés. Seule la date d'ÉMISSION les sépare : un
+    // repère bâti sur la seule échéance archiverait la pièce de l'homme.
+    expect(bisLabel(SCHEIN_OK.ablauf)).toBe(abgeleitet(TYP_SI).bis);
+    expect(bisLabel(SCHEIN_OK.ausgestellt)).not.toBe(abgeleitet(TYP_SI).ausgestellt);
+    const repere = { typName: TYP_SI, ausgestellt: bisLabel(SCHEIN_OK.ausgestellt), bis: bisLabel(SCHEIN_OK.ablauf) };
+    expect(gleicheMarkeK(abgeleitet(TYP_SI), repere),
+      "l'exemplaire dérivé ne porte PAS le repère de la recette").toBe(false);
+    expect(marke(abgeleitet(TYP_SI))).toEqual({ typName: TYP_SI, ausgestellt: "15.01.26", bis: "31.12.27" });
+  });
+
+  it("CARNET VIDE : le ménage ne touche à RIEN (le défaut du 11.09, rejoué)", () => {
+    // C'est l'état normal du monde VT2609 : la recette n'a rien posé, elle a
+    // seulement marqué, ou même rien du tout. Aucune pièce ne doit partir.
+    const karten = [abgeleitet(TYP_SI), abgeleitet(TYP_HIB),
+      { typName: PFLICHT_TYP, ausgestellt: "15.01.26", bis: "31.12.27", pruefung: GEPRUEFT }];
+    const plan = aufraeumPlan({ erzeugt: [], markiert: [] }, karten);
+    expect(plan.loeschen, "AUCUN exemplaire trouvé déjà là ne part à la corbeille").toEqual([]);
+    expect(plan.zurueck).toEqual([]);
+  });
+
+  it("MARQUÉ, JAMAIS CRÉÉ : la pièce se rend à « ✓ geprüft » et ne s'archive pas", () => {
+    const marque = abgeleitet(TYP_HIB, UNGUELTIG);
+    const plan = aufraeumPlan({ erzeugt: [], markiert: [marke(marque)] },
+      [abgeleitet(TYP_SI), marque]);
+    expect(plan.loeschen, "on n'archive pas ce qu'on a seulement marqué").toEqual([]);
+    expect(plan.zurueck).toEqual([marke(marque)]);
+  });
+
+  it("…et une pièce déjà rendue à « ✓ geprüft » n'est pas rendue deux fois", () => {
+    const rendue = abgeleitet(TYP_HIB, GEPRUEFT);
+    const plan = aufraeumPlan({ erzeugt: [], markiert: [marke(rendue)] }, [rendue]);
+    expect(plan.zurueck).toEqual([]);
+    expect(plan.loeschen).toEqual([]);
+  });
+
+  it("CRÉÉ : seule la pièce POSÉE part, l'exemplaire du même type reste", () => {
+    const karten = [abgeleitet(TYP_HIB), gelegtTot];
+    const plan = aufraeumPlan({ erzeugt: [marke(gelegtTot)], markiert: [] }, karten);
+    expect(plan.loeschen).toEqual([marke(gelegtTot)]);
+    // L'exemplaire dérivé du MÊME type est nommé, et laissé.
+    const gelassen = plan.gelassen.find((g) => g.bis === "31.12.27");
+    expect(gelassen, "l'exemplaire trouvé déjà là doit être nommé dans `gelassen`").toBeTruthy();
+    expect(gelassen.warum).toMatch(/jamais archivée/);
+  });
+
+  it("MÊME ÉCHÉANCE, AUTRE ÉMISSION : le dérivé survit quand la pièce posée a disparu", () => {
+    // La recette avait posé un SCHEIN_OK (01.09.26 → 31.12.27) ; une main l'a
+    // retiré entre-temps. Le dossier ne porte plus que le DÉRIVÉ, qui échoit
+    // le même jour. Le ménage ne doit pas se tromper de pièce.
+    const repere = { typName: TYP_SI, ausgestellt: bisLabel(SCHEIN_OK.ausgestellt), bis: bisLabel(SCHEIN_OK.ablauf) };
+    const plan = aufraeumPlan({ erzeugt: [repere], markiert: [] }, [abgeleitet(TYP_SI)]);
+    expect(plan.loeschen, "rien ne part : la pièce de la recette n'est plus là").toEqual([]);
+    expect(plan.gelassen.some((g) => /n'est plus au dossier/.test(g.warum))).toBe(true);
+  });
+
+  it("DEUX PIÈCES AU MÊME REPÈRE : on n'archive pas au hasard", () => {
+    const jumeau = { ...gelegtTot };
+    const plan = aufraeumPlan({ erzeugt: [marke(gelegtTot)], markiert: [] }, [gelegtTot, jumeau]);
+    expect(plan.loeschen).toEqual([]);
+    expect(plan.gelassen[0].warum).toMatch(/on n'archive pas au hasard/);
+  });
+
+  it("CRÉÉ **ET** MARQUÉ : la pièce se rend, elle ne s'archive jamais", () => {
+    // Cas de bord volontaire : si les deux listes désignaient la même pièce,
+    // c'est la plus prudente qui l'emporte. Une pièce rendue peut être
+    // archivée plus tard ; une pièce archivée par erreur bloque un homme.
+    const m = { ...gelegtTot, pruefung: UNGUELTIG };
+    const plan = aufraeumPlan({ erzeugt: [marke(m)], markiert: [marke(m)] }, [m]);
+    expect(plan.loeschen).toEqual([]);
+    expect(plan.zurueck).toEqual([marke(m)]);
+  });
+
+  it("ménage rejoué : une pièce déjà partie n'est ni un échec ni un second geste", () => {
+    const plan = aufraeumPlan({ erzeugt: [marke(gelegtTot)], markiert: [] }, [abgeleitet(TYP_SI)]);
+    expect(plan.loeschen).toEqual([]);
+    expect(plan.gelassen).toEqual([{ ...marke(gelegtTot), warum: "déjà hors du dossier" }]);
+  });
+
+  it("la recette confie sa décision à cette fonction, et n'archive plus par type", () => {
+    expect(REZEPT, "le ménage appelle la fonction pure").toContain("aufraeumPlan(SPUR, kartenJetzt)");
+    expect(REZEPT, "le carnet est le seul mandat du ménage").toContain("const SPUR = { erzeugt: [], markiert: [] }");
+    // La forme fautive du 11.09 : viser une carte par son seul type pour
+    // l'archiver. Elle ne doit plus exister.
+    expect(REZEPT).not.toMatch(/dokAktion\(page,\s*\{\s*typName,\s*was:\s*"loeschen"\s*\}\)/);
+    // Et le motif du marquage est écrit, pour qu'une passe suivante reconnaisse
+    // sa propre marque au lieu de la prendre pour un blocage étranger.
+    expect(REZEPT).toContain("VT10 Probe: Schein zur Prüfung gesperrt");
+  });
+});
+
+// ============================================================
+//  ⑩ LE FORMULAIRE LAISSÉ OUVERT — pourquoi P6 lisait « le bouton ＋ Typ
+//     n'est pas offert » sur un écran qui l'offre toujours.
+// ============================================================
+describe("⑩ « ＋ Typ » disparaît du DOM tant qu'un formulaire de type est ouvert", () => {
+  it("l'écran RETIRE le bouton, il ne le désactive pas", () => {
+    // `{!form && <button …>＋ {tt("Typ")}</button>}` : un formulaire laissé
+    // ouvert derrière P1 rendait P6 impossible, et la recette accusait l'écran.
+    // Le gabarit s'étale sur plusieurs lignes (le `onClick` porte une flèche,
+    // donc des « > ») : on le lit en bloc, borné, et non caractère à caractère.
+    expect(ECRAN).toMatch(/\{!form && <button[\s\S]{0,400}?＋ \{tt\("Typ"\)\}<\/button>\}/);
+    // Le même motif garde le « ＋ Dokument hinzufügen » de l'Unterlagenkasten.
+    expect(ECRAN).toMatch(/\{!form && <button[\s\S]{0,400}?＋ \{tt\("Dokument hinzufügen"\)\}<\/button>\}/);
+  });
+
+  it("P1 referme toujours par « Abbrechen », et P6 refuse d'abord tout formulaire ouvert", () => {
+    expect(REZEPT, "le finally de P1 referme le formulaire")
+      .toContain('typFormularKnopf(page, "Abbrechen")');
+    expect(REZEPT, "P1 mesure qu'aucun formulaire ne reste ouvert")
+      .toContain("p1_formular_geschlossen");
+    expect(REZEPT, "P6 regarde avant de chercher le bouton")
+      .toContain("p6_altes_formular");
+    // L'ordre compte : la lecture du formulaire précède l'appel à « ＋ Typ ».
+    expect(REZEPT.indexOf("p6_altes_formular")).toBeLessThan(REZEPT.indexOf("p6_typ_neu"));
   });
 });

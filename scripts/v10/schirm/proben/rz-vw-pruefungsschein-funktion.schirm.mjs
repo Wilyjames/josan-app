@@ -7,13 +7,21 @@
 //  des quatorze jours n'est touché, et la semaine du plan qu'elle écrit est
 //  celle du 12.10.2026, hors fenêtre elle aussi) :
 //
-//   1. le REGISTRE DES TYPES porte treize « Prüfungsschein <code> <sigle>
+//   1. le REGISTRE DES TYPES porte onze « Prüfungsschein <code> <sigle>
 //      <nom> », chacun sous-titré « ⚙ Voraussetzung für <code sigle> » ;
+//      les deux Scheine FUSIONNÉS (ordre du 11.09.2026, 17 h 50 : « fusionne
+//      SA / SA W également ARB et ARB W dans les Prüfungsscheine ») nomment
+//      leurs DEUX fonctions — « ⚙ Voraussetzung für 150 SA · 175 SA W » — et
+//      les deux types absorbés n'ont plus de ligne au registre ;
 //      cocher une seconde fonction l'ajoute au sous-titre ; cocher « Pflicht »
 //      fait DISPARAÎTRE le sous-titre (un Pflicht ferme tout et ne nomme rien).
 //   2. le DOSSIER d'un homme rend une carte par fonction : « einsatzbereit »
-//      pour celle dont le Schein est valable, « gesperrt » + motif pour celle
-//      dont le Schein a expiré, et chaque document porte « ⚠ Voraussetzung · <sigle> ».
+//      pour celle dont le Schein COMPTE, « gesperrt » + motif pour celle dont
+//      le Schein a CESSÉ de compter, et chaque document porte
+//      « ⚠ Voraussetzung · <sigle> ». Les pastilles vivent en CAPITALES CSS
+//      (`.kf-chip{text-transform:uppercase}`, styles.js l.2296) et `innerText`
+//      les rend telles quelles : la recette compare tout STATUT en casse
+//      neutre, des deux côtés, sans changer un seul libellé attendu.
 //   3. le RADAR « Wer ist nicht planbar » et la MATRICE nomment ce qu'ils
 //      ferment (« gesperrt für … »), jamais « gesperrt » tout court.
 //   4. au WOCHENPLAN, le même homme entre dans une cellule « 100 SI » et se
@@ -97,11 +105,14 @@
 //     — `sperrText` l.555 : la queue « — nicht planbar als HIB ».
 //     — `zellenRefusText` l.3631 : « ⛔ <nom> kann nicht eingeplant werden —
 //       <sperrText> », rendu par App.jsx l.5449 en TOAST de type « err ».
-//  · src/modules/verwaltung/repository.js l.330 — le nom d'un Schein de
-//    fonction : `Prüfungsschein <code> <sigle> <nom>` ; l.337 les treize types
-//    standard, chacun `voraussetzungFuerFunktionen: [code]`, aucun Pflicht.
+//  · src/modules/verwaltung/repository.js — le nom d'un Schein de fonction :
+//    `Prüfungsschein <code> <sigle> <nom>` ; `PRUEFUNGSSCHEIN_FUSIONEN`
+//    ({ "175": "150", "225": "200" }) et `PRUEFUNGSSCHEIN_TYPEN_STANDARD` :
+//    ONZE types, chacun `voraussetzungFuerFunktionen` = son code plus ceux
+//    qu'il absorbe, aucun Pflicht.
 //  · src/lib/funktionen.js — FUNKTIONS_KATALOG, treize lignes, de « 100 SI »
-//    à « 425 WS HFE ». La copie qui vit plus bas est gardée par le banc
+//    à « 425 WS HFE ». Les FONCTIONS restent treize : ce sont les PAPIERS qui
+//    sont onze. La copie qui vit plus bas est gardée par le banc
 //    src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js :
 //    une ligne qui divergerait du catalogue y rougit avant tout navigateur.
 //  · src/lib/dates.js l.173 `berlinDatum` (« 30.09.2026 ») et l.9 `dateLabel`
@@ -151,25 +162,44 @@
 //  ------------------------------------------------------------
 //  CE QU'ELLE ÉCRIT, ET CE QU'ELLE REND
 //  ------------------------------------------------------------
-//  Écritures de l'étape « vw » : deux documents posés au dossier de l'homme
-//  choisi (un Prüfungsschein de sa fonction ouverte, valable ; un Prüfungsschein
-//  de sa fonction fermée, périmé le 30.09.2026), tous deux contrôlés ; le type
-//  de la fonction fermée coché puis décoché, mis en Pflicht puis rendu ;
-//  l'exemplaire Pflicht de l'homme marqué « ungültig » puis rendu « geprüft ».
+//  Écritures de l'étape « vw », toutes REVERSIBLES et toutes TRACÉES dans la
+//  `SPUR` (le carnet du ménage, plus bas) :
+//   · le type de la fonction fermée coché puis décoché, mis en Pflicht puis
+//     rendu, et rendu à son état d'origine dans un `finally` ;
+//   · le Schein de la fonction fermée : si le dossier en porte DÉJÀ un
+//     exemplaire qui compte (c'est le cas depuis la dérivation du semis v3,
+//     commit 817079ea), il est marqué « ✕ ungültig » avec motif ; s'il n'y en
+//     a AUCUN, la recette en pose un, périmé le 30.09.2026, et le contrôle ;
+//   · le Schein de la fonction ouverte : rien n'est reposé s'il est déjà
+//     valable et contrôlé ; sinon il est contrôlé, ou posé valable ;
+//   · l'exemplaire Pflicht de l'homme marqué « ungültig » puis rendu
+//     « geprüft » dans la foulée (contre-épreuve 5).
 //  Écriture de l'étape « el » : un Kasten d'essai au 12.10.2026, titre
 //  « VT10-PSF Prüfschein-Probe », 07:00-15:00, une ligne acceptée.
 //
-//  MÉNAGE, sous `JOSAN_V10_AUFRAEUMEN=1` seulement : côté Verwaltung les deux
-//  documents d'essai partent à la corbeille des documents (🗑 + « OK, löschen » :
-//  ils y restent lisibles, `Archivierte Dokumente`) et le type de la fonction
-//  fermée est rendu à son état d'origine ; côté plan, les lignes du Kasten
-//  d'essai sont vidées. Le Kasten LUI-MÊME reste, vide, dans la semaine du
-//  12.10.2026 : son « × » n'est pas un effacement de Schicht mais la CASCADE
-//  `delB` qui supprimerait la Baustelle dans toute l'application
-//  (_rz-el-gemeinsam.mjs, l.49-56), et aucune recette ne clique ce bouton.
+//  MÉNAGE, sous `JOSAN_V10_AUFRAEUMEN=1` seulement. IL NE RETIRE QUE CE QU'ELLE
+//  A CRÉÉ. La passe 5 du 11.09.2026 (17 h 46) a archivé les deux exemplaires
+//  DÉRIVÉS de M02 en les prenant pour les siens, et M02 en est devenu « nicht
+//  planbar » jusqu'à ce qu'une main les ramène (BEFUNDE de 18 h 20). Le ménage
+//  suit donc `SPUR`, un carnet à deux listes :
+//   · `erzeugt` : ce que la recette a POSÉ, reconnu par son type ET par SES
+//     DEUX DATES (« 📅 ausgestellt: 30.09.25 ⏳ bis: 30.09.26 ») ; l'échéance
+//     seule ne suffit pas, l'exemplaire dérivé échoit au 31.12.27 exactement
+//     comme celui que la recette poserait. Cela seul part à la corbeille des
+//     documents (🗑 + « OK, löschen » : la pièce y reste lisible sous
+//     `Archivierte Dokumente`) ;
+//   · `markiert` : ce qu'elle a seulement MARQUÉ ; cela est rendu à
+//     « ✓ geprüft », JAMAIS archivé.
+//  Un exemplaire trouvé déjà là n'est donc jamais archivé, et la décision se
+//  prend dans `aufraeumPlan`, fonction PURE gardée par le banc.
+//  Côté plan, les lignes du Kasten d'essai sont vidées. Le Kasten LUI-MÊME
+//  reste, vide, dans la semaine du 12.10.2026 : son « × » n'est pas un
+//  effacement de Schicht mais la CASCADE `delB` qui supprimerait la Baustelle
+//  dans toute l'application (_rz-el-gemeinsam.mjs, l.49-56), et aucune recette
+//  ne clique ce bouton.
 //
 //  ------------------------------------------------------------
-//  TROIS ÉCARTS ASSUMÉS PAR RAPPORT À L'ÉNONCÉ, ET LEUR RAISON
+//  QUATRE ÉCARTS ASSUMÉS PAR RAPPORT À L'ÉNONCÉ, ET LEUR RAISON
 //  ------------------------------------------------------------
 //  (a) L'ORDRE DES SIGLES du sous-titre. `funktionUmschalten`
 //      (VerwaltungBereich.jsx l.410) AJOUTE le code coché en fin de liste, et
@@ -185,11 +215,31 @@
 //      RIEN, et la preuve serait fausse. On marque l'exemplaire valable
 //      « ungültig » (motif obligatoire, tracé au Verlauf), ce qui le fait
 //      cesser de compter exactement comme une péremption, puis on le rend.
+//  (d) LE SEMIS NE PEUT PLUS « POSER UN EXEMPLAIRE PÉRIMÉ À CÔTÉ » DU SCHEIN
+//      DE FONCTION NON PLUS. Depuis la dérivation du semis v3 (commit
+//      817079ea), chaque homme porte un exemplaire VALABLE et contrôlé (mêmes
+//      dates que son Prüfungsschein générique : ablauf 31.12.2027, geprüft)
+//      pour CHACUNE de ses fonctions inscrites. `maPlanbar` garde l'exemplaire
+//      qui SATISFAIT : un second exemplaire périmé déposé à côté ne ferme
+//      donc rien, et la mesure du 11.09 (17 h 46) l'a lu noir sur blanc,
+//      « 375 HIB » resté EINSATZBEREIT. Pour fermer la fonction à fermer, la
+//      preuve marque « ✕ ungültig » l'exemplaire VALABLE de ce type, avec le
+//      motif « VT10 Probe: Schein zur Prüfung gesperrt », exactement comme la
+//      contre-épreuve Pflicht le fait pour la Bahnarzt. Le motif attendu au
+//      dossier devient alors « … (ungültig) — nicht planbar als HIB » au lieu
+//      de « … (abgelaufen 30.09.2026) — … » : la recette ne fige pas cette
+//      phrase, elle la fabrique d'après le geste QU'ELLE A FAIT (`p2_motiv_soll`),
+//      et sur un dossier vide, où elle pose vraiment un exemplaire périmé,
+//      c'est la phrase « abgelaufen » qu'elle attend. L'exemplaire à garder
+//      OUVERT (100 SI), lui, n'est pas touché s'il est déjà valable et
+//      contrôlé : rien n'est reposé.
 //  (c) « gesperrt für HIB » N'EST EXACT QUE SOUS LE RÉGIME PAR DÉFAUT. Le
 //      monde VT2609 règle `dokumentRegel: "auch_fehlend"` (datensatz.json,
-//      `regeln`) : un Schein de fonction ABSENT ferme aussi. Les treize types
+//      `regeln`) : un Schein de fonction ABSENT ferme aussi. Les onze types
 //      arrivant vides, les autres fonctions de l'homme sont fermées « (fehlt) »
-//      et la pastille dit « gesperrt für HIB, SA W, BE, HBÜP ». La recette LIT
+//      et la pastille dit « gesperrt für HIB, SA W, BE, HBÜP » — SA W y figure
+//      toujours : c'est une FONCTION de l'homme, fermée par le Schein SA qu'il
+//      n'a pas. La recette LIT
 //      le régime en vigueur dans la phrase d'aide du registre
 //      (VerwaltungBereich.jsx l.465-467) et exige alors « gesperrt für … » qui
 //      NOMME la fonction fermée, jamais « gesperrt » nu ; sous le régime par
@@ -243,6 +293,31 @@ export const scheinName = (code) => {
   const f = KATALOG.find((x) => x.code === String(code));
   return f ? `Prüfungsschein ${f.code} ${f.kuerzel} ${f.name}` : "";
 };
+// ------------------------------------------------------------
+//  LA TABLE DES FUSIONS, RECOPIÉE DE repository.js
+//  (PRUEFUNGSSCHEIN_FUSIONEN). Ordre de Wilfrid du 11.09.2026, 17 h 50 :
+//  « fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine ».
+//  Treize FONCTIONS, onze PAPIERS : « 175 SA W » reste une fonction de la
+//  Schicht, mais son Prüfungsschein est celui du « 150 SA ». La copie est
+//  gardée par le banc, comme le catalogue au-dessus.
+// ------------------------------------------------------------
+export const FUSIONEN = { "175": "150", "225": "200" };
+
+/** Les ONZE Prüfungsscheine que le registre doit porter, chacun avec les
+ *  fonctions qu'il couvre, dans l'ordre du Nachweis — celui que l'écran rend
+ *  dans « ⚙ Voraussetzung für 150 SA · 175 SA W ». */
+export const SCHEINE = KATALOG
+  .filter((f) => !FUSIONEN[f.code])
+  .map((f) => ({
+    code: f.code,
+    name: scheinName(f.code),
+    codes: [f.code, ...KATALOG.filter((x) => FUSIONEN[x.code] === f.code).map((x) => x.code)],
+  }));
+
+/** Le sous-titre attendu sous le nom d'un type du registre. */
+export const voraussetzungText = (codes) =>
+  `⚙ Voraussetzung für ${codes.map(label).join(" · ")}`;
+
 /** Le code d'une écriture du registre du monde (« 100 SI » → « 100 »). */
 const fnCode = (s) => {
   const m = /^(\d{3})\b/.exec(String(s || "").trim());
@@ -265,6 +340,10 @@ export const KASTEN_TITEL = "VT10-PSF Prüfschein-Probe";
 export const KASTEN_ZEIT = "07:00-15:00";
 /** Le motif obligatoire des deux gestes qui en réclament un. */
 const MOTIV = "VT10-PSF Gegenprobe Pruefungsschein pro Funktion — wird sofort zurueckgenommen";
+/** Le motif du marquage qui FERME la fonction à fermer. Il dit pourquoi la
+ *  pièce cesse de compter, et que c'est une épreuve : la Verwaltung qui le lit
+ *  au Verlauf sait quoi défaire si le ménage n'a pas tourné. */
+const MOTIV_SCHEIN = "VT10 Probe: Schein zur Prüfung gesperrt";
 
 const AUFRAEUMEN = String(process.env.JOSAN_V10_AUFRAEUMEN || "").trim() === "1";
 const SCHRITT_ENV = String(process.env.JOSAN_V10_SCHRITT || "").trim().toLowerCase();
@@ -273,6 +352,139 @@ const SCHRITT_ENV = String(process.env.JOSAN_V10_SCHRITT || "").trim().toLowerCa
  *  Même raison que `SCHREIBEN_MS` de rz-el-schicht : `schreibFile` repose
  *  400 ms, le réseau fait le reste. */
 const SCHREIBEN_MS = 2100;
+
+// ============================================================
+//  UN STATUT SE LIT DANS SA PASTILLE, EN CASSE NEUTRE.
+//
+//  `.kf-chip` porte `text-transform:uppercase` (styles.js l.2296) et
+//  `innerText` rend le texte TRANSFORMÉ, pas la source : l'écran écrit
+//  `tt("einsatzbereit")` et la sonde lit « EINSATZBEREIT ». Le 11.09.2026 à
+//  17 h 46, six assertions justes ont rougi pour cela seul, et deux attentes
+//  ont tourné soixante secondes à côté d'un fait déjà vrai (« GESPERRT » lu,
+//  « gesperrt » attendu).
+//
+//  La règle de la maison : on compare un statut en casse neutre DES DEUX
+//  CÔTÉS, jamais par une regex sensible, et les LIBELLÉS attendus ne changent
+//  pas d'un caractère. Ce qui n'est pas une pastille (`.kf-item-t`,
+//  `.kf-item-g`, les boutons `linkbtn`, les toasts) n'est pas transformé et
+//  garde sa comparaison exacte : le motif d'un blocage doit rester « mot pour
+//  mot » celui de la règle.
+// ============================================================
+/** Le texte normalisé ET abaissé : la seule forme sous laquelle un statut se
+ *  compare. */
+const kl = (t) => norm(t).toLowerCase();
+/** Deux libellés de statut disent-ils la même chose ? */
+const gleichK = (a, b) => kl(a) === kl(b);
+/** `a` contient-il `b`, la casse mise de côté ? */
+const enthaeltK = (t, x) => kl(t).includes(kl(x));
+
+/** L'échéance telle que la CARTE d'un document l'écrit (`dateLabel`, année sur
+ *  DEUX chiffres) : « 2026-09-30 » devient « 30.09.26 ». C'est le seul repère
+ *  stable qu'une carte offre au ménage : elle ne porte AUCUN `data-testid` de
+ *  son identifiant (VerwaltungBereich.jsx : `key={d.id}` et rien d'autre). */
+export const bisLabel = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+  return m ? `${m[3]}.${m[2]}.${m[1].slice(2)}` : "";
+};
+
+/** L'inverse, pour la phrase de la règle : « 30.09.26 » devient
+ *  « 30.09.2026 » (`berlinDatum` écrit l'année en entier). */
+export const bisVollJahr = (label) => {
+  const m = /^(\d{2})\.(\d{2})\.(\d{2}|\d{4})$/.exec(String(label || "").trim());
+  if (!m) return "";
+  return `${m[1]}.${m[2]}.${m[3].length === 4 ? m[3] : "20" + m[3]}`;
+};
+
+/** LA PASTILLE DE CONTRÔLE DIT-ELLE « CONTRÔLÉ » ? Elle vaut « ✓ GEPRÜFT · … »,
+ *  « ⚠ UNGÜLTIG · … », « ⚠ UNKLAR · … » ou « ⚠ NOCH NICHT KONTROLLIERT »
+ *  (PRUEF_LABEL, logic.js l.157), en capitales de feuille de style. On retire
+ *  la marque de tête et on lit le MOT, en casse neutre : aucun des trois
+ *  autres libellés ne contient « geprüft ». */
+export const istGeprueft = (chip) => /^gepr[üu]ft\b/i.test(norm(chip).replace(/^[✓⚠?✕]\s*/, ""));
+
+// ============================================================
+//  LE MÉNAGE NE RETIRE QUE CE QUE LA RECETTE A CRÉÉ.
+//
+//  CE QUI EST ARRIVÉ LE 11.09.2026. La passe 5 (JOSAN_V10_AUFRAEUMEN=1) a
+//  cherché les cartes « Prüfungsschein 100 SI … » et « Prüfungsschein 375 HIB … »
+//  du dossier de M02 et les a envoyées à la corbeille. Ces deux cartes
+//  n'étaient pas les siennes : c'étaient les exemplaires DÉRIVÉS du semis v3.
+//  M02 est devenu « nicht planbar », et il a fallu une main pour les ramener.
+//  La recette avait raison de nettoyer, et tort sur CE QU'ELLE CROYAIT AVOIR
+//  POSÉ : elle visait par TYPE, et un type ne distingue pas deux exemplaires.
+//
+//  LA DÉCISION VIT ICI, PURE ET SANS NAVIGATEUR, pour qu'un banc puisse la
+//  jouer. `spur.erzeugt` porte ce que la recette a écrit (type + l'échéance
+//  QU'ELLE a posée) ; `spur.markiert` ce qu'elle a seulement marqué.
+//  · une carte ne part à la corbeille que si un repère de `erzeugt` la désigne
+//    ENTIÈREMENT : même type ET même échéance ;
+//  · une carte du même type mais d'une autre échéance est LAISSÉE, et dite ;
+//  · deux cartes qui répondent au même repère ne sont pas départagées : on ne
+//    tire pas au sort ce qu'on archive, on laisse et on le dit ;
+//  · une carte seulement MARQUÉE est rendue à « ✓ geprüft », jamais archivée,
+//    même si un repère de `erzeugt` la désignait aussi.
+// ============================================================
+/** LE REPÈRE D'UNE PIÈCE : son type ET SES DEUX DATES. Une seule ne suffit
+ *  pas, et c'est tout le piège : l'exemplaire DÉRIVÉ de M02 échoit au
+ *  31.12.2027, exactement comme celui que la recette poserait (`SCHEIN_OK`).
+ *  C'est la date d'ÉMISSION qui les sépare (15.01.26 contre 01.09.26). */
+export const marke = (k) => ({ typName: (k || {}).typName || "",
+  ausgestellt: (k || {}).ausgestellt || "", bis: (k || {}).bis || "" });
+const gleicheMarke = (a, b) => gleichK(a.typName, b.typName)
+  && kl(a.ausgestellt) === kl(b.ausgestellt) && kl(a.bis) === kl(b.bis);
+/** La même comparaison, entre une CARTE lue à l'écran et un repère. */
+export const gleicheMarkeK = (karte, m) => gleicheMarke(marke(karte), marke(m));
+const markeText = (m) => `${m.typName} · ${m.ausgestellt || "sans émission"} → ${m.bis || "sans échéance"}`;
+
+/** Rend le plan du ménage : ce qui s'archive, ce qui se rend, ce qui reste.
+ *  `spur`   : { erzeugt:[marke], markiert:[marke] }
+ *  `karten` : les cartes lues au dossier ({ typName, ausgestellt, bis, pruefung }). */
+export function aufraeumPlan(spur, karten) {
+  const erzeugt = (((spur || {}).erzeugt) || []).map(marke);
+  const markiert = (((spur || {}).markiert) || []).map(marke);
+  const liste = (karten || []).filter((k) => k && k.typName);
+  const istMarkiert = (k) => markiert.some((m) => gleicheMarke(m, marke(k)));
+
+  const loeschen = [];
+  const gelassen = [];
+  for (const e of erzeugt) {
+    const gleiche = liste.filter((k) => gleichK(k.typName, e.typName));
+    const treffer = gleiche.filter((k) => gleicheMarke(marke(k), e));
+    if (!treffer.length) {
+      gelassen.push({ ...e, warum: gleiche.length
+        ? `la pièce posée par la recette (${markeText(e)}) n'est plus au dossier ; ${gleiche.length} autre(s) exemplaire(s) de ce type y restent, jamais créés par elle`
+        : "déjà hors du dossier" });
+      continue;
+    }
+    if (treffer.length > 1) {
+      gelassen.push({ ...e, warum: `${treffer.length} cartes portent le même repère : on n'archive pas au hasard` });
+      continue;
+    }
+    if (istMarkiert(treffer[0])) {
+      gelassen.push({ ...e, warum: "cette pièce a été MARQUÉE, pas créée : elle se rend, elle ne s'archive pas" });
+      continue;
+    }
+    loeschen.push(e);
+  }
+  // Ce que la recette n'a PAS créé et qui porte le même nom de type : on le
+  // nomme, pour qu'aucune lecture du rapport ne croie à un oubli.
+  for (const k of liste) {
+    const m = marke(k);
+    if (!erzeugt.some((e) => gleichK(e.typName, m.typName))) continue;
+    if (loeschen.some((l) => gleicheMarke(l, m))) continue;
+    if (gelassen.some((g) => gleicheMarke(marke(g), m))) continue;
+    gelassen.push({ ...m, warum: "trouvée déjà là (dates différentes de celles posées par la recette) : jamais archivée" });
+  }
+
+  const zurueck = [];
+  for (const m of markiert) {
+    const k = liste.find((x) => gleicheMarke(marke(x), m));
+    if (!k) { gelassen.push({ ...m, warum: "marquée puis disparue du dossier : rien à rendre" }); continue; }
+    if (istGeprueft(k.pruefung)) continue;
+    zurueck.push(m);
+  }
+  return { loeschen, zurueck, gelassen };
+}
 
 // ============================================================
 //  L'HOMME DE LA PREUVE — CHOISI DANS LE SOL, JAMAIS ÉCRIT EN DUR.
@@ -295,13 +507,25 @@ export function mannWaehlen(datensatz = DATENSATZ) {
     return { ...ideal, offen: "100", gesperrt: "375",
       wie: "il porte 100 SI et 375 HIB au registre, et aucune de ses pièces Pflicht n'expire dans la fenêtre du monde" };
   }
-  const zwei = frei.find((m) => m.codes.length >= 2);
+  // LE REPLI NE PREND QUE DES FONCTIONS QUI ONT LEUR PROPRE SCHEIN. Depuis la
+  // fusion du 11.09 (17 h 50), « 175 SA W » et « 225 ARB W » n'ont plus de type
+  // au registre : les choisir ferait chercher à la recette une ligne qui
+  // n'existe pas, et elle accuserait l'application d'un type manquant.
+  const eigen = (m) => m.codes.filter((c) => !FUSIONEN[c]);
+  const zwei = frei.find((m) => eigen(m).length >= 2);
   if (zwei) {
-    return { ...zwei, offen: zwei.codes[0], gesperrt: zwei.codes[1],
-      wie: `aucun homme du monde ne porte à la fois 100 SI et 375 HIB : la seconde fonction de son registre (${label(zwei.codes[1])}) remplace le HIB dans toute la recette` };
+    const codes = eigen(zwei);
+    return { ...zwei, offen: codes[0], gesperrt: codes[1],
+      wie: `aucun homme du monde ne porte à la fois 100 SI et 375 HIB : la seconde fonction de son registre qui porte son propre Prüfungsschein (${label(codes[1])}) remplace le HIB dans toute la recette` };
   }
   return null;
 }
+
+/** Les fonctions que porte le Prüfungsschein d'une fonction donnée — la
+ *  sienne, plus celles qu'il absorbe (SA W pour SA, ARB W pour ARB). C'est
+ *  cette liste que l'écran coche, sous-titre et met dans la pastille. */
+export const codesVon = (code) =>
+  (SCHEINE.find((s) => s.code === String(code)) || { codes: [String(code)] }).codes;
 
 // ============================================================
 //  LES YEUX — tout ce qui se LIT à l'écran de la Verwaltung.
@@ -470,9 +694,26 @@ const lageLesen = (page) => page.evaluate(() => {
 /** LES CARTES DE DOCUMENTS du dossier ouvert. La date d'échéance est rendue
  *  par le MÊME moteur que l'écran (`dateLabel`, année sur deux chiffres) et
  *  calculée côté navigateur : le poste qui joue la recette n'a pas à avoir le
- *  fuseau de Berlin pour la reconnaître. */
+ *  fuseau de Berlin pour la reconnaître.
+ *
+ *  DEUX CHOSES S'Y LISENT QUI N'Y ÉTAIENT PAS AVANT LE 11.09.2026 :
+ *   · les PASTILLES se comparent en CASSE NEUTRE (`.kf-chip` est en capitales
+ *     de feuille de style) : « ⚠ VORAUSSETZUNG · SI » se reconnaît à
+ *     « ⚠ voraussetzung ». Le `startsWith` sensible d'avant rendait
+ *     « (aucune pastille) » sur une pastille présente, et P2 accusait l'écran ;
+ *   · les DEUX DATES de la carte (« 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 »),
+ *     visées par leur pictogramme et non par leur mot, qui est traduit. Elles
+ *     sont le seul repère qui distingue DEUX exemplaires du même type, donc la
+ *     seule chose qui permette au ménage de ne toucher que les siens. */
 const dokumenteLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  // `kl` et non `k` : la boucle plus bas nomme `k` la CARTE, et une casse
+  // neutre qui masquerait l'élément du DOM ferait tomber la lecture entière.
+  const kl = (s) => n(s).toLowerCase();
+  const datumNach = (txt, zeichen) => {
+    const m = new RegExp(zeichen + "[^:]*:\\s*([0-9.]+)").exec(txt);
+    return m ? m[1] : "";
+  };
   const sek = [...document.querySelectorAll("section.sec")]
     .find((x) => /UNTERLAGENKASTEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
   if (!sek) return { da: false, karten: [] };
@@ -486,15 +727,25 @@ const dokumenteLesen = (page) => page.evaluate(() => {
       if (!titel) continue;
       const chips = [...k.querySelectorAll(".kf-chip")].map((c) => n(c.innerText));
       const zeilen = [...k.querySelectorAll(".kf-item-z")].map((z) => n(z.innerText));
+      const voll = n(k.innerText);
       karten.push({
         titel,
         typName: titel.replace(/^(🔒|📄)\s*/, ""),
         chips,
-        voraussetzung: chips.find((c) => c.startsWith("⚠ Voraussetzung")) || "",
+        voraussetzung: chips.find((c) => kl(c).startsWith("⚠ voraussetzung")) || "",
         pruefung: chips.find((c) => /geprüft|kontrolliert|unklar|ungültig/i.test(c)) || "",
         status: chips.find((c) => /^(gültig|abgelaufen|läuft ab|unbefristet)/i.test(c)) || "",
+        ausgestellt: datumNach(voll, "📅"),
+        bis: datumNach(voll, "⏳"),
+        // LA NOTE DU CONTRÔLE (« 🔎 <motiv> », VerwaltungBereich.jsx l.928) :
+        // c'est là que la recette RECONNAÎT SA PROPRE MARQUE quand elle se
+        // rejoue sur un dossier qu'une passe précédente a laissé fermé.
+        notiz: (() => {
+          const g = [...k.querySelectorAll(".kf-item-g")].map((x) => n(x.innerText)).find((t) => t.startsWith("🔎"));
+          return g ? g.replace(/^🔎\s*/, "") : "";
+        })(),
         zeilen,
-        text: n(k.innerText).slice(0, 400),
+        text: voll.slice(0, 400),
       });
     }
   }
@@ -568,17 +819,31 @@ const dokFormularKnopf = (page, text) => page.evaluate((text) => {
  *  par son TYPE et, quand il y en a plusieurs du même type, par l'échéance
  *  affichée (« bis: 31.12.27 »). LE CLIC VISE LA FEUILLE : on prend le
  *  `button` lui-même, jamais son emballage (REZEPTE §7.12). */
-const dokAktion = (page, { typName, bisEnthaelt = null, was }) => page.evaluate(({ typName, bisEnthaelt, was }) => {
+const dokAktion = (page, { typName, bisEnthaelt = null, ausIst = null, bisIst = null, was }) => page.evaluate(({ typName, bisEnthaelt, ausIst, bisIst, was }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  // LES DEUX DATES de la carte, visées par leur pictogramme et non par leur
+  // mot, qui est traduit. C'est ce qui permet au ménage de ne toucher QUE
+  // l'exemplaire que la recette a posé, quand le dossier en porte plusieurs du
+  // même type : l'exemplaire DÉRIVÉ échoit au même jour, il n'a pas été ÉMIS
+  // le même jour.
+  const datumVon = (el, zeichen) => {
+    const m = new RegExp(zeichen + "[^:]*:\\s*([0-9.]+)").exec(n(el.innerText));
+    return m ? m[1] : "";
+  };
+  const bisVon = (el) => datumVon(el, "⏳");
+  const ausVon = (el) => datumVon(el, "📅");
   const sek = [...document.querySelectorAll("section.sec")]
     .find((x) => /UNTERLAGENKASTEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
   if (!sek) return { ok: false, grund: "la section de l'Unterlagenkasten manque à l'écran" };
   const karten = [...sek.querySelectorAll(".kf-liste > .kf-item")]
     .filter((k) => !k.hasAttribute("data-archiv"))
     .filter((k) => n((k.querySelector(".kf-item-t") || {}).innerText).replace(/^(🔒|📄)\s*/, "") === n(typName))
-    .filter((k) => !bisEnthaelt || n(k.innerText).includes(bisEnthaelt));
-  if (!karten.length) return { ok: false, grund: `aucune carte « ${typName} »${bisEnthaelt ? ` échéant ${bisEnthaelt}` : ""} au dossier` };
-  if (karten.length > 1) return { ok: false, grund: `${karten.length} cartes « ${typName} » répondent — la visée serait un hasard`,
+    .filter((k) => !bisEnthaelt || n(k.innerText).includes(bisEnthaelt))
+    .filter((k) => bisIst == null || bisVon(k) === String(bisIst))
+    .filter((k) => ausIst == null || ausVon(k) === String(ausIst));
+  const wo = `${ausIst != null ? ` émise « ${ausIst} »` : ""}${bisIst != null ? ` échéant « ${bisIst} »` : ""}${bisEnthaelt ? ` échéant ${bisEnthaelt}` : ""}`;
+  if (!karten.length) return { ok: false, grund: `aucune carte « ${typName} »${wo} au dossier` };
+  if (karten.length > 1) return { ok: false, grund: `${karten.length} cartes « ${typName} »${wo} répondent — la visée serait un hasard`,
     gelesen: karten.map((k) => n(k.innerText).slice(0, 120)) };
   const k = karten[0];
   const muster = was === "geprueft" ? /gepr[üu]ft$/i
@@ -591,8 +856,8 @@ const dokAktion = (page, { typName, bisEnthaelt = null, was }) => page.evaluate(
     angeboten: [...k.querySelectorAll("button.linkbtn")].map((b) => n(b.innerText)) };
   el.scrollIntoView({ block: "center" });
   el.click();
-  return { ok: true, text: n(el.innerText) };
-}, { typName, bisEnthaelt, was });
+  return { ok: true, text: n(el.innerText), ausgestellt: ausVon(k), bis: bisVon(k) };
+}, { typName, bisEnthaelt, ausIst, bisIst, was });
 
 /** LA BOÎTE DE LA MAISON (`Bestaetigen.jsx`). Elle porte parfois un motif
  *  OBLIGATOIRE : le bouton d'accord reste fermé tant qu'il est vide. */
@@ -819,9 +1084,10 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   o.mesure("vw_navi", nav);
   o.ok(nav.ok, `l'écran « Dokumente & Scheine » est atteint${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
   if (!nav.ok) return;
-  // Le semis des treize types est posé par `standardTypenSicherstellen`, au
-  // MONTAGE de cet écran (VerwaltungBereich.jsx l.99-104) : il faut donc
-  // laisser le temps à cette écriture d'aller et revenir avant de compter.
+  // Le semis des onze types, et la fusion v3 -> v4, sont posés par
+  // `standardTypenSicherstellen`, au MONTAGE de cet écran (VerwaltungBereich.jsx
+  // l.99-104) : il faut donc laisser le temps à ces écritures d'aller et revenir
+  // avant de compter.
   await o.attendre(2500);
   await schreibungenAbwarten(page, 60);
   await o.attendre(1200);
@@ -831,16 +1097,20 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   o.ok(!!regel.regel, `le régime de blocage se lit à l'écran (${regel.regel || "illisible"})`);
   const streng = regel.regel === "auch_fehlend";
 
-  // 11.09.2026, 17 h 20 (premier lauf sur le build cwRzQsHN) : le semis v3 tourne AU
+  // 11.09.2026, 17 h 20 (premier lauf sur le build cwRzQsHN) : le semis tourne AU
   // MONTAGE de cet écran et son écriture met quelques secondes ; lire le registre
-  // aussitôt rendait « manquent : les treize » alors que la base les portait cinq
-  // secondes plus tard. On attend le FAIT jusqu'à 90 s (les treize noms, ou au moins
+  // aussitôt rendait « manquent : les onze » alors que la base les portait cinq
+  // secondes plus tard. On attend le FAIT jusqu'à 90 s (les onze noms, ou au moins
   // un registre stable qui les refuse), et on mesure le temps qu'il a mis.
+  // Le semis v3 → v4 (fusion SA/SA W et ARB/ARB W) tourne au même montage et
+  // RETIRE deux lignes : on attend donc aussi leur disparition, sinon la
+  // preuve se prendrait sur un registre à mi-chemin.
   let typen = await typenLesen(page);
   const t0Typen = Date.now();
   for (let i = 0; i < 180; i++) {
     const noms = new Set((typen.zeilen || []).map((z) => norm(z.name)));
-    if (KATALOG.every((f) => noms.has(norm(scheinName(f.code))))) break;
+    if (SCHEINE.every((s) => noms.has(norm(s.name)))
+      && Object.keys(FUSIONEN).every((c) => !noms.has(norm(scheinName(c))))) break;
     await new Promise((r) => setTimeout(r, 500));
     typen = await typenLesen(page);
   }
@@ -848,21 +1118,36 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   o.mesure("vw_typen", { anzahl: typen.anzahl, zeilen: (typen.zeilen || []).map((z) => ({ name: z.name, voraussetzung: z.voraussetzung, pflicht: z.pflicht })) });
 
   // ---------- PREUVE 1 · LE REGISTRE DES TYPES ----------
-  const scheine = KATALOG.map((f) => {
-    const soll = scheinName(f.code);
-    const z = (typen.zeilen || []).find((x) => norm(x.name) === norm(soll)) || null;
-    return { code: f.code, soll, da: !!z, voraussetzung: z ? z.voraussetzung : null, pflicht: z ? z.pflicht : null };
+  const scheine = SCHEINE.map((s) => {
+    const z = (typen.zeilen || []).find((x) => norm(x.name) === norm(s.name)) || null;
+    return { code: s.code, codes: s.codes, soll: s.name, da: !!z,
+      voraussetzung: z ? z.voraussetzung : null, pflicht: z ? z.pflicht : null };
   });
-  o.mesure("p1_dreizehn_scheine", scheine);
+  o.mesure("p1_elf_scheine", scheine);
   const fehlende = scheine.filter((s) => !s.da);
   o.ok(fehlende.length === 0,
-    `P1 · les treize « Prüfungsschein <code> <sigle> <nom> » sont au registre`
+    `P1 · les onze « Prüfungsschein <code> <sigle> <nom> » sont au registre`
     + `${fehlende.length ? ` — manquent : ${fehlende.map((s) => s.soll).join(", ")}` : ""}`);
   const schlechtBetitelt = scheine.filter((s) => s.da && !s.pflicht
-    && norm(s.voraussetzung) !== norm(`⚙ Voraussetzung für ${label(s.code)}`));
+    && norm(s.voraussetzung) !== norm(voraussetzungText(s.codes)));
   o.ok(fehlende.length === 0 && schlechtBetitelt.length === 0,
-    `P1 · chacun est sous-titré « ⚙ Voraussetzung für <code sigle> »`
+    `P1 · chacun est sous-titré « ⚙ Voraussetzung für <code sigle> », les deux fusionnés avec LEURS DEUX fonctions`
     + `${schlechtBetitelt.length ? ` — écarts : ${JSON.stringify(schlechtBetitelt.slice(0, 4))}` : ""}`);
+  // LA FUSION SE VOIT À DEUX ENDROITS : les absorbés n'ont plus de ligne, et
+  // les absorbants nomment les deux fonctions. Sans le premier contrôle, un
+  // registre resté en v3 (treize lignes) passerait le second sans un mot.
+  const nochDa = Object.keys(FUSIONEN).map((c) => scheinName(c))
+    .filter((n) => (typen.zeilen || []).some((z) => norm(z.name) === norm(n)));
+  o.mesure("p1_absorbierte_zeilen", nochDa);
+  o.ok(nochDa.length === 0,
+    `P1 · les deux Scheine absorbés (SA W, ARB W) n'ont plus de ligne au registre`
+    + `${nochDa.length ? ` — encore là : ${nochDa.join(", ")}` : ""}`);
+  const zusammen = scheine.filter((s) => s.codes.length > 1);
+  o.mesure("p1_zusammengefuehrt", zusammen);
+  o.ok(zusammen.length === 2 && zusammen.every((s) => s.da && !s.pflicht
+    && norm(s.voraussetzung) === norm(voraussetzungText(s.codes))),
+    `P1 · « ${zusammen.map((s) => voraussetzungText(s.codes)).join(" » et « ")} »`
+    + ` — lu « ${zusammen.map((s) => s.voraussetzung || "(rien)").join(" » / « ")} »`);
 
   const zielTyp = (typen.zeilen || []).find((z) => norm(z.name) === norm(scheinName(mann.gesperrt)));
   if (!zielTyp || !zielTyp.id) {
@@ -875,8 +1160,11 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   // pilote le blocage de toute la maison, et un essai laissé en plan fermerait
   // des hommes que personne n'a décidé de fermer.
   const zeileVon = async (id) => ((await typenLesen(page)).zeilen || []).find((z) => z.id === id) || null;
+  // Les cases que CE type doit porter à l'ouverture, et qu'il doit retrouver
+  // à la fin : sa fonction, plus celle qu'il absorbe depuis la fusion.
+  const sollKreuze = codesVon(mann.gesperrt);
   try {
-    // ① ✎ ouvre le formulaire : seule la case de SA fonction est cochée.
+    // ① ✎ ouvre le formulaire : seules les cases de SES fonctions sont cochées.
     const auf = await typKnopf(page, zielTyp.id, "bearbeiten");
     o.mesure("p1_bearbeiten", auf);
     o.ok(auf.ok, `P1 · le ✎ de la ligne « ${zielTyp.name} » ouvre son formulaire${auf.ok ? "" : " — " + auf.grund}`);
@@ -884,8 +1172,10 @@ async function verwaltungSpielen(page, o, schritt, mann) {
     await o.attendre(900);
     const form0 = await typFormularLesen(page);
     o.mesure("p1_formular_vorher", form0);
-    o.ok(form0.offen && form0.pflicht === false && form0.angekreuzt.length === 1 && form0.angekreuzt[0] === mann.gesperrt,
-      `P1 · seule la case « dokumenttyp-funktion-${mann.gesperrt} » est cochée (lu : ${JSON.stringify(form0.angekreuzt || [])}, Pflicht=${form0.pflicht})`);
+    o.ok(form0.offen && form0.pflicht === false
+      && [...(form0.angekreuzt || [])].sort().join(",") === [...sollKreuze].sort().join(","),
+      `P1 · seules les cases « dokumenttyp-funktion-… » de ce Schein sont cochées`
+      + ` (attendu ${JSON.stringify(sollKreuze)}, lu ${JSON.stringify(form0.angekreuzt || [])}, Pflicht=${form0.pflicht})`);
 
     // ② cocher AUSSI la fonction ouverte, enregistrer, relire la ligne.
     const kreuz = await typFunktionSetzen(page, mann.offen, true);
@@ -923,28 +1213,47 @@ async function verwaltungSpielen(page, o, schritt, mann) {
       `P1 · en relâchant Pflicht, le sous-titre revient tel quel — lu « ${(ohnePflicht.lu || {}).voraussetzung || "(rien)"} »`
       + ` (aucun réglage n'est perdu en chemin)`);
   } finally {
-    // ⑤ L'ÉTAT D'ORIGINE : la seule fonction du Schein, sans Pflicht.
+    // ⑤ L'ÉTAT D'ORIGINE : les seules fonctions du Schein, sans Pflicht. On
+    //    recoche TOUTE sa liste, jamais la seule `mann.gesperrt` : un type
+    //    fusionné en porte deux, et n'en rendre qu'une le laisserait amputé
+    //    d'une fonction — une recette qui répare mal est pire qu'une recette
+    //    qui ne répare pas.
     const heil = await (async () => {
       try {
         let z = await zeileVon(zielTyp.id);
         if (z && z.pflicht) { await typKnopf(page, zielTyp.id, "pflicht"); await o.attendre(SCHREIBEN_MS); z = await zeileVon(zielTyp.id); }
-        if (z && norm(z.voraussetzung) === norm(`⚙ Voraussetzung für ${label(mann.gesperrt)}`)) return { ok: true, wie: "déjà à son état d'origine" };
+        if (z && norm(z.voraussetzung) === norm(voraussetzungText(sollKreuze))) return { ok: true, wie: "déjà à son état d'origine" };
         const auf2 = await typKnopf(page, zielTyp.id, "bearbeiten");
         if (!auf2.ok) return { ok: false, grund: auf2.grund };
         await o.attendre(900);
-        await typFunktionSetzen(page, mann.offen, false);
-        await typFunktionSetzen(page, mann.gesperrt, true);
+        if (!sollKreuze.includes(mann.offen)) await typFunktionSetzen(page, mann.offen, false);
+        for (const c of sollKreuze) await typFunktionSetzen(page, c, true);
         await o.attendre(400);
         const s = await typFormularKnopf(page, "Speichern");
         if (!s.ok) return { ok: false, grund: s.grund };
         const zurueck = await bisFakt(() => zeileVon(zielTyp.id),
-          (x) => !!x && x.pflicht === false && norm(x.voraussetzung) === norm(`⚙ Voraussetzung für ${label(mann.gesperrt)}`));
+          (x) => !!x && x.pflicht === false && norm(x.voraussetzung) === norm(voraussetzungText(sollKreuze)));
         return { ok: zurueck.ok, lu: zurueck.lu, sekunden: zurueck.sekunden };
       } catch (e) { return { ok: false, grund: String((e && e.message) || e).slice(0, 200) }; }
     })();
     o.mesure("p1_zustand_wiederhergestellt", heil);
-    o.ok(heil.ok, `P1 · le type « ${scheinName(mann.gesperrt)} » est rendu à son état d'origine (${label(mann.gesperrt)} seul, Pflicht relâché)`
+    o.ok(heil.ok, `P1 · le type « ${scheinName(mann.gesperrt)} » est rendu à son état d'origine (${sollKreuze.map(label).join(" · ")}, Pflicht relâché)`
       + `${heil.ok ? "" : " — " + (heil.grund || JSON.stringify(heil.lu || {}))}`);
+
+    // ⑥ LE FORMULAIRE SE REFERME, TOUJOURS. Le bouton « ＋ Typ » n'est pas
+    //    désactivé quand un formulaire est ouvert : il est RETIRÉ DU DOM
+    //    (`{!form && <button …>}`, VerwaltungBereich.jsx l.458-461). Un
+    //    formulaire laissé ouvert par un « Speichern » dont la promesse a fini
+    //    par échouer (le clic passe, `setForm(null)` ne vient jamais) a coûté
+    //    P6 tout entière le 11.09.2026 : « le bouton ＋ Typ n'est pas offert ».
+    //    On referme donc par « Abbrechen », quoi qu'il soit arrivé au-dessus ;
+    //    sur un écran sans formulaire ouvert, ce geste ne fait rien.
+    const zu = await typFormularKnopf(page, "Abbrechen").catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 160) }));
+    await o.attendre(600);
+    const nochOffen = (await typFormularLesen(page)).offen === true;
+    o.mesure("p1_formular_geschlossen", { abbrechen: zu, nochOffen });
+    o.ok(!nochOffen, `P1 · aucun formulaire de type ne reste ouvert derrière la preuve (« ＋ Typ » est RETIRÉ du DOM tant qu'un formulaire vit)`
+      + `${nochOffen ? " — " + (zu.grund || "« Abbrechen » n'a pas refermé") : ""}`);
   }
 
   // ---------- LE SEMIS ET LE DOSSIER ----------
@@ -954,79 +1263,249 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   if (!gewaehlt.ok) return;
   await o.attendre(1500);
 
-  /** Pose une pièce au dossier si elle n'y est pas déjà, et la fait contrôler.
-   *  Idempotente : une recette rejouée ne double jamais un document. */
-  const dokumentSichern = async (cle, typName, { ausgestellt, ablauf }) => {
-    const passt = (k) => norm(k.typName) === norm(typName);
-    const da0 = (await dokumenteLesen(page)).karten.filter(passt);
-    if (!da0.length) {
-      const auf = await dokNeuKnopf(page);
-      if (!auf.ok) return { ok: false, grund: auf.grund };
-      await o.attendre(700);
-      const gefuellt = await dokFormularFuellen(page, { typName, ausgestellt, ablauf });
-      if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund, lu: gefuellt.angeboten };
-      await o.attendre(400);
-      const s = await dokFormularKnopf(page, "Speichern");
-      if (!s.ok) return { ok: false, grund: s.grund };
-      const kam = await bisFakt(() => dokumenteLesen(page), (l) => (l.karten || []).some(passt));
-      if (!kam.ok) return { ok: false, grund: `la carte « ${typName} » n'arrive pas au dossier`, lu: kam.lu, sekunden: kam.sekunden };
-    }
-    // LE CONTRÔLE. Un document non contrôlé bloque autant qu'un périmé
-    // (`dokumentPruefung` → « ungeprueft ») : sans lui, la fonction OUVERTE ne
-    // le serait pas, et la preuve dirait l'inverse de ce qu'elle veut montrer.
-    const jetzt = (await dokumenteLesen(page)).karten.find(passt) || {};
-    if (!/gepr[üu]ft/i.test(jetzt.pruefung || "")) {
-      const g = await dokAktion(page, { typName, was: "geprueft" });
-      if (!g.ok) return { ok: false, grund: g.grund };
-      const kontrolliert = await bisFakt(() => dokumenteLesen(page),
-        (l) => (l.karten || []).some((k) => passt(k) && /^✓\s*gepr[üu]ft/i.test(k.pruefung || "")));
-      if (!kontrolliert.ok) return { ok: false, grund: `la carte « ${typName} » ne se relit pas « ✓ geprüft »`, lu: kontrolliert.lu };
-    }
-    const fertig = (await dokumenteLesen(page)).karten.find(passt) || null;
-    o.mesure(`semis_${cle}`, fertig);
-    return { ok: true, karte: fertig };
+  // ============================================================
+  //  LE SEMIS, ET LE CARNET DU MÉNAGE.
+  //
+  //  Depuis la dérivation du semis v3 (commit 817079ea), chaque homme porte
+  //  DÉJÀ un exemplaire valable et contrôlé pour chacune de ses fonctions
+  //  inscrites (mêmes dates que son Prüfungsschein générique : 15.01.26 au
+  //  31.12.27, geprüft). Deux choses en découlent, et toutes deux ont coûté
+  //  une passe le 11.09.2026 :
+  //   · POSER un exemplaire périmé « à côté » ne ferme plus rien. `maPlanbar`
+  //     garde l'exemplaire qui SATISFAIT (audit du 24.07) : « 375 HIB » se
+  //     lisait EINSATZBEREIT, et la preuve accusait un écran qui avait raison.
+  //     La fonction à fermer se ferme donc par le CONTRÔLE, comme la Bahnarzt
+  //     de la contre-épreuve Pflicht : « ✕ ungültig » sur l'exemplaire qui
+  //     compte, avec son motif.
+  //   · ARCHIVER « la carte de ce type » a envoyé à la corbeille les deux
+  //     exemplaires DÉRIVÉS de M02. La recette tient donc un carnet : ce
+  //     qu'elle a POSÉ (le type ET SES DEUX DATES, car l'exemplaire dérivé
+  //     échoit au même jour que celui qu'elle poserait, 31.12.27, et seule la
+  //     date d'ÉMISSION les sépare) et ce qu'elle a seulement MARQUÉ. Le
+  //     ménage ne connaît que ce carnet.
+  // ============================================================
+  const SPUR = { erzeugt: [], markiert: [] };
+
+  /** Toutes les cartes d'un type, à l'instant. */
+  const kartenVon = async (typName) =>
+    (await dokumenteLesen(page)).karten.filter((k) => gleichK(k.typName, typName));
+
+  /** POSE une pièce, et l'inscrit au carnet. Le contrôle suit, car un document
+   *  non contrôlé bloque autant qu'un périmé (`dokumentPruefung` rend
+   *  « ungeprueft ») et la fonction OUVERTE ne le serait pas. */
+  const dokumentLegen = async (typName, { ausgestellt, ablauf }) => {
+    const m = { typName, ausgestellt: bisLabel(ausgestellt), bis: bisLabel(ablauf) };
+    const auf = await dokNeuKnopf(page);
+    if (!auf.ok) return { ok: false, grund: auf.grund };
+    await o.attendre(700);
+    const gefuellt = await dokFormularFuellen(page, { typName, ausgestellt, ablauf });
+    if (!gefuellt.ok) { await dokFormularKnopf(page, "Abbrechen"); return { ok: false, grund: gefuellt.grund, lu: gefuellt.angeboten }; }
+    await o.attendre(400);
+    const s = await dokFormularKnopf(page, "Speichern");
+    if (!s.ok) return { ok: false, grund: s.grund };
+    const kam = await bisFakt(() => dokumenteLesen(page),
+      (l) => (l.karten || []).some((k) => gleicheMarkeK(k, m)));
+    if (!kam.ok) return { ok: false, grund: `la carte « ${typName} » (${m.ausgestellt} → ${m.bis}) n'arrive pas au dossier`, sekunden: kam.sekunden };
+    // LE CARNET S'ÉCRIT ICI, et nulle part ailleurs : ce qui n'est pas passé
+    // par ce chemin n'a pas été créé par la recette, et ne sera pas archivé.
+    SPUR.erzeugt.push(m);
+    return { ok: true, ...m };
   };
 
-  const semisOk = await dokumentSichern("schein_offen", scheinName(mann.offen), SCHEIN_OK);
-  o.ok(semisOk.ok, `SEMIS · « ${scheinName(mann.offen)} » valable jusqu'au ${SCHEIN_OK.ablauf}, contrôlé, au dossier de ${mann.name}`
-    + `${semisOk.ok ? "" : " — " + semisOk.grund}`);
-  const semisTot = await dokumentSichern("schein_gesperrt", scheinName(mann.gesperrt), SCHEIN_TOT);
-  o.ok(semisTot.ok, `SEMIS · « ${scheinName(mann.gesperrt)} » périmé le ${SCHEIN_TOT.ablauf}, contrôlé, au dossier de ${mann.name}`
-    + `${semisTot.ok ? "" : " — " + semisTot.grund}`);
-  if (!semisOk.ok || !semisTot.ok) return;
+  /** Fait contrôler une pièce si elle ne l'est pas. */
+  const dokumentPruefen = async (m) => {
+    const k0 = (await dokumenteLesen(page)).karten.find((k) => gleicheMarkeK(k, m)) || null;
+    if (!k0) return { ok: false, grund: `aucune carte « ${m.typName} » (${m.ausgestellt} → ${m.bis}) au dossier` };
+    if (istGeprueft(k0.pruefung)) return { ok: true, wie: "déjà contrôlée" };
+    const g = await dokAktion(page, { typName: m.typName, ausIst: m.ausgestellt, bisIst: m.bis, was: "geprueft" });
+    if (!g.ok) return { ok: false, grund: g.grund };
+    const fertig = await bisFakt(() => dokumenteLesen(page),
+      (l) => (l.karten || []).some((k) => gleicheMarkeK(k, m) && istGeprueft(k.pruefung)));
+    return fertig.ok ? { ok: true, wie: "contrôlée par la recette", sekunden: fertig.sekunden }
+      : { ok: false, grund: `la carte « ${m.typName} » ne se relit pas « ✓ geprüft »` };
+  };
+
+  /** LA FONCTION OUVERTE. Rien n'est reposé si l'exemplaire trouvé compte
+   *  déjà : c'est l'état normal du monde depuis la dérivation v3. */
+  const semisOffen = await (async () => {
+    const typName = scheinName(mann.offen);
+    const da = await kartenVon(typName);
+    const gut = da.find((k) => istGeprueft(k.pruefung) && !/abgelaufen/i.test(k.status || ""));
+    if (gut) {
+      o.mesure("semis_schein_offen", gut);
+      // Une pièce qu'une passe PRÉCÉDENTE de cette recette aurait posée reste
+      // la sienne : le carnet la reprend, sinon le ménage l'oublierait.
+      if (gleicheMarkeK(gut, { typName, ausgestellt: bisLabel(SCHEIN_OK.ausgestellt), bis: bisLabel(SCHEIN_OK.ablauf) })
+        && !SPUR.erzeugt.some((e) => gleicheMarkeK(gut, e))) SPUR.erzeugt.push(marke(gut));
+      return { ok: true, wie: "trouvé déjà là, valable et contrôlé : rien n'est reposé", karte: gut };
+    }
+    const lebend = da.find((k) => !/abgelaufen/i.test(k.status || ""));
+    if (lebend) {
+      const p = await dokumentPruefen(marke(lebend));
+      const nun = (await kartenVon(typName)).find((k) => gleicheMarkeK(k, lebend)) || null;
+      o.mesure("semis_schein_offen", nun);
+      return p.ok ? { ok: true, wie: "trouvé déjà là mais non contrôlé : contrôlé par la recette", karte: nun } : p;
+    }
+    const gelegt = await dokumentLegen(typName, SCHEIN_OK);
+    if (!gelegt.ok) return gelegt;
+    const p = await dokumentPruefen(gelegt);
+    const nun = (await kartenVon(typName)).find((k) => gleicheMarkeK(k, gelegt)) || null;
+    o.mesure("semis_schein_offen", nun);
+    return p.ok ? { ok: true, wie: `posé par la recette, valable jusqu'au ${SCHEIN_OK.ablauf}`, karte: nun } : p;
+  })();
+  o.mesure("semis_offen_wie", semisOffen.wie || semisOffen.grund);
+  o.ok(semisOffen.ok, `SEMIS · « ${scheinName(mann.offen)} » compte au dossier de ${mann.name} (${semisOffen.wie || "?"})`
+    + `${semisOffen.ok ? "" : " — " + semisOffen.grund}`);
+
+  /** LA FONCTION FERMÉE. Si un exemplaire COMPTE, on le marque « ✕ ungültig »
+   *  avec motif, geste d'écran réversible qui ne crée ni ne détruit aucune
+   *  pièce ; sinon on en pose un, périmé. Dans les deux cas la recette retient
+   *  la FORME du motif que la règle va écrire : « (ungültig) » ou
+   *  « (abgelaufen <date>) ». Elle ne fige pas la phrase, elle la déduit du
+   *  geste qu'elle vient de faire. */
+  const semisZu = await (async () => {
+    const typName = scheinName(mann.gesperrt);
+    const da = await kartenVon(typName);
+
+    // ① UNE MARQUE DE CETTE RECETTE, LAISSÉE PAR UNE PASSE PRÉCÉDENTE. Les
+    //    étapes ③ et ④ (« vw-pflicht », « el-pflicht ») laissent exprès le
+    //    dossier fermé pour que le plan le lise ; la passe de ménage rejoue
+    //    l'étape « vw » et retrouve donc SA propre marque. On la reconnaît à
+    //    SON MOTIF, écrit au contrôle, et le carnet la reprend : sans cela le
+    //    ménage laisserait l'homme fermé pour de bon.
+    const meine = da.find((k) => /ung[üu]ltig/i.test(k.pruefung || "") && enthaeltK(k.notiz, MOTIV_SCHEIN));
+    if (meine) {
+      if (!SPUR.markiert.some((m) => gleicheMarkeK(meine, m))) SPUR.markiert.push(marke(meine));
+      o.mesure("semis_schein_gesperrt", meine);
+      return { ok: true, grundform: "ungueltig", ...marke(meine), karte: meine,
+        wie: `exemplaire déjà marqué par une passe précédente de cette recette (motif « ${MOTIV_SCHEIN} ») : repris au carnet, rien n'est refait` };
+    }
+
+    // ② L'EXEMPLAIRE QUI COMPTE SE FERME PAR LE CONTRÔLE, pas par un dépôt.
+    const zaehlt = da.find((k) => istGeprueft(k.pruefung) && !/abgelaufen/i.test(k.status || ""));
+    if (zaehlt) {
+      const klick = await dokAktion(page, { typName, ausIst: zaehlt.ausgestellt, bisIst: zaehlt.bis, was: "ungueltig" });
+      o.mesure("semis_zu_klick", klick);
+      if (!klick.ok) return { ok: false, grund: klick.grund };
+      await o.attendre(900);
+      const box = await modalLesen(page);
+      o.mesure("semis_zu_modal", box);
+      if (!box.offen) return { ok: false, grund: "la boîte « Dokument als ungültig markieren? » ne s'ouvre pas" };
+      const b = await modalBestaetigen(page, MOTIV_SCHEIN);
+      if (!b.ok) return { ok: false, grund: b.grund };
+      const zu = await bisFakt(() => dokumenteLesen(page),
+        (l) => (l.karten || []).some((k) => gleicheMarkeK(k, zaehlt) && /ung[üu]ltig/i.test(k.pruefung || "")));
+      if (!zu.ok) return { ok: false, grund: `la carte « ${typName} » ne se relit pas « ✕ ungültig »`, sekunden: zu.sekunden };
+      // LE CARNET : marquée, jamais créée. Le ménage la RENDRA, il ne
+      // l'archivera pas — c'est exactement ce qui a manqué le 11.09.
+      SPUR.markiert.push(marke(zaehlt));
+      const nun = (await kartenVon(typName)).find((k) => gleicheMarkeK(k, zaehlt)) || null;
+      o.mesure("semis_schein_gesperrt", nun);
+      return { ok: true, grundform: "ungueltig", ...marke(zaehlt), karte: nun,
+        wie: `exemplaire trouvé déjà là (${zaehlt.ausgestellt} → ${zaehlt.bis}) marqué « ✕ ungültig » avec motif : rien n'est posé, rien n'est détruit` };
+    }
+
+    // ③ UN EXEMPLAIRE DÉJÀ PÉRIMÉ FERME DÉJÀ : on ne touche à rien.
+    const tot = da.find((k) => /abgelaufen/i.test(k.status || "") && istGeprueft(k.pruefung));
+    if (tot) {
+      if (gleicheMarkeK(tot, { typName, ausgestellt: bisLabel(SCHEIN_TOT.ausgestellt), bis: bisLabel(SCHEIN_TOT.ablauf) })
+        && !SPUR.erzeugt.some((e) => gleicheMarkeK(tot, e))) SPUR.erzeugt.push(marke(tot));
+      o.mesure("semis_schein_gesperrt", tot);
+      return { ok: true, grundform: "abgelaufen", ...marke(tot), karte: tot,
+        wie: `exemplaire trouvé déjà là et DÉJÀ périmé (échéance ${tot.bis}) : rien à faire` };
+    }
+
+    // ④ UN EXEMPLAIRE HORS CONTRÔLE QUE LA RECETTE N'A PAS MARQUÉ : il ferme,
+    //    mais le blocage n'est pas d'elle. Elle le dit et n'y touche pas.
+    if (da.length) {
+      o.mesure("semis_schein_gesperrt", da[0]);
+      return { ok: true, grundform: "fremd", ...marke(da[0]), karte: da[0],
+        wie: `exemplaire trouvé déjà là et déjà hors contrôle sans motif de la recette (${da[0].pruefung || "?"}) : rien à faire` };
+    }
+
+    // ⑤ DOSSIER VIDE : là seulement, elle POSE un exemplaire périmé.
+    const gelegt = await dokumentLegen(typName, SCHEIN_TOT);
+    if (!gelegt.ok) return gelegt;
+    const p = await dokumentPruefen(gelegt);
+    if (!p.ok) return p;
+    const nun = (await kartenVon(typName)).find((k) => gleicheMarkeK(k, gelegt)) || null;
+    o.mesure("semis_schein_gesperrt", nun);
+    return { ok: true, grundform: "abgelaufen", ...marke(gelegt), karte: nun,
+      wie: `aucun exemplaire au dossier : la recette en pose un, périmé le ${SCHEIN_TOT.ablauf}, et le contrôle` };
+  })();
+  o.mesure("semis_gesperrt_wie", semisZu.wie || semisZu.grund);
+  o.ok(semisZu.ok, `SEMIS · « ${scheinName(mann.gesperrt)} » a CESSÉ de compter au dossier de ${mann.name} (${semisZu.wie || "?"})`
+    + `${semisZu.ok ? "" : " — " + semisZu.grund}`);
+  o.mesure("vw_spur_nach_semis", { erzeugt: SPUR.erzeugt, markiert: SPUR.markiert });
+  if (!semisOffen.ok || !semisZu.ok) return;
 
   // ---------- PREUVE 2 · L'ÉTAT PAR FONCTION ----------
+  // LA CARTE SE TROUVE PAR SA FONCTION, LE STATUT SE LIT EN CASSE NEUTRE.
+  // La pastille vaut « EINSATZBEREIT » à l'écran ; le titre « 🧩 375 HIB » et
+  // le motif, eux, ne sont pas transformés et gardent leur casse.
   const lageGut = await bisFakt(() => lageLesen(page),
-    (l) => l.da && (l.karten || []).some((k) => norm(k.funktion) === norm(label(mann.offen)))
-      && (l.karten || []).some((k) => norm(k.funktion) === norm(label(mann.gesperrt))), 30);
+    (l) => l.da && (l.karten || []).some((k) => gleichK(k.funktion, label(mann.offen)))
+      && (l.karten || []).some((k) => gleichK(k.funktion, label(mann.gesperrt))), 30);
   const lage = lageGut.lu || { da: false, karten: [] };
   o.mesure("p2_funktions_lage", lage);
   o.ok(lage.da, `P2 · le dossier rend le bloc [data-testid="funktions-lage"]`);
 
-  const karteOffen = (lage.karten || []).find((k) => norm(k.funktion) === norm(label(mann.offen))) || null;
-  const karteZu = (lage.karten || []).find((k) => norm(k.funktion) === norm(label(mann.gesperrt))) || null;
+  const karteOffen = (lage.karten || []).find((k) => gleichK(k.funktion, label(mann.offen))) || null;
+  const karteZu = (lage.karten || []).find((k) => gleichK(k.funktion, label(mann.gesperrt))) || null;
   o.mesure("p2_karte_offen", karteOffen);
   o.mesure("p2_karte_gesperrt", karteZu);
 
-  o.ok(!!karteOffen && norm(karteOffen.pastille) === "einsatzbereit" && /(^|\s)gruen(\s|$)/.test(karteOffen.klasse || ""),
+  o.ok(!!karteOffen && gleichK(karteOffen.pastille, "einsatzbereit") && /(^|\s)gruen(\s|$)/.test(karteOffen.klasse || ""),
     `P2 · « 🧩 ${label(mann.offen)} » porte la pastille verte « einsatzbereit »`
     + ` — lu « ${(karteOffen || {}).pastille || "(aucune carte)"} »`);
-  o.ok(!!karteZu && norm(karteZu.pastille) === "gesperrt" && /(^|\s)rot(\s|$)/.test(karteZu.klasse || ""),
+  o.ok(!!karteZu && gleichK(karteZu.pastille, "gesperrt") && /(^|\s)rot(\s|$)/.test(karteZu.klasse || ""),
     `P2 · « 🧩 ${label(mann.gesperrt)} » porte la pastille rouge « gesperrt »`
     + ` — lu « ${(karteZu || {}).pastille || "(aucune carte)"} »`);
 
-  const sollMotiv = `${scheinName(mann.gesperrt)} (abgelaufen ${SCHEIN_TOT.ablauf.split("-").reverse().join(".")}) — nicht planbar als ${kuerzel(mann.gesperrt)}`;
-  o.mesure("p2_motiv_soll", sollMotiv);
-  o.ok(!!karteZu && norm(karteZu.motiv) === norm(sollMotiv),
-    `P2 · le motif de la carte fermée est mot pour mot celui de la règle`
-    + ` — attendu « ${sollMotiv} », lu « ${(karteZu || {}).motiv || "(aucun)"} »`);
+  // LE MOTIF ATTENDU SUIT LE GESTE QUE LE SEMIS A FAIT, pas une constante.
+  // `sperrGrundText` (verwaltung/logic.js l.420) écrit « (ungültig) » pour un
+  // exemplaire VALABLE que le contrôle a fermé, et « (abgelaufen JJ.MM.AAAA) »
+  // pour un exemplaire périmé ; les deux finissent par la même queue de
+  // fonction. La queue nomme les fonctions QUE CET HOMME EXERCE parmi celles
+  // du papier (`betroffeneFunktionen`, l.234) : un Schein fusionné en nomme
+  // deux quand l'homme porte les deux.
+  const sigles = codesVon(mann.gesperrt).filter((c) => (mann.codes || []).includes(c)).map(kuerzel);
+  const zustand = semisZu.grundform === "ungueltig" ? "ungültig"
+    : semisZu.grundform === "abgelaufen" ? `abgelaufen ${bisVollJahr(semisZu.bis) || SCHEIN_TOT.ablauf.split("-").reverse().join(".")}`
+      : null;
+  const sollMotiv = zustand
+    ? `${scheinName(mann.gesperrt)} (${zustand})${sigles.length ? ` — nicht planbar als ${sigles.join(", ")}` : ""}`
+    : null;
+  o.mesure("p2_motiv_soll", { soll: sollMotiv, grundform: semisZu.grundform, bis: semisZu.bis, sigles });
+  if (sollMotiv) {
+    o.ok(!!karteZu && norm(karteZu.motiv) === norm(sollMotiv),
+      `P2 · le motif de la carte fermée est mot pour mot celui de la règle`
+      + ` — attendu « ${sollMotiv} », lu « ${(karteZu || {}).motiv || "(aucun)"} »`);
+  } else {
+    // L'exemplaire était déjà hors contrôle avant la recette : elle n'a pas
+    // posé ce blocage, elle ne prétend donc pas en connaître la phrase, mais
+    // elle exige quand même qu'il NOMME la fonction fermée.
+    o.ok(!!karteZu && enthaeltK(karteZu.motiv, scheinName(mann.gesperrt))
+      && enthaeltK(karteZu.motiv, `nicht planbar als`),
+      `P2 · le motif de la carte fermée nomme le papier ET la fonction (le blocage ne vient pas de la recette : ${semisZu.wie})`
+      + ` — lu « ${(karteZu || {}).motiv || "(aucun)"} »`);
+  }
 
   const dokJetzt = await dokumenteLesen(page);
   o.mesure("p2_dokumente", dokJetzt.karten.map((k) => ({ typName: k.typName, voraussetzung: k.voraussetzung, status: k.status, pruefung: k.pruefung })));
   for (const code of [mann.offen, mann.gesperrt]) {
-    const k = dokJetzt.karten.find((x) => norm(x.typName) === norm(scheinName(code))) || null;
-    o.ok(!!k && norm(k.voraussetzung) === norm(`⚠ Voraussetzung · ${kuerzel(code)}`),
-      `P2 · la pièce « ${scheinName(code)} » porte « ⚠ Voraussetzung · ${kuerzel(code)} »`
+    // La pastille nomme les fonctions DU PAPIER, pas celles de l'homme
+    // (VerwaltungBereich.jsx : `d.fuerFunktionen.map(funktionsKuerzel).join(", ")`,
+    // alimenté par `voraussetzungsFunktionen(typ)`). Pour 100 SI et 375 HIB —
+    // aucun des deux n'est fusionné — cela reste un sigle unique ; un Schein
+    // fusionné en montrerait deux, et la recette le dirait plutôt que de rougir.
+    // ET LA PASTILLE SE COMPARE EN CASSE NEUTRE : elle se lit
+    // « ⚠ VORAUSSETZUNG · SI » à l'écran (`.kf-chip`, capitales de feuille de
+    // style). Le libellé attendu, lui, ne change pas d'un caractère.
+    const soll = `⚠ Voraussetzung · ${codesVon(code).map(kuerzel).join(", ")}`;
+    const k = dokJetzt.karten.find((x) => gleichK(x.typName, scheinName(code))) || null;
+    o.ok(!!k && gleichK(k.voraussetzung, soll),
+      `P2 · la pièce « ${scheinName(code)} » porte « ${soll} »`
       + ` — lu « ${(k || {}).voraussetzung || "(aucune pastille)"} »`);
   }
 
@@ -1035,9 +1514,14 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   o.mesure("p3_radar", radar);
   const eintrag = (radar.eintraege || []).find((e) => enthaelt(e.name, mann.name)) || null;
   o.ok(!!eintrag, `P3 · « ${mann.name} » est au radar « Wer ist nicht planbar » (il l'est pour au moins une fonction)`);
-  const pastilleGut = (p) => norm(p) !== "gesperrt" && norm(p).startsWith("gesperrt für") && enthaelt(p, kuerzel(mann.gesperrt));
+  // LA PASTILLE DU RADAR ET DE LA MATRICE EST UN `.kf-chip` : elle se lit
+  // « GESPERRT FÜR HIB ». Un `startsWith("gesperrt für")` sensible à la casse
+  // la déclarait absente, et P3 accusait un radar qui disait la bonne chose.
+  // Les deux exigences restent celles du 11.09 : jamais « gesperrt » nu, et la
+  // fonction fermée NOMMÉE.
+  const pastilleGut = (p) => !gleichK(p, "gesperrt") && kl(p).startsWith(kl("gesperrt für")) && enthaeltK(p, kuerzel(mann.gesperrt));
   if (eintrag) {
-    o.ok(streng ? pastilleGut(eintrag.pastille) : norm(eintrag.pastille) === norm(`gesperrt für ${kuerzel(mann.gesperrt)}`),
+    o.ok(streng ? pastilleGut(eintrag.pastille) : gleichK(eintrag.pastille, `gesperrt für ${kuerzel(mann.gesperrt)}`),
       `P3 · la pastille du radar NOMME ce qu'elle ferme — lu « ${eintrag.pastille } »`
       + ` (régime « ${regel.regel} » : ${streng ? "les Scheine absents des autres fonctions s'y ajoutent, on exige « gesperrt für … » contenant le sigle" : "on exige l'égalité stricte"})`);
     o.ok(enthaelt(eintrag.motiv, scheinName(mann.gesperrt)) && enthaelt(eintrag.motiv, `nicht planbar als ${kuerzel(mann.gesperrt)}`),
@@ -1045,10 +1529,27 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   }
   const matrix = await matrixLesen(page, mann.name);
   o.mesure("p3_matrix", matrix);
-  o.ok(!!matrix.gefunden && (streng ? pastilleGut(matrix.pastille) : norm(matrix.pastille) === norm(`gesperrt für ${kuerzel(mann.gesperrt)}`)),
+  o.ok(!!matrix.gefunden && (streng ? pastilleGut(matrix.pastille) : gleichK(matrix.pastille, `gesperrt für ${kuerzel(mann.gesperrt)}`)),
     `P3 · la matrice porte la MÊME pastille que le radar — lu « ${matrix.pastille || "(aucune)"} »`);
 
   // ---------- PREUVE 6 · LE TYPE QUI NE FERME PERSONNE ----------
+  // ON REFUSE D'ABORD TOUT FORMULAIRE OUVERT. « ＋ Typ » n'est pas désactivé
+  // quand un formulaire vit : il est RETIRÉ DU DOM (`{!form && …}`,
+  // VerwaltungBereich.jsx l.458-461). La recette lisait alors « le bouton n'est
+  // pas offert » et accusait l'écran d'un manque qui venait d'elle (11.09,
+  // 17 h 46). Elle regarde donc, referme, et dit ce qu'elle a trouvé.
+  const offenVorP6 = await typFormularLesen(page);
+  if (offenVorP6.offen) {
+    const weg = await typFormularKnopf(page, "Abbrechen");
+    await o.attendre(700);
+    o.mesure("p6_altes_formular", { war_offen: true, name: offenVorP6.name, abbrechen: weg });
+  } else {
+    o.mesure("p6_altes_formular", { war_offen: false });
+  }
+  const nochOffenVorP6 = (await typFormularLesen(page)).offen === true;
+  o.ok(!nochOffenVorP6,
+    `P6 · aucun formulaire de type n'est ouvert avant la preuve${offenVorP6.offen ? " (un formulaire traînait : refermé par « Abbrechen »)" : ""}`
+    + `${nochOffenVorP6 ? " — il refuse de se refermer, « ＋ Typ » restera hors du DOM" : ""}`);
   const vorherAnzahl = (await typenLesen(page)).anzahl;
   const neu = await typNeuKnopf(page);
   o.mesure("p6_typ_neu", neu);
@@ -1074,7 +1575,7 @@ async function verwaltungSpielen(page, o, schritt, mann) {
   //  Voir l'écart (b) de l'en-tête : on ne DÉPOSE pas un second exemplaire
   //  périmé (il ne fermerait rien, `maPlanbar` gardant celui qui satisfait) ;
   //  on fait CESSER DE COMPTER l'exemplaire valable, par le contrôle.
-  const pflichtKarte = (await dokumenteLesen(page)).karten.find((k) => norm(k.typName) === norm(PFLICHT_TYP)) || null;
+  const pflichtKarte = (await dokumenteLesen(page)).karten.find((k) => gleichK(k.typName, PFLICHT_TYP)) || null;
   o.mesure("p5_pflicht_karte_vorher", pflichtKarte);
   if (!pflichtKarte) {
     o.ok(false, `P5 · aucune pièce « ${PFLICHT_TYP} » au dossier de ${mann.name} : la contre-épreuve Pflicht n'a pas d'objet`);
@@ -1094,16 +1595,16 @@ async function verwaltungSpielen(page, o, schritt, mann) {
       if (!bestaetigt.ok) throw new Error(bestaetigt.grund);
       markiert = { ok: true };
       const zu = await bisFakt(() => lageLesen(page),
-        (l) => (l.karten || []).some((k) => norm(k.funktion) === norm(label(mann.offen)) && norm(k.pastille) === "gesperrt"));
+        (l) => (l.karten || []).some((k) => gleichK(k.funktion, label(mann.offen)) && gleichK(k.pastille, "gesperrt")));
       o.mesure("p5_lage_mit_pflicht", zu.lu);
-      const karteOffen2 = ((zu.lu || {}).karten || []).find((k) => norm(k.funktion) === norm(label(mann.offen))) || null;
+      const karteOffen2 = ((zu.lu || {}).karten || []).find((k) => gleichK(k.funktion, label(mann.offen))) || null;
       o.ok(zu.ok,
         `P5 · un Pflicht qui cesse de compter ferme AUSSI « ${label(mann.offen)} », dont le Schein propre est pourtant valable`
         + ` — lu pastille « ${(karteOffen2 || {}).pastille || "(aucune)"} » en ${zu.sekunden} s`);
       o.ok(!!karteOffen2 && enthaelt(karteOffen2.motiv, PFLICHT_TYP) && !enthaelt(karteOffen2.motiv, "nicht planbar als"),
         `P5 · et son motif NE NOMME AUCUNE FONCTION (le silence d'un Pflicht veut dire « partout »)`
         + ` — lu « ${(karteOffen2 || {}).motiv || "(aucun)"} »`);
-      const karteZu2 = ((zu.lu || {}).karten || []).find((k) => norm(k.funktion) === norm(label(mann.gesperrt))) || null;
+      const karteZu2 = ((zu.lu || {}).karten || []).find((k) => gleichK(k.funktion, label(mann.gesperrt))) || null;
       o.mesure("p5_karte_gesperrt", karteZu2);
       o.ok(!!karteZu2 && enthaelt(karteZu2.motiv, PFLICHT_TYP),
         `P5 · la fonction déjà fermée porte les DEUX motifs, le Pflicht muet et son Schein qui nomme le sigle`
@@ -1117,7 +1618,7 @@ async function verwaltungSpielen(page, o, schritt, mann) {
         const zurueck = await dokAktion(page, { typName: PFLICHT_TYP, was: "geprueft" });
         o.mesure("p5_zurueck", zurueck);
         const wieder = await bisFakt(() => lageLesen(page),
-          (l) => (l.karten || []).some((k) => norm(k.funktion) === norm(label(mann.offen)) && norm(k.pastille) === "einsatzbereit"));
+          (l) => (l.karten || []).some((k) => gleichK(k.funktion, label(mann.offen)) && gleichK(k.pastille, "einsatzbereit")));
         o.mesure("p5_lage_wieder", wieder.lu);
         o.ok(wieder.ok, `P5 · la pièce Pflicht est rendue à « ✓ geprüft » et « ${label(mann.offen)} » redevient « einsatzbereit » (${wieder.sekunden} s)`);
       } else if (markiert.ok) {
@@ -1131,38 +1632,68 @@ async function verwaltungSpielen(page, o, schritt, mann) {
 
   // ---------- LE MÉNAGE ----------
   if (!AUFRAEUMEN) {
-    o.mesure("vw_aufraeumen", "non demandé (JOSAN_V10_AUFRAEUMEN absent) — les deux pièces d'essai restent au dossier pour la passe du Wochenplan");
+    o.mesure("vw_aufraeumen", "non demandé (JOSAN_V10_AUFRAEUMEN absent) — ce que la recette a posé ou marqué reste en place pour la passe du Wochenplan");
+    o.mesure("vw_spur_am_ende", { erzeugt: SPUR.erzeugt, markiert: SPUR.markiert });
     return;
   }
+  // IL NE TOUCHE QUE SON CARNET. La décision se prend dans `aufraeumPlan`,
+  // fonction PURE gardée par le banc : on lui donne ce que la recette a fait
+  // et ce que l'écran porte, elle rend ce qui s'archive, ce qui se rend, et ce
+  // qui reste avec sa raison. Un exemplaire trouvé déjà là n'entre jamais dans
+  // la première liste, quel que soit son type.
+  const kartenJetzt = (await dokumenteLesen(page)).karten;
+  const plan = aufraeumPlan(SPUR, kartenJetzt);
+  o.mesure("vw_aufraeum_plan", { spur: { erzeugt: SPUR.erzeugt, markiert: SPUR.markiert }, ...plan });
+
   const geputzt = [];
-  for (const code of [mann.offen, mann.gesperrt]) {
-    const typName = scheinName(code);
+  for (const ziel of plan.loeschen) {
     try {
-      // Un ménage rejoué ne rougit pas sur une pièce DÉJÀ partie : rien à
-      // faire est un ménage fait, pas un ménage raté.
-      const schonWeg = !(await dokumenteLesen(page)).karten.some((x) => norm(x.typName) === norm(typName));
-      if (schonWeg) { geputzt.push({ typName, ok: true, wie: "déjà hors du dossier" }); continue; }
-      const k = await dokAktion(page, { typName, was: "loeschen" });
-      if (!k.ok) { geputzt.push({ typName, ok: false, grund: k.grund }); continue; }
+      const k = await dokAktion(page, { typName: ziel.typName, ausIst: ziel.ausgestellt, bisIst: ziel.bis, was: "loeschen" });
+      if (!k.ok) { geputzt.push({ ...ziel, was: "archiver", ok: false, grund: k.grund }); continue; }
       await o.attendre(800);
       const box = await modalLesen(page);
       const b = await modalBestaetigen(page, box.hatEingabe ? MOTIV : null);
-      if (!b.ok) { geputzt.push({ typName, ok: false, grund: b.grund }); continue; }
+      if (!b.ok) { geputzt.push({ ...ziel, was: "archiver", ok: false, grund: b.grund }); continue; }
       const weg = await bisFakt(() => dokumenteLesen(page),
-        (l) => !(l.karten || []).some((x) => norm(x.typName) === norm(typName)));
-      geputzt.push({ typName, ok: weg.ok, sekunden: weg.sekunden });
-    } catch (e) { geputzt.push({ typName, ok: false, grund: String((e && e.message) || e).slice(0, 160) }); }
+        (l) => !(l.karten || []).some((x) => gleicheMarkeK(x, ziel)));
+      geputzt.push({ ...ziel, was: "archiver", ok: weg.ok, sekunden: weg.sekunden });
+    } catch (e) { geputzt.push({ ...ziel, was: "archiver", ok: false, grund: String((e && e.message) || e).slice(0, 160) }); }
   }
-  // Une pièce Pflicht laissée « ungültig » par une étape « vw-pflicht » se rend ici.
-  const pflichtJetzt = (await dokumenteLesen(page)).karten.find((k) => norm(k.typName) === norm(PFLICHT_TYP)) || null;
+  for (const ziel of plan.zurueck) {
+    try {
+      const z = await dokAktion(page, { typName: ziel.typName, ausIst: ziel.ausgestellt, bisIst: ziel.bis, was: "geprueft" });
+      if (!z.ok) { geputzt.push({ ...ziel, was: "rendre", ok: false, grund: z.grund }); continue; }
+      const wieder = await bisFakt(() => dokumenteLesen(page),
+        (l) => (l.karten || []).some((x) => gleicheMarkeK(x, ziel) && istGeprueft(x.pruefung)));
+      geputzt.push({ ...ziel, was: "rendre", ok: wieder.ok, sekunden: wieder.sekunden });
+    } catch (e) { geputzt.push({ ...ziel, was: "rendre", ok: false, grund: String((e && e.message) || e).slice(0, 160) }); }
+  }
+  // Une pièce Pflicht laissée « ungültig » par une étape « vw-pflicht » se rend
+  // ici : elle n'est pas au carnet (la contre-épreuve la rend elle-même dans sa
+  // passe « vw »), et elle n'est JAMAIS archivée non plus.
+  const pflichtJetzt = (await dokumenteLesen(page)).karten.find((k) => gleichK(k.typName, PFLICHT_TYP)) || null;
   if (pflichtJetzt && /ung[üu]ltig/i.test(pflichtJetzt.pruefung || "")) {
-    const z = await dokAktion(page, { typName: PFLICHT_TYP, was: "geprueft" });
-    geputzt.push({ typName: PFLICHT_TYP, ok: z.ok, grund: z.grund || "" });
+    const z = await dokAktion(page, { typName: PFLICHT_TYP, ausIst: pflichtJetzt.ausgestellt, bisIst: pflichtJetzt.bis, was: "geprueft" });
+    geputzt.push({ ...marke(pflichtJetzt), was: "rendre", ok: z.ok, grund: z.grund || "" });
   }
   o.mesure("vw_aufgeraeumt", geputzt);
   o.ok(geputzt.every((g) => g.ok),
-    `MÉNAGE · les pièces d'essai partent à la corbeille des documents (elles restent lisibles sous « Archivierte Dokumente »)`
+    `MÉNAGE · seules les pièces POSÉES par la recette partent à la corbeille (elles restent lisibles sous « Archivierte Dokumente ») et les pièces MARQUÉES sont rendues à « ✓ geprüft »`
     + ` — ${JSON.stringify(geputzt)}`);
+  // LA PREUVE QUE LE MÉNAGE N'A PRIS QUE CE QUI ÉTAIT À LUI : tout ce qui était
+  // au dossier AVANT et qui n'est pas dans `loeschen` doit y être ENCORE. C'est
+  // exactement la mesure qui manquait le 11.09, quand les deux exemplaires
+  // dérivés de M02 sont partis sans qu'une seule assertion s'en aperçoive.
+  const kartenNachher = (await dokumenteLesen(page)).karten;
+  const sollteBleiben = kartenJetzt.filter((k) => !plan.loeschen.some((l) => gleicheMarkeK(k, l)));
+  const verschwunden = sollteBleiben.filter((k) => !kartenNachher.some((x) => gleicheMarkeK(x, k)));
+  o.mesure("vw_nach_aufraeumen", { vorher: kartenJetzt.length, nachher: kartenNachher.length,
+    sollte_bleiben: sollteBleiben.length, verschwunden: verschwunden.map((k) => markeText(marke(k))) });
+  o.ok(verschwunden.length === 0,
+    `MÉNAGE · aucune pièce que la recette n'a pas créée n'a quitté le dossier`
+    + ` (${SPUR.erzeugt.length} posée(s), ${plan.loeschen.length} archivée(s), ${plan.zurueck.length} rendue(s),`
+    + ` ${sollteBleiben.length} laissée(s))`
+    + `${verschwunden.length ? ` — DISPARUES : ${JSON.stringify(verschwunden.map((k) => markeText(marke(k))))}` : ""}`);
 }
 
 // ============================================================
@@ -1309,15 +1840,21 @@ async function planSpielen(page, o, schritt, mann) {
   o.mesure("el_karten_nachher", karten2);
   const karte2 = (karten2.karten || []).find(passt) || null;
   if (!karte2) { o.ok(false, `P4 · le Kasten « ${KASTEN_TITEL} » n'est plus au plan après rechargement`); return; }
+  // LA FONCTION D'UNE LIGNE DE CARTE VIT AUSSI EN CAPITALES CSS
+  // (`.wm-ci em{text-transform:uppercase}`, styles.js l.1817). Les sigles du
+  // catalogue sont déjà tous en capitales, donc la comparaison exacte passait ;
+  // elle passait par chance. On la met en casse neutre comme le reste : un
+  // sigle qui porterait une minuscule un jour ne doit pas faire rougir une
+  // ligne juste. Le NOM, lui (`.wm-ci b`), n'est pas transformé.
   const team = (karte2.team || []).map((t) => `${t.nm} · ${t.fn}`);
   o.mesure("el_team_nachher", team);
   if (ohnePflicht) {
-    o.ok((karte2.team || []).some((t) => norm(t.nm) === norm(mann.name) && norm(t.fn) === norm(label(mann.offen))),
+    o.ok((karte2.team || []).some((t) => gleichK(t.nm, mann.name) && gleichK(t.fn, label(mann.offen))),
       `P4 · après rechargement, le serveur relit la ligne acceptée « ${mann.name} · ${label(mann.offen)} » — lu ${JSON.stringify(team)}`);
-    o.ok(!(karte2.team || []).some((t) => norm(t.nm) === norm(mann.name) && norm(t.fn) === norm(label(mann.gesperrt))),
+    o.ok(!(karte2.team || []).some((t) => gleichK(t.nm, mann.name) && gleichK(t.fn, label(mann.gesperrt))),
       `P4 · et il ne relit AUCUNE ligne « ${mann.name} · ${label(mann.gesperrt)} » — lu ${JSON.stringify(team)}`);
   } else {
-    o.ok(!(karte2.team || []).some((t) => norm(t.nm) === norm(mann.name)),
+    o.ok(!(karte2.team || []).some((t) => gleichK(t.nm, mann.name)),
       `P5b · après rechargement, aucune ligne au nom de ${mann.name} — lu ${JSON.stringify(team)}`);
   }
 
