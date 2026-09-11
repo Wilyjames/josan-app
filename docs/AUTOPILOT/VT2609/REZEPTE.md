@@ -142,6 +142,8 @@ Les agents ont posé des questions que seule la conduite de la campagne peut tra
 
 19. **La seule carte ouverte de l'homme est l'Anfrage du geste.** Quand aucune carte ne porte la date du monde (M07, Krankmeldung le 29.09, aucune Schicht ce jour-là, l'Anfrage posée sur sa Schicht du 24.09) et qu'une seule carte de cet homme sur ce chantier est encore ouverte, la Freigabe la prend et mesure l'écart de jour (`anderer_tag`). Deux cartes ouvertes sans la date restent BLOCKED (§7.13 inchangé).
 
+20. **Un document qui expire dans la fenêtre est renouvelé le jour même par la Verwaltung, en geste libre.** Le monde fait expirer la Psychologische Untersuchung de M06 le 30.09 et la Bahnarzt-Untersuchung de M12 le 04.10, et l'app refuse alors l'homme au Kasten (Pflicht, toutes fonctions) : c'est juste. Mais le même monde planifie et paie ces hommes après l'expiration (BEFUNDE du 11.09, classe D). Décision du pupitre, sous réserve de Wilfrid : la Verwaltung enregistre le document renouvelé le jour de l'expiration (le J-7 « Dokument anfordern » du 29.09 a porté ses fruits), le plan et l'oracle restent tels quels, et les Schichten refusées entre temps (BLOCKED nommé, rz-el-schicht) se rejouent dans la passe des rouges après ce geste. Une seule clause d'un geste libre s'en trouve affaiblie (le 01.10, « Freigabe bloquée par Pflichtdokument (M06) » ne bloque plus que par les Klärungen).
+
 ## 8. Les gestes libres, et comment on les inscrit
 
 Quatre-vingt-six gestes du Drehbuch n'ont pas de recette : le cahier les décrit en prose, souvent parce qu'ils enchaînent plusieurs écrans ou qu'ils n'arrivent qu'une fois. Ils se jouent à la main, sous le profil du Drehbuch, avec l'horloge du jour, et ils s'inscrivent au même registre que les autres.
