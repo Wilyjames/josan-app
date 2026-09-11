@@ -707,6 +707,18 @@ describe("⑨ `aufraeumPlan` : ce qui s'archive, ce qui se rend, ce qui reste", 
     expect(plan.loeschen).toEqual([]);
   });
 
+  it("11.09 19 h 25 · une pièce marquée « ungültig » par une PASSE PRÉCÉDENTE (note VT10) se rend, même hors carnet", () => {
+    // Mesuré au ménage de 19 h 21 : la Bahnarzt marquée par la passe vw-pflicht (autre
+    // lancement, carnet vide) restait « ungültig », et M02 fermé pour toutes ses fonctions.
+    const bahnarzt = { ...abgeleitet(TYP_HIB), typName: "Bahnarzt-Untersuchung", pruefung: "✕ ungültig",
+      notiz: "VT10-PSF Gegenprobe Pruefungsschein pro Funktion — wird sofort zurueckgenommen" };
+    const fremd = { ...abgeleitet(TYP_HIB), typName: "Aufenthaltstitel und Arbeitserlaubnis", pruefung: "✕ ungültig",
+      notiz: "Kopie unleserlich" };
+    const plan = aufraeumPlan({ erzeugt: [], markiert: [] }, [bahnarzt, fremd]);
+    expect(plan.zurueck.map((z) => z.typName), "la note de la recette fait foi, pas le carnet").toEqual(["Bahnarzt-Untersuchung"]);
+    expect(plan.loeschen, "rien ne s'archive").toEqual([]);
+  });
+
   it("CRÉÉ : seule la pièce POSÉE part, l'exemplaire du même type reste", () => {
     const karten = [abgeleitet(TYP_HIB), gelegtTot];
     const plan = aufraeumPlan({ erzeugt: [marke(gelegtTot)], markiert: [] }, karten);

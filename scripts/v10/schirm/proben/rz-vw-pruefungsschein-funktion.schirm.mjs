@@ -483,6 +483,18 @@ export function aufraeumPlan(spur, karten) {
     if (istGeprueft(k.pruefung)) continue;
     zurueck.push(m);
   }
+  // 11.09.2026, 19 h 25 (mesuré au ménage de 19 h 21) : le carnet ne vit que dans UN
+  // processus, or les passes se jouent en cinq lancements. La Bahnarzt marquée « ungültig »
+  // par la passe vw-pflicht restait ainsi fermée après le ménage, et M02 avec elle. Une
+  // pièce « ungültig » dont la NOTE du contrôle porte le motif de la recette (« VT10 Probe »)
+  // a été marquée par elle, quel que soit le lancement : elle se rend, jamais archivée.
+  for (const k of liste) {
+    if (!/ung[üu]ltig/i.test(String(k.pruefung || ""))) continue;
+    if (!/VT10 Probe|VT10-PSF/i.test(String(k.notiz || ""))) continue;
+    const m = marke(k);
+    if (zurueck.some((z) => gleicheMarke(z, m))) continue;
+    zurueck.push({ ...m, warum: "marquée par une passe précédente de la recette (note « VT10 Probe »)" });
+  }
   return { loeschen, zurueck, gelassen };
 }
 
