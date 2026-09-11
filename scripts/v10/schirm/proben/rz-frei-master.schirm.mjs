@@ -242,14 +242,31 @@ async function gesteCAS(page, o, g) {
   // La même horloge de test, posée sur ce second onglet (sessionStorage
   // n'est pas partagé entre onglets : sans cette pose, page2 verrait la
   // vraie date du serveur au lieu du jour du geste).
+  // MÊME injection que rz-direkt.mjs (kampagne/rz-direkt.mjs#uhrQuelle) — avec
+  // SA garde `__josanUhrFremd` : un appel dont la pile vient du paquet
+  // Supabase reçoit l'heure RÉELLE, jamais la fausse. Sans elle (première
+  // version de cette sonde, mesurée 11.09), l'onglet B tombait sur le
+  // formulaire de connexion — le rafraîchissement de jeton de Supabase,
+  // voyant une horloge avancée de plusieurs jours, jugeait la session expirée.
   const offsetMs = await page.evaluate(() => (window.__josanUhr ? window.__josanUhr.offset() : 0));
   await page2.evaluateOnNewDocument((offsetMs) => {
-    const RealDate = Date; let offset = offsetMs;
-    function J(...a) { if (!new.target) return new RealDate(RealDate.now() + offset).toString();
-      return a.length === 0 ? new RealDate(RealDate.now() + offset) : new RealDate(...a); }
-    J.prototype = RealDate.prototype; J.now = () => RealDate.now() + offset;
-    J.parse = RealDate.parse; J.UTC = RealDate.UTC;
-    window.Date = J;
+    const RealDate = Date; let offset = Math.round(offsetMs);
+    const NL = String.fromCharCode(10);
+    const __josanUhrFremd = () => {
+      const lim = Error.stackTraceLimit; Error.stackTraceLimit = 8;
+      const s = String(new Error().stack || ""); Error.stackTraceLimit = lim;
+      const lignes = s.split(NL).slice(1).filter((l) => l.indexOf("__josanUhr") < 0);
+      return lignes.length > 0 && lignes[0].indexOf("/assets/supabase-") >= 0;
+    };
+    const __josanUhrNow = () => RealDate.now() + (__josanUhrFremd() ? 0 : offset);
+    function __josanUhrDate(...a) {
+      if (!new.target) return new RealDate(__josanUhrNow()).toString();
+      return a.length === 0 ? new RealDate(__josanUhrNow()) : new RealDate(...a);
+    }
+    __josanUhrDate.prototype = RealDate.prototype;
+    __josanUhrDate.now = __josanUhrNow;
+    __josanUhrDate.parse = RealDate.parse; __josanUhrDate.UTC = RealDate.UTC;
+    window.Date = __josanUhrDate;
   }, offsetMs);
 
   let resultat;

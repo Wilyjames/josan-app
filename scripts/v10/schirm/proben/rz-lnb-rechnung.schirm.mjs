@@ -46,7 +46,7 @@ async function anfangLnb(page, o) {
 
 /** Choisit, dans le <select> visible qui porte une option contenant `teil`,
  *  cette option — et rend son texte (ou null si aucun select ne la porte). */
-async function choisirOptionContenant(page, teil) {
+export async function choisirOptionContenant(page, teil) {
   return page.evaluate((teil) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sels = [...document.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0);
@@ -109,7 +109,7 @@ async function semaineDuJour(page, tagISO) {
 }
 
 /** La section « ZUGEORDNET » (RechnungAbgleich.jsx) : lignes {baustelle, nr}. */
-async function lignesZugeordnet(page) {
+export async function lignesZugeordnet(page) {
   return page.evaluate(() => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sec = [...document.querySelectorAll("section.sec")]
@@ -119,7 +119,7 @@ async function lignesZugeordnet(page) {
   });
 }
 
-async function unGeste(page, o, g) {
+export async function unGesteRechnung(page, o, g) {
   const p = g.params || {};
   const baustelleTxt = baustelleName(p.baustelle); // ex. "VT2609-B05 Darmstadt"
   const nachtragTxt = p.nachtrag ? " (Nachtrag)" : "";
@@ -247,7 +247,7 @@ export const probe = {
     if (!(await anfangLnb(page, o))) return;
     for (const g of gestenLesen()) {
       try {
-        await unGeste(page, o, g);
+        await unGesteRechnung(page, o, g);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }

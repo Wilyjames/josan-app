@@ -126,10 +126,15 @@ describe("règle (1) — les gestes qui n'avaient AUCUNE question en ont une", (
 
   // A1-17 + décision de session (§F) · un Antrag déjà tranché.
   it("un Antrag genehmigt puis storniert passe deux fois par la boîte", () => {
-    const st = fenster(APP, 'titel:tt("Genehmigten Antrag stornieren?")', 700);
+    // 11.09.2026 - la fenetre passe de 700 a 1400 signes : le commentaire qui
+    //  explique pourquoi la phrase de la question depend desormais du TYPE de
+    //  l Antrag (un Vorschuss ne recredite aucun jour de conge) s intercale
+    //  entre le titre et le champ obligatoire. Ce que le banc garde n a pas
+    //  change : la question, son motif obligatoire, puis l ecriture.
+    const st = fenster(APP, 'titel:tt("Genehmigten Antrag stornieren?")', 1400);
     expect(st).toContain('eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}');
     expect(st).toContain('setStatus(a.id,"storniert")');
-    const ge = fenster(APP, 'titel:tt("Antrag genehmigen?")', 700);
+    const ge = fenster(APP, 'titel:tt("Antrag genehmigen?")', 1400);
     expect(ge, "décision importante mais révisable : pas de mot d'irréversibilité")
       .not.toMatch(IRREVERSIBEL);
     expect(ge).toContain('setStatus(a.id,"genehmigt")');

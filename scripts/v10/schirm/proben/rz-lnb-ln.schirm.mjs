@@ -43,7 +43,7 @@ import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 
-async function anfangLnb(page, o) {
+export async function anfangLnb(page, o) {
   await page.goto(o.base, { waitUntil: "networkidle2" });
   const maison = await aufDerMaison(page, o);
   o.ok(maison.ok, `session lnb connectée${maison.ok ? "" : " — " + maison.grund}`);
@@ -51,7 +51,7 @@ async function anfangLnb(page, o) {
 }
 
 /** « 2026-09-24 » → « 24.09.26 » (dateLabel(), lib/dates.js — de-DE, day/month/2-digit-year). */
-function dateLabelDe(tagISO) {
+export function dateLabelDe(tagISO) {
   const [a, m, j] = tagISO.split("-");
   return `${j}.${m}.${a.slice(2)}`;
 }
@@ -75,7 +75,7 @@ async function cliquerAria(page, aria) {
 /** Amène le WeekPicker sur la semaine qui couvre `tagISO` — même geste que
  *  rz-lnb-rechnung (dupliqué : chaque recette de campagne reste autonome,
  *  REZEPTE.md §4.6). Libellé lu (« KW NN · DD.MM-DD.MM.YY »), jamais deviné. */
-async function semaineDuJour(page, tagISO) {
+export async function semaineDuJour(page, tagISO) {
   const cible = new Date(tagISO + "T12:00:00");
   for (let essai = 0; essai < 8; essai++) {
     const info = await lireSelectAria(page, "Woche wählen");
@@ -101,7 +101,7 @@ async function semaineDuJour(page, tagISO) {
 
 /** La carte `.ln-card` (EintragCard, LnManagementView.jsx) qui porte À LA
  *  FOIS le nom de la Baustelle et la date du jour. Rend son texte (ou null). */
-async function karteLire(page, baustelleTxt, tagLabel) {
+export async function karteLire(page, baustelleTxt, tagLabel) {
   return page.evaluate(({ baustelleTxt, tagLabel }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const cartes = [...document.querySelectorAll(".ln-card")];
@@ -113,7 +113,7 @@ async function karteLire(page, baustelleTxt, tagLabel) {
 /** Clique, DANS cette carte précise (jamais globalement — une autre
  *  Baustelle peut porter le même libellé de bouton), le premier élément
  *  dont le texte contient `boutonTxt`. Rend true si cliqué. */
-async function karteKlick(page, baustelleTxt, tagLabel, boutonTxt) {
+export async function karteKlick(page, baustelleTxt, tagLabel, boutonTxt) {
   return page.evaluate(({ baustelleTxt, tagLabel, boutonTxt }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const cartes = [...document.querySelectorAll(".ln-card")];
@@ -131,14 +131,14 @@ async function karteKlick(page, baustelleTxt, tagLabel, boutonTxt) {
   }, { baustelleTxt, tagLabel, boutonTxt });
 }
 
-async function atteindreEcran(page, o) {
+export async function atteindreEcran(page, o) {
   const dejaLa = await page.evaluate(() => /Nach Tag|Ohne LN|Rechnungen/.test(document.body.innerText || ""));
   if (dejaLa) return { ok: true };
   const nav = await naviZu(page, o, "PLANUNG", "Leistungsnachweise");
   return { ok: nav.ok, grund: nav.grund };
 }
 
-async function unGeste(page, o, g) {
+export async function unGeste(page, o, g) {
   const p = g.params || {};
   const baustelleTxt = baustelleName(p.baustelle);
   const tagLabel = dateLabelDe(p.tag);
