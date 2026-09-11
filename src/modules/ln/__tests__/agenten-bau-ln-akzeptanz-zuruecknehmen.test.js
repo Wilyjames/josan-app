@@ -80,6 +80,26 @@ describe("la porte — akzeptanzZuruecknehmen", () => {
     expect(ln[KEY].st).toBe("hochgeladen");
   });
 
+  it("11.09.2026 · un LN reçu « per WhatsApp » se reprend aussi — il redevient angefordert", async () => {
+    // Mesuré sur le staging par l'agent des gestes libres : la carte portait « ✓ AKZEPTIERT »,
+    // le bouton de reprise était offert, et la porte répondait « Dieser LN ist nicht
+    // akzeptiert » parce qu'elle n'acceptait que `geprueft`. Le seul chemin d'acceptation du
+    // LN-Management hors app (alsErhalten) écrit `whatsapp`.
+    const r0 = await lnManagementRepository.alsErhalten({ key: KEY, rec: null, akteur: "Tobias",
+      baustelle: "BS-KETTE-NORD", wer: "Piotr Zielinski" });
+    expect(r0.rec.st).toBe("whatsapp");
+    expect(mapStatus(r0.rec), "l'écran le montre accepté").toBe("akzeptiert");
+    const r = await lnManagementRepository.akzeptanzZuruecknehmen({
+      key: KEY, rec: r0.rec, grund: "Falscher Tag", akteur: "Tobias", rolle: "lnb",
+      baustelle: "BS-KETTE-NORD", wer: "Piotr Zielinski" });
+    expect(r.rec.st, "rien n'avait été déposé dans l'app : il redevient à demander").toBe("");
+    expect(mapStatus(r.rec)).toBe("angefordert");
+    expect(r.rec.akzeptanzZurueck.grund).toBe("Falscher Tag");
+    expect(r.rec.akzeptanzZurueck.warPruefer, "qui avait accepté reste au dossier").toBe("Tobias");
+    const ln = await sGet(LN_KEY, {});
+    expect(ln[KEY].st).toBe("");
+  });
+
   it("rien n'est effacé : la reprise NOMME qui, quand, pourquoi — et qui avait accepté", async () => {
     const rec = await akzeptiert();
     const r = await lnManagementRepository.akzeptanzZuruecknehmen({

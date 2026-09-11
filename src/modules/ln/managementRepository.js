@@ -270,13 +270,21 @@ const _lnManagementRepositoryRoh = {
     if (!key) throw new Error("LN nicht gefunden");
     const ln = await sGet(LN_KEY, {});
     const alt = rec || ln[key] || null;
-    if (!alt || alt.st !== "geprueft") throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
+    // 11.09.2026 (agent des gestes libres F3, mesuré deux fois sur le staging) : la carte disait
+    // « ✓ AKZEPTIERT » et le bouton « ↩ Entscheidung zurücknehmen » était offert, mais cette porte
+    // n'acceptait que `geprueft` ; or « per WhatsApp erhalten » (alsErhalten) écrit `whatsapp` et
+    // l'import Excel `excel`, les trois que mapStatus rend « akzeptiert ». Tout LN accepté par le
+    // LN-Management hors app était donc irréprenable, et l'écran le promettait quand même. La
+    // reprise rend un LN numérique à « hochgeladen » (le fichier reste) et un LN reçu hors app à
+    // « angefordert » (st vide : rien n'a jamais été déposé dans l'app).
+    const AKZEPTIERT = ["geprueft", "whatsapp", "excel"];
+    if (!alt || !AKZEPTIERT.includes(alt.st)) throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
     const mv = await lnMonatVerriegelt(monat);
     if (mv) throw new Error(mv);
     const jetzt = new Date().toISOString();
     const neuRec = {
       ...alt,
-      st: "hochgeladen",
+      st: alt.st === "geprueft" ? "hochgeladen" : "",
       pruefer: undefined, pruefTs: undefined,
       akzeptanzZurueck: { von: akteur || "LN-Management", ts: jetzt, grund: String(grund).trim(),
         warPruefer: alt.pruefer || null, warPruefTs: alt.pruefTs || null },
