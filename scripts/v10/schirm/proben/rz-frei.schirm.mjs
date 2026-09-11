@@ -84,9 +84,18 @@ const AKTIONEN = {
     await warten(1200);
     await F.maTab(page, F.MA_TAB.plan);
     await warten(400);
+    // 11.09.2026 — L'ACCORDÉON SE REFERME AU RECHARGEMENT, LA CASE N'EST DONC
+    // PLUS DANS LE DOM. Sans ce dépliage, `psa_checked` valait `null` (case
+    // absente) et la recette concluait « la case ne relit plus coché » : un
+    // faux défaut de l'app, imputable à l'instrument. On rouvre le 🦺 d'abord.
+    const ouv = await F.planPsaOuvrir(page, p);
+    await warten(400);
     const apres = await F.planCarteLesen(page, p);
     const ok = apres.gefunden && apres.psa_checked === true;
-    return { statut: ok ? "PASS" : "FAIL", lu: { apres }, grund: ok ? "" : "après rechargement, la case PSA ne relit plus « coché »" };
+    return { statut: ok ? "PASS" : "FAIL", lu: { ouvert_apres_rechargement: ouv, apres },
+      grund: ok ? "" : (apres.psa_checked === null
+        ? `après rechargement, la case PSA n'est même pas rendue (accordéon 🦺 : ${JSON.stringify(ouv)})`
+        : "après rechargement, la case PSA ne relit plus « coché »") };
   },
 
   // Antrag Urlaub / Fortbildung (même modale "urlaub", art différent).
@@ -172,11 +181,28 @@ const AKTIONEN = {
     await warten(400);
     const envoye = await F.klickTestId(page, "antrag-senden");
     if (!envoye) return { statut: "FAIL", lu: { schicht, kollege }, grund: "bouton [data-testid=antrag-senden] introuvable ou inactif" };
-    await warten(2000);
-    const apres = await F.meineTauschAntraegeLire(page);
+    // 11.09.2026 — ON ATTEND LE FAIT, PAS UNE DURÉE (§7.7). La section
+    // « MEINE TAUSCHANTRÄGE » n'est rendue que si la liste n'est pas vide
+    // (MaSonstigeAntraege l.381) : deux secondes ne suffisaient pas toujours
+    // sur le staging. On relit jusqu'à 10 s, puis on rend l'écran tel qu'il
+    // est (toasts et sections) pour que le motif soit instruisible.
+    const apres = await attendreFait(async () => {
+      const l = await F.meineTauschAntraegeLire(page);
+      return l.some((x) => x.includes(grund)) ? l : null;
+    }, 10000) || await F.meineTauschAntraegeLire(page);
     const ligne = apres.find((l) => l.includes(grund));
     const ok = !!ligne;
-    return { statut: ok ? "PASS" : "FAIL", lu: { schicht, kollege, apres, ligne }, grund: ok ? "" : "la carte « Meine Tauschanträge » ne relit pas la demande déposée" };
+    const ecran = ok ? null : await page.evaluate(() => {
+      const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+      return {
+        sections: [...document.querySelectorAll("section.sec .sec-t")].map((e) => n(e.innerText)),
+        kf_items: [...document.querySelectorAll(".kf-item")].map((e) => n(e.innerText).slice(0, 120)).slice(0, 12),
+        toasts: [...document.querySelectorAll('[data-testid="toast"]')].map((e) => n(e.innerText)),
+        formulaire_encore_ouvert: !!document.querySelector(".fp-form"),
+        alertes: [...document.querySelectorAll('[role="alert"]')].map((e) => n(e.innerText)).slice(0, 4),
+      };
+    });
+    return { statut: ok ? "PASS" : "FAIL", lu: { schicht, kollege, apres, ligne, ecran }, grund: ok ? "" : "la carte « Meine Tauschanträge » ne relit pas la demande déposée (10 s)" };
   },
 
   // Le collègue nommé accepte (le « premier anneau », MaSonstigeAntraege
@@ -227,10 +253,29 @@ const AKTIONEN = {
 
   // Problème d'Unterkunft (MaUnterkunftPanel, App.jsx l.13246-13303).
   unterkunft_problem: async (page, p) => {
-    await F.maTab(page, F.MA_TAB.profil);
-    await warten(500);
-    const avant = await F.unterkunftPanelLire(page);
-    if (!avant.present) return { statut: "BLOCKED", lu: { avant }, grund: "section « 🏠 MEINE UNTERKUNFT » absente du Profil" };
+    // 11.09.2026 — LE PROFIL MET DU TEMPS À SE MONTER. `MaUnterkunftPanel`
+    // n'est rendu que sous l'onglet Profil (App.jsx l.13267) et sa requête
+    // `unterkunftRepository.liste()` passe par le réseau : lire une seule fois
+    // 500 ms après le clic rendait « section absente » alors que l'onglet
+    // n'était pas encore monté. On rejoue le clic et on attend la section.
+    let avant = { present: false };
+    for (let i = 0; i < 16; i++) {
+      await F.maTab(page, F.MA_TAB.profil);
+      await warten(500);
+      avant = await F.unterkunftPanelLire(page);
+      if (avant.present) break;
+    }
+    if (!avant.present) {
+      const ecran = await page.evaluate(() => {
+        const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+        return {
+          onglets: document.querySelectorAll("nav.tabbar button").length,
+          sections: [...document.querySelectorAll("section.sec .sec-n")].map((e) => n(e.textContent)),
+          titres: [...document.querySelectorAll("section.sec .sec-t")].map((e) => n(e.textContent)).slice(0, 12),
+        };
+      });
+      return { statut: "BLOCKED", lu: { avant, ecran }, grund: `section « 🏠 MEINE UNTERKUNFT » absente du Profil après 8 s (sections lues : ${JSON.stringify(ecran.sections)})` };
+    }
     if (!avant.aBoutonProblem) return { statut: "BLOCKED", lu: { avant }, grund: "bouton « ⚠ Problem melden » absent de la section Unterkunft" };
     const ouvert = await F.unterkunftProblemOuvrir(page);
     if (!ouvert) return { statut: "FAIL", lu: { avant }, grund: "clic sur « ⚠ Problem melden » sans effet" };
@@ -245,11 +290,16 @@ const AKTIONEN = {
     // FrageHost) — ça ne prouve rien sur l'écriture async qui suit
     // (unterkunftProblemMelden). On attend le TOAST lui-même, seul fait qui
     // relit l'issue réelle (succès OU refus — les deux DOIVENT en porter un).
+    // §7.14 : l'écran attend la journalisation avant de rendre la main. Huit
+    // secondes ne suffisent pas à trancher ; on attend le toast jusqu'à 45 s
+    // et on mesure la durée réelle, comme les recettes Kraftstoff.
     let toasts = [];
-    await attendreFait(async () => { toasts = await F.toastLire(page); return toasts.length > 0; }, 8000);
+    const debutToast = Date.now();
+    await attendreFait(async () => { toasts = await F.toastLire(page); return toasts.length > 0; }, 45000);
+    const dauerToast = Math.round((Date.now() - debutToast) / 1000);
     const toastVu = toasts.find((x) => /Gemeldet|informiert|Reported|Bildirildi|Zgłoszono|Raportat/i.test(x)) || null;
     const ok2 = !!toastVu;
-    return { statut: ok2 ? "PASS" : (toasts.length ? "FAIL" : "FAIL"), lu: { avant, toasts }, grund: ok2 ? "" : (toasts.length ? `un toast est apparu mais ne confirme rien : ${JSON.stringify(toasts)}` : "AUCUN toast (ni succès ni erreur) après l'envoi, alors que le code prévoit toujours l'un ou l'autre (App.jsx problemMelden)") };
+    return { statut: ok2 ? "PASS" : (toasts.length ? "FAIL" : "FAIL"), lu: { avant, toasts, dauer_toast_s: dauerToast }, grund: ok2 ? "" : (toasts.length ? `un toast est apparu mais ne confirme rien : ${JSON.stringify(toasts)}` : "AUCUN toast (ni succès ni erreur) après l'envoi, alors que le code prévoit toujours l'un ou l'autre (App.jsx problemMelden)") };
   },
 
   // Problème sur la Baustelle du jour (bouton .btn-problem de la carte,
@@ -353,9 +403,17 @@ const AKTIONEN = {
     }, 6000);
     await page.reload({ waitUntil: "networkidle2" });
     await warten(1200);
-    await F.maTab(page, F.MA_TAB.profil);
-    await warten(500);
-    const apres = await F.startpunktLire(page);
+    // Même leçon que pour « MEINE UNTERKUNFT » : après un rechargement,
+    // l'onglet Profil n'est pas monté tout de suite, et une seule lecture
+    // rendait `present:false` (valeur « undefined »), donc un faux défaut de
+    // l'app. On rejoue le clic et on attend la section jusqu'à 8 s.
+    let apres = { present: false };
+    for (let i = 0; i < 16; i++) {
+      await F.maTab(page, F.MA_TAB.profil);
+      await warten(500);
+      apres = await F.startpunktLire(page);
+      if (apres.present) break;
+    }
     const ok = apres.present && apres.valeur === nouvelle;
     return { statut: ok ? "PASS" : "FAIL", lu: { avant, toastVu, apres, nouvelle }, grund: ok ? "" : `après rechargement, le Startpunkt relu (« ${apres.valeur} ») ne correspond pas à la saisie (« ${nouvelle} »)` };
   },
@@ -574,10 +632,15 @@ const AKTIONEN = {
     const avantG = await F.chatBullesLire(page);
     const envoyeG = await F.chatEnvoyer(page, texteG, { pieceJointe: p.pieceJointe });
     if (!envoyeG) return { statut: "FAIL", lu: { avantG }, grund: "envoi du message de groupe refusé (bouton inactif)" };
-    await warten(1800);
-    const apresG = await F.chatBullesLire(page);
-    const bulleG = apresG.find((b) => b.mine && b.texte.includes(texteG));
-    if (!bulleG) return { statut: "FAIL", lu: { avantG, apresG }, grund: "la bulle de groupe envoyée n'est pas relue" };
+    // On attend la bulle, pas une durée (§7.7) : le fil de groupe passe par le
+    // réseau réel du staging, et le temps réel n'a pas de rapport avec
+    // l'horloge de test. Jusqu'à 12 s.
+    let apresG = null;
+    const bulleG = await attendreFait(async () => {
+      apresG = await F.chatBullesLire(page);
+      return apresG.find((b) => b.mine && b.texte.includes(texteG)) || null;
+    }, 12000);
+    if (!bulleG) return { statut: "FAIL", lu: { avantG, apresG }, grund: "la bulle de groupe envoyée n'est pas relue (12 s)" };
     if (p.pieceJointe && !bulleG.aPieceJointe) return { statut: "FAIL", lu: { avantG, apresG, bulleG }, grund: "la pièce jointe n'apparaît pas sur la bulle de groupe" };
     const editTexteG = texteG + " (modifié)";
     const editG = await F.chatDerniereBulleEditer(page, editTexteG);
@@ -607,9 +670,11 @@ const AKTIONEN = {
     const avantP = await F.chatBullesLire(page);
     const envoyeP = await F.chatEnvoyer(page, texteP, {});
     if (!envoyeP) return { statut: "FAIL", lu: { groupe_ok: true, avantP }, grund: "envoi du message privé refusé (bouton inactif)" };
-    await warten(1800);
-    const apresP = await F.chatBullesLire(page);
-    const bulleP = apresP.find((b) => b.mine && b.texte.includes(texteP));
+    let apresP = null;
+    const bulleP = await attendreFait(async () => {
+      apresP = await F.chatBullesLire(page);
+      return apresP.find((b) => b.mine && b.texte.includes(texteP)) || null;
+    }, 12000);
     if (!bulleP) return { statut: "FAIL", lu: { groupe_ok: true, avantP, apresP }, grund: "la bulle privée envoyée n'est pas relue" };
     const editTexteP = texteP + " (modifié)";
     const editP = await F.chatDerniereBulleEditer(page, editTexteP);
@@ -669,7 +734,17 @@ export const probe = {
   braucht: "sitzung",
   origine: "VT2609 · gestes libres (frei), joués à la main sous compte mNN, contrat §8",
   joue: async (page, o) => {
-    const s = await F.sessionMitarbeiter(page, o);
+    // Le tout premier evaluate après le chargement tombe parfois pendant une
+    // navigation interne de l'app (défaut d'instrument, classe B) : on laisse
+    // la page se poser et on recommence UNE fois.
+    let s;
+    try {
+      s = await F.sessionMitarbeiter(page, o);
+    } catch (e) {
+      if (!/Execution context was destroyed/i.test(String((e && e.message) || e))) throw e;
+      await warten(3000);
+      s = await F.sessionMitarbeiter(page, o);
+    }
     o.ok(s.ok, `session Mitarbeiter connectée${s.ok ? "" : " — " + s.grund}`);
     if (!s.ok) {
       for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null, "session absente : " + s.grund);
@@ -684,7 +759,19 @@ export const probe = {
         if (!fn) { gesteErgebnis(o, g, "BLOCKED", null, `aktion inconnue de rz-frei : « ${aktion} »`); continue; }
         if (g.uhr) { await uhrSetzen(page, g.uhr); await warten(200); }
         const params = { ...(g.params || {}), base: o.base };
-        const res = await fn(page, params, g);
+        // 11.09.2026 — « Execution context was destroyed » n'est pas un verdict.
+        // Le premier evaluate qui suit le chargement de l'app tombe parfois
+        // pendant une navigation interne (défaut d'instrument déjà consigné,
+        // classe B). On laisse la page se poser et on rejoue UNE fois : ce
+        // n'est jamais l'application qui a tort ici.
+        let res;
+        try {
+          res = await fn(page, params, g);
+        } catch (e) {
+          if (!/Execution context was destroyed/i.test(String((e && e.message) || e))) throw e;
+          await warten(2500);
+          res = await fn(page, params, g);
+        }
         await capture(page, g.id.replace(/[^a-z0-9]+/gi, "_").slice(0, 60));
         gesteErgebnis(o, g, res.statut, res.lu, res.grund);
       } catch (e) {

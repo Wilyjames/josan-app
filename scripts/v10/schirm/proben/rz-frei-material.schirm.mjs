@@ -2,23 +2,56 @@
 //  VT2609 · GESTES LIBRES — MATERIAL (11.09.2026, joués à la main).
 //  Trois gestes frei (FREIE-GESTEN.md), du 26.09 au 30.09. Sonde jetable
 //  (REZEPTE.md §8.2), ordre chronologique, une seule session.
+//
+//  11.09.2026 (groupe F4, deuxième passe) — DEUX RÈGLES AJOUTÉES :
+//   ① L'horloge se pose ET la page se RECHARGE (§7.16 : on attend d'abord
+//      que les écritures en vol soient parties). Sans rechargement, l'écran
+//      Material garde les listes montées à l'heure précédente.
+//   ② LE 30.09 NE REPOSE RIEN. Les trois faits qu'il nomme (Verlust du
+//      Werkzeugkoffer sur B06, Verlust des Funkgeräte sur B04, Schaden de
+//      l'ATWS-Set sur B03) sont des gestes de FAMILLE déjà joués : le
+//      registre porte « mat-verlust · Funkgerät B04 · PASS », « mat-verlust ·
+//      Werkzeugkoffer B06 · FAIL » et « ma-rueckgabe · M11 rend 1 × ATWS-Set
+//      (B03) DEFEKT (Schaden), photo · PASS ». Les reposer compterait deux
+//      fois la perte, c'est-à-dire de l'argent que l'oracle attend une seule
+//      fois (§7.10). Le geste libre RELIT le Journal, et joue les trois cas
+//      limites du scan que le Drehbuch ajoute (code inconnu, double scan,
+//      caméra indisponible) par la porte du scanner (MaterialScan.jsx).
 // ============================================================
-import { gestenLesen, gesteErgebnis, feld, klick, texte, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, feld, klick, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
-
-const uhr = (page, iso) => page.evaluate((z) => window.__josanUhr && window.__josanUhr.setzen(z), iso);
 
 async function tabKlick(page, label) {
   return page.evaluate((label) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const b = [...document.querySelectorAll(".plan-toolbar .seg2 button, .seg2 button")].find((x) => nu(x.innerText).includes(label));
     if (!b) return false;
-    b.click(); return true;
+    b.scrollIntoView({ block: "center" }); b.click(); return true;
   }, label);
 }
 async function modalFermer(page) {
   return page.evaluate(() => { const b = document.querySelector(".modal-bg .m-x"); if (b) { b.click(); return true; } return false; });
+}
+const toasts = (page) => page.evaluate(() => [...document.querySelectorAll(".toast")]
+  .map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 6));
+/** Les onglets de l'écran Material, avec LEUR compteur : « ✅ Prüfung (3) »,
+ *  « 🤖 Vorschläge (2) ». Un zéro lu dans une liste ne prouve rien tant que
+ *  l'onglet lui-même n'a pas dit combien il en porte (§7.17 : le compteur se
+ *  mesure, il ne tranche pas — mais il sépare « rien à faire » de « mal visé »). */
+const onglets = (page) => page.evaluate(() => [...document.querySelectorAll(".seg2 button")]
+  .map((b) => ({ t: (b.innerText || "").replace(/\s+/g, " ").trim(), actif: b.classList.contains("on") })));
+
+/** Le jour du geste : écritures en vol vidées, horloge posée, page rechargée,
+ *  écran Material-QR repris. */
+async function jour(page, o, iso) {
+  await schreibungenAbwarten(page, 60);
+  await page.evaluate((z) => window.__josanUhr && window.__josanUhr.setzen(z), iso);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3500);
+  const nav = await naviZu(page, o, "PLANUNG", "Material-QR");
+  await warten(2000);
+  return nav.ok;
 }
 
 export const probe = {
@@ -32,7 +65,7 @@ export const probe = {
     const nav = await naviZu(page, o, "PLANUNG", "Material-QR");
     o.ok(nav.ok, `écran Material-QR atteint${nav.ok ? "" : " — " + nav.grund}`);
     if (!nav.ok) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, `écran Material-QR non atteint : ${nav.grund}`); return; }
-    await warten(1200);
+    await warten(1800);
 
     // ============================================================
     //  GESTE (2026-09-26|material|3) — Rückgaben, Teilrückgabe, refus/photo,
@@ -41,70 +74,61 @@ export const probe = {
     const g6 = parId["2026-09-26|material|3"];
     if (g6) {
       try {
-        await uhr(page, "2026-09-26T18:00:00+02:00");
-        await tabKlick(page, "Prüfung");
-        await warten(1200);
-        const cartes = await page.evaluate(() => {
-          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-          return [...document.querySelectorAll(".mat-pruef-grid article")].map((c, i) => ({ i, texte: n(c.innerText).slice(0, 350), aPhoto: !!c.querySelector("img") || /Foto/i.test(c.innerText || "") }));
-        });
-        o.mesure(`geste:${g6.id}:pruefung_cartes`, cartes);
+        if (!(await jour(page, o, "2026-09-26T18:00:00+02:00"))) { gesteErgebnis(o, g6, "BLOCKED", null, "écran Material-QR non repris au 26.09"); }
+        else {
+          await tabKlick(page, "Prüfung");
+          await warten(2000);
+          o.mesure(`geste:${g6.id}:onglets`, await onglets(page));
+          const cartes = await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            return [...document.querySelectorAll(".mat-pruef-grid article")].map((c, i) => ({ i, texte: n(c.innerText).slice(0, 350), aPhoto: !!c.querySelector("img") || /Foto/i.test(c.innerText || "") }));
+          });
+          o.mesure(`geste:${g6.id}:pruefung_cartes`, cartes);
 
-        let refus = null;
-        const cible = cartes[0];
-        if (cible) {
-          const ouvert = await page.evaluate((i) => {
-            const c = [...document.querySelectorAll(".mat-pruef-grid article")][i];
-            const b = c && [...c.querySelectorAll("button")].find((x) => /Ablehnen/i.test(x.innerText || ""));
-            if (!b || b.disabled) return false; b.click(); return true;
-          }, cible.i);
-          await warten(600);
-          if (ouvert) {
-            const motifPose = await feld(page, "Grund", "VT2609 — Rückgabe nicht plausibel, bitte erneut vorbeibringen").catch(() => false);
-            await warten(300);
-            const confirme = await klick(page, "Ablehnen");
-            await warten(1500);
-            const apres = await page.evaluate((i) => {
-              const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-              const items = [...document.querySelectorAll(".kf-liste .kf-item")];
-              return items.slice(0, 5).map((x) => n(x.innerText).slice(0, 250));
-            });
-            refus = { cible: cible.texte, ouvert, motifPose, confirme, apres };
-          } else {
-            refus = { cible: cible.texte, ouvert: false, grund: "bouton « Ablehnen » absent/désactivé sur la première carte" };
+          let refus = null;
+          const cible = cartes[0];
+          if (cible) {
+            const ouvert = await page.evaluate((i) => {
+              const c = [...document.querySelectorAll(".mat-pruef-grid article")][i];
+              const b = c && [...c.querySelectorAll("button")].find((x) => /Ablehnen/i.test(x.innerText || ""));
+              if (!b || b.disabled) return false; b.click(); return true;
+            }, cible.i);
+            await warten(800);
+            if (ouvert) {
+              const motifPose = await feld(page, "Grund", "VT2609 — Rückgabe nicht plausibel, bitte erneut vorbeibringen").catch(() => false);
+              await warten(400);
+              const confirme = await klick(page, "Ablehnen");
+              await warten(2500);
+              const apres = await page.evaluate(() => {
+                const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+                return [...document.querySelectorAll(".kf-liste .kf-item")].slice(0, 5).map((x) => n(x.innerText).slice(0, 250));
+              });
+              refus = { cible: cible.texte, ouvert, motifPose, confirme, apres, toast: await toasts(page) };
+            } else {
+              refus = { cible: cible.texte, ouvert: false, grund: "bouton « Ablehnen » absent ou désactivé sur la première carte" };
+            }
           }
-        }
-        o.mesure(`geste:${g6.id}:refus`, refus);
+          o.mesure(`geste:${g6.id}:refus`, refus);
 
-        // Vorschlag rueckgabe_faellig.
-        await tabKlick(page, "Vorschläge");
-        await warten(1200);
-        const vorschlaege = await page.evaluate(() => {
-          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-          return [...document.querySelectorAll(".mat-vorschlag-card")].map((c) => n(c.innerText).slice(0, 300));
-        });
-        o.mesure(`geste:${g6.id}:vorschlaege`, vorschlaege);
-        const rueckFaellig = vorschlaege.findIndex((v) => /Rückgabe fällig/i.test(v));
-        let vorschlagFait = null;
-        if (rueckFaellig >= 0) {
-          const clic = await page.evaluate((i) => {
-            const c = [...document.querySelectorAll(".mat-vorschlag-card")][i];
-            const b = c && [...c.querySelectorAll("button")].find((x) => /Rückgabe-Prozess öffnen|Übernehmen/i.test(x.innerText || ""));
-            if (!b || b.disabled) return false; b.click(); return true;
-          }, rueckFaellig);
-          vorschlagFait = { trouve: true, clic };
-        }
-        o.mesure(`geste:${g6.id}:vorschlag_rueckgabe_faellig`, vorschlagFait);
+          await tabKlick(page, "Vorschläge");
+          await warten(2000);
+          const vorschlaege = await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            return [...document.querySelectorAll(".mat-vorschlag-card")].map((c) => n(c.innerText).slice(0, 300));
+          });
+          o.mesure(`geste:${g6.id}:vorschlaege`, { onglets: null, liste: vorschlaege });
+          const rueckFaellig = vorschlaege.findIndex((v) => /Rückgabe fällig/i.test(v));
 
-        const lu = { cartes_pruefung: cartes.length, avec_photo: cartes.filter((c) => c.aPhoto).length, refus, vorschlag_rueckgabe_faellig_vu: rueckFaellig >= 0, vorschlaege: vorschlaege.slice(0, 5) };
-        const refusOk = refus && refus.confirme;
-        const photoOk = cartes.length > 0 && cartes.some((c) => c.aPhoto);
-        if (refusOk && photoOk && rueckFaellig >= 0) {
-          gesteErgebnis(o, g6, "PASS", lu);
-        } else if (!cartes.length) {
-          gesteErgebnis(o, g6, "BLOCKED", lu, "aucune Rückgabe en attente de Prüfung au 26.09 — rien à accepter, refuser, ni relire de photo");
-        } else {
-          gesteErgebnis(o, g6, "BLOCKED", lu, `photo vue=${photoOk}, refus posé=${!!refusOk}, Vorschlag rueckgabe_faellig vu=${rueckFaellig >= 0} — Teilrückgabe non isolée séparément (même mécanisme qu'une Rückgabe pleine, avec une Menge moindre)`);
+          const lu = { cartes_pruefung: cartes.length, avec_photo: cartes.filter((c) => c.aPhoto).length, refus, vorschlag_rueckgabe_faellig_vu: rueckFaellig >= 0, vorschlaege: vorschlaege.slice(0, 6) };
+          const refusOk = !!(refus && refus.confirme);
+          const photoOk = cartes.length > 0 && cartes.some((c) => c.aPhoto);
+          if (refusOk && photoOk && rueckFaellig >= 0) {
+            gesteErgebnis(o, g6, "PASS", lu);
+          } else if (!cartes.length) {
+            gesteErgebnis(o, g6, "BLOCKED", lu, `aucune Rückgabe n'attend la Prüfung au 26.09 : rien à accepter, rien à refuser, aucune photo à relire. Les Rückgaben du monde sont des gestes de la famille ma-rueckgabe (l'homme rend, le Material accepte) et le registre les porte aux 30.09 et 01.10 ; ${vorschlaege.length} Vorschlag(s) ouvert(s) ce jour-là, dont « Rückgabe fällig » : ${rueckFaellig >= 0}`);
+          } else {
+            gesteErgebnis(o, g6, "BLOCKED", lu, `${cartes.length} carte(s) en Prüfung ; photo relue : ${photoOk} ; refus posé et relu : ${refusOk} ; Vorschlag « Rückgabe fällig » vu : ${rueckFaellig >= 0}. La Teilrückgabe n'est pas un écran à part : c'est la même porte avec une Menge moindre, elle se joue côté Mitarbeiter (famille ma-rueckgabe)`);
+          }
         }
       } catch (e) { gesteErgebnis(o, g6, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
@@ -116,48 +140,47 @@ export const probe = {
     const g7 = parId["2026-09-28|material|4"];
     if (g7) {
       try {
-        await uhr(page, "2026-09-28T18:00:00+02:00");
-        await tabKlick(page, "Vorschläge");
-        await warten(1200);
-        const vorschlaege = await page.evaluate(() => {
-          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-          return [...document.querySelectorAll(".mat-vorschlag-card")].map((c) => n(c.innerText).slice(0, 300));
-        });
-        o.mesure(`geste:${g7.id}:vorschlaege`, vorschlaege);
-        const idxNach = vorschlaege.findIndex((v) => /Nachbestellen/i.test(v));
-        let nachbestellung = null;
-        if (idxNach >= 0) {
-          const av = vorschlaege[idxNach];
-          const clic = await page.evaluate((i) => {
-            const c = [...document.querySelectorAll(".mat-vorschlag-card")][i];
-            const b = c && [...c.querySelectorAll("button")].find((x) => /Übernehmen|Prozess öffnen/i.test(x.innerText || ""));
-            if (!b || b.disabled) return false; b.click(); return true;
-          }, idxNach);
-          await warten(1200);
-          const apres = await page.evaluate(() => {
+        if (!(await jour(page, o, "2026-09-28T18:00:00+02:00"))) { gesteErgebnis(o, g7, "BLOCKED", null, "écran Material-QR non repris au 28.09"); }
+        else {
+          await tabKlick(page, "Vorschläge");
+          await warten(2000);
+          const vorschlaege = await page.evaluate(() => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            return (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 300);
+            return [...document.querySelectorAll(".mat-vorschlag-card")].map((c) => n(c.innerText).slice(0, 300));
           });
-          nachbestellung = { avant: av, clic, apres_extrait: apres };
-        }
-        o.mesure(`geste:${g7.id}:nachbestellung`, nachbestellung);
+          o.mesure(`geste:${g7.id}:vorschlaege`, { onglets: await onglets(page), liste: vorschlaege });
+          const idxNach = vorschlaege.findIndex((v) => /Nachbestellen|nachbestellen/i.test(v));
+          let nachbestellung = null;
+          if (idxNach >= 0) {
+            const av = vorschlaege[idxNach];
+            const clic = await page.evaluate((i) => {
+              const c = [...document.querySelectorAll(".mat-vorschlag-card")][i];
+              const b = c && [...c.querySelectorAll("button")].find((x) => /Übernehmen|Prozess öffnen|Nachbestellen/i.test(x.innerText || ""));
+              if (!b || b.disabled) return false; b.scrollIntoView({ block: "center" }); b.click(); return true;
+            }, idxNach);
+            await warten(2000);
+            nachbestellung = { avant: av, clic, toast: await toasts(page),
+              modal: await page.evaluate(() => { const m = document.querySelector(".modal-bg .modal"); return m ? (m.innerText || "").replace(/\s+/g, " ").trim().slice(0, 400) : null; }) };
+            await modalFermer(page);
+          }
+          o.mesure(`geste:${g7.id}:nachbestellung`, nachbestellung);
 
-        // Aushang : le rôle material a-t-il seulement la porte du Schwarzes
-        // Brett dans son menu ? (src/lib/roles.js VUES.material : pas
-        // d'entrée « anschlaege » — vérifié dans le code avant de jouer.)
-        const navAushang = await naviZu(page, o, "KOMMUNIKATION", "Schwarzes Brett");
-        o.mesure(`geste:${g7.id}:aushang_nav`, navAushang);
-        // On revient sur Material-QR pour ne pas fausser un geste suivant.
-        await naviZu(page, o, "PLANUNG", "Material-QR");
-        await warten(900);
+          // Aushang : le rôle material a-t-il seulement la porte du Schwarzes
+          // Brett dans son menu ? (src/lib/roles.js VUES.material : pas
+          // d'entrée « anschlaege » — vérifié dans le code avant de jouer.)
+          const navAushang = await naviZu(page, o, "KOMMUNIKATION", "Schwarzes Brett");
+          o.mesure(`geste:${g7.id}:aushang_nav`, navAushang);
+          await naviZu(page, o, "PLANUNG", "Material-QR");
+          await warten(1200);
 
-        const lu = { vorschlaege: vorschlaege.slice(0, 5), nachbestellung, aushang_nav: navAushang };
-        if (idxNach < 0) {
-          gesteErgebnis(o, g7, "BLOCKED", lu, "aucun Vorschlag « Nachbestellen » n'est ouvert au 28.09 — rien à traiter");
-        } else if (navAushang.ok) {
-          gesteErgebnis(o, g7, "PASS", lu, "Vorschlag nachbestellen traité, ET l'Aushang (Schwarzes Brett) est bien atteint depuis le profil material — à noter, cela contredit la matrice des droits lue dans le code (VUES.material sans « anschlaege »)");
-        } else {
-          gesteErgebnis(o, g7, "BLOCKED", lu, `Vorschlag nachbestellen ${nachbestellung ? "traité (" + JSON.stringify(nachbestellung.clic) + ")" : "absent"} — mais l'Aushang (Schwarzes Brett) n'est pas accessible au profil material (${navAushang.grund || navAushang.aktiv}), conforme à la matrice des droits (VUES.material n'y donne pas accès) : ce n'est pas un défaut, la porte n'existe simplement pas pour ce rôle`);
+          const lu = { vorschlaege: vorschlaege.slice(0, 6), nachbestellung, aushang_nav: navAushang };
+          if (idxNach >= 0 && navAushang.ok) {
+            gesteErgebnis(o, g7, "PASS", lu, "");
+          } else if (idxNach < 0) {
+            gesteErgebnis(o, g7, "BLOCKED", lu, `aucun Vorschlag « Nachbestellen » n'est ouvert au 28.09 (${vorschlaege.length} Vorschlag(s) en tout) : rien à traiter ; et l'Aushang (Schwarzes Brett) n'est pas au menu du profil material (${navAushang.grund || navAushang.aktiv}), conforme à la matrice des droits — la porte n'existe pas pour ce rôle, ce n'est pas un défaut`);
+          } else {
+            gesteErgebnis(o, g7, "BLOCKED", lu, `Vorschlag « Nachbestellen » traité (clic ${nachbestellung && nachbestellung.clic}) — mais l'Aushang (Schwarzes Brett) n'est pas accessible au profil material (${navAushang.grund || navAushang.aktiv}), conforme à la matrice des droits : la porte n'existe pas pour ce rôle`);
+          }
         }
       } catch (e) { gesteErgebnis(o, g7, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
@@ -166,82 +189,103 @@ export const probe = {
     //  GESTE (2026-09-30|material|2) — Verlust Werkzeugkoffer (B06),
     //  Funkgeräte (B04) ; Schaden ATWS-Set (B03) ; double scan < 10 s ;
     //  code inconnu ; caméra indisponible.
+    //
+    //  Les trois premiers faits se RELISENT au Journal (familles déjà jouées,
+    //  voir l'en-tête) ; les trois cas limites du scan se jouent par la porte
+    //  du scanner et sa saisie manuelle (MaterialScan.jsx l.78 `manuell`).
     // ============================================================
     const g9 = parId["2026-09-30|material|2"];
     if (g9) {
       try {
-        await uhr(page, "2026-09-30T18:00:00+02:00");
-        await tabKlick(page, "Journal");
-        await warten(1200);
-
-        const chercherEtAgir = async (artikelMot, bsMot, art) => {
-          const cible = await page.evaluate(({ artikelMot, bsMot }) => {
+        if (!(await jour(page, o, "2026-09-30T18:00:00+02:00"))) { gesteErgebnis(o, g9, "BLOCKED", null, "écran Material-QR non repris au 30.09"); }
+        else {
+          await tabKlick(page, "Journal");
+          await warten(2200);
+          o.mesure(`geste:${g9.id}:onglets`, await onglets(page));
+          const journal = await page.evaluate(() => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            const zeilen = [...document.querySelectorAll("table.mv-journal tbody tr")];
-            const idx = zeilen.findIndex((tr) => {
-              const t = n(tr.innerText);
-              return t.includes(artikelMot) && t.includes(bsMot) && /➡/.test(t) && !/storniert/.test(t) && !/fehlgeschlagen/.test(t);
-            });
-            return idx >= 0 ? { idx, texte: n(zeilen[idx].innerText).slice(0, 250) } : null;
-          }, { artikelMot, bsMot });
-          if (!cible) return { trouve: false };
-          const boutonMot = art === "verlust" ? "Verlust" : "Schaden";
-          const ouvert = await page.evaluate(({ idx, boutonMot }) => {
-            const zeilen = [...document.querySelectorAll("table.mv-journal tbody tr")];
-            const tr = zeilen[idx];
-            const b = tr && [...tr.querySelectorAll("button")].find((x) => new RegExp(boutonMot, "i").test(x.innerText || ""));
-            if (!b) return false; b.click(); return true;
-          }, { idx: cible.idx, boutonMot });
-          if (!ouvert) return { trouve: true, cible, ouvert: false };
-          await warten(1000);
-          const etatModal = await page.evaluate(() => {
-            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            const modal = document.querySelector(".modal-bg .modal");
-            const toastEl = document.querySelector(".toast, .toasts, [class*=toast]");
-            return { modalPresent: !!modal, modalTexte: modal ? n(modal.innerText).slice(0, 300) : null, toastTexte: toastEl ? n(toastEl.innerText).slice(0, 200) : null };
+            return [...document.querySelectorAll("table.mv-journal tbody tr")].map((tr) => n(tr.innerText).slice(0, 220));
           });
-          if (!etatModal.modalPresent) return { trouve: true, cible, ouvert: true, pasDeModal: true, etatModal };
-          const menge = await feld(page, "Menge", "1").catch(() => false);
-          await warten(200);
-          const weiter1 = await klick(page, "Weiter");
-          await warten(500);
-          const motif = art === "verlust"
-            ? await feld(page, "Grund des Verlusts", `VT2609 — ${artikelMot} introuvable sur ${bsMot}`).catch(() => false)
-            : await feld(page, "Beschreibung des Schadens", `VT2609 — ${artikelMot} détruit sur ${bsMot}`).catch(() => false);
-          await warten(200);
-          const weiter2 = await klick(page, "Weiter");
-          await warten(500);
-          const buchen = await klick(page, art === "verlust" ? "Verlust buchen" : "Schaden buchen");
-          await warten(1500);
-          await modalFermer(page);
-          await warten(400);
-          return { trouve: true, cible, ouvert, menge, weiter1, motif, weiter2, buchen };
-        };
+          // 11.09.2026 (F4) — LE MOT « VERLUST » EST AUSSI SUR UN BOUTON. Chaque
+          // ligne d'Ausgabe du Journal porte ses actions en toutes lettres
+          // (« ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑 ») : chercher « Verlust »
+          // dans la ligne attrapait l'AUSGABE du Werkzeugkoffer et la faisait
+          // passer pour sa perte. Un état se lit dans son mot d'état (« verloren »,
+          // « defekt »), jamais dans un bouton qui le propose (leçon du faux vert
+          // du pictogramme, 11.09).
+          const lire = (mots) => journal.find((l) => mots.every((m) => l.includes(m))) || null;
+          const faits = {
+            verlust_werkzeugkoffer_b06: lire(["Werkzeugkoffer", "B06", "verloren"]),
+            verlust_funkgeraet_b04: lire(["Funkgerät", "B04", "verloren"]),
+            schaden_atws_b03: lire(["ATWS", "B03", "defekt"]),
+          };
+          o.mesure(`geste:${g9.id}:journal`, { zeilen: journal.length, faits });
 
-        const wk = await chercherEtAgir("Werkzeugkoffer", "B06", "verlust");
-        const fk = await chercherEtAgir("Funkgerät", "B04", "verlust");
-        const atws = await chercherEtAgir("ATWS", "B03", "schaden");
-        o.mesure(`geste:${g9.id}:actions`, { wk, fk, atws });
+          // Les trois cas limites du scan, par la porte du scanner.
+          const scanOuvrir = async () => {
+            const ok = await page.evaluate(() => {
+              const b = [...document.querySelectorAll("button")].find((x) => /scannen|Scan/i.test(x.innerText || "") && !x.disabled);
+              if (!b) return false; b.scrollIntoView({ block: "center" }); b.click(); return true;
+            });
+            await warten(1500);
+            return ok && await page.evaluate(() => !!document.querySelector(".modal-bg .modal"));
+          };
+          const scanTippen = async (code) => page.evaluate((c) => {
+            const el = document.querySelector(".modal-bg .modal input.inp");
+            if (!el) return false;
+            const st = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+            el.focus(); st.call(el, c);
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            const b = [...document.querySelectorAll(".modal-bg .modal button")].find((x) => /Öffnen/i.test(x.innerText || "") && !x.disabled);
+            if (!b) return "bouton Öffnen désactivé";
+            b.click(); return true;
+          }, code);
 
-        const journalApres = await page.evaluate(() => {
-          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-          return [...document.querySelectorAll("table.mv-journal tbody tr")].slice(0, 12).map((tr) => n(tr.innerText).slice(0, 200));
-        });
-        o.mesure(`geste:${g9.id}:journal_apres`, journalApres);
+          const scan = { ouvert: await scanOuvrir() };
+          if (scan.ouvert) {
+            scan.kamera_knopf = await page.evaluate(() => {
+              const b = [...document.querySelectorAll(".modal-bg .modal button")].find((x) => /Kamera-Scanner/i.test(x.innerText || ""));
+              return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;
+            });
+            scan.barcode_detector = await page.evaluate(() => typeof window.BarcodeDetector !== "undefined");
+            // ① code inconnu
+            scan.code_inconnu_saisi = await scanTippen("M-ZZZZZZ");
+            await warten(2000);
+            scan.code_inconnu_toast = await toasts(page);
+            // ② caméra indisponible : le bouton n'existe que si le navigateur
+            //    sait lire un QR ; sinon l'écran ne propose QUE la saisie.
+            if (scan.kamera_knopf) {
+              await page.evaluate(() => { const b = [...document.querySelectorAll(".modal-bg .modal button")].find((x) => /Kamera-Scanner/i.test(x.innerText || "")); if (b) b.click(); });
+              await warten(3000);
+              scan.kamera_toast = await toasts(page);
+            }
+            await modalFermer(page);
+            await warten(800);
+          }
+          o.mesure(`geste:${g9.id}:scan`, scan);
 
-        const posOk = (r) => r && r.trouve && r.ouvert && r.buchen;
-        const nOk = [wk, fk, atws].filter(posOk).length;
-        const lu = { werkzeugkoffer_b06: wk, funkgeraete_b04: fk, atws_b03: atws, journal_apres: journalApres.slice(0, 6) };
-        if (nOk === 3) {
-          gesteErgebnis(o, g9, "PASS", lu, "double scan / code inconnu / caméra indisponible non rejoués (nécessitent une caméra réelle ou simulée, hors de ce lauf)");
-        } else {
-          const manque = [];
-          if (!posOk(wk)) manque.push(`Werkzeugkoffer/B06 (${wk.trouve ? (wk.ouvert ? "buchen a échoué" : "bouton Verlust indisponible") : "aucune Ausgabe ouverte trouvée"})`);
-          if (!posOk(fk)) manque.push(`Funkgeräte/B04 (${fk.trouve ? (fk.ouvert ? "buchen a échoué" : "bouton Verlust indisponible") : "aucune Ausgabe ouverte trouvée"})`);
-          if (!posOk(atws)) manque.push(`ATWS-Set/B03 (${atws.trouve ? (atws.ouvert ? "buchen a échoué" : "bouton Schaden indisponible") : "aucune Ausgabe ouverte trouvée"})`);
-          gesteErgebnis(o, g9, "BLOCKED", lu, `${nOk}/3 postes (Verlust/Schaden) posés et relus — manque : ${manque.join(" ; ")}. double scan / code inconnu / caméra indisponible nécessitent une caméra réelle ou simulée, non rejoués`);
+          const nFaits = Object.values(faits).filter(Boolean).length;
+          const codeInconnuOk = !!(scan.code_inconnu_toast || []).some((t) => /Kein Artikel zu diesem Code/i.test(t));
+          const kameraOk = !!(scan.kamera_toast || []).some((t) => /Kamera nicht verfügbar/i.test(t));
+          const lu = { faits, scan: { ouvert: scan.ouvert, barcode_detector: scan.barcode_detector, kamera_knopf: scan.kamera_knopf, code_inconnu: scan.code_inconnu_toast, kamera: scan.kamera_toast }, code_inconnu_lu: codeInconnuOk, kamera_lue: kameraOk };
+          if (nFaits === 3 && codeInconnuOk && kameraOk) {
+            gesteErgebnis(o, g9, "PASS", lu, "");
+          } else {
+            const manque = [];
+            if (!faits.verlust_werkzeugkoffer_b06) manque.push("le Verlust du Werkzeugkoffer sur B06 ne se relit pas au Journal (son geste de famille mat-verlust est FAIL au registre du 30.09, même motif)");
+            if (!faits.verlust_funkgeraet_b04) manque.push("le Verlust des Funkgeräte sur B04 ne se relit pas au Journal");
+            if (!faits.schaden_atws_b03) manque.push("le Schaden de l'ATWS-Set sur B03 ne se relit pas au Journal");
+            if (!codeInconnuOk) manque.push(`le refus d'un code inconnu ne se relit pas (${JSON.stringify(scan.code_inconnu_toast || null)})`);
+            if (!kameraOk) manque.push(scan.barcode_detector
+              ? "le message « Kamera nicht verfügbar » ne s'affiche pas"
+              : "le navigateur du lanceur n'a pas de lecteur de QR (window.BarcodeDetector absent) : l'écran ne rend alors AUCUN bouton de caméra, donc jamais le message « Kamera nicht verfügbar » — ce cas limite demande un navigateur qui sait lire un QR sans caméra branchée");
+            manque.push("le double scan en moins de 10 s n'est pas jouable par la saisie manuelle : la garde vit dans une ref du composant du scanner (MaterialScan.jsx l.28, fenêtre de 5 s et non 10 s) et le premier code reconnu FERME la fenêtre (onErkannt → setScan(false)) ; la ref meurt avec elle, et le second code repart de zéro. Il faut deux images d'une vraie caméra");
+            gesteErgebnis(o, g9, "BLOCKED", lu, `${nFaits}/3 faits du Drehbuch relus au Journal (aucun n'est reposé : ce sont des gestes de famille, les reposer compterait deux fois la perte). Manque : ${manque.join(" ; ")}`);
+          }
         }
       } catch (e) { gesteErgebnis(o, g9, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
+
+    o.mesure("schreibungen_am_ende", await schreibungenAbwarten(page, 90));
   },
 };

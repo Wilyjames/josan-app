@@ -28,6 +28,65 @@ export const probe = {
     await warten(1200);
 
     // ============================================================
+    //  LECTURE SEULE (2026-09-30|unterkunft|0#problem-gelesen) — la dernière
+    //  clause de la phrase du 30.09 : « Problem Mitarbeiter ». L'homme M13 a
+    //  signalé son problème depuis SON écran (geste libre du 29.09, accusé lu
+    //  après 44 s) ; `unterkunftProblemMelden` (repository l.1479) l'envoie en
+    //  notification à dispo:unterkunft, dispo:verwaltung et dispo:einsatzleiter.
+    //  On relit donc ici la CLOCHE du gestionnaire, sans rien poser : c'est le
+    //  seul endroit où ce fait arrive chez lui. Le rejeu du lauf avait rendu
+    //  « bouton .nbell absent » : on mesure d'abord si la cloche est là.
+    // ============================================================
+    const gp = parId["2026-09-30|unterkunft|0#problem-gelesen"];
+    if (gp) {
+      try {
+        await uhr(page, "2026-09-30T09:00:00+02:00");
+        await warten(800);
+        const cloche = await page.evaluate(() => {
+          const n = (x) => (x || "").replace(/\s+/g, " ").trim();
+          const b = document.querySelector(".nbell");
+          return { presente: !!b, badge: n((document.querySelector(".nbell-badge") || {}).textContent) || null,
+            entete: n((document.querySelector("header") || {}).innerText).slice(0, 120) };
+        });
+        let panneau = null, lignes = [], trouve = null;
+        if (cloche.presente) {
+          await page.evaluate(() => { const b = document.querySelector(".nbell"); b && b.click(); });
+          await warten(1200);
+          panneau = await page.evaluate(() => !!document.querySelector(".nbell-panel"));
+          lignes = await page.evaluate(() => {
+            const n = (x) => (x || "").replace(/\s+/g, " ").trim();
+            const p = document.querySelector(".nbell-panel");
+            if (!p) return [];
+            // La ligne d'un avis est `.nc-item` (NotificationCenter l.196) ;
+            // les sélecteurs génériques (li, .kf-item) n'attrapent rien ici.
+            return [...p.querySelectorAll(".nc-item")].map((e) => n(e.innerText).slice(0, 220)).filter(Boolean).slice(0, 40);
+          });
+          trouve = lignes.find((l) => /Unterkunft-Problem/i.test(l)) || null;
+          // Le panneau ne rend qu'une page d'avis : on cherche AUSSI, dans son
+          // texte entier, le signalement que M13 vient de poser (geste libre du
+          // 29.09), pour savoir si le fait de CE jeu est arrivé, et pas
+          // seulement un signalement plus ancien d'un autre homme.
+          const m13 = await page.evaluate(() => {
+            const p = document.querySelector(".nbell-panel");
+            const t = p ? (p.innerText || "").replace(/\s+/g, " ") : "";
+            return { m13_dans_le_panneau: /M13/.test(t), texte_du_13: /Heizung in der Unterkunft seit gestern kalt/i.test(t), longueur: t.length };
+          });
+          lignes = lignes.concat([`[recherche] M13 présent=${m13.m13_dans_le_panneau} texte du 29.09 présent=${m13.texte_du_13}`]);
+          await page.evaluate(() => { const b = document.querySelector(".nbell"); b && b.click(); });
+          await warten(400);
+        }
+        const lu = { cloche, panneau, lignes_du_panneau: lignes.slice(0, 24), ligne_trouvee: trouve };
+        if (!cloche.presente) {
+          gesteErgebnis(o, gp, "BLOCKED", lu, "la cloche (.nbell) ne se rend pas sur l'écran du gestionnaire de logements : le problème signalé par l'homme n'a aucune porte de lecture ici");
+        } else if (!trouve) {
+          gesteErgebnis(o, gp, "FAIL", lu, `la cloche s'ouvre (${lignes.length} ligne(s)) mais aucune ne porte « Unterkunft-Problem », alors que M13 a signalé son problème et que l'app lui a répondu « informiert: Unterkunft, Verwaltung, Einsatzleitung »`);
+        } else {
+          gesteErgebnis(o, gp, "PASS", lu);
+        }
+      } catch (e) { gesteErgebnis(o, gp, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
     //  GESTE (2026-09-30|unterkunft|0) — Konflikt de Belegung, Auszug,
     //  Auszug zurücknehmen ; Problem Mitarbeiter.
     // ============================================================

@@ -6,7 +6,7 @@
 //                 Fahrzeug, Material über geplant…) → GF.
 //  Rezept "manuell" (REZEPTE.md §8) : jouée à la main, pas une famille câblée.
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
@@ -116,6 +116,11 @@ async function gesteSoll(page, o, g) {
       await warten(700);
       const ok = await neuesProjektAnlegen(page, b);
       if (ok && !crees.includes(b.key)) crees.push(b.key);
+      // 11.09.2026 (F4) — ON ATTEND QUE L'ÉCRITURE SOIT PARTIE AVANT LE PROJET
+      // SUIVANT (§7.16). Sans cela, cinq Maßnahmen sur sept arrivaient au
+      // serveur et la recette concluait « 5/7 » : c'était le rythme de la
+      // sonde, pas un refus de l'application.
+      await schreibungenAbwarten(page, 60);
       await warten(900);
     }
     await retourListe(page);

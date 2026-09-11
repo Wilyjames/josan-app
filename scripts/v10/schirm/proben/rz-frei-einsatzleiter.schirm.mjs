@@ -16,6 +16,29 @@ import { naviZu } from "./_a9-navi.mjs";
 
 const NAME = Object.fromEntries((DATENSATZ.mitarbeiter || []).map((m) => [m.id, m.name]));
 
+// 11.09.2026 — UNE ERSATZPLANUNG NE RESTE JAMAIS DANS LE MONDE. Le sol du
+// Drehbuch nomme qui travaille chaque jour ; poser un homme de plus dans un
+// Kasten cree de l'argent que l'oracle n'attend pas (meme faute que l'Ausfall
+// de M13, REZEPTE §7.10, en sens inverse). La recette prouve donc la PORTE
+// (le « ＋ einplanen » de l'assistant pose bien une ligne neuve, relue), puis
+// la REPREND aussitot par le « × » de la ligne (App.jsx l.6369, `.edp-del`
+// qui appelle delP) et relit que le Kasten retrouve son compte du sol.
+async function teamZeileEntfernen(page, nomContient) {
+  return page.evaluate((nom) => {
+    const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+    const lignes = [...document.querySelectorAll("#k2-detail table.k2-team:not(.k2-mat) tbody tr")];
+    const cible = lignes.find((tr) => {
+      const inp = [...tr.querySelectorAll("input.k2-in.cell")];
+      return inp.some((e) => n(e.value).includes(nom));
+    });
+    if (!cible) return { ok: false, grund: `aucune ligne d'équipe ne porte « ${nom} »`, lignes: lignes.length };
+    const b = cible.querySelector("button.edp-del");
+    if (!b) return { ok: false, grund: "la ligne n'offre pas le « × » (.edp-del)", lignes: lignes.length };
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { ok: true, lignes_avant: lignes.length };
+  }, nomContient);
+}
+
 export const probe = {
   nom: "rz-frei-einsatzleiter",
   braucht: "sitzung",
@@ -62,10 +85,30 @@ export const probe = {
           const navB = await naviZu(page, o, "KOMMUNIKATION", "Bestätigungen");
           await warten(1200);
           const board = navB.ok ? await texte(page) : "";
-          const aErinnerBtn = navB.ok ? await page.evaluate(() => {
+          // Le Reminder que la phrase nomme : le bouton du Board. On compte
+          // d'abord les lignes EN ATTENTE — sans cible, un Reminder n'est pas
+          // un geste, c'est un bouton absent (même lecture qu'au 27.09).
+          const boardEtat = navB.ok ? await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const rows = [...document.querySelectorAll(".ub-row")].map((r) => n(r.innerText).slice(0, 140));
             const b = [...document.querySelectorAll("button")].find((x) => /Alle erinnern/i.test(x.innerText || ""));
-            return b ? (b.innerText || "").trim() : null;
-          }) : null;
+            return { wartend: rows.length, lignes: rows.slice(0, 12), bouton: b ? n(b.innerText) : null };
+          }) : { wartend: 0, lignes: [], bouton: null };
+          const aErinnerBtn = boardEtat.bouton;
+          // Le Reminder est POSÉ quand il a une cible : clic, puis la boîte
+          // « Unbestätigte erinnern ? » confirmée, puis la trace relue.
+          let rappel = null;
+          if (navB.ok && boardEtat.wartend > 0 && aErinnerBtn) {
+            await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => /Alle erinnern/i.test(x.innerText || "")); b && b.click(); });
+            await warten(800);
+            const confirme = await page.evaluate(() => {
+              const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
+              if (!b) return false; b.click(); return true;
+            });
+            await warten(1500);
+            const trace = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/Erinnerung gesendet[^.]{0,40}/)?.[0] || null);
+            rappel = { confirme, trace };
+          }
           await page.screenshot({ path: "v10-rz-frei-el-24-bestaetigungen.jpeg" });
 
           const planLu = (cartes.karten || []).length > 0 && detail && detail.offen;
@@ -75,14 +118,20 @@ export const probe = {
             detail_ouvert: !!(detail && detail.offen), detail_uhrzeit: detail && detail.uhrzeit,
             chips_auto_material_vus: chipsAutoMaterial,
             bestaetigungen_ecran_atteint: navB.ok, bouton_alle_erinnern: aErinnerBtn,
+            board_wartend: boardEtat.wartend, board_lignes: boardEtat.lignes, reminder: rappel,
           };
+          const reminderPose = !!(rappel && rappel.confirme);
           if (!planLu) {
             gesteErgebnis(o, g1, "BLOCKED", lu, "aucun Kasten n'est encore posé sur la colonne du 24.09 — rien à relire");
           } else if (!navB.ok) {
             gesteErgebnis(o, g1, "BLOCKED", lu, `le plan se relit (Kasten ${detail.uhrzeit}) mais l'écran Bestätigungen n'est pas atteint : ${navB.grund}`);
+          } else if (boardEtat.wartend === 0) {
+            gesteErgebnis(o, g1, "BLOCKED", lu, `le plan des Leistungsabschnitte se relit bien (${(cartes.karten || []).length} Kasten au 24.09, détail ${detail.uhrzeit}${chipsAutoMaterial ? ", chips Auto/Matériel lus" : ""}) et le Board des Bestätigungen est atteint, mais il ne porte AUCUNE ligne en attente ce jour-là : le « Reminder » que la phrase nomme n'a pas de cible. La phrase nomme trois faits, le troisième n'est pas jouable (§8.4)`);
+          } else if (!reminderPose) {
+            gesteErgebnis(o, g1, "BLOCKED", lu, `le plan se relit et ${boardEtat.wartend} ligne(s) attendent, mais le Reminder n'a pas pu être confirmé (bouton « ${aErinnerBtn || "absent"} »)`);
           } else {
             gesteErgebnis(o, g1, "PASS", lu,
-              chipsAutoMaterial ? "" : "note : aucun chip Auto/Matériel visible sur ce Kasten précis (équipe encore incomplète), le Board Bestätigungen et son Reminder sont bien atteints");
+              chipsAutoMaterial ? "" : "note : aucun chip Auto/Matériel visible sur ce Kasten précis (équipe encore incomplète)");
           }
         }
       } catch (e) { gesteErgebnis(o, g1, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
@@ -205,6 +254,31 @@ export const probe = {
         } else {
           const d = tagIndex("2026-10-01");
           const cartes = await kartenLesen(page, d);
+          // REPRISE D'UN JEU ANTERIEUR (11.09, 17 h 30) : un premier jeu de
+          // cette recette avait pose M06 dans le Kasten « VT2609-B05
+          // Darmstadt » du 01.10 sans jamais le reprendre, alors que le sol
+          // n'y plante que M01 et M02. On l'enleve avant toute mesure.
+          let repriseAncienne = null;
+          {
+            const iB05 = (cartes.karten || []).findIndex((k) => String(k.titel || "").includes("B05"));
+            if (iB05 >= 0) {
+              await karteOeffnen(page, d, iB05);
+              await warten(1000);
+              const av = await kastenLesen(page);
+              const surnumeraire = (av.zeilen || []).find((z) => /M06/.test(String(z.gemeldet || "")));
+              if (surnumeraire) {
+                const r = await teamZeileEntfernen(page, "M06");
+                await warten(1500);
+                const ap = await kastenLesen(page);
+                repriseAncienne = { kasten: (cartes.karten[iB05] || {}).titel, retire: r, lignes_avant: (av.zeilen || []).length, lignes_apres: (ap.zeilen || []).length };
+              } else {
+                repriseAncienne = { kasten: (cartes.karten[iB05] || {}).titel, rien_a_reprendre: true, lignes: (av.zeilen || []).length };
+              }
+              await kastenSchliessen(page);
+              await warten(400);
+            }
+          }
+          o.mesure(`geste:${g3.id}:reprise_jeu_anterieur`, repriseAncienne);
           // On balaie PLUSIEURS Kasten du jour (chaque poste peut avoir sa
           // propre porte, un lock personne — Krank/Schulung/Dokument — vaut
           // pour tous les postes, mais autant élargir l'échantillon).
@@ -276,7 +350,20 @@ export const probe = {
               });
               await warten(1500);
               const apres = await kastenLesen(page);
-              ersatz = { kasten: e.titel, candidat: dispo, rouvertAssist, clique, lignes_avant: (avant.zeilen || []).length, lignes_apres: (apres.zeilen || []).length, derniere_ligne: (apres.zeilen || [])[(apres.zeilen || []).length - 1] };
+              // La reprise, dans la MEME ouverture du Kasten : on retire la
+              // ligne qu'on vient de poser, et on relit le compte du sol.
+              const nomCandidat = String(dispo || "").split(" ⓘ")[0].trim();
+              const reprise = await teamZeileEntfernen(page, nomCandidat.split(" ")[0] || "M");
+              await warten(1500);
+              const nachher = await kastenLesen(page);
+              ersatz = {
+                kasten: e.titel, candidat: dispo, rouvertAssist, clique,
+                lignes_avant: (avant.zeilen || []).length,
+                lignes_apres: (apres.zeilen || []).length,
+                derniere_ligne: (apres.zeilen || [])[(apres.zeilen || []).length - 1],
+                reprise, lignes_apres_reprise: (nachher.zeilen || []).length,
+                monde_intact: (nachher.zeilen || []).length === (avant.zeilen || []).length,
+              };
               await kastenSchliessen(page);
               await warten(400);
               break;
@@ -291,8 +378,8 @@ export const probe = {
           const vus = perturbes.filter((c) => tousPills.some((t) => t.startsWith(c)));
           const detailVus = perturbes.map((c) => ({ code: c, pastille: tousPills.find((t) => t.startsWith(c)) || null }));
           const atteint = essais.some((e) => e.ouvertAssist);
-          const ersatzOk = !!(ersatz && ersatz.clique && ersatz.lignes_apres > ersatz.lignes_avant);
-          const lu = { cartes_du_jour: (cartes.karten || []).length, essais_kasten: essais.length, detailVus, tousPills: [...new Set(tousPills)].slice(0, 40), nuit_m03_m14: nuit, ersatzplanung: ersatz };
+          const ersatzOk = !!(ersatz && ersatz.clique && ersatz.lignes_apres > ersatz.lignes_avant && ersatz.monde_intact);
+          const lu = { cartes_du_jour: (cartes.karten || []).length, essais_kasten: essais.length, detailVus, tousPills: [...new Set(tousPills)].slice(0, 40), nuit_m03_m14: nuit, ersatzplanung: ersatz, reprise_jeu_anterieur: repriseAncienne };
           if (!(cartes.karten || []).length) {
             gesteErgebnis(o, g3, "BLOCKED", lu, "aucun Kasten posé sur la colonne du 01.10 — le panneau Assistent n'a rien à évaluer");
           } else if (!atteint) {
@@ -300,7 +387,7 @@ export const probe = {
           } else if (vus.length === 0) {
             gesteErgebnis(o, g3, "BLOCKED", lu, `le panneau Assistent s'ouvre mais aucun des six perturbés (${perturbes.join(", ")}) ne se lit gesperrt/nicht verfügbar sur les ${essais.length} Kasten essayés`);
           } else if (vus.length < perturbes.length) {
-            gesteErgebnis(o, g3, "BLOCKED", lu, `seuls ${vus.length}/6 perturbés se lisent gesperrt/nicht verfügbar sur le 01.10 (${vus.join(", ")}) ; les autres (${perturbes.filter((c) => !vus.includes(c)).join(", ")}) apparaissent « B » (Büro) ce jour-là dans le sol du monde, pas en incapacité de planification — le texte du Drehbuch semble regrouper des perturbations de plusieurs jours sous cette seule ligne du 01.10, ce que je ne force pas. Vérifiés en revanche : la nuit de M03/M14 (${nuit.length} Kasten trouvés) et l'Ersatzplanung (${ersatzOk ? "posée et relue" : "non concluante"})`);
+            gesteErgebnis(o, g3, "BLOCKED", lu, `seuls ${vus.length}/6 perturbés se lisent gesperrt/nicht verfügbar sur le 01.10 (${vus.join(", ")}) ; les autres (${perturbes.filter((c) => !vus.includes(c)).join(", ")}) apparaissent « B » (Büro) ce jour-là dans le sol du monde, pas en incapacité de planification — le texte du Drehbuch semble regrouper des perturbations de plusieurs jours sous cette seule ligne du 01.10, ce que je ne force pas. Vérifiés en revanche : la nuit de M03/M14 (${nuit.length} Kasten trouvés) et l'Ersatzplanung (${ersatzOk ? "posée, relue, puis REPRISE pour que le sol du monde reste intact" : "non concluante"})`);
           } else {
             gesteErgebnis(o, g3, "PASS", lu, "les six perturbés se lisent bien exclus/indisponibles dans le panneau Assistent");
           }
@@ -342,92 +429,52 @@ export const probe = {
             return { total: items.length, extrait: items.slice(0, 30) };
           });
           o.mesure(`geste:${g4.id}:etat`, etat);
-          // M13 : marquer « Nicht durchgeführt » avec motif krank, si sa carte du 03.10 est encore ouverte.
+          // 11.09.2026, DECISION DU PUPITRE (REZEPTE.md §7.10) — LE MONDE FAIT
+          // FOI SUR LA PROSE. La phrase du Drehbuch nomme « Ausfall (M13,
+          // Klarung AH) », mais le sol du monde FAIT TRAVAILLER M13 ce jour la
+          // (Schicht « 250 BE », 06:00-18:00, cas FEIERTAG vers FZ), et
+          // l'oracle compte sa majoration de 577,50 EUR. Un premier jeu de
+          // cette recette a pose l'Ausfall et detruit 1 039,50 EUR a
+          // Saarbrucken. Ce bloc ne pose donc PLUS RIEN : il lit la carte de
+          // M13 au 03.10, compte les hommes au travail, et rend BLOCKED avec
+          // le motif. Le pupitre tranche.
           const m13 = NAME.m13 || "M13";
           const carteM13 = await page.evaluate((nom) => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
             const items = [...document.querySelectorAll(".kf-item")];
             const idx = items.findIndex((c) => n(c.innerText).includes(nom) && n(c.innerText).includes("03.10"));
-            return idx >= 0 ? { idx, texte: n(items[idx].innerText).slice(0, 300) } : null;
+            return idx >= 0 ? { idx, texte: n(items[idx].innerText).slice(0, 400) } : null;
           }, m13);
-          let ausfall = null;
-          if (carteM13) {
-            // Le bouton d'action « ✗ Nicht durchgeführt » est TOUJOURS offert
-            // tant que le statut n'est pas déjà nicht_durchgefuehrt (App.jsx) :
-            // sa présence ne prouve donc RIEN sur l'état actuel. Seul le bloc
-            // « ⛔ … » (rendu uniquement quand z.status==="nicht_durchgefuehrt")
-            // dit que le constat négatif est déjà posé.
-            const dejaFait = carteM13.texte.includes("⛔") || /war nicht dabei/i.test(carteM13.texte);
-            if (!dejaFait) {
-              const ouvert = await page.evaluate((idx) => {
-                const items = [...document.querySelectorAll(".kf-item")];
-                const c = items[idx]; if (!c) return false;
-                const b = [...c.querySelectorAll("button")].find((x) => /Nicht durchgeführt/i.test(x.innerText || ""));
-                if (!b) return false; b.click(); return true;
-              }, carteM13.idx);
-              await warten(500);
-              if (ouvert) {
-                await page.evaluate((idx) => {
-                  const items = [...document.querySelectorAll(".kf-item")];
-                  const c = items[idx];
-                  const sel = c.querySelector(".kf-lt-form select");
-                  if (!sel) return;
-                  const opt = [...sel.options].find((o) => o.value === "krank");
-                  if (!opt) return;
-                  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-                  setter.call(sel, "krank");
-                  sel.dispatchEvent(new Event("change", { bubbles: true }));
-                }, carteM13.idx);
-                await page.evaluate((idx) => {
-                  const items = [...document.querySelectorAll(".kf-item")];
-                  const c = items[idx];
-                  const ta = c.querySelector(".kf-lt-form textarea");
-                  if (!ta) return;
-                  const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-                  setter.call(ta, "Feiertag 03.10 — Klärung AH : krank gemeldet le matin même");
-                  ta.dispatchEvent(new Event("input", { bubbles: true }));
-                  ta.dispatchEvent(new Event("change", { bubbles: true }));
-                }, carteM13.idx);
-                await warten(400);
-                const sauve = await page.evaluate((idx) => {
-                  const items = [...document.querySelectorAll(".kf-item")];
-                  const c = items[idx];
-                  const b = [...c.querySelectorAll(".kf-lt-form button")].find((x) => /Speichern/i.test(x.innerText || ""));
-                  if (!b || b.disabled) return false; b.click(); return true;
-                }, carteM13.idx);
-                await warten(900);
-                // « Speichern » n'ouvre qu'une boîte « Bist du sicher ? »
-                // (gefahr:true, Bestaetigen.jsx) : le geste ne part vraiment
-                // qu'après ce second clic sur son bouton .btn-prim.
-                const confirme = await page.evaluate(() => {
-                  const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
-                  if (!b) return false; b.click(); return true;
-                });
-                await warten(2200);
-                const apres = await page.evaluate((nom) => {
-                  const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-                  const items = [...document.querySelectorAll(".kf-item")];
-                  const c = items.find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes("03.10"));
-                  return c ? n(c.innerText).slice(0, 400) : null;
-                }, m13);
-                ausfall = { deja: false, ouvert, sauve, confirme, apres };
-              } else {
-                ausfall = { deja: false, ouvert: false, grund: "bouton « Nicht durchgeführt » absent de la carte M13" };
-              }
-            } else {
-              ausfall = { deja: true, texte: carteM13.texte };
-            }
-          }
-          const lu = { etat, carteM13, ausfall };
-          const ausfallOk = ausfall && (ausfall.deja || (ausfall.sauve && ausfall.confirme && ausfall.apres
-            && (ausfall.apres.includes("⛔") || /war nicht dabei/i.test(ausfall.apres))));
-          if (!carteM13) {
-            gesteErgebnis(o, g4, "BLOCKED", lu, "aucune carte Durchführung ne porte M13 pour le 03.10 dans l'écran atteint (jour/semaine peut-être pas encore affiché sur cette carte)");
-          } else if (!ausfallOk) {
-            gesteErgebnis(o, g4, "BLOCKED", lu, `l'Ausfall de M13 n'a pas pu être posé/relu : ${JSON.stringify(ausfall).slice(0, 200)}`);
-          } else {
-            gesteErgebnis(o, g4, "PASS", lu, "note : « douze hommes au travail » est un décompte du monde (Drehbuch), non recompté ligne à ligne ici — l'Ausfall/Klärung de M13 est, lui, posé et relu");
-          }
+          // Les cartes du 03.10 : combien portent un constat positif, combien
+          // un Ausfall. Lecture seule, aucune ecriture.
+          // LE STATUT SE LIT DANS SA PASTILLE, JAMAIS DANS UN BOUTON (leçon du
+          // 11.09, « faux vert du pictogramme »). Les mots « ✓ Durchgeführt »
+          // et « ✗ Nicht durchgeführt » sont les DEUX BOUTONS d'action, offerts
+          // quel que soit l'état : compter le texte revient à compter les
+          // boutons. Le vrai statut est la CLASSE de la carte
+          // (DurchfuehrungBoard l.492 : `.kf-item.gruen` = durchgeführt,
+          // `.kf-item.rot` = nicht durchgeführt).
+          const journee = await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => n(c.innerText).includes("03.10"));
+            return {
+              cartes_du_0310: cartes.length,
+              durchgefuehrt: cartes.filter((c) => c.classList.contains("gruen")).length,
+              nicht_durchgefuehrt: cartes.filter((c) => c.classList.contains("rot")).length,
+              ohne_status: cartes.filter((c) => !c.classList.contains("gruen") && !c.classList.contains("rot")).length,
+              extrait: cartes.slice(0, 20).map((c) => n(c.innerText).slice(0, 160)),
+            };
+          });
+          await page.screenshot({ path: "v10-rz-frei-el-0310-feiertag.jpeg" });
+          const ausfallDejaPose = !!(carteM13 && (carteM13.texte.includes("⛔") || /war nicht dabei/i.test(carteM13.texte)));
+          const lu = {
+            etat_total: etat.total, journee, carte_m13: carteM13,
+            ausfall_deja_pose_par_un_jeu_precedent: ausfallDejaPose,
+            sol_du_monde: "Schicht M13 · VT2609-B04 Saarbrücken · 250 BE · 06:00-18:00 · FEIERTAG → FZ (Drehbuch, 2026-10-03)",
+          };
+          gesteErgebnis(o, g4, "BLOCKED", lu, ausfallDejaPose
+            ? "REZEPTE §7.10 : la prose demande un Ausfall de M13 que le sol du monde REFUSE (il travaille le 03.10, 250 BE, 06:00-18:00, majoration 577,50 € comptée par l'oracle). L'Ausfall posé par un jeu antérieur de cette recette se relit ENCORE à l'écran (« war nicht dabei ») : il faut le reprendre par un constat positif avant l'oracle, geste du pupitre. Rien n'a été posé par ce jeu-ci."
+            : "REZEPTE §7.10 : la prose demande un Ausfall de M13 que le sol du monde REFUSE (il travaille le 03.10, 250 BE, 06:00-18:00). Le geste est donc joué en lecture seule : la journée du Feiertag se relit à l'écran, aucun Ausfall n'est posé. Le pupitre tranche sur la clause « Ausfall (M13, Klärung AH) » du Drehbuch.");
         }
       } catch (e) { gesteErgebnis(o, g4, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }

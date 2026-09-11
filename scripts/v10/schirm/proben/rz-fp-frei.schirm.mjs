@@ -190,8 +190,17 @@ async function gestePanne(page, o, g) {
   if (!lu.werkstatt_gelesen) manque.push("l'état « Werkstatt » du véhicule");
   if (!lu.kosten_schaetzen_angeboten) manque.push("le bouton « 💶 Kosten schätzen »");
   if (!lu.rechnung_an_leitung_angeboten) manque.push("le bouton « ➡ Rechnung an die Leitung senden »");
+  // 11.09.2026 (F4) — CE QUI EST FAIT SE DIT AUSSI. L'état « Werkstatt » et sa
+  // note sont posés PAR CE GESTE et relus sur la carte du véhicule ; ce qui
+  // manque est nommé pièce par pièce. Et la carte de la Panne, elle, n'est pas
+  // à poser ici : elle appartient à la famille fp-ereignis du même jour (le
+  // Drehbuch la porte en geste séparé, 2200 € que l'oracle attend une seule
+  // fois) — la poser depuis le geste libre la compterait deux fois (§7.10).
+  const fait = [];
+  if (lu.werkstatt_gelesen) fait.push("l'état « Werkstatt » du Sprinter et sa note de réparation, posés et relus sur la carte du véhicule");
+  if (lu.karte_panne) fait.push("la carte de la Panne au journal des Ereignisse");
   return { statut: pass ? "PASS" : "BLOCKED", lu,
-    grund: pass ? "" : `l'écran n'offre pas : ${manque.join(" ; ")} — le cycle de la panne (gemeldet → geschaetzt → an_leitung) ne se rend que sur un Ereignis portant un « panneStatus », et seule la porte du Mitarbeiter (panneMelden) en pose un ; l'Ereignis saisi par le Fuhrpark (ereignisSpeichern) n'en a aucun` };
+    grund: pass ? "" : `posé et relu : ${fait.join(" ; ") || "rien"}. L'écran n'offre pas : ${manque.join(" ; ")}. Le cycle de la panne (gemeldet → geschaetzt → an_leitung) ne se rend que sur un Ereignis portant un « panneStatus », et seule la porte du Mitarbeiter (panneMelden) en pose un ; l'Ereignis saisi par le Fuhrpark (ereignisSpeichern) n'en a aucun. L'Ereignis « Panne » lui-même est le geste de la famille fp-ereignis du 29.09 (registre : sans verdict), il ne se repose pas ici sous peine de compter deux fois les 2 200 €` };
 }
 
 /** 01.10 — le TÜV du Kombi de Saarbrücken, le refus du Kraftstoff, la demande de véhicule. */
@@ -236,7 +245,9 @@ async function gesteTuevSb(page, o, g) {
   if (!lu.kraftstoff_im_menue) manque.push("l'écran Kraftstoff (hors du menu du profil fuhrpark : le refus nr 29 se lit sous le profil kraftstoff)");
   if (!lu.anfragen_offen) manque.push("une « Fahrzeug-Anfrage » ouverte à traiter (aucune n'a été posée : ce geste appartient au Mitarbeiter, App.jsx « 🙋 Fahrzeug anfragen »)");
   const pass = manque.length === 0;
-  return { statut: pass ? "PASS" : "BLOCKED", lu, grund: pass ? "" : `l'écran du Fuhrpark n'offre pas : ${manque.join(" ; ")}` };
+  const fait = [];
+  if (lu.tuev_sb) fait.push(`la ligne TÜV de ${KZ} au tableau « TÜV FÄLLIG / DEMNÄCHST », échue au jour même`);
+  return { statut: pass ? "PASS" : "BLOCKED", lu, grund: pass ? "" : `relu : ${fait.join(" ; ") || "rien"}. L'écran du Fuhrpark n'offre pas : ${manque.join(" ; ")}. Le refus nr 29 (« véhicule TÜV expiré ») est déjà PASS au registre du 01.10 par la famille ks-ablehnen, sous le profil kraftstoff : il est relu là-bas, il ne se repose pas ici` };
 }
 
 /** 05.10 — l'Ereignis « tuev » du Kombi de Kaiserslautern. */

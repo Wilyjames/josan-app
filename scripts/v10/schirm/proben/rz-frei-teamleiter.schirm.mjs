@@ -9,7 +9,7 @@
 //                 Erledigt → nouvelle Prüfung) ; Berichte archivés/restaurés/supprimés.
 //  Rezept "manuell" (REZEPTE.md §8).
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
@@ -109,15 +109,29 @@ async function carteContient(page, texteCarte, motif) {
  *  (rendu seulement formulaire fermé) reste introuvable pour tout essai
  *  suivant. Mesuré 11.09 : sans ce garde, un seul essai sur trois passait. */
 async function ouvrirAufgabeZuweisen(page) {
-  if (await page.evaluate(() => !!document.querySelector(".taa-form"))) {
+  // 11.09.2026 (F4) — LE FORMULAIRE SE REFERME QUAND SON ÉCRITURE EST PARTIE,
+  // PAS UNE DEMI-SECONDE APRÈS LE CLIC. `AufgabeFormular.save` attend
+  // `ko.todoSpeichern` avant d'appeler `onClose()`, et cette écriture met
+  // plusieurs secondes sur le staging (§7.14). Le bouton « ＋ Aufgabe
+  // zuweisen » n'est rendu QUE formulaire fermé (TeamleiterBereich.jsx l.795) :
+  // une attente fixe de 500 ms le déclarait « introuvable » et perdait deux
+  // assignations sur trois. On attend donc la FERMETURE, puis le BOUTON.
+  const formOuvert = () => page.evaluate(() => !!document.querySelector(".taa-form"));
+  if (await formOuvert()) {
     await klickTxt(page, "Abbrechen");
+    for (let i = 0; i < 40 && (await formOuvert()); i++) await warten(500);
+  }
+  for (let i = 0; i < 40; i++) {
+    if (await klickTxt(page, "Aufgabe zuweisen")) return true;
     await warten(500);
   }
-  let ouvert = await klickTxt(page, "Aufgabe zuweisen");
-  if (!ouvert) { await warten(800); ouvert = await klickTxt(page, "Aufgabe zuweisen"); }
-  return ouvert;
+  return false;
 }
-async function attendreCarte(page, texteCarte, motif, sekondes = 8) {
+async function attendreCarte(page, texteCarte, motif, sekondes = 40) {
+  // 11.09.2026 (F4) — le défaut par défaut était de six secondes ; une écriture
+  // de Koordination passe par le magasin PUIS le journal et met plus longtemps
+  // (§7.14). Quarante secondes par défaut, et les appels qui nommaient 6 ou 10
+  // secondes les gardent : ils savent ce qu'ils attendent.
   for (let i = 0; i < sekondes * 2; i++) {
     const r = await carteContient(page, texteCarte, motif);
     if (r) return true;
@@ -223,12 +237,15 @@ async function gesteZieleAufgaben(page, o, g) {
     await feldTxt(page, "Titel", titre);
     const sauve = await klickTxt(page, "Zuweisen");
     let relu = false, refermee = false;
-    for (let i = 0; i < 12; i++) {
+    // 60 s : l'écriture d'une Aufgabe passe par le magasin PUIS le journal
+    // (§7.14) ; la fiche ne se referme qu'après.
+    for (let i = 0; i < 120; i++) {
       await warten(500);
       refermee = !(await page.evaluate(() => !!document.querySelector(".taa-form")));
       relu = norm(await texte(page)).includes(titre);
       if (refermee && relu) break;
     }
+    await schreibungenAbwarten(page, 60);
     assignations.push({ role, ok: sauve && relu, sauve, relu, refermee });
   }
 
@@ -238,11 +255,19 @@ async function gesteZieleAufgaben(page, o, g) {
   await page.screenshot({ path: "v10-rz-frei-tl-alle-aufgaben.jpeg" });
 
   const nOk = assignations.filter((a) => a.ok).length;
-  const ok = nOk >= 2;
-  return gesteErgebnis(o, g, ok ? "PASS" : "FAIL", {
+  const forme = nOk >= 2;
+  // 11.09.2026 (F4) — §8.4 : la phrase nomme QUATRE choses (14 Aufgaben
+  // assignées, une System-Aufgabe, une Selbst-Aufgabe, une Organisation
+  // vorgeschlagen puis acceptée). Le formulaire d'assignation est prouvé sur un
+  // échantillon de trois Abteilungen distinctes ; les trois autres clauses ne
+  // sont pas des gestes du Teamleiter. Un vert partiel n'existe pas : BLOCKED,
+  // avec ce qui est posé et ce qui manque, nommés.
+  return gesteErgebnis(o, g, forme ? "BLOCKED" : "FAIL", {
     aufgaben_zugewiesen: assignations, nb_ok: nOk, nb_nomme_sur_14: 14,
     remarque: "System-Aufgabe (quelle auto_vorschlag) et Selbst-Aufgabe (quelle selbst) ne se posent pas par le Teamleiter — elles naissent d'un déclencheur du système ou de l'Abteilung elle-même ; « Organisation vorgeschlagen → akzeptiert » suppose qu'une Abteilung ait déjà répondu à une assignation, ce qu'aucune n'a encore fait ce premier jour de campagne.",
-  }, ok ? "" : `seulement ${nOk}/3 assignations relues (échantillon des 14 nommés)`);
+  }, forme
+    ? `${nOk}/3 assignations posées et RELUES (échantillon de trois Abteilungen distinctes : le formulaire « ＋ Aufgabe zuweisen » est prouvé ; les 14 nommés sont la même porte répétée). Manquent, faute de porte côté teamleiter : la System-Aufgabe (quelle « auto_vorschlag », posée par un déclencheur du système) et la Selbst-Aufgabe (quelle « selbst », posée par l'Abteilung pour elle-même) ; et « Organisation vorgeschlagen puis acceptée » n'a pas d'objet au premier jour, puisque aucune Abteilung n'a encore répondu à une assignation`
+    : `seulement ${nOk}/3 assignations relues (échantillon des 14 nommés)`);
 }
 
 // ---------- 2026-09-27 : Wochenbericht KW39 + Ziele ajustés + Aufgabe bloquée→Eskalation ----------
@@ -276,7 +301,7 @@ async function gesteKw39(page, o, g) {
     if (cible) {
       const c1 = await carteKlick(page, cible, "erreicht");
       await warten(900);
-      zielAjuste.ok = c1 && !!(await attendreCarte(page, cible, "erreicht", 6));
+      zielAjuste.ok = c1 && !!(await attendreCarte(page, cible, "erreicht", 40));
       zielAjuste.cible = cible;
     } else zielAjuste.motif = "ni un Ziel déjà posé, ni « Ziel anlegen » n'ont pu être ajustés";
   }
@@ -342,7 +367,7 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
     const c = relu ? await carteKlick(page, titreBloc, "Blockiert") : false;
     bloc.blockiert_clique = c;
     await warten(900);
-    bloc.ok = c && !!(await attendreCarte(page, titreBloc, "blockiert", 6));
+    bloc.ok = c && !!(await attendreCarte(page, titreBloc, "blockiert", 40));
   } else bloc.motif = "bouton « Aufgabe zuweisen » introuvable";
 
   // (2) Une Aufgabe qu'on pousse jusqu'à « geprüft », puis « Prüfung aufheben ».
@@ -352,6 +377,18 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
   // relecture de CELLE-CI.
   const titrePruef = `Sonde VT2609 — cycle Prüfung (29.09) #${Date.now().toString(36)}`;
   let pruefung = { ok: false };
+  // 11.09.2026 (F4) — ON REPART D'UN ÉCRAN PROPRE ENTRE DEUX FORMULAIRES. Après
+  // le blocage de la première Aufgabe, la fiche précédente pouvait rester
+  // ouverte (son écriture encore en vol) ou une boîte de confirmation couvrir
+  // l'écran : le bouton « ＋ Aufgabe zuweisen » n'est alors ni rendu ni
+  // cliquable, et le second cycle rendait « introuvable (2e essai) » sans que
+  // l'application ait rien refusé. On attend les écritures, on recharge, on
+  // revient à l'écran, et on redemande le formulaire.
+  await schreibungenAbwarten(page, 60);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3500);
+  await naviZu(page, o, "KOORDINATION", "Alle Aufgaben");
+  await warten(1500);
   const ouvert2 = await ouvrirAufgabeZuweisen(page);
   if (ouvert2) {
     await warten(500);
@@ -369,15 +406,33 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
     if (!relu2) {
       pruefung.motif = "l'Aufgabe du cycle Prüfung ne se relit pas après « Zuweisen »";
     } else {
-      await carteKlick(page, titrePruef, "Erledigt");
-      await warten(900);
-      await carteKlick(page, titrePruef, "Abschließen (geprüft)");
-      await warten(900);
+      // 11.09.2026 (F4) — CHAQUE MARCHE ATTEND SON ÉCRITURE. « Erledigt »,
+      // puis « Abschließen (geprüft) », puis « ↺ Prüfung » : chacun n'apparaît
+      // qu'une fois l'état précédent ÉCRIT (le bouton suivant n'est rendu que
+      // pour ce statut). Neuf cents millisecondes entre deux marches suffisaient
+      // sur un banc, jamais sur le staging (§7.14) : la marche suivante était
+      // déclarée « introuvable » et le cycle rendu FAIL alors que l'application
+      // faisait exactement ce qu'elle promet. On clique donc EN BOUCLE.
+      const marche = async (bouton, sekunden = 40) => {
+        for (let i = 0; i < sekunden * 2; i++) {
+          if (await carteKlick(page, titrePruef, bouton)) return true;
+          await warten(500);
+        }
+        return false;
+      };
+      pruefung.erledigt_clique = await marche("Erledigt");
+      await schreibungenAbwarten(page, 60);
+      pruefung.geprueft_clique = await marche("Abschließen (geprüft)");
+      await schreibungenAbwarten(page, 60);
       // Le bouton « ↺ Prüfung » n'existe QUE pour t.status==="geprueft"
       // (AufgabeZeile.jsx l.656) — on essaie le clic EN BOUCLE (jusqu'à 8 s)
       // plutôt que de déduire l'état d'un texte lu ailleurs sur la carte.
+      // 11.09.2026 (F4) — huit secondes ne suffisaient pas : le bouton « ↺
+      // Prüfung » n'apparaît qu'une fois le statut « geprueft » ÉCRIT, et la
+      // mesure suivante (boutonInfo) le trouvait quelques secondes plus tard,
+      // enabled — la boucle avait déjà renoncé. Quarante secondes.
       let ouvreAufheben = false, geprueftOk = false;
-      for (let i = 0; i < 16 && !ouvreAufheben; i++) {
+      for (let i = 0; i < 80 && !ouvreAufheben; i++) {
         ouvreAufheben = await carteKlick(page, titrePruef, "Prüfung");
         if (ouvreAufheben) { geprueftOk = true; break; }
         await warten(500);
@@ -486,10 +541,17 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
   } else orga.motif = `écran Überwachung inatteignable — ${navU.grund}`;
 
   await page.screenshot({ path: "v10-rz-frei-tl-0929.jpeg" });
-  const ok = bloc.ok && pruefung.ok;
-  return gesteErgebnis(o, g, ok ? "PASS" : "FAIL",
+  // 11.09.2026 (F4) — §8.4 : UNE PHRASE QUI NOMME TROIS FAITS SE JOUE EN ENTIER
+  // OU PAS DU TOUT. Deux des trois sont posés et relus ; le troisième
+  // (« Organisation zurücknehmen ») n'a pas d'objet tant qu'aucune Abteilung
+  // n'a accepté de délai. Le verdict est donc BLOCKED avec ce motif, jamais un
+  // PASS partiel — et jamais un FAIL, puisque l'application ne contredit rien.
+  const ok = bloc.ok && pruefung.ok && orga.ok;
+  const partiel = bloc.ok && pruefung.ok && !orga.ok;
+  return gesteErgebnis(o, g, ok ? "PASS" : partiel ? "BLOCKED" : "FAIL",
     { aufgabe_bloquee: bloc, cycle_pruefung_aufheben: pruefung, organisation_zuruecknehmen: orga },
-    ok ? (orga.ok ? "" : "Aufgabe bloquée et Prüfung aufheben posés et relus ; Organisation zurücknehmen non joignable (aucune Organisation acceptée à ce stade — motif nommé)")
+    partiel ? `Aufgabe blockiert et Prüfung aufheben posés et relus (motif obligatoire compris) ; « Organisation zurücknehmen » sans objet : ${orga.motif}`
+    : ok ? ""
       : "Aufgabe bloquée ou cycle Prüfung/aufheben non relus");
 }
 
@@ -526,22 +588,36 @@ async function gesteFristPruefungBerichte(page, o, g) {
     await klickTxt(page, "Zuweisen");
     let refermee = false;
     for (let i = 0; i < 10 && !refermee; i++) { await warten(500); refermee = !(await page.evaluate(() => !!document.querySelector(".taa-form"))); }
-    const fristLue = await attendreCarte(page, titre, "überfällig", 6);
+    const fristLue = await attendreCarte(page, titre, "überfällig", 25);
 
-    await carteKlick(page, titre, "Erledigt");
-    await warten(900);
-    const premierePruefungOuverte = await page.evaluate((titre) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-      const cartes = [...document.querySelectorAll(".kf-item, .taa-zeile")]
-        .filter((c) => n(c.innerText).includes(n(titre)))
-        .sort((a, b) => a.innerText.length - b.innerText.length);
-      for (const c of cartes) {
-        const btn = [...c.querySelectorAll("button")].find((b) => /Unzureichend/i.test(b.innerText || "") && b.getBoundingClientRect().width > 0);
-        if (btn) { btn.scrollIntoView({ block: "center" }); btn.click(); return true; }
+    // 11.09.2026 (F4) — MÊME LEÇON QU'AU 29.09 : chaque marche attend son
+    // écriture. « Unzureichend » n'est rendu qu'une fois le statut « erledigt »
+    // ÉCRIT ; neuf cents millisecondes ne suffisent pas sur le staging (§7.14).
+    const marcheC = async (bouton, sekunden = 40) => {
+      for (let i = 0; i < sekunden * 2; i++) {
+        if (await carteKlick(page, titre, bouton)) return true;
+        await warten(500);
       }
       return false;
-    }, titre);
-    await warten(500);
+    };
+    await marcheC("Erledigt");
+    await schreibungenAbwarten(page, 60);
+    let premierePruefungOuverte = false;
+    for (let essai = 0; essai < 80 && !premierePruefungOuverte; essai++) {
+      premierePruefungOuverte = await page.evaluate((titre) => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+        const cartes = [...document.querySelectorAll(".kf-item, .taa-zeile")]
+          .filter((c) => n(c.innerText).includes(n(titre)))
+          .sort((a, b) => a.innerText.length - b.innerText.length);
+        for (const c of cartes) {
+          const btn = [...c.querySelectorAll("button")].find((b) => /Unzureichend/i.test(b.innerText || "") && b.getBoundingClientRect().width > 0);
+          if (btn) { btn.scrollIntoView({ block: "center" }); btn.click(); return true; }
+        }
+        return false;
+      }, titre);
+      if (!premierePruefungOuverte) await warten(500);
+    }
+    await warten(600);
     // La boîte modale du renvoi motivé (aufgabeUnzureichendFrage) : texte requis.
     const motifPose = await page.evaluate(() => {
       const els = [...document.querySelectorAll("input, textarea")].filter((e) => e.getBoundingClientRect().width > 0);
@@ -561,14 +637,14 @@ async function gesteFristPruefungBerichte(page, o, g) {
       if (!btn) return false; btn.click(); return true;
     });
     await warten(900);
-    const unzureichendLu = await attendreCarte(page, titre, "unzureichend", 10);
+    const unzureichendLu = await attendreCarte(page, titre, "unzureichend", 40);
 
     // Correction : Erledigt, puis nouvelle Prüfung (Abschließen — geprüft).
-    await carteKlick(page, titre, "Erledigt");
-    await warten(900);
-    await carteKlick(page, titre, "Abschließen (geprüft)");
-    await warten(900);
-    const geprueftLu = await attendreCarte(page, titre, "geprüft", 6);
+    await marcheC("Erledigt");
+    await schreibungenAbwarten(page, 60);
+    await marcheC("Abschließen (geprüft)");
+    await schreibungenAbwarten(page, 60);
+    const geprueftLu = await attendreCarte(page, titre, "geprüft", 40);
 
     cycle = { ok: fristLue && premierePruefungOuverte && unzureichendLu && geprueftLu,
       frist_lue: fristLue, unzureichend_pose: premierePruefungOuverte, unzureichend_lu: unzureichendLu, geprueft_final_lu: geprueftLu };
@@ -645,7 +721,15 @@ export const probe = {
     if (!(await anfangTl(page, o))) return;
     for (const g of gestenLesen()) {
       try {
+        // 11.09.2026 (F4) — L'HORLOGE NE SUFFIT PAS SANS RECHARGEMENT : les
+        // listes montées à l'heure précédente (Aufgaben du jour, Frist, semaine
+        // du Bericht) ne se refont pas sur un simple décalage de Date. On attend
+        // d'abord que les écritures en vol soient parties (§7.16), puis on pose
+        // l'heure, puis on recharge.
+        await schreibungenAbwarten(page, 60);
         await uhrSetzen(page, berlin(g.tag, "09:00"));
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await warten(3500);
         if (g.tag === "2026-09-24") await gesteZieleAufgaben(page, o, g);
         else if (g.tag === "2026-09-27") await gesteKw39(page, o, g);
         else if (g.tag === "2026-09-29") await gesteBlocageOrgaPruefung(page, o, g);
