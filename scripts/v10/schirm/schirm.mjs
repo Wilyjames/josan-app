@@ -685,6 +685,25 @@ try {
       // sinon l'app, qui jette la cle des que son relevement echoue, ferait
       // disparaitre du rapport la contradiction meme que le n°379 nomme.
       await new Promise((r) => setTimeout(r, 1200));
+      // ============================================================
+      //  11.09.2026, 19 h 15 — PREMIER PASSAGE D'UN PROFIL SUR UN BUILD NEUF. La page
+      //  de garde est restée sur « JOSAN · COCKPIT · WIRD GELADEN » 313 s (kraftstoff,
+      //  passe des rouges, juste après la publication de C8sNuizA) : l'index en cache
+      //  demande des morceaux qui ne sont plus servis, et la lecture de session rendait
+      //  « unentschieden » puis SANS MESURE. On compare le build servi au build de la
+      //  page et on recharge (trois fois au plus) AVANT de lire la session.
+      // ============================================================
+      try {
+        const hashVon = (h) => (String(h || "").match(/assets\/index-([A-Za-z0-9_-]+)\.js/) || [])[1] || null;
+        const serviert = /^https?:/.test(BASE) ? await fetch(BASE, { signal: AbortSignal.timeout(15000) }).then((r) => r.text()).then(hashVon).catch(() => null) : null;
+        for (let i = 0; i < 3 && serviert; i++) {
+          const seite = await sonde.evaluate(() => { const s = document.querySelector('script[src*="assets/index-"]'); return s ? s.getAttribute("src") : null; }).then(hashVon).catch(() => null);
+          if (seite === serviert) { if (i) console.log(`  profil : page de garde rechargée ${i} fois pour le build ${serviert}`); break; }
+          await sonde.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 8000 }).catch(() => null);
+          await sonde.reload({ waitUntil: "domcontentloaded" }).catch(() => null);
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      } catch { /* la lecture de session dira */ }
       befund = sitzungBefund(await speicherSchluessel(sonde));
       // K-1713 : le jeton ne decide pas de la session (n°379) — il decide
       // de la PATIENCE (l'app met > 40 s a se poser en production, K-1714)
