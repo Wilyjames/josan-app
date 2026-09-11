@@ -228,7 +228,18 @@ export const probe = {
         // heures de bureau de cet homme, donc sa paie. On relit donc D'ABORD le
         // tableau du mois : une ligne du jour, de cet homme, déjà CONTRÔLÉE (chip
         // verte) EST le fait que le geste devait poser — on ne repose rien.
-        const dejaLa = await bueroLignesLire(page, { maNom: nom, datum });
+        // 11.09.2026 (LAUF 2) — LE TABLEAU N'EST PAS LÀ AU PREMIER REGARD. Lu trop
+        // tôt, il rend « pas de table » ; la recette croyait la journée absente, la
+        // resaisissait, et n'aurait jamais vu qu'elle était déjà contrôlée. On attend
+        // que la table du mois soit RENDUE (jusqu'à 30 s) avant de juger.
+        let dejaLa = null;
+        for (let tour = 0; tour < 60; tour++) {
+          dejaLa = await bueroLignesLire(page, { maNom: nom, datum });
+          if (dejaLa && dejaLa.table) break;
+          await o.attendre(500);
+        }
+        if (dejaLa && dejaLa.table && !(dejaLa.lignes || []).length) { await o.attendre(1500); dejaLa = await bueroLignesLire(page, { maNom: nom, datum }); }
+        o.mesure(`vorher_${g.id}`, dejaLa);
         const dejaValide = (dejaLa.lignes || []).find((l) => l.valide);
         if (dejaValide) {
           gesteErgebnis(o, g, "PASS", { ligne: dejaValide.tds, controle: dejaValide.chipTexte, deja_erfasst: true }, "");

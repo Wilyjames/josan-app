@@ -99,7 +99,38 @@ export const probe = {
           return { idx, total: cartes.length, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 400) : null };
         }, { baustelle: bName });
         o.mesure(`geste:${g.id}:carte`, av);
-        if (av.idx < 0) { gesteErgebnis(o, g, "BLOCKED", av, `aucune carte${bName ? " « " + bName + " »" : ""} avec un formulaire de Tankbeleg (« Beleg fehlt ») pour ${nom} — l'Anfrage n'est peut-être pas encore libérée, ou le Beleg déjà déposé`); continue; }
+        if (av.idx < 0) {
+          // 11.09.2026 (LAUF 2) — LE BELEG DÉJÀ DÉPOSÉ N'EST PAS UN BLOCAGE. Une
+          // Anfrage dont le Beleg a été déposé ET contrôlé passe « abgeschlossen » :
+          // son formulaire .kf-beleg disparaît, et la recette rendait BLOCKED
+          // « l'Anfrage n'est peut-être pas encore libérée » alors que le fait
+          // qu'elle devait poser est À L'ÉCRAN. On le RELIT donc avant de bloquer :
+          // la carte du chantier ET du jour de l'Anfrage qui porte déjà le montant
+          // du Beleg est la preuve du geste (REZEPTE §7.13 : on compte, on ne devine
+          // pas). Sans cette carte, le BLOCKED reste, avec son motif.
+          const tagLabels = (() => { const [y, m, d] = String((monde && monde.datum) || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; })();
+          // Le montant se lit DANS LA LANGUE DE L'HOMME (M11 est anglophone :
+          // « 300.00 € », M03 francophone : « 300,00 € ») : on accepte les deux
+          // écritures plutôt que la seule forme allemande de eur().
+          const formes = [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)];
+          const diag = await page.evaluate(({ baustelle, tagLabels, formes }) => {
+            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const cartes = [...document.querySelectorAll(".kf-item")].map((x) => ({ el: x, t: n(x.innerText) }));
+            const c = cartes.find(({ el, t }) => (!baustelle || t.includes(baustelle))
+              && (!tagLabels.length || tagLabels.some((l) => t.includes(l)))
+              && !el.querySelector(".kf-beleg")
+              && formes.some((f) => t.includes(f)));
+            return { trouve: c ? c.t.slice(0, 400) : null, alle: cartes.map(({ t }) => t.slice(0, 220)) };
+          }, { baustelle: bName, tagLabels, formes });
+          o.mesure(`geste:${g.id}:karten_alle`, diag.alle);
+          const schonDa = diag.trouve;
+          if (schonDa) {
+            gesteErgebnis(o, g, "PASS", { carte: schonDa, beleg: eur(betrag), deja_depose: true, identifiant_ecran: `Mitarbeiter=${nom}${bName ? " · Baustelle=" + bName : ""} · Schicht ${tagLabels[0] || "?"}` });
+            continue;
+          }
+          gesteErgebnis(o, g, "BLOCKED", av, `aucune carte${bName ? " « " + bName + " »" : ""} avec un formulaire de Tankbeleg (« Beleg fehlt ») pour ${nom}, et aucune carte du ${tagLabels.join(" / ") || "jour"} ne relit déjà ${eur(betrag)} — l'Anfrage n'est peut-être pas encore libérée`);
+          continue;
+        }
 
         // La pièce jointe : ElementHandle#uploadFile (jamais un chemin du dépôt).
         const cartes = await page.$$(".kf-item");

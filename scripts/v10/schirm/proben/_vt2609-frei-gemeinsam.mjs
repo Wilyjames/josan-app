@@ -424,26 +424,41 @@ export async function chatPriveOuvrir(page, contientNom) {
   }, contientNom || null);
 }
 
+// 11.09.2026 (LAUF 2) — LA ZONE DE SAISIE VISIBLE, ET ELLE SEULE. Au passage
+// d'un fil a l'autre (groupe vers prive), l'ancien fil reste monte un instant :
+// `document.querySelector(".chat-ta")` rendait la zone du fil QUITTE, invisible,
+// et le bouton d'envoi visible restait desactive. Mesure du 25.09 (M07 vers M14) :
+// « prive ouvert=true envoye=false », et la recette relisait sa bulle de groupe.
+// On vise donc la zone VISIBLE, et on laisse au rendu le temps d'activer le
+// bouton (jusqu'a huit secondes) avant de renoncer.
 export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
   if (pieceJointe) {
     const input = await page.$('input[type=file][accept*="image"]');
     if (input) await input.uploadFile(pieceJointe);
     await warten(400);
   }
-  await page.evaluate((texte) => {
-    const ta = document.querySelector(".chat-ta");
+  const pose = await page.evaluate((texte) => {
+    const vus = [...document.querySelectorAll(".chat-ta")].filter((t) => t.getBoundingClientRect().height > 0);
+    const ta = vus[vus.length - 1] || document.querySelector(".chat-ta");
     if (!ta) return false;
     const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
     ta.focus(); setter.call(ta, texte);
     ta.dispatchEvent(new Event("input", { bubbles: true }));
     return true;
   }, texte);
-  await warten(200);
-  return page.evaluate(() => {
-    const b = document.querySelector(".sendbtn");
-    if (!b || b.disabled) return false;
-    b.click(); return true;
-  });
+  if (!pose) return false;
+  const fin = Date.now() + 8000;
+  for (;;) {
+    const envoye = await page.evaluate(() => {
+      const vus = [...document.querySelectorAll(".sendbtn")].filter((b) => b.getBoundingClientRect().height > 0 && !b.disabled);
+      const b = vus[vus.length - 1];
+      if (!b) return false;
+      b.click(); return true;
+    });
+    if (envoye) return true;
+    if (Date.now() > fin) return false;
+    await warten(400);
+  }
 }
 
 export async function chatBullesLire(page) {

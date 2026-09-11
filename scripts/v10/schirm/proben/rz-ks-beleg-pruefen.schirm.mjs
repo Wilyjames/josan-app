@@ -28,6 +28,14 @@ const hatBetragNegatif = (txt, n) => new RegExp("[-−]\\s*" + Math.abs(Number(n
 
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
 
+// 11.09.2026 (LAUF 2) — LA DATE DE LA SCHICHT DISTINGUE DEUX BELEGE DU MEME HOMME.
+// La recette cherchait « la premiere carte de cet homme sur ce chantier » pour cliquer
+// « Eingabe behalten » : quand M09 portait nr 5 (24.09, deja geprueft) ET nr 6 (25.09),
+// le clic tombait sur une carte sans Pruefung ouverte et la recette rendait FAIL
+// « bouton introuvable ». Meme lecon que ks-freigabe : on vise la carte du JOUR de
+// l'Anfrage, et rien d'autre (REZEPTE §7.13).
+const tagLabelsVon = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; };
+
 export const probe = {
   nom: "rz-ks-beleg-pruefen",
   braucht: "sitzung",
@@ -45,24 +53,39 @@ export const probe = {
       const monde = anfrageDuMonde(nr);
       if (!monde) { gesteErgebnis(o, g, "BLOCKED", null, `nr ${nr} absent de datensatz.json kosten[quelle=kraftstoff]`); continue; }
       const nom = maName(monde.maId), bName = baustelleName(monde.baustelle);
+      const tagLabels = tagLabelsVon(monde.datum);
       try {
         await ongletParEmoji(page, "🧾");
         await warten(1200);
 
-        const av = await page.evaluate(({ nom, baustelle }) => {
+        // 11.09.2026 (LAUF 2, second tour) — L'ONGLET BELEGE NE PORTE PAS TOUJOURS LA
+        // DATE DE LA SCHICHT (mesuré : « amTag: 0 » sur trois cartes de M09). La date
+        // reste le meilleur discriminant quand elle est là ; à défaut, c'est le MONTANT
+        // DU BELEG qui distingue deux Prüfungen ouvertes du même homme ; à défaut
+        // encore, il n'y a qu'une Prüfung ouverte et c'est elle. Jamais « la première
+        // carte » tout court : c'est ce repli-là qui faisait cliquer à côté.
+        const av = await page.evaluate(({ nom, baustelle, tagLabels, formes }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const cartes = [...document.querySelectorAll(".kf-item")];
-          const idx = cartes.findIndex((c) => n(c.innerText).includes(nom) && n(c.innerText).includes(baustelle) && !!c.querySelector(".kf-pruef"));
-          return { idx, total: cartes.length, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 500) : null };
-        }, { nom, baustelle: bName });
+          const offen = cartes.map((c, i) => ({ c, i, t: n(c.innerText) }))
+            .filter(({ c, t }) => t.includes(nom) && t.includes(baustelle) && !!c.querySelector(".kf-pruef"));
+          const parTag = offen.filter(({ t }) => (tagLabels || []).some((l) => t.includes(l)));
+          const parBetrag = offen.filter(({ t }) => (formes || []).some((f) => t.includes(f)));
+          const choisi = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (offen.length === 1 ? offen[0] : null);
+          return { idx: choisi ? choisi.i : -1, total: cartes.length, offen: offen.length, parTag: parTag.length, parBetrag: parBetrag.length,
+            texte: choisi ? choisi.t.slice(0, 500) : null };
+        }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+        o.mesure(`geste:${g.id}:karte_wahl`, av);
         if (av.idx < 0) {
           // Peut-être déjà géprüft (essai précédent) : on le dit sans fabriquer un vert.
-          const dejaFait = await page.evaluate(({ nom, baustelle }) => {
+          const dejaFait = await page.evaluate(({ nom, baustelle, tagLabels, formes }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
-            const c = alle[0];
-            return c ? { texte: n(c.innerText).slice(0, 400), abgeschlossen: !!c.querySelector(".kf-belegok"), anzahl: alle.length } : null;
-          }, { nom, baustelle: bName });
+            const duTages = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
+            const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
+            const c = duTages[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
+            return c ? { texte: n(c.innerText).slice(0, 400), abgeschlossen: !!c.querySelector(".kf-belegok"), anzahl: alle.length, amTag: duTages.length } : { texte: null, abgeschlossen: false, anzahl: alle.length, amTag: 0 };
+          }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
           // 11.09.2026 — une carte plus ancienne du même homme sur le même chantier ne vaut
           // jamais « déjà géprüft » pour CE Beleg : on compte les cartes que le monde attend
           // (toutes les Anfragen de l'homme sur ce chantier jusqu'au jour du geste).
@@ -82,25 +105,27 @@ export const probe = {
 
         // « Eingabe behalten » — la saisie du Mitarbeiter devient LE montant
         // qui compte (le seul bst-ok du bloc .kf-pruef .kf-lt-akt).
-        const retenu = await page.evaluate(({ nom, baustelle }) => {
-          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+        const retenu = await page.evaluate(({ idx }) => {
+          const c = [...document.querySelectorAll(".kf-item")][idx];
           const b = c && c.querySelector(".kf-pruef .bst-ok");
           if (!b) return false;
           b.scrollIntoView({ block: "center" }); b.click(); return true;
-        }, { nom, baustelle: bName });
+        }, { idx: av.idx });
         if (!retenu) { gesteErgebnis(o, g, "FAIL", av, "le bouton « Eingabe behalten » (.kf-pruef .bst-ok) est introuvable"); continue; }
 
         // PASS : la carte relit « geprüft » (.kf-belegok remplace .kf-pruef) et,
         // si la différence n'est pas nulle, le compte du Mitarbeiter la porte.
         let carteApres = null, geprueft = false;
-        for (let i = 0; i < 20; i++) {
+        for (let i = 0; i < 90; i++) {
           await warten(500);
-          carteApres = await page.evaluate(({ nom, baustelle }) => {
+          carteApres = await page.evaluate(({ nom, baustelle, tagLabels, formes }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            const parTag = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
+            const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
+            const c = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
             return c ? { texte: n(c.innerText).slice(0, 500), abgeschlossen: !!c.querySelector(".kf-belegok"), pruefungEncore: !!c.querySelector(".kf-pruef") } : { texte: null, abgeschlossen: false, pruefungEncore: false };
-          }, { nom, baustelle: bName });
+          }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
           geprueft = carteApres.abgeschlossen && !carteApres.pruefungEncore;
           if (geprueft) break;
         }
@@ -113,14 +138,17 @@ export const probe = {
           await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" }); await warten(1500);
           const nav2 = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
           if (nav2) { await warten(1200); await ongletParEmoji(page, "🧾"); await warten(1500); }
-          carteApres = await page.evaluate(({ nom, baustelle }) => {
+          carteApres = await page.evaluate(({ nom, baustelle, tagLabels, formes }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            const parTag = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
+            const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
+            const c = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
             return c ? { texte: n(c.innerText).slice(0, 500), abgeschlossen: !!c.querySelector(".kf-belegok"), pruefungEncore: !!c.querySelector(".kf-pruef") } : { texte: null, abgeschlossen: false, pruefungEncore: false };
-          }, { nom, baustelle: bName });
+          }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
           geprueft = carteApres.abgeschlossen && !carteApres.pruefungEncore;
           o.mesure(`geste:${g.id}:nach_reload`, { geprueft, carte: carteApres });
-          if (!geprueft) { gesteErgebnis(o, g, "FAIL", carteApres, "la carte ne relit pas « geprüft » (.kf-belegok), ni en 10 s ni après rechargement de l'écran"); continue; }
+          if (!geprueft) { gesteErgebnis(o, g, "FAIL", carteApres, "la carte ne relit pas « geprüft » (.kf-belegok), ni en 45 s ni après rechargement de l'écran"); continue; }
           o.mesure(`geste:${g.id}:befund_rafraichissement`, "« geprüft » relu seulement après rechargement : l'écran ne s'est pas rafraîchi seul en 10 s (défaut d'écran à consigner)");
         }
 

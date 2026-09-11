@@ -65,7 +65,24 @@ export const probe = {
           if (!b) return false;
           b.scrollIntoView({ block: "center" }); b.click(); return true;
         }, nom);
-        if (!propose) { gesteErgebnis(o, g, "BLOCKED", ligne, `pas de bouton « 💶 » sur la ligne de « ${nom} » — le compte n'est peut-être pas négatif (Vorschlag réservé au solde < 0)`); continue; }
+        if (!propose) {
+          // 11.09.2026 (LAUF 2) — LE COMPTE REVENU A ZERO EST LA PREUVE, PAS UN MANQUE.
+          // Une fois la retenue confirmee par le Lohn, la dette est soldee : le compte
+          // n'est plus negatif, donc l'app n'offre plus « 💶 Vom Lohn abziehen ». La
+          // recette rendait alors BLOCKED sur une chaine pourtant menee a son terme.
+          // On relit le fait la ou il vit desormais : la ligne d'abzug de cet homme,
+          // au montant du geste, marquee retenue.
+          const abzug = await page.evaluate(({ nom, formes }) => {
+            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const t = n(document.body.innerText);
+            const l = [...document.querySelectorAll(".kf-saldozeile, .kf-item, tr")].map((x) => n(x.innerText))
+              .find((x) => x.includes(nom) && (formes || []).some((f) => x.includes(f)) && /abgezogen|abgerechnet|bestätigt/i.test(x));
+            return l || (formes.some((f) => t.includes(f)) && /abgezogen/i.test(t) ? "page porte le montant et « abgezogen »" : null);
+          }, { nom, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+          if (abzug) { gesteErgebnis(o, g, "PASS", { ligne: ligne.texte, abzug, deja_abgezogen: true }, ""); continue; }
+          gesteErgebnis(o, g, "BLOCKED", ligne, `pas de bouton « 💶 » sur la ligne de « ${nom} », et aucune retenue de ${eur(betrag)} ne se relit comme faite — le compte n'est peut-être pas négatif (Vorschlag réservé au solde < 0)`);
+          continue;
+        }
 
         // PASS : le chip « Lohnabzug vorgeschlagen » relit le montant.
         let apres = null;

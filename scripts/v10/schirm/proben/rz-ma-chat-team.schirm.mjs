@@ -290,10 +290,31 @@ export const probe = {
         await capture(page, `${g.id}-groupe`);
 
         // ---------- 2. message PRIVÉ ----------
-        const ouvreDirect = await chatPriveOuvrir(page, cible);
-        await warten(900);
-        const titrePrive = await page.evaluate(() => { const b = document.querySelector(".cfh-titel b"); return b ? b.innerText.trim() : null; });
-        o.mesure(`geste:${g.id}:titre_prive`, { ouvreDirect, titrePrive });
+        let clicPille = await chatPriveOuvrir(page, cible);
+        // 11.09.2026 (LAUF 2) — LE FIL NE BASCULE PAS EN NEUF CENTS MILLISECONDES.
+        // La pastille était bien cliquée, mais l'entête portait encore le titre du
+        // GROUPE ; la recette envoyait alors dans le groupe, relisait sa propre
+        // bulle de groupe (« relu=true ») et concluait FAIL sur l'envoi. On attend
+        // que l'entête porte le NOM DU COÉQUIPIER, jusqu'à 25 s, et un entête qui
+        // ne bascule pas est dit tel quel — jamais un envoi dans le mauvais fil.
+        const nomKollege = maName(kollegeId);
+        const ouvert = (t) => !!(t && (t.includes(kollegeId.toUpperCase()) || t.includes(nomKollege)));
+        let titrePrive = null;
+        // `oeffneDirekt` (MaChatSchichten.jsx l.109-125) part en RPC et ABANDONNE EN
+        // SILENCE quand il échoue (console.warn, aucun message à l'écran) : le clic
+        // reste sans effet visible. On lui laisse trois chances, huit secondes
+        // chacune, avant de conclure — et on conclut alors sans rien envoyer.
+        for (let essai = 0; essai < 3 && clicPille && !ouvert(titrePrive); essai++) {
+          if (essai) { clicPille = await chatPriveOuvrir(page, cible); }
+          for (let i = 0; i < 16; i++) {
+            titrePrive = await page.evaluate(() => { const b = document.querySelector(".cfh-titel b"); return b ? b.innerText.trim() : null; });
+            if (ouvert(titrePrive)) break;
+            await warten(500);
+          }
+        }
+        const ouvreDirect = !!(clicPille && ouvert(titrePrive));
+        o.mesure(`geste:${g.id}:titre_prive`, { clic_pille: clicPille, titrePrive, attendu: nomKollege, ouvreDirect });
+        if (!ouvreDirect) { gesteErgebnis(o, g, "BLOCKED", { titreGroupe, titrePrive, pills }, `le fil privé ne s'ouvre pas : après trois clics sur la pastille « ${cible} » et 24 s, l'entête porte encore « ${titrePrive || "—"} » au lieu de « ${nomKollege} » — l'app n'affiche aucun message (oeffneDirekt abandonne en silence, MaChatSchichten.jsx l.118-124)`); continue; }
         const texteInitial = `${marque(g)} Message prive : on se retrouve au meme point ?`;
         const posteInitial = ouvreDirect && await chatEnvoyer(page, texteInitial);
         const luInitial = ouvreDirect && await attendreBulle(page, marque(g), { mine: true, sekunden: 15 });
@@ -334,11 +355,15 @@ export const probe = {
         await capture(page, `${g.id}-edite`);
 
         const supp = editOk ? await supprimer(page) : { ok: false, grund: "édition non conclue, suppression non tentée" };
+        // 11.09.2026 (LAUF 2) — DIX SECONDES NE SUFFISENT PAS AU RETRAIT. La
+        // suppression écrit la conversation PUIS state:eventlog (250 Ko) et son
+        // archive ; la bulle ne porte « Gelöscht » qu'après. On attend le fait
+        // jusqu'à 60 s (REZEPTE §7.14) au lieu de conclure au bout de dix.
         const relitSupp = supp.ok ? await (async () => {
-          for (let i = 0; i < 20; i++) {
+          for (let i = 0; i < 120; i++) {
             const bulles = await bullesLire(page);
             const m = derniereMienne(bulles);
-            if (m && m.geloescht) return { ok: true, bulle: m };
+            if (m && m.geloescht) return { ok: true, bulle: m, sekunden: i / 2 };
             await warten(500);
           }
           return { ok: false };

@@ -37,9 +37,10 @@
 //      [--uhr <ISO>] [--rapport <nom>.json]
 //  (JOSAN_V10_GESTEN et JOSAN_V10_UHR sont acceptées à la place des drapeaux.)
 // ============================================================
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join, dirname, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
 import { chromePfad } from "../gemeinsam.mjs";
 import { mitSchleuse } from "../moteur/schleuse.mjs";
@@ -92,12 +93,42 @@ const uhrQuelle = (offsetMs) => `(() => {
   };
 })();`;
 
+// 11.09.2026 (LAUF 2) — LE POOL TIENT LE PROFIL, PAS L'ÉCLUSE. Depuis que
+// `chrome-pool.mjs` garde un Chrome ouvert par profil (ordre de Wilfrid : « les
+// fenêtres ne se ferment plus »), l'écluse se libère à la fin d'une recette mais
+// le navigateur, lui, reste en vie. Un rz-direkt qui lançait SON Chrome sur le
+// même userDataDir mourait aussitôt : « The browser is already running for … ».
+// Il se connecte donc au pool comme le lanceur (schirm.mjs l.482-500), et ne
+// relance le sien que si le pool ne répond pas.
+async function poolVerbinden(profil) {
+  if (!profil) return null;
+  let karte = null;
+  try {
+    const p = join(homedir(), "JosanV10", "chrome-pool.json");
+    if (!existsSync(p)) return null;
+    karte = JSON.parse(readFileSync(p, "utf8"));
+  } catch { return null; }
+  try {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 90000);
+    const u = `http://127.0.0.1:${karte.port}/ws?profil=${encodeURIComponent(profil)}`;
+    const r = await fetch(u, { signal: ac.signal }).then((x) => x.json()).finally(() => clearTimeout(t));
+    return r && r.ws ? r : null;
+  } catch (e) {
+    console.log(`  pool : injoignable (${String((e && e.message) || e).slice(0, 80)}) — lancement classique`);
+    return null;
+  }
+}
+
 const art = `CHROME-${String(PROFIL).replace(/[^A-Za-z0-9_-]+/g, "_").slice(-60)}`;
 const resultat = await mitSchleuse(art, `rz-direkt-${process.pid}`, async () => {
-  const navigateur = await puppeteer.launch({
-    executablePath: chromePfad(), headless: "new", userDataDir: PROFIL,
-    args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu", "--disable-component-update"],
-  });
+  const pool = await poolVerbinden(PROFIL);
+  const navigateur = pool
+    ? await puppeteer.connect({ browserWSEndpoint: pool.ws, protocolTimeout: 420000 })
+    : await puppeteer.launch({
+      executablePath: chromePfad(), headless: "new", userDataDir: PROFIL,
+      args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu", "--disable-component-update"],
+    });
+  if (pool) console.log(`  navigateur : PARTAGÉ par le pool (ouvert depuis ${pool.seit})`);
   try {
     const page = await navigateur.newPage();
     if (UHR) await page.evaluateOnNewDocument(uhrQuelle(new Date(UHR).getTime() - Date.now()));
@@ -136,7 +167,15 @@ const resultat = await mitSchleuse(art, `rz-direkt-${process.pid}`, async () => 
     await page.close();
     return ligne;
   } finally {
-    await navigateur.close();
+    if (pool) {
+      // Le Chrome du pool reste OUVERT : une page blanche d'abord (jamais de
+      // navigateur sans fenêtre), les nôtres refermées, puis on se déconnecte.
+      try {
+        const leer = await navigateur.newPage();
+        for (const p of await navigateur.pages()) if (p !== leer) { try { await p.close(); } catch { /* déjà fermée */ } }
+      } catch { /* le pool survivra */ }
+      try { navigateur.disconnect(); } catch { /* déjà déconnecté */ }
+    } else await navigateur.close();
   }
 });
 

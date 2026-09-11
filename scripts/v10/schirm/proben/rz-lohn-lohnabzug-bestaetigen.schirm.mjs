@@ -106,6 +106,14 @@ export const probe = {
         const cible = avant.find((z) => hatBetrag(z.betrag, betrag) && z.aBoutonBestaetigen);
         if (!cible) {
           const memeMontant = avant.find((z) => hatBetrag(z.betrag, betrag));
+          // 11.09.2026 (LAUF 2) — « DEJA RETENU » EST LE FAIT, PAS UN BLOCAGE. Le geste
+          // demande que le Lohn confirme la retenue ; une ligne du bon montant qui porte
+          // deja « ✓ ABGEZOGEN » EST cette confirmation, relue a l'ecran. La bloquer
+          // faisait passer pour rouge une chaine Kraftstoff entierement close.
+          if (memeMontant && /abgezogen|abgerechnet/i.test(String(memeMontant.chip || ""))) {
+            gesteErgebnis(o, g, "PASS", { ligne: memeMontant, deja_abgezogen: true }, "");
+            continue;
+          }
           const motif = !avant.length
             ? `aucune ligne Kraftstoff-Abzüge pour ${nom} — la chaîne Kraftstoff (Anfrage → Freigabe → Beleg → Lohnabzug proposé) n'a pas encore atteint cette étape`
             : memeMontant

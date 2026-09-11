@@ -43,7 +43,18 @@ async function connecte(page, o) {
 }
 
 async function surLEcran(page, o) {
-  const nav = await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft");
+  // 11.09.2026 (LAUF 2) — LE MENU N'EST PAS LÀ AU PREMIER REGARD APRÈS UN
+  // RECHARGEMENT. `naviZu` rendait « entrée Fahrgemeinschaft absente du groupe
+  // UNTERKUNFT & FAHRTEN » alors que la barre latérale se dessinait encore : quatre
+  // équipages parfaitement posés (B06 Nürnberg, 27.09) sont restés BLOCKED faute
+  // d'avoir pu être relus. On laisse au menu le temps d'arriver (trois essais,
+  // quinze secondes) avant de dire qu'il manque.
+  let nav = null;
+  for (let essai = 0; essai < 3; essai++) {
+    nav = await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft");
+    if (nav.ok) break;
+    await warten(5000);
+  }
   if (!nav.ok) return nav;
   await warten(1200);
   await segmentZu(page, "🎯");
