@@ -81,7 +81,8 @@ export const probe = {
 
     const carteAvant = await page.evaluate(() => {
       const rows = [...document.querySelectorAll(".drow")];
-      const r = rows.find((x) => /Sortie d'usine/.test(x.innerText || ""));
+      // 11.09.2026 (examen général) : la carte s'appelle « Werksreset » depuis ce jour ; l'ancien titre « Sortie d'usine » rendait un faux rouge.
+      const r = rows.find((x) => /Werksreset|Sortie d'usine/.test(x.innerText || ""));
       return r ? (r.innerText || "").replace(/\s+/g, " ") : null;
     });
     const carteSansCle = carteAvant && !/backup:werksreset:latest/i.test(carteAvant);
