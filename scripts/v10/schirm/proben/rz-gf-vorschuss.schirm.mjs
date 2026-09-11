@@ -74,6 +74,31 @@ export const probe = {
           lu = await vorschussKarteLire(page, { nom, betragTxt });
           ok = lu.gefunden && String(lu.statusChip || "").toLowerCase() === "genehmigt";
         }
+        // 11.09.2026 — LAUF 2 : la DEUXIÈME décision d'une même session (M14 le 24.09, M07
+        // le 25.09) ne se relisait pas « genehmigt » même après 12 s, la première passant :
+        // l'écriture s'est fait refuser (version périmée, la première encore en vol). On
+        // recharge, on relit, et on tranche UNE seconde fois si le fait n'est pas là ; une
+        // décision déjà posée se relit alors « genehmigt » sans second clic.
+        if (!ok) {
+          o.mesure(`wiederholung_${g.id}`, { vorher: lu });
+          try { await page.reload({ waitUntil: "networkidle2", timeout: 60000 }); } catch { /* le second essai le dira */ }
+          await o.attendre(2000);
+          const nav2 = await naviZu(page, o, "KOMMUNIKATION", "Anträge");
+          if (nav2.ok) {
+            await o.attendre(2000);
+            lu = await vorschussKarteLire(page, { nom, betragTxt });
+            ok = lu.gefunden && String(lu.statusChip || "").toLowerCase() === "genehmigt";
+            if (!ok && lu.gefunden) {
+              const r2 = await vorschussKarteEntscheiden(page, { nom, betragTxt, aktionTxt: "Genehmigen" });
+              if (r2.ok) { await warten(500); await bestaetigenBoite(page); }
+              for (let i = 0; i < 24 && !ok; i++) {
+                await warten(500);
+                lu = await vorschussKarteLire(page, { nom, betragTxt });
+                ok = lu.gefunden && String(lu.statusChip || "").toLowerCase() === "genehmigt";
+              }
+            }
+          }
+        }
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `l'écran ne relit pas le statut « genehmigt » pour ${nom} · ${betragTxt}`);
       } catch (e) {

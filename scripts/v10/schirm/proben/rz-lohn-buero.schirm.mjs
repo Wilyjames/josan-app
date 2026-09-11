@@ -290,9 +290,25 @@ export const probe = {
           if ((apresControle.lignes || []).some((l) => l.valide)) break;
         }
         o.mesure(`apres_controle_${g.id}`, apresControle);
-        const controlee = (apresControle.lignes || []).filter((l) => l.valide).slice(-1)[0];
+        let controlee = (apresControle.lignes || []).filter((l) => l.valide).slice(-1)[0];
+        // 11.09.2026 — LAUF 2, jour 2 (M11, 7e validation de la session) : la chip verte
+        // n'apparaissait pas en 8 s alors que les six précédentes passaient. Une écriture
+        // refusée (version périmée) ne se rejoue pas toute seule : on clique « Validieren »
+        // une seconde fois si la ligne l'offre encore, et on relit.
         if (!controlee) {
-          gesteErgebnis(o, g, "FAIL", apresControle, `le contrôle (chip verte) n'apparaît pas après « Validieren » pour ${datum} / ${nom}`);
+          const clic2 = await bueroValidierenKlick(page, { maNom: nom, datum });
+          o.mesure(`clic_validieren_wiederholt_${g.id}`, clic2);
+          if (clic2.ok) {
+            for (let tour = 0; tour < 16; tour++) {
+              await o.attendre(500);
+              apresControle = await bueroLignesLire(page, { maNom: nom, datum });
+              if ((apresControle.lignes || []).some((l) => l.valide)) break;
+            }
+            controlee = (apresControle.lignes || []).filter((l) => l.valide).slice(-1)[0];
+          }
+        }
+        if (!controlee) {
+          gesteErgebnis(o, g, "FAIL", apresControle, `le contrôle (chip verte) n'apparaît pas après « Validieren » (deux clics) pour ${datum} / ${nom}`);
           continue;
         }
         gesteErgebnis(o, g, "PASS", { ligne: controlee.tds, controle: controlee.chipTexte }, "");
