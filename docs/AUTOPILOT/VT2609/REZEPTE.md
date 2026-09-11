@@ -120,3 +120,18 @@ Les agents ont posé des questions que seule la conduite de la campagne peut tra
 7. **Un rouge d'écriture lente n'est pas un défaut.** Une écriture peut mettre plusieurs secondes à se relire. Une recette relit en boucle jusqu'à huit secondes avant de conclure, et un FAIL de ce genre se rejoue une fois à la main avant d'être instruit.
 8. **Les heures d'une Sicherheitsunterweisung.** Le cahier nomme chaque UP par ses heures (« 8 h », quinze fois). L'application, elle, modélise une Schulung comme une PÉRIODE, et le Nachweis compte les jours d'UP à partir de cette période, jamais d'un nombre d'heures saisi. Décision : ce n'est pas un défaut, et rien ne se change dans l'application pendant la campagne. La recette enregistre la période et n'écrit plus les heures dans le champ libre, qui n'est pas fait pour porter un nombre. L'oracle compte des jours d'UP, et il ferme.
 9. **La Sicherheitsunterweisung se pose côté Verwaltung.** L'écran du Mitarbeiter n'offre aucune porte pour la déposer, vérifié au code et à l'écran. La recette du Mitarbeiter rend donc BLOCKED pour ce type, en le nommant, sans tenter un geste qui n'existe pas.
+
+## 8. Les gestes libres, et comment on les inscrit
+
+Quatre-vingt-six gestes du Drehbuch n'ont pas de recette : le cahier les décrit en prose, souvent parce qu'ils enchaînent plusieurs écrans ou qu'ils n'arrivent qu'une fois. Ils se jouent à la main, sous le profil du Drehbuch, avec l'horloge du jour, et ils s'inscrivent au même registre que les autres.
+
+1. La liste d'un jour : `node scripts/v10/kampagne/spielen.mjs --tag <jour> --liste` rend la famille de chaque geste ; ceux marqués « frei » sont ceux-là. L'inventaire complet, avec l'écran probable de chacun, est dans `FREIE-GESTEN.md`.
+2. On les joue sous le profil Chrome du compte du Drehbuch, avec l'horloge du jour, par le lanceur direct : `node scripts/v10/kampagne/rz-direkt.mjs` pour une recette jetable, ou à la main dans une sonde d'essai.
+3. L'inscription se fait en ajoutant une ligne au registre `docs/AUTOPILOT/VT2609/BEWEIS-<jour>.jsonl` :
+
+```
+{"id":"<jour>|<profil>|<index>","tag":"<jour>","profil_geste":"<profil>","spieler":"<profil Chrome>","rezept":"manuell","familie":"frei","text":"<le texte du Drehbuch>","statut":"PASS","grund":"","lu":{"…ce que l'écran a rendu…"},"zeit":"<ISO>"}
+```
+
+L'identifiant est celui que le joueur donne au geste (`--liste` l'imprime). Le statut obéit à la même doctrine : PASS seulement si l'écran relit le fait, FAIL s'il contredit, BLOCKED s'il n'offre pas le geste.
+4. Un geste libre qui décrit plusieurs faits se joue en entier ou pas du tout : on n'inscrit PASS que si tout ce que la phrase nomme a été posé et relu. Si une partie seulement est jouable, le statut est BLOCKED et le motif dit ce qui manque.
