@@ -327,9 +327,12 @@ const regelLesen = (page) => page.evaluate(() => {
  *  rendue ; le sous-titre des fonctions vit dans la cellule du nom et se
  *  retire du nom pour ne pas le polluer. */
 const typenLesen = (page) => page.evaluate(() => {
+// 11.09.2026, 17 h 45 (diagnostic d écran) : DEUX sections portent le mot « DOKUMENTTYPEN » — la matrice
+// « ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN » vient AVANT le registre « DOKUMENTTYPEN — REGISTER (17) » ;
+// /DOKUMENTTYPEN/ prenait la matrice (table sans .vw-tbl) et lisait « aucun type ». Le registre commence par le mot.
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sek = [...document.querySelectorAll("section.sec")]
-    .find((x) => /DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
+    .find((x) => /^DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
   if (!sek) return { da: false, zeilen: [] };
   const tbl = sek.querySelector("table.vw-tbl");
   const zeilen = [...(tbl ? tbl.querySelectorAll("tbody tr") : [])].map((tr) => {
@@ -370,7 +373,7 @@ const typKnopf = (page, typId, was) => page.evaluate(({ typId, was }) => {
 const typFormularLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sek = [...document.querySelectorAll("section.sec")]
-    .find((x) => /DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
+    .find((x) => /^DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
   const form = sek ? sek.querySelector(".kf-item.blau") : null;
   if (!form) return { offen: false };
   const nameEl = [...form.querySelectorAll("input.inp")].find((i) => !i.getAttribute("data-testid") && i.type !== "checkbox");
@@ -403,7 +406,7 @@ const typFunktionSetzen = (page, code, an) => page.evaluate(({ code, an }) => {
 const typFormularKnopf = (page, text) => page.evaluate((text) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sek = [...document.querySelectorAll("section.sec")]
-    .find((x) => /DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
+    .find((x) => /^DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
   const form = sek ? sek.querySelector(".kf-item.blau") : null;
   if (!form) return { ok: false, grund: "aucun formulaire de type n'est ouvert" };
   const b = [...form.querySelectorAll("button")].find((x) => n(x.innerText) === n(text) && !x.disabled);
@@ -418,7 +421,7 @@ const typFormularKnopf = (page, text) => page.evaluate((text) => {
 const typNeuKnopf = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sek = [...document.querySelectorAll("section.sec")]
-    .find((x) => /DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
+    .find((x) => /^DOKUMENTTYPEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
   const kopf = sek ? sek.querySelector(".sec-h") : null;
   const b = kopf ? [...kopf.querySelectorAll("button")].find((x) => /Typ/.test(n(x.innerText)) && !x.disabled) : null;
   if (!b) return { ok: false, grund: "le bouton « ＋ Typ » n'est pas offert (un formulaire est-il déjà ouvert ?)" };
