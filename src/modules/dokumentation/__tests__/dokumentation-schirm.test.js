@@ -155,7 +155,7 @@ describe("Wortlaut 191 · voir d'abord, télécharger ou envoyer ensuite", () =>
     const pdf = boutons.find((b) => /btn-prim/.test(b) && /title="[^"]*Inhalt anzeigen/.test(b));
     expect(pdf, "le bouton PDF fermé porte son motif").toBeTruthy();
     expect(boutons.filter((b) => /disabled/.test(b) && /Inhalt anzeigen/.test(b)).length).toBeGreaterThanOrEqual(2);
-    const anzeigen = boutons.find((b) => /btn-ghost/.test(b));
+    const anzeigen = boutons.find((b) => /btn-dark/.test(b));
     expect(anzeigen && /disabled/.test(anzeigen), "« Inhalt anzeigen » reste cliquable").toBe(false);
     expect(sansBalise(html)).toMatch(/Zuerst „Inhalt anzeigen“/);
   });
@@ -171,7 +171,7 @@ describe("Wortlaut 191 · voir d'abord, télécharger ou envoyer ensuite", () =>
     const html = renderToStaticMarkup(createElement(DokumentAnsicht, { dok }));
     const texte = sansBalise(html);
     expect(texte).toMatch(/Dokumentation — Kraftstoff/);
-    expect(texte).toMatch(/Vorgänge im Verlauf: 1/);
+    expect(texte).toMatch(/Vorgänge im Verlauf\s*1/);
     expect(html).toContain("<table");
     expect(texte).toMatch(/Anfragen/);
     expect(texte).toMatch(/400,00/);

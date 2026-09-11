@@ -142,53 +142,50 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       sub="Alles, was in diesem Zeitraum getan wurde: die Fachdaten der Abteilung und jeder Vorgang des Verlaufs mit Person, Uhrzeit, Grund und Belegen."
       chip={<span className="kf-chip grau">{DROLE_LABEL[drole] || drole}</span>}>
 
-      <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 8 }}>
+      {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Wilfrid) :
+          trois pas lisibles, une feuille. Pas 1 le choix, pas 2 la lecture à
+          l'écran, pas 3 la sortie (PDF ou envoi), qui ne s'ouvre qu'après le pas 2. */}
+      <div className="dok-schritte no-print">
+        <div className={"dok-schritt " + (vorschau ? "done" : "on")}>
+          <span className="nr">1</span><span>{tt("Auswahl")}: {tt("Abteilung")} · {tt("Zeitraum")} · {tt("Datum")}</span></div>
+        <div className={"dok-schritt " + (freigegeben ? "done" : vorschau ? "on" : "")}>
+          <span className="nr">2</span><span>{tt("Vorschau")}: {tt("Inhalt anzeigen")}</span></div>
+        <div className={"dok-schritt " + (freigegeben ? "on" : "")}>
+          <span className="nr">3</span><span>{tt("Als PDF herunterladen")} · {tt("Senden")}</span></div>
+      </div>
+
+      <div className="dok-wahl">
         <label className="lbl">{tt("Abteilung")}
           <select className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); setVorschau(null); }}>
             {meine.map((a) => <option key={a.id} value={a.id}>{a.ikone} {tt(a.label)}</option>)}
           </select></label>
         <label className="lbl">{tt("Zeitraum")}
-          <select className="inp w-kurz" value={art} onChange={(e) => { setArt(e.target.value); setVorschau(null); }}>
+          <select className="inp" value={art} onChange={(e) => { setArt(e.target.value); setVorschau(null); }}>
             {PERIODEN.map((p) => <option key={p} value={p}>{tt(PERIODE_LABEL[p])}</option>)}
           </select></label>
         <label className="lbl">{tt("Datum")}
           <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); setVorschau(null); }} /></label>
       </div>
 
-      <div className="hint" style={{ marginTop: 8 }}>
-        {tt("Erfasster Zeitraum")}: <b>{tagLabel(spanne.von)} – {tagLabel(spanne.bis)}</b>
-        {" · "}{tt("Datei")}: <span className="fns">{dateiname}</span>
+      <div className="dok-meta">
+        <span>{tt("Erfasster Zeitraum")}: <b>{tagLabel(spanne.von)} – {tagLabel(spanne.bis)}</b></span>
+        <span>{tt("Datei")}: <b className="fns">{dateiname}</b></span>
       </div>
 
       {/* La règle propre à l'Einsatzleitung se lit AVANT de produire la pièce,
           pas seulement dedans : celui qui l'envoie doit savoir ce qu'elle
           contient (Anordnung 11.09.2026). */}
       {abteilungId === "einsatzleitung" &&
-        <div className="hint" style={{ marginTop: 6 }}>
+        <div className="dok-hinweis">
           {tt("In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht.")}
         </div>}
 
-      <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 10 }}>
-        <button className="btn-ghost sm" disabled={!!busy} onClick={anzeigen}>
+      <div className="dok-aktion no-print">
+        <button className="btn-dark" disabled={!!busy} onClick={anzeigen}>
           👁 {busy === "vorschau" ? tt("…") : tt("Inhalt anzeigen")}</button>
-        <button className="btn-prim" disabled={!!busy || !freigegeben}
-          title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
-          onClick={herunterladen}>
-          📄 {busy === "pdf" ? tt("…") : tt("Als PDF herunterladen")}</button>
-        <span className="grow" />
-        <label className="lbl">{tt("Senden an")}
-          <select className="inp w-kurz" value={an} onChange={(e) => setAn(e.target.value)}>
-            {EMPFAENGER.map((e) => <option key={e.id} value={e.id}>{tt(e.label)}</option>)}
-          </select></label>
-        <button className="btn-prim" disabled={!!busy || !freigegeben}
-          title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
-          onClick={senden}>
-          📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
+        {!freigegeben &&
+          <span className="fns">{tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.")}</span>}
       </div>
-      {!freigegeben &&
-        <div className="hint" style={{ marginTop: 6 }}>
-          👁 {tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.")}
-        </div>}
 
       {vorschau && (
         <div className="kf-liste" style={{ marginTop: 12 }}>
@@ -213,9 +210,25 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           ))}
           {!vorschau.vorgaenge && !vorschau.abschnitte.some((a) => a.anzahl) &&
             <div className="hint">{tt(LEER_TEXT)}</div>}
-          <DokumentAnsicht dok={vorschau.dok} />
         </div>
       )}
+      {vorschau && <DokumentAnsicht dok={vorschau.dok} />}
+
+      <div className={"dok-ausgabe no-print" + (freigegeben ? "" : " zu")}>
+        <button className="btn-prim" disabled={!!busy || !freigegeben}
+          title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
+          onClick={herunterladen}>
+          📄 {busy === "pdf" ? tt("…") : tt("Als PDF herunterladen")}</button>
+        <span className="grow" />
+        <label className="lbl">{tt("Senden an")}
+          <select className="inp w-kurz" value={an} onChange={(e) => setAn(e.target.value)}>
+            {EMPFAENGER.map((e) => <option key={e.id} value={e.id}>{tt(e.label)}</option>)}
+          </select></label>
+        <button className="btn-prim" disabled={!!busy || !freigegeben}
+          title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
+          onClick={senden}>
+          📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
+      </div>
     </Sec>
   );
 }
@@ -276,57 +289,55 @@ export function DokumentAnsicht({ dok }) {
   if (!dok || !Array.isArray(dok.bloecke)) return null;
   const rechts = (b, j) => (b.ausrichtung && b.ausrichtung[j] === "r");
   return (
-    <div className="dok-ansicht" data-testid="dok-ansicht">
-      <div className="kf-item">
-        <div className="kf-item-h">
-          <b className="kf-item-t">📄 {dok.titel}</b>
-          <span className="grow" />
-          <span className="fns">{dok.untertitel}</span>
-        </div>
-        {Array.isArray(dok.meta) && dok.meta.length > 0 &&
-          <div className="fns">{dok.meta.map(([k, v]) => `${tt(k)}: ${v}`).join(" · ")}</div>}
-        <div className="hint">{tt("Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.")}</div>
+    <div className="dok-blatt" data-testid="dok-ansicht">
+      <div className="dok-blatt-kopf">
+        <h3>📄 {dok.titel}</h3>
+        <span className="unter">{dok.untertitel}</span>
       </div>
-      {dok.bloecke.map((b, i) => {
-        if (b.typ === "kpis") {
-          return (
-            <div key={i} className="kf-item">
-              <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}>
+      {Array.isArray(dok.meta) && dok.meta.length > 0 &&
+        <div className="dok-blatt-meta">
+          {dok.meta.map(([k, v]) => <div key={k}>{tt(k)}<b>{v || "—"}</b></div>)}
+        </div>}
+      <div className="dok-blatt-body">
+        <div className="dok-hinweis">{tt("Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.")}</div>
+        {dok.bloecke.map((b, i) => {
+          if (b.typ === "kpis") {
+            return (
+              <div key={i} className="dok-kpis">
                 {(b.kpis || []).map((k) => (
-                  <span key={k.label} className="kf-chip blau">{tt(k.label)}: {k.wert}</span>))}
-              </div>
-            </div>);
-        }
-        if (b.typ === "text") {
-          return <div key={i} className={b.stil === "hinweis" ? "hint" : "fns"} style={{ marginTop: 6 }}>{b.text}</div>;
-        }
-        if (b.typ === "tabelle") {
-          const kopf = b.kopf || [];
-          const zeilen = b.zeilen || [];
-          return (
-            <div key={i} className="kf-item">
-              <div className="kf-item-h">
-                <b className="kf-item-t">{b.titel ? tt(b.titel) : tt("Tabelle")}</b>
-                <span className="grow" />
-                <span className={"kf-chip " + (zeilen.length ? "gruen" : "grau")}>{zeilen.length}</span>
-              </div>
-              <div className="tbl-wrap">
-                <table className="tbl">
-                  <thead><tr>{kopf.map((h, j) => <th key={j} className={rechts(b, j) ? "r" : ""}>{tt(h)}</th>)}</tr></thead>
-                  <tbody>
-                    {zeilen.length
-                      ? zeilen.map((z, r) => (
-                        <tr key={r}>{z.map((c, j) => <td key={j} className={rechts(b, j) ? "r tnum" : ""}>{c}</td>)}</tr>))
-                      : <tr><td colSpan={kopf.length} className="fns">—</td></tr>}
-                  </tbody>
-                  {Array.isArray(b.summe) && b.summe.length > 0 &&
-                    <tfoot><tr>{b.summe.map((c, j) => <td key={j} className={"b" + (rechts(b, j) ? " r tnum" : "")}>{c}</td>)}</tr></tfoot>}
-                </table>
-              </div>
-            </div>);
-        }
-        return null;
-      })}
+                  <div key={k.label} className="dok-kpi"><span>{tt(k.label)}</span><b>{k.wert}</b></div>))}
+              </div>);
+          }
+          if (b.typ === "text") {
+            return <div key={i} className={b.stil === "hinweis" ? "dok-hinweis" : "dok-text"}>{b.text}</div>;
+          }
+          if (b.typ === "tabelle") {
+            const kopf = b.kopf || [];
+            const zeilen = b.zeilen || [];
+            return (
+              <div key={i} className="dok-abschnitt">
+                <div className="dok-abschnitt-h">
+                  <h4>{b.titel ? tt(b.titel) : tt("Tabelle")}</h4>
+                  <span className={"dok-zahl" + (zeilen.length ? " voll" : "")}>{zeilen.length}</span>
+                </div>
+                <div className="tbl-wrap">
+                  <table className="tbl">
+                    <thead><tr>{kopf.map((h, j) => <th key={j} className={rechts(b, j) ? "r" : ""}>{tt(h)}</th>)}</tr></thead>
+                    <tbody>
+                      {zeilen.length
+                        ? zeilen.map((z, r) => (
+                          <tr key={r}>{z.map((c, j) => <td key={j} className={rechts(b, j) ? "r tnum" : ""}>{c}</td>)}</tr>))
+                        : <tr><td colSpan={kopf.length} className="leer">—</td></tr>}
+                    </tbody>
+                    {Array.isArray(b.summe) && b.summe.length > 0 &&
+                      <tfoot><tr>{b.summe.map((c, j) => <td key={j} className={rechts(b, j) ? "r tnum" : ""}>{c}</td>)}</tr></tfoot>}
+                  </table>
+                </div>
+              </div>);
+          }
+          return null;
+        })}
+      </div>
     </div>
   );
 }

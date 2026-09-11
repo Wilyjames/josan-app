@@ -282,7 +282,35 @@ export function feldWert(rec, pfad) {
  *  toute la liste. L'appelant en fait un `textBlock` d'avertissement ; le
  *  banc, lui, s'en sert pour refuser une spécification qui ment.
  */
-export function tabelleAus({ titel = "", spalten = [], objekte = [], akzent = null } = {}) {
+// 11.09.2026, 23 h 10 — WILFRID : « la documentation doit être le plus détaillée
+// possible ». Une table ne montre que les colonnes qu'on lui a nommées ; tout
+// ce que l'enregistrement porte EN PLUS (le statut, les notes, les montants
+// secondaires, les identifiants de rattachement…) passait sous silence. Avec
+// `restFelder`, chaque table reçoit une dernière colonne « Weitere Angaben »
+// qui aplatit, champ par champ, tout ce que les colonnes nommées n'ont pas
+// dit — sauf les identifiants techniques, qui ne disent rien à un lecteur.
+const REST_VERSTECKT = /^(id|_.*|.*[iI]d|.*ID|clientRequestId|version|schemaVersion|updatedAt|createdAt|ts)$/;
+export const REST_SPALTE = "Weitere Angaben";
+
+/** Aplatit une valeur pour une cellule : objets en « clé: valeur · … », listes en « a · b ». */
+export function flachWert(v) {
+  if (v == null || v === "") return "";
+  if (typeof v !== "object") return clean(v);
+  if (Array.isArray(v)) return v.map(flachWert).filter(Boolean).join(" · ");
+  return Object.entries(v).filter(([, x]) => x != null && x !== "")
+    .map(([k, x]) => `${k}: ${flachWert(x)}`).join(" · ");
+}
+
+/** Les champs d'un enregistrement que les colonnes nommées n'ont pas montrés. */
+export function restFelderVon(o, bekannt = new Set()) {
+  if (!o || typeof o !== "object") return "";
+  return Object.entries(o)
+    .filter(([k, v]) => !bekannt.has(k) && !REST_VERSTECKT.test(k) && v != null && v !== ""
+      && !(Array.isArray(v) && !v.length) && !(typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length))
+    .map(([k, v]) => `${k}: ${flachWert(v)}`).join(" · ");
+}
+
+export function tabelleAus({ titel = "", spalten = [], objekte = [], akzent = null, restFelder = false } = {}) {
   const sp = (spalten || []).filter((s) => Array.isArray(s) && s.length >= 2);
   const kopf = sp.map((s) => s[0]);
   const ausrichtung = sp.map((s) => (["euro", "zahl"].includes(s[2]) ? "r" : "l"));
@@ -293,6 +321,14 @@ export function tabelleAus({ titel = "", spalten = [], objekte = [], akzent = nu
     if (txt) gefuellt[i] = true;
     return txt || "—";
   }));
+  if (restFelder) {
+    const bekannt = new Set(sp.map((s) => String(s[1] || "").split(".")[0]));
+    const reste = (objekte || []).map((o) => restFelderVon(o, bekannt));
+    if (reste.some(Boolean)) {
+      kopf.push(REST_SPALTE); ausrichtung.push("l");
+      reste.forEach((r, i) => { zeilen[i].push(r || "—"); });
+    }
+  }
   const leereSpalten = objekte && objekte.length
     ? sp.filter((_, i) => !gefuellt[i]).map((s) => s[0]) : [];
   return {
@@ -551,7 +587,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
   // Les faits du domaine d'abord : ce qui EXISTE, avant l'histoire de
   // comment on y est arrivé. C'est l'ordre dans lequel on relit un dossier.
   for (const a of (abschnitte || []).filter(Boolean)) {
-    const t = tabelleAus({ titel: a.titel, spalten: a.spalten, objekte: a.objekte, akzent: a.akzent });
+    const t = tabelleAus({ titel: a.titel, spalten: a.spalten, objekte: a.objekte, akzent: a.akzent, restFelder: true });
     fakten += t.anzahl;
     if (a.hinweis) bloecke.push(textBlock(a.hinweis, "hinweis"));
     bloecke.push(t.block);

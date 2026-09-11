@@ -199,12 +199,12 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
     });
   }
   const jetzt = heute.getTime();
-  return out.sort((a, b) => {
+  return archivierteNachUnten(out.sort((a, b) => {
     const ta = a.von ? a.von.getTime() : 0, tb = b.von ? b.von.getTime() : 0;
     const aFut = (a.bis ? a.bis.getTime() : ta) >= jetzt, bFut = (b.bis ? b.bis.getTime() : tb) >= jetzt;
     if (aFut !== bFut) return aFut ? -1 : 1;
     return aFut ? ta - tb : tb - ta;
-  });
+  }));
 }
 
 // ------------------------------------------------------------
@@ -223,6 +223,18 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
 //  SES chantiers ; ici on part de la SEMAINE et on rend TOUS ses chantiers,
 //  avec l'équipe entière (personne n'est « moi »).
 // ------------------------------------------------------------
+// ============================================================
+//  11.09.2026, 23 h 15 — ORDRE DE WILFRID : « dans Mitteilungen, les chats qui
+//  sont archiviert doivent être ganz unten : la plateforme de chat d'abord,
+//  ensuite tous les chats archiviert ». Les deux listes (les fils de la
+//  Disposition, les chantiers du Mitarbeiter) passent par ici en dernier :
+//  les fils vivants gardent leur ordre, les archivés suivent, dans le leur.
+// ============================================================
+export function archivierteNachUnten(liste) {
+  const l = Array.isArray(liste) ? liste : [];
+  return [...l.filter((x) => x && !x.archiviert), ...l.filter((x) => x && x.archiviert)];
+}
+
 export function wochenFaeden(week, heute = todayMitternacht()) {
   if (!week || !week.tag) return [];
   const grp = new Map();
@@ -261,7 +273,7 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
       archiviert: bis ? bis.getTime() < heute.getTime() : false,
     });
   }
-  return out.sort((a, b) => a.block - b.block);
+  return archivierteNachUnten(out.sort((a, b) => a.block - b.block));
 }
 
 // ------------------------------------------------------------

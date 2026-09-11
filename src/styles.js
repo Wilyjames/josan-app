@@ -7519,4 +7519,53 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .pk-geste .anw{flex:1 1 auto;min-height:var(--tap)}
  [data-theme=dark] .pkx-row.pk-zeile>[data-l]:before{color:#96A2B2}
 }
+
+/* ---------- DOKUMENTATION (Wortlaut 189/191, 11.09.2026 23 h) : trois pas, une feuille ---------- */
+.dok-schritte{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.dok-schritt{flex:1 1 180px;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid ${C.line};border-radius:14px;background:${C.paper};color:${C.slate};font-size:var(--fs-sm)}
+.dok-schritt.on{border-color:${C.primSoft};background:${C.primPale};color:${C.ink}}
+.dok-schritt.done{border-color:${C.greenSoft};background:${C.greenSoft};color:${C.green}}
+.dok-schritt .nr{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:${C.line};color:${C.ink};flex:none}
+.dok-schritt.on .nr{background:var(--gold);color:#221A08}
+.dok-schritt.done .nr{background:${C.green};color:#fff}
+.dok-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;padding:12px 14px;border:1px solid ${C.line};border-radius:14px;background:${C.card}}
+.dok-wahl .lbl{margin:0}
+.dok-wahl .inp{width:100%}
+.dok-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:${C.slate};font-size:var(--fs-sm)}
+.dok-meta b{color:${C.ink}}
+.dok-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.dok-ausgabe{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:14px;background:${C.skyPale}}
+.dok-ausgabe .lbl{margin:0;display:flex;align-items:center;gap:8px}
+.dok-ausgabe.zu{opacity:.72}
+.dok-blatt{margin-top:14px;border:1px solid ${C.line};border-radius:16px;background:${C.card};box-shadow:var(--sh);overflow:hidden}
+.dok-blatt-kopf{background:var(--navy);color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.dok-blatt-kopf h3{margin:0;font-size:var(--fs-xl);color:${C.primSoft};letter-spacing:.2px}
+.dok-blatt-kopf .unter{color:rgba(255,255,255,.78);font-size:var(--fs-sm)}
+.dok-blatt-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;padding:12px 20px;border-bottom:1px solid ${C.lineSoft};background:${C.paper}}
+.dok-blatt-meta div{font-size:var(--fs-xs);color:${C.slate};text-transform:uppercase;letter-spacing:.4px}
+.dok-blatt-meta b{display:block;color:${C.ink};font-size:var(--fs-md);text-transform:none;letter-spacing:0}
+.dok-blatt-body{padding:14px 20px 18px}
+.dok-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 12px}
+.dok-kpi{flex:1 1 150px;border:1px solid ${C.lineSoft};border-radius:12px;padding:9px 12px;background:${C.skyPale}}
+.dok-kpi span{display:block;font-size:var(--fs-xs);color:${C.slate};text-transform:uppercase;letter-spacing:.4px}
+.dok-kpi b{font-size:var(--fs-xl);color:${C.ink}}
+.dok-hinweis{border-left:3px solid ${C.prim};background:${C.lineSoft};border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0;color:${C.body};font-size:var(--fs-sm);font-style:italic}
+.dok-text{margin:8px 0;color:${C.body};font-size:var(--fs-sm)}
+.dok-abschnitt{margin-top:16px}
+.dok-abschnitt-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dok-abschnitt-h h4{margin:0;font-size:var(--fs-md);color:${C.shell3};letter-spacing:.2px}
+.dok-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 8px;border-radius:11px;font-size:var(--fs-xs);font-weight:700;background:${C.lineSoft};color:${C.slate}}
+.dok-zahl.voll{background:${C.greenSoft};color:${C.green}}
+.dok-blatt .tbl-wrap{border:1px solid ${C.line};border-radius:10px}
+.dok-blatt table.tbl{margin:0}
+.dok-blatt table.tbl thead th{background:${C.shell2};color:${C.primSoft};font-size:var(--fs-xs);letter-spacing:.3px;text-transform:uppercase;white-space:nowrap}
+.dok-blatt table.tbl tbody tr:nth-child(even) td{background:${C.paper}}
+.dok-blatt table.tbl td{vertical-align:top;font-size:var(--fs-sm)}
+.dok-blatt table.tbl tfoot td{background:${C.primPale};font-weight:700;color:${C.ink}}
+.dok-blatt .leer{color:${C.slate};font-style:italic}
+@media (max-width:640px){.dok-blatt-kopf,.dok-blatt-body,.dok-blatt-meta{padding-left:12px;padding-right:12px}}
+[data-theme=dark] .dok-wahl,[data-theme=dark] .dok-blatt,[data-theme=dark] .dok-schritt{background:${C.shell2};border-color:${C.shell3};color:#D8DEE6}
+[data-theme=dark] .dok-blatt-meta,[data-theme=dark] .dok-kpi,[data-theme=dark] .dok-ausgabe{background:${C.shell3};border-color:${C.shell3}}
+[data-theme=dark] .dok-blatt table.tbl tbody tr:nth-child(even) td{background:${C.shell3}}
+[data-theme=dark] .dok-meta b,[data-theme=dark] .dok-kpi b,[data-theme=dark] .dok-blatt-meta b{color:#F2EBDD}
 `;
