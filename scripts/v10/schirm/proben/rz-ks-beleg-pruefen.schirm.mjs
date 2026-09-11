@@ -5,7 +5,7 @@
 //  qu'un Vorschlag, jamais appliqué seul. Differenz 0 → ABGESCHLOSSEN direct ;
 //  Beleg inférieur → la différence se lit au compte du Mitarbeiter (Salden).
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, baustelleName, hatBetrag, eur, warten, DATENSATZ } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, baustelleName, hatBetrag, eur, warten, DATENSATZ, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
 async function connecte(page, o) {
@@ -110,7 +110,7 @@ export const probe = {
           // montrait encore sa Prüfung dix secondes plus tard. On RECHARGE l'écran et on relit :
           // la preuve reste celle de l'écran (après rechargement, il relit le dépôt), et le
           // rafraîchissement manqué est mesuré à part, jamais tu.
-          await page.reload({ waitUntil: "networkidle2" }); await warten(1500);
+          await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" }); await warten(1500);
           const nav2 = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
           if (nav2) { await warten(1200); await ongletParEmoji(page, "🧾"); await warten(1500); }
           carteApres = await page.evaluate(({ nom, baustelle }) => {

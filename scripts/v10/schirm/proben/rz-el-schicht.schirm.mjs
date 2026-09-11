@@ -96,7 +96,7 @@
 //  `m8-k0345-schicht-lebenszyklus`, qui pose `sessionStorage.josan_demo`
 //  pour ne rien écrire) : la campagne écrit pour de vrai sur le staging.
 // ============================================================
-import { gestenLesen, gesteErgebnis, texte, maName, baustelleName, verlauf, DATENSATZ } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, texte, maName, baustelleName, verlauf, DATENSATZ, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import {
   anfangEinsatzleitung, zumWochenplan, wocheSichern, tagIndex, alsDatum,
   kastenAnlegen, kastenLesen, kastenSchliessen, kartenLesen, karteOeffnen, tagAbschnitt,
@@ -452,7 +452,7 @@ export const probe = {
           // et créerait un Kasten de plus.
           for (const i of versuch.beansprucht || []) benutzt.delete(i);
           erste = { toasts: versuch.toasts, schritte: versuch.schritte, kollision: true, neu_geladen: true };
-          await page.reload({ waitUntil: "networkidle2" });
+          await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" });
           await o.attendre(3500);
           await toastsHorchen(page);
           const zurueck2 = await zumPlan();
@@ -470,7 +470,7 @@ export const probe = {
     await page.screenshot({ path: `v10-rz-el-schicht-${tag}-plan.jpeg` });
 
     // ---------- 4. LE RECHARGEMENT : les Schichten reviennent-elles du serveur ? ----------
-    await page.reload({ waitUntil: "networkidle2" });
+    await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" });
     await o.attendre(3500);
     await toastsHorchen(page);
     const zurueck = await zumPlan();

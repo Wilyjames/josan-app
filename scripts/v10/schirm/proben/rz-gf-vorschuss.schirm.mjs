@@ -15,7 +15,7 @@
 //  Compte de bureau : allemand seul (aucune langue posée sur les 14
 //  profils du sol, datensatz.json → profile[]).
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, eur, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, eur, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
 import { vorschussKarteLire, vorschussKarteEntscheiden, bestaetigenBoite } from "./_vt2609-antraege-gemeinsam.mjs";
 
@@ -81,6 +81,7 @@ export const probe = {
         // décision déjà posée se relit alors « genehmigt » sans second clic.
         if (!ok) {
           o.mesure(`wiederholung_${g.id}`, { vorher: lu });
+          await schreibungenAbwarten(page, 90);
           try { await page.reload({ waitUntil: "networkidle2", timeout: 60000 }); } catch { /* le second essai le dira */ }
           await o.attendre(2000);
           const nav2 = await naviZu(page, o, "KOMMUNIKATION", "Anträge");

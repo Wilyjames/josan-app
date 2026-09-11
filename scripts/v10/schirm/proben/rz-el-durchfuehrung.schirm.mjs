@@ -41,7 +41,7 @@
 //  LE VERDICT SE PREND APRÈS UN RECHARGEMENT, comme pour la pose : un chip
 //  qui vient de changer sous React ne prouve pas que le serveur l'a gardé.
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, uhrLesen, maName, baustelleName, texte, verlauf } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, uhrLesen, maName, baustelleName, texte, verlauf, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import {
   anfangEinsatzleitung, zumWochenplan, zurDurchfuehrung, wocheSichern, endeIso,
   klickSelektor, toastsHorchen, toastsHolen, norm,
@@ -169,7 +169,7 @@ export const probe = {
     o.mesure("rz_uhr_ziel", { enden, ziel: zielIso, vorher: await uhrLesen(page) });
     if (!zielIso) { alleBlockiert("les heures du geste ne se lisent pas (von/bis)"); return; }
     await uhrSetzen(page, zielIso);
-    await page.reload({ waitUntil: "networkidle2" });
+    await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" });
     await o.attendre(3500);
     await toastsHorchen(page);
     o.mesure("rz_uhr_nach_reload", await uhrLesen(page));
@@ -312,7 +312,7 @@ export const probe = {
     await page.screenshot({ path: `v10-rz-el-durchfuehrung-${tag}-board.jpeg` });
 
     // ---------- 4. LE RECHARGEMENT : le constat revient-il du serveur ? ----------
-    await page.reload({ waitUntil: "networkidle2" });
+    await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" });
     await o.attendre(3500);
     await toastsHorchen(page);
     const zurueck = await zumBoard();

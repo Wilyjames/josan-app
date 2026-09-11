@@ -46,6 +46,22 @@ export const baustelleName = (key) => BAUSTELLE[key] || key;
 
 export const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** 11.09.2026 — AVANT DE RECHARGER, ATTENDRE QUE LA PAGE AIT FINI D'ÉCRIRE. Le lanceur
+ *  compte les `window.storage.set` en vol (`window.__josanInFlight`, schirm.mjs) ;
+ *  un rechargement pendant une écriture la coupe (constats du dimanche, LAUF 2).
+ *  Rend { ok, sekunden, inFlight } — `ok` faux si le compte n'est pas retombé à zéro
+ *  dans le délai (on recharge quand même, mais on le SAIT et on le mesure). */
+export async function schreibungenAbwarten(page, sekunden = 90) {
+  const t0 = Date.now();
+  let inFlight = null;
+  for (;;) {
+    try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)); } catch { inFlight = 0; }
+    if (!inFlight) return { ok: true, sekunden: Math.round((Date.now() - t0) / 100) / 10, inFlight: 0 };
+    if (Date.now() - t0 > sekunden * 1000) return { ok: false, sekunden, inFlight };
+    await warten(500);
+  }
+}
+
 /** Clic sur le premier élément dont le texte visible contient `txt`
  *  (boutons, liens, tuiles, entrées de menu). Rend true si cliqué. */
 export async function klick(page, txt, { tag = "button, a, [role=button], [role=menuitem], .menu-item, li, div, span, label", genau = false, nth = 0 } = {}) {

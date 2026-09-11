@@ -227,7 +227,25 @@ const uhrQuelle = (offsetMs) => `(() => {
     offset: () => offset, echt: () => RealDate.now(), ziel: () => new RealDate(RealDate.now() + offset).toISOString(),
   };
 })();`;
+// 11.09.2026 — LE COMPTEUR D'ÉCRITURES EN VOL. Chaque acte de l'app réécrit tout le
+// journal (250 Ko) et son archive : une écriture dure plusieurs secondes, et un
+// rechargement de page pendant ce temps la COUPE (treize constats du dimanche perdus,
+// LAUF 2). La page tient donc le compte de ses `window.storage.set` en cours
+// (`window.__josanInFlight`) ; les recettes l'attendent à zéro (`schreibungenAbwarten`,
+// _vt2609-kampagne.mjs) avant tout rechargement. Mémoire de page seulement.
+const ZAEHLER_QUELLE = `(() => {
+  window.__josanInFlight = 0;
+  const t = setInterval(() => {
+    const s = window.storage;
+    if (!s || typeof s.set !== "function" || s.__josanGezaehlt) return;
+    const orig = s.set.bind(s);
+    s.set = (...a) => { window.__josanInFlight++; let p; try { p = orig(...a); } catch (e) { window.__josanInFlight--; throw e; }
+      return Promise.resolve(p).finally(() => { window.__josanInFlight = Math.max(0, window.__josanInFlight - 1); }); };
+    s.__josanGezaehlt = true; clearInterval(t);
+  }, 50);
+})();`;
 async function uhrInstallieren(page) {
+  try { await page.evaluateOnNewDocument(ZAEHLER_QUELLE); } catch { /* la page dira */ }
   if (!UHR) return;
   await page.evaluateOnNewDocument(uhrQuelle(new Date(UHR).getTime() - Date.now()));
 }

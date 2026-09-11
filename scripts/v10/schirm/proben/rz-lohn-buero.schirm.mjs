@@ -223,21 +223,36 @@ export const probe = {
         const datum = g.tag;
         const nom = maName(maId);
 
-        const pMa = await bueroKarteChamp(page, { labelExact: "Mitarbeiter", wert: maId });
+        // 11.09.2026 (LAUF 2) — UN BÜROTAG NE SE SAISIT PAS DEUX FOIS. La saisie
+        // AJOUTE une ligne : rejouer le geste après un faux rouge doublerait les
+        // heures de bureau de cet homme, donc sa paie. On relit donc D'ABORD le
+        // tableau du mois : une ligne du jour, de cet homme, déjà CONTRÔLÉE (chip
+        // verte) EST le fait que le geste devait poser — on ne repose rien.
+        const dejaLa = await bueroLignesLire(page, { maNom: nom, datum });
+        const dejaValide = (dejaLa.lignes || []).find((l) => l.valide);
+        if (dejaValide) {
+          gesteErgebnis(o, g, "PASS", { ligne: dejaValide.tds, controle: dejaValide.chipTexte, deja_erfasst: true }, "");
+          continue;
+        }
+        // Saisie faite mais pas encore contrôlée : on ne resaisit pas non plus, on
+        // va directement au contrôle (le bouton « Validieren » de la ligne).
+        const dejaOffen = (dejaLa.lignes || []).find((l) => l.aBoutonValider);
+
+        const pMa = dejaOffen ? { ok: true, saute: true } : await bueroKarteChamp(page, { labelExact: "Mitarbeiter", wert: maId });
         o.mesure(`champ_mitarbeiter_${g.id}`, pMa);
         if (!pMa.ok) { gesteErgebnis(o, g, "BLOCKED", null, pMa.grund); continue; }
         await o.attendre(300);
 
-        const pDatum = await bueroKarteChamp(page, { dateInput: true, wert: datum });
+        const pDatum = dejaOffen ? { ok: true, saute: true } : await bueroKarteChamp(page, { dateInput: true, wert: datum });
         o.mesure(`champ_datum_${g.id}`, pDatum);
         if (!pDatum.ok) { gesteErgebnis(o, g, "BLOCKED", null, pDatum.grund); continue; }
         await o.attendre(300);
 
-        const pVon = await bueroKarteChamp(page, { labelExact: "von", wert: von });
+        const pVon = dejaOffen ? { ok: true, saute: true } : await bueroKarteChamp(page, { labelExact: "von", wert: von });
         if (!pVon.ok) { gesteErgebnis(o, g, "BLOCKED", null, pVon.grund); continue; }
         await o.attendre(300);
 
-        const pBis = await bueroKarteChamp(page, { labelExact: "bis", wert: bis });
+        const pBis = dejaOffen ? { ok: true, saute: true } : await bueroKarteChamp(page, { labelExact: "bis", wert: bis });
         if (!pBis.ok) { gesteErgebnis(o, g, "BLOCKED", null, pBis.grund); continue; }
         await o.attendre(300);
 
@@ -248,7 +263,7 @@ export const probe = {
         const avantClic = await bueroKarteLire(page);
         o.mesure(`avant_clic_${g.id}`, avantClic);
 
-        const clicErfassen = await bueroErfassenKlick(page);
+        const clicErfassen = dejaOffen ? { ok: true, saute: true } : await bueroErfassenKlick(page);
         o.mesure(`clic_erfassen_${g.id}`, clicErfassen);
         if (!clicErfassen.ok) { gesteErgebnis(o, g, "BLOCKED", null, clicErfassen.grund); continue; }
 
@@ -259,11 +274,19 @@ export const probe = {
         // requête invalidée relit le dépôt en tâche de fond, avec sa latence
         // réseau propre. On relit le tableau en sondant jusqu'à 8 s, pas sur
         // une seule attente fixe : la latence réelle varie d'un tour à l'autre.
+        // 11.09.2026 (LAUF 2) — HUIT SECONDES NE SUFFISENT PLUS. Chaque acte
+        // réécrit state:eventlog (250 Ko) et son archive : le refetch du tableau
+        // arrive derrière. On attend la LIGNE ELLE-MÊME (celle qui offre encore
+        // « Validieren »), jusqu'à 60 s, avec un rechargement à mi-course quand
+        // l'écran ne se rafraîchit pas de lui-même (REZEPTE §7.14).
         let apresSaisie = null;
-        for (let tour = 0; tour < 16; tour++) {
+        for (let tour = 0; tour < 120; tour++) {
           await o.attendre(500);
+          if (tour === 50) {
+            try { await page.reload({ waitUntil: "networkidle2" }); await o.attendre(3000); await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)"); await o.attendre(1500); await klick(page, "Büro", { genau: true }); await o.attendre(1500); } catch { /* la relecture dira */ }
+          }
           apresSaisie = await bueroLignesLire(page, { maNom: nom, datum });
-          if ((apresSaisie.lignes || []).length) break;
+          if ((apresSaisie.lignes || []).some((l) => l.aBoutonValider || l.valide)) break;
         }
         o.mesure(`apres_saisie_${g.id}`, apresSaisie);
         const ligneFraiche = (apresSaisie.lignes || []).filter((l) => l.aBoutonValider).slice(-1)[0];

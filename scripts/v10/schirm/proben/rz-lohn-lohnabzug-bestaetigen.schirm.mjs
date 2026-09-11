@@ -27,7 +27,7 @@
 //
 //  params : { maId, betrag }
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, klick, hatBetrag, wartenAufText } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, klick, hatBetrag, wartenAufText, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
 
 /** Le début de la sonde, SOUS LE COMPTE DU LOHN — jamais l'Administrator
@@ -141,7 +141,7 @@ export const probe = {
           ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && /Abgezogen/.test(z.chip)) || null;
         }
         if (!ligneConfirmee) {
-          await page.reload({ waitUntil: "networkidle2" }); await o.attendre(1500);
+          await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" }); await o.attendre(1500);
           const nav2 = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
           if (nav2.ok) { await o.attendre(1200); await klick(page, "Abzüge", { genau: true }); await wartenAufText(page, "KRAFTSTOFF-ABZÜGE", 10); }
           // La liste se charge après le titre : on attend ses lignes (jusqu'à 10 s), pas
