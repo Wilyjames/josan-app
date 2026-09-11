@@ -71,6 +71,10 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
+// 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
+// téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
+// Baustellen-Postfach : un seul comportement, un seul journal.
+import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -955,7 +959,7 @@ function LeseKnopf({ className = "", onClick, title, children, style, ...rest })
   );
 }
 
-function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
+function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) {
   const [art, setArt] = useState(artStart || "uebergabeprotokoll");
   const [busy, setBusy] = useState(false);
   const [vorschau, setVorschau] = useState(null);
@@ -1013,6 +1017,18 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
             <button className="btn-prim fp-einst-btn" disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
               📎 {busy ? tt("…") : tt("Dokument hochladen")}</button>
             <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={upload} />
+            {/* 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit
+                pouvoir être téléchargeable ». Tout le dossier du véhicule part
+                en une archive, avec son inventaire en PDF. Le bouton est celui
+                du module Dokumentation : un seul comportement, un seul journal,
+                le même pour le Baustellen-Postfach. */}
+            <PostfachDownload art="fahrzeug" toast={toast}
+              titel={`${f.kennzeichen}${f.name ? " " + f.name : ""}`}
+              akteur={wer} drole={drole}
+              stuecke={dokumente.map((d) => ({
+                dateiId: d.dateiId, datei: d.dateiName || d.titel,
+                art: dokArtLabel(d.art), datum: d.ts, wer: d.wer, notiz: d.titel || "",
+              }))} />
           </div>
           {!dokumente.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Dokumente — alles zu diesem Fahrzeug gehört hierher (Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
@@ -1186,12 +1202,15 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         là-bas, seul le conducteur courant peut signer. */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
       wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
-    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager"
+    {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
+        Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
+        dossier d'un véhicule » est justement ce qu'on relit. */}
+    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager" drole={drole}
       artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
 
-function PostfachTab({ fp, toast }) {
+function PostfachTab({ fp, toast, drole = "" }) {
   const [postfach, setPostfach] = useState(null);
   return (<>
     <section className="sec">
@@ -1217,12 +1236,15 @@ function PostfachTab({ fp, toast }) {
         </div>
       </div>
     </section>
-    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" toast={toast} onClose={() => setPostfach(null)} />}
+    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" drole={drole} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
 
 // ---- Wortlaut 23.07 : menu principal ADAC — quelles voitures ont l'ADAC ----
-function AdacTab({ fp, toast }) {
+// 11.09.2026, reprise — `drole` traverse jusqu'au Fahrzeugpostfach : le
+// téléchargement du dossier laisse sa ligne au journal AVEC le rôle de celui
+// qui l'emporte, ici comme dans les trois autres onglets.
+function AdacTab({ fp, toast, drole = "" }) {
   const [edit, setEdit] = useState(null); // {id, adac, adacNummer, adacBis}
   const [postfach, setPostfach] = useState(null);
   const mit = (fp.fahrzeuge || []).filter((f) => f.adac).length;
@@ -1269,7 +1291,7 @@ function AdacTab({ fp, toast }) {
         </div>
       </div>
     </section>
-    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" artStart="adac" toast={toast} onClose={() => setPostfach(null)} />}
+    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" drole={drole} artStart="adac" toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
 
@@ -1317,7 +1339,10 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         là-bas, seul le conducteur courant peut signer. */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
       wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
-    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager"
+    {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
+        Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
+        dossier d'un véhicule » est justement ce qu'on relit. */}
+    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager" drole={drole}
       artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
@@ -2019,9 +2044,9 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
     case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />;
-    case "fzpostfach":  return <PostfachTab fp={fp} toast={toast} />;
+    case "fzpostfach":  return <PostfachTab fp={fp} toast={toast} drole={drole} />;
     case "fzfuehrerschein": return <FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} />;
-    case "fzadac":     return <AdacTab fp={fp} toast={toast} />;
+    case "fzadac":     return <AdacTab fp={fp} toast={toast} drole={drole} />;
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;

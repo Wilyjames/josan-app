@@ -21,6 +21,9 @@ import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
 // morceau, chez le lecteur (n°163 ②). Les anciens, plats, passent par `tt`
 // comme avant : la cloche ne perd rien de ce qu'elle affichait déjà.
 import { textAusTeilen } from "../ereignisse.js";
+// 11.09.2026 · ORDRE DE WILFRID — l'aperçu de la maison, le même que le
+// Postfach et le Datencenter : une pièce ne s'ouvre pas dans un onglet vide.
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
 // À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
@@ -126,6 +129,52 @@ function Ruecknahme({ n, onKorrigieren }) {
   );
 }
 
+// ============================================================
+//  11.09.2026 · ORDRE DE WILFRID — « la documentation doit pouvoir être
+//  ENVOYÉE … » : donc REÇUE, donc ouverte.
+//
+//  Une cloche porte `dateien: ["<id>", …]` (et parfois le nom sous
+//  `dateiName`). Le binaire vit dans `file:<id>` ; on ne le lit qu'AU CLIC —
+//  une liste de vingt cloches ne va pas chercher vingt PDF pour les afficher
+//  en petit. Une pièce dont le binaire a disparu le DIT : elle ne devient pas
+//  un bouton qui ne fait rien.
+// ============================================================
+function Anhaenge({ n }) {
+  const [datei, setDatei] = useState(null);
+  const [laedt, setLaedt] = useState("");
+  const [fehlt, setFehlt] = useState({});
+  const ids = (Array.isArray(n && n.dateien) ? n.dateien : (n && n.dateiId ? [n.dateiId] : []))
+    .map((x) => String(x || "")).filter(Boolean);
+  if (!ids.length) return null;
+  const oeffnen = async (id) => {
+    setLaedt(id);
+    try {
+      const { getFile } = await import("../../../lib/files.js");
+      const f = await getFile(id);
+      if (f && f.data) setDatei({ ...f, name: f.name || n.dateiName || tt("Dokument") });
+      else setFehlt((x) => ({ ...x, [id]: true }));
+    } catch { setFehlt((x) => ({ ...x, [id]: true })); }
+    setLaedt("");
+  };
+  return (
+    // `nc-aktionen` / `nc-akt` / `nc-x` : aucune classe neuve, aucune feuille
+    // de style à toucher — la cloche a déjà sa rangée de boutons.
+    <div className="nc-aktionen">
+      {ids.map((id, i) => (fehlt[id]
+        ? <span key={id} className="nc-x">
+          📎 {tt("Anhang nicht mehr im Speicher")}</span>
+        : <button key={id} className="nc-akt"
+          disabled={laedt === id}
+          onClick={(e) => { e.stopPropagation(); oeffnen(id); }}>
+          📎 {laedt === id ? tt("…")
+            : (n.dateiName && ids.length === 1 ? n.dateiName
+              : `${tt("Anhang")}${ids.length > 1 ? " " + (i + 1) : ""}`)}
+        </button>))}
+      {datei && <DateiVorschau file={datei} name={datei.name} onClose={() => setDatei(null)} />}
+    </div>
+  );
+}
+
 function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
   const [grund, setGrund] = useState("");
   const offen = istOffen(n);
@@ -164,6 +213,23 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
           <span className="nc-zeit">{relZeit(n.created_at, now)}</span>
           {frist && <span className={"nc-frist" + (frist.ueber ? " ueber" : "")}>⏱ {frist.text}</span>}
         </div>
+        {/* ============================================================
+            11.09.2026 · ORDRE DE WILFRID — LA PIÈCE QUI VOYAGE AVEC LA CLOCHE.
+
+            La documentation d'une Abteilung « doit pouvoir être envoyée à la
+            Chefin, au Teamleiter ou au Master ». La porte déposait bien le PDF
+            (`lib/files.js#saveFile`, magasin `file:<id>`) et la cloche partait
+            avec `dateien: [id]` — mais AUCUN écran ne lisait ce champ. Le
+            destinataire recevait l'annonce d'une pièce qu'il ne pouvait pas
+            ouvrir : envoyée, jamais remise. C'est la forme de défaut n°3 (le
+            déclencheur manquant) — la règle est juste, personne ne l'appelle.
+
+            Le bouton sert TOUTE cloche qui porte une pièce, pas seulement la
+            documentation : `dateien` est le champ de la maison, et l'aperçu
+            est celui de la maison (`DateiVorschau`, le même que le Postfach
+            et le Datencenter). Sans `dateien`, rien ne se monte.
+            ============================================================ */}
+        <Anhaenge n={n} />
         {/* 04.09.2026 — R7 · LE MOTIF D'UN REFUS SE RELIT LÀ OÙ LE REFUS SE
             VOIT. (audit l.300 / SZENARIEN S63.) Il partait au Verlauf et
             nulle part ailleurs : trois jours plus tard, la ligne disait

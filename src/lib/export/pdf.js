@@ -107,11 +107,22 @@ function zeichneKpis(doc, kpis, y, contentW) {
   return y + ch + 14;
 }
 
-/**
- *  Erzeugt und lädt das Premium-PDF (Browser). Wirft bei Fehler.
- *  @param dok  Dokument-Modell aus lib/export/dokument.js
- */
-export async function erzeugePremiumPdf(dok) {
+// ============================================================
+//  11.09.2026 · DOKUMENTATION — LE MÊME PDF, TROIS SORTIES.
+//
+//  `erzeugePremiumPdf` faisait DEUX choses en une : composer la page et
+//  appeler `doc.save()`. Or l'ordre de Wilfrid du 11.09 demande la même
+//  pièce sous deux autres formes — ENVOYÉE (elle doit exister comme fichier
+//  du magasin, `file:<id>`, pour voyager avec la cloche) et JOINTE (dans
+//  l'archive d'un Postfach). Rendre le document deux fois avec deux moteurs,
+//  c'est deux gabarits qui divergent au premier correctif.
+//
+//  La composition sort donc dans `baueDokument`, et les trois sorties se
+//  posent dessus : `erzeugePremiumPdf` (télécharger — inchangée, même
+//  signature, même effet), `pdfDatenUrl` (envoyer), `pdfBytes` (archiver).
+// ============================================================
+/** Compose le PDF et rend l'instance jsPDF, sans rien enregistrer. */
+export async function baueDokument(dok) {
   if (!dok || !dok.titel) throw new Error("Kein gültiges Dokument");
   const { jsPDF } = await import("jspdf");
   const atm = await import("jspdf-autotable");
@@ -199,6 +210,32 @@ export async function erzeugePremiumPdf(dok) {
     rahmen(doc, dok, s, gesamt, logoBild);
   }
 
+  return doc;
+}
+
+/**
+ *  Erzeugt und lädt das Premium-PDF (Browser). Wirft bei Fehler.
+ *  @param dok  Dokument-Modell aus lib/export/dokument.js
+ */
+export async function erzeugePremiumPdf(dok) {
+  const doc = await baueDokument(dok);
   doc.save(dok.dateiname || "Josan_Export.pdf");
   return true;
+}
+
+/** Le MÊME PDF, en pièce prête à déposer (`lib/files.js#saveFile`) et à
+ *  faire voyager avec une cloche. Rend `{ name, type, data }`. */
+export async function pdfDatenUrl(dok) {
+  const doc = await baueDokument(dok);
+  return {
+    name: dok.dateiname || "Josan_Export.pdf",
+    type: "application/pdf",
+    data: doc.output("datauristring"),
+  };
+}
+
+/** Le MÊME PDF, en octets — pour entrer dans une archive. */
+export async function pdfBytes(dok) {
+  const doc = await baueDokument(dok);
+  return new Uint8Array(doc.output("arraybuffer"));
 }

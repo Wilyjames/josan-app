@@ -1,0 +1,145 @@
+// ============================================================
+//  L'ÉCRAN DE LA DOKUMENTATION — RENDU HORS LIGNE.
+//
+//  Rendu par `react-dom/server`, sans navigateur et sans Provider : c'est
+//  précisément pourquoi ce composant n'observe aucun magasin (pas de
+//  react-query) et fabrique sa pièce à la demande.
+//
+//  ET CE QUE CE BANC NE PROUVE PAS, dit tout de suite (« un banc n'est pas un
+//  navigateur ») : il mesure ce que le composant REND, pas ce qu'un clic
+//  déclenche, ni ce qu'un PDF affiche. Ce qu'il tient vraiment :
+//   · chaque profil ne se voit proposer QUE ses Abteilungen ;
+//   · un profil sans Abteilung lit une phrase qui le dit, pas un écran mort ;
+//   · les trois destinataires du Wortlaut sont là, et les trois périodes ;
+//   · la règle « Abgerechnet als » se lit AVANT de produire la pièce.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import DokumentationBereich, { PostfachDownload } from "../components/DokumentationBereich.jsx";
+// 11.09.2026, reprise — l'envoi ne vaut que si la pièce arrive OUVRABLE.
+import NotificationCenter from "../../notifications/components/NotificationCenter.jsx";
+import { ABTEILUNGEN, abteilungenFuer } from "../logic.js";
+import { DISPO_ALLOW, STATS_BASE } from "../../../lib/roles.js";
+
+const rendre = (props) => renderToStaticMarkup(createElement(DokumentationBereich, props));
+const sansBalise = (h) => h.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+
+describe("L'écran se rend hors ligne, pour les quatorze profils", () => {
+  it("aucun profil ne fait tomber l'écran, et chacun voit un titre", () => {
+    for (const drole of Object.keys(DISPO_ALLOW)) {
+      const html = rendre({ drole, akteur: "Test" });
+      expect(html.length, drole).toBeGreaterThan(50);
+      expect(sansBalise(html), drole).toMatch(/DOKUMENTATION/);
+    }
+  });
+
+  it("chaque profil ne se voit proposer QUE ses propres Abteilungen", () => {
+    for (const drole of Object.keys(DISPO_ALLOW)) {
+      const html = rendre({ drole, akteur: "Test" });
+      const meine = abteilungenFuer(drole).map((a) => a.label);
+      const fremde = ABTEILUNGEN.map((a) => a.label).filter((l) => !meine.includes(l));
+      for (const l of meine) expect(html, `${drole} ne voit pas ${l}`).toContain(l);
+      for (const l of fremde)
+        expect(html, `${drole} se voit proposer ${l}, qui n'est pas son Abteilung`).not.toContain(">" + l + "<");
+    }
+  });
+
+  it("un profil auquel la Geschäftsführung a retiré le droit lit POURQUOI", () => {
+    const html = rendre({ drole: "material", akteur: "Silke",
+      schreibRechte: { dokumentation: ["master", "chefin"] } });
+    const texte = sansBalise(html);
+    expect(texte).toMatch(/keine Abteilung/);
+    // …et on lui dit OÙ cela se règle : un refus sans porte de sortie n'en est pas un.
+    expect(texte).toMatch(/Schreibrechte/);
+    expect(html, "un écran fermé ne doit pas offrir le bouton d'envoi").not.toContain("Senden");
+  });
+
+  it("les trois périodes et les trois destinataires du Wortlaut sont offerts", () => {
+    const html = rendre({ drole: "einsatzleiter", akteur: "Nina Kessler" });
+    for (const p of ["Tag", "Monat", "Jahr"]) expect(html, p).toContain(">" + p + "<");
+    for (const e of ["Geschäftsführung", "Teamleiter", "Administrator"])
+      expect(html, e).toContain(">" + e + "<");
+  });
+
+  it("les trois gestes sont là : voir, télécharger, envoyer", () => {
+    const texte = sansBalise(rendre({ drole: "lohn", akteur: "Bea" }));
+    expect(texte).toMatch(/Inhalt anzeigen/);
+    expect(texte).toMatch(/Als PDF herunterladen/);
+    expect(texte).toMatch(/Senden/);
+  });
+
+  it("l'écran annonce le nom du fichier et les bornes AVANT de le produire", () => {
+    const texte = sansBalise(rendre({ drole: "kraftstoff", akteur: "Rita" }));
+    expect(texte, "le nom du fichier n'est pas annoncé").toMatch(/Josan_Dokumentation_Kraftstoff_Tag_\d{4}-\d{2}-\d{2}\.pdf/);
+    expect(texte).toMatch(/\d{2}\.\d{2}\.\d{4}\s*–\s*\d{2}\.\d{2}\.\d{4}/);
+  });
+
+  it("la règle „Abgerechnet als“ se lit sur l'écran de l'Einsatzleitung", () => {
+    const el = sansBalise(rendre({ drole: "einsatzleiter", akteur: "Nina" }));
+    expect(el).toMatch(/Abgerechnet als/);
+    // …et nulle part ailleurs : c'est la règle d'UNE Abteilung.
+    expect(sansBalise(rendre({ drole: "material", akteur: "Silke" }))).not.toMatch(/Abgerechnet als/);
+  });
+
+  it("l'écran est au socle commun : les quatorze profils peuvent l'atteindre", () => {
+    expect(STATS_BASE).toContain("dokumentation");
+    for (const [drole, vues] of Object.entries(DISPO_ALLOW))
+      expect(vues, drole).toContain("dokumentation");
+  });
+});
+
+describe("Le bouton des Postfächer", () => {
+  const rendreKnopf = (p) => renderToStaticMarkup(createElement(PostfachDownload, p));
+
+  it("il dit combien de pièces partiront", () => {
+    const html = rendreKnopf({ art: "fahrzeug", titel: "KL-JB 123",
+      stuecke: [{ dateiId: "a" }, { dateiId: "b" }] });
+    expect(sansBalise(html)).toMatch(/Postfach herunterladen \(2\)/);
+    expect(html).not.toContain("disabled");
+  });
+
+  it("un Postfach vide ne promet rien : le bouton est inerte", () => {
+    const html = rendreKnopf({ art: "baustelle", titel: "Leer", stuecke: [] });
+    expect(html, "un bouton qui ne peut rien faire doit être désarmé").toContain("disabled");
+  });
+});
+
+// ============================================================
+//  11.09.2026, REPRISE — LA PIÈCE ARRIVE CHEZ CELUI QUI LA REÇOIT.
+//
+//  La porte déposait le PDF (`file:<id>`) et la cloche partait avec
+//  `dateien: [id]` — et AUCUN écran ne lisait ce champ. « Envoyée à la Chefin,
+//  au Teamleiter ou au Master » restait une annonce : le destinataire voyait
+//  le titre et ne pouvait pas ouvrir la pièce. Troisième forme de défaut — la
+//  règle est juste, rien ne l'appelle.
+//
+//  CE QUE CE BANC TIENT, et rien de plus (« un banc n'est pas un navigateur ») :
+//  que le bouton EXISTE dans le rendu, et qu'il n'existe pas sans pièce. Ce
+//  que le clic ouvre se mesure à l'écran, pas ici.
+// ============================================================
+describe("La cloche rend la pièce qui voyage avec elle", () => {
+  const cloche = (extra) => renderToStaticMarkup(createElement(NotificationCenter, {
+    list: [{ id: "n1", titel: "Dokumentation Kraftstoff — 11.09.2026",
+      text: "Rita Sommer hat die Dokumentation gesendet.", typ: "dokumentation",
+      prioritaet: "info", created_at: new Date().toISOString(), ...extra }],
+    onOeffnen: () => {}, onAktion: () => {},
+  }));
+
+  it("un avis qui porte une pièce offre de l'ouvrir, sous son NOM", () => {
+    const html = cloche({ dateien: ["doku-1"], dateiName: "Josan_Dokumentation_Kraftstoff_Tag_2026-09-11.pdf" });
+    expect(html).toContain("Josan_Dokumentation_Kraftstoff_Tag_2026-09-11.pdf");
+    expect(html).toContain("📎");
+  });
+
+  it("plusieurs pièces : une porte par pièce, numérotées", () => {
+    const html = cloche({ dateien: ["a", "b"] });
+    expect((html.match(/📎/g) || []).length).toBe(2);
+    expect(sansBalise(html)).toMatch(/Anhang 1/);
+    expect(sansBalise(html)).toMatch(/Anhang 2/);
+  });
+
+  it("un avis SANS pièce n'offre rien : pas de bouton qui ne fait rien", () => {
+    expect(cloche({})).not.toContain("📎");
+  });
+});

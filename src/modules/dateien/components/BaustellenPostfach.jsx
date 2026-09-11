@@ -56,6 +56,10 @@ import { useMaterial } from "../../material/hooks.js";
 import { klickbar } from "../../koordination/logic.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { offeneRueckgaben, normName as matNormName } from "../../material/logic.js";
+// 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit pouvoir être
+// téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
+// Fahrzeugpostfach : un seul comportement, un seul journal.
+import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -528,7 +532,49 @@ export default function BaustellenPostfach(props) {
   const stellung = useMemo(() => stellungnahmenFuerBaustelle((notationQ.data && notationQ.data.stellungnahmen) || [], kasten && kasten.title), [notationQ.data, kasten]);
   const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung) : []), [week, kasten, stellung]);
   const team = useMemo(() => (kasten ? postfachTeam(week, kasten.bi, einsaetze) : []), [kasten, week, einsaetze]);
-  const kFotos = (kasten && (fotos || {})[kasten.key]) || [];
+  // 11.09.2026 — la liste passe maintenant dans un `useMemo` (les pièces du
+  // dossier, plus bas) : sans mémo propre, elle changeait d'identité à chaque
+  // rendu et refaisait le calcul pour rien.
+  const kFotos = useMemo(() => (kasten && (fotos || {})[kasten.key]) || [], [kasten, fotos]);
+  // ------------------------------------------------------------
+  //  11.09.2026 · ORDRE DE WILFRID — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
+  //
+  //  Elles sont déjà toutes à l'écran, chacune dans son volet ; il manquait
+  //  seulement la LISTE. Un Tankbeleg peut porter plusieurs pièces (`dateien`,
+  //  n°51 : « un Beleg, plusieurs pièces, UN SEUL montant ») — chacune entre
+  //  dans l'archive, et l'inventaire dit de quel Beleg elle vient.
+  // ------------------------------------------------------------
+  const postfachStuecke = useMemo(() => {
+    const out = [];
+    for (const t of ((ln && ln.tage) || [])) {
+      if (!t.lnDatei) continue;
+      out.push({ dateiId: t.lnDatei, datei: t.lnName || `LN-${isoDay(t.dd) || t.d}.pdf`,
+        art: tt("Leistungsnachweis"), datum: t.dd ? isoDay(t.dd) : null,
+        wer: t.lnHerkunft || "", notiz: [t.anr ? "ANR " + t.anr : "", t.uhrzeit].filter(Boolean).join(" · ") });
+    }
+    // 11.09.2026, REPRISE — LA DATE DU TANKBELEG NE VENAIT DE NULLE PART.
+    // `postfachKraftstoff` (dateien/logic.js l.244) ne rend PAS `ts` : elle
+    // rend `belegId`, `dateiId`, `dateien`, `belegBetrag`, `maName`, `note`,
+    // `fahrt`, `herkunft`. Lire `b.ts` donnait donc `undefined` sur CHAQUE
+    // Tankbeleg, et l'inventaire du dossier affichait « — » dans sa colonne
+    // Datum sans que rien ne le signale : les lignes LN, elles, portaient une
+    // date, si bien que la colonne n'était jamais « vide sur toute la liste »
+    // et échappait à l'avertissement de `tabelleAus`. C'est le garde-fou qui
+    // cache le manque, en plus petit. L'horodatage est repris à SA source, le
+    // magasin du carburant que cet écran tient déjà (`fuelreq`).
+    const belegTs = new Map(((fuelreq && fuelreq.belege) || [])
+      .filter((x) => x && x.id).map((x) => [x.id, x.ts || null]));
+    for (const b of ((kraftstoff && kraftstoff.belege) || []))
+      for (const [i, id] of (b.dateien || []).entries())
+        out.push({ dateiId: id, datei: "", art: tt("Tankbeleg"),
+          datum: belegTs.get(b.belegId) || null,
+          wer: b.maName || "", notiz: [eur(b.belegBetrag), b.note, (b.dateien || []).length > 1
+            ? `${tt("Teil")} ${i + 1}/${b.dateien.length}` : ""].filter(Boolean).join(" · ") });
+    for (const f of kFotos)
+      out.push({ dateiId: f.fileId, datei: f.name || "Foto.jpg", art: tt("Baustellen-Foto"),
+        datum: f.ts || null, wer: f.wer || "", notiz: f.note || "" });
+    return out;
+  }, [ln, kraftstoff, kFotos, fuelreq]);
   const anschlaege = useMemo(() =>
     alleAnschlaege(anschlaegeQ.data).filter((a) => istGueltig(a)).slice(0, 5),
     [anschlaegeQ.data]);
@@ -901,6 +947,17 @@ export default function BaustellenPostfach(props) {
           </div>
           <div className="ln-card-g">
             {[kasten.kunde, kasten.addr, (kasten.anrs || []).join(", "), zeitraum].filter(Boolean).join(" · ")}
+          </div>
+          {/* 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit
+              pouvoir être téléchargeable ». TOUT le dossier part en une seule
+              archive : les Leistungsnachweise, les Tankbelege (chacun pouvant
+              porter plusieurs pièces) et les photos du chantier, plus un
+              inventaire en PDF qui dit ce que l'archive contient et NOMME ce
+              dont le binaire a disparu. Même bouton, même journal, que pour le
+              Fahrzeugpostfach. */}
+          <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+            <PostfachDownload art="baustelle" titel={kasten.title} akteur={akteur} drole={drole}
+              toast={toast} stuecke={postfachStuecke} />
           </div>
           {/* n°107 : les numéros de FACTURATION — la Rechnung s'écrit sans
               chercher : A-Nr + Projekt-Nr (tous les clients), Share-ID +

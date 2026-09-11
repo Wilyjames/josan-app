@@ -1,0 +1,575 @@
+// ============================================================
+//  DOKUMENTATION — l'assemblage, pur (aucune I/O, aucun React).
+//
+//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189, mot pour mot :
+//  « Chaque Abteilung doit pouvoir télécharger une documentation de tout ce
+//    qui se fait dans son Abteilung, télécharger la documentation par jour,
+//    par mois ou par an. La documentation de chaque Abteilung doit pouvoir
+//    être envoyée à la Chefin, au Teamleiter ou au Master, et la documentation
+//    doit couvrir tout ce qui s'est fait pendant le travail et tous les
+//    détails. La documentation doit pouvoir être téléchargeable. La
+//    documentation dans l'Abteilung Einsatzleitung ne doit prendre en compte
+//    que le Mitarbeiter qui est sur „abgerechnet als". Le Baustellen-Postfach
+//    doit pouvoir être téléchargeable ainsi que le Fahrzeug-Postfach. L'app
+//    doit être programmée de telle sorte que tout soit documentable. »
+//
+//  CE QUE CE FICHIER FAIT, ET CE QU'IL NE FAIT PAS. Il ne lit aucun magasin,
+//  il n'écrit aucune trace, il n'ouvre aucun fichier : il reçoit des faits
+//  DÉJÀ lus (le journal du domaine, les objets métier de la période) et il
+//  en fait un DOCUMENT — le modèle de `lib/export/dokument.js`, celui que le
+//  moteur PDF de la maison sait rendre. Tout se joue donc au banc, sans
+//  navigateur (leçon « un banc n'est pas un navigateur » : ici il n'y a rien
+//  d'autre à mesurer qu'un assemblage).
+//
+//  DEUX SOURCES, JAMAIS UNE. Le JOURNAL universel (`lib/verlauf.js`) dit
+//  QUI a fait QUOI et QUAND, avec l'ancien et le nouveau statut, le motif et
+//  les pièces jointes ; les OBJETS du domaine disent ce qui EXISTE à la fin
+//  de la période. Un journal seul ne montre pas l'état ; un état seul ne
+//  montre pas l'histoire. « Tout ce qui s'est fait … et tous les détails »
+//  exige les deux.
+//
+//  UNE COLONNE VIDE SE DIT. `tabelleAus` compte les colonnes déclarées qui
+//  n'ont AUCUNE valeur sur toute la liste et les NOMME sous le tableau. La
+//  leçon du garde-fou qui cache le manque (`x || {}` sur un champ absent)
+//  vaut ici plus qu'ailleurs : un document qui rend « — » partout a l'air
+//  complet, et il est vide.
+// ============================================================
+import { clean, euro } from "../../lib/format.js";
+import { isoDay, monthLabel, revDate } from "../../lib/dates.js";
+import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
+import { DROLE_LABEL, istProfil, schreibRollen } from "../../lib/roles.js";
+
+/** Le domaine de droits de ce module dans `SCHREIB_BEREICHE` (lib/roles.js). */
+export const DOKU_BEREICH = "dokumentation";
+
+// ------------------------------------------------------------
+//  LES PÉRIODES — « par jour, par mois ou par an ».
+// ------------------------------------------------------------
+export const PERIODEN = ["tag", "monat", "jahr"];
+export const PERIODE_LABEL = { tag: "Tag", monat: "Monat", jahr: "Jahr" };
+
+const zwei = (n) => String(n).padStart(2, "0");
+
+/** Le jour d'un horodatage, en ISO local (`YYYY-MM-DD`), ou "" s'il n'y en a
+ *  pas. On accepte tout ce que le dépôt écrit : un ISO complet (`ts`), un jour
+ *  nu (`datum`, `von`, `bezahltAm`), une Date. */
+export function tagVon(wert) {
+  if (wert == null || wert === "") return "";
+  const s = String(wert).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;                 // déjà un jour
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return isoDay(new Date(s)); // ISO complet → jour LOCAL
+  const d = revDate(wert);
+  return d ? isoDay(d) : "";
+}
+
+/**
+ *  La fenêtre d'une période. `datum` est ce que l'écran tient : un jour
+ *  (`2026-09-11`), un mois (`2026-09`) ou une année (`2026`) — et on tolère
+ *  qu'il porte plus de précision que l'art choisi (l'écran garde UNE date et
+ *  change d'art sans la perdre).
+ *
+ *  Rend `{ art, von, bis, schluessel, label }` — `von`/`bis` inclus tous les
+ *  deux, en jours ISO. Jamais `null` : une date illisible retombe sur
+ *  aujourd'hui plutôt que de rendre un document sans bornes.
+ */
+export function periodeSpanne({ art = "tag", datum = null } = {}, jetzt = new Date()) {
+  const a = PERIODEN.includes(art) ? art : "tag";
+  const roh = clean(datum);
+  const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date());
+  // On lit ce qui est DONNÉ, du plus précis au plus large.
+  const mJahr = /^(\d{4})/.exec(roh);
+  const jahr = mJahr ? mJahr[1] : heute.slice(0, 4);
+  const mMonat = /^(\d{4})-(\d{1,2})/.exec(roh);
+  const monat = mMonat ? zwei(Number(mMonat[2])) : heute.slice(5, 7);
+  const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (a === "tag" ? heute : `${jahr}-${monat}-01`);
+
+  if (a === "tag") return { art: a, von: tag, bis: tag, schluessel: tag, label: tagLabel(tag) };
+  if (a === "monat") {
+    const von = `${jahr}-${monat}-01`;
+    // Le 0 du mois suivant = le dernier jour de celui-ci (aucun tableau de 31/30/28).
+    const bis = isoDay(new Date(Number(jahr), Number(monat), 0));
+    const k = `${jahr}-${monat}`;
+    return { art: a, von, bis, schluessel: k, label: monthLabel(k) || k };
+  }
+  return { art: a, von: `${jahr}-01-01`, bis: `${jahr}-12-31`, schluessel: jahr, label: jahr };
+}
+
+/** `11.09.2026` — la forme allemande, sans dépendre de la langue de l'écran
+ *  (le nom de fichier et l'en-tête doivent rester stables d'une langue à
+ *  l'autre : c'est une pièce, pas un affichage). */
+export function tagLabel(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(iso));
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : clean(iso);
+}
+
+/** Le fait tombe-t-il dans la fenêtre ? (bornes incluses) */
+export function imZeitraum(wert, spanne) {
+  const t = tagVon(wert);
+  if (!t || !spanne) return false;
+  return t >= spanne.von && t <= spanne.bis;
+}
+
+/** Le premier champ de date renseigné d'un enregistrement, parmi ceux que le
+ *  dépôt écrit. L'ordre compte : `ts` (l'instant de l'acte) prime sur `von`
+ *  (le début d'une validité), qui prime sur une date de création. */
+export const DATUM_FELDER = ["ts", "datum", "am", "erstelltAm", "createdAt",
+  "eingereichtAm", "bezahltAm", "gebuchtAm", "von", "start", "beginn"];
+
+export function datumVon(rec, felder = DATUM_FELDER) {
+  if (!rec || typeof rec !== "object") return "";
+  for (const f of felder) {
+    const t = tagVon(rec[f]);
+    if (t) return t;
+  }
+  return "";
+}
+
+// ------------------------------------------------------------
+//  LE CATALOGUE DES ABTEILUNGEN.
+//
+//  Une Abteilung n'est pas un profil : c'est une MATIÈRE. Plusieurs profils
+//  peuvent en répondre (la Durchführung appartient à l'Einsatzleitung, au
+//  Teamleiter ET à la Lohnbuchhaltung, exactement comme le dit
+//  `SCHREIB_BEREICHE.durchfuehrung`), et un profil peut en tenir deux.
+//
+//  `domaenen` = les domaines du journal universel (`logEreignis`) que cette
+//  matière écrit. Ils viennent d'un relevé du dépôt, pas d'une intuition :
+//  `grep -o 'domaene: "…"'` sur src/, le 11.09.2026.
+//
+//  `profile` = qui documente cette Abteilung. Master et Geschäftsführung ne
+//  figurent NULLE PART ici : elles les ont TOUTES (voir `abteilungenFuer`) —
+//  les inscrire quatorze fois serait quatorze occasions d'en oublier une.
+// ------------------------------------------------------------
+export const ABTEILUNGEN = [
+  { id: "einsatzleitung", label: "Einsatzleitung", ikone: "🧭",
+    domaenen: ["plan", "planung", "einsatzsteuerung"], profile: ["einsatzleiter"] },
+  { id: "bestaetigung", label: "Bestätigungen", ikone: "✅",
+    domaenen: ["bestaetigung"], profile: ["einsatzleiter", "teamleiter"] },
+  { id: "durchfuehrung", label: "Durchführung", ikone: "🏗",
+    domaenen: ["durchfuehrung"], profile: ["einsatzleiter", "teamleiter", "lohn"] },
+  { id: "kraftstoff", label: "Kraftstoff", ikone: "⛽",
+    domaenen: ["kraftstoff"], profile: ["kraftstoff"] },
+  { id: "material", label: "Materialwirtschaft", ikone: "📦",
+    domaenen: ["material"], profile: ["material"] },
+  { id: "fuhrpark", label: "Fuhrpark", ikone: "🚐",
+    domaenen: ["fuhrpark"], profile: ["fuhrpark"] },
+  { id: "unterkunft", label: "Unterkunft", ikone: "🏠",
+    domaenen: ["unterkunft"], profile: ["unterkunft"] },
+  { id: "fahrgemeinschaft", label: "Fahrgemeinschaft", ikone: "🚗",
+    domaenen: ["fahrgemeinschaft"], profile: ["fahrgemeinschaft"] },
+  { id: "lohn", label: "Lohnbuchhaltung", ikone: "💶",
+    domaenen: ["lohn", "abschluss"], profile: ["lohn"] },
+  { id: "verwaltung", label: "Verwaltung", ikone: "🪪",
+    domaenen: ["verwaltung", "antraege", "dateien", "stammdaten"], profile: ["verwaltung"] },
+  { id: "ln", label: "LN-Management", ikone: "📑",
+    domaenen: ["ln"], profile: ["lnb"] },
+  { id: "statistik", label: "Statistik", ikone: "📊",
+    domaenen: ["statistik"], profile: ["statistiker"] },
+  { id: "projekte", label: "Projektmanagement", ikone: "📐",
+    domaenen: ["projekte"], profile: ["projektmanager"] },
+  { id: "koordination", label: "Koordination", ikone: "🎯",
+    domaenen: ["koordination", "anschlaege", "chat", "notifications"], profile: ["teamleiter"] },
+];
+
+export const abteilungVon = (id) => ABTEILUNGEN.find((a) => a.id === id) || null;
+
+/** Les profils qui voient TOUTES les Abteilungen (Wortlaut : « envoyée à la
+ *  Chefin, au Teamleiter ou au Master » — et `DROLE_DESC.chefin` promet
+ *  « voller Zugriff (wie Master) »). Le Teamleiter n'y est PAS : il coordonne,
+ *  il ne documente pas la paie d'autrui à sa place — il la REÇOIT. */
+export const ALLE_ABTEILUNGEN_PROFILE = ["master", "chefin"];
+
+/**
+ *  Les Abteilungen qu'un profil a le droit de documenter.
+ *
+ *  DEUX PORTES, ET LES DEUX COMPTENT :
+ *   ① la matrice `SCHREIB_BEREICHE.dokumentation` dit QUI documente, et la
+ *     Geschäftsführung peut y retirer un profil d'un clic (§14.2 : un droit
+ *     qui n'est pas dans la matrice n'est ni lisible ni réglable) ;
+ *   ② ce catalogue dit QUOI — « un profil ne documente pas une autre
+ *     Abteilung ». Aucune surcharge d'écran ne peut ouvrir la seconde : elle
+ *     est la définition même du métier, pas un réglage.
+ */
+export function abteilungenFuer(drole, schreibRechte = null) {
+  if (!istProfil(drole)) return [];
+  if (!schreibRollen(DOKU_BEREICH, schreibRechte).includes(drole)) return [];
+  if (ALLE_ABTEILUNGEN_PROFILE.includes(drole)) return [...ABTEILUNGEN];
+  return ABTEILUNGEN.filter((a) => a.profile.includes(drole));
+}
+
+/** Ce profil peut-il documenter CETTE Abteilung ? */
+export function darfDokumentieren(drole, abteilungId, schreibRechte = null) {
+  return abteilungenFuer(drole, schreibRechte).some((a) => a.id === abteilungId);
+}
+
+/** Le refus, en toutes lettres — jamais un `false` nu (n°, « un refus exige
+ *  son motif »). Rend null quand tout va bien. */
+export function dokuFehler(drole, abteilungId, schreibRechte = null) {
+  const ab = abteilungVon(abteilungId);
+  if (!ab) return "Unbekannte Abteilung";
+  if (!istProfil(drole)) return "Kein Profil hinterlegt";
+  if (!schreibRollen(DOKU_BEREICH, schreibRechte).includes(drole))
+    return "Dieses Profil darf keine Dokumentation erstellen";
+  if (!darfDokumentieren(drole, abteilungId, schreibRechte))
+    return `Nur die eigene Abteilung — ${DROLE_LABEL[drole] || drole} dokumentiert nicht ${ab.label}`;
+  return null;
+}
+
+// ------------------------------------------------------------
+//  LES DESTINATAIRES — « envoyée à la Chefin, au Teamleiter ou au Master ».
+//  Trois, pas un de plus : ce sont les trois profils que le Wortlaut nomme.
+//  `an` est l'adresse de la cloche (`notifications/repository.js#sende`).
+// ------------------------------------------------------------
+export const EMPFAENGER = [
+  { id: "chefin", label: "Geschäftsführung", an: "dispo:chefin" },
+  { id: "teamleiter", label: "Teamleiter", an: "dispo:teamleiter" },
+  { id: "master", label: "Administrator", an: "dispo:master" },
+];
+export const empfaengerVon = (id) => EMPFAENGER.find((e) => e.id === id) || null;
+
+// ------------------------------------------------------------
+//  LE NOM DU FICHIER — il dit l'Abteilung ET la période (n°241 : « le nom du
+//  fichier dit par quelle porte il est sorti »).
+//    Josan_Dokumentation_Einsatzleitung_Tag_2026-09-11.pdf
+// ------------------------------------------------------------
+export function dokuDateiname({ abteilungId, spanne, endung = "pdf" } = {}) {
+  const ab = abteilungVon(abteilungId);
+  const teile = ["Josan", "Dokumentation", (ab && ab.label) || abteilungId || "Abteilung",
+    PERIODE_LABEL[(spanne && spanne.art) || "tag"] || "Tag", (spanne && spanne.schluessel) || ""];
+  return teile.filter(Boolean).join("_").replace(/[^\w.-]+/g, "-") + "." + endung;
+}
+
+// ------------------------------------------------------------
+//  LA PROJECTION D'UNE LISTE D'OBJETS EN TABLEAU.
+//
+//  `spalten` = [[titre, champ, format?], …]. `format` est le nom d'un
+//  formateur de la maison, jamais une fonction : le document doit rester
+//  SÉRIALISABLE (c'est ce qui le rend mesurable au banc et rendable en PDF).
+// ------------------------------------------------------------
+const FORMAT = {
+  datum: (v) => tagLabel(tagVon(v)) || "",
+  zeit: (v) => {
+    const d = revDate(v);
+    return d ? `${zwei(d.getHours())}:${zwei(d.getMinutes())}` : "";
+  },
+  // n°91 : aucun euro ne se compose à la main — un seul formateur pour toute
+  // la maison (`lib/format.js#euro`). Un montant absent rend "" et non
+  // « 0,00 € » : c'est ce qui permet à `tabelleAus` de voir une colonne vide.
+  euro: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : euro(v)),
+  zahl: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v))),
+  jaNein: (v) => (v == null || v === "" ? "" : (v ? "ja" : "nein")),
+  liste: (v) => (Array.isArray(v) ? v.map((x) => (x && typeof x === "object"
+    ? clean(x.name || x.titel || x.id || "") : clean(x))).filter(Boolean).join(", ") : clean(v)),
+  text: (v) => (v && typeof v === "object" ? JSON.stringify(v) : clean(v)),
+};
+
+/** La valeur d'un champ, chemin `a.b` compris (les dépôts imbriquent). */
+export function feldWert(rec, pfad) {
+  if (!rec || !pfad) return null;
+  let v = rec;
+  for (const teil of String(pfad).split(".")) {
+    if (v == null || typeof v !== "object") return null;
+    v = v[teil];
+  }
+  return v === undefined ? null : v;
+}
+
+/**
+ *  Un bloc tableau à partir d'objets bruts — et la LIGNE QUI DIT LE MANQUE.
+ *
+ *  Rend `{ block, leereSpalten }` : `block` est du `lib/export/dokument.js`,
+ *  `leereSpalten` nomme les colonnes déclarées qui n'ont AUCUNE valeur sur
+ *  toute la liste. L'appelant en fait un `textBlock` d'avertissement ; le
+ *  banc, lui, s'en sert pour refuser une spécification qui ment.
+ */
+export function tabelleAus({ titel = "", spalten = [], objekte = [], akzent = null } = {}) {
+  const sp = (spalten || []).filter((s) => Array.isArray(s) && s.length >= 2);
+  const kopf = sp.map((s) => s[0]);
+  const ausrichtung = sp.map((s) => (["euro", "zahl"].includes(s[2]) ? "r" : "l"));
+  const gefuellt = sp.map(() => false);
+  const zeilen = (objekte || []).map((o) => sp.map(([, feld, fmt], i) => {
+    const roh = feldWert(o, feld);
+    const txt = clean((FORMAT[fmt] || FORMAT.text)(roh));
+    if (txt) gefuellt[i] = true;
+    return txt || "—";
+  }));
+  const leereSpalten = objekte && objekte.length
+    ? sp.filter((_, i) => !gefuellt[i]).map((s) => s[0]) : [];
+  return {
+    block: tabelleBlock({ titel, kopf, zeilen, ausrichtung, akzent }),
+    leereSpalten,
+    anzahl: zeilen.length,
+  };
+}
+
+// ------------------------------------------------------------
+//  LE JOURNAL, RENDU LISIBLE.
+//
+//  Les colonnes sont celles du cahier §1 : QUAND · QUI · avec quel RÔLE ·
+//  QUOI · d'où VERS où · POURQUOI · quelles PIÈCES. Rien n'est résumé : les
+//  `details` partent en toutes lettres, parce que « tous les détails » est
+//  écrit dans l'ordre.
+// ------------------------------------------------------------
+export const VERLAUF_SPALTEN = [
+  ["Datum", "ts", "datum"], ["Zeit", "ts", "zeit"], ["Aktion", "_aktion"],
+  ["Wer", "akteur"], ["Rolle", "_rolle"], ["Vorher", "vorher"], ["Nachher", "nachher"],
+  ["Grund", "grund"], ["Bezug", "_ref"], ["Details", "_details"], ["Dateien", "_dateien"],
+];
+
+/** Un enregistrement de journal, préparé pour la projection : l'action est
+ *  déjà nommée (six langues, `verlauf/aktionen.js`), le `ref` et les `details`
+ *  sont aplatis en texte, les pièces jointes nommées par leur nom de fichier
+ *  quand l'appelant l'a retrouvé (`dateiNamen`).
+ *
+ *  `aktionName` est injecté : ce module reste lisible sans React ni i18n.
+ *
+ *  `maskieren` (11.09.2026, reprise) — les noms que l'Abteilung n'a pas le
+ *  droit de prendre en compte. Ils sont couverts dans les champs qui parlent
+ *  du SUJET de l'acte (`vorher`, `nachher`, `grund`, le renvoi, les détails) ;
+ *  JAMAIS dans `akteur`, qui dit qui a agi. Effacer l'acteur détruirait « qui
+ *  a fait quoi » — l'ordre parle du Mitarbeiter documenté, pas du greffier. */
+export function verlaufZeile(e, { aktionName = (c) => c, dateiNamen = {}, maskieren = [] } = {}) {
+  const m = (v) => (maskieren && maskieren.length ? namenMaskieren(v, maskieren) : v);
+  const flach = (v) => {
+    if (v == null || v === "") return "";
+    if (typeof v !== "object") return clean(v);
+    if (Array.isArray(v)) return v.map(flach).filter(Boolean).join(" · ");
+    return Object.entries(v).filter(([, x]) => x != null && x !== "")
+      .map(([k, x]) => `${k}: ${flach(x)}`).join(" · ");
+  };
+  return {
+    ...e,
+    _aktion: clean(aktionName(e && e.aktion)) || clean(e && e.aktion),
+    _rolle: clean((e && e.rolle) || ""),
+    // `flach` et non `clean` : un `vorher` peut être un objet (la maison y met
+    // parfois un état entier) — `clean` en ferait « [object Object] ».
+    vorher: m(flach(e && e.vorher)),
+    nachher: m(flach(e && e.nachher)),
+    grund: m(flach(e && e.grund)),
+    _ref: m(flach(e && e.ref)),
+    _details: m(flach(e && e.details)),
+    _dateien: (Array.isArray(e && e.dateien) ? e.dateien : [])
+      .map((id) => clean(dateiNamen[id] || id)).filter(Boolean).join(", "),
+  };
+}
+
+// ------------------------------------------------------------
+//  EINSATZLEITUNG — « ne doit prendre en compte que le Mitarbeiter qui est
+//  sur „abgerechnet als" ».
+//
+//  `weekEinsaetze` (lib/woche.js) rend pour chaque Schicht `gm` (gemeldet) et
+//  `ab` (abgerechnet), et son champ `name` vaut `ab || gm` : la colonne
+//  « Abgerechnet als » vide y signifie « comme déclaré ». Cette convention-là
+//  vaut pour la Wochenbilanz ; l'ordre du 11.09 en pose une AUTRE, plus
+//  étroite, pour la documentation : seules les Schichten qui portent
+//  réellement un « abgerechnet als » entrent, et le nom retenu est CELUI-LÀ.
+//
+//  CE QUI SORT NE DISPARAÎT PAS : `ohneAbrechnung` compte les Schichten
+//  écartées, et le document le DIT sous le tableau. Un filtre qui retranche
+//  en silence est un mensonge d'écran ; celui-ci se relit.
+// ------------------------------------------------------------
+//  11.09.2026, REPRISE — LA RÈGLE NE S'ARRÊTAIT PAS AU TABLEAU DES FAITS.
+//
+//  La ligne du plan était bien filtrée ; le JOURNAL de la même Abteilung, non.
+//  `schicht_zugewiesen` (legacy/App.jsx l.5473) écrit `vorher: zelle.gemeldet`
+//  — le nom de celui qu'on a REMPLACÉ. Le document de l'Einsatzleitung sortait
+//  donc avec ce nom en clair dans la colonne « Vorher », tandis que le tableau
+//  du dessus l'avait écarté : deux vérités sur la même page, et la seconde
+//  contredisait l'ordre.
+//
+//  `nurGemeldet` nomme exactement ceux que le document ne doit pas prendre en
+//  compte : les noms qui, sur la période, apparaissent en « gemeldet » et
+//  JAMAIS en « abgerechnet als ». Celui qui est abgerechnet ailleurs dans la
+//  période reste lisible partout — il compte, c'est écrit.
+export function einsatzZeilen(einsaetze = []) {
+  const alle = Array.isArray(einsaetze) ? einsaetze.filter(Boolean) : [];
+  const mit = alle.filter((e) => clean(e.ab));
+  const abgerechnet = new Set(mit.map((e) => clean(e.ab)));
+  const nurGemeldet = [...new Set(alle.map((e) => clean(e.gm))
+    .filter((n) => n && !abgerechnet.has(n)))];
+  return {
+    // `gm` SORT de la ligne : une donnée qu'on garde « au cas où » finit dans
+    // une colonne, un export ou un JSON de mise au point. Ce que l'ordre exclut
+    // ne voyage pas avec le document.
+    zeilen: mit.map((e) => {
+      const rest = { ...e };
+      delete rest.gm;
+      return { ...rest, name: clean(e.ab) };
+    }),
+    nurGemeldet,
+    ohneAbrechnung: alle.length - mit.length,
+    gesamt: alle.length,
+  };
+}
+
+/** Le mot qui remplace un nom écarté. Il DIT pourquoi il est là : un « ••• »
+ *  ferait croire à une donnée perdue, et un trou ferait croire qu'il n'y avait
+ *  rien. */
+export const MASKE_TEXT = "[nur gemeldet — nicht abgerechnet]";
+
+/** Remplace chaque nom de `namen` dans un texte. Jamais de RegExp : un nom
+ *  porte des points, des tirets, parfois une parenthèse — une expression
+ *  construite à la volée sur une donnée d'utilisateur est une porte ouverte. */
+export function namenMaskieren(text, namen = []) {
+  let s = String(text == null ? "" : text);
+  if (!s) return s;
+  for (const n of namen) {
+    const nom = clean(n);
+    if (nom.length < 2) continue;   // deux lettres ne sont pas un nom
+    if (s.includes(nom)) s = s.split(nom).join(MASKE_TEXT);
+  }
+  return s;
+}
+
+// ------------------------------------------------------------
+//  LE DOCUMENT.
+// ------------------------------------------------------------
+/** Le mot que porte un document dont la période n'a rien vu. Une période vide
+ *  rend un document qui le DIT — jamais une page blanche, jamais rien du
+ *  tout : « il ne s'est rien passé » est une information, et elle se prouve. */
+export const LEER_TEXT = "In diesem Zeitraum wurde in dieser Abteilung nichts erfasst. "
+  + "Das Dokument bleibt gültig: es belegt, dass keine Vorgänge vorliegen.";
+
+/**
+ *  Assemble le document complet.
+ *
+ *  @param abteilung   une entrée d'`ABTEILUNGEN`
+ *  @param spanne      `periodeSpanne(...)`
+ *  @param verlauf     les entrées du journal DÉJÀ filtrées (domaine + période)
+ *  @param abschnitte  [{ titel, spalten, objekte, hinweis? }] — les faits du
+ *                     domaine, dans l'ordre où ils doivent paraître
+ *  @param erstelltVon { name, rolle }
+ *  @param ausArchiv   combien des entrées viennent des ARCHIVES du journal
+ *  @param maskieren   les noms que cette Abteilung ne prend pas en compte
+ */
+export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = [],
+  erstelltVon = null, aktionName = (c) => c, dateiNamen = {},
+  ausArchiv = 0, maskieren = [] } = {}) {
+  if (!abteilung) throw new Error("Abteilung fehlt");
+  if (!spanne) throw new Error("Zeitraum fehlt");
+  const eintraege = (Array.isArray(verlauf) ? verlauf : []).filter(Boolean)
+    .slice().sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
+
+  const bloecke = [];
+  const warnungen = [];
+  let fakten = 0;
+
+  // Les faits du domaine d'abord : ce qui EXISTE, avant l'histoire de
+  // comment on y est arrivé. C'est l'ordre dans lequel on relit un dossier.
+  for (const a of (abschnitte || []).filter(Boolean)) {
+    const t = tabelleAus({ titel: a.titel, spalten: a.spalten, objekte: a.objekte, akzent: a.akzent });
+    fakten += t.anzahl;
+    if (a.hinweis) bloecke.push(textBlock(a.hinweis, "hinweis"));
+    bloecke.push(t.block);
+    if (t.leereSpalten.length)
+      warnungen.push(`${a.titel}: ${t.leereSpalten.join(", ")}`);
+  }
+
+  // Puis le journal — qui a fait quoi, quand, pourquoi, avec quelles pièces.
+  const namen = [...new Set((maskieren || []).map(clean).filter(Boolean))];
+  const jz = tabelleAus({
+    titel: "Verlauf — jeder Vorgang mit Person, Zeit, Grund und Belegen",
+    spalten: VERLAUF_SPALTEN,
+    objekte: eintraege.map((e) => verlaufZeile(e, { aktionName, dateiNamen, maskieren: namen })),
+  });
+  bloecke.push(jz.block);
+
+  const archiv = Math.max(0, Number(ausArchiv) || 0);
+  const kpis = [
+    { label: "Vorgänge im Verlauf", wert: String(eintraege.length) },
+    { label: "Erfasste Datensätze", wert: String(fakten) },
+    { label: "Beteiligte Personen",
+      wert: String(new Set(eintraege.map((e) => clean(e.akteur)).filter(Boolean)).size) },
+    { label: "Zeitraum", wert: spanne.label || spanne.schluessel },
+  ];
+  // 11.09.2026, REPRISE — LE DOCUMENT DIT D'OÙ VIENT SON JOURNAL.
+  // La fenêtre vive n'en garde que 500 entrées ; une documentation ANNUELLE
+  // est donc faite pour moitié d'archives. `verlaufFuer` comptait déjà les
+  // entrées venues de là et personne ne le rendait : celui qui relit une
+  // année doit savoir que la pièce a bien été chercher au-delà de la fenêtre,
+  // sinon il ne peut pas distinguer « rien ne s'est passé » de « on n'a pas
+  // regardé ». C'est un KPI, pas une note de bas de page.
+  if (archiv > 0) kpis.push({ label: "Davon aus dem Archiv", wert: String(archiv) });
+
+  const kopf = [kpiBlock(kpis)];
+  if (!eintraege.length && !fakten) kopf.push(textBlock(LEER_TEXT, "hinweis"));
+  if (archiv > 0)
+    kopf.push(textBlock(`${archiv} der aufgeführten Vorgänge stammen aus dem Verlaufs-Archiv: `
+      + "das laufende Verlaufsbuch hält nur die letzten 500 Einträge, ältere werden archiviert. "
+      + "Beide Quellen sind hier zusammengeführt und doppelte Einträge nur einmal gezählt.", "hinweis"));
+  // La règle propre à l'Einsatzleitung, DANS la pièce : un filtre qui retranche
+  // en silence est un mensonge. On dit la règle, on dit combien de noms elle
+  // couvre — et on ne recopie surtout pas les noms qu'elle exclut.
+  if (namen.length)
+    kopf.push(textBlock("Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der "
+      + "Mitarbeiter, der in „Abgerechnet als“ steht. "
+      + `${namen.length} Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, `
+      + `sind im Verlauf durch „${MASKE_TEXT}“ ersetzt.`, "hinweis"));
+  if (warnungen.length)
+    kopf.push(textBlock("Spalten ohne jeden Inhalt in diesem Zeitraum — "
+      + warnungen.join(" | "), "hinweis"));
+
+  return neuesDokument({
+    titel: `Dokumentation — ${abteilung.label}`,
+    untertitel: `${PERIODE_LABEL[spanne.art] || spanne.art}: ${spanne.label || spanne.schluessel}`,
+    meta: [
+      ["Abteilung", abteilung.label],
+      ["Zeitraum", `${tagLabel(spanne.von)} – ${tagLabel(spanne.bis)}`],
+      ["Erstellt von", erstelltVon ? clean(erstelltVon.name) || "—" : "—"],
+      ["Rolle", erstelltVon ? clean(erstelltVon.rolle) || "—" : "—"],
+    ],
+    bloecke: [...kopf, ...bloecke],
+    querformat: true,   // onze colonnes de journal ne tiennent pas en portrait
+    dateiname: dokuDateiname({ abteilungId: abteilung.id, spanne }),
+  });
+}
+
+// ------------------------------------------------------------
+//  LES POSTFÄCHER — « le Baustellen-Postfach doit pouvoir être téléchargeable
+//  ainsi que le Fahrzeug-Postfach ».
+//
+//  Le contenu d'un Postfach est fait de PIÈCES (LN, factures, tickets de
+//  carburant, photos, documents du véhicule). On en produit une archive, et
+//  la LISTE qui dit ce qu'elle contient — sans la liste, une archive de
+//  trente photos nommées `file-1757…` n'est pas un dossier, c'est un tas.
+// ------------------------------------------------------------
+/** Un nom de fichier sûr, qui garde son extension. Deux pièces homonymes ne
+ *  s'écrasent pas dans l'archive : la seconde reçoit son rang. */
+export function archivName(roh, rang, gesehen = null) {
+  const s = clean(roh) || `Datei-${rang}`;
+  const punkt = s.lastIndexOf(".");
+  const basis = (punkt > 0 ? s.slice(0, punkt) : s).replace(/[^\w .-]+/g, "-").slice(0, 80).trim() || `Datei-${rang}`;
+  const ext = punkt > 0 ? s.slice(punkt).replace(/[^\w.]+/g, "").slice(0, 10) : "";
+  let name = `${String(rang).padStart(3, "0")}_${basis}${ext}`;
+  if (gesehen) {
+    let n = 2;
+    while (gesehen.has(name)) { name = `${String(rang).padStart(3, "0")}_${basis}-${n}${ext}`; n += 1; }
+    gesehen.add(name);
+  }
+  return name;
+}
+
+/** Le document d'inventaire d'un Postfach (rendu en PDF, joint à l'archive). */
+export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = null } = {}) {
+  const t = tabelleAus({
+    titel: "Inhalt des Postfachs",
+    spalten: [["Nr.", "nr"], ["Datei", "datei"], ["Art", "art"], ["Datum", "datum", "datum"],
+      ["Hinterlegt von", "wer"], ["Bemerkung", "notiz"]],
+    objekte: (stuecke || []).map((s, i) => ({ ...s, nr: String(i + 1) })),
+  });
+  return neuesDokument({
+    titel: art === "fahrzeug" ? "Fahrzeugpostfach" : "Baustellen-Postfach",
+    untertitel: clean(titel),
+    meta: [
+      ["Stücke", String((stuecke || []).length)],
+      ["Erstellt von", erstelltVon ? clean(erstelltVon.name) || "—" : "—"],
+    ],
+    bloecke: [
+      textBlock("Dieses Verzeichnis liegt dem Archiv bei. Jede Zeile entspricht einer "
+        + "Datei im Archiv; die Nummer am Dateinamen ist die Nummer in dieser Liste.", "hinweis"),
+      t.block,
+    ],
+    dateiname: `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`
+      .concat(clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier", ".pdf"),
+  });
+}

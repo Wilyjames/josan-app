@@ -44,21 +44,66 @@ describe("REJEU n°158 · material", () => {
     expect(d.neu.length, "une suppression d'article est passée en silence").toBeGreaterThan(0);
   });
 
-  it("une BEWEGUNG n'est pas perdue : le Journal Material la garde, le Verlauf central non", async () => {
+  // ============================================================
+  //  11.09.2026 — LA DÉCISION DU 15.08 EST RENVERSÉE, ET C'EST DIT ICI.
+  //
+  //  Ce banc portait l'inverse : « une BEWEGUNG écrit dans le Journal Material
+  //  et PAS au Verlauf central … gardé ici en creux pour qu'il reste VISIBLE
+  //  et révocable », avec ce mot exact — « si quelqu'un l'y ajoute un jour, ce
+  //  banc rougira et il faudra LE DIRE, pas le laisser glisser ». Voici le dit.
+  //
+  //  CE QUI LE RENVERSE : l'ordre de Wilfrid du 11.09.2026 — « l'app doit être
+  //  programmée de telle sorte que TOUT soit documentable », et la
+  //  documentation d'une Abteilung « doit couvrir tout ce qui s'est fait
+  //  pendant le travail et tous les détails ». La sortie et le retour de
+  //  matériel sont les deux écritures les plus fréquentes de la maison ; elles
+  //  n'existaient que dans l'`audit` INTERNE du module, que seul l'écran
+  //  Material-QR sait lire. Ni l'écran Verlauf (« qui a fait quoi »), ni le
+  //  Baustellen-Postfach, ni aucun autre lecteur de la maison ne les trouvait
+  //  là où toutes les autres se trouvent.
+  //
+  //  CE QUE CELA COÛTE, et il faut le savoir : la fenêtre vive du journal
+  //  universel garde 500 entrées ; les mouvements de matériel vont donc la
+  //  faire tourner plus vite. RIEN N'EST PERDU pour autant — ce qui en sort
+  //  rejoint les archives (`state:eventlog_archiv`), que la documentation
+  //  annuelle relit expressément.
+  //
+  //  LE REVENIR EN ARRIÈRE TIENT EN UNE LIGNE : retirer le `logEreignis` de
+  //  `material/repository.js#bewegungBuchen` et remettre `toBe(0)` ci-dessous.
+  //  Ce choix appartient à Wilfrid ; ce banc le garde visible dans les deux
+  //  sens.
+  // ============================================================
+  it("une BEWEGUNG est dans les DEUX journaux : celui du module ET le Verlauf central", async () => {
     const a = await materialRepository.inventarSpeichern(
       { name: "Nachspiel-Helm", kategorie: "psa", bestand: 10 });
     const { res, neu } = await gespielt(() => materialRepository.bewegungBuchen(
       { artikelId: a.id, typ: "ausgabe", baustelle: "B1", menge: 2,
         wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" }));
     expect(res && res.id, "aucun mouvement posé — le banc ne mesure rien").toBeTruthy();
-    // le mouvement EXISTE, et se relit : ce n'est pas une écriture perdue.
+    // ① le mouvement EXISTE, et se relit dans le magasin du module.
     const S = await sGet("state:material", null);
     expect(JSON.stringify(S), "le mouvement n'est nulle part").toContain(res.id);
-    // et il ne double PAS le journal universel — décision du 15.08, gardée en
-    // creux : si quelqu'un l'y ajoute un jour, ce banc rougira et il faudra le
-    // dire, pas le laisser glisser.
-    expect(neu.length, "un mouvement s'est mis à écrire au Verlauf central — "
-      + "décision du 15.08 renversée sans un mot").toBe(0);
+    // ② …et il laisse SA ligne au journal universel, avec ce qu'il faut pour
+    //    la relire six mois plus tard.
+    const ligne = neu.find((e) => e.aktion === "ausgabe_gebucht");
+    expect(ligne, "la sortie de matériel est redevenue muette au Verlauf central").toBeTruthy();
+    expect(ligne.domaene).toBe("material");
+    expect(ligne.akteur, "la ligne ne nomme pas qui a sorti le matériel").toBe("Wilfrid");
+    expect(ligne.details.artikel).toBe("Nachspiel-Helm");
+    expect(ligne.details.menge).toBe(2);
+    expect(ligne.details.baustelle).toBe("B1");
+    expect(ligne.details.empfaenger, "la ligne ne dit pas à qui").toBe("Anna");
+  });
+
+  it("un RETOUR de matériel porte son propre code — la sortie et le retour ne sont pas le même fait", async () => {
+    const a = await materialRepository.inventarSpeichern(
+      { name: "Nachspiel-Kelle", kategorie: "sonstiges", bestand: 6 });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
+      baustelle: "B1", menge: 3, wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" });
+    const { neu } = await gespielt(() => materialRepository.bewegungBuchen(
+      { artikelId: a.id, typ: "rueckgabe", baustelle: "B1", menge: 3, wer: "Wilfrid" }));
+    expect(neu.map((e) => e.aktion)).toContain("rueckgabe_gebucht");
+    expect(neu.map((e) => e.aktion)).not.toContain("ausgabe_gebucht");
   });
 
   it("uebersicht est une LECTURE : elle peut semer, elle ne raconte rien", async () => {

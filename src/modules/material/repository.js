@@ -360,6 +360,24 @@ const kv = {
       ts: neu.ts, daten: { ...neu },
     }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, neu], audit });
+    // 11.09.2026 — « TOUT doit être documentable ». La sortie et le retour de
+    // matériel sont les deux écritures les plus FRÉQUENTES de la maison, et
+    // les seules qui ne laissaient rien au journal universel : elles
+    // n'existaient que dans l'`audit` interne du module, que seul l'écran
+    // Material-QR sait lire. La documentation d'une Abteilung — et l'écran
+    // Verlauf, et le Baustellen-Postfach — les cherchaient là où toutes les
+    // autres se trouvent, et ne voyaient rien. Deux codes, parce que ce sont
+    // deux faits : une pièce qui SORT, une pièce qui RENTRE.
+    await logEreignis({ domaene: "material",
+      aktion: typ === "rueckgabe" ? "rueckgabe_gebucht" : "ausgabe_gebucht",
+      akteur: neu.wer, ref: neu.id,
+      nachher: `${artikel.name} · ${m} ${artikel.einheit || "Stück"}`,
+      grund: neu.abweichungGrund || null,
+      dateien: neu.fotoId ? [neu.fotoId] : null,
+      details: { typ, artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
+        baustelle: neu.baustelle, empfaenger: neu.empfaenger, empfaengerId: neu.empfaengerId,
+        uebergabeArt: neu.uebergabeArt, zustand: neu.zustand,
+        geplantFuer: neu.geplantFuer, notiz: neu.notiz } });
     if (typ === "ausgabe" && neu.empfaengerId)
       materialMelden(materialAusgegebenNotif(neu.empfaengerId, {
         artikel: artikel.name, artikelId, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: neu.baustelle,
@@ -1004,6 +1022,19 @@ const kv = {
       daten: { ...neu, artikelName: artikel.name, einheit: artikel.einheit || "Stück" },
     }];
     await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });
+    // 11.09.2026 — « l'app doit être programmée de telle sorte que TOUT soit
+    // documentable ». Le dépôt d'une Rückgabe était l'une des trois écritures
+    // de ce module qui n'atteignaient que l'`audit` INTERNE : la décision
+    // (`rueckgabe_entschieden`) avait sa ligne au journal universel, la
+    // demande n'en avait aucune. Six mois plus tard, on lisait la réponse sans
+    // jamais trouver la question. (Voir l'en-tête l.24 : `audit` sert le
+    // module, `logEreignis` sert la maison — les deux, pas l'un OU l'autre.)
+    await logEreignis({ domaene: "material", aktion: "rueckgabe_eingereicht",
+      akteur: neu.maName, ref: neu.id,
+      vorher: "bei Mitarbeiter", nachher: "Rückgabe in Prüfung",
+      grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
+      details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
+        baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } });
     materialMelden(materialRueckgabePruefungNotif({ artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }));
     return neu;
   },

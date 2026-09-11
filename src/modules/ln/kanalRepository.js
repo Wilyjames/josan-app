@@ -65,6 +65,17 @@ const _kanalRepositoryRoh = {
     if (!geaendert) return { store };
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
+    // 11.09.2026 — « TOUT doit être documentable ». Épingler, c'est faire d'un
+    // message une ANNONCE DE LA DIRECTION (Wortlaut §14) : elle passe en tête
+    // du canal pour toute l'équipe. L'envoi laissait sa ligne depuis toujours ;
+    // la mise en avant, non — et la dépingler encore moins. Ce n'est pas une
+    // lecture (Q8) : c'est une décision, et elle porte son ancien état.
+    const ziel = ((store && store.messages) || []).find((m) => m.id === id) || null;
+    await logEreignis({ domaene: "ln",
+      aktion: on ? "nachricht_gepinnt" : "nachricht_entpinnt",
+      ref: id, vorher: on ? "normal" : "gepinnt", nachher: on ? "gepinnt" : "normal",
+      details: { text: (ziel && String(ziel.text || "").slice(0, 120)) || null,
+        typ: (ziel && ziel.typ) || null, von: (ziel && ziel.vonName) || null } });
     invalidate();
     return { store: neu };
   },

@@ -114,10 +114,22 @@ describe("REJEU n°158 · material — la Rückgabe DÉPOSÉE : logée ailleurs,
         fotoId: "f-2", zustand: "einsatzbereit" }));
     expect(res && res.id, "aucune Rückgabe déposée — le banc ne mesure rien").toBeTruthy();
 
-    // (1) le Verlauf CENTRAL reste muet : c'est le choix du 15.08, gardé en
-    //     creux pour qu'il reste visible et révocable.
-    expect(neu.length, "le dépôt d'une Rückgabe s'est mis à écrire au Verlauf central — "
-      + "décision du 15.08 renversée sans un mot").toBe(0);
+    // (1) 11.09.2026 — LE VERLAUF CENTRAL NE SE TAIT PLUS, et c'est dit.
+    //     Ce banc gardait « en creux » le choix du 15.08 (la Rückgabe déposée
+    //     n'écrit qu'au Journal Material), avec la consigne expresse : « si
+    //     quelqu'un l'y ajoute un jour, il faudra LE DIRE ». L'ordre de Wilfrid
+    //     du 11.09 — « l'app doit être programmée de telle sorte que TOUT soit
+    //     documentable » — le renverse : la DEMANDE de retour avait sa
+    //     décision au journal universel (`rueckgabe_entschieden`) et pas sa
+    //     question, de sorte qu'on lisait la réponse sans trouver la demande.
+    //     Le raisonnement complet, et comment revenir en arrière en une ligne,
+    //     vivent dans le banc voisin `…-stille-schreibungen.test.js`.
+    const zentral = neu.find((e) => e.aktion === "rueckgabe_eingereicht");
+    expect(zentral, "le dépôt d'une Rückgabe est redevenu muet au Verlauf central").toBeTruthy();
+    expect(zentral.akteur, "la ligne ne nomme pas qui rend").toBe("Anna");
+    expect(zentral.vorher).toBe("bei Mitarbeiter");
+    expect(zentral.nachher).toBe("Rückgabe in Prüfung");
+    expect(zentral.dateien, "la photo obligatoire ne voyage pas avec la ligne").toEqual(["f-2"]);
 
     // (2) mais la trace EXISTE dans le Journal Material, et elle est complète.
     const S = await sGet(MATERIAL_KEY, null);

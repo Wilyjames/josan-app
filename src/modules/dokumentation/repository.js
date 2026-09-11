@@ -1,0 +1,693 @@
+// ============================================================
+//  DOKUMENTATION — la porte : elle LIT les magasins, elle ÉCRIT la trace,
+//  elle fait partir la cloche. Tout ce qui pense vit dans `logic.js`.
+//
+//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189 ; voir l'en-tête de
+//  `logic.js` pour le texte complet.
+//
+//  TROIS RÈGLES DE CE FICHIER :
+//
+//  ① LES IMPORTS SONT DYNAMIQUES. Ce module lit QUATORZE domaines ; une arête
+//     statique vers chacun ferait entrer tout le dépôt dans le bundle de
+//     départ, et poserait autant d'occasions de cycle (material →
+//     notifications → … ). Même recette que `notifications/repository.js`
+//     pour `lib/verlauf.js`, et que `lib/export/pdf.js` pour jsPDF.
+//
+//  ② AUCUNE CLÉ DE MAGASIN N'EST RECOPIÉE ICI. Chaque constante vient du
+//     module qui la possède (`MATERIAL_KEY`, `FUELREQ_KEY`, …). Deux vérités
+//     sur le même magasin, c'est une de trop — la leçon du §14.2.
+//
+//  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
+//     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
+// ============================================================
+import { sGet } from "../../lib/storage.js";
+import { clean, uid } from "../../lib/format.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { DROLE_LABEL } from "../../lib/roles.js";
+import {
+  abteilungVon, dokuFehler, periodeSpanne, dokumentBauen, dokuDateiname,
+  imZeitraum, datumVon, einsatzZeilen, empfaengerVon, archivName, postfachVerzeichnis,
+} from "./logic.js";
+
+export const DOKU_DOMAENE = "dokumentation";
+
+/** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
+async function spure(e) {
+  try { await logEreignis({ domaene: DOKU_DOMAENE, ...e }); }
+  catch (err) { console.warn("[dokumentation] Verlauf", err); }
+}
+
+// ------------------------------------------------------------
+//  Lecture d'un magasin par la constante de SON module (règle ②).
+// ------------------------------------------------------------
+const leer = (v) => (Array.isArray(v) ? v : []);
+
+/** Aplatit les magasins imbriqués `{ "<woche>_<name>": { schichten: {…} } }`
+ *  de la Bestätigung et de la Durchführung en lignes datées. */
+function schichtenFlach(store, zusatz = () => ({})) {
+  const out = [];
+  for (const [k, wert] of Object.entries(store || {})) {
+    const schichten = (wert && wert.schichten) || {};
+    const strich = String(k).lastIndexOf("_");
+    const woche = strich > 0 ? String(k).slice(0, strich) : String(k);
+    const name = strich > 0 ? String(k).slice(strich + 1) : "";
+    for (const [sk, e] of Object.entries(schichten)) {
+      if (!e || typeof e !== "object") continue;
+      out.push({ woche, mitarbeiter: name, schicht: sk, ...e, ...zusatz(e, sk, woche, name) });
+    }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  LES COLLECTEURS — un par Abteilung.
+//
+//  Chacun rend `[{ titel, spalten, objekte, hinweis? }]`, déjà borné à la
+//  période. `spalten` = [[titre allemand, champ, format?], …] ; les formats
+//  connus vivent dans `logic.js` (datum, zeit, euro, zahl, jaNein, liste).
+//
+//  Une colonne déclarée qui reste vide sur TOUTE la liste est NOMMÉE dans le
+//  document (`tabelleAus`) : c'est ce qui empêche une spécification fausse de
+//  passer pour un domaine calme.
+// ------------------------------------------------------------
+const inZeit = (spanne) => (o) => imZeitraum(datumVon(o), spanne);
+
+const SAMMLER = {
+  // ----- Einsatzleitung : les Schichten, « abgerechnet als » SEULEMENT -----
+  async einsatzleitung(spanne) {
+    const { planungRepository } = await import("../../data/repositories/planung.js");
+    const { weekEinsaetze } = await import("../../lib/woche.js");
+    const tags = leer(await planungRepository.listWeeks());
+    const alle = [];
+    for (const tag of tags) {
+      let week;
+      // Une semaine illisible n'arrête pas le document : elle manque, et le
+      // journal du domaine, lui, reste complet.
+      try { week = await planungRepository.readWeek(tag); } catch { continue; }
+      if (!week) continue;
+      for (const e of weekEinsaetze(week)) {
+        const d = dayDate(week.monday, e.tag);
+        const datum = d ? isoDay(d) : "";
+        if (!imZeitraum(datum, spanne)) continue;
+        alle.push({ ...e, datum, woche: week.tag });
+      }
+    }
+    alle.sort((a, b) => String(a.datum).localeCompare(String(b.datum))
+      || String(a.baustelle).localeCompare(String(b.baustelle)));
+    const gefiltert = einsatzZeilen(alle);
+    const hinweis = "Regel dieser Abteilung (Anordnung vom 11.09.2026): "
+      + "es zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht. "
+      + `Erfasste Schichten im Zeitraum: ${gefiltert.gesamt} — davon ohne Eintrag `
+      + `in „Abgerechnet als“ und daher nicht aufgeführt: ${gefiltert.ohneAbrechnung}.`;
+    return [{
+      titel: "Schichten je Tag — Mitarbeiter laut „Abgerechnet als“",
+      hinweis,
+      // 11.09.2026, REPRISE — la règle suit la matière jusque dans le JOURNAL.
+      // Le tableau ci-dessous écartait déjà les Schichten sans « abgerechnet
+      // als » ; le Verlauf de la même page, lui, citait encore le remplacé
+      // (`schicht_zugewiesen` porte `vorher: gemeldet`). `maskieren` voyage
+      // avec la section et `zusammenstellen` le remet à `dokumentBauen`.
+      maskieren: gefiltert.nurGemeldet,
+      spalten: [["Datum", "datum", "datum"], ["KW", "woche"], ["Baustelle", "baustelle"],
+        ["Kunde", "kunde"], ["ANR", "anr"], ["Uhrzeit", "uhrzeit"],
+        ["Abgerechnet als", "name"], ["Funktion", "funktion"],
+        ["Status", "status"], ["LN", "ln", "jaNein"], ["RE", "re", "jaNein"]],
+      objekte: gefiltert.zeilen,
+    }];
+  },
+
+  // ----- Bestätigungen -----
+  async bestaetigung(spanne) {
+    const m = await import("../bestaetigung/repository.js");
+    const conf2 = await sGet(m.CONF2_KEY, {});
+    const zeilen = schichtenFlach(conf2).filter(inZeit(spanne))
+      .sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+    return [{
+      titel: "Bestätigungen je Schicht",
+      spalten: [["Datum", "ts", "datum"], ["Zeit", "ts", "zeit"], ["KW", "woche"],
+        ["Mitarbeiter", "mitarbeiter"], ["Schicht", "schicht"], ["Status", "st"],
+        ["Quelle", "quelle"], ["Stellvertretend durch", "durch"], ["Grund", "grund"]],
+      objekte: zeilen,
+    }];
+  },
+
+  // ----- Durchführung -----
+  async durchfuehrung(spanne) {
+    const m = await import("../durchfuehrung/logic.js");
+    const durch = await sGet(m.DURCH_KEY, {});
+    const zeilen = schichtenFlach(durch).filter(inZeit(spanne))
+      .sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+    return [{
+      titel: "Durchführung je Schicht",
+      spalten: [["Datum", "ts", "datum"], ["Zeit", "ts", "zeit"], ["KW", "woche"],
+        ["Mitarbeiter", "mitarbeiter"], ["Schicht", "schicht"], ["Status", "st"],
+        ["Erfasst von", "akteur"], ["Ausfallgrund", "grundId"], ["Notiz", "notiz"]],
+      objekte: zeilen,
+    }];
+  },
+
+  // ----- Kraftstoff -----
+  async kraftstoff(spanne) {
+    const m = await import("../kraftstoff/repository.js");
+    const S = (await sGet(m.FUELREQ_KEY, {})) || {};
+    const f = inZeit(spanne);
+    return [
+      { titel: "Kraftstoff-Anfragen",
+        spalten: [["Datum", "ts", "datum"], ["Mitarbeiter", "maName"], ["Fahrzeug", "kennzeichen"],
+          ["Betrag angefragt", "betrag", "euro"], ["Freigegeben", "betragFreigegeben", "euro"],
+          ["Status", "status"], ["Bearbeiter", "bearbeiter"], ["Grund", "grund"], ["Notiz", "notiz"]],
+        objekte: leer(S.anfragen).filter(f) },
+      { titel: "Transaktionen (ausgezahlt)",
+        spalten: [["Datum", "ts", "datum"], ["Mitarbeiter", "maName"], ["Betrag", "betrag", "euro"],
+          ["Beleg-Betrag", "belegBetrag", "euro"], ["Status", "status"], ["Tankstelle", "tankstelle"]],
+        objekte: leer(S.transaktionen).filter(f) },
+      { titel: "Tankbelege",
+        spalten: [["Datum", "ts", "datum"], ["Mitarbeiter", "maName"], ["Betrag", "belegBetrag", "euro"],
+          ["OCR", "ocrBetrag", "euro"], ["Geprüft", "geprueft", "jaNein"],
+          ["Geprüft von", "prueferName"], ["Tankstelle", "tankstelle"], ["Datei", "dateiId"]],
+        objekte: leer(S.belege).filter(f) },
+      { titel: "Konto-Bewegungen",
+        spalten: [["Datum", "ts", "datum"], ["Mitarbeiter", "maId"], ["Betrag", "betrag", "euro"],
+          ["Grund", "grund"], ["Notiz", "notiz"]],
+        objekte: leer(S.bewegungen).filter(f) },
+      { titel: "Lohnabzüge",
+        spalten: [["Datum", "ts", "datum"], ["Mitarbeiter", "maName"], ["Monat", "monat"],
+          ["Betrag", "betrag", "euro"], ["Status", "status"], ["Bearbeiter", "bearbeiter"], ["Grund", "grund"]],
+        objekte: leer(S.lohnabzuege).filter(f) },
+      { titel: "Belegverluste",
+        spalten: [["Datum", "ts", "datum"], ["Transaktion", "transaktionId"], ["Grund", "grund"], ["Erfasst von", "akteur"]],
+        objekte: leer(S.belegverluste).filter(f) },
+      { titel: "Rückzahlungen",
+        spalten: [["Datum", "ts", "datum"], ["Mitarbeiter", "maName"], ["Betrag", "betrag", "euro"], ["Status", "status"]],
+        objekte: leer(S.rueckzahlungen).filter(f) },
+    ];
+  },
+
+  // ----- Materialwirtschaft -----
+  async material(spanne) {
+    const m = await import("../material/repository.js");
+    const S = (await sGet(m.MATERIAL_KEY, {})) || {};
+    const f = inZeit(spanne);
+    const nachId = new Map(leer(S.inventar).map((a) => [a.id, a]));
+    const mitName = (b) => ({ ...b, artikelName: (nachId.get(b.artikelId) || {}).name || b.artikelId });
+    return [
+      { titel: "Materialbewegungen",
+        spalten: [["Datum", "ts", "datum"], ["Zeit", "ts", "zeit"], ["Art", "typ"],
+          ["Artikel", "artikelName"], ["Menge", "menge", "zahl"], ["Baustelle", "baustelle"],
+          ["Gebucht von", "wer"], ["Empfänger", "empfaenger"], ["Zustand", "zustand"],
+          ["Annahme", "annahme"], ["Notiz", "notiz"]],
+        objekte: leer(S.bewegungen).filter(f).map(mitName) },
+      { titel: "Rückgaben",
+        spalten: [["Datum", "ts", "datum"], ["Artikel", "artikelName"], ["Menge", "menge", "zahl"],
+          ["Baustelle", "baustelle"], ["Mitarbeiter", "maName"], ["Status", "status"],
+          ["Zustand", "zustand"], ["Entschieden von", "wer"], ["Notiz", "notiz"]],
+        objekte: leer(S.rueckgaben).filter(f).map(mitName) },
+      { titel: "Administrative Vorgänge (Audit des Moduls)",
+        spalten: [["Datum", "ts", "datum"], ["Aktion", "aktion"], ["Artikel", "artikelName"],
+          ["Menge", "menge", "zahl"], ["Baustelle", "baustelle"], ["Wer", "wer"], ["Grund", "grund"]],
+        objekte: leer(S.audit).filter(f).map(mitName) },
+    ];
+  },
+
+  // ----- Fuhrpark -----
+  async fuhrpark(spanne) {
+    const m = await import("../fuhrpark/repository.js");
+    const S = (await sGet(m.FUHRPARK_KEY, {})) || {};
+    const f = inZeit(spanne);
+    const nachId = new Map(leer(S.fahrzeuge).map((x) => [x.id, x]));
+    const kfz = (o) => ({ ...o, kennzeichen: o.kennzeichen || (nachId.get(o.fahrzeugId) || {}).kennzeichen || o.fahrzeugId });
+    return [
+      { titel: "Fahrzeug-Ereignisse (Panne · Unfall · Wartung)",
+        spalten: [["Datum", "datum", "datum"], ["Fahrzeug", "kennzeichen"], ["Art", "art"],
+          ["Beschreibung", "text"], ["Kosten", "kosten", "euro"], ["Erfasst von", "wer"]],
+        objekte: leer(S.ereignisse).filter(f).map(kfz) },
+      { titel: "Kfz-Kosten",
+        spalten: [["Datum", "datum", "datum"], ["Fahrzeug", "kennzeichen"], ["Art", "art"],
+          ["Betrag", "betrag", "euro"], ["Bemerkung", "notiz"], ["Erfasst von", "wer"]],
+        objekte: leer(S.kfzKosten).filter(f).map(kfz) },
+      { titel: "Übergabe-Protokolle",
+        spalten: [["Datum", "ts", "datum"], ["Fahrzeug", "kennzeichen"], ["Art", "art"],
+          ["Mitarbeiter", "maName"], ["km-Stand", "km", "zahl"], ["Widerrufen", "widerrufen", "jaNein"], ["Grund", "widerrufGrund"]],
+        objekte: leer(S.protokolle).filter(f).map(kfz) },
+      { titel: "Dokumente im Fahrzeugpostfach",
+        spalten: [["Datum", "ts", "datum"], ["Fahrzeug", "kennzeichen"], ["Art", "art"],
+          ["Titel", "titel"], ["Hinterlegt von", "wer"]],
+        objekte: leer(S.dokumente).filter(f).map(kfz) },
+      { titel: "Zuordnungen Fahrzeug ↔ Mitarbeiter",
+        spalten: [["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Fahrzeug", "kennzeichen"],
+          ["Mitarbeiter", "mitarbeiterName"], ["Erfasst von", "akteur"], ["Grund", "grund"]],
+        objekte: leer(S.zuordnungen).filter(f).map(kfz) },
+      { titel: "Fahrzeug-Anfragen",
+        spalten: [["Datum", "ts", "datum"], ["Mitarbeiter", "maName"], ["Fahrzeug", "kennzeichen"],
+          ["Grund", "grund"], ["Status", "status"], ["Antwort", "antwort"]],
+        objekte: leer(S.fahrzeugAnfragen).filter(f).map(kfz) },
+    ];
+  },
+
+  // ----- Unterkunft -----
+  async unterkunft(spanne) {
+    const m = await import("../unterkunft/repository.js");
+    const S = (await sGet(m.UNTERKUNFT_KEY, {})) || {};
+    const haeuser = leer(S.unterkuenfte);
+    const f = inZeit(spanne);
+    const belegungen = [];
+    const zahlungen = [];
+    for (const h of haeuser) {
+      for (const b of leer(h.belegungen)) belegungen.push({ ...b, haus: h.name || h.id, adresse: h.adresse });
+      for (const z of leer(h.zahlungen)) zahlungen.push({ ...z, haus: h.name || h.id });
+    }
+    const vertraege = leer(((await sGet(m.UNTERKUNFT_VERTRAG_KEY, {})) || {}).vertraege);
+    const geplant = leer(((await sGet(m.UNTERKUNFT_ZAHLUNG_KEY, {})) || {}).zahlungen);
+    return [
+      { titel: "Belegungen",
+        spalten: [["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Haus", "haus"],
+          ["Bett", "bett"], ["Mitarbeiter", "name"], ["Erfasst von", "akteur"], ["Grund", "grund"]],
+        objekte: belegungen.filter((b) => imZeitraum(b.von, spanne) || imZeitraum(b.bis, spanne)) },
+      { titel: "Zahlungen je Haus",
+        spalten: [["Datum", "bezahltAm", "datum"], ["Haus", "haus"], ["Monat", "monat"],
+          ["Betrag", "betrag", "euro"], ["Notiz", "notiz"]],
+        objekte: zahlungen.filter(f) },
+      { titel: "Geplante / erfasste Zahlungen",
+        spalten: [["Datum", "datum", "datum"], ["Unterkunft", "unterkunftId"], ["Monat", "monat"],
+          ["Betrag", "betrag", "euro"], ["Status", "status"], ["Notiz", "notiz"]],
+        objekte: geplant.filter(f) },
+      { titel: "Verträge",
+        spalten: [["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Unterkunft", "unterkunftId"],
+          ["Vermieter", "vermieter"], ["Miete", "miete", "euro"], ["Status", "status"]],
+        objekte: vertraege.filter((v) => imZeitraum(v.von, spanne) || imZeitraum(v.bis, spanne)) },
+    ];
+  },
+
+  // ----- Fahrgemeinschaft -----
+  async fahrgemeinschaft(spanne) {
+    const m = await import("../fahrgemeinschaft/repository.js");
+    const fahrten = leer(((await sGet(m.FAHRG_KEY, {})) || {}).fahrten);
+    const gemeinschaften = leer(((await sGet(m.FAHRGN_KEY, {})) || {}).fahrgemeinschaften);
+    const probleme = leer(((await sGet(m.FAHRG_PROBLEM_KEY, {})) || {}).probleme);
+    const f = inZeit(spanne);
+    return [
+      { titel: "Fahrten",
+        spalten: [["Datum", "datum", "datum"], ["Baustelle", "baustelle"], ["Fahrer", "fahrerName"],
+          ["Fahrzeug", "kennzeichen"], ["Mitfahrer", "mitfahrer", "liste"], ["Status", "status"],
+          ["Treffpunkt", "treffpunkt"], ["Uhrzeit", "uhrzeit"]],
+        objekte: fahrten.filter(f) },
+      { titel: "Fahrgemeinschaften (bestätigt / abgelehnt)",
+        spalten: [["Datum", "datum", "datum"], ["Baustelle", "baustelle"], ["Fahrer", "fahrerName"],
+          ["Mitfahrer", "mitfahrer", "liste"], ["Status", "status"],
+          ["Entschieden von", "akteur"], ["Grund", "grund"]],
+        objekte: gemeinschaften.filter(f) },
+      { titel: "Gemeldete Probleme",
+        spalten: [["Datum", "ts", "datum"], ["Baustelle", "baustelle"], ["Gemeldet von", "von"],
+          ["Beschreibung", "text"], ["Status", "status"], ["Geklärt von", "geklaertVon"]],
+        objekte: probleme.filter(f) },
+    ];
+  },
+
+  // ----- Lohnbuchhaltung -----
+  async lohn(spanne) {
+    const m = await import("../lohn/repository.js");
+    const k = await import("../lohn/klaerung.js");
+    const a = await import("../abschluss/repository.js");
+    const freigaben = await sGet(m.LOHN_FREIGABE_KEY, {});
+    const faelle = leer(await sGet(k.LOHN_KLAERUNG_KEY, []));
+    const monate = await sGet(a.ABSCHLUSS_KEY, {});
+    const f = inZeit(spanne);
+    const frei = Object.entries(freigaben || {}).map(([schluessel, r]) =>
+      ({ schluessel, ...(r && typeof r === "object" ? r : {}) })).filter(f);
+    const abschluesse = Object.entries(monate || {}).map(([monat, r]) =>
+      ({ monat, ...(r && typeof r === "object" ? r : {}) })).filter(f);
+    return [
+      { titel: "Lohn-Freigaben",
+        spalten: [["Datum", "ts", "datum"], ["Monat", "monat"], ["Mitarbeiter", "name"],
+          ["Status", "status"], ["Freigegeben von", "akteur"], ["Grund", "freigabeZurueckGrund"]],
+        objekte: frei },
+      { titel: "Klärungsfälle",
+        spalten: [["Datum", "ts", "datum"], ["Monat", "monat"], ["Mitarbeiter", "name"],
+          ["Status", "status"], ["Frage", "frage"], ["Antwort", "antwort"], ["Entschieden von", "akteur"]],
+        objekte: faelle.filter(f) },
+      { titel: "Monatsabschlüsse",
+        spalten: [["Datum", "ts", "datum"], ["Monat", "monat"], ["Status", "status"],
+          ["Durch", "akteur"], ["Grund", "grund"]],
+        objekte: abschluesse },
+    ];
+  },
+
+  // ----- Verwaltung -----
+  async verwaltung(spanne) {
+    const m = await import("../verwaltung/repository.js");
+    const S = (await sGet(m.VERWALTUNG_KEY, {})) || {};
+    const f = inZeit(spanne);
+    return [
+      { titel: "Dokumente & Scheine",
+        spalten: [["Erfasst am", "ts", "datum"], ["Mitarbeiter", "maName"], ["Art", "typ"],
+          ["Gültig bis", "ablauf", "datum"], ["Status", "status"], ["Geprüft von", "prueferName"], ["Notiz", "notiz"]],
+        objekte: leer(S.maDokumente).filter(f) },
+      { titel: "Schulungen",
+        spalten: [["Datum", "datum", "datum"], ["Thema", "thema"], ["Mitarbeiter", "maName"],
+          ["Anbieter", "anbieter"], ["Kosten", "kosten", "euro"], ["Bezahlt", "bezahlt", "jaNein"], ["Gültig bis", "gueltigBis", "datum"]],
+        objekte: leer(S.schulungen).filter(f) },
+      { titel: "Kostenpositionen",
+        spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "titel"], ["Kategorie", "kategorie"],
+          ["Betrag", "betrag", "euro"], ["Baustelle", "baustelle"], ["Erfasst von", "wer"]],
+        objekte: leer(S.kostenPositionen).filter(f) },
+      { titel: "PSA-Bestellungen",
+        spalten: [["Datum", "datum", "datum"], ["Artikel", "artikel"], ["Menge", "menge", "zahl"],
+          ["Mitarbeiter", "maName"], ["Lieferant", "lieferant"], ["Betrag", "betrag", "euro"], ["Status", "status"]],
+        objekte: leer(S.psaBestellungen).filter(f) },
+      { titel: "Zugriffe auf medizinische Unterlagen (DSGVO)",
+        spalten: [["Datum", "ts", "datum"], ["Zeit", "ts", "zeit"], ["Dokument", "dokumentId"], ["Wer", "akteur"]],
+        objekte: leer(S.medizinischZugriffe).filter(f) },
+    ];
+  },
+
+  // ----- LN-Management -----
+  async ln(spanne) {
+    const m = await import("../ln/repository.js");
+    const a = await import("../ln/anfrageRepository.js");
+    const store = (await sGet(m.LN_KEY, {})) || {};
+    const f = inZeit(spanne);
+    const nachweise = Object.entries(store).map(([schluessel, r]) =>
+      ({ schluessel, ...(r && typeof r === "object" ? r : {}) })).filter(f);
+    return [
+      { titel: "Leistungsnachweise",
+        spalten: [["Datum", "ts", "datum"], ["Schlüssel", "schluessel"], ["Status", "st"],
+          ["Hochgeladen von", "wer"], ["Quelle", "quelle"], ["Von", "von", "datum"], ["Bis", "bis", "datum"],
+          ["Dateien", "dateien", "liste"], ["Grund", "grund"]],
+        objekte: nachweise },
+      { titel: "Angeforderte Leistungsnachweise",
+        spalten: [["Datum", "createdAt", "datum"], ["Baustelle", "titel"], ["ANR", "anr"],
+          ["Status", "status"], ["Mahnungen", "mahnungen", "zahl"],
+          ["Empfänger", "empfaenger", "liste"], ["Angefordert von", "wer"], ["Erledigt am", "erledigtAm", "datum"]],
+        objekte: leer(await sGet(a.LNANFRAGE_KEY, [])).filter(f) },
+    ];
+  },
+
+  // ----- Statistik -----
+  //  `zuordnungen` est un OBJET (kostenId → décision), pas une liste : on le
+  //  déplie en lignes, la clef devenant la colonne « Kostenposition ».
+  async statistik(spanne) {
+    const m = await import("../statistik/repository.js");
+    const S = (await sGet(m.STATISTIK_KEY, {})) || {};
+    const f = inZeit(spanne);
+    const zuord = Object.entries((S.zuordnungen && typeof S.zuordnungen === "object") ? S.zuordnungen : {})
+      .map(([kostenId, z]) => ({ kostenId, ...(z && typeof z === "object" ? z : {}) }));
+    return [
+      { titel: "Eigene Kosten",
+        spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "titel"], ["Kategorie", "kategorie"],
+          ["Betrag", "betrag", "euro"], ["Baustelle", "baustelle"], ["Erfasst von", "wer"]],
+        objekte: leer(S.eigeneKosten).filter(f) },
+      { titel: "Kosten-Zuordnungen",
+        spalten: [["Datum", "ts", "datum"], ["Kostenposition", "kostenId"], ["Baustelle", "baustelle"],
+          ["Status", "status"], ["Entschieden von", "wer"], ["Notiz", "notiz"]],
+        objekte: zuord.filter(f) },
+    ];
+  },
+
+  // ----- Projektmanagement -----
+  async projekte(spanne) {
+    const m = await import("../projekte/repository.js");
+    const liste = leer(await m.projekteRepository.liste());
+    const nachtraege = leer(await m.projekteRepository.nachtraege());
+    const f = inZeit(spanne);
+    const nachName = new Map(liste.map((p) => [p.id, p.name || p.nummer || p.id]));
+    return [
+      { titel: "Projekte",
+        spalten: [["Angelegt", "ts", "datum"], ["Projekt", "name"], ["Nummer", "nummer"],
+          ["Kunde", "kunde"], ["Budget", "budget", "euro"], ["Status", "status"]],
+        objekte: liste.filter(f) },
+      { titel: "Nachträge",
+        spalten: [["Datum", "ts", "datum"], ["Projekt", "projektName"], ["Betreff", "betreff"],
+          ["Typ", "typ"], ["Menge", "menge", "zahl"], ["Betrag", "betrag", "euro"],
+          ["Status", "status"], ["Entschieden von", "akteur"], ["Grund", "grund"]],
+        objekte: nachtraege.filter(f)
+          .map((n) => ({ ...n, projektName: nachName.get(n.projektId) || n.projektId })) },
+    ];
+  },
+
+  // ----- Koordination (Teamleiter) -----
+  async koordination(spanne) {
+    const m = await import("../koordination/repository.js");
+    const an = await import("../anschlaege/repository.js");
+    const S = (await sGet(m.KOORD_KEY, {})) || {};
+    const brett = (await sGet(an.ANSCHLAEGE_KEY, { items: [] })) || {};
+    const f = inZeit(spanne);
+    return [
+      { titel: "Aufgaben",
+        spalten: [["Datum", "ts", "datum"], ["Titel", "titel"], ["Zugewiesen an", "anName"],
+          ["Von", "vonName"], ["Fällig", "faellig", "datum"], ["Status", "status"], ["Notiz", "notiz"]],
+        objekte: leer(S.todos).filter(f) },
+      { titel: "Ziele",
+        spalten: [["Datum", "ts", "datum"], ["Titel", "titel"], ["Für", "anName"],
+          ["Zeitraum", "zeitraum"], ["Status", "status"], ["Rückmeldung", "rueckmeldung"]],
+        objekte: leer(S.ziele).filter(f) },
+      { titel: "Berichte der Abteilungen",
+        spalten: [["Datum", "ts", "datum"], ["Abteilung", "abteilung"], ["Titel", "titel"],
+          ["Von", "vonName"], ["Status", "status"], ["Anhang", "dateiName"]],
+        objekte: leer(S.berichte).filter(f) },
+      { titel: "Aushänge am Schwarzen Brett",
+        spalten: [["Datum", "ts", "datum"], ["Titel", "titel"], ["Von", "vonName"],
+          ["Gültig bis", "bis", "datum"], ["Pflichtlektüre", "pflicht", "jaNein"], ["Anhang", "dateiName"]],
+        objekte: leer(brett.items).filter(f) },
+    ];
+  },
+};
+
+/** Les faits d'une Abteilung sur la période — [] si le domaine n'a pas de
+ *  collecteur (son document est alors celui du journal, et il le dit). */
+export async function faktenFuer(abteilungId, spanne) {
+  const s = SAMMLER[abteilungId];
+  if (!s) return [];
+  try { return (await s(spanne)) || []; }
+  catch (e) {
+    console.warn("[dokumentation] Sammler", abteilungId, e);
+    return [{ titel: "Fachdaten nicht lesbar",
+      hinweis: "Die Fachdaten dieser Abteilung konnten für diesen Zeitraum nicht gelesen werden. "
+        + "Der Verlauf unten ist vollständig.",
+      spalten: [["Meldung", "text"]], objekte: [{ text: clean(e && e.message) }] }];
+  }
+}
+
+// ------------------------------------------------------------
+//  LE JOURNAL DE L'ABTEILUNG — fenêtre vive ET archives.
+//
+//  Le journal vif ne garde que 500 entrées ; une documentation ANNUELLE les
+//  aurait perdues sans un mot. Les deux sources sont donc lues, fusionnées et
+//  dédoublonnées par id — et le nombre d'entrées venues des archives est
+//  rendu à l'appelant, pour que le document puisse le dire.
+// ------------------------------------------------------------
+export async function verlaufFuer(domaenen, spanne) {
+  const { verlaufListe, verlaufArchiv } = await import("../../lib/verlauf.js");
+  const wunsch = new Set(leer(domaenen));
+  const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+  const gesehen = new Set();
+  const out = [];
+  let ausArchiv = 0;
+  for (const [quelle, liste] of [["vive", vive], ["archiv", archiv]]) {
+    for (const e of leer(liste)) {
+      if (!e || !wunsch.has(e.domaene)) continue;
+      if (!imZeitraum(e.ts, spanne)) continue;
+      const id = e.id || `${e.ts}|${e.aktion}|${e.akteur}`;
+      if (gesehen.has(id)) continue;
+      gesehen.add(id);
+      if (quelle === "archiv") ausArchiv += 1;
+      out.push(e);
+    }
+  }
+  return { eintraege: out, ausArchiv };
+}
+
+/** Les noms des pièces jointes citées par le journal — « fichiers joints
+ *  nommés » : un identifiant `file-1757…` n'est pas un nom. */
+async function dateiNamenFuer(eintraege) {
+  const ids = new Set();
+  for (const e of leer(eintraege)) for (const d of leer(e && e.dateien)) if (d) ids.add(String(d));
+  if (!ids.size) return {};
+  const { getFile } = await import("../../lib/files.js");
+  const out = {};
+  for (const id of ids) {
+    try { const f = await getFile(id); if (f && f.name) out[id] = f.name; }
+    catch { /* une pièce introuvable garde son identifiant : on ne l'invente pas */ }
+  }
+  return out;
+}
+
+// ============================================================
+//  LA PORTE
+// ============================================================
+export const dokumentationRepository = {
+  /** Assemble SANS rien écrire — c'est ce que l'écran montre avant de
+   *  télécharger, et ce que le banc mesure. Rend `{ dok, abteilung, spanne,
+   *  eintraege, ausArchiv, abschnitte }`. Jette avec le motif exact quand le
+   *  profil n'a pas le droit. */
+  async zusammenstellen({ abteilungId, art = "tag", datum = null,
+    drole = null, akteur = null, schreibRechte = null, jetzt = new Date() } = {}) {
+    const fehler = dokuFehler(drole, abteilungId, schreibRechte);
+    if (fehler) throw new Error(fehler);
+    const abteilung = abteilungVon(abteilungId);
+    const spanne = periodeSpanne({ art, datum }, jetzt);
+    const [abschnitte, { eintraege, ausArchiv }] = await Promise.all([
+      faktenFuer(abteilungId, spanne),
+      verlaufFuer(abteilung.domaenen, spanne),
+    ]);
+    const [dateiNamen, aktionen] = await Promise.all([
+      dateiNamenFuer(eintraege),
+      import("../verlauf/aktionen.js"),
+    ]);
+    const { tt } = await import("../../i18n.js");
+    // Les noms que cette Abteilung n'a pas le droit de prendre en compte
+    // voyagent avec la section qui les connaît (aujourd'hui l'Einsatzleitung,
+    // seule que le Wortlaut restreint) — aucune liste gravée ici.
+    const maskieren = abschnitte.flatMap((a) => (a && a.maskieren) || []);
+    const dok = dokumentBauen({
+      abteilung, spanne, verlauf: eintraege, abschnitte,
+      erstelltVon: { name: clean(akteur) || "—", rolle: DROLE_LABEL[drole] || clean(drole) || "—" },
+      aktionName: (c) => aktionen.aktionLabel(c, tt),
+      dateiNamen, ausArchiv, maskieren,
+    });
+    return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren };
+  },
+
+  /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit. */
+  async erstellen(args) {
+    const r = await this.zusammenstellen(args);
+    await spure({
+      aktion: "dokumentation_erstellt",
+      akteur: clean(args && args.akteur) || null,
+      rolle: DROLE_LABEL[args && args.drole] || (args && args.drole) || null,
+      ref: `${r.abteilung.id}|${r.spanne.art}|${r.spanne.schluessel}`,
+      details: {
+        abteilung: r.abteilung.label, zeitraum: r.spanne.label,
+        von: r.spanne.von, bis: r.spanne.bis,
+        vorgaenge: r.eintraege.length, ausArchiv: r.ausArchiv,
+        datensaetze: r.abschnitte.reduce((s, a) => s + (a.objekte || []).length, 0),
+        datei: r.dok.dateiname,
+      },
+    });
+    return r;
+  },
+
+  /**
+   *  L'envoi — « envoyée à la Chefin, au Teamleiter ou au Master ».
+   *
+   *  La pièce est DÉPOSÉE d'abord (`saveFile`, magasin `file:<id>` + ligne
+   *  d'index), la cloche part ensuite avec `dateien: [id]`, et le journal
+   *  garde l'acte. L'ordre n'est pas indifférent : une cloche qui annonce une
+   *  pièce que personne ne peut ouvrir est pire que pas de cloche (n°158, et
+   *  la garde de `saveFile` qui relit le binaire avant de rendre la main).
+   *
+   *  `datei` = ce que `prepFile`/le moteur PDF a produit : `{ name, type, data }`
+   *  où `data` est une data-URL.
+   */
+  async senden({ abteilungId, spanne, an, datei, akteur = null, drole = null,
+    schreibRechte = null, hinweis = "" } = {}) {
+    const fehler = dokuFehler(drole, abteilungId, schreibRechte);
+    if (fehler) throw new Error(fehler);
+    const ziel = empfaengerVon(an);
+    if (!ziel) throw new Error("Empfänger fehlt — Geschäftsführung, Teamleiter oder Administrator");
+    if (!datei || !datei.data) throw new Error("Kein Dokument zum Senden");
+    const abteilung = abteilungVon(abteilungId);
+    const sp = spanne || periodeSpanne({});
+
+    const { saveFile } = await import("../../lib/files.js");
+    const dateiId = "doku-" + uid();
+    await saveFile(dateiId, {
+      name: datei.name || dokuDateiname({ abteilungId, spanne: sp }),
+      type: datei.type || "application/pdf",
+      data: datei.data,
+    });
+
+    const { notificationsRepository } = await import("../notifications/repository.js");
+    const titel = `Dokumentation ${abteilung.label} — ${sp.label || sp.schluessel}`;
+    const meldung = await notificationsRepository.sende({
+      an: ziel.an, typ: "dokumentation", prioritaet: "info",
+      titel,
+      text: `${clean(akteur) || DROLE_LABEL[drole] || "Disposition"} hat die Dokumentation der `
+        + `Abteilung ${abteilung.label} für den Zeitraum ${sp.label || sp.schluessel} gesendet.`
+        + (clean(hinweis) ? ` — ${clean(hinweis)}` : ""),
+      // La pièce voyage avec l'avis : c'est `dateien` que la cloche ouvre.
+      dateien: [dateiId],
+      dateiName: datei.name || null,
+      ziel: { view: "datencenter" },
+    });
+
+    await spure({
+      aktion: "dokumentation_gesendet",
+      akteur: clean(akteur) || null,
+      rolle: DROLE_LABEL[drole] || drole || null,
+      ref: `${abteilung.id}|${sp.art}|${sp.schluessel}`,
+      dateien: [dateiId],
+      details: {
+        abteilung: abteilung.label, zeitraum: sp.label,
+        an: ziel.label, empfaenger: ziel.an,
+        datei: datei.name || null, meldung: (meldung && meldung.id) || null,
+      },
+    });
+    return { dateiId, an: ziel, meldung, titel };
+  },
+
+  // ------------------------------------------------------------
+  //  LES POSTFÄCHER, TÉLÉCHARGEABLES.
+  //
+  //  `stuecke` = [{ dateiId, datei, art, datum, wer, notiz }] — l'écran les
+  //  apporte, parce que c'est lui qui sait ce que SON Postfach contient. La
+  //  porte relit les binaires, fabrique l'archive, et NOMME ce qui manque :
+  //  une pièce dont le binaire a disparu apparaît dans le verzeichnis avec
+  //  sa raison, jamais comme un fichier vide.
+  // ------------------------------------------------------------
+  async postfachArchiv({ art = "baustelle", titel = "", stuecke = [],
+    akteur = null, drole = null, jetzt = new Date() } = {}) {
+    const { getFile } = await import("../../lib/files.js");
+    const { zipBauen, dataUrlBytes } = await import("./zip.js");
+    const gesehen = new Set();
+    const dateien = {};
+    const zeilen = [];
+    let fehlend = 0;
+
+    for (const [i, s] of leer(stuecke).entries()) {
+      const rang = i + 1;
+      let bin = null;
+      let name = clean(s && (s.datei || s.name)) || "";
+      try {
+        const f = s && s.dateiId ? await getFile(s.dateiId) : null;
+        if (f && f.data) { bin = dataUrlBytes(f.data); name = name || clean(f.name); }
+      } catch (e) { console.warn("[dokumentation] Postfach-Datei", e); }
+      const eintrag = {
+        datei: name || `Datei-${rang}`, art: clean(s && s.art), datum: (s && s.datum) || null,
+        wer: clean(s && s.wer), notiz: clean(s && s.notiz),
+      };
+      if (bin && bin.length) {
+        dateien[archivName(eintrag.datei, rang, gesehen)] = bin;
+      } else {
+        fehlend += 1;
+        eintrag.notiz = [eintrag.notiz, "Datei nicht mehr im Speicher — nur als Eintrag geführt"]
+          .filter(Boolean).join(" · ");
+      }
+      zeilen.push(eintrag);
+    }
+
+    // Le verzeichnis part AVEC l'archive, en PDF : sans lui, trente photos
+    // numérotées ne sont pas un dossier.
+    const verzeichnis = postfachVerzeichnis({
+      art, titel, stuecke: zeilen,
+      erstelltVon: { name: clean(akteur) || "—", rolle: DROLE_LABEL[drole] || drole || "—" },
+    });
+    try {
+      const { pdfBytes } = await import("../../lib/export/pdf.js");
+      const roh = await pdfBytes(verzeichnis);
+      if (roh) dateien["000_Inhaltsverzeichnis.pdf"] = roh;
+    } catch (e) { console.warn("[dokumentation] Verzeichnis-PDF", e); }
+
+    const { daten, motor } = await zipBauen(dateien, jetzt);
+    const name = `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`
+      + (clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier") + "_" + isoDay(jetzt) + ".zip";
+
+    await spure({
+      aktion: "postfach_heruntergeladen",
+      akteur: clean(akteur) || null, rolle: DROLE_LABEL[drole] || drole || null,
+      ref: `${art}|${clean(titel)}`,
+      details: { art, titel: clean(titel), stuecke: zeilen.length, fehlend, motor, datei: name },
+    });
+    return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis };
+  },
+};

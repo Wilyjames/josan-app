@@ -132,7 +132,14 @@ export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
 // « regarde le concept derriere eingang..copie le dans datacenter et efface
 // eingang » — le Datencenter a absorbé le Posteingang (routage par domaine,
 // cycle de vie neu→bearbeitet→archiviert, badge) ; l'écran Eingang a disparu.
-export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter"];
+// 11.09.2026 · ORDRE DE WILFRID — « CHAQUE Abteilung doit pouvoir télécharger
+// une documentation de tout ce qui se fait dans son Abteilung ». L'écran entre
+// donc au SOCLE COMMUN, comme le Wochenplan et le Baustellen-Postfach : il
+// n'existe pas de profil sans Abteilung. Ce que chacun y VOIT reste borné par
+// le catalogue (`modules/dokumentation/logic.js#abteilungenFuer`) — un profil
+// ne documente jamais une autre Abteilung, et l'écran le dit en toutes lettres
+// à qui n'a rien à documenter.
+export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter","dokumentation"];
 export const DISPO_ALLOW={
  // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
@@ -141,8 +148,8 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["datencenter","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
- chefin:["datencenter","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ master:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ chefin:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -910,6 +917,32 @@ export const SCHREIB_BEREICHE = {
   //  teamleiter (Q9).
   // ------------------------------------------------------------
   berichte_lesen: { label: "Berichte lesen", standard: ["master", "chefin", "teamleiter"] },
+  // ------------------------------------------------------------
+  //  11.09.2026 · ORDRE DE WILFRID — « CHAQUE Abteilung doit pouvoir
+  //  télécharger une documentation de tout ce qui se fait dans son
+  //  Abteilung … et pouvoir l'envoyer à la Chefin, au Teamleiter ou au
+  //  Master ».
+  //
+  //  LA LISTE EST LARGE, ET C'EST L'ORDRE QUI LA VEUT AINSI : « chaque
+  //  Abteilung » — donc les quatorze profils y sont, sans exception. Ce que
+  //  ce domaine règle n'est PAS « qui documente quoi » : cela, c'est le
+  //  catalogue `modules/dokumentation/logic.js#ABTEILUNGEN`, et il ne se
+  //  négocie pas (un profil ne documente jamais une autre Abteilung — c'est
+  //  la définition de son métier, pas un réglage). Ce domaine-ci règle « ce
+  //  profil a-t-il ENCORE le droit de sortir une pièce de la maison » : la
+  //  Geschäftsführung peut le retirer d'un clic à qui n'a plus à le faire,
+  //  et elle peut le LIRE au tableau des droits — ce qu'aucune liste gravée
+  //  au milieu d'un écran ne permettrait (§14.2).
+  //
+  //  DEUX PORTES, DONC, et les deux comptent : celle-ci dit QUI, le
+  //  catalogue dit QUOI. `unentziehbar("dokumentation")` protège du coup
+  //  master + chefin + teamleiter (Q9) : ce sont les trois destinataires que
+  //  le Wortlaut nomme, et celui qui reçoit doit pouvoir produire.
+  // ------------------------------------------------------------
+  dokumentation: { label: "Dokumentation (erstellen & senden)",
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+      "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
+      "fuhrpark", "verwaltung", "material", "lnb"] },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
 export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];

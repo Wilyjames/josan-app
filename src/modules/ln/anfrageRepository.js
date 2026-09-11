@@ -26,6 +26,21 @@ export const LNANFRAGE_QK = ["ln", "anfragen"];
 const melde = (n) => notificationsRepository.sende(n)
   .catch((e) => console.warn("[ln-anfrage] notification", e));
 
+// 11.09.2026 — « TOUT doit être documentable ». Réclamer un Leistungsnachweis
+// et refermer la réclamation étaient deux écritures MUETTES (relevé du
+// `gate-sweep`, contrôle AUDIT) : la cloche partait au Sakra, la relance
+// s'empilait (`mahnungen`), et rien n'en restait au journal universel — donc
+// rien dans le Verlauf du LN-Management, ni dans sa documentation. Import
+// DYNAMIQUE, comme chez `notifications` : ce sidecar est tiré par plusieurs
+// écrans, on ne lui ajoute pas d'arête statique vers lib/.
+/** Trace best-effort : un journal muet ne fait jamais échouer la réclamation. */
+async function spure(e) {
+  try {
+    const { logEreignis } = await import("../../lib/verlauf.js");
+    await logEreignis({ domaene: "ln", ...e });
+  } catch (err) { console.warn("[ln-anfrage] Verlauf", err); }
+}
+
 const invalidate = () => {
   try { queryClient.invalidateQueries({ queryKey: LNANFRAGE_QK }); } catch { /* hors React */ }
 };
@@ -56,6 +71,18 @@ const _lnAnfrageRepositoryRoh = {
       ? liste.map((a) => (a.id === eintrag.id ? eintrag : a))
       : [...liste, eintrag]);
     invalidate();
+    // Une RELANCE n'est pas une première demande : l'entrée dit laquelle des
+    // deux, et le rang de la relance. C'est ce qui se relit six mois plus tard
+    // quand on demande pourquoi un Nachweis a mis trois semaines à arriver.
+    await spure({
+      aktion: offen ? "ln_anfrage_erinnert" : "ln_angefordert",
+      akteur: clean(wer) || null, ref: eintrag.id,
+      vorher: offen ? `Mahnung ${offen.mahnungen || 0}` : null,
+      nachher: offen ? `Mahnung ${eintrag.mahnungen}` : "offen",
+      details: { key, baustelle: eintrag.titel, anr: eintrag.anr,
+        von: eintrag.von, bis: eintrag.bis, ganzesTeam,
+        empfaenger: (empfaenger || []).map((e) => (e && e.name) || (e && e.id)).filter(Boolean).join(", ") },
+    });
 
     const zeit = von && bis && von !== bis ? ` (${von} → ${bis})` : von ? ` (${von})` : "";
     for (const e of empfaenger) {
@@ -87,6 +114,11 @@ const _lnAnfrageRepositoryRoh = {
     if (!geaendert) return { geaendert: 0 };
     await sSet(LNANFRAGE_KEY, neu);
     invalidate();
+    await spure({
+      aktion: "ln_anfrage_erledigt", ref: key,
+      vorher: "offen", nachher: "erledigt", grund: clean(grund) || null,
+      details: { key, erledigtAm: jetzt },
+    });
     return { geaendert: 1 };
   },
 
