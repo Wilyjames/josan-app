@@ -143,3 +143,43 @@ describe("La cloche rend la pièce qui voyage avec elle", () => {
     expect(cloche({})).not.toContain("📎");
   });
 });
+
+// ---- Wortlaut 191 (11.09.2026, 22 h 45) : la documentation se voit sur la page avant de partir ----
+import { DokumentAnsicht } from "../components/DokumentationBereich.jsx";
+import { dokumentBauen, abteilungVon, periodeSpanne } from "../logic.js";
+
+describe("Wortlaut 191 · voir d'abord, télécharger ou envoyer ensuite", () => {
+  it("à l'ouverture, PDF et envoi sont fermés et disent pourquoi ; « Inhalt anzeigen » est ouvert", () => {
+    const html = rendre({ drole: "kraftstoff", akteur: "Test" });
+    const boutons = html.match(/<button[^>]*>/g) || [];
+    const pdf = boutons.find((b) => /btn-prim/.test(b) && /title="[^"]*Inhalt anzeigen/.test(b));
+    expect(pdf, "le bouton PDF fermé porte son motif").toBeTruthy();
+    expect(boutons.filter((b) => /disabled/.test(b) && /Inhalt anzeigen/.test(b)).length).toBeGreaterThanOrEqual(2);
+    const anzeigen = boutons.find((b) => /btn-ghost/.test(b));
+    expect(anzeigen && /disabled/.test(anzeigen), "« Inhalt anzeigen » reste cliquable").toBe(false);
+    expect(sansBalise(html)).toMatch(/Zuerst „Inhalt anzeigen“/);
+  });
+
+  it("la vue du document rend le MÊME objet que le PDF : titre, KPIs, remarques, tables avec colonnes et lignes", () => {
+    const dok = dokumentBauen({
+      abteilung: abteilungVon("kraftstoff"),
+      spanne: periodeSpanne({ art: "tag", datum: "2026-09-24" }),
+      verlauf: [{ id: "e1", ts: "2026-09-24T06:10:00.000Z", domaene: "kraftstoff", aktion: "kraftstoff_freigabe", akteur: "Kraftstoff", ref: "nr 6", grund: "exact" }],
+      abschnitte: [{ titel: "Anfragen", spalten: [["Nr.", "nr"], ["Betrag", "betrag", "euro"]], objekte: [{ nr: "6", betrag: 400 }] }],
+      erstelltVon: { name: "Test", rolle: "Kraftstoff" },
+    });
+    const html = renderToStaticMarkup(createElement(DokumentAnsicht, { dok }));
+    const texte = sansBalise(html);
+    expect(texte).toMatch(/Dokumentation — Kraftstoff/);
+    expect(texte).toMatch(/Vorgänge im Verlauf: 1/);
+    expect(html).toContain("<table");
+    expect(texte).toMatch(/Anfragen/);
+    expect(texte).toMatch(/400,00/);
+    expect(texte).toMatch(/kraftstoff_freigabe|Freigabe/);
+    expect(texte).toMatch(/Seite für Seite/);
+  });
+
+  it("sans document, la vue ne rend rien (et ne tombe pas)", () => {
+    expect(renderToStaticMarkup(createElement(DokumentAnsicht, { dok: null }))).toBe("");
+  });
+});

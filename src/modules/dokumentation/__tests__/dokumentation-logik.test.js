@@ -629,3 +629,27 @@ describe("⑨ Jahr — der Verlauf als Zusammenfassung je Aktion und Person", ()
     expect(verlaufZusammenfassung([null, undefined])).toEqual([]);
   });
 });
+
+// ---- Wortlaut 191 (11.09.2026, 22 h 45) : voir avant de télécharger ou d'envoyer ----
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
+
+describe("Wortlaut 191 · télécharger ou envoyer n'est permis qu'après avoir vu CETTE documentation", () => {
+  const auswahl = { abteilungId: "kraftstoff", art: "monat", datum: "2026-09-15" };
+  it("sans aperçu, rien ne sort", () => {
+    expect(ausgabeFreigegeben(null, auswahl)).toBe(false);
+    expect(ausgabeFreigegeben({ schluessel: vorschauSchluessel(auswahl) }, auswahl)).toBe(false);
+  });
+  it("l'aperçu du MÊME choix ouvre les deux sorties", () => {
+    const vorschau = { schluessel: vorschauSchluessel(auswahl), dok: { titel: "x", bloecke: [] } };
+    expect(ausgabeFreigegeben(vorschau, auswahl)).toBe(true);
+  });
+  it("changer l'Abteilung, la période ou la date referme les sorties", () => {
+    const vorschau = { schluessel: vorschauSchluessel(auswahl), dok: { titel: "x", bloecke: [] } };
+    expect(ausgabeFreigegeben(vorschau, { ...auswahl, abteilungId: "material" })).toBe(false);
+    expect(ausgabeFreigegeben(vorschau, { ...auswahl, art: "tag" })).toBe(false);
+    expect(ausgabeFreigegeben(vorschau, { ...auswahl, datum: "2026-09-16" })).toBe(false);
+  });
+  it("le motif de la porte fermée nomme le geste qui l'ouvre", () => {
+    expect(AUSGABE_SPERRE_TEXT).toMatch(/Inhalt anzeigen/);
+  });
+});

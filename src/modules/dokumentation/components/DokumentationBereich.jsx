@@ -36,6 +36,7 @@ import {
   LEER_TEXT,
 } from "../logic.js";
 import { dokumentationRepository } from "../repository.js";
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
 
 /** Le mois et l'année se saisissent au même champ que le jour : une seule
  *  date vit dans l'écran, et changer de granularité ne la perd pas
@@ -75,7 +76,11 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     setBusy("vorschau");
     try {
       const r = await dokumentationRepository.zusammenstellen(gemeinsam());
+      // Wortlaut 191 : le document ENTIER (le même objet que le PDF) est montré,
+      // et sa clé dit pour quel choix ; télécharger et envoyer s'ouvrent après.
       setVorschau({
+        schluessel: vorschauSchluessel(gemeinsam()),
+        dok: r.dok,
         abteilung: r.abteilung.label,
         zeitraum: r.spanne.label || r.spanne.schluessel,
         vorgaenge: r.eintraege.length,
@@ -86,8 +91,12 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     setBusy("");
   };
 
+  // Wortlaut 191 : sans la documentation lue à l'écran pour CE choix, ni PDF ni envoi.
+  const freigegeben = ausgabeFreigegeben(vorschau, { abteilungId, art, datum });
+
   const herunterladen = async () => {
     if (!gewaehlt) return;
+    if (!freigegeben) { sagen(AUSGABE_SPERRE_TEXT, "warn"); return; }
     setBusy("pdf");
     try {
       const r = await dokumentationRepository.erstellen(gemeinsam());
@@ -102,6 +111,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
 
   const senden = async () => {
     if (!gewaehlt) return;
+    if (!freigegeben) { sagen(AUSGABE_SPERRE_TEXT, "warn"); return; }
     setBusy("senden");
     try {
       const r = await dokumentationRepository.erstellen(gemeinsam());
@@ -161,16 +171,24 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 10 }}>
         <button className="btn-ghost sm" disabled={!!busy} onClick={anzeigen}>
           👁 {busy === "vorschau" ? tt("…") : tt("Inhalt anzeigen")}</button>
-        <button className="btn-prim" disabled={!!busy} onClick={herunterladen}>
+        <button className="btn-prim" disabled={!!busy || !freigegeben}
+          title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
+          onClick={herunterladen}>
           📄 {busy === "pdf" ? tt("…") : tt("Als PDF herunterladen")}</button>
         <span className="grow" />
         <label className="lbl">{tt("Senden an")}
           <select className="inp w-kurz" value={an} onChange={(e) => setAn(e.target.value)}>
             {EMPFAENGER.map((e) => <option key={e.id} value={e.id}>{tt(e.label)}</option>)}
           </select></label>
-        <button className="btn-prim" disabled={!!busy} onClick={senden}>
+        <button className="btn-prim" disabled={!!busy || !freigegeben}
+          title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
+          onClick={senden}>
           📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
       </div>
+      {!freigegeben &&
+        <div className="hint" style={{ marginTop: 6 }}>
+          👁 {tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.")}
+        </div>}
 
       {vorschau && (
         <div className="kf-liste" style={{ marginTop: 12 }}>
@@ -195,6 +213,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           ))}
           {!vorschau.vorgaenge && !vorschau.abschnitte.some((a) => a.anzahl) &&
             <div className="hint">{tt(LEER_TEXT)}</div>}
+          <DokumentAnsicht dok={vorschau.dok} />
         </div>
       )}
     </Sec>
@@ -241,5 +260,73 @@ export function PostfachDownload({ art = "baustelle", titel = "", stuecke = [],
       onClick={laden}>
       ⬇ {busy ? tt("…") : tt("Postfach herunterladen")}{anzahl ? ` (${anzahl})` : ""}
     </button>
+  );
+}
+
+// ============================================================
+//  11.09.2026, 22 h 45 — WORTLAUT 191 : LE DOCUMENT LUI-MÊME, SUR LA PAGE.
+//  Wilfrid : « il faut qu'on puisse voir d'abord cette documentation sur la
+//  page […] elle n'est pas visible ». L'aperçu ne montrait que des comptes.
+//  Cette vue rend le MÊME objet que le PDF (`dok` de dokumentBauen : titre,
+//  bornes, KPIs, remarques, chaque table avec ses colonnes et ses lignes),
+//  bloc par bloc, dans l'ordre du fichier. Rien n'est recalculé ici : ce que
+//  l'homme lit est ce qui partira.
+// ============================================================
+export function DokumentAnsicht({ dok }) {
+  if (!dok || !Array.isArray(dok.bloecke)) return null;
+  const rechts = (b, j) => (b.ausrichtung && b.ausrichtung[j] === "r");
+  return (
+    <div className="dok-ansicht" data-testid="dok-ansicht">
+      <div className="kf-item">
+        <div className="kf-item-h">
+          <b className="kf-item-t">📄 {dok.titel}</b>
+          <span className="grow" />
+          <span className="fns">{dok.untertitel}</span>
+        </div>
+        {Array.isArray(dok.meta) && dok.meta.length > 0 &&
+          <div className="fns">{dok.meta.map(([k, v]) => `${tt(k)}: ${v}`).join(" · ")}</div>}
+        <div className="hint">{tt("Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.")}</div>
+      </div>
+      {dok.bloecke.map((b, i) => {
+        if (b.typ === "kpis") {
+          return (
+            <div key={i} className="kf-item">
+              <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}>
+                {(b.kpis || []).map((k) => (
+                  <span key={k.label} className="kf-chip blau">{tt(k.label)}: {k.wert}</span>))}
+              </div>
+            </div>);
+        }
+        if (b.typ === "text") {
+          return <div key={i} className={b.stil === "hinweis" ? "hint" : "fns"} style={{ marginTop: 6 }}>{b.text}</div>;
+        }
+        if (b.typ === "tabelle") {
+          const kopf = b.kopf || [];
+          const zeilen = b.zeilen || [];
+          return (
+            <div key={i} className="kf-item">
+              <div className="kf-item-h">
+                <b className="kf-item-t">{b.titel ? tt(b.titel) : tt("Tabelle")}</b>
+                <span className="grow" />
+                <span className={"kf-chip " + (zeilen.length ? "gruen" : "grau")}>{zeilen.length}</span>
+              </div>
+              <div className="tbl-wrap">
+                <table className="tbl">
+                  <thead><tr>{kopf.map((h, j) => <th key={j} className={rechts(b, j) ? "r" : ""}>{tt(h)}</th>)}</tr></thead>
+                  <tbody>
+                    {zeilen.length
+                      ? zeilen.map((z, r) => (
+                        <tr key={r}>{z.map((c, j) => <td key={j} className={rechts(b, j) ? "r tnum" : ""}>{c}</td>)}</tr>))
+                      : <tr><td colSpan={kopf.length} className="fns">—</td></tr>}
+                  </tbody>
+                  {Array.isArray(b.summe) && b.summe.length > 0 &&
+                    <tfoot><tr>{b.summe.map((c, j) => <td key={j} className={"b" + (rechts(b, j) ? " r tnum" : "")}>{c}</td>)}</tr></tfoot>}
+                </table>
+              </div>
+            </div>);
+        }
+        return null;
+      })}
+    </div>
   );
 }

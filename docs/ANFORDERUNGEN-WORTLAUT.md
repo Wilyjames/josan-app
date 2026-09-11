@@ -4331,3 +4331,20 @@ ouvertes, après ré-explication.)
    plus : `voraussetzung_fuer_funktionen` est un `text[]` comparé par
    `funktions_code` des deux côtés, et deux codes y passent comme un.
    Ordre de Wilfrid du 11.09.2026 à 17 h 50, exécuté le jour même.]
+
+[→ (191) LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Wilfrid, le
+   11.09.2026 à 22 h 40, sur l'écran Dokumentation : « il faut qu'on puisse
+   voir d'abord cette documentation sur la [page] … elle n'est pas visible »,
+   puis : « on doit d'abord voir la documentation en amont, avant de pouvoir
+   la télécharger ou l'envoyer à la Geschäftsführung ». L'écran ne montrait
+   qu'un résumé (les sections et leur compte). Désormais « Inhalt anzeigen »
+   rend le document ENTIER sur la page, bloc par bloc, le même objet que le
+   PDF (titre, bornes, KPIs, remarques, chaque table avec ses colonnes et ses
+   lignes, Verlauf compris) ; et « Als PDF herunterladen » comme « Senden »
+   restent fermés, avec leur motif, tant que cette documentation-là (même
+   Abteilung, même période, même date) n'a pas été montrée. Changer le choix
+   referme les deux sorties jusqu'au prochain « Inhalt anzeigen ». Le rendu
+   à l'écran ne recalcule rien : `dokumentationRepository.zusammenstellen`
+   construit `dok` une fois, l'écran le lit, le PDF le dessine
+   (`src/modules/dokumentation/components/DokumentationBereich.jsx`,
+   `logic.js#ausgabeFreigegeben`, banc dokumentation-schirm.test.js).]

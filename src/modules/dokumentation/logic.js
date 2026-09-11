@@ -697,3 +697,24 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
       .concat(clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier", ".pdf"),
   });
 }
+
+// ============================================================
+//  11.09.2026, 22 h 45 — WORTLAUT 191 : LA DOCUMENTATION SE LIT À L'ÉCRAN
+//  AVANT DE PARTIR. Wilfrid : « on doit d'abord voir la documentation en
+//  amont, avant de pouvoir la télécharger ou l'envoyer à la Geschäftsführung ».
+//  L'écran ne montrait qu'un résumé (sections et comptes) ; le document lui
+//  même (le même objet que le PDF) est désormais rendu sur la page, et les
+//  deux sorties (PDF, envoi) restent fermées tant que CETTE documentation-là,
+//  même Abteilung, même période, même date, n'a pas été montrée.
+// ============================================================
+/** La clé de ce que l'écran a montré : Abteilung, période et date du choix. */
+export const vorschauSchluessel = ({ abteilungId, art, datum } = {}) =>
+  `${clean(abteilungId)}|${clean(art) || "tag"}|${clean(datum)}`;
+
+/** Télécharger ou envoyer n'est permis qu'après avoir VU cette documentation-là. */
+export function ausgabeFreigegeben(vorschau, auswahl) {
+  return !!(vorschau && vorschau.dok && vorschau.schluessel === vorschauSchluessel(auswahl || {}));
+}
+
+export const AUSGABE_SPERRE_TEXT =
+  "Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.";
