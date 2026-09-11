@@ -22,7 +22,7 @@ import { FUNKTIONS_KATALOG, funktionsCode } from "../../../lib/funktionen.js";
 import { satzHerkunft } from "../../../lib/lohn.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
-import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
+import { verwaltungRepository, PRUEFUNGSSCHEIN_TYPEN_STANDARD } from "../../../modules/verwaltung/repository.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
 import { bueroRepository } from "../../../modules/lohn/buero.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
@@ -110,8 +110,10 @@ describe("décision 13 · les trois dossiers portent TOUS leurs documents Pflich
     // le nombre se lit donc au catalogue, il ne se recopie plus à la main.
     expect(pflicht.length, "le monde rend obligatoire chaque type du catalogue")
       .toBe((u.dokumentTypen || []).length);
-    expect(pflicht.length, "quatre pièces de base + un Prüfungsschein par fonction")
-      .toBe(4 + FUNKTIONS_KATALOG.length);
+    // 11.09.2026 (17 h 50, ordre de Wilfrid) : Sakra couvre aussi Sakra Weiche, Arbeiter aussi
+    // Arbeiter Weiche : onze Prüfungsscheine pour treize fonctions (PRUEFUNGSSCHEIN_TYPEN_STANDARD).
+    expect(pflicht.length, "quatre pièces de base + un Prüfungsschein par type (onze, fusions comprises)")
+      .toBe(4 + PRUEFUNGSSCHEIN_TYPEN_STANDARD.length);
     for (const m of DATENSATZ.mitarbeiter) {
       for (const t of pflicht) {
         const dok = (u.maDokumente || []).find((d) => d.mitarbeiterId === m.id && d.typId === t.id);

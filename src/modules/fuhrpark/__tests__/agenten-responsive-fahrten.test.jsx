@@ -289,7 +289,11 @@ describe("⑤ les règles existent dans src/styles.js", () => {
       .toContain(".btn-prim.fp-einst-btn{min-height:44px}");
     expect(STYLES, "la colonne fixe d'une ligne ne passe pas pleine largeur")
       .toContain(".drow .w150{width:100%}");
-    expect(STYLES, "le corps de page peut déborder").toContain("html,body{max-width:100vw;overflow-x:hidden}");
+    // 11.09.2026 (mesure d'écran, rz-el-css-pastille-und-side-nav) : un overflow-x hidden sur html ET body
+    // faisait de body un conteneur de défilement et cassait le sticky de la barre latérale ; html garde
+    // hidden (le viewport reste le seul à défiler), body coupe par clip. Le corps ne déborde toujours pas.
+    expect(STYLES, "le corps de page peut déborder").toContain("html{max-width:100vw;overflow-x:hidden}");
+    expect(STYLES, "le corps de page peut déborder").toContain("body{max-width:100vw;overflow-x:clip}");
   });
 
   it("les règles NEUVES de cette ronde sont posées", () => {
