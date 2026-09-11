@@ -44,7 +44,7 @@ const carteAnfrage = (page, nom, baustelle) => page.evaluate(({ nom, baustelle }
   const candidates = cartes.map((c, i) => ({ c, i })).filter(({ c }) => n(c.innerText).includes(nom) && n(c.innerText).includes(baustelle));
   const ouverte = candidates.find(({ c }) => c.querySelector(".bst-ok"));
   const idx = ouverte ? ouverte.i : (candidates.length ? candidates[0].i : -1);
-  return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length, anzahl: candidates.length };
+  return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length, anzahl: candidates.length, offen: !!ouverte };
 }, { nom, baustelle });
 
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
@@ -78,7 +78,12 @@ export const probe = {
         await warten(1000);
         const av = await carteAnfrage(page, nom, bName);
         const attendu = cartesAttendues(monde, g.tag);
-        if (av.idx >= 0 && av.anzahl < attendu) {
+        // 11.09.2026 — nr 6 (M09/B02, 25.09) : nr 5 de la veille n'avait pas été déposée
+        // (lanceur), l'écran portait UNE carte pour deux attendues, et c'était bien nr 6,
+        // OUVERTE. Une carte ouverte est toujours la plus récente : on la libère ; le
+        // comptage ne bloque que lorsqu'aucune carte n'est ouverte (là seulement une carte
+        // plus ancienne pourrait passer pour « déjà traitée »).
+        if (av.idx >= 0 && av.anzahl < attendu && !av.offen) {
           gesteErgebnis(o, g, "BLOCKED", av, `l'Anfrage nr ${nr} n'est pas à l'écran : ${av.anzahl} carte(s) « ${nom} · ${bName} » pour ${attendu} attendue(s) au ${g.tag} — l'Anfrage n'a pas été déposée`);
           continue;
         }
@@ -191,7 +196,7 @@ export const probe = {
         let apres = null; const toastsVus = []; const t0 = Date.now();
         for (let i = 0; i < 90; i++) {
           await warten(500);
-          apres = await page.evaluate(({ nom, baustelle }) => {
+          apres = await page.evaluate(({ nom, baustelle, betragTxt }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
           // première trouvée était celle d'une Anfrage déjà close, et la recette
@@ -207,8 +212,16 @@ export const probe = {
             // de bouton d'acceptation (.bst-ok), et le montant du monde — jamais sur un
             // libellé ou un bouton. Les toasts sont relevés pour nommer la vraie cause.
             const toasts = [...document.querySelectorAll(".toasts .toast")].map((t) => n(t.innerText)).filter(Boolean);
-            return c ? { texte: n(c.innerText).slice(0, 600), formOffen: !!c.querySelector(".kf-lt-form"), offen: !!c.querySelector(".bst-ok"), toasts } : { texte: null, formOffen: false, offen: false, toasts };
-          }, { nom, baustelle: bName });
+            // 11.09.2026 — LAUF 2, jour 2 (nr 14, M13/B04, 350 €) : une fois libérée, la carte
+            // visée est REFERMÉE comme celle de nr 13 (même homme, même chantier) ; le repli
+            // « première carte » relisait 300 € et rendait FAIL. Le fait qui distingue les
+            // deux est le MONTANT libéré : on cherche d'abord la carte refermée qui le porte.
+            const nbsp = (s) => String(s || "").replace(/ /g, " ");
+            const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            const refermeeMitBetrag = alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && nbsp(n(x.innerText)).includes(betragTxt));
+            const cc = refermeeMitBetrag || c;
+            return cc ? { texte: n(cc.innerText).slice(0, 600), formOffen: !!cc.querySelector(".kf-lt-form"), offen: !!cc.querySelector(".bst-ok"), toasts } : { texte: null, formOffen: false, offen: false, toasts };
+          }, { nom, baustelle: bName, betragTxt: eur(betrag).replace(/ /g, " ") });
           if (apres && apres.toasts.length) toastsVus.push(...apres.toasts.filter((t) => !toastsVus.includes(t)));
           if (apres && apres.texte && !apres.formOffen && !apres.offen && hatBetrag(apres.texte, betrag)) break;
         }
