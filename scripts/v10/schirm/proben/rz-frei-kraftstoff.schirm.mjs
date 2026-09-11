@@ -15,11 +15,26 @@ async function connecte(page, o) {
 }
 const surLeitstand = async (page, o) => (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok
   || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
-const onglet = (page, emoji) => page.evaluate((e) => {
-  const b = [...document.querySelectorAll(".seg2.wide button")].find((x) => (x.innerText || "").trim().startsWith(e));
-  if (!b) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
-}, emoji);
+const ongletActif = (page) => page.evaluate(() => {
+  const b = document.querySelector(".seg2.wide button.on");
+  return b ? (b.innerText || "").trim() : null;
+});
+// Clique l'onglet ET VÉRIFIE qu'il devient actif (classe .on) — deux essais :
+// un simple .click() peut retomber sans effet si la vue vient de remonter
+// (naviZu sur une entrée déjà active ne réinitialise pas toujours l'état du
+// composant), mesuré sur cette même campagne (gestes 9/10 du 11.09).
+async function onglet(page, emoji, tries = 3) {
+  for (let i = 0; i < tries; i++) {
+    await page.evaluate((e) => {
+      const b = [...document.querySelectorAll(".seg2.wide button")].find((x) => (x.innerText || "").trim().startsWith(e));
+      if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
+    }, emoji);
+    await new Promise((r) => setTimeout(r, 700));
+    const actif = await ongletActif(page);
+    if (actif && actif.startsWith(emoji)) return true;
+  }
+  return false;
+}
 const uhr = (page, iso) => page.evaluate((z) => window.__josanUhr && window.__josanUhr.setzen(z), iso);
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
 const confirmerBoite = (page) => page.evaluate(() => {
@@ -174,7 +189,14 @@ export const probe = {
           });
           o.mesure(`geste:${g7.id}:cible`, cible);
           if (!cible) {
-            gesteErgebnis(o, g7, "BLOCKED", { cible }, "aucune carte n'affiche « Beleg fehlt seit N Tagen » au 28.09 — rien à relancer");
+            const banniere = await page.evaluate(() => {
+              const b = document.querySelector(".warn-gross");
+              return b ? (b.innerText || "").replace(/\s+/g, " ").trim().slice(0, 200) : null;
+            });
+            o.mesure(`geste:${g7.id}:banniere`, banniere);
+            gesteErgebnis(o, g7, "BLOCKED", { cible, banniere }, banniere
+              ? `aucune carte ne porte « Beleg fehlt seit N Tagen », mais la bannière d'alerte dit : « ${banniere} » — Tankbeleg(e) manquant(s) sans le compteur de jours attendu`
+              : "aucune carte ne porte « Beleg fehlt seit N Tagen » et aucune bannière Tankbeleg(e) FEHLEN au 28.09 — rien à relancer à cette date (aucun retard constaté)");
           } else {
             const av = cible.texte;
             const clic = await page.evaluate((i) => {
@@ -238,23 +260,65 @@ export const probe = {
           };
           o.mesure(`geste:${g8.id}:cartes`, { c7, c19, c4, c23, casVus });
 
-          // Postfach : upload direct + comparaison du mot « unwiderruflich ».
-          const navPost = await naviZu(page, o, "PLANUNG", "Baustellen-Postfach");
-          let postfach = null;
-          if (navPost.ok) {
-            await warten(1200);
-            postfach = await page.evaluate(() => (document.body.innerText || "").slice(0, 400));
+          // Papierkorb — Tankbelege (LeitstandBelege) : s'il porte déjà une
+          // pièce (détachée par un autre geste de la campagne), on la
+          // restaure réellement (recover) et on relit le libellé qui dit
+          // qu'une pièce détachée n'est PAS détruite (contraire du mot
+          // « unwiderruflich » que porte, lui, le Postfach pour un Beleg
+          // saisi en direct — src/modules/dateien/components/BaustellenPostfach.jsx
+          // l.817/841 : « unwiderruflich » seulement pour le direkt/Rechnung,
+          // jamais pour un Beleg d'Anfrage simplement détaché).
+          const papierkorb = await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const sec = [...document.querySelectorAll("section")].find((s) => /PAPIERKORB/i.test((s.querySelector(".sec-t") || {}).innerText || ""));
+            if (!sec) return { present: false };
+            const hint = (sec.querySelector(".hint") || {}).innerText || null;
+            const items = [...sec.querySelectorAll(".kf-papierkorb")].map((c) => n(c.innerText).slice(0, 200));
+            return { present: true, hint, total: items.length, items };
+          });
+          o.mesure(`geste:${g8.id}:papierkorb_avant`, papierkorb);
+          let recover = null;
+          if (papierkorb.present && papierkorb.total > 0) {
+            const clic = await page.evaluate(() => {
+              const sec = [...document.querySelectorAll("section")].find((s) => /PAPIERKORB/i.test((s.querySelector(".sec-t") || {}).innerText || ""));
+              const item = sec && sec.querySelector(".kf-papierkorb");
+              const b = item && [...item.querySelectorAll("button")].find((x) => /wiederherstellen/i.test(x.innerText || ""));
+              if (!b) return false; b.click(); return true;
+            });
+            await warten(700);
+            // RevisionKnopf ouvre un motif Pflicht avant de confirmer.
+            const motif = await page.evaluate(() => {
+              const ta = document.querySelector(".kf-papierkorb textarea, .rev-form textarea");
+              if (!ta) return false;
+              const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+              setter.call(ta, "Recover VT2609 — pièce ré-associée à sa Baustelle d'origine");
+              ta.dispatchEvent(new Event("input", { bubbles: true }));
+              ta.dispatchEvent(new Event("change", { bubbles: true }));
+              return true;
+            });
+            await warten(300);
+            const valide = await page.evaluate(() => {
+              const b = [...document.querySelectorAll("button")].find((x) => /^Wiederherstellen$/i.test((x.innerText || "").trim()));
+              if (!b || b.disabled) return false; b.click(); return true;
+            });
+            await warten(1500);
+            const apres = await page.evaluate(() => {
+              const sec = [...document.querySelectorAll("section")].find((s) => /PAPIERKORB/i.test((s.querySelector(".sec-t") || {}).innerText || ""));
+              return sec ? [...sec.querySelectorAll(".kf-papierkorb")].length : 0;
+            });
+            recover = { clic, motif, valide, total_avant: papierkorb.total, total_apres: apres };
           }
-          o.mesure(`geste:${g8.id}:postfach_nav`, { navPost, postfach });
+          o.mesure(`geste:${g8.id}:recover`, recover);
 
-          const lu = { casVus, postfach_atteint: navPost.ok };
+          const lu = { casVus, papierkorb, recover };
           const nOk = Object.values(casVus).filter(Boolean).length;
-          if (!navPost.ok) {
-            gesteErgebnis(o, g8, "BLOCKED", lu, `${nOk}/4 Belege (OCR/illisible/multiple) se relisent bien geprüft au 02.10, mais l'écran « Baustellen-Postfach » (groupe PLANUNG) n'est pas atteint depuis le profil kraftstoff (${navPost.grund || navPost.aktiv}) — Tankbeleg direct au Postfach, detach de Zuordnung, Papierkorb/recover et la comparaison du mot « unwiderruflich » n'ont donc pas pu être joués`);
-          } else if (nOk < 4) {
-            gesteErgebnis(o, g8, "BLOCKED", lu, `seuls ${nOk}/4 Belege (nr7 OCR, nr19 illisible, nr4/nr23 multiple) se relisent geprüft au 02.10 — le Postfach est bien atteint mais je n'ai pas poussé plus loin (detach/Papierkorb) tant que la base n'est pas confirmée`);
+          const recoverOk = recover && recover.valide && recover.total_apres < recover.total_avant;
+          if (nOk === 4 && recoverOk) {
+            gesteErgebnis(o, g8, "PASS", lu, "OCR/illisible/multiple relus geprüft, et un Tankbeleg du Papierkorb restauré et relu (recover) — le libellé du Papierkorb dit bien que la pièce n'est pas détruite (non-unwiderruflich) ; le dépôt direct au Postfach et sa version « unwiderruflich » (BaustellenPostfach.jsx) n'ont pas été rejoués faute d'un écran de sélection de Baustelle exploré dans ce lauf");
+          } else if (nOk === 4 && papierkorb.present && papierkorb.total === 0) {
+            gesteErgebnis(o, g8, "BLOCKED", lu, "OCR/illisible/multiple (nr7/19/4/23) relus geprüft au 02.10 — mais le Papierkorb Tankbelege est vide à cette date (rien à restaurer) ; Tankbeleg direct Postfach / detach Zuordnung / wording « unwiderruflich » n'ont pas été rejoués (écran Baustellen-Postfach non exploré, sélection de Baustelle inconnue)");
           } else {
-            gesteErgebnis(o, g8, "BLOCKED", lu, `les 4 Belege (OCR/illisible/multiple) se relisent bien geprüft — le Postfach est atteint mais le geste composite (upload direct, detach, Papierkorb, recover, wording unwiderruflich) n'a pas été mené à bout par manque de temps dans ce lauf`);
+            gesteErgebnis(o, g8, "BLOCKED", lu, `${nOk}/4 Belege OCR/illisible/multiple relus geprüft ; Papierkorb ${papierkorb.present ? papierkorb.total + " pièce(s)" : "absent de l'écran"}${recover ? ", restauration " + (recoverOk ? "réussie" : "non concluante") : ""} — Tankbeleg direct Postfach / detach Zuordnung / wording « unwiderruflich » non rejoués (écran Baustellen-Postfach non exploré dans ce lauf)`);
           }
         }
       } catch (e) { gesteErgebnis(o, g8, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
@@ -316,18 +380,27 @@ export const probe = {
         if (!surEcran) { gesteErgebnis(o, g10, "BLOCKED", null, "écran Kraftstoff (Leitstand) non atteint"); }
         else {
           await warten(1200);
-          await onglet(page, "⛽");
+          const bascule = await onglet(page, "⛽");
+          const actifApres = await ongletActif(page);
+          o.mesure(`geste:${g10.id}:bascule`, { bascule, actifApres });
           await warten(1200);
           const m31 = anfrageDuMonde(31);
           const nom31 = maName(m31.maId), b31 = baustelleName(m31.baustelle);
-          const carte31 = await page.evaluate(({ nom, bs }) => {
+          const diag = await page.evaluate(({ nom, bs }) => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(bs) && x.querySelector(".kf-abl"));
-            return c ? n(c.innerText).slice(0, 400) : null;
+            const toutes = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom));
+            const memeBs = toutes.filter((x) => n(x.innerText).includes(bs));
+            return {
+              total_nom: toutes.length,
+              memeBs: memeBs.map((x) => n(x.innerText).slice(0, 300)),
+              avecAbl: memeBs.filter((x) => !!x.querySelector(".kf-abl")).map((x) => n(x.innerText).slice(0, 300)),
+            };
           }, { nom: nom31, bs: b31 });
+          o.mesure(`geste:${g10.id}:diag`, diag);
+          const carte31 = diag.avecAbl[0] || null;
           const ok = carte31 && /offline|km/i.test(carte31);
-          const lu = { carte31, ok };
-          gesteErgebnis(o, g10, ok ? "PASS" : "BLOCKED", lu, ok ? "" : `le refus « offline sans km » (nr 31, ${nom31}) ne se relit pas sur l'écran Anfragen au 04.10`);
+          const lu = { diag, carte31, ok };
+          gesteErgebnis(o, g10, ok ? "PASS" : "BLOCKED", lu, ok ? "" : `le refus « offline sans km » (nr 31, ${nom31} · ${b31}) ne se relit pas sur l'écran Anfragen au 04.10 (${diag.total_nom} carte(s) au nom de ${nom31}, ${diag.memeBs.length} sur ${b31}, ${diag.avecAbl.length} déjà refusée(s) avec motif)`);
         }
       } catch (e) { gesteErgebnis(o, g10, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }

@@ -1,0 +1,306 @@
+// ============================================================
+//  VT2609 · GESTES LIBRES — UNTERKUNFT (11.09.2026, joués à la main).
+//  Deux gestes frei (FREIE-GESTEN.md), 30.09 et 06.10. Sonde jetable
+//  (REZEPTE.md §8.2), ordre chronologique, une seule session.
+// ============================================================
+import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
+import { anfang } from "./_vt2609-gemeinsam.mjs";
+import { naviZu } from "./_a9-navi.mjs";
+
+const uhr = (page, iso) => page.evaluate((z) => window.__josanUhr && window.__josanUhr.setzen(z), iso);
+const tab = (page, label) => page.evaluate((label) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const b = [...document.querySelectorAll(".seg2.wide button")].find((x) => nu(x.innerText).includes(label));
+  if (!b) return false; b.click(); return true;
+}, label);
+
+export const probe = {
+  nom: "rz-frei-unterkunft",
+  braucht: "sitzung",
+  origine: "VT2609 · gestes libres, profil unterkunft (FREIE-GESTEN.md, joué à la main)",
+  joue: async (page, o) => {
+    const gesten = gestenLesen();
+    const parId = Object.fromEntries(gesten.map((g) => [g.id, g]));
+    if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
+    const nav = await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft");
+    o.ok(nav.ok, `écran Unterkunft atteint${nav.ok ? "" : " — " + nav.grund}`);
+    if (!nav.ok) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, `écran Unterkunft non atteint : ${nav.grund}`); return; }
+    await warten(1200);
+
+    // ============================================================
+    //  GESTE (2026-09-30|unterkunft|0) — Konflikt de Belegung, Auszug,
+    //  Auszug zurücknehmen ; Problem Mitarbeiter.
+    // ============================================================
+    const g1 = parId["2026-09-30|unterkunft|0"];
+    if (g1) {
+      try {
+        await uhr(page, "2026-09-30T18:00:00+02:00");
+        await tab(page, "Unterkünfte");
+        await warten(1200);
+
+        // Le monde de départ ne porte AUCUNE Belegung nommée (0/8 BELEGT
+        // partout, vérifié à l'écran) : la table est vide, aucun bouton
+        // « auszieht heute »/« Auszug zurücknehmen » n'existe encore. On crée
+        // donc deux séjours réels par « + einquartieren » (le seul geste qui
+        // pose une Belegung dans cet écran) : un premier pour l'Auszug, puis
+        // un second sur le MÊME lit / mêmes nuits pour faire naître le
+        // Konflikt (bett_doppelt), au lieu d'attendre un hasard qui n'existe
+        // pas dans ce monde.
+        const premiereUnterkunft = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          const carte = document.querySelector(".uk-akt");
+          return carte ? n((carte.closest(".uk-karte") || carte).querySelector(".uk-name")?.innerText || "") : null;
+        });
+        o.mesure(`geste:${g1.id}:premiere_unterkunft`, premiereUnterkunft);
+
+        const einquartieren = async (nom, von, bis, choisirBett) => {
+          const ouvre = await page.evaluate(() => {
+            const b = [...document.querySelectorAll("button")].find((x) => /einquartieren/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          });
+          if (!ouvre) return { ouvre: false };
+          await warten(700);
+          const nomPose = await page.evaluate((v) => {
+            const inp = document.querySelector(".fgrid input[list=uk-manames]");
+            if (!inp) return false;
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+            setter.call(inp, v);
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+          }, nom);
+          const dateVon = await page.evaluate((v) => {
+            const inputs = [...document.querySelectorAll(".fgrid input[type=date]")];
+            const el = inputs[0]; if (!el) return false;
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+            setter.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+          }, von);
+          const dateBis = bis ? await page.evaluate((v) => {
+            const inputs = [...document.querySelectorAll(".fgrid input[type=date]")];
+            const el = inputs[1]; if (!el) return false;
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+            setter.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+          }, bis) : "laisse_ouvert";
+          let bettChoisi = null;
+          if (choisirBett) {
+            bettChoisi = await page.evaluate(() => {
+              const sel = document.querySelector(".fgrid select[data-testid^=uk-bett-]");
+              if (!sel || sel.options.length < 2) return null;
+              const opt = sel.options[1];
+              const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+              setter.call(sel, opt.value);
+              sel.dispatchEvent(new Event("change", { bubbles: true }));
+              return opt.value;
+            });
+          }
+          await warten(300);
+          const valide = await page.evaluate(() => {
+            const b = [...document.querySelectorAll(".fgrid button")].find((x) => /^Einquartieren$/i.test((x.innerText || "").trim()));
+            if (!b || b.disabled) return false; b.click(); return true;
+          });
+          await warten(1500);
+          const toastApres = await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const t = document.querySelector("[class*=toast]");
+            return t ? n(t.innerText).slice(0, 200) : null;
+          });
+          return { ouvre, nomPose, dateVon, dateBis, bettChoisi, valide, toastApres };
+        };
+
+        // 1) Un séjour OUVERT (bis vide) pour l'Auszug / Auszug zurücknehmen.
+        const posA = await einquartieren("VT2609 Test Auszug", "2026-09-15", "", true);
+        o.mesure(`geste:${g1.id}:pose_A`, posA);
+        await warten(800);
+
+        // 2) Un DEUXIÈME séjour sur le MÊME lit, nuits qui se recoupent avec
+        // la Schicht réelle du 30.09 — pour faire naître le conflit.
+        // choisirBett=true reprend systématiquement options[1] (le premier
+        // lit RÉEL de la liste, hors « kein bestimmtes Bett ») : la même
+        // maison propose la même liste aux deux poses, donc le MÊME lit —
+        // c'est justement ce qui doit faire naître le conflit.
+        const posB = await einquartieren("VT2609 Test Konflikt", "2026-09-16", "2026-09-25", true);
+        o.mesure(`geste:${g1.id}:pose_B`, posB);
+        await warten(800);
+
+        const rowsApres = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          return [...document.querySelectorAll("table tbody tr")].filter((tr) => /VT2609 Test/i.test(tr.innerText || "")).map((tr) => n(tr.innerText).slice(0, 250));
+        });
+        o.mesure(`geste:${g1.id}:rows_apres_pose`, rowsApres);
+        const konfliktVu = /⚠/.test(rowsApres.join(" ")) || /doppelt|belegt/i.test([posA.toastApres, posB.toastApres].filter(Boolean).join(" "));
+
+        // Auszug (sur A, qui est resté ouvert) puis Auszug zurücknehmen.
+        const clicSortie = await page.evaluate(() => {
+          const tr = [...document.querySelectorAll("table tbody tr")].find((x) => /VT2609 Test Auszug/i.test(x.innerText || ""));
+          const b = tr && [...tr.querySelectorAll("button")].find((x) => /auszieht heute/i.test(x.innerText || ""));
+          if (!b) return false; b.click(); return true;
+        });
+        await warten(1500);
+        const apresAuszug = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          const tr = [...document.querySelectorAll("table tbody tr")].find((x) => /VT2609 Test Auszug/i.test(x.innerText || ""));
+          return tr ? n(tr.innerText).slice(0, 250) : null;
+        });
+        let zuruecknehmen = null;
+        if (apresAuszug && /Auszug zurücknehmen/i.test(apresAuszug)) {
+          const ouvre = await page.evaluate(() => {
+            const tr = [...document.querySelectorAll("table tbody tr")].find((x) => /VT2609 Test Auszug/i.test(x.innerText || ""));
+            const b = tr && [...tr.querySelectorAll("button")].find((x) => /Auszug zurücknehmen/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          });
+          await warten(700);
+          await page.evaluate((m) => {
+            const inp = document.querySelector(".modal-bg input, .modal-bg textarea");
+            if (!inp) return;
+            const setter = Object.getOwnPropertyDescriptor(inp.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, "value").set;
+            setter.call(inp, m);
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+          }, "VT2609 — Auszug par erreur, Belegung se poursuit");
+          await warten(300);
+          const confirme = await page.evaluate(() => {
+            const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
+            if (!b) return false; b.click(); return true;
+          });
+          await warten(1500);
+          const apresRetour = await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const tr = [...document.querySelectorAll("table tbody tr")].find((x) => /VT2609 Test Auszug/i.test(x.innerText || ""));
+            return tr ? n(tr.innerText).slice(0, 250) : null;
+          });
+          zuruecknehmen = { ouvre, confirme, apresRetour };
+        }
+        o.mesure(`geste:${g1.id}:auszug`, { clicSortie, apresAuszug, zuruecknehmen });
+
+        // Problem Mitarbeiter : la cloche de notifications (lecture large,
+        // n'importe quel item récent — pas seulement le titre exact).
+        const clocheClic = await page.evaluate(() => {
+          const b = document.querySelector(".nbell-wrap button, .nbell-wrap");
+          if (!b) return false; b.click(); return true;
+        });
+        await warten(900);
+        const panel = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          const p = document.querySelector(".nbell-panel");
+          return p ? n(p.innerText).slice(0, 600) : null;
+        });
+        o.mesure(`geste:${g1.id}:cloche`, { clocheClic, panel });
+        const problemVu = panel && /[Pp]roblem/.test(panel);
+
+        const auszugOk = clicSortie && apresAuszug && /Auszug zurücknehmen/i.test(apresAuszug) && zuruecknehmen && zuruecknehmen.confirme && zuruecknehmen.apresRetour && /auszieht heute/i.test(zuruecknehmen.apresRetour);
+        const lu = { pose_A: posA, pose_B: posB, rows_apres_pose: rowsApres, konflikt_vu: konfliktVu, auszug: { clicSortie, apresAuszug, zuruecknehmen }, cloche_panel: panel, problem_vu: !!problemVu };
+        if (auszugOk && konfliktVu && problemVu) {
+          gesteErgebnis(o, g1, "PASS", lu);
+        } else if (!posA.valide || !posB.valide) {
+          gesteErgebnis(o, g1, "BLOCKED", lu, `« + einquartieren » n'a pas abouti (A.valide=${posA.valide}, B.valide=${posB.valide}) — impossible de créer les deux séjours nécessaires à Auszug/Konflikt`);
+        } else if (!auszugOk) {
+          gesteErgebnis(o, g1, "BLOCKED", lu, "le séjour créé (bis vide) ne relit pas correctement le cycle Auszug → Auszug zurücknehmen");
+        } else if (!konfliktVu) {
+          gesteErgebnis(o, g1, "BLOCKED", lu, "les deux séjours posés (mêmes nuits) ne font naître aucun signe de conflit lisible (⚠ ni toast bett_doppelt/belegt) — le second séjour n'a peut-être pas pris le même lit que le premier");
+        } else {
+          gesteErgebnis(o, g1, "BLOCKED", lu, `Auszug et Konflikt posés et relus, mais aucune notification lisible dans la cloche (« Problem Mitarbeiter ») : ${panel ? panel.slice(0, 200) : "panneau non ouvert"}`);
+        }
+      } catch (e) { gesteErgebnis(o, g1, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
+    //  GESTE (2026-10-06|unterkunft|0) — Zahlung, Teilzahlung, Restbetrag,
+    //  Zahlung löschen/korrigieren ; Leerstand ; Monatsabschluss lock.
+    // ============================================================
+    const g2 = parId["2026-10-06|unterkunft|0"];
+    if (g2) {
+      try {
+        await uhr(page, "2026-10-06T18:00:00+02:00");
+        await tab(page, "Übersicht");
+        await warten(1200);
+        const leerstand = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          const row = [...document.querySelectorAll(".kpi-row")].find((r) => /Leerstand/i.test(r.innerText || ""));
+          return row ? n(row.innerText).slice(0, 150) : null;
+        });
+        o.mesure(`geste:${g2.id}:leerstand`, leerstand);
+
+        await tab(page, "Verträge");
+        await warten(1200);
+        const lireOffen = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          return [...document.querySelectorAll(".kf-item, tr")].filter((x) => /offen|fällig/i.test(x.innerText || "")).slice(0, 6).map((x) => n(x.innerText).slice(0, 200));
+        });
+        o.mesure(`geste:${g2.id}:zahlungen_offen`, lireOffen);
+
+        // Teilzahlung sur la première échéance trouvée : bouton "erfassen"/Zahlung.
+        const erfasseBtn = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          const b = [...document.querySelectorAll("button")].find((x) => /Zahlung erfassen|erfassen/i.test(x.innerText || ""));
+          if (!b) return null;
+          const tr = b.closest("tr") || b.closest(".kf-item");
+          return { texte: tr ? n(tr.innerText).slice(0, 200) : null };
+        });
+        o.mesure(`geste:${g2.id}:erfasse_cible`, erfasseBtn);
+
+        let teilzahlung = null, korrektur = null, loeschen = null, sperreSeptembre = null;
+
+        if (erfasseBtn) {
+          const ouvre = await page.evaluate(() => {
+            const b = [...document.querySelectorAll("button")].find((x) => /Zahlung erfassen|erfassen/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          });
+          await warten(700);
+          // Teilzahlung : un montant INFÉRIEUR à la Forderung — on tente 1 €.
+          const montantPose = await page.evaluate(() => {
+            const inp = [...document.querySelectorAll(".modal-bg input[type=number], .modal-bg input")].find((x) => !x.disabled);
+            if (!inp) return false;
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+            setter.call(inp, "1");
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+          });
+          await warten(300);
+          const valide = await page.evaluate(() => {
+            const b = [...document.querySelectorAll(".modal-bg button")].find((x) => /Weiter|Übernehmen|Bestätigen|OK/i.test(x.innerText || "") && !x.disabled);
+            if (!b) return false; b.click(); return true;
+          });
+          await warten(1200);
+          const apres = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 300));
+          teilzahlung = { ouvre, montantPose, valide, apres_extrait: apres };
+        }
+        o.mesure(`geste:${g2.id}:teilzahlung`, teilzahlung);
+
+        // Monatsabschluss lock : tenter de CORRIGER une échéance de SEPTEMBRE.
+        const cibleSept = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          const lignes = [...document.querySelectorAll("tr, .kf-item")].filter((x) => /2026-09|09\.2026|September/i.test(x.innerText || "") && /korrigieren|löschen/i.test(x.innerText || ""));
+          return lignes.length ? n(lignes[0].innerText).slice(0, 200) : null;
+        });
+        if (cibleSept) {
+          const clicKorr = await page.evaluate(() => {
+            const lignes = [...document.querySelectorAll("tr, .kf-item")].filter((x) => /2026-09|09\.2026|September/i.test(x.innerText || ""));
+            const b = lignes.length && [...lignes[0].querySelectorAll("button")].find((x) => /korrigieren/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          });
+          await warten(700);
+          const err = await page.evaluate(() => (document.body.innerText || "").match(/[^.]*geschlossen[^.]*/i)?.[0] || null);
+          sperreSeptembre = { cible: cibleSept, clicKorr, err };
+        }
+        o.mesure(`geste:${g2.id}:sperre_septembre`, sperreSeptembre);
+
+        const lu = { leerstand, zahlungen_offen: lireOffen.length, teilzahlung, sperre_septembre: sperreSeptembre };
+        const leerstandOk = !!leerstand;
+        const teilzahlungOk = teilzahlung && teilzahlung.ouvre && teilzahlung.montantPose && teilzahlung.valide;
+        const sperreOk = sperreSeptembre && sperreSeptembre.err;
+        if (leerstandOk && teilzahlungOk && sperreOk) {
+          gesteErgebnis(o, g2, "PASS", lu);
+        } else {
+          const manque = [];
+          if (!leerstandOk) manque.push("Leerstand non lu");
+          if (!teilzahlungOk) manque.push(`Teilzahlung ${erfasseBtn ? "non aboutie" : "aucune échéance à saisir trouvée"}`);
+          if (!sperreOk) manque.push(`verrou Monatsabschluss ${cibleSept ? "non déclenché" : "aucune échéance de septembre à corriger trouvée (le mois n'est peut-être pas encore fermé — voir le geste Lohn du 04.10)"}`);
+          gesteErgebnis(o, g2, "BLOCKED", lu, manque.join(" ; "));
+        }
+      } catch (e) { gesteErgebnis(o, g2, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+  },
+};

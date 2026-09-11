@@ -89,7 +89,14 @@ export const FAMILIEN = [
   { profil: "lohn", re: /^Bürotag (M\d\d) (\d\d:\d\d)-(\d\d:\d\d)/, familie: "lohn-buero",
     pas: (g, m) => [{ profil: "lohn", rezept: "rz-lohn-buero", params: { maId: m[1].toLowerCase(), von: m[2], bis: m[3] } }] },
   { profil: "lohn", re: /^Vorschuss de (M\d\d) \(([\d ]+) €\) retenu sur (\d{4}-\d\d)/, familie: "lohn-vorschuss",
-    pas: (g, m) => [{ profil: "lohn", rezept: "rz-lohn-vorschuss", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]), monat: m[3] } }] },
+    pas: (g, m) => [
+      // 11.09.2026 — LA RETENUE SE POSE, PUIS SE LIT. La campagne allait
+      // jusquà la décision de la direction et sarrêtait là : personne ne
+      // cliquait « am 15. abgezogen », donc loracle lisait « Abzüge : – » et
+      // le mois de septembre refusait de se clore.
+      { profil: "lohn", rezept: "rz-lohn-vorschuss-abziehen", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]), monat: m[3] } },
+      { profil: "lohn", rezept: "rz-lohn-vorschuss", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]), monat: m[3] } },
+    ] },
   { profil: "verwaltung", re: /^Schulung de (M\d\d) enregistrée \(([\d,]+) h\)/, familie: "vw-schulung",
     pas: (g, m) => [{ profil: "verwaltung", rezept: "rz-vw-schulung", params: { maId: m[1].toLowerCase(), stunden: Number(m[2].replace(",", ".")) } }] },
   { profil: "material", re: /^Ausgabe par QR : (\d+) × (VT2609 .+?) → (VT2609-B\d\d) [^,]+, destinataire (M\d\d)/, familie: "mat-ausgabe",

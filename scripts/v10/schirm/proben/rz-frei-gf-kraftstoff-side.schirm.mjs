@@ -25,16 +25,17 @@ async function attendreFichier(chemin, maxMs = 45000) {
   return false;
 }
 
+/** Lecture PAGE ENTIÈRE (jamais une carte isolée par un sélecteur générique
+ *  `div`, fragile si le DOM se réorganise pendant l'essai) : compte les
+ *  boutons « ✓ Annehmen » exacts et les chips de verrou « Kein Schreibrecht
+ *  „Kraftstoff“ » — LeitstandAnfragen.jsx l.331/339, la porte S71. */
 async function etatAnfrage(page) {
   return page.evaluate(() => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".kf-item, .kf-lt-item, div")]
-      .filter((e) => /Kein Schreibrecht „Kraftstoff“|✓ Annehmen/.test(e.innerText || "") && (e.innerText || "").length < 500);
-    if (!cartes.length) return { trouve: false };
-    const c = cartes[0];
-    const verrou = /Kein Schreibrecht „Kraftstoff“/.test(c.innerText || "");
-    const annehmenBtn = [...c.querySelectorAll("button")].some((b) => /^✓ Annehmen$/.test((b.innerText || "").trim()));
-    return { trouve: true, verrou, annehmen_offert: annehmenBtn, extrait: n(c.innerText).slice(0, 200) };
+    const boutonsAnnehmen = [...document.querySelectorAll("button")]
+      .filter((b) => /^✓\s*Annehmen$/.test((b.innerText || "").trim()) && b.getBoundingClientRect().width > 0).length;
+    const verrousLus = (document.body.innerText.match(/Kein Schreibrecht „Kraftstoff“/g) || []).length;
+    const offenLus = (document.body.innerText.match(/EINGEREICHT/g) || []).length;
+    return { trouve: offenLus > 0, verrou: verrousLus > 0, annehmen_offert: boutonsAnnehmen > 0, boutonsAnnehmen, verrousLus, offenLus };
   });
 }
 
@@ -60,14 +61,14 @@ export const probe = {
     const vuGo1 = await attendreFichier(join(DIR, "go1"));
     o.mesure("vu_go1", vuGo1);
     // SANS RECHARGER : on relit la MÊME page, exactement comme elle est.
-    await warten(1500);
+    await warten(3000);
     const apresRetrait = await etatAnfrage(page);
     o.mesure("apres_retrait_sans_reload", apresRetrait);
     writeFileSync(join(DIR, "ks-apres-retrait.json"), JSON.stringify(apresRetrait));
 
     const vuGo2 = await attendreFichier(join(DIR, "go2"));
     o.mesure("vu_go2", vuGo2);
-    await warten(1500);
+    await warten(3000);
     const apresRestauration = await etatAnfrage(page);
     o.mesure("apres_restauration_sans_reload", apresRestauration);
     writeFileSync(join(DIR, "ks-apres-restauration.json"), JSON.stringify(apresRestauration));

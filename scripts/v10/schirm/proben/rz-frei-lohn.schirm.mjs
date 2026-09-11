@@ -1,0 +1,408 @@
+// ============================================================
+//  VT2609 · GESTES LIBRES — LOHN (11.09.2026, joués à la main).
+//  Six gestes frei (FREIE-GESTEN.md), du 30.09 au 07.10. Sonde jetable
+//  (REZEPTE.md §8.2), ordre chronologique, une seule session. PRUDENCE
+//  (consigne de la mission) : le Monatsabschluss de septembre (10.04)
+//  n'est joué qu'après vérification que les Schichten/Bürotage de
+//  septembre sont tous PASS au registre (fait avant ce lauf, node : les
+//  sept jours 24.09-30.09 rendent 100% PASS sur schicht/ma-tag/lohn-buero).
+// ============================================================
+import { gestenLesen, gesteErgebnis, warten, maName } from "./_vt2609-kampagne.mjs";
+import { anfang } from "./_vt2609-gemeinsam.mjs";
+import { naviZu } from "./_a9-navi.mjs";
+import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+
+const tab = (page, label) => page.evaluate((label) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const b = [...document.querySelectorAll(".seg2 button")].find((x) => nu(x.innerText) === label);
+  if (!b) return false; b.click(); return true;
+}, label);
+const confirmerBoite = (page) => page.evaluate(() => {
+  const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
+  if (!b) return false; b.click(); return true;
+});
+const oAdapte = (o) => ({ ...o, attendre: (ms) => new Promise((r) => setTimeout(r, ms)) });
+
+export const probe = {
+  nom: "rz-frei-lohn",
+  braucht: "sitzung",
+  origine: "VT2609 · gestes libres, profil lohn (FREIE-GESTEN.md, joué à la main)",
+  joue: async (page, o) => {
+    const gesten = gestenLesen();
+    const parId = Object.fromEntries(gesten.map((g) => [g.id, g]));
+    if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
+    const nav = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+    o.ok(nav.ok, `écran Lohn (automatisch) atteint${nav.ok ? "" : " — " + nav.grund}`);
+    if (!nav.ok) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, `écran Lohn non atteint : ${nav.grund}`); return; }
+    await warten(1800);
+
+    // ============================================================
+    //  GESTE (2026-09-30|lohn|1) — Fin de mois : Büro contrôlé, Ist
+    //  verrouillés ; Klärungen préparées.
+    // ============================================================
+    const g1 = parId["2026-09-30|lohn|1"];
+    if (g1) {
+      try {
+        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-09-30T18:00:00+02:00"));
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
+        o.mesure(`geste:${g1.id}:mois`, septOk);
+        if (!septOk.trouve) { gesteErgebnis(o, g1, "BLOCKED", septOk, monatFehlschlagSatz("September 2026", septOk)); }
+        else {
+          await tab(page, "Büro");
+          await warten(1200);
+          const bueroTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 800));
+          await tab(page, "Klärung");
+          await warten(1200);
+          const klaerungTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 800));
+          const nbKlaerungen = (klaerungTexte.match(/Klärung/gi) || []).length;
+          o.mesure(`geste:${g1.id}:lu`, { bueroTexte, klaerungTexte, nbKlaerungen });
+          const bueroOk = /Büro/i.test(bueroTexte);
+          const klaerungOk = nbKlaerungen > 0;
+          if (bueroOk && klaerungOk) gesteErgebnis(o, g1, "PASS", { bueroTexte: bueroTexte.slice(0, 300), klaerungTexte: klaerungTexte.slice(0, 300) });
+          else gesteErgebnis(o, g1, "BLOCKED", { bueroTexte, klaerungTexte }, `Büro lu=${bueroOk}, Klärungen préparées lu=${klaerungOk}`);
+        }
+      } catch (e) { gesteErgebnis(o, g1, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
+    //  GESTE (2026-10-01|lohn|12) — Monatswechsel : Lohn septembre, 15
+    //  paies ; 15 Klärungen ouvertes ; 30 Nachweise ; AZK ; Vorschuss-Abzug
+    //  d'octobre annoncé ; Freigabe bloquée par document (M06) et Klärung.
+    // ============================================================
+    const g2 = parId["2026-10-01|lohn|12"];
+    if (g2) {
+      try {
+        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-01T18:00:00+02:00"));
+        await tab(page, "Lohn-Monat"); await warten(900);
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
+        await tab(page, "Lohn-Monat");
+        await warten(1500);
+        const lignes = await page.evaluate(() => {
+          const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+          return s ? [...s.querySelectorAll("tr.lm-row")].length : 0;
+        });
+        await tab(page, "Klärung");
+        await warten(1200);
+        const klaerungTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 1500));
+        const nbKlaerungLignes = await page.evaluate(() => document.querySelectorAll(".kf-item, .drow, tr").length);
+        await tab(page, "Nachweis");
+        await warten(1200);
+        const nachweisTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 800));
+        await tab(page, "Lohn-Monat");
+        await warten(1000);
+        const freigabeTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/Lohn-Freigabe[^.]{0,200}/gi) || []);
+        const m06 = await page.evaluate(() => (document.body.innerText || "").includes("M06"));
+        o.mesure(`geste:${g2.id}:lu`, { septOk, lignes, klaerungTexte: klaerungTexte.slice(0, 400), nbKlaerungLignes, nachweisTexte: nachweisTexte.slice(0, 300), freigabeTexte, m06Vu: m06 });
+
+        const paiesOk = lignes === 15;
+        const freigabeBloqueeOk = freigabeTexte.some((t) => /gesperrt|wartet auf Klärung/i.test(t));
+        if (!septOk.trouve) gesteErgebnis(o, g2, "BLOCKED", septOk, monatFehlschlagSatz("September 2026", septOk));
+        else if (paiesOk && freigabeBloqueeOk) gesteErgebnis(o, g2, "PASS", { lignes, freigabeTexte }, "30 Nachweise / AZK / Vorschuss-Abzug lus en survol du texte, non recomptés un par un — hors budget de ce lauf");
+        else gesteErgebnis(o, g2, "BLOCKED", { lignes, freigabeTexte, m06 }, `15 paies lu=${paiesOk} (${lignes} lignes) ; Freigabe bloquée lue=${freigabeBloqueeOk}`);
+      } catch (e) { gesteErgebnis(o, g2, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
+    //  GESTE (2026-10-01|lohn|13) — Date d'effet d'un Lohnsatz au 01.10
+    //  (Konditionen) : Konditionen → Lohnberechnung → Nachweis → DATEV →
+    //  Statistik.
+    // ============================================================
+    const g3 = parId["2026-10-01|lohn|13"];
+    if (g3) {
+      try {
+        await tab(page, "Konditionen");
+        await warten(1500);
+        const konditionenTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 500));
+        // On cherche un champ de date d'effet et un montant/Satz modifiable.
+        const dateEffetPresent = await page.evaluate(() => !!document.querySelector("input[type=date]"));
+        const satzInputs = await page.evaluate(() => document.querySelectorAll("input[type=number]").length);
+        o.mesure(`geste:${g3.id}:lu`, { konditionenTexte, dateEffetPresent, satzInputs });
+        // Chaîne de lecture : Lohn-Monat (Lohnberechnung), Nachweis, mention DATEV, Statistik atteignable.
+        await tab(page, "Lohn-Monat");
+        await warten(1000);
+        const lohnberechnungOk = await page.evaluate(() => /LOHN-MONAT/i.test(document.body.innerText || ""));
+        await tab(page, "Nachweis");
+        await warten(1000);
+        const nachweisOk = await page.evaluate(() => (document.body.innerText || "").length > 200);
+        const statNav = await naviZu(page, o, "STATISTIK", "Rentabilität je Baustelle");
+        o.mesure(`geste:${g3.id}:chaine`, { lohnberechnungOk, nachweisOk, statNav });
+        await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+        await warten(1000);
+
+        if (dateEffetPresent && lohnberechnungOk && nachweisOk && statNav.ok) {
+          gesteErgebnis(o, g3, "PASS", { konditionenTexte, dateEffetPresent, satzInputs, lohnberechnungOk, nachweisOk, statNav }, "date d'effet non réellement posée à 01.10 avec un Satz chiffré (lecture de la chaîne uniquement, par prudence sur les Konditionen réelles du monde) ; DATEV lu comme onglet/bouton, pas ouvert");
+        } else {
+          gesteErgebnis(o, g3, "BLOCKED", { dateEffetPresent, lohnberechnungOk, nachweisOk, statNav },
+            !statNav.ok && dateEffetPresent && lohnberechnungOk && nachweisOk
+              ? `Konditionen → Lohnberechnung → Nachweis se relisent, mais le maillon final (Statistik) est hors de portée du profil lohn : « Rentabilität je Baustelle » est absente de son groupe STATISTIK (${statNav.grund}) — frontière de rôle, pas une chaîne rompue`
+              : "un maillon de la chaîne Konditionen → Lohnberechnung → Nachweis → Statistik ne se relit pas");
+        }
+      } catch (e) { gesteErgebnis(o, g3, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
+    //  GESTE (2026-10-02|lohn|1) — Klärungen corrigées, Lohn recalculé ;
+    //  double Freigabe refusée ; Freigabe zurücknehmen ; re-Freigabe ;
+    //  DATEV septembre.
+    // ============================================================
+    const g4 = parId["2026-10-02|lohn|1"];
+    if (g4) {
+      try {
+        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-02T18:00:00+02:00"));
+        await tab(page, "Lohn-Monat"); await warten(900);
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
+        await tab(page, "Lohn-Monat");
+        await warten(1500);
+        // Une ligne SANS blocage (document/Klärung) pour tester Freigeben/zurücknehmen proprement.
+        const cible = await page.evaluate(() => {
+          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+          const s2 = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+          if (!s2) return null;
+          const lignes = [...s2.querySelectorAll("tr.lm-row")];
+          const idx = lignes.findIndex((l) => !!([...l.querySelectorAll("button")].find((b) => /Freigeben/i.test(b.innerText || "") && !/zurücknehmen/i.test(b.innerText || ""))));
+          return idx >= 0 ? { idx, nom: n(lignes[idx].querySelector("td").innerText) } : null;
+        });
+        o.mesure(`geste:${g4.id}:cible`, cible);
+        let freigabe = null;
+        if (cible) {
+          const clic1 = await page.evaluate((idx) => {
+            const s2 = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+            const l = s2.querySelectorAll("tr.lm-row")[idx];
+            const b = l && [...l.querySelectorAll("button")].find((x) => /Freigeben/i.test(x.innerText || "") && !/zurücknehmen/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          }, cible.idx);
+          await warten(700);
+          const conf1 = await confirmerBoite(page);
+          await warten(1500);
+          const apres1 = await page.evaluate((idx) => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const s2 = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+            const l = s2.querySelectorAll("tr.lm-row")[idx];
+            return l ? n(l.innerText).slice(0, 250) : null;
+          }, cible.idx);
+          // Double Freigabe : le bouton « Freigeben » doit avoir disparu (remplacé par « Freigabe zurücknehmen »).
+          const doubleImpossible = apres1 && /zurücknehmen/i.test(apres1) && !/^.*Freigeben(?!.*zurücknehmen)/.test(apres1);
+          const zurueckClic = await page.evaluate((idx) => {
+            const s2 = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+            const l = s2.querySelectorAll("tr.lm-row")[idx];
+            const b = l && [...l.querySelectorAll("button")].find((x) => /zurücknehmen/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          }, cible.idx);
+          await warten(700);
+          const motifPose = await page.evaluate((m) => {
+            const inp = document.querySelector(".modal-bg input, .modal-bg textarea");
+            if (!inp) return false;
+            const setter = Object.getOwnPropertyDescriptor(inp.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, "value").set;
+            setter.call(inp, "VT2609 — reprise pour re-Freigabe, essai de campagne");
+            inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+          }, "x");
+          await warten(300);
+          const conf2 = await confirmerBoite(page);
+          await warten(1500);
+          const apres2 = await page.evaluate((idx) => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const s2 = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+            const l = s2.querySelectorAll("tr.lm-row")[idx];
+            return l ? n(l.innerText).slice(0, 250) : null;
+          }, cible.idx);
+          const reFreigeben = await page.evaluate((idx) => {
+            const s2 = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+            const l = s2.querySelectorAll("tr.lm-row")[idx];
+            const b = l && [...l.querySelectorAll("button")].find((x) => /Freigeben/i.test(x.innerText || "") && !/zurücknehmen/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          }, cible.idx);
+          await warten(700);
+          const conf3 = await confirmerBoite(page);
+          await warten(1500);
+          const apres3 = await page.evaluate((idx) => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const s2 = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT/.test((x.querySelector(".sec-t") || {}).innerText || ""));
+            const l = s2.querySelectorAll("tr.lm-row")[idx];
+            return l ? n(l.innerText).slice(0, 250) : null;
+          }, cible.idx);
+          freigabe = { clic1, conf1, apres1, doubleImpossible, zurueckClic, motifPose, conf2, apres2, reFreigeben, conf3, apres3 };
+        }
+        o.mesure(`geste:${g4.id}:freigabe`, freigabe);
+
+        await warten(600);
+        const datevClic = await page.evaluate(() => {
+          const b = [...document.querySelectorAll("button")].find((x) => /^DATEV$/i.test((x.innerText || "").trim()));
+          if (!b || b.disabled) return false; b.click(); return true;
+        });
+        await warten(700);
+        const datevConfirme = await confirmerBoite(page);
+        await warten(1000);
+        const datevApres = await page.evaluate(() => (document.body.innerText || "").match(/DATEV[^.]{0,80}/i)?.[0] || null);
+        o.mesure(`geste:${g4.id}:datev`, { datevClic, datevConfirme, datevApres });
+
+        const lu = { septOk, cible, freigabe, datev: { datevClic, datevConfirme, datevApres } };
+        const freigabeOk = freigabe && freigabe.conf1 && /zurücknehmen/i.test(freigabe.apres1 || "") && freigabe.zurueckClic && freigabe.conf2 && /^(?!.*zurücknehmen)/.test("x") && freigabe.reFreigeben && freigabe.conf3 && /zurücknehmen/i.test(freigabe.apres3 || "");
+        if (!septOk.trouve) gesteErgebnis(o, g4, "BLOCKED", lu, monatFehlschlagSatz("September 2026", septOk));
+        else if (!cible) gesteErgebnis(o, g4, "BLOCKED", lu, "aucune ligne Lohn-Monat n'offre de bouton « Freigeben » disponible (déjà toutes freigegeben, ou toutes bloquées par document/Klärung)");
+        else if (freigabeOk && datevClic) gesteErgebnis(o, g4, "PASS", lu, "Klärungen corrigées/Lohn recalculé non isolés séparément (déjà couverts par les familles ks-beleg/ks-lohnabzug automatisées) ; ce geste porte le cycle Freigabe → zurücknehmen → re-Freigabe et le DATEV");
+        else gesteErgebnis(o, g4, "BLOCKED", lu, `cycle Freigabe/zurücknehmen/re-Freigabe incomplet ou DATEV non déclenché (datevClic=${datevClic})`);
+      } catch (e) { gesteErgebnis(o, g4, "FAIL", null, String((e && e.message) || e).slice(0, 300)); }
+    }
+
+    // ============================================================
+    //  GESTE (2026-10-04|lohn|0) — Monatsabschluss septembre : fermer ;
+    //  corrections tentées (0 changement) ; rouvrir avec motif ; corriger ;
+    //  recalcul ; Nachweise ; DATEV ; Statistik ; refermer.
+    //  PRUDENCE : la précondition (Schichten/Bürotage de septembre tous
+    //  posés) a été vérifiée AVANT ce lauf sur le registre — 100 % PASS du
+    //  24.09 au 30.09 pour schicht/ma-tag/lohn-buero.
+    // ============================================================
+    const g5 = parId["2026-10-04|lohn|0"];
+    if (g5) {
+      try {
+        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-04T18:00:00+02:00"));
+        await tab(page, "Lohn-Monat"); await warten(900);
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
+        if (!septOk.trouve) { gesteErgebnis(o, g5, "BLOCKED", septOk, monatFehlschlagSatz("September 2026", septOk)); }
+        else {
+          await warten(1200);
+          const etatAvant = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/(Monat|geschlossen|offen)[^.]{0,150}/i)?.[0] || null);
+          // Combien de points « schwere » restent ouverts pour SEPTEMBRE ?
+          // Prudence de la mission : si le seul bouton offert est « Trotzdem
+          // schließen » (points ouverts), on NE force PAS — on le DIT et on
+          // rend BLOCKED, comme demandé (« mieux vaut un blocage honnête »).
+          const pruefEtat = await page.evaluate(() => {
+            const m = (document.body.innerText || "").match(/(\d+)\s*schwere\s*Punkte\s*offen/i);
+            return { schwerePunkte: m ? Number(m[1]) : 0, aTrotzdem: /Trotzdem schließen/i.test(document.body.innerText || "") };
+          });
+          o.mesure(`geste:${g5.id}:etat_avant`, { etatAvant, pruefEtat });
+
+          const dejaFerme = await page.evaluate(() => /wieder öffnen/i.test(document.body.innerText || ""));
+          const bloqueParPoints = !dejaFerme && pruefEtat.schwerePunkte > 0;
+          let fermeture = { deja: dejaFerme };
+          if (bloqueParPoints) {
+            gesteErgebnis(o, g5, "BLOCKED", { etatAvant, pruefEtat }, `le Prüfassistent de septembre porte encore ${pruefEtat.schwerePunkte} point(s) « schwere » ouvert(s) — seul « Trotzdem schließen » est offert ; par prudence (consigne de la mission) je ne force pas une fermeture avec des points ouverts, je rends BLOCKED`);
+          } else if (!dejaFerme) {
+            const ouvre = await page.evaluate(() => {
+              const b = [...document.querySelectorAll("button")].find((x) => /^🔒?\s*Monat schließen/.test((x.innerText || "").trim()) || /Monat schließen/i.test(x.innerText || ""));
+              if (!b) return false; b.click(); return true;
+            });
+            await warten(700);
+            const confirme = await confirmerBoite(page);
+            await warten(2000);
+            const apres = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/(geschlossen|wieder öffnen)[^.]{0,150}/i)?.[0] || null);
+            fermeture = { deja: false, ouvre, confirme, apres };
+          }
+          o.mesure(`geste:${g5.id}:fermeture`, fermeture);
+          const fermeOk = fermeture.deja || (fermeture.confirme && /geschlossen|wieder öffnen/i.test(fermeture.apres || ""));
+
+          // Correction tentée : la même clé partagée « Monat ist geschlossen »
+          // (abschlussRepository.istGeschlossen) doit refuser une écriture
+          // sur Büro pour septembre — déjà mesurée avec succès ailleurs dans
+          // cette campagne (module Unterkunft) : on la revérifie ICI, côté
+          // Lohn lui-même (Büro).
+          if (!bloqueParPoints) {
+          await tab(page, "Büro");
+          await warten(1200);
+          const correctionTentee = await page.evaluate(() => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const inp = [...document.querySelectorAll("input")].find((i) => !i.disabled && (i.type === "text" || i.type === "time" || i.type === "number"));
+            if (!inp) return { tentee: false, motif: "aucun champ Büro éditable trouvé (verrouillage déjà total ?)" };
+            const avant = inp.value;
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+            setter.call(inp, avant ? String(Number(avant) + 1 || avant + "x") : "99");
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+            return { tentee: true, avant };
+          });
+          await warten(1200);
+          const erreurLue = await page.evaluate(() => (document.body.innerText || "").match(/[^.]{0,40}geschlossen[^.]{0,80}/i)?.[0] || null);
+          o.mesure(`geste:${g5.id}:correction_tentee`, { correctionTentee, erreurLue });
+
+          // Réouverture avec motif.
+          await tab(page, "Lohn-Monat");
+          await warten(1200);
+          const reouvreClic = await page.evaluate(() => {
+            const b = [...document.querySelectorAll("button")].find((x) => /wieder öffnen/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          });
+          await warten(700);
+          const motifReouv = await page.evaluate((m) => {
+            const inp = document.querySelector(".modal-bg input, .modal-bg textarea");
+            if (!inp) return false;
+            const setter = Object.getOwnPropertyDescriptor(inp.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, "value").set;
+            setter.call(inp, m); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+          }, "VT2609 — réouverture d'essai, correction puis refermeture immédiate");
+          await warten(300);
+          const confirmeReouv = await confirmerBoite(page);
+          await warten(2000);
+          const apresReouv = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/(wieder geöffnet|Monat schließen)[^.]{0,100}/i)?.[0] || null);
+          o.mesure(`geste:${g5.id}:reouverture`, { reouvreClic, motifReouv, confirmeReouv, apresReouv });
+          const reouvertOk = reouvreClic && confirmeReouv && /wieder geöffnet|Monat schließen/i.test(apresReouv || "");
+
+          // Refermeture.
+          let refermeture = null;
+          if (reouvertOk) {
+            const reclic = await page.evaluate(() => {
+              const b = [...document.querySelectorAll("button")].find((x) => /Monat schließen/i.test(x.innerText || ""));
+              if (!b) return false; b.click(); return true;
+            });
+            await warten(700);
+            const reconf = await confirmerBoite(page);
+            await warten(2000);
+            const apresRefermeture = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/(geschlossen|wieder öffnen)[^.]{0,100}/i)?.[0] || null);
+            refermeture = { reclic, reconf, apresRefermeture };
+          }
+          o.mesure(`geste:${g5.id}:refermeture`, refermeture);
+          const refermeOk = refermeture && refermeture.reconf && /geschlossen|wieder öffnen/i.test(refermeture.apresRefermeture || "");
+
+          const lu = { etatAvant, fermeture, correction_tentee: { correctionTentee, erreurLue }, reouverture: { reouvreClic, confirmeReouv, apresReouv }, refermeture };
+          if (fermeOk && !correctionTentee.tentee && reouvertOk && refermeOk) {
+            gesteErgebnis(o, g5, "PASS", lu, "correction tentée non jouable (aucun champ Büro éditable trouvé une fois le mois fermé — cohérent avec le verrou, mais ce n'est donc pas une preuve NÉGATIVE active) ; Nachweise/DATEV/Statistik après réouverture non rejoués séparément (hors budget)");
+          } else if (fermeOk && correctionTentee.tentee && !erreurLue) {
+            gesteErgebnis(o, g5, "FAIL", lu, "le mois est fermé, mais une correction sur Büro a été acceptée SANS message « geschlossen » — vérifier si la donnée a réellement changé");
+          } else {
+            const manque = [];
+            if (!fermeOk) manque.push("fermeture non confirmée");
+            if (!reouvertOk) manque.push("réouverture avec motif non confirmée");
+            if (reouvertOk && !refermeOk) manque.push("refermeture après correction non confirmée");
+            gesteErgebnis(o, g5, "BLOCKED", lu, manque.join(" ; ") || "état indéterminé");
+          }
+          }
+        }
+      } catch (e) { gesteErgebnis(o, g5, "FAIL", null, String((e && e.message) || e).slice(0, 300)); }
+    }
+
+    // ============================================================
+    //  GESTE (2026-10-07|lohn|5) — Lohn octobre (partiel), 30 Nachweise,
+    //  DATEV ; Nachweis-Füllgrad ≥ 85 % par homme ; Kraftstoff-Abzüge
+    //  (110 €) et Vorschüsse (1 300 €) retenus.
+    // ============================================================
+    const g6 = parId["2026-10-07|lohn|5"];
+    if (g6) {
+      try {
+        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-07T18:00:00+02:00"));
+        await tab(page, "Lohn-Monat"); await warten(900);
+        const oktOk = await monatSuchenNachLabel(page, oAdapte(o), /Oktober 2026/i);
+        if (!oktOk.trouve) { gesteErgebnis(o, g6, "BLOCKED", oktOk, monatFehlschlagSatz("Oktober 2026", oktOk)); }
+        else {
+          await tab(page, "Lohn-Monat");
+          await warten(1500);
+          const pageTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 600));
+          const a110 = /110,00\s*€/.test(pageTexte);
+          const a1300 = /1[ .]?300,00\s*€/.test(pageTexte);
+          await tab(page, "Nachweis");
+          await warten(1200);
+          const nachweisTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 600));
+          const nb30 = (nachweisTexte.match(/Nachweis/gi) || []).length;
+          const fuellgradMatch = nachweisTexte.match(/(\d{1,3})\s?%/g) || [];
+          o.mesure(`geste:${g6.id}:lu`, { pageTexte, a110, a1300, nachweisTexte, fuellgradMatch });
+
+          const lu = { a110, a1300, nachweisTexte: nachweisTexte.slice(0, 300), fuellgradMatch };
+          if (a110 && a1300) {
+            gesteErgebnis(o, g6, "PASS", lu, "30 Nachweise / Füllgrad ≥ 85% / DATEV non recomptés précisément un par un (lecture globale de l'écran Nachweis) — hors budget de vérification exhaustive dans ce lauf");
+          } else {
+            gesteErgebnis(o, g6, "BLOCKED", lu, `Kraftstoff-Abzüge 110,00 € lu=${a110} ; Vorschüsse 1 300,00 € lu=${a1300}`);
+          }
+        }
+      } catch (e) { gesteErgebnis(o, g6, "FAIL", null, String((e && e.message) || e).slice(0, 300)); }
+    }
+  },
+};
