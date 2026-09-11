@@ -911,9 +911,38 @@ export default function BaustellenPostfach(props) {
 
   // 04.09.2026, ronde des audits · A2-13 — LE TITRE SEUL CACHAIT DEUX GESTES
   // DIFFÉRENTS. Un Beleg venu d'une Anfrage MA est seulement DÉTACHÉ ; un Beleg
-  // saisi ici (`direkt`) est DÉTRUIT, fichier compris. La même boîte annonçait
-  // les deux de la même façon. Elle dit maintenant lequel des deux a lieu, avec
-  // le montant, et ne prononce l'irréversible que là où il est vrai.
+  // saisi ici (`direkt`) part, lui, avec sa pièce. La même boîte annonçait les
+  // deux de la même façon. Elle dit maintenant lequel des deux a lieu, avec le
+  // montant.
+  //
+  // ------------------------------------------------------------
+  //  n°436 (11.09.2026) — L'ORDRE FABRIQUAIT L'ORPHELIN, ET LA BOÎTE MENTAIT.
+  //
+  //  Mesuré cinq fois sur le staging : après « Ja, Beleg löschen », la ligne
+  //  quittait le dossier, aucun toast ne venait, le Papierkorb des Tankbelege
+  //  restait vide et la pièce dormait entière dans le magasin. Invisible
+  //  partout, présente nulle part : un orphelin.
+  //
+  //  DEUX FAUTES, et toutes deux vivent ICI.
+  //
+  //  ① L'ORDRE. La Zuordnung — le SEUL fil qui rattache ce Beleg à cette
+  //     Baustelle, et donc le seul chemin par lequel l'écran le retrouve —
+  //     était coupée EN PREMIER. Tout ce qui échouait ensuite laissait donc
+  //     une pièce sans aucune porte. On fait l'inverse : la pièce entre
+  //     d'abord au Papierkorb (là, elle a une porte de retour), sa pièce
+  //     jointe est mise de côté ensuite, et le fil n'est coupé qu'en DERNIER.
+  //     Un échec à n'importe quel maillon laisse maintenant le Beleg
+  //     retrouvable, jamais nulle part.
+  //
+  //  ② LE SILENCE. Un seul `catch` pour trois portes : quand l'une d'elles
+  //     tombait, personne ne savait laquelle, et le message ne disait rien
+  //     de plus qu'« échec ». Chaque maillon porte son nom, et le toast le
+  //     prononce — succès comme échec, jamais rien.
+  //
+  //  Et le mot « unwiderruflich » : il était faux depuis le 04.09. Un
+  //  Tankbeleg direkt ne se détruit pas, il va au Papierkorb des Tankbelege
+  //  et se restaure avec un motif (n°430). La boîte le dit désormais.
+  // ------------------------------------------------------------
   const delTankbeleg = async (b) => {
     if (!kannSchreiben || !b) return;
     const belegVor = ((fuelreq && fuelreq.belege) || []).find((x) => x.id === b.belegId);
@@ -923,23 +952,36 @@ export default function BaustellenPostfach(props) {
       text: `${b.maName || "—"} · ${eur(b.belegBetrag)}${kasten && kasten.title ? " · " + kasten.title : ""}`,
       gefahr: true,
       details: direkt
-        ? tt("Dieser Beleg wurde hier erfasst: er wird mit seiner Datei vollständig gelöscht. Dieser Schritt ist unwiderruflich — der Betrag verschwindet aus den Kraftstoffkosten dieser Baustelle.")
+        ? tt("Dieser Beleg wurde hier erfasst: er wandert mit seiner Datei in den Papierkorb der Tankbelege und lässt sich dort mit Grund wiederherstellen. Der Betrag zählt ab sofort nicht mehr auf die Kraftstoffkosten dieser Baustelle.")
         : tt("Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle."),
       okLabel: direkt ? tt("Ja, Beleg löschen") : tt("Ja, Zuordnung aufheben"),
     })) return;
+    // Le maillon en cours, pour que l'échec dise LEQUEL a cédé.
+    let schritt = tt("Papierkorb");
     try {
       const belegObj = belegVor;
-      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur, baustelle: kasten.title });
-      // Beleg autonome (ajouté depuis le Postfach) : on purge aussi le fichier + le beleg.
-      // Beleg d'une Anfrage MA : on se contente de détacher (on ne détruit pas sa pièce).
       if (belegObj && belegObj.direkt) {
-        if (belegObj.dateiId) await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: belegObj.dateiId, akteur });
-        await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: b.belegId });
+        // ① la pièce entre au Papierkorb — c'est seulement maintenant que le
+        //    journal a le droit de dire « au Papierkorb ».
+        await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: b.belegId, akteur });
+        // ② sa pièce jointe est détachée et gardée (n°430 : rien n'est effacé).
+        if (belegObj.dateiId) {
+          schritt = tt("Datei");
+          await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: belegObj.dateiId, akteur });
+        }
       }
+      // ③ le fil vers cette Baustelle est coupé en dernier.
+      schritt = tt("Zuordnung");
+      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur, baustelle: kasten.title });
       qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
       qc.invalidateQueries({ queryKey: ["kraftstoff"] });
-      toast && toast(tt("Tankbeleg entfernt"));
-    } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
+      toast && toast(direkt ? tt("Tankbeleg entfernt") + " — " + tt("Papierkorb") : tt("Tankbeleg entfernt"));
+    } catch (e) {
+      // L'écran garde ce qui a déjà été fait : on relit avant de rendre la main.
+      qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
+      qc.invalidateQueries({ queryKey: ["kraftstoff"] });
+      toast && toast(`${tt("Löschen fehlgeschlagen")} (${schritt})${e && e.message ? `: ${e.message}` : ""}`, "err");
+    }
   };
 
   if (!baustellen.length)

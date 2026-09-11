@@ -234,6 +234,13 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
   const anfById = new Map((S.anfragen || []).map((a) => [a.id, a]));
   const belege = [];
   for (const b of S.belege || []) {
+    // n°436 — LE DOSSIER SUIT LA CORBEILLE, PAS LE FIL. Une pièce au
+    // Papierkorb des Tankbelege ne compte déjà plus dans l'argent du chantier
+    // (`kraftstoffProBaustelle` filtre `geloescht`) ; elle restait pourtant
+    // LISTÉE ici, avec son 🗑, tant que sa Zuordnung tenait. La ligne
+    // disparaissait donc parce qu'on coupait le fil en premier, et non parce
+    // que la pièce était retirée : deux vérités pour un même Beleg.
+    if (b.geloescht) continue;
     const z = (tbZuordnung || {})[b.id];
     if (!z) continue;
     const ziele = Array.isArray(z.ziele) ? z.ziele.map((x) => x.baustelleKey)

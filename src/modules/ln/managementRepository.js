@@ -14,7 +14,7 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
@@ -31,6 +31,10 @@ import { abschlussRepository } from "../abschluss/repository.js";
 
 export { EVENTLOG_KEY }; // Verlauf global (§2.9 → lib/verlauf.js, Bloc 1.2)
 export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → Baustellenkasten (+ note)
+// n°436 — le magasin du Kraftstoff, nommé ici parce que ce module le TOUCHE
+// (`tankbelegDateiLoeschen`, le seed de démo). Il ne lui appartient pas : toute
+// écriture passe par la file de CETTE clé, jamais par celle du LN (voir plus bas).
+const FUELREQ_KEY_LN = "state:fuelreq";
 export const TANKBELEG_ZUORDNUNG_QK = ["ln", "tankbelegzuordnung"];
 export const LN_ESKALATION_SCHWELLE = 2;            // seuil escalade (décision actée, app_config)
 const EVENTLOG_MAX = 500;                           // borne de rétention KV
@@ -729,19 +733,69 @@ const _lnManagementRepositoryRoh = {
     return { ln, rec: neuRec };
   },
 
-  /** Löschen d'un fichier Tankbeleg transmis (le beleg reste, sans fichier). */
-  async tankbelegDateiLoeschen({ belegId, dateiId, akteur }) {
-    if (dateiId) { try { await sSet("file:" + dateiId, null); } catch { /* déjà libéré */ } }
+  // ==========================================================
+  //  n°436 (11.09.2026) — DEUX FILES POUR UNE SEULE CLÉ, ET UN `catch` QUI
+  //  AVALAIT LA PERTE.
+  //
+  //  MESURÉ SUR LE STAGING (build cwRzQsHN, campagne VT2609, cinq fois de
+  //  suite) : un Tankbeleg déposé directement au Baustellen-Postfach puis
+  //  retiré par son 🗑 quittait le dossier, n'arrivait JAMAIS au Papierkorb
+  //  des Tankbelege, et restait entier dans le magasin — ni `geloescht`, ni
+  //  `dateiGeloescht`. Rejoué au banc (dateien/__tests__/n436-…) : quand
+  //  cette porte-ci et une porte du Kraftstoff touchent `state:fuelreq` en
+  //  même temps, l'une des deux écritures disparaît sans un mot.
+  //
+  //  POURQUOI. `state:fuelreq` appartient au `kraftstoffRepository`, qui est
+  //  sérialisé sur CETTE clé (`seriellesRepository(FUELREQ_KEY, …)`). Cette
+  //  porte-ci vit dans le repository du LN, sérialisé sur `state:ln` : son
+  //  lire-modifier-écrire de `state:fuelreq` se faisait donc HORS de la file
+  //  de ce magasin. Deux écrivains, deux files, une seule clé — c'est le
+  //  lost update que `seriellesRepository` existe précisément pour empêcher
+  //  (storage.js, en-tête de `sSeriell`). Et le `catch {}` « best effort »
+  //  achevait le travail : même une collision remontée par le serveur était
+  //  avalée, donc jamais rejouée par `mitWiederholung`, et jamais dite à
+  //  l'écran — d'où le silence total après la confirmation.
+  //
+  //  LE REMÈDE, en deux gestes.
+  //   ① La mutation entre dans la file de SA clé (`sSeriell(FUELREQ_KEY_LN)`).
+  //     Pas de ré-entrance possible : on tient la file `state:ln`, on demande
+  //     celle de `state:fuelreq`, et le Kraftstoff ne demande jamais l'inverse.
+  //   ② Ce qui échoue se DIT (l'erreur remonte à l'appelant, qui a un toast).
+  //
+  //  n°430 — ET LE BINAIRE NE MEURT PLUS. `sSet("file:…", null)` DÉTRUISAIT
+  //  la pièce photographiée. Depuis le 04.09 le Beleg, lui, va au Papierkorb
+  //  et se restaure ; il revenait donc sans sa preuve, pour une pièce qui
+  //  porte de l'argent. Le fichier est maintenant DÉTACHÉ, pas effacé : son
+  //  identifiant, son nom et le motif vivent dans `dateiPapierkorb` — la
+  //  même construction que `dateiLoeschen` pour un LN, deux portes plus haut
+  //  (« le binaire n'a jamais bougé, on le RACCROCHE »).
+  // ==========================================================
+  /** Détache le fichier d'un Tankbeleg (le Beleg reste ; la pièce est gardée). */
+  async tankbelegDateiLoeschen({ belegId, dateiId, akteur, grund = "" }) {
+    const jetzt = new Date().toISOString();
     // Audit 23.07 : sans purge de la référence, une LIGNE FANTÔME restait
     // listée (dateiId mort, rien à ouvrir). Le beleg garde son historique.
-    try {
-      const S = await sGet("state:fuelreq", null);
-      if (S && Array.isArray(S.belege))
-        await sSet("state:fuelreq", { ...S,
-          belege: S.belege.map((b) => b.id === belegId ? { ...b, dateiId: null, dateiGeloescht: true } : b) });
-    } catch { /* best effort */ }
-    await logEreignis({ aktion: "datei_geloescht", akteur, ref: belegId, details: { art: "tankbeleg" } });
-    return { ok: true };
+    // Le Beleg est adressé par SON identifiant, et le rejeu ne réécrit pas le
+    // billet de corbeille déjà posé : deux clics ne font qu'un seul retrait.
+    const entnehmen = (b) => {
+      const fileId = dateiId || b.dateiId || null;
+      const schon = b.dateiPapierkorb && b.dateiPapierkorb.fileId ? b.dateiPapierkorb : null;
+      return { ...b, dateiId: null, dateiGeloescht: true,
+        ...(schon || !fileId ? {} : { dateiPapierkorb: { fileId, fname: b.dateiName || b.fname || "",
+          von: akteur || "LN-Management", ts: jetzt, grund: sauber(grund) || null } }) };
+    };
+    await sSeriell(FUELREQ_KEY_LN, async () => {
+      const S = await sGet(FUELREQ_KEY_LN, null);
+      if (!S || !Array.isArray(S.belege)) return;
+      await sSet(FUELREQ_KEY_LN, { ...S,
+        belege: S.belege.map((b) => (b.id === belegId ? entnehmen(b) : b)) });
+    });
+    await logEreignis({ aktion: "datei_geloescht", akteur, ref: belegId,
+      grund: sauber(grund) || undefined,
+      dateien: dateiId ? [dateiId] : undefined,
+      // La pièce n'est pas détruite : le journal dit OÙ la retrouver.
+      details: { art: "tankbeleg", papierkorb: true } });
+    return { ok: true, papierkorb: true };
   },
 
   // ---- Tankbeleg → Baustellenkasten (+ note explicative), sidecar KV ----
@@ -938,7 +992,6 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
 //  toucher les scénarios existants — et attribue les DEUX au 1er Kasten de la
 //  semaine dans state:tankbelegzuordnung. Idempotent (clé de garde).
 // ------------------------------------------------------------
-const FUELREQ_KEY_LN = "state:fuelreq";
 const DEMO_TB_PNG = demoPreviewDataUrl("Tankbeleg Material", "Kraftstoff-Beleg", "beleg");
 
 // B3 — contenu de démo pour le fichier LN akzeptiert (référencé par le rec

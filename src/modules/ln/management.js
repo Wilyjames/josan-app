@@ -818,7 +818,14 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
   const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
   const anfById = new Map((S.anfragen || []).map((a) => [a.id, a]));
   return belege
-    .filter((b) => b.dateiId) // seuls ceux avec un fichier à gérer
+    // n°436 — ET RIEN DE CE QUI EST DÉJÀ À LA CORBEILLE. La liste de gestion
+    // du LN sert à RANGER des pièces vivantes ; un Tankbeleg retiré vit au
+    // Papierkorb des Tankbelege, qui a sa propre porte et sa porte de retour.
+    // Le montrer encore ici offrirait un second 🗑 à une pièce déjà retirée,
+    // et un « Baustellenkasten zuordnen » à une pièce qui ne compte plus.
+    // (Même règle que `leitstand`, `kraftstoffProBaustelle` et le dossier du
+    // chantier, qui filtrent tous `geloescht`.)
+    .filter((b) => b.dateiId && !b.geloescht) // seuls ceux avec un fichier à gérer
     .map((b) => {
       const tx = txById.get(b.transaktionId) || null;
       const anf = tx ? anfById.get(tx.anfrageId) || null : null;

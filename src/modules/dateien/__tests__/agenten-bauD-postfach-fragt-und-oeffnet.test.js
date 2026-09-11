@@ -104,10 +104,28 @@ describe("A2-13 · le Tankbeleg : deux gestes, deux phrases", () => {
     expect(c).toContain('okLabel: direkt ? tt("Ja, Beleg löschen") : tt("Ja, Zuordnung aufheben")');
   });
 
-  it("⑨ l'irréversible n'est prononcé QUE sur la branche qui détruit", () => {
+  // ------------------------------------------------------------
+  //  n°436 (11.09.2026) — CETTE MESURE A FIGÉ UNE PRÉMISSE QUE LE CODE AVAIT
+  //  DÉMENTIE LE JOUR MÊME.
+  //
+  //  Écrite le 04.09 au matin, elle EXIGEAIT le mot « unwiderruflich » sur la
+  //  branche `direkt`, parce qu'à cette heure-là `tankbelegDirektLoeschen`
+  //  était un `filter` sec. Le même 04.09, la corbeille du Tankbeleg est
+  //  entrée dans cette porte (kraftstoff/repository.js : `geloescht` +
+  //  `deletedAt` + `tankbelegPapierkorb` + `tankbelegWiederherstellen`). Le
+  //  banc a donc continué d'EXIGER une phrase devenue fausse — et il aurait
+  //  rougi contre la correction, ce qui est le contraire de son métier.
+  //
+  //  Ce qui reste vrai, et ce qu'il mesure maintenant : aucune des deux
+  //  branches ne prononce l'irréversible, puisque AUCUNE des deux ne détruit
+  //  quoi que ce soit (n°430) ; et la branche `direkt` nomme la corbeille où
+  //  la pièce se retrouve, l'autre nomme ce qu'elle laisse intact.
+  // ------------------------------------------------------------
+  it("⑨ aucune branche ne promet l'irréversible — aucune des deux ne détruit", () => {
     const d = c.slice(c.indexOf("details:"), c.indexOf("okLabel:"));
     const [branche1, branche2] = d.split(/\n\s*:\s*tt\(/);
-    expect(branche1, "la branche `direkt` détruit le fichier").toMatch(UNWIDERRUFLICH);
+    expect(branche1, "le Beleg direkt va au Papierkorb, il n'est pas détruit").not.toMatch(UNWIDERRUFLICH);
+    expect(branche1, "la branche `direkt` doit nommer la corbeille").toMatch(/Papierkorb/);
     expect(branche2, "détacher n'est pas détruire — ne pas surpromettre").not.toMatch(UNWIDERRUFLICH);
   });
 

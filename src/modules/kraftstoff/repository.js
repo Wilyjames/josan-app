@@ -820,7 +820,15 @@ const kv = {
     const revision = { id: uid(), aktion: "wiederhergestellt", vorher: "geloescht",
       nachher: alt.status || "eingereicht", grund: clean(grund),
       akteur: bearbeiter || null, ts: jetzt };
+    // n°436 — LA PIÈCE REVIENT AVEC SA PREUVE. Le retrait depuis le
+    // Baustellen-Postfach détache le fichier du Beleg et le range dans
+    // `dateiPapierkorb` (ln/managementRepository.js, `tankbelegDateiLoeschen`) :
+    // le binaire n'a jamais bougé, on le RACCROCHE ici. Sans cette ligne, la
+    // corbeille rendait un montant sans le justificatif qui le prouve — c'est-
+    // à-dire tout sauf ce que promet le n°430.
+    const korb = alt.dateiPapierkorb && alt.dateiPapierkorb.fileId ? alt.dateiPapierkorb : null;
     const neu = { ...alt, geloescht: false, deletedAt: null,
+      ...(korb ? { dateiId: korb.fileId, dateiGeloescht: false, dateiPapierkorb: null } : {}),
       wiederhergestelltAm: jetzt, wiederhergestelltVon: bearbeiter || null,
       revisionen: [...(alt.revisionen || []), revision], updatedAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
