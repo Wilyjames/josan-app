@@ -251,7 +251,9 @@ export const ohneAnfuehrung = (s) => String(s == null ? "" : s)
   .replace(/[„“”‟"»«]/g, "\"").replace(/\s+/g, " ").trim();
 
 /** `a` contient-il `b`, guillemets et blancs normalisés ? */
-export const enthaelt = (a, b) => ohneAnfuehrung(a).includes(ohneAnfuehrung(b));
+// 11.09.2026, 17 h 25 (premier lauf) : les pastilles vivent en CAPITALES CSS (« 8 VORGÄNGE IM VERLAUF »)
+// et innerText les rend telles quelles : la comparaison se fait en casse neutre (mémoire : la casse à l écran).
+export const enthaelt = (a, b) => ohneAnfuehrung(a).toLowerCase().includes(ohneAnfuehrung(b).toLowerCase());
 
 // ============================================================
 //  LE SOL DES FICHIERS : scripts/v10/tmp/dok/<recette>-<horodatage>/

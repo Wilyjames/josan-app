@@ -925,6 +925,30 @@ try {
     page.on("pageerror", (e) => ligne.console_erreurs.push(String(e).slice(0, 200)));
     await page.setViewport({ width: 1280, height: 900 });
     // ============================================================
+    //  11.09.2026, 17 h 30 — LE PREMIER PASSAGE APRÈS UN DÉPLOIEMENT. Le profil
+    //  garde l'index du build précédent ; ses anciens morceaux ne sont plus servis,
+    //  `vite:preloadError` (main.jsx) recharge la page, et le premier evaluate de la
+    //  recette meurt (« Execution context was destroyed » : rz-vw-pruefungsschein
+    //  pass 1, rz-dok-material, sur cwRzQsHN). On charge donc la maison UNE fois ici,
+    //  on compare le build que le serveur sert à celui que la page porte, et on
+    //  recharge tant qu'ils diffèrent (trois fois au plus) ; le résultat est mesuré.
+    // ============================================================
+    if (/^https?:/.test(BASE)) {
+      try {
+        await page.goto(BASE, { waitUntil: "networkidle2" });
+        const hashVon = (h) => (String(h || "").match(/assets\/index-([A-Za-z0-9_-]+)\.js/) || [])[1] || null;
+        const serviert = await fetch(BASE, { signal: AbortSignal.timeout(15000) }).then((r) => r.text()).then(hashVon).catch(() => null);
+        let seite = null, versuche = 0;
+        for (; versuche < 3; versuche++) {
+          seite = await page.evaluate(() => { const s = document.querySelector('script[src*="assets/index-"]'); return s ? s.getAttribute("src") : null; }).then(hashVon).catch(() => null);
+          if (!serviert || seite === serviert) break;
+          await page.waitForNavigation({ waitUntil: "networkidle2", timeout: 8000 }).catch(() => null);
+          await page.reload({ waitUntil: "networkidle2" }).catch(() => null);
+        }
+        ligne.mesures.build_beim_start = { serviert, seite, nachgeladen: versuche };
+      } catch (e) { ligne.mesures.build_beim_start = { fehler: String((e && e.message) || e).slice(0, 120) }; }
+    }
+    // ============================================================
     //  04.09.2026 — K-1883 · LES CAPTURES DES SONDES NE TOMBENT PLUS A LA
     //  RACINE DU DEPOT, ET AUCUNE SONDE N'A ETE TOUCHEE POUR CELA.
     //
