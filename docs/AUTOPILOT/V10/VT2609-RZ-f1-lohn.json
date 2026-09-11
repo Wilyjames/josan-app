@@ -1,0 +1,270 @@
+{
+  "joue_le": "2026-09-11T15:41:24.434Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lohn",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lohn",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|lohn|1 · Fin de mois : Buero de septembre controle, Ist verrouilles ; Klaerunge : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|lohn|12 · Monatswechsel : Lohn septembre, 15 paies ; les 15 Klaerungen ouvertes  : BLOCKED — 15 paies lu=true (15 lignes) ; Freigabe bloquée lue=false"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|lohn|13 · Date d effet d un Lohnsatz au 01.10 (Konditionen) : Konditionen, Lohnb : BLOCKED — Konditionen → Lohnberechnung → Nachweis se relisent, mais le maillon final (Statistik) est hors de portée du profil lohn : « Rentabilität je Baustelle » est absente de son groupe STATISTIK (entree « Rentabilität je Baustelle » absente du groupe « STATISTIK ») — frontière de rôle, pas une chaîne rompue"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|lohn|1 · Klaerungen corrigees dans les modules source, Lohn recalcule ; double  : BLOCKED — cycle Freigabe/zurücknehmen/re-Freigabe incomplet ou DATEV non déclenché (datevClic=true)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|lohn|5 · Lohn octobre (partiel), 30 Nachweise, DATEV ; Nachweis-Fuellgrad >= 85 : BLOCKED — Kraftstoff-Abzüge 110,00 € lu=false ; Vorschüsse 1 300,00 € lu=false"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:2026-09-30|lohn|1:mois": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 3
+        },
+        "geste:2026-09-30|lohn|1:lu": {
+          "bueroTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 9 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🏢 BÜRO-STUNDEN · September 2026 ⬇ DATEV (Büro) Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Gru",
+          "klaerungTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 9 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen ⚖ LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET Der Fall trägt sein Gespräch: Frage an die Einsatzleitung, Antwort, Entscheidung — dann für den Lohn freigeben. Oktober 2026 September 2026 auch fr",
+          "nbKlaerungen": 2
+        },
+        "geste:2026-09-30|lohn|1": {
+          "statut": "PASS",
+          "lu": {
+            "bueroTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-",
+            "klaerungTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-"
+          },
+          "grund": ""
+        },
+        "geste:2026-10-01|lohn|12:lu": {
+          "septOk": {
+            "trouve": true,
+            "mois": "September 2026",
+            "zeilen": 15,
+            "visites": [
+              "Oktober 2026",
+              "September 2026"
+            ],
+            "bloque": false,
+            "budget_depasse": false,
+            "fehler": null,
+            "dauer_ms": 784
+          },
+          "lignes": 15,
+          "klaerungTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français Englis",
+          "nbKlaerungLignes": 0,
+          "nachweisTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-",
+          "freigabeTexte": [],
+          "m06Vu": true
+        },
+        "geste:2026-10-01|lohn|12": {
+          "statut": "BLOCKED",
+          "lu": {
+            "lignes": 15,
+            "freigabeTexte": [],
+            "m06": true
+          },
+          "grund": "15 paies lu=true (15 lignes) ; Freigabe bloquée lue=false"
+        },
+        "geste:2026-10-01|lohn|13:lu": {
+          "konditionenTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 9 🔎 🌙 Deutsch Français English Türkç",
+          "dateEffetPresent": true,
+          "satzInputs": 231
+        },
+        "navi_gruppe_fehlt_statistik": [
+          "STEUERUNG",
+          "PLANUNG 4",
+          "KOMMUNIKATION 1",
+          "MEINE AUFGABEN",
+          "VERWALTUNG",
+          "PROTOKOLL",
+          "TEAM"
+        ],
+        "geste:2026-10-01|lohn|13:chaine": {
+          "lohnberechnungOk": true,
+          "nachweisOk": true,
+          "statNav": {
+            "ok": false,
+            "grund": "entree « Rentabilität je Baustelle » absente du groupe « STATISTIK »",
+            "eintraege": [
+              "Monat & Statistik",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "Kraftstoff 4",
+              "Bestätigungen 1",
+              "Durchführung",
+              "Mitteilungen",
+              "Anträge",
+              "Abwesenheiten",
+              "Meine Aufgaben",
+              "Lohn (automatisch)",
+              "Lohnabrechnungen",
+              "Lohn-Monat",
+              "Stundenlöhne",
+              "Dokumentation",
+              "Mein Konto",
+              "Showroom"
+            ]
+          }
+        },
+        "geste:2026-10-01|lohn|13": {
+          "statut": "BLOCKED",
+          "lu": {
+            "dateEffetPresent": true,
+            "lohnberechnungOk": true,
+            "nachweisOk": true,
+            "statNav": {
+              "ok": false,
+              "grund": "entree « Rentabilität je Baustelle » absente du groupe « STATISTIK »",
+              "eintraege": [
+                "Monat & Statistik",
+                "Wochenplan",
+                "Wochen-Übersicht",
+                "Wochenbilanz",
+                "Baustellen-Postfach",
+                "Datencenter",
+                "Kraftstoff 4",
+                "Bestätigungen 1",
+                "Durchführung",
+                "Mitteilungen",
+                "Anträge",
+                "Abwesenheiten",
+                "Meine Aufgaben",
+                "Lohn (automatisch)",
+                "Lohnabrechnungen",
+                "Lohn-Monat",
+                "Stundenlöhne",
+                "Dokumentation",
+                "Mein Konto",
+                "Showroom"
+              ]
+            }
+          },
+          "grund": "Konditionen → Lohnberechnung → Nachweis se relisent, mais le maillon final (Statistik) est hors de portée du profil lohn : « Rentabilität je Baustelle » est absente de son groupe STATISTIK (entree « Rentabilität je Baustelle » absente du groupe « STATISTIK ») — frontière de rôle, pas une chaîne rompue"
+        },
+        "geste:2026-10-02|lohn|1:cible": {
+          "idx": 0,
+          "nom": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €"
+        },
+        "geste:2026-10-02|lohn|1:freigabe": {
+          "clic1": true,
+          "conf1": true,
+          "apres1": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾",
+          "doubleImpossible": false,
+          "zurueckClic": false,
+          "motifPose": false,
+          "conf2": false,
+          "apres2": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾",
+          "reFreigeben": true,
+          "conf3": true,
+          "apres3": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾"
+        },
+        "geste:2026-10-02|lohn|1:datev": {
+          "datevClic": true,
+          "datevConfirme": true,
+          "datevApres": "DATEV\nGrundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln"
+        },
+        "geste:2026-10-02|lohn|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "septOk": {
+              "trouve": true,
+              "mois": "September 2026",
+              "zeilen": 15,
+              "visites": [
+                "Oktober 2026",
+                "September 2026"
+              ],
+              "bloque": false,
+              "budget_depasse": false,
+              "fehler": null,
+              "dauer_ms": 754
+            },
+            "cible": {
+              "idx": 0,
+              "nom": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €"
+            },
+            "freigabe": {
+              "clic1": true,
+              "conf1": true,
+              "apres1": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾",
+              "doubleImpossible": false,
+              "zurueckClic": false,
+              "motifPose": false,
+              "conf2": false,
+              "apres2": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾",
+              "reFreigeben": true,
+              "conf3": true,
+              "apres3": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾"
+            },
+            "datev": {
+              "datevClic": true,
+              "datevConfirme": true,
+              "datevApres": "DATEV\nGrundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln"
+            }
+          },
+          "grund": "cycle Freigabe/zurücknehmen/re-Freigabe incomplet ou DATEV non déclenché (datevClic=true)"
+        },
+        "geste:2026-10-07|lohn|5:lu": {
+          "pageTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 9 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFAS",
+          "a110": false,
+          "a1300": false,
+          "nachweisTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 9 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📄 STUNDE",
+          "fuellgradMatch": []
+        },
+        "geste:2026-10-07|lohn|5": {
+          "statut": "BLOCKED",
+          "lu": {
+            "a110": false,
+            "a1300": false,
+            "nachweisTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-",
+            "fuellgradMatch": []
+          },
+          "grund": "Kraftstoff-Abzüge 110,00 € lu=false ; Vorschüsse 1 300,00 € lu=false"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

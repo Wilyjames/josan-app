@@ -1,0 +1,46 @@
+{
+  "joue_le": "2026-09-11T15:49:46.126Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m09",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|23#tausch · Tausch demandé (premier anneau ouvert) : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-25|mitarbeiter|23#tausch": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "ok": true,
+              "texte": "24.09.26 · VT2609-B02 Mannheim · 06:00"
+            },
+            "kollege": {
+              "ok": true,
+              "texte": "M06 Andrei Popescu"
+            },
+            "apres": [
+              "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR Tausch VT2609 — Arzttermin am Nachmittag, Kollege übernimmt"
+            ],
+            "ligne": "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR Tausch VT2609 — Arzttermin am Nachmittag, Kollege übernimmt",
+            "ecran": null
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

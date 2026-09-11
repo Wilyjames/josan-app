@@ -1,0 +1,406 @@
+{
+  "joue_le": "2026-09-11T17:40:15.381Z",
+  "rapport": "VT2609-RZ-chefin-rz-dok-recht.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-chefin --filtre rz-dok-recht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-recht",
+      "origine": "Wortlaut n°189 (11.09.2026) · preuve 11 : le droit « dokumentation » retiré puis rendu, et l'écran qui l'explique",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne « Dokumentation (erstellen & senden) » est là pour la remise"
+        },
+        {
+          "ok": true,
+          "phrase": "la case « Materialwirtschaft » se recoche"
+        },
+        {
+          "ok": true,
+          "phrase": "NETTOYAGE MESURÉ : après rechargement, « Materialwirtschaft » a de nouveau le droit (cochés : [\"ADMINISTRATOR\",\"GESCHÄFTSFÜHRUNG\",\"TEAMLEITER\",\"EINSATZLEITUNG\",\"UNTERKUNFT\",\"FAHRGEMEINSCHAFT\",\"STATISTIKER\",\"PROJEKTMANAGER\",\"LOHNBUCHHALTUNG\",\"KRAFTSTOFF\",\"FUHRPARK\",\"VERWALTUNG\",\"MATERIALWIRTSCHAFT\",\"LN-MANAGEMENT\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la surcharge a disparu : la ligne est rendue à la règle du Wortlaut (plus de lien « Standard »)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "phase": "rueckgabe",
+        "anfang_rueckgabe": {
+          "ok": true,
+          "gruppen": [
+            "GESCHÄFTSFÜHRUNG",
+            "KOORDINATION",
+            "STEUERUNG",
+            "STATISTIK",
+            "PLANUNG 29",
+            "KOMMUNIKATION 11",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PERSONAL & KOSTEN",
+            "VERWALTUNG",
+            "PROJEKTMANAGEMENT",
+            "PROTOKOLL",
+            "TEAM",
+            "MITARBEITER-ANSICHT ›"
+          ],
+          "eintraege": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung",
+            "Cockpit",
+            "Monat & Statistik",
+            "Kosten & Erlöse",
+            "Rentabilität je Baustelle",
+            "Kosten-Zuordnung",
+            "Kostenmodell",
+            "Defizit-Analyse",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 5",
+            "Material",
+            "Material-QR",
+            "Leistungsnachweise 24",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 9",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse"
+          ]
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "matrix_vor_rueckgabe": {
+          "sektion": true,
+          "gefunden": true,
+          "rollen": [
+            {
+              "rolle": "ADMINISTRATOR",
+              "an": true,
+              "gesperrt": true
+            },
+            {
+              "rolle": "GESCHÄFTSFÜHRUNG",
+              "an": true,
+              "gesperrt": true
+            },
+            {
+              "rolle": "TEAMLEITER",
+              "an": true,
+              "gesperrt": true
+            },
+            {
+              "rolle": "EINSATZLEITUNG",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "UNTERKUNFT",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "FAHRGEMEINSCHAFT",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "STATISTIKER",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "PROJEKTMANAGER",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "LOHNBUCHHALTUNG",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "KRAFTSTOFF",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "FUHRPARK",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "VERWALTUNG",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "MATERIALWIRTSCHAFT",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "LN-MANAGEMENT",
+              "an": true,
+              "gesperrt": false
+            }
+          ],
+          "an": [
+            "ADMINISTRATOR",
+            "GESCHÄFTSFÜHRUNG",
+            "TEAMLEITER",
+            "EINSATZLEITUNG",
+            "UNTERKUNFT",
+            "FAHRGEMEINSCHAFT",
+            "STATISTIKER",
+            "PROJEKTMANAGER",
+            "LOHNBUCHHALTUNG",
+            "KRAFTSTOFF",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "MATERIALWIRTSCHAFT",
+            "LN-MANAGEMENT"
+          ],
+          "aus": [],
+          "eigeneRegel": true
+        },
+        "klick_rueckgabe": {
+          "ok": true,
+          "schon": true,
+          "checked": true
+        },
+        "wie_standard": {
+          "wieStandard": true,
+          "an": [
+            "ADMINISTRATOR",
+            "GESCHÄFTSFÜHRUNG",
+            "TEAMLEITER",
+            "EINSATZLEITUNG",
+            "UNTERKUNFT",
+            "FAHRGEMEINSCHAFT",
+            "STATISTIKER",
+            "PROJEKTMANAGER",
+            "LOHNBUCHHALTUNG",
+            "KRAFTSTOFF",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "MATERIALWIRTSCHAFT",
+            "LN-MANAGEMENT"
+          ],
+          "erwartet": [
+            "Administrator",
+            "Geschäftsführung",
+            "Teamleiter",
+            "Einsatzleitung",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Statistiker",
+            "Projektmanager",
+            "Lohnbuchhaltung",
+            "Kraftstoff",
+            "Fuhrpark",
+            "Verwaltung",
+            "Materialwirtschaft",
+            "LN-Management"
+          ]
+        },
+        "standard_geklickt": true,
+        "schreibungen_nach_rueckgabe": {
+          "ok": true,
+          "sekunden": 1.5,
+          "inFlight": 0
+        },
+        "matrix_nach_rueckgabe": {
+          "sektion": true,
+          "gefunden": true,
+          "rollen": [
+            {
+              "rolle": "ADMINISTRATOR",
+              "an": true,
+              "gesperrt": true
+            },
+            {
+              "rolle": "GESCHÄFTSFÜHRUNG",
+              "an": true,
+              "gesperrt": true
+            },
+            {
+              "rolle": "TEAMLEITER",
+              "an": true,
+              "gesperrt": true
+            },
+            {
+              "rolle": "EINSATZLEITUNG",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "UNTERKUNFT",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "FAHRGEMEINSCHAFT",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "STATISTIKER",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "PROJEKTMANAGER",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "LOHNBUCHHALTUNG",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "KRAFTSTOFF",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "FUHRPARK",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "VERWALTUNG",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "MATERIALWIRTSCHAFT",
+              "an": true,
+              "gesperrt": false
+            },
+            {
+              "rolle": "LN-MANAGEMENT",
+              "an": true,
+              "gesperrt": false
+            }
+          ],
+          "an": [
+            "ADMINISTRATOR",
+            "GESCHÄFTSFÜHRUNG",
+            "TEAMLEITER",
+            "EINSATZLEITUNG",
+            "UNTERKUNFT",
+            "FAHRGEMEINSCHAFT",
+            "STATISTIKER",
+            "PROJEKTMANAGER",
+            "LOHNBUCHHALTUNG",
+            "KRAFTSTOFF",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "MATERIALWIRTSCHAFT",
+            "LN-MANAGEMENT"
+          ],
+          "aus": [],
+          "eigeneRegel": false
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:35:36.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

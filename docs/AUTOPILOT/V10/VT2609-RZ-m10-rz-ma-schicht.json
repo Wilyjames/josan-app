@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:34:32.651Z",
+  "joue_le": "2026-09-11T18:46:06.665Z",
   "rapport": "VT2609-RZ-m10-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m10 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,26 +17,31 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|9 · Bestätigung : clic posé"
+          "phrase": "2026-10-01|mitarbeiter|9 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|9 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
+          "phrase": "2026-10-01|mitarbeiter|9 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|9 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-01|mitarbeiter|9 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|9 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+          "phrase": "2026-10-01|mitarbeiter|9 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true},{\"texte\":\"🟢 anwesend\",\"on\":false},{\"texte\":\"🔴 abwesend\",\"on\":false}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|9 · Schicht M10 · VT2609-B02 Mannheim · 100 SI · 08:00-19:11 · Ausgleich d : PASS"
+          "phrase": "2026-10-01|mitarbeiter|9 · M10 confirme sa Schicht (B02 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "ecran_mitarbeiter": {
           "ok": true
         },
@@ -44,16 +49,15 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-07|einsatzleiter|9": {
+        "geste:2026-10-01|mitarbeiter|9": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-19:11",
-              "bst_pill": "· offen",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
               "bst_boutons": [
-                "✓ Bestätigen",
                 "✕ Ablehnen"
               ],
               "anw_boutons": [
@@ -67,6 +71,14 @@
                 },
                 {
                   "texte": "🏁 feierabend",
+                  "on": true
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
                   "on": false
                 }
               ]
@@ -74,7 +86,7 @@
             "apres_bestaetigung": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-19:11",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -90,6 +102,14 @@
                 },
                 {
                   "texte": "🏁 feierabend",
+                  "on": true
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
                   "on": false
                 }
               ]
@@ -97,7 +117,7 @@
             "apres_checkin": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-19:11",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -113,6 +133,14 @@
                 },
                 {
                   "texte": "🏁 feierabend",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
                   "on": false
                 }
               ]
@@ -120,7 +148,7 @@
             "apres_feierabend": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B02 Mannheim",
-              "horaire_lu": "08:00-19:11",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -137,13 +165,21 @@
                 {
                   "texte": "🏁 feierabend",
                   "on": true
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
+                  "on": false
                 }
               ]
             },
             "clics": {
               "bestaetigen": {
                 "ok": true,
-                "texte": "✓ Bestätigen"
+                "texte": "déjà bestätigt (rejeu)"
               },
               "unterwegs": {
                 "ok": true,
@@ -160,14 +196,10 @@
             }
           },
           "grund": ""
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 2.6,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -179,7 +211,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1.3,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -200,7 +232,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:34:34.000Z",
+    "echeance": "2026-09-11T18:52:01.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -219,12 +251,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

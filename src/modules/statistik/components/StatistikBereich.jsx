@@ -326,7 +326,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
       toast && toast(tt("Zuordnung gespeichert") + (r ? " · " + tt(r.text) : "")
         + (offenServer ? " · ⚠ " + tt("Server noch nicht zurückgesetzt — bitte melden") : ""),
       offenServer ? "err" : undefined);
-    } catch (e) { toast && toast(String(e.message || e)); }
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
   // Affectation EN MASSE (Wortlaut 19.07) : accepter tous les Vorschläge d'un coup.
   const alleAnnehmen = async () => {
@@ -352,7 +352,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
       toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
         + (gesperrt.length ? ` · ⚠ ${gesperrt.length} ${tt("im abgeschlossenen Monat übersprungen")}` : ""),
       gesperrt.length ? "err" : undefined);
-    } catch (e) { toast && toast(String(e.message || e)); }
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
     setBusy(false);
   };
 
@@ -1145,7 +1145,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
         akteur: akteurName(drole), drole, grund });
       setForm(leer);
       toast && toast(form.id ? tt("Kosten korrigiert") : tt("Kosten erfasst"));
-    } catch (e) { toast && toast(String(e.message || e)); }
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
   /** ✏ — la porte SAVAIT modifier (repository, champ `id`) ; il manquait ce
    *  bouton. Sans lui, corriger 1 150,00 € frappé pour 1 150,50 € imposait de
@@ -1177,7 +1177,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
     try {
       await st.eigeneKostenLoeschen(k.id, akteurName(drole), { drole, grund: a.text });
       toast && toast(tt("Gelöscht — im Papierkorb"));
-    } catch (e) { toast && toast(String(e.message || e)); }
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
   const wiederherstellen = async (k) => {
     const a = await frage({
@@ -1190,7 +1190,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
     try {
       await st.eigeneKostenWiederherstellen({ id: k.id, akteur: akteurName(drole), drole, grund: a.text });
       toast && toast(tt("Wiederhergestellt"));
-    } catch (e) { toast && toast(String(e.message || e)); }
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
 
   return (

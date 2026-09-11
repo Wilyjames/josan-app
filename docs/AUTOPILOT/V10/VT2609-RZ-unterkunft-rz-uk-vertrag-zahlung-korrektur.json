@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:27:18.752Z",
+  "joue_le": "2026-09-11T19:57:58.834Z",
   "rapport": "VT2609-RZ-unterkunft-rz-uk-vertrag-zahlung-korrektur.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-vertrag-zahlung-korrektur",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,10 +25,15 @@
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "navi_wahl_unterkunft_unterkunft": {
           "wo": "gruppe",
           "imGruppe": 2,
-          "imMenu": 13
+          "imMenu": 14
         },
         "uk_vertrag_deja_present": {
           "partner": "VT2609-TEST Vertrag Campagne"
@@ -40,8 +45,8 @@
         "uk_zahlungsplan_deja_la": [
           "2026-07",
           "2026-08",
-          "2026-09",
-          "2026-10"
+          "2026-10",
+          "2026-09"
         ],
         "geste:2026-10-06|unterkunft|0": {
           "statut": "PASS",
@@ -66,7 +71,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -99,7 +104,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:26:48.000Z",
+    "echeance": "2026-09-11T20:37:54.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -118,12 +123,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

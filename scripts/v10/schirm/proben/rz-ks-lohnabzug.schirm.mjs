@@ -72,11 +72,23 @@ export const probe = {
           // recette rendait alors BLOCKED sur une chaine pourtant menee a son terme.
           // On relit le fait la ou il vit desormais : la ligne d'abzug de cet homme,
           // au montant du geste, marquee retenue.
+          // 11.09.2026 (22 h 15) — la ligne d'un compte SOLDÉ dit « 0,00 € · Verlauf (2) ▾ » : la retenue vit dans
+          // le Verlauf replié. On l'ouvre sur la ligne de l'homme avant de relire (M09 100 €, M02 30 €).
+          await page.evaluate((nom) => {
+            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const l = [...document.querySelectorAll(".kf-saldozeile")].find((x) => n(x.innerText).includes(nom));
+            const v = l && [...l.querySelectorAll("button, summary, span, a, div")].find((x) => /^Verlauf/.test(n(x.innerText)) && x.getBoundingClientRect().width > 0 && !x.querySelector("button"));
+            if (v) v.click();
+          }, nom);
+          await warten(800);
           const abzug = await page.evaluate(({ nom, formes }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             const t = n(document.body.innerText);
             const l = [...document.querySelectorAll(".kf-saldozeile, .kf-item, tr")].map((x) => n(x.innerText))
-              .find((x) => x.includes(nom) && (formes || []).some((f) => x.includes(f)) && /abgezogen|abgerechnet|bestätigt/i.test(x));
+              // 11.09.2026 (22 h) — une retenue déjà CONFIRMÉE par le Lohn (M09 100 €, M02 30 €) ne porte plus « 💶 » : la ligne
+              // du Kraftstoff-Konto la dit « Lohnabzug » / « ausgeglichen », pas « abgezogen » (mot du côté Lohn). Le fait du geste
+              // (« Lohnabzug proposé ») est prouvé par la ligne qui porte le nom, le montant et l'un de ces mots.
+              .find((x) => x.includes(nom) && (formes || []).some((f) => x.includes(f)) && /abgezogen|abgerechnet|bestätigt|ausgeglichen|Lohnabzug/i.test(x));
             return l || (formes.some((f) => t.includes(f)) && /abgezogen/i.test(t) ? "page porte le montant et « abgezogen »" : null);
           }, { nom, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
           if (abzug) { gesteErgebnis(o, g, "PASS", { ligne: ligne.texte, abzug, deja_abgezogen: true }, ""); continue; }

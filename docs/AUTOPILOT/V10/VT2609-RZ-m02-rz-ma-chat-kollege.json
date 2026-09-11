@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T12:44:41.823Z",
+  "joue_le": "2026-09-11T18:51:24.562Z",
   "rapport": "VT2609-RZ-m02-rz-ma-chat-kollege.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02 --filtre rz-ma-chat-kollege",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-ma-chat-kollege",
       "origine": "VT2609 · famille chat-team, pas 2 (Drehbuch, profil mNN — le coéquipier) — relit le message de groupe et y répond, relit le message privé, la pièce jointe et le retrait, chacun sous SA propre session Chrome",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -20,7 +20,7 @@
           "phrase": "2026-10-01|mitarbeiter|17 · M02 Emre Kaya relit, dans SA session, le message de groupe de M01 Jonas Weber (« [VT2609 2026-10-01|mitarbeiter|17] … »)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-10-01|mitarbeiter|17 · la réponse du collègue se relit dans le fil de groupe"
         },
         {
@@ -28,7 +28,7 @@
           "phrase": "2026-10-01|mitarbeiter|17 · le fil privé ouvert par M01 Jonas Weber apparaît chez le collègue (pastilles vues : [\"MJ M01 ✉\"])"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-10-01|mitarbeiter|17 · le collègue relit le premier message privé (« relu par lui »)"
         },
         {
@@ -40,11 +40,16 @@
           "phrase": "2026-10-01|mitarbeiter|17 · le collègue relit « Gelöscht » sur le message retiré par l'homme — le retrait n'est pas qu'une vue locale chez l'auteur"
         },
         {
-          "ok": false,
-          "phrase": "2026-10-01|mitarbeiter|17 · M01 écrit au chat d'équipe (B05 13:00-19:00) avec M02 : message de gro : FAIL — groupe lu=true reponse_postee=true reponse_relue=false ; prive ouvert=true initial_lu=false annexe_visible=true retrait_lu=true"
+          "ok": true,
+          "phrase": "2026-10-01|mitarbeiter|17 · M01 écrit au chat d'équipe (B05 13:00-19:00) avec M02 : message de gro : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "chat_kollege_depart": {
           "ok": true
         },
@@ -58,7 +63,7 @@
           "MJ M01 ✉"
         ],
         "geste:2026-10-01|mitarbeiter|17": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "groupe": {
               "luGroupe": {
@@ -68,14 +73,24 @@
                 "aPieceJointe": false
               },
               "posteReponse": true,
-              "luReponse": null
+              "luReponse": {
+                "mine": true,
+                "texte": "[VT2609 2026-10-01|mitarbeiter|17] Bien recu, a tout a l'heure.",
+                "geloescht": false,
+                "aPieceJointe": false
+              }
             },
             "prive": {
               "pills": [
                 "MJ M01 ✉"
               ],
               "cible": "MJ M01 ✉",
-              "luInitial": null,
+              "luInitial": {
+                "mine": false,
+                "texte": "[VT2609 2026-10-01|mitarbeiter|17] Message prive : on se retrouve au meme point ?",
+                "geloescht": false,
+                "aPieceJointe": false
+              },
               "annexeVisible": true,
               "luRetrait": {
                 "mine": false,
@@ -85,11 +100,11 @@
               }
             }
           },
-          "grund": "groupe lu=true reponse_postee=true reponse_relue=false ; prive ouvert=true initial_lu=false annexe_visible=true retrait_lu=true"
+          "grund": ""
         }
       },
       "console_erreurs": [],
-      "ladungen": 1,
+      "ladungen": 2,
       "console_absorbiert": [
         {
           "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
@@ -98,15 +113,11 @@
         {
           "zeile": "[realtime] chat:b_28-09-04-10-26_b23 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
           "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        },
-        {
-          "zeile": "[realtime] chat:d_b_28-09-04-10-26_b23_m01-jonas-weber__m02-emre-kaya : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissi @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
         }
       ]
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02",
@@ -115,7 +126,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 6.3,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -136,7 +147,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T13:07:15.000Z",
+    "echeance": "2026-09-11T19:39:22.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -155,12 +166,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

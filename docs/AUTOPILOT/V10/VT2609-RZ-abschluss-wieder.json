@@ -1,0 +1,1132 @@
+{
+  "joue_le": "2026-09-11T19:53:07.804Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-lohn-monatsabschluss",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T11:50:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-lohn-monatsabschluss",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|lohn|0#wieder · Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "wieder:weg": {
+          "ok": true,
+          "mois": "September 2026"
+        },
+        "wieder:buero_weg": {
+          "ok": true,
+          "titel": "BÜRO-STUNDEN · September 2026",
+          "pose": {
+            "ok": true,
+            "vorher": "2026-09"
+          }
+        },
+        "wieder:freigabe_zeile_vorher": {
+          "da": true,
+          "tds": [
+            "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €",
+            "6",
+            "60:58",
+            "3066,12 €",
+            "283,80 €",
+            "3743,52 €",
+            "–",
+            "3743,52 €"
+          ],
+          "knoepfe": [
+            "💶 Lohn freigeben"
+          ]
+        },
+        "wieder:korrektur_weg": {
+          "ok": true,
+          "titel": "BÜRO-STUNDEN · September 2026",
+          "pose": {
+            "ok": true,
+            "vorher": "2026-09"
+          }
+        },
+        "wieder:korrektur_zeile_vorher": {
+          "zeile": {
+            "tds": [
+              "2026-09-29",
+              "M01 Jonas Weber",
+              "4",
+              "VT2609",
+              "Lohnbüro",
+              "Validieren",
+              "✎ Korrigieren×"
+            ],
+            "knoepfe": [
+              "Validieren",
+              "✎ Korrigieren",
+              "×"
+            ],
+            "valide": false
+          },
+          "summe": null
+        },
+        "wieder:korrektur_pose": {
+          "ok": true,
+          "bis": true,
+          "stunden": true,
+          "grund": true
+        },
+        "wieder:korrektur_speichern": {
+          "ok": true
+        },
+        "wieder:korrektur_toast": {
+          "alle": [
+            {
+              "texte": "Büro-Stunden korrigiert",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "Büro-Stunden korrigiert",
+            "typ": "ok"
+          }
+        },
+        "wieder:korrektur_zeile_nachher": {
+          "zeile": {
+            "tds": [
+              "2026-09-29",
+              "M01 Jonas Weber",
+              "4,5",
+              "VT2609",
+              "Lohnbüro",
+              "Validieren",
+              "✎ Korrigieren×"
+            ],
+            "knoepfe": [
+              "Validieren",
+              "✎ Korrigieren",
+              "×"
+            ],
+            "valide": false
+          },
+          "summe": null
+        },
+        "wieder:korrektur_validiert": {
+          "valide": true,
+          "zeile": {
+            "tds": [
+              "2026-09-29",
+              "M01 Jonas Weber",
+              "4,5",
+              "VT2609",
+              "Lohnbüro",
+              "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+              "✎ Korrigieren×"
+            ],
+            "knoepfe": [
+              "↩ Entscheidung zurücknehmen",
+              "✎ Korrigieren",
+              "×"
+            ],
+            "valide": true
+          }
+        },
+        "wieder:freigeben_klick": {
+          "ok": true,
+          "text": "💶 Lohn freigeben"
+        },
+        "wieder:freigeben_frage": {
+          "da": true,
+          "texte": "🗑 Lohn für M01 Jonas Weber freigeben? × September 2026 · 3743,52 € Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht. Abbrechen Lohn freigeben",
+          "wort": null,
+          "eingabe": false,
+          "boutons": [
+            {
+              "text": "×",
+              "disabled": false
+            },
+            {
+              "text": "Abbrechen",
+              "disabled": false
+            },
+            {
+              "text": "Lohn freigeben",
+              "disabled": false
+            }
+          ]
+        },
+        "wieder:freigeben_antwort": {
+          "ok": true,
+          "text": "Lohn freigeben",
+          "avant": {
+            "da": true,
+            "texte": "🗑 Lohn für M01 Jonas Weber freigeben? × September 2026 · 3743,52 € Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht. Abbrechen Lohn freigeben",
+            "wort": null,
+            "eingabe": false,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Lohn freigeben",
+                "disabled": false
+              }
+            ]
+          },
+          "zwischen": {
+            "da": true,
+            "texte": "🗑 Lohn für M01 Jonas Weber freigeben? × September 2026 · 3743,52 € Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht. Abbrechen Lohn freigeben",
+            "wort": null,
+            "eingabe": false,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Lohn freigeben",
+                "disabled": false
+              }
+            ]
+          }
+        },
+        "wieder:freigeben_toast": {
+          "alle": [
+            {
+              "texte": "Lohn freigegeben",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "Lohn freigegeben",
+            "typ": "ok"
+          }
+        },
+        "wieder:freigeben_zeile_nachher": {
+          "da": true,
+          "tds": [
+            "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €",
+            "6",
+            "60:58",
+            "3066,12 €",
+            "283,80 €",
+            "3743,52 €",
+            "–",
+            "3743,52 €"
+          ],
+          "knoepfe": [
+            "↩ Freigabe zurücknehmen"
+          ]
+        },
+        "wieder:nachweis_wahl": {
+          "ma": true,
+          "monat": true,
+          "selects": 2
+        },
+        "wieder:nachweis_bereich": "🏢 Nachweis Büro",
+        "wieder:nachweis_klick": true,
+        "wieder:nachweis_toast": {
+          "alle": [
+            {
+              "texte": "PDF erzeugt ✓",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "PDF erzeugt ✓",
+            "typ": "ok"
+          }
+        },
+        "wieder:datev_klick": {
+          "ok": true,
+          "text": "DATEV"
+        },
+        "wieder:datev_frage": {
+          "gestellt": true,
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 15 / 15 — M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M"
+        },
+        "wieder:datev_toast": {
+          "alle": [
+            {
+              "texte": "DATEV-Export erstellt",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "DATEV-Export erstellt",
+            "typ": "ok"
+          }
+        },
+        "wieder:datev_buero_weg": {
+          "ok": true,
+          "titel": "BÜRO-STUNDEN · September 2026",
+          "pose": {
+            "ok": true,
+            "vorher": "2026-09"
+          }
+        },
+        "wieder:datev_buero_klick": {
+          "ok": true,
+          "text": "⬇ DATEV (Büro)"
+        },
+        "wieder:datev_buero_frage": {
+          "gestellt": false
+        },
+        "wieder:datev_buero_toast": {
+          "alle": [
+            {
+              "texte": "DATEV-Export erstellt",
+              "typ": "ok"
+            },
+            {
+              "texte": "DATEV-Export Büro erzeugt · 15",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "DATEV-Export erstellt",
+            "typ": "ok"
+          }
+        },
+        "navi_wahl_planung_wochenbilanz": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 20
+        },
+        "wieder:statistik_auszug": "01 WOCHENÜBERSICHT 52 BAUSTELLEN-TAGE 77 SCHICHTEN 711:27 NETTO-STUNDEN 15 MITARBEITER 52 ERFOLGREICH 0 KRITISCH 51 OHNE LN 2 DOPPEL (GEMELDET) 02 STUNDEN PRO FUNKTION 150 SA ⭐ 84:23 · 10× 300 SAS 71:25 · 7× 250 BE 66:00 · 7× 200 ARB 62:30 · 7× 100 SI 57:00 · 7× 225 ARB W 55:00 · 5× 425 WS HFE 49:39 · 5× 325 BÜP 49:30 · 5× 400 ATWS B 48:30 · 5× 175 SA W ⭐ 48:28 · 8× 275 MO LF 44:00 · 4× 350 HBÜP 44:00 · 4× 375 HIB 31:02 · 3× 03 MITARBEITER DER WOCHE (ABGERECHNET ALS) Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über \"Gemeldet als\". MITARBEITER FUNKTIONEN EINSÄTZE NETTO H m10 tobias reim 150 SA, 300 SAS, 325 BÜP, 200 ARB 7 60:42 m04 o",
+        "wieder:refermer_lohn:abschluss_vorher": {
+          "da": true,
+          "titre": "MONATSABSCHLUSS — September 2026",
+          "chip": "59 OFFEN",
+          "geschlossen": false,
+          "boutons": [
+            "58 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "photo": null,
+          "wiederOeffnenAngeboten": false,
+          "verlaufZeile": null,
+          "texte": "📋 MONATSABSCHLUSS — September 2026 59 OFFEN Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt. ✓ Alle Stunden bestätigt in Ordnung ✓ Ist-Zeiten entschieden in Ordnung ✓ Tankbelege eingereicht in Ordnung • Leistungsnachweise vollständig 58 offen → Ohne LN kann die Baustelle ni"
+        },
+        "wieder:refermer_lohn:klick_schliessen": {
+          "ok": true,
+          "text": "🔒 Trotzdem schließen"
+        },
+        "wieder:refermer_lohn:frage": {
+          "da": true,
+          "texte": "🗑 Monat September 2026 endgültig schließen? × Ein Schnappschuss des Lohnstands wird festgehalten. Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt. Es sind noch 59 Punkte offen — sie werden im Abschluss vermerkt. Dieser Schritt ist endgültig — nur die Geschäftsführung kann den Monat wieder öffnen. Zum Bestätigen dieses Wort eingeben: SCHLIESSEN Abbrechen Monat schließen",
+          "wort": "SCHLIESSEN",
+          "eingabe": true,
+          "boutons": [
+            {
+              "text": "×",
+              "disabled": false
+            },
+            {
+              "text": "Abbrechen",
+              "disabled": false
+            },
+            {
+              "text": "Monat schließen",
+              "disabled": true
+            }
+          ]
+        },
+        "wieder:refermer_lohn:antwort": {
+          "ok": true,
+          "text": "Monat schließen",
+          "avant": {
+            "da": true,
+            "texte": "🗑 Monat September 2026 endgültig schließen? × Ein Schnappschuss des Lohnstands wird festgehalten. Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt. Es sind noch 59 Punkte offen — sie werden im Abschluss vermerkt. Dieser Schritt ist endgültig — nur die Geschäftsführung kann den Monat wieder öffnen. Zum Bestätigen dieses Wort eingeben: SCHLIESSEN Abbrechen Monat schließen",
+            "wort": "SCHLIESSEN",
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Monat schließen",
+                "disabled": true
+              }
+            ]
+          },
+          "zwischen": {
+            "da": true,
+            "texte": "🗑 Monat September 2026 endgültig schließen? × Ein Schnappschuss des Lohnstands wird festgehalten. Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt. Es sind noch 59 Punkte offen — sie werden im Abschluss vermerkt. Dieser Schritt ist endgültig — nur die Geschäftsführung kann den Monat wieder öffnen. Zum Bestätigen dieses Wort eingeben: SCHLIESSEN Abbrechen Monat schließen",
+            "wort": "SCHLIESSEN",
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Monat schließen",
+                "disabled": false
+              }
+            ]
+          }
+        },
+        "wieder:refermer_lohn:toast": {
+          "alle": [
+            {
+              "texte": "Ersetzt die Datei vom 11.09.26",
+              "typ": "warn"
+            },
+            {
+              "texte": "🔒 September 2026 geschlossen",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "🔒 September 2026 geschlossen",
+            "typ": "ok"
+          }
+        },
+        "wieder:refermer_lohn:abschluss_nachher": {
+          "da": true,
+          "titre": "MONATSABSCHLUSS — September 2026",
+          "chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
+          "geschlossen": true,
+          "boutons": [
+            "Monat wieder öffnen"
+          ],
+          "photo": "MITARBEITER 15 NETTO-STUNDEN 824:29 BRUTTO 51302,34 € AUSZAHLUNG € 51042,34 €",
+          "wiederOeffnenAngeboten": true,
+          "verlaufZeile": "3 Einträge im Verlauf · zuletzt geöffnet: „VT2609 ",
+          "texte": "🔒 MONATSABSCHLUSS — September 2026 ✓ GESCHLOSSEN · LOHNBUCHHALTUNG MITARBEITER 15 NETTO-STUNDEN 824:29 BRUTTO 51302,34 € AUSZAHLUNG € 51042,34 € ⚠ Beim Schließen waren noch 59 Punkte offen. ✓ Unverändert seit dem Abschluss. Monat wieder öffnen ↶ Stand vom 4.10.2026, 11:00:21 · Wiederherstellen: System-Health 3 Einträge im Verlauf · zuletzt geöffnet: „VT2609 · Drehbuch 04.10 : Büro-Stunden M01 vom 29.09. korrigieren (08:00-12:00 → 08:00-12:30)“ 🏭 Werksreset ausgeführt: Monat geschlossen → offen"
+        },
+        "wieder:refermer_buero:buero_weg": {
+          "ok": true,
+          "titel": "BÜRO-STUNDEN · September 2026",
+          "pose": {
+            "ok": true,
+            "vorher": "2026-09"
+          }
+        },
+        "wieder:refermer_buero:buero_vorher": {
+          "da": true,
+          "chipGeschlossen": false,
+          "karteGeschlossen": false,
+          "karteErfassen": true,
+          "boutons": [
+            "⬇ DATEV (Büro)",
+            "Speichern",
+            "Erfassen",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "✓ Alle Einträge des Monats validieren",
+            "🔒 Monat schließen"
+          ],
+          "zeilen": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M05 Lukas Brandt",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-24",
+                "M10 Tobias Reim",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M02 Emre Kaya",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M04 Oliver Grant",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M06 Andrei Popescu",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M07 Kamil Nowak",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M08 Léa Martin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M09 Mehmet Yıldız",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M11 Sarah Collins",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M12 Ioana Dumitru",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M13 Piotr Zieliński",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M14 Stefan Huber",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M15 Burak Şahin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-29",
+                "M01 Jonas Weber",
+                "4,5",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-30",
+                "M03 Camille Perrin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            }
+          ],
+          "summe": null,
+          "texte": "🏢 BÜRO-STUNDEN · September 2026 ⬇ DATEV (Büro) Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge. ⚙ Büro-Konditionen — Fixgehalt & Soll-Stunden MITARBEITER — Mitarbeiter — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Ol"
+        },
+        "wieder:refermer_buero:klick_buero_schliessen": {
+          "ok": true,
+          "text": "🔒 Monat schließen"
+        },
+        "wieder:refermer_buero:buero_frage": {
+          "da": true,
+          "texte": "🗑 Büro-Monat schließen? × September 2026 Danach sind keine Änderungen mehr möglich. Dieser Schritt ist endgültig — nur wer das Recht dazu hat, kann den Monat mit einem Grund wieder öffnen. Zum Bestätigen dieses Wort eingeben: SCHLIESSEN Abbrechen Monat schließen",
+          "wort": "SCHLIESSEN",
+          "eingabe": true,
+          "boutons": [
+            {
+              "text": "×",
+              "disabled": false
+            },
+            {
+              "text": "Abbrechen",
+              "disabled": false
+            },
+            {
+              "text": "Monat schließen",
+              "disabled": true
+            }
+          ]
+        },
+        "wieder:refermer_buero:buero_antwort": {
+          "ok": true,
+          "text": "Monat schließen",
+          "avant": {
+            "da": true,
+            "texte": "🗑 Büro-Monat schließen? × September 2026 Danach sind keine Änderungen mehr möglich. Dieser Schritt ist endgültig — nur wer das Recht dazu hat, kann den Monat mit einem Grund wieder öffnen. Zum Bestätigen dieses Wort eingeben: SCHLIESSEN Abbrechen Monat schließen",
+            "wort": "SCHLIESSEN",
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Monat schließen",
+                "disabled": true
+              }
+            ]
+          },
+          "zwischen": {
+            "da": true,
+            "texte": "🗑 Büro-Monat schließen? × September 2026 Danach sind keine Änderungen mehr möglich. Dieser Schritt ist endgültig — nur wer das Recht dazu hat, kann den Monat mit einem Grund wieder öffnen. Zum Bestätigen dieses Wort eingeben: SCHLIESSEN Abbrechen Monat schließen",
+            "wort": "SCHLIESSEN",
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Monat schließen",
+                "disabled": false
+              }
+            ]
+          }
+        },
+        "wieder:refermer_buero:buero_toast": {
+          "alle": [
+            {
+              "texte": "Monat geschlossen ✓",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "Monat geschlossen ✓",
+            "typ": "ok"
+          }
+        },
+        "wieder:refermer_buero:buero_nachher": {
+          "da": true,
+          "chipGeschlossen": true,
+          "karteGeschlossen": true,
+          "karteErfassen": false,
+          "boutons": [
+            "⬇ DATEV (Büro)",
+            "Speichern",
+            "Monat wieder öffnen"
+          ],
+          "zeilen": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M05 Lukas Brandt",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-24",
+                "M10 Tobias Reim",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M02 Emre Kaya",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M04 Oliver Grant",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M06 Andrei Popescu",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M07 Kamil Nowak",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M08 Léa Martin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M09 Mehmet Yıldız",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M11 Sarah Collins",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M12 Ioana Dumitru",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M13 Piotr Zieliński",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M14 Stefan Huber",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-25",
+                "M15 Burak Şahin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-29",
+                "M01 Jonas Weber",
+                "4,5",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-09-30",
+                "M03 Camille Perrin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO",
+                ""
+              ],
+              "knoepfe": [],
+              "valide": true
+            }
+          ],
+          "summe": null,
+          "texte": "🏢 BÜRO-STUNDEN · September 2026 MONAT GESCHLOSSEN ⬇ DATEV (Büro) Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge. ⚙ Büro-Konditionen — Fixgehalt & Soll-Stunden MITARBEITER — Mitarbeiter — M01 Jonas Weber M02 Emre Kaya M03 Cam"
+        },
+        "geste:2026-10-04|lohn|0#wieder": {
+          "statut": "PASS",
+          "lu": {
+            "wieder_oeffnen_lohn": {
+              "ok": true,
+              "schonOffen": true,
+              "toast": null
+            },
+            "wieder_oeffnen_buero": {
+              "ok": true,
+              "schonOffen": true,
+              "toast": null
+            },
+            "freigabe_zurueck": {
+              "ok": true,
+              "schonZurueck": true,
+              "toast": null,
+              "grund": ""
+            },
+            "korrektur": {
+              "vorher": {
+                "zeile": [
+                  "2026-09-29",
+                  "M01 Jonas Weber",
+                  "4",
+                  "VT2609",
+                  "Lohnbüro",
+                  "Validieren",
+                  "✎ Korrigieren×"
+                ],
+                "summe": null
+              },
+              "nachher": {
+                "zeile": [
+                  "2026-09-29",
+                  "M01 Jonas Weber",
+                  "4,5",
+                  "VT2609",
+                  "Lohnbüro",
+                  "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                  "✎ Korrigieren×"
+                ],
+                "summe": null,
+                "valide": true
+              },
+              "toast": "Büro-Stunden korrigiert"
+            },
+            "recalcul": {
+              "std_vorher": "4",
+              "std_nachher": "4,5",
+              "summe_vorher": null,
+              "summe_nachher": null
+            },
+            "freigabe": {
+              "ok": true,
+              "schonFrei": false,
+              "toast": "Lohn freigegeben",
+              "grund": ""
+            },
+            "nachweis": {
+              "ok": true,
+              "toast": "PDF erzeugt ✓",
+              "bereich": "🏢 Nachweis Büro"
+            },
+            "datev": {
+              "ok": true,
+              "lohn": "DATEV-Export erstellt",
+              "buero": "DATEV-Export erstellt"
+            },
+            "statistik": {
+              "ok": true,
+              "auszug": "01 WOCHENÜBERSICHT 52 BAUSTELLEN-TAGE 77 SCHICHTEN 711:27 NETTO-STUNDEN 15 MITARBEITER 52 ERFOLGREICH 0 KRITISCH 51 OHNE LN 2 DOPPEL (GEMELDET) 02 STUNDEN PRO FUNKTION 150 SA ⭐ 84:23 · 10× 300 SAS 71:25 · 7× 250 BE 66:00 · 7× 200 ARB 62:30 · 7× 100 SI 57:00 · 7× 225 ARB W 55:00 · 5× 425 WS HFE 49:39"
+            },
+            "refermer_lohn": {
+              "ok": true,
+              "photo": "MITARBEITER 15 NETTO-STUNDEN 824:29 BRUTTO 51302,34 € AUSZAHLUNG € 51042,34 €",
+              "toast": "🔒 September 2026 geschlossen"
+            },
+            "refermer_buero": {
+              "ok": true,
+              "toast": "Monat geschlossen ✓"
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

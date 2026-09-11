@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T10:52:57.974Z",
+  "joue_le": "2026-09-11T17:59:26.095Z",
   "rapport": "VT2609-RZ-m03-rz-ma-chat-kollege.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03 --filtre rz-ma-chat-kollege",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,7 +20,7 @@
           "phrase": "2026-09-28|mitarbeiter|18 · M03 Camille Perrin relit, dans SA session, le message de groupe de M01 Jonas Weber (« [VT2609 2026-09-28|mitarbeiter|18] … »)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-28|mitarbeiter|18 · la réponse du collègue se relit dans le fil de groupe"
         },
         {
@@ -28,7 +28,7 @@
           "phrase": "2026-09-28|mitarbeiter|18 · le fil privé ouvert par M01 Jonas Weber apparaît chez le collègue (pastilles vues : [\"MJ M01 ✉\",\"ML M05 ✉\"])"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-28|mitarbeiter|18 · le collègue relit le premier message privé (« relu par lui »)"
         },
         {
@@ -36,15 +36,20 @@
           "phrase": "2026-09-28|mitarbeiter|18 · le collègue relit la pièce jointe dans le fil privé"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-28|mitarbeiter|18 · le collègue relit « Gelöscht » sur le message retiré par l'homme — le retrait n'est pas qu'une vue locale chez l'auteur"
         },
         {
           "ok": false,
-          "phrase": "2026-09-28|mitarbeiter|18 · M01 écrit au chat d'équipe (B01 06:00-18:00) avec M03 : message de gro : FAIL — groupe lu=true reponse_postee=true reponse_relue=false ; prive ouvert=true initial_lu=false annexe_visible=false retrait_lu=false"
+          "phrase": "2026-09-28|mitarbeiter|18 · M01 écrit au chat d'équipe (B01 06:00-18:00) avec M03 : message de gro : FAIL — groupe lu=true reponse_postee=true reponse_relue=true ; prive ouvert=true initial_lu=true annexe_visible=false retrait_lu=true"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "chat_kollege_depart": {
           "ok": true
         },
@@ -69,7 +74,12 @@
                 "aPieceJointe": true
               },
               "posteReponse": true,
-              "luReponse": null
+              "luReponse": {
+                "mine": true,
+                "texte": "[VT2609 2026-09-28|mitarbeiter|18] Bien recu, a tout a l'heure.",
+                "geloescht": false,
+                "aPieceJointe": false
+              }
             },
             "prive": {
               "pills": [
@@ -77,15 +87,26 @@
                 "ML M05 ✉"
               ],
               "cible": "MJ M01 ✉",
-              "luInitial": null,
-              "annexeVisible": false
+              "luInitial": {
+                "mine": false,
+                "texte": "[VT2609 2026-09-28|mitarbeiter|18] Message prive : on se retrouve au meme point ?",
+                "geloescht": false,
+                "aPieceJointe": false
+              },
+              "annexeVisible": false,
+              "luRetrait": {
+                "mine": false,
+                "texte": "Supprimé",
+                "geloescht": true,
+                "aPieceJointe": false
+              }
             }
           },
-          "grund": "groupe lu=true reponse_postee=true reponse_relue=false ; prive ouvert=true initial_lu=false annexe_visible=false retrait_lu=false"
+          "grund": "groupe lu=true reponse_postee=true reponse_relue=true ; prive ouvert=true initial_lu=true annexe_visible=false retrait_lu=true"
         }
       },
       "console_erreurs": [],
-      "ladungen": 1,
+      "ladungen": 2,
       "console_absorbiert": [
         {
           "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
@@ -111,7 +132,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2.1,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -132,7 +153,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T11:40:26.000Z",
+    "echeance": "2026-09-11T18:40:07.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -151,12 +172,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

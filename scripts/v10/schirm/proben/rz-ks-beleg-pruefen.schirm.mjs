@@ -83,8 +83,13 @@ export const probe = {
             const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
             const duTages = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
             const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
-            const c = duTages[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
-            return c ? { texte: n(c.innerText).slice(0, 400), abgeschlossen: !!c.querySelector(".kf-belegok"), anzahl: alle.length, amTag: duTages.length } : { texte: null, abgeschlossen: false, anzahl: alle.length, amTag: 0 };
+            // 11.09.2026 (22 h) — DEUX CARTES AU MÊME MONTANT, AUCUNE AU JOUR DU MONDE : nr 19 (M01, B05, 200 € le 24.09 ET le
+            // 01.10), nr 22 (l'Anfrage posée sur la Schicht du 24.09, jour de monde 29.09), nr 15 (M12, même cas). Le choix rendait
+            // `null` et la recette accusait « aucune Prüfung ouverte » alors que TOUT était geprüft. §7.13 : « déjà traitée se prouve
+            // en comptant » — on compte donc les cartes de cet homme sur ce chantier qui portent « ✓ geprüft » (.kf-belegok) ET le montant.
+            const fertig = alle.filter((x) => !!x.querySelector(".kf-belegok") && (formes || []).some((f) => n(x.innerText).includes(f)));
+            const c = duTages[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null) || (fertig.length ? fertig[0] : null);
+            return c ? { texte: n(c.innerText).slice(0, 400), abgeschlossen: !!c.querySelector(".kf-belegok"), anzahl: alle.length, amTag: duTages.length, fertig: fertig.length } : { texte: null, abgeschlossen: false, fertig: fertig.length, anzahl: alle.length, amTag: 0 };
           }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
           // 11.09.2026 — une carte plus ancienne du même homme sur le même chantier ne vaut
           // jamais « déjà géprüft » pour CE Beleg : on compte les cartes que le monde attend

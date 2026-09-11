@@ -1,0 +1,127 @@
+{
+  "joue_le": "2026-09-11T16:00:52.133Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-chefin",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|gf|2 · Morgen-Digest ; 20 Ziele poses : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|gf|3 · Schwarzes Brett publie (cible, piece jointe) ; gelesen und verstanden  : FAIL — l'annonce publiée ne se relit pas dans la liste"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|gf|3 · La direction tranche B04 : la mesure est executee par le profil operat : BLOCKED — Projekt VT2609-B04 introuvable — le geste du 25.09/04.10 (profil projektmanager) ne l'a pas encore posé"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_gesch_ftsf_hrung_zahlen_cockpit": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 61
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 61
+        },
+        "geste:2026-09-24|gf|2": {
+          "statut": "PASS",
+          "lu": {
+            "digest_lu": true,
+            "digest_extrait": "MORGEN-DIGEST (5) Guten Morgen · Donnerstag, 24. September ✅ Heute zuerst: 35 Baustelle(n) ohne LN 🧾 1 Tankbeleg(e) fehlen Öffnen 📄 2 Dokument(e) laufen ab oder sind abgelaufen Öffnen ⛔ 1 Mitarbeiter nicht planbar Öffnen ✅ 35 Baustelle(n) ohne LN Öffnen 🧾 2",
+            "ziele_poses": 6,
+            "ziele_nommes_sur_20": 6,
+            "detail": [
+              {
+                "titel": "Alle LN des Abschnitts 1 vollständig",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Keine kritische Schicht unbestätigt",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Keine Lohnfreigabe durch Dokumente blockiert",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Tankbelege über 3 Tage klären",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Material-Rückgaben klären",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "B04 Defizitmaßnahme einleiten",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              }
+            ]
+          },
+          "grund": ""
+        },
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "geste:2026-09-25|gf|3": {
+          "statut": "FAIL",
+          "lu": {
+            "titre_publie": false,
+            "accuse_pose": false,
+            "carte": null
+          },
+          "grund": "l'annonce publiée ne se relit pas dans la liste"
+        },
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "geste:2026-10-06|gf|3": {
+          "statut": "BLOCKED",
+          "lu": "📁 PROJEKTE & NACHTRÄGE (0) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt a",
+          "grund": "Projekt VT2609-B04 introuvable — le geste du 25.09/04.10 (profil projektmanager) ne l'a pas encore posé"
+        }
+      },
+      "console_erreurs": [
+        "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1006",
+        "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1006",
+        "WebSocket connection to 'wss://sbiwnyrmfroabvnbjslj.supabase.co/realtime/v1/websocket?apikey=sb_publishable_I26gO74q9YWqoN0K6_FsgQ_gmiyRZyl&vsn=2.0.0' failed: Error in connection establishment: net::E"
+      ]
+    }
+  ]
+}

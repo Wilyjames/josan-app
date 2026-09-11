@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T13:21:57.043Z",
+  "joue_le": "2026-09-11T18:23:24.700Z",
   "rapport": "VT2609-RZ-verwaltung-rz-vw-schulung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-vw-schulung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,90 +21,113 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-02|verwaltung|0 · Schulung de M04 enregistrée (8 h) : PASS"
+          "phrase": "2026-09-30|verwaltung|0 · Schulung de M01 enregistrée (8 h) : PASS"
         },
         {
           "ok": true,
-          "phrase": "2026-10-02|verwaltung|1 · Schulung de M05 enregistrée (8 h) : PASS"
+          "phrase": "2026-09-30|verwaltung|1 · Schulung de M06 enregistrée (8 h) : PASS"
         },
         {
           "ok": true,
-          "phrase": "2026-10-02|verwaltung|2 · Schulung de M07 enregistrée (8 h) : PASS"
+          "phrase": "2026-09-30|verwaltung|2 · Schulung de M11 enregistrée (8 h) : PASS"
         },
         {
           "ok": true,
-          "phrase": "2026-10-02|verwaltung|3 · Schulung de M08 enregistrée (8 h) : PASS"
+          "phrase": "2026-09-30|verwaltung|3 · Schulung de M13 enregistrée (8 h) : PASS"
         },
         {
           "ok": true,
-          "phrase": "2026-10-02|verwaltung|4 · Schulung de M10 enregistrée (8 h) : PASS"
+          "phrase": "2026-09-30|verwaltung|4 · Schulung de M14 enregistrée (8 h) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|verwaltung|5 · Schulung de M15 enregistrée (8 h) : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "navi_wahl_personal_kosten_schulungen": {
           "wo": "gruppe",
           "imGruppe": 7,
-          "imMenu": 23
+          "imMenu": 24
         },
-        "geste:2026-10-02|verwaltung|0:dauer_s": 1,
-        "geste:2026-10-02|verwaltung|0": {
+        "geste:2026-09-30|verwaltung|0": {
           "statut": "PASS",
           "lu": {
             "gefunden": true,
-            "erwartet": "02.10.26",
-            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M04 Oliver Grant 02.10.26 – 02.10.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
+            "erwartet": "30.09.26",
+            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M01 Jonas Weber 30.09.26 – 30.09.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
             "datumOk": true,
             "notizOk": true
           },
           "grund": ""
         },
-        "geste:2026-10-02|verwaltung|1:dauer_s": 1.1,
-        "geste:2026-10-02|verwaltung|1": {
+        "geste:2026-09-30|verwaltung|1:dauer_s": 2.3,
+        "geste:2026-09-30|verwaltung|1": {
           "statut": "PASS",
           "lu": {
             "gefunden": true,
-            "erwartet": "02.10.26",
-            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M05 Lukas Brandt 02.10.26 – 02.10.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
+            "erwartet": "30.09.26",
+            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M06 Andrei Popescu 30.09.26 – 30.09.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
             "datumOk": true,
             "notizOk": true
           },
           "grund": ""
         },
-        "geste:2026-10-02|verwaltung|2:dauer_s": 2,
-        "geste:2026-10-02|verwaltung|2": {
+        "geste:2026-09-30|verwaltung|2:dauer_s": 2,
+        "geste:2026-09-30|verwaltung|2": {
           "statut": "PASS",
           "lu": {
             "gefunden": true,
-            "erwartet": "02.10.26",
-            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M07 Kamil Nowak 02.10.26 – 02.10.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
+            "erwartet": "30.09.26",
+            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M11 Sarah Collins 30.09.26 – 30.09.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
             "datumOk": true,
             "notizOk": true
           },
           "grund": ""
         },
-        "geste:2026-10-02|verwaltung|3:dauer_s": 1,
-        "geste:2026-10-02|verwaltung|3": {
+        "geste:2026-09-30|verwaltung|3:dauer_s": 2.3,
+        "geste:2026-09-30|verwaltung|3": {
           "statut": "PASS",
           "lu": {
             "gefunden": true,
-            "erwartet": "02.10.26",
-            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M08 Léa Martin 02.10.26 – 02.10.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
+            "erwartet": "30.09.26",
+            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M13 Piotr Zieliński 30.09.26 – 30.09.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
             "datumOk": true,
             "notizOk": true
           },
           "grund": ""
         },
-        "geste:2026-10-02|verwaltung|4:dauer_s": 2,
-        "geste:2026-10-02|verwaltung|4": {
+        "geste:2026-09-30|verwaltung|4": {
           "statut": "PASS",
           "lu": {
             "gefunden": true,
-            "erwartet": "02.10.26",
-            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M10 Tobias Reim 02.10.26 – 02.10.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
+            "erwartet": "30.09.26",
+            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M14 Stefan Huber 30.09.26 – 30.09.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
             "datumOk": true,
             "notizOk": true
           },
           "grund": ""
+        },
+        "geste:2026-09-30|verwaltung|5:dauer_s": 2,
+        "geste:2026-09-30|verwaltung|5": {
+          "statut": "PASS",
+          "lu": {
+            "gefunden": true,
+            "erwartet": "30.09.26",
+            "texte": "🎓 Sicherheitsunterweisung (UP) · 8 h M15 Burak Şahin 30.09.26 – 30.09.26 LÄUFT — MA NICHT PLANBAR 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑",
+            "datumOk": true,
+            "notizOk": true
+          },
+          "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -120,7 +143,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.1,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -129,7 +152,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
+      "titel": "? · Guten Morgen 👋 · JOSAN"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -141,7 +164,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T13:50:05.000Z",
+    "echeance": "2026-09-11T19:23:27.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

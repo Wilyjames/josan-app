@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:53:20.031Z",
+  "joue_le": "2026-09-11T18:30:12.930Z",
   "rapport": "VT2609-RZ-unterkunft-rz-uk-bett-konflikt.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-bett-konflikt",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,26 +21,23 @@
         },
         {
           "ok": false,
-          "phrase": "2026-09-30|unterkunft|0 · Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeite : BLOCKED — séjour A non posé : le formulaire est resté ouvert plus de 40 s après l'envoi — l'écriture n'a peut-être pas abouti (charge, ou refus resté dans la boîte)"
+          "phrase": "exception: Error: Execution context was destroyed, most likely because of a navigation."
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "navi_wahl_unterkunft_unterkunft": {
           "wo": "gruppe",
           "imGruppe": 2,
-          "imMenu": 13
-        },
-        "geste:2026-09-30|unterkunft|0": {
-          "statut": "BLOCKED",
-          "lu": {
-            "ok": false,
-            "grund": "le formulaire est resté ouvert plus de 40 s après l'envoi — l'écriture n'a peut-être pas abouti (charge, ou refus resté dans la boîte)"
-          },
-          "grund": "séjour A non posé : le formulaire est resté ouvert plus de 40 s après l'envoi — l'écriture n'a peut-être pas abouti (charge, ou refus resté dans la boîte)"
+          "imMenu": 14
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 3
     }
   ],
   "verdict": "ROUGE",
@@ -52,7 +49,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.1,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -73,7 +70,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T11:54:34.000Z",
+    "echeance": "2026-09-11T19:30:15.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -92,12 +89,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,0 +1,290 @@
+{
+  "joue_le": "2026-09-11T15:40:05.123Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-verwaltung",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-06T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-verwaltung",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|verwaltung|0 · Bestellung PSA livree : stock ET Kostenposition ; Lieferung zurucknehm : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|verwaltung|0 · AU J+14 mesuree par le temps pilote : PASS — palier J+14 lu au temps piloté (2026-10-09T09:00:00+02:00) : M10 Tobias Reim · 14 jours"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_personal_kosten_psa_kleidung": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "navi_wahl_personal_kosten_kosten": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "geste:2026-10-06|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "sektionen": [
+              "PSA UNTER MINDESTBESTAND (1)",
+              "PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG) (1)",
+              "BESTELLUNGEN (0)"
+            ],
+            "bestand_vorher": "🦺 VT2609 WarnwesteNACHBESTELLEN — 0 Stück 5 ✎ 🗑",
+            "artikel_formular_offen": false,
+            "kosten_vorher": {
+              "navi": true,
+              "summe": "600,00",
+              "gesamt": "7290,00",
+              "zeilen_n": 3,
+              "zeilen": [
+                "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+              ]
+            },
+            "bestell_labels": [
+              "artikel — frei (ohne bestandsbuchung) — ",
+              "menge *",
+              "lieferant",
+              "betrag (€)",
+              "datum datum wählen 📅",
+              "status offen bestellt"
+            ],
+            "form": {
+              "artikel": {
+                "ok": true,
+                "gewaehlt": "VT2609 Warnweste"
+              },
+              "menge": {
+                "ok": true,
+                "gelesen": "10"
+              },
+              "lieferant": {
+                "ok": true,
+                "gelesen": "VT2609 Lieferant"
+              },
+              "betrag": {
+                "ok": true,
+                "gelesen": "250"
+              },
+              "datum": {
+                "ok": true,
+                "gelesen": "2026-10-06"
+              },
+              "status": {
+                "ok": true,
+                "gewaehlt": "bestellt"
+              }
+            },
+            "bestellung_sekunden": 3.2,
+            "bestellung": {
+              "texte": "🛒 VT2609 Warnweste 10 VT2609 Lieferant 06.10.26 250,00 € BESTELLT 📦 geliefert✎ 🗑",
+              "knoepfe": [
+                "📦 geliefert",
+                "✎",
+                "🗑"
+              ]
+            },
+            "liefern_klick": {
+              "ok": true
+            },
+            "frage_liefern": {
+              "texte": "? Bestellung als geliefert buchen? × Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung). Abbrechen Buchen",
+              "hatEingabe": false,
+              "knoepfe": [
+                "Abbrechen",
+                "Buchen"
+              ]
+            },
+            "bestand_nach_lieferung": "🦺 VT2609 Warnweste — 10 Stück 5 ✎ 🗑",
+            "lieferung_sekunden": 11,
+            "zeile_nach_lieferung": {
+              "texte": "🛒 VT2609 Warnweste 10 VT2609 Lieferant 06.10.26 250,00 € GELIEFERT ↩ Lieferung zurücknehmen 🗑",
+              "knoepfe": [
+                "↩ Lieferung zurücknehmen",
+                "🗑"
+              ]
+            },
+            "toast_lieferung": [
+              "✓ Bestellung gespeichert"
+            ],
+            "kosten_nach_lieferung": {
+              "navi": true,
+              "summe": "850,00",
+              "gesamt": "7540,00",
+              "zeilen_n": 4,
+              "zeilen": [
+                "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA-Bestellung: VT2609 Warnweste ×10 global Pauschal (pro Kopf & Tag) 06.10.26 250,00 € ✎ 🗑"
+              ]
+            },
+            "zurueck_klick": {
+              "ok": true
+            },
+            "frage_zurueck": {
+              "texte": "? Lieferung zurücknehmen — Grund ist Pflicht × VT2609 Warnweste · ×10 · 250,00 € Der Bestand geht um die gelieferte Menge zurück und die Kostenposition verlässt die Statistik. Die Bestellung bleibt bestehen und steht wieder auf „bestellt“. Grund (Pflicht) Abbrechen Zurücknehmen",
+              "hatEingabe": true,
+              "knoepfe": [
+                "Abbrechen",
+                "Zurücknehmen"
+              ]
+            },
+            "zurueck_motiv": {
+              "ok": true
+            },
+            "bestand_nach_ruecknahme": "🦺 VT2609 WarnwesteNACHBESTELLEN — 0 Stück 5 ✎ 🗑",
+            "ruecknahme_sekunden": 7.3,
+            "zeile_nach_ruecknahme": {
+              "texte": "🛒 VT2609 Warnweste 10 VT2609 Lieferant 06.10.26 250,00 € BESTELLT 📦 geliefert✎ 🗑",
+              "knoepfe": [
+                "📦 geliefert",
+                "✎",
+                "🗑"
+              ]
+            },
+            "toast_ruecknahme": [
+              "✓ Geliefert — Bestand & Kosten gebucht"
+            ],
+            "kosten_nach_ruecknahme": {
+              "navi": true,
+              "summe": "600,00",
+              "gesamt": "7290,00",
+              "zeilen_n": 3,
+              "zeilen": [
+                "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+              ]
+            },
+            "bilanz": {
+              "bestand": [
+                0,
+                10,
+                0
+              ],
+              "kosten_zeilen": [
+                3,
+                4,
+                3
+              ],
+              "kosten_summe": [
+                "600,00",
+                "850,00",
+                "600,00"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 24
+        },
+        "geste:2026-10-07|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "uhr_des_gestes": "2026-10-07T07:00:04.058Z",
+            "uhr_pilotiert": "2026-10-09T07:00:05.195Z",
+            "sekunden": 0,
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (12) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 14 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen",
+            "stufen": [
+              14,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              3
+            ],
+            "hoechste_stufe": 14,
+            "zeilen": [
+              {
+                "ma": "M10 Tobias Reim",
+                "tage": 14,
+                "erinnert": 14
+              },
+              {
+                "ma": "M05 Lukas Brandt",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M07 Kamil Nowak",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M11 Sarah Collins",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M14 Stefan Huber",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M02 Emre Kaya",
+                "tage": 9,
+                "erinnert": 7
+              },
+              {
+                "ma": "M08 Léa Martin",
+                "tage": 9,
+                "erinnert": 7
+              },
+              {
+                "ma": "M09 Mehmet Yıldız",
+                "tage": 9,
+                "erinnert": 7
+              },
+              {
+                "ma": "M01 Jonas Weber",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M03 Camille Perrin",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M13 Piotr Zieliński",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M04 Oliver Grant",
+                "tage": 4,
+                "erinnert": 3
+              }
+            ]
+          },
+          "grund": "palier J+14 lu au temps piloté (2026-10-09T09:00:00+02:00) : M10 Tobias Reim · 14 jours"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

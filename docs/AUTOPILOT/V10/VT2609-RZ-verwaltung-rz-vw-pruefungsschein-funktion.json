@@ -1,0 +1,940 @@
+{
+  "joue_le": "2026-09-11T17:44:42.355Z",
+  "rapport": "VT2609-RZ-verwaltung-rz-vw-pruefungsschein-funktion.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-verwaltung --filtre rz-vw-pruefungsschein-funktion",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-vw-pruefungsschein-funktion",
+      "origine": "VT2609 · preuve d'écran du « Prüfungsschein par fonction » (ordre du CEO, 11.09.2026) — registre des types, dossier du Mitarbeiter, radar, matrice, cellule du Wochenplan et contre-épreuve Pflicht",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session du couloir est vivante (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'étape à jouer est « vw » (JOSAN_V10_SCHRITT)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « Dokumente & Scheine » est atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "le régime de blocage se lit à l'écran (auch_fehlend)"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · les onze « Prüfungsschein <code> <sigle> <nom> » sont au registre"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · chacun est sous-titré « ⚙ Voraussetzung für <code sigle> », les deux fusionnés avec LEURS DEUX fonctions"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · les deux Scheine absorbés (SA W, ARB W) n'ont plus de ligne au registre"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · « ⚙ Voraussetzung für 150 SA · 175 SA W » et « ⚙ Voraussetzung für 200 ARB · 225 ARB W » — lu « ⚙ Voraussetzung für 150 SA · 175 SA W » / « ⚙ Voraussetzung für 200 ARB · 225 ARB W »"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · le ✎ de la ligne « Prüfungsschein 375 HIB Hilfsbediener » ouvre son formulaire"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · seules les cases « dokumenttyp-funktion-… » de ce Schein sont cochées (attendu [\"375\"], lu [\"375\"], Pflicht=false)"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · la case « 100 SI » se coche"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · la ligne nomme les DEUX fonctions après enregistrement — lu « ⚙ Voraussetzung für 375 HIB · 100 SI » (l'ordre suit la liste écrite, pas l'ordre du catalogue : 1.6 s)"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · la pastille Pflicht de la ligne se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · « ⚠ Pflicht » s'allume et la ligne « Voraussetzung für » disparaît — lu pastille « ⚠ Pflicht », sous-titre « (aucun) »"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · en relâchant Pflicht, le sous-titre revient tel quel — lu « ⚙ Voraussetzung für 375 HIB · 100 SI » (aucun réglage n'est perdu en chemin)"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · le type « Prüfungsschein 375 HIB Hilfsbediener » est rendu à son état d'origine (375 HIB, Pflicht relâché)"
+        },
+        {
+          "ok": true,
+          "phrase": "P1 · aucun formulaire de type ne reste ouvert derrière la preuve (« ＋ Typ » est RETIRÉ du DOM tant qu'un formulaire vit)"
+        },
+        {
+          "ok": true,
+          "phrase": "le dossier de « M02 Emre Kaya » s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "SEMIS · « Prüfungsschein 100 SI Sicherungsposten » compte au dossier de M02 Emre Kaya (trouvé déjà là, valable et contrôlé : rien n'est reposé)"
+        },
+        {
+          "ok": true,
+          "phrase": "SEMIS · « Prüfungsschein 375 HIB Hilfsbediener » a CESSÉ de compter au dossier de M02 Emre Kaya (exemplaire déjà marqué par une passe précédente de cette recette (motif « VT10 Probe: Schein zur Prüfung gesperrt ») : repris au carnet, rien n'est refait)"
+        },
+        {
+          "ok": true,
+          "phrase": "P2 · le dossier rend le bloc [data-testid=\"funktions-lage\"]"
+        },
+        {
+          "ok": false,
+          "phrase": "P2 · « 🧩 100 SI » porte la pastille verte « einsatzbereit » — lu « GESPERRT »"
+        },
+        {
+          "ok": true,
+          "phrase": "P2 · « 🧩 375 HIB » porte la pastille rouge « gesperrt » — lu « GESPERRT »"
+        },
+        {
+          "ok": false,
+          "phrase": "P2 · le motif de la carte fermée est mot pour mot celui de la règle — attendu « Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB », lu « Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB »"
+        },
+        {
+          "ok": true,
+          "phrase": "P2 · la pièce « Prüfungsschein 100 SI Sicherungsposten » porte « ⚠ Voraussetzung · SI » — lu « ⚠ VORAUSSETZUNG · SI »"
+        },
+        {
+          "ok": true,
+          "phrase": "P2 · la pièce « Prüfungsschein 375 HIB Hilfsbediener » porte « ⚠ Voraussetzung · HIB » — lu « ⚠ VORAUSSETZUNG · HIB »"
+        },
+        {
+          "ok": true,
+          "phrase": "P3 · « M02 Emre Kaya » est au radar « Wer ist nicht planbar » (il l'est pour au moins une fonction)"
+        },
+        {
+          "ok": false,
+          "phrase": "P3 · la pastille du radar NOMME ce qu'elle ferme — lu « GESPERRT » (régime « auch_fehlend » : les Scheine absents des autres fonctions s'y ajoutent, on exige « gesperrt für … » contenant le sigle)"
+        },
+        {
+          "ok": true,
+          "phrase": "P3 · le motif du radar est la phrase de la règle — lu « Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB »"
+        },
+        {
+          "ok": false,
+          "phrase": "P3 · la matrice porte la MÊME pastille que le radar — lu « GESPERRT »"
+        },
+        {
+          "ok": true,
+          "phrase": "P6 · aucun formulaire de type n'est ouvert avant la preuve"
+        },
+        {
+          "ok": true,
+          "phrase": "P6 · le bouton « ＋ Typ » ouvre un formulaire vierge"
+        },
+        {
+          "ok": false,
+          "phrase": "P6 · le formulaire s'ouvre Pflicht décoché et sans aucune case cochée (lu Pflicht=undefined, cases=[])"
+        },
+        {
+          "ok": false,
+          "phrase": "P6 · l'écran le dit lui-même : « Keine Funktion angekreuzt: dieses Dokument sperrt niemanden. » — lu []"
+        },
+        {
+          "ok": true,
+          "phrase": "P6 · « Abbrechen » referme sans rien créer (15 types avant, 15 après)"
+        },
+        {
+          "ok": false,
+          "phrase": "P5 · la contre-épreuve Pflicht n'a pas pu se poser : le bouton « ungueltig » n'est pas offert sur cette carte (déjà dans cet état ?)"
+        },
+        {
+          "ok": true,
+          "phrase": "MÉNAGE · seules les pièces POSÉES par la recette partent à la corbeille (elles restent lisibles sous « Archivierte Dokumente ») et les pièces MARQUÉES sont rendues à « ✓ geprüft » — [{\"typName\":\"Prüfungsschein 375 HIB Hilfsbediener\",\"ausgestellt\":\"15.01.26\",\"bis\":\"31.12.27\",\"was\":\"rendre\",\"ok\":true,\"sekunden\":1.8},{\"typName\":\"Bahnarzt-Untersuchung\",\"ausgestellt\":\"15.01.26\",\"bis\":\"31.12.27\",\"warum\":\"marquée par une passe précédente de la recette (note « VT10 Probe »)\",\"was\":\"rendre\",\"ok\":true,\"sekunden\":4.9}]"
+        },
+        {
+          "ok": true,
+          "phrase": "MÉNAGE · aucune pièce que la recette n'a pas créée n'a quitté le dossier (0 posée(s), 0 archivée(s), 2 rendue(s), 9 laissée(s))"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "rz_mann": {
+          "maId": "m02",
+          "name": "M02 Emre Kaya",
+          "codes": [
+            "100",
+            "175",
+            "250",
+            "350",
+            "375"
+          ],
+          "offen": "100",
+          "gesperrt": "375",
+          "wie": "il porte 100 SI et 375 HIB au registre, et aucune de ses pièces Pflicht n'expire dans la fenêtre du monde"
+        },
+        "rz_soll": {
+          "homme": "M02 Emre Kaya",
+          "raison": "il porte 100 SI et 375 HIB au registre, et aucune de ses pièces Pflicht n'expire dans la fenêtre du monde",
+          "fonction_ouverte": "100 SI",
+          "fonction_fermee": "375 HIB",
+          "schein_ouvert": "Prüfungsschein 100 SI Sicherungsposten",
+          "schein_ferme": "Prüfungsschein 375 HIB Hilfsbediener",
+          "pflicht_typ": "Bahnarzt-Untersuchung",
+          "plan_tag": "2026-10-12",
+          "aufraeumen": true
+        },
+        "rz_maison": {
+          "ok": true,
+          "wo": "barre laterale"
+        },
+        "rz_schritt": {
+          "schritt": "vw",
+          "wie": "JOSAN_V10_SCHRITT"
+        },
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "data-view",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "vw_navi": {
+          "ok": true,
+          "aktiv": "Dokumente & Scheine",
+          "gewollt": "Dokumente & Scheine"
+        },
+        "vw_dokumentregel": {
+          "regel": "auch_fehlend",
+          "satz": "Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten."
+        },
+        "vw_typen_wartezeit_s": 0,
+        "vw_typen": {
+          "anzahl": 15,
+          "zeilen": [
+            {
+              "name": "Psychologische Untersuchung",
+              "voraussetzung": "",
+              "pflicht": true
+            },
+            {
+              "name": "Bahnarzt-Untersuchung",
+              "voraussetzung": "",
+              "pflicht": true
+            },
+            {
+              "name": "Aufenthaltstitel und Arbeitserlaubnis",
+              "voraussetzung": "",
+              "pflicht": true
+            },
+            {
+              "name": "Prüfungsschein",
+              "voraussetzung": "",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 100 SI Sicherungsposten",
+              "voraussetzung": "⚙ Voraussetzung für 100 SI",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 150 SA Sakra",
+              "voraussetzung": "⚙ Voraussetzung für 150 SA · 175 SA W",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 200 ARB Arbeiter",
+              "voraussetzung": "⚙ Voraussetzung für 200 ARB · 225 ARB W",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 250 BE Bahnerder",
+              "voraussetzung": "⚙ Voraussetzung für 250 BE",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 275 MO LF Monteur / Lokführer",
+              "voraussetzung": "⚙ Voraussetzung für 275 MO LF",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 300 SAS Sakra Selbstsicherung",
+              "voraussetzung": "⚙ Voraussetzung für 300 SAS",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 325 BÜP Bahnübergangsposten",
+              "voraussetzung": "⚙ Voraussetzung für 325 BÜP",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten",
+              "voraussetzung": "⚙ Voraussetzung für 350 HBÜP",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 375 HIB Hilfsbediener",
+              "voraussetzung": "⚙ Voraussetzung für 375 HIB",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 400 ATWS B ATWS-Bediener",
+              "voraussetzung": "⚙ Voraussetzung für 400 ATWS B",
+              "pflicht": false
+            },
+            {
+              "name": "Prüfungsschein 425 WS HFE Weichenschließer / HFE",
+              "voraussetzung": "⚙ Voraussetzung für 425 WS HFE",
+              "pflicht": false
+            }
+          ]
+        },
+        "p1_elf_scheine": [
+          {
+            "code": "100",
+            "codes": [
+              "100"
+            ],
+            "soll": "Prüfungsschein 100 SI Sicherungsposten",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 100 SI",
+            "pflicht": false
+          },
+          {
+            "code": "150",
+            "codes": [
+              "150",
+              "175"
+            ],
+            "soll": "Prüfungsschein 150 SA Sakra",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 150 SA · 175 SA W",
+            "pflicht": false
+          },
+          {
+            "code": "200",
+            "codes": [
+              "200",
+              "225"
+            ],
+            "soll": "Prüfungsschein 200 ARB Arbeiter",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 200 ARB · 225 ARB W",
+            "pflicht": false
+          },
+          {
+            "code": "250",
+            "codes": [
+              "250"
+            ],
+            "soll": "Prüfungsschein 250 BE Bahnerder",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 250 BE",
+            "pflicht": false
+          },
+          {
+            "code": "275",
+            "codes": [
+              "275"
+            ],
+            "soll": "Prüfungsschein 275 MO LF Monteur / Lokführer",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 275 MO LF",
+            "pflicht": false
+          },
+          {
+            "code": "300",
+            "codes": [
+              "300"
+            ],
+            "soll": "Prüfungsschein 300 SAS Sakra Selbstsicherung",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 300 SAS",
+            "pflicht": false
+          },
+          {
+            "code": "325",
+            "codes": [
+              "325"
+            ],
+            "soll": "Prüfungsschein 325 BÜP Bahnübergangsposten",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 325 BÜP",
+            "pflicht": false
+          },
+          {
+            "code": "350",
+            "codes": [
+              "350"
+            ],
+            "soll": "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 350 HBÜP",
+            "pflicht": false
+          },
+          {
+            "code": "375",
+            "codes": [
+              "375"
+            ],
+            "soll": "Prüfungsschein 375 HIB Hilfsbediener",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 375 HIB",
+            "pflicht": false
+          },
+          {
+            "code": "400",
+            "codes": [
+              "400"
+            ],
+            "soll": "Prüfungsschein 400 ATWS B ATWS-Bediener",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 400 ATWS B",
+            "pflicht": false
+          },
+          {
+            "code": "425",
+            "codes": [
+              "425"
+            ],
+            "soll": "Prüfungsschein 425 WS HFE Weichenschließer / HFE",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 425 WS HFE",
+            "pflicht": false
+          }
+        ],
+        "p1_absorbierte_zeilen": [],
+        "p1_zusammengefuehrt": [
+          {
+            "code": "150",
+            "codes": [
+              "150",
+              "175"
+            ],
+            "soll": "Prüfungsschein 150 SA Sakra",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 150 SA · 175 SA W",
+            "pflicht": false
+          },
+          {
+            "code": "200",
+            "codes": [
+              "200",
+              "225"
+            ],
+            "soll": "Prüfungsschein 200 ARB Arbeiter",
+            "da": true,
+            "voraussetzung": "⚙ Voraussetzung für 200 ARB · 225 ARB W",
+            "pflicht": false
+          }
+        ],
+        "p1_zieltyp": {
+          "id": "56c66b54-c850-4b36-a81d-f2f747765abe",
+          "name": "Prüfungsschein 375 HIB Hilfsbediener",
+          "voraussetzung": "⚙ Voraussetzung für 375 HIB",
+          "pflicht": false,
+          "pflichtText": "·",
+          "kategorie": "PRÜFUNGSNACHWEIS"
+        },
+        "p1_bearbeiten": {
+          "ok": true,
+          "text": "✎"
+        },
+        "p1_formular_vorher": {
+          "offen": true,
+          "name": "Prüfungsschein 375 HIB Hilfsbediener",
+          "pflicht": false,
+          "kaesten": [
+            {
+              "code": "100",
+              "an": false
+            },
+            {
+              "code": "150",
+              "an": false
+            },
+            {
+              "code": "175",
+              "an": false
+            },
+            {
+              "code": "200",
+              "an": false
+            },
+            {
+              "code": "225",
+              "an": false
+            },
+            {
+              "code": "250",
+              "an": false
+            },
+            {
+              "code": "275",
+              "an": false
+            },
+            {
+              "code": "300",
+              "an": false
+            },
+            {
+              "code": "325",
+              "an": false
+            },
+            {
+              "code": "350",
+              "an": false
+            },
+            {
+              "code": "375",
+              "an": true
+            },
+            {
+              "code": "400",
+              "an": false
+            },
+            {
+              "code": "425",
+              "an": false
+            }
+          ],
+          "angekreuzt": [
+            "375"
+          ],
+          "hinweise": [
+            "Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woche vor Ablauf. Leer = 30, 7. Vorschau : J-30 · J-7"
+          ],
+          "text": "NAME * KATEGORIE Schein Prüfungsnachweis Medizinisch Vertrag Aufenthalt & Arbeitserlaubnis PSA-Quittung Sonstiges WARNUNG (TAGE VOR ABLAUF) Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen ⚙ Voraussetzung für Funktionen — Ohne Pflicht sperrt dieses Dokument nur die angekreuzten Funktionen. 100 SI 150 SA 175 SA W 200 ARB 225 ARB W 250 BE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS B 425 WS HFE Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woche vor Ablauf. Leer = 30, 7. Vorschau : J-30 · J-7 Speichern Abbre"
+        },
+        "p1_kreuz_offen": {
+          "ok": true,
+          "checked": true
+        },
+        "p1_speichern": {
+          "ok": true
+        },
+        "p1_zwei_funktionen": {
+          "ok": true,
+          "sekunden": 1.6,
+          "lu": {
+            "id": "56c66b54-c850-4b36-a81d-f2f747765abe",
+            "name": "Prüfungsschein 375 HIB Hilfsbediener",
+            "voraussetzung": "⚙ Voraussetzung für 375 HIB · 100 SI",
+            "pflicht": false,
+            "pflichtText": "·",
+            "kategorie": "PRÜFUNGSNACHWEIS"
+          }
+        },
+        "p1_pflicht_an": {
+          "ok": true,
+          "text": "·"
+        },
+        "p1_mit_pflicht": {
+          "ok": true,
+          "sekunden": 8.9,
+          "lu": {
+            "id": "56c66b54-c850-4b36-a81d-f2f747765abe",
+            "name": "Prüfungsschein 375 HIB Hilfsbediener",
+            "voraussetzung": "",
+            "pflicht": true,
+            "pflichtText": "⚠ Pflicht",
+            "kategorie": "PRÜFUNGSNACHWEIS"
+          }
+        },
+        "p1_pflicht_aus": {
+          "ok": true,
+          "text": "⚠ Pflicht"
+        },
+        "p1_ohne_pflicht": {
+          "ok": true,
+          "sekunden": 8.1,
+          "lu": {
+            "id": "56c66b54-c850-4b36-a81d-f2f747765abe",
+            "name": "Prüfungsschein 375 HIB Hilfsbediener",
+            "voraussetzung": "⚙ Voraussetzung für 375 HIB · 100 SI",
+            "pflicht": false,
+            "pflichtText": "·",
+            "kategorie": "PRÜFUNGSNACHWEIS"
+          }
+        },
+        "p1_zustand_wiederhergestellt": {
+          "ok": true,
+          "lu": {
+            "id": "56c66b54-c850-4b36-a81d-f2f747765abe",
+            "name": "Prüfungsschein 375 HIB Hilfsbediener",
+            "voraussetzung": "⚙ Voraussetzung für 375 HIB",
+            "pflicht": false,
+            "pflichtText": "·",
+            "kategorie": "PRÜFUNGSNACHWEIS"
+          },
+          "sekunden": 4.1
+        },
+        "p1_formular_geschlossen": {
+          "abbrechen": {
+            "ok": true
+          },
+          "nochOffen": false
+        },
+        "vw_ma_gewaehlt": {
+          "ok": true,
+          "gewaehlt": "M02 Emre Kaya"
+        },
+        "semis_schein_offen": {
+          "titel": "📄 Prüfungsschein 100 SI Sicherungsposten",
+          "typName": "Prüfungsschein 100 SI Sicherungsposten",
+          "chips": [
+            "⚠ VORAUSSETZUNG · SI",
+            "GÜLTIG",
+            "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          ],
+          "voraussetzung": "⚠ VORAUSSETZUNG · SI",
+          "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00",
+          "status": "GÜLTIG",
+          "ausgestellt": "15.01.26",
+          "bis": "31.12.27",
+          "notiz": "",
+          "zeilen": [
+            "📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27",
+            "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig"
+          ],
+          "text": "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG · SI GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig"
+        },
+        "semis_offen_wie": "trouvé déjà là, valable et contrôlé : rien n'est reposé",
+        "semis_schein_gesperrt": {
+          "titel": "📄 Prüfungsschein 375 HIB Hilfsbediener",
+          "typName": "Prüfungsschein 375 HIB Hilfsbediener",
+          "chips": [
+            "⚠ VORAUSSETZUNG · HIB",
+            "GÜLTIG",
+            "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00"
+          ],
+          "voraussetzung": "⚠ VORAUSSETZUNG · HIB",
+          "pruefung": "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00",
+          "status": "GÜLTIG",
+          "ausgestellt": "15.01.26",
+          "bis": "31.12.27",
+          "notiz": "VT10 Probe: Schein zur Prüfung gesperrt",
+          "zeilen": [
+            "📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27",
+            "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00 ✓ geprüft? unklar"
+          ],
+          "text": "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG · HIB GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00 ✓ geprüft? unklar 🔎 VT10 Probe: Schein zur Prüfung gesperrt"
+        },
+        "semis_gesperrt_wie": "exemplaire déjà marqué par une passe précédente de cette recette (motif « VT10 Probe: Schein zur Prüfung gesperrt ») : repris au carnet, rien n'est refait",
+        "vw_spur_nach_semis": {
+          "erzeugt": [],
+          "markiert": [
+            {
+              "typName": "Prüfungsschein 375 HIB Hilfsbediener",
+              "ausgestellt": "15.01.26",
+              "bis": "31.12.27"
+            }
+          ]
+        },
+        "p2_funktions_lage": {
+          "da": true,
+          "karten": [
+            {
+              "titel": "🧩 100 SI",
+              "funktion": "100 SI",
+              "pastille": "GESPERRT",
+              "klasse": "kf-item rot",
+              "motiv": "Bahnarzt-Untersuchung (ungültig)"
+            },
+            {
+              "titel": "🧩 175 SA W",
+              "funktion": "175 SA W",
+              "pastille": "GESPERRT",
+              "klasse": "kf-item rot",
+              "motiv": "Bahnarzt-Untersuchung (ungültig)"
+            },
+            {
+              "titel": "🧩 250 BE",
+              "funktion": "250 BE",
+              "pastille": "GESPERRT",
+              "klasse": "kf-item rot",
+              "motiv": "Bahnarzt-Untersuchung (ungültig)"
+            },
+            {
+              "titel": "🧩 350 HBÜP",
+              "funktion": "350 HBÜP",
+              "pastille": "GESPERRT",
+              "klasse": "kf-item rot",
+              "motiv": "Bahnarzt-Untersuchung (ungültig)"
+            },
+            {
+              "titel": "🧩 375 HIB",
+              "funktion": "375 HIB",
+              "pastille": "GESPERRT",
+              "klasse": "kf-item rot",
+              "motiv": "Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB"
+            }
+          ]
+        },
+        "p2_karte_offen": {
+          "titel": "🧩 100 SI",
+          "funktion": "100 SI",
+          "pastille": "GESPERRT",
+          "klasse": "kf-item rot",
+          "motiv": "Bahnarzt-Untersuchung (ungültig)"
+        },
+        "p2_karte_gesperrt": {
+          "titel": "🧩 375 HIB",
+          "funktion": "375 HIB",
+          "pastille": "GESPERRT",
+          "klasse": "kf-item rot",
+          "motiv": "Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB"
+        },
+        "p2_motiv_soll": {
+          "soll": "Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB",
+          "grundform": "ungueltig",
+          "bis": "31.12.27",
+          "sigles": [
+            "HIB"
+          ]
+        },
+        "p2_dokumente": [
+          {
+            "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+            "voraussetzung": "⚠ VORAUSSETZUNG",
+            "status": "GÜLTIG",
+            "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          },
+          {
+            "typName": "Bahnarzt-Untersuchung",
+            "voraussetzung": "⚠ VORAUSSETZUNG",
+            "status": "GÜLTIG",
+            "pruefung": "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00"
+          },
+          {
+            "typName": "Prüfungsschein",
+            "voraussetzung": "",
+            "status": "GÜLTIG",
+            "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          },
+          {
+            "typName": "Prüfungsschein 100 SI Sicherungsposten",
+            "voraussetzung": "⚠ VORAUSSETZUNG · SI",
+            "status": "GÜLTIG",
+            "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          },
+          {
+            "typName": "Prüfungsschein 150 SA Sakra",
+            "voraussetzung": "⚠ VORAUSSETZUNG · SA, SA W",
+            "status": "GÜLTIG",
+            "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          },
+          {
+            "typName": "Prüfungsschein 250 BE Bahnerder",
+            "voraussetzung": "⚠ VORAUSSETZUNG · BE",
+            "status": "GÜLTIG",
+            "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          },
+          {
+            "typName": "Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten",
+            "voraussetzung": "⚠ VORAUSSETZUNG · HBÜP",
+            "status": "GÜLTIG",
+            "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          },
+          {
+            "typName": "Prüfungsschein 375 HIB Hilfsbediener",
+            "voraussetzung": "⚠ VORAUSSETZUNG · HIB",
+            "status": "GÜLTIG",
+            "pruefung": "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00"
+          },
+          {
+            "typName": "Psychologische Untersuchung",
+            "voraussetzung": "⚠ VORAUSSETZUNG",
+            "status": "GÜLTIG",
+            "pruefung": "✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00"
+          }
+        ],
+        "p3_radar": {
+          "da": true,
+          "titel": "WER IST NICHT PLANBAR (1)",
+          "eintraege": [
+            {
+              "name": "M02 Emre Kaya",
+              "pastille": "GESPERRT",
+              "motiv": "Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB"
+            }
+          ]
+        },
+        "p3_matrix": {
+          "da": true,
+          "gefunden": true,
+          "pastille": "GESPERRT",
+          "zeile": "👤 M02 Emre Kaya GESPERRT ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 — ✓ 31.12.27 — — — ✓ 31.12.27 ✓ 31.12.27 — —"
+        },
+        "p6_altes_formular": {
+          "war_offen": false
+        },
+        "p6_typ_neu": {
+          "ok": true,
+          "text": "＋ Typ"
+        },
+        "p6_formular": {
+          "offen": false
+        },
+        "p6_abbrechen": {
+          "ok": false,
+          "grund": "aucun formulaire de type n'est ouvert"
+        },
+        "p5_pflicht_karte_vorher": {
+          "titel": "🔒 Bahnarzt-Untersuchung",
+          "typName": "Bahnarzt-Untersuchung",
+          "chips": [
+            "⚠ VORAUSSETZUNG",
+            "GÜLTIG",
+            "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00"
+          ],
+          "voraussetzung": "⚠ VORAUSSETZUNG",
+          "pruefung": "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00",
+          "status": "GÜLTIG",
+          "ausgestellt": "15.01.26",
+          "bis": "31.12.27",
+          "notiz": "VT10-PSF Gegenprobe Pruefungsschein pro Funktion — wird sofort zurueckgenommen",
+          "zeilen": [
+            "📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27",
+            "⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00 ✓ geprüft? unklar"
+          ],
+          "text": "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ⚠ UNGÜLTIG · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 08.10.2026, 09:00 ✓ geprüft? unklar 🔎 VT10-PSF Gegenprobe Pruefungsschein pro Funktion — wird sofort zurueckgenommen 🔒 Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert)."
+        },
+        "p5_klick_ungueltig": {
+          "ok": false,
+          "grund": "le bouton « ungueltig » n'est pas offert sur cette carte (déjà dans cet état ?)",
+          "angeboten": [
+            "🗑",
+            "✓ geprüft",
+            "? unklar"
+          ]
+        },
+        "vw_aufraeum_plan": {
+          "spur": {
+            "erzeugt": [],
+            "markiert": [
+              {
+                "typName": "Prüfungsschein 375 HIB Hilfsbediener",
+                "ausgestellt": "15.01.26",
+                "bis": "31.12.27"
+              }
+            ]
+          },
+          "loeschen": [],
+          "zurueck": [
+            {
+              "typName": "Prüfungsschein 375 HIB Hilfsbediener",
+              "ausgestellt": "15.01.26",
+              "bis": "31.12.27"
+            },
+            {
+              "typName": "Bahnarzt-Untersuchung",
+              "ausgestellt": "15.01.26",
+              "bis": "31.12.27",
+              "warum": "marquée par une passe précédente de la recette (note « VT10 Probe »)"
+            }
+          ],
+          "gelassen": []
+        },
+        "vw_aufgeraeumt": [
+          {
+            "typName": "Prüfungsschein 375 HIB Hilfsbediener",
+            "ausgestellt": "15.01.26",
+            "bis": "31.12.27",
+            "was": "rendre",
+            "ok": true,
+            "sekunden": 1.8
+          },
+          {
+            "typName": "Bahnarzt-Untersuchung",
+            "ausgestellt": "15.01.26",
+            "bis": "31.12.27",
+            "warum": "marquée par une passe précédente de la recette (note « VT10 Probe »)",
+            "was": "rendre",
+            "ok": true,
+            "sekunden": 4.9
+          }
+        ],
+        "vw_nach_aufraeumen": {
+          "vorher": 9,
+          "nachher": 9,
+          "sollte_bleiben": 9,
+          "verschwunden": []
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.6,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-verwaltung",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:16:38.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

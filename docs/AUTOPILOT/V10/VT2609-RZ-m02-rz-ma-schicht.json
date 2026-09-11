@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:32:46.090Z",
+  "joue_le": "2026-09-11T18:39:20.208Z",
   "rapport": "VT2609-RZ-m02-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,26 +17,31 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|1 · Bestätigung : clic posé"
+          "phrase": "2026-10-01|mitarbeiter|1 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|1 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ onaylandı »)"
+          "phrase": "2026-10-01|mitarbeiter|1 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ onaylandı »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|1 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-01|mitarbeiter|1 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|1 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 yolda\",\"on\":false},{\"texte\":\"🟢 sitede\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+          "phrase": "2026-10-01|mitarbeiter|1 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 yolda\",\"on\":false},{\"texte\":\"🟢 sitede\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|1 · Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 08:00-15:40 · Ausgleich  : PASS"
+          "phrase": "2026-10-01|mitarbeiter|1 · M02 confirme sa Schicht (B05 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "ecran_mitarbeiter": {
           "ok": true
         },
@@ -44,16 +49,15 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-07|einsatzleiter|1": {
+        "geste:2026-10-01|mitarbeiter|1": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-15:40",
-              "bst_pill": "· beklemede",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ onaylandı",
               "bst_boutons": [
-                "✓ Onayla",
                 "✕ Reddet"
               ],
               "anw_boutons": [
@@ -74,7 +78,7 @@
             "apres_bestaetigung": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-15:40",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ onaylandı",
               "bst_boutons": [
                 "✕ Reddet"
@@ -97,7 +101,7 @@
             "apres_checkin": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-15:40",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ onaylandı",
               "bst_boutons": [
                 "✕ Reddet"
@@ -120,7 +124,7 @@
             "apres_feierabend": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-15:40",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ onaylandı",
               "bst_boutons": [
                 "✕ Reddet"
@@ -143,7 +147,7 @@
             "clics": {
               "bestaetigen": {
                 "ok": true,
-                "texte": "✓ Onayla"
+                "texte": "déjà bestätigt (rejeu)"
               },
               "unterwegs": {
                 "ok": true,
@@ -160,10 +164,14 @@
             }
           },
           "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -196,7 +204,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:17:33.000Z",
+    "echeance": "2026-09-11T19:39:22.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -215,12 +223,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

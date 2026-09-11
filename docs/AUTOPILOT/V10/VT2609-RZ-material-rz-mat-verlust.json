@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:47:25.737Z",
+  "joue_le": "2026-09-11T18:24:23.699Z",
   "rapport": "VT2609-RZ-material-rz-mat-verlust.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-mat-verlust",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-mat-verlust",
       "origine": "VT2609 · famille mat-verlust (Drehbuch, profil material) — déclarer le Verlust d'un article sorti et non revenu",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -17,7 +17,7 @@
         },
         {
           "ok": true,
-          "phrase": "compte à profil unique : aucune bascule « Profil wechseln », rien à assurer"
+          "phrase": "Administrator actif"
         },
         {
           "ok": true,
@@ -29,38 +29,36 @@
         },
         {
           "ok": true,
-          "phrase": "2026-09-30|material|0 · Verlust : 4 × VT2609 Funkgerät sur VT2609-B04 Saarbrücken, porteur M13 : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "2026-09-30|material|1 · Verlust : 1 × VT2609 Werkzeugkoffer sur VT2609-B06 Nürnberg, porteur M : FAIL — le Journal ne relit pas le Verlust posé (attendu ✖ Verlust 1 × VT2609 Werkzeugkoffer sur VT2609-B06 Nürnberg)"
+          "phrase": "2026-09-30|material|1 · Verlust : 1 × VT2609 Werkzeugkoffer sur VT2609-B06 Nürnberg, porteur M : PASS"
         }
       ],
       "mesures": {
-        "profil_einzig": true,
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "navi_wahl_planung_material_qr": {
           "wo": "gruppe",
           "imGruppe": 7,
-          "imMenu": 12
+          "imMenu": 13
         },
-        "journal:2026-09-30|material|0:gewartet_s": 4,
-        "geste:2026-09-30|material|0": {
+        "journal:2026-09-30|material|1:gewartet_s": 0.3,
+        "geste:2026-09-30|material|1": {
           "statut": "PASS",
-          "lu": "30.09.2026, 06:00 · ✖ Verlust · VT2609 Funkgerät · 4 · VT2609-B04 Saarbrücken · M13 Piotr Zieliński · verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Funkgerät · VT2609-B04 Saarbrücken · porteur M13 Piotr Zieliński) erfasst von p-rolle-material@josan-test.invalid · ✎ Menge 🗑",
+          "lu": "30.09.2026, 06:00 · ✖ Verlust · VT2609 Werkzeugkoffer · 1 · VT2609-B06 Nürnberg · M14 Stefan Huber · verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Werkzeugkoffer · VT2609-B06 Nürnberg · porteur M14 Stefan Huber) erfasst von p-rolle-material@josan-test.invalid · ✎ Menge 🗑",
           "grund": ""
         },
-        "journal:2026-09-30|material|1:gewartet_s": 15.3,
-        "geste:2026-09-30|material|1": {
-          "statut": "FAIL",
-          "lu": "table lue en 15.3 s, aucune ligne Verlust VT2609 Werkzeugkoffer/VT2609-B06 Nürnberg",
-          "grund": "le Journal ne relit pas le Verlust posé (attendu ✖ Verlust 1 × VT2609 Werkzeugkoffer sur VT2609-B06 Nürnberg)"
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2.6,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material",
@@ -69,7 +67,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -90,7 +88,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T11:56:34.000Z",
+    "echeance": "2026-09-11T18:27:46.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -109,12 +107,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

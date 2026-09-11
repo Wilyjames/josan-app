@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:42:28.489Z",
+  "joue_le": "2026-09-11T18:21:24.076Z",
   "rapport": "VT2609-RZ-m05-rz-ma-chat-kollege.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05 --filtre rz-ma-chat-kollege",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,18 +9,18 @@
     {
       "nom": "rz-ma-chat-kollege",
       "origine": "VT2609 · famille chat-team, pas 2 (Drehbuch, profil mNN — le coéquipier) — relit le message de groupe et y répond, relit le message privé, la pièce jointe et le retrait, chacun sous SA propre session Chrome",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
           "phrase": "session Mitarbeiter (collègue) sur l'onglet Chat"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-30|mitarbeiter|21 · M05 Lukas Brandt relit, dans SA session, le message de groupe de M04 Oliver Grant (« [VT2609 2026-09-30|mitarbeiter|21] … »)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-30|mitarbeiter|21 · la réponse du collègue se relit dans le fil de groupe"
         },
         {
@@ -28,38 +28,58 @@
           "phrase": "2026-09-30|mitarbeiter|21 · le fil privé ouvert par M04 Oliver Grant apparaît chez le collègue (pastilles vues : [\"MO M04 ✉\",\"MK M07 ✉\"])"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-30|mitarbeiter|21 · le collègue relit le premier message privé (« relu par lui »)"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-30|mitarbeiter|21 · le collègue relit la pièce jointe dans le fil privé"
         },
         {
-          "ok": false,
+          "ok": true,
           "phrase": "2026-09-30|mitarbeiter|21 · le collègue relit « Gelöscht » sur le message retiré par l'homme — le retrait n'est pas qu'une vue locale chez l'auteur"
         },
         {
-          "ok": false,
-          "phrase": "2026-09-30|mitarbeiter|21 · M04 écrit au chat d'équipe (B07 06:00-18:00) avec M05 : message de gro : FAIL — groupe lu=false reponse_postee=false reponse_relue=false ; prive ouvert=true initial_lu=false annexe_visible=false retrait_lu=false"
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|21 · M04 écrit au chat d'équipe (B07 06:00-18:00) avec M05 : message de gro : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "chat_kollege_depart": {
           "ok": true
         },
-        "geste:2026-09-30|mitarbeiter|21:groupe_lu": null,
+        "geste:2026-09-30|mitarbeiter|21:groupe_lu": {
+          "mine": false,
+          "texte": "[VT2609 2026-09-30|mitarbeiter|21] Bonjour equipe, Schicht VT2609-B07 Kaiserslautern 06:00-18:00. Merci de confirmer.",
+          "geloescht": false,
+          "aPieceJointe": false
+        },
         "geste:2026-09-30|mitarbeiter|21:pastilles_vues_par_collegue": [
           "MO M04 ✉",
           "MK M07 ✉"
         ],
         "geste:2026-09-30|mitarbeiter|21": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "groupe": {
-              "luGroupe": null,
-              "posteReponse": false,
-              "luReponse": false
+              "luGroupe": {
+                "mine": false,
+                "texte": "[VT2609 2026-09-30|mitarbeiter|21] Bonjour equipe, Schicht VT2609-B07 Kaiserslautern 06:00-18:00. Merci de confirmer.",
+                "geloescht": false,
+                "aPieceJointe": false
+              },
+              "posteReponse": true,
+              "luReponse": {
+                "mine": true,
+                "texte": "[VT2609 2026-09-30|mitarbeiter|21] Bien recu, a tout a l'heure.",
+                "geloescht": false,
+                "aPieceJointe": false
+              }
             },
             "prive": {
               "pills": [
@@ -67,15 +87,26 @@
                 "MK M07 ✉"
               ],
               "cible": "MO M04 ✉",
-              "luInitial": null,
-              "annexeVisible": false
+              "luInitial": {
+                "mine": false,
+                "texte": "[VT2609 2026-09-30|mitarbeiter|21] Message prive : on se retrouve au meme point ?",
+                "geloescht": false,
+                "aPieceJointe": false
+              },
+              "annexeVisible": true,
+              "luRetrait": {
+                "mine": false,
+                "texte": "Gelöscht",
+                "geloescht": true,
+                "aPieceJointe": false
+              }
             }
           },
-          "grund": "groupe lu=false reponse_postee=false reponse_relue=false ; prive ouvert=true initial_lu=false annexe_visible=false retrait_lu=false"
+          "grund": ""
         }
       },
       "console_erreurs": [],
-      "ladungen": 1,
+      "ladungen": 2,
       "console_absorbiert": [
         {
           "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
@@ -84,15 +115,11 @@
         {
           "zeile": "[realtime] chat:b_28-09-04-10-26_b21 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
           "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        },
-        {
-          "zeile": "[realtime] chat:d_b_28-09-04-10-26_b21_m04-oliver-grant__m05-lukas-brandt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have perm @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
         }
       ]
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05",
@@ -101,7 +128,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 3.1,
+    "sekunden": 0.4,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -122,7 +149,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T12:08:34.000Z",
+    "echeance": "2026-09-11T18:45:49.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -141,12 +168,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

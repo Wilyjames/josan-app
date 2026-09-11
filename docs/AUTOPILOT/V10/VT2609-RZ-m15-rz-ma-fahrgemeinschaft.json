@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T13:57:56.006Z",
+  "joue_le": "2026-09-11T19:00:10.469Z",
   "rapport": "VT2609-RZ-m15-rz-ma-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15 --filtre rz-ma-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,25 +17,30 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-04|fahrgemeinschaft|3 · Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606)  : PASS"
+          "phrase": "2026-10-01|fahrgemeinschaft|4 · Fahrgemeinschaft VT2609-B06 Nürnberg · 13:00 · Fahrer M07 (AB-VT 2608) : PASS"
         }
       ],
       "mesures": {
-        "geste:2026-10-04|fahrgemeinschaft|3": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "geste:2026-10-01|fahrgemeinschaft|4": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
-              "titel": "🚗 VT2609-B06 Nürnberg · 2026-10-04",
+              "titel": "🚗 VT2609-B06 Nürnberg · 2026-10-01",
               "chip": {
                 "klasse": "kf-chip blau",
                 "text": "SEN KATILIYORSUN"
               },
               "fakten": [
-                "🕓 Kalkış: 05:42",
+                "🕓 Kalkış: 12:42",
                 "📍 Buluşma noktası: Sammelplatz VT2609 Nürnberg",
-                "🚙 N-VT 2606",
-                "👤 Sürücü: M14 Stefan Huber"
+                "🚙 AB-VT 2608",
+                "👤 Sürücü: M07 Kamil Nowak"
               ],
               "knoepfe": [
                 {
@@ -55,7 +60,7 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B06 Nürnberg · 2026-10-04 SEN KATILIYORSUN 🕓 Kalkış: 05:42 📍 Buluşma noktası: Sammelplatz VT2609 Nürnberg 🚙 N-VT 2606 👤 Sürücü: M14 Stefan Huber ✓ Geliyorum ⚠ Sorun bildir ✗ Katılamıyorum"
+              "texte": "🚗 VT2609-B06 Nürnberg · 2026-10-01 SEN KATILIYORSUN 🕓 Kalkış: 12:42 📍 Buluşma noktası: Sammelplatz VT2609 Nürnberg 🚙 AB-VT 2608 👤 Sürücü: M07 Kamil Nowak ✓ Geliyorum ⚠ Sorun bildir ✗ Katılamıyorum"
             },
             "treffpunkt_gelesen": true,
             "clic": {
@@ -68,16 +73,16 @@
             },
             "apres": {
               "gefunden": true,
-              "titel": "🚗 VT2609-B06 Nürnberg · 2026-10-04",
+              "titel": "🚗 VT2609-B06 Nürnberg · 2026-10-01",
               "chip": {
                 "klasse": "kf-chip rot",
                 "text": "SORUN"
               },
               "fakten": [
-                "🕓 Kalkış: 05:42",
+                "🕓 Kalkış: 12:42",
                 "📍 Buluşma noktası: Sammelplatz VT2609 Nürnberg",
-                "🚙 N-VT 2606",
-                "👤 Sürücü: M14 Stefan Huber"
+                "🚙 AB-VT 2608",
+                "👤 Sürücü: M07 Kamil Nowak"
               ],
               "knoepfe": [
                 {
@@ -92,9 +97,9 @@
                 }
               ],
               "privatadressen": [],
-              "texte": "🚗 VT2609-B06 Nürnberg · 2026-10-04 SORUN 🕓 Kalkış: 05:42 📍 Buluşma noktası: Sammelplatz VT2609 Nürnberg 🚙 N-VT 2606 👤 Sürücü: M14 Stefan Huber ⚠ Sorun bildir ✗ Katılamıyorum"
+              "texte": "🚗 VT2609-B06 Nürnberg · 2026-10-01 SORUN 🕓 Kalkış: 12:42 📍 Buluşma noktası: Sammelplatz VT2609 Nürnberg 🚙 AB-VT 2608 👤 Sürücü: M07 Kamil Nowak ⚠ Sorun bildir ✗ Katılamıyorum"
             },
-            "dauer_s": 5,
+            "dauer_s": 8,
             "neu_geladen": false
           },
           "grund": ""
@@ -105,7 +110,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -117,7 +122,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 4,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -138,7 +143,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T14:13:07.000Z",
+    "echeance": "2026-09-11T19:47:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -157,12 +162,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,0 +1,82 @@
+{
+  "joue_le": "2026-09-11T15:54:41.278Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lnb",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-03T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lnb",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-03|lnb|0 · Fin de l'Abschnitt 2 : 7 LN — abgelehnt, deuxième refus, reopen, Sakra : BLOCKED — un ou plusieurs des quatre volets n'a pas pu être posé et relu — abgelehnt : BLOCKED · deuxième refus : BLOCKED · reopen : FAIL · Sakra : PASS (voir « lu »)"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-03|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "abgelehnt": {
+              "statut": "BLOCKED",
+              "grund": "aucune carte « eingereicht » dans la semaine du 2026-10-03"
+            },
+            "deuxieme_refus": {
+              "statut": "BLOCKED",
+              "grund": "dépend d'« abgelehnt », lui-même bloqué"
+            },
+            "pre_reopen": {
+              "statut": "PASS",
+              "lu": "Sa 03.10.26 🛠 VT2609-B02 Mannheim ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes Team: M09 Mehmet Yıldız ↩ Entscheidung zurücknehmen ⛓ Baustelle entfallen — entkoppeln € RE setzen ",
+              "grund": "",
+              "ecritures_en_vol_apres_le_clic": 0,
+              "attente_des_ecritures": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "kasten_uhrzeit": "06:00-18:00",
+              "avant_le_geste": "Sa 03.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes Team: ",
+              "sans_rechargement": "Sa 03.10.26 🛠 VT2609-B02 Mannheim ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes",
+              "toasts": []
+            },
+            "reopen": {
+              "statut": "FAIL",
+              "lu": "Sa 03.10.26 🛠 VT2609-B02 Mannheim ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes Team: M09 Mehmet Yıldız ↩ Entscheidung zurücknehmen ⛓ Baustelle entfallen — entkoppeln € RE setzen ",
+              "grund": "après « Zurücknehmen » avec motif, l'attente des écritures et un rechargement complet, la carte relit encore « Akzeptiert »",
+              "ecritures_en_vol_apres_le_clic": 0,
+              "attente_des_ecritures": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "kasten_uhrzeit": "06:00-18:00",
+              "avant_le_geste": "Sa 03.10.26 🛠 VT2609-B02 Mannheim ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes",
+              "sans_rechargement": "Sa 03.10.26 🛠 VT2609-B02 Mannheim ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes",
+              "toasts": [
+                "Dieser LN ist nicht akzeptiert"
+              ]
+            },
+            "sakra": {
+              "statut": "PASS",
+              "lu": "Nachricht gesendet an ganze Team (kein Sakra): M08 Léa Martin, M10 Tobias Reim, M11 Sarah Collins",
+              "grund": "",
+              "bouton": "Team anschreiben",
+              "toasts": [
+                "Nachricht gesendet an ganze Team (kein Sakra): M08 Léa Martin, M10 Tobias Reim, M11 Sarah Collins"
+              ]
+            }
+          },
+          "grund": "un ou plusieurs des quatre volets n'a pas pu être posé et relu — abgelehnt : BLOCKED · deuxième refus : BLOCKED · reopen : FAIL · Sakra : PASS (voir « lu »)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

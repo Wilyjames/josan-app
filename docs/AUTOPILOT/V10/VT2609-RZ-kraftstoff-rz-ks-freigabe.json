@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:06:17.588Z",
+  "joue_le": "2026-09-11T19:15:23.769Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-ks-freigabe.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-ks-freigabe",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,60 +21,37 @@
         },
         {
           "ok": false,
-          "phrase": "2026-10-05|kraftstoff|0 · Anfrage nr 12 libérée : 500 € : BLOCKED — aucune carte « M11 Sarah Collins · VT2609-B03 Karlsruhe » du 05.10.26 / 05/10/26 dans l'onglet Anfragen (3 carte(s) de cet homme sur ce chantier, 31 au total) — l'Anfrage nr 12 n'a pas été déposée, ou une autre carte du même homme a déjà pris sa place"
-        },
-        {
-          "ok": true,
-          "phrase": "2026-10-05|kraftstoff|1 · Anfrage nr 27 libérée : 300 € : PASS"
+          "phrase": "2026-10-05|kraftstoff|0 · Anfrage nr 12 libérée : 500 € : BLOCKED — aucune carte « M11 Sarah Collins · VT2609-B03 Karlsruhe » du 05.10.26 / 05/10/26 dans l'onglet Anfragen (3 carte(s) de cet homme sur ce chantier, 32 au total) — l'Anfrage nr 12 n'a pas été déposée, ou une autre carte du même homme a déjà pris sa place"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "navi_wahl_planung_kraftstoff": {
           "wo": "gruppe",
           "imGruppe": 6,
-          "imMenu": 22
+          "imMenu": 23
         },
         "geste:2026-10-05|kraftstoff|0": {
           "statut": "BLOCKED",
           "lu": {
             "idx": -1,
             "texte": null,
-            "total": 31,
+            "total": 32,
             "anzahl": 3,
             "amTag": 0,
             "offen": false,
             "andererTag": false,
             "offene": 2
           },
-          "grund": "aucune carte « M11 Sarah Collins · VT2609-B03 Karlsruhe » du 05.10.26 / 05/10/26 dans l'onglet Anfragen (3 carte(s) de cet homme sur ce chantier, 31 au total) — l'Anfrage nr 12 n'a pas été déposée, ou une autre carte du même homme a déjà pris sa place"
-        },
-        "geste:2026-10-05|kraftstoff|1:anderer_tag": {
-          "erwartet": "05.10.26",
-          "karte": "28.09.26",
-          "texte": "M07 Kamil Nowak EINGEREICHT 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28.09.26 · 06:00-18:05 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und zurück 🚗 Auto"
-        },
-        "geste:2026-10-05|kraftstoff|1:carte_apres": {
-          "texte": "M07 Kamil Nowak ANGENOMMEN 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28.09.26 · 06:00-18:05 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und zurück 🚗 Auto · AB-VT 2608 · Pritsche Aschaffenburg ≈ 607,6 km VORSCHLAG 97,22 € FREIGEGEBEN 300,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
-          "formOffen": false,
-          "offen": false,
-          "toasts": [
-            "✓ Angenommen — 300,00 €"
-          ],
-          "dauer_s": 21.5,
-          "neu_geladen_s": []
-        },
-        "geste:2026-10-05|kraftstoff|1": {
-          "statut": "PASS",
-          "lu": {
-            "carte": "M07 Kamil Nowak ANGENOMMEN 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28.09.26 · 06:00-18:05 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und zurück 🚗 Auto · AB-VT 2608 · Pritsche Aschaffenburg ≈ 607,6 km VORSCHLAG 97,22 € FREIGEGEBEN 300,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
-            "montant_freigegeben": "300,00 €",
-            "identifiant_ecran": "Mitarbeiter=M07 Kamil Nowak · Baustelle=VT2609-B07 Kaiserslautern"
-          },
-          "grund": ""
+          "grund": "aucune carte « M11 Sarah Collins · VT2609-B03 Karlsruhe » du 05.10.26 / 05/10/26 dans l'onglet Anfragen (3 carte(s) de cet homme sur ce chantier, 32 au total) — l'Anfrage nr 12 n'a pas été déposée, ou une autre carte du même homme a déjà pris sa place"
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "ROUGE",
@@ -86,7 +63,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -107,7 +84,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T14:23:10.000Z",
+    "echeance": "2026-09-11T20:09:19.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -126,12 +103,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

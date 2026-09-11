@@ -1,0 +1,129 @@
+{
+  "joue_le": "2026-09-11T16:05:18.127Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-statistiker-umlage",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-01T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-umlage",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Statistiker connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|statistiker|11 · Umlage du Statistiker saisie en aufteilen a quatre decimales ; les sep : BLOCKED — l'écran ne rend pas : aucune part d'Umlage ne se relit avec QUATRE décimales à l'écran ; l'inventaire par catégorie (KostenInventar) ne rend aucune ligne"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:2026-10-01|statistiker|11": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sektionen": [
+              "EIGENE KOSTEN ERFASSEN",
+              "EIGENE KOSTEN (12)",
+              "KOSTEN AUS DEN ABTEILUNGEN (42)"
+            ],
+            "eigene_kosten_n": 12,
+            "umlagen": [
+              "💶 Steuern (Umlage) 200,00 € Steuern & Versicherung (Kfz) 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.025% · VT2609-B02 Mannheim 18.885% · VT2609-B03 Karlsruhe 12.935% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.795% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten",
+              "💶 PSA & Kleidung (Umlage) 250,00 € PSA & Kleidung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.024% · VT2609-B02 Mannheim 18.884% · VT2609-B03 Karlsruhe 12.936% · VT2609-B04 Saarbrücken 10.764% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.792% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten Lösch",
+              "💶 Verpflegung (Umlage) 150,00 € Verpflegung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.02% · VT2609-B02 Mannheim 18.8867% · VT2609-B03 Karlsruhe 12.9333% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.7933% · VT2609-B07 Kaiserslautern 9.9867% ✏ Bearbeiten Löschen",
+              "💶 Ausbildung (Umlage) 200,00 € Ausbildung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.025% · VT2609-B02 Mannheim 18.885% · VT2609-B03 Karlsruhe 12.935% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.795% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten Löschen",
+              "💶 Leasing (Umlage) 300,00 € Leasing (Fahrzeuge) 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.0233% · VT2609-B02 Mannheim 18.8833% · VT2609-B03 Karlsruhe 12.9367% · VT2609-B04 Saarbrücken 10.7633% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.7933% · VT2609-B07 Kaiserslautern 9.9801% ✏ Bearbeiten ",
+              "💶 Material (Umlage) 150,00 € Material 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.02% · VT2609-B02 Mannheim 18.8867% · VT2609-B03 Karlsruhe 12.9333% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.7933% · VT2609-B07 Kaiserslautern 9.9867% ✏ Bearbeiten Löschen",
+              "💶 Verwaltung (Umlage) 250,00 € Verwaltung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.024% · VT2609-B02 Mannheim 18.884% · VT2609-B03 Karlsruhe 12.936% · VT2609-B04 Saarbrücken 10.764% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.792% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten Löschen",
+              "💶 Sonstiges (Umlage) 300,00 € Sonstiges 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.02% · VT2609-B02 Mannheim 18.8767% · VT2609-B03 Karlsruhe 12.9367% · VT2609-B04 Saarbrücken 10.7633% · VT2609-B05 Darmstadt 18.61% · VT2609-B06 Nürnberg 14.79% · VT2609-B07 Kaiserslautern 10.0033% ✏ Bearbeiten Löschen"
+            ],
+            "teile_gesamt": 0,
+            "teile_vier_dezimalen": 0,
+            "beispiel_vier_dezimalen": [],
+            "verteilung_optionen": [
+              "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+              "📊 Pauschal auf alle Baustellen (nach Umsatz)",
+              "🔢 Pauschal auf alle Baustellen (nach Schichten)",
+              "🟰 Pauschal auf alle Baustellen (gleichmäßig)",
+              "🎯 Direkt auf EINE Baustelle (A-Nr. oder Name)",
+              "✂ Auf mehrere Baustellen verteilen (%)",
+              "∅ Nicht umlegen (Gemeinkosten, keine Baustelle)"
+            ],
+            "verteilung_index": 5,
+            "modi_fehlend_im_formular": [],
+            "inventar": [],
+            "inventar_zeilen": 0,
+            "inventar_alle_sieben": false,
+            "form_aufteilen": {
+              "ok": true,
+              "gewaehlt": "✂ Auf mehrere Baustellen verteilen (%)"
+            },
+            "aufteilung_zeilen": 2,
+            "aufteilung_pose": [
+              {
+                "baustelle": {
+                  "ok": true,
+                  "gewaehlt": "VT2609-B01 Frankfurt"
+                },
+                "prozent": {
+                  "ok": true,
+                  "gelesen": "33.3333"
+                }
+              },
+              {
+                "baustelle": {
+                  "ok": true,
+                  "gewaehlt": "VT2609-B02 Mannheim"
+                },
+                "prozent": {
+                  "ok": true,
+                  "gelesen": "66.6667"
+                }
+              }
+            ],
+            "summe_chip": [
+              "✓ Summe: 100 %"
+            ],
+            "form_zurueckgesetzt": true,
+            "knoepfe": [
+              "STEUERUNG",
+              "Monat & Statistik",
+              "Kosten & Erlöse",
+              "STATISTIK",
+              "Rentabilität je Baustelle",
+              "Kosten-Zuordnung",
+              "Kostenmodell",
+              "Defizit-Analyse",
+              "PLANUNG",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "KOMMUNIKATION",
+              "Mitteilungen",
+              "MEINE AUFGABEN",
+              "Meine Aufgaben",
+              "PROJEKTMANAGEMENT",
+              "Projekte & Nachträge",
+              "PROTOKOLL",
+              "Dokumentation",
+              "TEAM",
+              "Mein Konto"
+            ],
+            "eigene_kosten_sektion": "📋 EIGENE KOSTEN (12) 💶 Fremdleistung Technik B04 2400,00 € Fremdleistung 📅 05.10.26 🎯 VT2609-B04 Saarbrücken ✏ Bearbeiten Löschen 💶 Fremdleistung Technik B03 1100,00 € Fremdleistung 📅 05.10.26 🎯 VT2609-B03 Karlsruhe ✏ Bearbeiten Löschen 💶 Fremdleistung Technik B06 500,00 € Fremdleistung 📅 05.10.26 🎯 VT2609-B06 Nürnberg ✏ Bearbeiten Löschen 💶 Fremdleistung Technik B01 480,00 € Fremdleistung 📅 05.10.26 🎯 VT2609-B01 Frankfurt ✏ Bearbeiten Löschen 💶 Steuern (Umlage) 200,00 € Steuern & Versicherung (Kfz) 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.025% · VT2609-B02 Mannheim 18.885% · VT2609"
+          },
+          "grund": "l'écran ne rend pas : aucune part d'Umlage ne se relit avec QUATRE décimales à l'écran ; l'inventaire par catégorie (KostenInventar) ne rend aucune ligne"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

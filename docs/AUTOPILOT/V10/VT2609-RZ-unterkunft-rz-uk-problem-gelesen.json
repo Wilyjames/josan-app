@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:56:19.948Z",
+  "joue_le": "2026-09-11T18:37:49.192Z",
   "rapport": "VT2609-RZ-unterkunft-rz-uk-problem-gelesen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-problem-gelesen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,32 +9,36 @@
     {
       "nom": "rz-uk-problem-gelesen",
       "origine": "VT2609 · famille unterkunft, 30.09 (4/4 : Problem Mitarbeiter) — NotificationBell.jsx, repository.js#unterkunftProblemMelden",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
           "phrase": "session connectée"
         },
         {
-          "ok": false,
-          "phrase": "2026-09-30|unterkunft|0 · Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeite : BLOCKED — bouton .nbell absent — la cloche ne se rend pas sur cet écran"
+          "ok": true,
+          "phrase": "2026-09-30|unterkunft|0 · Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeite : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "geste:2026-09-30|unterkunft|0": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "ok": false,
-            "grund": "bouton .nbell absent — la cloche ne se rend pas sur cet écran"
+            "notification": "Unterkunft-Problem: VT2609-U04 Nürnberg M07 Kamil Nowak: Heizung fällt seit heute Nacht aus, bitte prüfen. (VT2609-UK-PROBLEM-TEST) 12 Std. Öffnen ⏰ Erinnerung ⏰ 24 h"
           },
-          "grund": "bouton .nbell absent — la cloche ne se rend pas sur cet écran"
+          "grund": ""
         }
       },
       "console_erreurs": [],
-      "ladungen": 2
+      "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
@@ -43,7 +47,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -64,7 +68,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T12:53:23.000Z",
+    "echeance": "2026-09-11T19:30:15.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -83,12 +87,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

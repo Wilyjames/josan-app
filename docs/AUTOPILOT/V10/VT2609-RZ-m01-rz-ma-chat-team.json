@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T12:15:30.405Z",
+  "joue_le": "2026-09-11T18:47:40.592Z",
   "rapport": "VT2609-RZ-m01-rz-ma-chat-team.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-ma-chat-team",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-ma-chat-team",
       "origine": "VT2609 · famille chat-team, pas 1 (Drehbuch, profil mNN) — l'homme écrit au chat de groupe et en privé, joint une pièce, édite et supprime sous 30 min, se voit refuser au-delà",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -48,26 +48,35 @@
           "phrase": "2026-10-01|mitarbeiter|17 · le message chrono offre encore ✎ juste après l'envoi"
         },
         {
-          "ok": true,
+          "ok": false,
           "phrase": "2026-10-01|mitarbeiter|17 · après rechargement et 35 minutes simulées, ✎/🗑 ont disparu de la bulle chrono (refus lu pendant la tentative : « aucun — voir apres30 »)"
         },
         {
-          "ok": true,
-          "phrase": "2026-10-01|mitarbeiter|17 · M01 écrit au chat d'équipe (B05 13:00-19:00) avec M02 : message de gro : PASS"
+          "ok": false,
+          "phrase": "2026-10-01|mitarbeiter|17 · M01 écrit au chat d'équipe (B05 13:00-19:00) avec M02 : message de gro : FAIL — groupe envoyé=true relu=true ; prive ouvert=true envoyé=true relu=true ; piece_jointe envoyee=false relue=true visible=true ; edition conclu=true relu=true bearbeite=true ; suppression ok=true relue=true"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "chat_team_depart": {
           "ok": true
         },
         "geste:2026-10-01|mitarbeiter|17:cartes": [
-          "VT2609-B05 Darmstadt AKTIV 01.10. · 13:00-19:00 DO · 13:00-19:00 ME M02",
+          "VT2609-B05 Darmstadt AKTIV 1 01.10. · 13:00-19:00 DO · 13:00-19:00 ME M02",
+          "VT2609-B05 Darmstadt AKTIV 03.10. · 06:00-18:00 SA · 06:00-18:00 ME M02",
+          "VT2609-B05 Darmstadt AKTIV 04.10. · 06:00-18:00 SO · 06:00-18:00 ME M02",
+          "VT2609-B01 Frankfurt AKTIV 06.10. · 08:00-19:46 DI · 08:00-19:46 Nur du auf dieser Baustelle.",
+          "VT2609-B05 Darmstadt AKTIV 07.10. · 08:00-12:58 MI · 08:00-12:58 Nur du auf dieser Baustelle.",
           "VT2609-B05 Darmstadt ARCHIVIERT 29.09. · 13:00-19:00 DI · 13:00-19:00 Nur du auf dieser Baustelle.",
-          "VT2609-B01 Frankfurt ARCHIVIERT 28.09. · 06:00-18:00 MO · 06:00-18:00 MC M03 ML M05",
+          "VT2609-B01 Frankfurt ARCHIVIERT 1 28.09. · 06:00-18:00 MO · 06:00-18:00 MC M03 ML M05",
           "VT2609-B01 Frankfurt ARCHIVIERT 27.09. · 06:00-18:00 SO · 06:00-18:00 MC M03 MO M04",
           "VT2609-B05 Darmstadt ARCHIVIERT 26.09. · 06:00-18:16 SA · 06:00-18:16 Nur du auf dieser Baustelle.",
           "VT2609-B01 Frankfurt ARCHIVIERT 25.09. · 06:00-18:12 FR · 06:00-18:12 Nur du auf dieser Baustelle.",
-          "VT2609-B05 Darmstadt ARCHIVIERT 24.09. · 06:00-18:00 DO · 06:00-18:00 ME M02"
+          "VT2609-B05 Darmstadt ARCHIVIERT 1 24.09. · 06:00-18:00 DO · 06:00-18:00 ME M02"
         ],
         "geste:2026-10-01|mitarbeiter|17:titre_groupe": "VT2609-B05 Darmstadt",
         "geste:2026-10-01|mitarbeiter|17:pastilles_equipe": [
@@ -106,15 +115,15 @@
           "apres30": {
             "mine": true,
             "texte": "[VT2609 2026-10-01|mitarbeiter|17] Message chrono pour la regle des 30 minutes.",
-            "editer": false,
-            "supprimer": false,
+            "editer": true,
+            "supprimer": true,
             "bearbeite": false,
             "geloescht": false,
             "aPieceJointe": false
           }
         },
         "geste:2026-10-01|mitarbeiter|17": {
-          "statut": "PASS",
+          "statut": "FAIL",
           "lu": {
             "groupe": {
               "titreGroupe": "VT2609-B05 Darmstadt",
@@ -134,7 +143,7 @@
               "posteInitial": true,
               "luInitial": {
                 "mine": true,
-                "texte": "[VT2609 2026-10-01|mitarbeiter|17] Message prive : on se retrouve au meme point ?",
+                "texte": "[VT2609 2026-10-01|mitarbeiter|17] Message chrono pour la regle des 30 minutes.",
                 "editer": true,
                 "supprimer": true,
                 "bearbeite": false,
@@ -191,30 +200,26 @@
             "refus_30min": {
               "refusTexte": null,
               "refusTimeout": false,
-              "boutonsDisparus": true,
+              "boutonsDisparus": false,
               "apres30": {
                 "mine": true,
                 "texte": "[VT2609 2026-10-01|mitarbeiter|17] Message chrono pour la regle des 30 minutes.",
-                "editer": false,
-                "supprimer": false,
+                "editer": true,
+                "supprimer": true,
                 "bearbeite": false,
                 "geloescht": false,
                 "aPieceJointe": false
               }
             }
           },
-          "grund": ""
+          "grund": "groupe envoyé=true relu=true ; prive ouvert=true envoyé=true relu=true ; piece_jointe envoyee=false relue=true visible=true ; edition conclu=true relu=true bearbeite=true ; suppression ok=true relue=true"
         }
       },
       "console_erreurs": [],
-      "ladungen": 3,
+      "ladungen": 4,
       "console_absorbiert": [
         {
           "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
-          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
-        },
-        {
-          "zeile": "[realtime] chat:b_28-09-04-10-26_b23 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
           "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
         },
         {
@@ -224,7 +229,7 @@
       ]
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
@@ -233,7 +238,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 3.2,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -242,7 +247,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "M · Guten Morgen, M01 👋 · M01 Jonas Weber"
+      "titel": "Wieder online · 2 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet. · 2 warten auf dein OK (die Sitzung war abgelaufen, als du sie eing"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -254,7 +259,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T13:06:50.000Z",
+    "echeance": "2026-09-11T19:38:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -273,12 +278,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

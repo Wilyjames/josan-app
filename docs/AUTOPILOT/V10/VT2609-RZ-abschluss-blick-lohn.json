@@ -1,0 +1,657 @@
+{
+  "joue_le": "2026-09-11T18:37:11.601Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-abschluss-blick",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:30:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-abschluss-blick",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "blick|lohn|0 · coup d oeil : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "blick:weg": {
+          "ok": true,
+          "mois": "September 2026"
+        },
+        "blick:abschluss": {
+          "da": true,
+          "titre": "MONATSABSCHLUSS — September 2026",
+          "chip": "59 OFFEN",
+          "geschlossen": false,
+          "boutons": [
+            "58 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "photo": null,
+          "wiederOeffnenAngeboten": false,
+          "verlaufZeile": null,
+          "texte": "📋 MONATSABSCHLUSS — September 2026 59 OFFEN Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt. ✓ Alle Stunden bestätigt in Ordnung ✓ Ist-Zeiten entschieden in Ordnung ✓ Tankbelege eingereicht in Ordnung • Leistungsnachweise vollständig 58 offen → Ohne LN kann die Baustelle ni"
+        },
+        "blick:sektionen": [
+          "PRÜFASSISTENT · 2026-09",
+          "LOHN-MONAT — AUTOMATISCH",
+          "MONATSABSCHLUSS — September 2026"
+        ],
+        "blick:segmente": [
+          "Lohn-Monat",
+          "Mitarbeiter-Verlauf",
+          "Nachweis",
+          "Büro",
+          "Abzüge",
+          "Klärung",
+          "Konditionen"
+        ],
+        "blick:buero": {
+          "da": true,
+          "chipGeschlossen": false,
+          "karteGeschlossen": false,
+          "karteErfassen": true,
+          "boutons": [
+            "⬇ DATEV (Büro)",
+            "Speichern",
+            "Erfassen",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "✓ Alle Einträge des Monats validieren",
+            "🔒 Monat schließen"
+          ],
+          "zeilen": [
+            {
+              "tds": [
+                "2026-10-01",
+                "M01 Jonas Weber",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M02 Emre Kaya",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M04 Oliver Grant",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M05 Lukas Brandt",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M06 Andrei Popescu",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M08 Léa Martin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M10 Tobias Reim",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M07 Kamil Nowak",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M11 Sarah Collins",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M12 Ioana Dumitru",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M13 Piotr Zieliński",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-01",
+                "M15 Burak Şahin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-02",
+                "M09 Mehmet Yıldız",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-05",
+                "M03 Camille Perrin",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            },
+            {
+              "tds": [
+                "2026-10-06",
+                "M14 Stefan Huber",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            }
+          ],
+          "summe": null,
+          "texte": "🏢 BÜRO-STUNDEN · Oktober 2026 ⬇ DATEV (Büro) Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge. ⚙ Büro-Konditionen — Fixgehalt & Soll-Stunden MITARBEITER — Mitarbeiter — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliv"
+        },
+        "blick:abzuege": {
+          "da": true,
+          "zeilen": []
+        },
+        "blick:nachweis": {
+          "selects": [
+            {
+              "klasse": "inp w-text",
+              "optionen": [
+                "=— Mitarbeiter wählen —",
+                "M01 Jonas Weber=M01 Jonas Weber",
+                "M02 Emre Kaya=M02 Emre Kaya",
+                "M03 Camille Perrin=M03 Camille Perrin",
+                "M04 Oliver Grant=M04 Oliver Grant",
+                "M05 Lukas Brandt=M05 Lukas Brandt"
+              ]
+            },
+            {
+              "klasse": "inp",
+              "optionen": [
+                "2026-10=Oktober 2026",
+                "2026-09=September 2026"
+              ]
+            }
+          ],
+          "anw": [],
+          "pdf": []
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 5,
+          "imMenu": 20
+        },
+        "blick:durchfuehrung_nav": {
+          "ok": true,
+          "aktiv": "Durchführung",
+          "gewollt": "Durchführung"
+        },
+        "blick:praesenz": [
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              },
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              },
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          }
+        ],
+        "navi_wahl_planung_wochenbilanz": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 20
+        },
+        "blick:wochenbilanz_nav": {
+          "ok": true,
+          "aktiv": "Wochenbilanz",
+          "gewollt": "Wochenbilanz"
+        },
+        "blick:wochenbilanz": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 3 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 3 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Mona",
+        "geste:blick|lohn|0": {
+          "statut": "PASS",
+          "lu": {
+            "gelesen": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

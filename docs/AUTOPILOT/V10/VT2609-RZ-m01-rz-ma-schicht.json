@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:32:33.169Z",
+  "joue_le": "2026-09-11T18:39:07.451Z",
   "rapport": "VT2609-RZ-m01-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,26 +17,31 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|0 · Bestätigung : clic posé"
+          "phrase": "2026-10-01|mitarbeiter|0 · Bestätigung déjà acquise avant ce geste"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|0 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
+          "phrase": "2026-10-01|mitarbeiter|0 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|0 · Check-in joué (unterwegs oui, vor Ort oui)"
+          "phrase": "2026-10-01|mitarbeiter|0 · Check-in joué (unterwegs oui, vor Ort oui)"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|0 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+          "phrase": "2026-10-01|mitarbeiter|0 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true},{\"texte\":\"🟢 anwesend\",\"on\":false},{\"texte\":\"🔴 abwesend\",\"on\":false}])"
         },
         {
           "ok": true,
-          "phrase": "2026-10-07|einsatzleiter|0 · Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 08:00-12:58 · Ausgleich  : PASS"
+          "phrase": "2026-10-01|mitarbeiter|0 · M01 confirme sa Schicht (B05 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "ecran_mitarbeiter": {
           "ok": true
         },
@@ -44,22 +49,21 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-07|einsatzleiter|0": {
+        "geste:2026-10-01|mitarbeiter|0": {
           "statut": "PASS",
           "lu": {
             "avant": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-12:58",
-              "bst_pill": "· offen",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
               "bst_boutons": [
-                "✓ Bestätigen",
                 "✕ Ablehnen"
               ],
               "anw_boutons": [
                 {
                   "texte": "🚗 unterwegs",
-                  "on": false
+                  "on": true
                 },
                 {
                   "texte": "🟢 vor Ort",
@@ -67,6 +71,14 @@
                 },
                 {
                   "texte": "🏁 feierabend",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
                   "on": false
                 }
               ]
@@ -74,7 +86,7 @@
             "apres_bestaetigung": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-12:58",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -82,7 +94,7 @@
               "anw_boutons": [
                 {
                   "texte": "🚗 unterwegs",
-                  "on": false
+                  "on": true
                 },
                 {
                   "texte": "🟢 vor Ort",
@@ -90,6 +102,14 @@
                 },
                 {
                   "texte": "🏁 feierabend",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
                   "on": false
                 }
               ]
@@ -97,7 +117,7 @@
             "apres_checkin": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-12:58",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -113,6 +133,14 @@
                 },
                 {
                   "texte": "🏁 feierabend",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
                   "on": false
                 }
               ]
@@ -120,7 +148,7 @@
             "apres_feierabend": {
               "gefunden": true,
               "baustelle_lu": "VT2609-B05 Darmstadt",
-              "horaire_lu": "08:00-12:58",
+              "horaire_lu": "13:00-19:00",
               "bst_pill": "✓ bestätigt",
               "bst_boutons": [
                 "✕ Ablehnen"
@@ -137,13 +165,21 @@
                 {
                   "texte": "🏁 feierabend",
                   "on": true
+                },
+                {
+                  "texte": "🟢 anwesend",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 abwesend",
+                  "on": false
                 }
               ]
             },
             "clics": {
               "bestaetigen": {
                 "ok": true,
-                "texte": "✓ Bestätigen"
+                "texte": "déjà bestätigt (rejeu)"
               },
               "unterwegs": {
                 "ok": true,
@@ -163,7 +199,7 @@
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -175,7 +211,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -184,7 +220,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
+      "titel": "Wieder online · 2 Änderungen warten — nichts geht verloren, sie werden automatisch gesendet. · 2 warten auf dein OK (die Sitzung war abgelaufen, als du sie eing"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -196,7 +232,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:14:59.000Z",
+    "echeance": "2026-09-11T19:38:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -215,12 +251,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

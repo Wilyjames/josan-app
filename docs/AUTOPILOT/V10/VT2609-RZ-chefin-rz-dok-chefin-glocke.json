@@ -1,0 +1,620 @@
+{
+  "joue_le": "2026-09-11T17:35:31.322Z",
+  "rapport": "VT2609-RZ-chefin-rz-dok-chefin-glocke.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-chefin --filtre rz-dok-chefin-glocke",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-chefin-glocke",
+      "origine": "Wortlaut n°189 (11.09.2026) · preuve 7 (la cloche et sa pièce) + la moitié Verlauf de la preuve 9",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche `button.nbell` est dans la barre du haut"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau `.nbell-panel` est monté"
+        },
+        {
+          "ok": true,
+          "phrase": "l'avis nomme l'Abteilung ET la période : « Dokumentation Lohnbuchhaltung — 24.09.2026 »"
+        },
+        {
+          "ok": true,
+          "phrase": "l'avis porte un bouton de pièce jointe (lu : [\"📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf\",\"Öffnen\",\"⏰ Erinnerung\",\"⏰ 24 h\"] ; « Anhang nicht mehr im Speicher » dirait un binaire perdu : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de la pièce porte le trombone (lu : « 📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton porte le NOM du fichier, pas un « Anhang » générique (lu : « 📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de la pièce se clique (et lui seul : la carte, elle, naviguerait)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu de la maison (DateiVorschau) s'ouvre sur la pièce"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu porte le nom du fichier annoncé par la cloche : « Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf » (lu : « Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF se monte dans l'aperçu (iframe alimenté par le blob de la data-URL)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu se referme"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « PROTOKOLL › Verlauf (wer hat was getan) » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "le champ de recherche du Verlauf reçoit « postfach » (il cherche dans le CODE de l'acte, VerlaufView l.192)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'acte « Postfach heruntergeladen » porte le rôle « Fuhrpark » (lu : [\"👤 Fuhrpark-Manager · Fuhrpark\",\"👤 P Rolle Lnbp-rolle-lnb@josan-test.invalid · LN-Management\",\"👤 P Rolle Lnbp-rolle-lnb@josan-test.invalid · LN-Management\"])"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "GESCHÄFTSFÜHRUNG",
+            "KOORDINATION",
+            "STEUERUNG",
+            "STATISTIK",
+            "PLANUNG 29",
+            "KOMMUNIKATION 11",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PERSONAL & KOSTEN",
+            "VERWALTUNG",
+            "PROJEKTMANAGEMENT",
+            "PROTOKOLL",
+            "TEAM",
+            "MITARBEITER-ANSICHT ›"
+          ],
+          "eintraege": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung",
+            "Cockpit",
+            "Monat & Statistik",
+            "Kosten & Erlöse",
+            "Rentabilität je Baustelle",
+            "Kosten-Zuordnung",
+            "Kostenmodell",
+            "Defizit-Analyse",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 5",
+            "Material",
+            "Material-QR",
+            "Leistungsnachweise 24",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 9",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse"
+          ]
+        },
+        "glocke": {
+          "da": true,
+          "badge": "69"
+        },
+        "glocke_panel": {
+          "leer": false,
+          "eintraege": [
+            {
+              "index": 0,
+              "titel": "Dokumentation Lohnbuchhaltung — 24.09.2026",
+              "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum 24.09.2026 gesendet.",
+              "anhaenge": [
+                "📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 1,
+              "titel": "Dokumentation Lohnbuchhaltung — 24.09.2026",
+              "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum 24.09.2026 gesendet.",
+              "anhaenge": [
+                "📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+                "Öffnen",
+                "↩ Entscheidung ändern"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 2,
+              "titel": "Rechnung einer Baustelle zugeordnet",
+              "text": "Rechnung RE-VT2609-9005 · 21000,00 € · VT2609-B05 Darmstadt — LN-Management",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 3,
+              "titel": "Rechnung einer Baustelle zugeordnet",
+              "text": "Rechnung RE-VT2609-9003-N1 · 2600,00 € · VT2609-B03 Karlsruhe — LN-Management",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 4,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "text": "M07 Kamil Nowak — Vorschlag 97,22 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 5,
+              "titel": "Kraftstoff-Freigabe: 500,00 €",
+              "text": "M15 Burak Şahin — Vorschlag 0,00 € → freigegeben 500,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 6,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "text": "M10 Tobias Reim — Vorschlag 0,00 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 7,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "text": "M12 Ioana Dumitru — Vorschlag 0,00 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 8,
+              "titel": "Kraftstoff-Freigabe: 250,00 €",
+              "text": "M07 Kamil Nowak — Vorschlag 0,00 € → freigegeben 250,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 9,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "text": "M04 Oliver Grant — Vorschlag 37,09 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 10,
+              "titel": "Kraftstoff-Freigabe: 350,00 €",
+              "text": "M06 Andrei Popescu — Vorschlag 0,00 € → freigegeben 350,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 11,
+              "titel": "Kraftstoff-Freigabe: 400,00 €",
+              "text": "M08 Léa Martin — Vorschlag 0,00 € → freigegeben 400,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 12,
+              "titel": "Kraftstoff-Freigabe: 250,00 €",
+              "text": "M05 Lukas Brandt — Vorschlag — → freigegeben 250,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 13,
+              "titel": "Kraftstoff-Freigabe: 335,00 €",
+              "text": "M11 Sarah Collins — Vorschlag 0,00 € → freigegeben 335,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 14,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "text": "M03 Camille Perrin — Vorschlag 0,00 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 15,
+              "titel": "Kraftstoff-Freigabe: 400,00 €",
+              "text": "M14 Stefan Huber — Vorschlag 0,00 € → freigegeben 400,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 16,
+              "titel": "Kraftstoff-Freigabe: 350,00 €",
+              "text": "M13 Piotr Zieliński — Vorschlag 0,00 € → freigegeben 350,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 17,
+              "titel": "Kraftstoff-Freigabe: 225,00 €",
+              "text": "M05 Lukas Brandt — Vorschlag 31,99 € → freigegeben 225,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 18,
+              "titel": "Kraftstoff-Freigabe: 400,00 €",
+              "text": "M09 Mehmet Yıldız — Vorschlag 0,00 € → freigegeben 400,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 19,
+              "titel": "Kraftstoff-Freigabe: 350,00 €",
+              "text": "M13 Piotr Zieliński — Vorschlag 0,00 € → freigegeben 350,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 20,
+              "titel": "Kraftstoff-Freigabe: 500,00 €",
+              "text": "M14 Stefan Huber — Vorschlag 0,00 € → freigegeben 500,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 21,
+              "titel": "Kraftstoff-Freigabe: 200,00 €",
+              "text": "M01 Jonas Weber — Vorschlag 0,00 € → freigegeben 200,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            }
+          ]
+        },
+        "karte_dokumentation": {
+          "index": 0,
+          "titel": "Dokumentation Lohnbuchhaltung — 24.09.2026",
+          "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum 24.09.2026 gesendet.",
+          "anhaenge": [
+            "📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+            "Öffnen",
+            "⏰ Erinnerung",
+            "⏰ 24 h"
+          ],
+          "fehlend": []
+        },
+        "anhang_beschriftung": "📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+        "datei_vorschau": {
+          "titel": "Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+          "titleAttribut": "Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+          "iframe": true,
+          "lädt": false,
+          "knoepfe": [
+            "⬇ Herunterladen",
+            "×"
+          ]
+        },
+        "pdf_im_iframe": true,
+        "vorschau_geschlossen": true,
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 61
+        },
+        "navigation_verlauf": {
+          "ok": true,
+          "aktiv": "Verlauf (wer hat was getan)",
+          "gewollt": "Verlauf (wer hat was getan)"
+        },
+        "verlauf_postfach": [
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• dokumentation",
+            "aktion": "Postfach heruntergeladen",
+            "wer": "👤 Fuhrpark-Manager · Fuhrpark",
+            "bezug": "fahrzeug|AB-VT 2608 Pritsche Aschaffenburg"
+          },
+          {
+            "zeit": "08.10.2026, 09:04",
+            "domaene": "• dokumentation",
+            "aktion": "Postfach heruntergeladen",
+            "wer": "👤 P Rolle Lnbp-rolle-lnb@josan-test.invalid · LN-Management",
+            "bezug": "baustelle|VT2609-B01 Frankfurt"
+          },
+          {
+            "zeit": "02.10.2026, 18:00",
+            "domaene": "⛽ Kraftstoff",
+            "aktion": "Tankbeleg direkt angelegt",
+            "wer": "👤 P Rolle Kraftstoffp-rolle-kraftstoff@josan-test.invalid · Kraftstoff",
+            "bezug": "quelle: postfach · note: VT2609-F4 Tankbeleg direkt (geste libre 02.10) · von: 2026-09-24 · bis: 2026-09-24 · wer: Kraftstoff · #61006548"
+          },
+          {
+            "zeit": "02.10.2026, 18:00",
+            "domaene": "⛽ Kraftstoff",
+            "aktion": "Tankbeleg direkt angelegt",
+            "wer": "👤 P Rolle Kraftstoffp-rolle-kraftstoff@josan-test.invalid · Kraftstoff",
+            "bezug": "quelle: postfach · note: VT2609-F4 Tankbeleg direkt (geste libre 02.10) · von: 2026-09-24 · bis: 2026-09-24 · wer: Kraftstoff · #5faee6a2"
+          },
+          {
+            "zeit": "02.10.2026, 18:00",
+            "domaene": "⛽ Kraftstoff",
+            "aktion": "Tankbeleg direkt angelegt",
+            "wer": "👤 P Rolle Kraftstoffp-rolle-kraftstoff@josan-test.invalid · Kraftstoff",
+            "bezug": "quelle: postfach · note: VT2609-F4 Tankbeleg direkt (geste libre 02.10) · von: 2026-09-24 · bis: 2026-09-24 · wer: Kraftstoff · #c32d02f6"
+          },
+          {
+            "zeit": "08.10.2026, 09:09",
+            "domaene": "• dokumentation",
+            "aktion": "Postfach heruntergeladen",
+            "wer": "👤 P Rolle Lnbp-rolle-lnb@josan-test.invalid · LN-Management",
+            "bezug": "baustelle|VT2609-B01 Frankfurt"
+          }
+        ],
+        "verlauf_postfach_treffer": [
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• dokumentation",
+            "aktion": "Postfach heruntergeladen",
+            "wer": "👤 Fuhrpark-Manager · Fuhrpark",
+            "bezug": "fahrzeug|AB-VT 2608 Pritsche Aschaffenburg"
+          },
+          {
+            "zeit": "08.10.2026, 09:04",
+            "domaene": "• dokumentation",
+            "aktion": "Postfach heruntergeladen",
+            "wer": "👤 P Rolle Lnbp-rolle-lnb@josan-test.invalid · LN-Management",
+            "bezug": "baustelle|VT2609-B01 Frankfurt"
+          },
+          {
+            "zeit": "08.10.2026, 09:09",
+            "domaene": "• dokumentation",
+            "aktion": "Postfach heruntergeladen",
+            "wer": "👤 P Rolle Lnbp-rolle-lnb@josan-test.invalid · LN-Management",
+            "bezug": "baustelle|VT2609-B01 Frankfurt"
+          }
+        ],
+        "verlauf_postfach_fuhrpark": [
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• dokumentation",
+            "aktion": "Postfach heruntergeladen",
+            "wer": "👤 Fuhrpark-Manager · Fuhrpark",
+            "bezug": "fahrzeug|AB-VT 2608 Pritsche Aschaffenburg"
+          }
+        ],
+        "verlauf_domaene_angezeigt": [
+          "• dokumentation",
+          "• dokumentation",
+          "• dokumentation"
+        ],
+        "verlauf_dokumentation": [
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• dokumentation",
+            "aktion": "Dokumentation gesendet",
+            "wer": "👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung",
+            "bezug": "lohn|tag|2026-09-24"
+          },
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• notifications",
+            "aktion": "Mitteilung gesendet",
+            "wer": "👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung",
+            "bezug": "nx-1791442824534-g8ti4w"
+          },
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• dokumentation",
+            "aktion": "Dokumentation erstellt",
+            "wer": "👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung",
+            "bezug": "lohn|tag|2026-09-24"
+          },
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• dokumentation",
+            "aktion": "Dokumentation erstellt",
+            "wer": "👤 P Rolle Kraftstoffp-rolle-kraftstoff@josan-test.invalid · Kraftstoff",
+            "bezug": "kraftstoff|jahr|2026"
+          },
+          {
+            "zeit": "08.10.2026, 09:00",
+            "domaene": "• dokumentation",
+            "aktion": "Dokumentation erstellt",
+            "wer": "👤 P Rolle Einsatzleiterp-rolle-einsatzleiter@josan-test.invalid · Einsatzleitung",
+            "bezug": "einsatzleitung|tag|2026-09-24"
+          }
+        ],
+        "verlauf_dokumentation_aktionen": [
+          "Dokumentation gesendet",
+          "Mitteilung gesendet",
+          "Dokumentation erstellt"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:35:36.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 2,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

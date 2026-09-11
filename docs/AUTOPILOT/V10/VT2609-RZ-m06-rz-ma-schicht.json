@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:33:39.131Z",
+  "joue_le": "2026-09-11T19:56:16.185Z",
   "rapport": "VT2609-RZ-m06-rz-ma-schicht.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06 --filtre rz-ma-schicht",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,18 +9,39 @@
     {
       "nom": "rz-ma-schicht",
       "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
           "phrase": "écran Mitarbeiter atteint"
         },
         {
-          "ok": false,
-          "phrase": "2026-10-07|einsatzleiter|5 · Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 08:00-14:54 · Ausgleich  : BLOCKED — la Schicht VT2609-B02 Mannheim 08:00-14:54 de M06 Andrei Popescu n'apparaît pas encore sur son écran (cartes vues : []) — dépend de la voie 1 (rz-el-schicht)"
+          "ok": true,
+          "phrase": "2026-10-01|mitarbeiter|5 · Bestätigung déjà acquise avant ce geste"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-01|mitarbeiter|5 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmat »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-01|mitarbeiter|5 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-01|mitarbeiter|5 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 pe drum\",\"on\":false},{\"texte\":\"🟢 pe site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-01|mitarbeiter|5 · M06 confirme sa Schicht (B02 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
         }
       ],
       "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "ecran_mitarbeiter": {
           "ok": true
         },
@@ -28,20 +49,128 @@
         "erst_login_ferme": {
           "present": false
         },
-        "geste:2026-10-07|einsatzleiter|5": {
-          "statut": "BLOCKED",
+        "geste:2026-10-01|mitarbeiter|5": {
+          "statut": "PASS",
           "lu": {
-            "gefunden": false,
-            "cartes_vues": []
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": true
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": true
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "déjà bestätigt (rejeu)"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 pe drum"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 pe site"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
           },
-          "grund": "la Schicht VT2609-B02 Mannheim 08:00-14:54 de M06 Andrei Popescu n'apparaît pas encore sur son écran (cartes vues : []) — dépend de la voie 1 (rz-el-schicht)"
+          "grund": ""
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06",
@@ -50,7 +179,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 3.1,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -71,7 +200,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:18:27.000Z",
+    "echeance": "2026-09-11T20:56:17.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -90,12 +219,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

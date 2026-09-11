@@ -1,0 +1,47 @@
+{
+  "joue_le": "2026-09-11T16:39:20.263Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m09",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|mitarbeiter|18#tausch-m09 · Tausch (M09) : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18#tausch-m09": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "ok": true,
+              "texte": "28.09.26 · VT2609-B04 Saarbrücken · 06:00"
+            },
+            "kollege": {
+              "ok": true,
+              "texte": "M12 Ioana Dumitru"
+            },
+            "apres": [
+              "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR Tausch VT2609 29.09 — Familientermin, Kollege übernimmt",
+              "🔄 Vardiya değişimi TALEP EDİLDİ Tausch VT2609 — Arzttermin am Nachmittag, Kollege übernimmt"
+            ],
+            "ligne": "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR Tausch VT2609 29.09 — Familientermin, Kollege übernimmt",
+            "ecran": null
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

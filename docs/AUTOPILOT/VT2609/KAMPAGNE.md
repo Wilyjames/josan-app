@@ -129,3 +129,36 @@ Preuves d'écran sur ce build, toutes vertes : Prüfungsschein (registre des onz
 Les gestes libres : quatre agents, 89 inscriptions au registre, dont les renouvellements des documents de M06 (30.09) et M12 (04.10) décidés au §7.20. Deux gestes restent pour la fin : le Monatsabschluss de septembre (2026-10-04|lohn|0, à jouer quand septembre est complet) et le droit kraftstoff retiré en session vivante (2026-09-29|gf|5, deux navigateurs, seul sur le pool).
 
 La passe des rouges (`lauf2-rouges.sh`, séquentielle, dans l'ordre des dépendances) a démarré à 19 h 08 sur C8sNuizA ; l'oracle et le bilan la concluent.
+
+### 9.3 La passe des rouges, le Monatsabschluss et la fin de la campagne (11.09, 19 h 08 à 22 h 25)
+
+La passe des rouges a rejoué, jour après jour et dans l'ordre des dépendances, tout ce qui n'était pas vert au registre, sur le build C8sNuizA. Elle a fini à 21 h 26 : l'oracle est passé de 87,1 % à 95,9 % (490 assertions sur 511), le bilan de 831 à 962 PASS. Deux gestes libres réservés ont ensuite été joués, puis les faux rouges rejoués une dernière fois. Compte final, à 22 h 20 : 1 008 pas, 970 PASS, 11 FAIL, 20 BLOCKED, 7 sans verdict ; oracle 491 sur 511 (96,1 %) ; 89 gestes libres inscrits, 34 PASS, 38 BLOCKED, 1 FAIL, 15 non joués (des lignes « FREI » de la voie mitarbeiter). Le nombre de défauts consignés est de 79 (BEFUNDE.jsonl).
+
+| Jour | joués | PASS | FAIL | BLOCKED | reste | libres |
+|---|---|---|---|---|---|---|
+| 24.09 | 92 | 88 | 0 | 2 | 1 | 6 |
+| 25.09 | 95 | 92 | 0 | 3 | 0 | 4 |
+| 26.09 | 83 | 78 | 2 | 3 | 0 | 3 |
+| 27.09 | 69 | 66 | 0 | 2 | 1 | 2 |
+| 28.09 | 77 | 69 | 3 | 3 | 0 | 5 |
+| 29.09 | 55 | 53 | 0 | 1 | 0 | 8 |
+| 30.09 | 70 | 65 | 3 | 1 | 0 | 11 |
+| 01.10 | 113 | 111 | 2 | 0 | 4 | 3 |
+| 02.10 | 42 | 42 | 0 | 0 | 0 | 10 |
+| 03.10 | 72 | 71 | 1 | 0 | 1 | 3 |
+| 04.10 | 64 | 63 | 0 | 1 | 0 | 5 |
+| 05.10 | 38 | 37 | 0 | 1 | 0 | 6 |
+| 06.10 | 61 | 60 | 0 | 1 | 0 | 5 |
+| 07.10 | 77 | 75 | 0 | 2 | 0 | 5 |
+
+**Le Monatsabschluss de septembre (2026-10-04|lohn|0) est PASS**, joué en six lancements et quatre passages entre 21 h 36 et 21 h 53 (REZEPTE §7.23). Fermer : le Lohn-Monat (« 59 offen », bouton « Trotzdem schließen », mot SCHLIESSEN, photo « 15 Mitarbeiter, 824:29 h, Brutto 51 302,34 €, Auszahlung 51 042,34 € ») puis le Büro-Monat (même mot). Les sept corrections tentées, toutes refusées ou sans porte : Büro (carte et boutons disparus), Lohnabzug (M13, 50 €, « Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen »), Ist (Präsenz-Kontrolle du 28.09, la boîte « Korrektur in einem abgeschlossenen Monat », puis « dieses Profil darf eine abgeschlossene Schicht nicht ändern »), Statistik Kosten (position de paie datée du 30.09, « dieser Betrag ist bezahlt und bleibt stehen »), Rechnung Zeitraum (RE-VT2609-9007, même refus, ligne restée « Vorschlag (auto) »), Unterkunft (« Zahlung löschen nicht mehr möglich »), Fuhrpark (par absence d'objet : aucun protocole de septembre, seule porte que la clôture verrouille). Le sol, lu avant et après les tentatives : aucune entrée de journal qui prétende un changement, aucune cloche hors l'échéancier que la recette Unterkunft fabrique pour elle-même. Rouvrir avec motif (les deux mois), retirer la Lohn-Freigabe de M01 avec motif, corriger ses Büro-Stunden du 29.09 (4 h à 4,5 h, motif, revalidées), redonner la Freigabe, Nachweis PDF, DATEV (Lohn-Monat et Büro), Wochenbilanz, refermer les deux mois. Septembre 2026 est clos sur le staging ; le geste Unterkunft du 06.10 (verrou du mois) est passé vert dans la foulée.
+
+Trois choses apprises en le jouant. Le segment Büro a sa propre barre des mois (un champ type month, pas la barre du Lohn-Monat). La porte de correction des Büro-Stunden préfère « oder Std. » aux heures von/bis, et une Büro-Stunde ne se corrige pas sous une Lohn-Freigabe (« erst Freigabe zurücknehmen (mit Grund) ») : c'est la maison qui a raison, la recette l'a appris. Et un vrai défaut, petit : le Kostenmodell peignait le refus de la clôture dans un toast neutre, de la couleur d'un succès ; cinq catch de StatistikBereich.jsx passent maintenant « err », avec le banc n437, dans le build final.
+
+Un incident d'instrument est consigné (BEFUNDE, instrument) : les deuxième et troisième passages ont rejoué les deux portes du Statistiker pendant que septembre était rouvert, une position d'essai est née deux fois (remise à la corbeille par la recette) et le Leistungszeitraum de RE-VT2609-9007 a été accepté deux fois, annulé deux fois avec motif. Rien ne change au centime (le Zeitraum accepté était celui de la proposition), deux positions « VT2609 Sperrprobe Lohn 09 » restent au Papierkorb Statistik.
+
+**Le droit retiré en session vivante (2026-09-29|gf|5) est PASS** : sous la Geschäftsführung, la case Kraftstoff de la matrice retirée puis restaurée ; sous le Kraftstoff, sur un autre navigateur du pool et sans rechargement, « ✓ Annehmen » présent, disparu, revenu (témoins : les deux Anfragen « eingereicht » de M11).
+
+Ce qui reste rouge, et pourquoi. Le chat de groupe (9 FAIL, 2 BLOCKED) : l'app fragmente le fil par bloc et par jour, le coéquipier d'un autre bloc manque, la lecture côté Einsatzleiter ne rend pas « groupe lu » (défaut B consigné, non corrigé). Les chaînes Kraftstoff (Beleg nr 5, 9, 14, 3, 12 ; retenues M03, M05, M11, M13) : les Anfragen nr 9 et 13 dont le cahier et le monde ne disent pas le même montant, nr 12 de M11 jamais libérée, le Beleg nr 5 posé sur la mauvaise Anfrage, et la retenue de M13 qui existe en double (une confirmée, une proposée en trop par un rejeu). Les six Fahrgemeinschaften de B06 et B02 (le refus de M15 met l'équipage en « Problem », défaut C ; l'équipage B02 de M06 jamais créé). Un constat de Durchführung du 28.09 (page gelée), une reprise d'Auszug (ligne non relue), et sept pas sans verdict (recettes gelées). Côté oracle, vingt assertions : les mêmes chaînes Kraftstoff (Belege 25 sur 27, retenues 5 sur 6, Kfz de B02 et B03), la paie de M06 et M15 (le sol de l'oracle paie des jours de Krankmeldung sans AU que l'app, par règle, ne paie pas : 355,20 € et 691,20 €, ce qui fait aussi la Summe DATEV), et une lecture de l'oracle sur le toast DATEV (« Ersetzt die Datei vom 02.10.26 » est un fichier produit, pas une erreur).
+
+Ce qui suit : les deux registres de la Diagnose régénérés, le commit, le déploiement du staging, la migration et le déploiement de la production sur le même build, le Gate Sweep à l'écran en dernier.

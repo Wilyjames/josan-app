@@ -1,0 +1,237 @@
+{
+  "joue_le": "2026-09-11T15:25:42.023Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-einsatzleiter",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-einsatzleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Einsatzleitung vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|21 · Le plan des trois Leistungsabschnitte est relu à l'écran (Kasten, heur : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-27|einsatzleiter|15 · Dimanche (SZ) : Reminder de Bestätigung, stellvertretend pour une Schi : BLOCKED — toutes les Schichten du dimanche 27.09 sont déjà bestätigt (0 ligne « wartend » dans le Board) — ni Reminder ni confirmation stellvertretend n'ont de cible réelle ce jour-là"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|einsatzleiter|18 · Planungsassistent dans le monde perturbé (M02 Krank, M03 UP, M06 bloqu : BLOCKED — seuls 5/6 perturbés se lisent gesperrt/nicht verfügbar sur le 01.10 (M02, M03, M06, M07, M09) ; les autres (M10) apparaissent « B » (Büro) ce jour-là dans le sol du monde, pas en incapacité de planification — le texte du Drehbuch semble regrouper des perturbations de plusieurs jours sous cette seule ligne du 01.10, ce que je ne force pas. Vérifiés en revanche : la nuit de M03/M14 (2 Kasten trouvés) et l'Ersatzplanung (posée et relue)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-03|einsatzleiter|16 · Feiertag (FZ) : douze hommes au travail, Durchführung, nicht durchgefü : BLOCKED — REZEPTE §7.10 : la prose demande un Ausfall de M13 que le sol du monde REFUSE (il travaille le 03.10, 250 BE, 06:00-18:00). Le geste est donc joué en lecture seule : la journée du Feiertag se relit à l'écran, aucun Ausfall n'est posé. Le pupitre tranche sur la clause « Ausfall (M13, Klärung AH) » du Drehbuch."
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 31
+        },
+        "navi_wahl_kommunikation_best_tigungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 31
+        },
+        "geste:2026-09-24|einsatzleiter|21": {
+          "statut": "PASS",
+          "lu": {
+            "plan_kasten": "24 DO HEUTE",
+            "cartes_du_jour": 10,
+            "detail_ouvert": true,
+            "detail_uhrzeit": "06:00-18:00",
+            "chips_auto_material_vus": true,
+            "bestaetigungen_ecran_atteint": true,
+            "bouton_alle_erinnern": null
+          },
+          "grund": ""
+        },
+        "geste:2026-09-27|einsatzleiter|15:etat_avant": {
+          "attente": 0,
+          "lignes": [],
+          "alleErinnernTexte": null
+        },
+        "geste:2026-09-27|einsatzleiter|15": {
+          "statut": "BLOCKED",
+          "lu": {
+            "etat_avant": {
+              "attente": 0,
+              "lignes": [],
+              "alleErinnernTexte": null
+            },
+            "rappel": {
+              "fait": false,
+              "texte": null
+            },
+            "stellvertretend": null
+          },
+          "grund": "toutes les Schichten du dimanche 27.09 sont déjà bestätigt (0 ligne « wartend » dans le Board) — ni Reminder ni confirmation stellvertretend n'ont de cible réelle ce jour-là"
+        },
+        "geste:2026-10-01|einsatzleiter|18": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cartes_du_jour": 8,
+            "essais_kasten": 6,
+            "detailVus": [
+              {
+                "code": "M02",
+                "pastille": "M02 Emre Kaya SCHON EINGEPLANT"
+              },
+              {
+                "code": "M03",
+                "pastille": "M03 Camille Perrin SCHON EINGEPLANT"
+              },
+              {
+                "code": "M06",
+                "pastille": "M06 Andrei Popescu PSYCHOLOGISCHE UNTERSUCHUNG (ABGELAUFEN · 30.09.26)"
+              },
+              {
+                "code": "M07",
+                "pastille": "M07 Kamil Nowak SCHON EINGEPLANT"
+              },
+              {
+                "code": "M09",
+                "pastille": "M09 Mehmet Yıldız IN SCHULUNG (SICHERHEITSUNTERWEISUNG (UP)) · 01.10.26"
+              },
+              {
+                "code": "M10",
+                "pastille": null
+              }
+            ],
+            "tousPills": [
+              "M06 Andrei Popescu PSYCHOLOGISCHE UNTERSUCHUNG (ABGELAUFEN · 30.09.26)",
+              "M09 Mehmet Yıldız IN SCHULUNG (SICHERHEITSUNTERWEISUNG (UP)) · 01.10.26",
+              "M01 Jonas Weber SCHON EINGEPLANT",
+              "M02 Emre Kaya SCHON EINGEPLANT",
+              "M03 Camille Perrin SCHON EINGEPLANT",
+              "M04 Oliver Grant SCHON EINGEPLANT",
+              "M05 Lukas Brandt SCHON EINGEPLANT",
+              "M07 Kamil Nowak SCHON EINGEPLANT"
+            ],
+            "nuit_m03_m14": [
+              {
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "22:00-06:00",
+                "team": [
+                  "M03 Camille Perrin"
+                ]
+              },
+              {
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "22:00-06:00",
+                "team": [
+                  "M14 Stefan Huber"
+                ]
+              }
+            ],
+            "ersatzplanung": {
+              "kasten": "VT2609-B05 Darmstadt",
+              "candidat": "M06 Andrei Popescu ⓘ 0:00 h/W 49:29 h/M 🪪 KEIN FÜHRERSCHEIN ⚠ KEIN AUTO ＋ einplanen",
+              "rouvertAssist": true,
+              "clique": true,
+              "lignes_avant": 2,
+              "lignes_apres": 3,
+              "derniere_ligne": {
+                "funktion": "",
+                "gemeldet": "M06 Andrei Popescu",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 16:30 H/W",
+                  "⚠ VT2609-B02 MANNHEIM"
+                ]
+              }
+            }
+          },
+          "grund": "seuls 5/6 perturbés se lisent gesperrt/nicht verfügbar sur le 01.10 (M02, M03, M06, M07, M09) ; les autres (M10) apparaissent « B » (Büro) ce jour-là dans le sol du monde, pas en incapacité de planification — le texte du Drehbuch semble regrouper des perturbations de plusieurs jours sous cette seule ligne du 01.10, ce que je ne force pas. Vérifiés en revanche : la nuit de M03/M14 (2 Kasten trouvés) et l'Ersatzplanung (posée et relue)"
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 31
+        },
+        "geste:2026-10-03|einsatzleiter|16:etat": {
+          "total": 60,
+          "extrait": [
+            "👤 M07 Kamil Nowak Mo 28.09.26 · 06:00-18:05 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M08 Léa Martin Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B03 Karlsruhe ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M09 Mehmet Yıldız Mo 28.09.26 · 06:00-17:54 · 🛠 VT2609-B04 Saarbrücken ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M10 Tobias Reim Mo 28.09.26 · 06:00-17:56 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M11 Sarah Collins Mo 28.09.26 · 06:00-12:00 · 🛠 VT2609-B03 Karlsruhe ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M11 Sarah Collins Mo 28.09.26 · 13:00-19:00 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M12 Ioana Dumitru Mo 28.09.26 · 06:00-18:02 · 🛠 VT2609-B04 Saarbrücken ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M13 Piotr Zieliński Mo 28.09.26 · 06:00-18:10 · 🛠 VT2609-B04 Saarbrücken ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M14 Stefan Huber Mo 28.09.26 · 06:00-19:00 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M04 Oliver Grant Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M07 Kamil Nowak Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M10 Tobias Reim Mi 30.09.26 · 06:00-18:16 · 🛠 VT2609-B03 Karlsruhe ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M02 Emre Kaya Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B05 Darmstadt ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M03 Camille Perrin Do 01.10.26 · 22:00-06:00 · 🛠 VT2609-B01 Frankfurt ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M04 Oliver Grant Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M05 Lukas Brandt Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M06 Andrei Popescu Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B05 Darmstadt ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M07 Kamil Nowak Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M08 Léa Martin Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M10 Tobias Reim Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M11 Sarah Collins Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M12 Ioana Dumitru Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B04 Saarbrücken ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M13 Piotr Zieliński Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B04 Saarbrücken ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M14 Stefan Huber Do 01.10.26 · 22:00-06:00 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M15 Burak Şahin Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M04 Oliver Grant Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M05 Lukas Brandt Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M01 Jonas Weber Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M02 Emre Kaya Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M03 Camille Perrin Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen"
+          ]
+        },
+        "geste:2026-10-03|einsatzleiter|16": {
+          "statut": "BLOCKED",
+          "lu": {
+            "etat_total": 60,
+            "journee": {
+              "cartes_du_0310": 17,
+              "durchgefuehrt": 17,
+              "abweichungen": 0,
+              "extrait": [
+                "👤 M04 Oliver Grant Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M05 Lukas Brandt Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M03 Camille Perrin Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellu",
+                "👤 M04 Oliver Grant Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Festste",
+                "👤 M05 Lukas Brandt Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung",
+                "👤 M01 Jonas Weber Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung ",
+                "👤 M02 Emre Kaya Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung zu",
+                "👤 M03 Camille Perrin Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 04.10.26 ✗ Nicht durchgeführt ↩ Feststellu",
+                "👤 M07 Kamil Nowak Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung z",
+                "👤 M08 Léa Martin Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung z",
+                "👤 M09 Mehmet Yıldız Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung",
+                "👤 M10 Tobias Reim Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung ",
+                "👤 M11 Sarah Collins Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellun",
+                "👤 M12 Ioana Dumitru Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststell",
+                "👤 M13 Piotr Zieliński Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Festste",
+                "👤 M14 Stefan Huber Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung ",
+                "👤 M15 Burak Şahin Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung z"
+              ]
+            },
+            "carte_m13": {
+              "idx": 57,
+              "texte": "👤 M13 Piotr Zieliński Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen"
+            },
+            "ausfall_deja_pose_par_un_jeu_precedent": false,
+            "sol_du_monde": "Schicht M13 · VT2609-B04 Saarbrücken · 250 BE · 06:00-18:00 · FEIERTAG → FZ (Drehbuch, 2026-10-03)"
+          },
+          "grund": "REZEPTE §7.10 : la prose demande un Ausfall de M13 que le sol du monde REFUSE (il travaille le 03.10, 250 BE, 06:00-18:00). Le geste est donc joué en lecture seule : la journée du Feiertag se relit à l'écran, aucun Ausfall n'est posé. Le pupitre tranche sur la clause « Ausfall (M13, Klärung AH) » du Drehbuch."
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

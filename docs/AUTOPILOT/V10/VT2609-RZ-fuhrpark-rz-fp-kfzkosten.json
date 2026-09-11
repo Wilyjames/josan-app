@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T14:26:12.498Z",
+  "joue_le": "2026-09-11T18:29:16.306Z",
   "rapport": "VT2609-RZ-fuhrpark-rz-fp-kfzkosten.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark --filtre rz-fp-kfzkosten",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,7 +17,7 @@
         },
         {
           "ok": true,
-          "phrase": "compte à profil unique : aucune bascule « Profil wechseln », rien à assurer"
+          "phrase": "Administrator actif"
         },
         {
           "ok": true,
@@ -25,55 +25,148 @@
         },
         {
           "ok": true,
-          "phrase": "2026-10-06|fuhrpark|0 · Kfz-Kosten sonstiges · AB-VT 2608 · Innenreinigung · 150 € : PASS"
+          "phrase": "2026-09-30|fuhrpark|0 · Kfz-Kosten kfz_steuer · KA-VT 2603 · Kfz-Steuer · 80 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|fuhrpark|1 · Kfz-Kosten kfz_steuer · KL-VT 2607 · Kfz-Steuer · 40 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|fuhrpark|2 · Kfz-Kosten kfz_steuer · F-VT 2601 · Kfz-Steuer · 50 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|fuhrpark|3 · Kfz-Kosten kfz_steuer · DA-VT 2605 · Kfz-Steuer · 50 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|fuhrpark|4 · Kfz-Kosten kfz_steuer · AB-VT 2608 · Kfz-Steuer · 50 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|fuhrpark|5 · Kfz-Kosten kfz_steuer · SB-VT 2604 · Kfz-Steuer · 50 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|fuhrpark|6 · Kfz-Kosten kfz_steuer · N-VT 2606 · Kfz-Steuer · 50 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|fuhrpark|7 · Kfz-Kosten kfz_steuer · MA-VT 2602 · Kfz-Steuer · 50 € : PASS"
         }
       ],
       "mesures": {
-        "profil_einzig": true,
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
         "navi_wahl_fuhrpark_kfz_kosten": {
           "wo": "gruppe",
           "imGruppe": 11,
-          "imMenu": 22
+          "imMenu": 23
         },
-        "fp_kfzkosten_depart": 22,
-        "fp_kfzkosten_remplir_2026-10-06|fuhrpark|0": {
-          "ok": true,
-          "detail": {
-            "okKat": true,
-            "okFz": true,
-            "okBet": true,
-            "okBez": true,
-            "selects_nb": 2,
-            "inputs_types": [
-              "text",
-              "number",
-              "date"
-            ]
-          }
-        },
-        "geste:2026-10-06|fuhrpark|0:dauer_s": 1,
-        "geste:2026-10-06|fuhrpark|0:zaehler": {
-          "depart": 22,
-          "nachher": 23
-        },
-        "geste:2026-10-06|fuhrpark|0": {
+        "fp_kfzkosten_depart": 23,
+        "geste:2026-09-30|fuhrpark|0": {
           "statut": "PASS",
           "lu": {
             "nb": 23,
-            "ligne": "Sonstiges 🚗 AB-VT 2608 · Pritsche Aschaffenburg Innenreinigung 06.10.26 150,00 € ✎ 🗑",
+            "ligne": "Kfz-Steuer 🚗 KA-VT 2603 · Pritsche Karlsruhe Kfz-Steuer 30.09.26 80,00 € ✎ 🗑",
             "treffer": 1,
             "lignes_nb": 23,
+            "deja_posee": true,
             "soll": 1
           },
           "grund": ""
         },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 1.5,
-          "noch_in_flug": 0
+        "geste:2026-09-30|fuhrpark|1": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 23,
+            "ligne": "Kfz-Steuer 🚗 KL-VT 2607 · Kombi Kaiserslautern Kfz-Steuer 30.09.26 40,00 € ✎ 🗑",
+            "treffer": 1,
+            "lignes_nb": 23,
+            "deja_posee": true,
+            "soll": 1
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|fuhrpark|2": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 23,
+            "ligne": "Kfz-Steuer 🚗 F-VT 2601 · Transporter Frankfurt Kfz-Steuer 30.09.26 50,00 € ✎ 🗑",
+            "treffer": 1,
+            "lignes_nb": 23,
+            "deja_posee": true,
+            "soll": 1
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|fuhrpark|3": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 23,
+            "ligne": "Kfz-Steuer 🚗 DA-VT 2605 · Transporter Darmstadt Kfz-Steuer 30.09.26 50,00 € ✎ 🗑",
+            "treffer": 1,
+            "lignes_nb": 23,
+            "deja_posee": true,
+            "soll": 1
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|fuhrpark|4": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 23,
+            "ligne": "Kfz-Steuer 🚗 AB-VT 2608 · Pritsche Aschaffenburg Kfz-Steuer 30.09.26 50,00 € ✎ 🗑",
+            "treffer": 1,
+            "lignes_nb": 23,
+            "deja_posee": true,
+            "soll": 1
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|fuhrpark|5": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 23,
+            "ligne": "Kfz-Steuer 🚗 SB-VT 2604 · Kombi Saarbrücken Kfz-Steuer 30.09.26 50,00 € ✎ 🗑",
+            "treffer": 1,
+            "lignes_nb": 23,
+            "deja_posee": true,
+            "soll": 1
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|fuhrpark|6": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 23,
+            "ligne": "Kfz-Steuer 🚗 N-VT 2606 · Sprinter Nürnberg Kfz-Steuer 30.09.26 50,00 € ✎ 🗑",
+            "treffer": 1,
+            "lignes_nb": 23,
+            "deja_posee": true,
+            "soll": 1
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|fuhrpark|7": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 23,
+            "ligne": "Kfz-Steuer 🚗 MA-VT 2602 · Kombi Mannheim Kfz-Steuer 30.09.26 50,00 € ✎ 🗑",
+            "treffer": 1,
+            "lignes_nb": 23,
+            "deja_posee": true,
+            "soll": 1
+          },
+          "grund": ""
         }
       },
       "console_erreurs": [],
-      "ladungen": 1
+      "ladungen": 2
     }
   ],
   "verdict": "VERT",
@@ -85,7 +178,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 1.4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -106,7 +199,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T15:06:20.000Z",
+    "echeance": "2026-09-11T18:34:49.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -125,12 +218,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 1,
-    "hochrechnung_je_tag": 16,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

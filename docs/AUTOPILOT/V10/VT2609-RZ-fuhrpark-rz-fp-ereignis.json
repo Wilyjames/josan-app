@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-11T11:27:06.928Z",
+  "joue_le": "2026-09-11T18:09:58.162Z",
   "rapport": "VT2609-RZ-fuhrpark-rz-fp-ereignis.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark --filtre rz-fp-ereignis",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,19 +9,68 @@
     {
       "nom": "rz-fp-ereignis",
       "origine": "VT2609 · famille fp-ereignis (Drehbuch, profil fuhrpark) — écran Ereignisse (FuhrparkBereich.jsx#EreignisseTab)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
-          "ok": false,
-          "phrase": "exception: Error: Execution context was destroyed, most likely because of a navigation."
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « Ereignisse » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|fuhrpark|0 · Ereignis panne · N-VT 2606 Sprinter Nürnberg · Panne auf der Fahrt zur : PASS"
         }
       ],
-      "mesures": {},
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "navi_wahl_fuhrpark_ereignisse": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "fp_ereignis_depart": 1,
+        "fp_ereignis_remplir_2026-09-29|fuhrpark|0": {
+          "ok": true,
+          "detail": {
+            "okFz": true,
+            "okTyp": true,
+            "okKosten": true,
+            "okText": true,
+            "selects_nb": 2,
+            "a_textarea": true,
+            "a_kostenInput": true
+          }
+        },
+        "geste:2026-09-29|fuhrpark|0": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 2,
+            "carte": "🛠 Panne · N-VT 2606 · Sprinter Nürnberg 📅 29.09.26 2200,00 € ✎ 🗑 Panne auf der Fahrt zur Baustelle B06 — Getriebe",
+            "cartes_nb": 2
+          },
+          "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 9.7,
+          "noch_in_flug": 0
+        }
+      },
       "console_erreurs": [],
       "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark",
@@ -30,7 +79,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.4,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -51,10 +100,10 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-11T01:37:41.000Z",
-    "perime": true,
+    "echeance": "2026-09-11T18:34:49.000Z",
+    "perime": false,
     "relevable": true,
-    "motif": "jeton perime, mais son refresh_token permet de le relever"
+    "motif": "jeton encore valide"
   },
   "anmeldung_im_fenster": {
     "ja": false,
