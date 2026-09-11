@@ -212,7 +212,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
             {bedarf.map((b) => (
               <option key={b.baustelle} value={b.baustelle}>{b.baustelle} ({b.anzahl} 👷)</option>))}
           </select></label>
-          <button className="btn-ghost sm no-print" disabled={!gewaehlt || laeuft} onClick={analysieren}>
+          {/* S38 (11.09.2026) — sans Baustelle choisie il n'y a rien à
+              analyser ; le sélecteur le dit à sa façon (« niemand zu
+              zweit »), le bouton le dit à la sienne. */}
+          <button className="btn-ghost sm no-print" disabled={!gewaehlt || laeuft}
+            title={!gewaehlt ? tt("Zuerst eine Baustelle wählen") : ""} onClick={analysieren}>
             {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>
         </div>
         <div className="sec-b">

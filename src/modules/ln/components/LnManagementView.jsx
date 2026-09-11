@@ -451,8 +451,15 @@ export default function LnManagementView(props) {
         {/* Actions */}
         <div className="ln-card-actions no-print">
           {e.lnStatus === "eingereicht" && <>
-            <button className="btn-mini green" disabled={mussOeffnen(e)} onClick={() => akzeptieren(e)}>✓ {tt("Akzeptieren")}</button>
-            <button className="btn-mini red" disabled={mussOeffnen(e)} onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>
+            {/* S38 (11.09.2026) — accepter ou refuser un LN est une DÉCISION.
+                SOURCE UNIQUE : l'infobulle reprend la phrase déjà visible
+                à côté du nom du fichier (« zuerst öffnen »). */}
+            <button className="btn-mini green" disabled={mussOeffnen(e)}
+              title={mussOeffnen(e) ? tt("zuerst öffnen") : ""}
+              onClick={() => akzeptieren(e)}>✓ {tt("Akzeptieren")}</button>
+            <button className="btn-mini red" disabled={mussOeffnen(e)}
+              title={mussOeffnen(e) ? tt("zuerst öffnen") : ""}
+              onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>
             <button className="linkbtn" onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>
             <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)}>🗑 {tt("Datei löschen")}</button>
           </>}
@@ -558,7 +565,11 @@ export default function LnManagementView(props) {
                 </select>
               : <div className="hint">{tt("Keine andere Baustelle in dieser Woche.")}</div>}
             <div className="rowbtns">
-              <button className="btn-mini" disabled={!ziele.length} onClick={() => zuordnenSenden(e)}>{tt("Verschieben")}</button>
+              {/* S38 — SOURCE UNIQUE : la phrase du `hint` qui remplace le
+                  sélecteur quand il n'y a nulle part où déplacer. */}
+              <button className="btn-mini" disabled={!ziele.length}
+                title={ziele.length ? "" : tt("Keine andere Baustelle in dieser Woche.")}
+                onClick={() => zuordnenSenden(e)}>{tt("Verschieben")}</button>
               <button className="linkbtn" onClick={() => setZuordZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
@@ -772,7 +783,13 @@ export default function LnManagementView(props) {
                     : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
                 </div>
                 <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-                  <button className="btn-mini green" disabled={!anrVal || !covered.length} onClick={anrSenden}>
+                  {/* S38 — deux refus distincts : pas de A-Nummer choisie
+                      (phrase de la garde du clic, l.354) ou une A-Nummer qui
+                      ne couvre aucune Baustelle (phrase déjà visible). */}
+                  <button className="btn-mini green" disabled={!anrVal || !covered.length}
+                    title={!anrVal ? tt("Bitte eine A-Nummer wählen")
+                      : (!covered.length ? tt("Keine Baustelle mit dieser A-Nummer") : "")}
+                    onClick={anrSenden}>
                     ✓ {tt("Auf alle mit A-Nummer anwenden")} ({covered.length})</button>
                   <button className="linkbtn" onClick={() => setAnrZiel(null)}>{tt("Abbrechen")}</button>
                 </div>
@@ -805,7 +822,11 @@ export default function LnManagementView(props) {
                     : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
                 </div>
                 <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-                  <button className="btn-mini green" disabled={!covered.length} onClick={alleSenden}>
+                  {/* S38 — SOURCE UNIQUE : la phrase affichée à la place des
+                      pastilles quand la période ne couvre aucune Baustelle. */}
+                  <button className="btn-mini green" disabled={!covered.length}
+                    title={covered.length ? "" : tt("Keine Baustelle in diesem Zeitraum")}
+                    onClick={alleSenden}>
                     ✓ {tt("Auf alle anwenden")} ({covered.length})</button>
                   <button className="linkbtn" onClick={() => setAlleZiel(null)}>{tt("Abbrechen")}</button>
                 </div>
@@ -884,7 +905,10 @@ export default function LnManagementView(props) {
                     </select>
                   : <div className="hint">{tt("Keine andere Baustelle in dieser Woche.")}</div>}
                 <div className="rowbtns">
-                  <button className="btn-mini" disabled={!ziele.length} onClick={() => boxZuordnenSenden(box)}>{tt("Verschieben")}</button>
+                  {/* S38 — même refus, même phrase que le panneau jumeau. */}
+                  <button className="btn-mini" disabled={!ziele.length}
+                    title={ziele.length ? "" : tt("Keine andere Baustelle in dieser Woche.")}
+                    onClick={() => boxZuordnenSenden(box)}>{tt("Verschieben")}</button>
                   <button className="linkbtn" onClick={() => setBoxZuordZiel(null)}>{tt("Abbrechen")}</button>
                 </div>
               </div>);

@@ -171,7 +171,23 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             {/* S11 : le motif du refus, écrit ici, et il y reste jusqu'à la correction. */}
             {fehler && <div className="hint rot fp-form-fehler" style={{ gridColumn: "1 / -1" }}>✕ {fehler}</div>}
             <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-              <button className="btn-prim" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)} onClick={speichern}>
+              {/* S38 (11.09.2026) — cette signature ENGAGE : l'homme prend sur
+                  lui les dégâts et les amendes. Les deux serrures de
+                  l'Übernahme se disent donc chacune, et se VOIENT.
+                  Celle du TÜV était déjà écrite en haut du formulaire (l.108),
+                  celle du permis dans la ligne 🪪 (l.124) : les deux phrases
+                  sont RECOMPOSÉES ici avec les mêmes morceaux et les mêmes
+                  fonctions, jamais réécrites à la main — c'est exactement la
+                  faute que le n°332 avait déjà coûtée à cette porte. */}
+              <button className="btn-prim" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)}
+                title={art === "uebernahme" && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}`
+                  : (art === "uebernahme" && (ma || maName) && !fs.fahrbereit ? (() => {
+                    const sp = fuehrerscheinSperre(fs);
+                    const g = fuehrerscheinSperrGrund(fsAkte);
+                    if (!sp) return tt(fs.label);
+                    return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(sp.hinweis)}`;
+                  })() : "")}
+                onClick={speichern}>
                 ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
               <button className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
             </div>

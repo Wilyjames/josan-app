@@ -279,11 +279,20 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
         {!ocrLaeuft && ungelesen.length > 0 && (
           <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
-        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()} onClick={senden}>
+        {/* S38 (11.09.2026) — ce bouton engage de l'ARGENT : il nomme ce qui
+            manque, et le nomme DEUX FOIS (infobulle et ligne visible). Deux
+            manques possibles, deux phrases : l'homme ne doit pas deviner
+            lequel des deux champs le retient. */}
+        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()}
+          title={!fotos.length ? tt("Zuerst den Beleg anhängen")
+            : (!String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : "")}
+          onClick={senden}>
           {busy ? tt("Wird nachgereicht …") : tt("Nachreichen")}
         </button>
         <button className="linkbtn" disabled={busy} onClick={zuruecksetzen}>{tt("Abbrechen")}</button>
       </div>
+      {!busy && !fotos.length && <div className="hint">🚫 {tt("Zuerst den Beleg anhängen")}</div>}
+      {!busy && !!fotos.length && !String(betrag).trim() && <div className="hint">🚫 {tt("Zuerst den Betrag eintragen")}</div>}
       <div className="hint">{tt("Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist. Deine Eingabe zählt — der erkannte Betrag bleibt ein Vorschlag für die Prüfung.")}</div>
     </div>
   );

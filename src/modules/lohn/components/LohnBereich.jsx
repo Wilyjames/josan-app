@@ -853,10 +853,15 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 et éteints, jamais retirés : un bouton qui disparaît laisse
                 croire au droit manquant, un bouton éteint dit qu'il n'y a rien. */}
             {darfExport ? <>
-              <button className="btn" onClick={pdf} disabled={nurLesen} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
-              <button className="btn" onClick={excel} disabled={nurLesen} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
-              <button className="btn" onClick={csv} disabled={nurLesen}>{tt("CSV")}</button>
-              <button className="btn" onClick={datev} disabled={nurLesen} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+              {/* S38 (11.09.2026) — l'infobulle d'un bouton ÉTEINT doit dire le
+                  REFUS, pas décrire la pièce qu'il ne produira pas. Les trois
+                  descriptions restent, mais seulement tant que le bouton
+                  marche ; sinon c'est la phrase du mois vide qui parle, la
+                  même que le bandeau 🔒 affiche déjà en dessous. */}
+              <button className="btn" onClick={pdf} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
+              <button className="btn" onClick={excel} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
+              <button className="btn" onClick={csv} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : ""}>{tt("CSV")}</button>
+              <button className="btn" onClick={datev} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
             </> : <span className="hint">{tt("Export nur für die Lohnbuchhaltung")}</span>}
           </div>
         </div>
@@ -1938,7 +1943,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
             {vmaJetzt.gueltigAb && !vmaJetzt.inKraft
               && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>{tt("noch nicht in Kraft")}</span>}
           </div>
+          {/* S38 (11.09.2026) — le bouton gris ne disait pas s'il manquait un
+              droit ou une modification. Il n'en manque aucun : il n'y a
+              simplement rien de changé à enregistrer. */}
           <button className="btn" style={{ marginTop: 8 }} disabled={!vmaEntwurf}
+            title={vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
             onClick={vmaSpeichern}>{tt("VMA-Regel speichern")}</button>
         </div>
       </section>

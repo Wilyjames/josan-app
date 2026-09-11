@@ -507,7 +507,11 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           {!modus && !nurLesen && (
             <div className="kf-lt-akt" style={{ marginTop: 12 }}>
               {kannNehmen&&<button className="btn-prim" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
+              {/* S38 (11.09.2026) — un bouton gris sur « Zurückbringen » laissait
+                  croire à un droit manquant. Il ne manque rien : l'homme n'a
+                  simplement rien de cet article sur une Baustelle. */}
               <button className="btn-ghost" disabled={!kannZurueck}
+                title={kannZurueck ? "" : tt("Von diesem Artikel ist nichts draußen")}
                 onClick={() => { const erste=meineDavon[0];const bs=erste?erste.baustelle:"";
                   const pend=offeneRueckgabeMenge(rueckgaben,{artikelId:artikel.id,baustelle:bs,maId,maName});
                   setModus("zurueck");setBaustelle(bs);setMenge(String(Math.max(0,erste?erste.menge-pend:1)));setFoto(null); }}>↩ {tt("Zurückbringen (ins Lager)")}</button>
@@ -526,7 +530,13 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></select></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}<input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !clean(baustelle) || nehmenUngueltig} onClick={() => buchen("nehmen")}>✓ {tt("Mitnehmen")}</button>
+                {/* S38 — trois manques, trois phrases ; celle du stock est déjà
+                    affichée sous le formulaire, on la reprend telle quelle. */}
+                <button className="btn-prim" disabled={busy || !clean(baustelle) || nehmenUngueltig}
+                  title={!clean(baustelle) ? tt("Zuerst die Baustelle angeben")
+                    : (!(mengeNum > 0) ? tt("Zuerst eine Menge größer als 0 angeben")
+                      : (mengeNum > stand.imLager ? tt("Diese Menge ist nicht im Lager verfügbar.") : ""))}
+                  onClick={() => buchen("nehmen")}>✓ {tt("Mitnehmen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
               {mengeNum > stand.imLager && <div className="hint ma-mat-form-error">{tt("Diese Menge ist nicht im Lager verfügbar.")}</div>}
@@ -549,7 +559,15 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 <input className="inp" value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder={tt("Zustand / Besonderheiten")} /></label>
               <div className="hint" style={{ gridColumn: "1 / -1" }}>{tt("Der Lagerbestand wird erst nach der Freigabe durch den Material-Manager aktualisiert.")}</div>
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || rueckUngueltig || !foto} onClick={() => buchen("zurueck")}>✓ {tt("Zur Prüfung senden")}</button>
+                {/* S38 — les trois phrases existaient DÉJÀ sous le formulaire
+                    (photo, quantité, contrôle en cours) ; le bouton les porte
+                    maintenant lui aussi, dans le même ordre de priorité. */}
+                <button className="btn-prim" disabled={busy || rueckUngueltig || !foto}
+                  title={!(mengeNum > 0) ? tt("Zuerst eine Menge größer als 0 angeben")
+                    : (mengeNum > rueckMax
+                      ? (rueckMax <= 0 && schonPruefung > 0 ? tt("Diese Rückgabe wird bereits vollständig geprüft.") : tt("Du kannst nicht mehr zurückgeben, als dir zugeordnet ist."))
+                      : (!foto ? tt("Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden.") : ""))}
+                  onClick={() => buchen("zurueck")}>✓ {tt("Zur Prüfung senden")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
               {/* 09.08 : le bouton grisé doit dire CE QUI manque.

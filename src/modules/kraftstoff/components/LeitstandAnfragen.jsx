@@ -336,8 +336,16 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       {offen && darfEntscheiden && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
-            <button className="bst-ok" disabled={!dateiGeprueft} onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
-            <button className="bst-nein" disabled={!dateiGeprueft} onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
+            {/* S38 (11.09.2026) — ces deux boutons décident de l'ARGENT. Leur
+                refus reprend mot pour mot la phrase que la garde du clic
+                envoie déjà en toast (l.99 et l.132) : une seule source, et
+                l'homme lit avant de cliquer ce qu'il aurait lu après. */}
+            <button className="bst-ok" disabled={!dateiGeprueft}
+              title={dateiGeprueft ? "" : tt("Bitte zuerst den hochgeladenen Beleg öffnen")}
+              onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
+            <button className="bst-nein" disabled={!dateiGeprueft}
+              title={dateiGeprueft ? "" : tt("Bitte zuerst den hochgeladenen Beleg öffnen")}
+              onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
             {(a.baustellen && a.baustellen.length > 1) && <>

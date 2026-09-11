@@ -1941,7 +1941,13 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                 <button className="btn-ghost sm" disabled={busy} onClick={filePick}>📎 {form.fname ? form.fname : tt("Datei anhängen")}</button>
                 {/* S21 (05.09) : le bouton ne peut plus enregistrer un document
                     medical sur un dossier que personne n'a designe. */}
-                <button className="btn-prim fp-einst-btn" disabled={busy || !form.mitarbeiterId || !form.typId} onClick={speichern}>{tt("Speichern")}</button>
+                {/* S38 (11.09.2026) — la porte S21 refusait bien, mais en
+                    silence : deux choix manquants sous un seul gris. Chacun
+                    se nomme, dans l'ordre où l'écran les demande. */}
+                <button className="btn-prim fp-einst-btn" disabled={busy || !form.mitarbeiterId || !form.typId}
+                  title={!form.mitarbeiterId ? tt("Zuerst den Mitarbeiter wählen")
+                    : (!form.typId ? tt("Zuerst den Dokumenttyp wählen") : "")}
+                  onClick={speichern}>{tt("Speichern")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
               </div>
               <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFile} />

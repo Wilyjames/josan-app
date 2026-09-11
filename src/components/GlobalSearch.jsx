@@ -69,6 +69,10 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           {results.map((r, i) => (
             <button key={i} id={"gs-opt-" + i} role="option" aria-selected={i === aktiv}
               className="team-pill" disabled={!r.view}
+              /* S38 (11.09.2026) — une ligne de résultat éteinte laissait
+                 croire à une panne. Elle n'en est pas une : ce résultat n'a
+                 pas d'écran à lui, il ne sert qu'à situer. */
+              title={r.view ? "" : tt("Dieser Treffer hat keine eigene Ansicht")}
               style={{ textAlign: "left", alignItems: "center", cursor: r.view ? "pointer" : "default", opacity: r.view ? 1 : 0.6,
                 }}
               onMouseEnter={() => setAktiv(i)}

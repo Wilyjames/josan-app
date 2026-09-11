@@ -253,7 +253,11 @@ describe("n°289 · ÉCRAN — le garde-fou lit les étiquettes, plus les articl
 
   it("④ le bouton UNITAIRE ne promet plus « Einzeletikett » à Bestand 0 — il se ferme et dit pourquoi", () => {
     expect(VERFOLGUNG).toContain("const n=etikettenAnzahl(a,mat.qrEinzelKategorien)");
-    expect(VERFOLGUNG).toMatch(/disabled=\{!n\}\s+onClick=\{\(\) => etikettenDrucken\(a\)\}/);
+    // 11.09.2026 (S38) — `\s+` interdisait tout attribut entre les deux ; le
+    // `title` du refus, posé ce jour-là, n'en est pas un de plus au hasard :
+    // c'est CE cas-ci qui l'exigeait, en toutes lettres, depuis le n°289.
+    expect(VERFOLGUNG).toMatch(/disabled=\{!n\}[\s\S]{0,140}?onClick=\{\(\) => etikettenDrucken\(a\)\}/);
+    expect(VERFOLGUNG).toContain('title={n ? "" : tt("Kein Bestand — keine Einzel-Etiketten")}');
     expect(VERFOLGUNG).toContain("Kein Bestand — keine Einzel-Etiketten");
   });
 

@@ -158,9 +158,24 @@ describe("§F · aucun chemin direct ne reste ouvert", () => {
     expect(SRC).not.toMatch(/onClick=\{\(\) => (annehmen|ablehnen)\(/);
   });
 
+  // 11.09.2026 (S38, « un refus exige son motif ») — CE QUE CE CAS GARDE, ET
+  // CE QU'IL NE DOIT PAS GARDER. Il gardait le verrou en épinglant la LIGNE
+  // ENTIÈRE, espaces compris. Le jour où le bouton a reçu son `title` — le
+  // verrou intact, un mot de plus pour l'homme — le cas est devenu rouge.
+  // Un garde qui interdit d'AJOUTER une phrase ne garde plus une règle, il
+  // garde une mise en page. Les deux mesures sont donc séparées : le VERROU
+  // (le couple `disabled` / `onClick`, quelle que soit la coupure de ligne)
+  // et, en plus, le MOTIF qui doit maintenant l'accompagner.
   it("les verrous existants ne sont pas désarmés", () => {
     expect(SRC, "on ne décide pas sans avoir ouvert le justificatif")
-      .toContain('<button className="bst-ok" disabled={!dateiGeprueft} onClick={() => setModus("annehmen")}>');
-    expect(SRC).toContain('<button className="bst-nein" disabled={!dateiGeprueft} onClick={() => setModus("ablehnen")}>');
+      .toMatch(/<button className="bst-ok" disabled=\{!dateiGeprueft\}[\s\S]{0,220}?onClick=\{\(\) => setModus\("annehmen"\)\}>/);
+    expect(SRC)
+      .toMatch(/<button className="bst-nein" disabled=\{!dateiGeprueft\}[\s\S]{0,220}?onClick=\{\(\) => setModus\("ablehnen"\)\}>/);
+  });
+
+  it("et le refus dit pourquoi — la même phrase que la garde du clic", () => {
+    const phrase = "Bitte zuerst den hochgeladenen Beleg öffnen";
+    expect(SRC.split(`title={dateiGeprueft ? "" : tt("${phrase}")}`).length - 1,
+      "les deux boutons de décision portent le motif").toBe(2);
   });
 });

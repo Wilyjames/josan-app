@@ -161,9 +161,17 @@ describe("§F · LN-Management — aucun chemin direct ne reste ouvert", () => {
     expect(MGMT).toContain("onClick={() => dateiLoeschenFragen(e)}");
   });
 
+  // 11.09.2026 (S38) — le cas épinglait la LIGNE, pas la RÈGLE : ajouter le
+  // `title` du refus le faisait rougir alors que le verrou n'avait pas bougé
+  // d'un signe. Il mesure désormais le couple `disabled` / `onClick` quelle
+  // que soit la coupure de ligne, et exige EN PLUS le motif.
   it("le verrou « zuerst öffnen » n'est pas retiré des boutons", () => {
-    expect(MGMT).toContain('<button className="btn-mini green" disabled={mussOeffnen(e)} onClick={() => akzeptieren(e)}>');
-    expect(MGMT).toContain('<button className="btn-mini red" disabled={mussOeffnen(e)} onClick={() => ablehnenStart(e)}>');
+    expect(MGMT).toMatch(/<button className="btn-mini green" disabled=\{mussOeffnen\(e\)\}[\s\S]{0,160}?onClick=\{\(\) => akzeptieren\(e\)\}>/);
+    expect(MGMT).toMatch(/<button className="btn-mini red" disabled=\{mussOeffnen\(e\)\}[\s\S]{0,160}?onClick=\{\(\) => ablehnenStart\(e\)\}>/);
+  });
+
+  it("et les deux boutons disent le motif du verrou", () => {
+    expect(MGMT.split('title={mussOeffnen(e) ? tt("zuerst öffnen") : ""}').length - 1).toBe(2);
   });
 });
 

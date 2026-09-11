@@ -565,7 +565,10 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                       {/* Le bouton dit CE QUI MANQUE au lieu d'attendre le clic
                           pour le reprocher — un motif part au Mitarbeiter et
                           dans sa note, il se choisit les yeux ouverts. */}
+                      {/* S38 — SOURCE UNIQUE : le libellé du bouton porte déjà
+                          la phrase du refus ; l'infobulle reprend la MÊME. */}
                       <button className="bst-ok" disabled={df.busy || !grundId}
+                        title={!grundId ? tt("Zuerst einen Grund wählen") : ""}
                         onClick={() => ausfallSpeichern(z)}>
                         ✓ {grundId ? tt("Speichern & Mitarbeiter informieren") : tt("Zuerst einen Grund wählen")}
                       </button>

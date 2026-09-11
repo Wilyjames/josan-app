@@ -915,8 +915,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   </div>
                 )}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+                  {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du
+                      `hint` rouge affiché juste au-dessus du bouton. */}
                   {sammelPositionen.length > 0 && (
                     <button className="btn-prim fp-einst-btn"
+                      title={transferUnvollstaendig.length > 0 ? tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter.") : ""}
                       disabled={sammelBusy || transferUnvollstaendig.length > 0} onClick={sammelBuchen}>
                       {sammelErgebnis.allesZurueck ? tt("Alles zurückbuchen")
                         : tt("Zurückbuchen — mit den Ausnahmen")}</button>
@@ -1067,8 +1070,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   </div>
                   {!gepruefteUploads.has(r.id) && <div className="hint">{tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}</div>}
                   <div className="kf-lt-akt no-print">
-                    <button className="btn-mini green" disabled={busyId === r.id || !gepruefteUploads.has(r.id)} onClick={() => pruefen(r, "akzeptiert")}>✓ {tt("Freigeben")}</button>
+                    {/* S38 (11.09.2026) — Freigeben et Ablehnen sont des DÉCISIONS.
+                        SOURCE UNIQUE : la phrase est celle du `hint` déjà
+                        affiché au-dessus tant que la photo n'est pas là. */}
+                    <button className="btn-mini green" disabled={busyId === r.id || !gepruefteUploads.has(r.id)}
+                      title={gepruefteUploads.has(r.id) ? "" : tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}
+                      onClick={() => pruefen(r, "akzeptiert")}>✓ {tt("Freigeben")}</button>
                     <button className="btn-mini red" disabled={busyId === r.id || !gepruefteUploads.has(r.id)}
+                      title={gepruefteUploads.has(r.id) ? "" : tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}
                       onClick={() => { setAblOffen(ablOffen === r.id ? null : r.id); setAblGrund(""); }}>{tt("×")} {tt("Ablehnen")}</button>
                   </div>
                   {ablOffen === r.id &&
@@ -1510,7 +1519,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             <option value="">{tt("Auswahl …")}</option>
             {(druckArt === "kategorie" ? kategorien : gruppen).map((x) => <option key={x} value={x}>{druckArt === "kategorie" ? tt(matKategorieLabel(x)) : x}</option>)}
           </select>}
-          <button className="btn-ghost sm" onClick={() => etikettenDrucken()} disabled={druckGesperrt || !druckEtiketten}>
+          {/* S38 (11.09.2026) — `druckGesperrt` couvrait DEUX refus très
+              différents sous un seul gris : un lager vide, et une sélection
+              pas encore faite. Chacun a maintenant sa phrase ; le troisième
+              cas (« rien à imprimer ») garde celle de la pastille du n°289. */}
+          <button className="btn-ghost sm" onClick={() => etikettenDrucken()} disabled={druckGesperrt || !druckEtiketten}
+            title={!inventar.length ? tt("Kein Artikel im Lager — nichts zu drucken")
+              : (druckArt !== "alle" && !druckWert ? tt("Zuerst eine Auswahl treffen")
+                : (!druckEtiketten ? tt("Keine Etiketten für diese Auswahl — nichts zu drucken") : ""))}>
             🖨 {tt("Etiketten drucken")}{druckGesperrt ? "" : ` (${druckEtiketten})`}</button>
           {/* n°289 : la porte se ferme ET dit pourquoi — quatre articles ATWS
               sélectionnés ouvraient une planche à zéro étiquette, sans un mot. */}
@@ -1554,7 +1570,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {(()=>{const n=etikettenAnzahl(a,mat.qrEinzelKategorien);
                           return <>
                             {!n && <div className="kf-chip rot">🚫 {tt("Kein Bestand — keine Einzel-Etiketten")}</div>}
-                            <button className="linkbtn" style={{ marginTop: 4 }} disabled={!n} onClick={() => etikettenDrucken(a)}>
+                            {/* S38 — SOURCE UNIQUE : la pastille 🚫 juste
+                                au-dessus porte déjà cette phrase. */}
+                            <button className="linkbtn" style={{ marginTop: 4 }} disabled={!n}
+                              title={n ? "" : tt("Kein Bestand — keine Einzel-Etiketten")}
+                              onClick={() => etikettenDrucken(a)}>
                               🖨 {n>1?`${n} ${tt("Etiketten auf einmal drucken")} (Nr. 1–${n})`:tt("Einzeletikett")}</button>
                           </>;})()}
                       </div>

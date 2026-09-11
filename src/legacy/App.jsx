@@ -1896,7 +1896,10 @@ function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
             onChange={e=>{setPin(e.target.value);setErr("");}}
             onKeyDown={e=>e.key==="Enter"&&(onMA(sel,pin)||setErr(tt("Name oder PIN falsch.")))}/>
           {err&&<div className="errbox">{err}</div>}
-          <button className="btn-prim" disabled={!sel} onClick={()=>{if(!onMA(sel,pin))setErr(tt("Name oder PIN falsch."));}}>{tt("Anmelden")}</button>
+          {/* S38 (11.09.2026) — le bouton refuse, et il dit pourquoi. Le
+              premier écran de l'app ne peut pas se permettre un bouton gris
+              muet : l'homme qui arrive n'a aucun autre écran où chercher. */}
+          <button className="btn-prim" disabled={!sel} title={sel?"":tt("Zuerst den Namen wählen")} onClick={()=>{if(!onMA(sel,pin))setErr(tt("Name oder PIN falsch."));}}>{tt("Anmelden")}</button>
           <div className="hint">{tt("PIN: letzte 4 Ziffern der Telefonnummer, sonst 0000 — änderbar im Profil oder durch die Disposition.")}</div></>)
         :(<>
           <label className="lbl">{tt("Rolle")}</label>
@@ -4228,7 +4231,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           chaîne étant truthy, un `&&` annoncerait « angelegt » même sur un
           refus. Le premier écran de l'app dirait le contraire de ce qui
           s'est passé. */}
-      <button className="btn-prim" disabled={!newMon} onClick={()=>{
+      <button className="btn-prim" disabled={!newMon} title={newMon?"":tt("Zuerst das Montags-Datum eingeben")} onClick={()=>{
         const r=addWeek(newMon);
         if(r==="ok")toast(tt("Woche angelegt"));
         else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
@@ -6513,7 +6516,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {/* n°131 : trois issues, trois messages. « existiert schon » était
             servi aussi quand l'année n'était pas représentable — un refus au
             motif faux envoie chercher le problème là où il n'est pas. */}
-        <button className="btn-ghost" disabled={!newMon} onClick={()=>{
+        <button className="btn-ghost" disabled={!newMon} title={newMon?"":tt("Zuerst das Montags-Datum eingeben")} onClick={()=>{
           const r=addWeek(newMon);
           if(r==="ok")toast(tt("Woche angelegt"));
           else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
@@ -7188,7 +7191,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {plan.gesperrt.map((v,i)=>(<span key={"g"+i} className="wchip red"
           title={sperrText(v.gruende||[],tt,dateLabel)}>{tt("nicht mehr möglich")}</span>))}
         <span className="grow"/>
+        {/* S38 (11.09.2026) — deux refus, deux phrases. « Rien à reprendre »
+            et « la simulation a expiré » ne s'arrangent pas du même geste :
+            l'un attend une modification, l'autre une nouvelle simulation. */}
         <button className="linkbtn" disabled={!plan.anwendbar.length||m.abgelaufen}
+          title={m.abgelaufen?tt("Die Simulation ist abgelaufen — bitte neu starten"):(!plan.anwendbar.length?tt("Keine Änderung mehr zu übernehmen"):"")}
           onClick={()=>{
             // ON REPREND EN SORTANT DU MODE D'ABORD : sinon `setP` re-empilerait
             // chaque action dans la simulation qu'on est en train de vider, et
@@ -8266,8 +8273,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
             {(st==="eingereicht"||st==="in_pruefung"||st==="rueckfrage")?(darfEntscheiden(a.typ)?<div className="antrag-btns">
               {locked&&<span className="fns" style={{fontSize:"var(--fs-xs)",color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
               {st==="eingereicht"&&<button className="btn-ghost sm" onClick={()=>setStatus(a.id,"in_pruefung")}>{tt("→ in Prüfung")}</button>}
-              <button className="ok" disabled={locked} onClick={()=>setStatus(a.id,"genehmigt")}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
-              <button className="no" disabled={locked} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
+              {/* S38 (11.09.2026) — SOURCE UNIQUE : l'infobulle reprend mot
+                  pour mot la phrase déjà visible une ligne plus haut. Deux
+                  formulations pour le même refus feraient deux vérités. */}
+              <button className="ok" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>setStatus(a.id,"genehmigt")}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
+              <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
               :<span className="fns" style={{alignSelf:"center"}}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
@@ -12188,7 +12198,10 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
    },[view]);
 
   const ChipPerson=(p,list,setter)=>{const e=emLow(p.email);const dis=setter===setCc&&toPeople.includes(e);
-    return(<button key={e} disabled={dis} className={"chip-pick"+(list.includes(e)?" on":"")} onClick={()=>tog(setter,list,e)}>
+    // S38 (11.09.2026) — la pastille éteinte disait seulement « non ». Elle
+    // dit maintenant que la personne est DÉJÀ destinataire : la mettre aussi
+    // en copie lui enverrait deux fois le même message.
+    return(<button key={e} disabled={dis} title={dis?tt("Schon unter „An“ — nicht zusätzlich in Kopie"):""} className={"chip-pick"+(list.includes(e)?" on":"")} onClick={()=>tog(setter,list,e)}>
       <Avatar id={dpAvatarId(e)} name={nameOf(p.email)} size={20}/> {nameOf(p.email)}</button>);};
 
   return(<div>
@@ -14111,7 +14124,10 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         {nbV.length>0&&<div className="cbar-hint">🚫 {tt("Vorbei — die Einsatzleitung bestätigt")}: {nomme(nbV)}</div>}
         {nbZ.length>0&&<div className="cbar-hint">🚫 {tt("Nicht bestätigbar")}: {nomme(nbZ)}</div>}</>;
       if(!eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))
-        return nb.length?genannt:<button className="cbtn" disabled>{tt("Diese Woche keine Einsätze")}</button>;
+        // S38 (11.09.2026) — SOURCE UNIQUE : ce bouton porte son propre motif
+        // dans son libellé ; l'infobulle reprend la même phrase, elle n'en
+        // invente pas une seconde.
+        return nb.length?genannt:<button className="cbtn" disabled title={tt("Diese Woche keine Einsätze")}>{tt("Diese Woche keine Einsätze")}</button>;
       if(best.alleGruen)return<>{nb.length>0&&genannt}<div className="cok">{tt("✓ Plan bestätigt · danke")}</div></>;
       if(best.faellige.length)return<>
         <button className="cbtn" disabled={bstBusy} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.faellige.length})</button>

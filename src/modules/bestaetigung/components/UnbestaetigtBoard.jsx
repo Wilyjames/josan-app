@@ -417,7 +417,10 @@ export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = n
               {wocheRueck && fehltGrund &&
                 <div className="ub-erf-h">⚠ {tt("Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben.")}</div>}
               <div className="ub-erf-row">
+                {/* S38 — SOURCE UNIQUE : la phrase est celle du bandeau ⚠ que
+                    l'écran affiche déjà au-dessus de la rangée. */}
                 <button className="bst-ok" disabled={busy || (wocheRueck && fehltGrund)}
+                  title={(wocheRueck && fehltGrund) ? tt("Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben.") : ""}
                   onClick={() => erfasse(z.name, "woche", "bestaetigt")}>
                   ✓ {tt("Ganze Woche bestätigt")}</button>
                 <button className="bst-nein solid" disabled={sperrtAblehnen}

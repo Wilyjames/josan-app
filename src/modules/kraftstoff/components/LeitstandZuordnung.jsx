@@ -105,7 +105,11 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
         placeholder={tt("Erklärende Notiz (z. B. „Diesel Materialfahrt Lager → Baustelle“)")}
         onChange={(e) => setNote(e.target.value)} />
       <div className="kf-lt-akt">
-        <button className="bst-ok" disabled={busy || !kaesten.length} onClick={() => zuordnen(t)}>
+        {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du `hint`
+            qui remplace déjà le sélecteur quand aucune Baustelle n'est là. */}
+        <button className="bst-ok" disabled={busy || !kaesten.length}
+          title={kaesten.length ? "" : tt("Keine Baustelle in den geladenen Wochen.")}
+          onClick={() => zuordnen(t)}>
           ✓ {tt("Zuordnen")}
         </button>
         <button className="linkbtn" onClick={abbrechen}>{tt("Abbrechen")}</button>

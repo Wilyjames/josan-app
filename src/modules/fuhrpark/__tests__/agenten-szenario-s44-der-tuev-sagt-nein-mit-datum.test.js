@@ -136,8 +136,21 @@ describe("S44 · ÉCRAN — le sheet du QR self-service", () => {
   it("⑪ la RÜCKGABE, elle, reste signable (doctrine n°331 ⑦)", () => {
     // La ligne de refus comme le verrou du bouton sont tous deux gardés par
     // `art === "uebernahme"` : aucun des deux ne pèse sur la restitution.
-    const occurrences = VUE.match(/art === "uebernahme" && tuevSperre/g) || [];
-    expect(occurrences.length, "l'affichage ET le bouton").toBe(2);
+    //
+    // 11.09.2026 (S38) — CE QUI EST MESURÉ A CHANGÉ DE NATURE, ET C'EST UN
+    // GAIN. Le cas épinglait le NOMBRE 2. Le jour où le bouton a reçu son
+    // motif (« un refus exige son motif »), une TROISIÈME mention du TÜV est
+    // apparue — gardée comme les deux autres — et le cas a rougi pour un
+    // ajout parfaitement conforme à sa propre doctrine. Un nombre écrit à la
+    // main n'était pas la règle : la règle est que CHAQUE endroit qui juge
+    // `tuevSperre` soit gardé par `uebernahme`. C'est donc l'ÉGALITÉ des
+    // deux comptes qui est exigée, et elle tiendra au quatrième endroit.
+    const gardes = (VUE.match(/art === "uebernahme" && tuevSperre/g) || []).length;
+    // Les usages en CONDITION (pas `tuevSperre.wort` & co., qui vivent déjà
+    // à l'intérieur d'une branche gardée, ni la ligne de définition).
+    const juges = (VUE.match(/tuevSperre(?![.\w]|\s*=[^=])/g) || []).length;
+    expect(gardes, "l'affichage, le verrou du bouton ET son motif").toBe(3);
+    expect(juges, "aucun jugement du TÜV hors de la garde « uebernahme »").toBe(gardes);
     expect(VUE).not.toMatch(/art === "rueckgabe" && tuevSperre/);
   });
 });

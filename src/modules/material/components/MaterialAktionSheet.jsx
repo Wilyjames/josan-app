@@ -247,9 +247,15 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 bouton grisé ne suffit pas, l'écran NOMME l'état de l'unité. */}
             {einheitSperre && <div className="warnrow" style={{ marginTop: 8 }}>🚫 <b>{tt(einheitSperre)}</b></div>}
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+              {/* S38 (11.09.2026) — SOURCE UNIQUE : `einheitSperre` est déjà la
+                  phrase affichée au-dessus ; chaque bouton reprend CELLE qui
+                  le concerne, et la liste vide a la sienne. */}
               <button className="btn-prim" disabled={!!einheitAusgabeFehler}
+                title={einheitAusgabeFehler ? tt(einheitAusgabeFehler) : ""}
                 onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || baustellen[0] || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
               <button className="btn-ghost" disabled={!draussenListe.length || !!einheitRueckgabeFehler}
+                title={einheitRueckgabeFehler ? tt(einheitRueckgabeFehler)
+                  : (!draussenListe.length ? tt("Von diesem Artikel ist nichts draußen") : "")}
                 onClick={() => { setModus("rueckgabe"); setBaustelle(draussenListe[0] ? draussenListe[0][0] : ""); setMenge(einheitNr ? "1" : ""); }}>↩ {tt("Zurücknehmen (zurück ins Lager)")}</button>
             </div>
           </>)}
@@ -343,7 +349,12 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   aussi — sinon la porte contournée rouvre le défaut. */}
               {rueckgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{rueckgabeWarnung}</b></div>}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !!rueckgabeWarnung || !(+String(menge).replace(",", ".") > 0)} onClick={() => buchen("rueckgabe")}>✓ {tt("Zurücknehmen")}</button>
+                {/* S38 — SOURCE UNIQUE pour l'état de l'unité (`rueckgabeWarnung`,
+                    déjà visible juste au-dessus) ; la quantité a la sienne. */}
+                <button className="btn-prim" disabled={busy || !!rueckgabeWarnung || !(+String(menge).replace(",", ".") > 0)}
+                  title={rueckgabeWarnung ? rueckgabeWarnung
+                    : (!(+String(menge).replace(",", ".") > 0) ? tt("Zuerst eine Menge größer als 0 angeben") : "")}
+                  onClick={() => buchen("rueckgabe")}>✓ {tt("Zurücknehmen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>

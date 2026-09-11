@@ -247,8 +247,15 @@ export default function DatencenterView({ data, toast, drole = "" }) {
               {reihenfolge.map((id, i) => (
                 <div key={id} className="drow fns">
                   <span className="w150">{katMeta(id).ic} {tt(katMeta(id).label)}</span>
-                  <button className="btn-ghost sm" disabled={i === 0} onClick={() => verschieben(id, -1)}>↑</button>
-                  <button className="btn-ghost sm" disabled={i === reihenfolge.length - 1} onClick={() => verschieben(id, 1)}>↓</button>
+                  {/* S38 (11.09.2026) — deux flèches sans un mot : la première
+                      et la dernière ligne portaient un gris qu'on pouvait
+                      lire comme une panne. Elles disent leur borne. */}
+                  <button className="btn-ghost sm" disabled={i === 0}
+                    title={i === 0 ? tt("Schon an erster Stelle") : ""}
+                    onClick={() => verschieben(id, -1)}>↑</button>
+                  <button className="btn-ghost sm" disabled={i === reihenfolge.length - 1}
+                    title={i === reihenfolge.length - 1 ? tt("Schon an letzter Stelle") : ""}
+                    onClick={() => verschieben(id, 1)}>↓</button>
                 </div>
               ))}
               <div className="fns" style={{ marginTop: 6, opacity: .75 }}>

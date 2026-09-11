@@ -137,7 +137,9 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
       <span style={{ flexBasis: "100%", height: 0 }}/>
       <span className="wchip">{`${gefuellt} ${tt("ausgefüllt")}`}</span>
       <span className="grow"/>
-      <button className="linkbtn" disabled={!gefuellt}
+      {/* S38 (11.09.2026) — la pastille compte les champs remplis ; à zéro,
+          le bouton disait seulement « non ». Il dit maintenant quoi faire. */}
+      <button className="linkbtn" disabled={!gefuellt} title={gefuellt ? "" : tt("Noch nichts ausgefüllt")}
         onClick={() => onSpeichern(maWerte, bauWerte)}>{tt("Speichern")}</button>
       <button className="linkbtn" onClick={onSchliessen}>{tt("Schließen")}</button>
     </div>

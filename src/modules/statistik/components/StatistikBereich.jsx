@@ -561,7 +561,9 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
           <select className="inp" value={bs} onChange={(e) => setBs(e.target.value)}>
             {namen.map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
-          <button className="btn ok" disabled={!bs}
+          {/* S38 (11.09.2026) — le sélecteur peut être vide (aucun nom à
+              proposer) : le bouton nomme ce qui manque au lieu de griser. */}
+          <button className="btn ok" disabled={!bs} title={bs ? "" : tt("Zuerst eine Baustelle wählen")}
             onClick={() => { onEntscheide(kp, "manuell", bs); setManuell(false); }}>{tt("Zuordnen")}</button>
           <button className="btn ghost" onClick={() => setManuell(false)}>{tt("Abbrechen")}</button>
         </div>

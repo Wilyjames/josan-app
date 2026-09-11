@@ -135,7 +135,10 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
           {`${ungueltig.length}× ${tt("keine Zahl")}`}</span>)}
 
       <span className="grow"/>
+      {/* S38 (11.09.2026) — la pastille rouge nomme DÉJÀ les clefs fautives ;
+          le bouton dit à quoi ce gris tient, pour qui ne la lit pas. */}
       <button className="linkbtn" disabled={ungueltig.length > 0}
+        title={ungueltig.length > 0 ? tt("Zuerst die ungültigen Werte korrigieren") : ""}
         onClick={() => onSpeichern(pruefung.gewichte)}>{tt("Speichern")}</button>
       <button className="linkbtn" onClick={onAbbrechen}>{tt("Abbrechen")}</button>
       {wer ? <span className="fns gb-note">{wer}</span> : null}

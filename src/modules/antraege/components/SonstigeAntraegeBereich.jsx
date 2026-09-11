@@ -187,11 +187,19 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
               <button className="btn-ghost sm" disabled={!clean(notiz)}
                 title={clean(notiz) ? "" : tt("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen")}
                 onClick={() => wrap("rueckfrage")}>❔ {tt("Rückfrage stellen")}</button>}
-            <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
+            {/* S38 (11.09.2026) — accorder est une DÉCISION : le bouton reprend
+                la phrase de la garde du clic (l.60), la même que le toast. */}
+            <button className="btn-ghost sm" disabled={!dateiGeprueft}
+              title={dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
+              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
             {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
                 un refus exige son motif (décision 09.08 ; frères n214/n220). */}
+            {/* S38 (11.09.2026) — le motif ne couvrait QU'UN des deux verrous :
+                pièce lue ET motif écrit. Un refus dont la pièce n'était pas
+                ouverte se taisait alors même que la notice était remplie. */}
             <button className="btn-ghost sm" disabled={!dateiGeprueft || !clean(notiz)}
-              title={clean(notiz) ? "" : tt("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen")}
+              title={!dateiGeprueft ? tt("Bitte zuerst das hochgeladene Dokument öffnen")
+                : (!clean(notiz) ? tt("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen") : "")}
               onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision

@@ -636,6 +636,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   return (
                   <button key={f.id} className={"kfs-schicht" + (entwurf.fahrzeugId === f.id ? " on" : "")}
                     disabled={!!fSperre}
+                    // S38 (11.09.2026) — SOURCE UNIQUE : l'infobulle est
+                    // composée avec les mêmes trois morceaux que la ligne
+                    // affichée dans le bouton (`wort`, `datum`, `hinweis`).
+                    title={fSperre ? `${tt(fSperre.wort)} ${fSperre.datum} — ${tt(fSperre.hinweis)}` : ""}
                     onClick={() => patch({ fahrzeugId: entwurf.fahrzeugId === f.id ? null : f.id })}>
                     <span className="kfs-sm">
                       <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{fSperre ? tt("· ⛔ TÜV") : ""}</b>
@@ -747,7 +751,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               pouvait lui dire avant son clic (même geste que le bouton
               « Übernahme verbindlich unterschreiben » du sheet S44). */}
           {tuevSperre && <div className="okrow warte">⛔ <span>{tuevSperrZeile}</span></div>}
-          <button className="btn-prim" disabled={busy || !!tuevSperre} onClick={senden}>
+          {/* S38 (11.09.2026) — SOURCE UNIQUE : la même `tuevSperrZeile` que la
+              ligne ⛔ au-dessus et que le message d'erreur du clic (l.262). */}
+          <button className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
             {busy ? tt("Wird gesendet …") : "⛽ " + tt("Anfrage senden")}
           </button>
         </div>

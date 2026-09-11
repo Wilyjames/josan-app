@@ -212,8 +212,17 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 </option>))}
             </select>
             <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-              <button className="btn-mini green" disabled={!zrNr || zrBst == null} onClick={sendManuell}>
+              {/* S38 (11.09.2026) — une facture rattachée à une Baustelle, c'est
+                  de l'ARGENT posé sur un chantier. Le bouton nomme lequel des
+                  deux choix manque ; la phrase du n° est celle de la garde du
+                  clic (l.127), une seule source pour avant et après. */}
+              <button className="btn-mini green" disabled={!zrNr || zrBst == null}
+                title={!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen")
+                  : (zrBst == null ? tt("Zuerst eine Baustelle wählen") : "")}
+                onClick={sendManuell}>
                 ✓ {tt("Rechnung dieser Baustelle zuordnen")}</button>
+              {(!zrNr || zrBst == null) &&
+                <span className="fns">🚫 {!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen") : tt("Zuerst eine Baustelle wählen")}</span>}
             </div>
           </>}
 
@@ -249,8 +258,16 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
             </div>
             <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-              <button className="btn-mini green" disabled={!zrNr || !zrAnr || !anrCovered.length} onClick={sendAnr}>
+              {/* S38 — trois manques possibles, trois phrases, toutes reprises
+                  des gardes du clic (l.127, l.143) et de la ligne visible. */}
+              <button className="btn-mini green" disabled={!zrNr || !zrAnr || !anrCovered.length}
+                title={!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen")
+                  : (!zrAnr ? tt("Bitte eine A-Nummer wählen")
+                    : (!anrCovered.length ? tt("Keine Baustelle mit dieser A-Nummer") : ""))}
+                onClick={sendAnr}>
                 ✓ {tt("Nr. allen mit dieser A-Nummer zuordnen")} ({anrCovered.length})</button>
+              {(!zrNr || !zrAnr) &&
+                <span className="fns">🚫 {!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen") : tt("Bitte eine A-Nummer wählen")}</span>}
             </div>
           </>}
 
@@ -282,8 +299,13 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
             </div>
             <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-              <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
+              {/* S38 — même argent, mêmes deux phrases déjà en service. */}
+              <button className="btn-mini green" disabled={!zrNr || !covered.length}
+                title={!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen")
+                  : (!covered.length ? tt("Keine Baustelle in diesem Zeitraum") : "")}
+                onClick={sendZeitraum}>
                 ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
+              {!zrNr && <span className="fns">🚫 {tt("Bitte eine Rechnung aus dem Ausgang wählen")}</span>}
             </div>
           </>}
         </div>
