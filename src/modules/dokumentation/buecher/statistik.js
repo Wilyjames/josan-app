@@ -1,0 +1,103 @@
+// ============================================================
+//  LE WIRTSCHAFTSBUCH — le chantier et son résultat (12.09.2026). Pur.
+//
+//  Concept §4.10 : Erlöse, Kosten par Kategorie, Zuordnungen (Vorschlag,
+//  bestätigt, manuell, abgelehnt), Ergebnis, les Entscheidungen prises et
+//  leur suivi. La rentabilité par chantier existe déjà dans le module ; la
+//  chronique la LIT, elle ne la recalcule pas : `welt.rent` est le résultat
+//  de `statistik/logic.js#rentabilitaetJeBaustelle`, assemblé par le lecteur
+//  exactement comme l'écran Kosten & Erlöse (buildGeld, abgeleiteteKosten).
+//  Le monde VT2609 sert d'oracle : Erlös 189 300 €, Kosten 130 830 €,
+//  Gewinn 58 470 € pour l'année 2026.
+// ============================================================
+import { POSTEN, defizitAnalyse } from "../../statistik/logic.js";
+import {
+  neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
+  korrekturenAus,
+} from "./_gemeinsam.js";
+
+export const ST_DOMAENEN = ["statistik"];
+const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
+const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${Math.round(Number(x) * 1000) / 10} %`);
+
+/**
+ *  @param welt  { rent: { zeilen, summe, pauschal }, kostenListe: [], eigeneKosten: [], entscheidungen: [], regeln: {}, rechnungen: [], verlauf }
+ */
+export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
+  const buch = neuesBuch({ abteilungId: "statistik", spanne });
+  const stichtag = stichtagVon(spanne, jetzt);
+  const problemTage = Number(schwellen.problemTage) || 7;
+  const rent = welt.rent || { zeilen: [], summe: {} };
+  const zeilen = (rent.zeilen || []).filter((z) => z && fokusPasst(fokus, z.baustelle, z.kunde));
+  const regeln = welt.regeln || {};
+  const zielMarge = Number(regeln.zielMarge != null ? regeln.zielMarge : regeln.gruenAb != null ? regeln.gruenAb : regeln.margeGruen) || null;
+  const entscheidungen = (welt.entscheidungen || []).filter(Boolean);
+  const kostenListe = (welt.kostenListe || []).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel || k.bezeichnung, k.baustelle, k.kategorie));
+  const eigene = (welt.eigeneKosten || []).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel, k.baustelle, k.kategorie));
+  const rechnungen = (welt.rechnungen || []).filter((r) => r && imZeitraum(dat(r, "datum", "ts", "rechnungsdatum"), spanne) && fokusPasst(fokus, r.baustelle, r.nr, r.kunde));
+
+  const objekte = [];
+  const auff = [];
+  const offen = [];
+  const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) : null));
+
+  for (const z of zeilen.slice().sort((a, b) => (Number(b.gewinn) || 0) - (Number(a.gewinn) || 0))) {
+    const marge = margeVon(z);
+    const bloecke = [];
+    const posten = [["Kunde", z.kunde || "—"], ["Einsätze", z.anzahl != null ? z.anzahl : "—"], ["Einsatztage", z.tage != null ? z.tage : "—"], ["Erlös", euro(z.erloes || 0)]];
+    for (const p of POSTEN) { const w = Number(z[p.feld || p.key]); if (Number.isFinite(w) && w !== 0) posten.push([`Kosten ${p.label}`, euro(w)]); }
+    posten.push(["Kosten gesamt", euro(z.kosten || 0)], ["Gewinn", euro(z.gewinn || 0)], ["Marge", prozent(marge)]);
+    if (zielMarge != null) posten.push(["Zielmarge", prozent(zielMarge > 1 ? zielMarge / 100 : zielMarge)]);
+    bloecke.push(postenTabelle(`Ergebnis ${z.baustelle}`, posten));
+    const meineE = entscheidungen.filter((e) => clean(e.baustelle).toLowerCase() === clean(z.baustelle).toLowerCase() && (imZeitraum(dat(e, "ts", "datum", "getroffenAm"), spanne) || !/erledigt|abgeschlossen/i.test(String(e.status))));
+    if (meineE.length) bloecke.push(tabelle(buch, { titel: "Entscheidungen", spalten: [["Datum", "_datum", "datum"], ["Maßnahme", "_text"], ["Ziel", "_ziel"], ["Erreicht", "erreicht", "euro"], ["Status", "status"], ["Von", "_von"]],
+      objekte: meineE.map((e) => ({ ...e, _datum: dat(e, "ts", "datum", "getroffenAm"), _text: clean(e.text || e.massnahme || e.titel), _ziel: e.ziel != null ? euro(e.ziel) : clean(e.zielText), _von: e.akteur || e.von || "" })) }));
+    if ((Number(z.gewinn) || 0) < 0 || (zielMarge != null && marge != null && marge < (zielMarge > 1 ? zielMarge / 100 : zielMarge))) {
+      let analyse = null;
+      try { analyse = defizitAnalyse(z, zeilen); } catch { analyse = null; }
+      if (analyse && Array.isArray(analyse.massnahmen) && analyse.massnahmen.length)
+        bloecke.push(tabelle(buch, { titel: "Defizit-Analyse: Hebel", spalten: [["Hebel", "hebel"], ["Maßnahme", "text"], ["Betrag", "betrag", "euro"]], objekte: analyse.massnahmen }));
+      auff.push(auffaelligkeit({ regel: (Number(z.gewinn) || 0) < 0 ? "Baustelle im Minus" : "Marge unter Ziel", objekt: z.baustelle, tag: spanne.von, seit: spanne.von,
+        text: `Erlös ${euro(z.erloes || 0)}, Kosten ${euro(z.kosten || 0)}, Gewinn ${euro(z.gewinn || 0)} (${prozent(marge)}).` }));
+    }
+    objekte.push(objekt({ art: "baustelle", id: z.baustelle, titel: z.baustelle, untertitel: `${z.kunde ? z.kunde + " · " : ""}Erlös ${euro(z.erloes || 0)} · Gewinn ${euro(z.gewinn || 0)} · Marge ${prozent(marge)}`, bloecke }));
+  }
+  if (kostenListe.length) objekte.push(objekt({ art: "kosten", id: "kosten", titel: "Kostenpositionen und ihre Zuordnung", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Bezeichnung", "_titel"], ["Kategorie", "kategorie"], ["Betrag", "betrag", "euro"], ["Baustelle / Wirkung", "_wirkung"], ["Status", "_status"], ["Quelle", "quelle"]],
+    objekte: kostenListe.map((k) => ({ ...k, _datum: dat(k, "datum", "ts"), _titel: k.titel || k.bezeichnung || "", _wirkung: k.zielBaustelle || k.baustelle || (k.wirkung && (k.wirkung.label || k.wirkung)) || k.effektiv || "", _status: k.status || (k.entscheidung && k.entscheidung.status) || "" })),
+    summe: ["Summe", "", "", euro(summe(kostenListe, (k) => k.betrag)), "", "", ""] })] }));
+  if (eigene.length) objekte.push(objekt({ art: "eigene", id: "eigene-kosten", titel: "Eigene Kosten des Statistikers", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "titel"], ["Kategorie", "kategorie"], ["Betrag", "betrag", "euro"], ["Baustelle", "baustelle"], ["Rhythmus", "rhythmus"]], objekte: eigene })] }));
+  if (rechnungen.length) objekte.push(objekt({ art: "rechnungen", id: "rechnungen", titel: "Rechnungen", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Nummer", "nr"], ["Kunde", "kunde"], ["Baustelle", "baustelle"], ["Betrag", "betrag", "euro"], ["Leistungszeitraum", "_zr"], ["Status", "status"]],
+    objekte: rechnungen.map((r) => ({ ...r, _datum: dat(r, "datum", "ts", "rechnungsdatum"), _zr: r.zrVon || r.von ? `${tagLabel(tagVon(r.zrVon || r.von))} – ${tagLabel(tagVon(r.zrBis || r.bis))}` : "" })) })] }));
+
+  for (const k of kostenListe) if (/vorschlag/i.test(String(k.status || (k.entscheidung && k.entscheidung.status)))) offen.push({ was: "Zuordnung vorgeschlagen, nicht entschieden", objekt: `${k.titel || k.bezeichnung || "—"} · ${euro(k.betrag || 0)}`, seit: dat(k, "datum", "ts"), wer: "Statistiker" });
+  for (const e of entscheidungen) {
+    if (/erledigt|abgeschlossen|erreicht/i.test(String(e.status))) continue;
+    const seit = dat(e, "ts", "datum", "getroffenAm"); const t = tageZwischen(seit, stichtag);
+    if (t != null && t > problemTage * 4) auff.push(auffaelligkeit({ regel: "Entscheidung ohne Wirkung", objekt: clean(e.baustelle), tag: seit, seit, text: `${clean(e.text || e.massnahme || e.titel).slice(0, 80)} — seit ${t} Tagen ohne gemessene Wirkung.` }));
+    offen.push({ was: "Entscheidung offen", objekt: clean(e.baustelle) || "—", seit, wer: e.akteur || "Statistiker" });
+  }
+
+  const S = rent.summe || {};
+  const erloes = Number(S.erloes) || summe(zeilen, (z) => z.erloes);
+  const kosten = Number(S.kosten) || summe(zeilen, (z) => z.kosten);
+  const gewinn = S.gewinn != null ? Number(S.gewinn) : rund2(erloes - kosten);
+  buch.objekte = objekte;
+  buch.leer = !objekte.length;
+  buch.kennzahlen = [
+    { label: "Baustellen", wert: zeilen.length },
+    { label: "Erlös", wert: euro(erloes) },
+    { label: "Kosten", wert: euro(kosten) },
+    { label: "Gewinn", wert: euro(gewinn) },
+    { label: "Marge", wert: erloes ? prozent(gewinn / erloes) : "—" },
+    { label: "Baustellen im Minus", wert: zeilen.filter((z) => (Number(z.gewinn) || 0) < 0).length },
+    { label: "Zuordnungen vorgeschlagen", wert: kostenListe.filter((k) => /vorschlag/i.test(String(k.status || (k.entscheidung && k.entscheidung.status)))).length },
+    { label: "Entscheidungen offen", wert: entscheidungen.filter((e) => !/erledigt|abgeschlossen|erreicht/i.test(String(e.status))).length },
+  ];
+  buch.eroeffnung = [];
+  buch.auffaelligkeiten = auff;
+  buch.offen = offen;
+  buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: ST_DOMAENEN, aktionName });
+  buch.anlagen = [];
+  return { buch, maskieren: [], erloes, kosten, gewinn };
+}

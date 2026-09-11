@@ -1,0 +1,162 @@
+// ============================================================
+//  LE LOHNBUCH — l'homme et le mois (12.09.2026). Pur.
+//
+//  Concept §4.7 : Soll (Schichten et Stunden geplant), Ist (Stunden geleistet,
+//  Zuschläge, Abwesenheiten, Abzüge), Freigabe, Klärungsfälle, Monatsabschluss,
+//  exports. Le Büro reste une paie séparée (Wortlaut 143). Décision ③ : le
+//  livre envoyé au Teamleiter est SANS montants (`mitBetraegen: false`) ; les
+//  montants vont à la Geschäftsführung et à l'Administrator.
+//
+//  RIEN NE SE RECALCULE : `welt.monate[monat]` est le résultat de
+//  `lohn/logic.js#berechneLohnMonat` (+ `mitAbzuegen`), calculé par le lecteur
+//  exactement comme l'écran Lohn-Monat le fait ; ce livre le RELIT.
+// ============================================================
+import {
+  neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, fmtH, clean, rund2, summe,
+  korrekturenAus, monateDer, monatLabelDe, personName,
+} from "./_gemeinsam.js";
+
+export const LOHN_DOMAENEN = ["lohn", "abschluss", "buero"];
+
+const eur = (v, mit) => (mit ? euro(v) : null);
+const FREIGEGEBEN = /freigegeben/i;
+
+/**
+ *  @param welt      { monate: { [YYYY-MM]: lohnRes }, freigaben: {schluessel → rec}, klaerung: [], abschluss: {monat → rec},
+ *                     bueroAbschluss: {monat → rec}, buero: [], verlauf, mitarbeiter: [] }
+ *  @param optionen  { spanne, schwellen, fokus, jetzt, aktionName, mitBetraegen }
+ */
+export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c, mitBetraegen = true } = {}) {
+  const buch = neuesBuch({ abteilungId: "lohn", spanne });
+  const stichtag = stichtagVon(spanne, jetzt);
+  const monate = monateDer(spanne);
+  const heuteMonat = stichtag.slice(0, 7);
+  const problemTage = Number(schwellen.problemTage) || 7;
+  const freigaben = Object.values(welt.freigaben || {}).filter(Boolean);
+  const klaerung = (welt.klaerung || []).filter(Boolean);
+  const abschluss = welt.abschluss || {};
+  const bueroAbschluss = welt.bueroAbschluss || {};
+  const buero = (welt.buero || []).filter(Boolean);
+  const maNameVonId = (id) => { const m = (welt.mitarbeiter || []).find((x) => x && x.id === id); return m ? clean(m.name) : ""; };
+
+  // ---- par homme, à travers les mois de la période ----
+  const jeMa = new Map();
+  for (const monat of monate) {
+    const res = (welt.monate || {})[monat];
+    if (!res || !Array.isArray(res.rows)) continue;
+    for (const A of res.rows) {
+      const name = clean(A.name);
+      if (!name || !fokusPasst(fokus, name)) continue;
+      if (!jeMa.has(name)) jeMa.set(name, []);
+      jeMa.get(name).push({ monat, A });
+    }
+  }
+  const freigabeVon = (monat, name, maId) => freigaben.find((f) => f && clean(f.monat) === monat && (clean(f.name).toLowerCase() === name.toLowerCase() || (maId && f.mitarbeiterId === maId))) || null;
+  const klaerungVon = (monat, name) => klaerung.filter((k) => k && clean(k.monat) === monat && clean(k.name).toLowerCase() === name.toLowerCase());
+  const bueroVon = (monat, maId, name) => buero.filter((b) => b && String(b.datum || "").slice(0, 7) === monat && (b.maId === maId || clean(b.maName).toLowerCase() === name.toLowerCase()));
+
+  const objekte = [];
+  const auff = [];
+  const offen = [];
+  let stundenGesamt = 0, bruttoGesamt = 0, bueroGesamt = 0, freigegebenN = 0, zeilenN = 0, abzuegeGesamt = 0;
+
+  for (const [name, liste] of [...jeMa.entries()].sort((a, b) => a[0].localeCompare(b[0], "de"))) {
+    const bloecke = [];
+    const monatsZeilen = [];
+    for (const { monat, A } of liste) {
+      const maId = A.mitarbeiterId || A.maId || null;
+      const fr = freigabeVon(monat, name, maId);
+      const kl = klaerungVon(monat, name);
+      const bu = bueroVon(monat, maId, name);
+      const bueroStd = rund2(summe(bu, (b) => b.stunden));
+      const frei = !!(fr && FREIGEGEBEN.test(String(fr.status)));
+      const brutto = Number(A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto) || 0;
+      const abzuege = rund2(summe(A.abzugPositionen || A.abzuege || [], (x) => x.betrag));
+      stundenGesamt += Number(A.netMin) || 0; bruttoGesamt += brutto; bueroGesamt += bueroStd; zeilenN += 1; abzuegeGesamt += abzuege;
+      if (frei) freigegebenN += 1;
+      monatsZeilen.push({ monat: monatLabelDe(monat), tage: A.count != null ? A.count : (A.rows || []).length, stunden: fmtH(A.netMin || 0), zuschlaege: Object.keys(A.zuschlaege || {}).filter((k) => A.zuschlaege[k] && (A.zuschlaege[k].min || A.zuschlaege[k].eur)).join(", ") || "—",
+        kategorien: A.katStunden ? fmtH(A.katStunden) : "—", buero: bueroStd ? `${bueroStd} h` : "—",
+        brutto: eur(brutto, mitBetraegen), abzuege: eur(abzuege, mitBetraegen),
+        freigabe: frei ? `freigegeben${fr.freigegebenVon ? " von " + fr.freigegebenVon : ""}${fr.ts ? " am " + tagLabel(tagVon(fr.ts)) : ""}` : fr && fr.status ? String(fr.status) : "offen",
+        klaerungen: kl.length ? kl.map((k) => k.status || "offen").join(", ") : "—" });
+      if (spanne.art !== "jahr") {
+        // Le détail du mois : chaque Einsatz compté par la paie.
+        const einsaetze = (A.rows || []).filter((e) => e && imZeitraum(e.date || (e.datum) || "", spanne) || spanne.art === "monat");
+        if (einsaetze.length) {
+          bloecke.push(tabelle(buch, { titel: `Einsätze ${monatLabelDe(monat)}`, spalten: [["Datum", "_datum", "datum"], ["Baustelle", "baustelle"], ["Funktion", "funktion"], ["Uhrzeit", "uhrzeit"], ["Stunden", "_std"], ["Status", "_status"],
+            ...(mitBetraegen ? [["Betrag", "_betrag", "euro"]] : [])],
+            objekte: einsaetze.map((e) => ({ ...e, _datum: e.date instanceof Date ? e.date.toISOString() : (e.date || e.datum || ""), _std: fmtH(e.net || 0),
+              _status: (e.wirk && e.wirk.label) || (e.durchgefuehrt ? "durchgeführt" : "geplant"), _betrag: e.L ? (e.L.brutto != null ? e.L.brutto : e.L.gesamt != null ? e.L.gesamt : e.L.betrag) : null })) }));
+        }
+        if (bu.length) bloecke.push(tabelle(buch, { titel: `Büro-Stunden ${monatLabelDe(monat)} (eigene Abrechnung)`, spalten: [["Datum", "datum", "datum"], ["Von", "von"], ["Bis", "bis"], ["Stunden", "stunden", "zahl"], ["Notiz", "notiz"], ["Erfasst von", "akteur"]], objekte: bu }));
+        if (kl.length) bloecke.push(tabelle(buch, { titel: `Klärungsfälle ${monatLabelDe(monat)}`, spalten: [["Datum", "_datum", "datum"], ["Status", "status"], ["Frage", "frage"], ["Antwort", "antwort"], ["Entscheidung", "entscheidung"], ["Von", "_von"]],
+          objekte: kl.map((k) => ({ ...k, _datum: k.frageTs || k.ts || k.createdAt || "", _von: k.antwortVon || k.von || "" })) }));
+      }
+      const posten = [
+        ["Einsatztage", A.count != null ? A.count : (A.rows || []).length], ["Stunden (Einsätze)", fmtH(A.netMin || 0) + " h"],
+        ["Ausfall bezahlt", A.ausfallMin ? fmtH(A.ausfallMin) + " h" : "—"], ["Kategorien (Urlaub, Krank, Feiertag, UP)", A.katStunden ? fmtH(A.katStunden) + " h" : "—"],
+        ["Büro-Stunden (separate Abrechnung)", bueroStd ? bueroStd + " h" : "—"],
+        ...(mitBetraegen ? [["Grundlohn", euro(A.grund || 0)], ["Zuschläge", euro(A.zuschlagSum || 0)], ["Kategorien (Betrag)", euro(A.katBetrag || 0)], ["VMA", A.vmaTage ? `${A.vmaTage} Tage · ${euro(A.vma || 0)}` : "—"], ["Abzüge", euro(abzuege)], ["Brutto", euro(brutto)]] : []),
+        ["Freigabe", monatsZeilen[monatsZeilen.length - 1].freigabe],
+        ["Klärungsfälle", kl.length ? `${kl.length} (${kl.filter((k) => !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length} offen)` : "keine"],
+      ];
+      bloecke.push(postenTabelle(`${monatLabelDe(monat)} — ${name}`, posten));
+      // Règles
+      const monatVorbei = monat < heuteMonat;
+      const obj = `${name} · ${monatLabelDe(monat)}`;
+      if (monatVorbei && !frei) { auff.push(auffaelligkeit({ regel: "Lohn-Freigabe fehlt", objekt: obj, tag: `${monat}-01`, seit: `${monat}-01`, text: "Der Monat ist vorbei, der Lohn ist nicht freigegeben." })); offen.push({ was: "Lohn-Freigabe fehlt", objekt: obj, seit: `${monat}-01`, wer: "Lohnbuchhaltung" }); }
+      for (const k of kl) {
+        if (/frei|abgeschlossen|erledigt/i.test(String(k.status))) continue;
+        const seit = tagVon(k.frageTs || k.ts || k.createdAt);
+        const t = tageZwischen(seit, stichtag);
+        if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: obj, tag: seit, seit, text: `Seit ${t} Tagen ohne Abschluss (Schwelle ${problemTage}): ${clean(k.frage).slice(0, 80)}` }));
+        offen.push({ was: "Klärungsfall offen", objekt: obj, seit, wer: k.antwort ? "Lohnbuchhaltung" : "Einsatzleitung" });
+      }
+    }
+    if (spanne.art === "jahr" || liste.length > 1)
+      bloecke.unshift(tabelle(buch, { titel: "Monat für Monat", spalten: [["Monat", "monat"], ["Einsatztage", "tage", "zahl"], ["Stunden", "stunden"], ["Zuschläge", "zuschlaege"], ["Kategorien", "kategorien"], ["Büro", "buero"],
+        ...(mitBetraegen ? [["Brutto", "brutto", "euro"], ["Abzüge", "abzuege", "euro"]] : []), ["Freigabe", "freigabe"], ["Klärungen", "klaerungen"]], objekte: monatsZeilen }));
+    objekte.push(objekt({ art: "mitarbeiter", id: name, titel: name, untertitel: `${liste.length} Monat(e) · ${fmtH(liste.reduce((s, x) => s + (Number(x.A.netMin) || 0), 0))} h${mitBetraegen ? " · Brutto " + euro(liste.reduce((s, x) => s + (Number(x.A.bruttoGerundet != null ? x.A.bruttoGerundet : x.A.brutto) || 0), 0)) : ""}`, bloecke }));
+  }
+
+  // ---- les mois : clôture Lohn et Büro ----
+  const monatsZeilen = monate.map((m) => {
+    const a = abschluss[m], b = bueroAbschluss[m];
+    const res = (welt.monate || {})[m];
+    return { monat: monatLabelDe(m), status: (a && a.status) || "offen", durch: (a && (a.akteur || a.geschlossenVon)) || "", am: a && (a.ts || a.geschlossenAm) ? tagVon(a.ts || a.geschlossenAm) : "",
+      bueroStatus: (b && b.status) || "offen", mitarbeiter: res && res.rows ? res.rows.length : 0,
+      freigegeben: res && res.rows ? res.rows.filter((A) => { const f = freigabeVon(m, clean(A.name), A.mitarbeiterId || A.maId); return f && FREIGEGEBEN.test(String(f.status)); }).length : 0 };
+  });
+  objekte.push(objekt({ art: "monate", id: "monate", titel: "Monatsabschluss (Lohn und Büro)", bloecke: [tabelle(buch, { titel: "", spalten: [["Monat", "monat"], ["Lohn-Monat", "status"], ["Durch", "durch"], ["Am", "am", "datum"], ["Büro-Monat", "bueroStatus"], ["Mitarbeiter", "mitarbeiter", "zahl"], ["Freigegeben", "freigegeben", "zahl"]], objekte: monatsZeilen })] }));
+  for (const m of monate) {
+    if (m >= heuteMonat) continue;
+    const a = abschluss[m];
+    if (!a || a.status !== "geschlossen") { auff.push(auffaelligkeit({ regel: "Monatsabschluss offen", objekt: monatLabelDe(m), tag: `${m}-01`, seit: `${m}-01`, text: "Der Lohn-Monat ist vorbei und nicht abgeschlossen." })); offen.push({ was: "Monatsabschluss offen", objekt: monatLabelDe(m), seit: `${m}-01`, wer: "Lohnbuchhaltung" }); }
+    const b = bueroAbschluss[m];
+    if (!b || b.status !== "geschlossen") offen.push({ was: "Büro-Monat offen", objekt: monatLabelDe(m), seit: `${m}-01`, wer: "Lohnbuchhaltung" });
+  }
+
+  buch.objekte = objekte;
+  buch.leer = jeMa.size === 0;
+  buch.kennzahlen = [
+    { label: "Mitarbeiter", wert: jeMa.size },
+    { label: "Stunden (Einsätze)", wert: fmtH(stundenGesamt) + " h" },
+    { label: "Büro-Stunden", wert: rund2(bueroGesamt) + " h" },
+    ...(mitBetraegen ? [{ label: "Brutto", wert: euro(bruttoGesamt) }, { label: "Abzüge", wert: euro(abzuegeGesamt) }] : []),
+    { label: "Freigaben", wert: zeilenN ? `${freigegebenN} von ${zeilenN}` : "—" },
+    { label: "Klärungsfälle offen", wert: klaerung.filter((k) => monate.includes(clean(k.monat)) && !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length },
+    { label: "Monate abgeschlossen", wert: `${monate.filter((m) => abschluss[m] && abschluss[m].status === "geschlossen").length} von ${monate.length}` },
+  ];
+  if (!mitBetraegen) buch.hinweise.push("Fassung ohne Beträge (Entscheidung ③ vom 12.09.2026): Stunden, Status und Fälle; die Beträge stehen in der Fassung für Geschäftsführung und Administrator.");
+  const offenKlaerungAm = (tag) => klaerung.filter((k) => k && tagVon(k.frageTs || k.ts || k.createdAt) <= tag && !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length;
+  buch.eroeffnung = [
+    { posten: "Klärungsfälle offen", anfang: offenKlaerungAm(spanne.von), ende: offenKlaerungAm(spanne.bis) },
+    { posten: "Monate ohne Abschluss (bis dahin)", anfang: monate.filter((m) => m < spanne.von.slice(0, 7) && !(abschluss[m] && abschluss[m].status === "geschlossen")).length, ende: monate.filter((m) => m < heuteMonat && !(abschluss[m] && abschluss[m].status === "geschlossen")).length },
+  ];
+  buch.auffaelligkeiten = auff;
+  buch.offen = offen;
+  buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: LOHN_DOMAENEN, aktionName });
+  buch.anlagen = [];
+  return { buch, maskieren: [] };
+}

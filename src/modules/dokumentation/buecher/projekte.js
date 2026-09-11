@@ -1,0 +1,89 @@
+// ============================================================
+//  LE PROJEKTBUCH — le projet (12.09.2026). Pur.
+//
+//  Concept §4.11 : Budget, Nachträge (eingereicht, entschieden, abrechenbar,
+//  mit Betrag und Grund), changements de statut, Kataloge. Soll commandé
+//  contre Ist exécuté : `projekte/logic.js#projektIst` et `budgetStand`.
+// ============================================================
+import { projektIst, budgetStand, NACHTRAG_STATUS } from "../../projekte/logic.js";
+import {
+  neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, fmtH, clean, rund2, summe,
+  korrekturenAus, personName,
+} from "./_gemeinsam.js";
+
+export const PJ_DOMAENEN = ["projekte"];
+const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
+const OFFEN = /erfasst|pruefung|eingereicht/i;
+
+/**
+ *  @param welt  { projekte, nachtraege, kataloge, weeks, verlauf }
+ */
+export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c } = {}) {
+  const buch = neuesBuch({ abteilungId: "projekte", spanne });
+  const stichtag = stichtagVon(spanne, jetzt);
+  const anfrageTage = Number(schwellen.anfrageTage) || 5;
+  const projekte = (welt.projekte || []).filter(Boolean);
+  const nachtraege = (welt.nachtraege || []).filter(Boolean);
+  const kataloge = welt.kataloge || {};
+  const weeks = welt.weeks || [];
+  const objekte = [];
+  const auff = [];
+  const offen = [];
+  let budgetGesamt = 0, verbrauchtGesamt = 0, ueberN = 0, ntGenehmigt = 0;
+
+  for (const p of projekte.slice().sort((a, b) => String(a.name || a.nummer).localeCompare(String(b.name || b.nummer)))) {
+    if (!fokusPasst(fokus, p.name, p.nummer, p.kunde)) continue;
+    const meineNt = nachtraege.filter((n) => n.projektId === p.id);
+    const ntImZ = meineNt.filter((n) => imZeitraum(dat(n, "ts", "createdAt", "datum"), spanne));
+    let ist = null;
+    try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} }); } catch { ist = null; }
+    const budget = budgetStand(p, ist, meineNt);
+    const aktivImZ = ntImZ.length || imZeitraum(dat(p, "ts", "createdAt"), spanne) || (ist && Array.isArray(ist.schichten) && ist.schichten.some((s) => imZeitraum(s.datum || (s.date && s.date.toISOString ? s.date.toISOString() : ""), spanne)));
+    if (!aktivImZ && !/laufend|aktiv|offen/i.test(String(p.status || "laufend"))) continue;
+    budgetGesamt += budget.gesamt; verbrauchtGesamt += budget.verbraucht; ntGenehmigt += budget.nachtrag;
+    if (budget.stufe === "ueber") ueberN += 1;
+    const bloecke = [];
+    if (ist && ist.stunden && Object.keys(ist.stunden).length)
+      bloecke.push(tabelle(buch, { titel: "Ist: geleistete Stunden je Funktion", spalten: [["Funktion", "code"], ["Stunden", "_std"], ["Preis (Katalog)", "preis", "euro"]],
+        objekte: Object.entries(ist.stunden).map(([code, h]) => ({ code, _std: `${rund2(h)} h`, preis: (kataloge[p.kunde] || {})[code] != null ? (kataloge[p.kunde] || {})[code] : null })) }));
+    if (ntImZ.length || spanne.art === "jahr") {
+      const liste = spanne.art === "jahr" ? meineNt : ntImZ;
+      if (liste.length) bloecke.push(tabelle(buch, { titel: "Nachträge", spalten: [["Datum", "_datum", "datum"], ["Nr.", "nr"], ["Betreff", "betreff"], ["Typ", "typ"], ["Menge", "menge", "zahl"], ["Betrag", "betrag", "euro"], ["Status", "status"], ["Entschieden von", "_von"], ["Grund", "grund"]],
+        objekte: liste.map((n) => ({ ...n, _datum: dat(n, "ts", "createdAt", "datum"), _von: n.entschiedenVon || n.akteur || "" })) }));
+    }
+    bloecke.push(postenTabelle(`Budget ${p.name || p.nummer}`, [
+      ["Kunde", p.kunde || "—"], ["Nummer", p.nummer || "—"], ["Status", p.status || "laufend"],
+      ["Budget (Auftrag)", euro(budget.basis)], ["Nachträge genehmigt", euro(budget.nachtrag)], ["Budget gesamt", euro(budget.gesamt)],
+      ["Verbraucht (Ist)", euro(budget.verbraucht)], ["Rest", euro(budget.rest)], ["Verbrauch", budget.quote == null ? "—" : `${Math.round(budget.quote * 100)} % (${budget.stufe})`],
+      ["Geleistete Stunden", ist && ist.gesamtStunden != null ? `${rund2(ist.gesamtStunden)} h` : "—"],
+      ["Nachträge offen", meineNt.filter((n) => OFFEN.test(String(n.status))).length],
+    ]));
+    objekte.push(objekt({ art: "projekt", id: p.id, titel: p.name || p.nummer || p.id, untertitel: `${p.kunde ? p.kunde + " · " : ""}Budget ${euro(budget.gesamt)} · verbraucht ${budget.quote == null ? "—" : Math.round(budget.quote * 100) + " %"}`, bloecke }));
+    const obj = p.name || p.nummer || p.id;
+    if (budget.stufe === "ueber") auff.push(auffaelligkeit({ regel: "Budget überschritten", objekt: obj, tag: stichtag, seit: stichtag, text: `Verbraucht ${euro(budget.verbraucht)} von ${euro(budget.gesamt)}.` }));
+    else if (budget.stufe === "warnung") auff.push(auffaelligkeit({ regel: "Budget fast verbraucht", objekt: obj, tag: stichtag, seit: stichtag, text: `${Math.round(budget.quote * 100)} % des Budgets verbraucht.` }));
+    for (const n of meineNt.filter((x) => OFFEN.test(String(x.status)))) {
+      const seit = dat(n, "ts", "createdAt", "datum"); const t = tageZwischen(seit, stichtag);
+      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Nachtrag ohne Entscheidung", objekt: `${obj} · ${n.betreff || n.nr || ""}`, tag: seit, seit, text: `Seit ${t} Tagen im Status „${n.status}“ (Schwelle ${anfrageTage}).` }));
+      offen.push({ was: `Nachtrag ${n.status}`, objekt: `${obj} · ${n.betreff || n.nr || ""}`, seit, wer: "Projektmanager" });
+    }
+  }
+
+  buch.objekte = objekte;
+  buch.leer = !objekte.length;
+  buch.kennzahlen = [
+    { label: "Projekte", wert: objekte.length },
+    { label: "Budget gesamt", wert: euro(budgetGesamt) },
+    { label: "Verbraucht", wert: euro(verbrauchtGesamt) },
+    { label: "Nachträge genehmigt", wert: euro(ntGenehmigt) },
+    { label: "Nachträge offen", wert: nachtraege.filter((n) => OFFEN.test(String(n.status))).length },
+    { label: "Projekte über Budget", wert: ueberN },
+  ];
+  buch.eroeffnung = [];
+  buch.auffaelligkeiten = auff;
+  buch.offen = offen;
+  buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: PJ_DOMAENEN, aktionName });
+  buch.anlagen = [];
+  return { buch, maskieren: [] };
+}

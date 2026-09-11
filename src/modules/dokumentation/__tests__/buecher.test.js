@@ -371,12 +371,22 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     expect((await dokumentationRepository.regelnLesen()).schwellen.lnTage).toBe(7);
   }, 120000);
 
-  it("une Abteilung sans livre rend ses Fachdaten et le dit", async () => {
-    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "lohn", art: "monat", datum: new Date().toISOString().slice(0, 10), drole: "lohn", akteur: "Bea" });
-    expect(r.hatBuch).toBe(false);
-    expect(texte(r.dok)).toContain("noch nicht angebunden");
-    expect(titel(r.dok)).toContain("Fachdaten der Abteilung");
+  it("les quatorze Abteilungen ont leur livre (phase B) — plus aucune ne rend ses Fachdaten à nu", async () => {
+    const { ABTEILUNGEN } = await import("../logic.js");
+    for (const a of ABTEILUNGEN) expect(BUECHER[a.id], a.id).toBeTruthy();
+    expect(Object.keys(BUECHER).length).toBe(14);
   });
+
+  it("le Lohnbuch pour le Teamleiter est sans montants (③) ; celui de la Geschäftsführung en a", async () => {
+    const datum = new Date().toISOString().slice(0, 10);
+    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "lohn", art: "monat", datum, drole: "lohn", akteur: "Bea" });
+    expect(r.varianten.ohneBetraege, "la fassung sans montants est toujours construite").toBeTruthy();
+    expect(euroZellen(r.varianten.ohneBetraege), "aucune cellule au format euro pour le Teamleiter").toEqual([]);
+    expect(dokumentationRepository.fuerEmpfaenger(r, "teamleiter")).toBe(r.varianten.ohneBetraege);
+    expect(dokumentationRepository.fuerEmpfaenger(r, "chefin")).toBe(r.dok);
+    // la démo porte des Lohnsätze : la fassung entière montre des euros dès qu'un homme a une ligne
+    if (r.buch.objekte.some((o) => o.art === "mitarbeiter")) expect(euroZellen(r.dok).length).toBeGreaterThan(0);
+  }, 120000);
 });
 
 // ------------------------------------------------------------
@@ -418,6 +428,27 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     expect(texte(el.dok)).toContain("Anordnung vom 11.09.2026");
     expect(euroZellen(el.dok)).toEqual([]);
   }, 120000);
+
+  it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, Kosten 130 830, Gewinn 58 470", async () => {
+    const st = await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "jahr", datum: "2026", drole: "statistiker", akteur: "Stat", jetzt: new Date() });
+    const k = Object.fromEntries(st.buch.kennzahlen.map((x) => [x.label, x.wert]));
+    expect(k["Erlös"]).toBe("189300,00 €");
+    expect(k["Kosten"]).toBe("130830,00 €");
+    expect(k["Gewinn"]).toBe("58470,00 €");
+    expect(st.buch.objekte.filter((o) => o.art === "baustelle").length).toBe(7);
+  }, 120000);
+
+  it("Lohnbuch, Personalbuch, LN-Buch, Belegungsbuch, Fahrtenbuch, Projektbuch et Führungsbuch de la campagne se construisent", async () => {
+    for (const abteilungId of ["lohn", "verwaltung", "ln", "unterkunft", "fahrgemeinschaft", "projekte", "koordination"]) {
+      const r = await dokumentationRepository.zusammenstellen({ abteilungId, art: "monat", datum: "2026-10-05", drole: "master", akteur: "Admin", jetzt: new Date() });
+      expect(r.hatBuch, abteilungId).toBe(true);
+      expect(r.dok.bloecke.some((b) => b.typ === "kpis"), abteilungId).toBe(true);
+    }
+    const lohn = await dokumentationRepository.zusammenstellen({ abteilungId: "lohn", art: "monat", datum: "2026-10-05", drole: "lohn", akteur: "Bea", jetzt: new Date() });
+    expect(lohn.buch.objekte.filter((o) => o.art === "mitarbeiter").length, "quinze hommes payés en octobre").toBe(15);
+    const ln = await dokumentationRepository.zusammenstellen({ abteilungId: "ln", art: "monat", datum: "2026-10-05", drole: "lnb", akteur: "Sakra", jetzt: new Date() });
+    expect(ln.buch.objekte.filter((o) => o.art === "baustelle").length).toBeGreaterThan(0);
+  }, 240000);
 
   it("Tankbuch, Bestandsbuch et Fahrzeugakte de la campagne se construisent avec des objets", async () => {
     const ks = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: "2026-10-05", drole: "kraftstoff", akteur: "Rita", jetzt: new Date() });

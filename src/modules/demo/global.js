@@ -313,6 +313,7 @@ export const KOMPLETT_LEEREN = [
   //  clés) et `src/lib/__tests__/agenten-axe-r26-a1a15-*` ㉗.
   // ============================================================
   "state:lnanfragen", "state:monatsabschluss", "state:bueroabschluss",
+  "state:dokumentation_regeln",
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",

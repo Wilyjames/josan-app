@@ -36,6 +36,19 @@ import { bautagebuch, EL_DOMAENEN } from "./buecher/einsatzleitung.js";
 import { tankbuch, KS_DOMAENEN } from "./buecher/kraftstoff.js";
 import { bestandsbuch, MAT_DOMAENEN } from "./buecher/material.js";
 import { fahrzeugakte, FP_DOMAENEN } from "./buecher/fuhrpark.js";
+// Phase B (12.09.2026) : les dix autres livres — Lohn, Verwaltung, LN, Unterkunft, Fahrgemeinschaft, Statistik, Projekte, Koordination
+// (Bestätigung et Durchführung sont des vues de l'Einsatzleitung, décision ①).
+import { lohnbuch, LOHN_DOMAENEN } from "./buecher/lohn.js";
+import { personalbuch, VW_DOMAENEN } from "./buecher/verwaltung.js";
+import { lnbuch, LN_DOMAENEN } from "./buecher/ln.js";
+import { belegungsbuch, UK_DOMAENEN } from "./buecher/unterkunft.js";
+import { fahrtenbuch, FG_DOMAENEN } from "./buecher/fahrgemeinschaft.js";
+import { wirtschaftsbuch, ST_DOMAENEN } from "./buecher/statistik.js";
+import { projektbuch, PJ_DOMAENEN } from "./buecher/projekte.js";
+import { fuehrungsbuch, KO_DOMAENEN } from "./buecher/koordination.js";
+import { allEinsaetze } from "../../lib/woche.js";
+import { normSd } from "../../lib/lohn.js";
+import { buildGeld, normFin } from "../../lib/geld.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL } from "../../lib/roles.js";
 
@@ -618,6 +631,110 @@ const LESER = {
     return { fuhrpark: fp || {}, fuelreq: fuelreq || {}, fahrten: leer(fahrg && fahrg.fahrten), spanne };
   },
 };
+// ---- Phase B : les lecteurs des dix autres livres ----
+/** Les Stammdaten normalisées, avec les Lohnsätze — comme les écrans de la paie. */
+async function stammdatenNorm() {
+  const [sd, ls] = await Promise.all([sGet("app:stammdaten", null), sGet("state:lohnsaetze", null)]);
+  return normSd({ ...(sd || {}), ...(ls || {}) });
+}
+
+/** Le Lohn-Monat de chaque mois de la période, calculé EXACTEMENT comme
+ *  l'écran Lohn-Monat (berechneLohnMonat + mitAbzuegen), jamais autrement. */
+async function lohnMonateLesen(spanne, weeks, sd) {
+  const [{ berechneLohnMonat, mitAbzuegen, abzuegeJeMitarbeiter }, { kategorienAusDaten }, { kraftstoffRepository }, { verwaltungRepository }, { bueroRepository }, { sonstigeAntraegeRepository }] = await Promise.all([
+    import("../lohn/logic.js"), import("../lohn/nachweis.js"), import("../kraftstoff/repository.js"), import("../verwaltung/repository.js"), import("../lohn/buero.js"), import("../antraege/repository.js")]);
+  const [konfig, ist, antraege, u, buero, sonstigeU] = await Promise.all([
+    sGet("state:lohnkonfig", {}), sGet("state:ist", {}), sGet("state:antraege", []), verwaltungRepository.uebersicht(), bueroRepository.liste(), sonstigeAntraegeRepository.uebersicht()]);
+  const einsaetze = allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date);
+  const sonstige = (sonstigeU && sonstigeU.antraege) || [];
+  const monate = {};
+  let m = spanne.von.slice(0, 7); let schutz = 0;
+  while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
+    const kats = new Map();
+    for (const ma of sd.mitarbeiter || []) {
+      if (!ma || !ma.name) continue;
+      try { kats.set(ma.name, kategorienAusDaten({ monat: m, ma, antraege: antraege || [], schulungen: (u && u.schulungen) || [], einsaetze, feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], buero: buero || [] })); } catch { /* sans catégories */ }
+    }
+    let res = null;
+    try {
+      res = berechneLohnMonat({ einsaetze, sd, konfig: konfig || {}, ist: ist || {}, monat: m, kategorienJeMa: kats });
+      let ks = [];
+      try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; }
+      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m }));
+    } catch (e) { console.warn("[dokumentation] Lohn-Monat", m, e); }
+    if (res) monate[m] = res;
+    const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));
+    m = mo === 12 ? `${j + 1}-01` : `${j}-${String(mo + 1).padStart(2, "0")}`;
+  }
+  return { monate, einsaetze, buero: buero || [], antraege: antraege || [], sonstige, uebersicht: u };
+}
+
+LESER.lohn = async (spanne) => {
+  const [{ LOHN_FREIGABE_KEY }, { LOHN_KLAERUNG_KEY }, { ABSCHLUSS_KEY }] = await Promise.all([import("../lohn/repository.js"), import("../lohn/klaerung.js"), import("../abschluss/repository.js")]);
+  const weeks = await wochenLesen(spanne, { rueckstandTage: 7 });
+  const sd = await stammdatenNorm();
+  const L = await lohnMonateLesen(spanne, weeks, sd);
+  const [freigaben, klaerung, abschluss, bueroAbschluss] = await Promise.all([sGet(LOHN_FREIGABE_KEY, {}), sGet(LOHN_KLAERUNG_KEY, []), sGet(ABSCHLUSS_KEY, {}), sGet("state:bueroabschluss", {})]);
+  return { monate: L.monate, freigaben: freigaben || {}, klaerung: leer(klaerung), abschluss: abschluss || {}, bueroAbschluss: bueroAbschluss || {}, buero: L.buero, mitarbeiter: sd.mitarbeiter || [], sd };
+};
+LESER.verwaltung = async () => {
+  const { verwaltungRepository, QUALIS_KEY } = await import("../verwaltung/repository.js");
+  const { sonstigeAntraegeRepository } = await import("../antraege/repository.js");
+  const [u, antraege, sonstigeU, verf, qualis, sd] = await Promise.all([verwaltungRepository.uebersicht(), sGet("state:antraege", []), sonstigeAntraegeRepository.uebersicht(), sGet("state:verf", {}), sGet(QUALIS_KEY, []), stammdatenNorm()]);
+  return { verwaltung: u || {}, antraege: leer(antraege), sonstige: (sonstigeU && sonstigeU.antraege) || [], verf: verf || {}, qualis: leer(qualis), mitarbeiter: sd.mitarbeiter || [] };
+};
+LESER.ln = async (spanne) => {
+  const [{ LN_KEY }, { LNANFRAGE_KEY }, { KLAERUNG_KEY }, { RECHNUNG_ZUORDNUNG_KEY }] = await Promise.all([import("../ln/repository.js"), import("../ln/anfrageRepository.js"), import("../ln/klaerung.js"), import("../ln/rechnungRepository.js")]);
+  const [weeks, lnState, anfragen, klaerung, rechnungZuordnung, rechnreg] = await Promise.all([wochenLesen(spanne), sGet(LN_KEY, {}), sGet(LNANFRAGE_KEY, []), sGet(KLAERUNG_KEY, []), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet("state:rechnreg", { rows: [] })]);
+  return { weeks, lnState: lnState || {}, anfragen: leer(anfragen), klaerung: leer(klaerung), rechnungZuordnung: rechnungZuordnung || {}, rechnreg: rechnreg || { rows: [] } };
+};
+LESER.unterkunft = async () => {
+  const { UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY } = await import("../unterkunft/repository.js");
+  const [u, z, v, za] = await Promise.all([sGet(UNTERKUNFT_KEY, {}), sGet(UNTERKUNFT_ZUORDNUNG_KEY, {}), sGet(UNTERKUNFT_VERTRAG_KEY, {}), sGet(UNTERKUNFT_ZAHLUNG_KEY, {})]);
+  return { unterkunft: u || {}, zuordnungen: leer(z && z.zuordnungen), vertraege: leer(v && v.vertraege), zahlungen: leer(za && za.zahlungen) };
+};
+LESER.fahrgemeinschaft = async () => {
+  const { FAHRG_KEY, FAHRGN_KEY, FAHRG_VORSCHLAG_KEY, FAHRG_PROBLEM_KEY } = await import("../fahrgemeinschaft/repository.js");
+  const [f, g, v, p] = await Promise.all([sGet(FAHRG_KEY, {}), sGet(FAHRGN_KEY, {}), sGet(FAHRG_VORSCHLAG_KEY, {}), sGet(FAHRG_PROBLEM_KEY, {})]);
+  return { fahrten: leer(f && f.fahrten), fahrgemeinschaften: leer(g && g.fahrgemeinschaften), vorschlaege: leer(v && (v.vorschlaege || v.fahrgemeinschaften)), probleme: leer(p && p.probleme) };
+};
+LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
+  // L'assemblage de l'écran Kosten & Erlöse, à l'identique (StatistikBereich.jsx l.222, messung.js#mondeJusqua).
+  const [{ rentabilitaetJeBaustelle, kostenZuordnungListe }, { abgeleiteteKosten }, { kostenAusFuhrpark }, { statistikRepository }, { verwaltungRepository }, { entscheidungRepository, wirtschaftRegelnRepository }] = await Promise.all([
+    import("../statistik/logic.js"), import("../statistik/sammler.js"), import("../statistik/hooks.js"), import("../statistik/repository.js"), import("../verwaltung/repository.js"), import("../statistik/entscheidungen.js")]);
+  const { planungRepository } = await import("../../data/repositories/planung.js");
+  const tags = leer(await planungRepository.listWeeks());
+  const weeks = [];
+  for (const tag of tags) { try { const w = await planungRepository.readWeek(tag); if (w) weeks.push(w); } catch { /* semaine illisible */ } }
+  const sd = await stammdatenNorm();
+  const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, tbZu] = await Promise.all([
+    sGet("state:finanzen", null), sGet("state:ist", {}), sGet("state:fuelwk", {}), sGet("state:rechnreg", { rows: [] }), statistikRepository.uebersicht(), verwaltungRepository.uebersicht(),
+    sGet("state:fuhrpark", {}), sGet("state:material", {}), sGet("state:fuelreq", {}), sGet("state:unterkunft", {}), sGet("state:unterkunft_zuordnungen", {}), sGet("state:unterkunft_vertraege", {}), sGet("state:tankbelegzuordnung", {})]);
+  const geld = buildGeld({ weeks, stammdaten: sd }, normFin(fin), { fuelwk: fuelwk || {}, rechnreg, ist: ist || {} });
+  const kostenPositionen = [
+    ...abgeleiteteKosten({ material: material || {}, fuelreq: fuelreq || {}, verwaltung: u || {}, fuhrpark: fp || {}, unterkunft: unterkunft || {}, bisMonat: [spanne.bis.slice(0, 7), isoDay(jetzt).slice(0, 7)].sort()[0],
+      mitarbeiter: sd.mitarbeiter || [], unterkunftZuordnungen: leer(ukZu && ukZu.zuordnungen), unterkunftVertraege: leer(ukVer && ukVer.vertraege), tankbelegZuordnung: tbZu || {} }),
+    ...kostenAusFuhrpark(fp || {}), ...leer(u && u.kostenPositionen), ...leer(stat && stat.eigeneKosten)];
+  const rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: {}, erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,
+    kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, periode: spanne.art === "woche" ? "woche" : spanne.art, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
+  let kostenListe = [];
+  try { kostenListe = kostenZuordnungListe({ kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (rent.zeilen || []).map((z) => z.baustelle) }); } catch { kostenListe = []; }
+  let entscheidungen = [], regeln = {};
+  try { const e = await entscheidungRepository.liste(); entscheidungen = leer(Array.isArray(e) ? e : (e && e.entscheidungen)); } catch { entscheidungen = []; }
+  try { regeln = await wirtschaftRegelnRepository.lesen(); } catch { regeln = {}; }
+  return { rent, kostenListe, eigeneKosten: leer(stat && stat.eigeneKosten), entscheidungen, regeln, rechnungen: leer(rechnreg && rechnreg.rows) };
+};
+LESER.projekte = async (spanne) => {
+  const { projekteRepository } = await import("../projekte/repository.js");
+  const [projekte, nachtraege, kataloge, weeks] = await Promise.all([projekteRepository.liste(), projekteRepository.nachtraege(), projekteRepository.kataloge(), wochenLesen(spanne, { rueckstandTage: 366 })]);
+  return { projekte: leer(projekte), nachtraege: leer(nachtraege), kataloge: kataloge || {}, weeks };
+};
+LESER.koordination = async () => {
+  const [{ KOORD_KEY }, { ANSCHLAEGE_KEY, LESUNGEN_KEY }, { NOTATION_KEY }] = await Promise.all([import("../koordination/repository.js"), import("../anschlaege/repository.js"), import("../notation/repository.js")]);
+  const [k, a, l, n, m] = await Promise.all([sGet(KOORD_KEY, {}), sGet(ANSCHLAEGE_KEY, { items: [] }), sGet(LESUNGEN_KEY, {}), sGet(NOTATION_KEY, {}), sGet("state:dispomsgs", [])]);
+  return { koordination: k || {}, anschlaege: a || { items: [] }, lesungen: l || {}, notation: n || {}, mitteilungen: Array.isArray(m) ? m : leer(m && m.messages) };
+};
+
 LESER.bestaetigung = LESER.einsatzleitung;
 LESER.durchfuehrung = LESER.einsatzleitung;
 
@@ -630,6 +747,15 @@ export const BUECHER = {
   kraftstoff: { bauen: (welt, o) => tankbuch(welt, o), domaenen: KS_DOMAENEN, varianten: [] },
   material: { bauen: (welt, o) => bestandsbuch(welt, o), domaenen: MAT_DOMAENEN, varianten: [] },
   fuhrpark: { bauen: (welt, o) => fahrzeugakte(welt, o), domaenen: FP_DOMAENEN, varianten: [] },
+  // Phase B
+  lohn: { bauen: (welt, o) => lohnbuch(welt, o), domaenen: LOHN_DOMAENEN, varianten: ["ohneBetraege"] },
+  verwaltung: { bauen: (welt, o) => personalbuch(welt, o), domaenen: VW_DOMAENEN, varianten: [] },
+  ln: { bauen: (welt, o) => lnbuch(welt, o), domaenen: LN_DOMAENEN, varianten: [] },
+  unterkunft: { bauen: (welt, o) => belegungsbuch(welt, o), domaenen: UK_DOMAENEN, varianten: [] },
+  fahrgemeinschaft: { bauen: (welt, o) => fahrtenbuch(welt, o), domaenen: FG_DOMAENEN, varianten: [] },
+  statistik: { bauen: (welt, o) => wirtschaftsbuch(welt, o), domaenen: ST_DOMAENEN, varianten: [] },
+  projekte: { bauen: (welt, o) => projektbuch(welt, o), domaenen: PJ_DOMAENEN, varianten: [] },
+  koordination: { bauen: (welt, o) => fuehrungsbuch(welt, o), domaenen: KO_DOMAENEN, varianten: [] },
 };
 export const hatBuch = (abteilungId) => !!BUECHER[abteilungId];
 
@@ -725,12 +851,19 @@ export const dokumentationRepository = {
     let buch, maskieren = [], abschnitte = [];
     const varianten = {};
     if (buchDef) {
-      const welt = await LESER[abteilungId](spanne);
+      const welt = await LESER[abteilungId](spanne, { jetzt });
       welt.verlauf = eintraege;
       const r = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName });
       buch = r.buch; maskieren = r.maskieren || [];
       buch.verlauf = { eintraege, ausArchiv };
       abschnitte = buch.objekte.map((o) => ({ titel: o.titel, anzahl: o.bloecke.filter((b) => b.typ === "tabelle").reduce((s, b) => s + (b.zeilen || []).length, 0) }));
+      if (buchDef.varianten.includes("ohneBetraege")) {
+        // Décision ③ : le Lohnbuch pour le Teamleiter, sans montants — toujours
+        // construit, pour que l'envoi choisisse la bonne fassung (fuerEmpfaenger).
+        const o = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, mitBetraegen: false });
+        o.buch.verlauf = { eintraege, ausArchiv };
+        varianten.ohneBetraege = buchZuDokument(o.buch, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: null, fokus: fokus ? { label: fokus } : null } });
+      }
       if (variante === "kunde" && buchDef.varianten.includes("kunde")) {
         const k = bautagebuch(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, sicht: "kunde" });
         k.buch.verlauf = { eintraege: [], ausArchiv: 0 };
@@ -746,6 +879,15 @@ export const dokumentationRepository = {
     const dok = buchZuDokument(buch, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: null, fokus: fokus ? { label: fokus } : null } });
     return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, varianten, stand, datenstand,
       schwellen: regeln.schwellen, hatBuch: !!buchDef, hatKundenVariante: !!(buchDef && buchDef.varianten.includes("kunde")) };
+  },
+
+  /** La pièce qui part chez CE destinataire (décision ③) : le Teamleiter
+   *  reçoit la fassung sans montants quand elle existe ; les autres la pièce
+   *  entière. Pur, exporté pour le banc. */
+  fuerEmpfaenger(r, an) {
+    if (!r) return null;
+    if (clean(an) === "teamleiter" && r.varianten && r.varianten.ohneBetraege) return r.varianten.ohneBetraege;
+    return r.dok;
   },
 
   /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit. */
