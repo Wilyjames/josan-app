@@ -1103,6 +1103,39 @@ const _fahrgemeinschaften = {
     return neu;
   },
 
+  /** 11.09.2026 · VT2609 — LE REFUS D'UN PASSAGER PRÉVIENT L'ÉQUIPAGE.
+   *  Mesuré à l'écran (rz-fg-glocke, profil m14) : après « ✗ Kann nicht
+   *  mitfahren » de M15, la cloche du conducteur ne portait rien — le refus
+   *  ne passait que par `statusSetzen(Problem)` et le Problem de la planification.
+   *  Le conducteur attendait au Treffpunkt quelqu'un qui ne viendrait pas, alors
+   *  que le geste plus léger (`empfangZurueckziehen`) prévient tout l'équipage.
+   *  Cette porte fait les deux : la Fahrgemeinschaft passe « Problem » (§13, la
+   *  planification réorganise, la Schicht ne bouge pas), l'engagement de l'homme
+   *  est levé, le refus est journalisé avec son motif, et l'équipage l'apprent
+   *  en toutes lettres. Motif Pflicht, verrou du mois clos. */
+  async mitfahrtAbsagen(id, { maId, name } = {}, grund, akteur) {
+    if (!clean(grund)) throw new Error("Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.");
+    const alt = await _fahrgemeinschaften.liste();
+    const fg = alt.find((x) => x.id === id);
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+    const wer = maId || norm2(name);
+    if (!wer) throw new Error("Wer sagt ab?");
+    await monatSperrePruefen(fg.datum, "Mitfahrt absagen");
+    const empfangen = { ...(fg.empfangen || {}) };
+    delete empfangen[wer];
+    const neu = { ...fg, status: "Problem", empfangen,
+      absagen: { ...(fg.absagen || {}),
+        [wer]: { ts: new Date().toISOString(), grund: clean(grund), von: akteur || null, name: clean(name) || null } } };
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "fahrgemeinschaft", aktion: "mitfahrt_abgesagt",
+      akteur, grund: clean(grund), ref: id, vorher: fg.status, nachher: "Problem",
+      details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
+    invalidiereAlles();
+    await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Absage — Fahrgemeinschaft zu überarbeiten",
+      `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`);
+    return neu;
+  },
+
   /** Test final 10.08 · S-077 — la cascade d'une annulation, côté covoiturage.
    *
    *  Appelée À LA PORTE (le changement de statut dans le plan), pas à

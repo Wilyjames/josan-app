@@ -13416,7 +13416,9 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
               await fgProblemRepository.melden({fgId:f.id,typ:"passagier_offen",
                 text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
               // §13 : le refus met la FG « à revoir » — la Schicht, elle, ne bouge pas.
-              await fahrgemeinschaftenRepository.statusSetzen(f.id,"Problem",name,text);
+              // 11.09.2026 · VT2609 : par la porte qui PRÉVIENT l'équipage (le conducteur
+              // n'attend plus quelqu'un qui ne vient pas), pas par le seul statut.
+              await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id,{maId:me?.id,name},text,name);
               toast&&toast("✓ "+tt("Gemeldet — die Einsatzleitung organisiert neu"));
             }catch(e){toast&&toast(tt(e.message),"err");}}}>
             ✗ {tt("Kann nicht mitfahren")}</button>}

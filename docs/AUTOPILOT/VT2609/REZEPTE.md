@@ -93,6 +93,9 @@ Le rapport est `docs/AUTOPILOT/V10/VT2609-RZ-essai.json` (assertions, mesures, e
 | fp-kfzkosten | fuhrpark | rz-fp-kfzkosten | kategorie, kennzeichen, bezeichnung, betrag |
 | fp-ereignis | fuhrpark | rz-fp-ereignis | art, kennzeichen, fahrzeug, text, betrag |
 | lnb-rechnung | lnb | rz-lnb-rechnung | nummer, betrag, baustelle, nachtrag |
+| chat-team | mNN puis mNN puis einsatzleiter | rz-ma-chat-team, rz-ma-chat-kollege, rz-el-chat-lesen | maId, baustelle, von, bis, kollegeId : l'homme écrit au groupe et en privé (pièce jointe, édition/suppression < 30 min, refus au-delà), le collègue relit sous SA session et répond, le Bureau relit le fil de groupe (jamais le privé) |
+| fg-startpunkt | fahrgemeinschaft | rz-fg-startpunkt | aucun : relit que l'analyse part du LOGEMENT (« 🏠 Start: » = un des quatre logements du monde) et qu'une Fahrgemeinschaft confirmée ne porte plus aucune adresse privée, seulement son Treffpunkt |
+| fg-team | fahrgemeinschaft puis chaque mNN de l'équipage | rz-fg-team, rz-ma-fahrgemeinschaft | baustelle, uhrzeit, fahrer, kennzeichen, mitfahrer, treffpunkt, melder : le profil analyse, confirme l'équipage avec son Treffpunkt et le relit après rechargement ; chaque homme ouvre SON app, dit qu'il vient (✓) ou, pour celui que le Drehbuch nomme, se décommande avec motif (✗, la FG passe en Problem, la Schicht ne bouge pas) |
 | statistik (à classer) | statistiker | rz-stat-* | à définir depuis les textes du Drehbuch |
 | frei | l'agent de la voie | aucune | le texte du geste, joué à la main, inscrit au registre |
 
@@ -128,6 +131,8 @@ Les agents ont posé des questions que seule la conduite de la campagne peut tra
 13. **« Déjà traitée » se prouve en comptant.** Un homme peut avoir deux Anfragen sur le même chantier au même montant. Une recette ne dit « déjà traitée » que si l'écran porte au moins autant de cartes que le monde en attend pour cet homme, ce chantier et ce jour ; sinon elle rend BLOCKED, l'Anfrage du geste n'est pas là.
 
 14. **L'écran attend la journalisation avant de rendre la main.** Une décision Kraftstoff écrit sa clé, puis state:eventlog, puis l'archive (1,2 Mo sur le staging) ; la carte ne se referme qu'après. Les recettes attendent le fait jusqu'à 45 s et mesurent la durée (`dauer_s`) ; à défaut elles rechargent et relisent, et notent le rafraîchissement manqué comme mesure, jamais comme vert fabriqué.
+
+15. **L'engagement à une Fahrgemeinschaft est un acte unique.** « Je viens » posé et relu est un PASS qui reste vrai ; un rejeu ultérieur qui rend BLOCKED parce que l'équipage est passé « Problem » entre temps (le refus d'un autre) ne l'efface pas. Le joueur garde le PASS pour la recette rz-ma-fahrgemeinschaft (`verdikte()`), et le refus lui même passe désormais par une porte qui prévient l'équipage (`mitfahrtAbsagen`, banc de trois cas).
 
 ## 8. Les gestes libres, et comment on les inscrit
 

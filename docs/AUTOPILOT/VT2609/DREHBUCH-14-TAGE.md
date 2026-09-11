@@ -106,6 +106,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 16. M14 demande un Vorschuss de 400 €
 17. M15 confirme sa Schicht (B06 06:00-17:48), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)
 18. Check-in unterwegs / vor Ort / Feierabend ; ganze Woche bestätigen ; PSA vollständig ; première Krankmeldung SANS AU (M02) ; premiers Anträge : Urlaub, Fortbildung, Gespräch
+19. M01 écrit au chat d'équipe (B05 06:00-18:00) avec M02 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 25.09. (vendredi) · acte CONSTRUIRE
 
@@ -205,6 +206,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 22. M01 dépose le Tankbeleg de l'Anfrage nr 17 : 200 €
 23. M14 dépose le Tankbeleg de l'Anfrage nr 20 : 500 €
 24. Deuxième Krankmeldung sans AU (M06) ; Anträge Vorschuss (M04, M07), Sonstiges, Tausch demandés (premier anneau ouvert)
+25. M07 écrit au chat d'équipe (B06 13:00-19:00) avec M14 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 26.09. (samedi) · acte CONSTRUIRE
 
@@ -277,6 +279,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 16. M13 dépose le Tankbeleg de l'Anfrage nr 14 : 300 €
 17. M05 dépose le Tankbeleg de l'Anfrage nr 25 : 200 €
 18. Troisième Krankmeldung sans AU (M11) ; Chat groupe et privé, pièce jointe, édition < 30 min, suppression < 30 min
+19. M07 écrit au chat d'équipe (B06 06:00-17:45) avec M14 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 27.09. (dimanche) · acte CONSTRUIRE
 
@@ -424,6 +427,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 16. M14 confirme sa Schicht (B06 06:00-19:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)
 17. M15 : Urlaubsantrag du 28.09.
 18. Premier anneau de Tausch accepté (Plan, Bestätigung, FG, Fuel, Durchführung, LN et Lohn bougent)
+19. M01 écrit au chat d'équipe (B01 06:00-18:00) avec M03 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 29.09. (mardi) · acte PERTURBER
 
@@ -615,6 +619,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 19. M07 dépose le Tankbeleg de l'Anfrage nr 22 : 250 €
 20. M04 dépose le Tankbeleg de l'Anfrage nr 26 : 300 €
 21. Startpunkt change ; Krank offline (M12), logout ; M13 login : la queue de M12 ne part jamais comme M13 ; F5 ; double clic
+22. M04 écrit au chat d'équipe (B07 06:00-18:00) avec M05 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 01.10. (jeudi) · acte PERTURBER
 
@@ -738,6 +743,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 15. M15 confirme sa Schicht (B06 13:00-19:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)
 16. M06 rend 1 × VT2609 BE-Set (B02) DEFEKT (Schaden), photo ; le Material accepte — la valeur est détruite
 17. M12 dépose le Tankbeleg de l'Anfrage nr 15 : 300 €
+18. M01 écrit au chat d'équipe (B05 13:00-19:00) avec M02 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 02.10. (vendredi) · acte PERTURBER
 
@@ -878,6 +884,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 16. M10 dépose le Tankbeleg de l'Anfrage nr 8 : 300 €
 17. M12 dépose le Tankbeleg de l'Anfrage nr 16 : 300 €
 18. M15 dépose le Tankbeleg de l'Anfrage nr 24 : 500 €
+19. M07 écrit au chat d'équipe (B06 06:00-18:00) avec M14 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 04.10. (dimanche) · acte EXPLIQUER ET CLÔTURER
 
@@ -1092,6 +1099,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 14. M11 dépose le Tankbeleg de l'Anfrage nr 12 : 500 €
 15. M07 dépose le Tankbeleg de l'Anfrage nr 27 : 300 €
 16. M14 : Kraftstoff-Anfrage nr 32 en BROUILLON, fermer/rouvrir l'app, jamais envoyée
+17. M12 écrit au chat d'équipe (B04 06:00-18:00) avec M13 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 
 ## 07.10. (mercredi) · acte EXPLIQUER ET CLÔTURER
 

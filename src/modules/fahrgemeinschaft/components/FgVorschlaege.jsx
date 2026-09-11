@@ -290,7 +290,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 <span className="w150 dchip">
                   <span className={"wchip " + (v.kmErsparnis != null ? "green" : "amber")}>{tt("Ersparnis geschätzt")}</span></span>
                 <span className="grow">{v.kmErsparnis != null
-                  ? `−${zahl(v.kmErsparnis)} km · ${zahl(v.liter)} L`
+                  ? `${v.kmErsparnis > 0 ? "−" : ""}${zahl(v.kmErsparnis)} km · ${zahl(v.liter)} L`
                   : tt("Ersparnis unbekannt — Adressen prüfen")}</span>
                 {v.kmErsparnis != null && <span className="mono dwert">{euro(v.betrag)}</span>}
               </div>
@@ -404,7 +404,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <span className="w150 dchip">
                       <span className={"wchip " + (f.durchgefuehrt ? "green" : "slate")}>
                         {f.durchgefuehrt ? tt("Ersparnis real") : tt("Ersparnis geschätzt")}</span></span>
-                    <span className="grow">−{zahl(f.kmErsparnis)} km{f.liter != null ? ` · ${zahl(f.liter)} L` : ""}</span>
+                    <span className="grow">{f.kmErsparnis > 0 ? "−" : ""}{zahl(f.kmErsparnis)} km{f.liter != null ? ` · ${zahl(f.liter)} L` : ""}</span>
                     {f.betrag != null && <span className="mono dwert">{euro(f.betrag)}</span>}
                   </div>}
                 <div className="uk-akt kf-lt-akt no-print">

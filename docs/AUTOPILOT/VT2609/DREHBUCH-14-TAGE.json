@@ -481,6 +481,16 @@
      {
       "text": "Check-in unterwegs / vor Ort / Feierabend ; ganze Woche bestätigen ; PSA vollständig ; première Krankmeldung SANS AU (M02) ; premiers Anträge : Urlaub, Fortbildung, Gespräch",
       "ref": null
+     },
+     {
+      "text": "M01 écrit au chat d'équipe (B05 06:00-18:00) avec M02 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m01",
+       "baustelle": "B05",
+       "von": "06:00",
+       "bis": "18:00",
+       "kollegeId": "m02"
+      }
      }
     ]
    }
@@ -978,6 +988,16 @@
      {
       "text": "Deuxième Krankmeldung sans AU (M06) ; Anträge Vorschuss (M04, M07), Sonstiges, Tausch demandés (premier anneau ouvert)",
       "ref": null
+     },
+     {
+      "text": "M07 écrit au chat d'équipe (B06 13:00-19:00) avec M14 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m07",
+       "baustelle": "B06",
+       "von": "13:00",
+       "bis": "19:00",
+       "kollegeId": "m14"
+      }
      }
     ]
    }
@@ -1367,6 +1387,16 @@
      {
       "text": "Troisième Krankmeldung sans AU (M11) ; Chat groupe et privé, pièce jointe, édition < 30 min, suppression < 30 min",
       "ref": null
+     },
+     {
+      "text": "M07 écrit au chat d'équipe (B06 06:00-17:45) avec M14 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m07",
+       "baustelle": "B06",
+       "von": "06:00",
+       "bis": "17:45",
+       "kollegeId": "m14"
+      }
      }
     ]
    }
@@ -2094,6 +2124,16 @@
      {
       "text": "Premier anneau de Tausch accepté (Plan, Bestätigung, FG, Fuel, Durchführung, LN et Lohn bougent)",
       "ref": null
+     },
+     {
+      "text": "M01 écrit au chat d'équipe (B01 06:00-18:00) avec M03 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m01",
+       "baustelle": "B01",
+       "von": "06:00",
+       "bis": "18:00",
+       "kollegeId": "m03"
+      }
      }
     ]
    }
@@ -2858,6 +2898,16 @@
      {
       "text": "Startpunkt change ; Krank offline (M12), logout ; M13 login : la queue de M12 ne part jamais comme M13 ; F5 ; double clic",
       "ref": null
+     },
+     {
+      "text": "M04 écrit au chat d'équipe (B07 06:00-18:00) avec M05 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m04",
+       "baustelle": "B07",
+       "von": "06:00",
+       "bis": "18:00",
+       "kollegeId": "m05"
+      }
      }
     ]
    }
@@ -3421,6 +3471,16 @@
       "text": "M12 dépose le Tankbeleg de l'Anfrage nr 15 : 300 €",
       "ref": {
        "maId": "m12"
+      }
+     },
+     {
+      "text": "M01 écrit au chat d'équipe (B05 13:00-19:00) avec M02 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m01",
+       "baustelle": "B05",
+       "von": "13:00",
+       "bis": "19:00",
+       "kollegeId": "m02"
       }
      }
     ]
@@ -4057,6 +4117,16 @@
       "text": "M15 dépose le Tankbeleg de l'Anfrage nr 24 : 500 €",
       "ref": {
        "maId": "m15"
+      }
+     },
+     {
+      "text": "M07 écrit au chat d'équipe (B06 06:00-18:00) avec M14 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m07",
+       "baustelle": "B06",
+       "von": "06:00",
+       "bis": "18:00",
+       "kollegeId": "m14"
       }
      }
     ]
@@ -4920,6 +4990,16 @@
       "text": "M14 : Kraftstoff-Anfrage nr 32 en BROUILLON, fermer/rouvrir l'app, jamais envoyée",
       "ref": {
        "maId": "m14"
+      }
+     },
+     {
+      "text": "M12 écrit au chat d'équipe (B04 06:00-18:00) avec M13 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà",
+      "ref": {
+       "maId": "m12",
+       "baustelle": "B04",
+       "von": "06:00",
+       "bis": "18:00",
+       "kollegeId": "m13"
       }
      }
     ]

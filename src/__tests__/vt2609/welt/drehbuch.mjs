@@ -315,6 +315,48 @@ for (const iso of TAGE) {
   });
 }
 
+// ------------------------------------------------------------
+//  LE CHAT D'ÉQUIPE (11.09.2026, mission chat de campagne) — un geste de
+//  chat par JOUR OUVRÉ (lundi à samedi ; jamais le dimanche) où le monde
+//  porte au moins un Kasten à plusieurs hommes ce jour-là.
+//
+//  POURQUOI. Le Drehbuch ne nommait qu'UNE ligne de chat, compacte et sans
+//  `ref` (26.09, mitarbeiter : « Troisième Krankmeldung sans AU (M11) ; Chat
+//  groupe et privé, pièce jointe, édition < 30 min, suppression < 30 min »),
+//  qui mêle un tout autre fait (une Krankmeldung) et ne désigne ni équipe ni
+//  Baustelle exploitables par un texte régulier : elle reste « frei », jouée
+//  à la main, INTACTE — ces gestes-ci s'y ajoutent, ils ne la remplacent pas.
+//
+//  L'ÉQUIPE CHOISIE, PAR JOUR : le plus grand Kasten à plusieurs hommes de la
+//  journée (même Baustelle, mêmes heures — dérivé du sol exactement comme
+//  rz-el-schicht le fait à l'écran, jamais deviné) ; « l'homme » et « le
+//  collègue » du texte sont les deux premiers de cette équipe. Quatre jours
+//  de la fenêtre (29.09, 02.10, 05.10, 07.10) ne portent AUCUN Kasten à
+//  plusieurs hommes : aucun geste n'y est ajouté — un chat d'équipe sans
+//  équipe ne se fabrique pas (REZEPTE.md §7, décision n°10 : « le sol du
+//  monde fait foi »).
+//
+//  ILS SONT ÉCRITS EN DERNIER, en fin de liste du profil mitarbeiter : les
+//  index des gestes déjà présents ne bougent pas d'un cran (même règle que
+//  les équipes de covoiturage ci-dessus).
+// ------------------------------------------------------------
+const CHAT_TEAM_GESTEN = [
+  { datum: "2026-09-24", baustelle: "B05", von: "06:00", bis: "18:00", homme: "m01", kollege: "m02" },
+  { datum: "2026-09-25", baustelle: "B06", von: "13:00", bis: "19:00", homme: "m07", kollege: "m14" },
+  { datum: "2026-09-26", baustelle: "B06", von: "06:00", bis: "17:45", homme: "m07", kollege: "m14" },
+  { datum: "2026-09-28", baustelle: "B01", von: "06:00", bis: "18:00", homme: "m01", kollege: "m03" },
+  { datum: "2026-09-30", baustelle: "B07", von: "06:00", bis: "18:00", homme: "m04", kollege: "m05" },
+  { datum: "2026-10-01", baustelle: "B05", von: "13:00", bis: "19:00", homme: "m01", kollege: "m02" },
+  { datum: "2026-10-03", baustelle: "B06", von: "06:00", bis: "18:00", homme: "m07", kollege: "m14" },
+  { datum: "2026-10-06", baustelle: "B04", von: "06:00", bis: "18:00", homme: "m12", kollege: "m13" },
+];
+for (const c of CHAT_TEAM_GESTEN) {
+  const h = ma(c.homme), k = ma(c.kollege);
+  geste(c.datum, "mitarbeiter",
+    `${h.testRolle} écrit au chat d'équipe (${c.baustelle} ${c.von}-${c.bis}) avec ${k.testRolle} : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà`,
+    { maId: c.homme, baustelle: c.baustelle, von: c.von, bis: c.bis, kollegeId: c.kollege });
+}
+
 // — l'écriture
 const ORDNUNG = ["master", "gf", "teamleiter", "einsatzleiter", "lohn", "verwaltung", "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft", "statistiker", "lnb", "projektmanager", "mitarbeiter"];
 const akt1 = DATENSATZ.phasen;

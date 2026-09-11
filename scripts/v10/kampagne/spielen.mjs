@@ -355,7 +355,13 @@ export function verdikte(tag) {
   if (!existsSync(f)) return d;
   for (const ligne of readFileSync(f, "utf8").split("\n").filter(Boolean)) {
     let l; try { l = JSON.parse(ligne); } catch { continue; }
-    d.set(`${l.id}|${l.rezept || ""}`, l.statut);
+    const k = `${l.id}|${l.rezept || ""}`;
+    // 11.09.2026 — REZEPTE §7.15 : l'engagement à une Fahrgemeinschaft est un acte
+    // unique. Un PASS (« je viens ») reste vrai même si un rejeu ultérieur rend BLOCKED
+    // parce que l'équipage est passé « Problem » depuis (le refus d'un autre) : le
+    // dernier verdict n'y efface pas le fait posé.
+    if (l.rezept === "rz-ma-fahrgemeinschaft" && d.get(k) === "PASS") continue;
+    d.set(k, l.statut);
   }
   return d;
 }
