@@ -79,6 +79,7 @@
 // ============================================================
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { join, dirname, isAbsolute } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
@@ -473,6 +474,30 @@ const ladungenZaehlen = (page, compte) => {
 // appartiennent au `finally`, sinon un lauf qui jette laisse un Chrome
 // orphelin ET l'ecluse tenue jusqu'a la sortie du processus (03.09).
 let navigateur = null;
+// 11.09.2026 — LE POOL DE NAVIGATEURS (ordre de Wilfrid : « chaque fenêtre Chrome ne
+// doit plus se fermer, toutes les mesures se passent directement sur la fenêtre »).
+// Si `chrome-pool.mjs` est en vie (carte C:\Users\wilfr\JosanV10\chrome-pool.json),
+// le lanceur se CONNECTE au Chrome déjà ouvert de ce profil au lieu d'en lancer un,
+// et s'en déconnecte à la fin sans le fermer. Sinon, il lance comme avant.
+let poolVerbindung = null;
+async function poolVerbinden(profil, kamera) {
+  if (!profil) return null;
+  let karte = null;
+  try {
+    const p = join(homedir(), "JosanV10", "chrome-pool.json");
+    if (!existsSync(p)) return null;
+    karte = JSON.parse(readFileSync(p, "utf8"));
+  } catch { return null; }
+  try {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 90000);
+    const u = `http://127.0.0.1:${karte.port}/ws?profil=${encodeURIComponent(profil)}${kamera ? "&kamera=" + encodeURIComponent(kamera) : ""}`;
+    const r = await fetch(u, { signal: ac.signal }).then((x) => x.json()).finally(() => clearTimeout(t));
+    return r && r.ws ? r : null;
+  } catch (e) {
+    console.log(`  pool : injoignable (${String((e && e.message) || e).slice(0, 80)}) — lancement classique`);
+    return null;
+  }
+}
 
 // ============================================================
 //  03.09.2026 (soir) — CES TROIS-LA VIVAIENT DANS LE `try`, ET LE
@@ -545,7 +570,12 @@ try {
     console.log("  fenetre : REELLE (non headless) — le coffre colle au clavier depuis le presse-papiers de Windows,"
       + " que Chrome headless ne lit pas (collage mesure a 0 signe, 03.09)");
   }
-  navigateur = await puppeteer.launch({
+  poolVerbindung = brauchtFenster ? null : await poolVerbinden(PROFIL, KAMERA ? KAMERA_EFFECTIVE : null);
+  if (poolVerbindung) {
+    navigateur = await puppeteer.connect({ browserWSEndpoint: poolVerbindung.ws,
+      protocolTimeout: Math.max(420, SITZUNG_SCHIRM_SEKUNDEN.mitJeton) * 1000 });
+    console.log(`  navigateur : PARTAGÉ par le pool (ouvert depuis ${poolVerbindung.seit}, ${poolVerbindung.benutzt}e usage) — aucun lancement`);
+  } else navigateur = await puppeteer.launch({
     executablePath: chromePfad(), headless: brauchtFenster ? false : "new",
     userDataDir: PROFIL || undefined,
     // 11.09.2026 — UN APPEL CDP NE SURVIT PAS AU BUDGET. Puppeteer attend 180 s
@@ -1100,7 +1130,16 @@ try {
   // Le navigateur et le jeton partent ENSEMBLE, et par le chemin qui passe
   // aussi quand le lauf tombe : un Chrome orphelin tient l'ecluse jusqu'a la
   // fin du processus et affame les cinq autres mesureurs.
-  if (navigateur) {
+  if (navigateur && poolVerbindung) {
+    // Le Chrome du pool reste OUVERT : on referme seulement nos pages (une page
+    // blanche neuve d'abord, pour que le navigateur ne se retrouve jamais sans
+    // fenêtre) et on se déconnecte.
+    try {
+      const leer = await navigateur.newPage();
+      for (const p of await navigateur.pages()) if (p !== leer) { try { await p.close(); } catch { /* déjà fermée */ } }
+    } catch (e) { console.error(`SCHIRM: pages du pool non refermées — ${String(e).slice(0, 160)}`); }
+    try { navigateur.disconnect(); } catch { /* déjà déconnecté */ }
+  } else if (navigateur) {
     try { await navigateur.close(); } catch (e) {
       console.error(`SCHIRM: le navigateur n'a pas pu etre referme — ${String(e).slice(0, 200)}`);
     }
