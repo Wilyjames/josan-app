@@ -109,7 +109,9 @@ const rechtUmschalten = (page, zeile, rolle, an) => page.evaluate(({ label, roll
   const tr = [...sek.querySelectorAll("table.tbl tbody tr")]
     .find((r) => n((r.querySelector("td b") || {}).innerText) === n(label));
   if (!tr) return { ok: false, grund: "ligne absente" };
-  const lab = [...tr.querySelectorAll("label")].find((l) => n(l.innerText) === n(rolle));
+  // 11.09.2026, 17 h 40 (premier lauf) : les rôles de la matrice vivent en CAPITALES CSS (« MATERIALWIRTSCHAFT »),
+  // innerText les rend telles quelles : la case se cherche en casse neutre, sinon « rôle absent de la ligne ».
+  const lab = [...tr.querySelectorAll("label")].find((l) => n(l.innerText).toLowerCase() === n(rolle).toLowerCase());
   if (!lab) return { ok: false, grund: "rôle absent de la ligne" };
   const cb = lab.querySelector("input[type=checkbox]");
   if (!cb) return { ok: false, grund: "case absente" };
