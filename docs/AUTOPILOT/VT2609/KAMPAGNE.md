@@ -92,3 +92,22 @@ Ordre de Wilfrid du 11.09 : tout au vert d'abord (carburant, factures, équipes 
 Le monde du deuxième lauf (commit addb020c) : les écarts de Beleg passent par la paie (décision n°7, six Lohnabzüge, 290 €), l'Anfrage nr 16 est portée par M12, les adresses des quinze sont regroupées par ville pour que le covoiturage propose des équipes, dix lits sont occupés dans les quatre logements dès le J0. L'oracle n'a pas bougé : 91 500 / 130 830 / 189 300.
 
 Le lauf se joue par `tag.mjs --von 2026-09-24 --bis 2026-10-07` après le semis du J0 (`WELT-D0-DUMP.json`) et sur le build du commit déployé sur le staging (arbre propre). Trois familles nouvelles s'écrivent pendant qu'il tourne : Fahrgemeinschaft, Unterkunft, chat d'équipe ; la caméra factice porte le scan QR du matériel. Puis les sondes, le bilan, les gestes libres restants, le déploiement, et le dernier chantier.
+
+### 9.1 La chronique du lauf (11.09.2026, mise à jour de 15 h 20)
+
+Le lauf est parti à 10 h 39 (re-semis du J0, jour 1 à trois voies), puis à cinq voies et sur le pool de navigateurs à partir du jour 6 (13 h 33). Les bilans de jour, tels que `tag.mjs` les a imprimés :
+
+| Jour | Pas | PASS | FAIL | BLOCKED | Sans verdict | Libres | Durée |
+|---|---|---|---|---|---|---|---|
+| 24.09 (1) | 91 | 76 | 6 | 2 | 1 | 6 | 36 min |
+| 25.09 (2) | 94 | 77 | 8 | 5 | 0 | 4 | 18 min |
+| 26.09 (3) | 78 | 57 | 9 | 9 | 0 | 3 | 26 min |
+| 27.09 (4) | 65 | 40 | 15 | 6 | 2 | 2 | 39 min |
+| 28.09 (5) | 79 | 48 | 22 | 4 | 0 | 5 | 32 min |
+| 29.09 (6) | 63 | 45 | 3 | 3 | 4 | 8 | 21 min |
+| 30.09 (7) | 81 | 26 | 24 | 20 | 0 | 11 | 24 min |
+| 01.10 (8) | 113 | 73 | 24 | 16 | 0 | 3 | coupé, repris |
+
+Les jours 5, 7 et 8 sont rouges pour une raison d'instrument, jamais pour un fait de l'app : les constats de l'Einsatzleiter se relisaient « ✓ DURCHGEFÜHRT » à l'écran, mais la page gelait après le clic (vingt-six Chrome ouverts, trois suites vitest d'agents en parallèle, 0,08 Go libre) et la recette rechargeait par-dessus l'écriture en vol (BEFUNDE du 11.09, REZEPTE §7.16). Le jour 7 ajoute sept Kfz-Kosten jugés par un compteur (§7.17), six Schulungen lues trop tôt, huit affectations du Statistiker jouées avant le Fuhrpark (§7.18) et l'Anfrage nr 22 d'un homme en Krankmeldung (§7.19).
+
+À 15 h la session du pupitre s'est relancée et a emporté la campagne (en plein jour 8), le pool et les agents. Depuis : le pool est un processus détaché et plafonné à huit navigateurs (ordre de Wilfrid, « prends en compte la RAM »), la campagne est relancée en détaché (phase C du 01.10 en `--rouges`, puis `lauf2b.sh 2026-10-02`, trois voies), et les agents de l'app ne jouent plus qu'un fichier de banc à la fois. Tous les rouges des huit jours se rejouent dans la passe des rouges (`lauf2-rouges.sh`, séquentielle, dans l'ordre des dépendances), sur le build redéployé avec les correctifs, avant l'oracle et le bilan.
