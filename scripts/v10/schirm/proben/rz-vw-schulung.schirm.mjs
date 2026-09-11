@@ -65,11 +65,14 @@ async function chercherBouton(page) {
   });
 }
 
-async function ouvrirFormular(page) {
+async function ouvrirFormular(page, o = null) {
   if (await chercherBouton(page)) { await warten(700); return true; }
-  // un formulaire est resté ouvert : on repart d'un écran propre, une fois.
+  // Un formulaire est resté ouvert : on repart d'un écran propre. Recharger
+  // ne suffit pas, la page revient à son écran par défaut : on REVIENT aussi
+  // à l'écran des Schulungen avant de rechercher le bouton.
   await page.reload({ waitUntil: "domcontentloaded" });
   await warten(2500);
+  if (o) { await naviZu(page, o, "PERSONAL & KOSTEN", "Schulungen"); await warten(1200); }
   const ok = await chercherBouton(page);
   await warten(700);
   return ok;
@@ -107,7 +110,7 @@ export const probe = {
           continue;
         }
 
-        const ouvert = await ouvrirFormular(page);
+        const ouvert = await ouvrirFormular(page, o);
         if (!ouvert) { gesteErgebnis(o, g, "BLOCKED", null, "bouton « + Schulung » absent de l'écran"); continue; }
         await warten(500);
         if (!(await feld(page, "Thema", THEMA))) { gesteErgebnis(o, g, "FAIL", null, "champ Thema introuvable"); continue; }

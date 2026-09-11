@@ -105,10 +105,14 @@ async function boutonChercher(page, motif) {
   }, motif);
 }
 
-async function formularOeffnen(page, motif) {
+async function formularOeffnen(page, motif, o = null) {
   if (await boutonChercher(page, motif)) return true;
+  // 11.09.2026 — RECHARGER NE SUFFIT PAS : la page revient à son écran par
+  // défaut et le bouton est alors introuvable pour une autre raison. On
+  // REVIENT à l écran avant de rechercher.
   await page.reload({ waitUntil: "domcontentloaded" });
   await new Promise((r) => setTimeout(r, 2500));
+  if (o) { await naviZu(page, o, "FUHRPARK", "Kfz-Kosten"); await new Promise((r) => setTimeout(r, 1200)); }
   return boutonChercher(page, motif);
 }
 
@@ -148,7 +152,7 @@ export const probe = {
     for (const g of gestenLesen()) {
       try {
         const p = g.params || {};
-        const ouvert = await formularOeffnen(page, "Kfz-Kosten");
+        const ouvert = await formularOeffnen(page, "Kfz-Kosten", o);
         if (!ouvert) { gesteErgebnis(o, g, "BLOCKED", null, "bouton « ＋ Kfz-Kosten » introuvable"); continue; }
         await warten(700);
 
