@@ -1,9 +1,11 @@
 # La documentation de la vie de l'app : concept révisé (12.09.2026)
 
-> Statut : PROPOSITION, rien n'est programmé. Wilfrid, le 12.09.2026 : « avant de
-> programmer ça, améliore d'abord le concept. Dis-moi comment on peut améliorer ce
-> concept-là ». Ce document est la réponse. Les quinze décisions du chapitre 8
-> lui reviennent ; le code ne bouge pas avant.
+> Statut : DÉCIDÉ. Wilfrid, le 12.09.2026 : « avant de programmer ça, améliore
+> d'abord le concept. Dis-moi comment on peut améliorer ce concept-là ». Ce
+> document est la réponse. Puis, le même jour, sur les quinze décisions du
+> chapitre 8 : « pour ce qui est a trancher on suit tes recommendations »
+> (Wortlaut 197). Chaque décision vaut donc dans le sens de sa recommandation,
+> et la réalisation suit le chapitre 9.
 >
 > Il a été écrit dans deux fenêtres de travail ouvertes en même temps et
 > fusionné le 12.09 vers 0 h 30 en un seul texte. Son annexe technique, qui

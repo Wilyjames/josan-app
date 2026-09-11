@@ -4445,3 +4445,49 @@ ouvertes, après ré-explication.)
    « Abgerechnet als » et son masquage, la lecture avant la sortie, les trois
    destinataires, la pièce déposée avant la cloche, les Postfächer
    téléchargeables. La programmation attend ses réponses.]
+
+« pour ce qui est a trancher on suit tes recommendations » (12.09.2026, Wilfrid, CEO, en réponse aux quinze décisions du concept docs/KONZEPT-DOKUMENTATION-2026-09-12.md)
+
+[→ (197) LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS
+   LE SENS DES RECOMMANDATIONS. Elles valent ordre : ① Bestätigung et
+   Durchführung deviennent des colonnes de la chronique de l'Einsatzleitung,
+   avec deux vues dérivées pour le Teamleiter et la Lohn ; ② les chats
+   n'entrent qu'en nombre de messages et messages épinglés ; ③ le Lohnbuch
+   envoyé au Teamleiter est sans montants, les montants vont à la
+   Geschäftsführung et à l'Administrator ; ④ le Bautagebuch a une variante
+   « für den Auftraggeber » sans données internes, quatrième sortie, les
+   trois destinataires internes de la clause 189 restent ; ⑤ le livre du mois
+   de chaque Abteilung se produit et s'archive de lui-même au Monatsabschluss,
+   le jour, la semaine et l'année restent à la demande ; ⑥ les seuils des
+   Auffälligkeiten valent 7 jours pour un Leistungsnachweis, 14 pour un
+   Tankbeleg, 30 pour un article chez un Mitarbeiter, 3 pour une Ausgabe in
+   Prüfung, 30 pour l'échéance TÜV, réglables par la Geschäftsführung ; ⑦ la
+   Woche (KW) devient la quatrième période ; ⑧ le Jahresbericht est condensé
+   par mois ; ⑨ le Vorgangsprotokoll (Verlauf) est une annexe fermée par
+   défaut ; ⑩ la Mitarbeiter-Chronik pour la direction vient après les
+   quatorze livres ; ⑪ aucun euro dans le Bautagebuch de l'Einsatzleitung ;
+   ⑫ l'Unternehmensbuch de la Geschäftsführung existe, avec en tête
+   Schichten faites et tombées, heures, carburant en euros, matériel dehors
+   en euros, LN manquants, hommes freigegeben, Erlös, Kosten et Gewinn du
+   mois, points ouverts par Abteilung ; ⑬ le Mitarbeiter tire son propre
+   livre (« Mein Buch ») après les quatorze livres ; ⑭ les pièces partent en
+   ZIP à côté du PDF, les petites images dans le PDF sur option ; ⑮ une
+   documentation produite est une pièce figée, numérotée et versionnée, la
+   version suivante nommant ce qui a changé. La réalisation suit l'ordre du
+   chapitre 9 du concept : le modèle du livre, puis Einsatzleitung,
+   Kraftstoff, Material, Fuhrpark, puis les dix autres, puis l'archive, la
+   catégorie du Datencenter, la production au Monatsabschluss,
+   l'Unternehmensbuch et « Mein Buch ». Chaque livre tient ses deux bancs et
+   sa preuve d'écran ; un correctif non déployé n'existe pas.]
+
+« et verifie aussi la reception de la documentation lorsquelle est envoyer au gf , au teamleiter ou a l admin » (12.09.2026, Wilfrid, CEO)
+
+[→ (197 bis) LA RÉCEPTION SE VÉRIFIE, CHEZ LES TROIS DESTINATAIRES. Complète
+   le n°197 et reprend le ③ du n°189 bis : une documentation envoyée n'est
+   livrée que si la Geschäftsführung, le Teamleiter ou l'Administrator la
+   REÇOIT, c'est-à-dire si sa cloche porte la pièce, si la pièce existe au
+   magasin et si elle s'ouvre dans l'aperçu de la maison. Deux mesures
+   obligatoires pour chaque livre : au banc (chaîne envoi → cloche avec
+   `dateien` → fichier relu → ouvrable) et à l'écran, sur le staging, en se
+   connectant tour à tour sous les trois profils destinataires. Une cloche
+   sans pièce, ou une pièce introuvable, est un défaut bloquant.]
