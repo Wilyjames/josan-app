@@ -290,9 +290,19 @@ export const probe = {
             taten[g.id] = { ok: false, schritte, grund: schritte.klick.grund };
             continue;
           }
-          await o.attendre(SCHREIBEN_MS);
+          // 11.09.2026 — LAUF 2, jour 4 (dimanche) : treize constats perdus. Le clic était
+          // bon, mais chaque acte de l'app réécrit tout `state:eventlog` (250 Ko, 6 478
+          // versions en quatre jours) et l'archive (355 Ko) : l'écriture met plusieurs
+          // secondes, et le rechargement qui suivait 1,9 s plus tard la COUPAIT en vol.
+          // On attend le toast de l'app (succès ou erreur), jusqu'à 60 s, avant de
+          // poursuivre ; la durée est mesurée (toast_wartezeit_s), jamais supposée.
+          const t0 = Date.now();
+          let gehoert = [];
+          for (let i = 0; i < 120 && !gehoert.length; i++) { await o.attendre(500); gehoert = await toastsHolen(page); }
+          schritte.toast_wartezeit_s = Math.round((Date.now() - t0) / 100) / 10;
+          schritte.toasts = gehoert;
         }
-        schritte.toasts = await toastsHolen(page);
+        if (!schritte.toasts) schritte.toasts = await toastsHolen(page);
         taten[g.id] = { ok: true, schritte };
       } catch (e) {
         taten[g.id] = { ok: false, schritte, grund: String((e && e.message) || e).slice(0, 200) };
