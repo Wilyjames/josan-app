@@ -107,6 +107,14 @@ Le lauf est parti à 10 h 39 (re-semis du J0, jour 1 à trois voies), puis à ci
 | 29.09 (6) | 63 | 45 | 3 | 3 | 4 | 8 | 21 min |
 | 30.09 (7) | 81 | 26 | 24 | 20 | 0 | 11 | 24 min |
 | 01.10 (8) | 113 | 73 | 24 | 16 | 0 | 3 | coupé, repris |
+| 02.10 (9) | 42 | 38 | 2 | 2 | 0 | 10 | 10 min |
+| 03.10 (10) | 72 | 62 | 5 | 5 | 0 | 3 | 19 min |
+| 04.10 (11) | 64 | 59 | 3 | 2 | 0 | 5 | 15 min |
+| 05.10 (12) | 38 | 36 | 0 | 2 | 0 | 6 | 14 min |
+| 06.10 (13) | 61 | 50 | 3 | 8 | 0 | 5 | 17 min |
+| 07.10 (14) | 77 | 69 | 0 | 8 | 0 | 5 | 16 min |
+
+Bilan des quatorze jours (16 h 49, avant la passe des rouges) : 1 008 pas joués, 831 PASS, 93 FAIL, 80 BLOCKED, 4 sans verdict, 7 non joués, 76 gestes libres à la main ; 56 constats consignés. Oracle : 445 assertions sur 511 au vert (87,1 %) ; material et vier-schirme verts ; les écarts sont ceux des chaînes non closes (constats des 28.09, 30.09 et 01.10 donc paie et Zuschläge, chaînes Kraftstoff nr 15, 18, 19, 22, absences payées, M06 bloqué par son document) que la passe des rouges et les gestes libres doivent fermer sur le build redéployé.
 
 Les jours 5, 7 et 8 sont rouges pour une raison d'instrument, jamais pour un fait de l'app : les constats de l'Einsatzleiter se relisaient « ✓ DURCHGEFÜHRT » à l'écran, mais la page gelait après le clic (vingt-six Chrome ouverts, trois suites vitest d'agents en parallèle, 0,08 Go libre) et la recette rechargeait par-dessus l'écriture en vol (BEFUNDE du 11.09, REZEPTE §7.16). Le jour 7 ajoute sept Kfz-Kosten jugés par un compteur (§7.17), six Schulungen lues trop tôt, huit affectations du Statistiker jouées avant le Fuhrpark (§7.18) et l'Anfrage nr 22 d'un homme en Krankmeldung (§7.19).
 
