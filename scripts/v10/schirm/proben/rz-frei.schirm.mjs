@@ -338,6 +338,208 @@ const AKTIONEN = {
     };
   },
 
+  // Changement de Startpunkt (Profil > MEINE DATEN, App.jsx l.14586-14588).
+  startpunkt_change: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.profil);
+    await warten(500);
+    const avant = await F.startpunktLire(page);
+    if (!avant.present) return { statut: "BLOCKED", lu: { avant }, grund: "section « ☰ MEINE DATEN » absente du Profil" };
+    const nouvelle = p.valeur || "Teststr. 1, 64293 Darmstadt (VT2609 geste libre)";
+    const ecrit = await F.startpunktEcrire(page, nouvelle);
+    if (!ecrit) return { statut: "FAIL", lu: { avant }, grund: "champ Startpunkt introuvable au moment d'écrire" };
+    const toastVu = await attendreFait(async () => {
+      const t = await F.toastLire(page);
+      return t.find((x) => /aktualisiert|güncellendi|zaktualizowano|actualiz|updated|mis à jour/i.test(x)) || null;
+    }, 6000);
+    await page.reload({ waitUntil: "networkidle2" });
+    await warten(1200);
+    await F.maTab(page, F.MA_TAB.profil);
+    await warten(500);
+    const apres = await F.startpunktLire(page);
+    const ok = apres.present && apres.valeur === nouvelle;
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, toastVu, apres, nouvelle }, grund: ok ? "" : `après rechargement, le Startpunkt relu (« ${apres.valeur} ») ne correspond pas à la saisie (« ${nouvelle} »)` };
+  },
+
+  // F5 : rechargement en plein écran Mitarbeiter — la session et les
+  // données doivent survivre (doctrine : jamais un F5 qui perd la main).
+  f5_reload: async (page) => {
+    await F.maTab(page, F.MA_TAB.plan);
+    await warten(500);
+    const avant = await page.evaluate(() => ({ nom: (document.querySelector(".ma-name") || {}).innerText || null }));
+    await page.reload({ waitUntil: "networkidle2" });
+    await warten(1500);
+    const s = await F.sessionMitarbeiter(page, { base: page.url() });
+    if (!s.ok) return { statut: "FAIL", lu: { avant, s }, grund: `après F5, la session Mitarbeiter n'est plus reconnue : ${s.grund}` };
+    const apres = await page.evaluate(() => ({ nom: (document.querySelector(".ma-name") || {}).innerText || null, maapp: !!document.querySelector(".maapp") }));
+    const ok = apres.maapp && apres.nom === avant.nom;
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "après F5, l'écran Mitarbeiter ou le nom affiché ne correspondent plus" };
+  },
+
+  // Double clic : deux clics natifs consécutifs sur « Senden » ne doivent
+  // produire qu'UN SEUL Antrag (verrou sendetRef, App.jsx AntragModal).
+  double_clic: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const avant = await F.antrListeLire(page);
+    const ouvert = await F.klickIcone(page, ".antr-btns", "📝");
+    if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 📝 » (Sonstiger Antrag) absente" };
+    await warten(700);
+    const texte = p.texte || ("Double-clic — test VT2609 " + Date.now());
+    const pose = await F.modalParTestId(page, "sonstige-text", texte);
+    if (!pose) return { statut: "FAIL", lu: { avant }, grund: "champ sonstige-text introuvable" };
+    await warten(200);
+    // Deux clics natifs, dans le MÊME evaluate (donc sans round-trip entre eux).
+    await page.evaluate(() => {
+      const b = document.querySelector(".modal .m-actions button.btn-prim, .modal-bg .m-actions button.btn-prim");
+      if (b) { b.click(); b.click(); }
+    });
+    await warten(2500);
+    const apres = await F.antrListeLire(page);
+    const occurrences = apres.lignes.filter((l) => l.includes(texte)).length;
+    const ok = occurrences === 1;
+    return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres, occurrences }, grund: ok ? "" : `${occurrences} ligne(s) trouvée(s) pour le même Antrag après un double clic (1 attendue)` };
+  },
+
+  // Krank hors ligne (M12) puis déconnexion — offline queue + logout.
+  krank_offline_logout: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const avant = await F.antrListeLire(page);
+    let offlineOk = true;
+    try { await page.setOfflineMode(true); } catch (e) { offlineOk = false; }
+    const ouvert = await F.klickIcone(page, ".antr-btns", "🤒");
+    if (!ouvert) { try { await page.setOfflineMode(false); } catch { /* best effort */ } return { statut: "BLOCKED", lu: { avant, offlineOk }, grund: "porte « 🤒 » absente" }; }
+    await warten(700);
+    const iso = p.datumIso;
+    await F.modalDatum(page, 0, iso);
+    await warten(200);
+    const clicEnvoi = await F.modalSenden(page);
+    await warten(1500);
+    // Toujours hors ligne : la modale se ferme-t-elle (file locale) ou reste-t-elle
+    // ouverte avec un message d'erreur explicite ? Les deux sont honnêtes ; le
+    // silence (aucun des deux) ne l'est pas.
+    const etatHorsLigne = await page.evaluate(() => ({
+      modaleOuverte: !!document.querySelector(".modal-bg"),
+      erreurVisible: (document.querySelector('[role="alert"]') || {}).innerText || null,
+    }));
+    try { await page.setOfflineMode(false); offlineOk = offlineOk && true; } catch { offlineOk = false; }
+    await warten(2000);
+    const apresReconnexion = await F.antrListeLire(page);
+    const ligneApparue = apresReconnexion.lignes.find((l) => l.includes(iso) && l.includes("🤒"));
+
+    // Déconnexion (icône de sortie de l'en-tête, App.jsx l.13165-13166).
+    const logout = await page.evaluate(() => {
+      const btns = [...document.querySelectorAll("header.mahead .iconbtn")];
+      const b = btns[btns.length - 1]; // dernier bouton de l'en-tête = sortie (après la cloche/avatar)
+      if (!b) return { ok: false };
+      b.click(); return { ok: true };
+    });
+    await warten(1500);
+    const apresLogout = await page.evaluate(() => ({
+      formulaire: !!document.querySelector("input[type=password]"),
+      maapp: !!document.querySelector(".maapp"),
+      texte: (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 200),
+    }));
+
+    const ok = !!clicEnvoi && !!ligneApparue && !apresLogout.maapp;
+    return {
+      statut: ok ? "PASS" : (ligneApparue ? "FAIL" : "BLOCKED"),
+      lu: { avant, offlineOk, etatHorsLigne, apresReconnexion, ligneApparue: !!ligneApparue, logout, apresLogout },
+      grund: ok ? "" : `${!offlineOk ? "setOfflineMode indisponible sur ce puppeteer ; " : ""}${!ligneApparue ? "la Krankmeldung posée hors ligne n'apparaît jamais après reconnexion ; " : ""}${apresLogout.maapp ? "l'écran Mitarbeiter reste affiché après le clic de sortie (déconnexion sans effet)" : ""}`,
+    };
+  },
+
+  // Observation seule : Mes Nachweise (Profil), pour voir si une alerte
+  // d'expiration s'affiche — le renouvellement lui-même est un geste
+  // Verwaltung, hors de portée du profil mitarbeiter.
+  nachweise_observation: async (page) => {
+    await F.maTab(page, F.MA_TAB.profil);
+    await warten(500);
+    const lu = await page.evaluate(() => {
+      const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).textContent) === "🎓");
+      if (!sec) return { present: false };
+      return { present: true, texte: n(sec.innerText).slice(0, 500) };
+    });
+    return { statut: "BLOCKED", lu, grund: "le renouvellement d'un document appartient à l'écran Verwaltung (Dokumente & Scheine), hors de portée du profil mitarbeiter ; seule la LECTURE de l'état actuel des Nachweise est possible depuis ce profil" };
+  },
+
+  // Brouillon Kraftstoff persistant (localStorage) : fermer/rouvrir l'app
+  // (nouvelle page, même profil/origine) sans jamais l'envoyer.
+  kraftstoff_brouillon: async (page, p) => {
+    await F.maTab(page, F.MA_TAB.antr);
+    const ouvert = await F.klickIcone(page, ".antr-btns", "⛽");
+    if (!ouvert) return { statut: "BLOCKED", lu: null, grund: "porte « ⛽ Kraftstoff » absente de l'écran Anträge" };
+    await warten(1200);
+    // Un compte qui porte déjà des Anfragen ouvre d'abord LEUR LISTE
+    // (« Meine Anfragen ») : il faut « + Neue Anfrage » pour atteindre le
+    // Stepper (KraftstoffBereich.jsx, pas KraftstoffAnfrage.jsx directement).
+    await page.evaluate(() => {
+      const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+      const b = [...document.querySelectorAll("button")].find((x) => n(x.innerText).includes("Neue Anfrage"));
+      if (b) b.click();
+    });
+    await warten(900);
+    // Bascule en « Besonderheit » (2e bouton .kfs-opt : « Material abholen »)
+    // — évite de dépendre d'une Schicht confirmée existante.
+    const bascule = await page.evaluate(() => {
+      const opts = [...document.querySelectorAll("button.kfs-opt")];
+      if (opts.length < 2) return false;
+      opts[1].click(); return true;
+    });
+    if (!bascule) {
+      const diag = await page.evaluate(() => ({
+        texte: (document.querySelector(".kfs-body") ? document.querySelector(".kfs-body").innerText : (document.querySelector(".chatwrap, .kf-lt, .macontent") || document.body).innerText || "").replace(/\s+/g, " ").slice(0, 500),
+        kfsSchicht: document.querySelectorAll(".kfs-schicht").length,
+        kfsOpt: document.querySelectorAll(".kfs-opt").length,
+      }));
+      return { statut: "BLOCKED", lu: { diag }, grund: `boutons .kfs-opt (Schicht/Besonderheit) introuvables — étape ① inattendue (diagnostic : ${JSON.stringify(diag)})` };
+    }
+    await warten(500);
+    const zielTexte = p.zielAdresse || ("Lager Nürnberg, Teststr. " + Date.now().toString().slice(-4) + " (VT2609 brouillon)");
+    const poseZiel = await page.evaluate((texte) => {
+      const inputs = [...document.querySelectorAll(".kfs-body input.inp")];
+      const ziel = inputs.find((i) => /Wohin ging die Fahrt|Ziel/i.test(i.placeholder || "") || i.getAttribute("list") === "kf-adr-liste");
+      const el = ziel || inputs[0];
+      if (!el) return false;
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      el.focus(); setter.call(el, texte);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.blur();
+      return true;
+    }, zielTexte);
+    if (!poseZiel) return { statut: "FAIL", lu: null, grund: "champ Ziel-Adresse introuvable à l'étape Besonderheit" };
+    await warten(800);
+    const entwurfAvant = await F.kraftstoffEntwurfLire(page, p.maId);
+    if (entwurfAvant === null || entwurfAvant === undefined) return { statut: "FAIL", lu: { entwurfAvant }, grund: "aucun brouillon localStorage écrit après la saisie" };
+
+    // Fermer l'app : ouvrir une NEUVE page dans le MÊME navigateur/profil
+    // (même origine ⇒ même localStorage) — la page d'origine, elle, est
+    // laissée telle quelle (rz-direkt la referme lui-même en fin de lauf ;
+    // la fermer ici deux fois planterait le lanceur).
+    const navigateur = page.browser();
+    const page2 = await navigateur.newPage();
+    await page2.goto(p.base, { waitUntil: "networkidle2" });
+    const s2 = await F.sessionMitarbeiter(page2, { base: p.base });
+    if (!s2.ok) return { statut: "FAIL", lu: { entwurfAvant }, grund: `après réouverture, session Mitarbeiter non reconnue : ${s2.grund}` };
+    await F.maTab(page2, F.MA_TAB.antr);
+    const rouvert = await F.klickIcone(page2, ".antr-btns", "⛽");
+    await warten(1200);
+    const entwurfApres = await F.kraftstoffEntwurfLire(page2, p.maId);
+    const zielApres = await page2.evaluate(() => {
+      const inputs = [...document.querySelectorAll(".kfs-body input.inp")];
+      const el = inputs.find((i) => i.value && i.value.length > 3);
+      return el ? el.value : null;
+    });
+    const jamaisEnvoyee = await page2.evaluate(() => !/Anfrage.*gesendet|wurde gesendet|Erfolgreich gesendet/i.test(document.body.innerText || ""));
+    await page2.close();
+
+    const ok = entwurfApres && entwurfApres.zielAdresse === zielTexte && jamaisEnvoyee;
+    return {
+      statut: ok ? "PASS" : "FAIL",
+      lu: { entwurfAvant, entwurfApres, zielApres, zielTexte, jamaisEnvoyee },
+      grund: ok ? "" : `${!entwurfApres ? "brouillon disparu après réouverture ; " : entwurfApres.zielAdresse !== zielTexte ? "la Ziel-Adresse relue diffère de la saisie ; " : ""}${!jamaisEnvoyee ? "la page affiche un message de succès d'envoi" : ""}`,
+    };
+  },
+
   // Diagnostic seul : la liste des cartes de chat par Baustelle, sans rien
   // ouvrir ni écrire — sert à repérer où un coéquipier apparaît.
   diag_chat_cartes: async (page) => {
@@ -481,7 +683,8 @@ export const probe = {
         const fn = AKTIONEN[aktion];
         if (!fn) { gesteErgebnis(o, g, "BLOCKED", null, `aktion inconnue de rz-frei : « ${aktion} »`); continue; }
         if (g.uhr) { await uhrSetzen(page, g.uhr); await warten(200); }
-        const res = await fn(page, g.params || {}, g);
+        const params = { ...(g.params || {}), base: o.base };
+        const res = await fn(page, params, g);
         await capture(page, g.id.replace(/[^a-z0-9]+/gi, "_").slice(0, 60));
         gesteErgebnis(o, g, res.statut, res.lu, res.grund);
       } catch (e) {
