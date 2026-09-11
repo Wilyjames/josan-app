@@ -82,7 +82,22 @@ async function platzMachen(fuer) {
   }
 }
 
-async function fuerProfil(profil, kamera) {
+// 11.09.2026, 17 h 55 (agent des gestes libres F3) : le pool rangeait ses Chrome sous la
+// CHAÎNE EXACTE du chemin de profil. « C:\Users\…\profil-vt2609-lnb » et
+// « /c/Users/…/profil-vt2609-lnb » désignent le même dossier ; deux orthographes, deux
+// entrées, deux Chrome sur le même userDataDir, et le second meurt (« The browser is
+// already running »). Une seule forme canonique : barres obliques, lettre de lecteur
+// en capitale, forme Windows (« C:/Users/… »), que Chrome accepte telle quelle.
+export function profilKanonisch(p) {
+  let s = String(p || "").trim().replace(/\\/g, "/");
+  const m = s.match(/^\/([a-zA-Z])\/(.*)$/);
+  if (m) s = `${m[1].toUpperCase()}:/${m[2]}`;
+  else if (/^[a-z]:\//.test(s)) s = s[0].toUpperCase() + s.slice(1);
+  return s.replace(/\/+$/, "");
+}
+
+async function fuerProfil(profilRoh, kamera) {
+  const profil = profilKanonisch(profilRoh);
   let e = browsers.get(profil);
   if (e && kamera && e.kamera !== kamera) { await schliessen(profil); e = null; }
   if (!e) { await platzMachen(profil); e = await starten(profil, kamera); }
@@ -114,12 +129,12 @@ async function serveurStarten() {
         const e = await fuerProfil(profil, kamera || null);
         return antwort(200, { ws: e.ws, seit: e.seit, kamera: e.kamera, benutzt: e.benutzt });
       }
-      if (u.pathname === "/frei") return antwort(200, { frei: freigeben(u.searchParams.get("profil") || "") });
+      if (u.pathname === "/frei") return antwort(200, { frei: freigeben(profilKanonisch(u.searchParams.get("profil") || "")) });
       if (u.pathname === "/liste") return antwort(200, { pid: process.pid, seit: SEIT, max: MAX, navigateurs: liste() });
       if (u.pathname === "/schliessen") {
         const profil = u.searchParams.get("profil") || "alle";
         if (profil === "alle") { for (const p of [...browsers.keys()]) await schliessen(p); return antwort(200, { geschlossen: "alle" }); }
-        return antwort(200, { geschlossen: await schliessen(profil) });
+        return antwort(200, { geschlossen: await schliessen(profilKanonisch(profil)) });
       }
       return antwort(404, { fehler: "inconnu" });
     } catch (e) { return antwort(500, { fehler: String((e && e.message) || e).slice(0, 300) }); }

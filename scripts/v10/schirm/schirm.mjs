@@ -92,7 +92,7 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 // donne sont le MEME fait vu de deux cotes ; ils se disent une fois, dans
 // logik.mjs, et la ronde derive le sien du nombre de sondes de proben/.
 import { RONDE_A_TAKT_MIN, SCHIRM_ECLUSE_WARTEN_MIN } from "../moteur/logik.mjs";
-import { chromePfad, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
+import { chromePfad, ZAEHLER_QUELLE, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
 // K-1715 §2 : le geste de connexion et la question « le coffre est-il
 // pose ? » vivent dans le module du coffre, jamais ici (le secret ne
 // traverse aucun autre fichier — n°379, Wortlaut 181).
@@ -233,17 +233,7 @@ const uhrQuelle = (offsetMs) => `(() => {
 // LAUF 2). La page tient donc le compte de ses `window.storage.set` en cours
 // (`window.__josanInFlight`) ; les recettes l'attendent à zéro (`schreibungenAbwarten`,
 // _vt2609-kampagne.mjs) avant tout rechargement. Mémoire de page seulement.
-const ZAEHLER_QUELLE = `(() => {
-  window.__josanInFlight = 0;
-  const t = setInterval(() => {
-    const s = window.storage;
-    if (!s || typeof s.set !== "function" || s.__josanGezaehlt) return;
-    const orig = s.set.bind(s);
-    s.set = (...a) => { window.__josanInFlight++; let p; try { p = orig(...a); } catch (e) { window.__josanInFlight--; throw e; }
-      return Promise.resolve(p).finally(() => { window.__josanInFlight = Math.max(0, window.__josanInFlight - 1); }); };
-    s.__josanGezaehlt = true; clearInterval(t);
-  }, 50);
-})();`;
+// (ZAEHLER_QUELLE vit dans ../gemeinsam.mjs depuis le 11.09 18 h : rz-direkt l'installe aussi.)
 async function uhrInstallieren(page) {
   try { await page.evaluateOnNewDocument(ZAEHLER_QUELLE); } catch { /* la page dira */ }
   if (!UHR) return;

@@ -42,7 +42,7 @@ import { join, dirname, isAbsolute } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, ZAEHLER_QUELLE } from "../gemeinsam.mjs";
 import { mitSchleuse } from "../moteur/schleuse.mjs";
 import { bildPfad } from "../fahrer.mjs";
 
@@ -131,6 +131,9 @@ const resultat = await mitSchleuse(art, `rz-direkt-${process.pid}`, async () => 
   if (pool) console.log(`  navigateur : PARTAGÉ par le pool (ouvert depuis ${pool.seit})`);
   try {
     const page = await navigateur.newPage();
+    // 11.09.2026, 18 h : le compteur d'écritures en vol, comme schirm.mjs (sans lui, schreibungenAbwarten
+    // rendait « rien en vol » et la recette rechargeait par-dessus ses écritures : constat de l'agent F3).
+    try { await page.evaluateOnNewDocument(ZAEHLER_QUELLE); } catch { /* la page dira */ }
     if (UHR) await page.evaluateOnNewDocument(uhrQuelle(new Date(UHR).getTime() - Date.now()));
     page.setDefaultNavigationTimeout(90000);
     await page.setViewport({ width: 1280, height: 900 });

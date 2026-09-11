@@ -892,3 +892,19 @@ export const RAHMEN_KONSOLE_ERWARTET = [
     hoechstens: 3,
   },
 ];
+
+// 11.09.2026, 18 h — LE COMPTEUR D'ÉCRITURES EN VOL, partagé par schirm.mjs ET rz-direkt.mjs (l'agent des
+// gestes libres a mesuré que rz-direkt ne l'installait pas : schreibungenAbwarten lisait « rien en vol »
+// et les recettes rechargeaient par-dessus leurs propres écritures). Une page tient le compte de ses
+// `window.storage.set` en cours dans `window.__josanInFlight` ; mémoire de page seulement.
+export const ZAEHLER_QUELLE = `(() => {
+  window.__josanInFlight = 0;
+  const t = setInterval(() => {
+    const s = window.storage;
+    if (!s || typeof s.set !== "function" || s.__josanGezaehlt) return;
+    const orig = s.set.bind(s);
+    s.set = (...a) => { window.__josanInFlight++; let p; try { p = orig(...a); } catch (e) { window.__josanInFlight--; throw e; }
+      return Promise.resolve(p).finally(() => { window.__josanInFlight = Math.max(0, window.__josanInFlight - 1); }); };
+    s.__josanGezaehlt = true; clearInterval(t);
+  }, 50);
+})();`;
