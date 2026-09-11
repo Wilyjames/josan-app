@@ -101,7 +101,12 @@ const analyseKnopf = (page) => page.evaluate(() => {
  *  d'instrument, pas un défaut de l'application (la proposition de B04 était
  *  bien là au geste suivant). On attend donc le bouton : il redevient « 🔄 »
  *  et cliquable quand `laeuft` retombe. */
-export async function analysieren(page, name, { sekunden = 90 } = {}) {
+//  11.09.2026, second tour — 90 s NE SUFFISAIENT PAS. La campagne LAUF 2
+//  tourne dans un autre profil pendant que la recette joue : le géocodage du
+//  25.09 a mis plus de 90 s sur B05, et la recette a rendu BLOCKED sur un
+//  équipage que l'écran a proposé au geste suivant. Le plafond monte ; ce
+//  n'est pas une attente à vide, on rend la main dès que le bouton revient.
+export async function analysieren(page, name, { sekunden = 150 } = {}) {
   const gewaehlt = await page.evaluate((nom) => {
     const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((o) => /👷/.test(o.text)));
     if (!sel) return false;
@@ -182,8 +187,47 @@ export const warumNichts = (page) => page.evaluate(() => {
  *  partir l'équipage à l'heure où il doit être arrivé, et détruirait un
  *  calcul que l'oracle et l'écran du Mitarbeiter lisent. On la LIT donc,
  *  on ne la remplace pas (`uhrzeit` reste possible pour un appelant qui
- *  aurait une vraie heure de départ à poser). */
-export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null }) {
+ *  aurait une vraie heure de départ à poser).
+ *
+ *  ============================================================
+ *  11.09.2026 — « LE CLIC DE CONFIRMATION EST UN NO-OP À PARTIR DU TROISIÈME
+ *  ÉQUIPAGE ». CE QUI ÉTAIT MESURÉ, ET CE QUI CHANGE.
+ *
+ *  CE QUI ÉTAIT MESURÉ. Le pas rendait `{ok:true, felder:{tp:true},
+ *  bestaetigt:true}` — c'est-à-dire : un champ existait quelque part dans le
+ *  document, un bouton existait quelque part dans le document, et on l'a
+ *  cliqué. Puis il attendait 2 500 ms et rendait la main. Trois choses lui
+ *  manquaient, et les trois étaient nécessaires :
+ *   · où tombait le clic. `.uk-akt button.btn-prim` et `.uk-akt input.w-kurz`
+ *     étaient pris « le premier du document ». Avec une seule proposition à
+ *     l'écran cela revient au même ; avec six, plus rien ne disait que le
+ *     champ rempli et le bouton cliqué appartenaient à la carte VISÉE ;
+ *   · ce que l'application répondait. Les toasts étaient lus UNE fois, 2,5 s
+ *     après le clic, et un toast « ok » ne vit que 2 600 ms (App.jsx
+ *     TOAST_MS) : le rapport porte « toasts: [] » aussi bien sur les gestes
+ *     réussis que sur les perdus, donc il ne prouvait rien du tout ;
+ *   · et surtout, si l'écriture avait EU LIEU. 2 500 ms, puis le geste
+ *     suivant, puis le rechargement du pas ② — qui emporte ce qui n'est pas
+ *     parti. Mesuré ensuite au chronomètre sur le staging de la campagne :
+ *     une confirmation met couramment PLUS DE DIX SECONDES à rendre sa carte
+ *     (l'écriture, le Vorschlag retiré de sa file, les cloches de chacun des
+ *     membres, tout à la suite). B06 du 26.09, dernier de sa liste, n'avait
+ *     rien derrière lui pour lui laisser le temps : le rechargement arrivait
+ *     avant l'écriture, à chaque lauf, avec un clic pourtant arrivé jusqu'à
+ *     React (`react:onClick`) et pas un seul toast.
+ *
+ *  CE QUI CHANGE. ① Le champ et le bouton sont pris dans la rangée du
+ *  formulaire OUVERT (il n'y en a qu'un : `bestForm` est un seul état,
+ *  FgVorschlaege.jsx l.43), et la carte qui le porte est NOMMÉE dans la
+ *  mesure. ② Le clic est armé avant d'être posé (`window.__diagKlick`) :
+ *  on lit où il tombe (`dom:…`), si React prend le geste (`react:onClick`)
+ *  et comment le gestionnaire finit — un clic perdu et un refus muet ne se
+ *  ressemblent plus. ③ On attend LE FAIT : la carte du jour dans la section
+ *  « ✓ », jusqu'à `sekunden`, en relevant les toasts toutes les 400 ms au
+ *  passage, et on rend la durée. Rien n'est conclu, et surtout rien n'est
+ *  rechargé, tant que l'application n'a pas fini.
+ *  ============================================================ */
+export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null, beweis = null, sekunden = 75 }) {
   //  UN FORMULAIRE RESTÉ OUVERT APPARTIENT À LA CARTE PRÉCÉDENTE. Quand une
   //  confirmation est refusée (toast d'erreur), `bestForm` reste posé sur SA
   //  carte ; le geste suivant écrirait alors son Treffpunkt dans le champ de
@@ -232,7 +276,16 @@ export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null }) {
   }
   if (!da) return { ok: true, formular: false, felder: false, bestaetigt: false,
     grund: "le formulaire Treffpunkt ne s'est pas monté après deux clics sur « Bestätigen » (8 s chacun)" };
+  //  LE CHAMP ET LE BOUTON APPARTIENNENT À LA MÊME CARTE. Les deux étaient
+  //  pris « le premier du document » (`.uk-akt input.w-kurz`, `.uk-akt
+  //  button.btn-prim`) : tant qu'une seule proposition était à l'écran, cela
+  //  revenait au même ; dès qu'il y en a deux, plus rien ne garantissait que
+  //  le champ rempli et le bouton cliqué soient ceux de la carte VISÉE. On
+  //  part donc du FORMULAIRE OUVERT (il n'y en a qu'un : `bestForm` est un
+  //  seul état, FgVorschlaege.jsx l.43), on remonte à sa carte, et on ne
+  //  travaille plus que dans cette rangée-là — en DISANT quelle carte c'est.
   const felder = await page.evaluate(({ tp, uz }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const setz = (el, v) => {
       if (!el) return false;
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
@@ -241,19 +294,111 @@ export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null }) {
       el.dispatchEvent(new Event("change", { bubbles: true }));
       return true;
     };
-    const zeitFeld = document.querySelector(".uk-akt input.w-zeit");
-    return { tp: setz(document.querySelector(".uk-akt input.w-kurz"), tp),
-      uz: uz ? setz(zeitFeld, uz) : false,
-      abfahrt_vorgeschlagen: zeitFeld ? String(zeitFeld.value || "") : null };
+    const feld = document.querySelector(".uk-akt input.w-kurz");
+    const rangee = feld && feld.closest(".uk-akt");
+    const karte = feld && feld.closest(".uk-karte");
+    const zeitFeld = rangee ? rangee.querySelector("input.w-zeit") : null;
+    return { tp: setz(feld, tp), uz: uz ? setz(zeitFeld, uz) : false,
+      abfahrt_vorgeschlagen: zeitFeld ? String(zeitFeld.value || "") : null,
+      karte_des_formulars: karte ? n((karte.querySelector(".uk-name") || {}).innerText) : null };
   }, { tp: treffpunkt, uz: uhrzeit });
   await warten(500);
-  const bestaetigt = await page.evaluate(() => {
-    const b = [...document.querySelectorAll(".uk-akt button.btn-prim")][0];
-    if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+  //  ARMER ET CLIQUER DANS LE MÊME BLOC, LIRE APRÈS. Le diagnostic dit où
+  //  tombe le clic (`dom:…`), si React appelle son gestionnaire
+  //  (`react:onClick`) et comment celui-ci finit (`resolved` / `rejected` /
+  //  `threw`). Sans lui, un clic perdu et un refus muet se ressemblent.
+  const klick = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const props = (el) => { const k = el && Object.keys(el).find((x) => x.startsWith("__reactProps")); return (k && el[k]) || {}; };
+    const feld = document.querySelector(".uk-akt input.w-kurz");
+    if (!feld) return { ok: false, grund: "le formulaire Treffpunkt a quitté l'écran avant la validation" };
+    const rangee = feld.closest(".uk-akt");
+    const karte = feld.closest(".uk-karte");
+    const b = rangee && rangee.querySelector("button.btn-prim");
+    if (!b) return { ok: false, grund: "aucun bouton de validation dans la rangée du formulaire" };
+    if (b.disabled) return { ok: false, grund: "bouton de validation DÉSACTIVÉ" };
+    const zeit = rangee.querySelector("input.w-zeit");
+    // Ce que REACT tient pour vrai, à côté de ce que le DOM montre : un champ
+    // dont la valeur DOM a changé sans que l'état suive fait écrire l'ancienne.
+    const vorher = {
+      karte: karte ? n((karte.querySelector(".uk-name") || {}).innerText) : null,
+      treffpunkt_dom: String(feld.value || ""), treffpunkt_react: String(props(feld).value || ""),
+      abfahrt_dom: zeit ? String(zeit.value || "") : null,
+      prim_im_dokument: document.querySelectorAll(".uk-akt button.btn-prim").length,
+      knopf: n(b.innerText).slice(0, 40),
+    };
+    window.__diagKlick = [];
+    // Un seul écouteur pour toute la session : posé à chaque geste, il comptait
+    // le MÊME clic autant de fois qu'il y avait eu de gestes avant.
+    if (!window.__diagKlickAb) {
+      window.__diagKlickAb = true;
+      document.addEventListener("click", (e) => {
+        try { window.__diagKlick.push("dom:" + e.target.tagName + "." + String(e.target.className || "").slice(0, 30) + ":" + n(e.target.innerText).slice(0, 40)); } catch { /* nœud parti */ }
+      }, true);
+    }
+    //  CE QUE LE MAGASIN DIT DE SON ÉCRITURE. `sSet` (lib/storage.js) met en
+    //  FILE ce qu'un réseau tombé n'a pas pu envoyer et REND SANS ERREUR :
+    //  l'écran affiche alors « bestätigt ✓ » pour une écriture qui n'est
+    //  jamais partie. La cause se lit dans les avertissements « [storage] … »
+    //  et dans la file « ausstand:schreiben ». On relève les deux.
+    if (!window.__diagWarn) {
+      window.__diagWarn = [];
+      const orig = console.warn;
+      console.warn = (...a) => { try { const t = a.map((x) => String(x)).join(" "); if (/\[storage\]|\[fahrgemeinschaft\]/.test(t)) window.__diagWarn.push(t.slice(0, 200)); } catch { /* rien */ } return orig.apply(console, a); };
+    }
+    window.__diagWarn.length = 0;
+    const pb = props(b);
+    if (typeof pb.onClick === "function") {
+      const orig = pb.onClick;
+      pb.onClick = (...a) => {
+        window.__diagKlick.push("react:onClick");
+        try {
+          const r = orig(...a);
+          if (r && typeof r.then === "function") r.then(() => window.__diagKlick.push("react:resolved"), (err) => window.__diagKlick.push("react:rejected:" + String((err && err.message) || err).slice(0, 160)));
+          return r;
+        } catch (err) { window.__diagKlick.push("react:threw:" + String((err && err.message) || err).slice(0, 160)); throw err; }
+      };
+    } else window.__diagKlick.push("react:onClick ABSENT");
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { ok: true, vorher };
   });
-  await warten(2500);
-  return { ok: true, felder, bestaetigt };
+  if (!klick.ok) return { ok: true, felder, bestaetigt: false, klick, toasts: [], bewiesen: false, grund: klick.grund };
+  //  ATTENDRE LE FAIT, RELEVER LES TOASTS EN CHEMIN. Un toast « ok » ne vit
+  //  que 2 600 ms (App.jsx TOAST_MS) : la lecture unique faite 2,5 s après le
+  //  clic les manquait TOUS — le rapport du 11.09 porte « toasts: [] » aussi
+  //  bien sur les deux gestes réussis que sur les quatre perdus, donc il ne
+  //  prouvait rien. On relève toutes les 400 ms, et on s'arrête dès que la
+  //  Fahrgemeinschaft paraît dans la section « ✓ ».
+  const vus = new Map();
+  let bewiesen = false;
+  const t0 = Date.now();
+  const fin = t0 + sekunden * 1000;
+  for (;;) {
+    try { for (const t of await toasts(page)) if (t && t.text) vus.set(t.typ + "|" + t.text, t); } catch { /* page occupée */ }
+    if (beweis && beweis.name) {
+      try {
+        bewiesen = await page.evaluate(({ nm, tp }) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "✓");
+          if (!sec) return false;
+          return [...sec.querySelectorAll(".uk-karte")].some((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(nm) && (!tp || n(c.innerText).includes(tp)));
+        }, { nm: beweis.name, tp: beweis.treffpunkt || "" });
+      } catch { bewiesen = false; }
+    }
+    if (bewiesen || Date.now() > fin) break;
+    await warten(400);
+  }
+  const dauer_ms = Date.now() - t0;
+  // Le toast de succès et la carte « ✓ » paraissent au même instant : sortir
+  // de la boucle sur la carte faisait manquer le toast. Une dernière lecture.
+  try { for (const t of await toasts(page)) if (t && t.text) vus.set(t.typ + "|" + t.text, t); } catch { /* page occupée */ }
+  const magasin = await page.evaluate(() => {
+    let file = null;
+    try { const v = localStorage.getItem("ausstand:schreiben"); const o = v ? JSON.parse(v) : {}; file = Object.keys(o || {}); } catch { file = null; }
+    return { warnungen: (window.__diagWarn || []).slice(0, 8), warteschlange: file };
+  }).catch(() => ({ warnungen: [], warteschlange: null }));
+  return { ok: true, felder, bestaetigt: true, klick: await page.evaluate(() => window.__diagKlick || null),
+    knopf: klick.vorher, toasts: [...vus.values()], bewiesen, dauer_ms, magasin };
 }
 
 /** Les toasts encore à l'écran (le message d'une collision d'écriture s'y lit

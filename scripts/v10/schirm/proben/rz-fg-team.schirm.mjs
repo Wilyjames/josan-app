@@ -131,13 +131,19 @@ export const probe = {
         etat.mitglieder_gefunden = beste.treffer;
 
         // (c) confirmer avec le Treffpunkt du geste
-        const b = await bestaetigen(page, beste.v.i, { treffpunkt: p.treffpunkt });
+        //  11.09.2026 — CE PAS RENDAIT « bestaetigt: true » POUR UN CLIC PERDU.
+        //  Il cliquait le premier `.btn-prim` du document et attendait 2,5 s,
+        //  sans jamais regarder si le clic était arrivé jusqu'à React ni si la
+        //  Fahrgemeinschaft paraissait. `bestaetigen` mesure maintenant les
+        //  deux (`klick`, `bewiesen`) et relève les toasts PENDANT l'attente.
+        const b = await bestaetigen(page, beste.v.i, { treffpunkt: p.treffpunkt,
+          beweis: { name: bName, treffpunkt: p.treffpunkt } });
         etat.bestaetigung = b;
-        const t = await toasts(page);
+        const t = b.toasts || [];
         etat.toasts = t;
         if (!b.ok) { zwischen.set(g.id, { ...etat, blockiert: `la confirmation ne s'ouvre pas : ${b.grund}` }); continue; }
         if (b.formular === false) { zwischen.set(g.id, { ...etat, blockiert: b.grund }); continue; }
-        if (!b.bestaetigt) { zwischen.set(g.id, { ...etat, blockiert: "le bouton de validation du formulaire Treffpunkt est absent ou inactif" }); continue; }
+        if (!b.bestaetigt) { zwischen.set(g.id, { ...etat, blockiert: b.grund || "le bouton de validation du formulaire Treffpunkt est absent ou inactif" }); continue; }
         // REZEPTE §6.4 — une collision d'écriture n'est pas un défaut : on
         // recharge, on relit, on rejoue UNE fois.
         if (t.some((x) => KOLLISION.test(x.text))) {
@@ -148,11 +154,29 @@ export const probe = {
           await tagSetzen(page, g.tag);
           const nochmal = await kartenDerSektion(page, "🎯");
           const b2 = (nochmal || []).map((v) => ({ v, treffer: namen.filter((nm) => v.texte.includes(nm)).length })).sort((x, y) => y.treffer - x.treffer)[0];
-          if (b2 && b2.treffer >= 2) etat.bestaetigung2 = await bestaetigen(page, b2.v.i, { treffpunkt: p.treffpunkt });
+          if (b2 && b2.treffer >= 2) etat.bestaetigung2 = await bestaetigen(page, b2.v.i, { treffpunkt: p.treffpunkt, beweis: { name: bName, treffpunkt: p.treffpunkt } });
         }
         const fehler = t.find((x) => x.typ === "err");
         if (fehler) { zwischen.set(g.id, { ...etat, blockiert: `l'application refuse la confirmation : « ${fehler.text} »` }); continue; }
-        zwischen.set(g.id, { ...etat, wo: "confirmée pendant ce lauf" });
+        //  UN CLIC QUI N'ARRIVE PAS JUSQU'À REACT N'EST PAS UNE CONFIRMATION.
+        //  Le diagnostic le nomme : « react:onClick » absent = le bouton n'a
+        //  pas reçu le geste ; « react:threw/rejected » = le geste a été fait
+        //  et l'application l'a repoussé (le motif est dans la ligne).
+        const klick = (b.klick || []).join(" > ");
+        if (!(b.klick || []).includes("react:onClick")) {
+          zwischen.set(g.id, { ...etat, blockiert: `le clic de validation n'a pas atteint le gestionnaire de l'application (clic : ${klick || "aucune trace"})` });
+          continue;
+        }
+        //  ET ON N'AVANCE PAS TANT QUE LE FAIT N'EST PAS À L'ÉCRAN. Mesuré le
+        //  11.09 : sur staging chargé, une confirmation met parfois plus de
+        //  dix secondes à rendre la main (l'écriture, le Vorschlag retiré, les
+        //  cloches des trois membres, tout dans la même file). Le geste
+        //  SUIVANT — et surtout le rechargement du pas ② — emportait ce qui
+        //  n'était pas encore parti : B06 du 26.09, dernier de sa liste, se
+        //  perdait ainsi à chaque lauf, avec un clic pourtant arrivé jusqu'à
+        //  React et pas un seul toast. `bestaetigen` attend donc la carte « ✓ ».
+        zwischen.set(g.id, { ...etat, wo: "confirmée pendant ce lauf", klick_gemessen: klick,
+          bewiesen_am_schirm: !!b.bewiesen });
       } catch (e) {
         zwischen.set(g.id, { ...etat, ausnahme: String((e && e.message) || e).slice(0, 200) });
       }
@@ -192,8 +216,21 @@ export const probe = {
       if (etat.ausnahme) { gesteErgebnis(o, g, "FAIL", lu, etat.ausnahme); continue; }
       if (relecture && !karte) { gesteErgebnis(o, g, "BLOCKED", lu, relecture); continue; }
       if (!karte) {
+        // Un geste perdu DIT ce qu'on a mesuré du clic : où il est tombé, si
+        // l'application l'a pris, ce qu'elle a répondu, et si la carte avait
+        // paru avant le rechargement. Sans ces quatre-là, « aucune
+        // Fahrgemeinschaft » se cherche dans le magasin, dans les droits et
+        // dans la file — trois endroits où elle n'est pas.
+        const b = etat.bestaetigung || {};
+        const detail = etat.blockiert ? "" : [
+          b.klick ? `clic : ${(b.klick || []).join(" > ")}` : "",
+          (etat.toasts || []).length ? `toasts : ${(etat.toasts || []).map((t) => t.typ + " « " + t.text + " »").join(" | ")}` : "aucun toast pendant l'attente",
+          b.bestaetigt ? (b.bewiesen ? "la carte « ✓ » avait paru avant le rechargement" : "la carte « ✓ » n'avait pas paru avant le rechargement") : "",
+          (b.magasin && (b.magasin.warnungen || []).length) ? `magasin : ${b.magasin.warnungen.join(" | ")}` : "",
+          (b.magasin && (b.magasin.warteschlange || []).length) ? `file d'écriture : ${b.magasin.warteschlange.join(", ")}` : "",
+        ].filter(Boolean).join(" · ");
         gesteErgebnis(o, g, etat.blockiert ? "BLOCKED" : "FAIL", lu,
-          etat.blockiert || `après rechargement, aucune Fahrgemeinschaft « ${bName} » du ${g.tag} ne porte le Treffpunkt « ${p.treffpunkt} »`);
+          etat.blockiert || `après rechargement, aucune Fahrgemeinschaft « ${bName} » du ${g.tag} ne porte le Treffpunkt « ${p.treffpunkt} »${detail ? " — " + detail : ""}`);
         continue;
       }
       // le statut se lit à la COULEUR de la puce, jamais au mot (§langue).
