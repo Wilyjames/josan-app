@@ -1,0 +1,505 @@
+// ============================================================
+//  AUDIT · LE RENDU HORS LIGNE DE TOUS LES ÉCRANS DE MODULE
+//  (ordre de Wilfrid du 11.09.2026 : « tu peux également examiner toute
+//   l'app pour voir des erreurs et les corriger » — l'examen se fait avec
+//   des instruments, jamais à l'œil.)
+//
+//  CE QUE CE BANC FAIT. Il prend les 96 composants d'écran de
+//  `src/modules/*/components/*.jsx`, leur donne le MONDE VT2609 — le dump
+//  complet des 14 jours, `docs/AUTOPILOT/VT2609/WELT-VOLL-DUMP.json`, posé
+//  dans `MEM` — et les rend par `react-dom/server`. Sur le HTML obtenu il
+//  cherche quatre poisons qui se voient à l'écran et que personne ne lit
+//  dans une revue de code :
+//
+//    · « undefined »      un champ absent traversé jusqu'au texte ;
+//    · « [object Object] » un objet donné à un gabarit de chaîne ;
+//    · « NaN »            un calcul parti d'une valeur non numérique ;
+//    · « Invalid Date »   une date que le formateur n'a pas su lire.
+//
+//  Il relève EN MÊME TEMPS trois autres choses, dans la même course :
+//
+//    · les EXCEPTIONS de rendu (le composant tombe) ;
+//    · les CRIS de React (console.error / console.warn), dont « Each child
+//      in a list should have a unique key » ;
+//    · les CLÉS DUPLIQUÉES, mesurées et non devinées : le runtime JSX est
+//      intercepté (`react/jsx-dev-runtime`), et chaque tableau d'enfants
+//      est relu à la recherche de deux enfants portant la même clef.
+//      React ne crie PAS là-dessus en rendu serveur — vérifié : seule la
+//      clef MANQUANTE le fait crier. La mesure vaut donc quelque chose que
+//      ni la relecture ni la suite existante ne donnaient.
+//
+//  CE QU'IL NE MESURE PAS, ET POURQUOI. `renderToStaticMarkup` ne joue
+//  aucun `useEffect` : un écran qui charge ses données après la peinture
+//  rend ici son état VIDE. C'est déjà la moitié utile (les poisons de
+//  l'état vide sont ceux que voit un utilisateur au premier affichage) ;
+//  ce n'est pas un navigateur, et ce banc ne prétend pas l'être — leçon
+//  « un banc n'est pas un navigateur ». Pour les données, `useQuery` est
+//  remplacé par une version qui ENREGISTRE la lecture demandée, puis le
+//  banc la joue vraiment contre `MEM` et re-rend : trois passes suffisent
+//  à ce que les écrans qui lisent par react-query voient leurs données.
+//
+//  LES PROPS. Un composant d'écran reçoit ce que son hôte lui donne. Le
+//  banc lit la SIGNATURE (la destructuration du composant par défaut) et
+//  sert, pour chaque nom qu'il connaît, la valeur correspondante du monde.
+//  Les noms qu'il ne connaît pas restent absents : le composant retombe
+//  alors sur ses défauts, ou tombe — et la liste `SANS_PROP` dit lesquels
+//  et ce qui leur manque, plutôt que de faire rougir le banc pour une
+//  donnée que le banc n'a pas su fabriquer.
+//
+//  11.09.2026 (reprise) — QUAND LA PROP VIENT D'UN HOOK, LE BANC LA FABRIQUE
+//  POUR DE BON : un hôte minuscule tient le vrai hook du parent et passe son
+//  résultat (⑥). Huit écrans excusés se peignent ainsi vraiment. Et la portée
+//  qui reste est MESURÉE, plus supposée : le dernier `describe` du fichier dit
+//  combien d'écrans ont peint, lesquels ne peignent rien et pourquoi, et
+//  rougit si une tolérance n'excuse plus rien.
+//
+//  AUCUNE ÉCRITURE, AUCUN RÉSEAU, AUCUN NAVIGATEUR : `setDemo(true)` et
+//  `MEM` seuls. Le dump n'est pas modifié.
+// ============================================================
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+// ------------------------------------------------------------
+//  ① LE REGISTRE DES LECTURES — `useQuery` remplacé.
+//     Première passe : on note la lecture demandée. Entre deux passes, on
+//     la JOUE contre `MEM`. Deuxième passe : l'écran reçoit ses données.
+// ------------------------------------------------------------
+const REGISTRE = new Map();
+const CACHE = new Map();
+const cleVon = (k) => { try { return JSON.stringify(k); } catch { return String(k); } };
+
+vi.mock("@tanstack/react-query", () => {
+  const useQuery = (opts) => {
+    const o = opts || {};
+    const k = cleVon(o.queryKey);
+    if (o.queryFn && !REGISTRE.has(k)) REGISTRE.set(k, o.queryFn);
+    const da = CACHE.has(k);
+    const data = da ? CACHE.get(k) : (o.initialData !== undefined ? o.initialData : undefined);
+    return { data, isLoading: !da, isPending: !da, isFetching: false, isError: false,
+      error: null, status: da ? "success" : "pending", isSuccess: da,
+      refetch: async () => ({ data }), dataUpdatedAt: 0 };
+  };
+  const useQueryClient = () => ({
+    invalidateQueries: () => {}, setQueryData: () => {}, getQueryData: () => undefined,
+    refetchQueries: async () => {}, removeQueries: () => {}, cancelQueries: async () => {},
+  });
+  class QueryClient {}
+  const QueryClientProvider = ({ children }) => children;
+  return { useQuery, useQueryClient, QueryClient, QueryClientProvider };
+});
+
+// ------------------------------------------------------------
+//  ② LES CLÉS DUPLIQUÉES — le runtime JSX intercepté.
+//     `jsxDEV(type, props, key)` reçoit déjà le tableau d'enfants bâti par
+//     un `.map()`. On y relit les clefs : deux fois la même dans le même
+//     tableau, et React remontera la mauvaise ligne au premier tri.
+// ------------------------------------------------------------
+let DOUBLONS = [];
+const controleClefs = (props) => {
+  const enf = props && props.children;
+  if (!Array.isArray(enf)) return;
+  const vus = new Set();
+  for (const e of enf) {
+    if (!e || typeof e !== "object" || e.key == null) continue;
+    if (vus.has(e.key)) DOUBLONS.push(String(e.key));
+    else vus.add(e.key);
+  }
+};
+vi.mock("react/jsx-dev-runtime", async (orig) => {
+  const vrai = await orig();
+  const out = { ...vrai };
+  if (vrai.jsxDEV) out.jsxDEV = (t, p, k, s, src, self) => { controleClefs(p); return vrai.jsxDEV(t, p, k, s, src, self); };
+  if (vrai.jsx) out.jsx = (t, p, k) => { controleClefs(p); return vrai.jsx(t, p, k); };
+  if (vrai.jsxs) out.jsxs = (t, p, k) => { controleClefs(p); return vrai.jsxs(t, p, k); };
+  return out;
+});
+
+const { MEM, setDemo, setGlobalDemo } = await import("../lib/storage.js");
+const { unpackWeek } = await import("../lib/woche.js");
+const { normSd } = await import("../lib/lohn.js");
+const { tt } = await import("../i18n.js");
+
+// ------------------------------------------------------------
+//  ③ LE MONDE — le dump des 14 jours, posé tel quel dans `MEM`.
+//     Le dump range chaque valeur en JSON : sans cette relecture, `MEM`
+//     reçoit des CHAÎNES et chaque écran croit lire un objet. La sonde qui
+//     a écrit ce banc y est tombée — elle rendait 96 écrans vides et les
+//     déclarait sains.
+// ------------------------------------------------------------
+const BRUT = JSON.parse(readFileSync(
+  new URL("../../docs/AUTOPILOT/VT2609/WELT-VOLL-DUMP.json", import.meta.url), "utf8")).dump;
+const DUMP = Object.fromEntries(Object.entries(BRUT).map(([k, v]) => {
+  if (typeof v !== "string") return [k, v];
+  try { return [k, JSON.parse(v)]; } catch { return [k, v]; }
+}));
+
+setDemo(true);
+setGlobalDemo(false);
+for (const k of Object.keys(MEM)) delete MEM[k];
+for (const [k, v] of Object.entries(DUMP)) MEM[k] = v;
+
+const SD = normSd({ ...(DUMP["app:stammdaten"] || {}), ...(DUMP["state:lohnsaetze"] || {}) });
+const WEEKS = Object.keys(DUMP).filter((k) => k.startsWith("plan:week:")).sort()
+  .map((k) => unpackWeek(DUMP[k]));
+const MA = SD.mitarbeiter || [];
+const BAUSTELLEN = [...new Set(WEEKS.flatMap((w) => (w.kaesten || []).map((k) => k.baustelle)).filter(Boolean))];
+
+/** Le monde doit ÊTRE là : sans lui, tout ce banc rendrait du vide en vert. */
+export const MONDE_OK = MA.length > 0 && WEEKS.length > 0;
+
+// ------------------------------------------------------------
+//  ④ LES NOMS DE PROPS, lus dans la signature du composant par défaut.
+// ------------------------------------------------------------
+function propNamen(src) {
+  const i = src.indexOf("export default function");
+  if (i < 0) return [];
+  const o = src.indexOf("(", i); if (o < 0) return [];
+  let d = 0, j = o;
+  for (; j < src.length; j++) { if (src[j] === "(") d++; else if (src[j] === ")") { d--; if (!d) break; } }
+  let sig = src.slice(o + 1, j);
+  if (sig.indexOf("{") < 0) {
+    // `function X(props)` — la destructuration est dans le corps.
+    const m = /const\s*\{([\s\S]*?)\}\s*=\s*props/.exec(src.slice(j, j + 2500));
+    if (!m) return [];
+    sig = "{" + m[1] + "}";
+  }
+  const b = sig.indexOf("{");
+  let d2 = 0, k = b;
+  for (; k < sig.length; k++) { if (sig[k] === "{") d2++; else if (sig[k] === "}") { d2--; if (!d2) break; } }
+  let dep = 0, cur = "";
+  const parts = [];
+  for (const ch of sig.slice(b + 1, k)) {
+    if ("([{".includes(ch)) dep++; else if (")]}".includes(ch)) dep--;
+    if (ch === "," && dep === 0) { parts.push(cur); cur = ""; } else cur += ch;
+  }
+  parts.push(cur);
+  return parts.map((p) => p.trim().split(/[=:]/)[0].trim()).filter((n) => /^[A-Za-z_$][\w$]*$/.test(n));
+}
+
+// ------------------------------------------------------------
+//  ⑤ LE SAC DE PROPS — ce que le monde sait donner, par nom.
+// ------------------------------------------------------------
+const rien = () => {};
+const SAC = {
+  toast: rien, tt, drole: "master", rolle: "master",
+  akteur: "Wilfrid", wer: "Wilfrid", bearbeiter: "Wilfrid", me: "Wilfrid", name: "Wilfrid",
+  maName: MA[0] && MA[0].name, benutzerVorname: "Wilfrid", who: "Wilfrid", mich: "Wilfrid",
+  maId: MA[0] && MA[0].id, userId: MA[0] && MA[0].id, kontoId: MA[0] && MA[0].id,
+  mitarbeiter: MA, gesamtMitarbeiter: MA, personen: MA,
+  data: { weeks: WEEKS, stammdaten: SD }, sd: SD, stammdaten: SD,
+  weeks: WEEKS, week: WEEKS[1] || WEEKS[0], wi: 1, alleWochen: WEEKS,
+  baustellen: BAUSTELLEN, baustellenAdr: SD.baustellenAdr || {}, baustelle: BAUSTELLEN[0],
+  schreibRechte: null, nurLesen: false, admin: true, darf: true, darfVerwalten: true,
+  darfStorno: true, darfKorrigieren: true, istSakra: false, aktiv: true, busy: false,
+  ist: DUMP["state:ist"] || {}, setIst: rien, conf2: DUMP["state:conf2"] || {},
+  konfig: DUMP["state:lohnkonfig"] || {}, rechnreg: DUMP["state:rechnreg"] || {},
+  monat: "2026-09", monatLabel: "September 2026", datum: "2026-09-28",
+  startIso: "2026-09-28", ankerIso: "2026-09-28", selIso: "2026-09-28", von: "2026-09-28",
+  suche: "", view: "uebersicht", ansicht: "uebersicht",
+  einsaetze: [], antraege: [], vorschlaege: [], probleme: [], liste: [], dokumente: [],
+  fahrzeuge: [], fahrgemeinschaften: [], fahrten: [], unterkuenfte: [], zuordnungen: [],
+  zahlungen: [], vertraege: [], vorschuesse: [], bewegungen: [], positionen: [], bestand: [],
+  artikel: [], inventar: [], kaesten: [], anfragen: [], chats: [], msgs: [], regeln: [],
+  leer: [], doppel: [], zusammen: [], erkannt: [], konflikte: [], qualis: [],
+  statusMap: {}, matrix: {}, zuordnung: {}, einstellungen: {}, quittiert: {}, lnState: {},
+  label: "Test", titel: "Test", text: "Test", details: "", okLabel: "OK",
+  eingabeLabel: "", platzhalter: "", className: "", testId: "t", status: "offen",
+  stunden: 8, anzahl: 1, stundensatz: 17, preisEurL: 1.75, vormonatBrutto: 0,
+  geladen: true, laedt: false, kompakt: false, gefahr: false,
+  offenStandard: true, nurMitDatei: false, erfolg: true, selbst: false,
+};
+
+// ------------------------------------------------------------
+//  ⑥ L'HÔTE — l'écran enfant rendu À TRAVERS le hook de son parent.
+//
+//  11.09.2026 (reprise de l'audit) — HUIT ÉCRANS NE TOMBAIENT PAS D'UN
+//  DÉFAUT, ILS TOMBAIENT D'UNE PROP QUE LE BANC N'AVAIT PAS SU FABRIQUER.
+//  Mesuré avant : douze écrans « absturz », tous sur la même phrase —
+//  « Cannot read properties of undefined (reading 'anfragen' / 'inventar' /
+//  'alleKosten') ». Ce n'est pas l'application qui parle là, c'est le banc
+//  qui n'a rien donné : ces écrans sont des ENFANTS, et leur objet est bâti
+//  par un hook du parent (`useLeitstand`, `useMaterial`, `useStatistik`).
+//
+//  Ces hooks lisent par `useQuery` — qui est déjà remplacé ici (①) et déjà
+//  rejoué contre `MEM` en trois passes. Il suffit donc de les appeler DANS
+//  un composant : un hôte minuscule, qui ne fait que tenir le hook et
+//  passer son résultat. Rien n'est simulé, c'est le vrai hook sur le vrai
+//  monde VT2609.
+//
+//  Résultat : les huit écrans se peignent pour de bon, et les quatre poisons
+//  y sont mesurés comme partout ailleurs — au lieu d'être excusés.
+// ------------------------------------------------------------
+const { useLeitstand } = await import("../modules/kraftstoff/hooks.js");
+const { useMaterial } = await import("../modules/material/hooks.js");
+const { useStatistik } = await import("../modules/statistik/hooks.js");
+
+/** nom de l'écran → hook qui fabrique sa prop, et le nom de cette prop. */
+const HOTES = {
+  "kraftstoff/LeitstandAnfragen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandBelege": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandBericht": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandRueckzahlungen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandZuordnung": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
+  "material/MaterialVerfolgung": ["mat", () => useMaterial()],
+  "material/MaterialVorschlaege": ["mat", () => useMaterial()],
+  "statistik/KostenInventar": ["st", () => useStatistik()],
+};
+
+// ------------------------------------------------------------
+//  ⑥ bis · CE QUE LE BANC NE SAIT TOUJOURS PAS FABRIQUER — et le dit.
+//
+//  Il en reste quatre, et leur objet ne vient PAS d'un hook : c'est un
+//  calcul de la vue parente (`ctx` de StatistikBereich, `mgmt` de
+//  LnManagementView, `kal` de TodoEcke, le couple `fahrzeug`+`fp` du
+//  protocole d'un véhicule). Le parent, lui, EST rendu par ce banc ;
+//  l'enfant l'est donc à travers lui quand le segment est ouvert. Les
+//  nommer ici est un aveu de portée, pas une dispense : le jour où l'un
+//  d'eux reçoit un défaut, c'est le parent qui le montrera.
+// ------------------------------------------------------------
+const SANS_PROP = new Set([
+  "fuhrpark/FahrzeugProtokollSheet", "ln/RechnungAbgleich",
+  "statistik/WirtschaftCockpit", "todo/Kalender",
+]);
+
+/** `DiagnoseView` touche `window` à l'import (supabase.js) : hors portée d'un
+ *  rendu serveur, et dit comme tel plutôt que masqué par un try/catch muet. */
+const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
+
+/** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang"]);
+
+const POISONS = ["undefined", "[object Object]", "NaN", "Invalid Date"];
+
+/** Ce que chaque écran a VRAIMENT peint, relevé au passage — voir le dernier
+ *  `describe` du fichier, « la toile n'est pas blanche ». */
+const RAPPORT = [];
+
+const SOURCES = import.meta.glob("../modules/*/components/*.jsx", { query: "?raw", import: "default" });
+const MODULES = import.meta.glob("../modules/*/components/*.jsx");
+
+const nomDe = (pfad) => {
+  const m = /modules\/([^/]+)\/components\/([^/]+)\.jsx$/.exec(pfad);
+  return m ? m[1] + "/" + m[2] : pfad;
+};
+const PAR_MODUL = {};
+for (const pfad of Object.keys(SOURCES)) {
+  const m = /modules\/([^/]+)\//.exec(pfad)[1];
+  (PAR_MODUL[m] = PAR_MODUL[m] || []).push(pfad);
+}
+
+/** Rend UN écran et rapporte ce qu'il a montré. */
+async function rendre(pfad, sac = SAC) {
+  const r = await _rendre(pfad, sac);
+  if (sac === SAC) RAPPORT.push(r);
+  return r;
+}
+
+async function _rendre(pfad, sac) {
+  const nom = nomDe(pfad);
+  const noms = propNamen(await SOURCES[pfad]());
+  let mod;
+  try { mod = await MODULES[pfad](); }
+  catch (e) { return { nom, art: "import", detail: String((e && e.message) || e) }; }
+  const C = mod.default;
+  if (typeof C !== "function") return { nom, art: "ohne-default" };
+
+  const props = {};
+  for (const n of noms) if (n in sac) props[n] = sac[n];
+
+  //  L'hôte, quand l'écran est un enfant : un composant qui tient le vrai
+  //  hook et passe son résultat. Bâti UNE fois — un type de composant
+  //  refabriqué à chaque passe serait un composant neuf à chaque fois.
+  const h = HOTES[nom];
+  const Racine = h ? function Hote(p) { return createElement(C, { ...p, [h[0]]: h[1]() }); } : C;
+
+  const cris = [];
+  const vraiErr = console.error, vraiWarn = console.warn;
+  DOUBLONS = [];
+  let html = "", err = null;
+  for (let passe = 0; passe < 3; passe++) {
+    REGISTRE.clear();
+    console.error = (...a) => cris.push("E: " + a.map(String).join(" ").slice(0, 200));
+    console.warn = (...a) => cris.push("W: " + a.map(String).join(" ").slice(0, 200));
+    try { html = renderToStaticMarkup(createElement(Racine, props)); err = null; }
+    catch (e) { err = e; }
+    finally { console.error = vraiErr; console.warn = vraiWarn; }
+    if (err) break;
+    let neuf = 0;
+    for (const [k, fn] of REGISTRE) {
+      if (CACHE.has(k)) continue;
+      try { CACHE.set(k, await fn()); } catch { CACHE.set(k, undefined); }
+      neuf++;
+    }
+    if (!neuf) break;
+  }
+  if (err) return { nom, art: "absturz", detail: String((err && err.message) || err),
+    fehlt: noms.filter((n) => !(n in sac)) };
+
+  const gift = POISONS.filter((p) => html.includes(p))
+    .map((p) => p + " ×" + (html.split(p).length - 1));
+  const extrait = gift.length
+    ? html.slice(Math.max(0, html.indexOf(gift[0].split(" ×")[0]) - 120),
+      html.indexOf(gift[0].split(" ×")[0]) + 60).replace(/\s+/g, " ")
+    : "";
+  return { nom, art: "ok", laenge: html.length, gift, extrait,
+    cris: [...new Set(cris)], doublons: [...new Set(DOUBLONS)] };
+}
+
+describe("AUDIT · le monde VT2609 est bien en mémoire", () => {
+  it("quinze hommes et trois semaines, sinon ce banc mesure du vide", () => {
+    expect(MONDE_OK, "le dump VT2609 est chargé").toBe(true);
+    expect(MA.length).toBeGreaterThanOrEqual(15);
+    expect(WEEKS.every((w) => !!w.tag), "chaque semaine porte son tag").toBe(true);
+  });
+});
+
+for (const [modul, pfade] of Object.entries(PAR_MODUL)) {
+  describe("AUDIT · rendu hors ligne — " + modul, () => {
+    for (const pfad of pfade) {
+      const nom = nomDe(pfad);
+      it(nom + " se peint sans poison", async () => {
+        const r = await rendre(pfad);
+        if (r.art === "import") {
+          expect(SANS_IMPORT.has(nom), nom + " : import impossible — " + r.detail).toBe(true);
+          return;
+        }
+        if (r.art === "ohne-default") {
+          expect(SANS_DEFAUT.has(nom), nom + " : aucun composant par défaut").toBe(true);
+          return;
+        }
+        if (r.art === "absturz") {
+          expect(SANS_PROP.has(nom),
+            nom + " tombe au rendu : " + r.detail + " (props absentes : " + r.fehlt.join(", ") + ")").toBe(true);
+          return;
+        }
+        expect(r.gift, nom + " montre un poison : " + r.gift.join(", ") + " — « " + r.extrait + " »").toEqual([]);
+        expect(r.cris, nom + " fait crier React : " + r.cris.join(" | ")).toEqual([]);
+        expect(r.doublons, nom + " rend deux enfants sous la même clef : " + r.doublons.join(", ")).toEqual([]);
+      });
+    }
+  });
+}
+
+// ============================================================
+//  LA PORTÉE DE CE BANC EST DÉCLARÉE, PAS SUPPOSÉE.
+//
+//  11.09.2026 (reprise de l'audit) — POURQUOI CE BLOC EXISTE. Le banc rendait
+//  « ZÉRO poison » et personne ne pouvait savoir sur QUOI. Mesuré alors :
+//  quarante écrans peignaient moins de mille caractères, et QUINZE n'en
+//  peignaient AUCUN. Un écran qui ne peint rien ne peut montrer aucun poison :
+//  son vert ne dit rien. C'est le « faux vert » que cette maison a déjà payé
+//  ailleurs, et il vaut pour l'instrument comme pour l'application.
+//
+//  Ces trois clauses ne cherchent pas un défaut de l'application : elles
+//  gardent l'HONNÊTETÉ du banc. Chacune rougit sur un glissement différent.
+// ============================================================
+describe("AUDIT · la portée du rendu hors ligne", () => {
+  it("⑧ aucune tolérance n'est périmée — un nom excusé doit VRAIMENT tomber", () => {
+    // Mesuré le 11.09 : `koordination/TeamleiterBereich` était excusé dans
+    // `SANS_PROP` alors qu'il se rendait très bien (1 923 caractères). Une
+    // tolérance qui ne sert plus n'est pas inoffensive : elle attend, et le
+    // jour où cet écran tombe pour de bon, elle l'excuse en silence.
+    const noms = new Set(RAPPORT.map((r) => r.nom));
+    const perimees = [
+      ...[...SANS_PROP].filter((n) => noms.has(n)
+        && !RAPPORT.some((r) => r.nom === n && r.art === "absturz")).map((n) => "SANS_PROP: " + n),
+      ...[...SANS_IMPORT].filter((n) => noms.has(n)
+        && !RAPPORT.some((r) => r.nom === n && r.art === "import")).map((n) => "SANS_IMPORT: " + n),
+      ...[...SANS_DEFAUT].filter((n) => noms.has(n)
+        && !RAPPORT.some((r) => r.nom === n && r.art === "ohne-default")).map((n) => "SANS_DEFAUT: " + n),
+    ];
+    expect(perimees,
+      "tolérance(s) qui n'excusent plus rien, à retirer : " + perimees.join(" | ")).toEqual([]);
+  });
+
+  it("⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison", () => {
+    //  Ces quinze-là rendent `null` PAR DESSEIN quand il n'y a rien à montrer :
+    //  un Wächter sans alerte, un dialogue fermé, un bandeau sans avis, un lien
+    //  sans fichier. Leur vide est juste — mais il ne prouve rien sur les
+    //  poisons, et il doit donc être NOMMÉ. Le jour où un écran qui peignait
+    //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
+    //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
+    const VIDE_PAR_DESSEIN = [
+      "abwesenheit/AbwesenheitWaechter",   // rien à signaler → pas de bandeau
+      "anschlaege/AushangWarnung",         // `if (!offen.length) return null`
+      "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
+      "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
+      "bestaetigung/SchichtBestaetigung",  // une Schicht qui ne compte pas
+      "datencenter/DokumentPruefDialog",   // `if (!dok) return null` — boîte fermée
+      "datencenter/DokumentPruefung",      // aucun document à contrôler
+      "fuhrpark/FuhrparkWaechter",         // les Wächter ne peignent que l'alerte
+      "koordination/KoordinationWaechter",
+      "kraftstoff/DateiLink",              // `if (!dateiId) return null`
+      "kraftstoff/KraftstoffWaechter",
+      "ln/LnPruefPanel",                   // liste vide
+      "material/MaterialWaechter",
+      "notation/MaStellungnahme",          // `if (st.laedt || !st.liste.length) return null`
+      "notation/StellungnahmeBanner",      // aucun avis ouvert sur la Baustelle
+    ];
+    const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
+    expect(vides,
+      "un écran s'est éteint, ou l'un de ces quinze s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+  });
+
+  it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {
+    //  Le seuil est une MESURE du 11.09 (76 écrans, 863 083 caractères), pas un
+    //  vœu. Il est posé un peu en dessous : ce qu'il interdit, c'est que le banc
+    //  se mette un jour à rendre du vide en vert — un monde mal chargé, un mock
+    //  qui avale tout, une passe de données qui ne se joue plus.
+    const peints = RAPPORT.filter((r) => r.art === "ok" && r.laenge > 0);
+    const total = peints.reduce((a, r) => a + r.laenge, 0);
+    expect(peints.length, "écrans qui ont vraiment peint").toBeGreaterThanOrEqual(74);
+    expect(total, "caractères peints en tout").toBeGreaterThan(750000);
+  });
+});
+
+// ============================================================
+//  LA SECONDE PASSE — LE MÊME MONDE, VU PAR QUELQU'UN QUI N'A PAS LE DROIT.
+//
+//  11.09.2026 (reprise de l'audit) — POURQUOI UNE DEUXIÈME PASSE. La première
+//  donne à chaque écran le sac du MASTER : `admin: true`, `darf: true`,
+//  `nurLesen: false`. Elle ne peint donc que la moitié permissive de
+//  l'application. Or c'est dans l'autre moitié que vit la règle de la maison
+//  — « un refus exige son motif » : le jeton 🔒, la phrase qui nomme ce qui
+//  manque, le bouton qui reste et refuse. Ces textes-là sont bâtis à partir
+//  d'un motif, d'une date, d'un nom ; un champ absent y devient « undefined »
+//  ou « Invalid Date » aussi facilement qu'ailleurs, et PERSONNE ne les
+//  regardait.
+//
+//  Le sac restreint n'invente rien : c'est le même monde VT2609, lu par un
+//  `mitarbeiter` sans surcharge de droits — le profil que la matrice
+//  `SCHREIB_BEREICHE` exclut de presque tous les domaines.
+//
+//  Mesuré le 11.09 : 91 écrans peints, ZÉRO poison, ZÉRO cri de React, ZÉRO
+//  clef dupliquée, et exactement les mêmes quatre chutes que sous le Master
+//  (celles des props que le banc ne sait pas fabriquer). Les refus de cette
+//  maison se peignent donc aussi proprement que ses autorisations.
+// ============================================================
+const SAC_ENG = { ...SAC, drole: "mitarbeiter", rolle: "mitarbeiter", admin: false, darf: false,
+  darfVerwalten: false, darfStorno: false, darfKorrigieren: false, nurLesen: true,
+  schreibRechte: null, istSakra: false };
+
+describe("AUDIT · le même monde, sans les droits", () => {
+  it("aucun écran ne montre de poison NI ne tombe quand le lecteur n'a pas le droit", async () => {
+    const gift = [], cris = [], doublons = [], tombes = [];
+    for (const pfad of Object.keys(SOURCES)) {
+      const nom = nomDe(pfad);
+      if (SANS_IMPORT.has(nom) || SANS_DEFAUT.has(nom)) continue;
+      const r = await rendre(pfad, SAC_ENG);
+      if (r.art === "absturz") { tombes.push(nom + " — " + r.detail); continue; }
+      if (r.art !== "ok") continue;
+      if (r.gift.length) gift.push(nom + " : " + r.gift.join(", ") + " — « " + r.extrait + " »");
+      if (r.cris.length) cris.push(nom + " : " + r.cris.join(" | "));
+      if (r.doublons.length) doublons.push(nom + " : " + r.doublons.join(", "));
+    }
+    expect(gift, "poison(s) sur le chemin du REFUS : " + gift.join(" | ")).toEqual([]);
+    expect(cris, "cri(s) de React sur le chemin du REFUS : " + cris.join(" | ")).toEqual([]);
+    expect(doublons, "clef(s) dupliquée(s) sur le chemin du REFUS : " + doublons.join(" | ")).toEqual([]);
+    //  Un écran qui tomberait ICI et pas sous le Master serait un vrai défaut :
+    //  le droit retiré change alors le CODE parcouru, pas seulement la couleur.
+    expect(tombes.map((t) => t.split(" — ")[0]).sort(),
+      "chute(s) propres au lecteur sans droit : " + tombes.join(" | ")).toEqual([...SANS_PROP].sort());
+  }, 180000);
+});

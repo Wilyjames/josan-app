@@ -958,7 +958,12 @@ export function RentabilitaetTab({ ctx, goto }) {
             <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
             <button className="btn" onClick={datevBuchungen} title={tt("DATEV Buchungsstapel (EXTF) — Umsätze & Kosten für den Steuerberater")}>{tt("DATEV Buchungen")}</button>
-            <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Récap je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>
+            {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — « Récap »
+                est un mot FRANÇAIS dans une infobulle allemande. Une clef i18n EST
+                le texte allemand : c'est donc « Récap » que lisait le Statistiker.
+                Le mot de la maison pour la même chose est « Übersicht », employé
+                partout ailleurs. */}
+            <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Übersicht je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>
           </div>
         </div>
         <div className="sec-b">
@@ -1192,7 +1197,9 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
         <div className="sec-h"><span className="sec-n">➕</span>
           <span className="sec-t">{tt("EIGENE KOSTEN ERFASSEN")}</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Der Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Remontées aus den Abteilungen.")}</div>
+          {/* 11.09.2026 (audit de l'app) — « Remontées » : même défaut que le
+              titre de la section plus bas, et la même réparation. */}
+          <div className="hint">{tt("Der Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Kosten aus den Abteilungen.")}</div>
           <div className="st-form">
             <label>{tt("Kategorie")}
               <select className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
@@ -1431,7 +1438,20 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">↗</span>
-          <span className="sec-t">{tt("REMONTÉES AUS DEN ABTEILUNGEN")} ({st.verwaltungKosten.length + (st.fuhrparkKosten || []).length})</span></div>
+          {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — LE TITRE
+              DE CETTE SECTION ÉTAIT UN MOT FRANÇAIS, ET SA TRADUCTION AUTOMATIQUE
+              UN CONTRESENS.
+              Mesuré : la clef « REMONTÉES AUS DEN ABTEILUNGEN ». Une clef i18n EST
+              le texte allemand — le Statistiker allemand lisait donc « REMONTÉES ».
+              Pire, les cinq traductions partent de ce mot-là : le polonais rendait
+              « ZDALNI Z WYDZIAŁÓW » (les gens à distance), et « Keine Remontées. »
+              devenait « Żadnych remontowców. » (aucun ouvrier de rénovation) ; le
+              turc « BÖLÜMLERDEN UZAKTANLAR », même contresens. Un Polonais et un
+              Turc lisaient une phrase qui ne parle pas de ce que la section montre.
+              La phrase d'aide juste en dessous dit déjà de quoi il s'agit : « Von
+              der Verwaltung erfasste Kosten ». Le titre le reprend, avec les mots
+              qui sont déjà sur cet écran. */}
+          <span className="sec-t">{tt("KOSTEN AUS DEN ABTEILUNGEN")} ({st.verwaltungKosten.length + (st.fuhrparkKosten || []).length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Von der Verwaltung erfasste Kosten (Steuern, PSA, Verpflegung, Ausbildung, Leasing …) — hier nur zur Ansicht; Zuordnung im Reiter Kosten-Zuordnung.")}</div>
           {/* n°413 (K-0263) : useStatistik calculait déjà st.fuhrparkKosten et
@@ -1441,7 +1461,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
               remonte aux statistiques » (frontière R19). */}
           {!st.verwaltungKosten.length && !(st.fuhrparkKosten || []).length && <div className="empty">
             <span className="empty-ic" aria-hidden="true">↗</span>
-            {tt("Keine Remontées.")}</div>}
+            {tt("Keine Kosten aus den Abteilungen.")}</div>}
           <div className="kf-liste">
             {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
               <div key={k.id} className="kf-item">

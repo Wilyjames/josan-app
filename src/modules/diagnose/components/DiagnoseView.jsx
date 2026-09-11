@@ -806,7 +806,20 @@ export default function DiagnoseView(props) {
               {demoAn ? tt("Demo AUSSCHALTEN") : tt("Demo einschalten")}</button>
           </div>
           <div className="drow">
-            <span className="b w150">🏭 {tt("Sortie d'usine")}</span>
+            {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — LE
+                SEUL MOT FRANÇAIS DE L'APPLICATION ALLEMANDE.
+                Mesuré : la clef passée à `tt()` était « Sortie d'usine ». Une
+                clef EST le texte allemand — `tt` rend la clef telle quelle en
+                allemand, la langue par défaut. Le Master lisait donc, dans une
+                carte dont les deux autres lignes disent « Werksreset » :
+                  🏭 Sortie d'usine
+                  Werksreset: Test-Eingaben weg, …
+                  [Werksreset ausführen]
+                Et la traduction turque de cette clef-là, fabriquée à partir du
+                français, ne veut rien dire (« Bir çeşit çeşit » = « une sorte
+                de sorte »). Le mot de la maison est écrit trois fois dans le
+                même bloc ; le titre le reprend. */}
+            <span className="b w150">🏭 {tt("Werksreset")}</span>
             {/* 05.09.2026, S96 — LA CARTE MONTRAIT ENCORE LE NOM DE LA CLÉ.
                 Le toast, lui, ne le fait plus depuis le 03.09 : « le toast
                 nomme la DATE de la photo qui fait foi, jamais la clé
