@@ -1,0 +1,166 @@
+{
+  "joue_le": "2026-09-10T19:50:53.513Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-schicht",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|mitarbeiter|0 · Bestätigung déjà acquise avant ce geste"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|mitarbeiter|0 · la Schicht relit « bestätigt » (pastille lue : « ✓ bestätigt »)"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|mitarbeiter|0 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|mitarbeiter|0 · l'état « Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|mitarbeiter|0 · M01 confirme sa Schicht (B05 06:00-18:00) : PASS"
+        }
+      ],
+      "mesures": {
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M01 Jonas Weber",
+        "erst_login_ferme": {
+          "present": false
+        },
+        "geste:essai|mitarbeiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "déjà bestätigt (rejeu)"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 unterwegs"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 vor Ort"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

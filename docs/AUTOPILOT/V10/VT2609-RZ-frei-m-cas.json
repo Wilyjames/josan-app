@@ -1,0 +1,41 @@
+{
+  "joue_le": "2026-09-11T02:33:53.510Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-master",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-master",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session master connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif (groupe PROTOKOLL visible)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|master|0 · CAS : deux navigateurs, session A écrit, session B reste sur une versi : BLOCKED — second onglet — session non atteinte : formulaire de connexion — la session du couloir n'est pas vivante"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "geste:2026-09-30|master|0": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "second onglet — session non atteinte : formulaire de connexion — la session du couloir n'est pas vivante"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

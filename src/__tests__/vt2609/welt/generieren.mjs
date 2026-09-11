@@ -95,22 +95,36 @@ const BS = Object.fromEntries(BAUSTELLEN.map((b) => [b.key, b]));
 //  Chaque homme a un chantier d'attache (H), un second (S), parfois un
 //  troisième (T) et un quatrième (Q) — M10 en a quatre : « M10 déjà chargé ».
 // ------------------------------------------------------------
+// 11.09.2026, ordre de Wilfrid (« crée des équipes de covoiturage ») — LES
+// ADRESSES SE RESSEMBLENT PAR CHANTIER. Le moteur des Fahrgemeinschaften ne
+// propose un trajet qu'entre hommes de la MÊME zone (la PLZ, lib/geo.js
+// `naehe` : même PLZ = « nah »), planifiés au même chantier à la même heure,
+// avec un conducteur qui a un véhicule. Les quinze adresses d'origine étaient
+// quinze gares de quinze villes : personne n'habitait près de personne, et la
+// campagne n'a jamais pu jouer un seul covoiturage (« ALLEIN, niemand aus
+// derselben Gegend zur selben Zeit », mesuré le 11.09). Désormais les hommes
+// d'un chantier partagent la PLZ de sa ville : Frankfurt 60329 (M03, M04, M05),
+// Darmstadt 64293 (M01, M02), Mannheim 68161 (M06, M09, M10), Karlsruhe 76137
+// (M08, M11), Saarbrücken 66111 (M12, M13), Nürnberg 90443 (M07, M14, M15).
+// Chaque groupe a un conducteur avec véhicule (M03, M01, M09, M11, M13, M14 et
+// M07). Rien de l'argent ne dépend d'une adresse : les Anfragen de carburant
+// portent leur montant, elles ne le calculent pas.
 const MITARBEITER = [
-  { id: "m01", nr: "M01", name: "M01 Jonas Weber", startpunkt: "Bahnhofstr. 23, 64372 Ober-Ramstadt", sprache: "de", lohnkosten: 6500, funktionen: [100, 150, 250, 300, 325], zellen: { H: ["B05", 4000], S: ["B01", 2500] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m01", nr: "M01", name: "M01 Jonas Weber", startpunkt: "Rheinstr. 5, 64293 Darmstadt", sprache: "de", lohnkosten: 6500, funktionen: [100, 150, 250, 300, 325], zellen: { H: ["B05", 4000], S: ["B01", 2500] }, vertrag: "vollzeit_168", steuerklasse: "1" },
   { id: "m02", nr: "M02", name: "M02 Emre Kaya", startpunkt: "Am Hauptbahnhof 20, 64293 Darmstadt", sprache: "tr", lohnkosten: 6200, funktionen: [100, 175, 250, 350, 375], zellen: { H: ["B05", 6200] }, vertrag: "vollzeit_168", steuerklasse: "3" },
   { id: "m03", nr: "M03", name: "M03 Camille Perrin", startpunkt: "Im Hauptbahnhof, 60329 Frankfurt", sprache: "fr", lohnkosten: 6100, funktionen: [150, 200, 275, 325, 400], zellen: { H: ["B01", 6100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m04", nr: "M04", name: "M04 Oliver Grant", startpunkt: "Bahnhofplatz 1, 55116 Mainz", sprache: "en", lohnkosten: 6400, funktionen: [175, 225, 250, 300, 425], zellen: { H: ["B01", 3000], S: ["B07", 3400] }, vertrag: "vollzeit_168", steuerklasse: "4" },
-  { id: "m05", nr: "M05", name: "M05 Lukas Brandt", startpunkt: "Bahnhofsplatz 1, 65189 Wiesbaden", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 275, 350, 400], zellen: { H: ["B01", 3200], S: ["B07", 2800] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m06", nr: "M06", name: "M06 Andrei Popescu", startpunkt: "Am Hauptbahnhof 14a, 63450 Hanau", sprache: "ro", lohnkosten: 5900, funktionen: [200, 225, 250, 325, 375], zellen: { H: ["B02", 5900] }, vertrag: "vollzeit_168", steuerklasse: "5" },
-  { id: "m07", nr: "M07", name: "M07 Kamil Nowak", startpunkt: "Ludwigstr. 2-4, 63739 Aschaffenburg", sprache: "pl", lohnkosten: 6800, funktionen: [100, 175, 300, 350, 425], zellen: { H: ["B06", 5200], S: ["B07", 1600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m08", nr: "M08", name: "M08 Léa Martin", startpunkt: "Willy-Brandt-Platz 5, 69115 Heidelberg", sprache: "fr", lohnkosten: 6100, funktionen: [150, 200, 275, 325, 400], zellen: { H: ["B03", 6100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m04", nr: "M04", name: "M04 Oliver Grant", startpunkt: "Kaiserstr. 50, 60329 Frankfurt", sprache: "en", lohnkosten: 6400, funktionen: [175, 225, 250, 300, 425], zellen: { H: ["B01", 3000], S: ["B07", 3400] }, vertrag: "vollzeit_168", steuerklasse: "4" },
+  { id: "m05", nr: "M05", name: "M05 Lukas Brandt", startpunkt: "Mainzer Landstr. 10, 60329 Frankfurt", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 275, 350, 400], zellen: { H: ["B01", 3200], S: ["B07", 2800] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m06", nr: "M06", name: "M06 Andrei Popescu", startpunkt: "Neckarauer Str. 3, 68161 Mannheim", sprache: "ro", lohnkosten: 5900, funktionen: [200, 225, 250, 325, 375], zellen: { H: ["B02", 5900] }, vertrag: "vollzeit_168", steuerklasse: "5" },
+  { id: "m07", nr: "M07", name: "M07 Kamil Nowak", startpunkt: "Bahnhofstr. 12, 90443 Nürnberg", sprache: "pl", lohnkosten: 6800, funktionen: [100, 175, 300, 350, 425], zellen: { H: ["B06", 5200], S: ["B07", 1600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m08", nr: "M08", name: "M08 Léa Martin", startpunkt: "Kaiserstr. 100, 76137 Karlsruhe", sprache: "fr", lohnkosten: 6100, funktionen: [150, 200, 275, 325, 400], zellen: { H: ["B03", 6100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
   { id: "m09", nr: "M09", name: "M09 Mehmet Yıldız", startpunkt: "Willy-Brandt-Platz 17, 68161 Mannheim", sprache: "tr", lohnkosten: 5800, funktionen: [175, 225, 250, 375, 425], zusaetze: { 425: 2.4 }, zellen: { H: ["B02", 4900], S: ["B04", 900] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m10", nr: "M10", name: "M10 Tobias Reim", startpunkt: "Pasadenaallee 1, 67059 Ludwigshafen", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 200, 300, 325], zellen: { H: ["B02", 2800], S: ["B03", 3200] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m10", nr: "M10", name: "M10 Tobias Reim", startpunkt: "Schwetzinger Str. 8, 68161 Mannheim", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 200, 300, 325], zellen: { H: ["B02", 2800], S: ["B03", 3200] }, vertrag: "vollzeit_168", steuerklasse: "1" },
   { id: "m11", nr: "M11", name: "M11 Sarah Collins", startpunkt: "Bahnhofplatz 1a, 76137 Karlsruhe", sprache: "en", lohnkosten: 6700, funktionen: [175, 250, 275, 350, 400], zellen: { H: ["B03", 5600], S: ["B07", 1100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m12", nr: "M12", name: "M12 Ioana Dumitru", startpunkt: "Bahnhofstr. 1, 67655 Kaiserslautern", sprache: "ro", lohnkosten: 5900, funktionen: [100, 200, 225, 300, 375], zellen: { H: ["B04", 5900] }, vertrag: "teilzeit_100", steuerklasse: "1" },
+  { id: "m12", nr: "M12", name: "M12 Ioana Dumitru", startpunkt: "Bahnhofstr. 9, 66111 Saarbrücken", sprache: "ro", lohnkosten: 5900, funktionen: [100, 200, 225, 300, 375], zellen: { H: ["B04", 5900] }, vertrag: "teilzeit_100", steuerklasse: "1" },
   { id: "m13", nr: "M13", name: "M13 Piotr Zieliński", startpunkt: "Am Hauptbahnhof 6-12, 66111 Saarbrücken", sprache: "pl", lohnkosten: 5600, funktionen: [150, 175, 250, 325, 425], zusaetze: { 425: 2.4 }, zellen: { H: ["B04", 5600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
   { id: "m14", nr: "M14", name: "M14 Stefan Huber", startpunkt: "Bahnhofsplatz 9, 90443 Nürnberg", sprache: "de", lohnkosten: 7200, funktionen: [100, 225, 275, 350, 400], zusaetze: { 275: 1.2 }, zellen: { H: ["B06", 7200] }, vertrag: "vollzeit_168", steuerklasse: "3" },
-  { id: "m15", nr: "M15", name: "M15 Burak Şahin", startpunkt: "Bahnhofplatz 4, 97070 Würzburg", sprache: "tr", lohnkosten: 4300, funktionen: [150, 200, 250, 375, 425], zellen: { H: ["B06", 4300] }, vertrag: "vollzeit_168", steuerklasse: "1", austritt: "2026-10-05" },
+  { id: "m15", nr: "M15", name: "M15 Burak Şahin", startpunkt: "Marienstr. 4, 90443 Nürnberg", sprache: "tr", lohnkosten: 4300, funktionen: [150, 200, 250, 375, 425], zellen: { H: ["B06", 4300] }, vertrag: "vollzeit_168", steuerklasse: "1", austritt: "2026-10-05" },
 ];
 
 // ------------------------------------------------------------
@@ -477,14 +491,18 @@ function statistikAufteilen() {
   });
 }
 /** Kraftstoff 8 400 € (§5 N) — Belege acceptés par Baustelle 1 100/1 300/1 500/1 200/600/1 900/800 ; Vorschüsse 8 690 ;
- *  Differenzen 290 = 180 remboursés (Rückzahlung) + 110 proposés au Lohn (Lohnabzug). 32 Anfragen, les seize cas nommés. */
+ *  Differenzen 290, toutes proposées au Lohn (Lohnabzug). 32 Anfragen, les seize cas nommés.
+ *  11.09.2026 — DÉCISION N°7 DE WILFRID (05.09, ENTSCHEIDUNGEN-26 A), relue dans kraftstoff/logic.js : un écart de Beleg
+ *  vit au Kraftstoff-Konto de l'homme et se règle par la paie (Lohnabzug proposé, confirmé par le Lohn) ; une Rückzahlung
+ *  écrite n'existe que pour une Schicht storniert/Ausfall ou un homme retiré du plan. Le cahier disait « 180 remboursés
+ *  (Rückzahlung) » pour trois écarts de Beleg (nr 6, 14, 18) : la prose contredisait le sol (REZEPTE §7.10), le sol fait foi. */
 const KRAFTSTOFF = [
   { nr: 1, maId: "m03", baustelle: "B01", freigegeben: 300, beleg: 250, datum: "2026-09-24", fall: "Beleg inférieur, dette → Lohnabzug", lohnabzug: 50 },
   { nr: 2, maId: "m03", baustelle: "B01", freigegeben: 300, beleg: 300, datum: "2026-09-26", fall: "exact" },
   { nr: 3, maId: "m05", baustelle: "B01", freigegeben: 250, beleg: 250, datum: "2026-09-28", fall: "OCR correct" },
   { nr: 4, maId: "m01", baustelle: "B01", freigegeben: 300, beleg: 300, datum: "2026-10-01", fall: "Beleg multiple" },
   { nr: 5, maId: "m09", baustelle: "B02", freigegeben: 350, beleg: 350, datum: "2026-09-24", fall: "exact" },
-  { nr: 6, maId: "m09", baustelle: "B02", freigegeben: 400, beleg: 300, datum: "2026-09-25", fall: "Schicht annulée après paiement → Rückzahlung", rueckzahlung: 100 },
+  { nr: 6, maId: "m09", baustelle: "B02", freigegeben: 400, beleg: 300, datum: "2026-09-25", fall: "Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug", lohnabzug: 100 },
   { nr: 7, maId: "m06", baustelle: "B02", freigegeben: 350, beleg: 350, datum: "2026-09-29", fall: "OCR erroné, montant saisi prioritaire" },
   { nr: 8, maId: "m10", baustelle: "B02", freigegeben: 300, beleg: 300, datum: "2026-10-02", fall: "FG" },
   { nr: 9, maId: "m11", baustelle: "B03", freigegeben: 300, beleg: 300, datum: "2026-09-24", fall: "exact" },
@@ -492,11 +510,13 @@ const KRAFTSTOFF = [
   { nr: 11, maId: "m08", baustelle: "B03", freigegeben: 400, beleg: 400, datum: "2026-09-29", fall: "Beleg supérieur puis Betrag corrigé" },
   { nr: 12, maId: "m11", baustelle: "B03", freigegeben: 500, beleg: 500, datum: "2026-10-05", fall: "Umweg" },
   { nr: 13, maId: "m13", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-09-24", fall: "exact" },
-  { nr: 14, maId: "m13", baustelle: "B04", freigegeben: 350, beleg: 300, datum: "2026-09-25", fall: "Beleg perdu puis nachgereicht → Rückzahlung", rueckzahlung: 50 },
+  { nr: 14, maId: "m13", baustelle: "B04", freigegeben: 350, beleg: 300, datum: "2026-09-25", fall: "Beleg perdu puis nachgereicht, inférieur → Lohnabzug", lohnabzug: 50 },
   { nr: 15, maId: "m12", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-09-30", fall: "véhicule changé" },
-  { nr: 16, maId: "m10", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-10-02", fall: "Startpunkt changé" },
+  // 11.09.2026 — M10 ne travaille jamais sur B04 (cellules B02/B03) : à l'écran, une Anfrage exige une Schicht de l'homme sur
+  // CE chantier (KraftstoffAnfrage, étape ①). Le cas « Startpunkt changé » passe à M12, qui vit au logement de Saarbrücken.
+  { nr: 16, maId: "m12", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-10-02", fall: "Startpunkt changé" },
   { nr: 17, maId: "m01", baustelle: "B05", freigegeben: 200, beleg: 200, datum: "2026-09-24", fall: "exact" },
-  { nr: 18, maId: "m02", baustelle: "B05", freigegeben: 230, beleg: 200, datum: "2026-09-28", fall: "Beleg inférieur → Rückzahlung", rueckzahlung: 30 },
+  { nr: 18, maId: "m02", baustelle: "B05", freigegeben: 230, beleg: 200, datum: "2026-09-28", fall: "Beleg inférieur → Lohnabzug", lohnabzug: 30 },
   { nr: 19, maId: "m01", baustelle: "B05", freigegeben: 200, beleg: 200, datum: "2026-10-01", fall: "illisible puis Beleg nachreichen" },
   { nr: 20, maId: "m14", baustelle: "B06", freigegeben: 500, beleg: 500, datum: "2026-09-24", fall: "exact" },
   { nr: 21, maId: "m14", baustelle: "B06", freigegeben: 400, beleg: 400, datum: "2026-09-26", fall: "refus puis reopen" },
@@ -652,7 +672,9 @@ const datensatz = {
     austritt: m.austritt || null,
     abzuege: [
       ...VORSCHUESSE.filter((v) => v.maId === m.id).map((v) => ({ art: "vorschuss", betrag: v.betrag, monat: v.monat, beantragtAm: v.beantragtAm, abgezogenAm: v.abgezogenAm, grund: "Vorschuss September" })),
-      ...KRAFTSTOFF.filter((k) => k.maId === m.id && k.lohnabzug).map((k) => ({ art: "kraftstoff", betrag: k.lohnabzug, monat: "2026-09", anfrageNr: k.nr, baustelle: k.baustelle, grund: `Tankbeleg-Differenz Anfrage ${k.nr}` })),
+      // Le mois du Lohnabzug est celui du JOUR où le Kraftstoff le propose (Drehbuch : Beleg + 3 jours) —
+      // l'écran ne choisit pas de mois, le dépôt prend `monatKey()` du jour (repository.lohnabzugVorschlagen).
+      ...KRAFTSTOFF.filter((k) => k.maId === m.id && k.lohnabzug).map((k) => ({ art: "kraftstoff", betrag: k.lohnabzug, monat: (() => { const d = new Date(k.datum + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 3); return d.toISOString().slice(0, 7); })(), anfrageNr: k.nr, baustelle: k.baustelle, grund: `Tankbeleg-Differenz Anfrage ${k.nr}` })),
     ],
     zellen: Object.fromEntries(Object.entries(m.zellen).map(([k, [bs, ziel]]) => [k, { baustelle: bs, ziel }])),
     nachtCode: nachtCodes[m.id] != null ? FUNKTIONEN[nachtCodes[m.id]] : null,

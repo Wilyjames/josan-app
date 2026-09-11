@@ -56,12 +56,29 @@ export async function klick(page, txt, { tag = "button, a, [role=button], [role=
       const t = n(e.innerText || e.textContent);
       if (!t) return false;
       if (genau ? t !== cible : !t.includes(cible)) return false;
+      // 11.09.2026 — un bouton DÉSACTIVÉ « cliqué » rendait true (rz-lnb-rechnung : la
+      // Rechnung n'était jamais rattachée, et la recette cherchait le défaut ailleurs).
+      // Un clic qui ne peut rien faire n'est pas un clic : on l'écarte, et la recette
+      // rend BLOCKED avec la vraie cause.
+      if (e.disabled || e.getAttribute("aria-disabled") === "true") return false;
       const r = e.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     });
     // le plus petit élément qui porte le texte (le bouton, pas la section)
     els.sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
-    const el = els[nth];
+    // 11.09.2026 — LE CLIC TOMBAIT SUR L'EMBALLAGE. Un `div.rowbtns` qui ne contient
+    // QUE le bouton porte exactement le même texte que lui : à longueur égale, le tri
+    // gardait l'ordre du document, le DIV parent venait avant le BUTTON, et c'est le
+    // DIV qui recevait le clic — l'événement ne descend jamais vers l'enfant, React
+    // n'appelait pas son gestionnaire. Sept essais de rattachement de Rechnung
+    // (RE-VT2609-9005/9007/9003-N1) sont morts ainsi, sans toast ni écriture, et le
+    // défaut a été cherché dans le magasin, dans les droits, dans la file. Mesuré
+    // par `window.__diagKlick` : « dom:DIV:✓ Rechnung dieser Baustelle zuordnen »,
+    // jamais « react:onClick ». Règle : parmi les candidats, ne garder que ceux qui
+    // n'en CONTIENNENT aucun autre — l'élément le plus profond, celui qu'un doigt
+    // toucherait.
+    const feuilles = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));
+    const el = (feuilles.length ? feuilles : els)[nth];
     if (!el) return false;
     el.scrollIntoView({ block: "center" });
     el.click();

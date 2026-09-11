@@ -1,0 +1,64 @@
+{
+  "joue_le": "2026-09-11T01:07:44.351Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-reparatur",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-05T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-reparatur",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "reparatur|verwaltung|m15 · Rendre le Pruefungsschein de M15 au dossier : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_gruppe_fehlt_personal & kosten": [],
+        "geste:reparatur|verwaltung|m15": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "aktiv": [
+                "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.",
+                "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? u",
+                "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:",
+                ""
+              ],
+              "archiv": [
+                ""
+              ]
+            },
+            "dialog": {
+              "da": true,
+              "geklickt": true
+            },
+            "apres": {
+              "aktiv": [
+                "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.",
+                "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? u",
+                "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar",
+                "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:"
+              ],
+              "archiv": []
+            },
+            "radar": "WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen. "
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

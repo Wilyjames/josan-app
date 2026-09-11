@@ -1,0 +1,57 @@
+{
+  "joue_le": "2026-09-11T00:56:09.912Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-projektmanager",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session projektmanager connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|projektmanager|0 · Soll des 7 Projekte relu ; premières Abweichungen surveillées : FAIL — seulement 0/7 Baustellen lues comme Projekt, ou colonne Abweichung absente"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-04|projektmanager|0 · Nachträge eingereicht (Stunden über Soll, zusätzliches Fahrzeug, Mater : BLOCKED — aucun Projekt cliquable dans la liste"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "geste:2026-09-25|projektmanager|0": {
+          "statut": "FAIL",
+          "lu": {
+            "baustellen_vues": [],
+            "nb": 0,
+            "crees_a_l_ecran": [
+              "B01",
+              "B03",
+              "B05",
+              "B07"
+            ],
+            "soll_poses": [],
+            "cartes_extrait": []
+          },
+          "grund": "seulement 0/7 Baustellen lues comme Projekt, ou colonne Abweichung absente"
+        },
+        "geste:2026-10-04|projektmanager|0": {
+          "statut": "BLOCKED",
+          "lu": "📁 PROJEKTE & NACHTRÄGE (0) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt a",
+          "grund": "aucun Projekt cliquable dans la liste"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

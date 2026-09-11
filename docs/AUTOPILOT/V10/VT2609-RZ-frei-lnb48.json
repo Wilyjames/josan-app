@@ -1,0 +1,149 @@
+{
+  "joue_le": "2026-09-11T02:56:11.079Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lnb",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lnb",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|lnb|0 · LN-Klärung répondue ; Sakra angefordert : BLOCKED — « LN-Klärung répondue » n'a aucune porte côté lnb (le texte du Drehbuch mélange deux profils, déjà noté dans FREIE-GESTEN.md) — seul « Sakra angefordert » a pu être posé. Le geste nomme deux faits, un seul est du ressort de lnb : pas de PASS possible ici, par construction."
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-03|lnb|0 · Fin de l'Abschnitt 2 : 7 LN, abgelehnt, deuxième refus, reopen, Sakra  : BLOCKED — un ou plusieurs des quatre volets (abgelehnt, deuxième refus, reopen, Sakra) n'a pas pu être posé et relu — voir « lu »"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|lnb|1 · B07 : la Rechnung storniert est essayée et REFUSÉE ; B05 : la Rechnung : FAIL — le rattachement de B05 ne se relit pas dans ZUGEORDNET (« VT2609-B05 Darmstadt · Nr. RE-VT2609-9005 » ne se relit pas dans la section ZUGEORDNET après le clic) — même défaut que les essais précédents du 10-11.09, voir BEFUNDE.jsonl"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|lnb|2 · B07 : la bonne Rechnung est rattachée, B07 devient rentable ; le Nacht : FAIL — au moins un des deux rattachements ne se relit pas dans ZUGEORDNET (B07: « VT2609-B07 Kaiserslautern · Nr. RE-VT2609-9007 » ne se relit pas dans la section ZUGEORDNET après le clic · B03-N1: « VT2609-B03 Karlsruhe · Nr. RE-VT2609-9003-N1 » ne se relit pas dans la section ZUGEORDNET après le clic) — même défaut que les essais précédents, voir BEFUNDE.jsonl"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|lnb|0 · Fin de l'Abschnitt 3 : 7 LN, Klärung, akzeptiert, Rechnung zugeordnet  : BLOCKED — Klärung ou akzeptiert ne se relit pas — « Rechnung zugeordnet » et « 21 cycles clos » sont des bilans de fin de campagne, lus mais non exigés seuls pour ce PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-02|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sakra": {
+              "cible": "B02",
+              "resultat": {
+                "statut": "FAIL",
+                "lu": null,
+                "grund": "bouton « Senden » introuvable après ouverture du panneau"
+              }
+            },
+            "ln_klaerung_repondue_dispo_pour_lnb": false
+          },
+          "grund": "« LN-Klärung répondue » n'a aucune porte côté lnb (le texte du Drehbuch mélange deux profils, déjà noté dans FREIE-GESTEN.md) — seul « Sakra angefordert » a pu être posé. Le geste nomme deux faits, un seul est du ressort de lnb : pas de PASS possible ici, par construction."
+        },
+        "geste:2026-10-03|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "abgelehnt": {
+              "statut": "BLOCKED",
+              "grund": "aucune carte « eingereicht » dans la semaine du 2026-10-03"
+            },
+            "deuxieme_refus": {
+              "statut": "BLOCKED",
+              "grund": "dépend d'« abgelehnt », lui-même bloqué"
+            },
+            "reopen": {
+              "statut": "BLOCKED",
+              "grund": "la mise en « akzeptiert » préalable a échoué — rien à reprendre"
+            },
+            "sakra": {
+              "statut": "FAIL",
+              "lu": null,
+              "grund": "bouton « Senden » introuvable après ouverture du panneau"
+            }
+          },
+          "grund": "un ou plusieurs des quatre volets (abgelehnt, deuxième refus, reopen, Sakra) n'a pas pu être posé et relu — voir « lu »"
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 12
+        },
+        "geste:2026-10-05|lnb|1": {
+          "statut": "FAIL",
+          "lu": {
+            "b07_storno_essai": {
+              "ok": true,
+              "options_lues": [
+                "— Rechnungs-Nr. aus dem Ausgang —",
+                "Nr. RE-VT2609-9007 · 18700,00 € · DB InfraGO · RB Südwest · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9006 · 38600,00 € · DB InfraGO · RB Süd · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9005 · 21000,00 € · HEAG mobilo · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9004 · 18500,00 € · Saarbahn GmbH · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9003-N1 · 2600,00 € · AVG Karlsruhe · 🗓 29.09.26–07.10.26",
+                "Nr. RE-VT2609-9003 · 28000,00 € · AVG Karlsruhe · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9002 · 27500,00 € · DB InfraGO · RB Südwest · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9001 · 34400,00 € · DB InfraGO · RB Mitte · 🗓 24.09.26–07.10.26"
+              ],
+              "storno_absente": true
+            },
+            "b05_rattachement": {
+              "statut": "FAIL",
+              "lu": "🚨 35 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP). → Ohne LN (Zeitraum) 🚨 135 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auc",
+              "grund": "« VT2609-B05 Darmstadt · Nr. RE-VT2609-9005 » ne se relit pas dans la section ZUGEORDNET après le clic"
+            }
+          },
+          "grund": "le rattachement de B05 ne se relit pas dans ZUGEORDNET (« VT2609-B05 Darmstadt · Nr. RE-VT2609-9005 » ne se relit pas dans la section ZUGEORDNET après le clic) — même défaut que les essais précédents du 10-11.09, voir BEFUNDE.jsonl"
+        },
+        "geste:2026-10-06|lnb|2": {
+          "statut": "FAIL",
+          "lu": {
+            "b07_rattachement": {
+              "statut": "FAIL",
+              "lu": "🚨 35 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP). → Ohne LN (Zeitraum) 🚨 135 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auc",
+              "grund": "« VT2609-B07 Kaiserslautern · Nr. RE-VT2609-9007 » ne se relit pas dans la section ZUGEORDNET après le clic"
+            },
+            "b03_nachtrag_facture": {
+              "statut": "FAIL",
+              "lu": "🚨 35 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP). → Ohne LN (Zeitraum) 🚨 135 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auc",
+              "grund": "« VT2609-B03 Karlsruhe · Nr. RE-VT2609-9003-N1 » ne se relit pas dans la section ZUGEORDNET après le clic"
+            },
+            "b07_rentabilite_extrait": null
+          },
+          "grund": "au moins un des deux rattachements ne se relit pas dans ZUGEORDNET (B07: « VT2609-B07 Kaiserslautern · Nr. RE-VT2609-9007 » ne se relit pas dans la section ZUGEORDNET après le clic · B03-N1: « VT2609-B03 Karlsruhe · Nr. RE-VT2609-9003-N1 » ne se relit pas dans la section ZUGEORDNET après le clic) — même défaut que les essais précédents, voir BEFUNDE.jsonl"
+        },
+        "geste:2026-10-07|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "klaerung": {
+              "statut": "PASS",
+              "lu": "Mi 07.10.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-17:16 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich ⭐ M03 Camille Perrin 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fragen ❓ LN-Management: Son",
+              "grund": ""
+            },
+            "akzeptiert": {
+              "statut": "FAIL",
+              "lu": "Mi 07.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-15:32 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich ⭐ M09 Mehmet Yıldız 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Ei",
+              "grund": "après « per WhatsApp erhalten », la carte ne relit pas le chip « Akzeptiert »"
+            },
+            "rechnungen_zugeordnet_lues": {
+              "lignes": [],
+              "nb": 0
+            }
+          },
+          "grund": "Klärung ou akzeptiert ne se relit pas — « Rechnung zugeordnet » et « 21 cycles clos » sont des bilans de fin de campagne, lus mais non exigés seuls pour ce PASS"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

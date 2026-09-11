@@ -1,0 +1,166 @@
+{
+  "joue_le": "2026-09-11T02:48:28.183Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lnb",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lnb",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|lnb|0 · Les 7 slots LN de l'Abschnitt 1 ouverts (24. au 28.09.) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-28|lnb|0 · Fin de l'Abschnitt 1 : 7 LN, états korrekt, digital, fehlt, falsch zug : BLOCKED — un ou plusieurs des quatre états (korrekt/digital/fehlt/falsch_zugeordnet) ou la Klärung ne se relit pas — voir « lu » pour le détail par état"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-24|lnb|0": {
+          "statut": "PASS",
+          "lu": {
+            "premiere_ouverture_par_baustelle": {
+              "B01": {
+                "tag": "2026-09-24",
+                "extrait": "Do 24.09.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraG"
+              },
+              "B02": {
+                "tag": "2026-09-24",
+                "extrait": "Do 24.09.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO"
+              },
+              "B03": {
+                "tag": "2026-09-24",
+                "extrait": "Do 24.09.26 🛠 VT2609-B03 Karlsruhe 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · AVG Karls"
+              },
+              "B04": {
+                "tag": "2026-09-24",
+                "extrait": "Do 24.09.26 🛠 VT2609-B04 Saarbrücken 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · Saarbah"
+              },
+              "B05": {
+                "tag": "2026-09-24",
+                "extrait": "Do 24.09.26 🛠 VT2609-B05 Darmstadt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · HEAG mobi"
+              },
+              "B06": {
+                "tag": "2026-09-24",
+                "extrait": "Do 24.09.26 🛠 VT2609-B06 Nürnberg 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO"
+              },
+              "B07": {
+                "tag": "2026-09-25",
+                "extrait": "Fr 25.09.26 🛠 VT2609-B07 Kaiserslautern 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:11 · DB I"
+              }
+            },
+            "manquants": [],
+            "detail_par_jour": {
+              "2026-09-24": {
+                "ok": true,
+                "cartes": [
+                  {
+                    "baustelle": "B01",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B02",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B03",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B04",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B05",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B06",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B07",
+                    "ouverte": false
+                  }
+                ]
+              },
+              "2026-09-25": {
+                "ok": true,
+                "cartes": [
+                  {
+                    "baustelle": "B01",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B02",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B03",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B04",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B05",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B06",
+                    "ouverte": true
+                  },
+                  {
+                    "baustelle": "B07",
+                    "ouverte": true
+                  }
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-28|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "digital": {
+              "statut": "FAIL",
+              "lu": "Do 24.09.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich ⭐ M04 Oliver Grant 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Eins",
+              "grund": "après « per WhatsApp erhalten », la carte ne relit pas le chip « Akzeptiert »"
+            },
+            "korrekt": {
+              "statut": "FAIL",
+              "lu": "Do 24.09.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:16 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes Team: M09 Mehmet Yıldız 📨 Team anschreiben 📱 per WhatsApp erhalt",
+              "grund": "après « per WhatsApp erhalten », la carte ne relit pas le chip « Akzeptiert »"
+            },
+            "fehlt": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B03 Karlsruhe 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · AVG Karlsruhe · A-VT2609-9003 · Erfolgreich ⭐ M08 Léa Martin 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung",
+              "grund": ""
+            },
+            "klaerung": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B05 Darmstadt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · HEAG mobilo · A-VT2609-9005 · Erfolgreich Kein Sakra — ganzes Team: M01 Jonas Weber 📨 Team anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fragen ❓ LN-Manag",
+              "grund": ""
+            },
+            "falsch_zugeordnet": {
+              "statut": "BLOCKED",
+              "grund": "aucune carte « eingereicht » dans la semaine — falsch_zugeordnet n'apparaît que sur ce statut (LnManagementView.jsx), et lnb ne peut pas y amener une carte lui-même (seul « per WhatsApp erhalten » saute direct à « akzeptiert »)"
+            }
+          },
+          "grund": "un ou plusieurs des quatre états (korrekt/digital/fehlt/falsch_zugeordnet) ou la Klärung ne se relit pas — voir « lu » pour le détail par état"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

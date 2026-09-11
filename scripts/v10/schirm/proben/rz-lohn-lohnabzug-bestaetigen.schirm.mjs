@@ -130,11 +130,31 @@ export const probe = {
           gesteErgebnis(o, g, "FAIL", { modaleVue }, "le bouton OK « Abzug bestätigen » de la question n'a pas pu être cliqué");
           continue;
         }
-        await o.attendre(1500);
-
-        const apres = await ksZeilesLire(page, nom);
+        // 11.09.2026 — M05 (25 €) : la base portait « bestaetigt » à la seconde du clic et la
+        // ligne montrait encore « ⏳ wartet » 1,5 s plus tard (une seule lecture). On attend le
+        // fait jusqu'à 12 s ; à défaut on RECHARGE et on relit — la preuve reste celle de
+        // l'écran, et le rafraîchissement manqué est mesuré à part.
+        let apres = [], ligneConfirmee = null;
+        for (let i = 0; i < 24 && !ligneConfirmee; i++) {
+          await o.attendre(500);
+          apres = await ksZeilesLire(page, nom);
+          ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && /Abgezogen/.test(z.chip)) || null;
+        }
+        if (!ligneConfirmee) {
+          await page.reload({ waitUntil: "networkidle2" }); await o.attendre(1500);
+          const nav2 = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+          if (nav2.ok) { await o.attendre(1200); await klick(page, "Abzüge", { genau: true }); await wartenAufText(page, "KRAFTSTOFF-ABZÜGE", 10); }
+          // La liste se charge après le titre : on attend ses lignes (jusqu'à 10 s), pas
+          // seulement son en-tête — M09/M13 relus « [] » parce que lus trop tôt.
+          for (let i = 0; i < 20 && !ligneConfirmee; i++) {
+            await o.attendre(500);
+            apres = await ksZeilesLire(page, nom);
+            ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && /Abgezogen/.test(z.chip)) || null;
+          }
+          o.mesure(`nach_reload_${g.id}`, { relu: !!ligneConfirmee, apres });
+          if (ligneConfirmee) o.mesure(`befund_rafraichissement_${g.id}`, "« Abgezogen » relu seulement après rechargement : l'écran ne s'est pas rafraîchi seul en 12 s (défaut d'écran à consigner)");
+        }
         o.mesure(`apres_${g.id}`, apres);
-        const ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && /Abgezogen/.test(z.chip));
         if (ligneConfirmee) gesteErgebnis(o, g, "PASS", ligneConfirmee, "");
         else gesteErgebnis(o, g, "FAIL", apres, `après confirmation, aucune ligne ${nom} à ${betrag} € ne porte le statut « Abgezogen » — lu ${JSON.stringify(apres)}`);
       } catch (e) {

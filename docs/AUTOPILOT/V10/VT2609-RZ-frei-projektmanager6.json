@@ -1,0 +1,49 @@
+{
+  "joue_le": "2026-09-11T01:16:35.783Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-projektmanager",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session projektmanager connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|projektmanager|0 · Nachträge eingereicht (Stunden über Soll, zusätzliches Fahrzeug, Mater : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "geste:2026-10-04|projektmanager|0": {
+          "statut": "PASS",
+          "lu": {
+            "stunden_ueber_soll": {
+              "versPruefung": true,
+              "versEingereicht": true,
+              "deja": true
+            },
+            "zusaetzliches_fahrzeug_libre": {
+              "versPruefung": true,
+              "versEingereicht": true,
+              "deja": false
+            },
+            "extrait_nachtraege": "rfassen ⚖ NACHTRÄGE (4) 0,00 € genehmigt, 150,00 € noch offen ➕ Nachtrag frei erfassen N-004 eingereicht Zusätzliches Fahrzeug (VT2609-Sonde) 150,00 € Frei erfasst Frei erfasst 📄 PDF (für den Kunden) → zur Prüfung geben N-002 eingereicht Funktion 150 ist nicht im Soll vereinbart 0,00 € 30.78 h Funktion außerhalb des Solls 📄 PDF (für den Kunden) → zur Prüfung geben N-003 erfasst Funktion 175 ist nicht im Soll vereinbart 0,00 € 19.55 h Funktion außerhalb des Solls 📄 PDF (für den Kunden) → zur Prüfung geben N-001 erfasst Funktion 100: 26.18 h geleistet, 5 h vereinbart 0,00 € 21.18 h Stunden über Soll 📄 PDF (für den Kunden) → zur Prüfung geben Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr."
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

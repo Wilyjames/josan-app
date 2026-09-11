@@ -1,0 +1,45 @@
+{
+  "joue_le": "2026-09-11T01:59:03.521Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-statistiker-defizit",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-05T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-defizit",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|statistiker|1 · Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Me : BLOCKED — aucune ligne data-baustelle contenant « B04 » sur l'écran Defizit-Analyse au 05.10"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_defizit_analyse": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "geste:2026-10-05|statistiker|1:ligne_b04": null,
+        "geste:2026-10-05|statistiker|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ligneB04": null
+          },
+          "grund": "aucune ligne data-baustelle contenant « B04 » sur l'écran Defizit-Analyse au 05.10"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

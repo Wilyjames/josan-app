@@ -1,0 +1,81 @@
+{
+  "joue_le": "2026-09-11T01:29:00.769Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|gf|5 · Droit kraftstoff retiré en session vivante : Annehmen refusé sans relo : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 60
+        },
+        "geste:2026-09-29|gf|5": {
+          "statut": "PASS",
+          "lu": {
+            "cote_gf": {
+              "avant_case": {
+                "ok": true,
+                "coche": true,
+                "disabled": false
+              },
+              "apres_retrait_case": {
+                "ok": true,
+                "coche": false,
+                "disabled": false
+              },
+              "apres_restauration_case": {
+                "ok": true,
+                "coche": true,
+                "disabled": false
+              }
+            },
+            "cote_kraftstoff": {
+              "avant": {
+                "trouve": true,
+                "verrou": false,
+                "annehmen_offert": true,
+                "boutonsAnnehmen": 5,
+                "verrousLus": 0,
+                "offenLus": 5
+              },
+              "apres_retrait_sans_reload": {
+                "trouve": true,
+                "verrou": false,
+                "annehmen_offert": false,
+                "boutonsAnnehmen": 0,
+                "verrousLus": 0,
+                "offenLus": 5
+              },
+              "apres_restauration_sans_reload": {
+                "trouve": true,
+                "verrou": false,
+                "annehmen_offert": true,
+                "boutonsAnnehmen": 5,
+                "verrousLus": 0,
+                "offenLus": 5
+              }
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

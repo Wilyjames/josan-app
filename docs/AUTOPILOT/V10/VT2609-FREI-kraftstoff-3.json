@@ -1,0 +1,77 @@
+{
+  "joue_le": "2026-09-11T01:27:47.757Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-03T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-03|kraftstoff|4 · Confirmed shift obligatoire : refus (nr 30) ; Tankbelege > 3 Tage trai : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-04|kraftstoff|4 · Offline sans km : refus (nr 31) : BLOCKED — le refus « offline sans km » (nr 31, M03 Camille Perrin · VT2609-B01 Frankfurt) ne se relit pas sur l'écran Anfragen au 04.10 (2 carte(s) au nom de M03 Camille Perrin, 2 sur VT2609-B01 Frankfurt, 0 déjà refusée(s) avec motif)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-10-03|kraftstoff|4:nr30": {
+          "carte30": "M09 Mehmet Yıldız ABGELEHNT 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 · 06:00-18:16 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ↩ … und zurück 🚗 Auto · MA-VT 2602 · Kombi Mannheim ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: confirmed shift obligatoire → refus ↩ Entscheidung zurücknehmen",
+          "refusOk": true
+        },
+        "geste:2026-10-03|kraftstoff|4:retard": [],
+        "geste:2026-10-03|kraftstoff|4": {
+          "statut": "PASS",
+          "lu": {
+            "nr30": {
+              "carte30": "M09 Mehmet Yıldız ABGELEHNT 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 · 06:00-18:16 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ↩ … und zurück 🚗 Auto · MA-VT 2602 · Kombi Mannheim ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: confirmed shift obligatoire → refus ↩ Entscheidung zurücknehmen",
+              "refusOk": true
+            },
+            "retards_restants": [],
+            "tous_dans_les_3_jours": true
+          },
+          "grund": ""
+        },
+        "geste:2026-10-04|kraftstoff|4:diag": {
+          "total_nom": 2,
+          "memeBs": [
+            "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 26.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 28.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+            "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 24.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 26.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾"
+          ],
+          "avecAbl": []
+        },
+        "geste:2026-10-04|kraftstoff|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "diag": {
+              "total_nom": 2,
+              "memeBs": [
+                "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 26.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 28.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+                "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 24.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 26.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾"
+              ],
+              "avecAbl": []
+            },
+            "carte31": null,
+            "ok": null
+          },
+          "grund": "le refus « offline sans km » (nr 31, M03 Camille Perrin · VT2609-B01 Frankfurt) ne se relit pas sur l'écran Anfragen au 04.10 (2 carte(s) au nom de M03 Camille Perrin, 2 sur VT2609-B01 Frankfurt, 0 déjà refusée(s) avec motif)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

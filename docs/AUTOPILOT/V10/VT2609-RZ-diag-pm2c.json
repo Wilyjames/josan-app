@@ -1,0 +1,88 @@
+{
+  "joue_le": "2026-09-11T01:13:43.526Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-diag-pm2",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-diag-pm2",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "diag2 fini"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "autour_nachtraege": "€ ▸ 5 Baustellen 💡 NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET (7) Über das Vereinbarte hinaus gearbeitet — was hier steht, ist noch kein Nachtrag: es ist der Hinweis, dass einer fällig sein könnte. Mehrstunden 220.11 h gemessen 225.11 h geleistet, 5 h vereinbart Funktion außerhalb des Solls Funktion 200 ist nicht im Soll vereinbart BEGRÜNDUNG (KOMMT INS DOKUMENT) ⚖ Als Nachtrag erfassen Funktion außerhalb des Solls Funktion 225 ist nicht im Soll vereinbart BEGRÜNDUNG (KOMMT INS DOKUMENT) ⚖ Als Nachtrag erfassen Funktion außerhalb des Solls Funktion 250 ist nicht im Soll vereinbart BEGRÜNDUNG (KOMMT INS DOKUMENT) ⚖ Als Nachtrag erfassen Funktion außerhalb des Solls Funktion 300 ist nicht im Soll vereinbart BEGRÜNDUNG (KOMMT INS DOKUMENT) ⚖ Als Nachtrag erfassen Funktion außerhalb des Solls Funktion 325 ist nicht im Soll vereinbart BEGRÜNDUNG (KOMMT INS DOKUMENT) ⚖ Als Nachtrag erfass",
+        "tous_les_boutons": [
+          "✕",
+          "STEUERUNG",
+          "Monat & Statistik",
+          "STATISTIK",
+          "Rentabilität je Baustelle",
+          "PLANUNG",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "KOMMUNIKATION",
+          "Mitteilungen",
+          "MEINE AUFGABEN",
+          "Meine Aufgaben",
+          "PROJEKTMANAGEMENT",
+          "Projekte & Nachträge",
+          "TEAM",
+          "Mein Konto",
+          "Showroom",
+          "🌙",
+          "🔡",
+          "🔑",
+          "Abmelden",
+          "☰",
+          "🔎",
+          "🌙",
+          "🔑",
+          "📄 PDF",
+          "🗑 Löschen",
+          "← Alle Projekte",
+          "×",
+          "➕ zuordnen",
+          "KW",
+          "Monat",
+          "Jahr",
+          "▸ 8 Baustellen",
+          "▸ 10 Baustellen",
+          "▸ 5 Baustellen",
+          "⚖ Als Nachtrag erfassen",
+          "⚖ Als Nachtrag erfassen",
+          "⚖ Als Nachtrag erfassen",
+          "⚖ Als Nachtrag erfassen",
+          "⚖ Als Nachtrag erfassen",
+          "⚖ Als Nachtrag erfassen",
+          "⚖ Als Nachtrag erfassen",
+          "➕ Nachtrag frei erfassen",
+          "📄 PDF (für den Kunden)",
+          "→ zur Prüfung geben",
+          "📄 PDF (für den Kunden)",
+          "→ zur Prüfung geben",
+          "📄 PDF (für den Kunden)",
+          "→ zur Prüfung geben"
+        ]
+      },
+      "console_erreurs": []
+    }
+  ]
+}

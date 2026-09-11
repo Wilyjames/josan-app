@@ -1,6 +1,6 @@
 # VT2609 : le Drehbuch des 14 jours, jour par jour et profil par profil
 
-Généré le 2026-09-10 par `src/__tests__/vt2609/welt/drehbuch.mjs` depuis le sol (`datensatz.json`) et le cahier (`CAHIER-V10-14-TAGE.md`, bloc BB bis). Chaque ligne est un geste à jouer sur l'application par le profil nommé ; l'oracle qui juge le résultat est `orakel.json`.
+Généré le 2026-09-11 par `src/__tests__/vt2609/welt/drehbuch.mjs` depuis le sol (`datensatz.json`) et le cahier (`CAHIER-V10-14-TAGE.md`, bloc BB bis). Chaque ligne est un geste à jouer sur l'application par le profil nommé ; l'oracle qui juge le résultat est `orakel.json`.
 
 Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers, véhicules, logements, inventaire, coûts saisis, six Rechnungen) est versé sur le staging, les 29 comptes de test sont créés, la Diagnose D0 est prise.
 
@@ -123,8 +123,8 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 12. Schicht M13 · VT2609-B04 Saarbrücken · 175 SA W · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
 13. Schicht M14 · VT2609-B06 Nürnberg · 225 ARB W · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
 14. Schicht M15 · VT2609-B06 Nürnberg · 200 ARB · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)
-15. Kraftstoff-Anfrage nr 6 pour M09, VT2609-B02 Mannheim, 400 € · Schicht annulée après paiement → Rückzahlung
-16. Kraftstoff-Anfrage nr 14 pour M13, VT2609-B04 Saarbrücken, 350 € · Beleg perdu puis nachgereicht → Rückzahlung
+15. Kraftstoff-Anfrage nr 6 pour M09, VT2609-B02 Mannheim, 400 € · Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug
+16. Kraftstoff-Anfrage nr 14 pour M13, VT2609-B04 Saarbrücken, 350 € · Beleg perdu puis nachgereicht, inférieur → Lohnabzug
 17. Kraftstoff-Anfrage nr 25 pour M05, VT2609-B07 Kaiserslautern, 225 € · Beleg inférieur → Lohnabzug
 
 ### VT2609 Lohn · Sabine Krug
@@ -233,7 +233,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 7. Beleg nr 17 contrôlé : 200 €
 8. Beleg nr 20 contrôlé : 500 €
 9. Anfrage nr 21 libérée : 400 €
-10. Beleg inférieur → dette (nr 1) ; Rückzahlung demandée (nr 6)
+10. Beleg inférieur → dette au Kraftstoff-Konto (nr 1, nr 6) ; la retenue se propose au Lohn (décision n°7 : jamais de Rückzahlung pour un écart de Beleg)
 
 ### mitarbeiter
 
@@ -342,7 +342,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 13. Schicht M13 · VT2609-B04 Saarbrücken · 425 WS HFE · 06:00-18:10 · (Schicht justierbar : +10 min nettes, l'heure de fin ci-dessus en tient compte)
 14. Schicht M14 · VT2609-B06 Nürnberg · 400 ATWS B · 06:00-19:00 · 12 h netto — Tagesstunden (Klärung M14)
 15. Kraftstoff-Anfrage nr 3 pour M05, VT2609-B01 Frankfurt, 250 € · OCR correct
-16. Kraftstoff-Anfrage nr 18 pour M02, VT2609-B05 Darmstadt, 230 € · Beleg inférieur → Rückzahlung
+16. Kraftstoff-Anfrage nr 18 pour M02, VT2609-B05 Darmstadt, 230 € · Beleg inférieur → Lohnabzug
 
 ### VT2609 Material · Tim Reuter
 
@@ -356,9 +356,9 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 
 1. Beleg nr 2 contrôlé : 300 €
 2. Anfrage nr 3 libérée : 250 €
-3. Rückzahlung demandée à M09 : 100 € ; erledigt (zurückgezahlt)
+3. Lohnabzug proposé pour M09 : 100 € ; le Lohn confirme
 4. Beleg nr 10 contrôlé : 300 € (différence 35 €)
-5. Rückzahlung demandée à M13 : 50 € ; erledigt (zurückgezahlt)
+5. Lohnabzug proposé pour M13 : 50 € ; le Lohn confirme
 6. Anfrage nr 18 libérée : 230 €
 7. Beleg nr 21 contrôlé : 400 €
 8. Lohnabzug proposé pour M05 : 25 € ; le Lohn confirme
@@ -649,7 +649,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 1. Anfrage nr 4 libérée : 300 €
 2. Beleg nr 7 contrôlé : 350 €
 3. Beleg nr 11 contrôlé : 400 €
-4. Rückzahlung demandée à M02 : 30 € ; erledigt (zurückgezahlt)
+4. Lohnabzug proposé pour M02 : 30 € ; le Lohn confirme
 5. Anfrage nr 19 libérée : 200 €
 6. Beleg nr 22 contrôlé : 250 €
 7. Anfrage nr 23 libérée : 250 €
@@ -708,7 +708,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 5. Schicht M12 · VT2609-B04 Saarbrücken · 200 ARB · 06:00-18:00
 6. Schicht M15 · VT2609-B06 Nürnberg · 150 SA · 08:00-15:41 · Ausgleich dérivé, 431 minutes nettes (cellule H)
 7. Kraftstoff-Anfrage nr 8 pour M10, VT2609-B02 Mannheim, 300 € · FG
-8. Kraftstoff-Anfrage nr 16 pour M10, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé
+8. Kraftstoff-Anfrage nr 16 pour M12, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé
 9. Kraftstoff-Anfrage nr 24 pour M15, VT2609-B06 Nürnberg, 500 € · OCR correct
 
 ### VT2609 Lohn · Sabine Krug
@@ -820,7 +820,7 @@ Le J0 (23.09.) est le semis : le stock du monde (Stammdaten des quinze, dossiers
 14. M14 confirme sa Schicht (B06 06:00-18:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)
 15. M15 confirme sa Schicht (B06 06:00-18:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)
 16. M10 dépose le Tankbeleg de l'Anfrage nr 8 : 300 €
-17. M10 dépose le Tankbeleg de l'Anfrage nr 16 : 300 €
+17. M12 dépose le Tankbeleg de l'Anfrage nr 16 : 300 €
 18. M15 dépose le Tankbeleg de l'Anfrage nr 24 : 500 €
 
 ## 04.10. (dimanche) · acte EXPLIQUER ET CLÔTURER

@@ -1,0 +1,168 @@
+{
+  "joue_le": "2026-09-10T20:01:41.782Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-schicht",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m10",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m10 · Bestätigung : clic posé"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m10 · la Schicht relit « ✓ bestätigt » (pastille lue : « · offen »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m10 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m10 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m10 · m10 confirme sa Schicht (B02 13:00-19:00) : FAIL — Bestätigung non relue (pastille « · offen », clic posé)"
+        }
+      ],
+      "mesures": {
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M10 Tobias Reim",
+        "erst_login_ferme": {
+          "present": true
+        },
+        "geste:2026-09-24|mitarbeiter|batch-m10": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "· offen",
+              "bst_boutons": [
+                "✓ Bestätigen",
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "· offen",
+              "bst_boutons": [
+                "✓ Bestätigen",
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "✓ Bestätigen"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 unterwegs"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 vor Ort"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": "Bestätigung non relue (pastille « · offen », clic posé)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

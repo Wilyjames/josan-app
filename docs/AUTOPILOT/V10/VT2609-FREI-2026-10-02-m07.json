@@ -1,0 +1,44 @@
+{
+  "joue_le": "2026-09-11T01:29:35.546Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m07",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|mitarbeiter|6 · M07 : Sicherheitsunterweisung (UP) du 02.10. : BLOCKED — l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-02|mitarbeiter|6": {
+          "statut": "BLOCKED",
+          "lu": {
+            "boutons": [
+              "⛽ Paliwo",
+              "⭐ Karty pracy",
+              "🏖 Urlop",
+              "🤒 Zwolnienie lekarskie",
+              "💬 Rozmowa",
+              "📝 Inny wniosek",
+              "🔄 Zamiana zmiany Oddzielna sekcja",
+              "💶 Zaliczka Oddzielna sekcja",
+              "📍 Zgłoszenie obecności Jestem na miejscu"
+            ]
+          },
+          "grund": "l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

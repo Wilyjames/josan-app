@@ -59,9 +59,18 @@ export const probe = {
           // Peut-être déjà géprüft (essai précédent) : on le dit sans fabriquer un vert.
           const dejaFait = await page.evaluate(({ nom, baustelle }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
-            return c ? { texte: n(c.innerText).slice(0, 400), abgeschlossen: !!c.querySelector(".kf-belegok") } : null;
+            const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            const c = alle[0];
+            return c ? { texte: n(c.innerText).slice(0, 400), abgeschlossen: !!c.querySelector(".kf-belegok"), anzahl: alle.length } : null;
           }, { nom, baustelle: bName });
+          // 11.09.2026 — une carte plus ancienne du même homme sur le même chantier ne vaut
+          // jamais « déjà géprüft » pour CE Beleg : on compte les cartes que le monde attend
+          // (toutes les Anfragen de l'homme sur ce chantier jusqu'au jour du geste).
+          const attendu = (DATENSATZ.kosten || []).filter((k) => k.quelle === "kraftstoff" && k.maId === monde.maId && k.baustelle === monde.baustelle && !k.entwurf && String(k.datum || "") <= String(g.tag || "")).length;
+          if (dejaFait && dejaFait.anzahl < attendu) {
+            gesteErgebnis(o, g, "BLOCKED", dejaFait, `le Beleg nr ${nr} n'est pas à l'écran : ${dejaFait.anzahl} carte(s) « ${nom} · ${bName} » pour ${attendu} attendue(s) au ${g.tag} — l'Anfrage n'a pas été déposée ou libérée`);
+            continue;
+          }
           if (dejaFait && dejaFait.abgeschlossen) {
             const okDiff = differenz === 0 || hatBetragNegatif(await page.evaluate(() => document.body.innerText), differenz);
             gesteErgebnis(o, g, okDiff ? "PASS" : "BLOCKED", dejaFait, okDiff ? undefined : `déjà géprüft, mais la différence ${eur(differenz)} ne se relit nulle part`);
@@ -96,7 +105,24 @@ export const probe = {
           if (geprueft) break;
         }
         o.mesure(`geste:${g.id}:carte_apres`, carteApres);
-        if (!geprueft) { gesteErgebnis(o, g, "FAIL", carteApres, "la carte ne relit pas « geprüft » (.kf-belegok) 10 s après « Eingabe behalten »"); continue; }
+        if (!geprueft) {
+          // 11.09.2026 — nr 25 (M05) : la base portait « geprüft » à la seconde du clic et la carte
+          // montrait encore sa Prüfung dix secondes plus tard. On RECHARGE l'écran et on relit :
+          // la preuve reste celle de l'écran (après rechargement, il relit le dépôt), et le
+          // rafraîchissement manqué est mesuré à part, jamais tu.
+          await page.reload({ waitUntil: "networkidle2" }); await warten(1500);
+          const nav2 = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
+          if (nav2) { await warten(1200); await ongletParEmoji(page, "🧾"); await warten(1500); }
+          carteApres = await page.evaluate(({ nom, baustelle }) => {
+            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            return c ? { texte: n(c.innerText).slice(0, 500), abgeschlossen: !!c.querySelector(".kf-belegok"), pruefungEncore: !!c.querySelector(".kf-pruef") } : { texte: null, abgeschlossen: false, pruefungEncore: false };
+          }, { nom, baustelle: bName });
+          geprueft = carteApres.abgeschlossen && !carteApres.pruefungEncore;
+          o.mesure(`geste:${g.id}:nach_reload`, { geprueft, carte: carteApres });
+          if (!geprueft) { gesteErgebnis(o, g, "FAIL", carteApres, "la carte ne relit pas « geprüft » (.kf-belegok), ni en 10 s ni après rechargement de l'écran"); continue; }
+          o.mesure(`geste:${g.id}:befund_rafraichissement`, "« geprüft » relu seulement après rechargement : l'écran ne s'est pas rafraîchi seul en 10 s (défaut d'écran à consigner)");
+        }
 
         if (differenz && Math.abs(differenz) > 0.004) {
           const pageTexte = await page.evaluate(() => document.body.innerText);

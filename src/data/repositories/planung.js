@@ -418,11 +418,43 @@ function queueTablesWrite(tag, week) {
 //  et par `alsAkteur` dans les bancs) — cette porte a cinq appelants dans
 //  App.jsx et la cascade Baustelle, aucun ne passe de rôle.
 // ============================================================
-function planRechtFehler() {
+// ------------------------------------------------------------
+//  11.09.2026 · VT2609 — LA COLONNE DÉDIÉE DU LN-MANAGERS.
+//  roles.js le dit depuis le 19.07 : « leurs écritures spécifiques (mit Auto →
+//  kraftstoff ; Material → material ; LN/RE → lnb) passent par leur propre vue
+//  ou une colonne dédiée ». La frontière du 10.09 (ci-dessus) ne connaissait
+//  que la matrice `plan` : le rattachement d'une Rechnung par le LN-Manager
+//  (ln/hooks.js#setRechnung → updateWeek → writeWeek) était refusé « den Plan
+//  schreibt die Einsatzplanung », le sidecar state:rechnungzuordnung s'écrivait
+//  quand même, et la Nr. disparaissait au rechargement. Mesuré sur le staging
+//  (rz-lnb-rechnung, toast relevé). Ce que la porte accepte maintenant d'un
+//  profil qui n'a PAS `plan` mais qui a `ln` : une écriture dont la DIFFÉRENCE
+//  avec la semaine du magasin tient dans SES colonnes — la Nr. de Rechnung du
+//  Kasten et les cases RE / LN des jours — et rien d'autre. Une Schicht
+//  déplacée, un homme ajouté, une heure changée : refusés comme avant.
+// ------------------------------------------------------------
+const LN_SPALTE = /^blocks\.\d+\.(rechnr|days\.\d+\.(re|ln))$/;
+/** Chemins (a.b.0.c) qui diffèrent entre deux valeurs JSON — feuilles seulement. */
+export function pfadeGeaendert(alt, neu, pfad = "", out = []) {
+  const istObj = (x) => x && typeof x === "object";
+  if (!istObj(alt) || !istObj(neu)) { if (alt !== neu && !(alt == null && neu === "") && !(neu == null && alt === "")) out.push(pfad || "."); return out; }
+  const schluessel = new Set([...Object.keys(alt), ...Object.keys(neu)]);
+  for (const k of schluessel) pfadeGeaendert(alt[k], neu[k], pfad ? `${pfad}.${k}` : k, out);
+  return out;
+}
+async function planRechtFehler(tag, week) {
   const a = verlaufAkteur();
   const drole = a && a.drole ? String(a.drole).trim() : "";
   if (!drole) return null;
-  if (darfSchreiben("plan", drole, schreibRechteAktuell())) return null;
+  const rechte = schreibRechteAktuell();
+  if (darfSchreiben("plan", drole, rechte)) return null;
+  if (tag && week && darfSchreiben("ln", drole, rechte)) {
+    const alt = await kv.readWeek(tag);
+    if (alt) {
+      const pfade = pfadeGeaendert(unpackWeek(packWeek(alt)), unpackWeek(packWeek(week)));
+      if (pfade.length && pfade.every((p) => LN_SPALTE.test(p))) return null;
+    }
+  }
   return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
 }
 
@@ -441,7 +473,7 @@ export const planungRepository = {
    *  'dual' = KV (vérité) puis tables best-effort ; 'tables' = tables seules. */
   async writeWeek(tag, week) {
     // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
-    const rf = planRechtFehler();
+    const rf = await planRechtFehler(tag, week);
     if (rf) throw new Error(rf);
     const backend = planungBackend();
     if (backend === "tables") {

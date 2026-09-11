@@ -2,7 +2,7 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-09-10",
+  "erzeugt": "2026-09-11",
   "periode": {
     "von": "2026-09-24",
     "bis": "2026-10-07",
@@ -155,7 +155,7 @@
       "code": "M01",
       "name": "M01 Jonas Weber",
       "personalnr": "P-VT2609-M01",
-      "startpunkt": "Bahnhofstr. 23, 64372 Ober-Ramstadt",
+      "startpunkt": "Rheinstr. 5, 64293 Darmstadt",
       "sprache": "de",
       "vertrag": "vollzeit_168",
       "steuerklasse": "1",
@@ -231,7 +231,16 @@
         "2026-09": -2
       },
       "austritt": null,
-      "abzuege": [],
+      "abzuege": [
+        {
+          "art": "kraftstoff",
+          "betrag": 30,
+          "monat": "2026-10",
+          "anfrageNr": 18,
+          "baustelle": "B05",
+          "grund": "Tankbeleg-Differenz Anfrage 18"
+        }
+      ],
       "zellen": {
         "H": {
           "baustelle": "B05",
@@ -294,7 +303,7 @@
       "code": "M04",
       "name": "M04 Oliver Grant",
       "personalnr": "P-VT2609-M04",
-      "startpunkt": "Bahnhofplatz 1, 55116 Mainz",
+      "startpunkt": "Kaiserstr. 50, 60329 Frankfurt",
       "sprache": "en",
       "vertrag": "vollzeit_168",
       "steuerklasse": "4",
@@ -346,7 +355,7 @@
       "code": "M05",
       "name": "M05 Lukas Brandt",
       "personalnr": "P-VT2609-M05",
-      "startpunkt": "Bahnhofsplatz 1, 65189 Wiesbaden",
+      "startpunkt": "Mainzer Landstr. 10, 60329 Frankfurt",
       "sprache": "de",
       "vertrag": "vollzeit_168",
       "steuerklasse": "1",
@@ -398,7 +407,7 @@
       "code": "M06",
       "name": "M06 Andrei Popescu",
       "personalnr": "P-VT2609-M06",
-      "startpunkt": "Am Hauptbahnhof 14a, 63450 Hanau",
+      "startpunkt": "Neckarauer Str. 3, 68161 Mannheim",
       "sprache": "ro",
       "vertrag": "vollzeit_168",
       "steuerklasse": "5",
@@ -437,7 +446,7 @@
       "code": "M07",
       "name": "M07 Kamil Nowak",
       "personalnr": "P-VT2609-M07",
-      "startpunkt": "Ludwigstr. 2-4, 63739 Aschaffenburg",
+      "startpunkt": "Bahnhofstr. 12, 90443 Nürnberg",
       "sprache": "pl",
       "vertrag": "vollzeit_168",
       "steuerklasse": "1",
@@ -489,7 +498,7 @@
       "code": "M08",
       "name": "M08 Léa Martin",
       "personalnr": "P-VT2609-M08",
-      "startpunkt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+      "startpunkt": "Kaiserstr. 100, 76137 Karlsruhe",
       "sprache": "fr",
       "vertrag": "vollzeit_168",
       "steuerklasse": "1",
@@ -554,7 +563,16 @@
         "2026-09": -3
       },
       "austritt": null,
-      "abzuege": [],
+      "abzuege": [
+        {
+          "art": "kraftstoff",
+          "betrag": 100,
+          "monat": "2026-09",
+          "anfrageNr": 6,
+          "baustelle": "B02",
+          "grund": "Tankbeleg-Differenz Anfrage 6"
+        }
+      ],
       "zellen": {
         "H": {
           "baustelle": "B02",
@@ -573,7 +591,7 @@
       "code": "M10",
       "name": "M10 Tobias Reim",
       "personalnr": "P-VT2609-M10",
-      "startpunkt": "Pasadenaallee 1, 67059 Ludwigshafen",
+      "startpunkt": "Schwetzinger Str. 8, 68161 Mannheim",
       "sprache": "de",
       "vertrag": "vollzeit_168",
       "steuerklasse": "1",
@@ -668,7 +686,7 @@
       "code": "M12",
       "name": "M12 Ioana Dumitru",
       "personalnr": "P-VT2609-M12",
-      "startpunkt": "Bahnhofstr. 1, 67655 Kaiserslautern",
+      "startpunkt": "Bahnhofstr. 9, 66111 Saarbrücken",
       "sprache": "ro",
       "vertrag": "teilzeit_100",
       "steuerklasse": "1",
@@ -742,7 +760,16 @@
         "2026-09": -2
       },
       "austritt": null,
-      "abzuege": [],
+      "abzuege": [
+        {
+          "art": "kraftstoff",
+          "betrag": 50,
+          "monat": "2026-09",
+          "anfrageNr": 14,
+          "baustelle": "B04",
+          "grund": "Tankbeleg-Differenz Anfrage 14"
+        }
+      ],
       "zellen": {
         "H": {
           "baustelle": "B04",
@@ -807,7 +834,7 @@
       "code": "M15",
       "name": "M15 Burak Şahin",
       "personalnr": "P-VT2609-M15",
-      "startpunkt": "Bahnhofplatz 4, 97070 Würzburg",
+      "startpunkt": "Marienstr. 4, 90443 Nürnberg",
       "sprache": "tr",
       "vertrag": "vollzeit_168",
       "steuerklasse": "1",
@@ -1907,14 +1934,14 @@
       "quelle": "kraftstoff",
       "nr": 6,
       "baustelle": "B02",
-      "bezeichnung": "Kraftstoff B02 · Anfrage 6 · Schicht annulée après paiement → Rückzahlung",
+      "bezeichnung": "Kraftstoff B02 · Anfrage 6 · Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug",
       "betrag": 400,
       "beleg": 300,
       "maId": "m09",
       "datum": "2026-09-25",
-      "fall": "Schicht annulée après paiement → Rückzahlung",
-      "rueckzahlung": 100,
-      "lohnabzug": 0
+      "fall": "Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug",
+      "rueckzahlung": 0,
+      "lohnabzug": 100
     },
     {
       "quelle": "kraftstoff",
@@ -2011,14 +2038,14 @@
       "quelle": "kraftstoff",
       "nr": 14,
       "baustelle": "B04",
-      "bezeichnung": "Kraftstoff B04 · Anfrage 14 · Beleg perdu puis nachgereicht → Rückzahlung",
+      "bezeichnung": "Kraftstoff B04 · Anfrage 14 · Beleg perdu puis nachgereicht, inférieur → Lohnabzug",
       "betrag": 350,
       "beleg": 300,
       "maId": "m13",
       "datum": "2026-09-25",
-      "fall": "Beleg perdu puis nachgereicht → Rückzahlung",
-      "rueckzahlung": 50,
-      "lohnabzug": 0
+      "fall": "Beleg perdu puis nachgereicht, inférieur → Lohnabzug",
+      "rueckzahlung": 0,
+      "lohnabzug": 50
     },
     {
       "quelle": "kraftstoff",
@@ -2040,7 +2067,7 @@
       "bezeichnung": "Kraftstoff B04 · Anfrage 16 · Startpunkt changé",
       "betrag": 300,
       "beleg": 300,
-      "maId": "m10",
+      "maId": "m12",
       "datum": "2026-10-02",
       "fall": "Startpunkt changé",
       "rueckzahlung": 0,
@@ -2063,14 +2090,14 @@
       "quelle": "kraftstoff",
       "nr": 18,
       "baustelle": "B05",
-      "bezeichnung": "Kraftstoff B05 · Anfrage 18 · Beleg inférieur → Rückzahlung",
+      "bezeichnung": "Kraftstoff B05 · Anfrage 18 · Beleg inférieur → Lohnabzug",
       "betrag": 230,
       "beleg": 200,
       "maId": "m02",
       "datum": "2026-09-28",
-      "fall": "Beleg inférieur → Rückzahlung",
-      "rueckzahlung": 30,
-      "lohnabzug": 0
+      "fall": "Beleg inférieur → Lohnabzug",
+      "rueckzahlung": 0,
+      "lohnabzug": 30
     },
     {
       "quelle": "kraftstoff",

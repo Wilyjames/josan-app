@@ -1,0 +1,1843 @@
+{
+  "joue_le": "2026-09-10T20:08:05.983Z",
+  "rapport": "VT2609-RZ-idem.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter --filtre rz-el-schicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-el-schicht",
+      "origine": "VT2609 · famille schicht (DREHBUCH-14-TAGE.json, profil einsatzleiter) — la Schicht posée au Wochenplan, relue après rechargement",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session de l'Einsatzleitung est vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan de la semaine du 2026-09-24 est ouvert (déjà affichée)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne du 2026-09-24 porte au moins 15 carte(s) après rechargement (lu 16)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|0 · Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|1 · Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|2 · Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|3 · Schicht M04 · VT2609-B01 Frankfurt · 175 SA W · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|4 · Schicht M05 · VT2609-B01 Frankfurt · 100 SI · 13:00-19:00 · Büro am Vo : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|5 · Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|6 · Schicht M07 · VT2609-B06 Nürnberg · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|7 · Schicht M08 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|8 · Schicht M09 · VT2609-B02 Mannheim · 425 WS HFE · 06:00-18:16 · (Schich : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|9 · Schicht M10 · VT2609-B02 Mannheim · 100 SI · 13:00-19:00 · Büro am Vor : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|10 · Schicht M11 · VT2609-B03 Karlsruhe · 175 SA W · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|11 · Schicht M12 · VT2609-B04 Saarbrücken · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|12 · Schicht M13 · VT2609-B04 Saarbrücken · 150 SA · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|13 · Schicht M14 · VT2609-B06 Nürnberg · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|einsatzleiter|14 · Schicht M15 · VT2609-B06 Nürnberg · 200 ARB · 06:00-17:48 · (Schicht j : PASS"
+        }
+      ],
+      "mesures": {
+        "rz_gesten": [
+          {
+            "id": "2026-09-24|einsatzleiter|0",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m01",
+              "baustelle": "B05",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|1",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m02",
+              "baustelle": "B05",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|2",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m03",
+              "baustelle": "B01",
+              "code": "150 SA",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|3",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m04",
+              "baustelle": "B01",
+              "code": "175 SA W",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|4",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m05",
+              "baustelle": "B01",
+              "code": "100 SI",
+              "von": "13:00",
+              "bis": "19:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": true,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|5",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m06",
+              "baustelle": "B02",
+              "code": "200 ARB",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|6",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m07",
+              "baustelle": "B06",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|7",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m08",
+              "baustelle": "B03",
+              "code": "150 SA",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|8",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m09",
+              "baustelle": "B02",
+              "code": "425 WS HFE",
+              "von": "06:00",
+              "bis": "18:16",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|9",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m10",
+              "baustelle": "B02",
+              "code": "100 SI",
+              "von": "13:00",
+              "bis": "19:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": true,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|10",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m11",
+              "baustelle": "B03",
+              "code": "175 SA W",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|11",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m12",
+              "baustelle": "B04",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|12",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m13",
+              "baustelle": "B04",
+              "code": "150 SA",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|13",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m14",
+              "baustelle": "B06",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-09-24|einsatzleiter|14",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m15",
+              "baustelle": "B06",
+              "code": "200 ARB",
+              "von": "06:00",
+              "bis": "17:48",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          }
+        ],
+        "rz_anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 30
+        },
+        "rz_ankunft": {
+          "ok": true,
+          "nav": {
+            "ok": true,
+            "aktiv": "Wochenplan",
+            "gewollt": "Wochenplan"
+          },
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 39",
+              "spanne": "Montag 21.09 – Sonntag 27.09.2026",
+              "tage": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26"
+              ],
+              "gewaehlt": 1,
+              "leer": false
+            }
+          }
+        },
+        "rz_karten_vorher": {
+          "spalten": 7,
+          "kopf": "24 DO HEUTE",
+          "karten": [
+            {
+              "i": 0,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "team": [
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": []
+            },
+            {
+              "i": 6,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M06 Andrei Popescu",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M07 Kamil Nowak",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "titel": "VT2609-B03 Karlsruhe",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "team": [
+                {
+                  "nm": "M08 Léa Martin",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "06:00-18:16",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M09 Mehmet Yıldız",
+                  "fn": "425 WS HFE"
+                }
+              ]
+            },
+            {
+              "i": 10,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M10 Tobias Reim",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 11,
+              "titel": "VT2609-B03 Karlsruhe",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "team": [
+                {
+                  "nm": "M11 Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 12,
+              "titel": "VT2609-B04 Saarbrücken",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "team": [
+                {
+                  "nm": "M12 Ioana Dumitru",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 13,
+              "titel": "VT2609-B04 Saarbrücken",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "team": [
+                {
+                  "nm": "M13 Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 14,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M14 Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 15,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "",
+              "uhrzeit": "06:00-17:48",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M15 Burak Şahin",
+                  "fn": "200 ARB"
+                }
+              ]
+            }
+          ]
+        },
+        "rz_posen": {
+          "2026-09-24|einsatzleiter|0": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              0
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "ma": "M01 Jonas Weber",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 0,
+                "titel": "VT2609-B05 Darmstadt",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M01 Jonas Weber",
+                    "fn": "100 SI"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|1": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              1
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "ma": "M02 Emre Kaya",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 1,
+                "titel": "VT2609-B05 Darmstadt",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M02 Emre Kaya",
+                    "fn": "100 SI"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|2": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              2
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "ma": "M03 Camille Perrin",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 2,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M03 Camille Perrin",
+                    "fn": "150 SA"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|3": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              3
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "ma": "M04 Oliver Grant",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 3,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M04 Oliver Grant",
+                    "fn": "175 SA W"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|4": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              4
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "ma": "M05 Lukas Brandt",
+              "zeit": "13:00-19:00",
+              "schon_da": {
+                "i": 4,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "13:00-19:00",
+                "team": [
+                  {
+                    "nm": "M05 Lukas Brandt",
+                    "fn": "100 SI"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|5": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              6
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "ma": "M06 Andrei Popescu",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 6,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M06 Andrei Popescu",
+                    "fn": "200 ARB"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|6": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              7
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "ma": "M07 Kamil Nowak",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 7,
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M07 Kamil Nowak",
+                    "fn": "100 SI"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|7": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              8
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B03 Karlsruhe",
+              "ma": "M08 Léa Martin",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 8,
+                "titel": "VT2609-B03 Karlsruhe",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M08 Léa Martin",
+                    "fn": "150 SA"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|8": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              9
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "ma": "M09 Mehmet Yıldız",
+              "zeit": "06:00-18:16",
+              "schon_da": {
+                "i": 9,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "06:00-18:16",
+                "team": [
+                  {
+                    "nm": "M09 Mehmet Yıldız",
+                    "fn": "425 WS HFE"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|9": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              10
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "ma": "M10 Tobias Reim",
+              "zeit": "13:00-19:00",
+              "schon_da": {
+                "i": 10,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "13:00-19:00",
+                "team": [
+                  {
+                    "nm": "M10 Tobias Reim",
+                    "fn": "100 SI"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|10": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              11
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B03 Karlsruhe",
+              "ma": "M11 Sarah Collins",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 11,
+                "titel": "VT2609-B03 Karlsruhe",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M11 Sarah Collins",
+                    "fn": "175 SA W"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|11": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              12
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "ma": "M12 Ioana Dumitru",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 12,
+                "titel": "VT2609-B04 Saarbrücken",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M12 Ioana Dumitru",
+                    "fn": "100 SI"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|12": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              13
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "ma": "M13 Piotr Zieliński",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 13,
+                "titel": "VT2609-B04 Saarbrücken",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M13 Piotr Zieliński",
+                    "fn": "150 SA"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|13": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              14
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "ma": "M14 Stefan Huber",
+              "zeit": "06:00-18:00",
+              "schon_da": {
+                "i": 14,
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "M14 Stefan Huber",
+                    "fn": "100 SI"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "2026-09-24|einsatzleiter|14": {
+            "ok": true,
+            "schon": true,
+            "beansprucht": [
+              15
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "ma": "M15 Burak Şahin",
+              "zeit": "06:00-17:48",
+              "schon_da": {
+                "i": 15,
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "06:00-17:48",
+                "team": [
+                  {
+                    "nm": "M15 Burak Şahin",
+                    "fn": "200 ARB"
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          }
+        },
+        "rz_ankunft_nach_reload": {
+          "ok": true,
+          "nav": {
+            "ok": true,
+            "aktiv": "Wochenplan",
+            "gewollt": "Wochenplan"
+          },
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 39",
+              "spanne": "Montag 21.09 – Sonntag 27.09.2026",
+              "tage": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26"
+              ],
+              "gewaehlt": 1,
+              "leer": false
+            }
+          }
+        },
+        "rz_karten_nachher": {
+          "spalten": 7,
+          "kopf": "24 DO HEUTE",
+          "karten": [
+            {
+              "i": 0,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "team": [
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": []
+            },
+            {
+              "i": 6,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M06 Andrei Popescu",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M07 Kamil Nowak",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "titel": "VT2609-B03 Karlsruhe",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "team": [
+                {
+                  "nm": "M08 Léa Martin",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "06:00-18:16",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M09 Mehmet Yıldız",
+                  "fn": "425 WS HFE"
+                }
+              ]
+            },
+            {
+              "i": 10,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M10 Tobias Reim",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 11,
+              "titel": "VT2609-B03 Karlsruhe",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "team": [
+                {
+                  "nm": "M11 Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 12,
+              "titel": "VT2609-B04 Saarbrücken",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "team": [
+                {
+                  "nm": "M12 Ioana Dumitru",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 13,
+              "titel": "VT2609-B04 Saarbrücken",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "team": [
+                {
+                  "nm": "M13 Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 14,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M14 Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 15,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "",
+              "uhrzeit": "06:00-17:48",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M15 Burak Şahin",
+                  "fn": "200 ARB"
+                }
+              ]
+            }
+          ]
+        },
+        "geste:2026-09-24|einsatzleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-0",
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "status": "",
+              "zeile": {
+                "funktion": "100 SI",
+                "gemeldet": "M01 Jonas Weber",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|1": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "team": [
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-1",
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "status": "",
+              "zeile": {
+                "funktion": "100 SI",
+                "gemeldet": "M02 Emre Kaya",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|2": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-2",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "status": "",
+              "zeile": {
+                "funktion": "150 SA",
+                "gemeldet": "M03 Camille Perrin",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|3": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-3",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "status": "",
+              "zeile": {
+                "funktion": "175 SA W",
+                "gemeldet": "M04 Oliver Grant",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|4": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-4",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "status": "",
+              "zeile": {
+                "funktion": "100 SI",
+                "gemeldet": "M05 Lukas Brandt",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 5:30 H/W"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|5": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M06 Andrei Popescu",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-6",
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "status": "",
+              "zeile": {
+                "funktion": "200 ARB",
+                "gemeldet": "M06 Andrei Popescu",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|6": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M07 Kamil Nowak",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-7",
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "status": "",
+              "zeile": {
+                "funktion": "100 SI",
+                "gemeldet": "M07 Kamil Nowak",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|7": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "team": [
+                {
+                  "nm": "M08 Léa Martin",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-8",
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "status": "",
+              "zeile": {
+                "funktion": "150 SA",
+                "gemeldet": "M08 Léa Martin",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|8": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:16",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M09 Mehmet Yıldız",
+                  "fn": "425 WS HFE"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-9",
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:16",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "status": "",
+              "zeile": {
+                "funktion": "425 WS HFE",
+                "gemeldet": "M09 Mehmet Yıldız",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:16 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|9": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M10 Tobias Reim",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-10",
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "status": "",
+              "zeile": {
+                "funktion": "100 SI",
+                "gemeldet": "M10 Tobias Reim",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 5:30 H/W"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|10": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "team": [
+                {
+                  "nm": "M11 Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-11",
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "status": "",
+              "zeile": {
+                "funktion": "175 SA W",
+                "gemeldet": "M11 Sarah Collins",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|11": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "team": [
+                {
+                  "nm": "M12 Ioana Dumitru",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-12",
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "status": "",
+              "zeile": {
+                "funktion": "100 SI",
+                "gemeldet": "M12 Ioana Dumitru",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|12": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "team": [
+                {
+                  "nm": "M13 Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-13",
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "status": "",
+              "zeile": {
+                "funktion": "150 SA",
+                "gemeldet": "M13 Piotr Zieliński",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|13": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M14 Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-14",
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "status": "",
+              "zeile": {
+                "funktion": "100 SI",
+                "gemeldet": "M14 Stefan Huber",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 11:00 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|einsatzleiter|14": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-17:48",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M15 Burak Şahin",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-1-15",
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-17:48",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "status": "",
+              "zeile": {
+                "funktion": "200 ARB",
+                "gemeldet": "M15 Burak Şahin",
+                "abgerechnet": "",
+                "marken": [
+                  "Σ 10:48 H/W",
+                  "⚠ >10H"
+                ]
+              }
+            }
+          },
+          "grund": ""
+        },
+        "rz_verlauf_am_schirm": null,
+        "rz_seitentext": "Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 15/15 bestätigt · 154:04 h Datum wählen 📅 + Woche 🔍 ⚙ Filter 0 🕒 154:04 h geplant · Lohn ≈ 0,00 € · Rechnungen (A-Nr. der Woche) 147000,00 € · Saldo 147000,00 € Planungsqualität 13 × >10h 15 × Keine Startadresse hinterlegt Entfernungs-Matrix nichts zu berechnen KEINE BAUSTELLEN-ADRESSE HINTERLEGT 15 / 15 MIT STARTADRESSE Adressen erfassen ▸ ✎ Entfernung korrigieren Barème Kein Barème hinterlegt — Standardgewichte Ausgewogen Günstig Wenigste Änderungen Benutzerdefiniert Optimierbar 0 / 15 15× LOHN + ZUSCHLÄGE 1"
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T21:02:18.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

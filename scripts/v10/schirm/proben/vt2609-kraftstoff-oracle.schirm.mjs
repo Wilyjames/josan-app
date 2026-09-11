@@ -73,8 +73,20 @@ export const probe = {
     const rv = vues["↩ Rückzahlungen"] || "";
     o.mesure("rueckzahlungen", { welt: rueck.map((a) => [a.maId, a.rueckzahlung]), texte: rv.slice(0, 600) });
     const nErledigt = Math.min(rueck.length, 12);
-    o.ok(rv.toUpperCase().includes(`ERLEDIGTE RÜCKZAHLUNGEN (${nErledigt})`), `l'onglet Rückzahlungen compte ${nErledigt} quittances erledigt (le monde en a ${rueck.length})`);
-    for (const a of rueck) o.ok(rv.includes(NAME[a.maId]) && hatBetrag(rv, a.rueckzahlung), `${NAME[a.maId]} : la Rückzahlung de ${eur(a.rueckzahlung)} est quittancée dans l'onglet Rückzahlungen`);
+    if (rueck.length) {
+      o.ok(rv.toUpperCase().includes(`ERLEDIGTE RÜCKZAHLUNGEN (${nErledigt})`), `l'onglet Rückzahlungen compte ${nErledigt} quittances erledigt (le monde en a ${rueck.length})`);
+      for (const a of rueck) o.ok(rv.includes(NAME[a.maId]) && hatBetrag(rv, a.rueckzahlung), `${NAME[a.maId]} : la Rückzahlung de ${eur(a.rueckzahlung)} est quittancée dans l'onglet Rückzahlungen`);
+    } else {
+      // 11.09.2026 — décision n°7 de Wilfrid (05.09) : un écart de Beleg n'est JAMAIS une Rückzahlung
+      // écrite ; il vit au Kraftstoff-Konto et l'onglet le MONTRE (section BELEGDIFFERENZEN), « offen »
+      // tant que le compte est débiteur, « ausgeglichen » quand le Lohn a confirmé la retenue.
+      o.ok(!rv.toUpperCase().includes("ERLEDIGTE RÜCKZAHLUNGEN"), "aucune Rückzahlung écrite : la section « ERLEDIGTE RÜCKZAHLUNGEN » ne se rend pas (le monde n'en a aucune)");
+      const diffs = anfragen.filter((a) => Number(a.lohnabzug) > 0);
+      o.ok(rv.toUpperCase().includes(`BELEGDIFFERENZEN`) && rv.includes(`(${diffs.length})`), `la section BELEGDIFFERENZEN compte les ${diffs.length} écarts de Beleg du monde`);
+      for (const a of diffs) o.ok(rv.includes(NAME[a.maId]) && hatBetrag(rv, a.lohnabzug), `${NAME[a.maId]} : l'écart de ${eur(a.lohnabzug)} se lit dans BELEGDIFFERENZEN`);
+      const nAusgeglichen = (rv.match(/ausgeglichen/gi) || []).length;
+      o.ok(nAusgeglichen >= diffs.length, `${diffs.length} écarts « ausgeglichen » (retenue confirmée par le Lohn) — lu ${nAusgeglichen}`);
+    }
     // Les Mitarbeiter IMPLIQUÉS (auteurs d'au moins une Anfrage) — dérivés du
     // monde, jamais une paire écrite en dur (VT10F n'en comptait que deux).
     const impliques = [...new Set(anfragen.map((a) => a.maId))];

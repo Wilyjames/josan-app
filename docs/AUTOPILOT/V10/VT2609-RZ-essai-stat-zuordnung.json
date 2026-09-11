@@ -1,0 +1,132 @@
+{
+  "joue_le": "2026-09-10T19:48:26.623Z",
+  "rapport": "VT2609-RZ-essai-stat-zuordnung.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-stat-zuordnung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-stat-zuordnung",
+      "origine": "VT2609 · forme « Zuordnung d'une Kfz-Kostenposition à une Baustelle » (26 gestes statistiker, 23 occurrences) — écran Kosten-Zuordnung (StatistikBereich.jsx#ZuordnungTab)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « Kosten-Zuordnung » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|statistiker|0 · ESSAI rz-stat-zuordnung (1/2) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "essai|statistiker|1 · ESSAI rz-stat-zuordnung (2/2, doublon) : FAIL — Zuordnen : Baustelle absente du choix — options : VT2609-B01 Frankfurt | VT2609-B05 Darmstadt"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_kosten_zuordnung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "stat_zuordnung_ouvrir_essai|statistiker|0": {
+          "ok": true
+        },
+        "stat_zuordnung_choisir_essai|statistiker|0": {
+          "ok": true
+        },
+        "geste:essai|statistiker|0": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "💶 ESSAI Reifenwechsel manuell zugeordnet 150,00 € Freie Kategorie 📅 29.09.26 ↗ Fuhrpark 🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen) → VT2609-B05 Darmstadt · Statistiker · 29.09.26 Vorschlag annehmen Manuell zuordnen Ablehnen → pauschal Zurücksetzen",
+            "cartes_nb": 41
+          },
+          "grund": ""
+        },
+        "stat_zuordnung_ouvrir_essai|statistiker|1": {
+          "ok": true
+        },
+        "stat_zuordnung_choisir_essai|statistiker|1": {
+          "ok": false,
+          "motif": "Baustelle absente du choix — options : VT2609-B01 Frankfurt | VT2609-B05 Darmstadt"
+        },
+        "geste:essai|statistiker|1": {
+          "statut": "FAIL",
+          "lu": {
+            "ok": false,
+            "motif": "Baustelle absente du choix — options : VT2609-B01 Frankfurt | VT2609-B05 Darmstadt"
+          },
+          "grund": "Zuordnen : Baustelle absente du choix — options : VT2609-B01 Frankfurt | VT2609-B05 Darmstadt"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T20:08:02.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "joue_le": "2026-09-11T01:34:08.852Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-fahrgemeinschaft",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-fahrgemeinschaft",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|fahrgemeinschaft|0 · Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif ; a : BLOCKED — l'analyse pour VT2609-B01 Frankfurt (3 👷) ne rend aucun Vorschlag le 25.09 : 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 15
+        },
+        "geste:2026-09-25|fahrgemeinschaft|0:date_posee": true,
+        "geste:2026-09-25|fahrgemeinschaft|0:baustellen": [
+          {
+            "value": "VT2609-B01 Frankfurt",
+            "text": "VT2609-B01 Frankfurt (3 👷)"
+          },
+          {
+            "value": "VT2609-B06 Nürnberg",
+            "text": "VT2609-B06 Nürnberg (3 👷)"
+          },
+          {
+            "value": "VT2609-B02 Mannheim",
+            "text": "VT2609-B02 Mannheim (2 👷)"
+          },
+          {
+            "value": "VT2609-B03 Karlsruhe",
+            "text": "VT2609-B03 Karlsruhe (2 👷)"
+          },
+          {
+            "value": "VT2609-B04 Saarbrücken",
+            "text": "VT2609-B04 Saarbrücken (2 👷)"
+          }
+        ],
+        "geste:2026-09-25|fahrgemeinschaft|0:analyse": true,
+        "geste:2026-09-25|fahrgemeinschaft|0:vorschlaege": [],
+        "geste:2026-09-25|fahrgemeinschaft|0:pourquoi": {
+          "panel": null,
+          "vide": "🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.",
+          "page": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 2 Mitteilungen 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Fahrgemeinschaft 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎯 Vorschläge 🚗 Fahrten 🧐 Nicht optimiert ⚠ Probleme (1) 📊 Statistik TAG Fr., 25.09.2026 📅 🎯 VORSCHLÄGE (0) BAUSTELLE VT2609-B01 Frank"
+        },
+        "geste:2026-09-25|fahrgemeinschaft|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "baustellen": [
+              {
+                "value": "VT2609-B01 Frankfurt",
+                "text": "VT2609-B01 Frankfurt (3 👷)"
+              },
+              {
+                "value": "VT2609-B06 Nürnberg",
+                "text": "VT2609-B06 Nürnberg (3 👷)"
+              },
+              {
+                "value": "VT2609-B02 Mannheim",
+                "text": "VT2609-B02 Mannheim (2 👷)"
+              },
+              {
+                "value": "VT2609-B03 Karlsruhe",
+                "text": "VT2609-B03 Karlsruhe (2 👷)"
+              },
+              {
+                "value": "VT2609-B04 Saarbrücken",
+                "text": "VT2609-B04 Saarbrücken (2 👷)"
+              }
+            ],
+            "choix": {
+              "value": "VT2609-B01 Frankfurt",
+              "text": "VT2609-B01 Frankfurt (3 👷)"
+            },
+            "vorschlaege": [],
+            "pourquoi": {
+              "panel": null,
+              "vide": "🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.",
+              "page": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 2 Mitteilungen 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Fahrgemeinschaft 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎯 Vorschläge 🚗 Fahrten 🧐 Nicht optimiert ⚠ Probleme (1) 📊 Statistik TAG Fr., 25.09.2026 📅 🎯 VORSCHLÄGE (0) BAUSTELLE VT2609-B01 Frank"
+            }
+          },
+          "grund": "l'analyse pour VT2609-B01 Frankfurt (3 👷) ne rend aucun Vorschlag le 25.09 : 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

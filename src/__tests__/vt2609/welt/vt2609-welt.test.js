@@ -13,7 +13,7 @@
 //   · §4 T : B05 et B07 unvollständig avant leurs Rechnungen, jamais un
 //     déficit artificiel ; puis complètes ;
 //   · §5 K/M/N/O/P/Q : Material, Fuhrpark, Kraftstoff (32 Anfragen, 8 690 de
-//     Vorschüsse, 8 400 de Belege, 180 remboursés, 110 au Lohn), Unterkunft,
+//     Vorschüsse, 8 400 de Belege, 290 d'écarts au Lohn), Unterkunft,
 //     Verwaltung, Statistiker — chacun par la porte de son domaine.
 //
 //  À BLANC : MEM, démo locale, aucun réseau. Le temps est PILOTÉ.
@@ -180,13 +180,18 @@ describe("§AJ · Lohn = Statistik au centime, par chantier et par homme", () =>
     for (const m of DATENSATZ.mitarbeiter) for (const [, z] of Object.entries(m.zellen))
       expect(E2(T[`${m.id}|${baustelleName(z.baustelle)}`]), `${m.testRolle} → ${z.baustelle}`).toBe(z.ziel);
   });
-  it("les Abzüge : cinq Vorschüsse retenus en octobre (n°115), trois Kraftstoff-Abzüge en septembre (110 €)", async () => {
+  it("les Abzüge : cinq Vorschüsse retenus en octobre (n°115), cinq Kraftstoff-Abzüge en septembre (260 €) et un en octobre (30 €)", async () => {
     const v = (await sonstigeAntraegeRepository.uebersicht()).antraege.filter((a) => a.typ === "vorschuss");
     expect(v).toHaveLength(5);
     expect(v.every((a) => a.status === "abgezogen")).toBe(true);
+    // Décision n°7 (05.09) : les six écarts de Beleg passent par la paie ; le mois est celui du jour
+    // où le Kraftstoff propose la retenue (Beleg + 3 jours) — nr 18 (M02, 28.09) tombe en octobre.
     const kraft = (await kraftstoffRepository.lohnabzuege("2026-09") || []).filter((l) => l.status === "bestaetigt");
-    expect(kraft).toHaveLength(3);
-    expect(E2(kraft.reduce((s, l) => s + l.betrag, 0))).toBe(110);
+    expect(kraft).toHaveLength(5);
+    expect(E2(kraft.reduce((s, l) => s + l.betrag, 0))).toBe(260);
+    const kraftOkt = (await kraftstoffRepository.lohnabzuege("2026-10") || []).filter((l) => l.status === "bestaetigt");
+    expect(kraftOkt).toHaveLength(1);
+    expect(E2(kraftOkt.reduce((s, l) => s + l.betrag, 0))).toBe(30);
     for (const m of DATENSATZ.mitarbeiter) for (const monat of MONATE) {
       const A = W.monat[monat].rows.find((x) => x.maId === m.id);
       const erwartet = E2((m.abzuege || []).filter((x) => x.monat === monat).reduce((s, x) => s + x.betrag, 0));
@@ -251,7 +256,7 @@ describe("§4 F, §5 H/I/J · Erlös 189 300 · Kosten 130 830 par sept sources 
     expect(E2((W.rent.summe.gewinn / W.rent.summe.erloes) * 100)).toBe(30.89);
     expect(W.rent.summe.defizitaer).toBe(1);
   });
-  it("Kraftstoff (§5 N) : 32 Anfragen — 27 libérées et prouvées par Beleg, 4 refusées ; 8 690 € libérés, 8 400 € acceptés, 180 € remboursés, 110 € au Lohn", async () => {
+  it("Kraftstoff (§5 N) : 32 Anfragen — 27 libérées et prouvées par Beleg, 4 refusées ; 8 690 € libérés, 8 400 € acceptés, 290 € d'écarts au Lohn (décision n°7 : jamais de Rückzahlung pour un écart de Beleg)", async () => {
     const fr = await sGet("state:fuelreq", {});
     const anfragen = fr.anfragen || [];
     expect(anfragen).toHaveLength(31);
@@ -261,9 +266,12 @@ describe("§4 F, §5 H/I/J · Erlös 189 300 · Kosten 130 830 par sept sources 
     const belege = (fr.belege || []).filter((b) => !b.geloescht);
     expect(belege).toHaveLength(27);
     expect(E2(belege.reduce((s, b) => s + (+b.belegBetrag || 0), 0))).toBe(8400);
-    const rz = (fr.rueckzahlungen || []).filter((r) => r.status === "erledigt");
-    expect(rz).toHaveLength(3);
-    expect(E2(rz.reduce((s, r) => s + r.betrag, 0))).toBe(180);
+    // Décision n°7 de Wilfrid (05.09) : un écart de Beleg vit au Kraftstoff-Konto et se règle par la
+    // paie ; aucune Rückzahlung écrite (réservée aux Schichten storniert/Ausfall). Six écarts, 290 €.
+    expect((fr.rueckzahlungen || []).filter((r) => r.status === "erledigt")).toHaveLength(0);
+    const abz = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
+    expect(abz).toHaveLength(6);
+    expect(E2(abz.reduce((s, l) => s + l.betrag, 0))).toBe(290);
   });
   it("Material (§5 K) : 24 sorties, six retours intacts, deux Schaden, deux Verlust — 5 950 € et les huit articles du cahier", async () => {
     const mat = await sGet("state:material", {});

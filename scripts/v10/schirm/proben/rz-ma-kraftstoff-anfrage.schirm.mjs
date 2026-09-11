@@ -153,13 +153,20 @@ export const probe = {
         // ---- ① Schicht : la carte doit exister ET être confirmée (Bloc 17).
         // Une Schicht non confirmée porte toujours le chip ⛔ (kf-chip rot),
         // quelle que soit la langue du compte.
-        const schichtEtat = await page.evaluate((cible) => {
+        // 11.09.2026 — LA SCHICHT DU JOUR D'ABORD. L'écran offre les Schichten des trois
+        // dernières semaines et toutes les prochaines ; prendre « la première du chantier »
+        // rattachait l'Anfrage du 02.10 à la Schicht du 24.09. On vise la carte qui porte
+        // le chantier ET la date du geste (dd.mm.yy ou dd/mm/yy selon la langue de
+        // l'homme), et seulement à défaut la première du chantier.
+        const tagLabels = (() => { const [y, m, d] = String(g.tag || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; })();
+        const schichtEtat = await page.evaluate(({ cible, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const cartes = [...document.querySelectorAll(".kfs-schicht")];
-          const carte = cartes.find((c) => n(c.innerText).includes(cible));
+          const duJour = cartes.find((c) => n(c.innerText).includes(cible) && tagLabels.some((t) => n(c.innerText).includes(t)));
+          const carte = duJour || cartes.find((c) => n(c.innerText).includes(cible));
           if (!carte) return { trouve: false, cartes: cartes.map((c) => n(c.innerText).slice(0, 80)) };
-          return { trouve: true, bestaetigt: !carte.innerText.includes("⛔"), texte: n(carte.innerText).slice(0, 120) };
-        }, bName);
+          return { trouve: true, duJour: !!duJour, bestaetigt: !carte.innerText.includes("⛔"), texte: n(carte.innerText).slice(0, 120) };
+        }, { cible: bName, tagLabels });
         o.mesure(`geste:${g.id}:schicht_etat`, schichtEtat);
         if (!schichtEtat.trouve) {
           gesteErgebnis(o, g, "BLOCKED", { cartes: schichtEtat.cartes }, `aucune Schicht « ${bName} » dans l'étape ① — elle n'existe pas encore à l'écran (famille schicht, rz-el-schicht)`);
@@ -169,12 +176,14 @@ export const probe = {
           gesteErgebnis(o, g, "BLOCKED", schichtEtat, `la Schicht « ${bName} » existe mais n'est PAS confirmée (Bloc 17, chip ⛔) — geste de la famille ma-tag (rz-ma-schicht), préalable à celui-ci`);
           continue;
         }
-        const choisie = await page.evaluate((cible) => {
+        const choisie = await page.evaluate(({ cible, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const c = [...document.querySelectorAll(".kfs-schicht")].find((x) => n(x.innerText).includes(cible));
+          const cartes = [...document.querySelectorAll(".kfs-schicht")];
+          const c = cartes.find((x) => n(x.innerText).includes(cible) && tagLabels.some((t) => n(x.innerText).includes(t)))
+            || cartes.find((x) => n(x.innerText).includes(cible));
           if (!c) return false;
           c.scrollIntoView({ block: "center" }); c.click(); return true;
-        }, bName);
+        }, { cible: bName, tagLabels });
         if (!choisie) { gesteErgebnis(o, g, "FAIL", schichtEtat, "la carte Schicht trouvée n'a pas pu être cliquée"); continue; }
         await warten(500);
         const e1 = await errbox(page);

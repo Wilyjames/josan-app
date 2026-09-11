@@ -1,0 +1,52 @@
+{
+  "joue_le": "2026-09-11T02:11:11.238Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-verif-lohn",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-01T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-verif-lohn",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "session ok"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn atteint"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 19
+        },
+        "tabs": [
+          "Lohn-Monat",
+          "Mitarbeiter-Verlauf",
+          "Nachweis",
+          "Büro",
+          "Abzüge",
+          "Klärung",
+          "Konditionen"
+        ],
+        "monat_texte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 19 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-10 ⚠ 23 schwere Punkte offen Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 48224,44 € Brutto gesamt 519.31 h Stunden 0 Null-Euro-Schicht −1300,00 € Vorschüsse offen 46924,44 € voraussichtliche Auszahlung +3517,30 € gegenüber Vormonat (7.87 %) 👤 M01 Jonas Weber 2 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden › prüfen Vorschuss 300,00 € genehmigt, aber nicht abgezogen › 👤 M02 Emre Kaya 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 4 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden › 👤 M03 Camille Perrin 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 3 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden › 👤 M04 Oliver Grant 3 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden › prüfen 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › prüfen Vorschuss 200,00 € genehmigt, aber nicht abgezogen › 👤 M05 Lukas Brandt 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden › 👤 M06 Andrei Popescu 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 4 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden › 👤 M07 Kamil Nowak 2 Punkt(e) Wie kommt der Be",
+        "klaerung_texte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 19 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen ⚖ LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET Der Fall trägt sein Gespräch: Frage an die Einsatzleitung, Antwort, Entscheidung — dann für den Lohn freigeben. Oktober 2026 September 2026 auch freigegebene und verworfene zeigen Kandidaten aus dem Plan (19) M05 Lukas Brandt · 2026-10-05 · VT2609-B07 Kaiserslautern — Schicht nicht bestätigt — zählt noch nicht Fall anlegen M01 Jonas Weber · 2026-10-06 · VT2609-B01 Frankfurt — Schicht nicht bestätigt — zählt noch nicht Fall anlegen M07 Kamil Nowak · 2026-10-06 · VT2609-B07 Kaiserslautern — Schicht nicht bestätigt — zählt noch nicht Fall anlegen M09 Mehmet Yıldız · 2026-10-06 · VT2609-B04 Saarbrücken — Schicht nicht bestätigt — zählt noch nicht Fall anlegen M10 Tobias Reim · 2026-10-06 · VT2609-B03 Karlsruhe — Schicht nicht bestätigt — zählt noch nicht Fall anlegen M01 Jonas Weber · 2026-10-07 · VT2609-B05 Darmstadt — Schicht nicht bestätigt — zählt noch nicht Fal"
+      },
+      "console_erreurs": []
+    }
+  ]
+}

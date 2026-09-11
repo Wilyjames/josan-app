@@ -10,17 +10,49 @@
 //  amener le plan sur la SEMAINE du geste, et relire ce que l'écran rend
 //  vraiment. Deux copies de ces gestes dériveraient au premier correctif.
 //
+//  CE QU'EST UN KASTEN, ET POURQUOI CELA COMMANDE TOUT LE RESTE.
+//
+//  Un Kasten EST une Schicht, et son ÉQUIPE est la liste de ses lignes :
+//  `week.blocks[bi]` porte `pers[]` (les hommes) et `days[7]` (les jours),
+//  et une ligne d'équipe est la cellule `pers[pi].perDay[d]` — une par homme
+//  et par jour. Plusieurs hommes sur le même chantier, le même jour, aux
+//  mêmes heures sont donc PLUSIEURS LIGNES D'UN SEUL Kasten, jamais plusieurs
+//  Kästen d'un seul homme. Tout ce qui dérive d'une équipe le lit ainsi : le
+//  chat de Schicht regroupe par (bloc, jour), la liste des collègues et les
+//  Fahrgemeinschaften aussi.
+//
+//  L'IDENTITÉ d'un Kasten est le triplet (Baustelle, jour, heures). Les
+//  heures vivent sur le JOUR du Kasten (`days[d].uhrzeit`, l.5807), pas sur
+//  la personne : deux hommes du même chantier le même jour à des heures
+//  différentes — 06:00-18:12 et 06:00-17:52, le sol du monde les fabrique
+//  avec son `delta` — ne peuvent pas partager un Kasten sans que l'un des
+//  deux perde ses minutes, donc son argent. Deux Kästen, alors, et c'est
+//  juste.
+//
 //  CE QUI EST LU DANS LE CODE, JAMAIS DEVINÉ (src/legacy/App.jsx) :
 //   · la mosaïque : `.wm-grid > .wm-col` (7 colonnes, lundi = 0), chaque
 //     colonne porte ses `.wm-card` (l.3580-3607) et ses tuiles de création
-//     `button.wm-slot` (l.3631) ou `button.wm-add` (l.3635) ;
+//     `button.wm-slot` (l.3631) ou `button.wm-add` (l.3635) ; une carte = un
+//     (bloc, jour), son titre `.wm-name`, son heure `.wm-meta b`, son équipe
+//     `.wm-crow` (une par ligne d'équipe du jour) ;
 //   · le Kasten ouvert : `#k2-detail` > `.bcard.k2` d'id `kasten-<wi>-<bi>`
-//     (l.5560), son nom `input.k2-name` (l.5564), l'heure du jour
-//     `input.k2-in.t` (l.5807), le client `input[list=k2-kunden]` (l.5813),
-//     la table d'équipe `table.k2-team` (l.6207) et son bouton
-//     `button.btn-addp` (l.6344), le statut `select.k2-in.st-sel` (l.6424) ;
+//     (l.5560), son nom `input.k2-name` (l.5564) — qui appartient au KASTEN,
+//     pas au jour — puis UNE SECTION `.k2-day` PAR JOUR ALLUMÉ (l.5665),
+//     portant chacune son heure `input.k2-in.t` (l.5807), son client
+//     `input[list=k2-kunden]` (l.5813), sa table d'équipe
+//     `table.k2-team:not(.k2-mat)` (l.6207 ; le MATÉRIEL porte la même classe
+//     `k2-team`, l.6398), son bouton `button.btn-addp` (l.6344, dans
+//     `.k2-teamwrap`) et son statut `select.k2-in.st-sel` (l.6424) ;
 //   · le sélecteur de semaine : `.wp select` (l.1934), la création d'une
 //     semaine `.addweek input[type=date]` + son bouton (l.6485).
+//
+//  LE « × » D'UNE CARTE N'EST PAS UN EFFACEMENT DE SCHICHT quand c'est la
+//  DERNIÈRE du Kasten : `delSchicht` (l.4575) passe alors la main à `delB`
+//  (l.4709), la cascade qui supprime la BAUSTELLE dans toute l'application
+//  (tous les Kästen de toutes les semaines, le matériel, les LN, les
+//  fichiers). La carte le dit elle-même par sa classe (`wm-del kaskade`).
+//  Aucune recette ne clique ce « × » : pour défaire un essai, on vide les
+//  lignes (`button.edp-del`, `delP`) puis le titre et les champs du jour.
 //
 //  AUCUN `eval` DANS LA PAGE : une application servie avec une politique de
 //  contenu stricte le refuserait sans un mot, et la recette rendrait « champ
@@ -314,24 +346,66 @@ export const kastenAnlegen = (page, d) => page.evaluate((d) => {
   return { ok: true, wie: slot ? "tuile ＋ Baustelle" : "bouton + Schicht" };
 }, d);
 
-/** Ce que le Kasten OUVERT rend. `zeilen` = la table d'équipe du jour actif. */
-export const kastenLesen = (page) => page.evaluate(() => {
+// ------------------------------------------------------------
+//  LE JOUR DANS LE KASTEN. Un Kasten n'est pas un jour : App.jsx l.5665
+//  (`b.days.map`) rend UNE section `.k2-day` par jour ALLUMÉ du Kasten, et
+//  saute les autres. Chaque section porte SON heure (`input.k2-in.t`), SA
+//  table d'équipe, SON bouton « + Mitarbeiter » et SON statut
+//  (`select.k2-in.st-sel`, dans `.k2-foot` de la section, l.6424). Lire « le
+//  premier » de chaque suffit tant qu'un Kasten ne porte qu'un jour ; dès
+//  qu'il en porte deux, c'est le mauvais jour qu'on écrit.
+//
+//  L'ordre des sections est celui des jours allumés, et les puces
+//  `.k2-days .daychip` (l.5661) portent exactement la même information,
+//  dans le même ordre, par une CLASSE (`on`) : rien à traduire, rien à
+//  deviner. On compte donc les puces allumées avant le jour cherché.
+// ------------------------------------------------------------
+export const tagAbschnitt = (page, d) => page.evaluate((d) => {
+  const w = document.querySelector("#k2-detail");
+  if (!w) return { ok: false, grund: "aucun Kasten ouvert (#k2-detail absent)" };
+  const chips = [...w.querySelectorAll(".k2-days .daychip")];
+  if (chips.length !== 7) return { ok: false, grund: `le Kasten rend ${chips.length} puce(s) de jour au lieu de sept` };
+  if (!chips[d].classList.contains("on")) return { ok: false, grund: "le jour du geste n'est pas allumé dans ce Kasten" };
+  let n = 0;
+  for (let i = 0; i < d; i++) if (chips[i].classList.contains("on")) n++;
+  const abschnitte = [...w.querySelectorAll(".k2-day")];
+  if (!abschnitte[n]) return { ok: false, grund: `le Kasten rend ${abschnitte.length} section(s) de jour, pas ${n + 1}` };
+  return { ok: true, index: n, abschnitte: abschnitte.length, tageAn: chips.map((c, i) => (c.classList.contains("on") ? i : -1)).filter((x) => x >= 0) };
+}, d);
+
+/** Ce que le Kasten OUVERT rend. `abschnitt` est l'index de la section de jour
+ *  (celui que rend `tagAbschnitt`) : le titre reste celui du KASTEN, tout le
+ *  reste — heure, client, A-Nr, statut, lignes d'équipe — se lit dans CE jour.
+ *  Sans `abschnitt`, la lecture est celle d'avant : le premier de chaque champ.
+ *
+ *  `table.k2-team:not(.k2-mat)` : la table du MATÉRIEL porte la même classe
+ *  `k2-team` (App.jsx l.6398, `table.k2-team.k2-mat`). Sans l'exclure, une
+ *  Schicht qui porte du matériel rendait des « lignes d'équipe » qui sont des
+ *  positions de matériel — et la dernière ligne, celle qu'on écrit, n'était
+ *  plus celle d'un homme. */
+export const kastenLesen = (page, abschnitt = null) => page.evaluate((abschnitt) => {
   const k = document.querySelector("#k2-detail .bcard.k2") || document.querySelector("#k2-detail");
   if (!k) return { offen: false };
-  const v = (sel) => { const e = k.querySelector(sel); return e ? e.value : null; };
+  const tage = [...k.querySelectorAll(".k2-day")];
+  const w = abschnitt == null ? k : tage[abschnitt];
   const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const kunde = [...k.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden");
-  const anr = [...k.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
+  const titel = (() => { const e = k.querySelector("input.k2-name"); return e ? e.value : null; })();
+  const tageAn = [...k.querySelectorAll(".k2-days .daychip.on")].map((b) => t(b));
+  if (!w) return { offen: true, id: k.id || "", titel, tageAn, zeilen: [], fehlt: `la section de jour n° ${abschnitt} manque (le Kasten en rend ${tage.length})` };
+  const v = (sel) => { const e = w.querySelector(sel); return e ? e.value : null; };
+  const kunde = [...w.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden");
+  const anr = [...w.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
   return {
     offen: true,
     id: k.id || "",
-    titel: v("input.k2-name"),
+    abschnitt,
+    titel,
     uhrzeit: v("input.k2-in.t"),
     kunde: kunde ? kunde.value : null,
     anr: anr ? anr.value : null,
     status: v("select.k2-in.st-sel"),
-    tageAn: [...k.querySelectorAll(".k2-days .daychip.on")].map((b) => t(b)),
-    zeilen: [...k.querySelectorAll("table.k2-team tbody tr")].map((tr) => {
+    tageAn,
+    zeilen: [...w.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")].map((tr) => {
       const sel = tr.querySelector("select.k2-in.cell");
       const inp = [...tr.querySelectorAll("input.k2-in.cell")];
       return {
@@ -342,7 +416,7 @@ export const kastenLesen = (page) => page.evaluate(() => {
       };
     }),
   };
-});
+}, abschnitt);
 
 /** Referme le détail du Kasten (« ✕ Zuklappen », App.jsx l.5630). */
 export const kastenSchliessen = (page) => klickSelektor(page, "#k2-detail button.k2-close");

@@ -1,0 +1,38 @@
+{
+  "joue_le": "2026-09-11T01:20:55.212Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-verif-nr1",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-26T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-verif-nr1",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session ok"
+        },
+        {
+          "ok": true,
+          "phrase": "kraftstoff atteint"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "m03_b01_cartes": [
+          "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 28.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 24.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾"
+        ],
+        "a_moins50": true,
+        "a_moins50_contexte": "(0) ▾ € MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG (15) M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen M13 Piotr Zieliński -50,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abz"
+      },
+      "console_erreurs": []
+    }
+  ]
+}

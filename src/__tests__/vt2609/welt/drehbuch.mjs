@@ -64,7 +64,7 @@ const LEBENDIG = {
   ],
   "2026-09-26": [
     ["mitarbeiter", "Troisième Krankmeldung sans AU (M11) ; Chat groupe et privé, pièce jointe, édition < 30 min, suppression < 30 min"],
-    ["kraftstoff", "Beleg inférieur → dette (nr 1) ; Rückzahlung demandée (nr 6)"],
+    ["kraftstoff", "Beleg inférieur → dette au Kraftstoff-Konto (nr 1, nr 6) ; la retenue se propose au Lohn (décision n°7 : jamais de Rückzahlung pour un écart de Beleg)"],
     ["material", "Rückgaben, Teilrückgabe, refus/photo, Vorschlag rueckgabe_faellig"],
   ],
   "2026-09-27": [

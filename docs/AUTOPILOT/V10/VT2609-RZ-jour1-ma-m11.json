@@ -1,0 +1,68 @@
+{
+  "joue_le": "2026-09-10T20:11:44.343Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-kraftstoff-anfrage",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "j1|m11|0 · Kraftstoff-Anfrage nr 9 pour M11, VT2609-B03 Karlsruhe, 300 € : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:j1|m11|0:schicht_etat": {
+          "trouve": true,
+          "bestaetigt": true,
+          "texte": "24/09/26 THURSDAY VT2609-B03 Karlsruhe 06:00-18:00 · 175 SA W"
+        },
+        "geste:j1|m11|0:adresses": {
+          "avant": [
+            "",
+            "Bahnhofplatz 1a, 76137 Karlsruhe"
+          ],
+          "start_pose": "Bahnhofstraße 1, 76137 Karlsruhe",
+          "ziel_pose": "Bahnhofstraße 1, 76137 Karlsruhe"
+        },
+        "geste:j1|m11|0:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "KA-VT 2603 · Pritsche Karlsruhe 8,2 l/100 km · ⭐ Assigned to you ✓"
+        },
+        "geste:j1|m11|0:recap": "M11 Sarah Collins Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 4 MS Plan Hours Chat Equipment 1 Requests Profile ‹ Back to requests ⛽ My requests + New request ✓ SHIFT ✓ START ✓ DETOURS ✓ VEHICLE 5 SEND Check everything & send 🛠 SHIFT VT2609-B03 Karlsruhe · Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … and back 🚗 VEHICLE Car · KA-VT 2603 · 8,2 l/100 km 📏 KM ≈ 0 km ESTIMATED AMOUNT 0,00 € 💡 Proposal — will be checked by dispatch 📎 Attach document (optional) ⛽ Send request ‹ Back ⚠ STAGING · TEST",
+        "geste:j1|m11|0:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B03 Karlsruhe SUBMITTED 06:00 Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:j1|m11|0": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M11 Sarah Collins · Baustelle=VT2609-B03 Karlsruhe · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 300,
+            "nr_monde": 9,
+            "fall": "exact",
+            "carte": "🛠 VT2609-B03 Karlsruhe SUBMITTED 06:00 Thursday 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

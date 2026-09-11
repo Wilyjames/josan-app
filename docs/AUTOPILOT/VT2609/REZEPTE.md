@@ -121,6 +121,14 @@ Les agents ont posé des questions que seule la conduite de la campagne peut tra
 8. **Les heures d'une Sicherheitsunterweisung.** Le cahier nomme chaque UP par ses heures (« 8 h », quinze fois). L'application, elle, modélise une Schulung comme une PÉRIODE, et le Nachweis compte les jours d'UP à partir de cette période, jamais d'un nombre d'heures saisi. Décision : ce n'est pas un défaut, et rien ne se change dans l'application pendant la campagne. La recette enregistre la période et n'écrit plus les heures dans le champ libre, qui n'est pas fait pour porter un nombre. L'oracle compte des jours d'UP, et il ferme.
 9. **La Sicherheitsunterweisung se pose côté Verwaltung.** L'écran du Mitarbeiter n'offre aucune porte pour la déposer, vérifié au code et à l'écran. La recette du Mitarbeiter rend donc BLOCKED pour ce type, en le nommant, sans tenter un geste qui n'existe pas.
 
+11. **Un écart de Beleg n'est jamais une Rückzahlung.** Décision n°7 de Wilfrid (05.09), relue dans kraftstoff/logic.js : l'écart vit au Kraftstoff-Konto de l'homme et se règle par la paie (le Kraftstoff propose, le Lohn confirme). Une Rückzahlung écrite n'existe que pour une Schicht storniert ou Ausfall, ou un homme retiré du plan. Le cahier disait « 180 remboursés » pour trois écarts de Beleg (nr 6, 14, 18) : le sol fait foi (7.10), le monde porte désormais six Lohnabzüge, 290 €, et la sonde relit la section BELEGDIFFERENZEN.
+
+12. **Le clic vise la feuille, jamais l'emballage.** Le helper `klick()` ne garde que les candidats qui n'en contiennent aucun autre, et écarte les boutons désactivés. Sept rattachements de Rechnung étaient morts sur un `div` parent au même texte que son bouton, sans toast ni écriture ; on cherchait le défaut dans le magasin. Dès qu'un geste « ne fait rien » en silence, on mesure OÙ tombe le clic (`window.__diagKlick`) avant d'accuser une porte.
+
+13. **« Déjà traitée » se prouve en comptant.** Un homme peut avoir deux Anfragen sur le même chantier au même montant. Une recette ne dit « déjà traitée » que si l'écran porte au moins autant de cartes que le monde en attend pour cet homme, ce chantier et ce jour ; sinon elle rend BLOCKED, l'Anfrage du geste n'est pas là.
+
+14. **L'écran attend la journalisation avant de rendre la main.** Une décision Kraftstoff écrit sa clé, puis state:eventlog, puis l'archive (1,2 Mo sur le staging) ; la carte ne se referme qu'après. Les recettes attendent le fait jusqu'à 45 s et mesurent la durée (`dauer_s`) ; à défaut elles rechargent et relisent, et notent le rafraîchissement manqué comme mesure, jamais comme vert fabriqué.
+
 ## 8. Les gestes libres, et comment on les inscrit
 
 Quatre-vingt-six gestes du Drehbuch n'ont pas de recette : le cahier les décrit en prose, souvent parce qu'ils enchaînent plusieurs écrans ou qu'ils n'arrivent qu'une fois. Ils se jouent à la main, sous le profil du Drehbuch, avec l'horloge du jour, et ils s'inscrivent au même registre que les autres.

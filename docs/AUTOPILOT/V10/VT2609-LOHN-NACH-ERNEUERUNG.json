@@ -1,0 +1,851 @@
+{
+  "joue_le": "2026-09-11T01:17:52.926Z",
+  "rapport": "VT2609-LOHN-NACH-ERNEUERUNG.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre vt2609-lohn-monat-oracle",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt2609-lohn-monat-oracle",
+      "origine": "VT2609 · orakel.json (bruttoJeMitarbeiter, abzuege, auszahlung) — cahier §2/§3 module Lohn",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur September 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : Brutto = 3743,52 € (oracle) — lu 3743,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : Auszahlung = 3743,52 € (oracle) — lu 3743,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : Brutto = 3300,20 € (oracle) — lu 3300,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : Auszahlung = 3300,20 € (oracle) — lu 3300,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Brutto = 3460,72 € (oracle) — lu 3460,72 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Auszahlung = 3410,72 € (oracle) — lu 3410,72 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Abzüge = 50,00 € (oracle) — lu −50,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : Brutto = 4104,30 € (oracle) — lu 4104,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : Auszahlung = 4104,30 € (oracle) — lu 4104,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Brutto = 3581,70 € (oracle) — lu 3581,70 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Auszahlung = 3556,70 € (oracle) — lu 3581,70 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Abzüge = 25,00 € (oracle) — lu –"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : Brutto = 3202,24 € (oracle) — lu 3202,24 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : Auszahlung = 3202,24 € (oracle) — lu 3202,24 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : Brutto = 3895,10 € (oracle) — lu 3895,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : Auszahlung = 3895,10 € (oracle) — lu 3895,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : Brutto = 3367,00 € (oracle) — lu 3367,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : Auszahlung = 3367,00 € (oracle) — lu 3367,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : Brutto = 3322,70 € (oracle) — lu 3322,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : Auszahlung = 3322,70 € (oracle) — lu 3322,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : Brutto = 3251,52 € (oracle) — lu 3251,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : Auszahlung = 3251,52 € (oracle) — lu 3251,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Brutto = 3863,60 € (oracle) — lu 3863,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Auszahlung = 3828,60 € (oracle) — lu 3828,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Abzüge = 35,00 € (oracle) — lu −35,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : Brutto = 2784,68 € (oracle) — lu 2784,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : Auszahlung = 2784,68 € (oracle) — lu 2784,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : Brutto = 3118,80 € (oracle) — lu 3118,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : Auszahlung = 3118,80 € (oracle) — lu 3118,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : Brutto = 4390,70 € (oracle) — lu 4390,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : Auszahlung = 4390,70 € (oracle) — lu 4390,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : Brutto = 2961,96 € (oracle) — lu 2961,96 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : Auszahlung = 2961,96 € (oracle) — lu 2961,96 €"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur Oktober 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M01 Jonas Weber · 2026-10 : Brutto = 3937,28 € (oracle) — lu 3163,20 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M01 Jonas Weber · 2026-10 : Auszahlung = 3637,28 € (oracle) — lu 3163,20 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M01 Jonas Weber · 2026-10 : Abzüge = 300,00 € (oracle) — lu –"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M02 Emre Kaya · 2026-10 : Brutto = 4023,00 € (oracle) — lu 3687,60 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M02 Emre Kaya · 2026-10 : Auszahlung = 4023,00 € (oracle) — lu 3687,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M03 Camille Perrin · 2026-10 : Brutto = 3733,68 € (oracle) — lu 3335,10 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M03 Camille Perrin · 2026-10 : Auszahlung = 3733,68 € (oracle) — lu 3335,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M04 Oliver Grant · 2026-10 : Brutto = 3534,10 € (oracle) — lu 3182,10 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M04 Oliver Grant · 2026-10 : Auszahlung = 3334,10 € (oracle) — lu 3182,10 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M04 Oliver Grant · 2026-10 : Abzüge = 200,00 € (oracle) — lu –"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M05 Lukas Brandt · 2026-10 : Brutto = 3541,50 € (oracle) — lu 3042,30 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M05 Lukas Brandt · 2026-10 : Auszahlung = 3541,50 € (oracle) — lu 3042,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M06 Andrei Popescu · 2026-10 : Brutto = 3763,36 € (oracle) — lu 3479,20 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M06 Andrei Popescu · 2026-10 : Auszahlung = 3763,36 € (oracle) — lu 3479,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Brutto = 4143,30 € (oracle) — lu 3343,50 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Auszahlung = 3893,30 € (oracle) — lu 3343,50 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Abzüge = 250,00 € (oracle) — lu –"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M08 Léa Martin · 2026-10 : Brutto = 3827,40 € (oracle) — lu 3468,60 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M08 Léa Martin · 2026-10 : Auszahlung = 3827,40 € (oracle) — lu 3468,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : Brutto = 3542,90 € (oracle) — lu 2832,30 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : Auszahlung = 3542,90 € (oracle) — lu 2832,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M10 Tobias Reim · 2026-10 : Brutto = 3958,08 € (oracle) — lu 3208,80 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M10 Tobias Reim · 2026-10 : Auszahlung = 3958,08 € (oracle) — lu 3208,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M11 Sarah Collins · 2026-10 : Brutto = 4103,60 € (oracle) — lu 3799,40 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M11 Sarah Collins · 2026-10 : Auszahlung = 4103,60 € (oracle) — lu 3799,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Brutto = 3806,52 € (oracle) — lu 3388,20 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Auszahlung = 3656,52 € (oracle) — lu 3388,20 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Abzüge = 150,00 € (oracle) — lu –"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : Brutto = 3460,40 € (oracle) — lu 2052,00 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : Auszahlung = 3460,40 € (oracle) — lu 2052,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": false,
+          "phrase": "M14 Stefan Huber · 2026-10 : Brutto = 4249,30 € (oracle) — lu 3867,30 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M14 Stefan Huber · 2026-10 : Auszahlung = 3849,30 € (oracle) — lu 3867,30 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M14 Stefan Huber · 2026-10 : Abzüge = 400,00 € (oracle) — lu –"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : Brutto = 2374,84 € (oracle) — lu 2374,84 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : Auszahlung = 2374,84 € (oracle) — lu 2374,84 €"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "monat_2026-09": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 15,
+          "visites": [
+            "Oktober 2026",
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 750
+        },
+        "ligne_2026-09_m01": [
+          "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €",
+          "6",
+          "60:58",
+          "3066,12 €",
+          "283,80 €",
+          "3743,52 €",
+          "–",
+          "3743,52 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m02": [
+          "M02 Emre Kaya🤒 1 KRANK🎓 1 UPABW. BEZ. 748,80 €",
+          "5",
+          "47:31",
+          "2280,80 €",
+          "270,60 €",
+          "3300,20 €",
+          "–",
+          "3300,20 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m03": [
+          "M03 Camille Perrin🎓 1 UPABW. BEZ. 364,80 €",
+          "6",
+          "60:22",
+          "2838,52 €",
+          "257,40 €",
+          "3460,72 €",
+          "−50,00 €",
+          "3410,72 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m04": [
+          "M04 Oliver Grant",
+          "7",
+          "71:29",
+          "3807,30 €",
+          "297,00 €",
+          "4104,30 €",
+          "–",
+          "4104,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m05": [
+          "M05 Lukas Brandt🤒 1 KRANKABW. BEZ. 374,40 €",
+          "6",
+          "60:46",
+          "2936,70 €",
+          "270,60 €",
+          "3581,70 €",
+          "–",
+          "3581,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m06": [
+          "M06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 710,40 €",
+          "5",
+          "49:29",
+          "2241,04 €",
+          "250,80 €",
+          "3202,24 €",
+          "–",
+          "3202,24 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m07": [
+          "M07 Kamil Nowak🤒 1 KRANKABW. BEZ. 412,80 €",
+          "6",
+          "60:20",
+          "3185,30 €",
+          "297,00 €",
+          "3895,10 €",
+          "–",
+          "3895,10 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m08": [
+          "M08 Léa Martin🤒 1 KRANKABW. BEZ. 364,80 €",
+          "6",
+          "58:17",
+          "2744,80 €",
+          "257,40 €",
+          "3367,00 €",
+          "–",
+          "3367,00 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m09": [
+          "M09 Mehmet Yıldız🤒 1 KRANKABW. BEZ. 355,20 €",
+          "6",
+          "57:10",
+          "2631,20 €",
+          "336,30 €",
+          "3322,70 €",
+          "–",
+          "3322,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m10": [
+          "M10 Tobias Reim🤒 1 KRANKABW. BEZ. 403,20 €",
+          "6",
+          "49:42",
+          "2564,52 €",
+          "283,80 €",
+          "3251,52 €",
+          "–",
+          "3251,52 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m11": [
+          "M11 Sarah Collins🤒 1 KRANK🎓 1 UPABW. BEZ. 844,80 €",
+          "6",
+          "49:40",
+          "2715,20 €",
+          "303,60 €",
+          "3863,60 €",
+          "−35,00 €",
+          "3828,60 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m12": [
+          "M12 Ioana Dumitru🤒 1 KRANK🎓 1 UPABW. BEZ. 345,60 €",
+          "5",
+          "49:32",
+          "2188,28 €",
+          "250,80 €",
+          "2784,68 €",
+          "–",
+          "2784,68 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m13": [
+          "M13 Piotr Zieliński🎓 1 UPABW. BEZ. 326,40 €",
+          "6",
+          "60:40",
+          "2561,40 €",
+          "231,00 €",
+          "3118,80 €",
+          "–",
+          "3118,80 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m14": [
+          "M14 Stefan Huber🤒 1 KRANK🎓 1 UPABW. BEZ. 960,00 €",
+          "5",
+          "50:15",
+          "3087,50 €",
+          "343,20 €",
+          "4390,70 €",
+          "–",
+          "4390,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m15": [
+          "M15 Burak Şahin🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1036,80 €",
+          "4",
+          "38:18",
+          "1680,96 €",
+          "244,20 €",
+          "2961,96 €",
+          "–",
+          "2961,96 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "monat_2026-10": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 745
+        },
+        "ligne_2026-10_m01": [
+          "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
+          "3",
+          "27:30",
+          "1399,20 €",
+          "976,80 €",
+          "3163,20 €",
+          "–",
+          "3163,20 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m02": [
+          "M02 Emre Kaya🏖 1 URLAUBABW. BEZ. 374,40 €",
+          "5",
+          "49:30",
+          "2382,60 €",
+          "930,60 €",
+          "3687,60 €",
+          "–",
+          "3687,60 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m03": [
+          "M03 Camille Perrin🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 729,60 €",
+          "4",
+          "35:00",
+          "1629,00 €",
+          "976,50 €",
+          "3335,10 €",
+          "–",
+          "3335,10 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m04": [
+          "M04 Oliver Grant🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1238,40 €",
+          "3",
+          "20:30",
+          "1095,60 €",
+          "848,10 €",
+          "3182,10 €",
+          "–",
+          "3182,10 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m05": [
+          "M05 Lukas Brandt🏖 1 URLAUB🎓 1 UPABW. BEZ. 748,80 €",
+          "3",
+          "27:30",
+          "1346,40 €",
+          "947,10 €",
+          "3042,30 €",
+          "–",
+          "3042,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m06": [
+          "M06 Andrei Popescu🏖 1 URLAUBABW. BEZ. 355,20 €",
+          "5",
+          "49:30",
+          "2246,20 €",
+          "877,80 €",
+          "3479,20 €",
+          "–",
+          "3479,20 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m07": [
+          "M07 Kamil Nowak🏖 1 URLAUB🎓 1 UPABW. BEZ. 825,60 €",
+          "3",
+          "27:30",
+          "1478,40 €",
+          "1039,50 €",
+          "3343,50 €",
+          "–",
+          "3343,50 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m08": [
+          "M08 Léa Martin🏖 1 URLAUB🎓 1 UPABW. BEZ. 729,60 €",
+          "4",
+          "38:30",
+          "1821,60 €",
+          "917,40 €",
+          "3468,60 €",
+          "–",
+          "3468,60 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m09": [
+          "M09 Mehmet Yıldız🏖 1 URLAUB🎓 1 UPABW. BEZ. 710,40 €",
+          "3",
+          "27:30",
+          "1249,60 €",
+          "872,30 €",
+          "2832,30 €",
+          "–",
+          "2832,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m10": [
+          "M10 Tobias Reim🏖 1 URLAUB🎓 1 UPABW. BEZ. 806,40 €",
+          "3",
+          "27:30",
+          "1419,00 €",
+          "983,40 €",
+          "3208,80 €",
+          "–",
+          "3208,80 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m11": [
+          "M11 Sarah Collins🏖 1 URLAUBABW. BEZ. 422,40 €",
+          "5",
+          "42:08",
+          "2314,40 €",
+          "1062,60 €",
+          "3799,40 €",
+          "–",
+          "3799,40 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m12": [
+          "M12 Ioana Dumitru🏖 1 URLAUBABW. BEZ. 345,60 €",
+          "5",
+          "49:30",
+          "2186,80 €",
+          "855,80 €",
+          "3388,20 €",
+          "–",
+          "3388,20 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m13": [
+          "M13 Piotr Zieliński🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 652,80 €",
+          "3",
+          "27:30",
+          "1168,20 €",
+          "231,00 €",
+          "2052,00 €",
+          "–",
+          "2052,00 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m14": [
+          "M14 Stefan Huber🏖 1 URLAUBABW. BEZ. 480,00 €",
+          "4",
+          "35:00",
+          "2115,40 €",
+          "1271,90 €",
+          "3867,30 €",
+          "–",
+          "3867,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m15": [
+          "M15 Burak Şahin",
+          "4",
+          "34:41",
+          "1526,74 €",
+          "848,10 €",
+          "2374,84 €",
+          "–",
+          "2374,84 €",
+          "💶 Lohn freigeben ▾"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T02:17:54.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

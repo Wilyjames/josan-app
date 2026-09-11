@@ -1,0 +1,59 @@
+{
+  "joue_le": "2026-09-11T00:58:01.470Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-diag-pm",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-diag-pm",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Projekte atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "diagnostic terminé"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "diag_avant_texte": "📁 PROJEKTE & NACHTRÄGE (0) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst",
+        "diag_neues_projekt_clique": true,
+        "diag_titel": {
+          "ok": false,
+          "trouve": 0
+        },
+        "diag_kunde": {
+          "ok": true,
+          "trouve": 4,
+          "valeurApres": "DB InfraGO · RB Mitte"
+        },
+        "diag_anr": {
+          "ok": true,
+          "trouve": 1,
+          "valeurApres": "A-VT2609-9001"
+        },
+        "diag_texte_avant_anlegen": "📁 PROJEKTE & NACHTRÄGE (0) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. TITEL (MASSNAHME) KUNDE PROJEKT-NR. A-NUMMERN (KOMMA) SHARE-ID",
+        "diag_anlegen_clique": true,
+        "diag_texte_apres_anlegen": "📁 PROJEKTE & NACHTRÄGE (0) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. TITEL (MASSNAHME) KUNDE PROJEKT-NR. A-NUMMERN (KOMMA) SHARE-ID",
+        "diag_console_erreurs": [],
+        "diag_a_baustelle_avant_reload": false,
+        "diag_texte_apres_reload": "📁 PROJEKTE & NACHTRÄGE (0) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. Noch kein Projekt — oben anlegen, oder unten aus den Nummern d",
+        "diag_a_baustelle_apres_reload": false
+      },
+      "console_erreurs": []
+    }
+  ]
+}

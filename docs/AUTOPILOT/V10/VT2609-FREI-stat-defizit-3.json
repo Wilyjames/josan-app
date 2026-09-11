@@ -1,0 +1,108 @@
+{
+  "joue_le": "2026-09-11T02:02:30.454Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-statistiker-defizit",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-05T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-defizit",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|statistiker|1 · Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Me : BLOCKED — Simulation (vorher/nachher) non lisible ; Entscheidung vorschlagen non posée/relue ; Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non confirmé. Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_defizit_analyse": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "geste:2026-10-05|statistiker|1:diag_options": {
+          "options": [
+            "▲ VT2609-B04 Saarbrücken (10467,24 €)",
+            "▲ VT2609-B07 Kaiserslautern (15582,87 €)",
+            "▲ VT2609-B05 Darmstadt (18675,83 €)",
+            "▲ VT2609-B02 Mannheim (22046,06 €)",
+            "▲ VT2609-B03 Karlsruhe (23328,12 €)",
+            "▲ VT2609-B06 Nürnberg (28535,51 €)",
+            "▲ VT2609-B01 Frankfurt (29934,37 €)"
+          ],
+          "pageTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Defizit-Analyse 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🚨 DEFIZIT —"
+        },
+        "geste:2026-10-05|statistiker|1:ouverte": {
+          "ouverte": true,
+          "avantVals": null
+        },
+        "geste:2026-10-05|statistiker|1:massnahmen": {
+          "m1": {
+            "ok": false,
+            "motif": "section SIMULATION introuvable"
+          },
+          "m2": {
+            "ok": false,
+            "motif": "section SIMULATION introuvable"
+          }
+        },
+        "geste:2026-10-05|statistiker|1:sim_lu": null,
+        "geste:2026-10-05|statistiker|1:apres_reload": {
+          "navApres": {
+            "ok": true,
+            "aktiv": "Defizit-Analyse",
+            "gewollt": "Defizit-Analyse"
+          },
+          "optB04Apres": "▲ VT2609-B04 Saarbrücken (10467,24 €)",
+          "identique": true
+        },
+        "geste:2026-10-05|statistiker|1:decision": {
+          "ouvre": false
+        },
+        "geste:2026-10-05|statistiker|1:regel": {
+          "ouvre": false
+        },
+        "geste:2026-10-05|statistiker|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ligneB04": {
+              "baustelle": "▲ VT2609-B04 Saarbrücken (10467,24 €)",
+              "texte": "▲ VT2609-B04 Saarbrücken (10467,24 €)"
+            },
+            "simulation": {
+              "m1": {
+                "ok": false,
+                "motif": "section SIMULATION introuvable"
+              },
+              "m2": {
+                "ok": false,
+                "motif": "section SIMULATION introuvable"
+              },
+              "simLu": null,
+              "simOk": null
+            },
+            "non_persistant": true,
+            "decision": {
+              "ouvre": false
+            },
+            "regel": {
+              "ouvre": false
+            }
+          },
+          "grund": "Simulation (vorher/nachher) non lisible ; Entscheidung vorschlagen non posée/relue ; Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non confirmé. Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

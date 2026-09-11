@@ -1,0 +1,164 @@
+{
+  "joue_le": "2026-09-11T02:07:49.706Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-statistiker-erloes",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-erloes",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|statistiker|0 · Erlös 189 300 € reconstruit par la chaîne (Plan → LN → Rechnung → Leis : BLOCKED — Erlös attendu 189 300,00 € (lu : 189300,00 €) ; Kosten attendu 130 830,00 € (lu : 40730,00 €)"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "geste:2026-10-07|statistiker|0:periode_boutons": [
+          "Monat & Statistik",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Woche",
+          "Monat",
+          "Jahr"
+        ],
+        "geste:2026-10-07|statistiker|0:sum_row": [
+          {
+            "lbl": "Summe",
+            "texte": "Summe"
+          },
+          {
+            "lbl": null,
+            "texte": ""
+          },
+          {
+            "lbl": "Erlös",
+            "texte": "189300,00 €"
+          },
+          {
+            "lbl": "Lohn",
+            "texte": "0,00 €"
+          },
+          {
+            "lbl": "Kraftstoff",
+            "texte": "6600,00 €"
+          },
+          {
+            "lbl": "Material",
+            "texte": "7100,00 €"
+          },
+          {
+            "lbl": "Sonstige",
+            "texte": "24780,00 €"
+          },
+          {
+            "lbl": "Pauschal-Umlage",
+            "texte": "2250,00 €"
+          },
+          {
+            "lbl": "Kosten",
+            "texte": "40730,00 €"
+          },
+          {
+            "lbl": "Gewinn",
+            "texte": "148570,00 €"
+          },
+          {
+            "lbl": "Marge",
+            "texte": "78,5 %"
+          },
+          {
+            "lbl": null,
+            "texte": ""
+          }
+        ],
+        "geste:2026-10-07|statistiker|0:finance_gate": null,
+        "geste:2026-10-07|statistiker|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sum_row": [
+              {
+                "lbl": "Summe",
+                "texte": "Summe"
+              },
+              {
+                "lbl": null,
+                "texte": ""
+              },
+              {
+                "lbl": "Erlös",
+                "texte": "189300,00 €"
+              },
+              {
+                "lbl": "Lohn",
+                "texte": "0,00 €"
+              },
+              {
+                "lbl": "Kraftstoff",
+                "texte": "6600,00 €"
+              },
+              {
+                "lbl": "Material",
+                "texte": "7100,00 €"
+              },
+              {
+                "lbl": "Sonstige",
+                "texte": "24780,00 €"
+              },
+              {
+                "lbl": "Pauschal-Umlage",
+                "texte": "2250,00 €"
+              },
+              {
+                "lbl": "Kosten",
+                "texte": "40730,00 €"
+              },
+              {
+                "lbl": "Gewinn",
+                "texte": "148570,00 €"
+              },
+              {
+                "lbl": "Marge",
+                "texte": "78,5 %"
+              },
+              {
+                "lbl": null,
+                "texte": ""
+              }
+            ],
+            "colonnes_kosten_vues": [
+              "Lohn",
+              "Kraftstoff",
+              "Material",
+              "Sonstige",
+              "Pauschal-Umlage"
+            ],
+            "nb_sources_kosten_visibles": 5,
+            "erloes_189300_vu": true,
+            "kosten_130830_vu": false,
+            "finance_gate_trouve": false
+          },
+          "grund": "Erlös attendu 189 300,00 € (lu : 189300,00 €) ; Kosten attendu 130 830,00 € (lu : 40730,00 €)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

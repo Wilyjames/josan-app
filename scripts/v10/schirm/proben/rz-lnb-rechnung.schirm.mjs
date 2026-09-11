@@ -119,7 +119,38 @@ export async function lignesZugeordnet(page) {
   });
 }
 
+/** 11.09.2026 — la recette rendait FAIL « ne se relit pas dans ZUGEORDNET » sans jamais dire
+ *  POURQUOI (aucune écriture en base : `state:rechnungzuordnung` absent après sept essais).
+ *  On relève désormais les erreurs de page, les erreurs de console et les toasts pendant le
+ *  geste, l'état du bouton AVANT le clic, et on attend le fait jusqu'à 10 s. */
 export async function unGesteRechnung(page, o, g) {
+  const diag = { fehler: [], toasts: [] };
+  const onErr = (e) => diag.fehler.push("page: " + String((e && e.message) || e).slice(0, 200));
+  const onCons = (m) => { try { if (m.type() === "error") diag.fehler.push("console: " + String(m.text()).slice(0, 200)); } catch {} };
+  // Les écritures vers le serveur pendant le geste : méthode, statut, clé — un
+  // 401/403 (RLS) ou une écriture jamais partie se lisent ici, pas dans un toast.
+  diag.http = [];
+  const onResp = (r) => {
+    try {
+      const url = r.url(); const m = r.request().method();
+      if (!/rest\/v1\/app_state|\/rpc\//.test(url) || m === "GET" || m === "OPTIONS") return;
+      const body = r.request().postData() || "";
+      const key = (body.match(/"key":"([^"]+)"/) || [, (url.match(/key=eq\.([^&]+)/) || [])[1] || ""])[1];
+      diag.http.push(`${m} ${r.status()} ${decodeURIComponent(key || "").slice(0, 40)}`);
+    } catch {}
+  };
+  page.on("pageerror", onErr); page.on("console", onCons); page.on("response", onResp);
+  try { return await unGesteRechnungKern(page, o, g, diag); }
+  finally { page.off("pageerror", onErr); page.off("console", onCons); page.off("response", onResp); }
+}
+
+/** Les toasts visibles maintenant (`.toasts .toast`, App.jsx), ajoutés à `diag.toasts` sans doublon. */
+async function toastsRelever(page, diag) {
+  const t = await page.evaluate(() => [...document.querySelectorAll(".toasts .toast")].map((x) => String(x.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean));
+  for (const x of t) if (!diag.toasts.includes(x)) diag.toasts.push(x);
+}
+
+async function unGesteRechnungKern(page, o, g, diag) {
   const p = g.params || {};
   const baustelleTxt = baustelleName(p.baustelle); // ex. "VT2609-B05 Darmstadt"
   const nachtragTxt = p.nachtrag ? " (Nachtrag)" : "";
@@ -189,21 +220,66 @@ export async function unGesteRechnung(page, o, g) {
 
   // 7) Le geste — « Rechnung dieser Baustelle zuordnen » (sans confirmation :
   //    hooks.js#rechnungManuellZuordnen exécute directement).
+  //    AVANT le clic : l'état du bouton et des deux sélecteurs, LUS (le bouton est
+  //    `disabled={!zrNr || zrBst == null}` — un clic sur un bouton désactivé ne fait rien).
+  const etat = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = [...document.querySelectorAll("button")].find((x) => n(x.innerText).includes("Rechnung dieser Baustelle zuordnen"));
+    // Ce que REACT tient pour vrai (ses props sur le nœud), pas seulement ce que le DOM montre :
+    // un <select> dont la valeur DOM a changé sans que l'état React suive rend un bouton actif
+    // qui ne fait rien — c'est précisément ce qu'on cherche à voir.
+    const reactProps = (el) => { const k = el && Object.keys(el).find((x) => x.startsWith("__reactProps")); return (k && el[k]) || {}; };
+    const sels = [...document.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0)
+      .map((s) => ({ aria: s.getAttribute("aria-label") || "", valeur: s.value, react: reactProps(s).value, texte: n((s.options[s.selectedIndex] || {}).text || "").slice(0, 80) }));
+    const pb = reactProps(b);
+    // Diagnostic du clic lui-même : le DOM le reçoit-il, React appelle-t-il son gestionnaire,
+    // et celui-ci finit-il (résolu / rejeté / levé) ? Mémoire de page seulement, aucune donnée.
+    window.__diagKlick = [];
+    document.addEventListener("click", (e) => { try { window.__diagKlick.push("dom:" + e.target.tagName + ":" + String(e.target.innerText || "").slice(0, 40)); } catch {} }, true);
+    if (b && typeof pb.onClick === "function") {
+      const orig = pb.onClick;
+      pb.onClick = (...a) => {
+        window.__diagKlick.push("react:onClick");
+        try {
+          const r = orig(...a);
+          if (r && typeof r.then === "function") r.then(() => window.__diagKlick.push("react:resolved"), (err) => window.__diagKlick.push("react:rejected:" + String((err && err.message) || err).slice(0, 160)));
+          return r;
+        } catch (err) { window.__diagKlick.push("react:threw:" + String((err && err.message) || err).slice(0, 160)); throw err; }
+      };
+    }
+    return { bouton: b ? { da: true, disabled: !!b.disabled, reactDisabled: !!pb.disabled, onClick: typeof pb.onClick === "function" } : { da: false }, selects: sels };
+  });
+  o.mesure(`geste:${g.id}:avant_clic`, etat);
+  if (!etat.bouton.da) return gesteErgebnis(o, g, "BLOCKED", etat, "bouton « Rechnung dieser Baustelle zuordnen » introuvable");
+  if (etat.bouton.disabled) return gesteErgebnis(o, g, "BLOCKED", etat, `bouton « Rechnung dieser Baustelle zuordnen » DÉSACTIVÉ (Rechnung ou Baustelle non retenue par l'écran) — sélecteurs : ${JSON.stringify(etat.selects).slice(0, 300)}`);
   const pose = await klick(page, "Rechnung dieser Baustelle zuordnen");
-  if (!pose) return gesteErgebnis(o, g, "BLOCKED", null, "bouton « Rechnung dieser Baustelle zuordnen » introuvable ou désactivé");
-  await warten(1500);
+  if (!pose) return gesteErgebnis(o, g, "BLOCKED", etat, "bouton « Rechnung dieser Baustelle zuordnen » introuvable ou désactivé au moment du clic");
+  await warten(800);
+  await toastsRelever(page, diag);
+  o.mesure(`geste:${g.id}:juste_apres_clic`, { toasts: [...diag.toasts], zugeordnet: await lignesZugeordnet(page), klick: await page.evaluate(() => window.__diagKlick || null) });
+  // On attend le FAIT (la ligne ZUGEORDNET), jusqu'à 10 s, en relevant les toasts au passage.
+  let zApresPoll = null;
+  for (let i = 0; i < 20; i++) {
+    await warten(500);
+    await toastsRelever(page, diag);
+    zApresPoll = await lignesZugeordnet(page);
+    if ((zApresPoll || []).some((l) => l.includes(baustelleTxt) && l.includes(p.nummer))) break;
+  }
 
   // 8) PREUVE — l'écran RELIT la Rechnung rattachée à SA Baustelle, avec SON
   //    montant, dans la section « ZUGEORDNET ». Un bouton cliqué sans erreur
   //    n'est pas un PASS (doctrine « un banc n'est pas un navigateur »).
   await page.screenshot({ path: `v10-rz-lnb-rechnung-${p.baustelle}-${p.nachtrag ? "nachtrag" : "pose"}.jpeg` });
-  const zApres = await lignesZugeordnet(page);
+  const zApres = zApresPoll || await lignesZugeordnet(page);
   const ligne = (zApres || []).find((l) => l.includes(baustelleTxt) && l.includes(p.nummer)) || null;
   const betragLu = ligne ? hatBetrag(ligne, p.betrag) : false;
   const pass = !!ligne && betragLu;
+  const cause = [diag.toasts.length ? `toasts : ${diag.toasts.join(" | ")}` : "", diag.fehler.length ? `erreurs : ${diag.fehler.join(" | ")}` : "", (diag.http || []).length ? `écritures : ${diag.http.join(" | ")}` : "aucune écriture partie vers le serveur", diag.klick ? `clic : ${diag.klick.join(" > ")}` : ""].filter(Boolean).join(" · ").slice(0, 600);
+  diag.klick = await page.evaluate(() => window.__diagKlick || null);
+  o.mesure(`geste:${g.id}:diag`, diag);
   gesteErgebnis(o, g, pass ? "PASS" : "FAIL", ligne ? ligne.slice(0, 220) : norm(await texte(page)).slice(0, 220),
     pass ? "" : !ligne
-      ? `« ${baustelleTxt} · Nr. ${p.nummer} » ne se relit pas dans la section ZUGEORDNET après le clic`
+      ? `« ${baustelleTxt} · Nr. ${p.nummer} » ne se relit pas dans la section ZUGEORDNET 10 s après le clic${cause ? " — " + cause : " — aucun toast, aucune erreur de page"}`
       : `la ligne existe mais son montant ne relit pas ${p.betrag} € : « ${ligne}»`);
 
   // 9) Si c'est B03 (Nachtrag), vérifier que l'ORIGINAL n'a pas été écrasé —
@@ -219,7 +295,13 @@ export async function unGesteRechnung(page, o, g) {
   // 10) Nettoyage — geste d'essai, annulé ensuite (storno/löschen) : « ✕
   //     aufheben » puis confirmer la question de la maison (frage(), pas de
   //     fenêtre système) par son okLabel exact.
-  if (pass) {
+  // 11.09.2026 — LE NETTOYAGE N'EST PAS UN GESTE DE CAMPAGNE. Cette recette est née
+  //     comme répétition (elle défaisait son propre rattachement) ; en campagne, la
+  //     Rechnung DOIT rester rattachée — c'est le fait que l'oracle relit sur la carte
+  //     de la Baustelle. Le premier PASS réel (9005, clic corrigé) a été aussitôt
+  //     défait par cette étape. Elle ne joue plus que sur demande explicite
+  //     (JOSAN_V10_AUFRAEUMEN=1), jamais pendant la campagne.
+  if (pass && process.env.JOSAN_V10_AUFRAEUMEN === "1") {
     const aufheben = await klick(page, "aufheben");
     let annule = false, motifAnnulation = "bouton « aufheben » introuvable";
     if (aufheben) {

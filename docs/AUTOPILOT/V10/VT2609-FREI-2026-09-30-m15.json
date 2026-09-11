@@ -1,0 +1,44 @@
+{
+  "joue_le": "2026-09-11T01:25:12.009Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m15",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|mitarbeiter|14 · M15 : Sicherheitsunterweisung (UP) du 30.09. : BLOCKED — l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-30|mitarbeiter|14": {
+          "statut": "BLOCKED",
+          "lu": {
+            "boutons": [
+              "⛽ Yakıt",
+              "⭐ İş kayıtları",
+              "🏖 İzin",
+              "🤒 Hastalık bildirimi",
+              "💬 Görüşme",
+              "📝 Diğer talep",
+              "🔄 Vardiya değişimi Ayrı bölüm",
+              "💶 Avans Ayrı bölüm",
+              "📍 Giriş bildirimi Sahadayım"
+            ]
+          },
+          "grund": "l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

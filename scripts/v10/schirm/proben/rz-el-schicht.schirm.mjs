@@ -7,15 +7,41 @@
 //  { maId, baustelle, code, von, bis, sonntag, samstag, buero, nacht } et
 //  cette recette le pose à l'écran, sous le compte de l'Einsatzleitung.
 //
-//  UNE SCHICHT = UN KASTEN. Le monde de référence (WELT-VOLL-DUMP.json,
-//  `plan:week:21.09-27.09.26`) porte DIX-HUIT blocs pour la semaine du
-//  24.09 : un par Schicht, chacun avec SON heure et SON unique ligne de
-//  Mitarbeiter. Ce n'est pas un détail de forme — le 24.09, la B01 porte
-//  deux Schichten de 06:00-18:00 et une de 13:00-19:00 (le Bürotag du
-//  matin de M05), et l'heure du Kasten vit sur le JOUR (`days[d].uhrzeit`,
-//  App.jsx l.5807), pas sur la personne : trois hommes dans un seul Kasten
-//  ne pourraient pas porter trois horaires. La recette crée donc un Kasten
-//  par geste, comme le fait l'oracle.
+//  ------------------------------------------------------------
+//  UN KASTEN EST UNE SCHICHT, ET SON ÉQUIPE EST LA LISTE DE SES LIGNES.
+//
+//  Cette recette a d'abord cru l'inverse : un geste, un Kasten. Elle lisait
+//  dans le monde de référence dix-huit blocs pour la semaine du 24.09 et en
+//  concluait « un bloc par Schicht, chacun avec son unique ligne ». Le
+//  11.09, le pupitre a instruit le défaut (BEFUNDE.jsonl, classe B) : ce
+//  n'est pas l'application qui éclate les équipes, c'est la recette. Le chat
+//  de Schicht regroupe par (bloc, jour) — donc par KASTEN — et c'est le bon
+//  modèle ; la liste des collègues et les Fahrgemeinschaften le lisent
+//  pareil. Avec un Kasten par homme, quarante-huit équipes du plan se
+//  retrouvaient composées d'une seule personne, et rien de ce qui dérive
+//  d'une ÉQUIPE n'était éprouvé. L'argent, lui, était juste : la paie et la
+//  rentabilité comptent les Zuweisungen une par une, jamais les Kästen.
+//
+//  L'IDENTITÉ D'UN KASTEN EST LE TRIPLET (Baustelle, jour, heures).
+//   · Même chantier, même jour, mêmes heures ⇒ UN Kasten, une ligne par
+//     homme (`button.btn-addp` → `addP`, App.jsx l.5267).
+//   · Heures différentes ⇒ DEUX Kästen, et ce n'est pas un pis-aller :
+//     l'heure vit sur le JOUR du Kasten (`days[d].uhrzeit`, l.5807), pas sur
+//     la personne. La journée 13:00-19:00 qui suit un Bürotag n'est pas la
+//     journée 06:00-18:00 ; et le sol du monde fabrique des minutes propres à
+//     chaque homme (`justierbar`/`delta` : 18:12 pour l'un, 17:52 pour
+//     l'autre sur le même chantier). Les réunir dans un seul Kasten ferait
+//     perdre ses minutes — donc son argent — à l'un des deux.
+//   · Un homme ne s'ajoute jamais deux fois au même Kasten : la ligne est
+//     cherchée avant d'être créée.
+//   · La FONCTION (le code : « 150 SA », « 225 ARB W ») est portée par SA
+//     ligne, pas par le Kasten : trois hommes d'une même Schicht peuvent
+//     avoir trois fonctions différentes.
+//
+//  La recette reçoit toujours ses gestes UN PAR HOMME — le Drehbuch les
+//  nomme ainsi, et le joueur ne les regroupe pas. C'est ELLE qui forme les
+//  Kästen, avant de toucher l'écran.
+//  ------------------------------------------------------------
 //
 //  LE CHEMIN, LU DANS App.jsx (jamais deviné) :
 //   1. `button.wm-slot` de la colonne du jour → `addForDay(d)` (l.4512) :
@@ -24,10 +50,16 @@
 //      les jours qui portent déjà quelque chose — donc sur CE jour, puisque
 //      l'heure par défaut vient d'y être écrite.
 //   3. `input.k2-in.t` → `setDay(bi,d,"uhrzeit",v)` (l.5137).
-//   4. `button.btn-addp` → `addP(bi,d)` (l.5267) : la ligne neuve.
+//   4. `button.btn-addp` → `addP(bi,d)` (l.5267) : la ligne neuve, POUSSÉE
+//      EN FIN DE `pers` — c'est donc la DERNIÈRE ligne visible de la table
+//      d'équipe du jour, et c'est elle qu'on écrit.
 //   5. la FONCTION d'abord (`select.k2-in.cell`), le NOM ensuite : la porte
 //      du plan (`zellenEntscheidung` → `darfEingeplantWerden`, l.5430) juge
 //      le nom AVEC la fonction déjà posée dans la cellule.
+//
+//  Tout se fait DANS LA SECTION DU JOUR (`.k2-day`, l.5665) : un Kasten en
+//  rend une par jour allumé, chacune avec sa table d'équipe, son bouton
+//  « + Mitarbeiter » et son statut. `tagAbschnitt` en donne l'index.
 //
 //  ------------------------------------------------------------
 //  LE RYTHME EST UNE PIÈCE DE LA RECETTE, PAS UN CONFORT.
@@ -47,13 +79,18 @@
 //     (une écriture au lieu de quatre) puis LAISSE PARTIR l'écriture avant
 //     le geste suivant — c'est ce qu'un humain fait sans y penser ;
 //   · si la collision survient quand même, elle RECHARGE la page (la
-//     lecture fraîche rouvre la clé) et REJOUE le geste. Poser deux fois
-//     n'est pas un risque : la pose est idempotente (voir plus bas).
+//     lecture fraîche rouvre la clé) et REJOUE le Kasten entier. Rejouer
+//     n'est pas un risque : la pose est idempotente (le Kasten est cherché
+//     avant d'être créé, la ligne avant d'être ajoutée).
+//  Le regroupement fait d'ailleurs BAISSER le nombre d'écritures : 162
+//  gestes de campagne deviennent 116 Kästen.
 //  ------------------------------------------------------------
 //
 //  LE VERDICT SE PREND APRÈS UN RECHARGEMENT. Relire un champ qu'on vient
 //  de remplir ne prouve que React ; la Schicht n'existe que si elle revient
-//  du serveur — c'est exactement ce que le lauf du 11.09 a montré.
+//  du serveur — c'est exactement ce que le lauf du 11.09 a montré. Et la
+//  relecture vérifie le Kasten ENTIER : toutes ses lignes, pas seulement
+//  celle du geste qu'on juge.
 //
 //  Elle n'active AUCUN mode démo (contrairement à
 //  `m8-k0345-schicht-lebenszyklus`, qui pose `sessionStorage.josan_demo`
@@ -61,9 +98,9 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, texte, maName, baustelleName, verlauf, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import {
-  anfangEinsatzleitung, zumWochenplan, wocheSichern, tagIndex, montagVon, alsDatum,
-  kastenAnlegen, kastenLesen, kastenSchliessen, kartenLesen, karteOeffnen,
-  feldSetzen, feldVerlassen, klickSelektor, anrSetzen, toastsHorchen, toastsHolen, norm,
+  anfangEinsatzleitung, zumWochenplan, wocheSichern, tagIndex, alsDatum,
+  kastenAnlegen, kastenLesen, kastenSchliessen, kartenLesen, karteOeffnen, tagAbschnitt,
+  feldSetzen, toastsHorchen, toastsHolen, norm,
 } from "./_rz-el-gemeinsam.mjs";
 
 /** Le sol du monde, par clé de Baustelle : le nom d'affichage, le client et
@@ -81,11 +118,46 @@ const SCHREIBEN_MS = 2100;
 const istKollisionsToast = (toasts) => (toasts || [])
   .some((t) => /zwischenzeitlich ge[äa]ndert|modifi[ée]es entre-temps|changed in the meantime/i.test(t.text || ""));
 
-/** Écrit dans la DERNIÈRE ligne de la table d'équipe du Kasten ouvert.
- *  `feld` vaut "funktion" (le `<select>`) ou "gemeldet" (le premier
- *  `input.k2-in.cell` de la ligne — le second est « Abgerechnet als »). */
-const zeileSetzen = (page, feld, wert) => page.evaluate(({ feld, wert }) => {
-  const zeilen = [...document.querySelectorAll("#k2-detail table.k2-team tbody tr")];
+const zeit = (g) => `${g.params.von}-${g.params.bis}`;
+
+// ------------------------------------------------------------
+//  CE QU'ON FAIT DANS LA SECTION D'UN JOUR. `abschnitt` est l'index rendu
+//  par `tagAbschnitt` : un Kasten porte une section `.k2-day` par jour
+//  allumé, et écrire « la première » écrirait le mauvais jour dès qu'un
+//  Kasten en porte deux.
+//
+//  `table.k2-team:not(.k2-mat)` partout : la table du MATÉRIEL porte la même
+//  classe `k2-team` (App.jsx l.6398). Viser `table.k2-team` tout court, sur
+//  une Schicht qui porte du matériel, prendrait une position de matériel pour
+//  la dernière ligne d'équipe.
+// ------------------------------------------------------------
+
+/** Ajoute une ligne d'équipe au jour : le « + Mitarbeiter » qui vit DANS
+ *  `.k2-teamwrap` (App.jsx l.6344). Le « + Material » de la même section
+ *  porte la même classe `btn-addp` mais vit dehors (l.6415) : viser la
+ *  classe seule ajouterait une position de matériel au lieu d'un homme. */
+const zeileAnlegen = (page, abschnitt) => page.evaluate((abschnitt) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+  const tbl = tg.querySelector("table.k2-team:not(.k2-mat)");
+  const wrap = tbl ? tbl.closest(".k2-teamwrap") : null;
+  const b = (wrap || tg).querySelector("button.btn-addp");
+  if (!b || b.disabled || !b.getClientRects().length) {
+    return { ok: false, grund: "le bouton « + Mitarbeiter » n'est pas offert (droit d'écriture du plan ?)" };
+  }
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true };
+}, abschnitt);
+
+/** Écrit dans la DERNIÈRE ligne d'équipe du jour — celle que `addP` vient de
+ *  pousser en fin de `pers`. `feld` vaut "funktion" (le `<select>`) ou
+ *  "gemeldet" (le premier `input.k2-in.cell` de la ligne : le second est
+ *  « Abgerechnet als »). */
+const zeileSetzen = (page, abschnitt, feld, wert) => page.evaluate(({ abschnitt, feld, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+  const zeilen = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")];
   const tr = zeilen[zeilen.length - 1];
   if (!tr) return { ok: false, grund: "aucune ligne de Mitarbeiter dans le Kasten" };
   const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell")
@@ -94,8 +166,10 @@ const zeileSetzen = (page, feld, wert) => page.evaluate(({ feld, wert }) => {
   el.scrollIntoView({ block: "center" });
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((o) => o.value === String(wert) || (o.text || "").trim() === String(wert));
-    if (!opt) return { ok: false, grund: `la fonction « ${wert} » n'est pas offerte par le sélecteur`,
-      angeboten: [...el.options].map((o) => o.value).filter(Boolean).slice(0, 20) };
+    if (!opt) {
+      return { ok: false, grund: `la fonction « ${wert} » n'est pas offerte par le sélecteur`,
+        angeboten: [...el.options].map((o) => o.value).filter(Boolean).slice(0, 20) };
+    }
     Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
     el.dispatchEvent(new Event("change", { bubbles: true }));
     return { ok: true };
@@ -105,27 +179,83 @@ const zeileSetzen = (page, feld, wert) => page.evaluate(({ feld, wert }) => {
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true };
-}, { feld, wert });
+}, { abschnitt, feld, wert });
 
 /** Le blur de la case du nom : `StabilesFeld` rend alors la cellule à la
  *  vérité du magasin (S01). Un nom REFUSÉ par la porte disparaît ici — c'est
  *  ce silence-là qui se lit ensuite dans `kastenLesen`. */
-const zeileVerlassen = (page) => page.evaluate(() => {
-  const zeilen = [...document.querySelectorAll("#k2-detail table.k2-team tbody tr")];
+const zeileVerlassen = (page, abschnitt) => page.evaluate((abschnitt) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  const zeilen = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")] : [];
   const tr = zeilen[zeilen.length - 1];
   const el = tr ? [...tr.querySelectorAll("input.k2-in.cell")][0] : null;
   if (!el) return false;
   if (el.blur) el.blur();
   el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
   return true;
-});
+}, abschnitt);
 
-const zeit = (g) => `${g.params.von}-${g.params.bis}`;
+/** Un champ de l'EN-TÊTE DU JOUR (heure, client, A-Nr) : ils vivent dans
+ *  `.k2-dayh` de la section, un jeu par jour allumé. `feldSetzen` du module
+ *  partagé ne sait viser qu'un sélecteur CSS ; ici la portée est un index de
+ *  section, que `:nth-of-type` ne saurait pas rendre (les `.k2-day` ont des
+ *  frères `div` qui ne sont pas des jours).
+ *
+ *  L'A-Nr. est le champ `input.k2-in.s` qui vit HORS de `.k2-rech` (les trois
+ *  autres — Projekt-Nr., Share-ID, SAP-Nr. — y vivent, App.jsx l.5835).
+ *
+ *  Chaque champ part dans SON appel : quatre `setDay`/`setTitle` dans un seul
+ *  tick de page se calculeraient sur le même état de départ, et le dernier
+ *  effacerait les trois autres. Séparés, ils tombent quand même tous dans la
+ *  fenêtre de repos de 400 ms de `schreibFile` : une seule écriture. */
+const tagFeldSetzen = (page, abschnitt, was, wert) => page.evaluate(({ abschnitt, was, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+  const el = was === "uhrzeit" ? tg.querySelector("input.k2-in.t")
+    : was === "kunde" ? [...tg.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden")
+      : [...tg.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
+  if (!el) return { ok: false, grund: `le champ « ${was} » manque à l'en-tête du jour` };
+  el.scrollIntoView({ block: "center" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { abschnitt, was, wert });
+
+/** Le blur de l'heure du jour : `zeitSitzt` (App.jsx l.5811) écrit au blur. */
+const tagFeldVerlassen = (page, abschnitt, was) => page.evaluate(({ abschnitt, was }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  const el = tg ? (was === "uhrzeit" ? tg.querySelector("input.k2-in.t") : null) : null;
+  if (!el) return false;
+  if (el.blur) el.blur();
+  el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
+  return true;
+}, { abschnitt, was });
+
+/** Le statut DU JOUR (`select.k2-in.st-sel`, dans `.k2-foot` de la section). */
+const statusLesen = (page, abschnitt) => page.evaluate((abschnitt) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  const s = tg ? tg.querySelector("select.k2-in.st-sel") : null;
+  return s ? s.value : null;
+}, abschnitt);
+
+const statusSetzen = (page, abschnitt, wert) => page.evaluate(({ abschnitt, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  const s = tg ? tg.querySelector("select.k2-in.st-sel") : null;
+  if (!s) return { ok: false, grund: "le sélecteur de statut manque à la section du jour" };
+  const opt = [...s.options].find((x) => x.value === String(wert));
+  if (!opt) return { ok: false, grund: `le statut « ${wert} » n'est pas offert`, angeboten: [...s.options].map((o) => o.value) };
+  s.scrollIntoView({ block: "center" });
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, opt.value);
+  s.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { abschnitt, wert });
 
 export const probe = {
   nom: "rz-el-schicht",
   braucht: "sitzung",
-  origine: "VT2609 · famille schicht (DREHBUCH-14-TAGE.json, profil einsatzleiter) — la Schicht posée au Wochenplan, relue après rechargement",
+  origine: "VT2609 · famille schicht (DREHBUCH-14-TAGE.json, profil einsatzleiter) — les Schichten du jour posées au Wochenplan, une ligne par homme dans le Kasten de son équipe, relues après rechargement",
   joue: async (page, o) => {
     const gesten = gestenLesen();
     o.mesure("rz_gesten", gesten.map((g) => ({ id: g.id, tag: g.tag, params: g.params })));
@@ -142,6 +272,39 @@ export const probe = {
     const tag = gesten[0].tag;
     const d = tagIndex(tag);
     const quantieme = alsDatum(tag) ? alsDatum(tag).getDate() : null;
+
+    // ---------- 2. LES KÄSTEN DU JOUR, FORMÉS DEPUIS LES GESTES ----------
+    //  Un Kasten par (Baustelle, heures) — le jour est commun à tout le lauf.
+    //  L'ordre des hommes dans un Kasten est celui du Drehbuch ; un homme
+    //  nommé deux fois pour le MÊME Kasten n'y entre qu'une fois (il n'aurait
+    //  qu'une ligne, et la carte le dirait elle-même : chip « Doppel: 2× »).
+    const kaesten = [];
+    for (const g of gesten) {
+      const p = g.params || {};
+      const bs = BAUSTELLE[p.baustelle] || { name: baustelleName(p.baustelle), kunde: "", anr: "" };
+      const nom = maName(p.maId);
+      const schluessel = `${norm(bs.name)}|${norm(zeit(g))}`;
+      let k = kaesten.find((x) => x.schluessel === schluessel);
+      if (!k) { k = { schluessel, bs, zeit: zeit(g), leute: [], gesten: [] }; kaesten.push(k); }
+      k.gesten.push(g);
+      if (!k.leute.some((l) => norm(l.nom) === norm(nom))) k.leute.push({ nom, code: p.code, geste: g.id });
+    }
+    o.mesure("rz_kaesten_soll", kaesten.map((k) => ({
+      baustelle: k.bs.name, zeit: k.zeit, gesten: k.gesten.length,
+      team: k.leute.map((l) => `${l.nom} · ${l.code}`),
+    })));
+
+    /** Le Kasten cherché est-il CETTE carte ? Le triplet, rien d'autre : le
+     *  nom du chantier et les heures du jour. L'équipe ne sert pas à
+     *  reconnaître un Kasten — elle est justement ce qu'on y ajoute. */
+    const istDerKasten = (c, k) => norm(c.titel) === norm(k.bs.name) && norm(c.uhrzeit) === norm(k.zeit);
+    /** Une carte SANS NOM et SANS ÉQUIPE : le Kasten qu'une tentative refusée
+     *  a ouvert sans jamais le baptiser (`addForDay` pose « 07:00-15:00 » et
+     *  rien d'autre). On le reprend au lieu d'en créer un de plus. */
+    const istRohling = (c) => {
+      const t = norm(c.titel);
+      return (t === "" || t === "—") && (c.team || []).every((x) => !norm(x.nm));
+    };
 
     /** Le plan, sur la bonne semaine. Rejoué après chaque rechargement. */
     const zumPlan = async () => {
@@ -160,37 +323,29 @@ export const probe = {
     const vorher = await kartenLesen(page, d);
     o.mesure("rz_karten_vorher", vorher);
 
-    // ---------- 2. la pose, geste par geste ----------
+    // ---------- 3. la pose, KASTEN PAR KASTEN ----------
     //
-    //  ELLE NE POSE JAMAIS DEUX FOIS LA MÊME SCHICHT. Un jour rejoué après
-    //  un correctif — le pupitre le fera, et la reprise de collision
-    //  ci-dessous aussi — doublerait sinon quinze Schichten, et la paie du
-    //  jour avec elles (le Wochenplan le dit lui-même : chip « Doppel: 2× »).
-    //  L'identité d'une Schicht est le TRIPLET homme + Baustelle + heures,
-    //  jamais le seul nom : le cahier planifie DEUX Schichten le même jour au
-    //  même homme (M10 le 29.09, M11 le 28.09), et une reconnaissance par le
-    //  nom seul avalerait la seconde en silence.
+    //  ELLE NE POSE JAMAIS DEUX FOIS LE MÊME FAIT. Un jour rejoué après un
+    //  correctif — le pupitre le fera, et la reprise de collision ci-dessous
+    //  aussi — doublerait sinon les Schichten, et la paie du jour avec elles.
+    //  Deux garde-fous, à deux étages : le Kasten est cherché par son triplet
+    //  avant d'être créé ; la LIGNE est cherchée par son nom avant d'être
+    //  ajoutée.
     //
-    //  ELLE REPREND AUSSI LE KASTEN LAISSÉ VIDE par une tentative refusée en
-    //  cours de route (l'en-tête écrit, la ligne de Mitarbeiter perdue) : une
-    //  carte sans personne n'est la Schicht de personne, et la laisser là
-    //  ferait un doublon de plus à chaque reprise.
-    const belegt = new Set();
-    const passtZu = (k, nom, bs, g) => (k.team || []).some((t) => norm(t.nm) === norm(nom))
-      && norm(k.titel) === norm(bs.name) && norm(k.uhrzeit) === norm(zeit(g));
-    const istLeereHuelle = (k, bs, g) => (k.team || []).length === 0
-      && norm(k.titel) === norm(bs.name) && norm(k.uhrzeit) === norm(zeit(g));
+    //  `benutzt` empêche deux Kästen du lauf de se disputer la même carte —
+    //  une carte vide, notamment, que deux groupes reprendraient tous les deux.
+    const benutzt = new Set();
 
-    /** UNE tentative de pose. Rend { ok, schon, schritte, toasts, beansprucht }.
-     *  `beansprucht` porte les cartes que CETTE tentative s'est attribuées :
-     *  une tentative refusée les rend, sinon la reprise croirait la carte prise
-     *  par quelqu'un d'autre et fabriquerait un doublon (mesuré le 11.09 : la
-     *  coquille vide de la B02 est restée au plan pour cette raison). */
-    const posieren = async (g, bs, nom) => {
-      const p = g.params || {};
+    /** UNE tentative de pose d'un Kasten entier. Rend { ok, schritte, toasts,
+     *  beansprucht }. `beansprucht` porte les cartes que CETTE tentative s'est
+     *  attribuées : une tentative refusée les rend, sinon la reprise croirait
+     *  la carte prise par quelqu'un d'autre et fabriquerait un doublon
+     *  (mesuré le 11.09 : la coquille vide de la B02 est restée au plan pour
+     *  cette raison). */
+    const posieren = async (k) => {
       const beansprucht = [];
-      const schritte = { baustelle: bs.name, ma: nom, zeit: zeit(g) };
-      const lage = await kartenLesen(page, d);
+      const schritte = { baustelle: k.bs.name, zeit: k.zeit, team: k.leute.map((l) => `${l.nom} · ${l.code}`) };
+      let lage = await kartenLesen(page, d);
       // La colonne affichée est-elle encore celle du geste ? Une semaine
       // arrivée par le temps réel peut décaler l'index (mesuré le 11.09 :
       // « KW 37 » apparue en cours de lauf).
@@ -198,62 +353,79 @@ export const probe = {
         const w = await wocheSichern(page, o, tag);
         schritte.woche_neu = w;
         if (!w.ok) return { ok: false, beansprucht, schritte, grund: `la colonne du ${tag} n'est plus affichée : ${w.wie}` };
-      }
-      const fertig = (lage.karten || []).find((k) => !belegt.has(k.i) && passtZu(k, nom, bs, g));
-      if (fertig) {
-        belegt.add(fertig.i); beansprucht.push(fertig.i);
-        schritte.schon_da = { i: fertig.i, titel: fertig.titel, uhrzeit: fertig.uhrzeit, team: fertig.team };
-        return { ok: true, schon: true, beansprucht, schritte };
+        lage = await kartenLesen(page, d);
       }
 
-      const huelle = (lage.karten || []).find((k) => !belegt.has(k.i) && istLeereHuelle(k, bs, g));
-      if (huelle) {
-        belegt.add(huelle.i); beansprucht.push(huelle.i);
-        schritte.huelle = { i: huelle.i, titel: huelle.titel, uhrzeit: huelle.uhrzeit };
-        if (!await karteOeffnen(page, d, huelle.i)) return { ok: false, beansprucht, schritte, grund: "la carte vide ne s'ouvre pas" };
+      // 3a. LE KASTEN : celui du même chantier aux mêmes heures, ou un neuf.
+      const da = (lage.karten || []).find((c) => !benutzt.has(c.i) && istDerKasten(c, k));
+      if (da) {
+        benutzt.add(da.i); beansprucht.push(da.i);
+        schritte.kasten_da = { i: da.i, titel: da.titel, uhrzeit: da.uhrzeit, team: da.team };
+        if (!await karteOeffnen(page, d, da.i)) return { ok: false, beansprucht, schritte, grund: "le Kasten du même chantier et des mêmes heures ne s'ouvre pas" };
         await o.attendre(1200);
       } else {
-        await kastenSchliessen(page);
-        await o.attendre(500);
-        schritte.angelegt = await kastenAnlegen(page, d);
-        if (!schritte.angelegt.ok) return { ok: false, beansprucht, schritte, grund: schritte.angelegt.grund };
-        await o.attendre(SCHREIBEN_MS);
-        const neu = await kastenLesen(page);
-        schritte.kasten_neu = { offen: neu.offen, id: neu.id, uhrzeit: neu.uhrzeit, zeilen: (neu.zeilen || []).length };
-        if (!neu.offen) return { ok: false, beansprucht, schritte, grund: "le Kasten ne s'ouvre pas après la création" };
-        // Les quatre champs de l'en-tête D'UN SEUL SOUFFLE : ils tombent dans
-        // la même fenêtre de repos de 400 ms, donc dans UNE écriture.
-        schritte.name = await feldSetzen(page, "input.k2-name", bs.name, { wurzel: "#k2-detail" });
-        schritte.uhrzeit = await feldSetzen(page, "input.k2-in.t", zeit(g), { wurzel: "#k2-detail" });
-        if (bs.kunde) schritte.kunde = await feldSetzen(page, "input.k2-in[list=k2-kunden]", bs.kunde, { wurzel: "#k2-detail" });
-        if (bs.anr) schritte.anr = await anrSetzen(page, bs.anr);
-        await feldVerlassen(page, "input.k2-in.t", { wurzel: "#k2-detail" });
+        const rohling = (lage.karten || []).find((c) => !benutzt.has(c.i) && istRohling(c));
+        if (rohling) {
+          benutzt.add(rohling.i); beansprucht.push(rohling.i);
+          schritte.rohling = { i: rohling.i, titel: rohling.titel, uhrzeit: rohling.uhrzeit };
+          if (!await karteOeffnen(page, d, rohling.i)) return { ok: false, beansprucht, schritte, grund: "la carte vide ne s'ouvre pas" };
+          await o.attendre(1200);
+        } else {
+          await kastenSchliessen(page);
+          await o.attendre(500);
+          schritte.angelegt = await kastenAnlegen(page, d);
+          if (!schritte.angelegt.ok) return { ok: false, beansprucht, schritte, grund: schritte.angelegt.grund };
+          await o.attendre(SCHREIBEN_MS);
+          const neu = await kastenLesen(page);
+          schritte.kasten_neu = { offen: neu.offen, id: neu.id, uhrzeit: neu.uhrzeit, zeilen: (neu.zeilen || []).length };
+          if (!neu.offen) return { ok: false, beansprucht, schritte, grund: "le Kasten ne s'ouvre pas après la création" };
+        }
+        // Les quatre champs de l'en-tête à la suite : ils tombent dans la même
+        // fenêtre de repos de 400 ms, donc dans UNE écriture.
+        const ab0 = await tagAbschnitt(page, d);
+        schritte.abschnitt_kopf = ab0;
+        if (!ab0.ok) return { ok: false, beansprucht, schritte, grund: `la section du jour manque au Kasten neuf : ${ab0.grund}` };
+        schritte.name = await feldSetzen(page, "input.k2-name", k.bs.name, { wurzel: "#k2-detail" });
+        schritte.uhrzeit = await tagFeldSetzen(page, ab0.index, "uhrzeit", k.zeit);
+        if (k.bs.kunde) schritte.kunde = await tagFeldSetzen(page, ab0.index, "kunde", k.bs.kunde);
+        if (k.bs.anr) schritte.anr = await tagFeldSetzen(page, ab0.index, "anr", k.bs.anr);
+        await tagFeldVerlassen(page, ab0.index, "uhrzeit");
         await o.attendre(SCHREIBEN_MS);
       }
 
-      schritte.zeile = await klickSelektor(page, "#k2-detail button.btn-addp");
-      if (!schritte.zeile) return { ok: false, beansprucht, schritte, grund: "le bouton « + Mitarbeiter » n'est pas offert (droit d'écriture du plan ?)" };
-      await o.attendre(900);
-      schritte.funktion = await zeileSetzen(page, "funktion", p.code);
-      schritte.gemeldet = await zeileSetzen(page, "gemeldet", nom);
-      await zeileVerlassen(page);
-      await o.attendre(SCHREIBEN_MS);
+      // 3b. LES LIGNES : une par homme, jamais deux fois le même.
+      const ab = await tagAbschnitt(page, d);
+      schritte.abschnitt = ab;
+      if (!ab.ok) return { ok: false, beansprucht, schritte, grund: `la section du jour manque au Kasten : ${ab.grund}` };
+      schritte.zeilen = [];
+      for (const l of k.leute) {
+        const vor = await kastenLesen(page, ab.index);
+        if ((vor.zeilen || []).some((z) => norm(z.gemeldet) === norm(l.nom))) {
+          schritte.zeilen.push({ nom: l.nom, schon_da: true });
+          continue;
+        }
+        const neu = await zeileAnlegen(page, ab.index);
+        if (!neu.ok) return { ok: false, beansprucht, schritte, grund: neu.grund };
+        await o.attendre(900);
+        const funktion = await zeileSetzen(page, ab.index, "funktion", l.code);
+        const gemeldet = await zeileSetzen(page, ab.index, "gemeldet", l.nom);
+        await zeileVerlassen(page, ab.index);
+        await o.attendre(SCHREIBEN_MS);
+        schritte.zeilen.push({ nom: l.nom, code: l.code, funktion, gemeldet });
+      }
 
-      schritte.gelesen = await kastenLesen(page);
+      schritte.gelesen = await kastenLesen(page, ab.index);
       return { ok: true, beansprucht, schritte };
     };
 
     const posen = {};
-    for (const g of gesten) {
-      const p = g.params || {};
-      const bs = BAUSTELLE[p.baustelle] || { name: baustelleName(p.baustelle), kunde: "", anr: "" };
-      const nom = maName(p.maId);
+    for (const k of kaesten) {
       let versuch = null;
       let erste = null;                          // ce que la tentative refusée a rendu
       for (let n = 1; n <= 2; n++) {
         try {
-          await toastsHolen(page);              // la boîte part vide : les toasts lus seront CEUX de ce geste
-          versuch = await posieren(g, bs, nom);
+          await toastsHolen(page);              // la boîte part vide : les toasts lus seront CEUX de ce Kasten
+          versuch = await posieren(k);
           versuch.toasts = await toastsHolen(page);
           versuch.versuch = n;
           if (erste) versuch.erster_versuch = erste;
@@ -263,26 +435,26 @@ export const probe = {
           // Les cartes que cette tentative s'était attribuées lui sont
           // REPRISES : sans cela la reprise les croirait à quelqu'un d'autre
           // et créerait un Kasten de plus.
-          for (const i of versuch.beansprucht || []) belegt.delete(i);
+          for (const i of versuch.beansprucht || []) benutzt.delete(i);
           erste = { toasts: versuch.toasts, schritte: versuch.schritte, kollision: true, neu_geladen: true };
           await page.reload({ waitUntil: "networkidle2" });
           await o.attendre(3500);
           await toastsHorchen(page);
-          const zurueck = await zumPlan();
-          if (!zurueck.ok) { versuch.grund = zurueck.grund; break; }
+          const zurueck2 = await zumPlan();
+          if (!zurueck2.ok) { versuch.grund = zurueck2.grund; break; }
         } catch (e) {
           versuch = { ok: false, versuch: n, erster_versuch: erste, schritte: {}, grund: String((e && e.message) || e).slice(0, 200) };
           break;
         }
       }
-      posen[g.id] = versuch || { ok: false, schritte: {}, grund: "aucune tentative n'a abouti" };
+      posen[k.schluessel] = versuch || { ok: false, schritte: {}, grund: "aucune tentative n'a abouti" };
     }
     o.mesure("rz_posen", posen);
     await kastenSchliessen(page);
     await o.attendre(600);
     await page.screenshot({ path: `v10-rz-el-schicht-${tag}-plan.jpeg` });
 
-    // ---------- 3. LE RECHARGEMENT : la Schicht revient-elle du serveur ? ----------
+    // ---------- 4. LE RECHARGEMENT : les Schichten reviennent-elles du serveur ? ----------
     await page.reload({ waitUntil: "networkidle2" });
     await o.attendre(3500);
     await toastsHorchen(page);
@@ -294,25 +466,24 @@ export const probe = {
     }
     const nachher = await kartenLesen(page, d);
     o.mesure("rz_karten_nachher", nachher);
-    o.ok((nachher.karten || []).length >= gesten.length,
-      `la colonne du ${tag} porte au moins ${gesten.length} carte(s) après rechargement (lu ${(nachher.karten || []).length})`);
+    o.ok((nachher.karten || []).length >= kaesten.length,
+      `la colonne du ${tag} porte au moins ${kaesten.length} carte(s) après rechargement (lu ${(nachher.karten || []).length})`);
 
-    // ---------- 4. le verdict, geste par geste ----------
-    //  On cherche D'ABORD la carte qui répond au triplet complet (homme,
-    //  Baustelle, heures) ; à défaut, la première carte non encore rattachée
-    //  qui porte au moins le NOM — c'est elle qui nommera l'écart. Une carte
-    //  ne sert qu'un geste : deux Schichten du même homme le même jour se
+    // ---------- 5. le verdict, KASTEN PAR KASTEN puis geste par geste ----------
+    //  On cherche D'ABORD la carte qui répond au triplet (Baustelle, heures) ;
+    //  à défaut, la première carte non encore jugée qui porte AU MOINS un des
+    //  noms attendus — c'est elle qui nommera l'écart. Une carte ne sert qu'un
+    //  Kasten : deux Schichten du même chantier à des heures différentes se
     //  jugent chacune sur la sienne.
     const gerichtet = new Set();
-    for (const g of gesten) {
-      const p = g.params || {};
-      const bs = BAUSTELLE[p.baustelle] || { name: baustelleName(p.baustelle) };
-      const nom = maName(p.maId);
-      const pose = posen[g.id] || {};
+    for (const k of kaesten) {
+      const pose = posen[k.schluessel] || {};
       try {
-        const mitName = (nachher.karten || []).filter((k) => !gerichtet.has(k.i)
-          && (k.team || []).some((t) => norm(t.nm) === norm(nom)));
-        const karte = mitName.find((k) => passtZu(k, nom, bs, g)) || mitName[0] || null;
+        let karte = (nachher.karten || []).find((c) => !gerichtet.has(c.i) && istDerKasten(c, k));
+        if (!karte) {
+          karte = (nachher.karten || []).find((c) => !gerichtet.has(c.i)
+            && (c.team || []).some((t) => k.leute.some((l) => norm(t.nm) === norm(l.nom)))) || null;
+        }
         if (karte) gerichtet.add(karte.i);
         if (!karte) {
           const toasts = pose.toasts || [];
@@ -322,58 +493,73 @@ export const probe = {
             ? `l'écran a porté la Schicht mais le serveur l'a refusée (collision de version, clé plan:week) : « ${err.map((t) => t.text).join(" · ").slice(0, 200)} »`
             : err.length
               ? `l'application a refusé la pose : « ${err.map((t) => t.text).join(" · ").slice(0, 200)} »`
-              : (pose.grund || `aucune carte du ${tag} ne porte « ${nom} » après rechargement`);
-          gesteErgebnis(o, g, (kollision || err.length) ? "BLOCKED" : "FAIL",
-            { karten: (nachher.karten || []).map((k) => ({ titel: k.titel, uhrzeit: k.uhrzeit, team: k.team })).slice(0, 24) }, grund);
+              : (pose.grund || `aucune carte du ${tag} ne porte « ${k.bs.name} » ${k.zeit} après rechargement`);
+          const lu = { karten: (nachher.karten || []).map((c) => ({ titel: c.titel, uhrzeit: c.uhrzeit, team: c.team })).slice(0, 24) };
+          o.ok(false, `le Kasten « ${k.bs.name} » ${k.zeit} du ${tag} n'est pas au plan après rechargement`);
+          for (const g of k.gesten) gesteErgebnis(o, g, (kollision || err.length) ? "BLOCKED" : "FAIL", lu, grund);
           continue;
         }
-        // Le Kasten lui-même, rouvert depuis la carte : la ligne et ses heures.
+
+        // Le Kasten lui-même, rouvert depuis la carte.
         await karteOeffnen(page, d, karte.i);
         await o.attendre(1100);
+        const ab = await tagAbschnitt(page, d);
+
         // 11.09.2026 · décision 1 du pupitre (REZEPTE §7) — LE STATUT DU JOUR.
         //  Le monde de référence porte « Erfolgreich » sur chaque jour de
         //  Schicht et aucun geste du Drehbuch ne le pose. L'argent ne bouge
         //  pas (statusWirkung est le même qu'un statut vide), mais l'Ampel de
         //  clôture réclame « Status setzen ». Il se pose ICI, dans le Kasten,
         //  là où un Einsatzleiter le poserait : le seul endroit de l'app qui
-        //  l'offre est `select.k2-in.st-sel`. On ne l'écrase jamais s'il est
-        //  déjà rempli, et on laisse partir l'écriture avant de relire.
-        const statusVorher = await page.evaluate(() => {
-          const s = document.querySelector(".k2-open select.k2-in.st-sel, select.k2-in.st-sel");
-          return s ? s.value : null;
-        });
-        if (statusVorher === "") {
-          const gesetzt = await page.evaluate(() => {
-            const s = document.querySelector(".k2-open select.k2-in.st-sel, select.k2-in.st-sel");
-            if (!s) return false;
-            const opt = [...s.options].find((x) => x.value === "Erfolgreich");
-            if (!opt) return false;
-            const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-            s.scrollIntoView({ block: "center" });
-            setter.call(s, "Erfolgreich");
-            s.dispatchEvent(new Event("change", { bubbles: true }));
-            return true;
-          });
-          o.mesure(`statut:${g.id}`, { vorher: statusVorher, gesetzt });
-          await o.attendre(2100);   // la file d'écriture repose 400 ms, le réseau fait le reste
+        //  l'offre est `select.k2-in.st-sel`. Il appartient au JOUR, donc au
+        //  KASTEN : il se pose UNE FOIS, quels que soient le nombre d'hommes.
+        //  On ne l'écrase jamais s'il est déjà rempli, et on laisse partir
+        //  l'écriture avant de relire.
+        let statut = null; let gesetzt = null;
+        if (ab.ok) {
+          statut = await statusLesen(page, ab.index);
+          if (statut === "") {
+            gesetzt = await statusSetzen(page, ab.index, "Erfolgreich");
+            await o.attendre(2100);   // la file d'écriture repose 400 ms, le réseau fait le reste
+            statut = await statusLesen(page, ab.index);
+          }
         }
-        const kasten = await kastenLesen(page);
-        const zeile = (kasten.zeilen || []).find((z) => norm(z.gemeldet) === norm(nom)) || null;
-        const lu = {
+        o.mesure(`statut:${tag}|${k.schluessel}`, { abschnitt: ab, statut, gesetzt });
+
+        const kasten = ab.ok ? await kastenLesen(page, ab.index) : await kastenLesen(page);
+        const zeilen = kasten.zeilen || [];
+        // LA RELECTURE DU KASTEN ENTIER : toutes ses lignes, pas seulement
+        // celle du geste qu'on juge. C'est cette assertion-là qui prouve
+        // qu'une ÉQUIPE existe.
+        const fehlende = k.leute.filter((l) => !zeilen.some((z) => norm(z.gemeldet) === norm(l.nom)));
+        o.ok(fehlende.length === 0,
+          `le Kasten « ${k.bs.name} » ${k.zeit} du ${tag} porte ses ${k.leute.length} ligne(s) d'équipe après rechargement `
+          + `(lu ${zeilen.length} : ${zeilen.map((z) => z.gemeldet || "(vide)").join(", ") || "aucune"}`
+          + `${fehlende.length ? " — manque " + fehlende.map((l) => l.nom).join(", ") : ""})`);
+
+        const gemeinsam = {
           karte: { titel: karte.titel, uhrzeit: karte.uhrzeit, kunde: karte.kunde, anr: karte.anr, team: karte.team },
-          kasten: { id: kasten.id, titel: kasten.titel, uhrzeit: kasten.uhrzeit, kunde: kasten.kunde, anr: kasten.anr, status: kasten.status, zeile },
+          kasten: { id: kasten.id, titel: kasten.titel, uhrzeit: kasten.uhrzeit, kunde: kasten.kunde, anr: kasten.anr, status: kasten.status, zeilen },
         };
-        const fehler = [];
-        if (norm(karte.titel) !== norm(bs.name)) fehler.push(`Baustelle lue « ${karte.titel} » au lieu de « ${bs.name} »`);
-        if (norm(karte.uhrzeit) !== norm(zeit(g))) fehler.push(`heures lues « ${karte.uhrzeit} » au lieu de « ${zeit(g)} »`);
-        if (!zeile) fehler.push(`le Kasten rouvert ne porte aucune ligne au nom de « ${nom} »`);
-        else {
-          if (norm(kasten.uhrzeit) !== norm(zeit(g))) fehler.push(`heures du Kasten « ${kasten.uhrzeit} » au lieu de « ${zeit(g)} »`);
-          if (norm(zeile.funktion) !== norm(p.code)) fehler.push(`fonction lue « ${zeile.funktion} » au lieu de « ${p.code} »`);
+        const kastenFehler = [];
+        if (!ab.ok) kastenFehler.push(`la section du jour manque au Kasten rouvert : ${ab.grund}`);
+        if (norm(karte.titel) !== norm(k.bs.name)) kastenFehler.push(`Baustelle lue « ${karte.titel} » au lieu de « ${k.bs.name} »`);
+        if (norm(karte.uhrzeit) !== norm(k.zeit)) kastenFehler.push(`heures lues « ${karte.uhrzeit} » au lieu de « ${k.zeit} »`);
+        if (ab.ok && norm(kasten.uhrzeit) !== norm(k.zeit)) kastenFehler.push(`heures du Kasten « ${kasten.uhrzeit} » au lieu de « ${k.zeit} »`);
+
+        for (const g of k.gesten) {
+          const p = g.params || {};
+          const nom = maName(p.maId);
+          const zeile = zeilen.find((z) => norm(z.gemeldet) === norm(nom)) || null;
+          const fehler = [...kastenFehler];
+          if (!zeile) fehler.push(`le Kasten rouvert ne porte aucune ligne au nom de « ${nom} »`);
+          else if (norm(zeile.funktion) !== norm(p.code)) fehler.push(`fonction lue « ${zeile.funktion} » au lieu de « ${p.code} »`);
+          gesteErgebnis(o, g, fehler.length ? "FAIL" : "PASS", { ...gemeinsam, zeile }, fehler.join(" ; "));
         }
-        gesteErgebnis(o, g, fehler.length ? "FAIL" : "PASS", lu, fehler.join(" ; "));
       } catch (e) {
-        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
+        const grund = String((e && e.message) || e).slice(0, 200);
+        o.ok(false, `le Kasten « ${k.bs.name} » ${k.zeit} du ${tag} : ${grund}`);
+        for (const g of k.gesten) gesteErgebnis(o, g, "FAIL", null, grund);
       }
     }
 

@@ -238,6 +238,26 @@ export async function weltBauen() {
         }, AKTEURE.unterkunft.name);
         ids.unterkunftZuordnungen.push(z.id);
       }
+      // 11.09.2026, ordre de Wilfrid (« les logements, il faut que ça marche »)
+      //  — DES LITS OCCUPÉS, PAS SEULEMENT DES LOYERS RÉPARTIS. Le sol posait les
+      //  quatre logements et leurs parts par chantier, mais aucun homme n'y
+      //  dormait : la campagne n'a pu jouer ni un séjour, ni un conflit de lit,
+      //  ni un départ, ni le point de départ « Unterkunft » des covoiturages
+      //  (« 0 sur 8 Belegungen partout », mesuré le 11.09). Les hommes de chaque
+      //  chantier dorment désormais dans le logement de sa ville, du premier au
+      //  dernier jour du cahier (M15 jusqu'à son Austritt du 05.10). La
+      //  répartition du loyer ne change pas : `aufteilungJeBaustelle` lit les
+      //  Zuordnungen quand il y en a, jamais les Belegungen (§13). L'oracle est
+      //  donc intact, et le covoiturage part de la porte du logement.
+      const BEWOHNER = { "vt2609-uk-01": ["m06", "m09", "m10"], "vt2609-uk-02": ["m08", "m11"],
+        "vt2609-uk-03": ["m12", "m13"], "vt2609-uk-04": ["m07", "m14", "m15"] };
+      for (const maId of BEWOHNER[u.id] || []) {
+        const ma = maVon(maId);
+        await unterkunftRepository.belegen(neu.id, {
+          maId: ma.id, name: ma.name, von: DATENSATZ.periode.von,
+          bis: ma.austritt || DATENSATZ.periode.bis, bett: `${ma.testRolle}`,
+        }, AKTEURE.unterkunft.name);
+      }
     }
   });
 

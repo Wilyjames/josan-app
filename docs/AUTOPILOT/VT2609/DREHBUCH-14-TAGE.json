@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-09-10",
+ "erzeugt": "2026-09-11",
  "runId": "VT2609-V10-360-14T",
  "periode": {
   "von": "2026-09-24",
@@ -598,13 +598,13 @@
       }
      },
      {
-      "text": "Kraftstoff-Anfrage nr 6 pour M09, VT2609-B02 Mannheim, 400 € · Schicht annulée après paiement → Rückzahlung",
+      "text": "Kraftstoff-Anfrage nr 6 pour M09, VT2609-B02 Mannheim, 400 € · Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug",
       "ref": {
        "maId": "m09"
       }
      },
      {
-      "text": "Kraftstoff-Anfrage nr 14 pour M13, VT2609-B04 Saarbrücken, 350 € · Beleg perdu puis nachgereicht → Rückzahlung",
+      "text": "Kraftstoff-Anfrage nr 14 pour M13, VT2609-B04 Saarbrücken, 350 € · Beleg perdu puis nachgereicht, inférieur → Lohnabzug",
       "ref": {
        "maId": "m13"
       }
@@ -1141,7 +1141,7 @@
       }
      },
      {
-      "text": "Beleg inférieur → dette (nr 1) ; Rückzahlung demandée (nr 6)",
+      "text": "Beleg inférieur → dette au Kraftstoff-Konto (nr 1, nr 6) ; la retenue se propose au Lohn (décision n°7 : jamais de Rückzahlung pour un écart de Beleg)",
       "ref": null
      }
     ],
@@ -1716,7 +1716,7 @@
       }
      },
      {
-      "text": "Kraftstoff-Anfrage nr 18 pour M02, VT2609-B05 Darmstadt, 230 € · Beleg inférieur → Rückzahlung",
+      "text": "Kraftstoff-Anfrage nr 18 pour M02, VT2609-B05 Darmstadt, 230 € · Beleg inférieur → Lohnabzug",
       "ref": {
        "maId": "m02"
       }
@@ -1766,7 +1766,7 @@
       }
      },
      {
-      "text": "Rückzahlung demandée à M09 : 100 € ; erledigt (zurückgezahlt)",
+      "text": "Lohnabzug proposé pour M09 : 100 € ; le Lohn confirme",
       "ref": {
        "maId": "m09"
       }
@@ -1778,7 +1778,7 @@
       }
      },
      {
-      "text": "Rückzahlung demandée à M13 : 50 € ; erledigt (zurückgezahlt)",
+      "text": "Lohnabzug proposé pour M13 : 50 € ; le Lohn confirme",
       "ref": {
        "maId": "m13"
       }
@@ -3012,7 +3012,7 @@
       }
      },
      {
-      "text": "Rückzahlung demandée à M02 : 30 € ; erledigt (zurückgezahlt)",
+      "text": "Lohnabzug proposé pour M02 : 30 € ; le Lohn confirme",
       "ref": {
        "maId": "m02"
       }
@@ -3291,9 +3291,9 @@
       }
      },
      {
-      "text": "Kraftstoff-Anfrage nr 16 pour M10, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé",
+      "text": "Kraftstoff-Anfrage nr 16 pour M12, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé",
       "ref": {
-       "maId": "m10"
+       "maId": "m12"
       }
      },
      {
@@ -3369,7 +3369,7 @@
      {
       "text": "Anfrage nr 16 libérée : 300 €",
       "ref": {
-       "maId": "m10"
+       "maId": "m12"
       }
      },
      {
@@ -3789,9 +3789,9 @@
       }
      },
      {
-      "text": "M10 dépose le Tankbeleg de l'Anfrage nr 16 : 300 €",
+      "text": "M12 dépose le Tankbeleg de l'Anfrage nr 16 : 300 €",
       "ref": {
-       "maId": "m10"
+       "maId": "m12"
       }
      },
      {
@@ -3979,7 +3979,7 @@
      {
       "text": "Beleg nr 16 contrôlé : 300 €",
       "ref": {
-       "maId": "m10"
+       "maId": "m12"
       }
      },
      {

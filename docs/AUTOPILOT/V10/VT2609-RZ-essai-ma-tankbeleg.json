@@ -1,0 +1,45 @@
+{
+  "joue_le": "2026-09-10T20:21:03.315Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-tankbeleg",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-tankbeleg",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|m03|0 · M03 depose le Tankbeleg de lAnfrage nr 1 : 250 EUR : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:essai|m03|0:carte": {
+          "idx": 0,
+          "total": 1,
+          "texte": "🛠 VT2609-B01 Frankfurt ACCEPTÉE 🧾 REÇU DE CARBURANT MANQUANT 06:00 Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt Calcul à venir (envoyé hors ligne) ✓ Validé: 300,00 € Envoyé: 300,00 € 🧾 Reçu de carburant manquant — merci d'envoyer photo + montant 📷 Ajouter un reçu ou un PDF POUR QUEL(S) CHANTIER(S) CE RÉSERVOIR ÉTAIT-IL REMPLI ? VT2609-B01 F"
+        },
+        "geste:essai|m03|0:carte_apres": {
+          "apres": "🛠 VT2609-B01 Frankfurt JUSTIFICATIF REÇU 06:00 Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt Calcul à venir (envoyé hors ligne) ✓ Validé: 300,00 € Envoyé: 300,00 € 💬 Messages de réception de carburant (0) ▾ 🧾 Reçu: 250,00 €📎 1 · Différence -50,00 €➕ Fournir un justificatif supplémentaire",
+          "formulaireParti": true
+        },
+        "geste:essai|m03|0": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "🛠 VT2609-B01 Frankfurt JUSTIFICATIF REÇU 06:00 Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt Calcul à venir (envoyé hors ligne) ✓ Validé: 300,00 € Envoyé: 300,00 € 💬 Messages de réception de carburant (0) ▾ 🧾 Reçu: 250,00 €📎 1 · Différence -50,00 €➕ Fournir un justificatif supplémentaire",
+            "beleg": "250,00 €",
+            "identifiant_ecran": "Mitarbeiter=M03 Camille Perrin · Baustelle=VT2609-B01 Frankfurt"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

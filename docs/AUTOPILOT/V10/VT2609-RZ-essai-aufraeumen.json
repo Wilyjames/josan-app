@@ -1,0 +1,482 @@
+{
+  "joue_le": "2026-09-11T07:24:40.478Z",
+  "rapport": "VT2609-RZ-essai-aufraeumen.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter --filtre rz-essai-aufraeumen",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-essai-aufraeumen",
+      "origine": "VT2609 · outil de mise au point — vide un Kasten d'essai (lignes, nom, heure, client, A-Nr.) sans jamais cliquer le « × » de la carte, qui déclencherait la cascade de la Baustelle",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session de l'Einsatzleitung est vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan de la semaine du 2026-10-12 est ouvert (déjà affichée)"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|aufraeumen|0 · Reprendre le Kasten d'essai VT2609-B01 Frankfurt 06:00-18:00 du 12.10 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|aufraeumen|1 · Reprendre le Kasten d'essai VT2609-B01 Frankfurt 13:00-19:00 du 12.10 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "après rechargement, le 2026-10-12 ne porte plus aucun des Kästen d'essai (lu 0 carte(s))"
+        }
+      ],
+      "mesures": {
+        "rz_gesten": [
+          {
+            "id": "essai|aufraeumen|0",
+            "tag": "2026-10-12",
+            "params": {
+              "baustelle": "B01",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "essai|aufraeumen|1",
+            "tag": "2026-10-12",
+            "params": {
+              "baustelle": "B01",
+              "von": "13:00",
+              "bis": "19:00"
+            }
+          }
+        ],
+        "rz_anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 10",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen 5",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 3",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 30
+        },
+        "rz_karten_vorher": {
+          "spalten": 7,
+          "kopf": "12 MO HEUTE",
+          "karten": [
+            {
+              "i": 0,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "200 ARB"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "ERFOLG",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            }
+          ]
+        },
+        "geste:essai|aufraeumen|0": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "06:00-18:00",
+            "karte": {
+              "i": 0,
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "200 ARB"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            "abschnitt": {
+              "ok": true,
+              "index": 0,
+              "abschnitte": 1,
+              "tageAn": [
+                0
+              ]
+            },
+            "zeilen": [
+              {
+                "war": [
+                  "M03 Camille Perrin",
+                  "M04 Oliver Grant",
+                  "M05 Lukas Brandt",
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              },
+              {
+                "war": [
+                  "M04 Oliver Grant",
+                  "M05 Lukas Brandt",
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              },
+              {
+                "war": [
+                  "M05 Lukas Brandt",
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              },
+              {
+                "war": [
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              }
+            ],
+            "name": true,
+            "uhrzeit": {
+              "ok": true
+            },
+            "kunde": {
+              "ok": true
+            },
+            "anr": {
+              "ok": true
+            },
+            "toasts": []
+          },
+          "grund": ""
+        },
+        "geste:essai|aufraeumen|1": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "13:00-19:00",
+            "karte": {
+              "i": 0,
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "abschnitt": {
+              "ok": true,
+              "index": 0,
+              "abschnitte": 1,
+              "tageAn": [
+                0
+              ]
+            },
+            "zeilen": [
+              {
+                "war": [
+                  "M01 Jonas Weber"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              }
+            ],
+            "name": true,
+            "uhrzeit": {
+              "ok": true
+            },
+            "kunde": {
+              "ok": true
+            },
+            "anr": {
+              "ok": true
+            },
+            "toasts": []
+          },
+          "grund": ""
+        },
+        "rz_schritte": {
+          "essai|aufraeumen|0": {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "06:00-18:00",
+            "karte": {
+              "i": 0,
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "200 ARB"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            "abschnitt": {
+              "ok": true,
+              "index": 0,
+              "abschnitte": 1,
+              "tageAn": [
+                0
+              ]
+            },
+            "zeilen": [
+              {
+                "war": [
+                  "M03 Camille Perrin",
+                  "M04 Oliver Grant",
+                  "M05 Lukas Brandt",
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              },
+              {
+                "war": [
+                  "M04 Oliver Grant",
+                  "M05 Lukas Brandt",
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              },
+              {
+                "war": [
+                  "M05 Lukas Brandt",
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              },
+              {
+                "war": [
+                  "M02 Emre Kaya"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              }
+            ],
+            "name": true,
+            "uhrzeit": {
+              "ok": true
+            },
+            "kunde": {
+              "ok": true
+            },
+            "anr": {
+              "ok": true
+            },
+            "toasts": []
+          },
+          "essai|aufraeumen|1": {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "13:00-19:00",
+            "karte": {
+              "i": 0,
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "abschnitt": {
+              "ok": true,
+              "index": 0,
+              "abschnitte": 1,
+              "tageAn": [
+                0
+              ]
+            },
+            "zeilen": [
+              {
+                "war": [
+                  "M01 Jonas Weber"
+                ],
+                "weg": {
+                  "ok": true
+                }
+              }
+            ],
+            "name": true,
+            "uhrzeit": {
+              "ok": true
+            },
+            "kunde": {
+              "ok": true
+            },
+            "anr": {
+              "ok": true
+            },
+            "toasts": []
+          }
+        },
+        "rz_karten_nachher": {
+          "spalten": 7,
+          "kopf": "12 MO HEUTE",
+          "karten": []
+        },
+        "rz_namen": []
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T07:31:47.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "joue_le": "2026-09-11T01:07:53.576Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-verif-m13",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-03T20:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-verif-m13",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session ok"
+        },
+        {
+          "ok": true,
+          "phrase": "durchfuehrung atteint"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 30
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 30
+        },
+        "idx": 59,
+        "ouvert": {
+          "ok": true
+        },
+        "formPresent": {
+          "ok": true,
+          "options": [
+            "",
+            "nicht_erschienen",
+            "krank",
+            "verspaetet_weg",
+            "ersetzt",
+            "storniert",
+            "sonstiges"
+          ],
+          "btnTexte": "✓ Zuerst einen Grund wählen",
+          "btnDisabled": true
+        },
+        "grundMis": {
+          "ok": true,
+          "valeurApres": "krank"
+        },
+        "btnEtatApresGrund": {
+          "texte": "✓ Speichern & Mitarbeiter informieren",
+          "disabled": false
+        },
+        "notizMis": {
+          "ok": true,
+          "valeurApres": "Feiertag 03.10 -- Klaerung AH : krank gemeldet le matin meme"
+        },
+        "sauve": {
+          "ok": true
+        },
+        "apresSansReload": "👤 M13 Piotr Zieliński Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen GRUND (PFLICHT — DIE SCHICHT WIRD NICHT VERGÜTET) — Grund wählen — Nicht erschienen (ohne Abmeldung) Krank gemeldet Zu spät — Einsatz nicht angetreten Durch andere Person ersetzt Einsatz kurzfristig storniert Sonstiges ✓ ",
+        "apresReload": "👤 M13 Piotr Zieliński Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 03.10.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen"
+      },
+      "console_erreurs": []
+    }
+  ]
+}

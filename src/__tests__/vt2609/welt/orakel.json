@@ -1,6 +1,6 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-09-10",
+  "erzeugt": "2026-09-11",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
@@ -501,7 +501,7 @@
     },
     "m02": {
       "2026-09": 3300.2,
-      "2026-10": 4023
+      "2026-10": 3993
     },
     "m03": {
       "2026-09": 3410.72,
@@ -528,7 +528,7 @@
       "2026-10": 3827.4
     },
     "m09": {
-      "2026-09": 3322.7,
+      "2026-09": 3222.7,
       "2026-10": 3542.9
     },
     "m10": {
@@ -544,7 +544,7 @@
       "2026-10": 3656.52
     },
     "m13": {
-      "2026-09": 3118.8,
+      "2026-09": 3068.8,
       "2026-10": 3460.4
     },
     "m14": {
@@ -562,6 +562,10 @@
       "vorschuss": 300,
       "monat_vorschuss": "2026-10"
     },
+    "m02": {
+      "kraftstoff": 30,
+      "monat_kraftstoff": "2026-10"
+    },
     "m03": {
       "kraftstoff": 50,
       "monat_kraftstoff": "2026-09"
@@ -578,6 +582,10 @@
       "vorschuss": 250,
       "monat_vorschuss": "2026-10"
     },
+    "m09": {
+      "kraftstoff": 100,
+      "monat_kraftstoff": "2026-09"
+    },
     "m11": {
       "kraftstoff": 35,
       "monat_kraftstoff": "2026-09"
@@ -586,11 +594,15 @@
       "vorschuss": 150,
       "monat_vorschuss": "2026-10"
     },
+    "m13": {
+      "kraftstoff": 50,
+      "monat_kraftstoff": "2026-09"
+    },
     "m14": {
       "vorschuss": 400,
       "monat_vorschuss": "2026-10"
     },
-    "summe": 1410
+    "summe": 1590
   },
   "nachweis": {
     "_": "Le Stundenzettel imprimé contre le Brutto, document par document : 15 hommes × 2 mois = 30, delta 0,00.",

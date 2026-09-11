@@ -1,0 +1,294 @@
+{
+  "joue_le": "2026-09-11T02:15:21.675Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lohn",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lohn",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|lohn|1 · Fin de mois : Büro de septembre contrôlé, Ist verrouillés ; Klärungen  : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|lohn|12 · Monatswechsel : Lohn septembre, 15 paies ; les 15 Klärungen ouvertes ( : BLOCKED — September 2026 est introuvable dans la barre des mois — visités : aucun (dernier mois ouvert : ?, 0 ligne(s))"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|lohn|13 · Date d'effet d'un Lohnsatz au 01.10 (Konditionen) : Konditionen → Lohn : BLOCKED — un maillon de la chaîne Konditionen → Lohnberechnung → Nachweis → Statistik ne se relit pas"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|lohn|1 · Klärungen corrigées dans les modules source, Lohn recalculé ; double F : BLOCKED — September 2026 est introuvable dans la barre des mois — visités : aucun (dernier mois ouvert : ?, 0 ligne(s))"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-04|lohn|0 · Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro : BLOCKED — fermeture non confirmée ; réouverture avec motif non confirmée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|lohn|5 · Lohn octobre (partiel), 30 Nachweise, DATEV ; Nachweis-Füllgrad ≥ 85 % : BLOCKED — Kraftstoff-Abzüge 110,00 € lu=false ; Vorschüsse 1 300,00 € lu=false"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 19
+        },
+        "geste:2026-09-30|lohn|1:mois": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 1
+        },
+        "geste:2026-09-30|lohn|1:lu": {
+          "bueroTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 19 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🏢 BÜRO-STUNDEN · September 2026 ⬇ DATEV (Büro) Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein",
+          "klaerungTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 19 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen ⚖ LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET Der Fall trägt sein Gespräch: Frage an die Einsatzleitung, Antwort, Entscheidung — dann für den Lohn freigeben. Oktober 2026 September 2026 auch freigegebene und verworfene z",
+          "nbKlaerungen": 2
+        },
+        "geste:2026-09-30|lohn|1": {
+          "statut": "PASS",
+          "lu": {
+            "bueroTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Mona",
+            "klaerungTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Mona"
+          },
+          "grund": ""
+        },
+        "geste:2026-10-01|lohn|12:lu": {
+          "septOk": {
+            "trouve": false,
+            "mois": null,
+            "zeilen": 0,
+            "visites": [
+              null
+            ],
+            "bloque": false,
+            "budget_depasse": false,
+            "fehler": null,
+            "dauer_ms": 0
+          },
+          "lignes": 15,
+          "klaerungTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-",
+          "nbKlaerungLignes": 0,
+          "nachweisTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Mona",
+          "freigabeTexte": [],
+          "m06Vu": true
+        },
+        "geste:2026-10-01|lohn|12": {
+          "statut": "BLOCKED",
+          "lu": {
+            "trouve": false,
+            "mois": null,
+            "zeilen": 0,
+            "visites": [
+              null
+            ],
+            "bloque": false,
+            "budget_depasse": false,
+            "fehler": null,
+            "dauer_ms": 0
+          },
+          "grund": "September 2026 est introuvable dans la barre des mois — visités : aucun (dernier mois ouvert : ?, 0 ligne(s))"
+        },
+        "geste:2026-10-01|lohn|13:lu": {
+          "konditionenTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 19 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Mon",
+          "dateEffetPresent": true,
+          "satzInputs": 231
+        },
+        "navi_gruppe_fehlt_statistik": [
+          "STEUERUNG",
+          "PLANUNG 5",
+          "KOMMUNIKATION",
+          "MEINE AUFGABEN",
+          "VERWALTUNG",
+          "TEAM"
+        ],
+        "geste:2026-10-01|lohn|13:chaine": {
+          "lohnberechnungOk": true,
+          "nachweisOk": true,
+          "statNav": {
+            "ok": false,
+            "grund": "entree « Rentabilität je Baustelle » absente du groupe « STATISTIK »",
+            "eintraege": [
+              "Monat & Statistik",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "Kraftstoff 5",
+              "Bestätigungen",
+              "Durchführung",
+              "Mitteilungen",
+              "Anträge",
+              "Abwesenheiten",
+              "Meine Aufgaben",
+              "Lohn (automatisch)",
+              "Lohnabrechnungen",
+              "Lohn-Monat",
+              "Stundenlöhne",
+              "Mein Konto",
+              "Showroom"
+            ]
+          }
+        },
+        "geste:2026-10-01|lohn|13": {
+          "statut": "BLOCKED",
+          "lu": {
+            "dateEffetPresent": true,
+            "lohnberechnungOk": true,
+            "nachweisOk": true,
+            "statNav": {
+              "ok": false,
+              "grund": "entree « Rentabilität je Baustelle » absente du groupe « STATISTIK »",
+              "eintraege": [
+                "Monat & Statistik",
+                "Wochenplan",
+                "Wochen-Übersicht",
+                "Wochenbilanz",
+                "Baustellen-Postfach",
+                "Datencenter",
+                "Kraftstoff 5",
+                "Bestätigungen",
+                "Durchführung",
+                "Mitteilungen",
+                "Anträge",
+                "Abwesenheiten",
+                "Meine Aufgaben",
+                "Lohn (automatisch)",
+                "Lohnabrechnungen",
+                "Lohn-Monat",
+                "Stundenlöhne",
+                "Mein Konto",
+                "Showroom"
+              ]
+            }
+          },
+          "grund": "un maillon de la chaîne Konditionen → Lohnberechnung → Nachweis → Statistik ne se relit pas"
+        },
+        "geste:2026-10-02|lohn|1:cible": null,
+        "geste:2026-10-02|lohn|1:freigabe": null,
+        "geste:2026-10-02|lohn|1:datev": {
+          "datevClic": true,
+          "datevConfirme": true,
+          "datevApres": "DATEV\nGrundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln"
+        },
+        "geste:2026-10-02|lohn|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "septOk": {
+              "trouve": false,
+              "mois": null,
+              "zeilen": 0,
+              "visites": [
+                null
+              ],
+              "bloque": false,
+              "budget_depasse": false,
+              "fehler": null,
+              "dauer_ms": 0
+            },
+            "cible": null,
+            "freigabe": null,
+            "datev": {
+              "datevClic": true,
+              "datevConfirme": true,
+              "datevApres": "DATEV\nGrundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln"
+            }
+          },
+          "grund": "September 2026 est introuvable dans la barre des mois — visités : aucun (dernier mois ouvert : ?, 0 ligne(s))"
+        },
+        "geste:2026-10-04|lohn|0:etat_avant": "Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung ",
+        "geste:2026-10-04|lohn|0:fermeture": {
+          "deja": false,
+          "ouvre": false,
+          "confirme": false,
+          "apres": "geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt"
+        },
+        "geste:2026-10-04|lohn|0:correction_tentee": {
+          "correctionTentee": {
+            "tentee": true,
+            "avant": ""
+          },
+          "erreurLue": null
+        },
+        "geste:2026-10-04|lohn|0:reouverture": {
+          "reouvreClic": false,
+          "motifReouv": false,
+          "confirmeReouv": false,
+          "apresReouv": null
+        },
+        "geste:2026-10-04|lohn|0:refermeture": null,
+        "geste:2026-10-04|lohn|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "etatAvant": "Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung ",
+            "fermeture": {
+              "deja": false,
+              "ouvre": false,
+              "confirme": false,
+              "apres": "geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt"
+            },
+            "correction_tentee": {
+              "correctionTentee": {
+                "tentee": true,
+                "avant": ""
+              },
+              "erreurLue": null
+            },
+            "reouverture": {
+              "reouvreClic": false,
+              "confirmeReouv": false,
+              "apresReouv": null
+            },
+            "refermeture": null
+          },
+          "grund": "fermeture non confirmée ; réouverture avec motif non confirmée"
+        },
+        "geste:2026-10-07|lohn|5:lu": {
+          "pageTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 19 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-10 ⚠ 16 schw",
+          "a110": false,
+          "a1300": false,
+          "nachweisTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 19 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📄 STUNDENZETTEL – ZUSAMMENSTELLUNG ",
+          "fuellgradMatch": []
+        },
+        "geste:2026-10-07|lohn|5": {
+          "statut": "BLOCKED",
+          "lu": {
+            "a110": false,
+            "a1300": false,
+            "nachweisTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Mona",
+            "fuellgradMatch": []
+          },
+          "grund": "Kraftstoff-Abzüge 110,00 € lu=false ; Vorschüsse 1 300,00 € lu=false"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

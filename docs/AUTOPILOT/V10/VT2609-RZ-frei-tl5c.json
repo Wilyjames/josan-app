@@ -1,0 +1,57 @@
+{
+  "joue_le": "2026-09-11T02:21:30.046Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-06T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|teamleiter|0 · Frist dépassée sur une Aufgabe ; Prüfung : Geprüft ou Unzureichend, pu : BLOCKED — « supprimés » n'a aucune porte côté Teamleiter (BerichteBlock : le 🗑 reste réservé à la Geschäftsführung et à l'Administrator, vérifié à l'écran — aucun bouton Löschen sur les rapports) ; le reste (Frist dépassée, cycle Prüfung complet, archivage/restauration) a été posé et relu"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "geste:2026-10-06|teamleiter|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cycle_pruefung": {
+              "ok": true,
+              "frist_lue": true,
+              "unzureichend_pose": true,
+              "unzureichend_lu": true,
+              "geprueft_final_lu": true
+            },
+            "berichte": {
+              "ok": true,
+              "archive_pose": true,
+              "restaure_tente": true,
+              "bouton_supprimer_offert": false,
+              "titre": "Wochenbericht KW 40 — Koordination (sonde VT2609)"
+            }
+          },
+          "grund": "« supprimés » n'a aucune porte côté Teamleiter (BerichteBlock : le 🗑 reste réservé à la Geschäftsführung et à l'Administrator, vérifié à l'écran — aucun bouton Löschen sur les rapports) ; le reste (Frist dépassée, cycle Prüfung complet, archivage/restauration) a été posé et relu"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -39,11 +39,22 @@ const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
 const carteAnfrage = (page, nom, baustelle) => page.evaluate(({ nom, baustelle }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const cartes = [...document.querySelectorAll(".kf-item")];
-  const idx = cartes.findIndex((c) => n(c.innerText).includes(nom) && n(c.innerText).includes(baustelle));
-  return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length };
+  // La carte encore OUVERTE d'abord (voir plus bas : deux cartes peuvent porter
+  // le même homme et le même chantier, une close et une à traiter).
+  const candidates = cartes.map((c, i) => ({ c, i })).filter(({ c }) => n(c.innerText).includes(nom) && n(c.innerText).includes(baustelle));
+  const ouverte = candidates.find(({ c }) => c.querySelector(".bst-ok"));
+  const idx = ouverte ? ouverte.i : (candidates.length ? candidates[0].i : -1);
+  return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length, anzahl: candidates.length };
 }, { nom, baustelle });
 
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
+// 11.09.2026 — COMBIEN DE CARTES CET HOMME DOIT-IL AVOIR SUR CE CHANTIER ce jour-là ?
+// Le monde le sait (toutes ses Anfragen déposées jusqu'au jour du geste, refusées
+// comprises, brouillon exclu). Si l'écran en montre MOINS, l'Anfrage du geste n'y est
+// pas — et une carte plus ancienne au même montant ne vaut jamais « déjà traitée »
+// (nr 16 sur nr 15, M12/B04, 300 € : mesuré dans la base).
+const cartesAttendues = (monde, tag) => (DATENSATZ.kosten || []).filter((k) =>
+  k.quelle === "kraftstoff" && k.maId === monde.maId && k.baustelle === monde.baustelle && !k.entwurf && String(k.datum || "") <= String(tag || "")).length;
 
 export const probe = {
   nom: "rz-ks-freigabe",
@@ -66,11 +77,22 @@ export const probe = {
         await ongletParEmoji(page, "⛽");
         await warten(1000);
         const av = await carteAnfrage(page, nom, bName);
+        const attendu = cartesAttendues(monde, g.tag);
+        if (av.idx >= 0 && av.anzahl < attendu) {
+          gesteErgebnis(o, g, "BLOCKED", av, `l'Anfrage nr ${nr} n'est pas à l'écran : ${av.anzahl} carte(s) « ${nom} · ${bName} » pour ${attendu} attendue(s) au ${g.tag} — l'Anfrage n'a pas été déposée`);
+          continue;
+        }
         if (av.idx < 0) { gesteErgebnis(o, g, "BLOCKED", av, `aucune carte « ${nom} · ${bName} » dans l'onglet Anfragen (${av.total} carte(s) au total) — l'Anfrage n'a pas été déposée, ou déjà traitée`); continue; }
 
         const accepte = await page.evaluate(({ nom, baustelle }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+          // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
+          // première trouvée était celle d'une Anfrage déjà close, et la recette
+          // rendait PASS « déjà traitée » pendant que la vraie restait « eingereicht »
+          // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
+          // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
+          // défaut une carte déjà tranchée.
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
           const b = c && c.querySelector(".bst-ok");
           if (!b) return false;
           b.scrollIntoView({ block: "center" }); b.click(); return true;
@@ -86,7 +108,13 @@ export const probe = {
           // jamais un mot de statut traduit.
           const dejaAcceptee = await page.evaluate(({ nom, baustelle }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+            // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
+          // première trouvée était celle d'une Anfrage déjà close, et la recette
+          // rendait PASS « déjà traitée » pendant que la vraie restait « eingereicht »
+          // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
+          // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
+          // défaut une carte déjà tranchée.
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
             return !!(c && !c.querySelector(".bst-ok") && !c.querySelector(".bst-nein"));
           }, { nom, baustelle: bName });
           if (dejaAcceptee && hatBetrag(av.texte, betrag)) {
@@ -106,7 +134,13 @@ export const probe = {
         // gardé (leitstandSortiert la déplace dès qu'une autre bascule).
         const betragPose = await page.evaluate(({ nom, baustelle, betrag }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+          // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
+          // première trouvée était celle d'une Anfrage déjà close, et la recette
+          // rendait PASS « déjà traitée » pendant que la vraie restait « eingereicht »
+          // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
+          // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
+          // défaut une carte déjà tranchée.
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
           const champ = c && c.querySelector("input.kf-betrag");
           const notiz = c && c.querySelector(".kf-lt-form textarea");
           if (!champ || !notiz) return false;
@@ -125,7 +159,13 @@ export const probe = {
 
         const envoye = await page.evaluate(({ nom, baustelle }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+          // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
+          // première trouvée était celle d'une Anfrage déjà close, et la recette
+          // rendait PASS « déjà traitée » pendant que la vraie restait « eingereicht »
+          // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
+          // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
+          // défaut une carte déjà tranchée.
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
           const b = c && c.querySelector(".kf-lt-form .bst-ok");
           if (!b) return false;
           b.scrollIntoView({ block: "center" }); b.click(); return true;
@@ -145,22 +185,43 @@ export const probe = {
         // magasin écrit puis l'écran se recharge (invalidateQueries) : on
         // attend le fait (et on la retrouve par son contenu, la liste s'étant
         // peut-être triée à nouveau), on ne le suppose pas après un délai fixe.
-        let apres = null;
-        for (let i = 0; i < 20; i++) {
+        // 11.09.2026 — 45 s au lieu de 10 : le magasin journalise chaque décision dans
+        // state:eventlog puis rejoue l'archive (1,2 Mo sur le staging) avant de rendre la
+        // main à l'écran ; la carte ne se referme qu'après. La durée est MESURÉE (dauer_s).
+        let apres = null; const toastsVus = []; const t0 = Date.now();
+        for (let i = 0; i < 90; i++) {
           await warten(500);
           apres = await page.evaluate(({ nom, baustelle }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
-            return c ? n(c.innerText).slice(0, 600) : null;
+            // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
+          // première trouvée était celle d'une Anfrage déjà close, et la recette
+          // rendait PASS « déjà traitée » pendant que la vraie restait « eingereicht »
+          // (M14 sur B06, M05 et M04 sur B07, mesuré dans la base). On préfère
+          // toujours la carte encore OUVERTE (bouton .bst-ok), et seulement à
+          // défaut une carte déjà tranchée.
+          const c = (() => { const l = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)); return l.find((x) => x.querySelector(".bst-ok")) || l[0]; })();
+            // 11.09.2026 — FAUX VERT (nr 26, M04) : le texte de la carte portait « FREIGEGEBEN »
+            // (le libellé du champ) et « 300,00 € » (le bouton « Annehmen & senden · 300,00 € »)
+            // alors que le formulaire était encore OUVERT et la base encore « eingereicht ».
+            // Le fait se lit sur la carte REFERMÉE : plus de formulaire (.kf-lt-form), plus
+            // de bouton d'acceptation (.bst-ok), et le montant du monde — jamais sur un
+            // libellé ou un bouton. Les toasts sont relevés pour nommer la vraie cause.
+            const toasts = [...document.querySelectorAll(".toasts .toast")].map((t) => n(t.innerText)).filter(Boolean);
+            return c ? { texte: n(c.innerText).slice(0, 600), formOffen: !!c.querySelector(".kf-lt-form"), offen: !!c.querySelector(".bst-ok"), toasts } : { texte: null, formOffen: false, offen: false, toasts };
           }, { nom, baustelle: bName });
-          if (apres && hatBetrag(apres, betrag)) break;
+          if (apres && apres.toasts.length) toastsVus.push(...apres.toasts.filter((t) => !toastsVus.includes(t)));
+          if (apres && apres.texte && !apres.formOffen && !apres.offen && hatBetrag(apres.texte, betrag)) break;
         }
-        o.mesure(`geste:${g.id}:carte_apres`, apres);
-        if (!apres || !hatBetrag(apres, betrag)) {
-          gesteErgebnis(o, g, "FAIL", { apres }, `la carte ne relit pas ${eur(betrag)} après la Freigabe (10 s accordées)`);
+        o.mesure(`geste:${g.id}:carte_apres`, { ...apres, toasts: toastsVus, dauer_s: Math.round((Date.now() - t0) / 100) / 10 });
+        const relu = apres && apres.texte && !apres.formOffen && !apres.offen && hatBetrag(apres.texte, betrag);
+        if (!relu) {
+          const cause = toastsVus.length ? ` — toasts : ${toastsVus.join(" | ").slice(0, 240)}` : "";
+          gesteErgebnis(o, g, "FAIL", { apres, toasts: toastsVus }, apres && apres.formOffen
+            ? `le formulaire de Freigabe est resté ouvert après « Annehmen & senden » et la confirmation : rien n'a été envoyé${cause}`
+            : `la carte ne relit pas ${eur(betrag)} refermée après la Freigabe (10 s accordées)${cause}`);
           continue;
         }
-        gesteErgebnis(o, g, "PASS", { carte: apres, montant_freigegeben: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom} · Baustelle=${bName}` });
+        gesteErgebnis(o, g, "PASS", { carte: apres.texte, montant_freigegeben: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom} · Baustelle=${bName}` });
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }
