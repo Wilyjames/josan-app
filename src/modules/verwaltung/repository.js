@@ -26,9 +26,10 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-// 11.09.2026 — le catalogue des fonctions est la SOURCE des treize
-// Prüfungsscheine : ajouter une fonction au Nachweis ajoutera son Schein.
-import { FUNKTIONS_KATALOG, funktionsKuerzel } from "../../lib/funktionen.js";
+// 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
+// ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
+// fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
+import { FUNKTIONS_KATALOG, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
 // 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
 // `notifications/ereignisse.js` (l'endroit des payloads de la maison), pas
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
@@ -313,7 +314,8 @@ const LEER = {
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 
 // 11.09.2026 — v2 → v3 : LE PRÜFUNGSSCHEIN SE DÉCLINE PAR FONCTION.
-const DOKUMENT_TYPEN_STANDARD_VERSION = 3;
+// 11.09.2026 (17 h 50) — v3 → v4 : SA et SA W, ARB et ARB W partagent le leur.
+const DOKUMENT_TYPEN_STANDARD_VERSION = 4;
 const DOKUMENT_TYPEN_DUBLETTEN_VERSION = 1;
 
 /** Les quatre pièces de base — celles qui ne nomment aucune fonction.
@@ -333,18 +335,56 @@ export const DOKUMENT_TYPEN_BASIS = [
  *  personne de connaître par cœur ce que vaut « 375 ». */
 export const pruefungsscheinName = (f) => `Prüfungsschein ${f.code} ${f.kuerzel} ${f.name}`;
 
-/** ORDRE DU CEO, 11.09.2026 : « Tu as toutes les fonctions possibles : adapte
- *  le blocage et le Prüfungsschein pro Fonction ». Treize types, un par ligne
- *  du catalogue officiel, chacun Voraussetzung pour SA fonction et pour elle
- *  seule. Aucun n'est Pflicht : un homme qui n'est pas Hilfsbediener n'a rien
- *  à prouver comme Hilfsbediener. */
-export const PRUEFUNGSSCHEIN_TYPEN_STANDARD = FUNKTIONS_KATALOG.map((f) => ({
-  name: pruefungsscheinName(f),
-  kategorie: "pruefung",
-  pflicht: false,
-  voraussetzungFuerFunktionen: [f.code],
-  warnungTage: [30, 7],
-}));
+/** Le nom standard du Prüfungsschein d'un CODE — la même chaîne que ci-dessus,
+ *  quand on n'a sous la main que « 175 » et non la ligne du catalogue. Rend ""
+ *  pour un code que le catalogue ne connaît pas : on ne fabrique pas le nom
+ *  d'un papier qui n'existe nulle part. */
+export const pruefungsscheinNameVon = (code) => {
+  const f = FUNKTIONS_KATALOG.find((x) => x.code === String(code));
+  return f ? pruefungsscheinName(f) : "";
+};
+
+// ============================================================
+//  ORDRE DE WILFRID, 11.09.2026 (17 h 50), mot pour mot (Wortlaut n° 190 bis) :
+//    « fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine ».
+//
+//  CE QUI FUSIONNE, ET CE QUI NE FUSIONNE PAS. Le catalogue des FONCTIONS ne
+//  bouge pas d'une ligne : treize codes, « 175 SA W » reste une fonction que
+//  la Schicht porte, que le Nachweis paie et que le Funktionszusatz connaît.
+//  Ce qui fusionne, c'est le PAPIER : un seul Prüfungsschein couvre le Sakra
+//  ET le Sakra Weiche, un seul couvre l'Arbeiter ET l'Arbeiter Weiche. Le
+//  registre des types passe donc de treize Prüfungsscheine à ONZE, et les
+//  deux survivants NOMMENT chacun leurs deux fonctions — l'écran le dit
+//  (« ⚙ Voraussetzung für 150 SA · 175 SA W »), la règle les ferme ensemble,
+//  et le refus nomme la fonction DEMANDÉE (« nicht planbar als SA W »).
+//
+//  LA TABLE EST LA SOURCE UNIQUE. Elle se lit « la fonction 175 est couverte
+//  par le Schein de la fonction 150 ». Le semis, la migration v3 → v4, les
+//  bancs et la recette d'écran la lisent ; personne ne la recopie.
+// ============================================================
+export const PRUEFUNGSSCHEIN_FUSIONEN = { "175": "150", "225": "200" };
+
+/** Les fonctions qu'un Prüfungsschein couvre : la sienne d'abord, puis celles
+ *  qu'il absorbe, dans l'ordre du Nachweis. C'est cet ordre que l'écran rend. */
+export const pruefungsscheinFunktionen = (code) => [String(code),
+  ...FUNKTIONS_KATALOG.filter((f) => PRUEFUNGSSCHEIN_FUSIONEN[f.code] === String(code))
+    .map((f) => f.code)];
+
+/** ORDRE DU CEO, 11.09.2026 (Wortlaut n° 190) : « Tu as toutes les fonctions
+ *  possibles : adapte le blocage et le Prüfungsschein pro Fonction ». Onze depuis le
+ *  17 h 50 du même jour : les onze lignes du catalogue qui ne sont pas
+ *  absorbées, celles de SA et d'ARB portant chacune DEUX fonctions. Aucun
+ *  n'est Pflicht : un homme qui n'est pas Hilfsbediener n'a rien à prouver
+ *  comme Hilfsbediener. */
+export const PRUEFUNGSSCHEIN_TYPEN_STANDARD = FUNKTIONS_KATALOG
+  .filter((f) => !PRUEFUNGSSCHEIN_FUSIONEN[f.code])
+  .map((f) => ({
+    name: pruefungsscheinName(f),
+    kategorie: "pruefung",
+    pflicht: false,
+    voraussetzungFuerFunktionen: pruefungsscheinFunktionen(f.code),
+    warnungTage: [30, 7],
+  }));
 
 export const DOKUMENT_TYPEN_STANDARD = [...DOKUMENT_TYPEN_BASIS, ...PRUEFUNGSSCHEIN_TYPEN_STANDARD];
 
@@ -1057,9 +1097,14 @@ const kv = {
    *  Arbeitserlaubnis sont réunies sans perdre leurs documents ; l'ancien id
    *  secondaire reste dans la corbeille pour garder un chemin de retour.
    *
-   *  Passage v2 -> v3 (11.09.2026, ordre du CEO) : les treize Prüfungsscheine
-   *  de fonction entrent au catalogue, et le Prüfungsschein générique rend son
-   *  Pflicht. Rien n'est renommé, rien de supprimé ne revient. */
+   *  Passage v2 -> v3 (11.09.2026, ordre du CEO) : les Prüfungsscheine de
+   *  fonction entrent au catalogue, et le Prüfungsschein générique rend son
+   *  Pflicht. Rien n'est renommé, rien de supprimé ne revient.
+   *
+   *  Passage v3 -> v4 (11.09.2026, 17 h 50, ordre de Wilfrid) : le Schein de
+   *  SA W rejoint celui de SA, celui d'ARB W celui d'ARB — onze types au lieu
+   *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
+   *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
   async standardTypenSicherstellen() {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     if (+S.dokumentTypenStandardVersion >= DOKUMENT_TYPEN_STANDARD_VERSION)
@@ -1083,10 +1128,11 @@ const kv = {
     // l'initialisation a déjà eu lieu ; les absences sont alors des choix.
     if (!hatStandardSpur) {
       // Le catalogue déclare lui-même son Pflicht et ses fonctions : trois
-      // pièces de base sont exigées de tout le monde, les treize Scheine de
-      // chacun sur SA fonction. Les valeurs du catalogue passent APRÈS les
-      // défauts, sinon un semis neuf effacerait ce que le n°75 et l'ordre du
-      // 11.09 ont chacun réglé (c'était le défaut : `pflicht: true` écrasait).
+      // pièces de base sont exigées de tout le monde, les onze Scheine chacun
+      // sur SA fonction (deux d'entre eux sur DEUX : SA/SA W, ARB/ARB W). Les
+      // valeurs du catalogue passent APRÈS les défauts, sinon un semis neuf
+      // effacerait ce que le n°75 et l'ordre du 11.09 ont chacun réglé
+      // (c'était le défaut : `pflicht: true` écrasait).
       const neue = DOKUMENT_TYPEN_STANDARD.map((t) => ({ id: uid(),
         voraussetzungFuerFunktionen: [], pflicht: true, warnungTage: [30, 7], ...t }));
       dokumentTypen = [...dokumentTypen, ...neue];
@@ -1139,7 +1185,7 @@ const kv = {
     //  Prüfungsschein en tant que HiBa. »
     //
     //  Ce que ce passage FAIT, et ce qu'il ne fait pas :
-    //   · il AJOUTE les treize types qui n'existent pas encore — ni au
+    //   · il AJOUTE les types de fonction qui n'existent pas encore — ni au
     //     catalogue, ni à la corbeille. Un type que la Verwaltung a supprimé
     //     porte son nom dans la corbeille : il ne revient pas (n°70, le
     //     registre est souverain) ;
@@ -1180,9 +1226,92 @@ const kv = {
       dokumentTypen = dokumentTypen.map((t) => (t.id === generisch.id ? { ...t, pflicht: false } : t));
 
     // ============================================================
+    //  v3 -> v4, 11.09.2026 (17 h 50) — DEUX PAPIERS EN MOINS, AUCUNE
+    //  FONCTION EN MOINS.
+    //
+    //  Ordre de Wilfrid, mot pour mot : « fusionne SA / SA W également ARB et
+    //  ARB W dans les Prüfungsscheine ». Un registre NEUF reçoit les onze tout
+    //  de suite (PRUEFUNGSSCHEIN_TYPEN_STANDARD) ; un registre déjà semé en v3
+    //  porte les treize, et c'est ce passage-ci qui les ramène à onze.
+    //
+    //  CE QU'IL FAIT, DANS CET ORDRE, ET POUR CHAQUE FUSION :
+    //   ① il ne touche QUE le type absorbé encore INTACT — nom exact du
+    //      standard (« Prüfungsschein 175 SA W Sakra Weiche ») et catégorie
+    //      « pruefung ». Renommé, recatégorisé ou déjà supprimé par la
+    //      Verwaltung, il lui appartient : on le laisse, et le type absorbant
+    //      ne reçoit alors PAS le code — sinon la fonction 175 réclamerait
+    //      DEUX papiers, l'exact contraire de la fusion demandée ;
+    //   ② le type absorbant reçoit le code absorbé dans
+    //      `voraussetzungFuerFunktionen`, sans doublon et à la fin de la
+    //      liste : « 150 SA · 175 SA W », l'ordre que l'écran rend ;
+    //   ③ les documents VIVANTS du type absorbé suivent leur type quand
+    //      l'homme n'avait DÉJÀ aucun exemplaire vivant de l'absorbant. Tous
+    //      suivent, pas seulement le dernier : deux exemplaires d'un même
+    //      papier sont un renouvellement, et `maPlanbar` garde celui qui
+    //      SATISFAIT (audit du 24.07). N'en rattacher qu'un pourrait laisser
+    //      le périmé et jeter le valable — un homme fermé par la migration ;
+    //   ④ l'homme qui portait DÉJÀ les deux papiers n'a plus besoin que d'un :
+    //      ses exemplaires du type absorbé vont à la CORBEILLE des documents
+    //      (`deletedAt`, lisibles sous « Archivierte Dokumente »), jamais
+    //      effacés, avec un motif qui nomme la fusion. Son Schein 150 décide
+    //      alors des deux fonctions : c'est très exactement ce que l'ordre
+    //      demande, y compris quand il est le moins avantageux des deux ;
+    //   ⑤ le type absorbé part à la corbeille DES TYPES (chemin de retour :
+    //      `dokumentTypWiederherstellen`), avec « Systemmigration » pour
+    //      auteur et un motif qui nomme la fusion.
+    //
+    //  IDEMPOTENT. Rejoué (version remise à 3), il ne trouve plus de type
+    //  absorbé vivant : il ne fait rien, ne trace rien, ne déplace rien.
+    // ============================================================
+    const fusionen = [];
+    for (const [von, ziel] of Object.entries(PRUEFUNGSSCHEIN_FUSIONEN)) {
+      const vonName = pruefungsscheinNameVon(von);
+      const zielName = pruefungsscheinNameVon(ziel);
+      if (!vonName || !zielName) continue;
+      const intakt = (t, name) => !!t && !t.deletedAt && clean(t.name) === name
+        && t.kategorie === "pruefung";
+      const alt = dokumentTypen.find((t) => intakt(t, vonName));
+      const neu = dokumentTypen.find((t) => intakt(t, zielName));
+      if (!alt || !neu || alt.id === neu.id) continue;
+
+      const jetzt = new Date().toISOString();
+      const grundDok = `Mit Prüfungsschein ${funktionsLabel(ziel)} zusammengeführt`;
+      // ② les deux fonctions sur un seul type.
+      const schon = funktionsSchluessel(neu.voraussetzungFuerFunktionen || []);
+      const funktionen = schon.includes(String(von))
+        ? [...(neu.voraussetzungFuerFunktionen || [])]
+        : [...(neu.voraussetzungFuerFunktionen || []), String(von)];
+      // ③④ les documents, avant que le type ne quitte le catalogue.
+      const hatZiel = new Set(maDokumente
+        .filter((d) => d && !d.deletedAt && d.typId === neu.id)
+        .map((d) => d.mitarbeiterId));
+      let umgehaengt = 0;
+      let inDenPapierkorb = 0;
+      maDokumente = maDokumente.map((d) => {
+        if (!d || d.deletedAt || d.typId !== alt.id) return d;
+        if (!hatZiel.has(d.mitarbeiterId)) {
+          umgehaengt += 1;
+          return { ...d, typId: neu.id, typIdAlt: d.typId, updatedAt: jetzt };
+        }
+        inDenPapierkorb += 1;
+        return { ...d, deletedAt: jetzt, geloeschtVon: "Systemmigration", geloeschtGrund: grundDok };
+      });
+      // ⑤ le type absorbé change d'étagère.
+      dokumentTypen = dokumentTypen
+        .filter((t) => !(t && t.id === alt.id))
+        .map((t) => (t && t.id === neu.id ? { ...t, voraussetzungFuerFunktionen: funktionen } : t));
+      korb = [...korb.filter((t) => t && t.id !== alt.id),
+        { ...alt, geloescht: true, deletedAt: jetzt, geloeschtVon: "Systemmigration",
+          geloeschtGrund: `Prüfungsschein ${funktionsLabel(von)} mit Prüfungsschein ${funktionsLabel(ziel)} zusammengeführt` }];
+      fusionen.push({ von, ziel, name: alt.name, behalten: neu.name,
+        entfernt: alt.id, funktionen, dokumenteUmgehaengt: umgehaengt,
+        dokumenteInDenPapierkorb: inDenPapierkorb });
+    }
+
+    // ============================================================
     //  11.09.2026, 17 h (pupitre) — LES EXEMPLAIRES SUIVENT LES TYPES.
     //  Sous le régime strict (`auch_fehlend`, celui du monde VT2609 et de toute
-    //  maison qui l'a choisi), treize types neufs SANS exemplaire ferment chaque
+    //  maison qui l'a choisi), des types neufs SANS exemplaire ferment chaque
     //  homme sur chacune de ses fonctions le matin même du semis. Le Prüfungsschein
     //  générique valait jusqu'ici pour TOUTES les fonctions de l'homme : le semis
     //  en dérive donc, une fois, un exemplaire par fonction inscrite (mêmes dates,
@@ -1191,6 +1320,11 @@ const kv = {
     //  du CEO. Idempotent : un homme qui porte déjà un exemplaire vivant du type
     //  n'en reçoit pas un second ; un générique supprimé ne dérive rien ; une
     //  fonction que le catalogue ne connaît pas n'a pas de type et ne dérive rien.
+    //  11.09.2026 (17 h 50) — UN PAR TYPE, JAMAIS UN PAR FONCTION. Depuis la
+    //  fusion, deux fonctions partagent un type : l'homme inscrit SA *et* SA W
+    //  reçoit UN exemplaire, pas deux. C'est la clef de dédoublonnage qui le
+    //  garantit — elle porte le TYPE (`typJeFunktion` rend le même pour les
+    //  deux codes), pas la fonction. Onze exemplaires au plus, donc.
     // ============================================================
     const abgeleitete = [];
     if (generisch) {
@@ -1228,6 +1362,17 @@ const kv = {
           generischEntpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION,
           abgeleitet: abgeleitete.length,
           abgeleitetJeMitarbeiter: abgeleitete.reduce((acc, x) => { acc[x.mitarbeiterId] = (acc[x.mitarbeiterId] || 0) + 1; return acc; }, {}) } });
+    // v3 -> v4 : la fusion a SON acte. Un semis technique se tait (banc
+    // « stille Schreibungen ») ; celui-ci ne se tait pas, parce qu'il RETIRE
+    // un type du registre et déplace des pièces d'un dossier : deux gestes que
+    // la Verwaltung doit pouvoir relire, et défaire (corbeille des types,
+    // corbeille des documents). Une seule ligne pour les deux fusions.
+    if (fusionen.length)
+      await spure({ aktion: "dokumenttypen_pruefungsscheine_zusammengefuehrt", akteur: "Systemmigration",
+        vorher: fusionen.map((f) => `Prüfungsschein ${funktionsLabel(f.von)}`).join(" · "),
+        nachher: fusionen.map((f) => `Prüfungsschein ${funktionsLabel(f.ziel)}`).join(" · "),
+        grund: "Zusammenführung SA/SA W und ARB/ARB W (Anordnung 11.09.2026)",
+        details: { fusionen, version: DOKUMENT_TYPEN_STANDARD_VERSION } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { angelegt };
   },

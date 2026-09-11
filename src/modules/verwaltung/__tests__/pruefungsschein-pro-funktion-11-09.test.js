@@ -35,7 +35,10 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
-import { verwaltungRepository, pruefungsscheinName, PRUEFUNGSSCHEIN_TYPEN_STANDARD, VERWALTUNG_KEY } from "../repository.js";
+import { verwaltungRepository, pruefungsscheinName, pruefungsscheinNameVon,
+  pruefungsscheinFunktionen, PRUEFUNGSSCHEIN_TYPEN_STANDARD, PRUEFUNGSSCHEIN_FUSIONEN,
+  DOKUMENT_TYPEN_BASIS, VERWALTUNG_KEY } from "../repository.js";
+import { verlaufListe } from "../../../lib/verlauf.js";
 import {
   istVoraussetzung, betroffeneFunktionen, voraussetzungsFunktionen, funktionsSchluessel,
   maPlanbar, maPlanbarFuerEinsaetze, nichtPlanbar, sperrGrundText, sperrGruendeText,
@@ -176,18 +179,33 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
     setDemo(true);
   });
 
-  it("⑩ le semis pose UN Prüfungsschein par fonction du Nachweis", async () => {
+  it("⑩ le semis pose ONZE Prüfungsscheine : un par fonction, sauf SA W et ARB W qui partagent celui de SA et d'ARB", async () => {
     await verwaltungRepository.standardTypenSicherstellen();
     const u = await verwaltungRepository.uebersicht();
-    expect(PRUEFUNGSSCHEIN_TYPEN_STANDARD).toHaveLength(FUNKTIONS_KATALOG.length);
+    // Treize FONCTIONS, onze PAPIERS : l'ordre du 11.09 (17 h 50) ne touche
+    // pas le catalogue des fonctions, il fusionne deux paires de Scheine.
+    expect(FUNKTIONS_KATALOG, "le catalogue des fonctions ne bouge pas").toHaveLength(13);
+    expect(PRUEFUNGSSCHEIN_TYPEN_STANDARD).toHaveLength(11);
+    expect(PRUEFUNGSSCHEIN_TYPEN_STANDARD)
+      .toHaveLength(FUNKTIONS_KATALOG.length - Object.keys(PRUEFUNGSSCHEIN_FUSIONEN).length);
     for (const f of FUNKTIONS_KATALOG) {
       const t = u.dokumentTypen.find((x) => x.name === pruefungsscheinName(f));
+      if (PRUEFUNGSSCHEIN_FUSIONEN[f.code]) {
+        expect(t, `${f.code} n'a plus de papier à lui : c'est celui de ${PRUEFUNGSSCHEIN_FUSIONEN[f.code]}`).toBeFalsy();
+        continue;
+      }
       expect(t, `Prüfungsschein ${f.code}`).toBeTruthy();
       expect(t.kategorie).toBe("pruefung");
       expect(t.pflicht, "aucun n'est exigé de tout le monde").toBe(false);
-      expect(t.voraussetzungFuerFunktionen).toEqual([f.code]);
+      expect(t.voraussetzungFuerFunktionen).toEqual(pruefungsscheinFunktionen(f.code));
       expect(t.warnungTage).toEqual([30, 7]);
     }
+    // Les deux survivants nomment DEUX fonctions, dans l'ordre du Nachweis —
+    // c'est cet ordre que l'écran rend (« ⚙ Voraussetzung für 150 SA · 175 SA W »).
+    expect(u.dokumentTypen.find((t) => t.name === pruefungsscheinNameVon("150"))
+      .voraussetzungFuerFunktionen).toEqual(["150", "175"]);
+    expect(u.dokumentTypen.find((t) => t.name === pruefungsscheinNameVon("200"))
+      .voraussetzungFuerFunktionen).toEqual(["200", "225"]);
   });
 
   it("⑩b LE SEMIS v2 → v3 : il ajoute, il ne renomme rien et ne ressuscite rien", async () => {
@@ -365,6 +383,186 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
     expect(sperrChipText(radar[0]), "tout est fermé : la pastille ne nomme rien").toBe("gesperrt");
     expect(sperrGruendeText(radar[0].gruende), "et la phrase ne nomme aucune fonction")
       .not.toMatch(/nicht planbar als/);
+  });
+});
+
+// ============================================================
+//  ÉTAGE KETTE — LA FUSION SA / SA W ET ARB / ARB W (11.09.2026, 17 h 50).
+//
+//  ORDRE DE WILFRID, mot pour mot :
+//    « fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine ».
+//
+//  CE QUE CE BLOC MESURE. Les maisons ouvertes entre 17 h et 17 h 50 portent
+//  le registre v3 : TREIZE Prüfungsscheine, un par fonction, et des
+//  exemplaires déjà dérivés du générique. Le staging est dans cet état. Le
+//  passage v3 → v4 doit donc faire trois choses sans rien perdre : réunir les
+//  deux fonctions sur un seul type, faire suivre les pièces, et ranger le type
+//  absorbé dans la corbeille d'où la Verwaltung peut le rappeler.
+// ============================================================
+describe("KETTE · SA W rejoint SA, ARB W rejoint ARB", () => {
+  beforeEach(() => {
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    setDemo(true);
+  });
+
+  /** Le registre tel que le semis v3 le laissait : quatre pièces de base et
+   *  TREIZE Prüfungsscheine, chacun sur sa seule fonction. Écrit à la main,
+   *  parce que le code ne sait plus le produire — c'est un état du passé, et
+   *  c'est celui que la migration doit savoir lire. */
+  const registerV3 = (extra = {}) => ({
+    dokumentTypen: [
+      ...DOKUMENT_TYPEN_BASIS.map((t, i) => ({ id: "b" + i, voraussetzungFuerFunktionen: [],
+        warnungTage: [30, 7], ...t })),
+      ...FUNKTIONS_KATALOG.map((f) => ({ id: "ps-" + f.code, name: pruefungsscheinName(f),
+        kategorie: "pruefung", pflicht: false, voraussetzungFuerFunktionen: [f.code],
+        warnungTage: [30, 7] })),
+    ],
+    maDokumente: [], schulungen: [], kostenPositionen: [], urlaubKonto: {}, urlaubFreigaben: {},
+    maFunktionen: {}, medizinischZugriffe: [], psaArtikel: [], psaBestellungen: [],
+    dokumentTypenPapierkorb: [], dokumentTypenStandardVersion: 3,
+    ...extra,
+  });
+  const dok = (id, maId, typId, extra = {}) => ({ id, mitarbeiterId: maId, typId,
+    ausgestelltAm: "2026-02-01", ablaufAm: "2027-12-31", deletedAt: null, pruefung: geprueft, ...extra });
+
+  it("⑩f v3 → v4 : le type SA W quitte le registre, ses pièces suivent, et celles qui font doublon vont à la corbeille", async () => {
+    await sSet(VERWALTUNG_KEY, registerV3({
+      maFunktionen: { "ma-w": ["175 SA W"], "ma-zwei": ["150 SA", "175 SA W"] },
+      maDokumente: [
+        // Un homme n'a QUE le Schein SA W : sa pièce doit suivre le type.
+        dok("d-w", "ma-w", "ps-175"),
+        // Un autre a les deux : la pièce SA reste, la pièce SA W fait doublon.
+        dok("d-zwei-sa", "ma-zwei", "ps-150"),
+        dok("d-zwei-saw", "ma-zwei", "ps-175", { ablaufAm: "2028-06-30" }),
+      ] }));
+    const vorher = (await verlaufListe()).length;
+    await verwaltungRepository.standardTypenSicherstellen();
+    const u = await verwaltungRepository.uebersicht();
+
+    // ① le registre : onze Prüfungsscheine, et le SA en porte deux.
+    const scheine = u.dokumentTypen.filter((t) => t.kategorie === "pruefung" && /^Prüfungsschein \d/.test(t.name));
+    expect(scheine, "treize moins les deux absorbés").toHaveLength(11);
+    expect(u.dokumentTypen.some((t) => t.name === pruefungsscheinNameVon("175")), "SA W n'a plus de ligne").toBe(false);
+    expect(u.dokumentTypen.some((t) => t.name === pruefungsscheinNameVon("225")), "ARB W non plus").toBe(false);
+    const sa = u.dokumentTypen.find((t) => t.id === "ps-150");
+    expect(sa.voraussetzungFuerFunktionen, "un seul papier, deux fonctions").toEqual(["150", "175"]);
+    expect(u.dokumentTypen.find((t) => t.id === "ps-200").voraussetzungFuerFunktionen).toEqual(["200", "225"]);
+
+    // ② le type absorbé est dans la corbeille DES TYPES, avec son motif.
+    const korb = u.dokumentTypenPapierkorb.find((t) => t.id === "ps-175");
+    expect(korb, "jamais effacé : la Verwaltung peut le rappeler").toBeTruthy();
+    expect(korb.geloeschtVon).toBe("Systemmigration");
+    expect(korb.geloeschtGrund).toBe("Prüfungsschein 175 SA W mit Prüfungsschein 150 SA zusammengeführt");
+
+    // ③ la pièce de l'homme qui n'avait que SA W a suivi son type.
+    const dW = u.maDokumente.find((d) => d.id === "d-w");
+    expect(dW.typId, "elle est rattachée au Schein SA").toBe("ps-150");
+    expect(dW.typIdAlt, "…et se souvient d'où elle vient").toBe("ps-175");
+    expect(dW.deletedAt, "rien n'est supprimé de ce côté").toBeFalsy();
+
+    // ④ celle qui faisait doublon est à la corbeille DES DOCUMENTS, lisible.
+    const dDoppelt = u.maDokumente.find((d) => d.id === "d-zwei-saw");
+    expect(dDoppelt, "jamais effacée").toBeTruthy();
+    expect(dDoppelt.deletedAt, "elle est archivée").toBeTruthy();
+    expect(dDoppelt.geloeschtGrund).toBe("Mit Prüfungsschein 150 SA zusammengeführt");
+    expect(u.maDokumente.find((d) => d.id === "d-zwei-sa").deletedAt, "son Schein SA, lui, ne bouge pas").toBeFalsy();
+    expect(u.maDokumente.filter((d) => d.mitarbeiterId === "ma-zwei" && !d.deletedAt),
+      "un seul papier vivant pour ses deux fonctions").toHaveLength(1);
+
+    // ⑤ UNE ligne de journal pour les deux fusions, et elle nomme son acte.
+    const journal = await verlaufListe();
+    const spur = journal.slice(0, journal.length - vorher)
+      .filter((e) => e.aktion === "dokumenttypen_pruefungsscheine_zusammengefuehrt");
+    expect(spur, "une action, pas une par fusion").toHaveLength(1);
+    expect(spur[0].akteur).toBe("Systemmigration");
+    expect(spur[0].details.fusionen.map((f) => `${f.von}→${f.ziel}`)).toEqual(["175→150", "225→200"]);
+    expect(spur[0].details.version).toBe(4);
+  });
+
+  it("⑩g rejoué, il ne refait rien : ni type, ni pièce, ni ligne de journal", async () => {
+    await sSet(VERWALTUNG_KEY, registerV3({
+      maFunktionen: { "ma-w": ["175 SA W"] },
+      maDokumente: [dok("d-w", "ma-w", "ps-175")] }));
+    await verwaltungRepository.standardTypenSicherstellen();
+    const eins = await verwaltungRepository.uebersicht();
+    const vorher = (await verlaufListe()).length;
+
+    // La version seule suffirait ; on la remet à 3 pour forcer le passage et
+    // prouver que c'est le FAIT, et non le compteur, qui l'arrête.
+    const S = await sGet(VERWALTUNG_KEY, null);
+    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypenStandardVersion: 3 });
+    await verwaltungRepository.standardTypenSicherstellen();
+    const zwei = await verwaltungRepository.uebersicht();
+
+    expect(zwei.dokumentTypen.map((t) => t.id).sort()).toEqual(eins.dokumentTypen.map((t) => t.id).sort());
+    expect(zwei.dokumentTypen.find((t) => t.id === "ps-150").voraussetzungFuerFunktionen,
+      "le code absorbé n'entre pas deux fois").toEqual(["150", "175"]);
+    expect(zwei.dokumentTypenPapierkorb.filter((t) => t.id === "ps-175"), "une seule fois en corbeille").toHaveLength(1);
+    expect(zwei.maDokumente.filter((d) => !d.deletedAt), "aucune pièce dédoublée").toHaveLength(1);
+    expect((await verlaufListe()).length, "et pas une ligne de plus au journal").toBe(vorher);
+  });
+
+  it("⑩h un type SA W RENOMMÉ par la Verwaltung n'est pas touché — et SA ne prend pas sa fonction", async () => {
+    // Le registre est souverain (n°70). Un type renommé appartient à la
+    // maison : la migration ne le déplace pas. Et elle n'ajoute PAS 175 au
+    // Schein SA, sinon la fonction SA W réclamerait DEUX papiers — l'exact
+    // contraire de la fusion demandée.
+    const register = registerV3();
+    await sSet(VERWALTUNG_KEY, {
+      ...register,
+      dokumentTypen: register.dokumentTypen.map((t) => (t.id === "ps-175"
+        ? { ...t, name: "Weichenschein Nord (Haus)" } : t)) });
+    await verwaltungRepository.standardTypenSicherstellen();
+    const u = await verwaltungRepository.uebersicht();
+    const maison = u.dokumentTypen.find((t) => t.id === "ps-175");
+    expect(maison, "il reste au registre").toBeTruthy();
+    expect(maison.name, "avec le nom que la Verwaltung lui a donné").toBe("Weichenschein Nord (Haus)");
+    expect(maison.voraussetzungFuerFunktionen).toEqual(["175"]);
+    expect(u.dokumentTypen.find((t) => t.id === "ps-150").voraussetzungFuerFunktionen,
+      "le Schein SA ne réclame pas une fonction qu'un autre papier couvre déjà").toEqual(["150"]);
+    expect(u.dokumentTypenPapierkorb.some((t) => t.id === "ps-175")).toBe(false);
+    // …et l'autre fusion, elle, s'est bien jouée : une main posée sur un type
+    // n'arrête pas la migration des autres.
+    expect(u.dokumentTypen.find((t) => t.id === "ps-200").voraussetzungFuerFunktionen).toEqual(["200", "225"]);
+  });
+
+  it("⑩i UN SEUL SCHEIN POUR DEUX FONCTIONS : valable il ouvre SA et SA W, expiré il ferme les deux, et le refus nomme la fonction DEMANDÉE", async () => {
+    await verwaltungRepository.standardTypenSicherstellen();
+    let u = await verwaltungRepository.uebersicht();
+    const typ = (code) => u.dokumentTypen.find((t) => t.name === pruefungsscheinNameVon(code));
+    await verwaltungRepository.funktionenSetzen(MA.id, ["100 SI", "150 SA", "175 SA W"]);
+    const si = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA.id,
+      typId: typ("100").id, ausgestelltAm: "2024-01-01", ablaufAm: "2027-06-30" });
+    const sakra = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA.id,
+      typId: typ("150").id, ausgestelltAm: "2023-09-30", ablaufAm: "2026-09-30" });
+    for (const d of [si, sakra])
+      await verwaltungRepository.dokumentPruefen({ id: d.id, status: "geprueft", akteur: "Verwaltung" });
+    u = await verwaltungRepository.uebersicht();
+    const kontext = { stammdaten: { mitarbeiter: [MA] }, maDokumente: u.maDokumente,
+      dokumentTypen: u.dokumentTypen, maFunktionen: u.maFunktionen,
+      antraege: [], schulungen: [], verfuegbarkeit: {} };
+
+    expect(darfEingeplantWerden(MA, { datum: NOW, funktion: "100 SI", name: MA.name }, kontext).erlaubt,
+      "le Sipo tient : son Schein est valable").toBe(true);
+    for (const [fn, sigle] of [["150 SA", "SA"], ["175 SA W", "SA W"]]) {
+      const u2 = darfEingeplantWerden(MA, { datum: NOW, funktion: fn, name: MA.name }, kontext);
+      expect(u2.erlaubt, `le Schein Sakra expiré ferme ${fn}`).toBe(false);
+      const g = u2.gruende.find((x) => x.code === SPERRE.DOKUMENT);
+      expect(g.text, "et c'est bien le Schein SA qui est nommé").toBe(pruefungsscheinNameVon("150"));
+      expect(sperrText(u2.gruende, (x) => x),
+        "le refus nomme la fonction demandée, pas les deux").toMatch(new RegExp("nicht planbar als " + sigle + "$"));
+    }
+
+    // RENOUVELÉ, le même papier rouvre les DEUX cartes du dossier : on juge
+    // par TYPE, et l'exemplaire qui satisfait l'emporte (audit du 24.07).
+    const neu = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA.id,
+      typId: typ("150").id, ausgestelltAm: "2026-09-01", ablaufAm: "2027-12-31" });
+    await verwaltungRepository.dokumentPruefen({ id: neu.id, status: "geprueft", akteur: "Verwaltung" });
+    u = await verwaltungRepository.uebersicht();
+    const meine = u.maDokumente.filter((d) => d.mitarbeiterId === MA.id && !d.deletedAt);
+    const lage = funktionsLage(meine, u.dokumentTypen, ["100 SI", "150 SA", "175 SA W"], NOW);
+    expect(lage.map((f) => f.label), "trois fonctions, trois cartes").toEqual(["100 SI", "150 SA", "175 SA W"]);
+    expect(lage.every((f) => f.planbar), "un seul papier alimente SA et SA W").toBe(true);
   });
 });
 

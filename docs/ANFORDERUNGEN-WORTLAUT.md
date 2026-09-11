@@ -4288,3 +4288,46 @@ ouvertes, après ré-explication.)
    `abgeleitetVon`), pour que personne ne se réveille « nicht planbar » sous
    le régime strict `auch_fehlend` ; la Verwaltung retouche ensuite homme par
    homme. Décision du pupitre du 11.09 (17 h), sous réserve de Wilfrid.]
+
+« fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine » (Wilfrid, 11.09.2026, 17 h 50)
+
+[→ (190 bis) UN SEUL PRÜFUNGSSCHEIN POUR SA ET SA W, UN SEUL POUR ARB ET
+   ARB W. Le catalogue des FONCTIONS ne change pas : treize codes, et « 175
+   SA W » reste une fonction que la Schicht porte, que le Nachweis paie et
+   que le Funktionszusatz connaît. Ce qui change, c'est le REGISTRE DES
+   TYPES : onze Prüfungsscheine au lieu de treize. Le type « Prüfungsschein
+   150 SA Sakra » nomme désormais 150 et 175 dans
+   `voraussetzungFuerFunktionen`, le type « Prüfungsschein 200 ARB
+   Arbeiter » nomme 200 et 225 ; l'écran le dit sous le nom du type
+   (« ⚙ Voraussetzung für 150 SA · 175 SA W »). Un Schein Sakra valable ouvre
+   donc SA et SA W ; expiré, il ferme les deux, et le refus nomme la fonction
+   DEMANDÉE (« nicht planbar als SA W »), jamais les deux.
+   LA TABLE DES FUSIONS EST LA SOURCE UNIQUE : `PRUEFUNGSSCHEIN_FUSIONEN`
+   ({ "175": "150", "225": "200" }) dans src/modules/verwaltung/repository.js.
+   Le semis, la migration, les bancs et la recette d'écran la lisent ;
+   personne ne la recopie.
+   LE SEMIS PASSE DE v3 À v4 (DOKUMENT_TYPEN_STANDARD_VERSION = 4). Un
+   registre neuf reçoit les onze directement. Un registre déjà semé en v3 (le
+   staging, et toute maison ouverte entre 17 h et 17 h 50) est migré, fusion
+   par fusion, et seulement si le type absorbé est encore INTACT (nom exact du
+   standard, catégorie « pruefung ») : le type absorbant reçoit le code
+   absorbé sans doublon ; les documents vivants du type absorbé sont rattachés
+   au type absorbant quand l'homme n'avait aucun exemplaire vivant de
+   celui-ci, sinon ils partent à la corbeille DES DOCUMENTS avec le motif
+   « Mit Prüfungsschein 150 SA zusammengeführt », jamais effacés ; puis le
+   type absorbé rejoint la corbeille DES TYPES (geloeschtVon
+   « Systemmigration », motif qui nomme la fusion), d'où la Verwaltung peut le
+   rappeler. Un type renommé par la Verwaltung n'est pas touché, et le type
+   absorbant ne prend alors pas sa fonction : la maison est souveraine sur son
+   registre (n°70), et une fonction ne doit jamais réclamer deux papiers.
+   Le geste est idempotent (rejoué, il ne trouve plus de type absorbé vivant)
+   et tracé au Verlauf par une action libellée dans les six langues,
+   `dokumenttypen_pruefungsscheine_zusammengefuehrt`.
+   LA DÉRIVATION DU GÉNÉRIQUE (clause 190) produit désormais onze exemplaires
+   au plus, un par TYPE : un homme inscrit SA et SA W en reçoit UN, pas deux.
+   LA RÈGLE DE BLOCAGE NE CHANGE PAS D'UNE LIGNE : `istVoraussetzung`,
+   `betroffeneFunktionen`, `maPlanbar`, `funktionsLage` et `sperrGrundText`
+   lisaient déjà des LISTES de fonctions. La migration SQL 20260911100000 non
+   plus : `voraussetzung_fuer_funktionen` est un `text[]` comparé par
+   `funktions_code` des deux côtés, et deux codes y passent comme un.
+   Ordre de Wilfrid du 11.09.2026 à 17 h 50, exécuté le jour même.]

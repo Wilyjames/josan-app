@@ -4,7 +4,9 @@
 // démo (Bertan non planbar par BÜP expiré, Daniel SiPO à J-15, coûts & Urlaub).
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
-import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY, pruefungsscheinName } from "../repository.js";
+import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY,
+  pruefungsscheinName, pruefungsscheinNameVon, PRUEFUNGSSCHEIN_TYPEN_STANDARD,
+  PRUEFUNGSSCHEIN_FUSIONEN } from "../repository.js";
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { nichtPlanbar, maPlanbar, dokumentStatus, kostenSumme, kostenNachKategorie, psaUnterMindest, DOKUMENT_KATEGORIEN } from "../logic.js";
 
@@ -322,21 +324,31 @@ describe("Bloc 9 — Prüfung des documents", () => {
     expect(ev.rolle).toBe("verwaltung");
   });
 
-  // 11.09.2026 — LE SEMIS COMPTE DÉSORMAIS 4 + 13. L'attente « 4 » figeait le
+  // 11.09.2026 — LE SEMIS COMPTE DÉSORMAIS 4 + 11. L'attente « 4 » figeait le
   // catalogue d'avant l'ordre du CEO ; la question posée ici ne change pas
   // (« le semis se pose une fois, et la Verwaltung reste souveraine »), seul
   // le nombre bouge, et le Schein de fonction remplace le générique comme
-  // pièce qui ferme la planification.
-  it("standardTypenSicherstellen : les 4 + 13 standards sont posés une fois et restent librement modifiables", async () => {
+  // pièce qui ferme la planification. Onze et non treize depuis l'ordre du
+  // même jour, 17 h 50 : SA W partage le Schein de SA, ARB W celui d'ARB.
+  it("standardTypenSicherstellen : les 4 + 11 standards sont posés une fois et restent librement modifiables", async () => {
     const r1 = await verwaltungRepository.standardTypenSicherstellen();
-    expect(r1.angelegt, "quatre pièces de base et treize Prüfungsscheine de fonction").toBe(17);
+    expect(r1.angelegt, "quatre pièces de base et onze Prüfungsscheine de fonction")
+      .toBe(4 + PRUEFUNGSSCHEIN_TYPEN_STANDARD.length);
+    expect(PRUEFUNGSSCHEIN_TYPEN_STANDARD).toHaveLength(11);
     const r2 = await verwaltungRepository.standardTypenSicherstellen();
     expect(r2.angelegt, "déjà là → rien").toBe(0);
     const u = await verwaltungRepository.uebersicht();
     const namen = u.dokumentTypen.map((t) => t.name);
     for (const n of ["Psychologische Untersuchung", "Bahnarzt-Untersuchung", "Aufenthaltstitel und Arbeitserlaubnis", "Prüfungsschein"])
       expect(namen).toContain(n);
-    for (const f of FUNKTIONS_KATALOG) expect(namen).toContain(pruefungsscheinName(f));
+    for (const f of FUNKTIONS_KATALOG) {
+      // Les deux fonctions absorbées n'ont plus de papier à elles : leur nom
+      // ne doit PAS être au registre, c'est la preuve de la fusion.
+      if (PRUEFUNGSSCHEIN_FUSIONEN[f.code]) expect(namen).not.toContain(pruefungsscheinName(f));
+      else expect(namen).toContain(pruefungsscheinName(f));
+    }
+    expect(u.dokumentTypen.find((t) => t.name === pruefungsscheinNameVon("150")).voraussetzungFuerFunktionen,
+      "un seul Schein pour le Sakra et le Sakra Weiche").toEqual(["150", "175"]);
     expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis").kategorie)
       .toBe("aufenthalt_arbeit");
     expect(u.dokumentTypen.filter((t) => t.pflicht).map((t) => t.name).sort(),
@@ -381,8 +393,9 @@ describe("Bloc 9 — Prüfung des documents", () => {
     await verwaltungRepository.standardTypenSicherstellen();
     const u = await verwaltungRepository.uebersicht();
     // 11.09.2026 : la migration v1 → v2 réunit toujours les deux lignes ; le
-    // passage v2 → v3 ajoute les treize Scheine de fonction dans la foulée.
-    expect(u.dokumentTypen).toHaveLength(4 + FUNKTIONS_KATALOG.length);
+    // passage v2 → v4 ajoute les onze Scheine de fonction dans la foulée
+    // (treize moins les deux absorbés par la fusion SA/SA W et ARB/ARB W).
+    expect(u.dokumentTypen).toHaveLength(4 + PRUEFUNGSSCHEIN_TYPEN_STANDARD.length);
     const gemeinsam = u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis");
     expect(gemeinsam).toMatchObject({ id: "auf", kategorie: "aufenthalt_arbeit", pflicht: true });
     expect(u.maDokumente[0].typId, "la pièce de travail suit le type réuni").toBe("auf");

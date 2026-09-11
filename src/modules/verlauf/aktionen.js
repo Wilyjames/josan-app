@@ -203,6 +203,13 @@ export const AKTION_LABEL = {
   // langues — sur l'acte qui décide quel Prüfungsschein est obligatoire pour
   // quelle fonction, donc qui peut être planifié.
   dokumenttypen_pruefungsscheine_je_funktion: "Prüfungsscheine je Funktion eingerichtet",
+  // 11.09.2026 (17 h 50) — ORDRE DE WILFRID : « fusionne SA / SA W également
+  // ARB et ARB W dans les Prüfungsscheine ». Le semis v3 → v4 réunit deux
+  // paires de types, déplace des pièces de dossier et range un type en
+  // corbeille : trois gestes que la Verwaltung doit pouvoir relire et défaire.
+  // Sans libellé, l'écran Verlauf rendrait le jeton brut hors tt(), dans les
+  // six langues — le défaut K-1676 lui-même.
+  dokumenttypen_pruefungsscheine_zusammengefuehrt: "Prüfungsscheine zusammengeführt",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",

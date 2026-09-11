@@ -59,8 +59,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
-import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
-import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
+import { verwaltungRepository, VERWALTUNG_KEY, PRUEFUNGSSCHEIN_TYPEN_STANDARD } from "../repository.js";
 import {
   DOKUMENT_KATEGORIEN, dokumentTypFehler, istVoraussetzung,
   maPlanbar, nichtPlanbar } from "../logic.js";
@@ -112,10 +111,12 @@ describe("UNIT · le catalogue, l'enum et la fiche illisible", () => {
 
   it("le semis ne fabrique QUE des categories que la base accepterait", async () => {
     const { angelegt } = await verwaltungRepository.standardTypenSicherstellen();
-    // 11.09.2026 : quatre pièces de base + treize Prüfungsscheine de fonction.
-    // Ce que ce banc garde est la CATÉGORIE de chacun, pas leur nombre — les
-    // treize naissent « pruefung », valeur que l'enum SQL connaît.
-    expect(angelegt, "les types standard sur un registre vide").toBe(4 + FUNKTIONS_KATALOG.length);
+    // 11.09.2026 : quatre pièces de base + les Prüfungsscheine de fonction —
+    // onze depuis la fusion SA/SA W et ARB/ARB W du même jour, 17 h 50.
+    // Ce que ce banc garde est la CATÉGORIE de chacun, pas leur nombre — ils
+    // naissent tous « pruefung », valeur que l'enum SQL connaît.
+    expect(angelegt, "les types standard sur un registre vide")
+      .toBe(4 + PRUEFUNGSSCHEIN_TYPEN_STANDARD.length);
     const u = await verwaltungRepository.uebersicht();
     for (const t of u.dokumentTypen)
       expect(DOKUMENT_KATEGORIEN, `categorie de « ${t.name} »`).toContain(t.kategorie);

@@ -2,13 +2,13 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-10 01:30.
+Compile le 2026-09-11 18:16.
 
 ## Le compte
 
-178 entrees marquees dans le Wortlaut, dont 5 aux numeros
+180 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 173 portent au moins une preuve (citation au code
+autres, 175 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 0 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
@@ -44,21 +44,21 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 14 | BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box : | R2 | 0 | — |
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | R2 | 22 | — |
-| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | R19 | 41 | R06 |
-| 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | R19 | 27 | — |
+| 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | R19 | 43 | R06 |
+| 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | R19 | 28 | — |
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | R22 | 0 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | R22 | 0 | — |
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | R22 | 2 | — |
 | 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | R12 | 22 | — |
-| 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | R3 | 50 | — |
-| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | R3 | 36 | — |
+| 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | R3 | 51 | — |
+| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | R3 | 38 | — |
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | R19 | 1 | — |
 | 27 | MÊME CHOSE POUR LA PSA & LA KLEIDUNG. IL FAUT UN INVENTAIRE DES COÛTS : | R7 | 2 | R07 |
 | 28 | SUPPRIMER UNE SCHICHT DEPUIS SA MINIATURE DOIT DEMANDER CONFIRMATION. | R8 | 0 | — |
 | 29 | LE KRAFTSTOFF SAISIT LES ADRESSES PRÉCISES DES BAUSTELLEN. | R15 | 0 | — |
 | 30 | LES NOMS PROPOSÉS DOIVENT CORRESPONDRE À LA FONCTION VOULUE. | R8 | 0 | — |
 | 31 | UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE, ET S'Y RANGE TOUT SEUL | R21 | 1 | — |
-| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | R20 | 17 | R20 |
+| 32 | LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa | R20 | 18 | R20 |
 | 33 | UN CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITER. | R8 | 6 | — |
 | 34 | AUCUNE ZUORDNUNG AUTOMATIQUE N'EST DÉFINITIVE SANS UN HOMME. | R19 | 6 | — |
 | 35 | AUCUNE FONCTION SANS CODE, NULLE PART. | R1 | 2 | — |
@@ -67,7 +67,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 38 | LE TEMPLATE VIDE EST LIVRÉ — LE GÉNÉRATEUR N'A PLUS D'EXCUSE. | R2 | 3 | — |
 | 39 | SYNCHRONICITÉ, ECHTZEIT, NOTIFICATIONS OPTIMISÉES. | R17 | 0 | — |
 | 40 | LA SUPPRESSION EST UNE CASCADE AUTOMATIQUE, DOCUMENTÉE. | R8 | 10 | R08 |
-| 41 | LA SORTIE D'USINE — à la FIN du chantier, pas avant. | R26 | 10 | R25 |
+| 41 | LA SORTIE D'USINE — à la FIN du chantier, pas avant. | R26 | 11 | R25 |
 | 42 | LA DÉMO PARTAGÉE, EN LIGNE, BRANCHÉE PAR LE SEUL MASTER. | R25 | 3 | R25 |
 | 43 | LA GRANDE RECETTE FINALE — DES TESTS ULTRA-PUISSANTS, SANS AGENTS. | METHODE-v10 | 1 | — |
 | 44 | TOUS LES MODULES : OPTIMISÉS ET RESTRUCTURÉS. | METHODE-v10 | 4 | — |
@@ -169,7 +169,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 140 | LE DÉFAUT DE CE TRAVAIL-CI, TROUVÉ AU NAVIGATEUR. | METHODE-v10 | 0 | — |
 | 141 | BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS. | OEIL | 0 | — |
 | 142 | UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD. | OEIL | 0 | — |
-| 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | R1 | 7 | — |
+| 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | R1 | 8 | — |
 | 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | R4 | 2 | — |
 | 152 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE | R1 | 6 | — |
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | R4 | 1 | — |
@@ -179,13 +179,13 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | R1 | 0 | — |
 | 158 | LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU | R1 | 0 | — |
 | 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | R1 | 7 | R01 |
-| 160 | LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS. | R11 | 10 | R11 |
+| 160 | LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS. | R11 | 11 | R11 |
 | 161 | LA GESCHÄFTSFÜHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) ». | R6 | 7 | — |
-| 162 | LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU | R6 | 20 | R06 |
+| 162 | LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU | R6 | 21 | R06 |
 | 163 | LA RELANCE NE SUIT PAS L'HOMME — ELLE SUIT LA DISPOSITION. | R11 | 11 | R11 |
 | 164 | DEUX NOMS POUR DEUX FAITS — LA TUILE REND LE NOM « RÜCKGABE- | R11 | 7 | — |
 | 165 | LES DOCUMENTS PFLICHT ET LEUR BLOCAGE DU PLANNING : CHAÎNE À | R7 | 2 | R07 |
-| 166 | UN VORSCHLAG DE RETOUR ACCEPTÉ NE FAIT PAS TAIRE L'AVENIR. | R11 | 5 | — |
+| 166 | UN VORSCHLAG DE RETOUR ACCEPTÉ NE FAIT PAS TAIRE L'AVENIR. | R11 | 6 | — |
 | 167 | UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT, | R17 | 3 | — |
 | 168 | LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » SONNE TANT QUE | R13 | 4 | R13 |
 | 169 | « HANS MÜLLER » ET « hans müller » SONT LE MÊME HOMME. | R22 | 24 | R13 |
@@ -208,3 +208,5 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 186 | LE MOTEUR NE BLOQUE PLUS : IL TRANCHE, ET LES TESTS CONTINUENT. | METHODE-v10 | 1 | — |
 | 187 | LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS. | METHODE-v10 | 1 | — |
 | 188 | UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT. | METHODE-v10 | 1 | — |
+| 189 | LA DOCUMENTATION D'UNE ABTEILUNG. | — | 6 | — |
+| 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | — | 1 | — |
