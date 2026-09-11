@@ -4491,3 +4491,14 @@ ouvertes, après ré-explication.)
    `dateien` → fichier relu → ouvrable) et à l'écran, sur le staging, en se
    connectant tour à tour sous les trois profils destinataires. Une cloche
    sans pièce, ou une pièce introuvable, est un défaut bloquant.]
+
+« mets 3 chrome » (12.09.2026, Wilfrid, CEO, après que la fenêtre de campagne a demandé « un seul Chrome à la fois » faute de mémoire)
+
+[→ (198) TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de
+   navigateurs de la vérification (`JOSAN_V10_POOL_MAX`) à 3 pour les deux
+   fenêtres ensemble : il remplace le « un seul » demandé par la fenêtre de
+   campagne, et reste sous le plafond de 8 du 11.09 (« prends en compte la
+   RAM »). Pour la recette de la documentation, cela permet les trois profils
+   destinataires (Geschäftsführung, Teamleiter, Administrator) en parallèle,
+   un Chrome chacun. Le premier qui relance le démon le lance avec ce
+   plafond.]
