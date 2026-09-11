@@ -1,0 +1,78 @@
+{
+  "joue_le": "2026-09-11T16:34:09.996Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|teamleiter|0 · Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben : PASS — Aufgabe bloquée et Prüfung aufheben posés et relus ; Organisation zurücknehmen non joignable (aucune Organisation acceptée à ce stade — motif nommé)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "navi_wahl_koordination_berwachung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "geste:2026-09-29|teamleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "aufgabe_bloquee": {
+              "ok": true,
+              "ouvert": true,
+              "role_choisi": true,
+              "titel_pose": true,
+              "zuweisen_clique": true,
+              "pose_relue": true,
+              "formulaire_referme": false,
+              "blockiert_clique": true
+            },
+            "cycle_pruefung_aufheben": {
+              "ok": true,
+              "pose_relue": true,
+              "geprueftOk": true,
+              "ouvreAufheben": true,
+              "motifInfo": {
+                "trouve": true,
+                "valeurApres": "Sonde VT2609 — motif de la reprise d'Endabnahme.",
+                "nbInputsDansCarte": 7
+              },
+              "boutonInfo": {
+                "trouve": true,
+                "disabled": false,
+                "texte": "↺ Prüfung"
+              },
+              "aufheben": true,
+              "toastApresAufheben": null,
+              "nonGeprueft": true,
+              "carte_texte_apres_reload": null
+            },
+            "organisation_zuruecknehmen": {
+              "ok": false,
+              "a_des_taches_acceptees": false,
+              "motif": "aucune Organisation « akzeptiert » trouvée à reprendre — aucune Abteilung n'a encore proposé de délai à ce stade de la campagne"
+            }
+          },
+          "grund": "Aufgabe bloquée et Prüfung aufheben posés et relus ; Organisation zurücknehmen non joignable (aucune Organisation acceptée à ce stade — motif nommé)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

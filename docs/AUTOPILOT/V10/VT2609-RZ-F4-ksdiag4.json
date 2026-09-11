@@ -1,0 +1,76 @@
+{
+  "joue_le": "2026-09-11T15:48:03.727Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff-diag",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff-diag",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session"
+        },
+        {
+          "ok": true,
+          "phrase": "postfach"
+        },
+        {
+          "ok": true,
+          "phrase": "leitstand"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "avant": [
+          {
+            "i": 0,
+            "t": "⛽ M03 Camille Perrin 300,00 € Bahnhofstraße 1, 60329 Frankfurt · M03 Camille Perrin · 27.09.26 📎 öffnen 🗑",
+            "mien": false
+          }
+        ],
+        "depose": {
+          "zeile": "⛽ — — 📝 „VT2609-F4 preuve corbeille · Einsatzzeitraum 24.09.26 – 24.09.26“ · Kraftstoff · 02.10.26 📎 öffnen 🗑",
+          "sekunden": 42
+        },
+        "boite": "🗑 Diesen Tankbeleg wirklich entfernen? × — · — · VT2609-B01 Frankfurt Dieser Beleg wurde hier erfasst: er wird mit seiner Datei vollständig gelöscht. Dieser Schritt ist unwiderruflich — der Betrag verschwindet aus den Kraftstoffkosten dieser Baustelle. Abbrechen Ja, Beleg löschen",
+        "dossier_apres": [
+          {
+            "i": 0,
+            "t": "⛽ M03 Camille Perrin 300,00 € Bahnhofstraße 1, 60329 Frankfurt · M03 Camille Perrin · 27.09.26 📎 öffnen 🗑",
+            "mien": false
+          },
+          {
+            "i": 1,
+            "t": "⛽ — — 📝 „VT2609-F4 preuve corbeille · Einsatzzeitraum 24.09.26 – 24.09.26“ · Kraftstoff · 02.10.26 📎 öffnen 🗑",
+            "mien": true
+          }
+        ],
+        "toasts": [],
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "sections": [
+          "FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN (3)",
+          "FREIGEGEBEN — BELEG FEHLT (1)",
+          "BELEG ERHALTEN — PRÜFUNG (0)",
+          "ABGESCHLOSSEN (21)",
+          "MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG (14)"
+        ],
+        "papierkorb": {
+          "present": false
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

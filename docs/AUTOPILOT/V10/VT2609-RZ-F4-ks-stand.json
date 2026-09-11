@@ -1,0 +1,344 @@
+{
+  "joue_le": "2026-09-11T15:28:24.586Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ks-stand",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ks-stand",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Kraftstoff connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kraftstoff (Leitstand) atteint"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "kf_karten": [
+          {
+            "i": 0,
+            "kopf": "Fahrzeug vt2609-fz-08 · 24.09.26: 2 Anfragen 0,00 € M07 Kami",
+            "baustelle": null,
+            "schicht_tag": null,
+            "freigegeben": null,
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 1,
+            "kopf": "M11 Sarah Collins EINGEREICHT 26.09.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "schicht_tag": "26/09/26",
+            "freigegeben": null,
+            "offen": true,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 2,
+            "kopf": "M07 Kamil Nowak EINGEREICHT 29.09.2026 06:00 🛠 Schicht: VT2",
+            "baustelle": "VT2609-B06 Nürnberg",
+            "schicht_tag": "24.09.26",
+            "freigegeben": null,
+            "offen": true,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 3,
+            "kopf": "M12 Ioana Dumitru EINGEREICHT 30.09.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "schicht_tag": "24.09.26",
+            "freigegeben": null,
+            "offen": true,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 4,
+            "kopf": "M11 Sarah Collins EINGEREICHT UNGEWÖHNLICH 05.10.2026 06:00 ",
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "schicht_tag": "24/09/26",
+            "freigegeben": null,
+            "offen": true,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 5,
+            "kopf": "M07 Kamil Nowak ABGESCHLOSSEN 05.10.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "schicht_tag": "28.09.26",
+            "freigegeben": "300,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 6,
+            "kopf": "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Fr",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "schicht_tag": "04/10/26",
+            "freigegeben": null,
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 7,
+            "kopf": "M09 Mehmet Yıldız ABGELEHNT 03.10.2026 06:00 🛠 Schicht: VT2",
+            "baustelle": "VT2609-B02 Mannheim",
+            "schicht_tag": "03.10.26",
+            "freigegeben": null,
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 8,
+            "kopf": "M15 Burak Şahin ABGESCHLOSSEN 02.10.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B06 Nürnberg",
+            "schicht_tag": "02.10.26",
+            "freigegeben": "500,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 9,
+            "kopf": "M12 Ioana Dumitru ABGESCHLOSSEN 02.10.2026 06:00 🛠 Schicht:",
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "schicht_tag": "02.10.26",
+            "freigegeben": "300,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 10,
+            "kopf": "M10 Tobias Reim ABGESCHLOSSEN 02.10.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B02 Mannheim",
+            "schicht_tag": "24.09.26",
+            "freigegeben": "300,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 11,
+            "kopf": "M01 Jonas Weber ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "schicht_tag": "25.09.26",
+            "freigegeben": "300,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 12,
+            "kopf": "M13 Piotr Zieliński ABGELEHNT 01.10.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "schicht_tag": "01.10.26",
+            "freigegeben": null,
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 13,
+            "kopf": "M07 Kamil Nowak ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B06 Nürnberg",
+            "schicht_tag": "01.10.26",
+            "freigegeben": "250,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 14,
+            "kopf": "M05 Lukas Brandt ABGELEHNT 30.09.2026 06:00 🛠 Schicht: VT26",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "schicht_tag": "24.09.26",
+            "freigegeben": null,
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 15,
+            "kopf": "M06 Andrei Popescu ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht",
+            "baustelle": "VT2609-B02 Mannheim",
+            "schicht_tag": "29.09.26",
+            "freigegeben": "350,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 16,
+            "kopf": "M04 Oliver Grant ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: ",
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "schicht_tag": "29/09/26",
+            "freigegeben": "300,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 17,
+            "kopf": "M08 Léa Martin ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: VT",
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "schicht_tag": "29/09/26",
+            "freigegeben": "400,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 18,
+            "kopf": "M05 Lukas Brandt ABGESCHLOSSEN 28.09.2026 06:00 🛠 Schicht: ",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "schicht_tag": "28.09.26",
+            "freigegeben": "250,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 19,
+            "kopf": "M14 Stefan Huber ABGESCHLOSSEN 26.09.2026 06:00 🛠 Schicht: ",
+            "baustelle": "VT2609-B06 Nürnberg",
+            "schicht_tag": "26.09.26",
+            "freigegeben": "400,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 20,
+            "kopf": "M03 Camille Perrin ABGESCHLOSSEN 26.09.2026 06:00 🛠 Schicht",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "schicht_tag": "26/09/26",
+            "freigegeben": "300,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 21,
+            "kopf": "M05 Lukas Brandt ABGESCHLOSSEN 25.09.2026 06:00 🛠 Schicht: ",
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "schicht_tag": "25.09.26",
+            "freigegeben": "225,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 22,
+            "kopf": "M13 Piotr Zieliński ABGESCHLOSSEN 25.09.2026 06:00 🛠 Schich",
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "schicht_tag": "25.09.26",
+            "freigegeben": "350,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 23,
+            "kopf": "M09 Mehmet Yıldız ABGESCHLOSSEN 25.09.2026 06:00 🛠 Schicht:",
+            "baustelle": "VT2609-B02 Mannheim",
+            "schicht_tag": "25.09.26",
+            "freigegeben": "400,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 24,
+            "kopf": "M09 Mehmet Yıldız ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht:",
+            "baustelle": "VT2609-B02 Mannheim",
+            "schicht_tag": "24.09.26",
+            "freigegeben": "350,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 25,
+            "kopf": "M09 Mehmet Yıldız ANGENOMMEN 24.09.2026 06:00 🛠 Schicht: VT",
+            "baustelle": "VT2609-B02 Mannheim",
+            "schicht_tag": "24.09.26",
+            "freigegeben": "350,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": true
+          },
+          {
+            "i": 26,
+            "kopf": "M03 Camille Perrin ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht",
+            "baustelle": "VT2609-B01 Frankfurt",
+            "schicht_tag": "24/09/26",
+            "freigegeben": "300,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 27,
+            "kopf": "M01 Jonas Weber ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht: V",
+            "baustelle": "VT2609-B05 Darmstadt",
+            "schicht_tag": "24.09.26",
+            "freigegeben": "200,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 28,
+            "kopf": "M13 Piotr Zieliński ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schich",
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "schicht_tag": "24.09.26",
+            "freigegeben": "350,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 29,
+            "kopf": "M14 Stefan Huber ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht: ",
+            "baustelle": "VT2609-B06 Nürnberg",
+            "schicht_tag": "24.09.26",
+            "freigegeben": "500,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          },
+          {
+            "i": 30,
+            "kopf": "M11 Sarah Collins ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht:",
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "schicht_tag": "24/09/26",
+            "freigegeben": "335,00",
+            "offen": false,
+            "form_offen": false,
+            "korrigierbar": false
+          }
+        ]
+      },
+      "console_erreurs": []
+    }
+  ]
+}

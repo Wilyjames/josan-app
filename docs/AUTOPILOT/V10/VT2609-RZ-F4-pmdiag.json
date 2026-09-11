@@ -1,0 +1,61 @@
+{
+  "joue_le": "2026-09-11T16:48:45.865Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-projektmanager-diag",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager-diag",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session"
+        },
+        {
+          "ok": true,
+          "phrase": "projekte"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 13
+        },
+        "liste": {
+          "titre": [
+            "PROJEKTE & NACHTRÄGE (14)"
+          ],
+          "total": 14,
+          "par_baustelle": {
+            "VT2609-B01": 2,
+            "VT2609-B03": 2,
+            "VT2609-B05": 3,
+            "VT2609-B07": 3,
+            "VT2609-B02": 1,
+            "VT2609-B04": 2,
+            "VT2609-B06": 1
+          },
+          "extrait": [
+            "📁 VT2609-B01 Frankfurt DB InfraGO · RB Mitte Kein Budget gesetzt ⚖ 2 Nachtrag offen 0,00 ",
+            "📁 VT2609-B03 Karlsruhe AVG Karlsruhe Kein Budget gesetzt 0,00 € 25 Schichten · 225,2 h BU",
+            "📁 VT2609-B05 Darmstadt HEAG mobilo Kein Budget gesetzt 0,00 € 18 Schichten · 164,4 h BUDG",
+            "📁 VT2609-B07 Kaiserslautern DB InfraGO · RB Südwest Kein Budget gesetzt 0,00 € 16 Schicht",
+            "📁 VT2609-B02 Mannheim DB InfraGO · RB Südwest Kein Budget gesetzt 0,00 € 20 Schichten · 1",
+            "📁 VT2609-B05 Darmstadt HEAG mobilo Kein Budget gesetzt 0,00 € 18 Schichten · 164,4 h BUDG",
+            "📁 VT2609-B07 Kaiserslautern DB InfraGO · RB Südwest Kein Budget gesetzt 0,00 € 16 Schicht",
+            "📁 VT2609-B04 Saarbrücken Saarbahn GmbH Kein Budget gesetzt 0,00 € 22 Schichten · 215,4 h ",
+            "📁 VT2609-B01 Frankfurt DB InfraGO · RB Mitte Kein Budget gesetzt 0,00 € 27 Schichten · 25",
+            "📁 VT2609-B03 Karlsruhe AVG Karlsruhe Kein Budget gesetzt 0,00 € 25 Schichten · 225,2 h BU",
+            "📁 VT2609-B04 Saarbrücken Saarbahn GmbH Kein Budget gesetzt 0,00 € 22 Schichten · 215,4 h ",
+            "📁 VT2609-B05 Darmstadt HEAG mobilo Kein Budget gesetzt 0,00 € 18 Schichten · 164,4 h BUDG"
+          ]
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

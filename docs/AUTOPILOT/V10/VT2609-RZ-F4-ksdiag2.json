@@ -1,0 +1,44 @@
+{
+  "joue_le": "2026-09-11T15:42:04.440Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff-diag",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff-diag",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session"
+        },
+        {
+          "ok": true,
+          "phrase": "postfach atteint"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "avant": {
+          "texte": "⛽ KRAFTSTOFF & TANKBELEGE 1.150,00 € Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege. 68 km STRECKE 5.5 L VERBRAUCH 1.150,00 € KOSTEN 1 TANKBELEGE ⛽ M03 Camille Perrin 300,00 € Bahnhofstraße 1, 60329 Frankfurt · M03 Camille Perrin · 27.09.26 📎 öffnen 🗑",
+          "zeilen": [
+            "⛽ M03 Camille Perrin 300,00 € Bahnhofstraße 1, 60329 Frankfurt · M03 Camille Perrin · 27.09.26 📎 öffnen 🗑"
+          ]
+        },
+        "note_posee": true,
+        "fichier_choisi": true,
+        "toasts": [],
+        "ligne_vue": "⛽ — — 📝 „VT2609-F4 Tankbeleg direkt (geste libre 02.10) · Einsatzzeitraum 24.09.26 – 24.09.26“ · Kraftstoff · 02.10.26 📎 öffnen 🗑",
+        "bouton_etat": "lädt… [disabled]",
+        "apres_rechargement": null
+      },
+      "console_erreurs": []
+    }
+  ]
+}
