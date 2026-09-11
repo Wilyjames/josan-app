@@ -298,7 +298,16 @@ export const probe = {
           // poursuivre ; la durée est mesurée (toast_wartezeit_s), jamais supposée.
           const t0 = Date.now();
           let gehoert = [];
-          for (let i = 0; i < 120 && !gehoert.length; i++) { await o.attendre(500); gehoert = await toastsHolen(page); }
+          // 11.09.2026 — LAUF 2, jour 8 : la page GÈLE après le clic (machine saturée : le
+          // relevé des toasts dépasse le protocolTimeout, « callFunctionOn timed out ») et
+          // l'exception faisait tomber le geste ET les suivants. Le gel n'est pas un verdict :
+          // on le note, on cesse d'attendre le toast, et c'est la relecture après
+          // rechargement (étape 4, qui attend la page) qui tranche.
+          for (let i = 0; i < 120 && !gehoert.length; i++) {
+            await o.attendre(500);
+            try { gehoert = await toastsHolen(page); }
+            catch (e) { schritte.toast_fehler = String((e && e.message) || e).slice(0, 120); break; }
+          }
           schritte.toast_wartezeit_s = Math.round((Date.now() - t0) / 100) / 10;
           schritte.toasts = gehoert;
         }
@@ -312,7 +321,14 @@ export const probe = {
     await page.screenshot({ path: `v10-rz-el-durchfuehrung-${tag}-board.jpeg` });
 
     // ---------- 4. LE RECHARGEMENT : le constat revient-il du serveur ? ----------
-    await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" });
+    // 11.09.2026 — jour 8 : quatorze écritures en vol coupées par ce rechargement sur une
+    // page gelée. On attend que la page réponde et n'ait plus rien en vol, jusqu'à 7 min
+    // (le temps d'un gel mesuré), et on mesure ; un rechargement sur une page encore
+    // occupée est un fait consigné (`rz_reload_trotz_flug`), jamais un silence.
+    const ruhe = await schreibungenAbwarten(page, 420);
+    o.mesure("rz_ruhe_vor_reload", ruhe);
+    if (!ruhe.ok) o.mesure("rz_reload_trotz_flug", ruhe);
+    await page.reload({ waitUntil: "networkidle2" });
     await o.attendre(3500);
     await toastsHorchen(page);
     const zurueck = await zumBoard();

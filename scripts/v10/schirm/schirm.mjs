@@ -1014,10 +1014,12 @@ try {
       // jamais. Avant de refermer, on attend que la page n'ait plus rien en vol
       // (window.__josanInFlight, posé par uhrInstallieren), 120 s au plus, et on le mesure.
       try {
-        const t0 = Date.now(); let inFlight = 0;
+        const t0 = Date.now(); let inFlight = 0; let releve = null;
         for (;;) {
-          try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)); } catch { inFlight = 0; }
-          if (!inFlight || Date.now() - t0 > 120000) break;
+          // Une page gelée par son écriture fait échouer le relevé : ce n'est pas un
+          // zéro, on attend qu'elle réponde (jour 8 : quatorze constats perdus ainsi).
+          try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)); releve = "ok"; } catch (e) { inFlight = -1; releve = String((e && e.message) || e).slice(0, 80); }
+          if ((releve === "ok" && !inFlight) || Date.now() - t0 > 120000) break;
           await new Promise((r) => setTimeout(r, 500));
         }
         const s = Math.round((Date.now() - t0) / 100) / 10;

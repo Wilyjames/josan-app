@@ -55,8 +55,13 @@ export async function schreibungenAbwarten(page, sekunden = 90) {
   const t0 = Date.now();
   let inFlight = null;
   for (;;) {
-    try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)); } catch { inFlight = 0; }
-    if (!inFlight) return { ok: true, sekunden: Math.round((Date.now() - t0) / 100) / 10, inFlight: 0 };
+    // 11.09.2026 — LAUF 2, jour 8 : une page GELÉE par son écriture (callFunctionOn en
+    // dépassement) faisait tomber ce relevé dans le catch, qui rendait « rien en vol »,
+    // et la recette rechargeait par-dessus l'écriture : quatorze constats perdus. Un
+    // relevé qui échoue n'est pas un zéro : on attend que la page réponde, ou le cap.
+    let releve = null;
+    try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)); releve = "ok"; } catch (e) { inFlight = -1; releve = String((e && e.message) || e).slice(0, 80); }
+    if (releve === "ok" && !inFlight) return { ok: true, sekunden: Math.round((Date.now() - t0) / 100) / 10, inFlight: 0 };
     if (Date.now() - t0 > sekunden * 1000) return { ok: false, sekunden, inFlight };
     await warten(500);
   }
