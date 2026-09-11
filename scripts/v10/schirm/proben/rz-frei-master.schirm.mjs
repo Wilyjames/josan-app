@@ -13,7 +13,7 @@
 //  Diagnose : « ↻ neu prüfen » — aucun des leviers dangereux (Werksreset,
 //  Demo, Dashboards zurücksetzen, Backup/Wiederherstellen…) n'est cliqué.
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison, assurerAdministrator } from "./_a9-navi.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
@@ -26,6 +26,45 @@ async function anfangMaster(page, o) {
   const admin = await assurerAdministrator(page, o);
   o.ok(admin, "Administrator actif (groupe PROTOKOLL visible)");
   return admin;
+}
+
+/** 11.09 (F3) — LE PREMIER GESTE TOMBAIT SUR UNE NAVIGATION EN COURS.
+ *  « Execution context was destroyed » (BEFUNDE n°31) : l'evaluate d'ouverture
+ *  courait pendant que la page changeait de document, et les DEUX gestes
+ *  suivants héritaient d'un menu à moitié rendu (« entree absente du groupe »).
+ *  On attend donc, avant chaque geste, que la barre latérale soit là ET
+ *  qu'aucune écriture ne soit en vol ; et on rejoue une fois un geste mort de
+ *  cette cause, après un retour propre à la maison. */
+async function stabil(page, o, sekunden = 25) {
+  for (let i = 0; i < sekunden * 2; i++) {
+    try {
+      const pret = await page.evaluate(() => !!document.querySelector(".side-nav")
+        && [...document.querySelectorAll(".side-grp-h")].length > 0);
+      if (pret) { await warten(400); return true; }
+    } catch { /* contexte détruit : la page navigue, on repasse */ }
+    await warten(500);
+  }
+  return false;
+}
+async function zurueckNachHause(page, o) {
+  try { await schreibungenAbwarten(page); } catch { /* rien en vol */ }
+  await page.goto(o.base, { waitUntil: "networkidle2" });
+  await warten(1200);
+  const maison = await aufDerMaison(page, o);
+  if (!maison.ok) return false;
+  await assurerAdministrator(page, o);
+  return stabil(page, o);
+}
+
+/** naviZu, mais qui ne prend pas un menu à moitié rendu pour une entrée
+ *  manquante : en cas d'échec, retour propre à la maison et un seul rejeu. */
+async function naviZuGeduldig(page, o, gruppe, eintrag) {
+  let nav = await naviZu(page, o, gruppe, eintrag);
+  if (nav.ok) return nav;
+  const premier = nav.grund;
+  if (!(await zurueckNachHause(page, o))) return { ok: false, grund: `${premier} (et retour à la maison impossible)` };
+  nav = await naviZu(page, o, gruppe, eintrag);
+  return nav.ok ? nav : { ok: false, grund: `${nav.grund} (deux essais ; premier : ${premier})` };
 }
 
 async function klickTxt(page, txt) {
@@ -47,7 +86,7 @@ async function klickTxt(page, txt) {
  *  Backup, Dashboards zurücksetzen sont tous des actes destructeurs ou
  *  globaux, hors du périmètre d'une sonde). */
 async function diagnoseLire(page, o) {
-  const nav = await naviZu(page, o, "SYSTEM", "System-Health");
+  const nav = await naviZuGeduldig(page, o, "SYSTEM", "System-Health");
   if (!nav.ok) return { ok: false, grund: `écran System-Health inatteignable — ${nav.grund}` };
   await warten(1200);
   const rejoue = await klickTxt(page, "neu prüfen");
@@ -88,7 +127,7 @@ async function gesteDiagnoseSimple(page, o, g, contexte) {
 async function gesteD0(page, o, g) {
   const diag = await diagnoseLire(page, o);
 
-  const nav = await naviZu(page, o, "VERWALTUNG", "Stammdaten");
+  const nav = await naviZuGeduldig(page, o, "VERWALTUNG", "Stammdaten");
   let comptes = { ok: false };
   let mMitarbeiter = null, aSchreibrechte = false;
   if (nav.ok) {
@@ -103,7 +142,7 @@ async function gesteD0(page, o, g) {
   // sous « Mein Konto » > « TEAM & ROLLEN » (Stammdaten n'affiche plus qu'un
   // renvoi) — vérifié au code ET à l'écran. Colonnes E-Mail/Rolle/Statut
   // seulement : AUCUN mot de passe ni PIN n'est lu ni conservé (interdit §4.3).
-  const navK = await naviZu(page, o, "TEAM", "Mein Konto");
+  const navK = await naviZuGeduldig(page, o, "TEAM", "Mein Konto");
   let equipe = { ok: false };
   if (navK.ok) {
     await warten(1200);
@@ -208,6 +247,20 @@ async function sollPoser(page, code, valeur) {
     return true;
   }, { code, valeur });
 }
+/** La valeur du champ « Soll (h) » d'une colonne de code, telle que l'écran
+ *  la porte. Sert AVANT l'essai (pour connaître l'origine) et APRÈS (pour
+ *  prouver que la remise en état a tenu). */
+async function sollLesen(page, code) {
+  return page.evaluate((code) => {
+    const rows = [...document.querySelectorAll("table.tbl tr")];
+    const row = rows.find((r) => (r.querySelector("td.b") || {}).innerText === "Soll (h)");
+    const ths = [...document.querySelectorAll("table.tbl thead th")].map((th) => th.innerText.trim());
+    const idx = ths.indexOf(code);
+    const inputs = row ? [...row.querySelectorAll("input")] : [];
+    const inp = idx > 0 ? inputs[idx - 1] : inputs[0];
+    return inp ? inp.value : null;
+  }, code);
+}
 async function toastLire(page) {
   return page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')].map((e) => e.innerText).join(" | ") || null);
 }
@@ -220,18 +273,14 @@ async function gesteCAS(page, o, g) {
   // même porte CAS que le Wochenplan (BEFUNDE.jsonl, défaut n°2) — mais
   // sérialisée seulement PAR PAGE (`sSeriell`, un JS run par onglet) : deux
   // onglets restent deux écrivains indépendants pour le SERVEUR.
-  const nav = await naviZu(page, o, "PROJEKTMANAGEMENT", "Projekte & Nachträge");
+  const nav = await naviZuGeduldig(page, o, "PROJEKTMANAGEMENT", "Projekte & Nachträge");
   if (!nav.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Projekte inatteignable — ${nav.grund}`);
   await warten(1200);
-  let t = norm(await texte(page));
-  if (!/VT2609-B02\b/.test(t)) {
-    await neuesProjektAnlegen(page, "VT2609-B02 Mannheim", "DB InfraGO · RB Südwest", "A-VT2609-9002");
-    await warten(1200);
-    await klickTxt(page, "Alle Projekte");
-    await warten(800);
-    t = norm(await texte(page));
-  }
-  if (!/VT2609-B02\b/.test(t)) return gesteErgebnis(o, g, "BLOCKED", t.slice(0, 220), "Projekt VT2609-B02 introuvable et non créable");
+  const t = norm(await texte(page));
+  // 11.09 (F3) : on ne CRÉE plus le Projekt s'il manque. Un Projekt fabriqué
+  // par une sonde reste dans le monde et fausserait le « Soll des 7 Projekte
+  // relu » du profil projektmanager, encore à jouer. Sans Projekt, BLOCKED.
+  if (!/VT2609-B02\b/.test(t)) return gesteErgebnis(o, g, "BLOCKED", t.slice(0, 220), "Projekt VT2609-B02 absent de l'écran Projekte : une sonde ne le fabrique pas (le monde ne porte pas de Projekte, et en créer un fausserait le « Soll des 7 Projekte » du projektmanager)");
 
   // Ouvre le MÊME Projekt dans un SECOND onglet — même profil Chrome, même
   // session (cookies partagés) — jamais un second LANCEUR sur le même
@@ -287,7 +336,12 @@ async function gesteCAS(page, o, g) {
     const ouvert1 = await projektOuvrirParNom(page, "VT2609-B02");
     if (!ouvert1) { resultat = gesteErgebnis(o, g, "BLOCKED", null, "premier onglet — Projekt VT2609-B02 non ouvrable"); return resultat; }
     await warten(1000);
-    const valeurA = "111";
+    // 11.09 (F3) : la valeur d'ORIGINE est lue AVANT d'écrire, et remise
+    // APRÈS la mesure. Une sonde qui laisse 111 dans le Soll d'un Projekt
+    // abîme la lecture du projektmanager (« Soll des 7 Projekte relu ») pour
+    // prouver un mécanisme qui n'a rien à voir avec ce chiffre.
+    const origine = await sollLesen(page, "150");
+    const valeurA = origine === "111" ? "112" : "111";
     const poseA = await sollPoser(page, "150", valeurA);
     await warten(1800);
     const toastA = await toastLire(page);
@@ -295,35 +349,55 @@ async function gesteCAS(page, o, g) {
     // L'onglet B, resté sur sa PROPRE ouverture (jamais rechargée depuis),
     // écrit maintenant sur une version qu'il croit fraîche mais qui ne l'est
     // plus — c'est LUI qui doit essuyer le refus, jamais un écrasement muet.
-    const valeurB = "222";
+    const valeurB = valeurA === "111" ? "222" : "223";
     const poseB = await sollPoser(page2, "150", valeurB);
     await warten(1800);
     const toastB = await toastLire(page2);
 
     // Preuve, SANS RECHARGER l'onglet A : la valeur qu'IL a posée tient
     // toujours — ni B, ni le serveur, ne l'ont effacée en silence.
-    const soll150ApresA = await page.evaluate(() => {
-      const rows = [...document.querySelectorAll("table.tbl tr")];
-      const row = rows.find((r) => (r.querySelector("td.b") || {}).innerText === "Soll (h)");
-      const ths = [...document.querySelectorAll("table.tbl thead th")].map((th) => th.innerText.trim());
-      const idx = ths.indexOf("150");
-      const inputs = row ? [...row.querySelectorAll("input")] : [];
-      const inp = idx > 0 ? inputs[idx - 1] : inputs[0];
-      return inp ? inp.value : null;
-    });
+    const soll150ApresA = await sollLesen(page, "150");
 
     await page.screenshot({ path: "v10-rz-frei-master-cas-a.jpeg" });
     await page2.screenshot({ path: "v10-rz-frei-master-cas-b.jpeg" });
 
+    // REMISE EN PLACE (F3) : la valeur d'origine est réécrite depuis l'onglet
+    // A, puis relue après un rechargement complet. Le monde ressort du geste
+    // tel qu'il y est entré.
+    let remise = null;
+    try {
+      await sollPoser(page, "150", origine == null ? "" : origine);
+      await warten(2000);
+      await schreibungenAbwarten(page);
+      await page.reload({ waitUntil: "networkidle2" });
+      await warten(1500);
+      await naviZu(page, o, "PROJEKTMANAGEMENT", "Projekte & Nachträge");
+      await warten(1200);
+      await projektOuvrirParNom(page, "VT2609-B02");
+      await warten(1200);
+      const relu = await sollLesen(page, "150");
+      remise = { origine, relu_apres_reload: relu, rendu: relu === (origine == null ? "" : origine) || (!relu && !origine) };
+    } catch (e) { remise = { origine, erreur: String((e && e.message) || e).slice(0, 160) }; }
+
     const collisionB = /zwischenzeitlich ge[äa]ndert|modifi[ée]es entre-temps|changed in the meantime/i.test(toastB || "");
     const aTient = soll150ApresA === valeurA;
-    const ok = poseA && poseB && aTient && (collisionB || soll150ApresA !== valeurB);
-    resultat = gesteErgebnis(o, g, ok ? "PASS" : "FAIL", {
+    const casProuve = poseA && poseB && aTient && (collisionB || soll150ApresA !== valeurB);
+    // REZEPTE.md §8.4 : la phrase nomme CINQ surfaces (Plan, Material, Fuel,
+    // Kosten, Unterkunft). Aucune ne peut recevoir l'écriture d'essai que
+    // réclame une collision sans détruire un fait que le sol porte et que
+    // l'oracle compte (§7.10). Le mécanisme est donc prouvé là où il ne coûte
+    // rien (Projekte, hors du sol et hors de l'oracle, valeur remise), et le
+    // geste reste BLOCKED : quatre cinquièmes de ce qu'il nomme ne sont pas
+    // joués. Le pupitre tranche.
+    resultat = gesteErgebnis(o, g, "BLOCKED", {
+      surface_mesuree: "Projekte · VT2609-B02 Mannheim · Soll (h) du code 150 (hors du sol du monde et hors de l'oracle)",
       pose_A: { valeur: valeurA, toast: toastA },
       pose_B: { valeur: valeurB, toast: toastB, collision_lue: collisionB },
       soll_150_relu_cote_A_sans_reload: soll150ApresA,
       valeur_A_tient: aTient,
-    }, ok ? "" : `pas de collision lue côté B ET la valeur relue (${soll150ApresA}) ne protège pas celle de A (${valeurA}) contre celle de B (${valeurB})`);
+      cas_prouve_sur_cette_surface: casProuve,
+      remise_en_etat: remise,
+    }, `le mécanisme CAS est ${casProuve ? "PROUVÉ" : "NON prouvé"} sur une surface neutre (Projekte), mais la phrase nomme cinq surfaces (Plan, Material, Fuel, Kosten, Unterkunft) : chacune porte des faits que le sol compte, et l'écriture d'essai qu'exige une collision les détruirait (REZEPTE §7.10). Quatre cinquièmes du geste restent donc injoués : pas de PASS (§8.4). Le pupitre tranche.`);
   } finally {
     try { await page2.close(); } catch { /* déjà fermé */ }
   }
@@ -332,6 +406,10 @@ async function gesteCAS(page, o, g) {
 
 // ---------- 2026-10-07 : Gate Sweep (BANC) + Diagnose zéro résidu ----------
 async function gesteGateSweep(page, o, g) {
+  // 11.09 (F3) : ce geste est RÉSERVÉ AU PUPITRE, qui le joue en dernier avec
+  // rz-master-gate-sweep. Rien n'est touché ici, pas même la Diagnose.
+  return gesteErgebnis(o, g, "BLOCKED", null, "réservé au pupitre (dernier chantier) : joué avec rz-master-gate-sweep, non touché ici");
+  // eslint-disable-next-line no-unreachable
   // Deux gestes de CETTE ligne sont des opérations de BANC, jamais jouables
   // à l'écran (aucun composant ne porte « 604 portes », « 191 pages » ni un
   // manifeste VT2609 — recherché dans tout src/, seul le générateur du
@@ -351,19 +429,39 @@ export const probe = {
     page.on("pageerror", (e) => console.log("SONDE-DIAG pageerror:", String(e && e.message || e).slice(0, 300)));
     page.on("console", (m) => { if (m.type() === "error") console.log("SONDE-DIAG console.error:", m.text().slice(0, 300)); });
     if (!(await anfangMaster(page, o))) return;
+    const einGeste = async (g) => {
+      await uhrSetzen(page, berlin(g.tag, "07:00"));
+      if (g.tag === "2026-09-24") return gesteD0(page, o, g);
+      if (g.tag === "2026-09-28") return gesteDiagnoseSimple(page, o, g, "fin de l'acte 1");
+      if (g.tag === "2026-09-30") return gesteCAS(page, o, g);
+      if (g.tag === "2026-10-01") return gesteDiagnoseSimple(page, o, g, "après Offline/CAS");
+      if (g.tag === "2026-10-04") return gesteDiagnoseSimple(page, o, g, "avant Lohnabschluss");
+      if (g.tag === "2026-10-05") return gesteDiagnoseSimple(page, o, g, "après Austritt/Baustelle");
+      if (g.tag === "2026-10-07") return gesteGateSweep(page, o, g);
+      return gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+    };
     for (const g of gestenLesen()) {
+      // Le geste réservé au pupitre ne touche à rien, pas même à la page :
+      // pas de stabilisation, pas d'horloge, pas de navigation.
+      if (g.tag === "2026-10-07") { await gesteGateSweep(page, o, g); continue; }
       try {
-        await uhrSetzen(page, berlin(g.tag, "07:00"));
-        if (g.tag === "2026-09-24") await gesteD0(page, o, g);
-        else if (g.tag === "2026-09-28") await gesteDiagnoseSimple(page, o, g, "fin de l'acte 1");
-        else if (g.tag === "2026-09-30") await gesteCAS(page, o, g);
-        else if (g.tag === "2026-10-01") await gesteDiagnoseSimple(page, o, g, "après Offline/CAS");
-        else if (g.tag === "2026-10-04") await gesteDiagnoseSimple(page, o, g, "avant Lohnabschluss");
-        else if (g.tag === "2026-10-05") await gesteDiagnoseSimple(page, o, g, "après Austritt/Baustelle");
-        else if (g.tag === "2026-10-07") await gesteGateSweep(page, o, g);
-        else gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+        await stabil(page, o);
+        await einGeste(g);
       } catch (e) {
-        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));
+        const msg = String((e && e.message) || e);
+        // Une navigation en cours n'est pas un verdict : retour à la maison, un seul rejeu.
+        if (/Execution context was destroyed|Target closed|detached Frame/i.test(msg)) {
+          try {
+            const revenu = await zurueckNachHause(page, o);
+            if (revenu) { await einGeste(g); continue; }
+            gesteErgebnis(o, g, "BLOCKED", null, `page perdue pendant le geste (${msg.slice(0, 120)}) et retour à la maison impossible`);
+            continue;
+          } catch (e2) {
+            gesteErgebnis(o, g, "FAIL", null, `${msg.slice(0, 150)} — puis au rejeu : ${String((e2 && e2.message) || e2).slice(0, 150)}`);
+            continue;
+          }
+        }
+        gesteErgebnis(o, g, "FAIL", null, msg.slice(0, 300));
       }
     }
   },

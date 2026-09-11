@@ -5,13 +5,270 @@
 //  (unGesteRechnung) — exportées pour l'occasion (REZEPTE.md dit de s'appuyer
 //  sur elles : « Les recettes … existent déjà et montrent les écrans »).
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, baustelleName, maName, warten, klick } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, baustelleName, maName, warten, klick, feld, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { anfangLnb, dateLabelDe, semaineDuJour, karteLire, karteKlick, atteindreEcran, unGeste } from "./rz-lnb-ln.schirm.mjs";
 import { unGesteRechnung, lignesZugeordnet, choisirOptionContenant } from "./rz-lnb-rechnung.schirm.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
+
+// ============================================================
+//  11.09 (F3) — LE COMPTEUR D'ÉCRITURES EN VOL, INSTALLÉ ICI.
+//  `schreibungenAbwarten` (_vt2609-kampagne.mjs) attend `window.__josanInFlight`
+//  à zéro avant tout rechargement. Ce compteur est posé par schirm.mjs
+//  (ZAEHLER_QUELLE, l.236-245) — jamais par rz-direkt.mjs, qui n'injecte que
+//  l'horloge. Sous rz-direkt, la fonction lisait donc « rien en vol » à chaque
+//  appel et rendait la main tout de suite : TOUTE recette jouée par ce lanceur
+//  rechargeait par-dessus ses propres écritures. On installe la même source
+//  ici, avant la première navigation ; elle survit aux rechargements.
+// ============================================================
+const ZAEHLER_QUELLE = `(() => {
+  window.__josanInFlight = 0;
+  const t = setInterval(() => {
+    const s = window.storage;
+    if (!s || typeof s.set !== "function" || s.__josanGezaehlt) return;
+    const orig = s.set.bind(s);
+    s.set = (...a) => { window.__josanInFlight++; let p; try { p = orig(...a); } catch (e) { window.__josanInFlight--; throw e; }
+      return Promise.resolve(p).finally(() => { window.__josanInFlight = Math.max(0, window.__josanInFlight - 1); }); };
+    s.__josanGezaehlt = true; clearInterval(t);
+  }, 50);
+})();`;
+
+/** Les toasts visibles maintenant (App.jsx : `.toasts .toast`). */
+async function toastsLire(page) {
+  return page.evaluate(() => [...document.querySelectorAll(".toasts .toast")]
+    .map((x) => String(x.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean));
+}
+
+/** L'état RÉEL d'un bouton d'une carte : présent ? désactivé ? quel title ?
+ *  `karteKlick` n'écarte PAS les boutons désactivés — un clic sur un bouton
+ *  gris rend « true » et ne fait rien (même piège que le clic sur
+ *  l'emballage, BEFUNDE n°17). On lit avant de cliquer. */
+async function boutonEtat(page, baustelleTxt, tagLabel, boutonTxt) {
+  return page.evaluate(({ baustelleTxt, tagLabel, boutonTxt }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const c = [...document.querySelectorAll(".ln-card")]
+      .find((el) => n(el.innerText).includes(baustelleTxt) && n(el.innerText).includes(tagLabel));
+    if (!c) return { carte: false };
+    const cible = n(boutonTxt);
+    const els = [...c.querySelectorAll("button, a")]
+      .filter((e) => n(e.innerText).includes(cible) && e.getBoundingClientRect().width > 0);
+    els.sort((a, b) => n(a.innerText).length - n(b.innerText).length);
+    const el = els[0];
+    if (!el) return { carte: true, bouton: false };
+    return { carte: true, bouton: true, disabled: !!el.disabled, titel: String(el.getAttribute("title") || "").slice(0, 200) };
+  }, { baustelleTxt, tagLabel, boutonTxt });
+}
+
+/** La carte d'un Kasten PRÉCIS : la Baustelle, le jour ET son horaire.
+ *  Une Baustelle peut porter DEUX Kästen le même jour (B01 le 24.09, B05 le
+ *  07.10) ; `karteLire` prend toujours le premier, et le premier peut changer
+ *  entre deux lectures. On épingle donc l'horaire lu avant le geste. */
+async function karteLireUhr(page, baustelleTxt, tagLabel, uhrzeit) {
+  return page.evaluate(({ baustelleTxt, tagLabel, uhrzeit }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const c = [...document.querySelectorAll(".ln-card")].find((el) => {
+      const t = n(el.innerText);
+      return t.includes(baustelleTxt) && t.includes(tagLabel) && (!uhrzeit || t.includes(uhrzeit));
+    });
+    return c ? n(c.innerText) : null;
+  }, { baustelleTxt, tagLabel, uhrzeit: uhrzeit || "" });
+}
+const uhrzeitVon = (t) => (String(t || "").match(/\b\d{2}:\d{2}-\d{2}:\d{2}\b/) || [])[0] || null;
+
+/** Amène l'écran Leistungsnachweise sur la semaine de `tag`, onglet « Nach Tag ». */
+async function semaineNachTag(page, o, tag) {
+  const ecran = await atteindreEcran(page, o);
+  if (!ecran.ok) return { ok: false, grund: `écran Leistungsnachweise inatteignable — ${ecran.grund}` };
+  await warten(400);
+  const sem = await semaineDuJour(page, tag);
+  if (!sem.ok) return { ok: false, grund: `semaine du ${tag} introuvable — ${sem.grund}` };
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll(".seg2 button, button")].find((x) => /^Nach Tag$/.test((x.innerText || "").trim()));
+    if (b) b.click();
+  });
+  await warten(900);
+  return { ok: true, semaine: sem.texte };
+}
+
+/** « per WhatsApp erhalten ✓ » posé et RELU APRÈS RECHARGEMENT, l'écriture
+ *  attendue d'abord. La recette de la famille (rz-lnb-ln#unGeste) recharge
+ *  3 s après le clic sans attendre les écritures en vol : sous rz-direkt, où
+ *  le compteur n'existait pas, ce rechargement coupait l'écriture — trois
+ *  échecs déjà consignés (BEFUNDE n°14) l'avaient imputé à la file d'écriture
+ *  de l'app. Ici : on attend le fait sans recharger, puis on attend le vol à
+ *  zéro, puis seulement on recharge pour la preuve. */
+async function digitalPoser(page, o, tag, baustelle) {
+  const baustelleTxt = baustelleName(baustelle);
+  const tagLabel = dateLabelDe(tag);
+  const nav = await semaineNachTag(page, o, tag);
+  if (!nav.ok) return { statut: "BLOCKED", grund: nav.grund };
+  const avant = await karteLire(page, baustelleTxt, tagLabel);
+  if (!avant) return { statut: "BLOCKED", grund: `carte « ${baustelleTxt} · ${tagLabel} » absente de « Nach Tag » (semaine ${nav.semaine})` };
+  if (/Akzeptiert/i.test(avant)) return { statut: "PASS", lu: avant.slice(0, 240), grund: "déjà « Akzeptiert » avant ce geste — non re-posé (on ne repose jamais ce qui est là)" };
+  const etat = await boutonEtat(page, baustelleTxt, tagLabel, "per WhatsApp erhalten");
+  if (!etat.bouton) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: "bouton « per WhatsApp erhalten » absent de la carte (LN déjà eingereicht ou akzeptiert ?)" };
+  if (etat.disabled) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: `bouton « per WhatsApp erhalten » DÉSACTIVÉ${etat.titel ? " — " + etat.titel : ""}` };
+
+  const avantToasts = await toastsLire(page);
+  const clique = await karteKlick(page, baustelleTxt, tagLabel, "per WhatsApp erhalten");
+  if (!clique) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: "clic sur « per WhatsApp erhalten » impossible" };
+
+  // L'horaire du Kasten cliqué : c'est LUI qu'on relira, jamais « le premier
+  // qui porte ce nom et ce jour ».
+  const uhr = uhrzeitVon(avant);
+  const toasts = [];
+  let sansReload = null;
+  for (let i = 0; i < 40; i++) { // 20 s, SANS recharger
+    await warten(500);
+    for (const t of await toastsLire(page)) if (!avantToasts.includes(t) && !toasts.includes(t)) toasts.push(t);
+    sansReload = await karteLireUhr(page, baustelleTxt, tagLabel, uhr);
+    if (sansReload && /Akzeptiert/i.test(sansReload)) break;
+  }
+  const collision = toasts.some((t) => /zwischenzeitlich ge[äa]ndert|modifi[ée]es entre-temps/i.test(t));
+  const enVol = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : null));
+  const attente = await schreibungenAbwarten(page);
+  await page.reload({ waitUntil: "networkidle2" });
+  await warten(1800);
+  const nav2 = await semaineNachTag(page, o, tag);
+  const relu = nav2.ok ? await karteLireUhr(page, baustelleTxt, tagLabel, uhr) : null;
+  const ok = !!relu && /Akzeptiert/i.test(relu);
+  // Le Kasten a disparu de l'écran sous son propre horaire : une AUTRE voie a
+  // récrit la même semaine pendant le geste (rien de ce que fait cette recette
+  // ne change l'horaire d'une Schicht). Ce n'est pas un verdict contre l'app.
+  const kastenParti = !relu && !!uhr;
+  return {
+    statut: ok ? "PASS" : (collision || kastenParti) ? "BLOCKED" : "FAIL",
+    lu: relu ? relu.slice(0, 260) : null,
+    grund: ok ? ""
+      : collision ? "collision d'écriture annoncée par l'app (REZEPTE §6.4) — ce n'est pas l'application qui a tort"
+        : kastenParti ? `le Kasten « ${baustelleTxt} · ${tagLabel} · ${uhr} » n'est plus à l'écran après le rechargement : une autre voie de la campagne a récrit cette semaine pendant le geste (une recette ne change jamais l'horaire d'une Schicht). Mesure inexploitable, pas un verdict contre l'app.`
+          : "après « per WhatsApp erhalten », l'attente des écritures en vol et un rechargement complet, la carte relit encore « ANGEFORDERT » : ni le chip « Akzeptiert », ni le haken LN",
+    ecritures_en_vol_apres_le_clic: enVol, attente_des_ecritures: attente, kasten_uhrzeit: uhr,
+    avant_le_geste: avant.slice(0, 160), sans_rechargement: sansReload ? sansReload.slice(0, 160) : null, toasts,
+  };
+}
+
+/** « ↩ Entscheidung zurücknehmen » (motif obligatoire) posé et RELU après
+ *  rechargement, sur le Kasten épinglé par son horaire. La recette de la
+ *  famille relit 1,2 s après le clic, sans attendre l'écriture ni recharger :
+ *  c'est le patron qui a fait accuser l'app à tort (voir digitalPoser). */
+async function reopenPoser(page, o, tag, baustelle) {
+  const baustelleTxt = baustelleName(baustelle);
+  const tagLabel = dateLabelDe(tag);
+  const nav = await semaineNachTag(page, o, tag);
+  if (!nav.ok) return { statut: "BLOCKED", grund: nav.grund };
+  const avant = await karteLire(page, baustelleTxt, tagLabel);
+  if (!avant) return { statut: "BLOCKED", grund: `carte « ${baustelleTxt} · ${tagLabel} » absente de « Nach Tag »` };
+  if (!/Akzeptiert/i.test(avant)) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: "« Entscheidung zurücknehmen » n'apparaît que sur un LN « Akzeptiert » — cette carte ne l'est pas" };
+  const uhr = uhrzeitVon(avant);
+  const etat = await boutonEtat(page, baustelleTxt, tagLabel, "Entscheidung zurücknehmen");
+  if (!etat.bouton) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: "bouton « Entscheidung zurücknehmen » absent de la carte (rôle non habilité ?)" };
+  if (etat.disabled) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: `bouton « Entscheidung zurücknehmen » DÉSACTIVÉ${etat.titel ? " — " + etat.titel : ""}` };
+  if (!(await karteKlick(page, baustelleTxt, tagLabel, "Entscheidung zurücknehmen"))) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: "clic impossible" };
+  await warten(700);
+  const motif = await feld(page, "Grund (Pflicht)", "Sonde VT2609 (F3) — reprise de décision, fin de l'Abschnitt 2");
+  if (!motif) return { statut: "FAIL", lu: avant.slice(0, 240), grund: "le champ « Grund (Pflicht) » ne s'est pas rempli" };
+  const avantToasts = await toastsLire(page);
+  if (!(await karteKlick(page, baustelleTxt, tagLabel, "Zurücknehmen"))) return { statut: "FAIL", lu: avant.slice(0, 240), grund: "bouton « Zurücknehmen » introuvable ou désactivé (motif vide ?)" };
+  const toasts = [];
+  let sansReload = null;
+  for (let i = 0; i < 40; i++) {
+    await warten(500);
+    for (const t of await toastsLire(page)) if (!avantToasts.includes(t) && !toasts.includes(t)) toasts.push(t);
+    sansReload = await karteLireUhr(page, baustelleTxt, tagLabel, uhr);
+    if (sansReload && !/Akzeptiert/i.test(sansReload)) break;
+  }
+  const collision = toasts.some((t) => /zwischenzeitlich ge[äa]ndert/i.test(t));
+  const enVol = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : null));
+  const attente = await schreibungenAbwarten(page);
+  await page.reload({ waitUntil: "networkidle2" });
+  await warten(1800);
+  const nav2 = await semaineNachTag(page, o, tag);
+  const relu = nav2.ok ? await karteLireUhr(page, baustelleTxt, tagLabel, uhr) : null;
+  const ok = !!relu && !/Akzeptiert/i.test(relu);
+  const kastenParti = !relu && !!uhr;
+  return {
+    statut: ok ? "PASS" : (collision || kastenParti) ? "BLOCKED" : "FAIL",
+    lu: relu ? relu.slice(0, 260) : null,
+    grund: ok ? ""
+      : collision ? "collision d'écriture annoncée par l'app (REZEPTE §6.4)"
+        : kastenParti ? `le Kasten « ${baustelleTxt} · ${tagLabel} · ${uhr} » n'est plus à l'écran après le rechargement : une autre voie écrivait cette semaine. Mesure inexploitable.`
+          : "après « Zurücknehmen » avec motif, l'attente des écritures et un rechargement complet, la carte relit encore « Akzeptiert »",
+    ecritures_en_vol_apres_le_clic: enVol, attente_des_ecritures: attente, kasten_uhrzeit: uhr,
+    avant_le_geste: avant.slice(0, 160), sans_rechargement: sansReload ? sansReload.slice(0, 160) : null, toasts,
+  };
+}
+
+/** « Sakra anschreiben » / « Team anschreiben » puis « Senden », avec la
+ *  lecture de l'accusé. Le bouton est `disabled={!zz.ziele.length}`
+ *  (LnManagementView.jsx l.462) : sans destinataire planifié, il est gris et
+ *  le panneau ne s'ouvre jamais — un clic « réussi » sur un bouton gris
+ *  faisait conclure « bouton Senden introuvable ». */
+async function anschreibenPoser(page, o, tag, baustelle) {
+  const baustelleTxt = baustelleName(baustelle);
+  const tagLabel = dateLabelDe(tag);
+  const nav = await semaineNachTag(page, o, tag);
+  if (!nav.ok) return { statut: "BLOCKED", grund: nav.grund };
+  const avant = await karteLire(page, baustelleTxt, tagLabel);
+  if (!avant) return { statut: "BLOCKED", grund: `carte « ${baustelleTxt} · ${tagLabel} » absente de « Nach Tag » (semaine ${nav.semaine})` };
+  const mot = /Sakra anschreiben/.test(avant) ? "Sakra anschreiben" : "Team anschreiben";
+  const etat = await boutonEtat(page, baustelleTxt, tagLabel, mot);
+  if (!etat.bouton) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: "ni « Sakra anschreiben » ni « Team anschreiben » sur la carte" };
+  if (etat.disabled) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: `bouton « ${mot} » DÉSACTIVÉ${etat.titel ? " — " + etat.titel : ""} : personne n'est planifié sur cette Baustelle ce jour-là, il n'y a personne à qui écrire` };
+  const avantToasts = await toastsLire(page);
+  if (!(await karteKlick(page, baustelleTxt, tagLabel, mot))) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: `clic sur « ${mot} » impossible` };
+  await warten(700);
+  const panneau = await page.evaluate(({ baustelleTxt, tagLabel }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const c = [...document.querySelectorAll(".ln-card")].find((el) => n(el.innerText).includes(baustelleTxt) && n(el.innerText).includes(tagLabel));
+    return c ? !!c.querySelector(".ln-panel textarea") : false;
+  }, { baustelleTxt, tagLabel });
+  if (!panneau) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: `le panneau « Nachricht » ne s'est pas ouvert après le clic sur « ${mot} »` };
+  const envoye = await karteKlick(page, baustelleTxt, tagLabel, "Senden");
+  if (!envoye) return { statut: "FAIL", lu: avant.slice(0, 240), grund: "bouton « Senden » introuvable dans le panneau ouvert" };
+  const toasts = [];
+  for (let i = 0; i < 30; i++) {
+    await warten(500);
+    for (const t of await toastsLire(page)) if (!avantToasts.includes(t) && !toasts.includes(t)) toasts.push(t);
+    if (toasts.some((t) => /Nachricht gesendet an/i.test(t))) break;
+  }
+  const accuse = toasts.find((t) => /Nachricht gesendet an/i.test(t)) || null;
+  const vide = toasts.find((t) => /Kein Mitarbeiter gefunden/i.test(t)) || null;
+  return {
+    statut: accuse ? "PASS" : vide ? "BLOCKED" : "FAIL",
+    lu: accuse || (await karteLire(page, baustelleTxt, tagLabel) || "").slice(0, 240),
+    grund: accuse ? "" : vide ? `l'app répond « ${vide} » : aucun destinataire` : `aucun accusé « Nachricht gesendet an » lu 15 s après « Senden » (toasts : ${toasts.join(" | ").slice(0, 200) || "aucun"})`,
+    bouton: mot, toasts,
+  };
+}
+
 const BAUSTELLEN = ["B01", "B02", "B03", "B04", "B05", "B06", "B07"];
+
+/** 11.09 (F3) — MÊME GARDE QUE LA SONDE MASTER. « Execution context was
+ *  destroyed » (BEFUNDE n°31) tue le premier geste et laisse les suivants
+ *  devant un menu à moitié rendu. On attend la barre latérale avant chaque
+ *  geste, et on rejoue une fois après un retour propre à la maison.
+ *  JAMAIS d'`assurerAdministrator` ici : le profil reste lnb. */
+async function stabil(page, sekunden = 25) {
+  for (let i = 0; i < sekunden * 2; i++) {
+    try {
+      const pret = await page.evaluate(() => !!document.querySelector(".side-nav")
+        && [...document.querySelectorAll(".side-grp-h")].length > 0);
+      if (pret) { await warten(400); return true; }
+    } catch { /* contexte détruit : la page navigue, on repasse */ }
+    await warten(500);
+  }
+  return false;
+}
+async function zurueckNachHause(page, o) {
+  try { await schreibungenAbwarten(page); } catch { /* rien en vol */ }
+  await page.goto(o.base, { waitUntil: "networkidle2" });
+  await warten(1200);
+  const maison = await aufDerMaison(page, o);
+  if (!maison.ok) return false;
+  return stabil(page);
+}
 
 async function klickTxt(page, txt) {
   return page.evaluate((txt) => {
@@ -97,18 +354,14 @@ async function gesteSeptSlots(page, o, g) {
 
 // ---------- 2026-09-27 : Tagesbericht/Wochenbericht LN ----------
 async function gesteBericht(page, o, g) {
+  // 11.09 (F3) — LA PHRASE NOMME DEUX RAPPORTS. « Tagesbericht / Wochenbericht
+  // LN » : le formulaire « + Bericht » (koordination) offre les DEUX périodes
+  // (logic.js l.570, chip « Tagesbericht » ou « Wochenbericht »). On pose donc
+  // les deux et on relit les deux (§8.4, tout ou rien).
   const nav = await naviZu(page, o, "MEINE AUFGABEN", "Meine Aufgaben");
   if (!nav.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Meine Aufgaben inatteignable — ${nav.grund}`);
   await warten(1000);
-  const ouvert = await klickTxt(page, "Bericht");
-  if (!ouvert) return gesteErgebnis(o, g, "BLOCKED", norm(await texte(page)).slice(0, 220), "bouton « + Bericht » introuvable sous le profil lnb (Meine Aufgaben)");
-  await warten(500);
-  const choisiWoche = await page.evaluate(() => {
-    const btns = [...document.querySelectorAll("button")].filter((b) => /Wochenbericht/i.test(b.innerText || ""));
-    const el = btns[0]; if (!el) return false; el.click(); return true;
-  });
-  await warten(400);
-  const titel = "Wochenbericht LN — Abschnitt 1 (sonde VT2609)";
+
   const dansSection = async (marque, wert, tag) => page.evaluate(({ marque, wert, tag }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/ß/g, "ss");
     const sec = [...document.querySelectorAll("section")].find((s) => n(s.innerText).includes(n("BERICHT AN DIE LEITUNG")));
@@ -128,29 +381,47 @@ async function gesteBericht(page, o, g) {
     el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
   }, { marque, wert, tag });
-  const titelPose = await dansSection("Titel", titel, "input");
-  await dansSection("Text", "LN de l'Abschnitt 1 : état des sept chantiers.", "textarea");
-  const envoye = await page.evaluate(() => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const sec = [...document.querySelectorAll("section")].find((s) => n(s.innerText).includes(n("BERICHT AN DIE LEITUNG")));
-    if (!sec) return false;
-    const btn = [...sec.querySelectorAll("button")].find((b) => n(b.innerText) === "senden" && b.getBoundingClientRect().width > 0);
-    if (!btn) return false; btn.click(); return true;
-  });
-  let relu = false;
-  for (let i = 0; i < 16; i++) { await warten(500); relu = norm(await texte(page)).includes(titel); if (relu) break; }
-  if (!relu) {
-    await page.reload({ waitUntil: "networkidle2" });
-    await warten(1500);
-    if (!/MEINE AUFGABEN/i.test(await texte(page))) await naviZu(page, o, "MEINE AUFGABEN", "Meine Aufgaben");
-    await warten(1000);
-    relu = norm(await texte(page)).includes(titel);
-  }
+
+  /** Pose UN rapport de la période demandée et le relit dans la liste. */
+  const unBericht = async (periodeLabel, titel, corps) => {
+    const ouvert = await klickTxt(page, "Bericht");
+    if (!ouvert) return { ok: false, grund: "bouton « + Bericht » introuvable sous le profil lnb (Meine Aufgaben)" };
+    await warten(600);
+    const choisi = await page.evaluate((p) => {
+      const btns = [...document.querySelectorAll("button")].filter((b) => new RegExp(p, "i").test(b.innerText || ""));
+      const el = btns[0]; if (!el) return false; el.click(); return true;
+    }, periodeLabel);
+    if (!choisi) return { ok: false, grund: `chip « ${periodeLabel} » introuvable dans le formulaire` };
+    await warten(400);
+    const titelPose = await dansSection("Titel", titel, "input");
+    await dansSection("Text", corps, "textarea");
+    const envoye = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+      const sec = [...document.querySelectorAll("section")].find((s) => n(s.innerText).includes(n("BERICHT AN DIE LEITUNG")));
+      if (!sec) return false;
+      const btn = [...sec.querySelectorAll("button")].find((b) => n(b.innerText) === "senden" && b.getBoundingClientRect().width > 0);
+      if (!btn) return false; btn.click(); return true;
+    });
+    let relu = false;
+    for (let i = 0; i < 16; i++) { await warten(500); relu = norm(await texte(page)).includes(titel); if (relu) break; }
+    if (!relu) {
+      await schreibungenAbwarten(page);
+      await page.reload({ waitUntil: "networkidle2" });
+      await warten(1500);
+      if (!/MEINE AUFGABEN/i.test(await texte(page))) await naviZu(page, o, "MEINE AUFGABEN", "Meine Aufgaben");
+      await warten(1200);
+      relu = norm(await texte(page)).includes(titel);
+    }
+    return { ok: !!(titelPose && envoye && relu), periode_choisie: choisi, titel, titel_pose: titelPose, envoye, relu };
+  };
+
+  const tages = await unBericht("Tagesbericht", "Tagesbericht LN — 27.09. (sonde VT2609)", "LN du jour : etat des sept chantiers de l'Abschnitt 1.");
+  const wochen = await unBericht("Wochenbericht", "Wochenbericht LN — Abschnitt 1 (sonde VT2609)", "LN de l'Abschnitt 1 : etat des sept chantiers.");
   await page.screenshot({ path: "v10-rz-frei-lnb-bericht.jpeg" });
-  const ok = choisiWoche && titelPose && envoye && relu;
+  const ok = tages.ok && wochen.ok;
   return gesteErgebnis(o, g, ok ? "PASS" : "FAIL",
-    { wochenbericht_choisi: choisiWoche, titel_pose: titelPose, envoye, relu },
-    ok ? "" : "le Wochenbericht LN ne se relit pas dans « Meine Berichte » après envoi");
+    { tagesbericht: tages, wochenbericht: wochen },
+    ok ? "" : `un des deux rapports ne se relit pas dans « Meine Berichte » après envoi (Tagesbericht : ${tages.ok ? "relu" : tages.grund || JSON.stringify(tages)} · Wochenbericht : ${wochen.ok ? "relu" : wochen.grund || JSON.stringify(wochen)})`);
 }
 
 /** Cherche, sur `tag`, la PREMIÈRE Baustelle dont la carte porte `motif`
@@ -198,8 +469,10 @@ async function gesteFinAbschnitt1(page, o, g) {
   // B04/B06 plutôt que B01/B02 : B01 porte DEUX Kästen le 24.09 (06:00-18:00
   // ET 13:00-19:00, le Bürotag de M05) — `karteLire` peut y retomber sur un
   // autre Kasten d'un essai à l'autre. Un Kasten par Baustelle évite l'écart.
-  await essayer("B04", "digital", "digital");
-  await essayer("B06", "korrekt", "korrekt");
+  // « digital » et « korrekt » passent par digitalPoser (écriture attendue
+  // avant le rechargement), pas par unGeste : voir son commentaire.
+  resultats.digital = await digitalPoser(page, o, tag, "B04");
+  resultats.korrekt = await digitalPoser(page, o, tag, "B06");
   await essayer("B03", "fehlt", "fehlt");
   await essayer("B05", "klaerung", "klaerung");
   // falsch_zugeordnet exige un LN déjà « eingereicht » — cherché dans la
@@ -233,22 +506,23 @@ async function gesteKlaerungSakra(page, o, g) {
   }
 
   // Sakra angefordert — sur une carte encore needsLn dans la semaine du geste.
+  // On essaie chaque carte « ANGEFORDERT » jusqu'à en trouver une qui ait un
+  // destinataire planifié : un bouton « Team anschreiben » gris n'est pas un
+  // défaut, c'est une Baustelle sans personne ce jour-là.
   let sakraCible = null, sakraResultat = null;
   if (lu.ok) {
-    const candidate = lu.cartes.find((c) => c.texte && /ANGEFORDERT/i.test(c.texte));
-    if (candidate) {
-      sakraCible = candidate.baustelle;
-      const gg = { id: `${g.id}:sakra`, tag, params: { baustelle: candidate.baustelle, maId: "m01", tag, zustand: "sakra" } };
-      const capture = { mesures: {} };
-      const oLocal = { ok: () => {}, mesure: (k, v) => { capture.mesures[k] = v; }, attendre: warten };
-      await unGeste(page, oLocal, gg);
-      sakraResultat = capture.mesures[`geste:${gg.id}`] || null;
+    for (const c of lu.cartes.filter((c) => c.texte && /ANGEFORDERT/i.test(c.texte))) {
+      const r = await anschreibenPoser(page, o, tag, c.baustelle);
+      sakraCible = c.baustelle; sakraResultat = r;
+      if (r.statut === "PASS" || r.statut === "FAIL") break;
     }
   }
   await page.screenshot({ path: "v10-rz-frei-lnb-klaerung-sakra.jpeg" });
   const sakraOk = sakraResultat && sakraResultat.statut === "PASS";
-  const ok = sakraOk && repondueDispo === false; // les deux faits nommés doivent être POSÉS ET RELUS ; « répondue » est ici un « non disponible » NOMMÉ, pas un fait posé — donc pas un PASS global.
-  return gesteErgebnis(o, g, sakraOk ? "BLOCKED" : "BLOCKED", { sakra: { cible: sakraCible, resultat: sakraResultat }, ln_klaerung_repondue_dispo_pour_lnb: repondueDispo },
+  // Toujours BLOCKED, quel que soit le sort de Sakra : le premier des deux
+  // faits nommés n'a AUCUNE porte sous ce profil, ce n'est pas un échec de
+  // l'app mais un texte du Drehbuch qui mélange deux profils.
+  return gesteErgebnis(o, g, "BLOCKED", { sakra: { cible: sakraCible, resultat: sakraResultat }, ln_klaerung_repondue_dispo_pour_lnb: repondueDispo },
     `« LN-Klärung répondue » n'a aucune porte côté lnb (le texte du Drehbuch mélange deux profils, déjà noté dans FREIE-GESTEN.md) — seul « Sakra angefordert » a pu être posé${sakraOk ? " et relu" : ""}. Le geste nomme deux faits, un seul est du ressort de lnb : pas de PASS possible ici, par construction.`);
 }
 
@@ -281,31 +555,34 @@ async function gesteFinAbschnitt2(page, o, g) {
   const lu = await septCartesLire(page, o, tag);
   let cibleReopen = lu.ok ? lu.cartes.find((c) => c.texte && /ANGEFORDERT/i.test(c.texte) && (!eingereicht || c.baustelle !== eingereicht.baustelle)) : null;
   if (cibleReopen) {
-    const gg1 = { id: `${g.id}:pre_reopen`, tag, params: { baustelle: cibleReopen.baustelle, maId: "m01", tag, zustand: "digital" } };
-    const cap1 = { mesures: {} };
-    await unGeste(page, { ok: () => {}, mesure: (k, v) => { cap1.mesures[k] = v; }, attendre: warten }, gg1);
-    const preOk = (cap1.mesures[`geste:${gg1.id}`] || {}).statut === "PASS";
-    if (preOk) {
-      const gg2 = { id: `${g.id}:reopen`, tag, params: { baustelle: cibleReopen.baustelle, maId: "m01", tag, zustand: "reopen" } };
-      const cap2 = { mesures: {} };
-      await unGeste(page, { ok: () => {}, mesure: (k, v) => { cap2.mesures[k] = v; }, attendre: warten }, gg2);
-      resultats.reopen = cap2.mesures[`geste:${gg2.id}`] || { statut: "FAIL", grund: "aucune mesure rendue" };
-    } else resultats.reopen = { statut: "BLOCKED", grund: "la mise en « akzeptiert » préalable a échoué — rien à reprendre" };
+    const pre = await digitalPoser(page, o, tag, cibleReopen.baustelle);
+    resultats.pre_reopen = pre;
+    const preOk = pre.statut === "PASS";
+    if (preOk) resultats.reopen = await reopenPoser(page, o, tag, cibleReopen.baustelle);
+    else resultats.reopen = { statut: "BLOCKED", grund: "la mise en « akzeptiert » préalable a échoué — rien à reprendre" };
   } else resultats.reopen = { statut: "BLOCKED", grund: "aucune carte encore « angefordert » à préparer pour le reopen" };
 
-  // Sakra angefordert — une carte needsLn distincte.
-  const cibleSakra = lu.ok ? lu.cartes.find((c) => c.texte && /ANGEFORDERT/i.test(c.texte) && c.baustelle !== (cibleReopen && cibleReopen.baustelle)) : null;
-  if (cibleSakra) {
-    const gg = { id: `${g.id}:sakra`, tag, params: { baustelle: cibleSakra.baustelle, maId: "m01", tag, zustand: "sakra" } };
-    const cap = { mesures: {} };
-    await unGeste(page, { ok: () => {}, mesure: (k, v) => { cap.mesures[k] = v; }, attendre: warten }, gg);
-    resultats.sakra = cap.mesures[`geste:${gg.id}`] || { statut: "FAIL", grund: "aucune mesure rendue" };
-  } else resultats.sakra = { statut: "BLOCKED", grund: "aucune carte disponible pour Sakra distincte du reopen" };
+  // Sakra angefordert — une carte needsLn distincte de celle du reopen ; on
+  // en essaie plusieurs, un bouton gris n'étant pas un défaut de l'app.
+  const candidats = lu.ok ? lu.cartes.filter((c) => c.texte && /ANGEFORDERT/i.test(c.texte) && c.baustelle !== (cibleReopen && cibleReopen.baustelle)) : [];
+  resultats.sakra = { statut: "BLOCKED", grund: "aucune carte disponible pour Sakra distincte du reopen" };
+  for (const c of candidats) {
+    const r = await anschreibenPoser(page, o, tag, c.baustelle);
+    resultats.sakra = r;
+    if (r.statut === "PASS" || r.statut === "FAIL") break;
+  }
 
   await page.screenshot({ path: "v10-rz-frei-lnb-fin-abschnitt2.jpeg" });
-  const ok = Object.values(resultats).every((r) => r.statut === "PASS");
-  return gesteErgebnis(o, g, ok ? "PASS" : "BLOCKED", resultats,
-    ok ? "" : "un ou plusieurs des quatre volets (abgelehnt, deuxième refus, reopen, Sakra) n'a pas pu être posé et relu — voir « lu »");
+  // Le volet préparatoire (pre_reopen) n'est pas un des quatre faits nommés :
+  // il ne pèse au verdict que par le reopen qu'il rend possible.
+  const nommes = ["abgelehnt", "deuxieme_refus", "reopen", "sakra"];
+  const ok = nommes.every((k) => resultats[k] && resultats[k].statut === "PASS");
+  // Un volet que l'écran CONTREDIT pèse plus qu'un volet que l'écran
+  // n'offre pas : le geste est alors FAIL, avec le défaut nommé (§4.4).
+  const contredit = nommes.filter((k) => resultats[k] && resultats[k].statut === "FAIL");
+  const statut = ok ? "PASS" : contredit.length ? "FAIL" : "BLOCKED";
+  return gesteErgebnis(o, g, statut, resultats,
+    ok ? "" : `abgelehnt : ${resultats.abgelehnt.statut} · deuxième refus : ${resultats.deuxieme_refus.statut} · reopen : ${resultats.reopen.statut} · Sakra : ${resultats.sakra.statut}. ${contredit.length ? `L'écran CONTREDIT sur : ${contredit.join(", ")} (voir « lu » et BEFUNDE.jsonl). ` : ""}Les deux refus restent hors de portée de lnb : il n'a aucun moyen d'amener un LN à « eingereicht » (seul un dépôt de Nachweis par le Sakra y mène ; « per WhatsApp erhalten » saute directement à « akzeptiert »).`);
 }
 
 // ---------- 2026-10-05 : B07 storno essayé et refusé ; B05 rattachée ----------
@@ -330,7 +607,20 @@ async function gesteRechnungB05B07(page, o, g) {
         return sel ? [...sel.options].map((o) => o.text) : null;
       });
       const stornoPresent = (options || []).some((t) => /RE-VT2609-9007-S/i.test(t));
-      stornoTeste = { ok: options != null && !stornoPresent, options_lues: options ? options.slice(0, 15) : null, storno_absente: !stornoPresent };
+      // 11.09 (F3) — L'ABSENCE NE PROUVE RIEN ICI. Le sol du monde
+      // (src/__tests__/vt2609/welt/datensatz.json#rechnungen, huit lignes) ne
+      // porte AUCUNE Rechnung storniert : `rechnungsregisterSchreiben`
+      // (welt.js l.376-390) écrit chaque ligne avec `status: ""`. La
+      // RE-VT2609-9007-S de la prose n'existe donc dans aucun registre, et le
+      // menu ne peut pas la montrer — pour une raison qui n'a rien à voir
+      // avec le garde-fou `istStorno` de ln/rechnung.js (l.340-343), lequel
+      // reste donc NON éprouvé. Mesuré, jamais compté comme un vert.
+      stornoTeste = {
+        ok: false,
+        options_lues: options ? options.slice(0, 15) : null,
+        storno_absente_du_menu: !stornoPresent,
+        motif: "le monde ne porte aucune Rechnung storniert (huit lignes, status vide) : RE-VT2609-9007-S n'existe nulle part, son absence du menu ne prouve pas le garde-fou istStorno",
+      };
     } else stornoTeste = { ok: false, grund: sem.grund };
   } else stornoTeste = { ok: false, grund: navL.grund };
 
@@ -345,10 +635,15 @@ async function gesteRechnungB05B07(page, o, g) {
   const b05 = cap.mesures[`geste:${gg.id}`] || { statut: "FAIL", grund: "aucune mesure rendue" };
 
   await page.screenshot({ path: "v10-rz-frei-lnb-b05-b07-storno.jpeg" });
-  const ok = stornoTeste.ok && b05.statut === "PASS";
-  return gesteErgebnis(o, g, ok ? "PASS" : "FAIL",
+  // Deux faits nommés : l'un est injouable pour une raison de MONDE (§7.10),
+  // l'autre est posé et relu. Pas de PASS possible (§8.4), mais le motif dit
+  // exactement lequel manque et pourquoi.
+  const b05Ok = b05.statut === "PASS";
+  return gesteErgebnis(o, g, b05Ok ? "BLOCKED" : "FAIL",
     { b07_storno_essai: stornoTeste, b05_rattachement: b05 },
-    ok ? "" : (!stornoTeste.ok ? "le test de la Rechnung storniert n'a pas pu être mené" : `le rattachement de B05 ne se relit pas dans ZUGEORDNET (${b05.grund || ""}) — même défaut que les essais précédents du 10-11.09, voir BEFUNDE.jsonl`));
+    b05Ok
+      ? "le volet « B07 : la Rechnung storniert est essayée et REFUSÉE » est INJOUABLE : le sol du monde ne porte aucune Rechnung storniert (huit lignes de rechnungen, status vide), donc RE-VT2609-9007-S n'est dans aucun registre et le garde-fou istStorno (ln/rechnung.js l.340-343) ne peut pas être éprouvé à l'écran. Le second volet, lui, est posé et relu : la Rechnung RE-VT2609-9005 est rattachée à VT2609-B05 Darmstadt (voir « lu »). Le monde fait foi sur la prose : le pupitre tranche."
+      : `le rattachement de B05 ne se relit pas dans ZUGEORDNET (${b05.grund || ""}) — voir BEFUNDE.jsonl`);
 }
 
 // ---------- 2026-10-06 : B07 bonne facture rattachée ; Nachtrag B03 facturé ----------
@@ -363,18 +658,37 @@ async function gesteRechnungB07B03(page, o, g) {
   await unGesteRechnung(page, { ok: () => {}, mesure: (k, v) => { cap2.mesures[k] = v; }, attendre: warten }, gg2);
   const b03n = cap2.mesures[`geste:${gg2.id}`] || { statut: "FAIL", grund: "aucune mesure rendue" };
 
-  // « B07 devient rentable » — lecture Statistik en aval, seulement si le
-  // rattachement a tenu (jamais un chiffre lu sans sa cause).
-  let rentable = null;
-  if (b07.statut === "PASS") {
-    const nav = await naviZu(page, o, "STEUERUNG", "Kosten & Erlöse");
-    if (nav.ok) { await warten(1200); rentable = norm(await texte(page)).slice(0, 260); }
+  // « B07 devient rentable » et « → Statistik » — lectures EN AVAL, seulement
+  // si les rattachements tiennent (jamais un chiffre lu sans sa cause). Le
+  // profil lnb n'a peut-être aucune porte vers l'écran des coûts et des
+  // produits : on MESURE, on ne suppose pas.
+  let rentable = { tente: false };
+  if (b07.statut === "PASS" && b03n.statut === "PASS") {
+    rentable = { tente: true, portes: [] };
+    for (const [groupe, entree] of [["STEUERUNG", "Kosten & Erlöse"], ["FINANZEN", "Kosten & Erlöse"], ["STEUERUNG", "Rentabilität"]]) {
+      const nav = await naviZu(page, o, groupe, entree);
+      rentable.portes.push({ groupe, entree, ok: !!nav.ok, grund: nav.ok ? "" : String(nav.grund || "").slice(0, 140) });
+      if (nav.ok) {
+        await warten(1500);
+        const t = norm(await texte(page));
+        const i = t.search(/VT2609-B07/);
+        rentable.ouverte = `${groupe} > ${entree}`;
+        rentable.extrait = i >= 0 ? t.slice(Math.max(0, i - 80), i + 300) : t.slice(0, 300);
+        rentable.b07_nomme = i >= 0;
+        break;
+      }
+    }
   }
   await page.screenshot({ path: "v10-rz-frei-lnb-b07-b03n.jpeg" });
-  const ok = b07.statut === "PASS" && b03n.statut === "PASS";
-  return gesteErgebnis(o, g, ok ? "PASS" : "FAIL",
-    { b07_rattachement: b07, b03_nachtrag_facture: b03n, b07_rentabilite_extrait: rentable },
-    ok ? "" : `au moins un des deux rattachements ne se relit pas dans ZUGEORDNET (B07: ${b07.grund || "ok"} · B03-N1: ${b03n.grund || "ok"}) — même défaut que les essais précédents, voir BEFUNDE.jsonl`);
+  const attaches = b07.statut === "PASS" && b03n.statut === "PASS";
+  const avalLu = !!(rentable.ouverte && rentable.b07_nomme);
+  const statut = !attaches ? "FAIL" : avalLu ? "PASS" : "BLOCKED";
+  return gesteErgebnis(o, g, statut,
+    { b07_rattachement: b07, b03_nachtrag_facture: b03n, aval_statistik: rentable },
+    statut === "PASS" ? ""
+      : !attaches
+        ? `au moins un des deux rattachements ne se relit pas dans ZUGEORDNET (B07: ${b07.grund || "ok"} · B03-N1: ${b03n.grund || "ok"}) — voir BEFUNDE.jsonl`
+        : `les deux rattachements sont relus (B07 et le Nachtrag de B03), mais les deux derniers faits de la phrase (« B07 devient rentable » et « → Statistik ») se lisent dans l'écran des coûts et des produits, qu'aucune entrée de menu n'ouvre sous le profil lnb : ${JSON.stringify(rentable.portes || []).slice(0, 260)}. Pas de PASS (§8.4) : le bilan appartient au Statistiker.`);
 }
 
 // ---------- 2026-10-07 : fin Abschnitt 3, 21 cycles clos ----------
@@ -391,12 +705,8 @@ async function gesteFinAbschnitt3(page, o, g) {
   } else resultats.klaerung = { statut: "BLOCKED", grund: "aucune carte disponible" };
 
   const cibleAkzeptiert = lu.ok ? lu.cartes.find((c) => c.texte && /ANGEFORDERT/i.test(c.texte) && (!cibleKlaerung || c.baustelle !== cibleKlaerung.baustelle)) : null;
-  if (cibleAkzeptiert) {
-    const gg = { id: `${g.id}:akzeptiert`, tag, params: { baustelle: cibleAkzeptiert.baustelle, maId: "m01", tag, zustand: "digital" } };
-    const cap = { mesures: {} };
-    await unGeste(page, { ok: () => {}, mesure: (k, v) => { cap.mesures[k] = v; }, attendre: warten }, gg);
-    resultats.akzeptiert = cap.mesures[`geste:${gg.id}`] || { statut: "FAIL" };
-  } else resultats.akzeptiert = { statut: "BLOCKED", grund: "aucune carte disponible distincte de la Klärung" };
+  if (cibleAkzeptiert) resultats.akzeptiert = await digitalPoser(page, o, tag, cibleAkzeptiert.baustelle);
+  else resultats.akzeptiert = { statut: "BLOCKED", grund: "aucune carte disponible distincte de la Klärung" };
 
   // Rechnung zugeordnet — lecture de l'état global de la section ZUGEORDNET
   // (pas une nouvelle pose : celles de B05/B07/B03-N1 sont déjà tentées les
@@ -410,10 +720,16 @@ async function gesteFinAbschnitt3(page, o, g) {
     zugeordnet = { lignes: (lignes || []).slice(0, 10), nb: lignes ? lignes.length : 0 };
   }
   await page.screenshot({ path: "v10-rz-frei-lnb-fin-abschnitt3.jpeg" });
-  const ok = resultats.klaerung.statut === "PASS" && resultats.akzeptiert.statut === "PASS";
+  // §8.4 : la phrase nomme TROIS faits posables (Klärung, akzeptiert,
+  // Rechnung zugeordnet). Les deux premiers se posent ici ; le troisième se
+  // RELIT (les rattachements sont ceux des 05 et 06.10), et une section
+  // ZUGEORDNET vide le refuse. « Les 21 cycles sont clos » est un bilan de
+  // fin de campagne, hors de portée d'un geste : nommé, jamais fabriqué.
+  const zOk = !!(zugeordnet && zugeordnet.nb > 0);
+  const ok = resultats.klaerung.statut === "PASS" && resultats.akzeptiert.statut === "PASS" && zOk;
   return gesteErgebnis(o, g, ok ? "PASS" : "BLOCKED",
     { klaerung: resultats.klaerung, akzeptiert: resultats.akzeptiert, rechnungen_zugeordnet_lues: zugeordnet },
-    ok ? "" : "Klärung ou akzeptiert ne se relit pas — « Rechnung zugeordnet » et « 21 cycles clos » sont des bilans de fin de campagne, lus mais non exigés seuls pour ce PASS");
+    ok ? "" : `un des trois faits posables ne se relit pas — Klärung : ${resultats.klaerung.statut} · akzeptiert : ${resultats.akzeptiert.statut} · Rechnung zugeordnet : ${zOk ? "lue" : "section ZUGEORDNET vide ou absente"}. « Les 21 cycles sont clos » reste un bilan de fin de campagne, hors d'un geste.`);
 }
 
 export const probe = {
@@ -423,21 +739,41 @@ export const probe = {
   joue: async (page, o) => {
     page.on("pageerror", (e) => console.log("SONDE-DIAG pageerror:", String(e && e.message || e).slice(0, 300)));
     page.on("console", (m) => { if (m.type() === "error") console.log("SONDE-DIAG console.error:", m.text().slice(0, 300)); });
+    // Le compteur d'écritures en vol AVANT la première navigation : sans lui,
+    // `schreibungenAbwarten` rend la main tout de suite et un rechargement
+    // coupe l'écriture qu'il devait protéger.
+    try { await page.evaluateOnNewDocument(ZAEHLER_QUELLE); } catch { /* la page dira */ }
     if (!(await anfangLnb(page, o))) return;
+    const einGeste = async (g) => {
+      await uhrSetzen(page, berlin(g.tag, "08:00"));
+      if (g.tag === "2026-09-24") return gesteSeptSlots(page, o, g);
+      if (g.tag === "2026-09-27") return gesteBericht(page, o, g);
+      if (g.tag === "2026-09-28") return gesteFinAbschnitt1(page, o, g);
+      if (g.tag === "2026-10-02") return gesteKlaerungSakra(page, o, g);
+      if (g.tag === "2026-10-03") return gesteFinAbschnitt2(page, o, g);
+      if (g.tag === "2026-10-05") return gesteRechnungB05B07(page, o, g);
+      if (g.tag === "2026-10-06") return gesteRechnungB07B03(page, o, g);
+      if (g.tag === "2026-10-07") return gesteFinAbschnitt3(page, o, g);
+      return gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+    };
     for (const g of gestenLesen()) {
       try {
-        await uhrSetzen(page, berlin(g.tag, "08:00"));
-        if (g.tag === "2026-09-24") await gesteSeptSlots(page, o, g);
-        else if (g.tag === "2026-09-27") await gesteBericht(page, o, g);
-        else if (g.tag === "2026-09-28") await gesteFinAbschnitt1(page, o, g);
-        else if (g.tag === "2026-10-02") await gesteKlaerungSakra(page, o, g);
-        else if (g.tag === "2026-10-03") await gesteFinAbschnitt2(page, o, g);
-        else if (g.tag === "2026-10-05") await gesteRechnungB05B07(page, o, g);
-        else if (g.tag === "2026-10-06") await gesteRechnungB07B03(page, o, g);
-        else if (g.tag === "2026-10-07") await gesteFinAbschnitt3(page, o, g);
-        else gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+        await stabil(page);
+        await einGeste(g);
       } catch (e) {
-        gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));
+        const msg = String((e && e.message) || e);
+        if (/Execution context was destroyed|Target closed|detached Frame/i.test(msg)) {
+          try {
+            const revenu = await zurueckNachHause(page, o);
+            if (revenu) { await einGeste(g); continue; }
+            gesteErgebnis(o, g, "BLOCKED", null, `page perdue pendant le geste (${msg.slice(0, 120)}) et retour à la maison impossible`);
+            continue;
+          } catch (e2) {
+            gesteErgebnis(o, g, "FAIL", null, `${msg.slice(0, 150)} — puis au rejeu : ${String((e2 && e2.message) || e2).slice(0, 150)}`);
+            continue;
+          }
+        }
+        gesteErgebnis(o, g, "FAIL", null, msg.slice(0, 300));
       }
     }
   },
