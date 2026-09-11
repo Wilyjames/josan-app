@@ -4383,3 +4383,65 @@ ouvertes, après ré-explication.)
    les clés transitoires (rappels, WhatsApp, lectures d'Anschläge, index de
    fichiers) et la clôture de mois, laissée ouverte dans la démo. Le banc
    exige ces quinze clés pleines et refuse tout semis qui jette.]
+
+[→ (196) LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF —
+   WER HAT WAS GETAN - zurucksetzen ce verlauf ». L'écran Verlauf lit deux
+   clés, `state:eventlog` (fenêtre vive) et `state:eventlog_archiv`
+   (archives) ; la règle de l'app ne change pas (journal append-only, aucun
+   bouton d'effacement sur cet écran). Le geste existe déjà sous Diagnose >
+   « Alle System- und Materialprotokolle endgültig leeren »
+   (`backup.js#adminProtokolleLoeschen`) ; l'outil
+   `scripts/v10/balayage/verlauf-zuruecksetzen.mjs` le rejoue depuis le poste
+   de commande, mot pour mot : photo d'abord (`backup:verlauf-reset:<ts>`,
+   construite dans la base, relue avant tout vidage), motif obligatoire qui
+   cite cet ordre, archives vidées, ligne dans `state:admin_reset_audit`,
+   puis journal vif vidé ET fondé dans la même écriture (première entrée
+   « protokolle_geloescht », acteur Wilfrid). Écritures sous compare-and-swap ;
+   rien ne s'écrit sans `--anwenden` et sans `--welt=prod|staging` ; le
+   protocole du Material n'est touché que sous `--auch-material`. Chemin de
+   retour : `--wiederherstellen=<ts>`. Mesuré en lecture seule le 12.09 :
+   production 500 entrées vives + 1 619 archives (06.09 → 11.09, saisie des
+   Mitarbeiter et des documents par la Verwaltung), staging 500 + 3 435
+   (campagne de test). C'est la production que l'ordre vise (l'app en
+   service) ; le staging garde ses traces de campagne. Banc :
+   `src/__tests__/wortlaut-196-verlauf-zuruecksetzen.test.js`. L'exécution
+   en production est un geste de Wilfrid : la commande
+   `node scripts/v10/balayage/verlauf-zuruecksetzen.mjs --welt=prod --anwenden`
+   (le classificateur du mode automatique a refusé de la lancer depuis la
+   session du 12.09).]
+
+« on ne s est pascompris enceque concerne la documentation.. je ne veux psla documentation de ce qui a ete changer..je veuxla documentation de la vie de l app..pour le einsatzleitung je veux la documentation de tout se qui s est fait au chantier avec tout ce qui a ete planifier... pour le kraftstoß c est la documentation des carburants qui ont ete traiter... Material c est la documentation de tout les materiaux sorties et entrer etc...pour le fuhrpark etc etc..avant de programmer ca..ameliore dabord le concept..dit moi comment on peut ameliorer ce concept la » (12.09.2026, Wilfrid, CEO)
+
+[→ (195) LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette
+   clause corrige la lecture des n°189 à 194 : ce qui a été livré sort des
+   tables d'enregistrements bruts et le journal des actes, donc « ce qui a été
+   changé ». Wilfrid veut le récit de l'activité de chaque Abteilung sur la
+   période : le planifié face au réalisé (Einsatzleitung : tout ce qui s'est
+   fait au chantier avec tout ce qui a été planifié), les carburants traités
+   (Kraftstoff), les matériaux sortis et rentrés (Material), les véhicules
+   (Fuhrpark), et ainsi de suite pour les quatorze.
+   ORDRE EXPLICITE : AMÉLIORER LE CONCEPT AVANT DE PROGRAMMER. Rien n'a été
+   codé le 12.09. La réponse est le document
+   docs/KONZEPT-DOKUMENTATION-2026-09-12.md : le diagnostic (cinq causes du
+   « changelog »), le principe de la chronique d'activité (Soll, Ist,
+   Abweichung, Offen, Belege ; Tagesprotokoll, Monatsbericht, Jahresbericht ;
+   le Verlauf en preuve et annexe, plus jamais en corps), le squelette commun
+   en huit parties, le contenu de chacune des quatorze Abteilungen, ce qui
+   change à l'écran (Fokus, archive des pièces, catégorie Datencenter), huit
+   règles transversales, ce qui est retiré, et QUINZE DÉCISIONS qui reviennent à
+   Wilfrid (Bestätigung et Durchführung fondues dans la chronique de
+   l'Einsatzleitung ; chats en nombres seulement ; Lohn sans montants pour le
+   Teamleiter ; variante Kunde du Bautagebuch ; production mensuelle
+   automatique ; seuils des Auffälligkeiten ; la Woche comme quatrième
+   période ; Jahresbericht condensé ; Vorgangsprotokoll fermé par défaut ;
+   Mitarbeiter-Chronik plus tard ; puis, venues de l'autre fenêtre : euros
+   hors du Bautagebuch, Unternehmensbuch de la Geschäftsführung, « Mein
+   Buch » du Mitarbeiter, images dans le PDF, pièce figée ou vue). Le
+   concept a été rédigé dans deux fenêtres ouvertes en même temps et
+   fusionné le 12.09 vers 0 h 30 ; son annexe technique
+   docs/KONZEPT-DOKUMENTATION-2026-09-12-ANHANG-QUELLEN.md nomme les
+   calculateurs, les magasins et la date métier de chaque fait. Ce qui
+   tient des n°189 à 194 tient :
+   « Abgerechnet als » et son masquage, la lecture avant la sortie, les trois
+   destinataires, la pièce déposée avant la cloche, les Postfächer
+   téléchargeables. La programmation attend ses réponses.]
