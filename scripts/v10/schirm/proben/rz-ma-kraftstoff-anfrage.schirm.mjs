@@ -149,6 +149,16 @@ export const probe = {
         const neueAnfrage = await cliquerNieme(page, ".kf-bereich .seg2.wide", 1);
         if (!neueAnfrage) { gesteErgebnis(o, g, "BLOCKED", null, "le sous-onglet « Neue Anfrage » (2ᵉ bouton du segment) est introuvable"); continue; }
         await warten(900);
+        // 11.09.2026 (LAUF 2) — LA LISTE DES SCHICHTEN ARRIVE APRÈS LE SOUS-ONGLET.
+        // Neuf cents millisecondes suffisaient le matin, plus l'après-midi : chaque
+        // acte de l'app réécrit `state:eventlog` (250 Ko) et son archive, et le plan
+        // que l'étape ① relit se recharge derrière. Mesuré sur M09 le 24.09 : la
+        // recette lisait « cartes: [] » — zéro Schicht, pas seulement celle du
+        // chantier — et rendait BLOCKED « elle n'existe pas encore à l'écran » alors
+        // que la Schicht était posée ET confirmée. On attend le FAIT (au moins une
+        // carte .kfs-schicht) jusqu'à 45 s, jamais un délai deviné (REZEPTE §7.14).
+        const listeLa = await wartenAufSelector(page, ".kfs-schicht", 45);
+        o.mesure(`geste:${g.id}:etape1_liste`, { kfs_schicht_da: listeLa });
 
         // ---- ① Schicht : la carte doit exister ET être confirmée (Bloc 17).
         // Une Schicht non confirmée porte toujours le chip ⛔ (kf-chip rot),
@@ -266,6 +276,22 @@ export const probe = {
         if (!envoye) { gesteErgebnis(o, g, "FAIL", null, "le bouton d'envoi (.kfs-body .btn-prim) est introuvable ou désactivé à l'étape ⑤"); continue; }
         await wartenAufSelector(page, ".kf-saldo", 15);
         await warten(1200);
+        // 11.09.2026 (LAUF 2) — L'ENVOI EST ÉCRIT AVANT D'ÊTRE AFFICHÉ. L'acte
+        // journalise dans `state:eventlog` (250 Ko) puis rejoue l'archive ; « Meine
+        // Anfragen » ne se repeuple qu'après. Mesuré sur M09 le 24.09 : la carte
+        // manquait à 1,2 s et la recette rendait FAIL « ne relit aucune carte »
+        // alors que l'Anfrage était bien partie. On attend le FAIT (une carte du
+        // chantier), jusqu'à 60 s (REZEPTE §7.14) — jamais un délai deviné.
+        const carteLa = await (async () => {
+          const fin = Date.now() + 60000;
+          for (;;) {
+            const da = await page.evaluate((cible) => [...document.querySelectorAll(".kf-item")]
+              .some((c) => String(c.innerText || "").replace(/\s+/g, " ").includes(cible)), bName);
+            if (da || Date.now() > fin) return da;
+            await warten(1000);
+          }
+        })();
+        o.mesure(`geste:${g.id}:meine_anfragen_da`, { carte_du_chantier: carteLa });
 
         // ---- PASS : « Meine Anfragen » relit l'Anfrage envoyée (doctrine « un
         // banc n'est pas un navigateur ») — le statut se lit par COULEUR de
