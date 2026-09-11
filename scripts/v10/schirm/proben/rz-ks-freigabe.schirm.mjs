@@ -59,8 +59,16 @@ const carteAnfrage = (page, nom, baustelle, tagLabels = []) => page.evaluate(({ 
   // (REZEPTE §7.13) — jamais une écriture sur la voisine.
   const duTages = candidates.filter(tagPasst);
   const ouverte = duTages.find(({ c }) => c.querySelector(".bst-ok"));
-  const idx = ouverte ? ouverte.i : (duTages.length ? duTages[0].i : -1);
-  return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length, anzahl: candidates.length, amTag: duTages.length, offen: !!ouverte };
+  // 11.09.2026 — LAUF 2, jour 6 (nr 22, M07) : Krankmeldung le 29.09, aucune Schicht
+  // ce jour-là ; l'homme a posé l'Anfrage sur sa Schicht du 24.09, la SEULE carte
+  // qu'il a. Quand AUCUNE carte ne porte la date du monde et qu'UNE SEULE carte de
+  // cet homme sur ce chantier est encore ouverte, elle est l'Anfrage du geste sans
+  // ambiguïté : on la prend et on le DIT (`andererTag`). Deux cartes ouvertes sans
+  // la date restent BLOCKED — la règle ci-dessus n'a pas changé.
+  const ouvertes = candidates.filter(({ c }) => c.querySelector(".bst-ok"));
+  const einzige = (!duTages.length && ouvertes.length === 1) ? ouvertes[0] : null;
+  const idx = ouverte ? ouverte.i : (duTages.length ? duTages[0].i : (einzige ? einzige.i : -1));
+  return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length, anzahl: candidates.length, amTag: duTages.length, offen: !!(ouverte || einzige), andererTag: !!einzige, offene: ouvertes.length };
 }, { nom, baustelle, tagLabels });
 
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
@@ -89,11 +97,20 @@ export const probe = {
       const monde = anfrageDuMonde(nr);
       if (!monde) { gesteErgebnis(o, g, "BLOCKED", null, `nr ${nr} absent de datensatz.json kosten[quelle=kraftstoff]`); continue; }
       const nom = maName(monde.maId), bName = baustelleName(monde.baustelle);
-      const tagLabels = tagLabelsVon(monde.datum);
+      let tagLabels = tagLabelsVon(monde.datum);
       try {
         await ongletParEmoji(page, "⛽");
         await warten(1000);
         const av = await carteAnfrage(page, nom, bName, tagLabels);
+        // La seule carte ouverte porte un AUTRE jour (voir carteAnfrage) : tous les
+        // chercheurs qui suivent visent la carte par sa date — on prend donc la date
+        // que la carte porte elle-même (« 24.09.26 », jamais « 24.09.2026 »), et on
+        // mesure l'écart avec le monde.
+        if (av.andererTag) {
+          const m = String(av.texte || "").match(/(\d\d)[./](\d\d)[./](\d\d)(?!\d)/);
+          if (m) tagLabels = [`${m[1]}.${m[2]}.${m[3]}`, `${m[1]}/${m[2]}/${m[3]}`];
+          o.mesure(`geste:${g.id}:anderer_tag`, { erwartet: tagLabelsVon(monde.datum)[0], karte: m ? tagLabels[0] : null, texte: String(av.texte || "").slice(0, 200) });
+        }
         const attendu = cartesAttendues(monde, g.tag);
         // 11.09.2026 (LAUF 2) — LE FAIT DÉJÀ POSÉ NE SE REPOSE PAS. Un rejeu de la
         // demande (recette du Mitarbeiter relancée après un faux rouge) laisse DEUX

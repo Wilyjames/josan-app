@@ -401,8 +401,8 @@ export async function einquartierenEssai(page, hausMarker, { nom, von, bis = "",
   // concurrents, mesurée le 11.09) qui ralentit erfassen/korrigieren/löschen
   // ralentit aussi einquartieren, et 20 s s'est révélé insuffisant à
   // plusieurs reprises alors que l'écriture finissait par aboutir.
-  const ferme = await formulaireFermeAttendre(page, hausMarker, { secondes: 40 });
-  if (!ferme) return { ok: false, grund: "le formulaire est resté ouvert plus de 40 s après l'envoi — l'écriture n'a peut-être pas abouti (charge, ou refus resté dans la boîte)" };
+  const ferme = await formulaireFermeAttendre(page, hausMarker, { secondes: 90 });
+  if (!ferme) return { ok: false, grund: "le formulaire est resté ouvert plus de 90 s après l'envoi — l'écriture n'a peut-être pas abouti (charge, ou refus resté dans la boîte)" };
   return { ok: true, betePose };
 }
 

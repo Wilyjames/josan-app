@@ -134,6 +134,14 @@ Les agents ont posé des questions que seule la conduite de la campagne peut tra
 
 15. **L'engagement à une Fahrgemeinschaft est un acte unique.** « Je viens » posé et relu est un PASS qui reste vrai ; un rejeu ultérieur qui rend BLOCKED parce que l'équipage est passé « Problem » entre temps (le refus d'un autre) ne l'efface pas. Le joueur garde le PASS pour la recette rz-ma-fahrgemeinschaft (`verdikte()`), et le refus lui même passe désormais par une porte qui prévient l'équipage (`mitfahrtAbsagen`, banc de trois cas).
 
+16. **Une écriture en vol n'est jamais abandonnée avec l'onglet.** Mesuré les 28.09 et 30.09 : les constats de l'Einsatzleiter se relisaient « ✓ DURCHGEFÜHRT » à l'écran (état local, doctrine B) pendant que leur écriture attendait encore dans la file ; l'onglet se refermait, et l'écriture ne partait qu'au prochain chargement du même profil (les huit constats du 29.09 portent l'heure de la phase A du 30.09), ou jamais. Le lanceur attend désormais `window.__josanInFlight = 0` avant de refermer l'onglet d'une recette (120 s au plus) et mesure l'attente (`schreibungen_vor_schliessen`). Une recette qui recharge attend de même avant (§7.14).
+
+17. **Le fait est la ligne, le compteur n'est qu'une mesure.** Un en-tête qui compte (« KFZ-KOSTEN (n) ») avance aussi quand la ligne du geste précédent arrive en retard : en faire un verdict rend sept FAIL sur sept lignes posées (30.09). Une recette prouve son geste par la ligne qui porte tout ce que le monde nomme (catégorie, véhicule, bezeichnung, montant, date), compte ce qu'elle a déjà posé pour la même position dans ce lancement, et ne repose jamais ce qui est là. Le compteur se mesure, il ne tranche pas.
+
+18. **Une dépendance du même jour se joue après, jamais à côté.** Le Statistiker affecte les Kfz-Kosten que le Fuhrpark pose le même jour ; joué dans le même paquet de voies, il lisait un écran vide (huit BLOCKED le 30.09). Il ferme la phase C. La passe des rouges suit le même ordre.
+
+19. **La seule carte ouverte de l'homme est l'Anfrage du geste.** Quand aucune carte ne porte la date du monde (M07, Krankmeldung le 29.09, aucune Schicht ce jour-là, l'Anfrage posée sur sa Schicht du 24.09) et qu'une seule carte de cet homme sur ce chantier est encore ouverte, la Freigabe la prend et mesure l'écart de jour (`anderer_tag`). Deux cartes ouvertes sans la date restent BLOCKED (§7.13 inchangé).
+
 ## 8. Les gestes libres, et comment on les inscrit
 
 Quatre-vingt-six gestes du Drehbuch n'ont pas de recette : le cahier les décrit en prose, souvent parce qu'ils enchaînent plusieurs écrans ou qu'ils n'arrivent qu'une fois. Ils se jouent à la main, sous le profil du Drehbuch, avec l'horloge du jour, et ils s'inscrivent au même registre que les autres.

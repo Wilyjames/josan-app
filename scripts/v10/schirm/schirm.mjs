@@ -1007,6 +1007,22 @@ try {
       // suivantes, ET pour laisser un onglet ouvert par sonde jusqu'a la fin
       // du lauf. Un `finally` rend l'onglet quoi qu'il arrive, et l'echec de
       // la fermeture devient un fait nomme au lieu d'une volee perdue.
+      // 11.09.2026 — LAUF 2, jours 5 et 7 : les constats de l'Einsatzleiter se relisaient
+      // « ✓ DURCHGEFÜHRT » à l'écran (état local) mais leur écriture était encore EN VOL
+      // (file de la maison, doctrine B) quand l'onglet se refermait ; elle ne partait
+      // qu'au prochain chargement du même profil, un jour de campagne plus tard, ou
+      // jamais. Avant de refermer, on attend que la page n'ait plus rien en vol
+      // (window.__josanInFlight, posé par uhrInstallieren), 120 s au plus, et on le mesure.
+      try {
+        const t0 = Date.now(); let inFlight = 0;
+        for (;;) {
+          try { inFlight = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : 0)); } catch { inFlight = 0; }
+          if (!inFlight || Date.now() - t0 > 120000) break;
+          await new Promise((r) => setTimeout(r, 500));
+        }
+        const s = Math.round((Date.now() - t0) / 100) / 10;
+        if (s >= 1 || inFlight) ligne.mesures.schreibungen_vor_schliessen = { sekunden: s, noch_in_flug: inFlight };
+      } catch { /* la page est déjà partie : rien à attendre */ }
       try { await page.close(); } catch (e) {
         ligne.verdict = "ROUGE";
         ligne.assertions.push({ ok: false, phrase: `l'onglet n'a pas pu etre referme : ${String(e).slice(0, 160)}` });

@@ -73,7 +73,11 @@ for (const tag of jours(VON, BIS)) {
   // parce qu'au-delà le worker manque de mémoire et rend « vert » ce qu'il n'a
   // pas joué. Les profils écrivent chacun son domaine, donc rien ne les oblige
   // à se suivre : ce plafond est une affaire de mémoire, pas de dépendance.
-  const PROFILE_C = ["gf", "lohn", "verwaltung", "material", "kraftstoff", "fuhrpark", "statistiker", "lnb", "master", "teamleiter", "projektmanager", "fahrgemeinschaft", "unterkunft"];
+  // 11.09.2026 — LAUF 2, jours 6 et 7 : le Statistiker affecte les Kfz-Kosten que le
+  // Fuhrpark pose LE MÊME JOUR (« Vorschlag offen ») ; joué dans le même paquet, il
+  // lisait un écran vide (huit BLOCKED le 30.09). Il ferme donc la marche : dernier
+  // du dernier paquet, après le Fuhrpark quel que soit le nombre de voies (≤ 6).
+  const PROFILE_C = ["gf", "lohn", "verwaltung", "material", "kraftstoff", "fuhrpark", "lnb", "master", "teamleiter", "projektmanager", "fahrgemeinschaft", "unterkunft", "statistiker"];
   const PLAFOND = Number(process.env.JOSAN_V10_VOIES || 3);
   const c = [];
   for (let i = 0; i < PROFILE_C.length; i += PLAFOND) {

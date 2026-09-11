@@ -48,7 +48,7 @@ export async function assurerAdministrator(page, o) {
  *  ce que le menu DIT ensuite (l'entree active). Aucun titre d'ecran
  *  n'est ecrit ici : chaque sonde lit le sien. */
 export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
-  const ouvrirGroupe = () => page.evaluate((g) => {
+  const ouvrirGroupe = () => evaluateGeduldig(page, (g) => {
     const h = [...document.querySelectorAll(".side-grp-h")]
       .find((b) => (b.innerText || "").replace(/\s+/g, " ").trim().toUpperCase().includes(g.toUpperCase()));
     if (!h) return false;
@@ -106,7 +106,7 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
   //  DANS TOUS LES CAS on exclut `.mvs-grp` : le groupe « Mitarbeiter-Ansicht »
   //  emprunte la MEME classe `.side-grp-items`, et ses entrees sont des NOMS DE
   //  SALARIES — jamais une entree de navigation.
-  const clique = await page.evaluate((e, g, vue) => {
+  const clique = await evaluateGeduldig(page, (e, g, vue) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
     const enTete = (d) => { const h = d.querySelector(".side-grp-h"); return h ? nu(h.innerText).toUpperCase() : ""; };
     const grpEl = [...document.querySelectorAll(".side-grp:not(.mvs-grp)")]
@@ -157,9 +157,29 @@ export const eintraege = (page) => page.evaluate(() => [...document.querySelecto
  *  de mot de passe, et l'un des deux ecrans du connecte (la barre, ou la
  *  porte du choix de profil). Confondre « pas encore de role » avec « pas
  *  de session » aurait coute six sondes rouges pour un defaut inexistant. */
+/** 11.09.2026 — LAUF 2, jour 6 (Verwaltung « Schulung », Fuhrpark « Ereignis ») :
+ *  le premier `evaluate` d'une recette a couru pendant une navigation de la page
+ *  (« Execution context was destroyed ») et la recette entière est morte sans
+ *  verdict après 327 s. Une page qui se recharge n'est pas un défaut de l'app :
+ *  on relit après un demi-second, six fois au plus, puis l'erreur reprend son
+ *  cours. Les autres erreurs passent telles quelles. */
+const NAVIGATIONS_FEHLER = /Execution context was destroyed|Cannot find context with specified id|Inspected target navigated or closed|Execution context is not available/i;
+export async function evaluateGeduldig(page, fn, ...args) {
+  let letzter = null;
+  for (let i = 0; i < 6; i++) {
+    try { return await page.evaluate(fn, ...args); }
+    catch (e) {
+      if (!NAVIGATIONS_FEHLER.test(String((e && e.message) || e))) throw e;
+      letzter = e;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+  throw letzter;
+}
+
 export async function aufDerMaison(page, o, sekunden = 25) {
   for (let i = 0; i < sekunden * 2; i++) {
-    const etat = await page.evaluate(() => ({
+    const etat = await evaluateGeduldig(page, () => ({
       form: !!document.querySelector("input[type=password]"),
       nav: !!document.querySelector(".side-nav"),
       // 11.09.2026 (campagne VT2609) — LA COQUILLE DU MITARBEITER. Un compte

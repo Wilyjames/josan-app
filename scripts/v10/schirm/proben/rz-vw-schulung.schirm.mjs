@@ -27,7 +27,7 @@
 //  profils du sol, datensatz.json → profile[]).
 // ============================================================
 import { gestenLesen, gesteErgebnis, maName, feld, klick, warten } from "./_vt2609-kampagne.mjs";
-import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+import { aufDerMaison, naviZu } from "./_a9-navi.mjs"; // aufDerMaison sert aussi après un rechargement (ouvrirFormular)
 
 const THEMA = "Sicherheitsunterweisung (UP)";
 
@@ -72,8 +72,13 @@ async function ouvrirFormular(page, o = null) {
   // à l'écran des Schulungen avant de rechercher le bouton.
   await page.reload({ waitUntil: "domcontentloaded" });
   await warten(2500);
-  if (o) { await naviZu(page, o, "PERSONAL & KOSTEN", "Schulungen"); await warten(1200); }
-  const ok = await chercherBouton(page);
+  // 11.09.2026 — LAUF 2, jour 7 (M06) : après le rechargement, la barre latérale
+  // n'était pas encore rendue (groupes lus « [] », charge de 26 Chrome) et le bouton
+  // restait « absent ». On attend la maison avant de naviguer, puis le bouton
+  // jusqu'à 10 s — jamais un délai fixe.
+  if (o) { await aufDerMaison(page, o, 30); await naviZu(page, o, "PERSONAL & KOSTEN", "Schulungen"); await warten(1200); }
+  let ok = false;
+  for (let i = 0; i < 20 && !ok; i++) { ok = await chercherBouton(page); if (!ok) await warten(500); }
   await warten(700);
   return ok;
 }
@@ -120,10 +125,18 @@ export const probe = {
         await warten(300);
         const sauve = await klick(page, "Speichern", { tag: "button" });
         if (!sauve) { gesteErgebnis(o, g, "FAIL", null, "bouton « Speichern » introuvable"); continue; }
-        await warten(1800);
-
-        lu = await ligneSchulung(page, { nom, thema: THEMA, notiz, iso });
-        const ok = lu.gefunden && lu.datumOk && lu.notizOk;
+        // 11.09.2026 — LAUF 2, jour 7 : une seule lecture 1,8 s après « Speichern »
+        // rendait cinq FAIL pendant que la ligne arrivait quelques secondes plus tard
+        // (M01 relue au geste suivant, M14 au geste d'après). On attend le FAIT jusqu'à
+        // 60 s (REZEPTE §7.14) et on mesure combien de temps il a mis.
+        const t0 = Date.now();
+        let ok = false;
+        for (let i = 0; i < 60 && !ok; i++) {
+          await warten(1000);
+          lu = await ligneSchulung(page, { nom, thema: THEMA, notiz, iso });
+          ok = lu.gefunden && lu.datumOk && lu.notizOk;
+        }
+        o.mesure(`geste:${g.id}:dauer_s`, Math.round((Date.now() - t0) / 100) / 10);
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `la liste des Schulungen ne relit pas ${nom} · ${THEMA} · ${lu.erwartet}${notiz ? " · " + notiz : ""}`);
       } catch (e) {

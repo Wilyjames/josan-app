@@ -116,18 +116,24 @@ async function formularOeffnen(page, motif, o = null) {
   return boutonChercher(page, motif);
 }
 
-/** Relit le tableau et l'en-tête après enregistrement. */
-async function relire(page, { kategorieLabel, kennzeichen, bezeichnung, betrag }) {
-  return page.evaluate(({ kategorieLabel, kennzeichen, bezeichnung, betrag }) => {
+/** Relit le tableau et l'en-tête après enregistrement. `treffer` compte les lignes
+ *  qui portent à la fois la catégorie, le véhicule, la bezeichnung, le montant ET la
+ *  date du geste (« 30.09.26 ») — la même position peut exister un autre jour. */
+async function relire(page, { kategorieLabel, kennzeichen, bezeichnung, betrag, tagLabel }) {
+  return page.evaluate(({ kategorieLabel, kennzeichen, bezeichnung, betrag, tagLabel }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const betragTxt = Number(betrag).toFixed(2).replace(".", ",");
     const entete = document.body.innerText.match(/KFZ-KOSTEN\s*\((\d+)\)/);
     const nb = entete ? Number(entete[1]) : null;
     const lignes = [...document.querySelectorAll("table.tbl tbody tr")].map((tr) => n(tr.innerText));
-    const ligne = lignes.find((t) => t.includes(kategorieLabel) && t.includes(kennzeichen) && t.includes(bezeichnung) && t.includes(betragTxt)) || null;
-    return { nb, ligne, lignes_nb: lignes.length };
-  }, { kategorieLabel, kennzeichen, bezeichnung, betrag });
+    const passt = (t) => t.includes(kategorieLabel) && t.includes(kennzeichen) && t.includes(bezeichnung) && t.includes(betragTxt) && (!tagLabel || t.includes(tagLabel));
+    const treffer = lignes.filter(passt);
+    return { nb, ligne: treffer[0] || null, treffer: treffer.length, lignes_nb: lignes.length };
+  }, { kategorieLabel, kennzeichen, bezeichnung, betrag, tagLabel });
 }
+
+/** « 30.09.26 » pour « 2026-09-30 » — la date telle que le tableau l'écrit. */
+const tagLabelVon = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? `${d}.${m}.${y.slice(2)}` : ""; };
 
 export const probe = {
   nom: "rz-fp-kfzkosten",
@@ -149,9 +155,26 @@ export const probe = {
     });
     o.mesure("fp_kfzkosten_depart", attendu);
 
-    for (const g of gestenLesen()) {
+    const gesten = gestenLesen();
+    for (const [gi, g] of gesten.entries()) {
       try {
         const p = g.params || {};
+        const kategorieLabel = KAT_LABEL[p.kategorie] || p.kategorie;
+        const tagLabel = tagLabelVon(g.tag);
+        const suche = { kategorieLabel, kennzeichen: p.kennzeichen, bezeichnung: p.bezeichnung, betrag: p.betrag, tagLabel };
+        // 11.09.2026 — LAUF 2, jour 7 : sept FAIL sur sept lignes POSÉES. Le compteur
+        // d'en-tête attendait « départ + 1 » à chaque geste alors que la ligne du geste
+        // précédent arrivait pendant le suivant (latence des écritures) ; et la passe
+        // des rouges aurait REPOSÉ sept lignes déjà écrites. Désormais : le FAIT est la
+        // ligne (catégorie, véhicule, bezeichnung, montant, date) ; on compte celles que
+        // ce lancement a déjà posées pour la même position (`soll`) ; ce qui est déjà
+        // là ne se repose pas ; le compteur d'en-tête n'est plus qu'une mesure.
+        const soll = gesten.slice(0, gi).filter((x) => { const q = x.params || {}; return x.tag === g.tag && q.kategorie === p.kategorie && q.kennzeichen === p.kennzeichen && q.bezeichnung === p.bezeichnung && Number(q.betrag) === Number(p.betrag); }).length + 1;
+        const vorher = await relire(page, suche);
+        if (vorher.treffer >= soll) {
+          gesteErgebnis(o, g, "PASS", { ...vorher, deja_posee: true, soll }, "");
+          continue;
+        }
         const ouvert = await formularOeffnen(page, "Kfz-Kosten", o);
         if (!ouvert) { gesteErgebnis(o, g, "BLOCKED", null, "bouton « ＋ Kfz-Kosten » introuvable"); continue; }
         await warten(700);
@@ -168,18 +191,20 @@ export const probe = {
         // L'écriture n'est pas toujours relue dans la seconde qui suit
         // (doctrine « écriture échouée » — la file converge, pas toujours
         // tout de suite) : on relit plusieurs fois avant de conclure.
-        const kategorieLabel = KAT_LABEL[p.kategorie] || p.kategorie;
+        // On attend le FAIT jusqu'à 60 s (REZEPTE §7.14), jamais un délai fixe.
+        const t0 = Date.now();
         let lu = null;
-        for (let essai = 0; essai < 6; essai++) {
+        for (let essai = 0; essai < 60; essai++) {
           await warten(1000);
-          lu = await relire(page, { kategorieLabel, kennzeichen: p.kennzeichen, bezeichnung: p.bezeichnung, betrag: p.betrag });
-          if (lu.ligne && (attendu == null || lu.nb === attendu + 1)) break;
+          lu = await relire(page, suche);
+          if (lu.treffer >= soll) break;
         }
-        const compteurOk = attendu == null || lu.nb === attendu + 1;
-        const pass = compteurOk && !!lu.ligne;
+        const pass = lu.treffer >= soll;
+        o.mesure(`geste:${g.id}:dauer_s`, Math.round((Date.now() - t0) / 100) / 10);
+        o.mesure(`geste:${g.id}:zaehler`, { depart: attendu, nachher: lu.nb });
         if (pass) attendu = lu.nb;
-        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", lu,
-          pass ? "" : `compteur KFZ-KOSTEN attendu ${attendu != null ? attendu + 1 : "?"}, lu ${lu.nb} ; ligne ${lu.ligne ? "trouvée" : "absente"}`);
+        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", { ...lu, soll },
+          pass ? "" : `ligne « ${kategorieLabel} · ${p.kennzeichen} · ${p.bezeichnung} · ${Number(p.betrag).toFixed(2).replace(".", ",")} € · ${tagLabel} » absente du tableau après 60 s (${lu.treffer} trouvée(s) pour ${soll} attendue(s) ; compteur KFZ-KOSTEN ${lu.nb})`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }
