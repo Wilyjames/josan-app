@@ -172,6 +172,11 @@ export const FAMILIEN = [
   //  ouvrent l'app de chaque homme. Le conducteur répond avant ses passagers :
   //  c'est lui qui attend au Treffpunkt.
   // ------------------------------------------------------------
+  // Le geste en prose du 25.09 : deux faits mesurables (le Startpunkt qui
+  // part du logement, et les adresses privées qui ne survivent pas à la
+  // confirmation), et rien à poser — il LIT ce que la famille fg-team écrit.
+  { profil: "fahrgemeinschaft", re: /^Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif/, familie: "fg-startpunkt",
+    pas: () => [{ profil: "fahrgemeinschaft", rezept: "rz-fg-startpunkt", params: {} }] },
   { profil: "fahrgemeinschaft", re: /^Fahrgemeinschaft (VT2609-B\d\d) ([^·]+?) · (\d\d:\d\d) · Fahrer (M\d\d) \(([^)]+)\) · Mitfahrer ([^·]+?) · Treffpunkt ([^·]+?)(?: · Problem : (M\d\d) meldet)?$/,
     familie: "fg-team",
     pas: (g, m) => {
@@ -187,6 +192,56 @@ export const FAMILIEN = [
             aktion: maId === melder ? "problem" : "zusage" } })),
       ];
     } },
+  // ------------------------------------------------------------
+  //  LE CHAT D'ÉQUIPE (11.09.2026) — gestes ajoutés en fin de liste du profil
+  //  mitarbeiter par drehbuch.mjs (CHAT_TEAM_GESTEN), un par jour ouvré où une
+  //  équipe à plusieurs hommes existe. Texte : « M01 écrit au chat d'équipe
+  //  (B05 06:00-18:00) avec M02 : message de groupe relu et répondu, message
+  //  privé et pièce jointe relus, édition et suppression sous 30 min, édition
+  //  refusée au-delà ». Trois pas, dans l'ordre où ils DOIVENT se jouer
+  //  (phases du joueur) : ① l'homme écrit (rz-ma-chat-team) ; ② le collègue,
+  //  sous SA PROPRE session Chrome, relit et répond, c'est la preuve d'équipe
+  //  (rz-ma-chat-kollege) ; ③ l'Einsatzleitung relit le même fil de groupe
+  //  depuis le Bureau (rz-el-chat-lesen, DispoChatFaeden — jamais le privé).
+  { profil: "mitarbeiter", re: /^(M\d\d) écrit au chat d'équipe \((B\d\d) (\d\d:\d\d)-(\d\d:\d\d)\) avec (M\d\d) : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà$/,
+    familie: "chat-team",
+    pas: (g, m) => {
+      const p = { maId: m[1].toLowerCase(), baustelle: m[2], von: m[3], bis: m[4], kollegeId: m[5].toLowerCase() };
+      return [
+        { profil: p.maId, rezept: "rz-ma-chat-team", params: p },
+        { profil: p.kollegeId, rezept: "rz-ma-chat-kollege", params: p },
+        { profil: "einsatzleiter", rezept: "rz-el-chat-lesen", params: p },
+      ];
+    } },
+  // ------------------------------------------------------------
+  //  UNTERKUNFT (11.09.2026) — les deux phrases du profil « unterkunft »
+  //  (Drehbuch 30.09 et 06.10), chacune un résumé de plusieurs actes
+  //  distincts : chaque acte reçoit son propre pas, donc son propre
+  //  rezept et son propre verdict (jamais un seul PASS pour toute la
+  //  phrase). Le fragment « Problem Mitarbeiter » lit ce que le Mitarbeiter
+  //  a signalé par rz-ma-uk-problem — jouée EN DIRECT sous un profil
+  //  résident (m06…m15), jamais par cette famille : la phrase du 29.09 qui
+  //  la porte (« … Unterkunft Problem … ») mélange sept autres faits hors
+  //  du mandat Logements et reste « frei » (REZEPTE.md §7.5).
+  // ------------------------------------------------------------
+  { profil: "unterkunft", re: /^Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter$/,
+    familie: "uk-etat",
+    pas: () => [
+      { profil: "unterkunft", rezept: "rz-uk-bett-konflikt", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-auszug-heute", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-auszug-ruecknahme", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-problem-gelesen", params: { marqueur: "VT2609-UK-PROBLEM-TEST" } },
+    ] },
+  { profil: "unterkunft", re: /^Zahlung, Teilzahlung, Restbetrag, Zahlung löschen\/korrigieren ; Leerstand ; Monatsabschluss lock$/,
+    familie: "uk-zahlung",
+    pas: () => [
+      { profil: "unterkunft", rezept: "rz-uk-vertrag-zahlung-voll", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-vertrag-zahlung-teil", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-vertrag-zahlung-korrektur", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-vertrag-zahlung-loeschen", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-leerstand", params: {} },
+      { profil: "unterkunft", rezept: "rz-uk-monatssperre", params: {} },
+    ] },
 ];
 
 /** Classe un geste ; rend { familie, pas[] } ou { familie: "frei", pas: [] }. */
@@ -251,7 +306,11 @@ export function kameraFuerGesten(gesten, { profil = "kamera", sekundenProFolie =
 
 /** Joue une recette pour une liste de gestes (même profil joueur, même recette). */
 export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
-  const rapport = `VT2609-RZ-${profil}.json`;
+  // 11.09.2026 — LAUF 2, jour 1 : deux recettes jouées sous le MÊME profil (m09 : sa
+  // journée par la campagne, sa Fahrgemeinschaft par un agent) écrivaient le même
+  // rapport ; le joueur relisait celui de l'autre et rendait « sans verdict ». Le
+  // rapport porte la recette : deux lanceurs sur un profil ne se lisent plus l'un l'autre.
+  const rapport = `VT2609-RZ-${profil}-${rezept}.json`;
   const kamera = rezept === "rz-mat-ausgabe-qr" ? kameraFuerGesten(gesten, { profil }) : null;
   const env = {
     ...process.env, JOSAN_V10_KAMPAGNE: "1", JOSAN_V10_UHR: uhr || `${tag}T06:00:00+02:00`,

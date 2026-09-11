@@ -67,10 +67,13 @@ export const probe = {
         const r = await antragBueroEntscheiden(page, { nom, typLabel, aktionTxt });
         if (!r.ok) { gesteErgebnis(o, g, "BLOCKED", r, `décision impossible : ${r.grund}`); continue; }
         await bestaetigenBoite(page); // no-op sûr si la voie directe n'ouvre pas de boîte
-        await warten(1800);
-
-        lu = await antragBueroLireStatut(page, { nom, typLabel });
-        const ok = lu.gefunden && lu.entschieden && /genehmigt/i.test(lu.pillText || "");
+        // 11.09.2026 — même règle que rz-gf-vorschuss : on attend le fait jusqu'à 12 s.
+        let ok = false;
+        for (let i = 0; i < 24 && !ok; i++) {
+          await warten(500);
+          lu = await antragBueroLireStatut(page, { nom, typLabel });
+          ok = lu.gefunden && lu.entschieden && /genehmigt/i.test(lu.pillText || "");
+        }
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `l'écran ne relit pas « genehmigt » pour ${nom} · ${typLabel}`);
       } catch (e) {

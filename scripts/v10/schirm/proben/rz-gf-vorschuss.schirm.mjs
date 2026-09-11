@@ -65,10 +65,15 @@ export const probe = {
         await warten(500);
         const confirme = await bestaetigenBoite(page);
         if (!confirme) { gesteErgebnis(o, g, "FAIL", r, "la boîte de confirmation « Diesen Antrag genehmigen? » ne s'est pas ouverte"); continue; }
-        await warten(1800);
-
-        lu = await vorschussKarteLire(page, { nom, betragTxt });
-        const ok = lu.gefunden && String(lu.statusChip || "").toLowerCase() === "genehmigt";
+        // 11.09.2026 — LAUF 2, jour 1 (M14, 400 €) : une seule lecture 1,8 s après la
+        // confirmation rendait FAIL pendant que la base portait « genehmigt ». On attend
+        // le fait jusqu'à 12 s (REZEPTE §7.14), jamais un délai fixe.
+        let ok = false;
+        for (let i = 0; i < 24 && !ok; i++) {
+          await warten(500);
+          lu = await vorschussKarteLire(page, { nom, betragTxt });
+          ok = lu.gefunden && String(lu.statusChip || "").toLowerCase() === "genehmigt";
+        }
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `l'écran ne relit pas le statut « genehmigt » pour ${nom} · ${betragTxt}`);
       } catch (e) {

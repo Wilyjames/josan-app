@@ -73,8 +73,11 @@ async function envoyerAntrag(page) {
 async function ligneVorschuss(page, betragTxt) {
   return page.evaluate((betragTxt) => {
     const cartes = [...document.querySelectorAll(".kf-liste .kf-item")];
-    const zeilen = cartes.map((c) => (c.innerText || "").replace(/\s+/g, " ").trim());
-    const idx = zeilen.findIndex((t) => t.includes(betragTxt));
+    const zeilen = cartes.map((c) => (c.innerText || "").replace(/ /g, " ").replace(/\s+/g, " ").trim());
+    // 11.09.2026 — l'écran écrit désormais « 300,00 € » (euro(), commit 08e5d506) là où il
+    // écrivait « 300 € » brut : on accepte les deux formes, jamais une seule.
+    const formes = Array.isArray(betragTxt) ? betragTxt : [betragTxt];
+    const idx = zeilen.findIndex((t) => formes.some((f) => t.includes(f)));
     const absage = document.querySelector('[data-testid="antrag-absage"]');
     return {
       gefunden: idx >= 0, texte: idx >= 0 ? zeilen[idx].slice(0, 220) : null,
@@ -101,11 +104,13 @@ export const probe = {
         const ouvert = await ouvrirVorschussBereich(page);
         if (!ouvert) { gesteErgebnis(o, g, "BLOCKED", null, "porte « Vorschuss » (.antr-vorschuss) absente de l'écran Anträge"); continue; }
         await warten(700);
-        // MaSonstigeAntraege.jsx l.392 : `{a.betrag} €`, brut — jamais eur().
+        // MaSonstigeAntraege.jsx : `euro(a.betrag)` depuis le 11.09 (« 300,00 € ») ; les
+        // deux formes sont acceptées pour relire un dépôt fait avant ce correctif.
         const betragTxt = `${betrag} €`;
+        const formes = [betragTxt, `${Number(betrag).toFixed(2).replace(".", ",")} €`];
 
         // Idempotence : rejeu ou agent concurrent sur le même profil.
-        let lu = await ligneVorschuss(page, betragTxt);
+        let lu = await ligneVorschuss(page, formes);
         if (!lu.gefunden) {
           const pose = await poserBetrag(page, betrag);
           if (!pose) { gesteErgebnis(o, g, "FAIL", null, "champ Betrag introuvable dans le formulaire Vorschuss"); continue; }
@@ -113,13 +118,13 @@ export const probe = {
           const envoye = await envoyerAntrag(page);
           if (!envoye) { gesteErgebnis(o, g, "FAIL", null, "bouton d'envoi (data-testid=antrag-senden) introuvable ou inactif"); continue; }
           await warten(1800);
-          lu = await ligneVorschuss(page, betragTxt);
+          lu = await ligneVorschuss(page, formes);
         }
         if (!lu.gefunden && lu.absage) {
           gesteErgebnis(o, g, "FAIL", lu, `l'écran refuse le dépôt : ${lu.absage}`);
           continue;
         }
-        const ok = lu.gefunden && String(lu.texte || "").includes(betragTxt);
+        const ok = lu.gefunden && formes.some((f) => String(lu.texte || "").includes(f));
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `l'écran « Meine Vorschüsse » ne relit pas ${betragTxt}`);
       } catch (e) {
