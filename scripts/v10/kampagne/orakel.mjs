@@ -1,0 +1,44 @@
+// ============================================================
+//  VT2609 · LE JUGEMENT — les neuf sondes d'oracle contre le monde joué.
+//
+//  Rejoue les sondes `vt2609-*` sur le staging sous le compte Master et
+//  rend, en clair, l'écart entre ce que l'écran montre et ce que les
+//  moteurs ont dérivé. C'est le seul verdict qui compte : un geste vert
+//  qui ne fait pas le compte ne prouve rien.
+//
+//    node scripts/v10/kampagne/orakel.mjs [--rapport VT2609-ORAKEL-FIN.json]
+// ============================================================
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { homedir } from "node:os";
+
+const REPO = "C:/Users/wilfr/josan-app";
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
+const RAPPORT = arg("--rapport", "VT2609-ORAKEL-FIN.json");
+const URL = process.env.JOSAN_V10_URL || "https://josan-app-staging.josan-cockpit.workers.dev";
+
+const r = spawnSync(process.execPath, [REPO + "/scripts/v10/schirm/schirm.mjs", "--url", URL,
+  "--profil", join(homedir(), "JosanV10", "profil-vt2609-master"), "--filtre", "vt2609-"],
+  { env: { ...process.env, JOSAN_V10_KAMPAGNE: "1", JOSAN_V10_SCHIRM_RAPPORT: RAPPORT },
+    encoding: "utf8", cwd: REPO, maxBuffer: 128 * 1024 * 1024 });
+
+let j = null;
+try { j = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/V10/" + RAPPORT, "utf8")); }
+catch (e) { console.error("rapport illisible :", String(e).slice(0, 200)); process.exit(2); }
+
+let total = 0, verts = 0;
+const ecarts = [];
+for (const s of j.sondes || []) {
+  const a = s.assertions || [];
+  total += a.length; verts += a.filter((x) => x.ok).length;
+  console.log(`${(s.verdict === "VERT" ? "vert " : "ROUGE")} ${String(s.nom).padEnd(34)} ${a.filter((x) => x.ok).length}/${a.length}`);
+  for (const x of a) if (!x.ok) ecarts.push(`${s.nom} · ${String(x.phrase).slice(0, 150)}`);
+}
+console.log(`\n${verts}/${total} assertions au vert (${(verts / Math.max(1, total) * 100).toFixed(1)} %)`);
+if (ecarts.length) {
+  console.log(`\nLes ${ecarts.length} écarts :`);
+  for (const e of ecarts.slice(0, 80)) console.log("  " + e);
+  if (ecarts.length > 80) console.log(`  … ${ecarts.length - 80} de plus`);
+}
+process.exit(ecarts.length ? 1 : 0);
