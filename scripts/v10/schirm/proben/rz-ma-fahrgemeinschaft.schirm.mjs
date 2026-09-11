@@ -125,7 +125,11 @@ export const probe = {
           const box = await frageBoxAusfuellen(page, `VT2609 · ${String(p.maId || "").toUpperCase()} kann am ${g.tag} nicht mitfahren (Kampagne)`);
           lu.motif = box;
           if (!box.ok || !box.valide) { gesteErgebnis(o, g, "FAIL", lu, `la boîte de motif ne s'est pas validée : ${box.grund || "bouton principal absent ou inactif"}`); continue; }
-          const r = await warteAufKarte(page, cle, (x) => x.chip && /\brot\b/.test(x.chip.klasse));
+          // 11.09.2026 — même patience que le constat et la confirmation d'équipage
+          // (REZEPTE §7.14) : le refus écrit la Fahrgemeinschaft, le Problem, le journal
+          // et prévient l'équipage ; sur le staging chargé, la puce rouge met plus de
+          // 25 s à revenir. On attend le fait jusqu'à 75 s.
+          const r = await warteAufKarte(page, cle, (x) => x.chip && /\brot\b/.test(x.chip.klasse), { sekunden: 75 });
           lu.apres = r.karte; lu.dauer_s = r.dauer_s; lu.neu_geladen = r.neuGeladen;
           if (!r.ok) lu.toasts = await toasts(page);
           gesteErgebnis(o, g, r.ok ? "PASS" : "FAIL", lu,

@@ -355,7 +355,10 @@ export function verdikte(tag) {
   if (!existsSync(f)) return d;
   for (const ligne of readFileSync(f, "utf8").split("\n").filter(Boolean)) {
     let l; try { l = JSON.parse(ligne); } catch { continue; }
-    const k = `${l.id}|${l.rezept || ""}`;
+    // 11.09.2026 — la clé porte aussi le JOUEUR : un geste de covoiturage a trois hommes
+    // (conducteur, passagers) sous la même recette ; sans le joueur, le FAIL de l'un se
+    // cachait derrière le PASS de l'autre et `--rouges` ne le rejouait jamais.
+    const k = `${l.id}|${l.rezept || ""}|${l.spieler || ""}`;
     // 11.09.2026 — REZEPTE §7.15 : l'engagement à une Fahrgemeinschaft est un acte
     // unique. Un PASS (« je viens ») reste vrai même si un rejeu ultérieur rend BLOCKED
     // parce que l'équipage est passé « Problem » depuis (le refus d'un autre) : le
@@ -371,7 +374,7 @@ if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
   let alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index));
   if (ROUGES) {
     const v = verdikte(TAG);
-    alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${g.id}|${p.rezept || ""}`) !== "PASS"));
+    alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${g.id}|${p.rezept || ""}|${p.profil || ""}`) !== "PASS"));
   }
   if (LISTE || !PROFIL) {
     const parFam = {};

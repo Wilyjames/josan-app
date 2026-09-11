@@ -48,7 +48,7 @@ function bilan(tag) {
   const lignes = readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   // la dernière ligne par id et pas (un rejeu remplace le verdict précédent)
   const dernier = new Map();
-  for (const l of lignes) dernier.set(`${l.id}|${l.rezept || ""}`, l);
+  for (const l of lignes) dernier.set(`${l.id}|${l.rezept || ""}|${l.spieler || ""}`, l);
   const compte = {};
   for (const l of dernier.values()) compte[l.statut] = (compte[l.statut] || 0) + 1;
   const rouges = [...dernier.values()].filter((l) => l.statut !== "PASS" && l.statut !== "FREI");

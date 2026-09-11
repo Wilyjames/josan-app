@@ -33,7 +33,7 @@ function registre(tag) {
   const dernier = new Map();
   for (const ligne of readFileSync(f, "utf8").split("\n").filter(Boolean)) {
     let l; try { l = JSON.parse(ligne); } catch { continue; }
-    dernier.set(`${l.id}|${l.rezept || ""}`, l);   // le dernier verdict gagne
+    dernier.set(`${l.id}|${l.rezept || ""}|${l.spieler || ""}`, l);   // le dernier verdict gagne, par joueur
   }
   return dernier;
 }
@@ -59,7 +59,7 @@ for (const tag of JOURS) {
   for (const g of attendus) {
     const pas = g.familie === "frei" ? [{ rezept: "" }] : g.pas;
     for (const p of pas) {
-      const l = reg.get(`${g.id}|${p.rezept || ""}`);
+      const l = reg.get(`${g.id}|${p.rezept || ""}|${p.profil || ""}`);
       const statut = l ? l.statut : "NICHT_GESPIELT";
       compte[statut] = (compte[statut] || 0) + 1;
       total[statut] = (total[statut] || 0) + 1;
