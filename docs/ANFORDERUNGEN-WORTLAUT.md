@@ -4348,3 +4348,38 @@ ouvertes, après ré-explication.)
    construit `dok` une fois, l'écran le lit, le PDF le dessine
    (`src/modules/dokumentation/components/DokumentationBereich.jsx`,
    `logic.js#ausgabeFreigegeben`, banc dokumentation-schirm.test.js).]
+
+[→ (192) DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le
+   11.09.2026 à 23 h 10 : « dans Mitteilungen les chats qui sont archiviert
+   doivent être ganz unten : la plateforme de chat d'abord, ensuite tous les
+   chats archiviert ». Les deux listes de l'écran (les fils de la Disposition,
+   `chat/logic.js#wochenFaeden` ; les chantiers du Mitarbeiter, `#maBaustellen`)
+   passent par `archivierteNachUnten` : les fils vivants gardent leur ordre,
+   les archivés suivent, dans le leur (banc archivierte-nach-unten.test.js).]
+
+[→ (193) LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le
+   11.09.2026 à 23 h : « formate mieux l'onglet Dokumentation, c'est trop
+   moche » puis « la documentation doit être le plus détaillée possible ».
+   L'écran est en trois pas (choix, lecture, sortie) et rend le document sur
+   une feuille : en-tête, bornes, KPIs, remarques, chaque table avec ses
+   colonnes et ses lignes (styles `.dok-*`). Chaque table de l'Abteilung reçoit
+   une dernière colonne « Weitere Angaben » qui aplatit, champ par champ, tout
+   ce que les colonnes nommées ne disaient pas (`logic.js#tabelleAus`,
+   `restFelder`), les identifiants techniques exceptés. Le PDF et l'écran
+   lisent le même objet.]
+
+[→ (194) LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à
+   23 h 20 : « adapte également les données de démo qu'elles soient adaptées
+   à toute l'app ». Mesuré au banc demo-welt-deckung.test.js : les vingt semis
+   de la démo laissaient vingt-huit clés vides. Le semis du reste
+   (`src/lib/demoWeltRest.js`, joué après les vingt autres depuis les deux
+   entrées de la démo dans App.jsx) remplit, par les portes des modules quand
+   elles existent : Lohnsätze (Konditionen), deux Fahrgemeinschaften
+   bestätigt, Zuordnung, Vertrag, échéancier et une Zahlung des Unterkünfte,
+   la Durchführung de la semaine passée, la Personalakte de chaque Dokument,
+   deux Projekte avec deux Nachträge et les Kundenkataloge, les Lohn-Freigaben
+   du mois passé et l'AZK du Nachweis, deux décisions et les règles d'économie
+   de la Statistik, une Zuordnung Rechnung ↔ Kasten. Restent vides à dessein :
+   les clés transitoires (rappels, WhatsApp, lectures d'Anschläge, index de
+   fichiers) et la clôture de mois, laissée ouverte dans la démo. Le banc
+   exige ces quinze clés pleines et refuse tout semis qui jette.]
