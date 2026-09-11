@@ -168,11 +168,14 @@ async function entzug(page, o) {
 
   o.mesure("vorher_eigene_regel", m.matrix.eigeneRegel);
   o.mesure("vorher_an", m.matrix.an);
-  o.ok(m.matrix.an.includes(ZIEL_ROLLE),
+  // 11.09.2026, 19 h 40 : les rôles de la matrice vivent en capitales CSS (innerText), on compare en casse neutre.
+  const kl = (s) => String(s || "").replace(/s+/g, " ").trim().toLowerCase();
+  const hatK = (liste, r) => (liste || []).some((x) => kl(x) === kl(r));
+  o.ok(hatK(m.matrix.an, ZIEL_ROLLE),
     `« ${ZIEL_ROLLE} » a le droit avant l'essai (cochés : ${JSON.stringify(m.matrix.an)})`);
   const gesperrt = (m.matrix.rollen || []).filter((r) => r.gesperrt).map((r) => r.rolle);
   o.mesure("unentziehbar", gesperrt);
-  o.ok(WORTE.rechteUnentziehbar.every((r) => gesperrt.includes(r)),
+  o.ok(WORTE.rechteUnentziehbar.every((r) => hatK(gesperrt, r)),
     `les trois destinataires du Wortlaut gardent leur droit de force (verrouillés : ${JSON.stringify(gesperrt)})`);
 
   const geklickt = await rechtUmschalten(page, WORTE.rechteZeile, ZIEL_ROLLE, false);
@@ -250,7 +253,8 @@ async function rueckgabe(page, o) {
   // surcharge : sinon le monde garderait une règle propre qui dit la même
   // chose que le standard, et personne ne saurait pourquoi elle est là.
   const jetzt = await matrixLesen(page, WORTE.rechteZeile);
-  const wieStandard = WORTE.rechteStandardRollen.every((r) => (jetzt.an || []).includes(r))
+  const klS = (s) => String(s || "").replace(/s+/g, " ").trim().toLowerCase();
+  const wieStandard = WORTE.rechteStandardRollen.every((r) => (jetzt.an || []).some((x) => klS(x) === klS(r)))
     && (jetzt.an || []).length === WORTE.rechteStandardRollen.length;
   o.mesure("wie_standard", { wieStandard, an: jetzt.an, erwartet: WORTE.rechteStandardRollen });
   const vorherEigen = String(process.env.JOSAN_V10_DOK_RECHT_VORHER || "").toLowerCase() === "eigen";
