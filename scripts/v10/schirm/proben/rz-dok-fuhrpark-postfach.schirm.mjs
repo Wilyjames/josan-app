@@ -39,27 +39,79 @@
 //     « 000_Inhaltsverzeichnis.pdf », titre de l'inventaire « Fahrzeugpostfach »
 //     (logic.js#postfachVerzeichnis l.566).
 //
-//  CE QUE LE MONDE PORTAIT AU 11.09 (WELT-VOLL-DUMP.json, 09:40) :
-//  `state:fuhrpark.dokumente` = 0 sur huit véhicules. Si rien n'a été déposé
-//  d'ici au lauf, TOUS les boutons seront désactivés (`disabled={busy ||
-//  !anzahl}`) : la recette rend alors SANS MESURE en nommant ce qu'elle a
-//  balayé — un bouton qui ne peut rien télécharger n'est pas un défaut, et un
-//  vert sur du vide n'est pas un vert.
+//  ------------------------------------------------------------
+//  LE MONDE NE PORTAIT AUCUNE PIÈCE : LA RECETTE EN DÉPOSE UNE (11.09, 18 h).
+//
+//  Premier lauf (17 h 20, staging) : `state:fuhrpark.dokumente` = 0 sur les
+//  huit véhicules, tous les boutons désactivés par construction
+//  (`disabled={busy || !anzahl}`), donc SANS MESURE — un bouton qui ne peut
+//  rien télécharger n'est pas un défaut, mais ce n'est pas une preuve non
+//  plus. Une preuve d'archive a besoin d'une pièce : la recette en dépose
+//  une AVANT de mesurer, par la porte de l'écran (le `<input type=file>` du
+//  Fahrzeugpostfach, FuhrparkBereich.jsx l.1018), et elle vérifie ensuite que
+//  cette pièce-là ressort de l'archive, NOMMÉE. C'est le semis de
+//  vérification : on fabrique ce qui manque pour jouer l'unité.
+//
+//  LE TÉMOIN RESTE. Il s'appelle « vt2609-fuhrpark-temoin.png », c'est un PNG
+//  d'un pixel, il est déposé sur le PREMIER véhicule de la liste, et la
+//  recette NE LE RETIRE PAS : le retirer demanderait `fahrzeugDokumentLoeschen`,
+//  qui détruit le binaire pour de bon (« unwiderruflich », FuhrparkBereich
+//  l.990-997) — on ne fait pas jouer une porte de destruction pour ranger
+//  derrière soi. Le rapport le DIT (mesure `temoin_hinterlassen`), pour que
+//  personne ne cherche d'où vient ce document.
+//
+//  DEUX LECTEURS FAUX, CORRIGÉS AVEC (premier lauf) : « 📮 Postfach öffnen »
+//  n'est PAS un `<button>` — c'est un `LeseKnopf`, c'est-à-dire un
+//  `<span role="button">` (n°406 : ouvrir une lecture ne doit pas être gardé
+//  comme une écriture, FuhrparkBereich l.951 et l.1232). La recette lisait
+//  `knopf: false` sur les huit véhicules et n'aurait su ouvrir aucune fiche
+//  le jour où l'une d'elles aurait porté un document. Le « × » de la fiche
+//  (`.m-x`) est du même bois. Les deux se visent désormais par
+//  `button, [role=button]`.
 //
 //  Se joue sous profil-vt2609-fuhrpark, horloge APRÈS la fenêtre du cahier :
 //    JOSAN_V10_UHR=2026-10-08T09:00:00+02:00 node scripts/v10/schirm/schirm.mjs
 //      --url <staging> --profil C:\Users\wilfr\JosanV10\profil-vt2609-fuhrpark
 //      --filtre rz-dok-fuhrpark-postfach
 // ============================================================
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import {
-  WORTE, anfangRolle, naviZu, klickSelektor, toastsHolen, eintraege,
+  WORTE, anfangRolle, naviZu, klickSelektor, toastsHorchen, toastsHolen, eintraege,
   fangeDownload, ablage, zipLesen, ausZipSchreiben, pdfLesen,
   enthaelt, warten,
 } from "./_rz-dok-gemeinsam.mjs";
 
 const ROLLE = "Fuhrpark";
 
-/** Les véhicules du Fahrzeugpostfach et le compte de leur dossier. */
+//  LE TÉMOIN. Un PNG d'un pixel, écrit dans `scripts/v10/tmp/` (gitignoré,
+//  .gitignore l.36 « tmp/ »). Son NOM est fixe, contrairement à celui des
+//  Tankbelege de `rz-ma-tankbeleg` : c'est ce nom qui doit ressortir de
+//  l'archive et de son inventaire, et un nom horodaté ne prouverait rien de
+//  plus tout en rendant la lecture illisible.
+const ICI = dirname(fileURLToPath(import.meta.url));
+const TMP = resolve(ICI, "..", "..", "tmp");
+const TEMOIN_NAME = "vt2609-fuhrpark-temoin.png";
+const PNG_1PX = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+  "base64");
+function temoinSchreiben() {
+  mkdirSync(TMP, { recursive: true });
+  const p = join(TMP, TEMOIN_NAME);
+  writeFileSync(p, PNG_1PX);
+  return p;
+}
+
+/** Les véhicules du Fahrzeugpostfach et le compte de leur dossier.
+ *
+ *  « 📮 Postfach öffnen » est un `LeseKnopf` — un `<span role="button">`, pas
+ *  un `<button>` (n°406, FuhrparkBereich.jsx l.951 : ouvrir une LECTURE ne se
+ *  garde pas comme une écriture, et un `<fieldset disabled>` ne saurait pas
+ *  l'épargner). Viser `button` seul rendait `knopf: false` sur les huit
+ *  véhicules du premier lauf. `knopfTag` garde la trace de ce qu'on a trouvé :
+ *  le jour où la porte redevient un vrai bouton, la mesure le dira. */
 const fahrzeugeLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const liste = document.querySelector(".fp-postfach-liste") || document.querySelector(".kf-liste");
@@ -67,24 +119,26 @@ const fahrzeugeLesen = (page) => page.evaluate(() => {
   return [...liste.querySelectorAll(".kf-item")].map((it, i) => {
     const chip = n((it.querySelector(".kf-chip") || {}).innerText);
     const m = /(\d+)/.exec(chip);
+    const b = [...it.querySelectorAll("button, [role=button]")].find((x) => /Postfach/i.test(n(x.innerText)));
     return {
       index: i,
       titel: n((it.querySelector(".kf-item-t") || {}).innerText),
       chip,
       anzahl: m ? Number(m[1]) : 0,
-      knopf: !![...it.querySelectorAll("button")].find((b) => /Postfach/i.test(n(b.innerText))),
+      knopf: !!b,
+      knopfTag: b ? b.tagName.toLowerCase() : null,
     };
   });
 });
 
-/** Ouvre la fiche du véhicule `index` (bouton « 📮 Postfach öffnen »). */
+/** Ouvre la fiche du véhicule `index` (« 📮 Postfach öffnen »). */
 const postfachOeffnen = (page, index) => page.evaluate((i) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const liste = document.querySelector(".fp-postfach-liste") || document.querySelector(".kf-liste");
   if (!liste) return false;
   const it = [...liste.querySelectorAll(".kf-item")][i];
   if (!it) return false;
-  const b = [...it.querySelectorAll("button")].find((x) => /Postfach/i.test(n(x.innerText)));
+  const b = [...it.querySelectorAll("button, [role=button]")].find((x) => /Postfach/i.test(n(x.innerText)));
   if (!b || b.disabled) return false;
   b.scrollIntoView({ block: "center" });
   b.click();
@@ -108,7 +162,8 @@ const fahrzeugFicheLesen = (page) => page.evaluate(() => {
 export const probe = {
   nom: "rz-dok-fuhrpark-postfach",
   braucht: "sitzung",
-  origine: "Wortlaut n°189 (11.09.2026) · preuve 9 : l'archive du Fahrzeugpostfach (la ligne de Verlauf se lit sous la chefin)",
+  origine: "Wortlaut n°189 (11.09.2026) · preuve 9 : l'archive du Fahrzeugpostfach, prouvée sur un témoin déposé par l'écran"
+    + " et qui y reste (la ligne de Verlauf se lit sous la chefin)",
   joue: async (page, o) => {
     await page.setViewport({ width: 1280, height: 900 });
     const a = await anfangRolle(page, o, ROLLE);
@@ -132,28 +187,67 @@ export const probe = {
     o.ok(!!fahrzeuge && fahrzeuge.length > 0,
       `la liste des véhicules est rendue (lu : ${fahrzeuge ? fahrzeuge.length : "aucune liste"})`);
     if (!fahrzeuge || !fahrzeuge.length) return;
+    o.ok(fahrzeuge.every((f) => f.knopf),
+      "chaque véhicule porte sa porte « 📮 Postfach öffnen »"
+      + ` (lu : ${JSON.stringify([...new Set(fahrzeuge.map((f) => f.knopfTag))])} — un \`span[role=button]\` est la forme voulue, n°406)`);
 
-    const mitDokumenten = fahrzeuge.filter((f) => f.anzahl > 0).sort((x, y) => y.anzahl - x.anzahl);
-    if (!mitDokumenten.length) {
-      o.ohneMessung(`aucun des ${fahrzeuge.length} véhicules ne porte de document dans son Postfach`
-        + " (le bouton de téléchargement est alors désactivé par construction, DokumentationBereich.jsx l.240) :"
-        + ` rien à télécharger, rien à prouver. Comptes lus : ${JSON.stringify(fahrzeuge.map((f) => f.titel + " → " + f.chip))}`);
-      return;
-    }
-    const ziel = mitDokumenten[0];
+    // ---------- LE TÉMOIN : une pièce, déposée par la porte de l'écran ----------
+    //  Sur le PREMIER véhicule, quoi qu'il porte déjà : c'est lui qu'on
+    //  téléchargera ensuite, et c'est le nom de CE fichier qu'on cherchera
+    //  dans l'archive.
+    const ziel = fahrzeuge[0];
     o.mesure("gewaehltes_fahrzeug", ziel);
-    o.ok(await postfachOeffnen(page, ziel.index), `la fiche de « ${ziel.titel} » s'ouvre (${ziel.anzahl} document(s))`);
+    o.ok(await postfachOeffnen(page, ziel.index),
+      `la fiche de « ${ziel.titel} » s'ouvre (${ziel.anzahl} document(s) avant le témoin)`);
     await warten(1500);
 
-    const fiche = await fahrzeugFicheLesen(page);
-    o.mesure("fiche", fiche);
+    let fiche = await fahrzeugFicheLesen(page);
+    o.mesure("fiche_vor_temoin", fiche);
     o.ok(!!fiche, "la fiche du Fahrzeugpostfach est montée (.modal-bg > .modal)");
     if (!fiche) return;
+
+    await toastsHorchen(page);
+    const pfadTemoin = temoinSchreiben();
+    const eingabe = await page.$(".modal-bg .modal input[type=file]");
+    o.mesure("temoin_datei", { pfad: pfadTemoin, name: TEMOIN_NAME, octets: PNG_1PX.length,
+      eingabe_gefunden: !!eingabe });
+    o.ok(!!eingabe,
+      "la fiche porte l'entrée de fichier du dépôt (FuhrparkBereich.jsx l.1018 : `<input type=\"file\">` caché,"
+      + " que « 📎 Dokument hochladen » déclenche — `uploadFile` la sert directement, sans passer par le clic)");
+    let temoinDa = false;
+    if (eingabe) {
+      await eingabe.uploadFile(pfadTemoin);
+      //  `upload` (FuhrparkBereich l.969) comprime l'image, écrit le binaire,
+      //  puis appelle `fahrzeugDokumentAnlegen` : trois voyages, dont un au
+      //  magasin des fichiers. On attend le FAIT — la ligne à l'écran — et
+      //  pas un délai.
+      for (let i = 0; i < 40 && !temoinDa; i += 1) {
+        await warten(700);
+        fiche = await fahrzeugFicheLesen(page);
+        temoinDa = !!fiche && (fiche.dokumente || []).some((t) => enthaelt(t, TEMOIN_NAME));
+      }
+    }
+    const temoinToasts = await toastsHolen(page).catch(() => []);
+    o.mesure("temoin_hinterlassen", {
+      abgelegt: temoinDa, name: TEMOIN_NAME, fahrzeug: ziel.titel,
+      bleibt: true,
+      warum: "le retrait passerait par `fahrzeugDokumentLoeschen`, qui détruit le binaire pour de bon"
+        + " (FuhrparkBereich.jsx l.990-997, « unwiderruflich ») : on ne joue pas une porte de destruction pour ranger.",
+      toasts: temoinToasts,
+    });
+    o.ok(temoinDa,
+      `le témoin « ${TEMOIN_NAME} » est déposé au Fahrzeugpostfach de « ${ziel.titel} » et Y RESTE`
+      + ` (toasts : ${JSON.stringify(temoinToasts.map((t) => t.text))} ; pièces lues : ${JSON.stringify(fiche && fiche.dokumente)})`);
+    if (!temoinDa) return;
+
+    o.mesure("fiche", fiche);
     o.ok(!!fiche.knopf && !fiche.knopf.aus,
-      `la fiche porte le bouton « ⬇ ${WORTE.postfachKnopf} (${ziel.anzahl}) », actif (lu : ${JSON.stringify(fiche.knopf)})`);
+      `la fiche porte le bouton « ⬇ ${WORTE.postfachKnopf} (${(fiche.knopf || {}).anzahl}) », actif (lu : ${JSON.stringify(fiche.knopf)})`);
     if (!fiche.knopf || fiche.knopf.aus) return;
     o.ok(enthaelt(fiche.knopf.text, WORTE.postfachKnopf),
       `c'est bien le même bouton que le Baustellen-Postfach (lu : « ${fiche.knopf.text} »)`);
+    o.ok((fiche.knopf.anzahl || 0) >= 1,
+      `le compte du bouton a suivi le dépôt (lu : ${fiche.knopf.anzahl}, au moins le témoin)`);
 
     // ---------- le téléchargement ----------
     await toastsHolen(page).catch(() => []);
@@ -183,6 +277,16 @@ export const probe = {
     o.ok(zip.pk, `l'archive commence par « PK\\x03\\x04 » (lu : ${zip.pk}, ${zip.groesse} octets)`);
     o.ok((zip.namen || []).includes(WORTE.verzeichnisDatei),
       `l'archive contient « ${WORTE.verzeichnisDatei} » (entrées : ${JSON.stringify(zip.namen)})`);
+    //  Le témoin, retrouvé DANS l'archive : `archivName` (logic.js l.662) le
+    //  renomme « NNN_<nom> » — c'est le nom de fichier qui voyage, pas l'id.
+    const temoinBasis = TEMOIN_NAME.replace(/\.[a-z0-9]+$/i, "");
+    const temoinImZip = (zip.namen || []).filter((x) => /^\d{3}_/.test(String(x)) && String(x).includes(temoinBasis));
+    o.mesure("temoin_im_archiv", temoinImZip);
+    o.ok(temoinImZip.length > 0,
+      `le témoin déposé il y a un instant ressort de l'archive, numéroté (« ${TEMOIN_NAME} » → ${JSON.stringify(temoinImZip)})`
+      + " — la pièce téléchargée est bien celle du Postfach de ce véhicule, pas une archive vide qui porterait le bon nom");
+    o.ok((zip.namen || []).length >= 2,
+      `l'archive porte l'inventaire ET au moins une pièce (lu : ${(zip.namen || []).length} entrées)`);
 
     const pfad = ausZipSchreiben(zip, WORTE.verzeichnisDatei, ordner);
     if (!pfad) {
@@ -196,6 +300,10 @@ export const probe = {
         o.ok(enthaelt(lu.text, "Fahrzeugpostfach"),
           "l'inventaire se nomme « Fahrzeugpostfach » (et non « Baustellen-Postfach ») : la pièce sait de quelle boîte elle sort");
         o.ok(enthaelt(lu.text, WORTE.verzeichnisTitel), `l'inventaire porte son tableau « ${WORTE.verzeichnisTitel} »`);
+        o.ok(enthaelt(lu.text, TEMOIN_NAME),
+          `l'inventaire NOMME le témoin (« ${TEMOIN_NAME} ») : chaque ligne de la liste correspond bien à un fichier de l'archive`);
+        o.ok(enthaelt(lu.text, String(ziel.titel || "").replace(/^🚗\s*/, "").split("·")[0].trim()),
+          `l'inventaire dit DE QUEL véhicule il parle (« ${String(ziel.titel || "").replace(/^🚗\s*/, "")} »)`);
       }
     }
 

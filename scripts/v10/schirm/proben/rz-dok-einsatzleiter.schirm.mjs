@@ -2,114 +2,349 @@
 //  VT2609 · PREUVE D'ÉCRAN — « ABGERECHNET ALS », À L'ÉCRAN ET DANS LA PIÈCE
 //  (profil einsatzleiter, preuves n°3 et n°4 du développeur, 11.09.2026).
 //
-//  CE QU'ELLE PROUVE :
-//   ① l'écran DIT la règle avant de produire la pièce : « In dieser Abteilung
-//     zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet
-//     als" steht. » — et cette ligne ne paraît QUE pour l'Einsatzleitung ;
-//   ② « 📄 Als PDF herunterladen » sur un jour du cahier dépose vraiment un
-//     fichier, nommé `Josan_Dokumentation_Einsatzleitung_Tag_<jour>.pdf`, qui
-//     commence par « %PDF » ; dans son texte : la colonne « Abgerechnet als »,
-//     le marqueur « [nur gemeldet — nicht abgerechnet] », et AUCUN nom de
-//     Mitarbeiter dans la partie Verlauf qui ne soit pas un nom abgerechnet.
+//  ------------------------------------------------------------
+//  LA REPRISE DU 11.09 AU SOIR, ET LA DÉCISION QUI LA COMMANDE.
 //
-//  CE QUI A ÉTÉ LU, JAMAIS DEVINÉ (commit 5f206781) :
+//  Premier lauf (17 h 20, staging, build cwRzQsHN) : « aucun des 8 jours du
+//  cahier n'a rendu d'aperçu ». Le motif tenait en une phrase du monde : la
+//  table « Schichten je Tag — Mitarbeiter laut „Abgerechnet als“ » ne liste
+//  QUE les Schichten qui portent un « Abgerechnet als » (logic.js#einsatzZeilen
+//  : `const mit = alle.filter((e) => clean(e.ab))`), et la campagne n'a REMPLI
+//  cette colonne nulle part — 420 cellules du plan, 162 avec un « gemeldet »,
+//  ZÉRO avec un « abgerechnet ». La recette balayait donc huit jours pour
+//  trouver un tableau qui ne pouvait pas exister.
+//
+//  DÉCISION DE WILFRID (11.09.2026, 17 h 40, deux fois) : « la personne
+//  effective se lit sur la colonne abgerechnet als ». Aucun repli sur
+//  « gemeldet », ni dans l'application ni dans la mesure. La conséquence est
+//  celle-ci : ce n'est pas au document de se rabattre sur autre chose, c'est à
+//  la recette de FAIRE LE GESTE qui manque — poser la colonne à l'écran, par
+//  la main de l'Einsatzleitung, puis documenter.
+//  ------------------------------------------------------------
+//
+//  CE QU'ELLE PROUVE, EN DEUX MOITIÉS QUI SE JOUENT SOUS DEUX HORLOGES.
+//
+//  ① LA MOITIÉ « CAMPAGNE » (horloge 2026-10-08T09:00:00+02:00) :
+//     (a) sur un Kasten d'un jour du cahier, l'Einsatzleitung pose
+//         « Abgerechnet als » = LE MÊME homme que « Gemeldet als ». Ce geste
+//         n'a AUCUN effet sur la paie : `personDerZelle` (einsatzsteuerung/
+//         logic.js) rend déjà cette personne quand la colonne est vide — c'est
+//         littéralement ce que dit son commentaire, « wie gemeldet : une
+//         colonne `abgerechnet` VIDE désigne la personne de `gemeldet` ». La
+//         Schicht entre donc dans le tableau du document sans qu'un seul euro
+//         change de main.
+//     (b) la documentation de CE jour porte cet homme dans la colonne
+//         « Abgerechnet als », à l'écran puis dans le PDF téléchargé.
+//   Le Kasten n'est pas choisi ici : il est LU au registre de la campagne
+//   (docs/AUTOPILOT/VT2609/BEWEIS-<jour>.jsonl, la ligne `rz-el-schicht` de
+//   M03 sur VT2609-B01), avec son titre, ses heures et le nom qu'elle a posé.
+//   Une recette qui écrirait « VT2609-B01 Frankfurt » en dur mentirait le jour
+//   où le monde change de nom.
+//
+//  ② LA MOITIÉ « ESSAI » (horloge 2026-10-13T09:00:00+02:00), HORS de la
+//   fenêtre du cahier (24.09 → 07.10) : un Kasten d'essai le 12.10.2026, avec
+//   gemeldet = un homme et abgerechnet = UN AUTRE. La documentation du 12.10
+//   doit alors NOMMER l'abgerechnet et NE NOMMER NULLE PART le gemeldet
+//   remplacé — hors la colonne « Wer » du journal, qui dit QUI A AGI et que la
+//   règle ne masque jamais (logic.js : « effacer l'acteur détruirait qui a fait
+//   quoi »). Le Kasten d'essai et sa ligne sont RETIRÉS à la fin : rien ne
+//   reste hors de la fenêtre de la campagne.
+//
+//  LAQUELLE SE JOUE ? L'HORLOGE DÉCIDE, PAS UN DRAPEAU. La recette lit le jour
+//  que la PAGE croit être (`new Date()` y est décalé par le lanceur,
+//  schirm.mjs#uhrQuelle) : à partir du 12.10 elle joue l'essai, avant elle joue
+//  la campagne. `JOSAN_V10_DOK_EL_TEIL=kampagne|essai` force la main quand on
+//  veut rejouer une moitié seule.
+//
+//  ------------------------------------------------------------
+//  CE QU'ELLE ÉCRIT DANS LE MONDE — dit en toutes lettres, parce qu'elle
+//  écrit vraiment.
+//   · La colonne « Abgerechnet als » d'UNE cellule d'un jour du cahier. Le
+//     geste passe par la porte du plan (`setP` → `zellenEntscheidung`), qui
+//     compare la PERSONNE d'avant et celle d'après : le même homme des deux
+//     côtés donne `entfernt = ""` (personne n'est retiré) et un `zugewiesen`
+//     qui vaut son propre identifiant. L'app journalise donc
+//     `schicht_zugewiesen` et prévient l'homme — c'est le témoin voulu par le
+//     Q01 (« la colonne qui décide de la paie n'avait ni notification ni
+//     Verlauf »), pas un effet de bord de la recette. La cellule n'est JAMAIS
+//     remise à vide ensuite : la vider serait un second acte, et le document
+//     de ce jour cesserait d'exister.
+//   · Un Kasten d'essai le 12.10, retiré à la fin (cascade `delB`, App.jsx
+//     l.4725) — hors de la fenêtre du cahier, donc hors de toute paie.
+//   · Le bouton PDF appelle `erstellen` (repository.js l.552), qui journalise
+//     « Dokumentation erstellt » dans le domaine `dokumentation` : la trace de
+//     l'acte, voulue par le module.
+//  ------------------------------------------------------------
+//
+//  CE QUI A ÉTÉ LU, JAMAIS DEVINÉ (commit 5f206781, relu le 11.09 au soir) :
 //   · DokumentationBereich.jsx : la ligne de règle est rendue sous condition
 //     `abteilungId === "einsatzleitung"` — d'où la mesure ① en deux temps
 //     (elle est là sous Einsatzleitung, elle disparaît sous Bestätigungen).
-//   · logic.js l.155 : `{ id:"einsatzleitung", label:"Einsatzleitung",
-//     ikone:"🧭", domaenen:["plan","planung","einsatzsteuerung"],
-//     profile:["einsatzleiter"] }` ; le profil voit aussi « ✅ Bestätigungen »
-//     et « 🏗 Durchführung » (ABTEILUNGEN l.157-161), l'Einsatzleitung en
-//     tête — c'est donc elle qui est choisie d'emblée.
 //   · logic.js#einsatzZeilen l.383 : n'entrent dans le tableau QUE les
-//     Schichten qui portent réellement un « ab » ; `nurGemeldet` nomme ceux
-//     qui, sur la période, ne paraissent QUE comme gemeldet ; `MASKE_TEXT`
-//     l.412 = « [nur gemeldet — nicht abgerechnet] ».
+//     Schichten qui portent réellement un « ab » ; `gm` est SUPPRIMÉ de la
+//     ligne (`delete rest.gm`) — ce que l'ordre exclut ne voyage pas avec le
+//     document ; `nurGemeldet` nomme ceux qui, sur la période, ne paraissent
+//     QUE comme gemeldet ; `MASKE_TEXT` l.412 = « [nur gemeldet — nicht
+//     abgerechnet] ».
 //   · logic.js#dokumentBauen l.507-512 : quand au moins un nom est masqué, la
 //     pièce porte le paragraphe « Anordnung vom 11.09.2026: … N Name(n) … sind
 //     im Verlauf durch „[nur gemeldet — nicht abgerechnet]“ ersetzt. » Ce
 //     paragraphe CONTIENT donc déjà le marqueur : une occurrence prouve que la
-//     règle est ÉNONCÉE, deux prouvent qu'un nom a vraiment été remplacé. La
-//     recette compte les deux et ne confond pas les deux.
-//   · logic.js#dokuDateiname l.238 et repository.js#einsatzleitung l.78 (le
-//     titre de section et l'avertissement « Erfasste Schichten im Zeitraum: N
-//     — davon ohne Eintrag in „Abgerechnet als“ … »).
+//     règle est ÉNONCÉE, deux prouvent qu'un nom a vraiment été remplacé. Il ne
+//     recopie JAMAIS les noms qu'il écarte — la recette le vérifie aussi.
+//   · repository.js#einsatzleitung l.78 : le collecteur relit TOUTES les
+//     semaines du plan et ne retient que les jours de la période — il ne
+//     dépend donc pas de l'horloge, seulement du champ « Datum » de l'écran.
+//   · App.jsx l.6280-6320, la table d'équipe d'un jour : `<th>Gemeldet als</th>`
+//     puis `<th>Abgerechnet als</th>` ; la cellule gemeldet est un
+//     `StabilesFeld list="k2-manames" className="k2-in cell"` (avec son
+//     `onBlur={nameEntgangen}`), la cellule abgerechnet un
+//     `<input list="k2-manames" className="k2-in cell" placeholder="wie gemeldet"
+//     onChange={setP(bi,pi,d,"abgerechnet",…)}>` — un input NU, sans blur.
+//     Les deux seuls `input.k2-in.cell` de la ligne sont ces deux-là, dans cet
+//     ordre (les colonnes 🏠 et 🚗 portent un `select` et une case à cocher
+//     sans classe) : la recette vise le SECOND, et vérifie son `list`.
+//   · App.jsx l.6344 : `button.btn-addp` « + Mitarbeiter », DANS `.k2-teamwrap`
+//     (celui du Material porte la même classe et vit dehors, l.6415).
+//   · App.jsx l.6340 : la croix d'une ligne d'équipe est `button.edp-del` et
+//     `delP` ne pose AUCUNE boîte (contrairement à `delMat`) : on ne cherche
+//     donc pas de confirmation après elle.
+//   · App.jsx l.5643 : la croix du Kasten est `button.k2-mini.danger` et
+//     `delB` passe par `frage()` — d'où `.frage-box button.btn-prim`, comme
+//     dans rz-el-css-pastille-und-side-nav.
 //   · DEUX TYPOGRAPHIES POUR UNE SEULE RÈGLE (constat, pas correctif) :
 //     l'écran ferme par un guillemet droit (`„Abgerechnet als"`), la pièce par
 //     un guillemet courbe (`„Abgerechnet als“`). Les comparaisons passent par
 //     `ohneAnfuehrung`.
 //
-//  LE JOUR SE CHERCHE, IL NE SE DEVINE PAS. Au relevé du monde du 11.09
-//  (WELT-VOLL-DUMP.json, les trois `plan:week:*` du cahier : 420 cellules,
-//  162 avec un « gemeldet », ZÉRO avec un « abgerechnet »), aucune Schicht ne
-//  portait encore de remplacement. La recette balaie donc les quatorze jours
-//  du cahier par l'APERÇU (qui compte les lignes de la section sans rien
-//  écrire) et retient le premier jour dont le tableau « Abgerechnet als »
-//  porte au moins une ligne ; à défaut, le jour le plus chargé en Vorgänge.
-//  Dans ce second cas, le nom abgerechnet ne peut pas être prouvé (il n'en
-//  existe aucun) et l'assertion devient SANS MESURE, nommée — jamais un vert
-//  fabriqué ; les deux autres moitiés de la preuve (le marqueur, et aucun nom
-//  de « seulement gemeldet » dans la pièce) restent, elles, mesurables.
-//  `JOSAN_V10_DOK_TAG=2026-10-01` impose un jour et saute le balayage.
-//
-//  CE QU'ELLE ÉCRIT DANS LE MONDE : rien du métier. Le bouton PDF appelle
-//  `erstellen` (repository.js l.552), qui journalise « Dokumentation erstellt »
-//  dans le domaine `dokumentation` — c'est la trace de l'acte, voulue par le
-//  module, et le seul effet de cette recette.
-//
-//  Se joue sous profil-vt2609-einsatzleiter, horloge APRÈS la fenêtre du cahier :
+//  Se joue sous profil-vt2609-einsatzleiter, DEUX FOIS :
 //    JOSAN_V10_UHR=2026-10-08T09:00:00+02:00 node scripts/v10/schirm/schirm.mjs
 //      --url <staging> --profil C:\Users\wilfr\JosanV10\profil-vt2609-einsatzleiter
 //      --filtre rz-dok-einsatzleiter
+//    JOSAN_V10_UHR=2026-10-13T09:00:00+02:00 node scripts/v10/schirm/schirm.mjs
+//      --url <staging> --profil C:\Users\wilfr\JosanV10\profil-vt2609-einsatzleiter
+//      --filtre rz-dok-einsatzleiter
 // ============================================================
+import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import {
   WORTE, anfangRolle, zumDokumentation, schirmLesen,
   abteilungWaehlen, zeitraumWaehlen, datumSetzen, inhaltAnzeigen,
   fangeDownload, ablage, pdfLesen, pdfItems, klick,
-  KAMPAGNE_TAGE, MA_NAMEN, DATENSATZ, dateinameFuer, enthaelt, ohneAnfuehrung, warten,
+  KAMPAGNE_TAGE, MA_NAMEN, NAME, dateinameFuer, enthaelt, ohneAnfuehrung,
+  warten, norm, schreibungenAbwarten, toastsHorchen, toastsHolen,
 } from "./_rz-dok-gemeinsam.mjs";
+import {
+  zumWochenplan, wocheSichern, tagIndex, kartenLesen, karteOeffnen,
+  kastenAnlegen, kastenLesen, kastenSchliessen, tagAbschnitt, feldSetzen,
+} from "./_rz-el-gemeinsam.mjs";
+import { bestaetigenBoite } from "./_vt2609-antraege-gemeinsam.mjs";
 
 const ROLLE = "Einsatzleitung";
-const TAG_VORGABE = process.env.JOSAN_V10_DOK_TAG || "";
-/** Combien de jours au plus sont ouverts en aperçu avant de trancher. Chaque
- *  aperçu relit TOUTES les semaines du plan : huit suffisent à traverser la
- *  phase de perturbation, et le lauf ne s'étire pas sur vingt minutes. */
-const MAX_TAGE = Number(process.env.JOSAN_V10_DOK_MAX_TAGE || 8);
 
-/** L'ordre du balayage : la phase « PERTURBER » du cahier d'abord (c'est là
- *  que le Drehbuch fait bouger les équipes — Tausch accepté, Ersatzplanung),
- *  le reste ensuite. Les bornes viennent de `DATENSATZ.phasen`, jamais d'une
- *  date écrite à la main. */
-function kandidatenOrdnen(tage) {
-  const phasen = (DATENSATZ && DATENSATZ.phasen) || [];
-  const stoerung = phasen.find((p) => /PERTURB/i.test(String(p && p.name))) || phasen[1] || null;
-  if (!stoerung) return [...tage];
-  const drin = tage.filter((t) => t >= stoerung.von && t <= stoerung.bis);
-  return [...drin, ...tage.filter((t) => !drin.includes(t))];
+/** Le jour d'essai — HORS de la fenêtre du cahier (24.09 → 07.10). */
+const PROBE_TAG = process.env.JOSAN_V10_DOK_EL_PROBETAG || "2026-10-12";
+/** Le titre du Kasten d'essai : reconnaissable dans le PDF, et impossible à
+ *  confondre avec un chantier du monde. */
+const PROBE_TITEL = process.env.JOSAN_V10_DOK_EL_PROBETITEL || "VT2609-PROBE-ABGERECHNET";
+const PROBE_ZEIT = "08:00-16:00";
+/** Le geste du cahier dont on reprend le Kasten (registre de la campagne). */
+const KAMPAGNE_MA = (process.env.JOSAN_V10_DOK_EL_MA || "m03").toLowerCase();
+const KAMPAGNE_BAUSTELLE = (process.env.JOSAN_V10_DOK_EL_BAUSTELLE || "B01").toUpperCase();
+/** Quelle moitié jouer — par défaut, l'horloge décide. */
+const TEIL_VORGABE = (process.env.JOSAN_V10_DOK_EL_TEIL || "").trim().toLowerCase();
+
+/** Le temps qu'on laisse à UNE écriture du plan pour partir : les 400 ms de
+ *  repos de `schreibFile` plus le voyage (même valeur que rz-el-schicht). */
+const SCHREIBEN_MS = 2100;
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const WURZEL = resolve(ICI, "..", "..", "..", "..");
+
+// ============================================================
+//  LE GESTE DU MONDE, LU AU REGISTRE DE LA CAMPAGNE.
+//
+//  `docs/AUTOPILOT/VT2609/BEWEIS-<jour>.jsonl` porte, ligne par ligne, ce que
+//  chaque recette a VU à l'écran ce jour-là. La ligne `rz-el-schicht` de M03
+//  sur VT2609-B01 donne le Kasten (titre, heures) et le nom exact que la
+//  campagne a posé dans « Gemeldet als ». C'est de là que tout vient : ni le
+//  titre du chantier ni le nom de l'homme ne sont écrits ici.
+// ============================================================
+function schichtAusBeweis(tag, maId, baustelle) {
+  const pfad = join(WURZEL, "docs", "AUTOPILOT", "VT2609", `BEWEIS-${tag}.jsonl`);
+  let roh = "";
+  try { roh = readFileSync(pfad, "utf8"); }
+  catch (e) { return { ok: false, grund: `registre « ${pfad} » illisible : ${String((e && e.message) || e).slice(0, 120)}` }; }
+  const treffer = [];
+  for (const zeile of roh.split(/\r?\n/)) {
+    if (!zeile.trim()) continue;
+    let j = null;
+    try { j = JSON.parse(zeile); } catch { continue; }
+    if (!j || j.rezept !== "rz-el-schicht") continue;
+    const ref = j.ref || {};
+    if (String(ref.maId || "").toLowerCase() !== maId) continue;
+    if (String(ref.baustelle || "").toUpperCase() !== baustelle) continue;
+    treffer.push(j);
+  }
+  //  On prend celui qui a RÉUSSI : une ligne BLOCKED décrit une Schicht qui
+  //  n'est jamais arrivée au plan.
+  const g = treffer.find((x) => x.statut === "PASS") || treffer[0];
+  if (!g) return { ok: false, grund: `aucune ligne rz-el-schicht pour ${maId}/${baustelle} dans BEWEIS-${tag}.jsonl` };
+  const k = (g.lu && g.lu.kasten) || {};
+  const z = (g.lu && g.lu.zeile) || {};
+  if (!k.titel || !k.uhrzeit || !z.gemeldet) {
+    return { ok: false, grund: `la ligne ${g.id} ne porte pas de Kasten lisible (titel/uhrzeit/gemeldet)`, geste: g.id };
+  }
+  return { ok: true, geste: g.id, statut: g.statut, tag, titel: k.titel, uhrzeit: k.uhrzeit,
+    gemeldet: z.gemeldet, funktion: z.funktion || "", kastenId: k.id || "" };
 }
 
-const zahlAus = (s) => { const m = /(-?\d+)/.exec(String(s || "")); return m ? Number(m[1]) : null; };
+// ============================================================
+//  LA TABLE D'ÉQUIPE D'UN JOUR — écrire, relire, retirer.
+//
+//  Tout passe par la SECTION DU JOUR (`.k2-day`, App.jsx l.5665) : un Kasten
+//  en rend une par jour allumé, et écrire « la première » écrirait le mauvais
+//  jour dès qu'un Kasten en porte deux. `table.k2-team:not(.k2-mat)` partout :
+//  la table du MATÉRIEL porte la même classe.
+// ============================================================
+/** Les deux cellules de nom d'une ligne, telles que le JSX les rend : le
+ *  PREMIER `input.k2-in.cell` est « Gemeldet als », le SECOND « Abgerechnet
+ *  als ». Les deux portent `list="k2-manames"` — on le vérifie plutôt que de
+ *  faire confiance à l'ordre tout seul. */
+const namensFelderLesen = (page, abschnitt, zi) => page.evaluate(({ abschnitt, zi }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+  const tr = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi];
+  if (!tr) return { ok: false, grund: `la ligne n° ${zi} manque à la table d'équipe` };
+  const felder = [...tr.querySelectorAll("input.k2-in.cell")].map((e) => ({
+    liste: e.getAttribute("list") || "", wert: e.value,
+    platzhalter: e.getAttribute("placeholder") || "",
+  }));
+  return { ok: true, anzahl: felder.length, felder };
+}, { abschnitt, zi });
 
+/** Pose une valeur dans la colonne de nom `spalte` (0 = gemeldet, 1 =
+ *  abgerechnet) de la ligne `zi`. L'input d'« Abgerechnet als » est NU : son
+ *  `onChange` appelle `setP` directement, il n'attend aucun blur. */
+const namensFeldSetzen = (page, abschnitt, zi, spalte, wert) => page.evaluate(({ abschnitt, zi, spalte, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+  const tr = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi];
+  if (!tr) return { ok: false, grund: `la ligne n° ${zi} manque à la table d'équipe` };
+  const felder = [...tr.querySelectorAll("input.k2-in.cell")];
+  const el = felder[spalte];
+  if (!el) return { ok: false, grund: `la colonne de nom n° ${spalte} manque (lu : ${felder.length} champ(s))` };
+  if ((el.getAttribute("list") || "") !== "k2-manames") {
+    return { ok: false, grund: `le champ visé n'est pas une cellule de nom (list = « ${el.getAttribute("list")} »)` };
+  }
+  el.scrollIntoView({ block: "center" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  if (el.blur) el.blur();
+  el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
+  return { ok: true, platzhalter: el.getAttribute("placeholder") || "" };
+}, { abschnitt, zi, spalte, wert });
+
+/** La fonction (le code) d'une ligne — `select.k2-in.cell`. */
+const funktionSetzen = (page, abschnitt, zi, wert) => page.evaluate(({ abschnitt, zi, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  const tr = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi] : null;
+  const s = tr ? tr.querySelector("select.k2-in.cell") : null;
+  if (!s) return { ok: false, grund: "le sélecteur de fonction manque à la ligne" };
+  const opt = [...s.options].find((o) => o.value === String(wert) || (o.text || "").trim() === String(wert));
+  if (!opt) return { ok: false, grund: `la fonction « ${wert} » n'est pas offerte`, angeboten: [...s.options].map((o) => o.value).filter(Boolean).slice(0, 20) };
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, opt.value);
+  s.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { abschnitt, zi, wert });
+
+/** Ajoute une ligne d'équipe au jour (« + Mitarbeiter », DANS `.k2-teamwrap`). */
+const zeileAnlegen = (page, abschnitt) => page.evaluate((abschnitt) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+  const tbl = tg.querySelector("table.k2-team:not(.k2-mat)");
+  const wrap = tbl ? tbl.closest(".k2-teamwrap") : null;
+  const b = (wrap || tg).querySelector("button.btn-addp");
+  if (!b || b.disabled || !b.getClientRects().length) {
+    return { ok: false, grund: "le bouton « + Mitarbeiter » n'est pas offert (droit d'écriture du plan ?)" };
+  }
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true };
+}, abschnitt);
+
+/** La croix d'une ligne d'équipe (`button.edp-del`). `delP` ne pose AUCUNE
+ *  boîte : le geste est immédiat. */
+const zeileLoeschen = (page, abschnitt, zi) => page.evaluate(({ abschnitt, zi }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  const tr = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi] : null;
+  const b = tr ? tr.querySelector("td.c button.edp-del") : null;
+  if (!b) return { ok: false, grund: "la croix « × » de la ligne est absente (lecture seule ?)" };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true };
+}, { abschnitt, zi });
+
+/** La croix du Kasten (`button.k2-mini.danger`) — `delB` passe par `frage()`. */
+const kastenLoeschen = (page) => page.evaluate(() => {
+  const b = document.querySelector("#k2-detail button.k2-mini.danger");
+  if (!b || b.disabled) return { ok: false, grund: "la croix du Kasten est absente ou déjà en travail" };
+  b.scrollIntoView({ block: "center" });
+  b.click();
+  return { ok: true };
+});
+
+// ============================================================
+//  LIRE LA PIÈCE
+// ============================================================
+const zahlAus = (s) => { const m = /(-?\d+)/.exec(String(s || "")); return m ? Number(m[1]) : null; };
 /** Les noms du monde qui paraissent dans une tranche d'items du PDF. */
 const namenIn = (items, von, bis) => {
   const txt = items.slice(Math.max(0, von), bis < 0 ? items.length : bis).join(" ");
   return MA_NAMEN.filter((n) => txt.includes(n));
 };
-
 /** L'index du premier item qui contient `mot` (guillemets normalisés). */
 const itemIndex = (items, mot) => items.findIndex((s) => enthaelt(s, mot));
+
+/** Le jour que la PAGE croit être (le lanceur décale `new Date()`). */
+const seitenTag = async (page) => {
+  try {
+    return await page.evaluate(() => {
+      const d = new Date();
+      const z = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+    });
+  } catch { return ""; }
+};
 
 export const probe = {
   nom: "rz-dok-einsatzleiter",
   braucht: "sitzung",
-  origine: "Wortlaut n°189 (11.09.2026) · preuves 3 et 4 : la règle « Abgerechnet als » à l'écran, puis dans le PDF",
+  origine: "Wortlaut n°189 (11.09.2026) · preuves 3 et 4, reprise du soir : la colonne « Abgerechnet als » posée à l'écran"
+    + " par l'Einsatzleitung, puis relue dans le PDF — décision de Wilfrid du 11.09 à 17 h 40, aucun repli sur « gemeldet »",
   joue: async (page, o) => {
     await page.setViewport({ width: 1280, height: 900 });
     const a = await anfangRolle(page, o, ROLLE);
     o.mesure("anfang", a);
     o.ok(a.ok, `session ${ROLLE}${a.ok ? "" : " — " + a.grund}`);
     if (!a.ok) return;
+    await toastsHorchen(page);
 
+    // ---------- quelle moitié ? l'horloge de la page décide ----------
+    const heute = await seitenTag(page);
+    const teil = TEIL_VORGABE === "kampagne" || TEIL_VORGABE === "essai"
+      ? TEIL_VORGABE
+      : (heute && heute >= PROBE_TAG ? "essai" : "kampagne");
+    o.mesure("horloge", { seite: heute, umgebung: (process.env.JOSAN_V10_UHR || "").trim(),
+      probe_tag: PROBE_TAG, teil, vorgabe: TEIL_VORGABE || null });
+
+    // ============================================================
+    //  ① LA RÈGLE SE LIT À L'ÉCRAN — AVANT TOUT GESTE, DANS LES DEUX MOITIÉS
+    // ============================================================
     const nav = await zumDokumentation(page, o);
     o.ok(nav.ok, `écran « ${WORTE.menuGruppe} › ${WORTE.menuEintrag} » atteint${nav.ok ? "" : " — " + nav.grund}`);
     if (!nav.ok) return;
@@ -123,7 +358,6 @@ export const probe = {
     o.ok(schirm.abteilungGewaehlt === WORTE.abtEinsatz,
       `l'Einsatzleitung est choisie d'emblée (lu : « ${schirm.abteilungGewaehlt} »)`);
 
-    // ---------- ① la règle se lit AVANT de produire la pièce ----------
     const regelDa = (schirm.hinweise || []).some((h) => enthaelt(h, WORTE.regelEinsatzSchirm));
     o.mesure("hinweise_einsatzleitung", schirm.hinweise);
     o.ok(regelDa,
@@ -144,110 +378,479 @@ export const probe = {
       o.ohneMessung(`« ${WORTE.abtBestaetigung} » n'est pas offerte à ce profil : l'exclusivité de la règle n'a pas pu être mesurée`);
     }
 
-    // ---------- ② le jour du monde : celui qui porte un « abgerechnet als » ----------
-    await zeitraumWaehlen(page, "Tag");
-    const kandidaten = TAG_VORGABE ? [TAG_VORGABE] : kandidatenOrdnen(KAMPAGNE_TAGE).slice(0, MAX_TAGE);
-    o.mesure("kandidaten", kandidaten);
-    const balayage = [];
-    let gewaehlt = null;
-    for (const tag of kandidaten) {
-      if (!(await datumSetzen(page, tag))) { balayage.push({ tag, fehler: "champ Datum introuvable" }); continue; }
-      const vor = await inhaltAnzeigen(page, { sekunden: 90 });
-      if (!vor.ok) { balayage.push({ tag, fehler: vor.grund }); continue; }
+    // ============================================================
+    //  LE CHEMIN DU PLAN, refait à chaque fois qu'on y revient.
+    // ============================================================
+    const zumPlan = async (tag) => {
+      const n = await zumWochenplan(page, o);
+      if (!n.ok) return { ok: false, grund: `l'entrée « Wochenplan » n'est pas atteignable : ${n.grund || n.aktiv}` };
+      await o.attendre(1200);
+      const w = await wocheSichern(page, o, tag);
+      if (!w.ok) return { ok: false, grund: `la semaine du ${tag} n'est ni affichée ni créable : ${w.wie}`, woche: w };
+      await o.attendre(800);
+      return { ok: true, woche: w };
+    };
+
+    /** Documente `tag` en période « Tag » : aperçu, nom de fichier, PDF lu.
+     *  Rend { ok, vorschau, zeilen, items, texte, lu, datei }. */
+    const dokumentieren = async (tag, marke) => {
+      const n = await zumDokumentation(page, o);
+      if (!n.ok) return { ok: false, grund: `retour à la Dokumentation impossible : ${n.grund}` };
+      await abteilungWaehlen(page, WORTE.abtEinsatz);
+      await zeitraumWaehlen(page, "Tag");
+      const gesetzt = await datumSetzen(page, tag);
+      if (!gesetzt) return { ok: false, grund: `le champ « ${WORTE.datum} » n'a pas pris le ${tag}` };
+      await warten(800);
+
+      const vor = await inhaltAnzeigen(page, { sekunden: 120 });
+      o.mesure(`${marke}_vorschau`, vor);
+      if (!vor.ok) return { ok: false, grund: `aucun aperçu pour le ${tag} : ${vor.grund}` };
       const v = vor.vorschau;
-      const sec = (v.abschnitte || []).find((s) => enthaelt(s.titel, WORTE.abschnittEinsatz))
-        || (v.abschnitte || [])[0] || null;
+      const sec = (v.abschnitte || []).find((s) => enthaelt(s.titel, WORTE.abschnittEinsatz)) || null;
       const zeilen = sec ? zahlAus(sec.chip) : null;
       const vorgaenge = zahlAus(((v.kopfChips || []).find((c) => enthaelt(c.text, WORTE.vorgaenge)) || {}).text);
-      balayage.push({ tag, abschnitt: sec && sec.titel, zeilen, vorgaenge, dauer_s: vor.dauer_s });
-      if (zeilen && zeilen > 0) { gewaehlt = { tag, zeilen, vorgaenge, wie: "une Schicht porte un « Abgerechnet als »" }; break; }
+
+      const kopf = await schirmLesen(page);
+      const erwarteterName = dateinameFuer("Einsatzleitung", "Tag", tag);
+      o.mesure(`${marke}_dateiname_am_schirm`, kopf && kopf.dateiname);
+      o.ok(!!kopf && kopf.dateiname === erwarteterName,
+        `l'écran annonce « ${erwarteterName} » (lu : « ${kopf && kopf.dateiname} »)`);
+
+      const ordner = ablage(`einsatzleiter-${marke}`);
+      const fang = await fangeDownload(page, o, {
+        ordner, mindestens: 1, sekunden: 180,
+        tun: () => klick(page, WORTE.pdf, { tag: "button" }),
+      });
+      o.mesure(`${marke}_download`, fang);
+      o.ok(fang.ok, `« 📄 ${WORTE.pdf} » dépose un fichier dans ${ordner}`
+        + `${fang.ok ? ` en ${fang.dauer_s}s` : " — " + fang.grund + " · toasts : " + JSON.stringify(fang.toasts)}`);
+      if (!fang.ok) return { ok: false, grund: fang.grund, vorschau: v, zeilen, vorgaenge };
+
+      const datei = fang.dateien[0];
+      o.ok(fang.dateien.length === 1, `un seul fichier est tombé (lu : ${JSON.stringify(fang.dateien.map((d) => d.name))})`);
+      o.ok(datei.name === erwarteterName,
+        `le fichier déposé porte le nom promis : « ${erwarteterName} » (lu : « ${datei.name} »)`);
+
+      const lu = await pdfLesen(`${ordner}/${datei.name}`);
+      o.mesure(`${marke}_pdf`, { groesse: lu.groesse, kopf: lu.kopf, seiten: lu.seitenZahl || 0, fehler: lu.fehler,
+        textAnfang: String(lu.text || "").slice(0, 400) });
+      o.ok(lu.kopf.slice(0, 4) === "%PDF", `le fichier est un vrai PDF (en-tête lu : « ${lu.kopf} », ${datei.groesse} octets)`);
+      if (lu.fehler) { o.ok(false, `le texte du PDF se lit (pdfjs) — ${lu.fehler}`); return { ok: false, grund: lu.fehler }; }
+
+      const items = pdfItems(lu).map((s) => String(s).replace(/\s+/g, " ").trim());
+      return { ok: true, vorschau: v, zeilen, vorgaenge, items, texte: ohneAnfuehrung(lu.text), lu, datei };
+    };
+
+    /** Les mesures communes à toute pièce de l'Einsatzleitung. */
+    const pieceLesen = (d, marke) => {
+      o.ok(enthaelt(d.texte, WORTE.abschnittEinsatz), `la pièce porte la section « ${WORTE.abschnittEinsatz} »`);
+      o.ok(enthaelt(d.texte, WORTE.spalteAbgerechnet), `la colonne « ${WORTE.spalteAbgerechnet} » est dans la pièce`);
+      o.ok(enthaelt(d.texte, WORTE.kpiVorgaenge), `la pièce porte le KPI « ${WORTE.kpiVorgaenge} »`);
+
+      const markeRe = new RegExp(WORTE.maske.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      const markeAnzahl = (String(d.lu.text).match(markeRe) || []).length;
+      const anordnungDa = enthaelt(d.texte, WORTE.anordnungAnfang);
+      o.mesure(`${marke}_maske`, { anzahl: markeAnzahl, anordnung_paragraph: anordnungDa });
+
+      const iSchichten = itemIndex(d.items, WORTE.abschnittEinsatz);
+      const iVerlauf = itemIndex(d.items, WORTE.abschnittVerlauf);
+      const namenSchichten = iSchichten >= 0 ? namenIn(d.items, iSchichten, iVerlauf >= 0 ? iVerlauf : -1) : [];
+      const namenVerlauf = iVerlauf >= 0 ? namenIn(d.items, iVerlauf, -1) : [];
+      const namenGesamt = MA_NAMEN.filter((n) => String(d.lu.text).includes(n));
+      o.mesure(`${marke}_namen`, { im_tableau: namenSchichten, im_verlauf: namenVerlauf,
+        im_ganzen_dokument: namenGesamt, index_schichten: iSchichten, index_verlauf: iVerlauf });
+      return { markeAnzahl, anordnungDa, namenSchichten, namenVerlauf, namenGesamt };
+    };
+
+    // ============================================================
+    //  ② MOITIÉ « CAMPAGNE » — poser la colonne, puis documenter le jour
+    // ============================================================
+    if (teil === "kampagne") {
+      const tag = process.env.JOSAN_V10_DOK_TAG || KAMPAGNE_TAGE[0];
+      const welt = schichtAusBeweis(tag, KAMPAGNE_MA, KAMPAGNE_BAUSTELLE);
+      o.mesure("welt_schicht", welt);
+      o.ok(welt.ok, `le registre de la campagne nomme la Schicht du geste`
+        + `${welt.ok ? ` (${welt.geste} · « ${welt.titel} » · ${welt.uhrzeit} · ${welt.gemeldet})` : " — " + welt.grund}`);
+      if (!welt.ok) return;
+
+      const dKampagne = tagIndex(tag);
+      const plan = await zumPlan(tag);
+      o.mesure("kampagne_plan", plan);
+      o.ok(plan.ok, `le Wochenplan de la semaine du ${tag} est ouvert${plan.ok ? ` (${plan.woche.wie})` : " — " + plan.grund}`);
+      if (!plan.ok) return;
+
+      const lage = await kartenLesen(page, dKampagne);
+      o.mesure("kampagne_karten", lage);
+      const karte = (lage.karten || []).find((c) => norm(c.titel) === norm(welt.titel) && norm(c.uhrzeit) === norm(welt.uhrzeit));
+      o.ok(!!karte, `la carte « ${welt.titel} » (${welt.uhrzeit}) est au plan du ${tag}`
+        + `${karte ? "" : ` — cartes lues : ${JSON.stringify((lage.karten || []).map((c) => c.titel + " · " + c.uhrzeit))}`}`);
+      if (!karte) return;
+
+      await kastenSchliessen(page).catch(() => false);
+      await o.attendre(400);
+      o.ok(await karteOeffnen(page, dKampagne, karte.i), `le Kasten « ${welt.titel} » s'ouvre`);
+      await o.attendre(1500);
+
+      const ab = await tagAbschnitt(page, dKampagne);
+      o.mesure("kampagne_abschnitt", ab);
+      o.ok(ab.ok, `la section du ${tag} est celle qu'on écrit${ab.ok ? ` (index ${ab.index} sur ${ab.abschnitte})` : " — " + ab.grund}`);
+      if (!ab.ok) return;
+
+      const vorher = await kastenLesen(page, ab.index);
+      o.mesure("kampagne_kasten_vorher", vorher);
+      const zi = (vorher.zeilen || []).findIndex((z) => norm(z.gemeldet) === norm(welt.gemeldet));
+      o.ok(zi >= 0, `la ligne de « ${welt.gemeldet} » est dans l'équipe du Kasten`
+        + `${zi >= 0 ? ` (rang ${zi})` : ` — lignes lues : ${JSON.stringify((vorher.zeilen || []).map((z) => z.gemeldet))}`}`);
+      if (zi < 0) return;
+
+      const felder = await namensFelderLesen(page, ab.index, zi);
+      o.mesure("kampagne_namensfelder", felder);
+      o.ok(!!felder.ok && felder.anzahl === 2
+        && (felder.felder || []).every((f) => f.liste === "k2-manames"),
+        "la ligne porte exactement DEUX cellules de nom, toutes deux branchées sur la liste « k2-manames »"
+        + ` (lu : ${JSON.stringify(felder.felder || felder.grund)}) — la seconde est « Abgerechnet als »`);
+
+      const schonDa = norm((vorher.zeilen[zi] || {}).abgerechnet) === norm(welt.gemeldet);
+      let gesetzt = { ok: true, schon_da: true };
+      if (!schonDa) {
+        await toastsHolen(page);
+        gesetzt = await namensFeldSetzen(page, ab.index, zi, 1, welt.gemeldet);
+        o.mesure("kampagne_abgerechnet_gesetzt", gesetzt);
+        o.ok(gesetzt.ok, `« ${WORTE.spalteAbgerechnet} » reçoit « ${welt.gemeldet} » — le MÊME homme que « Gemeldet als »`
+          + `${gesetzt.ok ? "" : " — " + gesetzt.grund}`);
+        if (!gesetzt.ok) return;
+        await o.attendre(SCHREIBEN_MS);
+      } else {
+        o.mesure("kampagne_abgerechnet_gesetzt", gesetzt);
+        o.ohneMessung(`la colonne « ${WORTE.spalteAbgerechnet} » de cette ligne portait DÉJÀ « ${welt.gemeldet} »`
+          + " (un lauf précédent l'a posée) : le geste n'est pas rejoué, la pose n'est donc pas mesurée ici —"
+          + " ce qui suit, la relecture après rechargement et la pièce, l'est.");
+      }
+      const posToasts = await toastsHolen(page);
+      o.mesure("kampagne_toasts_nach_pose", posToasts);
+      const refus = (posToasts || []).filter((t) => /⛔|abgeschlossen|kann nicht eingeplant/i.test(String(t.text || "")));
+      o.ok(refus.length === 0,
+        `aucune porte n'a refusé le geste (toasts lus : ${JSON.stringify((posToasts || []).map((t) => t.text))})`);
+
+      // LE VERDICT SE PREND APRÈS UN RECHARGEMENT : relire un champ qu'on
+      // vient de remplir ne prouve que React.
+      const ruhe = await schreibungenAbwarten(page, 120);
+      o.mesure("kampagne_schreibungen", ruhe);
+      o.ok(ruhe.ok, `les écritures du plan sont parties avant le rechargement (en vol : ${ruhe.inFlight}, ${ruhe.sekunden}s)`);
+      await page.reload({ waitUntil: "networkidle2" });
+      await o.attendre(3500);
+      await toastsHorchen(page);
+
+      const plan2 = await zumPlan(tag);
+      o.mesure("kampagne_plan_nach_reload", plan2);
+      if (!plan2.ok) { o.ok(false, `retour au plan après rechargement : ${plan2.grund}`); return; }
+      const lage2 = await kartenLesen(page, dKampagne);
+      const karte2 = (lage2.karten || []).find((c) => norm(c.titel) === norm(welt.titel) && norm(c.uhrzeit) === norm(welt.uhrzeit));
+      if (!karte2) { o.ok(false, `la carte « ${welt.titel} » n'est plus au plan après rechargement`); return; }
+      await karteOeffnen(page, dKampagne, karte2.i);
+      await o.attendre(1500);
+      const ab2 = await tagAbschnitt(page, dKampagne);
+      const nachher = ab2.ok ? await kastenLesen(page, ab2.index) : { zeilen: [] };
+      o.mesure("kampagne_kasten_nachher", nachher);
+      const zeile2 = (nachher.zeilen || []).find((z) => norm(z.gemeldet) === norm(welt.gemeldet));
+      o.ok(!!zeile2 && norm(zeile2.abgerechnet) === norm(welt.gemeldet),
+        `après rechargement, la cellule « ${WORTE.spalteAbgerechnet} » revient DU SERVEUR avec « ${welt.gemeldet} »`
+        + ` (lu : ${JSON.stringify(zeile2 || (nachher.zeilen || []).map((z) => z.gemeldet))})`);
+      await kastenSchliessen(page).catch(() => false);
+      await o.attendre(600);
+
+      // ---------- la pièce du jour ----------
+      const dok = await dokumentieren(tag, "kampagne");
+      if (!dok.ok) { o.ok(false, `la documentation du ${tag} n'a pas pu être produite : ${dok.grund}`); return; }
+      o.mesure("kampagne_tag", { tag, zeilen: dok.zeilen, vorgaenge: dok.vorgaenge });
+      o.ok((dok.zeilen || 0) > 0,
+        `l'aperçu du ${tag} porte au moins une ligne dans « ${WORTE.abschnittEinsatz} » (lu : ${dok.zeilen})`
+        + " — c'est la conséquence directe du geste : sans « Abgerechnet als », ce tableau reste vide (einsatzZeilen)");
+
+      const p = pieceLesen(dok, "kampagne");
+      o.ok(p.namenSchichten.includes(welt.gemeldet),
+        `le PDF du ${tag} NOMME « ${welt.gemeldet} » dans la colonne « ${WORTE.spalteAbgerechnet} » du tableau`
+        + ` (noms lus dans le tableau : ${JSON.stringify(p.namenSchichten)})`);
+      const verbotene = p.namenVerlauf.filter((n) => !p.namenSchichten.includes(n));
+      o.ok(verbotene.length === 0,
+        "aucun nom qui n'est pas « abgerechnet als » ne paraît dans le Verlauf de la pièce"
+        + ` (intrus : ${JSON.stringify(verbotene)} — la règle ne masque JAMAIS la colonne « Wer » de l'acteur :`
+        + " un intrus ici est soit un remplacé mal masqué, soit un Mitarbeiter qui a agi lui-même dans ce domaine)");
+      if (p.anordnungDa) {
+        o.ok(p.markeAnzahl >= 1,
+          `le marqueur « ${WORTE.maske} » est dans la pièce (occurrences : ${p.markeAnzahl} ; une seule = la règle est`
+          + " énoncée, deux et plus = un nom a vraiment été remplacé dans le Verlauf)");
+      } else {
+        o.ohneMessung("la pièce ne porte pas le paragraphe « Anordnung vom 11.09.2026 » : aucun nom n'était à masquer"
+          + " sur ce jour, le marqueur n'a donc rien à couvrir (logic.js l.507 : le paragraphe n'est écrit que si"
+          + " au moins un nom est seulement gemeldet).");
+      }
+      return;
     }
-    o.mesure("tagesbalayage", balayage);
-    if (!gewaehlt) {
-      const mitVorgaengen = balayage.filter((b) => b.vorgaenge != null)
-        .sort((x, y) => (y.vorgaenge || 0) - (x.vorgaenge || 0))[0];
-      if (!mitVorgaengen) { o.ok(false, `aucun des ${kandidaten.length} jours du cahier n'a rendu d'aperçu — la pièce ne peut pas être produite`); return; }
-      gewaehlt = { tag: mitVorgaengen.tag, zeilen: mitVorgaengen.zeilen || 0, vorgaenge: mitVorgaengen.vorgaenge,
-        wie: "aucune Schicht du cahier ne porte de « Abgerechnet als » : jour le plus chargé en Vorgänge" };
-    }
-    o.mesure("tag_gewaehlt", gewaehlt);
 
-    await datumSetzen(page, gewaehlt.tag);
-    await warten(600);
-    const kopf = await schirmLesen(page);
-    const erwarteterName = dateinameFuer("Einsatzleitung", "Tag", gewaehlt.tag);
-    o.mesure("dateiname_am_schirm", kopf && kopf.dateiname);
-    o.ok(!!kopf && kopf.dateiname === erwarteterName,
-      `l'écran annonce « ${erwarteterName} » (lu : « ${kopf && kopf.dateiname} »)`);
+    // ============================================================
+    //  ③ MOITIÉ « ESSAI » — gemeldet A, abgerechnet B, hors du cahier
+    // ============================================================
+    const d = tagIndex(PROBE_TAG);
+    const plan = await zumPlan(PROBE_TAG);
+    o.mesure("essai_plan", plan);
+    o.ok(plan.ok, `le Wochenplan de la semaine du ${PROBE_TAG} est ouvert${plan.ok ? ` (${plan.woche.wie})` : " — " + plan.grund}`);
+    if (!plan.ok) return;
+    o.ok(!KAMPAGNE_TAGE.includes(PROBE_TAG),
+      `le jour d'essai (${PROBE_TAG}) est HORS de la fenêtre du cahier (${KAMPAGNE_TAGE[0]} → ${KAMPAGNE_TAGE[KAMPAGNE_TAGE.length - 1]})`);
 
-    // ---------- le téléchargement, capturé par CDP ----------
-    const ordner = ablage("einsatzleiter");
-    const fang = await fangeDownload(page, o, {
-      ordner, mindestens: 1, sekunden: 150,
-      tun: () => klick(page, WORTE.pdf, { tag: "button" }),
-    });
-    o.mesure("download", fang);
-    o.ok(fang.ok, `« 📄 ${WORTE.pdf} » dépose un fichier dans ${ordner}`
-      + `${fang.ok ? ` en ${fang.dauer_s}s` : " — " + fang.grund + " · toasts : " + JSON.stringify(fang.toasts)}`);
-    if (!fang.ok) return;
+    //  LES DEUX HOMMES. Le premier ne sera QUE gemeldet — c'est celui que la
+    //  règle doit taire ; le second est l'abgerechnet, le seul qui compte.
+    //
+    //  Ils ne sont pas fixés d'avance : la porte du plan (`darfEingeplantWerden`)
+    //  peut refuser n'importe lequel un jour donné — congé accordé pendant la
+    //  campagne, formation, certificat périmé — et un essai bloqué par un
+    //  Urlaub ne prouve rien du sujet. La recette prend donc des CANDIDATS,
+    //  dans l'ordre, et garde le premier que la porte accepte. Elle écarte
+    //  d'abord les noms qui portent un caractère hors ASCII (« Yıldız »,
+    //  « Zieliński », « Şahin ») : la police du PDF les rend, mais un banc qui
+    //  compare des chaînes ne doit pas se battre avec une normalisation
+    //  Unicode pour prouver une règle de paie.
+    const alleNamen = Object.values(NAME || {}).filter(Boolean);
+    const nurAscii = alleNamen.filter((n) => /^[ -~]+$/.test(n));
+    const kandidaten = (nurAscii.length >= 2 ? nurAscii : alleNamen).slice().reverse();
+    o.mesure("essai_kandidaten", { alle: alleNamen.length, ascii: nurAscii.length, reihenfolge: kandidaten });
+    const gemeldetVorgabe = process.env.JOSAN_V10_DOK_EL_PROBE_GEMELDET || "";
+    const abgerechnetVorgabe = process.env.JOSAN_V10_DOK_EL_PROBE_ABGERECHNET || "";
+    const gemeldetListe = gemeldetVorgabe ? [gemeldetVorgabe] : kandidaten;
+    o.ok(kandidaten.length >= 2,
+      `le monde offre au moins deux noms lisibles pour l'essai (lu : ${kandidaten.length})`);
+    if (kandidaten.length < 2) return;
 
-    const datei = fang.dateien[0];
-    o.ok(fang.dateien.length === 1, `un seul fichier est tombé (lu : ${JSON.stringify(fang.dateien.map((d) => d.name))})`);
-    o.ok(datei.name === erwarteterName,
-      `le fichier déposé porte le nom promis : « ${erwarteterName} » (lu : « ${datei.name} »)`);
-
-    const lu = await pdfLesen(`${ordner}/${datei.name}`);
-    o.mesure("pdf", { groesse: lu.groesse, kopf: lu.kopf, seiten: lu.seitenZahl || 0, fehler: lu.fehler,
-      textAnfang: String(lu.text || "").slice(0, 400) });
-    o.ok(lu.kopf.slice(0, 4) === "%PDF", `le fichier est un vrai PDF (en-tête lu : « ${lu.kopf} », ${datei.groesse} octets)`);
-    if (lu.fehler) { o.ok(false, `le texte du PDF se lit (pdfjs) — ${lu.fehler}`); return; }
-
-    const items = pdfItems(lu).map((s) => String(s).replace(/\s+/g, " ").trim());
-    const texte = ohneAnfuehrung(lu.text);
-    o.ok(enthaelt(texte, WORTE.abschnittEinsatz),
-      `la pièce porte la section « ${WORTE.abschnittEinsatz} »`);
-    o.ok(enthaelt(texte, WORTE.spalteAbgerechnet),
-      `la colonne « ${WORTE.spalteAbgerechnet} » est dans la pièce`);
-    o.ok(enthaelt(texte, WORTE.kpiVorgaenge), `la pièce porte le KPI « ${WORTE.kpiVorgaenge} »`);
-
-    // ---- le marqueur : énoncé de la règle, et remplacement réel ----
-    const markeRe = new RegExp(WORTE.maske.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
-    const markeAnzahl = (String(lu.text).match(markeRe) || []).length;
-    const anordnungDa = enthaelt(texte, WORTE.anordnungAnfang);
-    o.mesure("maske", { anzahl: markeAnzahl, anordnung_paragraph: anordnungDa });
-    if (anordnungDa) {
-      o.ok(markeAnzahl >= 1,
-        `le marqueur « ${WORTE.maske} » est dans la pièce (occurrences : ${markeAnzahl} ; une seule = la règle est énoncée, deux et plus = un nom a vraiment été remplacé dans le Verlauf)`);
+    //  Le Kasten d'essai : repris s'il traîne d'un lauf précédent, créé sinon.
+    await kastenSchliessen(page).catch(() => false);
+    await o.attendre(400);
+    const lage = await kartenLesen(page, d);
+    o.mesure("essai_karten_vorher", lage);
+    const alt = (lage.karten || []).find((c) => norm(c.titel) === norm(PROBE_TITEL));
+    let angelegt = null;
+    if (alt) {
+      o.mesure("essai_kasten_wiederaufgenommen", alt);
+      o.ok(await karteOeffnen(page, d, alt.i), `le Kasten d'essai « ${PROBE_TITEL} » d'un lauf précédent est repris`);
     } else {
-      o.ohneMessung("la pièce ne porte pas le paragraphe « Anordnung vom 11.09.2026 » : aucun nom n'était à masquer"
-        + " sur ce jour, le marqueur n'a donc rien à couvrir (logic.js l.507 : le paragraphe n'est écrit que si"
-        + " au moins un nom est seulement gemeldet).");
+      angelegt = await kastenAnlegen(page, d);
+      o.mesure("essai_kasten_angelegt", angelegt);
+      o.ok(angelegt.ok, `un Kasten d'essai s'ouvre le ${PROBE_TAG}${angelegt.ok ? ` (${angelegt.wie})` : " — " + angelegt.grund}`);
+      if (!angelegt.ok) return;
+    }
+    await o.attendre(1600);
+
+    const ab = await tagAbschnitt(page, d);
+    o.mesure("essai_abschnitt", ab);
+    o.ok(ab.ok, `la section du ${PROBE_TAG} est celle qu'on écrit${ab.ok ? ` (index ${ab.index})` : " — " + ab.grund}`);
+    if (!ab.ok) return;
+
+    if (!alt) {
+      const name = await feldSetzen(page, "input.k2-name", PROBE_TITEL, { wurzel: "#k2-detail" });
+      const zeit = await page.evaluate(({ abschnitt, wert }) => {
+        const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+        const el = tg ? tg.querySelector("input.k2-in.t") : null;
+        if (!el) return false;
+        el.focus();
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+        if (el.blur) el.blur();
+        el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
+        return true;
+      }, { abschnitt: ab.index, wert: PROBE_ZEIT });
+      o.mesure("essai_kopf", { name, zeit });
+      o.ok(name === true && zeit === true, `le Kasten d'essai porte son nom « ${PROBE_TITEL} » et son heure ${PROBE_ZEIT}`);
+      await o.attendre(SCHREIBEN_MS);
     }
 
-    // ---- les noms : ceux du tableau, ceux du Verlauf ----
-    const iSchichten = itemIndex(items, WORTE.abschnittEinsatz);
-    const iVerlauf = itemIndex(items, WORTE.abschnittVerlauf);
-    const namenSchichten = iSchichten >= 0 ? namenIn(items, iSchichten, iVerlauf >= 0 ? iVerlauf : -1) : [];
-    const namenVerlauf = iVerlauf >= 0 ? namenIn(items, iVerlauf, -1) : [];
-    const namenGesamt = MA_NAMEN.filter((n) => String(lu.text).includes(n));
-    o.mesure("namen", { im_tableau: namenSchichten, im_verlauf: namenVerlauf, im_ganzen_dokument: namenGesamt,
-      index_schichten: iSchichten, index_verlauf: iVerlauf });
+    // ---------- la ligne : gemeldet A, abgerechnet B ----------
+    await toastsHolen(page);
+    const vorher = await kastenLesen(page, ab.index);
+    o.mesure("essai_kasten_vorher", vorher);
 
-    if (gewaehlt.zeilen > 0) {
-      o.ok(namenSchichten.length > 0,
-        `le nom « abgerechnet als » est dans le tableau des Schichten (lu : ${JSON.stringify(namenSchichten)})`);
+    //  La ligne d'un lauf précédent, s'il en reste une : on la reprend.
+    let zi = (vorher.zeilen || []).findIndex((z) => norm(z.gemeldet) && norm(z.abgerechnet)
+      && norm(z.gemeldet) !== norm(z.abgerechnet));
+    let gemeldetSoll = zi >= 0 ? (vorher.zeilen[zi] || {}).gemeldet : "";
+    let abgerechnetSoll = zi >= 0 ? (vorher.zeilen[zi] || {}).abgerechnet : "";
+    const versuche = [];
+
+    if (zi < 0) {
+      const neu = await zeileAnlegen(page, ab.index);
+      o.mesure("essai_zeile_angelegt", neu);
+      o.ok(neu.ok, `une ligne d'équipe s'ajoute au Kasten d'essai${neu.ok ? "" : " — " + neu.grund}`);
+      if (!neu.ok) return;
+      await o.attendre(900);
+      const zwischen = await kastenLesen(page, ab.index);
+      zi = (zwischen.zeilen || []).length - 1;
+      o.mesure("essai_funktion", await funktionSetzen(page, ab.index, zi, "100 SI"));
+
+      //  ① le GEMELDET : le premier candidat que la porte accepte. Le champ
+      //     est un `StabilesFeld` — au blur il rend la cellule à la vérité du
+      //     magasin, donc un nom refusé DISPARAÎT. C'est ce silence-là qu'on
+      //     lit, plus le toast de refus quand il y en a un.
+      for (const nom of gemeldetListe) {
+        await toastsHolen(page);
+        const g = await namensFeldSetzen(page, ab.index, zi, 0, nom);
+        await o.attendre(SCHREIBEN_MS);
+        const z = ((await kastenLesen(page, ab.index)).zeilen || [])[zi] || {};
+        const toasts = await toastsHolen(page);
+        const gehalten = norm(z.gemeldet) === norm(nom);
+        versuche.push({ spalte: "gemeldet", nom, gesetzt: g, gehalten,
+          toasts: (toasts || []).map((t) => t.text) });
+        if (gehalten) { gemeldetSoll = nom; break; }
+      }
+      o.mesure("essai_gemeldet_versuche", versuche.filter((v) => v.spalte === "gemeldet"));
+      o.ok(!!gemeldetSoll,
+        `« Gemeldet als » retient un homme (essais : ${JSON.stringify(versuche.map((v) => v.nom + " → " + (v.gehalten ? "tenu" : "refusé")))})`);
+      if (!gemeldetSoll) return;
+
+      //  ② l'ABGERECHNET : un AUTRE homme. Son champ est un input NU — React
+      //     ne le rend pas à la vérité du magasin si l'état ne change pas :
+      //     un refus laisserait le texte tapé dans le DOM. On lit donc le
+      //     TOAST de refus autant que la cellule, et le verdict définitif se
+      //     prend plus bas, après rechargement.
+      const abListe = abgerechnetVorgabe ? [abgerechnetVorgabe]
+        : kandidaten.filter((n) => norm(n) !== norm(gemeldetSoll));
+      for (const nom of abListe) {
+        await toastsHolen(page);
+        const b = await namensFeldSetzen(page, ab.index, zi, 1, nom);
+        await o.attendre(SCHREIBEN_MS);
+        const z = ((await kastenLesen(page, ab.index)).zeilen || [])[zi] || {};
+        const toasts = await toastsHolen(page);
+        const refus = (toasts || []).some((t) => /⛔|kann nicht eingeplant|abgeschlossen/i.test(String(t.text || "")));
+        versuche.push({ spalte: "abgerechnet", nom, gesetzt: b, gelesen: z.abgerechnet, refus,
+          toasts: (toasts || []).map((t) => t.text) });
+        if (!refus && norm(z.abgerechnet) === norm(nom)) { abgerechnetSoll = nom; break; }
+      }
+      o.mesure("essai_abgerechnet_versuche", versuche.filter((v) => v.spalte === "abgerechnet"));
+      o.ok(!!abgerechnetSoll,
+        `« ${WORTE.spalteAbgerechnet} » retient un AUTRE homme que le gemeldet`
+        + ` (essais : ${JSON.stringify(versuche.filter((v) => v.spalte === "abgerechnet").map((v) => v.nom + (v.refus ? " → refusé" : " → " + v.gelesen)))})`);
+      if (!abgerechnetSoll) return;
+    }
+    o.mesure("essai_personen", { gemeldet: gemeldetSoll, abgerechnet: abgerechnetSoll, wiederaufgenommen: !versuche.length });
+    o.ok(norm(gemeldetSoll) !== norm(abgerechnetSoll),
+      `les deux hommes de l'essai sont bien DEUX (gemeldet « ${gemeldetSoll} », abgerechnet « ${abgerechnetSoll} »)`);
+
+    // LE VERDICT APRÈS RECHARGEMENT : l'input d'« Abgerechnet als » est nu,
+    // le DOM garde ce qu'on y a tapé même quand la porte a dit non. Seule la
+    // valeur qui revient du serveur fait foi — et c'est elle que le collecteur
+    // du document relira.
+    const ruhe = await schreibungenAbwarten(page, 120);
+    o.mesure("essai_schreibungen", ruhe);
+    await page.reload({ waitUntil: "networkidle2" });
+    await o.attendre(3500);
+    await toastsHorchen(page);
+    const plan2 = await zumPlan(PROBE_TAG);
+    o.mesure("essai_plan_nach_reload", plan2);
+    if (!plan2.ok) { o.ok(false, `retour au plan après rechargement : ${plan2.grund}`); return; }
+    const lage2 = await kartenLesen(page, d);
+    const karte2 = (lage2.karten || []).find((c) => norm(c.titel) === norm(PROBE_TITEL));
+    if (!karte2) { o.ok(false, `le Kasten d'essai « ${PROBE_TITEL} » n'est plus au plan après rechargement`); return; }
+    await karteOeffnen(page, d, karte2.i);
+    await o.attendre(1500);
+    const ab2 = await tagAbschnitt(page, d);
+    const gelesen = ab2.ok ? await kastenLesen(page, ab2.index) : { zeilen: [] };
+    o.mesure("essai_kasten_nachher", gelesen);
+    const zeile = (gelesen.zeilen || []).find((z) => norm(z.abgerechnet) === norm(abgerechnetSoll)) || {};
+    o.ok(norm(zeile.gemeldet) === norm(gemeldetSoll) && norm(zeile.abgerechnet) === norm(abgerechnetSoll),
+      "après rechargement, la ligne d'essai revient DU SERVEUR avec DEUX noms différents"
+      + ` (lu : gemeldet « ${zeile.gemeldet} », abgerechnet « ${zeile.abgerechnet} »)`);
+    await kastenSchliessen(page).catch(() => false);
+    await o.attendre(600);
+
+    // ---------- la pièce du 12.10 ----------
+    const dok = await dokumentieren(PROBE_TAG, "essai");
+    let p = null;
+    if (!dok.ok) {
+      o.ok(false, `la documentation du ${PROBE_TAG} n'a pas pu être produite : ${dok.grund}`);
     } else {
-      o.ohneMessung("aucune Schicht du cahier ne porte de « Abgerechnet als » (relevé du monde du 11.09 : 420 cellules,"
-        + " 162 gemeldet, 0 abgerechnet) : le nom abgerechnet ne peut pas être prouvé ici. Ce qui SE prouve, juste"
-        + " en dessous : aucun nom de « seulement gemeldet » ne paraît dans la pièce.");
+      o.mesure("essai_tag", { tag: PROBE_TAG, zeilen: dok.zeilen, vorgaenge: dok.vorgaenge });
+      o.ok((dok.zeilen || 0) > 0,
+        `l'aperçu du ${PROBE_TAG} porte la ligne d'essai dans « ${WORTE.abschnittEinsatz} » (lu : ${dok.zeilen})`);
+      p = pieceLesen(dok, "essai");
+
+      o.ok(p.namenSchichten.includes(abgerechnetSoll),
+        `le PDF NOMME l'abgerechnet « ${abgerechnetSoll} » dans le tableau (noms lus : ${JSON.stringify(p.namenSchichten)})`);
+      o.ok(!p.namenSchichten.includes(gemeldetSoll),
+        `le tableau ne porte NULLE PART le gemeldet remplacé « ${gemeldetSoll} »`
+        + " — `einsatzZeilen` supprime le champ `gm` de la ligne avant de la projeter (« ce que l'ordre exclut ne"
+        + ` voyage pas avec le document ») ; noms lus dans le tableau : ${JSON.stringify(p.namenSchichten)}`);
+
+      //  Le journal : le gemeldet remplacé ne peut y paraître que dans la
+      //  colonne « Wer » — celle de l'ACTEUR, que la règle ne masque jamais.
+      //  Ici l'acteur est le compte de l'Einsatzleitung, donc il ne devrait
+      //  pas y être du tout.
+      const imVerlauf = p.namenVerlauf.includes(gemeldetSoll);
+      o.mesure("essai_verlauf", { vorgaenge: dok.vorgaenge, namen_im_verlauf: p.namenVerlauf,
+        gemeldeter_im_verlauf: imVerlauf });
+      if ((dok.vorgaenge || 0) === 0) {
+        o.ohneMessung(`le journal du ${PROBE_TAG} est vide (0 ${WORTE.vorgaenge}) : les actes de cette recette portent`
+          + " l'heure de l'horloge de test, qui est POSTÉRIEURE au jour documenté. Le masquage du Verlauf n'a donc rien"
+          + " eu à couvrir ici — ce qui SE prouve juste au-dessus, et qui est le sujet de l'ordre, c'est que le TABLEAU"
+          + " ne nomme que l'abgerechnet.");
+      } else {
+        o.ok(!imVerlauf,
+          `le journal de la pièce ne nomme pas le gemeldet remplacé « ${gemeldetSoll} » hors de la colonne « Wer »`
+          + ` (noms lus dans le Verlauf : ${JSON.stringify(p.namenVerlauf)} ; marqueur « ${WORTE.maske} » : ${p.markeAnzahl} fois)`);
+      }
+      o.ok(p.anordnungDa,
+        "la pièce porte le paragraphe « Anordnung vom 11.09.2026 … » : un homme n'est que gemeldet sur ce jour,"
+        + ` la règle le DIT au lieu de retrancher en silence (lu : ${p.anordnungDa})`);
+      o.ok(!enthaelt(dok.texte, gemeldetSoll),
+        `le nom du remplacé « ${gemeldetSoll} » n'apparaît NULLE PART dans la pièce entière`
+        + ` (noms du monde trouvés : ${JSON.stringify(p.namenGesamt)}) — et le paragraphe de la règle ne recopie pas`
+        + " non plus les noms qu'il écarte (logic.js l.512 : « on ne recopie surtout pas les noms qu'elle exclut »)");
     }
 
-    const verbotene = namenVerlauf.filter((n) => !namenSchichten.includes(n));
-    o.ok(verbotene.length === 0,
-      `aucun nom qui n'est pas « abgerechnet als » ne paraît dans le Verlauf de la pièce`
-      + ` (intrus : ${JSON.stringify(verbotene)} — la règle ne masque JAMAIS la colonne « Wer » de l'acteur, logic.js l.330 :`
-      + ` un intrus ici est soit un remplacé mal masqué, soit un Mitarbeiter qui a agi lui-même dans ce domaine)`);
-    const ausserhalb = namenGesamt.filter((n) => !namenSchichten.includes(n));
-    o.mesure("namen_ausserhalb_des_tableaus", ausserhalb);
+    // ---------- nettoyage : la ligne, puis le Kasten d'essai ----------
+    const plan3 = await zumPlan(PROBE_TAG);
+    o.mesure("essai_plan_zum_aufraeumen", plan3);
+    if (!plan3.ok) {
+      o.ok(false, `le plan n'est pas revenu pour le nettoyage : ${plan3.grund} — le Kasten d'essai « ${PROBE_TITEL} »`
+        + ` du ${PROBE_TAG} EST RESTÉ, il faut le retirer à la main`);
+      return;
+    }
+    const lage3 = await kartenLesen(page, d);
+    const karte3 = (lage3.karten || []).find((c) => norm(c.titel) === norm(PROBE_TITEL));
+    if (!karte3) {
+      o.mesure("essai_aufraeumen", { karte_weg: true });
+      o.ok(true, `plus aucune carte « ${PROBE_TITEL} » au plan du ${PROBE_TAG}`);
+      return;
+    }
+    await karteOeffnen(page, d, karte3.i);
+    await o.attendre(1500);
+    const ab3 = await tagAbschnitt(page, d);
+    await toastsHolen(page);
+    //  Toutes les lignes visibles du jour, la première d'abord : `delP` vide la
+    //  cellule puis dépile les lignes ENTIÈREMENT vides de la fin (jamais un
+    //  splice au milieu — les Bestätigungen sont clées par position). Une
+    //  boucle bornée suffit, et elle ne suppose pas qu'il n'y en avait qu'une.
+    const zeileWeg = [];
+    if (ab3.ok) {
+      for (let n = 0; n < 6; n += 1) {
+        const rest = await kastenLesen(page, ab3.index);
+        if (!(rest.zeilen || []).length) break;
+        zeileWeg.push({ n, vorher: (rest.zeilen || []).length, geste: await zeileLoeschen(page, ab3.index, 0) });
+        await o.attendre(SCHREIBEN_MS);
+      }
+    } else {
+      zeileWeg.push({ ok: false, grund: ab3.grund });
+    }
+    const kastenWeg = await kastenLoeschen(page);
+    await warten(700);
+    const bestaetigt = kastenWeg.ok ? await bestaetigenBoite(page) : false;
+    await o.attendre(2500);
+    const ruhe3 = await schreibungenAbwarten(page, 120);
+    const lage4 = await kartenLesen(page, d);
+    const bleibt = (lage4.karten || []).some((c) => norm(c.titel) === norm(PROBE_TITEL));
+    o.mesure("essai_aufraeumen", { zeileWeg, kastenWeg, bestaetigt, ruhe: ruhe3,
+      karten_danach: (lage4.karten || []).map((c) => c.titel), bleibt,
+      toasts: await toastsHolen(page) });
+    o.ok(!bleibt,
+      `la ligne d'essai et le Kasten d'essai sont retirés : rien ne reste hors de la fenêtre de la campagne`
+      + `${bleibt ? ` — « ${PROBE_TITEL} » est ENCORE au plan du ${PROBE_TAG}, à retirer à la main` : ""}`);
   },
 };

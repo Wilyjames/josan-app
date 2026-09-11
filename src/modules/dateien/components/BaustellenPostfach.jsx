@@ -60,6 +60,13 @@ import { offeneRueckgaben, normName as matNormName } from "../../material/logic.
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Fahrzeugpostfach : un seul comportement, un seul journal.
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
+// 11.09.2026, seconde reprise — LA DATE D'UNE PIÈCE NE S'INVENTE PAS ICI.
+// `datumVon` est la règle de la maison pour « le premier champ de date
+// renseigné d'un enregistrement » (dokumentation/logic.js) : ts, datum, am,
+// erstelltAm, createdAt, eingereichtAm, … Le module Dokumentation est déjà
+// dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
+// emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
+import { datumVon } from "../../dokumentation/logic.js";
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -83,6 +90,68 @@ function Sec({ ic, t, sub, chip, children }) {
     </section>);
 }
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+
+// ------------------------------------------------------------
+//  11.09.2026 · ORDRE DE WILFRID — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
+//
+//  Elles sont déjà toutes à l'écran, chacune dans son volet ; il manquait
+//  seulement la LISTE. Un Tankbeleg peut porter plusieurs pièces (`dateien`,
+//  n°51 : « un Beleg, plusieurs pièces, UN SEUL montant ») — chacune entre
+//  dans l'archive, et l'inventaire dit de quel Beleg elle vient.
+//
+//  ------------------------------------------------------------
+//  11.09.2026, SECONDE REPRISE — LA DATE DU TANKBELEG CHERCHAIT UN CHAMP QUI
+//  N'EXISTE PAS.
+//
+//  Première reprise (le matin même) : l'écran lisait `b.ts` sur la ligne
+//  rendue par `postfachKraftstoff` (dateien/logic.js l.244), qui ne rend pas
+//  de `ts` du tout — d'où « — » dans la colonne Datum de l'inventaire. Le
+//  correctif est allé chercher l'horodatage à SA source, le magasin du
+//  carburant (`fuelreq.belege`) — et il y a lu `x.ts`, c'est-à-dire le MÊME
+//  champ absent, un cran plus loin. Un Beleg porte `createdAt`
+//  (kraftstoff/repository.js : `belegEinreichen` l.616, `belegFreigeben`
+//  l.929, `tankbelegDirektAnlegen` l.722), jamais `ts` ; les `ts` de ce
+//  magasin appartiennent aux REVISIONS et aux Zuordnungen, pas à la pièce.
+//  Mesuré à l'écran le 11.09 à 17 h 36 (recette rz-dok-lnb-postfach, staging) :
+//  l'inventaire du Postfach VT2609-B01 Frankfurt affichait encore
+//  « … Tankbeleg — M03 Camille Perrin 300,00 € ».
+//
+//  La règle ne se réécrit pas ici : `datumVon` (dokumentation/logic.js) est
+//  déjà l'autorité de la maison pour « le premier champ de date renseigné
+//  d'un enregistrement », dans l'ordre ts · datum · am · erstelltAm ·
+//  createdAt · … · von. Elle couvre donc le Beleg d'une Anfrage (createdAt)
+//  comme celui déposé au Postfach (von), et le jour où une pièce gagnera un
+//  vrai `ts`, elle le prendra sans qu'on y revienne.
+//
+//  FONCTION PURE, HORS DU COMPOSANT : le dossier du chantier n'a pas de
+//  rendu mesurable en banc (react-query, sidecars, binaires). Sortie d'ici,
+//  la liste se prouve au banc sans navigateur — c'est ce qui manquait pour
+//  que le défaut ne revienne pas une troisième fois.
+// ------------------------------------------------------------
+// eslint-disable-next-line react-refresh/only-export-components -- le banc doit pouvoir appeler cette liste sans rendre l'écran du dossier (react-query, sidecars, binaires) ; c'est la condition pour que la colonne Datum se prouve hors navigateur.
+export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = null, fotos = [] } = {}) {
+  const out = [];
+  for (const t of ((ln && ln.tage) || [])) {
+    if (!t || !t.lnDatei) continue;
+    out.push({ dateiId: t.lnDatei, datei: t.lnName || `LN-${isoDay(t.dd) || t.d}.pdf`,
+      art: tt("Leistungsnachweis"), datum: t.dd ? isoDay(t.dd) : null,
+      wer: t.lnHerkunft || "", notiz: [t.anr ? "ANR " + t.anr : "", t.uhrzeit].filter(Boolean).join(" · ") });
+  }
+  // Le Beleg entier, pas un seul de ses champs : `datumVon` choisit lui-même
+  // lequel de ses horodatages fait foi.
+  const belegVon = new Map(((fuelreq && fuelreq.belege) || [])
+    .filter((x) => x && x.id).map((x) => [x.id, x]));
+  for (const b of ((kraftstoff && kraftstoff.belege) || []))
+    for (const [i, id] of ((b && b.dateien) || []).entries())
+      out.push({ dateiId: id, datei: "", art: tt("Tankbeleg"),
+        datum: datumVon(belegVon.get(b.belegId)) || null,
+        wer: b.maName || "", notiz: [eur(b.belegBetrag), b.note, (b.dateien || []).length > 1
+          ? `${tt("Teil")} ${i + 1}/${b.dateien.length}` : ""].filter(Boolean).join(" · ") });
+  for (const f of (fotos || []))
+    if (f) out.push({ dateiId: f.fileId, datei: f.name || "Foto.jpg", art: tt("Baustellen-Foto"),
+      datum: f.ts || null, wer: f.wer || "", notiz: f.note || "" });
+  return out;
+}
 
 // Vignette d'une photo — charge le binaire à la demande (data-URL).
 function FotoThumb({ fileId, name, note, onOpen }) {
@@ -389,7 +458,13 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                   </option>
                 ))}
               </select>
-              <button className="btn-dark sm" disabled={busy || !nr} onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
+              {/* S38 (11.09.2026) — rattacher une facture, c'est de l'ARGENT
+                  posé sur un chantier : le bouton dit ce qui manque, et la
+                  phrase reprend celle que le sélecteur affiche déjà. */}
+              <button className="btn-dark sm" disabled={busy || !nr}
+                title={!nr ? tt("Zuerst eine Rechnungs-Nr. wählen") : ""}
+                onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
+              {!nr && <span className="fns">🚫 {tt("Zuerst eine Rechnungs-Nr. wählen")}</span>}
             </>
           ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Registre importieren (Finanzen).")}</span>}
         </div>
@@ -536,45 +611,9 @@ export default function BaustellenPostfach(props) {
   // dossier, plus bas) : sans mémo propre, elle changeait d'identité à chaque
   // rendu et refaisait le calcul pour rien.
   const kFotos = useMemo(() => (kasten && (fotos || {})[kasten.key]) || [], [kasten, fotos]);
-  // ------------------------------------------------------------
-  //  11.09.2026 · ORDRE DE WILFRID — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
-  //
-  //  Elles sont déjà toutes à l'écran, chacune dans son volet ; il manquait
-  //  seulement la LISTE. Un Tankbeleg peut porter plusieurs pièces (`dateien`,
-  //  n°51 : « un Beleg, plusieurs pièces, UN SEUL montant ») — chacune entre
-  //  dans l'archive, et l'inventaire dit de quel Beleg elle vient.
-  // ------------------------------------------------------------
-  const postfachStuecke = useMemo(() => {
-    const out = [];
-    for (const t of ((ln && ln.tage) || [])) {
-      if (!t.lnDatei) continue;
-      out.push({ dateiId: t.lnDatei, datei: t.lnName || `LN-${isoDay(t.dd) || t.d}.pdf`,
-        art: tt("Leistungsnachweis"), datum: t.dd ? isoDay(t.dd) : null,
-        wer: t.lnHerkunft || "", notiz: [t.anr ? "ANR " + t.anr : "", t.uhrzeit].filter(Boolean).join(" · ") });
-    }
-    // 11.09.2026, REPRISE — LA DATE DU TANKBELEG NE VENAIT DE NULLE PART.
-    // `postfachKraftstoff` (dateien/logic.js l.244) ne rend PAS `ts` : elle
-    // rend `belegId`, `dateiId`, `dateien`, `belegBetrag`, `maName`, `note`,
-    // `fahrt`, `herkunft`. Lire `b.ts` donnait donc `undefined` sur CHAQUE
-    // Tankbeleg, et l'inventaire du dossier affichait « — » dans sa colonne
-    // Datum sans que rien ne le signale : les lignes LN, elles, portaient une
-    // date, si bien que la colonne n'était jamais « vide sur toute la liste »
-    // et échappait à l'avertissement de `tabelleAus`. C'est le garde-fou qui
-    // cache le manque, en plus petit. L'horodatage est repris à SA source, le
-    // magasin du carburant que cet écran tient déjà (`fuelreq`).
-    const belegTs = new Map(((fuelreq && fuelreq.belege) || [])
-      .filter((x) => x && x.id).map((x) => [x.id, x.ts || null]));
-    for (const b of ((kraftstoff && kraftstoff.belege) || []))
-      for (const [i, id] of (b.dateien || []).entries())
-        out.push({ dateiId: id, datei: "", art: tt("Tankbeleg"),
-          datum: belegTs.get(b.belegId) || null,
-          wer: b.maName || "", notiz: [eur(b.belegBetrag), b.note, (b.dateien || []).length > 1
-            ? `${tt("Teil")} ${i + 1}/${b.dateien.length}` : ""].filter(Boolean).join(" · ") });
-    for (const f of kFotos)
-      out.push({ dateiId: f.fileId, datei: f.name || "Foto.jpg", art: tt("Baustellen-Foto"),
-        datum: f.ts || null, wer: f.wer || "", notiz: f.note || "" });
-    return out;
-  }, [ln, kraftstoff, kFotos, fuelreq]);
+  const postfachStuecke = useMemo(
+    () => postfachStueckeBauen({ ln, kraftstoff, fuelreq, fotos: kFotos }),
+    [ln, kraftstoff, kFotos, fuelreq]);
   const anschlaege = useMemo(() =>
     alleAnschlaege(anschlaegeQ.data).filter((a) => istGueltig(a)).slice(0, 5),
     [anschlaegeQ.data]);
@@ -1148,6 +1187,9 @@ export default function BaustellenPostfach(props) {
                         <button className="btn-dark sm"
                           data-testid={"foto-umzug-ok-" + f.id}
                           disabled={!umzugFoto.ziel}
+                          /* S38 — le sélecteur peut n'avoir aucune Baustelle
+                             où poser la photo : le bouton le dit. */
+                          title={umzugFoto.ziel ? "" : tt("Zuerst ein Ziel wählen")}
                           onClick={() => moveFoto(f, umzugFoto.ziel)}>{tt("Verschieben")}</button>
                         <button className="linkbtn" onClick={() => setUmzugFoto(null)}>{tt("Abbrechen")}</button>
                       </div>)}

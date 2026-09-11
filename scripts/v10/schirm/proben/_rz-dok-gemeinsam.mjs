@@ -93,12 +93,26 @@
 //     central à la main (noms + méthode), pour ne jamais rendre « archive
 //     illisible » là où la maison, elle, a su écrire.
 //
-//  AUCUNE RECETTE DE CE JEU N'ÉCRIT DANS LE MONDE, sauf les deux gestes que le
-//  pupitre a nommés : l'envoi d'une documentation (une cloche chez la chefin) et
-//  le retrait puis la remise du droit (rz-dok-recht, nettoyage mesuré). La
-//  recette de langue pose et repose le sélecteur de langue de la barre latérale,
-//  qui écrit `app:ui` : c'est la SEULE porte que l'écran offre, elle est rendue
-//  à sa valeur d'avant, et le fait est dit dans l'en-tête de cette recette.
+//  CE QUE CE JEU DE RECETTES ÉCRIT DANS LE MONDE — la liste complète, tenue à
+//  jour, parce qu'une recette qui écrit sans le dire est un défaut de plus.
+//   · rz-dok-lohn-senden : l'envoi d'une documentation (une cloche chez la
+//     chefin) ;
+//   · rz-dok-recht : le retrait puis la remise du droit (nettoyage mesuré) ;
+//   · rz-dok-sprache : le sélecteur de langue de la barre latérale, qui écrit
+//     `app:ui` — la SEULE porte que l'écran offre, rendue à sa valeur d'avant ;
+//   · rz-dok-einsatzleiter (reprise du 11.09 au soir) : la colonne
+//     « Abgerechnet als » d'UNE cellule d'un jour du cahier — le MÊME homme que
+//     « Gemeldet als », donc aucun effet sur la paie (`personDerZelle` rendait
+//     déjà cette personne) — et, sous l'horloge d'essai, un Kasten le 12.10
+//     qu'elle retire elle-même. Sans ce geste, le tableau « Schichten je Tag »
+//     reste VIDE et la preuve n'existe pas : la campagne n'a rempli cette
+//     colonne nulle part (420 cellules du plan, 162 gemeldet, 0 abgerechnet) ;
+//   · rz-dok-fuhrpark-postfach (même reprise) : un PNG d'un pixel déposé au
+//     Fahrzeugpostfach du premier véhicule, qui Y RESTE — le retirer
+//     demanderait une porte de destruction irréversible.
+//  Toutes les autres ne font que lire, choisir et télécharger. Les trois actes
+//  du module (créer, envoyer, emporter un Postfach) laissent chacun leur ligne
+//  au Verlauf : c'est la trace voulue par le module, pas un effet de bord.
 // ============================================================
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -566,13 +580,35 @@ export async function pdfLesen(pfad) {
  *  par item, ligne après ligne). */
 export const pdfItems = (lu) => (lu && lu.seiten ? lu.seiten.flat() : []);
 
-/** L'item qui SUIT chaque occurrence exacte de `wort` — la cellule d'à côté.
- *  Sert à lire la colonne « Datum » des lignes « Tankbeleg » du verzeichnis. */
-export function itemsNach(lu, wort) {
+/** La cellule qui SUIT chaque occurrence exacte de `wort` — la colonne d'à
+ *  côté. Sert à lire la « Datum » des lignes « Tankbeleg » du verzeichnis.
+ *
+ *  11.09.2026, 17 h 36 (premier lauf) — CE LECTEUR SAUTAIT UNE CASE ET
+ *  ACCUSAIT LA BONNE PORTE POUR LA MAUVAISE RAISON. Entre deux cellules,
+ *  jsPDF-autotable émet un item de SÉPARATION qui ne contient qu'une espace
+ *  (relevé sur l'inventaire de VT2609-B01 : « Tankbeleg », « », « — »,
+ *  « M03 Camille Perrin »). Prendre `items[i + 1]` rendait donc cette espace,
+ *  et le rapport disait « dates lues : [""] » là où la pièce portait « — ».
+ *  Le défaut de l'app était réel, mais la mesure ne le nommait pas : on ne
+ *  pouvait pas distinguer « la colonne est vide » de « je lis la mauvaise
+ *  colonne ». Les items blancs sont donc écartés, et la mesure garde les
+ *  quelques cellules qui suivent — de quoi relire la ligne entière au rapport
+ *  au lieu de croire un seul mot.
+ *
+ *  Rend `{ index, danach, zellen }` : `danach` est la PREMIÈRE cellule non
+ *  blanche après `wort`, `zellen` les quatre suivantes (la ligne d'inventaire
+ *  porte encore « Hinterlegt von » et « Bemerkung » après la Datum). */
+export function itemsNach(lu, wort, { zellen = 4 } = {}) {
   const items = pdfItems(lu).map((s) => String(s).replace(/\s+/g, " ").trim());
   const out = [];
   for (let i = 0; i < items.length; i += 1) {
-    if (items[i] === wort) out.push({ index: i, danach: items[i + 1] == null ? null : items[i + 1] });
+    if (items[i] !== wort) continue;
+    const folge = [];
+    for (let j = i + 1; j < items.length && folge.length < zellen; j += 1) {
+      if (items[j] === "") continue;           // l'espace de séparation, pas une cellule
+      folge.push(items[j]);
+    }
+    out.push({ index: i, danach: folge.length ? folge[0] : null, zellen: folge });
   }
   return out;
 }

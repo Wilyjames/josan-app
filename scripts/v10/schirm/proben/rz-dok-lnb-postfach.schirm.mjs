@@ -7,15 +7,32 @@
 //  et dont l'inventaire porte une DATE sur chaque ligne « Tankbeleg » — pas
 //  un « — ».
 //
-//  POURQUOI CETTE DERNIÈRE MESURE EXISTE (lu dans le code, BaustellenPostfach.jsx
-//  l.555-572) : `postfachKraftstoff` (dateien/logic.js l.244) ne rend PAS de
-//  `ts`. L'écran lisait `b.ts` — `undefined` sur CHAQUE Tankbeleg — et
-//  l'inventaire affichait « — » dans sa colonne Datum sans que rien ne le
-//  signale, parce que les lignes LN, elles, portaient une date : la colonne
-//  n'était donc jamais « vide sur toute la liste » et échappait à
-//  l'avertissement de `tabelleAus` (logic.js l.300). C'est le garde-fou qui
-//  cache le manque, en plus petit. L'horodatage vient désormais de sa source
-//  (`fuelreq.belege[].ts`). La recette relit exactement cela, DANS le PDF.
+//  POURQUOI CETTE DERNIÈRE MESURE EXISTE (lu dans le code, BaustellenPostfach.jsx) :
+//  `postfachKraftstoff` (dateien/logic.js l.244) ne rend PAS de `ts`. L'écran
+//  lisait `b.ts` — `undefined` sur CHAQUE Tankbeleg — et l'inventaire affichait
+//  « — » dans sa colonne Datum sans que rien ne le signale, parce que les
+//  lignes LN, elles, portaient une date : la colonne n'était donc jamais
+//  « vide sur toute la liste » et échappait à l'avertissement de `tabelleAus`
+//  (logic.js l.300). C'est le garde-fou qui cache le manque, en plus petit.
+//
+//  LE LAUF DU 11.09 À 17 h 36 A RENDU ROUGE, ET IL AVAIT RAISON DEUX FOIS.
+//   ① L'APP. Le correctif du matin est allé chercher l'horodatage à SA source,
+//     le magasin du carburant — et il y a lu `x.ts`, c'est-à-dire le MÊME champ
+//     absent, un cran plus loin : un Beleg porte `createdAt` (kraftstoff/
+//     repository.js : `belegEinreichen`, `belegFreigeben`,
+//     `tankbelegDirektAnlegen`), jamais `ts` ; les `ts` de ce magasin
+//     appartiennent aux révisions et aux Zuordnungen. La date vient désormais
+//     de `datumVon` (dokumentation/logic.js), la règle de la maison pour « le
+//     premier champ de date renseigné d'un enregistrement » — ts · datum · am ·
+//     erstelltAm · createdAt · … · von. Un banc le verrouille sans navigateur :
+//     src/modules/dateien/__tests__/agenten-11-09-tankbeleg-datum-im-postfach.test.js.
+//   ② L'INSTRUMENT. `itemsNach` prenait l'item qui suit « Tankbeleg » ; entre
+//     deux cellules, jsPDF-autotable émet un item de séparation qui ne contient
+//     qu'une espace. Le rapport disait donc « dates lues : [""] » là où la pièce
+//     portait « — » : le défaut était réel, la mesure ne le NOMMAIT pas. Les
+//     items blancs sont écartés, et la recette relève maintenant les quatre
+//     cellules qui suivent l'Art — de quoi relire la ligne entière.
+//  La recette relit exactement cela, DANS le PDF.
 //
 //  CE QUI A ÉTÉ LU, JAMAIS DEVINÉ (commit 5f206781) :
 //   · App.jsx l.1967 : groupe « PLANUNG », entrée « Baustellen-Postfach »
@@ -204,8 +221,16 @@ export const probe = {
     }
     const ohneDatum = tankzeilen.filter((z) => !z.danach || !DATUM_RE.test(String(z.danach).trim()));
     o.mesure("tankbeleg_ohne_datum", ohneDatum);
+    // Le « — » de `tabelleAus` est le mot de la cellule VIDE : le nommer à part
+    // sépare « la date manque » de « je ne lis pas la bonne colonne ».
+    const nurStrich = ohneDatum.filter((z) => String(z.danach || "").trim() === "—").length;
     o.ok(ohneDatum.length === 0,
       `la colonne Datum est renseignée sur les ${tankzeilen.length} ligne(s) « ${WORTE.tankbeleg} » de l'inventaire`
-      + ` (dates lues : ${JSON.stringify(tankzeilen.map((z) => z.danach))} ; un « — » ici serait le défaut du 11.09 revenu)`);
+      + ` (dates lues : ${JSON.stringify(tankzeilen.map((z) => z.danach))}`
+      + ` ; lignes entières : ${JSON.stringify(tankzeilen.map((z) => z.zellen))}`
+      + (nurStrich
+        ? ` ; ${nurStrich} cellule(s) à « — » : c'est le mot de la cellule VIDE (tabelleAus), donc la date du Beleg n'est pas arrivée jusqu'à la pièce — le défaut du 11.09 revenu`
+        : "")
+      + ")");
   },
 };

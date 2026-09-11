@@ -325,8 +325,47 @@ describe("⑥ les deux Postfächer, leur bouton, leur archive", () => {
 
   it("la date d'un Tankbeleg vient de sa source (le défaut du 11.09 ne doit pas revenir)", () => {
     expect(porte(BAUSTELLE, WORTE.tankbeleg)).toBe(true);
-    expect(BAUSTELLE).toContain("const belegTs = new Map(((fuelreq && fuelreq.belege) || [])");
-    expect(BAUSTELLE).toContain("datum: belegTs.get(b.belegId) || null");
+    //  11.09.2026 au soir — LE MÊME DÉFAUT, DEUX FOIS. Le correctif du matin
+    //  lisait `x.ts` sur le Beleg du magasin : un Beleg porte `createdAt`
+    //  (kraftstoff/repository.js), jamais `ts`. La date vient désormais de
+    //  `datumVon`, la règle de la maison. Ce banc-ci ne prouve que le TEXTE ;
+    //  la fonction, elle, se joue pour de vrai dans
+    //  src/modules/dateien/__tests__/agenten-11-09-tankbeleg-datum-im-postfach.test.js.
+    expect(BAUSTELLE).toContain("import { datumVon } from \"../../dokumentation/logic.js\"");
+    expect(BAUSTELLE).toContain("const belegVon = new Map(((fuelreq && fuelreq.belege) || [])");
+    expect(BAUSTELLE).toContain("datum: datumVon(belegVon.get(b.belegId)) || null");
+  });
+
+  it("aucun Beleg du magasin du carburant ne porte de `ts` — le champ que deux correctifs ont cru lire", () => {
+    //  Les trois portes qui écrivent un Beleg. Si l'une d'elles gagnait un
+    //  jour un vrai `ts`, `datumVon` le prendrait de toute façon en premier —
+    //  mais on saurait ICI que la forme a bougé.
+    const KRAFTSTOFF = src("../modules/kraftstoff/repository.js");
+    for (const porte_ of ["async belegEinreichen(", "async annehmen(", "async tankbelegDirektAnlegen("]) {
+      expect(KRAFTSTOFF, `la porte ${porte_} existe toujours`).toContain(porte_);
+    }
+    //  Les deux formes sous lesquelles un Beleg naît : celle d'une Anfrage
+    //  (`annehmen`, statut « fehlt ») et celle d'un dépôt (« eingereicht »).
+    //  Les deux datent par `createdAt`.
+    expect(KRAFTSTOFF).toContain("status: \"eingereicht\", createdAt: jetzt");
+    expect(KRAFTSTOFF).toContain("status: \"fehlt\", erinnerungsStufe: 1, createdAt: jetzt");
+    //  Et la ligne que l'écran reçoit (`postfachKraftstoff`) ne porte aucune
+    //  date du tout : c'est elle qui a piégé le premier correctif.
+    const DATEIEN = src("../modules/dateien/logic.js");
+    const bloc = DATEIEN.slice(DATEIEN.indexOf("export function postfachKraftstoff"),
+      DATEIEN.indexOf("export function postfachMaterial"));
+    expect(bloc).toContain("belegId: b.id");
+    expect(bloc).not.toMatch(/\bts:\s/);
+    expect(bloc).not.toMatch(/\bdatum:\s/);
+  });
+
+  it("la recette lnb lit la CELLULE d'à côté, pas l'espace de séparation de jsPDF", () => {
+    //  11.09.2026, 17 h 36 : entre deux cellules, jsPDF-autotable émet un item
+    //  qui ne contient qu'une espace ; `items[i + 1]` rendait donc « » là où la
+    //  pièce portait « — ». Le défaut de l'app était réel, la mesure ne le
+    //  nommait pas.
+    expect(REZEPTE.gemeinsam).toContain("if (items[j] === \"\") continue;");
+    expect(REZEPTE.lnb).toContain("itemsNach(lu, WORTE.tankbeleg)");
   });
 
   it("l'archive commence par PK et peut sortir de deux moteurs — la recette lit les deux", () => {
@@ -347,6 +386,26 @@ describe("⑥ les deux Postfächer, leur bouton, leur archive", () => {
     expect(porte(FUHRPARK, WORTE.dokumentE)).toBe(true);
     expect(porte(FUHRPARK, WORTE.fahrzeugpostfachTitel)).toBe(true);
     expect(FUHRPARK).toContain("fp-postfach-liste");
+  });
+
+  it("« Postfach öffnen » est un LeseKnopf, pas un <button> — et la recette le sait", () => {
+    //  11.09.2026, premier lauf : la recette lisait `knopf: false` sur les huit
+    //  véhicules parce qu'elle cherchait un `<button>`. n°406 : ouvrir une
+    //  LECTURE ne se garde pas comme une écriture, la porte est donc un
+    //  `<span role="button">` que `<fieldset disabled>` ne peut pas éteindre.
+    expect(FUHRPARK).toContain("<LeseKnopf className=\"btn-prim fp-einst-btn no-print\"");
+    expect(FUHRPARK).toContain("role=\"button\"");
+    expect(REZEPTE.fuhrpark).toContain("button, [role=button]");
+  });
+
+  it("la recette fuhrpark dépose un témoin avant de mesurer, et dit qu'il reste", () => {
+    //  Un Postfach vide n'offre rien à télécharger : le premier lauf rendait
+    //  SANS MESURE. La recette sème donc la pièce qui manque, par la porte de
+    //  l'écran, et vérifie qu'elle ressort NOMMÉE de l'archive.
+    expect(FUHRPARK).toContain("<input ref={fileRef} type=\"file\"");
+    expect(REZEPTE.fuhrpark).toContain("vt2609-fuhrpark-temoin.png");
+    expect(REZEPTE.fuhrpark).toContain("uploadFile(pfadTemoin)");
+    expect(REZEPTE.fuhrpark).toContain("temoin_hinterlassen");
   });
 });
 
@@ -527,5 +586,80 @@ describe("⑪ chaque recette est de la forme du contrat (REZEPTE §4)", () => {
       const eigene = texte.match(/o\.ok\([^)]*"[A-ZÄÖÜ][a-zäöüß]+ [a-zäöüß]+ [a-zäöüß]+"/g) || [];
       expect(eigene.length, "un libellé allemand écrit en dur hors de WORTE").toBeLessThanOrEqual(0);
     }
+  });
+});
+
+// ============================================================
+//  ⑫ LE GESTE QUE LA RECETTE EINSATZLEITER FAIT MAINTENANT
+//
+//  11.09.2026 au soir — reprise. Le premier lauf n'avait pas d'aperçu parce
+//  que la campagne n'a JAMAIS rempli « Abgerechnet als » (420 cellules du
+//  plan, 162 gemeldet, 0 abgerechnet) et que le tableau du document ne liste
+//  que les Schichten qui la portent. DÉCISION DE WILFRID (17 h 40, deux fois) :
+//  « la personne effective se lit sur la colonne abgerechnet als », aucun repli
+//  sur « gemeldet ». La recette POSE donc la colonne à l'écran avant de
+//  documenter. Ce banc verrouille les quatre sélecteurs de ce geste, et la
+//  règle du document qui le rend nécessaire.
+// ============================================================
+describe("⑫ la colonne « Abgerechnet als », son geste et sa règle", () => {
+  const EL = REZEPTE.einsatzleiter;
+
+  it("le tableau du document ne liste QUE les Schichten qui portent un « ab », et il jette le « gm »", () => {
+    expect(REGEL).toContain("const mit = alle.filter((e) => clean(e.ab));");
+    //  « Ce que l'ordre exclut ne voyage pas avec le document » : le gemeldet
+    //  est retiré de la ligne AVANT la projection — c'est ce qui rend vraie
+    //  l'assertion « le PDF ne nomme nulle part le remplacé ».
+    expect(REGEL).toContain("delete rest.gm;");
+    expect(REGEL).toContain("name: clean(e.ab)");
+  });
+
+  it("le paragraphe de la règle ne recopie jamais les noms qu'il écarte", () => {
+    expect(REGEL).toContain("Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden");
+    expect(REGEL).not.toContain("namen.join(");
+  });
+
+  it("la table d'équipe rend DEUX cellules de nom, dans l'ordre gemeldet puis abgerechnet", () => {
+    expect(APP).toContain("<th>{tt(\"Gemeldet als\")}</th><th>{tt(\"Abgerechnet als\")}</th>");
+    //  La cellule d'« Abgerechnet als » : un input NU (pas un StabilesFeld),
+    //  branché sur la même liste que le gemeldet, sans onBlur — son onChange
+    //  appelle `setP` directement.
+    expect(APP).toContain("<td><input list=\"k2-manames\" className=\"k2-in cell\" value={pd.abgerechnet||\"\"}");
+    expect(APP).toContain("onChange={e=>setP(bi,pi,d,\"abgerechnet\",e.target.value)}");
+    expect(EL).toContain("input.k2-in.cell");
+    expect(EL).toContain("k2-manames");
+  });
+
+  it("poser le MÊME homme dans les deux colonnes ne retire personne (aucun effet sur la paie)", () => {
+    //  `zellenEntscheidung` compare la PERSONNE d'avant et celle d'après, lue
+    //  par `personDerZelle` : une colonne `abgerechnet` vide désigne déjà le
+    //  gemeldet. Même personne des deux côtés ⇒ `entfernt` reste vide.
+    const EINSATZ = src("../modules/einsatzsteuerung/logic.js");
+    expect(EINSATZ).toContain("if (clean(vorher.name) && andere) { entfernt = clean(vorher.name);");
+    expect(EINSATZ).toContain("const wenDesFeldes = (z) => (f === \"abgerechnet\"");
+  });
+
+  it("les trois portes du nettoyage de l'essai sont celles du code", () => {
+    //  La croix d'une LIGNE ne pose aucune boîte (`delP`) ; celle du KASTEN si
+    //  (`delB` → `frage()`). Confondre les deux laisserait un Kasten d'essai
+    //  au plan, hors de la fenêtre du cahier.
+    expect(APP).toContain("<button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>");
+    expect(APP).toContain("<button className=\"k2-mini danger\"");
+    expect(APP).toContain("onClick={()=>delB(bi)}");
+    expect(EL).toContain("button.edp-del");
+    expect(EL).toContain("#k2-detail button.k2-mini.danger");
+    expect(EL).toContain("bestaetigenBoite");
+  });
+
+  it("le Kasten du geste est LU au registre de la campagne, jamais écrit en dur", () => {
+    expect(EL).toContain("BEWEIS-${tag}.jsonl");
+    expect(EL).toContain("j.rezept !== \"rz-el-schicht\"");
+    //  Le nom du chantier a le droit d'être CITÉ dans l'en-tête (il explique
+    //  d'où vient le Kasten) ; il n'a pas le droit d'être du CODE. On enlève
+    //  donc les commentaires avant de regarder.
+    const ohneKommentare = EL.replace(/^\s*\/\/.*$/gm, "");
+    expect(ohneKommentare).not.toContain("VT2609-B01 Frankfurt");
+    expect(ohneKommentare).not.toContain("Camille");
+    //  Le jour d'essai, lui, est HORS de la fenêtre du cahier.
+    expect(KAMPAGNE_TAGE).not.toContain("2026-10-12");
   });
 });
