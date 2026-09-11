@@ -567,6 +567,18 @@ export const probe = {
           const nom = maName(p.maId);
           const zeile = zeilen.find((z) => norm(z.gemeldet) === norm(nom)) || null;
           const fehler = [...kastenFehler];
+          // 11.09.2026 — LAUF 2, jours 8 et 9 (M06, B02) : le Kasten rouvert ne portait
+          // aucune ligne à son nom, et la recette rendait FAIL. Or le monde le VEUT :
+          // son document (dokumente.ablaufend, typIndex 0) expire le 30.09, « nicht
+          // planbar » à partir du 01.10 (chaîne C2, Klärung AH), et la Verwaltung doit
+          // le renouveler (geste libre du 30.09). Le refus de l'app est alors le fait
+          // attendu : BLOCKED qui nomme le préalable, jamais un FAIL contre l'app.
+          const abgelaufen = ((DATENSATZ.dokumente || {}).ablaufend || []).find((a) => a.maId === p.maId && String(a.ablaufAm || "") < String(g.tag || ""));
+          if (!zeile && abgelaufen) {
+            gesteErgebnis(o, g, "BLOCKED", { ...gemeinsam, zeile, dokument_abgelaufen: abgelaufen },
+              `l'app refuse ${nom} : son document (type ${abgelaufen.typIndex}) est expiré depuis le ${abgelaufen.ablaufAm} — refus attendu par le monde ; préalable : renouvellement du document par la Verwaltung (geste libre)`);
+            continue;
+          }
           if (!zeile) fehler.push(`le Kasten rouvert ne porte aucune ligne au nom de « ${nom} »`);
           else if (norm(zeile.funktion) !== norm(p.code)) fehler.push(`fonction lue « ${zeile.funktion} » au lieu de « ${p.code} »`);
           gesteErgebnis(o, g, fehler.length ? "FAIL" : "PASS", { ...gemeinsam, zeile }, fehler.join(" ; "));
