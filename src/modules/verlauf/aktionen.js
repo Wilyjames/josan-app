@@ -732,6 +732,8 @@ export const AKTION_LABEL = {
   dokumenttyp_wiederhergestellt: "Dokumenttyp wiederhergestellt",
   // « Ich komme » n'est plus terminal : la reprise porte son motif.
   empfang_zurueckgezogen: "Zusage zur Fahrgemeinschaft zurückgezogen",
+  // 11.09.2026 · VT2609 : le refus d'un passager (« Kann nicht mitfahren ») a sa porte et son mot.
+  mitfahrt_abgesagt: "Mitfahrt abgesagt — Fahrgemeinschaft zu überarbeiten",
   fahrt_wiederhergestellt: "Fahrt wiederhergestellt",
   fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen",
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
