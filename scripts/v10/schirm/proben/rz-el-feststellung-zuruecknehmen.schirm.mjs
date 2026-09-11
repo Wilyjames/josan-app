@@ -73,7 +73,7 @@ async function confirmer(page, motif) {
       const boite = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector("[role=dialog] .modal.frage-box");
       if (!boite) return { da: false };
       // Un motif obligatoire vit dans un champ de la boîte : on le remplit.
-      const champ = boite.querySelector("input[type=text], textarea");
+      const champ = boite.querySelector(".frage-voll, input.inp, textarea.inp, input:not([type]), textarea");
       if (champ && !champ.value) {
         const proto = champ.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
         Object.getOwnPropertyDescriptor(proto, "value").set.call(champ, motif);

@@ -29,7 +29,12 @@ catch (e) { console.error("rapport illisible :", String(e).slice(0, 200)); proce
 
 let total = 0, verts = 0;
 const ecarts = [];
-for (const s of j.sondes || []) {
+// 11.09.2026 — LA SONDE DE L HORLOGE N EST PAS UN JUGE. `vt2609-uhr` prouve
+// que l horloge de test tient ; elle n a rien a dire sur l argent du monde, et
+// elle rend rouge des que le jugement tourne au temps reel, ce qui est le cas
+// normal. Elle sort du lot de jugement, elle se joue a part.
+const JUGES = (j.sondes || []).filter((s) => s.nom !== "vt2609-uhr");
+for (const s of JUGES) {
   const a = s.assertions || [];
   total += a.length; verts += a.filter((x) => x.ok).length;
   console.log(`${(s.verdict === "VERT" ? "vert " : "ROUGE")} ${String(s.nom).padEnd(34)} ${a.filter((x) => x.ok).length}/${a.length}`);
