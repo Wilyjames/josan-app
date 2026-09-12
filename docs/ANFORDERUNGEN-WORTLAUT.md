@@ -4601,3 +4601,34 @@ ouvertes, après ré-explication.)
    Mitarbeiter arrivent, se lisent et se répondent.
    L'ARCHIVAGE. Une conversation ancienne s'archive et se retrouve ; elle se
    rouvre d'elle-même quand quelqu'un y réécrit.]
+
+« corrige » (12.09.2026, Wilfrid, CEO, après le rapport des deux erreurs de console mesurées en production sur le build CGclL3Mh)
+
+[→ (204) LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été
+   vus par aucun banc : ce sont des erreurs de console relevées à l'écran, en
+   production, par la recette rz-fixed-im-rahmen.
+
+   ① LA POLICE INTER N'AVAIT JAMAIS CHARGÉ. index.html demandait la police à
+   fonts.googleapis.com, et notre propre politique de sécurité
+   (public/_headers : `style-src 'self' 'unsafe-inline'`, `font-src 'self'
+   data:`) refuse ce domaine. Le refus est silencieux : toute la maison
+   retombait sur les polices du système. UN BANC GARDAIT L'ÉTAT CASSÉ —
+   design.schrift-einheitlich.test.js exigeait la chaîne « fonts.googleapis.com »
+   dans index.html, donc il était vert pendant que la police était absente.
+   Remède : servir Inter depuis notre propre domaine (public/fonts/inter.css et
+   ses woff2), ce qui ne demande aucune permission ; et le banc exige désormais
+   ce chemin-là.
+
+   ② L'APERÇU D'UNE PIÈCE DEMANDAIT AU RÉSEAU CE QU'IL AVAIT EN MAIN.
+   DateiVorschau faisait `fetch` sur une data-URL, que le navigateur traite
+   comme une requête réseau ; `connect-src` ne permet pas `data:`. Quand le
+   refus tombait, l'écran restait sur « PDF wird geladen … » et la pièce reçue
+   dans la cloche ne s'ouvrait pas. Le même clic réussissait ailleurs, parce
+   qu'une page servie par le cache du Service Worker ne porte pas l'en-tête :
+   défaut intermittent, donc le pire à diagnostiquer. La data-URL se décode
+   maintenant sur place, en octets (`dataUrlZuBlob`), sans réseau et sans
+   permission à ouvrir. Banc n°441, qui garde aussi l'ingrédient : tant que
+   `connect-src` interdit `data:`, remettre un `fetch` ramène le défaut.
+
+   LA LEÇON, ÉCRITE POUR LA SUITE : une erreur de console est une MESURE. Les
+   deux défauts vivaient derrière une suite entièrement verte.]
