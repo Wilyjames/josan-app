@@ -1,3 +1,6 @@
+// Wortlaut n°203 : le salarié écrit à un service, le service lui répond, et
+// les anciennes conversations s'archivent. Seuls les services qui ont un lien
+// direct avec les salariés s'écrivent avec eux (CHAT_ABTEILUNGEN).
 // ============================================================
 //  Module chat — logique PURE (PLAN-V2 §2.8, §7-P6 ; Wortlaut §4).
 //

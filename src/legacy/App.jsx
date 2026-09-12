@@ -3037,6 +3037,8 @@ function Dispo(props){
       </nav>
       <div className="side-foot">
         {/* ============================================================
+            Wortlaut n°205 — LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI
+            ENCOMBRE.
             12.09.2026, ordre de Wilfrid : « tu peux aussi mieux formater le
             pied de la nav ; l'émoticône pour monter ou baisser la police peut
             être mieux, et même le pied de la nav peut encore être plus
@@ -3082,7 +3084,7 @@ function Dispo(props){
             ligne de la liste s'écrit dans sa propre fonte. On voit la police
             avant de la prendre. */}
         {/* ============================================================
-            12.09.2026 — LE CHOIX PERSONNEL, ET LE RETOUR AU STANDARD.
+            Wortlaut n°206 et n°207 — LE CHOIX PERSONNEL, ET LE RETOUR AU STANDARD.
             « Chacun doit etre libre de selectionner la fonte ou la taille pour
             sa propre session ; ca ne serait valable que pour sa propre
             session. » Ce choix-ci ne part donc PAS dans le magasin partage :

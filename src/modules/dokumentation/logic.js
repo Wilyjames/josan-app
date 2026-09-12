@@ -1,3 +1,7 @@
+// Wortlaut n°200 : le n°189 est relu sur décision de Wilfrid, et le livre
+// porte TOUTE l'activité de la période, matériel compris — la personne
+// effective se lit sur « Abgerechnet als » avec repli sur « Gemeldet als »,
+// au lieu d'écarter en silence tout ce que la colonne ne nomme pas.
 // ============================================================
 //  DOKUMENTATION — l'assemblage, pur (aucune I/O, aucun React).
 //

@@ -2,19 +2,24 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-11 18:16.
+Compile le 2026-09-12 08:05.
 
 ## Le compte
 
-180 entrees marquees dans le Wortlaut, dont 5 aux numeros
+197 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 175 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 0 n'en portent AUCUNE : la
+autres, 186 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 6 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
 
-(aucune)
+192 : DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le
+193 : LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le
+194 : LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à
+198 : TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de
+199 : LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant
+204 : LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -169,7 +174,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 140 | LE DÉFAUT DE CE TRAVAIL-CI, TROUVÉ AU NAVIGATEUR. | METHODE-v10 | 0 | — |
 | 141 | BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS. | OEIL | 0 | — |
 | 142 | UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD. | OEIL | 0 | — |
-| 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | R1 | 8 | — |
+| 143 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU | R1 | 9 | — |
 | 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | R4 | 2 | — |
 | 152 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE | R1 | 6 | — |
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | R4 | 1 | — |
@@ -208,5 +213,22 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 186 | LE MOTEUR NE BLOQUE PLUS : IL TRANCHE, ET LES TESTS CONTINUENT. | METHODE-v10 | 1 | — |
 | 187 | LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS. | METHODE-v10 | 1 | — |
 | 188 | UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT. | METHODE-v10 | 1 | — |
-| 189 | LA DOCUMENTATION D'UNE ABTEILUNG. | — | 6 | — |
+| 189 | LA DOCUMENTATION D'UNE ABTEILUNG. | — | 7 | — |
 | 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | — | 1 | — |
+| 191 | LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Wilfrid, le | — | 3 | — |
+| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | — | 0 | — |
+| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | — | 0 | — |
+| 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à | — | 0 | — |
+| 195 | LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette | — | 12 | — |
+| 196 | LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — | — | 1 | — |
+| 197 | LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS | — | 3 | — |
+| 198 | TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de | — | 0 | — |
+| 199 | LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant | — | 0 | — |
+| 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | — | 1 | — |
+| 201 | LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les | — | 1 | — |
+| 202 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de | — | 1 | — |
+| 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | — | 1 | — |
+| 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | — | 0 | — |
+| 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | — | 1 | — |
+| 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | — | 1 | — |
+| 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | — | 1 | — |

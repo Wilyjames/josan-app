@@ -1,3 +1,6 @@
+// Wortlaut n°202 : « on doit pouvoir agrandir et baisser la taille à volonté
+// de la police, et changer également la police d'écriture, à volonté ».
+// Neuf crans, vingt-quatre familles, toutes prises sur la machine.
 // ============================================================
 //  LA TYPOGRAPHIE, RÉGLABLE PAR CELUI QUI LIT.
 //
@@ -126,7 +129,7 @@ export function schriftAnwenden(wurzel, u) {
 }
 
 // ============================================================
-//  12.09.2026 — L'AFFICHAGE APPARTIENT À L'APPAREIL, PAS À L'ENTREPRISE.
+//  Wortlaut n°207 — L'AFFICHAGE APPARTIENT À L'APPAREIL, PAS À L'ENTREPRISE.
 //
 //  ORDRE DE WILFRID : « la sélection de la taille ou de la fonte ne doit agir
 //  que sur la session locale et pas influencer tout le monde qui se connecte…
