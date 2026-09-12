@@ -200,7 +200,28 @@ Deno.serve(async (req) => {
           const b = w.blocks[bi];
           const titel1 = (b.titles || []).find(Boolean) || "";
           const bstName = titel1 || b.addr || `Baustelle ${tag} #${bi + 1}`;
-          const bstKey = "bst:" + (slug(b.addr || titel1) || `woche-${tag}-b${bi}`);
+          // 12.09.2026 — UN CHANTIER EST SON NOM, PAS SON ADRESSE.
+          //  Cette ligne prenait l'adresse d'abord et le titre ensuite. Or
+          //  l'adresse est un champ FACULTATIF du Kasten : le même chantier
+          //  planifié sur deux semaines, une fois avec son adresse et une fois
+          //  sans, produisait DEUX identités. Mesuré le même jour dans la
+          //  reprise du plan, qui portait la même faute : cinq lignes pour
+          //  quatre chantiers, et trente-trois tables qui pointent vers elles
+          //  sans savoir laquelle est la bonne.
+          //  TOUTE LA MAISON IDENTIFIE UN CHANTIER PAR SON NOM, et depuis
+          //  toujours : la cascade de suppression purge par nom, le
+          //  justificatif de prestation le porte par nom, la documentation le
+          //  nomme. Une adresse change, un chantier ferroviaire se déplace le
+          //  long de la voie, et deux chantiers différents partagent la même
+          //  gare. L'adresse DÉCRIT le chantier, elle ne l'IDENTIFIE pas.
+          //  ET SANS CETTE CORRECTION, CE REMPLISSAGE ÉCHOUERAIT NET : la base
+          //  porte depuis le 12.09 un index unique sur le nom des chantiers
+          //  vivants. Une clef bâtie sur l'adresse ne retrouverait pas la ligne
+          //  existante, tenterait d'en insérer une seconde du même nom, et se
+          //  ferait refuser — arrêtant la phase 1 tout entière.
+          //  Le serveur fait le même calcul, sous le nom
+          //  `public.baustelle_schluessel(titel, adresse)`.
+          const bstKey = "bst:" + (slug(titel1 || b.addr) || `woche-${tag}-b${bi}`);
           for (let d = 0; d < 7; d++) {
             const D = (b.days || [])[d] || {};
             const titel = (b.titles || [])[d] || "";
