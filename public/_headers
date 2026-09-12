@@ -27,32 +27,27 @@
 #     coordonnees), OSRM (trajets). Tout le reste est refuse.
 #   . frame-ancestors 'none' : personne n encadre cette application.
 #
-#  LES DEUX HOTES CDN, ET POURQUOI ILS SONT ENCORE LA. `tesseract.js` ne
-#  s empaquette pas : au moment ou un Mitarbeiter photographie un Tankbeleg,
-#  la bibliotheque fabrique un worker qui fait `importScripts` vers
-#  cdn.jsdelivr.net, puis va chercher son moteur WebAssembly et le dictionnaire
-#  allemand sur tessdata.projectnaptha.com. Mesure : la chaine
-#  « https://cdn.jsdelivr.net/npm/tesseract.js@v${r}/dist/worker.min.js » est
-#  dans le bundle livre.
+#  AUCUN CDN TIERS, ET C EST MESURE. `tesseract.js` allait chercher son worker
+#  et son coeur WebAssembly sur cdn.jsdelivr.net, et son dictionnaire sur
+#  tessdata.projectnaptha.com : du CODE EXECUTABLE entrait dans l application
+#  depuis des domaines que nous ne controlons pas, avec la session du salarie
+#  sous la main. Depuis le 12.09, `scripts/ocr-assets.mjs` copie le moteur dans
+#  `dist/ocr/` au build et `src/modules/kraftstoff/ocr.js` pointe sur ces
+#  chemins locaux. Les deux hotes sont donc RETIRES de cette politique.
 #
-#  C est une DEPENDANCE D EXECUTION A UN TIERS, et elle merite d etre nommee :
-#  du code executable entre dans l application depuis un domaine que nous ne
-#  controlons pas, avec la session de l utilisateur sous la main. Les fichiers
-#  `deu.traineddata` et `eng.traineddata` dorment deja a la racine du depot :
-#  rapatrier le moteur est faisable, et c est le correctif propre.
-#  Il n est PAS fait ici parce que je ne peux pas eprouver l OCR sans compte,
-#  et qu un scan de ticket casse en silence est pire que le trou lui-meme.
-#  Les deux hotes sont donc autorises, explicitement et a un seul endroit,
-#  pour que ce reste soit visible plutot qu oublie.
+#  LA PREUVE, ET ELLE EST DANS LE BON SENS : la sonde OCR a ete rejouee avec
+#  CETTE politique appliquee dans la page, donc jsdelivr et tessdata refuses.
+#  Elle a lu « 123,45 EUR » sur une image fabriquee. Une lecture qui reussit
+#  alors que les CDN sont interdits ne peut pas les avoir appeles.
 #
 #  CE QUE JE N AI PAS PU EPROUVER MOI-MEME : l interieur de l application,
-#  faute de pouvoir m y connecter. L ecran d accueil et les deux pages legales
-#  sont verifies, console vide. L export PDF, l OCR d un ticket et l ecran des
-#  trajets demandent un clic humain avant qu on declare la CSP reglee.
+#  faute de pouvoir m y connecter. L ecran d accueil, les deux pages legales et
+#  le moteur OCR sont verifies. L export PDF et l ecran des trajets demandent
+#  un clic humain avant qu on declare la CSP reglee.
 # =============================================================================
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-FoRoL3K5vuBvBGvc8btzz94EdWZk3+laeHjJw6kvfPE=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-FoRoL3K5vuBvBGvc8btzz94EdWZk3+laeHjJw6kvfPE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

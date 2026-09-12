@@ -65,8 +65,42 @@ describe("la police est uniforme dans toute l'app", () => {
     const html = fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
     expect(html).toContain(`--jf:${FONT_STACK}`);
     expect(html).toContain("font-family:var(--jf)");
-    expect(html, "Inter doit être chargée avant d'être demandée")
-      .toContain("fonts.googleapis.com/css2?family=Inter");
+    // ============================================================
+    //  12.09.2026 — CE BANC GARDAIT L'ÉTAT CASSÉ.
+    //
+    //  Il exigeait la chaîne « fonts.googleapis.com/css2?family=Inter » dans
+    //  index.html, et il était VERT. Or la politique de sécurité de la maison
+    //  (public/_headers) dit « style-src 'self' 'unsafe-inline' » et
+    //  « font-src 'self' data: » : le navigateur REFUSAIT donc la feuille de
+    //  Google, en production comme au staging. Mesuré à l'écran sur le build
+    //  CGclL3Mh : « Loading the stylesheet … violates the following Content
+    //  Security Policy directive ». Inter n'a jamais été chargée ; toute
+    //  l'app retombait en silence sur les polices du système.
+    //
+    //  Deux raisons de servir la fonte NOUS-MÊMES, et pas d'ouvrir le CSP :
+    //  elle se charge sans demander la permission à personne, et l'adresse IP
+    //  du salarié ne part plus chez un tiers à chaque ouverture.
+    //
+    //  Ce banc exige donc désormais le chemin LOCAL, et il refuse le retour
+    //  du lien extérieur — c'est le seul moyen que l'état cassé ne revienne
+    //  pas par un copier-coller.
+    // ============================================================
+    expect(html, "Inter est servie par nous, jamais par un tiers")
+      .toContain('href="/fonts/inter.css"');
+    expect(html, "et elle est préchargée pour ne pas clignoter")
+      .toMatch(/rel="preload"[^>]*\/fonts\/inter-latin\.woff2/);
+    expect(html, "le lien extérieur est refusé par le CSP : il ne doit pas revenir")
+      .not.toContain("fonts.googleapis.com");
+    // La fonte doit EXISTER : un chemin juste vers un fichier absent rend le
+    // même écran sans police, et sans erreur cette fois.
+    for (const f of ["inter.css", "inter-latin.woff2"]) {
+      const chemin = path.resolve(process.cwd(), "public", "fonts", f);
+      expect(fs.existsSync(chemin), `public/fonts/${f} manque`).toBe(true);
+      expect(fs.statSync(chemin).size, `public/fonts/${f} est vide`).toBeGreaterThan(1000);
+    }
+    // …et la politique de sécurité doit la permettre depuis notre domaine.
+    const headers = fs.readFileSync(path.resolve(process.cwd(), "public", "_headers"), "utf8");
+    expect(headers, "font-src doit autoriser notre propre domaine").toMatch(/font-src[^;]*'self'/);
   });
 
   it("la pile nomme Inter puis des polices système — jamais Arial seul", () => {

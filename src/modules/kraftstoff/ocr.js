@@ -15,7 +15,22 @@ async function holeWorker() {
   if (!workerPromise) {
     workerPromise = (async () => {
       const { createWorker } = await import("tesseract.js");
-      return createWorker("deu"); // langue des Belege ; les chiffres passent partout
+      // 12.09.2026, audit de securite — SANS ces trois chemins, tesseract.js va
+      // chercher son worker et son coeur WebAssembly sur cdn.jsdelivr.net, et
+      // son dictionnaire sur un troisieme domaine. Mesure : la chaine
+      // « cdn.jsdelivr.net/npm/tesseract.js@v${…}/dist/worker.min.js » etait dans
+      // le bundle livre. C est du CODE EXECUTABLE venu d un domaine que nous ne
+      // controlons pas, charge avec la session du salarie sous la main, et son
+      // adresse IP qui part avec. Les fichiers sont desormais servis par notre
+      // domaine : scripts/ocr-assets.mjs les copie dans dist/ocr/ au build.
+      // `gzip:false` parce que nous servons `deu.traineddata` tel quel, non
+      // compresse, la ou le defaut attend un `.traineddata.gz`.
+      return createWorker("deu", undefined, {   // langue des Belege ; les chiffres passent partout
+        workerPath: "/ocr/worker.min.js",
+        corePath: "/ocr/",
+        langPath: "/ocr",
+        gzip: false,
+      });
     })().catch((e) => { workerPromise = null; throw e; });
   }
   return workerPromise;
