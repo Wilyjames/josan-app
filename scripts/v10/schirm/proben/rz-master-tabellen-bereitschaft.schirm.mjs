@@ -32,6 +32,13 @@ import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
 const DOMAENE = process.env.JOSAN_V10_DOMAENE || "chat";
 const BASCULE = process.env.JOSAN_V10_BASCULE || "";   // "" = lecture seule
+// 12.09.2026 — L'APP SAIT DÉJÀ REMPLIR SES TABLES. La carte « Synchronisation »
+// porte un bouton « Tables aus KV befüllen (Phase 1+2) » : c'est le chemin
+// prévu pour qu'une table cesse d'être un décor. La console avait mesuré le
+// vide ; elle ne pouvait pas voir ce bouton. Il ne se presse que si on le
+// demande — remplir des tables est une écriture, jamais un effet de bord d'une
+// mesure.
+const BACKFILL = process.env.JOSAN_V10_BACKFILL === "1";
 
 /** Le tableau de bord du commutateur, lu tel que l'écran le rend. */
 const LIRE = () => {
@@ -96,6 +103,21 @@ export const probe = {
     await o.attendre(3000);
 
     // Les deux boutons de la carte : le commutateur, puis la préparation.
+    if (BACKFILL) {
+      const bf = await cliquer(page, "Tables aus KV");
+      o.mesure("clic_backfill", bf);
+      o.ok(bf.ok, `le bouton « Tables aus KV befüllen » se clique${bf.ok ? "" : ` — boutons vus : ${JSON.stringify(bf.vus)}`}`);
+      if (bf.ok) {
+        // Le remplissage parle par une ligne « ✓ … » sous le bouton ; on lui
+        // laisse le temps, puis on relit ce qu'il DIT avoir écrit.
+        for (let i = 0; i < 24; i++) {
+          await o.attendre(5000);
+          const t = await page.evaluate(() => [...document.querySelectorAll(".fns.dg-mono")].map((x) => x.innerText.replace(/\s+/g, " ").trim()).find((x) => x.startsWith("✓")) || "");
+          if (t) { o.mesure("backfill_resultat", t); o.ok(true, `le remplissage rend son compte : ${t.slice(0, 200)}`); break; }
+          if (i === 23) o.ok(false, "le remplissage n'a rendu aucun compte en deux minutes");
+        }
+      }
+    }
     const deplies = await deplierTout(page);
     o.mesure("cartes_depliees", deplies);
     await o.attendre(1500);
