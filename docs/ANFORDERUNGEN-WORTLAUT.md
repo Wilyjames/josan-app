@@ -4619,11 +4619,11 @@ ouvertes, après ré-explication.)
    public/fonts/inter.css, inter-latin.woff2 et inter-latin-ext.woff2 sont
    posés), ce qui ne demande aucune permission ; le banc devra alors exiger ce
    chemin-là au lieu du domaine extérieur.
-   ÉTAT AU MOMENT OÙ CETTE CLAUSE EST ÉCRITE, dit franchement : CE REMÈDE N'EST
-   PAS ENCORE DANS LE CODE. index.html demande toujours la police au domaine
-   extérieur, et en production elle ne charge donc toujours pas. La clause
-   décrit la décision, pas un fait accompli ; elle sera complétée quand le
-   correctif sera commité et déployé, et la vérification à l'écran le dira.
+   FAIT, ET VÉRIFIÉ EN PRODUCTION LE 12.09 (build Dg2Yo9uV) : josan-cockpit.de
+   ne porte plus aucune occurrence de fonts.googleapis.com, /fonts/inter.css
+   répond 200 en 2 579 octets, et la racine du document porte bien la pile
+   « 'Inter', system-ui, … ». La police charge donc enfin, depuis notre propre
+   domaine, sans rien demander à la politique de sécurité.
 
    ② L'APERÇU D'UNE PIÈCE DEMANDAIT AU RÉSEAU CE QU'IL AVAIT EN MAIN.
    DateiVorschau faisait `fetch` sur une data-URL, que le navigateur traite
