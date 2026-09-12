@@ -74,6 +74,10 @@ import { sGet, sSet, DEMO, istGlobalDemo } from "./storage.js";
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
 // ABC ; ce qui manquait était son LECTEUR (`letzteBackupSpur`, plus bas).
 import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe } from "./verlauf.js";
+// 12.09.2026 : la forme de reference du tiroir des finances (kostenmodell est
+// une LISTE, margeZiel vaut 20) — pour que les replis de la remise a zero ne
+// s ecartent pas de ce que le reste de l app attend.
+import { FIN_DEF } from "./geld.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "./roles.js";
@@ -719,9 +723,22 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
         psaArtikel: s?.psaArtikel || [], maDokumente: s?.maDokumente || [], schulungen: [], kostenPositionen: [],
         urlaubKonto, urlaubFreigaben: {}, medizinischZugriffe: [], psaBestellungen: [] });
     } else if (k === "state:finanzen") {
+      // 12.09.2026 — DEUX REPLIS ETAIENT FAUX, ET LE PREMIER CASSAIT L'ECRAN.
+      //  `kostenmodell` est une LISTE partout ailleurs (`FIN_DEF`, geld.js
+      //  l.14) et se parcourt avec `forEach` (geld.js l.473). Le repli ecrivait
+      //  un OBJET vide : sur une maison qui n'a jamais pose de forfait, la
+      //  remise a zero posait `{}`, et `kostenmodellRechnen` levait au premier
+      //  calcul — l'ecran des finances se vidait a l'affichage. Le garde-fou
+      //  `|| []` n'y pouvait rien : il rattrape le vide, pas un objet.
+      //  Et `margeZiel` sans repli devenait `undefined` au lieu des 20 % de la
+      //  maison : l'objectif de marge revenait « non defini » apres une remise
+      //  a zero qui pretend garder les reglages.
       const s = await sGet(k, {});
-      await sSet(k, { ...(s || {}), margeZiel: s?.margeZiel, matpreise: s?.matpreise || {},
-        kostenmodell: s?.kostenmodell || {}, reglinks: s?.reglinks || {},
+      await sSet(k, { ...(s || {}),
+        margeZiel: Number.isFinite(Number(s?.margeZiel)) ? s.margeZiel : FIN_DEF.margeZiel,
+        matpreise: s?.matpreise || {},
+        kostenmodell: Array.isArray(s?.kostenmodell) ? s.kostenmodell : [],
+        reglinks: s?.reglinks || {},
         rechnungen: [], ausgaben: [], regZeit: {} });
     } else await sSet(k, resetDefault(k));
     anzahl++;

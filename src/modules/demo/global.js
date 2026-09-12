@@ -20,6 +20,10 @@ import { sGet, sSet, setGlobalDemo, istGlobalDemo } from "../../lib/storage.js";
 import { dpAvatarId } from "../../lib/roles.js";
 import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY } from "../../lib/backup.js";
 import { logEreignis } from "../../lib/verlauf.js";
+// 12.09.2026 : la forme de reference du tiroir des finances — `kostenmodell`
+// est une LISTE, `margeZiel` vaut 20. Les replis de la sortie d usine s y
+// tiennent, au lieu d inventer une forme que le reste de l app refuse.
+import { FIN_DEF } from "../../lib/geld.js";
 import { queryClient } from "../../data/queryClient.js";
 // 03.09 (17 h 30) — LES DEUX REFUS VISIBLES DE CE TERRITOIRE PARLENT SIX
 // LANGUES. Mesure R25/A8 : ce sont les seules chaines visibles du Revier, et
@@ -234,7 +238,7 @@ export const KOMPLETT_LEEREN = [
   "state:conf", "state:conf2", "state:warueck", "state:erinner", "state:wa",
   "state:ln", "state:ist", "state:anwesen", "state:psaq", "state:hinweise",
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
-  "state:lohnabschluss", "state:abschluss", "state:finanzen", "state:fuelwk",
+  "state:lohnabschluss", "state:abschluss", "state:fuelwk",
   "state:rechnreg", "state:brett", "state:brettack", "state:showroom",
   // AUDIT 06.08 (JOSAN-P1-020) — `state:brett` est le magasin LEGACY des
   // annonces ; App.jsx:500 le migre vers `state:anschlaege` à CHAQUE boot.
@@ -519,6 +523,33 @@ export async function werksReset(akteur, rolle, grund) {
     urlaubKonto });                                               // Dokumente/Typen/Anspruch RESTENT
   const statistik = await sGet("state:statistik", {});
   await sSet("state:statistik", { ...statistik, eigeneKosten: [], zuordnungen: {} }); // le Kostenmodell RESTE
+  // 12.09.2026 — DECISION DE WILFRID : « les forfaits de couts restent, les
+  //  factures et les depenses partent ». Le tiroir des finances etait jusqu'ici
+  //  vide EN ENTIER, et la grille des forfaits partait avec le reste — non
+  //  parce qu'on l'avait juge, mais parce qu'elle partageait un tiroir avec des
+  //  saisies. Or c'est un REGLAGE : on le pose une fois, il sert ensuite de
+  //  regle de calcul pour imputer l'equipement, la formation ou le vehicule sur
+  //  les chantiers. Ces montants ne se relisent nulle part ailleurs dans l'app ;
+  //  perdus, il faut les redemander a la comptabilite, et entre-temps la
+  //  rentabilite par chantier est fausse EN SILENCE, puisqu'une grille vide se
+  //  calcule tres bien et rend zero.
+  //  L'autre remise a zero de la maison, celle des tableaux de bord
+  //  (lib/backup.js), gardait deja la grille : les deux gestes disent enfin la
+  //  meme phrase.
+  //  CE QUI PART : les factures saisies, les depenses, les periodes de
+  //  facturation. CE QUI RESTE : la grille des forfaits, l'objectif de marge,
+  //  les prix matiere, les rattachements de factures.
+  //  LA FORME COMPTE : `kostenmodell` est une LISTE (`FIN_DEF`, lib/geld.js) et
+  //  se parcourt avec `forEach` ; y laisser un objet ferait lever le calcul et
+  //  viderait l'ecran des finances a l'affichage.
+  const finanzen = await sGet("state:finanzen", {});
+  await sSet("state:finanzen", { ...finanzen,
+    margeZiel: Number.isFinite(Number(finanzen && finanzen.margeZiel))
+      ? finanzen.margeZiel : FIN_DEF.margeZiel,
+    matpreise: (finanzen && finanzen.matpreise) || {},
+    kostenmodell: Array.isArray(finanzen && finanzen.kostenmodell) ? finanzen.kostenmodell : [],
+    reglinks: (finanzen && finanzen.reglinks) || {},
+    rechnungen: [], ausgaben: [], regZeit: {} });
   const fuelreq = await sGet("state:fuelreq", {});
   await sSet("state:fuelreq", { ...fuelreq, anfragen: [], transaktionen: [],
     belege: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
