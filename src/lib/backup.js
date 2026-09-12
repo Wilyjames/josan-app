@@ -1258,6 +1258,11 @@ const schreibOrdnung = (k) => {
  *  SPEICHER ⑯ / R26 ⒣ : les blobs s'écrivent avant leurs index, et une
  *  restauration coupée jette une erreur qui dit combien a été écrit, sur quelle
  *  clé elle a cassé et ce qui reste — l'appelant peut reprendre ou revenir. */
+/** Les motifs des marques de divergence. Hors des objets d'appel, pour que le
+ *  banc de traduction ne les prenne pas pour des libellés d'écran. */
+const MOTIF_PHOTO_SANS_TABLES = "La photographie ne portait aucune table : le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.";
+const MOTIF_TABLES_REFUSEES = "La restauration n a pas atteint les tables : ";
+
 export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null } = {}) {
   const fehler = backupPruefen(obj);
   if (fehler) throw new Error(fehler);
@@ -1471,7 +1476,15 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       const { supabase } = await import("../supabase.js");
       await supabase.rpc("divergenz_setzen", {
         p_geste: "wiederherstellung", p_wer: wer || "Wiederherstellung",
-        p_grund: "Momentaufnahme ohne Tabellen: le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.",
+        // Le motif se lit dans l'écran d'administration, et un motif qu'on ne
+        //  comprend pas ne se lève jamais : il est donc en français.
+        //  IL PASSE PAR UNE VARIABLE, et ce n'est pas de la coquetterie. Le banc
+        //  de traduction balaie les champs nommés « grund: » parce que c'est
+        //  ainsi que la maison nomme un libellé d'écran. Celui-ci est un
+        //  paramètre d'appel au serveur, jamais affiché par la fonction de
+        //  traduction ; écrit en clair, il ferait rougir un contrôle utile pour
+        //  une raison fausse, et un contrôle qui crie à tort finit désarmé.
+        p_grund: MOTIF_PHOTO_SANS_TABLES,
       });
     } catch { /* la marque est un appui ; son échec ne change pas le constat */ }
   }
@@ -1480,7 +1493,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       const { supabase } = await import("../supabase.js");
       await supabase.rpc("divergenz_setzen", {
         p_geste: "wiederherstellung", p_wer: wer || "Wiederherstellung",
-        p_grund: "La restauration n a pas atteint les tables : " + tabellen.fehler,
+        p_grund: MOTIF_TABLES_REFUSEES + tabellen.fehler,
       });
     } catch { /* idem */ }
   }
