@@ -4698,3 +4698,13 @@ ouvertes, après ré-explication.)
    tranchée : LA LANGUE reste partagée. Elle fuit exactement de la même façon,
    mais elle sort dans des documents et des libellés que d'autres bancs
    surveillent ; la déplacer dans le poste demande une décision à part.]
+
+« seul a l admin master » (12.09.2026, Wilfrid, CEO, sur la question de savoir qui pose le standard d'affichage)
+
+[→ (207 bis) LE STANDARD D'AFFICHAGE N'EST POSÉ QUE PAR LE MASTER. Précise le
+   n°207. La section « Anzeige, Standard für alle » de Mein Konto n'est pas
+   offerte à `isAdmin` — ce drapeau couvre aussi la Geschäftsführung — mais au
+   SEUL profil `master`. La Geschäftsführung règle donc son propre affichage
+   comme tout le monde, et ne l'impose à personne. Le reste du n°207 ne bouge
+   pas : chacun choisit pour sa session, le choix personnel vit dans le poste
+   (`josan:anzeige`), il gagne sur le standard et ne descend chez personne.]
