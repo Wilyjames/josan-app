@@ -19,10 +19,9 @@
 //  La carte se retrouve par (homme, chantier, DATE DE LA SCHICHT) : deux
 //  Anfragen d'un homme sur un chantier ne se distinguent que par là.
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, baustelleName, eur, hatBetrag, warten, DATENSATZ } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, baustelleName, eur, hatBetrag, warten, DATENSATZ, tagLabelsVon } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
-const tagLabelsVon = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; };
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
 
 const ongletParEmoji = (page, emoji) => page.evaluate((e) => {

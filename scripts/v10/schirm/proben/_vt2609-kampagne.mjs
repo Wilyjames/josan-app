@@ -207,3 +207,33 @@ export async function verlauf(page, n = 8) {
     return (s.innerText || "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, n);
   }, n);
 }
+
+/** ============================================================
+ *  12.09.2026 — LA DATE ETAIT SUR LA CARTE, ET ON LA CHERCHAIT MAL.
+ *
+ *  Quatre recettes portaient chacune leur copie de ce calcul, et toutes les
+ *  quatre n'ecrivaient l'annee que sur DEUX chiffres (« 26.09.26 »). L'app,
+ *  elle, la rend sur QUATRE : `tsLabel` (lib/format.js:16) demande
+ *  `year: "numeric"`. Et « 26.09.2026 ».includes(« 26.09.26 ») est FAUX — apres
+ *  « 26.09.2 » vient un « 0 », pas un « 6 ».
+ *
+ *  CE QUE ÇA A COUTE. `parTag` valait 0 sur toutes les cartes, toujours. Le
+ *  11.09, la mesure « amTag: 0 sur trois cartes de M09 » a ete lue comme
+ *  « l'onglet Belege ne porte pas la date de la Schicht », et un repli par
+ *  MONTANT a ete ajoute pour compenser une absence qui n'existait pas. Quand
+ *  deux Belege du meme homme portent le meme montant — M13 sur B04, nr 13 et
+ *  nr 14, 300 € chacun — ce repli ne tranche pas non plus, et la recette rend
+ *  BLOCKED « le Beleg n'est peut-etre pas encore depose » pour deux Belege
+ *  deposes et relus PASS deux jours plus tot.
+ *
+ *  UNE SUBTILITE QUI RESTE, ET QUI N'EST PAS UN DEFAUT. `tsLabel` n'ecrit
+ *  AUCUNE date quand elle est celle du jour : il ne rend que l'heure. La date
+ *  ne peut donc pas discriminer une carte du jour courant, et les replis
+ *  existants gardent tout leur sens. On rend les deux ecritures, jamais une.
+ *  ============================================================ */
+export const tagLabelsVon = (iso) => {
+  const [y, m, d] = String(iso || "").split("-");
+  if (!d) return [];
+  const jj = d, mm = m, court = String(y).slice(2);
+  return [`${jj}.${mm}.${y}`, `${jj}.${mm}.${court}`, `${jj}/${mm}/${y}`, `${jj}/${mm}/${court}`];
+};

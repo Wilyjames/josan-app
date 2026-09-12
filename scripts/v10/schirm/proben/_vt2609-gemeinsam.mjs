@@ -73,7 +73,48 @@ export async function anfang(page, o) {
     return true;
   }
   o.ok(await assurerAdministrator(page, o), "Administrator actif");
+  await warteschlangeLeeren(page, o);
   return true;
+}
+
+/** ============================================================
+ *  12.09.2026 — LA FILE HORS LIGNE COUVRE L'ECRAN, ET ON LUI PARLAIT PAS.
+ *
+ *  MESURE : trois rouges en chaine sur l'Anfrage nr 19 de M01 (01, 02 et
+ *  03.10). Le premier disait « aucune tuile « ⛽ » (Kraftstoff) sur l'ecran
+ *  Antrage en 10 s », et citait ce que l'ecran montrait a la place :
+ *  « Wieder online · 1 Anderung wartet — 1 wartet auf dein OK (die Sitzung war
+ *  abgelaufen, als du sie eingegeben hast) ». Le bandeau de la file
+ *  (OfflineLeiste.jsx) attendait une reponse, et rien ne la lui donnait : la
+ *  recette suivante retrouvait le meme bandeau, et la suivante encore.
+ *
+ *  REPONDRE EST LE GESTE JUSTE, pas un contournement. Ces ecritures sont celles
+ *  que la recette avait posees quand la session avait expire ; les envoyer est
+ *  exactement ce que la doctrine B de la maison prescrit — la saisie reste et
+ *  attend visiblement, la file reessaie, le serveur converge vers l'utilisateur.
+ *  On vise `.off-btn`, une CLASSE : le libelle, lui, est traduit.
+ *  ============================================================ */
+export async function warteschlangeLeeren(page, o) {
+  const lire = () => page.evaluate(() => {
+    const l = document.querySelector(".off-leiste");
+    if (!l) return null;
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = l.querySelector("button.off-btn");
+    return { wartend: !!l.querySelector(".off-wartend"), bouton: !!b && !b.disabled, texte: n(l.innerText).slice(0, 160) };
+  });
+  const avant = await lire();
+  if (!avant || !avant.wartend) return { geleert: false, grund: avant ? "rien n'attend" : "aucun bandeau" };
+  if (!avant.bouton) { if (o) o.mesure("warteschlange", { ...avant, geleert: false, grund: "le bouton d'envoi est absent ou fermé" }); return { geleert: false, avant }; }
+  await page.evaluate(() => { const b = document.querySelector(".off-leiste button.off-btn"); if (b && !b.disabled) b.click(); });
+  // On mesure l'EFFET, jamais le clic : la file s'est-elle videe ?
+  let apres = avant;
+  for (let i = 0; i < 30 && apres && apres.wartend; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    apres = await lire();
+  }
+  const res = { geleert: !apres || !apres.wartend, avant: avant.texte, apres: apres ? apres.texte : null };
+  if (o) o.mesure("warteschlange", res);
+  return res;
 }
 
 /** Les lignes d'une table dont l'en-tête contient `kopfMuster` : chaque ligne = cellules texte. */

@@ -282,8 +282,18 @@ export const probe = {
         if (!teamOk) { gesteErgebnis(o, g, "BLOCKED", { titreGroupe, pills }, `le coéquipier ${maName(kollegeId)} n'apparaît pas dans .chat-team-liste — le Kasten de ce jour ne porte peut-être pas encore cette équipe`); continue; }
 
         // ---------- 1. message de GROUPE ----------
+        // 12.09.2026 — LE MESSAGE PORTE SA SIGNATURE, LA RECETTE PEUT SE RELIRE.
+        // MESURE : le 06.10, ce geste a rendu FAIL, puis PASS, puis FAIL. Celui
+        // du milieu porte la preuve complete — message poste et relu. Ce sont
+        // les REJEUX qui echouent, et comme le dernier verdict l'emporte, un
+        // geste reussi finit compte rouge. Le texte porte pourtant sa marque,
+        // « [VT2609 <id du geste>] » : on la cherche AVANT d'ecrire. Un fil de
+        // discussion accepte les repetitions — c'est precisement pourquoi rien
+        // n'avertissait, et pourquoi la recette doit se souvenir elle-meme.
         const texteGroupe = `${marque(g)} Bonjour equipe, Schicht ${baustelleName(baustelle)} ${von || ""}-${bis || ""}. Merci de confirmer.`;
-        const posteGroupe = await chatEnvoyer(page, texteGroupe);
+        const dejaGroupe = await attendreBulle(page, marque(g), { mine: true, sekunden: 2 });
+        if (dejaGroupe.ok) o.mesure(`geste:${g.id}:groupe_deja_poste`, true);
+        const posteGroupe = dejaGroupe.ok ? true : await chatEnvoyer(page, texteGroupe);
         const luGroupe = await attendreBulle(page, marque(g), { mine: true, sekunden: 15 });
         notes.push(`groupe envoyé=${posteGroupe} relu=${luGroupe.ok}`);
         o.ok(posteGroupe && luGroupe.ok, `${g.id} · le message de groupe se relit dans le fil (« ${texteGroupe.slice(0, 60)}… »)${luGroupe.ok ? "" : " — non relu"}`);
@@ -316,7 +326,9 @@ export const probe = {
         o.mesure(`geste:${g.id}:titre_prive`, { clic_pille: clicPille, titrePrive, attendu: nomKollege, ouvreDirect });
         if (!ouvreDirect) { gesteErgebnis(o, g, "BLOCKED", { titreGroupe, titrePrive, pills }, `le fil privé ne s'ouvre pas : après trois clics sur la pastille « ${cible} » et 24 s, l'entête porte encore « ${titrePrive || "—"} » au lieu de « ${nomKollege} » — l'app n'affiche aucun message (oeffneDirekt abandonne en silence, MaChatSchichten.jsx l.118-124)`); continue; }
         const texteInitial = `${marque(g)} Message prive : on se retrouve au meme point ?`;
-        const posteInitial = ouvreDirect && await chatEnvoyer(page, texteInitial);
+        const dejaPrive = ouvreDirect && await attendreBulle(page, marque(g), { mine: true, sekunden: 2 });
+        if (dejaPrive && dejaPrive.ok) o.mesure(`geste:${g.id}:prive_deja_poste`, true);
+        const posteInitial = ouvreDirect && (dejaPrive && dejaPrive.ok ? true : await chatEnvoyer(page, texteInitial));
         const luInitial = ouvreDirect && await attendreBulle(page, marque(g), { mine: true, sekunden: 15 });
         notes.push(`prive ouvert=${ouvreDirect} envoyé=${!!posteInitial} relu=${!!(luInitial && luInitial.ok)}`);
         o.ok(!!(ouvreDirect && posteInitial && luInitial && luInitial.ok), `${g.id} · le fil privé s'ouvre avec ${maName(kollegeId)} et le premier message s'y relit${ouvreDirect ? "" : " — le fil privé ne s'est pas ouvert (pastille cliquée : « " + cible + " »)"}`);

@@ -302,7 +302,17 @@ export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null, beweis 
       abfahrt_vorgeschlagen: zeitFeld ? String(zeitFeld.value || "") : null,
       karte_des_formulars: karte ? n((karte.querySelector(".uk-name") || {}).innerText) : null };
   }, { tp: treffpunkt, uz: uhrzeit });
-  await warten(500);
+  // 12.09.2026 — UN DELAI FIXE N'EST PAS UNE ATTENTE. Le champ etait rempli,
+  // puis relu 500 ms plus tard dans un AUTRE evaluate ; deux fois (01.10 et
+  // 04.10) il n'y etait plus, et la recette rendait « le formulaire Treffpunkt
+  // a quitte l'ecran avant la validation » sans dire ce qui l'avait remplace.
+  // React refait la rangee apres la saisie : on attend qu'elle soit LA, jusqu'a
+  // dix secondes, au lieu de parier sur une demi-seconde.
+  let revenu = false;
+  for (let i = 0; i < 20 && !revenu; i++) {
+    revenu = await page.evaluate(() => !!document.querySelector(".uk-akt input.w-kurz"));
+    if (!revenu) await warten(500);
+  }
   //  ARMER ET CLIQUER DANS LE MÊME BLOC, LIRE APRÈS. Le diagnostic dit où
   //  tombe le clic (`dom:…`), si React appelle son gestionnaire
   //  (`react:onClick`) et comment celui-ci finit (`resolved` / `rejected` /
@@ -311,7 +321,11 @@ export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null, beweis 
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const props = (el) => { const k = el && Object.keys(el).find((x) => x.startsWith("__reactProps")); return (k && el[k]) || {}; };
     const feld = document.querySelector(".uk-akt input.w-kurz");
-    if (!feld) return { ok: false, grund: "le formulaire Treffpunkt a quitté l'écran avant la validation" };
+    if (!feld) {
+      // Le rouge dit ce qu'il VOIT a la place, sinon il n'apprend rien.
+      const cartes = [...document.querySelectorAll(".uk-karte")].map((k) => n((k.querySelector(".uk-name") || {}).innerText)).slice(0, 6);
+      return { ok: false, grund: `le formulaire Treffpunkt a quitté l'écran avant la validation — ${document.querySelectorAll(".uk-akt").length} rangée(s) « .uk-akt » et ${cartes.length} carte(s) à l'écran [${cartes.join(" | ")}]` };
+    }
     const rangee = feld.closest(".uk-akt");
     const karte = feld.closest(".uk-karte");
     const b = rangee && rangee.querySelector("button.btn-prim");

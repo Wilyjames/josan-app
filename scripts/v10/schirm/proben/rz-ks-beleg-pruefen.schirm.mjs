@@ -5,7 +5,7 @@
 //  qu'un Vorschlag, jamais appliqué seul. Differenz 0 → ABGESCHLOSSEN direct ;
 //  Beleg inférieur → la différence se lit au compte du Mitarbeiter (Salden).
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, baustelleName, hatBetrag, eur, warten, DATENSATZ, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, baustelleName, hatBetrag, eur, warten, DATENSATZ, schreibungenAbwarten, tagLabelsVon } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
 async function connecte(page, o) {
@@ -85,6 +85,29 @@ export function differenzAusKarte(texte) {
   return Math.round((frei - beleg) * 100) / 100;
 }
 
+/** 12.09.2026 — UN CLIC D'ONGLET N'EST PAS UNE BASCULE. `ongletParEmoji` rend
+ *  `true` des que le bouton a recu le clic ; React, lui, refait la liste apres.
+ *  Mesure du 12.09 : trois rouges « aucune carte … n'est a l'ecran » dont le
+ *  diagnostic, une fois qu'il a su parler, nommait l'onglet actif —
+ *  « ⛽ Leitstand (Anfragen) », c'est-a-dire PAS celui des Belege. On attend
+ *  donc que la pastille active porte l'emoji demande, jusqu'a huit secondes.
+ *  Rend l'onglet reellement actif, pour que le verdict puisse le citer. */
+async function ongletSicher(page, emoji, sekunden = 8) {
+  await ongletParEmoji(page, emoji);
+  const fin = Date.now() + sekunden * 1000;
+  let actif = null;
+  for (;;) {
+    actif = await page.evaluate(() => {
+      const b = document.querySelector(".seg2.wide button.on");
+      return b ? String(b.innerText || "").replace(/\s+/g, " ").trim() : null;
+    });
+    if ((actif || "").startsWith(emoji) || Date.now() >= fin) break;
+    await warten(400);
+    await ongletParEmoji(page, emoji);
+  }
+  return { ok: (actif || "").startsWith(emoji), actif };
+}
+
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
 
 // 11.09.2026 (LAUF 2) — LA DATE DE LA SCHICHT DISTINGUE DEUX BELEGE DU MEME HOMME.
@@ -93,7 +116,6 @@ const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle ===
 // le clic tombait sur une carte sans Pruefung ouverte et la recette rendait FAIL
 // « bouton introuvable ». Meme lecon que ks-freigabe : on vise la carte du JOUR de
 // l'Anfrage, et rien d'autre (REZEPTE §7.13).
-const tagLabelsVon = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; };
 
 export const probe = {
   nom: "rz-ks-beleg-pruefen",
@@ -114,7 +136,8 @@ export const probe = {
       const nom = maName(monde.maId), bName = baustelleName(monde.baustelle);
       const tagLabels = tagLabelsVon(monde.datum);
       try {
-        await ongletParEmoji(page, "🧾");
+        const onglet1 = await ongletSicher(page, "🧾");
+        if (!onglet1.ok) o.mesure(`geste:${g.id}:onglet_belege`, onglet1);
         await warten(1200);
 
         // 11.09.2026 (LAUF 2, second tour) — L'ONGLET BELEGE NE PORTE PAS TOUJOURS LA
@@ -200,9 +223,9 @@ export const probe = {
           // la recette lire un écran qui n'était pas celui des Belege, et rendre
           // « la carte ne relit pas geprüft » pour un écran qui ne portait aucune carte.
           const nav2 = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
-          let onglet2 = false;
-          if (nav2) { await warten(1200); onglet2 = await ongletParEmoji(page, "🧾"); await warten(1500); }
-          o.mesure(`geste:${g.id}:retour_ecran`, { navigation: nav2, onglet: onglet2 });
+          let onglet2 = false, ongletActif = null;
+          if (nav2) { await warten(1200); const r = await ongletSicher(page, "🧾"); onglet2 = r.ok; ongletActif = r.actif; await warten(1200); }
+          o.mesure(`geste:${g.id}:retour_ecran`, { navigation: nav2, onglet: onglet2, onglet_actif: ongletActif });
           carteApres = await karteLesen(page, { nom, baustelle: bName, tagLabels, betrag });
           geprueft = carteApres.abgeschlossen && !carteApres.pruefungEncore;
           o.mesure(`geste:${g.id}:nach_reload`, { geprueft, carte: carteApres });
@@ -212,7 +235,7 @@ export const probe = {
             const e = carteApres && carteApres.ecran;
             const pourquoi = carteApres && carteApres.texte === null
               ? (!nav2 ? "l'écran Kraftstoff n'a pas été retrouvé après rechargement"
-                : !onglet2 ? "l'onglet 🧾 n'a pas été cliqué après rechargement"
+                : !onglet2 ? `l'onglet 🧾 (Belege) n'est pas devenu actif après rechargement — l'écran est resté sur « ${ongletActif || "?"} »`
                 : `aucune carte « ${nom} · ${bName} » n'est à l'écran (${e ? e.kf_item_total : "?"} carte(s) en tout, onglet « ${e ? e.onglet_actif : "?"} »)`)
               : "la carte est là mais ne relit pas « geprüft » (.kf-belegok), ni en 45 s ni après rechargement de l'écran";
             gesteErgebnis(o, g, "FAIL", carteApres, pourquoi);

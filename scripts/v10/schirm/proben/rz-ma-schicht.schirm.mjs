@@ -60,7 +60,7 @@
 //    node scripts/v10/schirm/schirm.mjs --url https://josan-app-staging.josan-cockpit.workers.dev \
 //      --profil C:/Users/wilfr/JosanV10/profil-vt2609-m01 --filtre rz-ma-schicht
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, maName, baustelleName, warten , schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 
 /** La session est vivante ET c'est bien l'écran Mitarbeiter (.maapp) qui
  *  s'affiche, jamais la barre latérale de la Disposition. Si la porte
@@ -312,7 +312,28 @@ export const probe = {
           ? { ok: true, texte: "déjà bestätigt (rejeu)" }
           : await cliquerDansCarte(page, baustelle, von, "bst", "✓", g.tag);
         o.ok(clicBst.ok, `${g.id} · Bestätigung${dejaBestaetigt ? " déjà acquise avant ce geste" : " : clic posé"}${clicBst.ok ? "" : " — " + clicBst.grund}`);
-        const apresBst = dejaBestaetigt ? avant : await lireCarteAttendue(page, baustelle, von, (l) => estBestaetigt(l.bst_pill), 6000, 500, g.tag);
+        // 12.09.2026 — SIX SECONDES MESURAIENT LE RESEAU, PAS L'APP.
+        // Le commentaire de `lireCarteAttendue` le pressentait deja (« m13 :
+        // « · oczekuje » a 1,6 s, « ✓ potwierdzono » a un rejeu deux minutes
+        // plus tard »). Mesure du 12.09, M09 : FAIL « Bestätigung non relue
+        // (pastille « · beklemede », clic pose) » — la pastille turque de
+        // l'etat OUVERT. Le clic etait pris, l'ecriture encore en vol. La
+        // doctrine B de la maison dit d'attendre que la file soit partie, pas
+        // de parier sur un delai : on attend l'ECRITURE, puis on relit, et on
+        // ne recharge qu'ensuite. Le rafraichissement manque reste mesure a
+        // part, jamais tu.
+        let apresBst = dejaBestaetigt ? avant : await lireCarteAttendue(page, baustelle, von, (l) => estBestaetigt(l.bst_pill), 20000, 500, g.tag);
+        if (!dejaBestaetigt && !estBestaetigt(apresBst.bst_pill)) {
+          const w = await schreibungenAbwarten(page, 60);
+          o.mesure(`geste:${g.id}:bst_schreibungen`, w);
+          apresBst = await lireCarteAttendue(page, baustelle, von, (l) => estBestaetigt(l.bst_pill), 8000, 500, g.tag);
+          if (!estBestaetigt(apresBst.bst_pill)) {
+            await page.reload({ waitUntil: "networkidle2" }).catch(() => {});
+            await warten(2000);
+            apresBst = await lireCarteAttendue(page, baustelle, von, (l) => estBestaetigt(l.bst_pill), 8000, 500, g.tag);
+            if (estBestaetigt(apresBst.bst_pill)) o.mesure(`geste:${g.id}:bst_nur_nach_reload`, "« ✓ » relu seulement après rechargement : l'écran ne s'est pas rafraîchi seul (défaut d'écran à consigner)");
+          }
+        }
         const bstOk = estBestaetigt(apresBst.bst_pill);
         o.ok(bstOk, `${g.id} · la Schicht relit « ✓ bestätigt » (pastille lue : « ${apresBst.bst_pill} »)`);
 

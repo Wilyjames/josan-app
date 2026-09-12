@@ -10,7 +10,7 @@
 //  de varier avec la langue du compte kraftstoff (onglets visés par leur
 //  EMOJI, boutons par leur classe — bst-ok/bst-nein, jamais « Annehmen »).
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, baustelleName, hatBetrag, eur, warten, DATENSATZ, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, baustelleName, hatBetrag, eur, warten, DATENSATZ, schreibungenAbwarten, tagLabelsVon } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
 /** Session connectée (rôle kraftstoff : coquille side-nav) — sans forcer un
@@ -42,7 +42,6 @@ const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
 // distingue deux Anfragen d'un homme sur un chantier est la DATE DE LA SCHICHT que la
 // carte porte (« Samstag 26.09.26 » ou « 26/09/26 » selon la langue) : on la préfère,
 // ouverte d'abord, puis n'importe quelle ouverte, puis la carte de la date, puis la première.
-const tagLabelsVon = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; };
 const carteAnfrage = (page, nom, baustelle, tagLabels = []) => page.evaluate(({ nom, baustelle, tagLabels }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const cartes = [...document.querySelectorAll(".kf-item")];
