@@ -89,16 +89,68 @@ const anhangKlicken = (page, index) => page.evaluate((i) => {
   return true;
 }, index);
 
+// 12.09.2026 — ON MESURE AUSSI OÙ LA FENÊTRE TOMBE. Les premières captures
+// montraient la cloche et pas l'aperçu, alors que les assertions disaient
+// qu'il était monté : « monté dans le DOM » et « visible par l'homme qui
+// clique » ne sont pas la même chose. Le rectangle et le recouvrement avec la
+// fenêtre du navigateur tranchent, au lieu de laisser deviner une capture.
 const vorschauLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const bg = document.querySelector(".datei-vorschau-bg");
   if (!bg) return null;
   const box = bg.querySelector(".datei-vorschau");
   const kopf = box ? box.querySelector(".datei-vorschau-h b") : null;
+  const r = box ? box.getBoundingClientRect() : null;
+  const vh = window.innerHeight, vw = window.innerWidth;
+  const sichtbar = !!(r && r.width > 40 && r.height > 40
+    && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw);
+  // L'EN-TÊTE EST CE QUI COMPTE : c'est lui qui porte le nom du fichier, le
+  // bouton « ⬇ Herunterladen » et la croix. Une fenêtre dont l'en-tête est
+  // au-dessus du bord de l'écran est ouverte pour le DOM et fermée pour l'homme.
+  const h = box ? box.querySelector(".datei-vorschau-h") : null;
+  const hr = h ? h.getBoundingClientRect() : null;
+  const dl = box ? [...box.querySelectorAll("button")].find((b) => /Herunterladen/i.test(b.innerText || "")) : null;
+  const dlr = dl ? dl.getBoundingClientRect() : null;
+  const imFenster = (x) => !!(x && x.top >= 0 && x.bottom <= vh && x.left >= 0 && x.right <= vw);
   return {
     titel: kopf ? n(kopf.innerText) : null,
     iframe: !!bg.querySelector("iframe"),
     knoepfe: [...bg.querySelectorAll("button")].map((b) => n(b.innerText)).slice(0, 8),
+    rect: r ? { top: Math.round(r.top), left: Math.round(r.left), w: Math.round(r.width), h: Math.round(r.height) } : null,
+    fenster: { w: vw, h: vh },
+    scrollY: Math.round(window.scrollY || 0),
+    position: box ? getComputedStyle(box).position : null,
+    bgPosition: getComputedStyle(bg).position,
+    sichtbar,
+    // Ce que le fond CONTIENT : une fenêtre trop haute et deux fenêtres
+    // empilées se mesurent pareil par le haut, et ne se réparent pas pareil.
+    kinder: [...bg.children].map((c) => ({ klasse: n(c.className).slice(0, 60), h: Math.round(c.getBoundingClientRect().height) })),
+    bgStil: { display: getComputedStyle(bg).display, align: getComputedStyle(bg).alignItems,
+      justify: getComputedStyle(bg).justifyContent, overflow: getComputedStyle(bg).overflowY, padding: getComputedStyle(bg).padding },
+    bgRect: (() => { const b = bg.getBoundingClientRect();
+      return { top: Math.round(b.top), left: Math.round(b.left), w: Math.round(b.width), h: Math.round(b.height) }; })(),
+    // UN ANCÊTRE TRANSFORMÉ FAIT D'UN `fixed` UN `absolute` : la fenêtre
+    // s'ancre alors au panneau de la cloche au lieu de l'écran. On nomme le
+    // coupable s'il existe, au lieu de le supposer.
+    ahnen: (() => {
+      const out = [];
+      for (let p = bg.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+        const s = getComputedStyle(p);
+        if (s.transform !== "none" || s.filter !== "none" || s.perspective !== "none"
+          || s.backdropFilter && s.backdropFilter !== "none" || s.contain !== "none" || s.willChange !== "auto") {
+          out.push({ klasse: n(p.className).slice(0, 50), tag: p.tagName,
+            transform: s.transform, filter: s.filter, backdropFilter: s.backdropFilter, contain: s.contain, willChange: s.willChange });
+        }
+        if (out.length >= 4) break;
+      }
+      return out;
+    })(),
+    elternKette: (() => { const o = []; for (let p = bg.parentElement, i = 0; p && i < 6; p = p.parentElement, i += 1) o.push(p.tagName + "." + n(p.className).split(" ")[0]); return o; })(),
+    boxMaxHoehe: box ? getComputedStyle(box).maxHeight : null,
+    kopfRect: hr ? { top: Math.round(hr.top), h: Math.round(hr.height) } : null,
+    kopfImFenster: imFenster(hr),
+    ladenRect: dlr ? { top: Math.round(dlr.top), h: Math.round(dlr.height) } : null,
+    ladenImFenster: imFenster(dlr),
   };
 });
 
@@ -190,6 +242,20 @@ export const probe = {
       mitIframe = !!(encore && encore.iframe);
     }
     o.ok(mitIframe, "le PDF se monte dans l'aperçu (iframe)");
+    const platz = await vorschauLesen(page);
+    o.mesure("vorschau_platz", platz && { rect: platz.rect, fenster: platz.fenster, scrollY: platz.scrollY,
+      position: platz.position, bgPosition: platz.bgPosition, sichtbar: platz.sichtbar,
+      kinder: platz.kinder, bgStil: platz.bgStil, bgRect: platz.bgRect, ahnen: platz.ahnen, elternKette: platz.elternKette, boxMaxHoehe: platz.boxMaxHoehe,
+      kopfRect: platz.kopfRect, ladenRect: platz.ladenRect });
+    o.ok(!!platz && platz.sichtbar,
+      `la fenêtre de l'aperçu est VISIBLE dans l'écran, pas seulement montée dans le DOM `
+      + `(rect ${JSON.stringify(platz && platz.rect)} dans une fenêtre ${JSON.stringify(platz && platz.fenster)}, scrollY ${platz && platz.scrollY})`);
+    o.ok(!!platz && platz.kopfImFenster,
+      `l'en-tête de l'aperçu (le nom du fichier, la croix) tient dans l'écran `
+      + `(en-tête ${JSON.stringify(platz && platz.kopfRect)}, fenêtre ${JSON.stringify(platz && platz.fenster)})`);
+    o.ok(!!platz && platz.ladenImFenster,
+      `le bouton « ⬇ Herunterladen » de l'aperçu est ATTEIGNABLE à la main `
+      + `(bouton ${JSON.stringify(platz && platz.ladenRect)}, fenêtre ${JSON.stringify(platz && platz.fenster)})`);
     o.mesure("beweis_vorschau", await beweis(page, `${KURZ}-vorschau`));
 
     // ---------- ③ le fichier reçu ----------

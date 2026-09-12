@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T02:12:36.542Z",
+  "joue_le": "2026-09-12T02:23:59.276Z",
   "rapport": "RZ-DOK-EMPFANG-chefin.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname dok-empfang-chefin --filtre rz-dok-empfang",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-dok-empfang",
       "origine": "Wortlaut 197 bis (12.09.2026) · la réception : cloche, pièce, aperçu, PDF reçu — et la décision ③ chez le Teamleiter",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -37,7 +37,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'avis porte un bouton de pièce jointe (lu : [\"📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf\",\"Öffnen\",\"⏰ Erinnerung\",\"⏰ 24 h\"])"
+          "phrase": "l'avis porte un bouton de pièce jointe (lu : [\"📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf\",\"Öffnen\",\"↩ Entscheidung ändern\"])"
         },
         {
           "ok": true,
@@ -58,6 +58,18 @@
         {
           "ok": true,
           "phrase": "le PDF se monte dans l'aperçu (iframe)"
+        },
+        {
+          "ok": true,
+          "phrase": "la fenêtre de l'aperçu est VISIBLE dans l'écran, pas seulement montée dans le DOM (rect {\"top\":-376,\"left\":254,\"w\":1008,\"h\":820} dans une fenêtre {\"w\":1280,\"h\":900}, scrollY 0)"
+        },
+        {
+          "ok": false,
+          "phrase": "l'en-tête de l'aperçu (le nom du fichier, la croix) tient dans l'écran (en-tête {\"top\":-376,\"h\":64}, fenêtre {\"w\":1280,\"h\":900})"
+        },
+        {
+          "ok": false,
+          "phrase": "le bouton « ⬇ Herunterladen » de l'aperçu est ATTEIGNABLE à la main (bouton {\"top\":-362,\"h\":36}, fenêtre {\"w\":1280,\"h\":900})"
         },
         {
           "ok": true,
@@ -158,7 +170,7 @@
         },
         "glocke": {
           "da": true,
-          "badge": "71"
+          "badge": "84"
         },
         "glocke_panel": {
           "leer": false,
@@ -170,8 +182,7 @@
               "anhaenge": [
                 "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
                 "Öffnen",
-                "⏰ Erinnerung",
-                "⏰ 24 h"
+                "↩ Entscheidung ändern"
               ],
               "fehlend": []
             },
@@ -460,17 +471,6 @@
                 "⏰ 24 h"
               ],
               "fehlend": []
-            },
-            {
-              "index": 27,
-              "titel": "TÜV-Termin planen",
-              "text": "SB-VT 2604 · Kombi Saarbrücken — TÜV läuft in weniger als 2 Monaten ab (2026-10-01).",
-              "anhaenge": [
-                "Öffnen",
-                "⏰ Erinnerung",
-                "⏰ 24 h"
-              ],
-              "fehlend": []
             }
           ]
         },
@@ -481,8 +481,7 @@
           "anhaenge": [
             "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
             "Öffnen",
-            "⏰ Erinnerung",
-            "⏰ 24 h"
+            "↩ Entscheidung ändern"
           ],
           "fehlend": []
         },
@@ -494,7 +493,133 @@
           "knoepfe": [
             "⬇ Herunterladen",
             "×"
-          ]
+          ],
+          "rect": {
+            "top": -376,
+            "left": 254,
+            "w": 1008,
+            "h": 820
+          },
+          "fenster": {
+            "w": 1280,
+            "h": 900
+          },
+          "scrollY": 0,
+          "position": "static",
+          "bgPosition": "fixed",
+          "sichtbar": true,
+          "kinder": [
+            {
+              "klasse": "datei-vorschau",
+              "h": 820
+            }
+          ],
+          "bgStil": {
+            "display": "flex",
+            "align": "center",
+            "justify": "center",
+            "overflow": "visible",
+            "padding": "18px"
+          },
+          "bgRect": {
+            "top": 0,
+            "left": 236,
+            "w": 1044,
+            "h": 68
+          },
+          "ahnen": [
+            {
+              "klasse": "mainbar no-print",
+              "tag": "HEADER",
+              "transform": "none",
+              "filter": "none",
+              "backdropFilter": "saturate(1.35) blur(14px)",
+              "contain": "none",
+              "willChange": "auto"
+            }
+          ],
+          "elternKette": [
+            "DIV.nc-aktionen",
+            "DIV.nc-main",
+            "DIV.nc-item",
+            "DIV.nc-body",
+            "DIV.ncenter",
+            "DIV.nbell-panel"
+          ],
+          "boxMaxHoehe": "none",
+          "kopfRect": {
+            "top": -376,
+            "h": 64
+          },
+          "kopfImFenster": false,
+          "ladenRect": {
+            "top": -362,
+            "h": 36
+          },
+          "ladenImFenster": false
+        },
+        "vorschau_platz": {
+          "rect": {
+            "top": -376,
+            "left": 254,
+            "w": 1008,
+            "h": 820
+          },
+          "fenster": {
+            "w": 1280,
+            "h": 900
+          },
+          "scrollY": 0,
+          "position": "static",
+          "bgPosition": "fixed",
+          "sichtbar": true,
+          "kinder": [
+            {
+              "klasse": "datei-vorschau",
+              "h": 820
+            }
+          ],
+          "bgStil": {
+            "display": "flex",
+            "align": "center",
+            "justify": "center",
+            "overflow": "visible",
+            "padding": "18px"
+          },
+          "bgRect": {
+            "top": 0,
+            "left": 236,
+            "w": 1044,
+            "h": 68
+          },
+          "ahnen": [
+            {
+              "klasse": "mainbar no-print",
+              "tag": "HEADER",
+              "transform": "none",
+              "filter": "none",
+              "backdropFilter": "saturate(1.35) blur(14px)",
+              "contain": "none",
+              "willChange": "auto"
+            }
+          ],
+          "elternKette": [
+            "DIV.nc-aktionen",
+            "DIV.nc-main",
+            "DIV.nc-item",
+            "DIV.nc-body",
+            "DIV.ncenter",
+            "DIV.nbell-panel"
+          ],
+          "boxMaxHoehe": "none",
+          "kopfRect": {
+            "top": -376,
+            "h": 64
+          },
+          "ladenRect": {
+            "top": -362,
+            "h": 36
+          }
         },
         "beweis_vorschau": "C:\\Users\\wilfr\\josan-app\\docs\\AUTOPILOT\\V10\\DOK-EMPFANG\\geschftsfhrung-vorschau.jpeg",
         "download": {
@@ -506,7 +631,7 @@
             }
           ],
           "grund": "",
-          "dauer_s": 0.8
+          "dauer_s": 1
         },
         "pdf": {
           "name": "Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
@@ -523,7 +648,7 @@
       "ladungen": 2
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
@@ -532,7 +657,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.1,
+    "sekunden": 0.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
