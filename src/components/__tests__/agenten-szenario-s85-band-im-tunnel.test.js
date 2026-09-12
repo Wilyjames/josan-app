@@ -146,8 +146,18 @@ describe("② AuthGate — le bandeau est câblé là où `App` n'existe pas enc
     // `jg-root` sert aussi à l'écran « nouveau mot de passe » (un retour de
     // lien, donc en ligne par construction) : c'est le DERNIER qui est
     // l'accueil de connexion.
-    const i = AUTH.lastIndexOf('<div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523"');
-    expect(i).toBeGreaterThan(-1);
+    // 13.09.2026 — CE BANC S'ANCRAIT SUR L'APPARENCE, PAS SUR L'IDENTITE.
+    //  Il cherchait la chaine exacte du style en ligne, `overflow: "hidden"`
+    //  compris. Le jour ou l'ecran de connexion a du DEFILER au lieu de couper
+    //  (la mention legale du paragraphe 5 DDG tombait sous le bord de la
+    //  fenetre, hors d'atteinte), ce banc est devenu rouge en annoncant
+    //  « expected -1 to be greater than -1 » : il ne disait plus que le
+    //  bandeau reseau manquait, il disait qu'il n'avait pas trouve l'ECRAN.
+    //  Un banc se tient a ce qui identifie la chose — sa classe — jamais a la
+    //  facon dont elle est peinte ce mois-ci. Meme lecon que la barre laterale
+    //  ancree sur sa couleur, payee le 12.09.
+    const i = AUTH.lastIndexOf('<div className="jg-root"');
+    expect(i, "l'ecran de connexion (le DERNIER jg-root)").toBeGreaterThan(-1);
     expect(AUTH.slice(i, i + 900)).toMatch(/<NetzBand \/>/);
   });
 
