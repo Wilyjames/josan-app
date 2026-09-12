@@ -4815,3 +4815,42 @@ ouvertes, après ré-explication.)
    est intacte et relue (211 clefs), et l'outil de retour
    `.codex_staging_sync/_verif/sol-zurueck.mjs` compte 139 clefs à remettre et
    0 à supprimer sans rien écrire tant qu'on ne lui passe pas `--anwenden`.]
+
+« ok avant ca je voudrais dabord faire toutes les migrations des tables » · « il faut que chaque prossessus a sa propre table » · « il ne doit plus avoir de probleme de collision » (12.09.2026, Wilfrid, CEO)
+
+[→ (211) CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. Trois phrases
+   qui n'en font qu'une : la troisième donne la RAISON des deux premières, et
+   c'est elle qui doit guider la réalisation.
+
+   CE QUI PRODUIT LES COLLISIONS AUJOURD'HUI, mesuré dans le dépôt. Presque
+   tout l'état de la maison vit dans UNE SEULE table, `app_state`, où chaque
+   domaine n'est qu'une LIGNE repérée par sa clef (`src/supabase.js` : `.from
+   ("app_state").eq("key", …)`). Le relevé compte 131 clefs distinctes
+   (`state:material`, `state:fuelreq`, `state:ln`, `state:unterkunft`…). Chaque
+   écriture est un compare-and-swap sur la `version` de sa ligne : deux
+   personnes qui touchent le MÊME domaine en même temps se heurtent, l'une
+   rejoue jusqu'à dix fois, et si elle renonce l'utilisateur lit « Daten wurden
+   zwischenzeitlich geändert » (`storage.js#KOLLISION_MELDUNG`). Pire, une
+   ligne peut être ÉNORME : tout le carburant, tout le matériel, tout le
+   Fuhrpark tiennent chacun dans une valeur unique, donc deux gestes sans
+   rapport — une demande de carburant et un ticket d'un autre homme — se
+   disputent la même ligne.
+
+   CE QUE L'ORDRE DEMANDE : un processus, une table. Alors deux gestes sans
+   rapport n'écrivent plus la même ligne, et la collision disparaît par
+   CONSTRUCTION au lieu d'être rattrapée par des reprises.
+
+   OÙ EN EST LA MAISON, sans rien enjoliver. 65 tables existent déjà dans les
+   migrations, et cinq domaines savent déjà lire et écrire en mode « tables »
+   (Fuhrpark, Kraftstoff, Verwaltung, Notifications, Planung), derrière le
+   drapeau `v2:read_from`. Le chemin est donc ouvert, pas commencé de zéro ;
+   ce qui reste est de l'étendre aux domaines qui vivent encore dans une ligne
+   d'`app_state`, un par un, chacun avec sa migration, son dépôt et ses bancs.
+
+   DEUX RÈGLES QUE LA RÉALISATION NE DOIT PAS PERDRE. ① Une table par
+   processus ne se décrète pas par un renommage : il faut aussi que les LIGNES
+   soient les unités du métier (une Anfrage, un Beleg, une Bewegung), sinon on
+   déplace la collision au lieu de la supprimer. ② Le basculement se fait
+   domaine par domaine, avec le drapeau, et chaque domaine se prouve à l'écran
+   avant le suivant — un correctif non déployé n'existe pas, et une migration
+   non vérifiée en base non plus.]
