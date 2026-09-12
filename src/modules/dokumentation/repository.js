@@ -973,7 +973,7 @@ export const dokumentationRepository = {
       } catch (e) { fehler.push({ abteilung: a.label, fehler: String((e && e.message) || e).slice(0, 160) }); }
     }
     await spure({ aktion: "dokumentation_monat_archiviert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
-      ref: String(monat).slice(0, 7), details: { archiviert: archiviert.length, fehler, nummern: archiviert.map((x) => x.nummer) } });
+      ref: `dokumentation|monat|${String(monat).slice(0, 7)}`, details: { archiviert: archiviert.length, fehler, nummern: archiviert.map((x) => x.nummer) } });
     return { archiviert, fehler };
   },
 
