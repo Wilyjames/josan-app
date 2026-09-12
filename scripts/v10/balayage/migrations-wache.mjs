@@ -215,8 +215,16 @@ export function wirkungenAusSql(text) {
   // sinon deux tables qui partagent un nom de colonne se confondraient.
   const paire = (re, iTab, iNom) => [...t.matchAll(re)].map((m) => `${nettoyer(m[iTab])}.${nettoyer(m[iNom])}`);
 
+  // 12.09.2026, CORRECTION DE MA PROPRE CORRECTION. Le retrait des chaines
+  //  `execute` (plus haut) est juste pour un objet dont RIEN ne dit le nom.
+  //  Mais une boucle `foreach x in array array['a','b',…]` qui pose la RLS
+  //  ECRIT ses tables EN CLAIR dans son tableau : seul le `%I` est dynamique,
+  //  pas la liste. La garde savait les lire, et mon strip l'a rendue aveugle —
+  //  le banc « la garde lit aussi les effets muets » l'a dit tout de suite.
+  //  Cette lecture-la travaille donc sur le texte D'ORIGINE. Une garde qui se
+  //  tait partout ne vaut pas mieux qu'une garde qui crie partout.
   const rlsBoucle = [];
-  for (const b of t.matchAll(/foreach\s+\w+\s+in\s+array\s+array\s*\[([^\]]+)\][\s\S]*?loop([\s\S]*?)end\s+loop/gi)) {
+  for (const b of brut.matchAll(/foreach\s+\w+\s+in\s+array\s+array\s*\[([^\]]+)\][\s\S]*?loop([\s\S]*?)end\s+loop/gi)) {
     if (/enable\s+row\s+level\s+security/i.test(b[2])) {
       for (const m of b[1].matchAll(/'([^']+)'/g)) rlsBoucle.push(nettoyer(m[1]));
     }
