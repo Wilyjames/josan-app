@@ -4615,9 +4615,15 @@ ouvertes, après ré-explication.)
    retombait sur les polices du système. UN BANC GARDAIT L'ÉTAT CASSÉ —
    design.schrift-einheitlich.test.js exigeait la chaîne « fonts.googleapis.com »
    dans index.html, donc il était vert pendant que la police était absente.
-   Remède : servir Inter depuis notre propre domaine (public/fonts/inter.css et
-   ses woff2), ce qui ne demande aucune permission ; et le banc exige désormais
-   ce chemin-là.
+   Remède retenu : servir Inter depuis notre propre domaine (les trois fichiers
+   public/fonts/inter.css, inter-latin.woff2 et inter-latin-ext.woff2 sont
+   posés), ce qui ne demande aucune permission ; le banc devra alors exiger ce
+   chemin-là au lieu du domaine extérieur.
+   ÉTAT AU MOMENT OÙ CETTE CLAUSE EST ÉCRITE, dit franchement : CE REMÈDE N'EST
+   PAS ENCORE DANS LE CODE. index.html demande toujours la police au domaine
+   extérieur, et en production elle ne charge donc toujours pas. La clause
+   décrit la décision, pas un fait accompli ; elle sera complétée quand le
+   correctif sera commité et déployé, et la vérification à l'écran le dira.
 
    ② L'APERÇU D'UNE PIÈCE DEMANDAIT AU RÉSEAU CE QU'IL AVAIT EN MAIN.
    DateiVorschau faisait `fetch` sur une data-URL, que le navigateur traite
