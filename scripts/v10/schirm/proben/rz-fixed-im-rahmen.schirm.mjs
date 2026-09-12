@@ -82,8 +82,18 @@ const rahmenLesen = (page) => page.evaluate(() => {
   for (const el of document.querySelectorAll("*")) {
     const s = getComputedStyle(el);
     if (s.position !== "fixed") continue;
+    // CE QUI EST CACHÉ AUX YEUX N'EST PAS UN VOILE (12.09.2026, mise en garde
+    // de la fenêtre qui réalise, payée par sa propre journée). Un élément
+    // réservé aux LECTEURS D'ÉCRAN est neutralisé par `clip-path: inset(50%)`,
+    // une largeur de 1 px, `visibility: hidden` ou `opacity: 0` : son rectangle
+    // sort de l'écran alors que rien n'est visible. Une sonde qui compte les
+    // rects crie alors au débordement sur des en-têtes de tableau passés en
+    // mode cartes. On les écarte AVANT de juger.
+    if (s.visibility !== "visible" || s.opacity === "0") continue;
+    if (s.clipPath && s.clipPath !== "none") continue;
     const r = el.getBoundingClientRect();
-    if (r.width < 8 && r.height < 8) continue;          // rien de visible à juger
+    // Un voile a DEUX dimensions : un filet de 1 px n'en est pas un.
+    if (r.width < 8 || r.height < 8) continue;
     const ahne = rahmenAhne(el);
     const deckend = r.width >= vw * 0.9 && r.height >= vh * 0.9 && r.top <= 1 && r.left <= 1;
     // L'en-tête de la fenêtre intérieure, s'il y en a une : c'est lui qui porte

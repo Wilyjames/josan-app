@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T04:13:15.600Z",
+  "joue_le": "2026-09-12T04:51:34.352Z",
   "rapport": "RZ-FIXED-IM-RAHMEN.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname fixed-rahmen --filtre rz-fixed-im-rahmen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-fixed-im-rahmen",
       "origine": "Défaut n°422 (12.09.2026), généralisé : tout voile `position: fixed` rendu sous un ancêtre qui crée un bloc contenant",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -26,12 +26,16 @@
         {
           "ok": true,
           "phrase": "aucune fenêtre montée n'a son en-tête hors de l'écran (trouvées : [])"
+        },
+        {
+          "ok": false,
+          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-in"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CGclL3Mh",
-          "seite": "CGclL3Mh",
+          "serviert": "B9Tvzo7y",
+          "seite": "B9Tvzo7y",
           "nachgeladen": 0
         },
         "anfang": {
@@ -235,21 +239,6 @@
             "obenAn": 0
           },
           {
-            "wer": "DIV.toasts",
-            "rect": {
-              "top": 834,
-              "left": 10,
-              "w": 370,
-              "h": 0
-            },
-            "ahne": null,
-            "grund": null,
-            "deckend": false,
-            "willDecken": false,
-            "durchsichtig": true,
-            "obenAn": 0
-          },
-          {
             "wer": "DIV.",
             "rect": {
               "top": 814,
@@ -295,21 +284,6 @@
             "willDecken": true,
             "durchsichtig": false,
             "obenAn": 3
-          },
-          {
-            "wer": "DIV.toasts",
-            "rect": {
-              "top": 834,
-              "left": 10,
-              "w": 370,
-              "h": 0
-            },
-            "ahne": null,
-            "grund": null,
-            "deckend": false,
-            "willDecken": false,
-            "durchsichtig": true,
-            "obenAn": 0
           },
           {
             "wer": "DIV.",
@@ -389,7 +363,7 @@
               "w": 390,
               "h": 844
             },
-            "fixed": 3,
+            "fixed": 2,
             "mitAhne": 0,
             "verdaechtig": 0,
             "kopfDraussen": 0
@@ -400,7 +374,7 @@
               "w": 390,
               "h": 844
             },
-            "fixed": 4,
+            "fixed": 3,
             "mitAhne": 0,
             "verdaechtig": 0,
             "kopfDraussen": 0
@@ -412,11 +386,15 @@
         "ausnahmen_liste": [],
         "klick_diebe": []
       },
-      "console_erreurs": [],
-      "ladungen": 2
+      "console_erreurs": [
+        "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-in @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Connecting to 'data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk5OTk5OT @ https://josan-app-staging.josan-cockpit.workers.dev/assets/DateiVorschau-CuM9FU_g.js",
+        "Fetch API cannot load data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk @ https://josan-app-staging.josan-cockpit.workers.dev/assets/DateiVorschau-CuM9FU_g.js"
+      ],
+      "ladungen": 3
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
@@ -425,7 +403,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.1,
+    "sekunden": 2.4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -465,12 +443,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
-    "fremd": 3,
+    "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
