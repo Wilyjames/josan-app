@@ -77,6 +77,58 @@ function schonGesendet(store, schluessel) {
 //  Backend KV (sert aussi la démo, en mémoire) — RÉTROCOMPAT : n'écrit jamais
 //  state:msgs / chat:{tag} (clés v1 intactes) ; namespace neuf `chat:konv:*`.
 // ============================================================
+// ============================================================
+//  n°442 (12.09.2026) — L'INDEX DU CHAT N'EST PLUS UN APPUI BEST-EFFORT.
+//
+//  CE QUI ÉTAIT FAUX. `state:chatindex` est né le 23.07 pour une seule raison :
+//  le magasin n'offre AUCUNE porte de listage, et la sauvegarde n'avait donc
+//  aucun chemin vers les blobs `chat:konv:*`. Il a été écrit comme un appui de
+//  confort — une écriture au mieux, enveloppée d'un `catch` muet.
+//  Depuis, son rôle a grandi sans que son traitement change : l'écran de
+//  réception de la Disposition (`abteilungPosteingang`, plus bas) ne lit QUE
+//  lui. L'index est devenu le CHEMIN DE VISIBILITÉ du bureau, et il était
+//  toujours traité comme un accessoire.
+//
+//  CE QUE CELA COÛTAIT. Une seule écriture d'index manquée — coupure réseau,
+//  onglet fermé dans la seconde, conflit de version — et le message de l'homme
+//  était posé, durable, parfaitement lisible de SON côté (son écran recalcule
+//  les dix identifiants sans index), et INVISIBLE du bureau pour toujours.
+//  Personne n'aurait eu de motif de le chercher : l'homme voit son message
+//  parti, le bureau voit une boîte vide, et les deux ont raison. La même
+//  entrée manquante emportait le fil hors de la sauvegarde et hors de la
+//  restauration, puisque l'index est aussi le seul chemin du backup.
+//
+//  LE REMÈDE, EN DEUX TEMPS.
+//   ① L'écriture ne se tait plus : elle dit son échec, et l'appelant peut le
+//      savoir. Elle ne fait pas échouer l'envoi pour autant — le message est
+//      déjà posé, et le perdre pour un index serait pire que le défaut.
+//   ② SURTOUT, la visibilité du bureau ne repose plus sur elle : le courrier
+//      d'Abteilung se CALCULE, exactement comme le salarié le calcule de son
+//      côté (`abteilungKonvId(abteilung, nom)` pour chaque homme des
+//      Stammdaten), et l'index ne sert plus que de complément pour les noms
+//      qui ne sont plus au registre. Un fil trouvé par le calcul et absent de
+//      l'index le répare au passage : la sauvegarde le retrouve ensuite.
+//
+//  POURQUOI CE SENS-LÀ. Le côté qui PEUT énumérer répare pour le côté qui ne
+//  le peut pas. C'est la seule façon de refermer le trou sans inventer une
+//  porte de listage que le magasin n'a pas.
+// ============================================================
+export async function chatIndexEintragen(konvId) {
+  const id = clean(konvId);
+  if (!id) return { ok: false, grund: "kein konvId" };
+  try {
+    const idx = await sGet("state:chatindex", []);
+    const liste = Array.isArray(idx) ? idx : [];
+    if (liste.includes(id)) return { ok: true, schon: true };
+    await sSet("state:chatindex", [...liste, id]);
+    return { ok: true, neu: true };
+  } catch (e) {
+    // L'envoi ne meurt pas pour un index, mais il ne se tait plus non plus.
+    console.warn("[chat] index non tenu pour " + id + " :", e && e.message);
+    return { ok: false, grund: String((e && e.message) || e) };
+  }
+}
+
 const kv = {
   async nachrichten(konvId) {
     return sortNachrichten(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }));
@@ -93,10 +145,9 @@ const kv = {
     const neu = baueChatNachricht(msg);
     const messages = [...((store && store.messages) || []), neu].slice(-CHAT_MAX);
     await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
-    // Index incrémental pour le BACKUP (audit 23.07 : les chat:konv:* étaient
-    // perdus à la restauration — pas d'API de listage). Best-effort.
-    try{const idx=await sGet("state:chatindex",[]);
-      if(!idx.includes(konvId))await sSet("state:chatindex",[...idx,konvId]);}catch{/* noop */}
+    // Index incrémental : voir `chatIndexEintragen` l.—, et le n°442 ci-dessous
+    // pour ce que son échec coûtait en silence.
+    await chatIndexEintragen(konvId);
     // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
     // tout »). Un ENVOI est un acte durable : il pose une consigne de chantier
     // que l'équipe suivra, il déclenche un badge chez tout le fil, et la borne
@@ -750,16 +801,50 @@ const _chatRepositoryRoh = {
       : chatAbteilungenFuer(drole);
     if (!erlaubt.length) return [];
     const ids = new Set(erlaubt.map((a) => a.id));
-    let index;
-    try { index = await sGet("state:chatindex", []); } catch { index = []; }
+    // n°442 — LES CANDIDATS SE CALCULENT AVANT DE SE LIRE. L'index reste une
+    // source, il n'est plus LA source : pour chacune de mes Abteilungen et
+    // chaque homme du registre, l'identifiant du fil se déduit exactement
+    // comme le salarié le déduit de son côté (`abteilungKonvId`). Un fil que
+    // l'index avait manqué se retrouve donc ici, et se répare plus bas.
+    // Le coût est borné : mes Abteilungen (une seule pour un profil de métier,
+    // dix pour la direction) fois les hommes au registre.
+    let index = [];
+    try { const i = await sGet("state:chatindex", []); if (Array.isArray(i)) index = i; } catch { index = []; }
+    let mitarbeiter = [];
+    try {
+      const sd = await sGet(STAMMDATEN_KEY, null);
+      mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
+    } catch { mitarbeiter = []; }
+    const kandidaten = [];
+    const gesehen = new Set();
+    for (const a of erlaubt) {
+      for (const m of mitarbeiter) {
+        const nom = clean(m && m.name);
+        if (!nom) continue;
+        const k = abteilungKonvId(a.id, nom);
+        if (gesehen.has(k)) continue;
+        gesehen.add(k); kandidaten.push(k);
+      }
+    }
+    // L'index apporte ce que le calcul ne peut pas connaître : les fils d'un
+    // homme qui a quitté la maison, dont le nom n'est plus au registre. Son
+    // courrier ne disparaît pas de la boîte parce qu'il est parti.
+    for (const k of index) { if (!gesehen.has(k)) { gesehen.add(k); kandidaten.push(k); } }
+    const imIndex = new Set(index);
     const out = [];
-    for (const konvId of (Array.isArray(index) ? index : [])) {
+    for (const konvId of kandidaten) {
       const t = abteilungAusKonvId(konvId);
       if (!t || !ids.has(t.abteilungId)) continue;
       let store;
       try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
       const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
       if (!messages.length) continue;
+      // n°442 — LA RÉPARATION AU PASSAGE. Ce fil porte des messages et n'était
+      // pas à l'index : l'écriture d'index avait échoué le jour de l'envoi.
+      // On le répare maintenant, pour que la SAUVEGARDE le retrouve elle aussi
+      // — c'est le second dommage que l'entrée manquante causait, et le plus
+      // durable, puisque l'index est le seul chemin du backup vers les blobs.
+      if (!imIndex.has(konvId)) { imIndex.add(konvId); await chatIndexEintragen(konvId); }
       const letzte = messages[messages.length - 1];
       const bilanz = chatBilanz({ messages }, michId);
       // Le NOM de l'homme se lit sur SES messages (ceux sans rôle) : un slug

@@ -4927,3 +4927,58 @@ ouvertes, après ré-explication.)
    que la porte est fermée pour de vrai.
    ③ TOUT CE QUI A ÉTÉ SEMÉ POUR LES MIGRATIONS S'EFFACE À LA FIN, par le
    manifeste du n°213, et le sol se recompte après.]
+
+« ce n est que les pour les chats qui manquent? et les notifications?  et tout les autres aspects? » (12.09.2026, Wilfrid, CEO)
+
+[→ (214) LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA
+   MAIN. La question de Wilfrid corrige une vue trop étroite : j'avais compté
+   les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour,
+   le sol du staging dit : seize clefs « state: » sur quatre-vingt-dix portent
+   du contenu, les familles des conversations, des fichiers, des photos et des
+   sauvegardes sont entièrement vides, le plan n'a que trois lignes quand la
+   production en a dix-huit, et soixante-neuf des soixante-dix-sept tables
+   n'ont aucune ligne.
+   UN FAIT QUI CHANGE L'ORDRE DES OPÉRATIONS. Le drapeau de lecture vaut « kv »
+   pour les huit domaines, en staging comme en production : l'app ne lit
+   aujourd'hui aucune table de domaine. Semer une table ne se verrait donc
+   nulle part. C'est le magasin qui nourrit les écrans ; les tables sont la
+   destination de la migration, pas encore sa source. Le semis se fait dans le
+   magasin, la migration le déverse dans les tables, puis le drapeau bascule et
+   l'écran doit montrer exactement la même chose.]
+
+« tu dois faire les migration pour tout les processus..n oublie aucun couloir » (12.09.2026, Wilfrid, CEO)
+
+[→ (215) CHAQUE PROCESSUS A SA MIGRATION, ET AUCUN COULOIR N'EST OUBLIÉ.
+   Complète le n°217 sur la table par processus. Un COULOIR est un chemin par
+   lequel une donnée métier entre ou sort du magasin : une clef fixe en est un,
+   une famille de clefs construites comme « file:<identifiant> » en est un
+   autre, et une colonne « source_key » qui relie une table à une clef en est
+   un troisième. Une liste de clefs fixes oublie toujours les deux derniers.
+   CE QUE LA RECHERCHE A DÉJÀ MONTRÉ : « plan:<semaine>:b<bloc>:t<jour> » n'est
+   pas une clef du magasin mais la colonne « source_key » de la table des
+   vacations, et cinq modules s'y raccordent déjà. Ce couloir-là ne figurait
+   dans aucune liste de clefs.
+   LA RÈGLE QUI DÉCIDE DU RÉSULTAT reste celle du n°217 : donner un nom de
+   table à une clef ne suffit pas. Si la table reçoit une ligne unique
+   contenant tout le domaine, la collision est seulement déménagée. Une ligne
+   doit être l'unité du métier.]
+
+« j espere que u as recommencer l attribution a zero...reprufen encore a fond tes attribution pour voir si tu n as rien oublier » (12.09.2026, Wilfrid, CEO)
+
+[→ (216) UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA
+   PROPRE RELECTURE. Relire sa liste avec la méthode qui l'a produite reproduit
+   ses angles morts ; il faut une source née ailleurs.
+   CE QUI A SERVI DE PREUVE, le 12.09 : le registre de « src/lib/backup.js »,
+   écrit par un autre auteur pour un autre usage — dire ce qu'une sauvegarde
+   emporte et ce qu'une sortie d'usine efface. Il porte quatre-vingt-neuf
+   clefs. Les quatre-vingt-neuf sont toutes dans les quatre-vingt-dix de
+   l'attribution, et la seule différence, l'audit du reset lui-même, est
+   volontaire : une restauration ne doit pas rendre l'audit de la remise à
+   zéro. Deux listes établies séparément qui se recouvrent ainsi valent une
+   preuve ; une liste relue deux fois n'en vaut aucune.
+   LA LEÇON DE MÉTHODE. Un premier recoupement avait signalé soixante-six
+   clefs manquantes ; toutes venaient des fichiers de banc, parce que le filtre
+   d'exclusion portait sur le texte extrait au lieu du chemin du fichier. Un
+   filtre qui ne filtre rien ne se voit pas dans son résultat : il gonfle la
+   liste au lieu de la vider, et donne l'apparence d'un travail plus large. Le
+   filtre se vérifie sur un cas connu avant qu'on croie ce qu'il rend.]

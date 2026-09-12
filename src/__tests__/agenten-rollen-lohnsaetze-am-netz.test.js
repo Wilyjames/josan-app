@@ -117,6 +117,11 @@ const SERRURE_1308 = lies("../../supabase/migrations/20260813120000_app_state_lo
 // 03.09 (Q15) : l'étage NEUF — la permission qui gouverne les TAUX horaires.
 const Q15_DATEI = "20260903091000_q15_lohnsatz_select.sql";
 const Q15 = lies("../../supabase/migrations/" + Q15_DATEI);
+// 12.09.2026 : l'étage qui FERME le contournement par le préfixe de la
+// démonstration. C'est lui qui pose désormais la dernière définition de
+// `app_state_lesbar` — voir le banc ② et son ② bis.
+const DEMO_DATEI = "20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql";
+const DEMO_SQL = lies("../../supabase/migrations/" + DEMO_DATEI);
 const APP = lies("../legacy/App.jsx");
 // 03.09 : l'écran du SUIVI — le seul du module Lohn que l'Einsatzleitung ouvre.
 const BUERO = lies("../modules/lohn/components/BueroTab.jsx");
@@ -242,12 +247,27 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
   it("② le prédicat de lecture distingue les taux du reste de la paie", () => {
     // On lit la DERNIÈRE définition en date, pas une définition au hasard :
     // c'est elle qui est en base après `supabase db push`.
-    expect(letzteLesbarMigration()).toBe(Q15_DATEI);
-    const korpus = lesbarKorpus(Q15);
+    //
+    // 12.09.2026 — CETTE DERNIÈRE A CHANGÉ, et pour une raison qui vaut d'être
+    // écrite ici. Le verrou de la paie reconnaît sa donnée par le TEXTE de son
+    // nom (`like 'state:lohn%'`). Le monde de démonstration écrit les MÊMES
+    // données sous un nom préfixé, `demo:state:lohnsaetze`, qui ne ressemble
+    // plus au motif : il tombait donc dans le `else true` final, c'est-à-dire
+    // « lisible par tout compte connecté ». Et l'ouverture de la démonstration
+    // recopie le réel clef par clef (`globalDemoAktivieren` parcourt
+    // BACKUP_KEYS) : salaires et dossiers du personnel devenaient lisibles par
+    // n'importe qui, sans message d'erreur, un refus de lecture se présentant
+    // comme une liste vide. Mesuré en base le 12.09 :
+    //   app_state_lesbar('demo:state:lohnsaetze')   -> true
+    //   app_state_lesbar('demo:state:personalakte') -> true
+    // La migration du 12.09 normalise le nom avant de le juger. Ce banc suit
+    // la dernière définition, et garde EN PLUS que le préfixe n'échappe plus.
+    expect(letzteLesbarMigration()).toBe(DEMO_DATEI);
+    const korpus = lesbarKorpus(DEMO_SQL);
     expect(korpus).not.toBe("");
     // Elle nomme la clé des taux, et l'envoie sur SA permission.
     expect(korpus).toMatch(/'state:lohnsaetze'/);
-    expect(korpus).toMatch(/'state:lohnsaetze'\s*then\s+public\.authorize\('lohnsatz\.select'\)/);
+    expect(korpus).toMatch(/'state:lohnsaetze'\s*\n?\s*then\s+public\.authorize\('lohnsatz\.select'\)/);
     // L'ordre : les taux AVANT le reste de la paie, sinon la branche est morte.
     expect(korpus.indexOf("'state:lohnsaetze'"))
       .toBeLessThan(korpus.indexOf("app_state_ist_lohn"));
@@ -255,6 +275,28 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
     expect(korpus).toMatch(/app_state_ist_lohn\(p_key\)\s*then\s+public\.authorize\('lohn\.select'\)/);
     expect(korpus).toMatch(/app_state_ist_personal\(p_key\)\s*then\s+public\.authorize\('personal\.select'\)/);
     expect(korpus).toMatch(/else\s+true\s+end/);
+    // L'étage du 03.09 n'a pas été perdu en chemin : la migration du 12.09
+    // REPOSE la branche des taux, elle ne se contente pas de l'invoquer.
+    expect(lesbarKorpus(Q15)).toMatch(/'state:lohnsaetze'/);
+  });
+
+  // 12.09.2026 — LA GARANTIE NEUVE : le nom est normalisé avant d'être jugé.
+  it("② bis le préfixe du monde de démonstration n'échappe plus au verrou", () => {
+    // La normalisation existe, et elle retire exactement ce préfixe-là.
+    expect(DEMO_SQL).toMatch(/create or replace function public\.app_state_grundschluessel/);
+    expect(DEMO_SQL).toMatch(/'demo:%'/);
+    // Les TROIS reconnaissances jugent le nom réel : la paie, le personnel, et
+    // l'égalité stricte sur les taux. Il suffirait qu'une seule garde le nom
+    // brut pour que le trou reste ouvert par elle.
+    const lohn = DEMO_SQL.slice(DEMO_SQL.indexOf("function public.app_state_ist_lohn"));
+    expect(lohn.slice(0, lohn.indexOf("$$;"))).toMatch(/app_state_grundschluessel\(p_key\)\s*like\s*'state:lohn%'/);
+    const perso = DEMO_SQL.slice(DEMO_SQL.indexOf("function public.app_state_ist_personal"));
+    expect(perso.slice(0, perso.indexOf("$$;"))).toMatch(/app_state_grundschluessel\(p_key\)\s*=\s*'state:personalakte'/);
+    expect(lesbarKorpus(DEMO_SQL)).toMatch(/app_state_grundschluessel\(p_key\)\s*=\s*'state:lohnsaetze'/);
+    // Et l'écriture aussi : lire n'est pas le seul dommage, écrire dans la
+    // paie d'autrui sous un nom préfixé serait pire.
+    const schreib = DEMO_SQL.slice(DEMO_SQL.indexOf("function public.app_state_schreibbar"));
+    expect(schreib.slice(0, schreib.indexOf("$$;"))).toMatch(/app_state_grundschluessel\(p_key\)\s*=\s*'state:verwaltung'/);
   });
 
   // 03.09 — LA PREUVE SE RETOURNE EN TEST SAIN, et change de camp : elle
