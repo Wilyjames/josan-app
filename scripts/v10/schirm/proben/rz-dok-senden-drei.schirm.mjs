@@ -92,6 +92,15 @@ export const probe = {
     for (const e of EMPFAENGER) o.ok(empf.includes(e), `le destinataire « ${e} » est offert (lu : ${JSON.stringify(empf)})`);
 
     const waehlen = async () => {
+      // 12.09.2026, build CGclL3Mh — UN RECHARGEMENT RAMÈNE L'APP À SON ÉCRAN
+      // D'ACCUEIL. La sonde refaisait alors son choix sur un écran qui n'a pas
+      // ces champs, et lisait `null` : elle accusait le choix au lieu de la
+      // navigation perdue. On s'assure donc d'être SUR l'écran avant de choisir.
+      let da = await schirmLesen(page).catch(() => null);
+      if (!da) {
+        const wieder = await zumDokumentation(page, o, { sekunden: 60 });
+        if (!wieder.ok) throw new Error(`écran Dokumentation perdu et non retrouvé : ${wieder.grund}`);
+      }
       const a1 = await abteilungWaehlen(page, WORTE.abtLohn);
       const a2 = await datumSetzen(page, TAG);
       const a3 = await zeitraumWaehlen(page, "Monat");
@@ -103,7 +112,7 @@ export const probe = {
       return { a1, a2, a3, k };
     };
     let gewaehlt;
-    try { gewaehlt = await geduldig(waehlen); }
+    try { gewaehlt = await geduldig(waehlen, { versuche: 6, pause: 3000 }); }
     catch (e) { o.ok(false, `le choix Abteilung + Datum + Zeitraum tient : ${String((e && e.message) || e).slice(0, 160)}`); return; }
     o.ok(gewaehlt.a1, `l'Abteilung « ${WORTE.abtLohn} » est choisie`);
     o.ok(gewaehlt.a2, `le jour ${TAG} est posé`);

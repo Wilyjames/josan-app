@@ -263,9 +263,15 @@ export const probe = {
     o.mesure("beweis_glocke", await beweis(page, `${KURZ}-glocke`));
 
     // ---------- ② l'aperçu ----------
-    o.ok(await anhangKlicken(page, karte.index), "le bouton de la pièce se clique (lui seul)");
+    o.ok(await geduldig(() => anhangKlicken(page, karte.index)).catch(() => false),
+      "le bouton de la pièce se clique (lui seul)");
+    // Le rechargement du build neuf peut tomber ICI aussi : une lecture qui
+    // jette pendant qu'il se pose n'est pas un aperçu absent.
     let vor = null;
-    for (let i = 0; i < 30 && !vor; i += 1) { await warten(600); vor = await vorschauLesen(page); }
+    for (let i = 0; i < 30 && !vor; i += 1) {
+      await warten(600);
+      try { vor = await vorschauLesen(page); } catch { vor = null; }
+    }
     o.mesure("vorschau", vor);
     o.ok(!!vor, "l'aperçu de la maison (DateiVorschau) s'ouvre sur la pièce");
     if (!vor) return;
@@ -274,11 +280,12 @@ export const probe = {
     let mitIframe = vor.iframe;
     for (let i = 0; i < 20 && !mitIframe; i += 1) {
       await warten(700);
-      const encore = await vorschauLesen(page);
+      let encore = null;
+      try { encore = await vorschauLesen(page); } catch { encore = null; }
       mitIframe = !!(encore && encore.iframe);
     }
     o.ok(mitIframe, "le PDF se monte dans l'aperçu (iframe)");
-    const platz = await vorschauLesen(page);
+    const platz = await geduldig(() => vorschauLesen(page)).catch(() => null);
     o.mesure("vorschau_platz", platz && { rect: platz.rect, fenster: platz.fenster, scrollY: platz.scrollY,
       position: platz.position, bgPosition: platz.bgPosition, sichtbar: platz.sichtbar,
       kinder: platz.kinder, bgStil: platz.bgStil, bgRect: platz.bgRect, ahnen: platz.ahnen, elternKette: platz.elternKette, boxMaxHoehe: platz.boxMaxHoehe,

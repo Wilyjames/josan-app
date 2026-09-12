@@ -127,7 +127,8 @@ const rahmenLesen = (page) => page.evaluate(() => {
 //  LES EXCEPTIONS, NOMMÉES ET JUSTIFIÉES (12.09.2026, premier lauf).
 //
 //  Un voile cadré sur la barre n'est un défaut que si quelqu'un COMPTE sur
-//  lui. `.nbell-ov` est le rattrape-clic du panneau de la cloche : il déclare
+//  lui — ou s'il PREND des clics. `.nbell-ov` était le rattrape-clic du panneau
+//  de la cloche (retiré le 12.09, build CGclL3Mh) : il déclarait
 //  `inset: 0` et ne couvre que les 68 px de la barre — mais la fermeture au
 //  clic extérieur ne passe PAS par lui. NotificationBell.jsx l.42-53 écoute
 //  `pointerdown` au niveau du document, et son commentaire cite lui-même
@@ -138,12 +139,13 @@ const rahmenLesen = (page) => page.evaluate(() => {
 //  lui, rougit. Le jour où `.nbell-ov` disparaît ou reprend un rôle, cette
 //  ligne saute, et c'est la recette qui le dira.
 // ------------------------------------------------------------
-const AUSNAHMEN = [
-  { wer: "DIV.nbell-ov",
-    grund: "rattrape-clic redondant : la fermeture au clic extérieur passe par un écouteur `pointerdown` "
-      + "au niveau du document (NotificationBell.jsx l.42-53), qui nomme lui-même le backdrop-filter du header. "
-      + "Le voile ne couvre que la barre, et personne ne compte sur lui." },
-];
+// 12.09.2026, build CGclL3Mh — L'EXCEPTION EST TOMBÉE. `.nbell-ov` a été
+// RETIRÉ du code et sa règle de feuille avec lui : la mesure des neuf points
+// sur neuf a montré qu'il prenait les clics de toute la barre pendant que la
+// cloche était ouverte. La liste redevient donc VIDE, et la règle est sans
+// exception. Une ligne neuve ici devra porter sa raison, comme celle-là
+// portait la sienne.
+const AUSNAHMEN = [];
 const istAusnahme = (x) => AUSNAHMEN.some((a) => a.wer === x.wer);
 
 /** Les éléments qui trahissent la règle : un `fixed` sous un ancêtre cadrant,

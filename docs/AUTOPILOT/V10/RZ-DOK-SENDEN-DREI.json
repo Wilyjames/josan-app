@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T02:48:59.238Z",
+  "joue_le": "2026-09-12T04:20:00.723Z",
   "rapport": "RZ-DOK-SENDEN-DREI.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --profilname dok-senden-lohn --filtre rz-dok-senden-drei",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -154,16 +154,16 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DOAs_6Uw",
-          "seite": "DOAs_6Uw",
+          "serviert": "CGclL3Mh",
+          "seite": "CGclL3Mh",
           "nachgeladen": 0
         },
         "anfang": {
           "ok": true,
           "gruppen": [
             "STEUERUNG",
-            "PLANUNG",
-            "KOMMUNIKATION 14",
+            "PLANUNG 2",
+            "KOMMUNIKATION",
             "MEINE AUFGABEN",
             "VERWALTUNG",
             "PROTOKOLL",
@@ -176,8 +176,8 @@
             "Wochenbilanz",
             "Baustellen-Postfach",
             "Datencenter",
-            "Kraftstoff",
-            "Bestätigungen 14",
+            "Kraftstoff 2",
+            "Bestätigungen",
             "Durchführung",
             "Mitteilungen",
             "Anträge",
@@ -691,7 +691,7 @@
             "text": "✓ Dokumentation an Geschäftsführung gesendet"
           }
         ],
-        "senden_dauer_s_Geschäftsführung": 9.9,
+        "senden_dauer_s_Geschäftsführung": 13.7,
         "schreibungen_Geschäftsführung": {
           "ok": true,
           "sekunden": 0,
@@ -703,7 +703,7 @@
             "text": "✓ Dokumentation an Teamleiter gesendet"
           }
         ],
-        "senden_dauer_s_Teamleiter": 19.8,
+        "senden_dauer_s_Teamleiter": 10.3,
         "schreibungen_Teamleiter": {
           "ok": true,
           "sekunden": 0,
@@ -715,7 +715,7 @@
             "text": "✓ Dokumentation an Administrator gesendet"
           }
         ],
-        "senden_dauer_s_Administrator": 9,
+        "senden_dauer_s_Administrator": 9.8,
         "schreibungen_Administrator": {
           "ok": true,
           "sekunden": 0,
@@ -773,7 +773,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 0.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -794,7 +794,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-12T03:08:21.000Z",
+    "echeance": "2026-09-12T05:13:58.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

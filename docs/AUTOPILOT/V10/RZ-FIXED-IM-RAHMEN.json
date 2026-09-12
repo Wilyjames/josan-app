@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T03:02:11.232Z",
+  "joue_le": "2026-09-12T04:13:15.600Z",
   "rapport": "RZ-FIXED-IM-RAHMEN.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname fixed-rahmen --filtre rz-fixed-im-rahmen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -30,8 +30,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DOAs_6Uw",
-          "seite": "DOAs_6Uw",
+          "serviert": "CGclL3Mh",
+          "seite": "CGclL3Mh",
           "nachgeladen": 0
         },
         "anfang": {
@@ -115,21 +115,6 @@
         ],
         "fixed_glocke_offen": [
           {
-            "wer": "DIV.nbell-ov",
-            "rect": {
-              "top": 0,
-              "left": 236,
-              "w": 1044,
-              "h": 68
-            },
-            "ahne": "HEADER.mainbar.no-print",
-            "grund": "backdrop-filter",
-            "deckend": false,
-            "willDecken": true,
-            "durchsichtig": true,
-            "obenAn": 9
-          },
-          {
             "wer": "DIV.",
             "rect": {
               "top": 870,
@@ -147,21 +132,6 @@
         ],
         "anhang_geoeffnet": true,
         "fixed_anhang_vorschau": [
-          {
-            "wer": "DIV.nbell-ov",
-            "rect": {
-              "top": 0,
-              "left": 236,
-              "w": 1044,
-              "h": 68
-            },
-            "ahne": "HEADER.mainbar.no-print",
-            "grund": "backdrop-filter",
-            "deckend": false,
-            "willDecken": true,
-            "durchsichtig": true,
-            "obenAn": 0
-          },
           {
             "wer": "DIV.",
             "rect": {
@@ -375,8 +345,8 @@
               "w": 1280,
               "h": 900
             },
-            "fixed": 2,
-            "mitAhne": 1,
+            "fixed": 1,
+            "mitAhne": 0,
             "verdaechtig": 0,
             "kopfDraussen": 0
           },
@@ -386,8 +356,8 @@
               "w": 1280,
               "h": 900
             },
-            "fixed": 3,
-            "mitAhne": 1,
+            "fixed": 2,
+            "mitAhne": 0,
             "verdaechtig": 0,
             "kopfDraussen": 0
           },
@@ -438,62 +408,9 @@
         ],
         "verdaechtig": [],
         "kopf_draussen": [],
-        "ausnahmen_gesehen": [
-          {
-            "was": "glocke_offen",
-            "wer": "DIV.nbell-ov",
-            "rect": {
-              "top": 0,
-              "left": 236,
-              "w": 1044,
-              "h": 68
-            }
-          },
-          {
-            "was": "anhang_vorschau",
-            "wer": "DIV.nbell-ov",
-            "rect": {
-              "top": 0,
-              "left": 236,
-              "w": 1044,
-              "h": 68
-            }
-          }
-        ],
-        "ausnahmen_liste": [
-          {
-            "wer": "DIV.nbell-ov",
-            "grund": "rattrape-clic redondant : la fermeture au clic extérieur passe par un écouteur `pointerdown` au niveau du document (NotificationBell.jsx l.42-53), qui nomme lui-même le backdrop-filter du header. Le voile ne couvre que la barre, et personne ne compte sur lui."
-          }
-        ],
-        "klick_diebe": [
-          {
-            "was": "glocke_offen",
-            "wer": "DIV.nbell-ov",
-            "rect": {
-              "top": 0,
-              "left": 236,
-              "w": 1044,
-              "h": 68
-            },
-            "obenAn": 9,
-            "punkte": [
-              [
-                393,
-                10
-              ],
-              [
-                393,
-                34
-              ],
-              [
-                393,
-                58
-              ]
-            ],
-            "ahne": "HEADER.mainbar.no-print"
-          }
-        ]
+        "ausnahmen_gesehen": [],
+        "ausnahmen_liste": [],
+        "klick_diebe": []
       },
       "console_erreurs": [],
       "ladungen": 2
@@ -508,7 +425,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.1,
+    "sekunden": 0.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -529,7 +446,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-12T03:10:15.000Z",
+    "echeance": "2026-09-12T05:07:46.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
