@@ -81,7 +81,12 @@ describe("le tiroir ☰ (barre latérale sur téléphone)", () => {
   it("le pied du tiroir (profil, déconnexion, langue, thème) reste atteignable", () => {
     expect(APP).toMatch(/side-out side-wechsel/);          // Profil wechseln
     expect(APP).toMatch(/<WarteschlangeFuss /);            // Abmelden
-    expect(APP).toMatch(/className="lang-sel no-print"/);  // langue
+    // 12.09.2026, ordre de Wilfrid : « la langue dans la nav n'est plus
+    // nécessaire parce que la langue se règle déjà en haut ». Le pied du
+    // tiroir garde le profil, la déconnexion, le thème et la POLICE ; la
+    // langue vit dans la barre du haut, et le banc du dessous exige qu'elle y
+    // reste visible sur téléphone.
+    expect(APP).toMatch(/className="lang-sel schrift-sel no-print"/);  // police
     expect(APP).toMatch(/Hell \/ Dunkel/);                 // thème
     const m1020 = medien(1020);
     expect(m1020).toMatch(/\.side-foot\{display:grid!important/);
@@ -111,9 +116,16 @@ describe("la barre du haut sur téléphone", () => {
     expect(m560).toMatch(/\.burger,\.mainbar \.mbt\{[^}]*min-height:44px/);
     expect(m560).toMatch(/\.mainbar \.nbell\{[^}]*min-height:44px/);
   });
-  it("le sélecteur de langue reste compact (il vit aussi dans le pied du tiroir)", () => {
+  it("le sélecteur de langue reste compact — et il est le SEUL, donc jamais masqué", () => {
     expect(m560).toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:60px/);
+    // Les outils EN DOUBLE (thème, mot de passe) se masquent sur petit écran
+    // pour que la barre tienne sur une ligne : ils vivent aussi dans le tiroir.
     expect(medien(640)).toMatch(/\.m-dup\{display:none!important\}/);
+    // La langue, elle, n'est plus en double depuis le 12.09 : si elle portait
+    // encore `m-dup`, elle disparaîtrait du téléphone et ne se réglerait NULLE
+    // PART. Le banc garde exactement cela.
+    expect(APP, "la langue n'est plus un doublon").not.toContain('className="mbt-lang m-dup"');
+    expect(APP, "et elle est bien dans la barre du haut").toContain('className="mbt-lang"');
   });
 });
 

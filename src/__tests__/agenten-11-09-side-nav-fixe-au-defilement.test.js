@@ -79,7 +79,14 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
   });
 
   it("le panneau .side est position:sticky, colle en haut, sur toute la hauteur de la fenetre, avec un z-index explicite", () => {
-    const r = regle(".side{background:linear-gradient(180deg,#17212F 0%,#111A28 58%,#0C131E 100%)");
+    // 12.09.2026 — CE BANC S'EST CASSE SUR UNE DECISION DE GOUT, PAS SUR UN
+    // DEFAUT. Il attrapait la regle par ses trois couleurs exactes ; Wilfrid a
+    // demande le bleu nuit a la place du presque-noir (« la couleur de la nav
+    // etait bleu nuit pas noir »), et le banc est devenu rouge alors que le
+    // menu tenait toujours. Une garde doit s'accrocher a CE QU'ELLE GARDE :
+    // ici la tenue au defilement, jamais la teinte du fond, que Wilfrid peut
+    // changer quand il veut sans rien casser.
+    const r = regle(".side{background:linear-gradient(");
     expect(r, "la regle desktop de .side existe").toBeTruthy();
     expect(r).toContain("position:sticky");
     expect(r).toContain("top:0");

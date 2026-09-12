@@ -29,6 +29,8 @@ import { fileURLToPath } from "node:url";
 import {
   SCHRIFT_STUFEN, SCHRIFT_STANDARD, SCHRIFTEN, schriftVon,
   naechsteStufe, stufeVerschieben, fsVariablen, normUi, schriftAnwenden,
+  UI_LOKAL_KEY, UI_LOKALE_FELDER, lokaleAnzeige, lokaleAnzeigeSchreiben,
+  lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige,
 } from "../ui-schrift.js";
 import { FS_SKALA, css } from "../../styles.js";
 
@@ -86,7 +88,13 @@ describe("n°439 — la police d'écriture", () => {
     for (const s of SCHRIFTEN) {
       expect(s.id && s.label && s.stack, s.id).toBeTruthy();
       expect(s.stack, `${s.id} ne va chercher aucune fonte au dehors`).not.toMatch(/url\(|https?:|@import/);
-      expect(s.stack, `${s.id} finit par une famille générique`).toMatch(/(sans-serif|serif|monospace)\s*$/);
+      // 12.09.2026 : « ajoute une multitude de polices, même 20 très stylées ».
+      // Deux des vingt-quatre sont des écritures manuscrites, et la famille
+      // générique qui les termine est `cursive` — la seule juste pour elles.
+      // La garde vise ce qu'elle protège : qu'AUCUNE pile ne se termine sans
+      // famille générique, donc sans repli lisible sur une machine nue.
+      expect(s.stack, `${s.id} finit par une famille générique`)
+        .toMatch(/(sans-serif|serif|monospace|cursive|fantasy|system-ui)\s*$/);
     }
     expect(new Set(SCHRIFTEN.map((s) => s.id)).size).toBe(SCHRIFTEN.length);
     expect(schriftVon("erfunden").id, "un id inconnu retombe sur la première").toBe(SCHRIFTEN[0].id);
@@ -116,9 +124,14 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
   it("⑦ l'app pose bien le réglage, et l'écran l'offre dans les deux sens", () => {
     expect(APP, "la racine reçoit le réglage").toContain("schriftAnwenden(r,u)");
     expect(APP, "le magasin est normalisé au chargement").toContain("normUi(await sGet(\"app:ui\",null))");
+    expect(APP, "et l'appareil a le dernier mot").toContain("mitLokalerAnzeige(normUi(await sGet");
     expect(APP, "on peut réduire").toContain("stufeVerschieben(ui.fsProzent,-1)");
     expect(APP, "on peut agrandir").toContain("stufeVerschieben(ui.fsProzent,1)");
-    expect(APP, "et choisir la police").toContain("setUi({...ui,schrift:e.target.value})");
+    // 12.09.2026 : le choix de la police passe désormais par un aiguillage —
+    // la première ligne (« Wie im Haus ») EFFACE le choix personnel au lieu
+    // d'en poser un, pour rendre la main au standard de l'administrateur.
+    expect(APP, "et choisir la police").toContain("else setUi({...ui,schrift:v});");
+    expect(APP, "et revenir au standard de la maison").toContain('lokaleAnzeigeLoeschen("schrift")');
     // Un bouton qui ne peut plus rien faire le DIT (n°… « un refus exige son motif »).
     expect(APP).toMatch(/disabled=\{\(ui\.fsProzent\|\|100\)<=SCHRIFT_STUFEN\[0\]\}/);
   });
@@ -133,5 +146,212 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     const pdf = readFileSync(join(ICI, "..", "export", "pdf.js"), "utf8");
     expect(pdf, "le moteur PDF n'écoute pas le réglage d'écran").not.toContain("ui-schrift");
     expect(pdf, "il écrit ses tailles lui-même").toMatch(/setFontSize\(\s*\d/);
+  });
+
+  it("⑩ le pied de la barre porte le choix de la police, sans déborder", () => {
+    // ============================================================
+    //  12.09.2026 — DEUX MESURES, DEUX ORDRES.
+    //
+    //  ① « c'est horrible » (Wilfrid, capture d'écran). Le pied est une grille
+    //  à deux colonnes ; elle n'attendait qu'un seul sélecteur. En ajoutant
+    //  celui de la police, la rangée des cinq pictogrammes se retrouvait
+    //  écrasée sur une demi-largeur et les deux sélecteurs s'empilaient dans
+    //  l'autre moitié, coupés au milieu d'un mot.
+    //
+    //  ② « la langue dans la nav n'est plus nécessaire parce que la langue se
+    //  règle déjà en haut ». Le sélecteur de langue quitte donc le pied ; celui
+    //  de la barre du haut cesse d'être un doublon (`m-dup`), sinon il
+    //  disparaîtrait sur téléphone et la langue ne se réglerait plus nulle part.
+    //
+    //  Mesure hors ligne après correction, sur la VRAIE feuille : à 1440 px la
+    //  rangée fait 204 px dans une barre de 236 ; à 375 px et à 320 px, aucun
+    //  élément ne sort du cadre.
+    // ============================================================
+    const colonnes = (motif) => (css.match(motif) || []).filter((r) => /grid-column/.test(r));
+    const grilles = colonnes(/\.side-foot \.ui-tgl\{[^}]*\}/g);
+    expect(grilles.length, "la barre large et la barre du bas").toBeGreaterThanOrEqual(2);
+    for (const r of grilles) expect(r, r).toMatch(/grid-column:1\/-1/);
+    const sel = colonnes(/\.side-foot \.lang-sel\{[^}]*\}/g);
+    expect(sel.length).toBeGreaterThanOrEqual(2);
+    for (const r of sel) expect(r, r).toMatch(/grid-column:1\/-1/);
+    expect(APP, "la langue a quitté la barre latérale").not.toMatch(/className="lang-sel no-print"/);
+    expect(APP, "la langue reste atteignable sur téléphone").toContain('className="mbt-lang"');
+    expect(APP).not.toContain('className="mbt-lang m-dup"');
+    expect(APP).toContain('className="lang-sel schrift-sel no-print"');
+  });
+
+  it("⓪ le pied tient sur TROIS rangées, et le choix de la police se voit", () => {
+    // ============================================================
+    //  12.09.2026, fin de nuit — QUATRE ORDRES SUR LE MÊME PIED.
+    //
+    //  ① « où est la pastille qui permet la bascule vers un autre profil ? »
+    //  Elle était là, à côté d'Abmelden. Je l'ai redessinée en carte dorée
+    //  pleine largeur ; Wilfrid a tranché : « remets comme c'était, c'était
+    //  beau ; ça doit être juste 3 lignes, pas 4 ». Ce qui la rendait
+    //  introuvable n'était pas sa forme, c'était la QUATRIÈME rangée.
+    //
+    //  ② « non, enlève le Lokal » puis « ou Team-Modus » : la pastille de mode
+    //  quitte le pied. Elle était déjà masquée sur téléphone depuis toujours
+    //  sans que personne le remarque, la preuve qu'elle ne manquait à aucun
+    //  geste. C'est elle, la quatrième rangée.
+    //
+    //  ③ « et le JOSAN à côté » : le mot-marque posé contre le logo s'en va ;
+    //  l'image porte déjà le nom.
+    //
+    //  ④ « on ne peut plus choisir les fontes de police ? », puis « rends le
+    //  choix des fontes plus visible ». Sans rangée de plus et sans le
+    //  cartouche « Aa » qu'il a refusé : le sélecteur s'écrit DANS la police
+    //  choisie, chaque option dans la sienne, et un liseré doré le distingue.
+    //
+    //  MESURE HORS LIGNE après correction, sur la VRAIE feuille : à 1440 px,
+    //  trois rangées, pied haut de 145 px ; à 375 px et à 320 px, rien de
+    //  coupé et aucun débordement de page.
+    // ============================================================
+    expect(APP, "la pastille de mode a quitté le pied").not.toMatch(/className=\{"mode-pill "\+modus\(\)\}/);
+    expect(APP).toContain('className="side-out side-wechsel"');
+    expect(css, "la bascule et Abmelden partagent une rangée")
+      .toMatch(/\.side-foot:has\(\.side-wechsel\) \.side-out:not\(\.side-wechsel\)\{grid-column:2\/3/);
+    expect(APP, "le mot-marque JOSAN a quitté la barre").not.toContain('className="side-wordmark"');
+    expect(APP, "le sélecteur s'écrit dans la police choisie")
+      .toMatch(/style=\{\{fontFamily:\(SCHRIFTEN\.find/);
+    expect(APP, "chaque option porte sa propre fonte").toContain("style={{fontFamily:s2.stack}}");
+    expect(css, "le sélecteur de police a son liseré").toMatch(/\.schrift-sel\{[^}]*border-color:rgba\(194,154,75/);
+    expect(APP, "le cartouche Aa reste retiré").not.toContain("schrift-mark");
+    expect(css).not.toContain("schrift-mark");
+    // La liste déroulante est rendue par le système : sans règle explicite,
+    // Windows la peint en blanc au milieu d'une barre bleu nuit.
+    expect(css, "la liste porte le bleu nuit de la barre").toMatch(/\.schrift-sel option\{background:#152136/);
+    expect(css, "la ligne choisie prend l'or").toMatch(/\.schrift-sel option:checked[^{]*\{[^}]*C29A4B/);
+  });
+
+  it("⑪ le réglage d'affichage reste sur l'appareil, il ne descend chez personne", () => {
+    // ============================================================
+    //  12.09.2026, ordre de Wilfrid : « la sélection de la taille ou de la
+    //  fonte ne doit agir que sur la session locale et pas influencer tout le
+    //  monde qui se connecte… chacun doit être libre de sélectionner la fonte
+    //  ou la taille pour sa propre session ».
+    //
+    //  LE DÉFAUT MESURÉ : `app:ui` part par `sSet`, donc dans le magasin
+    //  PARTAGÉ, au même titre que les semaines. Le thème, la taille et la
+    //  police choisis par un profil descendaient chez TOUS les autres à leur
+    //  prochaine lecture. La clef datait d'un temps où l'app n'avait qu'un
+    //  utilisateur ; personne n'avait voulu ce partage.
+    // ============================================================
+    const boite = {};
+    const avant = globalThis.localStorage;
+    globalThis.localStorage = {
+      getItem: (k) => (k in boite ? boite[k] : null),
+      setItem: (k, v) => { boite[k] = String(v); },
+    };
+    try {
+      // ① Rien ne part dans le partage : les trois champs sont retirés.
+      const geteilt = ohneAnzeige({ lang: "fr", theme: "dunkel", fsProzent: 160, schrift: "elegant", fs: "gross" });
+      expect(geteilt, "la langue reste partagée").toEqual({ lang: "fr" });
+      for (const k of UI_LOKALE_FELDER) expect(geteilt, k).not.toHaveProperty(k);
+
+      // ② Ce que je choisis se range sur MON appareil, et se relit.
+      expect(lokaleAnzeigeSchreiben({ lang: "fr", theme: "dunkel", fsProzent: 160, schrift: "elegant" })).toBe(true);
+      expect(boite[UI_LOKAL_KEY], "la langue ne descend pas dans le local").not.toContain('"lang"');
+      expect(lokaleAnzeige()).toMatchObject({ theme: "dunkel", fsProzent: 160, schrift: "elegant" });
+
+      // ③ L'appareil L'EMPORTE sur le standard de la maison ET sur ce que le
+      //    magasin partagé garderait d'un autre profil.
+      const pose = mitLokalerAnzeige({ lang: "de", theme: "hell", fsProzent: 90, schrift: "plakat",
+        standard: { fsProzent: 125, schrift: "zeitung" } });
+      expect(pose.schrift, "ma police gagne").toBe("elegant");
+      expect(pose.fsProzent, "ma taille gagne").toBe(160);
+      expect(pose.theme, "mon thème gagne").toBe("dunkel");
+      expect(pose.lang, "la langue vient toujours du partagé").toBe("de");
+    } finally {
+      if (avant === undefined) delete globalThis.localStorage; else globalThis.localStorage = avant;
+    }
+  });
+
+  it("⑫ un navigateur qui refuse le stockage n'empêche pas l'app de s'afficher", () => {
+    // Navigation privée, données de site bloquées, ou un banc sans
+    // `localStorage` : la lecture rend {} et l'écriture ne jette pas. L'app
+    // retombe alors sur les valeurs de la maison, elle ne casse pas.
+    const avant = globalThis.localStorage;
+    globalThis.localStorage = {
+      getItem: () => { throw new Error("refuse"); },
+      setItem: () => { throw new Error("refuse"); },
+    };
+    try {
+      expect(lokaleAnzeige()).toEqual({});
+      expect(lokaleAnzeigeSchreiben({ schrift: "elegant" })).toBe(false);
+      expect(lokaleAnzeigeLoeschen("schrift")).toBe(false);
+      expect(mitLokalerAnzeige({ lang: "pl" })).toMatchObject({ lang: "pl", schrift: "standard" });
+    } finally {
+      if (avant === undefined) delete globalThis.localStorage; else globalThis.localStorage = avant;
+    }
+  });
+
+  it("⑬ l'app est câblée sur l'appareil : elle n'écrit plus l'affichage dans le partage", () => {
+    expect(APP, "le partage ne reçoit plus l'affichage")
+      .toContain('spiegelSchreiben("app:ui",ohneAnzeige(v))');
+    expect(APP, "l'appareil garde le choix").toContain("lokaleAnzeigeSchreiben(v)");
+    expect(APP, "le magasin est normalisé au chargement")
+      .toContain('mitLokalerAnzeige(normUi(await sGet("app:ui",null)))');
+    expect(APP, "la relecture par requête pose elle aussi le local")
+      .toContain("mitLokalerAnzeige(normUi(x))");
+    expect(APP, "plus d'écriture nue").not.toMatch(/spiegelSchreiben\("app:ui",v\)/);
+  });
+
+  it("⑭ le standard de l'administrateur s'impose à qui n'a rien choisi", () => {
+    // ============================================================
+    //  12.09.2026, ordre de Wilfrid : « mais l'admin, de son profil, peut
+    //  setzen la fonte standard qui s'impose à tout le monde, ainsi que la
+    //  taille standard qui s'impose à tout le monde, dans ses réglages. »
+    //
+    //  TROIS ÉTAGES, du plus faible au plus fort : les valeurs de la maison,
+    //  puis le STANDARD posé par l'administrateur (le seul réglage d'affichage
+    //  qui voyage, dans `app:ui.standard`), puis le choix PERSONNEL, qui reste
+    //  sur l'appareil de celui qui l'a fait.
+    // ============================================================
+    const boite = {};
+    const avant = globalThis.localStorage;
+    globalThis.localStorage = {
+      getItem: (k) => (k in boite ? boite[k] : null),
+      setItem: (k, v) => { boite[k] = String(v); },
+    };
+    try {
+      const geteilt = { lang: "de", standard: { fsProzent: 125, schrift: "zeitung" } };
+      // ① Qui n'a rien choisi reçoit le standard de la maison.
+      const sans = mitLokalerAnzeige(geteilt);
+      expect(sans.schrift, "le standard s'impose").toBe("zeitung");
+      expect(sans.fsProzent, "la taille du standard s'impose").toBe(125);
+      // ② Le standard, LUI, voyage : il reste dans ce qui part en partagé.
+      expect(ohneAnzeige(geteilt), "le standard est le seul affichage qui voyage")
+        .toEqual({ lang: "de", standard: { fsProzent: 125, schrift: "zeitung" } });
+      // ③ Et il revient lisible pour l'écran de l'administrateur.
+      expect(sans.standard).toEqual({ fsProzent: 125, schrift: "zeitung" });
+      // ④ Qui a choisi garde son choix, standard ou pas.
+      lokaleAnzeigeSchreiben({ schrift: "handschrift" });
+      expect(mitLokalerAnzeige(geteilt).schrift, "mon choix tient").toBe("handschrift");
+      // ⑤ … et « Wie im Haus » le lui rend.
+      lokaleAnzeigeLoeschen("schrift");
+      expect(mitLokalerAnzeige(geteilt).schrift, "le retour au standard").toBe("zeitung");
+    } finally {
+      if (avant === undefined) delete globalThis.localStorage; else globalThis.localStorage = avant;
+    }
+  });
+
+  it("⑮ l'écran de l'administrateur pose le standard sans rien écrire sur son appareil", () => {
+    // `setUiStandard` ne doit PAS appeler `lokaleAnzeigeSchreiben` : sinon
+    // poser le standard de la maison donnerait au passage une surcharge
+    // personnelle à l'administrateur, qui cesserait de suivre ce qu'il vient
+    // de poser. Le premier à ne plus voir le standard serait celui qui l'a
+    // décidé.
+    const i = APP.indexOf("const setUiStandard=");
+    expect(i, "l'écrivain du standard existe").toBeGreaterThan(0);
+    const corps = APP.slice(i, i + 320);
+    expect(corps, "le standard part dans le partagé").toContain('spiegelSchreiben("app:ui",ohneAnzeige(v))');
+    expect(corps, "il ne touche pas l'appareil").not.toContain("lokaleAnzeigeSchreiben");
+    expect(APP, "la section est réservée à l'administration").toContain('t="ANZEIGE — STANDARD FÜR ALLE"');
+    expect(APP, "les deux réglages écrivent le standard")
+      .toContain("setUiStandard({...((ui&&ui.standard)||{}),schrift:");
+    expect(APP).toContain("setUiStandard({...((ui&&ui.standard)||{}),fsProzent:");
+    // Et chacun peut revenir au standard depuis la barre.
+    expect(APP, "le retour au standard est offert").toContain('lokaleAnzeigeLoeschen("schrift")');
   });
 });

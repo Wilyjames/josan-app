@@ -32,12 +32,37 @@ export const SCHRIFT_STANDARD = 100;
 /** Les polices offertes. Toutes prises sur la machine : l'app fonctionne hors
  *  ligne et ne va chercher aucune fonte sur un serveur. */
 export const SCHRIFTEN = [
-  { id: "standard", label: "Standard (Inter)", stack: FONT_STACK },
+  // Les six de départ.
+  { id: "standard", label: "Standard", stack: FONT_STACK },
   { id: "system", label: "System", stack: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" },
-  { id: "humanist", label: "Gut lesbar (Verdana)", stack: "Verdana,Geneva,'DejaVu Sans',Tahoma,sans-serif" },
-  { id: "serif", label: "Serif (Georgia)", stack: "Georgia,'Times New Roman','Liberation Serif',serif" },
-  { id: "schmal", label: "Schmal (Arial Narrow)", stack: "'Arial Narrow','Liberation Sans Narrow','Segoe UI',sans-serif" },
+  { id: "humanist", label: "Gut lesbar", stack: "Verdana,Geneva,'DejaVu Sans',Tahoma,sans-serif" },
+  { id: "serif", label: "Serif", stack: "Georgia,'Times New Roman','Liberation Serif',serif" },
+  { id: "schmal", label: "Schmal", stack: "'Arial Narrow','Liberation Sans Narrow','Segoe UI',sans-serif" },
   { id: "mono", label: "Feste Breite", stack: FONT_MONO },
+  // 12.09.2026, ordre de Wilfrid : « ajoute également une multitude de polices,
+  // même 20 polices très stylées ». Toutes prises sur la machine — l'app
+  // fonctionne hors ligne et ne va chercher aucune fonte sur un serveur. Chaque
+  // pile nomme d'abord la fonte de Windows, puis son équivalent macOS et Linux,
+  // et finit par une famille générique : si aucune n'est installée, le texte
+  // reste lisible, il n'y a jamais de trou.
+  { id: "technisch", label: "Technisch", stack: "Bahnschrift,'DIN Alternate','Roboto Condensed','Segoe UI',sans-serif" },
+  { id: "geometrisch", label: "Geometrisch", stack: "'Century Gothic',Futura,'Avenir Next','Trebuchet MS',sans-serif" },
+  { id: "elegant", label: "Elegant", stack: "Didot,'Bodoni MT','Playfair Display',Georgia,serif" },
+  { id: "klassisch", label: "Klassisch", stack: "Garamond,'EB Garamond','Apple Garamond','Palatino Linotype',serif" },
+  { id: "buch", label: "Buchschrift", stack: "'Palatino Linotype','Book Antiqua',Palatino,'Times New Roman',serif" },
+  { id: "zeitung", label: "Zeitung", stack: "Cambria,Constantia,'Liberation Serif',Georgia,serif" },
+  { id: "englisch", label: "Englische Antiqua", stack: "Baskerville,'Libre Baskerville','Baskerville Old Face',Georgia,serif" },
+  { id: "kraeftig", label: "Kräftig", stack: "'Franklin Gothic Medium','Franklin Gothic','Arial Black','Segoe UI',sans-serif" },
+  { id: "weich", label: "Weich", stack: "Candara,Optima,'Gill Sans','Segoe UI',sans-serif" },
+  { id: "ruhig", label: "Ruhig", stack: "Corbel,'Lucida Grande','Segoe UI',sans-serif" },
+  { id: "kompakt", label: "Kompakt", stack: "Tahoma,'Segoe UI',Verdana,sans-serif" },
+  { id: "freundlich", label: "Freundlich", stack: "'Trebuchet MS','Lucida Sans Unicode','Segoe UI',sans-serif" },
+  { id: "schreibmaschine", label: "Schreibmaschine", stack: "'Courier New',Courier,'Liberation Mono',monospace" },
+  { id: "konsole", label: "Konsole", stack: "'Cascadia Mono',Consolas,'SF Mono','Liberation Mono',monospace" },
+  { id: "plakat", label: "Plakat", stack: "Impact,Haettenschweiler,'Arial Narrow Bold','Arial Black',sans-serif" },
+  { id: "graviert", label: "Graviert", stack: "'Copperplate Gothic Light',Copperplate,'Century Gothic',serif" },
+  { id: "handschrift", label: "Handschrift", stack: "'Segoe Script','Bradley Hand','Brush Script MT',cursive" },
+  { id: "notiz", label: "Notizzettel", stack: "'Ink Free','Segoe Print',Chalkboard,'Comic Sans MS',cursive" },
 ];
 
 export const schriftVon = (id) => SCHRIFTEN.find((s) => s.id === id) || SCHRIFTEN[0];
@@ -98,4 +123,111 @@ export function schriftAnwenden(wurzel, u) {
     wurzel.dataset.schrift = n.schrift;
   }
   return { ...n, vars };
+}
+
+// ============================================================
+//  12.09.2026 — L'AFFICHAGE APPARTIENT À L'APPAREIL, PAS À L'ENTREPRISE.
+//
+//  ORDRE DE WILFRID : « la sélection de la taille ou de la fonte ne doit agir
+//  que sur la session locale et pas influencer tout le monde qui se connecte…
+//  chacun doit être libre de sélectionner la fonte ou la taille pour sa propre
+//  session, ça ne serait valable que pour sa propre session. »
+//
+//  CE QUI SE PASSAIT VRAIMENT, et c'est un défaut, pas un détail : `app:ui`
+//  part par `sSet`, c'est-à-dire dans le magasin PARTAGÉ, au même titre que
+//  les semaines ou les Stammdaten. Le thème, la taille et la police choisis
+//  par un profil descendaient donc chez TOUS les autres à leur prochaine
+//  lecture. Personne ne l'avait voulu : la clef date d'un temps où l'app
+//  n'avait qu'un utilisateur.
+//
+//  CE QUI CHANGE. Les trois réglages d'affichage (thème, taille, police) ne
+//  passent plus par le magasin partagé : ils vivent dans le `localStorage` du
+//  navigateur, donc par appareil et par personne. Ils sont RETIRÉS de ce qui
+//  est écrit dans `app:ui`, et, à la lecture, ce que le magasin partagé
+//  contiendrait encore est IGNORÉ au profit du réglage local — sans quoi
+//  d'anciennes valeurs déjà écrites continueraient de s'imposer.
+//
+//  CE QUI NE CHANGE PAS : la LANGUE (`lang`) reste dans `app:ui`. Elle a la
+//  même fuite, mais elle sort aussi dans des documents et des libellés que
+//  d'autres bancs surveillent : elle se décide à part.
+//
+//  Chaque accès est protégé : en navigation privée, avec les données de site
+//  bloquées, ou dans un banc sans `localStorage`, la lecture rend {} et
+//  l'écriture ne jette pas — l'app affiche alors les valeurs de la maison.
+// ============================================================
+export const UI_LOKAL_KEY = "josan:anzeige";
+export const UI_LOKALE_FELDER = ["theme", "fs", "fsProzent", "schrift"];
+
+/** Le réglage d'affichage de CET appareil. {} si rien, ou si le navigateur refuse. */
+export function lokaleAnzeige() {
+  try {
+    const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
+    const o = roh ? JSON.parse(roh) : null;
+    if (!o || typeof o !== "object") return {};
+    const aus = {};
+    for (const k of UI_LOKALE_FELDER) if (o[k] != null) aus[k] = o[k];
+    return aus;
+  } catch { return {}; }
+}
+
+/** Range le réglage d'affichage sur CET appareil. Rend false si le navigateur refuse. */
+export function lokaleAnzeigeSchreiben(u) {
+  try {
+    const o = {};
+    for (const k of UI_LOKALE_FELDER) if (u && u[k] != null) o[k] = u[k];
+    globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(o));
+    return true;
+  } catch { return false; }
+}
+
+/** Ce qui a le droit de partir dans le magasin PARTAGÉ : tout sauf l'affichage. */
+export function ohneAnzeige(u) {
+  const o = { ...(u && typeof u === "object" ? u : {}) };
+  for (const k of UI_LOKALE_FELDER) delete o[k];
+  return o;
+}
+
+// ------------------------------------------------------------
+//  LE STANDARD DE LA MAISON, POSÉ PAR L'ADMINISTRATEUR.
+//  Ordre de Wilfrid (12.09.2026) : « mais l'admin, de son profil, peut setzen
+//  la fonte standard qui s'impose à tout le monde, ainsi que la taille
+//  standard qui s'impose à tout le monde, dans ses réglages. »
+//
+//  TROIS ÉTAGES, du plus faible au plus fort :
+//    ① les valeurs de la maison (100 %, police « Standard ») ;
+//    ② le STANDARD posé par l'administrateur, qui vit dans `app:ui.standard`,
+//      donc dans le magasin partagé — c'est lui qui « s'impose à tout le
+//      monde », et il est le seul réglage d'affichage qui voyage ;
+//    ③ le choix PERSONNEL, sur l'appareil, qui l'emporte sur les deux autres
+//      pour celui qui l'a fait, et pour lui seul.
+//  Le thème n'a pas de standard : il reste entièrement personnel.
+// ------------------------------------------------------------
+export const UI_STANDARD_FELDER = ["fsProzent", "schrift"];
+
+/** Le standard posé par l'administrateur, lu dans l'objet partagé. */
+export function hausStandard(u) {
+  const o = u && typeof u === "object" && u.standard && typeof u.standard === "object" ? u.standard : {};
+  const aus = {};
+  for (const k of UI_STANDARD_FELDER) if (o[k] != null) aus[k] = o[k];
+  return aus;
+}
+
+/** Le réglage complet à poser : maison, puis standard de l'administrateur,
+ *  puis le choix de CET appareil, qui gagne. `standard` est conservé tel quel
+ *  pour que l'écran de l'administrateur puisse le relire et le modifier. */
+export function mitLokalerAnzeige(u) {
+  const std = hausStandard(u);
+  return { ...normUi({ ...ohneAnzeige(u), ...std, ...lokaleAnzeige() }), standard: std };
+}
+
+/** Efface UN champ du réglage personnel : la personne revient au standard de
+ *  la maison pour ce champ-là. Sans cela, toucher une fois à la police
+ *  couperait définitivement du standard que l'administrateur pose ensuite. */
+export function lokaleAnzeigeLoeschen(feld) {
+  try {
+    const l = lokaleAnzeige();
+    delete l[feld];
+    globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(l));
+    return true;
+  } catch { return false; }
 }

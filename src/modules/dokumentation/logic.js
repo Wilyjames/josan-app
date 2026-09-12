@@ -216,7 +216,7 @@ export const ABTEILUNGEN = [
   // période, pour une Notation, une Stellungnahme ou un litige. Elle se tire
   // avec le Fokus (le NOM) ; sans nom, elle refuse — une chronique d'homme
   // sans homme n'existe pas.
-  { id: "mitarbeiter", label: "Mitarbeiter-Chronik", ikone: "👤", domaenen: [], profile: [] },
+  { id: "mitarbeiter", label: "Mitarbeiter-Chronik", ikone: "👤", domaenen: [], profile: ["teamleiter"] },
 ];
 
 export const abteilungVon = (id) => ABTEILUNGEN.find((a) => a.id === id) || null;

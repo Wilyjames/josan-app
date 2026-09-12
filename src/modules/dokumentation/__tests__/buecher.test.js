@@ -403,18 +403,41 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     await expect(dokumentationRepository.zusammenstellen({ abteilungId: "unternehmen", art: "monat", datum, drole: "kraftstoff", akteur: "Rita" })).rejects.toThrow();
   }, 240000);
 
-  it("« Mein Buch » (⑬) : la porte est le nom, et le livre ne parle que de lui", async () => {
+  it("la Mitarbeiter-Chronik remplace « Mein Buch » : plus de porte chez le salarié", async () => {
+    // ============================================================
+    //  12.09.2026, ordre de Wilfrid : « même la documentation des Mitarbeiter
+    //  ne doit pas être visible chez le Mitarbeiter, mais chez le Teamleiter,
+    //  l'Admin (master) et la Geschäftsführerin ; enlève ça chez le
+    //  Mitarbeiter, il n'en a pas besoin ; mais crée plutôt une documentation
+    //  des Mitarbeiter chez les trois profils, où l'on peut sélectionner le
+    //  Mitarbeiter et voir toute sa documentation par jour, par semaine, par
+    //  mois, par an. »
+    //
+    //  La porte `meinBuch` est donc RETIRÉE — une porte sans appelant se
+    //  branche ou se retire, et celle-ci ouvrait justement ce que l'homme ne
+    //  doit plus voir. Ce banc garde son absence, et la présence de ce qui la
+    //  remplace.
+    // ============================================================
+    expect(dokumentationRepository.meinBuch, "la porte du salarié n'existe plus").toBeUndefined();
+    const { readFileSync } = await import("node:fs");
+    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app, "et son écran non plus").not.toContain("MeinBuch.jsx");
+
+    // La chronique, elle, existe pour les TROIS profils et sur les QUATRE périodes.
+    const { abteilungenFuer } = await import("../logic.js");
+    for (const drole of ["master", "chefin", "teamleiter"])
+      expect(abteilungenFuer(drole).map((a) => a.id), drole).toContain("mitarbeiter");
+    for (const drole of ["kraftstoff", "lohn", "einsatzleiter"])
+      expect(abteilungenFuer(drole).map((a) => a.id), drole).not.toContain("mitarbeiter");
+
     const datum = isoDay(new Date());
-    await expect(dokumentationRepository.meinBuch({ name: "", art: "monat", datum })).rejects.toThrow(/Mitarbeiter/);
-    const r = await dokumentationRepository.meinBuch({ name: "Daniel Hebinger", art: "monat", datum });
-    expect(r.dok.titel).toContain("Daniel Hebinger");
-    expect(r.dok.dateiname).toMatch(/^Josan_MeinBuch_Daniel-Hebinger_Monat_/);
-    // « ne parle que de lui » : chaque ligne de ses Schichten le nomme, et aucun autre homme n'y a de ligne
-    const schichten = r.buch.objekte.find((o) => o.titel === "Meine Schichten");
-    if (schichten) for (const t of schichten.bloecke.filter((b) => b.typ === "tabelle" && b.kopf.includes("Mitarbeiter")))
-      for (const z of t.zeilen) expect(z[t.kopf.indexOf("Mitarbeiter")]).toBe("Daniel Hebinger");
-    expect(r.buch.kennzahlen.map((k) => k.label)).toContain("Schichten geplant");
-  }, 120000);
+    for (const art of ["tag", "woche", "monat", "jahr"]) {
+      const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art, datum,
+        drole: "teamleiter", akteur: "Tom Teamleiter", fokus: "Daniel Hebinger" });
+      expect(r.dok.titel, art).toContain("Mitarbeiter-Chronik");
+      expect(r.dok.dateiname, art).toContain("Fokus-Daniel-Hebinger");
+    }
+  }, 300000);
 
   it("l'archive (⑮) : une pièce figée, numérotée, versionnée ; le même contenu ne fait pas deux versions", async () => {
     const { DOKUMENTATIONEN_KEY } = await import("../archiv.js");

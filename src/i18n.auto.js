@@ -1,6 +1,18 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
+  // profils se rangent par famille, et le titre de famille se lit dans la
+  // langue du lecteur comme tout le reste.
+    "Führung": "Direction",
+    "Technik": "Technique",
+    "Weitere": "Autres",
+  // 12.09.2026 — l'affichage appartient a l'appareil, et l'administrateur
+  // pose le standard de la maison (ordre de Wilfrid, Mein Konto).
+    "Wie im Haus": "Comme la maison",
+    "Standard-Schriftart": "Police par défaut",
+    "Standard-Schriftgröße": "Taille de police par défaut",
+    "Wer schon selbst gewählt hat, behält seine Wahl. Über „Wie im Haus“ unten in der Leiste kommt er hierher zurück.": "Qui a déjà choisi garde son choix. Par « Comme la maison », en bas de la barre, il revient ici.",
     // 11.09.2026 (audit de l app) — ecran Statistik : « Récap » et
     // « Remontées » etaient des mots FRANCAIS dans des clefs allemandes,
     // et leurs traductions automatiques des contresens (pl « remontowcow »,
@@ -62,6 +74,30 @@ export default {
     "AZK Vormonat — Übernahme": "AZK du mois précédent — reprise",
     "Weitere Angaben": "Autres indications",
     "Davon aus dem Archiv": "Dont issus des archives",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Die Mitarbeiter-Chronik gehört zur Personalakte: bitte oben einen Mitarbeiter wählen.": "La chronique du salarié appartient au dossier du personnel : choisir un salarié ci-dessus.",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Gut lesbar": "Très lisible",
+    "Serif": "Serif",
+    "Schmal": "Étroite",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Technisch": "Technique",
+    "Geometrisch": "Géométrique",
+    "Elegant": "Élégante",
+    "Buchschrift": "Police de livre",
+    "Zeitung": "Journal",
+    "Englische Antiqua": "Antique anglaise",
+    "Kräftig": "Puissante",
+    "Weich": "Douce",
+    "Ruhig": "Sobre",
+    "Kompakt": "Compacte",
+    "Freundlich": "Amicale",
+    "Schreibmaschine": "Machine à écrire",
+    "Konsole": "Console",
+    "Plakat": "Affiche",
+    "Graviert": "Gravée",
+    "Handschrift": "Écriture manuscrite",
+    "Notizzettel": "Bloc-notes",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
     "Schichten je Tag": "Postes par jour",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
@@ -7150,6 +7186,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+  // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
+  // profils se rangent par famille, et le titre de famille se lit dans la
+  // langue du lecteur comme tout le reste.
+    "Führung": "Management",
+    "Technik": "Technical",
+    "Weitere": "Others",
+  // 12.09.2026 — l'affichage appartient a l'appareil, et l'administrateur
+  // pose le standard de la maison (ordre de Wilfrid, Mein Konto).
+    "Wie im Haus": "House default",
+    "Standard-Schriftart": "Default font",
+    "Standard-Schriftgröße": "Default font size",
+    "Wer schon selbst gewählt hat, behält seine Wahl. Über „Wie im Haus“ unten in der Leiste kommt er hierher zurück.": "Anyone who has already chosen keeps their choice. Via “House default” at the bottom of the sidebar they come back here.",
     // 11.09.2026 (audit de l app) — ecran Statistik : « Récap » et
     // « Remontées » etaient des mots FRANCAIS dans des clefs allemandes,
     // et leurs traductions automatiques des contresens (pl « remontowcow »,
@@ -7211,6 +7259,30 @@ export default {
     "AZK Vormonat — Übernahme": "Previous month AZK — carried over",
     "Weitere Angaben": "Further details",
     "Davon aus dem Archiv": "Of which from the archive",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Die Mitarbeiter-Chronik gehört zur Personalakte: bitte oben einen Mitarbeiter wählen.": "The employee chronicle belongs to the personnel file: pick an employee above.",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Gut lesbar": "High legibility",
+    "Serif": "Serif",
+    "Schmal": "Narrow",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Technisch": "Technical",
+    "Geometrisch": "Geometric",
+    "Elegant": "Elegant",
+    "Buchschrift": "Book face",
+    "Zeitung": "Newspaper",
+    "Englische Antiqua": "English antiqua",
+    "Kräftig": "Bold",
+    "Weich": "Soft",
+    "Ruhig": "Calm",
+    "Kompakt": "Compact",
+    "Freundlich": "Friendly",
+    "Schreibmaschine": "Typewriter",
+    "Konsole": "Console",
+    "Plakat": "Poster",
+    "Graviert": "Engraved",
+    "Handschrift": "Handwriting",
+    "Notizzettel": "Note paper",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
     "Schichten je Tag": "Shifts per day",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
@@ -14294,6 +14366,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+  // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
+  // profils se rangent par famille, et le titre de famille se lit dans la
+  // langue du lecteur comme tout le reste.
+    "Führung": "Yönetim",
+    "Technik": "Teknik",
+    "Weitere": "Diğer",
+  // 12.09.2026 — l'affichage appartient a l'appareil, et l'administrateur
+  // pose le standard de la maison (ordre de Wilfrid, Mein Konto).
+    "Wie im Haus": "Kurum varsayılanı",
+    "Standard-Schriftart": "Varsayılan yazı tipi",
+    "Standard-Schriftgröße": "Varsayılan yazı boyutu",
+    "Wer schon selbst gewählt hat, behält seine Wahl. Über „Wie im Haus“ unten in der Leiste kommt er hierher zurück.": "Kendi seçimini yapmış olan seçimini korur. Kenar çubuğunun altındaki „Kurum varsayılanı“ ile buraya geri döner.",
     // 11.09.2026 (audit de l app) — ecran Statistik : « Récap » et
     // « Remontées » etaient des mots FRANCAIS dans des clefs allemandes,
     // et leurs traductions automatiques des contresens (pl « remontowcow »,
@@ -14355,6 +14439,30 @@ export default {
     "AZK Vormonat — Übernahme": "Önceki ay AZK — devir",
     "Weitere Angaben": "Diğer bilgiler",
     "Davon aus dem Archiv": "Bunlardan arşivden gelenler",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Die Mitarbeiter-Chronik gehört zur Personalakte: bitte oben einen Mitarbeiter wählen.": "Çalışan kroniği özlük dosyasına aittir: yukarıdan bir çalışan seçiniz.",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Gut lesbar": "Kolay okunur",
+    "Serif": "Tırnaklı",
+    "Schmal": "Dar",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Technisch": "Teknik",
+    "Geometrisch": "Geometrik",
+    "Elegant": "Zarif",
+    "Buchschrift": "Kitap yazısı",
+    "Zeitung": "Gazete",
+    "Englische Antiqua": "İngiliz antikası",
+    "Kräftig": "Güçlü",
+    "Weich": "Yumuşak",
+    "Ruhig": "Sakin",
+    "Kompakt": "Kompakt",
+    "Freundlich": "Dostane",
+    "Schreibmaschine": "Daktilo",
+    "Konsole": "Konsol",
+    "Plakat": "Afiş",
+    "Graviert": "Kazınmış",
+    "Handschrift": "El yazısı",
+    "Notizzettel": "Not kâğıdı",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
     "Schichten je Tag": "Güne göre vardiyalar",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
@@ -21438,6 +21546,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+  // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
+  // profils se rangent par famille, et le titre de famille se lit dans la
+  // langue du lecteur comme tout le reste.
+    "Führung": "Kierownictwo",
+    "Technik": "Technika",
+    "Weitere": "Pozostałe",
+  // 12.09.2026 — l'affichage appartient a l'appareil, et l'administrateur
+  // pose le standard de la maison (ordre de Wilfrid, Mein Konto).
+    "Wie im Haus": "Jak w firmie",
+    "Standard-Schriftart": "Domyślna czcionka",
+    "Standard-Schriftgröße": "Domyślny rozmiar czcionki",
+    "Wer schon selbst gewählt hat, behält seine Wahl. Über „Wie im Haus“ unten in der Leiste kommt er hierher zurück.": "Kto już wybrał, zachowuje swój wybór. Przez „Jak w firmie“ na dole paska wraca tutaj.",
     // 11.09.2026 (audit de l app) — ecran Statistik : « Récap » et
     // « Remontées » etaient des mots FRANCAIS dans des clefs allemandes,
     // et leurs traductions automatiques des contresens (pl « remontowcow »,
@@ -21499,6 +21619,30 @@ export default {
     "AZK Vormonat — Übernahme": "AZK poprzedniego miesiąca — przeniesienie",
     "Weitere Angaben": "Pozostałe dane",
     "Davon aus dem Archiv": "W tym z archiwum",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Die Mitarbeiter-Chronik gehört zur Personalakte: bitte oben einen Mitarbeiter wählen.": "Kronika pracownika należy do akt osobowych: wybierz pracownika powyżej.",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Gut lesbar": "Dobrze czytelna",
+    "Serif": "Szeryfowa",
+    "Schmal": "Wąska",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Technisch": "Pismo inżynierskie",
+    "Geometrisch": "Geometryczna",
+    "Elegant": "Elegancka",
+    "Buchschrift": "Krój książkowy",
+    "Zeitung": "Gazetowa",
+    "Englische Antiqua": "Antykwa angielska",
+    "Kräftig": "Mocna",
+    "Weich": "Miękka",
+    "Ruhig": "Spokojna",
+    "Kompakt": "Kompaktowa",
+    "Freundlich": "Przyjazna",
+    "Schreibmaschine": "Maszynowa",
+    "Konsole": "Konsolowa",
+    "Plakat": "Plakatowa",
+    "Graviert": "Grawerowana",
+    "Handschrift": "Pismo odręczne",
+    "Notizzettel": "Karteczka",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
     "Schichten je Tag": "Zmiany na dzień",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
@@ -28583,6 +28727,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+  // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
+  // profils se rangent par famille, et le titre de famille se lit dans la
+  // langue du lecteur comme tout le reste.
+    "Führung": "Conducere",
+    "Technik": "Tehnic",
+    "Weitere": "Altele",
+  // 12.09.2026 — l'affichage appartient a l'appareil, et l'administrateur
+  // pose le standard de la maison (ordre de Wilfrid, Mein Konto).
+    "Wie im Haus": "Ca în firmă",
+    "Standard-Schriftart": "Font implicit",
+    "Standard-Schriftgröße": "Mărime implicită a fontului",
+    "Wer schon selbst gewählt hat, behält seine Wahl. Über „Wie im Haus“ unten in der Leiste kommt er hierher zurück.": "Cine a ales deja își păstrează alegerea. Prin „Ca în firmă“, jos în bară, revine aici.",
     // 11.09.2026 (audit de l app) — ecran Statistik : « Récap » et
     // « Remontées » etaient des mots FRANCAIS dans des clefs allemandes,
     // et leurs traductions automatiques des contresens (pl « remontowcow »,
@@ -28644,6 +28800,30 @@ export default {
     "AZK Vormonat — Übernahme": "AZK luna precedentă — preluare",
     "Weitere Angaben": "Alte informații",
     "Davon aus dem Archiv": "Dintre care din arhivă",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Die Mitarbeiter-Chronik gehört zur Personalakte: bitte oben einen Mitarbeiter wählen.": "Cronica angajatului aparține dosarului de personal: alegeți un angajat mai sus.",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Gut lesbar": "Ușor de citit",
+    "Serif": "Serifă",
+    "Schmal": "Îngustă",
+    // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
+    "Technisch": "Tehnică",
+    "Geometrisch": "Geometrică",
+    "Elegant": "Elegantă",
+    "Buchschrift": "Literă de carte",
+    "Zeitung": "Ziar",
+    "Englische Antiqua": "Antiqua engleză",
+    "Kräftig": "Puternică",
+    "Weich": "Blândă",
+    "Ruhig": "Sobră",
+    "Kompakt": "Compactă",
+    "Freundlich": "Prietenoasă",
+    "Schreibmaschine": "Mașină de scris",
+    "Konsole": "Consolă",
+    "Plakat": "Afiș",
+    "Graviert": "Gravată",
+    "Handschrift": "Scris de mână",
+    "Notizzettel": "Bilețel",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.
     "Schichten je Tag": "Ture pe zi",
     // 12.09.2026 — le livre de bord (Wortlaut 195, décisions 197) : les libellés des livres et de l'écran.

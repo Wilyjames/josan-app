@@ -53,7 +53,7 @@ function Sec({ ic, t, sub, chip, children }) {
 const REGELT_SCHWELLEN = ["master", "chefin"];
 
 export default function DokumentationBereich({ drole = "", akteur = "",
-  schreibRechte = null, toast = null }) {
+  schreibRechte = null, toast = null, mitarbeiter = [] }) {
   const meine = useMemo(() => abteilungenFuer(drole, schreibRechte), [drole, schreibRechte]);
   const [abteilungId, setAbteilungId] = useState(() => (meine[0] ? meine[0].id : ""));
   const [art, setArt] = useState("tag");
@@ -250,12 +250,22 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           </select></label>
         <label className="lbl">{tt("Datum")}
           <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); zuruecksetzen(); }} /></label>
-        <label className="lbl">{tt("Fokus")}
-          <input className="inp" value={fokus}
-            placeholder={abteilungId === "mitarbeiter"
-              ? tt("Der Name des Mitarbeiters — für die Chronik erforderlich")
-              : tt("Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles")}
-            onChange={(e) => { setFokus(e.target.value); zuruecksetzen(); }} /></label>
+        {/* 12.09.2026, ordre de Wilfrid : « on peut sélectionner le Mitarbeiter
+            et on voit toute sa documentation par jour, par semaine, par mois,
+            par an ». On CHOISIT dans la liste de la maison : un nom tapé à la
+            main se trompe d'une lettre et rend un livre vide sans le dire. */}
+        {abteilungId === "mitarbeiter" ? (
+          <label className="lbl">{tt("Mitarbeiter")}
+            <select className="inp" value={fokus} onChange={(e) => { setFokus(e.target.value); zuruecksetzen(); }}>
+              <option value="">{tt("— Mitarbeiter wählen —")}</option>
+              {(mitarbeiter || []).map((m) => <option key={m.id || m.name} value={m.name}>{m.name}</option>)}
+            </select></label>
+        ) : (
+          <label className="lbl">{tt("Fokus")}
+            <input className="inp" value={fokus}
+              placeholder={tt("Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles")}
+              onChange={(e) => { setFokus(e.target.value); zuruecksetzen(); }} /></label>
+        )}
         <label className="lbl dok-check">
           <input type="checkbox" checked={mitVerlauf} onChange={(e) => { setMitVerlauf(e.target.checked); zuruecksetzen(); }} />
           <span>{tt("mit Vorgangsprotokoll (Anhang)")}</span></label>
@@ -300,7 +310,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         </details>)}
 
       {abteilungId === "mitarbeiter" && !clean(fokus) &&
-        <div className="dok-hinweis">{tt("Die Mitarbeiter-Chronik gehört zur Personalakte: bitte den Namen im Feld „Fokus“ eintragen.")}</div>}
+        <div className="dok-hinweis">{tt("Die Mitarbeiter-Chronik gehört zur Personalakte: bitte oben einen Mitarbeiter wählen.")}</div>}
       <div className="dok-aktion no-print">
         <button className="btn-dark" disabled={!!busy} onClick={anzeigen}>
           👁 {busy === "vorschau" ? tt("…") : tt("Inhalt anzeigen")}</button>

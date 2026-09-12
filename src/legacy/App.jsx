@@ -5,7 +5,7 @@
 // ============================================================
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
-import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN } from "../lib/ui-schrift.js";
+import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige } from "../lib/ui-schrift.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
@@ -307,7 +307,6 @@ const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonst
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 // 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
-const MaMeinBuch=faul(()=>import("../modules/dokumentation/components/MeinBuch.jsx"));
 const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
@@ -995,7 +994,7 @@ export default function App({account,onSignOut}={}){
     // la ligne de paie, elle, appliquait la case. On l'applique ici, à la
     // source — comme le constat de Durchführung juste au-dessus.
     setAusfallBezahltZuschlaege((await sGet(LOHN_KONFIG_KEY,{}))?.ausfallBezahltZuschlaege);
-    const u=normUi(await sGet("app:ui",null));setUiS(u);applyUi(u);
+    const u=mitLokalerAnzeige(normUi(await sGet("app:ui",null)));setUiS(u);applyUi(u);
     setLoaded(true);
     // Hydratation PROGRESSIVE des semaines hors fenêtre (archives lointaines,
     // futur lointain) : par vagues, sans bloquer l'écran. La fusion garde la
@@ -1133,7 +1132,7 @@ export default function App({account,onSignOut}={}){
         // le reste, sinon un « nicht durchgeführt » saisi ailleurs resterait
         // invisible dans les calculs de ce navigateur.
         lade("state:durchfuehrung",dfGeladen,{}),
-        lade("app:ui",setUiS,normUi({}),x=>{const n=normUi(x);applyUi(n);return n;}),
+        lade("app:ui",setUiS,mitLokalerAnzeige(normUi({})),x=>{const n=mitLokalerAnzeige(normUi(x));applyUi(n);return n;}),
       ]);
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
@@ -1263,7 +1262,25 @@ export default function App({account,onSignOut}={}){
     return spiegelSchreiben("state:dispoprofiles",v);};
   const setDispoMsgs=(v)=>{setDispoMsgsS(v);spiegelSchreiben("state:dispomsgs",v);};
   const setShowroom=(v)=>{setShowroomS(v);spiegelSchreiben("state:showroom",v);};
-  const setUi=(v)=>{setUiS(v);applyUi(v);spiegelSchreiben("app:ui",v);};
+  // 12.09.2026, ordre de Wilfrid : « la selection de la taille ou de la fonte
+  // ne doit agir que sur la session locale et pas influencer tout le monde qui
+  // se connecte ». `app:ui` part par `sSet`, donc dans le magasin PARTAGE :
+  // le theme, la taille et la police d'un profil descendaient chez tous les
+  // autres. Ces trois-la restent desormais sur l'appareil (localStorage) et
+  // sont RETIRES de l'ecriture partagee ; la langue, elle, ne bouge pas.
+  const setUi=(v)=>{setUiS(v);applyUi(v);lokaleAnzeigeSchreiben(v);
+    spiegelSchreiben("app:ui",ohneAnzeige(v));};
+  // 12.09.2026, ordre de Wilfrid : « mais l'admin, de son profil, peut setzen
+  // la fonte standard qui s'impose a tout le monde, ainsi que la taille
+  // standard, dans ses reglages ». Ce chemin-ci est le SEUL reglage d'affichage
+  // qui voyage. Il n'ecrit surtout pas dans le localStorage : sinon poser le
+  // standard de la maison donnerait au passage une surcharge personnelle a
+  // l'administrateur, et il cesserait lui-meme de suivre ce qu'il vient de
+  // poser. L'ecran se recalcule par les trois etages (maison, standard,
+  // appareil) pour que l'administrateur VOIE tout de suite ce qu'il impose.
+  const setUiStandard=(std)=>{const v={...ui,standard:std};
+    const n=mitLokalerAnzeige(v);setUiS(n);applyUi(n);
+    return spiegelSchreiben("app:ui",ohneAnzeige(v));};
   // Persistance des semaines : UN SEUL point de passage — le repository planung
   // (PLAN-V2 §4.1 palier 2). Flag 'kv' (défaut) = délégation pure vers sSet
   // ("plan:week:"+tag, packWeek) : comportement strictement identique.
@@ -1691,7 +1708,7 @@ export default function App({account,onSignOut}={}){
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
-    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
+    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
 
   setActiveLang((screen==="ma"&&session?.name)
     // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
@@ -2019,21 +2036,63 @@ const NAVG=[
 // Multi-profils par compte (Wortlaut 18.07) : page de CHOIX DU PROFIL, affichée
 // juste après la connexion pour un e-mail qui porte plusieurs rôles. Design
 // premium (navy/or, cartes de profil) cohérent avec l'écran d'accueil.
+// ============================================================
+//  12.09.2026 — LE CHOIX DU PROFIL, ULTRA PREMIUM (ordre de Wilfrid).
+//
+//  Quatorze profils dans une grille nue, c'est un inventaire ; ce qu'on
+//  cherche, c'est SA place dans la maison. Les rôles sont donc rangés par
+//  FAMILLE, chacune sous un filet d'or : la direction, le chantier, le bureau,
+//  la technique. Un rôle qu'aucune famille ne nomme tombe dans « Weitere » —
+//  il paraît quand même, il n'est jamais avalé.
+// ============================================================
+const PW_FAMILIEN = [
+  { id: "fuehrung", titel: "Führung", rollen: ["master", "chefin", "teamleiter"] },
+  { id: "einsatz", titel: "Einsatz", rollen: ["einsatzleiter", "unterkunft", "fahrgemeinschaft"] },
+  { id: "buero", titel: "Büro", rollen: ["lohn", "verwaltung", "lnb", "statistiker", "projektmanager"] },
+  { id: "technik", titel: "Technik", rollen: ["kraftstoff", "fuhrpark", "material"] },
+];
+
+function pwGruppiere(liste) {
+  const rest = new Set(liste || []);
+  const out = [];
+  for (const f of PW_FAMILIEN) {
+    const meine = f.rollen.filter((r) => rest.has(r));
+    for (const r of meine) rest.delete(r);
+    if (meine.length) out.push({ titel: f.titel, rollen: meine });
+  }
+  if (rest.size) out.push({ titel: "Weitere", rollen: [...rest] });
+  return out;
+}
+
 function ProfilWahl({droleList,onPick,onHome}){
+  const gruppen=pwGruppiere(droleList||[]);
+  let n=0;
   return(<div className="pw-root"><style>{css}</style>
     <div className="pw-bg1"/><div className="pw-bg2"/>
     <div className="pw-panel">
-      <h1 className="pw-h1">{tt("Profil wählen")}</h1>
-      <p className="pw-sub">{tt("Wähle dein Profil, um fortzufahren.")}</p>
-      <div className="pw-grid">
-        {(droleList||[]).map((d,i)=>(
-          <button key={d} className="pw-tile" style={{animationDelay:(i*55)+"ms"}} onClick={()=>onPick&&onPick(d)}>
-            <span className="pw-ic">{DROLE_IC[d]||"👤"}</span>
-            <span className="pw-txt">
-              <span className="pw-role">{tt(DROLE_LABEL[d]||d)}</span>
-              {DROLE_DESC[d]&&<span className="pw-desc">{tt(DROLE_DESC[d])}</span>}
-            </span>
-          </button>))}
+      <div className="pw-kopf">
+        {/* 12.09.2026 : le nom de la maison ne se TRADUIT pas. Il etait passe
+            par tt(), ce qui le donnait a traduire en cinq langues et rendait
+            cinq bancs rouges pour une marque. */}
+        <span className="pw-marke">Josan Cockpit</span>
+        <h1 className="pw-h1">{tt("Profil wählen")}</h1>
+        <p className="pw-sub">{tt("Wähle dein Profil, um fortzufahren.")}</p>
+      </div>
+      <div className="pw-korb">
+        {gruppen.map((g)=>(
+          <section key={g.titel} className="pw-fam">
+            <div className="pw-fam-h"><span>{tt(g.titel)}</span></div>
+            <div className="pw-grid">
+              {g.rollen.map((d)=>(
+                <button key={d} className="pw-tile" style={{animationDelay:((n++)*42)+"ms"}} onClick={()=>onPick&&onPick(d)}>
+                  <span className="pw-ic">{DROLE_IC[d]||"👤"}</span>
+                  <span className="pw-txt">
+                    <span className="pw-role">{tt(DROLE_LABEL[d]||d)}</span>
+                    {DROLE_DESC[d]&&<span className="pw-desc">{tt(DROLE_DESC[d])}</span>}
+                  </span>
+                </button>))}
+            </div>
+          </section>))}
       </div>
       <button className="pw-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button>
     </div>
@@ -2941,8 +3000,13 @@ function Dispo(props){
         reste, celle-ci tient quand l'événement est arrêté en chemin. */}
     <aside ref={sideRef} className={"side no-print"+(menuOpen?" open":"")}
       onKeyDown={(e)=>{if(e.key==="Escape"||e.key==="Esc")setMenuOpen(false);}}>
+      {/* 12.09.2026, ordre de Wilfrid : « et le JOSAN a cote ». Le mot-marque
+          « JOSAN / Cockpit » disparait : le logo qu'il jouxtait porte deja le
+          nom, et la barre gagne la hauteur d'une ligne en haut, la ou Wilfrid
+          la trouvait trop serree. L'image garde son texte de remplacement
+          (« Josan-Bahnbetrieb »), donc rien ne se perd pour un lecteur
+          d'ecran. */}
       <div className="side-brand"><LogoChip h={44}/>
-        <div className="side-wordmark"><b>JOSAN</b><span>Cockpit</span></div>
         <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
       <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
       {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
@@ -2972,25 +3036,113 @@ function Dispo(props){
         <MaViewSwitch list={data.stammdaten.mitarbeiter} onPick={(name)=>{onViewAsMa(name);setMenuOpen(false);}}/>}
       </nav>
       <div className="side-foot">
+        {/* ============================================================
+            12.09.2026, ordre de Wilfrid : « tu peux aussi mieux formater le
+            pied de la nav ; l'émoticône pour monter ou baisser la police peut
+            être mieux, et même le pied de la nav peut encore être plus
+            premium ».
+
+            CE QUI CHANGE. Les deux émoticônes 🔡 / 🔠 n'étaient pas des
+            commandes : ce sont des pictogrammes d'écriture, rendus autrement
+            par chaque système, et rien n'y disait « plus grand » ou « plus
+            petit ». Les trois pièces du réglage forment désormais UN seul
+            objet — un « A » petit, la valeur, un « A » grand — dans un boîtier
+            qui se lit comme un curseur. Le thème et le mot de passe restent
+            des pictogrammes, mais dans le même gabarit.
+            ============================================================ */}
         <div className="ui-tgl no-print">
-          <button title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
-          <button title={tt("Schrift kleiner")} aria-label={tt("Schrift kleiner")}
-            disabled={(ui.fsProzent||100)<=SCHRIFT_STUFEN[0]}
-            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,-1)})}>🔡</button>
-          <span className="fs-wert" title={tt("Schriftgröße")}>{(ui.fsProzent||100)+" %"}</span>
-          <button title={tt("Schrift größer")} aria-label={tt("Schrift größer")}
-            disabled={(ui.fsProzent||100)>=SCHRIFT_STUFEN[SCHRIFT_STUFEN.length-1]}
-            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}>🔠</button>
-          <button title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button></div>
-        <select className="lang-sel no-print" value={ui.schrift||"standard"} title={tt("Schriftart")}
-          onChange={e=>setUi({...ui,schrift:e.target.value})}>
-          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}</select>
-        <select className="lang-sel no-print" value={ui.lang||"de"} title={tt("Sprache / Language")}
-          onChange={e=>setUi({...ui,lang:e.target.value})}>
-          {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
-        <div className={"mode-pill "+modus()}>{tt(modus()==="team"?"Team-Modus":"Lokal")}</div>
+          <button className="ui-ic" title={tt("Hell / Dunkel")} aria-label={tt("Hell / Dunkel")}
+            onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
+          <div className="fs-grp" role="group" aria-label={tt("Schriftgröße")}>
+            <button className="fs-btn" title={tt("Schrift kleiner")} aria-label={tt("Schrift kleiner")}
+              disabled={(ui.fsProzent||100)<=SCHRIFT_STUFEN[0]}
+              onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,-1)})}><span className="fs-zeichen moins" aria-hidden="true" /></button>
+            <span className="fs-wert" title={tt("Schriftgröße")}>{(ui.fsProzent||100)+" %"}</span>
+            <button className="fs-btn" title={tt("Schrift größer")} aria-label={tt("Schrift größer")}
+              disabled={(ui.fsProzent||100)>=SCHRIFT_STUFEN[SCHRIFT_STUFEN.length-1]}
+              onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}><span className="fs-zeichen plus" aria-hidden="true" /></button>
+          </div>
+          <button className="ui-ic" title={tt("Passwort ändern")} aria-label={tt("Passwort ändern")}
+            onClick={()=>setPwModal(true)}>🔑</button></div>
+        {/* 12.09.2026, ordre de Wilfrid : « la langue dans la nav n'est plus
+            nécessaire parce que la langue se règle déjà en haut ». Le sélecteur
+            de la barre du haut (`mbt-lang`) devient donc le SEUL — et il cesse
+            d'être marqué `m-dup`, sinon il disparaîtrait sur téléphone et la
+            langue ne se changerait plus nulle part. */}
+        {/* ============================================================
+            12.09.2026, question de Wilfrid : « on ne peut plus choisir la
+            fonte de police ? » On le pouvait : le sélecteur était là, au même
+            endroit. Mais depuis que celui de la langue a quitté le pied, il
+            restait SEUL, sans étiquette, affichant « Standard » — un mot qui
+            ne dit ni police ni langue ni thème. Une commande que l'on ne
+            reconnaît pas est une commande que l'on n'a plus.
+
+            Elle se nomme donc, et se montre : le cartouche « Aa » à gauche est
+            rendu DANS la police choisie, il change à chaque choix, et chaque
+            ligne de la liste s'écrit dans sa propre fonte. On voit la police
+            avant de la prendre. */}
+        {/* ============================================================
+            12.09.2026 — LE CHOIX PERSONNEL, ET LE RETOUR AU STANDARD.
+            « Chacun doit etre libre de selectionner la fonte ou la taille pour
+            sa propre session ; ca ne serait valable que pour sa propre
+            session. » Ce choix-ci ne part donc PAS dans le magasin partage :
+            il vit sur l'appareil (lib/ui-schrift.js).
+            La premiere ligne rend la main a la maison : sans elle, toucher une
+            fois a la police couperait definitivement du standard que
+            l'administrateur pose ensuite.
+
+            12.09.2026, ordre de Wilfrid : « rends le choix des fontes plus
+            visible ». Sans ajouter de ligne au pied (il en veut trois, pas
+            quatre) et sans le cartouche « Aa » qu'il a refuse.
+
+            La reponse tient dans la police elle-meme : le selecteur s'ecrit
+            DANS la fonte choisie, et chaque ligne de la liste dans la sienne.
+            « Elegant » s'affiche en Elegant, « Schreibmaschine » en machine a
+            ecrire. On ne lit plus une etiquette qui promet une fonte, on voit
+            la fonte. Un liseré doré discret le distingue enfin du sélecteur
+            gris qu'il etait. */}
+        <select className="lang-sel schrift-sel no-print" value={ui.schrift||"standard"}
+          title={tt("Schriftart")} aria-label={tt("Schriftart")}
+          style={{fontFamily:(SCHRIFTEN.find(x=>x.id===(ui.schrift||"standard"))||SCHRIFTEN[0]).stack}}
+          onChange={e=>{const v=e.target.value;
+            if(v===""){lokaleAnzeigeLoeschen("schrift");
+              const n={...ui,schrift:(ui.standard&&ui.standard.schrift)||"standard"};setUiS(n);applyUi(n);}
+            else setUi({...ui,schrift:v});}}>
+          <option value="">{tt("Wie im Haus")}</option>
+          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</select>
+        {/* 12.09.2026, ordre de Wilfrid : « non, enleve le Lokal » puis « ou
+            Team-Modus ». La pastille de mode quitte le pied de la barre. Elle
+            n'annoncait rien qui se decide ici : le mode se lit dans
+            Einstellungen, et sur telephone elle etait masquee depuis toujours
+            (« .side-foot .mode-pill{display:none} ») sans que personne le
+            remarque, la preuve qu'elle ne manquait a aucun geste. */}
+        {/* ============================================================
+            Wortlaut 23.07 : un compte MULTI-PROFILS change de profil SANS se
+            abmelden — retour direct à la page de choix, session conservée.
+
+            12.09.2026, question de Wilfrid : « où est la pastille qui permet
+            la bascule vers un autre profil ? » Elle était là, mais introuvable.
+            MESURÉ : sur un écran de 1440, la barre fait 236 px et le pied la
+            rangeait sur DEUX colonnes — la bascule héritait de 99 px, où
+            « Profil wechseln » se coupait en deux lignes à côté d'« Abmelden »,
+            en corps réduit. Une commande qu'on doit chercher n'existe qu'à
+            moitié.
+
+            CE QU'ELLE DEVIENT. Sa propre ligne, pleine largeur, et elle DIT le
+            profil en cours au lieu de le taire : le pictogramme du rôle, son
+            nom, et dessous le mot qui annonce le geste. On la reconnaît sans
+            la lire, et elle répond à la question « je suis qui, là ? » que
+            l'on se pose justement avant de changer de profil.
+            ============================================================ */}
         {/* Wortlaut 23.07 : un compte MULTI-PROFILS change de profil SANS se
-            abmelden — retour direct à la page de choix, session conservée. */}
+            abmelden — retour direct a la page de choix, session conservee.
+            12.09.2026 : Wilfrid a cherche cette pastille (« ou est la pastille
+            qui permet la bascule vers un autre profil ? »). J'ai essaye de la
+            redessiner ; il a tranche : « remets comme c'etait, c'etait beau,
+            ca doit etre juste 3 lignes, pas 4 ». Ce qui la rendait introuvable
+            n'etait pas sa forme mais la QUATRIEME ligne, la pastille « Lokal »
+            qui la repoussait vers le bas. Celle-ci est partie sur son ordre,
+            et le bouton reste tel qu'il etait, a cote d'Abmelden. */}
         {props.onProfilwahl&&<button className="side-out side-wechsel" onClick={()=>{setMenuOpen(false);props.onProfilwahl();}}>🔀<span>{tt("Profil wechseln")}</span></button>}
         {/* S86 : la file se dit, et « Abmelden » ne part plus en silence. */}
         <WarteschlangeFuss onHome={onHome} toast={props.toast}/></div>
@@ -3056,7 +3208,7 @@ function Dispo(props){
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
-          <select className="mbt-lang m-dup" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
+          <select className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
           <button className="mbt m-dup" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button>
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
@@ -3232,6 +3384,8 @@ function Dispo(props){
             Abteilungen et de la matrice `SCHREIB_BEREICHE.dokumentation`. */}
         {view==="dokumentation"&&<DokumentationBereich drole={drole}
           akteur={dispoVorname(props.account?.email,props.dispoProfiles)||""}
+          /* 12.09.2026 : la Mitarbeiter-Chronik se tire en CHOISISSANT l'homme. */
+          mitarbeiter={data.stammdaten.mitarbeiter||[]}
           schreibRechte={data.stammdaten.schreibrechte||null} toast={props.toast}/>}
         {/* n°108 : Projekte & Nachträge — le Projektmanager (et la direction). */}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole} toast={props.toast}/>}
@@ -3291,6 +3445,7 @@ function Dispo(props){
         {view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}
           mitarbeiter={data.stammdaten.mitarbeiter} week={week}/>}
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
+          ui={props.ui} setUiStandard={props.setUiStandard}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           droleList={props.droleList} onProfilwahl={props.onProfilwahl}/>}
         {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
@@ -11850,7 +12005,7 @@ function meldeZugangEntzug(kontoId,name,wer,art){
 // Ein Bereich wie das „Profil" beim Mitarbeiter. Jeder sieht seinen Zugang;
 // Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
 // ================================================================
-function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl}){
+function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl,ui,setUiStandard}){
   const isAdmin=istAdmin(drole);
   const mehrProfile=(droleList||[]).length>1&&typeof onProfilwahl==="function";
   const sd=data?.stammdaten;
@@ -12092,6 +12247,39 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         </div>
       </div>
     </Sec>
+
+    {/* ============================================================
+        12.09.2026, ordre de Wilfrid : « mais l'admin, de son profil, peut
+        setzen la fonte standard qui s'impose a tout le monde, ainsi que la
+        taille standard qui s'impose a tout le monde, dans ses reglages. »
+
+        TROIS ETAGES, et un seul voyage. Les valeurs de la maison en bas ; le
+        STANDARD pose ici au milieu, qui part dans le magasin partage et
+        s'applique a tous ; le choix PERSONNEL de chacun au-dessus, qui reste
+        sur son appareil et ne descend chez personne. La premiere ligne du
+        selecteur du pied (« Wie im Haus ») rend la main a cet etage-ci.
+
+        L'ecran se recalcule aussitot : l'administrateur VOIT ce qu'il impose,
+        au lieu de l'imposer a l'aveugle — a moins qu'il n'ait lui-meme un
+        choix personnel, qui reste le sien, comme pour tout le monde.
+        ============================================================ */}
+    {isAdmin&&<Sec n="🔤" t="ANZEIGE — STANDARD FÜR ALLE"
+      sub="Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
+      <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
+        <label className="lbl" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
+          <select className="inp" value={(ui&&ui.standard&&ui.standard.schrift)||"standard"}
+            style={{fontFamily:(SCHRIFTEN.find(x=>x.id===((ui&&ui.standard&&ui.standard.schrift)||"standard"))||SCHRIFTEN[0]).stack}}
+            onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),schrift:e.target.value})}>
+            {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}
+          </select></label>
+        <label className="lbl" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
+          <select className="inp" value={String((ui&&ui.standard&&ui.standard.fsProzent)||100)}
+            onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),fsProzent:Number(e.target.value)})}>
+            {SCHRIFT_STUFEN.map(pz=><option key={pz} value={pz}>{pz} %</option>)}
+          </select></label>
+      </div>
+      <div className="hint" style={{marginTop:6}}>{tt("Wer schon selbst gewählt hat, behält seine Wahl. Über „Wie im Haus“ unten in der Leiste kommt er hierher zurück.")}</div>
+    </Sec>}
 
     {isAdmin&&<Sec n="🔐" t="TEAM & ROLLEN"
       sub="Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.">
@@ -13247,7 +13435,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           return <button className="iconbtn" title={tt(a.titel)} onClick={onHome}>{I[a.ikone]}</button>;})()}
         </div></header>
     <nav className="tabbar">
-      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["buch",tt("Mein Buch"),I.doc],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
+      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
@@ -13268,8 +13456,17 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name}/>}
-      {tab==="buch"&&<MaMeinBuch name={name} toast={toast}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
+          Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
+          être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
+          module dans Anträge » — fait. Puis, une heure plus tard : « même la
+          documentation des Mitarbeiter ne doit pas être visible chez le
+          Mitarbeiter, mais chez le Teamleiter, l'Admin (master) et la
+          Geschäftsführerin ; enlève ça chez le Mitarbeiter, il n'en a pas
+          besoin ; mais crée plutôt une documentation des Mitarbeiter chez les
+          trois profils. » Elle existe : c'est la Mitarbeiter-Chronik de l'écran
+          Dokumentation, où l'on choisit l'homme et la période. */}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen}
         /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne
            semaine, la Schicht depliee. Meme trajet que la notification. */

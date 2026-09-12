@@ -557,7 +557,12 @@ describe("⑩ les traductions dont rz-dok-sprache a besoin sont dans i18n.auto.j
   });
 
   it("le sélecteur de langue existe là où la recette le cherche", () => {
-    expect(APP).toContain("className=\"lang-sel no-print\"");
+    // 12.09.2026, ordre de Wilfrid : « la langue dans la nav n'est plus
+    // nécessaire, elle se règle déjà en haut ». La recette rz-dok-sprache
+    // change donc de cible : le sélecteur vit dans la barre du HAUT, et il n'y
+    // est plus masqué sur téléphone (sinon la langue ne se réglerait nulle part).
+    expect(APP).toContain("className=\"mbt-lang\"");
+    expect(APP).not.toContain("className=\"mbt-lang m-dup\"");
     expect(REZEPTE.sprache).toContain("select.lang-sel");
   });
 });

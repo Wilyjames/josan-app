@@ -53,7 +53,7 @@ import { buildGeld, normFin } from "../../lib/geld.js";
 // Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
 import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, mitNummer, archivFuer } from "./archiv.js";
 import { unternehmensbuch } from "./buecher/unternehmen.js";
-import { meinBuch as meinBuchBauen, MEIN_BUCH_REIHENFOLGE, mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
+import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL } from "../../lib/roles.js";
@@ -548,7 +548,6 @@ async function dateiNamenFuer(eintraege) {
 //  (`buecher/<abteilung>.js`) reçoit ce `welt` et rend le livre.
 // ============================================================
 export const DOKU_REGELN_KEY = "state:dokumentation_regeln";
-const PERIODE_LABEL_SICHER = (art) => ({ tag: "Tag", woche: "Woche", monat: "Monat", jahr: "Jahr" }[art] || "Tag");
 
 /** Les semaines du plan dont le lundi tombe dans [von − rueckstandTage − 7, bis]. */
 async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
@@ -1047,39 +1046,9 @@ export const dokumentationRepository = {
     return { archiviert, fehler };
   },
 
-  /** Décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
-   *  Pas de porte de profil (le Mitarbeiter n'en a pas) : la porte est son
-   *  NOM, et chaque partie est le livre de l'Abteilung avec le Fokus sur lui. */
-  async meinBuch({ name, art = "monat", datum = null, jetzt = new Date() } = {}) {
-    const wer = clean(name);
-    if (!wer) throw new Error("Mitarbeiter fehlt");
-    const spanne = periodeSpanne({ art, datum }, jetzt);
-    const regeln = await this.regelnLesen();
-    const aktionen = await import("../verlauf/aktionen.js");
-    const { tt } = await import("../../i18n.js");
-    const aktionName = (c) => aktionen.aktionLabel(c, tt);
-    const buecher = {};
-    for (const id of MEIN_BUCH_REIHENFOLGE) {
-      const def = BUECHER[id];
-      if (!def || !LESER[id]) continue;
-      try {
-        const welt = await LESER[id](spanne, { jetzt });
-        welt.verlauf = [];
-        const r = id === "durchfuehrung"
-          ? bautagebuch(welt, { spanne, schwellen: regeln.schwellen, fokus: wer, jetzt, aktionName, sicht: "mitarbeiter" })
-          : def.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus: wer, jetzt, aktionName, mitBetraegen: true });
-        buecher[id] = r.buch;
-      } catch (e) { console.warn("[dokumentation] Mein Buch", id, e); }
-    }
-    const { buch } = meinBuchBauen({ name: wer, buecher }, { spanne });
-    buch.verlauf = { eintraege: [], ausArchiv: 0 };
-    const abteilung = { id: "mitarbeiter", label: `Mein Buch — ${wer}` };
-    const dok = buchZuDokument(buch, { abteilung, spanne, erstelltVon: { name: wer, rolle: "Mitarbeiter" }, stand: "vorlaeufig", datenstand: "", aktionName, dateiNamen: {},
-      optionen: { mitVerlauf: false, variante: null, fokus: null } });
-    dok.dateiname = `Josan_MeinBuch_${wer.replace(/[^\w.-]+/g, "-")}_${PERIODE_LABEL_SICHER(spanne.art)}_${spanne.schluessel}.pdf`;
-    return { dok, buch, spanne, name: wer };
-  },
-
+  // 12.09.2026 — la porte « Mein Buch » est RETIRÉE : ordre de Wilfrid, la
+  // documentation d'un homme ne se lit plus chez lui mais chez le Teamleiter,
+  // l'Administrator et la Geschäftsführung (Abteilung « Mitarbeiter-Chronik »).
   /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit.
    *  12.09.2026 (⑮) : et il ARCHIVE — le numéro et la version entrent dans le Kopf de la pièce. */
   async erstellen(args) {

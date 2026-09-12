@@ -8,6 +8,11 @@ const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 const LANGS = ["fr", "en", "tr", "pl", "ro"];
 const SKIP = new Set([
+  // 12.09.2026 : « Josan Cockpit » est le NOM DE LA MAISON, pas une phrase.
+  // Il etait passe par tt(), ce qui le donnait a traduire en cinq langues et
+  // rendait cinq bancs rouges pour une marque. Les deux moities y etaient
+  // deja ; la paire manquait.
+  "Josan Cockpit",
   "Josan", "JOSAN", "Cockpit", "COCKPIT", "Josan-Bahnbetrieb", "SharePoint",
   "WhatsApp", "Facebook", "Instagram", "TikTok", "CSV", "TXT", "DATEV-Export",
   "PIN", "E-Mail", "Reset", "OK", "TÜV", "LN", "RE", "LO", "KW", "h", "L",

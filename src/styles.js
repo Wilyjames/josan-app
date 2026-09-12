@@ -151,7 +151,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    z-index:20) et rejoint la meme famille que la barre Mitarbeiter (.tabbar,
    z-index:30 -- "toujours visible"), tout en restant sous les tiroirs,
    voiles et modales (side-ov, side-schleier, k2-modal : 1000 et plus). */
-.side{background:linear-gradient(180deg,#17212F 0%,#111A28 58%,#0C131E 100%);box-shadow:inset -1px 0 0 rgba(194,154,75,.11);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
+.side{background:linear-gradient(180deg,#1A2740 0%,#152136 55%,#111B2E 100%);box-shadow:inset -1px 0 0 rgba(194,154,75,.13);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
 .side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
 .side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
@@ -199,10 +199,22 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .side-nav button.on svg{opacity:1;color:${C.primSoft}}
 .side-nav button.on:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,${C.primSoft},${C.prim});box-shadow:0 0 10px rgba(194,154,75,.55)}
 .side-nav .badge{margin-left:auto;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;min-width:17px;height:17px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
-.side-foot{display:flex;flex-direction:column;gap:8px;padding:8px 4px 0;margin-top:auto;flex-shrink:0;border-top:1px solid rgba(255,255,255,.07);min-width:0;max-width:100%}
-.mode-pill{font-size:var(--fs-xxs);font-weight:900;text-transform:uppercase;letter-spacing:.5px;padding:6px 10px;border-radius:9px;text-align:center}
+/* ============================================================
+   12.09.2026 — LE PIED DE LA BARRE, RAFFINÉ (ordre de Wilfrid : « rends cela
+   plus raffiné, plus premium, plus chic »). Le vocabulaire est celui de la
+   maison, pas un style de plus : le filet d'or de l'en-tête, le verre dépoli
+   des cartes, le liseré intérieur clair qui donne l'épaisseur, et les chiffres
+   tabulaires pour qu'un pourcentage ne danse pas quand il change.
+   ============================================================ */
+.side-foot{display:flex;flex-direction:column;gap:9px;padding:14px 4px 2px;margin-top:auto;flex-shrink:0;
+  border-top:1px solid rgba(194,154,75,.16);min-width:0;max-width:100%;position:relative}
+.side-foot:before{content:"";position:absolute;top:-1px;left:4px;right:4px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(194,154,75,.55),transparent)}
+.mode-pill{font-size:var(--fs-3xs);font-weight:800;text-transform:uppercase;letter-spacing:1.6px;padding:5px 10px;border-radius:999px;text-align:center;opacity:.92}
 .mode-pill.team{background:rgba(47,107,51,.25);color:#A5DBAA}.mode-pill.lokal{background:rgba(255,255,255,.08);color:#9BA6B2}
-.side-out{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid #2A3140;color:#9BA6B2;padding:9px 12px;border-radius:11px;font-size:var(--fs-sm);font-weight:700}
+.side-out{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.10);color:#AEB9C6;padding:11px 13px;border-radius:12px;
+  font-size:var(--fs-sm);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .side-out:hover{background:${C.shell2}}
 .main{min-width:0}
 .mainbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 26px;background:rgba(244,246,249,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid ${C.line}}
@@ -1133,7 +1145,11 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .tbl tbody tr:hover td{background:rgba(194,154,75,.07)}
 
 /* ===== V13 ===== */
-.lang-sel{background:${C.shell2};border:1px solid rgba(255,255,255,.1);color:#C4CEDA;border-radius:9px;padding:6px 8px;font-size:var(--fs-sm);font-weight:700;width:100%}
+.lang-sel{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.11);color:#C8D2DE;border-radius:12px;padding:9px 10px;
+  font-size:var(--fs-sm);font-weight:700;width:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:border-color .16s,background .16s}
+.lang-sel:hover{border-color:rgba(194,154,75,.42);background:linear-gradient(180deg,rgba(194,154,75,.12),rgba(255,255,255,.02))}
 .lg-lang{position:absolute;top:14px;right:14px;width:auto;background:#fff;border:1.5px solid ${C.line};color:${C.body};z-index:5}
 .ma-lang{width:auto;background:#fff;border:1.5px solid ${C.line};color:${C.body};padding:5px 6px;border-radius:9px;font-size:var(--fs-xs)}
 [data-theme=dark] .ma-lang{background:#1B222D;border-color:#303C4C;color:#C4CEDA}
@@ -1321,16 +1337,40 @@ html{scroll-behavior:smooth}
 .sb-bar{width:100%;max-width:56px;flex:1;display:flex;flex-direction:column-reverse;background:${C.lineSoft};border-radius:8px 8px 4px 4px;overflow:hidden}
 .sb-bar div{width:100%}
 .sb-l{font-size:var(--fs-3xs);font-weight:800;color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.ui-tgl{display:flex;gap:6px}
-.ui-tgl button{flex:1;background:${C.shell2};border:1px solid rgba(255,255,255,.08);color:#9BA6B2;border-radius:9px;padding:6px 0;font-size:var(--fs-md)}
+/* Les commandes du pied : une pastille pour le thème, une pour le mot de
+   passe, et le pas-à-pas de la taille serti entre les deux. Même hauteur,
+   même rayon, même liseré : trois objets d'une seule famille. */
+.ui-tgl{display:flex;align-items:stretch;gap:7px}
+.ui-tgl .ui-ic{flex:0 0 auto;width:40px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.11);color:#C8D2DE;border-radius:12px;font-size:var(--fs-lg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:border-color .16s,background .16s,color .16s,transform .16s}
+.ui-tgl .ui-ic:hover{color:#fff;border-color:rgba(194,154,75,.5);
+  background:linear-gradient(180deg,rgba(194,154,75,.20),rgba(194,154,75,.07))}
+.ui-tgl .ui-ic:active{transform:translateY(1px)}
+.fs-grp{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:2px;min-width:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.fs-btn{flex:0 0 auto;width:34px;height:100%;min-height:30px;display:flex;align-items:center;justify-content:center;
+  background:none;border:none;color:#C8D2DE;border-radius:9px;padding:0;
+  transition:background .16s,color .16s}
+.fs-btn:hover:not([disabled]){background:rgba(194,154,75,.22);color:#fff}
+.fs-btn:active:not([disabled]){background:rgba(194,154,75,.34)}
+.fs-btn[disabled]{opacity:.28;cursor:not-allowed}
+.fs-zeichen{display:inline-block;font-weight:500;line-height:1;font-size:var(--fs-2xl);opacity:1}
+.fs-zeichen.moins:before{content:"−"}
+.fs-zeichen.plus:before{content:"+"}
+.fs-wert{flex:1 1 auto;text-align:center;min-width:0;color:${C.primSoft};font-size:var(--fs-xxs);
+  font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
 .ui-tgl button:hover{color:#fff}
-.ui-tgl button[disabled]{opacity:.4;cursor:not-allowed}
+.ui-tgl button[disabled]{cursor:not-allowed}
 /* 12.09.2026 — la taille se règle à volonté : l'échelle --fs-* est recalculée
    à la racine (lib/ui-schrift.js), donc TOUT suit, la barre latérale et les
    fenêtres comprises. L'ancien zoom sur deux conteneurs ne grossissait que le
    milieu de l'écran, et grossissait aussi les bordures et les images. */
-.fs-wert{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:46px;
-  color:#9BA6B2;font-size:var(--fs-xxs);font-weight:800;font-variant-numeric:tabular-nums}
+
 [data-theme=dark]{color-scheme:dark}
 [data-theme=dark] body,[data-theme=dark] .app-bg,[data-theme=dark] .main{background:#141922}
 [data-theme=dark] .content{color:#D8DFE9}
@@ -1488,15 +1528,22 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
  /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:26px 0 64px rgba(0,0,0,.5);border-top:none;gap:0;background:linear-gradient(184deg,#17212F 0%,#111926 55%,#0C131C 100%)}
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:26px 0 64px rgba(0,0,0,.5);border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
  .side.open{transform:translateX(0)!important}
  .side-brand{display:flex!important;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
  .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
  .side-close:active{transform:scale(.93)}
  .side-nav{flex-direction:column!important;flex:1 1 auto!important;width:100%;overflow-x:hidden;overflow-y:auto;gap:0;padding:8px 10px 10px;-webkit-overflow-scrolling:touch}
- .side-grp{display:block!important;margin:0 0 4px;border-bottom:none}
+ /* 12.09.2026, ordre de Wilfrid : « arrange bien l'espacement entre les
+    menus de la nav sur mobile ». Mesuré avant : des écarts de 0, 1 et 3 px
+    au hasard entre les entrées, et un titre de groupe qui prenait 44 px
+    sans qu'on voie où un groupe finit. Le rythme est désormais explicite :
+    14 px AVANT un groupe (la respiration), le titre collé à ses entrées,
+    4 px entre deux entrées. Le premier groupe ne pousse pas la liste. */
+ .side-grp{display:block!important;margin:14px 0 0;border-bottom:none}
+ .side-nav .side-grp:first-child{margin-top:0}
  /* En-tête des sections régulières = simple étiquette (non cliquable) */
- .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#C29A4B;padding:15px 12px 6px;background:none!important;cursor:default;text-align:left}
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:0;flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#C29A4B;padding:4px 14px 7px;background:none!important;cursor:default;text-align:left}
  /* S-146 : #68788C donnait 3,9:1 sur le navy — sous le seuil 4,5 exigé à
     11,5 px. L'or plein monte à 6,7:1 et garde l'identité Atelier. C'est le
     titre de section du MENU : s'il se lit mal, tout le reste devient difficile
@@ -1506,7 +1553,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-nav .side-grp:not(.mvs-grp) .grp-caret{display:none!important}
  .side-grp-h .grp-alert{margin-left:8px}
  /* Sections régulières toujours visibles */
- .side-grp:not(.mvs-grp) .side-grp-items{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:3px}
+ .side-grp:not(.mvs-grp) .side-grp-items{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:4px}
  /* « Mitarbeiter-Ansicht » reste un accordéon (longue liste d'avatars) */
  .mvs-grp button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:10px;width:100%;font-size:var(--fs-md);font-weight:800;color:#C7D0DB;padding:13px 14px;border-radius:13px;cursor:pointer}
  .mvs-grp button.side-grp-h:before{content:none!important}
@@ -1529,10 +1576,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
     quand le compte n'a qu'un profil). */
  .side-foot{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(194,154,75,.14);margin:0;flex:0 0 auto}
  .side-foot .role-chip,.side-foot .mode-pill{display:none!important}
- .side-foot .ui-tgl{display:flex!important;gap:6px;grid-column:1/2;margin:0}
- .side-foot .ui-tgl button{flex:1;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-lg);cursor:pointer;padding:0}
+ .side-foot .ui-tgl{display:flex!important;gap:6px;grid-column:1/-1;margin:0}
+ .side-foot .ui-tgl .ui-ic{flex:0 0 auto;width:46px;min-height:44px;border-radius:12px}
+ .side-foot .ui-tgl .fs-grp{flex:1 1 auto;min-height:44px;border-radius:12px}
+ .side-foot .ui-tgl .fs-btn{min-height:40px;width:40px}
+ .side-foot .ui-tgl button{min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-lg);cursor:pointer;padding:0}
  .side-foot .ui-tgl button:active{transform:scale(.95)}
- .side-foot .lang-sel{display:block!important;grid-column:2/3;width:100%;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-sm);font-weight:700;padding:6px 8px}
+ .side-foot .lang-sel{display:block!important;grid-column:1/-1;width:100%;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-sm);font-weight:700;padding:6px 8px}
  .side-foot .side-out{display:flex!important;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.14);padding:0 10px;min-height:44px;border-radius:12px;font-size:var(--fs-md);color:#D8DFE9;margin:0;white-space:nowrap}
  .side-foot .side-out span{display:inline!important}
  .side-foot .side-wechsel{grid-column:1/2}
@@ -3164,36 +3214,105 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   transform:scale(1.04);will-change:transform;animation:pwKen 44s ease-in-out infinite alternate}
 /* Voile sobre — juste ce qu'il faut ; le verre du panneau fait le contraste */
 .pw-bg2{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(6,11,19,.34) 0%,rgba(6,11,19,.28) 44%,rgba(4,9,16,.64) 100%),
-  radial-gradient(140% 120% at 50% 42%,transparent 56%,rgba(3,7,13,.52) 100%)}
-/* Panneau en verre dépoli, centré — la photo est floutée à travers lui */
-.pw-panel{position:relative;z-index:3;width:100%;max-width:600px;margin:0 20px;
-  background:linear-gradient(180deg,rgba(15,26,42,.66),rgba(9,17,28,.78));
-  border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:34px 26px 26px;
-  box-shadow:0 44px 100px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
-  backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);
+  radial-gradient(62% 52% at 50% 44%,rgba(212,188,133,.10) 0%,transparent 62%),
+  linear-gradient(180deg,rgba(6,11,19,.40) 0%,rgba(6,11,19,.30) 42%,rgba(3,8,14,.72) 100%),
+  radial-gradient(128% 108% at 50% 44%,transparent 44%,rgba(2,6,11,.72) 100%)}
+/* ============================================================
+   12.09.2026 — LE CHOIX DU PROFIL, POUR UN COMPTE QUI EN PORTE BEAUCOUP.
+   Ordre de Wilfrid : « quand il y a beaucoup de profils à choisir sur le
+   desktop c'est très moche ; rends cette partie très stylée, très chic, même
+   sur le mobile, rends cela ultra premium ».
+
+   MESURÉ AVANT : quatorze profils dans une grille de DEUX colonnes, panneau
+   figé à 600 px. Sur un écran de 1280 × 860, le panneau faisait 1290 px de
+   haut — la page se mettait à défiler, huit tuiles visibles sur quatorze, et
+   680 px de largeur perdus à côté.
+
+   APRÈS : la grille se remplit d'elle-même (auto-fit), donc deux colonnes à
+   peu de profils et quatre quand il y en a quatorze ; la tuile devient une
+   LIGNE (pictogramme à gauche, rôle et rôle-en-clair à droite) qui se lit plus
+   vite qu'un carré et tient sur 72 px ; le panneau ne dépasse jamais l'écran,
+   il fait défiler ses tuiles derrière un fondu, et garde son titre et sa
+   sortie toujours visibles. Le verre, l'or et le liseré intérieur sont ceux de
+   la maison — on ne dessine pas un style de plus, on tient celui qui existe.
+   ============================================================ */
+.pw-panel{position:relative;z-index:3;width:100%;max-width:min(1040px,94vw);margin:0 20px;
+  display:flex;flex-direction:column;max-height:min(92dvh,980px);
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(212,188,133,.10) 0%,transparent 58%),
+    linear-gradient(180deg,rgba(20,33,52,.74),rgba(8,15,26,.86));
+  border:1px solid rgba(255,255,255,.13);border-radius:30px;padding:34px 30px 24px;
+  box-shadow:
+    0 60px 120px -40px rgba(0,0,0,.92),
+    0 2px 0 rgba(255,255,255,.05) inset,
+    0 0 0 1px rgba(212,188,133,.10);
+  backdrop-filter:blur(34px) saturate(1.4);-webkit-backdrop-filter:blur(34px) saturate(1.4);
   animation:pwRise .5s ease both}
-.pw-h1{margin:0;text-align:center;color:#fff;font-weight:800;font-size:var(--fs-4xl);letter-spacing:-.3px}
-.pw-sub{margin:8px 0 24px;text-align:center;color:#AEB9C6;font-size:var(--fs-md);font-weight:500}
-/* Disposition B — tuiles centrées, grille 2 colonnes (app-launcher premium) */
-.pw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.pw-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
-  padding:22px 16px 18px;cursor:pointer;font-family:inherit;
-  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;
-  transition:background .16s,border-color .16s,transform .16s;animation:pwRise .45s ease both}
-.pw-tile:hover{background:rgba(212,188,133,.10);border-color:rgba(212,188,133,.40);transform:translateY(-3px)}
-.pw-tile:active{transform:translateY(-1px)}
-.pw-ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;
-  font-size:var(--fs-4xl);background:radial-gradient(circle at 30% 25%,rgba(185,154,86,.28),rgba(185,154,86,.09));
-  border:1px solid rgba(185,154,86,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .16s}
-.pw-tile:hover .pw-ic{transform:scale(1.05)}
-.pw-txt{display:flex;flex-direction:column;gap:3px;align-items:center}
-.pw-role{color:#fff;font-weight:800;font-size:var(--fs-lg);letter-spacing:.1px}
-.pw-desc{color:#93A0B0;font-size:var(--fs-sm);font-weight:500;line-height:1.35}
-.pw-out{margin:22px auto 4px;display:flex;align-items:center;gap:8px;background:transparent;border:0;
-  color:#8894A2;font-weight:700;font-size:var(--fs-md);font-family:inherit;cursor:pointer;padding:8px 14px;border-radius:10px;
-  transition:color .16s,background .16s}
-.pw-out:hover{color:#fff;background:rgba(255,255,255,.07)}
+/* Le second liseré, à l'intérieur : c'est lui qui donne l'épaisseur d'un
+   cadre, et non un trait plus épais qui alourdirait. */
+.pw-panel:after{content:"";position:absolute;inset:7px;border-radius:23px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.05)}
+/* Le filet d'or de la maison, au-dessus du titre. */
+.pw-panel:before{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;z-index:1;
+  background:linear-gradient(90deg,transparent,rgba(212,188,133,.85),transparent)}
+/* L'en-tête : une marque en petites capitales d'or, le titre, la consigne. */
+.pw-kopf{flex:0 0 auto;text-align:center;padding-bottom:16px}
+.pw-marke{display:block;color:${C.primSoft};font-size:var(--fs-3xs);font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.pw-h1{margin:0;text-align:center;color:#fff;font-weight:800;font-size:var(--fs-3xl);letter-spacing:-.2px}
+/* Le panier des familles : c'est LUI qui défile, pas la page. */
+.pw-korb{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 2px 8px;margin:0 -2px;display:flex;flex-direction:column;gap:16px;
+  scrollbar-width:thin;scrollbar-color:rgba(212,188,133,.45) transparent;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
+.pw-korb::-webkit-scrollbar{width:6px}
+.pw-korb::-webkit-scrollbar-thumb{background:rgba(212,188,133,.40);border-radius:99px}
+/* Le titre d'une famille : un mot, et un filet d'or qui court jusqu'au bord. */
+.pw-fam-h{display:flex;align-items:center;gap:12px;margin:0 2px 9px;
+  color:${C.primSoft};font-size:var(--fs-3xs);font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.pw-fam-h:after{content:"";flex:1 1 auto;height:1px;
+  background:linear-gradient(90deg,rgba(212,188,133,.40),transparent)}
+.pw-sub{margin:7px 0 20px;text-align:center;color:#AEB9C6;font-size:var(--fs-sm);font-weight:500;
+  text-transform:uppercase;letter-spacing:2.2px}
+/* La grille se remplit d'elle-même : le nombre de colonnes SUIT le nombre de
+   profils et la largeur de l'écran, au lieu d'être écrit une fois pour toutes. */
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:10px;
+  overflow-y:auto;padding:2px 2px 6px;margin:0 -2px;min-height:0;
+  scrollbar-width:thin;scrollbar-color:rgba(212,188,133,.45) transparent;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.pw-grid::-webkit-scrollbar{width:6px}
+.pw-grid::-webkit-scrollbar-thumb{background:rgba(212,188,133,.40);border-radius:99px}
+/* La tuile est une LIGNE : on lit le rôle, pas une vignette à déchiffrer. */
+.pw-tile{position:relative;overflow:hidden;display:flex;flex-direction:row;align-items:center;text-align:left;gap:13px;
+  padding:12px 14px;cursor:pointer;font-family:inherit;min-height:72px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.09);border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;animation:pwRise .45s ease both}
+.pw-tile:hover{background:linear-gradient(180deg,rgba(212,188,133,.14),rgba(212,188,133,.05));
+  border-color:rgba(212,188,133,.46);transform:translateY(-2px);
+  box-shadow:0 10px 26px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.10)}
+.pw-tile:active{transform:translateY(0)}
+/* Le chevron ne paraît qu'au survol : il dit « on entre ici ». */
+.pw-tile:after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;
+  border-right:2px solid rgba(212,188,133,.9);border-top:2px solid rgba(212,188,133,.9);
+  transform:translateY(-50%) rotate(45deg);opacity:0;transition:opacity .18s,right .18s}
+.pw-tile:hover:after{opacity:1;right:11px}
+.pw-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;
+  font-size:var(--fs-2xl);background:radial-gradient(circle at 30% 25%,rgba(185,154,86,.30),rgba(185,154,86,.10));
+  border:1px solid rgba(185,154,86,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .18s}
+.pw-tile:hover .pw-ic{transform:scale(1.06)}
+.pw-txt{display:flex;flex-direction:column;gap:2px;align-items:flex-start;min-width:0}
+.pw-role{color:#fff;font-weight:800;font-size:var(--fs-md);letter-spacing:.1px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pw-desc{color:#93A0B0;font-size:var(--fs-xs);font-weight:500;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pw-out{margin:18px auto 2px;display:flex;align-items:center;gap:8px;background:transparent;
+  border:1px solid rgba(255,255,255,.10);
+  color:#8894A2;font-weight:700;font-size:var(--fs-sm);font-family:inherit;cursor:pointer;padding:9px 18px;border-radius:999px;
+  transition:color .16s,background .16s,border-color .16s}
+.pw-out:hover{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(212,188,133,.40)}
 .pw-out svg{width:16px;height:16px}
 @keyframes pwKen{from{transform:scale(1.03)}to{transform:scale(1.09)}}
 @keyframes pwRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -3545,7 +3664,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* -- Pied du tiroir : encore un cran plus fin -- */
 @media(max-width:1020px){
-  .side-foot .ui-tgl button{min-height:38px;font-size:var(--fs-lg)}
+  .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:38px}
+  .side-foot .ui-tgl button{font-size:var(--fs-lg)}
   .side-foot .lang-sel{min-height:38px}
   .side-foot .side-out{min-height:42px;font-size:var(--fs-md)}
 }
@@ -3555,9 +3675,15 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
       [🌙🔡🔑 | langue] puis [Profil wechseln | Abmelden]. -- */
 @media(min-width:1021px){
   .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 4px 0;align-items:stretch}
-  .side-foot .ui-tgl{grid-column:1/2;margin:0;gap:5px}
-  .side-foot .ui-tgl button{padding:8px 0}
-  .side-foot .lang-sel{grid-column:2/3;width:100%;height:100%;min-height:34px}
+  /* 12.09.2026 — LE PIED PORTE DEUX SÉLECTEURS DEPUIS LE n°439 (la police se
+     choisit). La grille n'en attendait qu'un : la rangée des boutons se
+     retrouvait écrasée sur une demi-largeur avec cinq pictogrammes, et les
+     deux sélecteurs empilés dans l'autre moitié, coupés au milieu d'un mot.
+     La rangée des boutons prend donc toute la largeur, et les deux sélecteurs
+     partagent la rangée suivante. */
+  .side-foot .ui-tgl{grid-column:1/-1;margin:0;gap:5px}
+  .side-foot .ui-tgl .ui-ic{width:40px}
+  .side-foot .lang-sel{grid-column:1/-1;width:100%;height:100%;min-height:34px}
   .side-foot .mode-pill{grid-column:1/-1;padding:3px 8px;font-size:var(--fs-3xs);opacity:.85}
   .side-foot .side-wechsel{grid-column:1/2;justify-content:center;padding:9px 6px;font-size:var(--fs-sm);gap:6px}
   .side-foot .side-out:not(.side-wechsel){grid-column:1/-1;justify-content:center}
@@ -3572,7 +3698,35 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
       (Ce fichier est un template literal : pas de backtick dans un
       commentaire — le mien a fermé la chaîne et cassé cinq bancs.) -- */
 
-/* -- Multi-profils : « Profil wechseln » dans le pied du tiroir (sans Abmelden) -- */
+/* 12.09.2026 — LE CHOIX DE LA POLICE SE VOIT.
+   Wilfrid, deux fois : « on ne peut plus choisir les fontes de police ? »,
+   puis « rends le choix des fontes plus visible ». Il etait la, au meme
+   endroit, mais depuis que celui de la langue a quitte le pied il restait seul
+   et gris, affichant « Standard » — un mot qui ne dit ni police, ni langue, ni
+   theme. Un cartouche « Aa » a d'abord ete pose a sa gauche ; refuse
+   (« enleve le Aa »). Il se distingue donc par son liseré doré, et il porte
+   la fonte qu'il propose : App.jsx ecrit le selecteur DANS la police choisie
+   et chaque option dans la sienne. Aucune ligne de plus au pied. */
+.schrift-sel{border-color:rgba(194,154,75,.38)!important;color:#E7DCC2!important;
+  background:linear-gradient(180deg,rgba(26,39,64,.92),rgba(17,27,46,.92))!important}
+.schrift-sel:hover,.schrift-sel:focus{border-color:rgba(194,154,75,.66)!important;
+  color:#F2E3BE!important;
+  background:linear-gradient(180deg,rgba(31,46,74,.96),rgba(21,33,54,.96))!important}
+/* 12.09.2026, ordre de Wilfrid : « la selection doit etre dans le meme theme
+   que la nav, bleu nuit or ». La liste deroulante est rendue par le systeme,
+   pas par la page : sans ces deux regles Windows la peint en blanc, et le
+   choix d'une police ouvrait un rectangle blanc au milieu d'une barre bleu
+   nuit. Les teintes sont celles du degrade de la barre (#1A2740 / #111B2E),
+   la ligne choisie prend l'or de la maison. */
+.schrift-sel option{background:#152136;color:#E7DCC2}
+.schrift-sel option:checked,.schrift-sel option:hover{
+  background:linear-gradient(0deg,#C29A4B,#C29A4B);color:#111B2E}
+
+/* -- Multi-profils : « Profil wechseln » dans le pied du tiroir (sans Abmelden) --
+   12.09.2026 : redessine en carte doree pendant une heure, puis remis tel quel
+   sur decision de Wilfrid (« remets comme c'etait, c'etait beau »). Ce qui le
+   rendait introuvable n'etait pas sa forme : c'etait la QUATRIEME ligne du
+   pied, la pastille « Lokal », partie depuis. -- */
 .side-wechsel{border-color:rgba(194,154,75,.4)!important;color:#E4C98D!important}
 .side-wechsel:hover{background:rgba(194,154,75,.12)!important}
 
@@ -3894,7 +4048,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
      un bloc ≤1020px écrit PLUS BAS dans ce fichier la ramenait à
      42 : la cascade avait le dernier mot, pas l'intention). */
   .side-close{width:44px;height:44px}
-  .side-foot .ui-tgl button{min-height:44px}
+  .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:44px}
   .side-foot .lang-sel{min-height:44px}
   .side-foot .side-out{min-height:44px}
 
@@ -5587,7 +5741,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:820px){
  .demo-exit{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
  .side-close{width:44px;height:44px}
- .side-foot .ui-tgl button{min-height:44px}
+ .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:44px}
  .side-foot .lang-sel{min-height:44px}
  .side-foot .side-out{min-height:44px}
 }
@@ -7571,7 +7725,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dok-wahl .lbl{margin:0}
 .dok-wahl .inp{width:100%}
 .dok-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:${C.slate};font-size:var(--fs-sm)}
-.dok-meta b{color:${C.ink}}
+/* 12.09.2026 — le nom du fichier ne porte aucune espace : sur un téléphone de
+   320 px il dépassait le cadre de quatre pixels. Il se coupe désormais. */
+.dok-meta b{color:${C.ink};overflow-wrap:anywhere;min-width:0}
+.dok-meta>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .dok-aktion{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .dok-ausgabe{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:14px;background:${C.skyPale}}
 .dok-ausgabe .lbl{margin:0;display:flex;align-items:center;gap:8px}
