@@ -4708,3 +4708,29 @@ ouvertes, après ré-explication.)
    comme tout le monde, et ne l'impose à personne. Le reste du n°207 ne bouge
    pas : chacun choisit pour sa session, le choix personnel vit dans le poste
    (`josan:anzeige`), il gagne sur le standard et ne descend chez personne.]
+
+« la langue se change aussi localement » · « seul le masteur peut changer ses details pour tt l app » (12.09.2026, Wilfrid, CEO, en réponse à la question laissée ouverte par le n°207)
+
+[→ (208) LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207
+   avait laissé la question ouverte plutôt que d'y répondre à la place de
+   Wilfrid : la langue fuyait exactement comme la taille et la police, mais
+   elle sort dans des documents et des libellés. Il tranche : elle se change
+   LOCALEMENT, et seul le master pose ce qui vaut pour toute l'app.
+   CE QUI EST PROGRAMMÉ. `lang` rejoint les champs de l'appareil
+   (`UI_LOKALE_FELDER`), donc `ohneAnzeige` le retire de l'écriture partagée et
+   il vit dans `josan:anzeige` : celui qui lit en polonais ne met plus toute
+   l'entreprise en polonais. Il entre aussi dans `UI_STANDARD_FELDER` : Mein
+   Konto offre au SEUL master un troisième réglage, « Standard-Sprache », à
+   côté de la police et de la taille. Un poste qui n'a rien choisi démarre dans
+   la langue que le master a posée, et non plus dans celle du dernier qui y
+   avait touché.
+   DEUX FRONTIÈRES, qui ne se devinent pas et qui sont donc écrites ici.
+   ① LE THÈME N'A PAS DE STANDARD : clair ou sombre reste entièrement
+   personnel, cela ne se décide pas pour autrui.
+   ② LA LANGUE D'UN SALARIÉ RESTE CELLE DE SON DOSSIER
+   (`stammdaten.sprache`), qui l'emporte sur ce réglage dans son portail : un
+   homme ne dépend pas du navigateur sur lequel il tombe. C'est le n°322, et il
+   n'est pas touché.
+   UN CAS DE BORD À PROUVER À L'ÉCRAN : si le stockage du poste est refusé
+   (navigation privée, données de site bloquées), plus rien ne dit la langue ;
+   le poste doit alors démarrer en allemand au lieu de casser.]
