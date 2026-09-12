@@ -233,3 +233,84 @@ rouge. Deux migrations du dépôt n'ont jamais été appliquées, et l'empreinte
 droits a changé sans qu'aucune migration ne l'explique, ce qui signale un
 réglage fait à la main dans la console. Poser de nouvelles tables sur une base
 dont les droits ont dérivé reviendrait à bâtir sans savoir sur quoi.
+
+## 9. Ce qui a été bâti, le 12.09.2026 dans la journée
+
+Le chapitre 5 dit « Existe déjà : non » sur presque toutes les lignes. Cette
+colonne est périmée. Voici l'état mesuré à la fin de la journée, sur la base de
+test.
+
+| ce qui est mesuré | avant | après |
+|---|---|---|
+| tables du schéma public | 78 | 225 |
+| tables portant des lignes | 8 | 97 |
+| lignes dans les tables | 0 hors socle | 1 885 |
+| clefs `state:` sans table | 89 sur 90 | aucune |
+| familles du magasin sans migration | trois | aucune |
+
+Quatorze migrations ont été posées et vérifiées par leurs effets, dans l'ordre
+du métier : le plan d'abord, parce qu'une ligne y portait une semaine entière
+et que c'est là que plusieurs personnes écrivent ensemble ; puis le matériel et
+la mise en œuvre, où plusieurs personnes écrivent le même jour ; puis les
+justificatifs et les factures, la paie et le bureau, le carburant et le parc,
+l'hébergement et le covoiturage, les conversations et les fichiers,
+l'administration et le personnel, les projets et la statistique, les journaux
+et les audits. Le registre des migrations de la base de test correspond
+exactement au dépôt : soixante-dix-neuf de part et d'autre, aucun écart.
+
+## 10. Les trois familles que cette attribution avait manquées
+
+L'attribution du chapitre 5 part des clefs `state:`, et elle est complète sur
+ce périmètre. Le recoupement par FAMILLE a montré qu'elle décrivait moins d'un
+tiers du magasin réel : le cache de géocodage, le cache d'itinéraires et le
+standard d'affichage n'étaient réclamés par aucune migration, alors qu'ils
+pèsent soixante-cinq des cent soixante-seize lignes du sol de test.
+
+Ces trois familles étaient orphelines de tout. Ni la sauvegarde, ni la sortie
+d'usine, ni la purge du monde de démonstration, ni l'écran de diagnostic ne les
+connaissaient. Le filtre d'isolement de la démonstration ne les nommant pas non
+plus, une adresse géocodée pendant une démonstration s'écrivait dans le monde
+réel. Elles ont maintenant leur table.
+
+## 11. Les deux portes ouvertes que la migration a fait apparaître
+
+Aucune des deux n'était visible tant qu'on regardait les clefs une par une.
+
+La première est le préfixe du monde de démonstration. Le verrou de la paie
+reconnaît sa donnée au texte de son nom de clef. Le monde de démonstration
+écrit les mêmes données sous un nom préfixé, qui ne ressemble plus au motif et
+tombait dans le « sinon, lisible par tous ». Or ouvrir la démonstration recopie
+le réel clef par clef. Salaires et fiches de personnel devenaient donc lisibles
+par n'importe quel compte connecté, sans message d'erreur, un refus de lecture
+se présentant comme une liste vide. Fermé sur la base de test ; la production
+attend une commande.
+
+La seconde est le nom des lignes du cache géographique. Il portait l'adresse du
+domicile en clair, quarante-trois fois. Les mêmes adresses, dans le dossier du
+personnel, demandent une permission, et sortaient par cette porte sans en
+demander aucune. Le nom est devenu une empreinte.
+
+La leçon commune tient en une phrase, et elle vaut pour toute la suite du
+travail : dans un magasin clef-valeur, le nom voyage sans protection. On
+protège la valeur, et l'on oublie que la clef se lit. C'est aussi l'argument le
+plus fort pour la règle du chapitre 6 : une table se garde par son nom, et un
+nom de table ne se préfixe pas.
+
+## 12. Ce que les migrations écrites par des tiers ont appris
+
+Sept fautes ont été trouvées dans le SQL avant qu'il ne passe, et chacune a été
+corrigée avec son motif écrit dans le fichier. Deux méritent d'être retenues.
+
+Cent trente-quatre parcours supposaient qu'un champ du magasin est un tableau.
+Le magasin n'a aucun schéma : rien n'a jamais empêché un champ de changer de
+forme entre deux versions de l'app, et les plus vieilles lignes sont justement
+celles dont personne ne se souvient. Une seule ligne d'une forme inattendue
+arrêtait le déversement d'un domaine entier. Deux fonctions d'aide rendent
+désormais toute reprise robuste.
+
+Et deux migrations créaient la même table sous deux dessins différents : la
+collision que ce document veut supprimer, reproduite entre deux auteurs. La
+première appliquée gagnait, la seconde échouait, et laquelle gagnait dépendait
+de l'ordre des fichiers. Une table a maintenant un seul propriétaire, et qui a
+besoin d'une colonne de plus l'ajoute au lieu de redessiner la table.
+
