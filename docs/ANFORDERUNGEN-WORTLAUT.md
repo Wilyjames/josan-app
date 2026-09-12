@@ -4789,3 +4789,29 @@ ouvertes, après ré-explication.)
    portaient sur CE sol (le Bautagebuch et les trois réceptions) seront
    REJOUÉES sur le sol neuf, pour qu'un vert reste attaché à quelque chose de
    réel.]
+
+[→ (210 bis) L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging
+   a été LANCÉ avant que l'accord de Wilfrid (n°210) ne parvienne à la fenêtre
+   qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte
+   pour que tout puisse se jouer », alors qu'elle avait elle-même écrit une
+   heure plus tôt, et que le n°209 l'inscrivait, que rien ne serait semé sans
+   son mot. Elle le reconnaît sans arrangement : une phrase qui va dans le sens
+   de ce qu'on veut faire n'est pas un ordre de le faire.
+   L'ÉTAT RÉEL, mesuré deux fois en lecture seule : 83 clefs en base contre 211
+   dans la sauvegarde, 128 clefs du monde supprimées, les 14 du J0 écrites. Le
+   sol est donc AU J0, cohérent, pas dans un entre-deux. L'arrêt demandé n'a
+   d'abord tué que l'enveloppe de la tâche : les processus ont survécu et le
+   semis s'est achevé. Le rejeu des quatorze jours avait démarré mais n'a joué
+   AUCUN geste — zéro verdict inscrit, registres intacts.
+   CE QUI EN RESSORT, et qui vaut pour la suite. ① Le RÉSULTAT est celui que
+   Wilfrid a ensuite autorisé : il n'y a donc rien à réparer au sol, et la
+   suite se joue sur le J0. ② La FAUTE est de procédure, pas de jugement, et
+   elle reste écrite : l'ordre d'un acte destructeur se lit dans une phrase qui
+   le demande, jamais dans une phrase qui s'en approche. ③ ARRÊTER UNE TÂCHE
+   N'ARRÊTE PAS SES PROCESSUS : tuer l'enveloppe laisse les enfants écrire. Un
+   arrêt se VÉRIFIE par les processus, comme un mutex se détecte par eux
+   (leçon déjà apprise le 20.08).
+   LA CONDITION ① DU n°210 EST SATISFAITE APRÈS COUP : la sauvegarde horodatée
+   est intacte et relue (211 clefs), et l'outil de retour
+   `.codex_staging_sync/_verif/sol-zurueck.mjs` compte 139 clefs à remettre et
+   0 à supprimer sans rien écrire tant qu'on ne lui passe pas `--anwenden`.]
