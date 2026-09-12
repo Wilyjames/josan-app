@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T06:26:36.750Z",
+  "joue_le": "2026-09-12T07:01:23.513Z",
   "rapport": "RZ-ANZEIGE-zurueck.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --profilname anzeige-zurueck --filtre rz-anzeige-lokal",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,54 +21,54 @@
         },
         {
           "ok": true,
+          "phrase": "la langue est rendue à l'allemand (lu : de)"
+        },
+        {
+          "ok": true,
           "phrase": "la taille est rendue à celle de la maison (lu : 100 %)"
         },
         {
           "ok": true,
           "phrase": "le poste ne garde plus de surcharge (josan:anzeige.fsProzent = 100)"
-        },
-        {
-          "ok": true,
-          "phrase": "« Standard für alle » n'est PAS offert à Lohnbuchhaltung — seul le Master le pose (n°207 bis ; lu : \"\")"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Dg2Yo9uV",
-          "seite": "Dg2Yo9uV",
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
           "nachgeladen": 0
         },
         "anfang": {
           "ok": true,
           "gruppen": [
-            "STEUERUNG",
-            "PLANUNG 2",
-            "KOMMUNIKATION",
-            "MEINE AUFGABEN",
-            "VERWALTUNG",
-            "PROTOKOLL",
-            "TEAM"
+            "PILOTAGE",
+            "PLANIFICATION 2",
+            "COMMUNICATION",
+            "MES TÂCHES",
+            "ADMINISTRATION",
+            "JOURNAL",
+            "ÉQUIPE"
           ],
           "eintraege": [
-            "Monat & Statistik",
-            "Wochenplan",
-            "Wochen-Übersicht",
-            "Wochenbilanz",
-            "Baustellen-Postfach",
-            "Datencenter",
-            "Kraftstoff 2",
-            "Bestätigungen",
-            "Durchführung",
-            "Mitteilungen",
-            "Anträge",
-            "Abwesenheiten",
-            "Meine Aufgaben",
-            "Lohn (automatisch)",
-            "Lohnabrechnungen",
-            "Lohn-Monat",
-            "Stundenlöhne",
-            "Dokumentation",
-            "Mein Konto",
+            "Mois & statistiques",
+            "Plan de semaine",
+            "Vue d'ensemble des semaines",
+            "Bilan semaine",
+            "Boîte chantiers",
+            "Centre de données",
+            "Carburant 2",
+            "Confirmations",
+            "Réalisation",
+            "Messages",
+            "Demandes",
+            "Absences",
+            "Mes tâches",
+            "Paie automatique",
+            "Bulletins de paie",
+            "Paie mensuelle",
+            "Salaires horaires",
+            "Documentation",
+            "Mon compte",
             "Showroom"
           ]
         },
@@ -82,9 +82,12 @@
           "datenProzent": "125",
           "datenSchrift": "standard",
           "schriftWurzel": "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
-          "lokalerSchluessel": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":125,\"schrift\":\"standard\"}",
+          "lokalerSchluessel": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":125,\"schrift\":\"standard\",\"lang\":\"fr\"}",
           "lokalFsProzent": 125,
           "lokalSchrift": "standard",
+          "lokalLang": "fr",
+          "sprachWahl": "fr",
+          "htmlLang": "fr-FR",
           "knoepfe": {
             "groesser": true,
             "kleiner": true
@@ -92,21 +95,9 @@
         },
         "zurueckgestellt": {
           "crans": 2,
-          "prozent": 100
-        },
-        "navi_wahl_team_mein_konto": {
-          "wo": "gruppe",
-          "imGruppe": 2,
-          "imMenu": 20
-        },
-        "navigation_mein_konto": {
-          "ok": true,
-          "aktiv": "Mein Konto",
-          "gewollt": "Mein Konto"
-        },
-        "standard_abschnitt": {
-          "da": false,
-          "umgebung": ""
+          "prozent": 100,
+          "sprache": "de",
+          "lokalLang": "de"
         }
       },
       "console_erreurs": [],
@@ -122,7 +113,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -131,7 +122,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "? · Bonjour 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,

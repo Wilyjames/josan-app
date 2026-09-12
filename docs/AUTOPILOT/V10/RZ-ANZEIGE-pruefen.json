@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T06:20:48.089Z",
+  "joue_le": "2026-09-12T07:00:44.800Z",
   "rapport": "RZ-ANZEIGE-pruefen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname anzeige-pruefen --filtre rz-anzeige-lokal",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,6 +21,14 @@
         },
         {
           "ok": true,
+          "phrase": "« Standard für alle » n'est PAS offert à Geschäftsführung — seul le Master le pose (n°207 bis ; lu : \"\")"
+        },
+        {
+          "ok": true,
+          "phrase": "« Standard-Sprache » n'est pas offert à Geschäftsführung non plus (n°208)"
+        },
+        {
+          "ok": true,
           "phrase": "chez Geschäftsführung, la taille est celle de la maison — le réglage d'un AUTRE profil n'est pas descendu (lu : 100 %)"
         },
         {
@@ -29,13 +37,17 @@
         },
         {
           "ok": true,
-          "phrase": "« Standard für alle » n'est PAS offert à Geschäftsführung — seul le Master le pose (n°207 bis ; lu : \"\")"
+          "phrase": "chez Geschäftsführung, la langue d'un AUTRE profil n'est pas descendue (josan:anzeige.lang = null)"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur de langue est resté sur l'allemand (lu : de)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Dg2Yo9uV",
-          "seite": "Dg2Yo9uV",
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
           "nachgeladen": 0
         },
         "anfang": {
@@ -113,12 +125,14 @@
           "lokalerSchluessel": "",
           "lokalFsProzent": null,
           "lokalSchrift": null,
+          "lokalLang": null,
+          "sprachWahl": "de",
+          "htmlLang": "de-DE",
           "knoepfe": {
             "groesser": true,
             "kleiner": true
           }
         },
-        "lokaler_schluessel": "",
         "navi_wahl_team_mein_konto": {
           "wo": "gruppe",
           "imGruppe": 2,
@@ -132,7 +146,9 @@
         "standard_abschnitt": {
           "da": false,
           "umgebung": ""
-        }
+        },
+        "standard_sprache": false,
+        "lokaler_schluessel": ""
       },
       "console_erreurs": [],
       "ladungen": 2
@@ -147,7 +163,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,

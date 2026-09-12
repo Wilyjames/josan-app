@@ -40,6 +40,8 @@ const ROLLE = process.env.JOSAN_V10_DOK_ROLLE || "Lohnbuchhaltung";
 const MODUS = (process.env.JOSAN_V10_ANZEIGE || "setzen").toLowerCase();
 /** Combien de crans on pousse : deux suffisent à sortir du standard de 100 %. */
 const SCHRITTE = Number(process.env.JOSAN_V10_ANZEIGE_SCHRITTE || 2);
+/** La langue distinctive que le profil A pousse (n°208). */
+const SPRACHE = process.env.JOSAN_V10_ANZEIGE_SPRACHE || "fr";
 
 /** Ce que l'écran dit de l'affichage, et ce que le poste en garde. */
 const anzeigeLesen = (page) => page.evaluate(() => {
@@ -68,9 +70,14 @@ const anzeigeLesen = (page) => page.evaluate(() => {
     lokalerSchluessel: roh ? roh.slice(0, 200) : "",
     lokalFsProzent: lokal && lokal.fsProzent != null ? lokal.fsProzent : null,
     lokalSchrift: lokal && lokal.schrift != null ? lokal.schrift : null,
+    // n°208 : la langue suit la même règle. Ce que l'écran montre (le select de
+    // la barre) ET ce que le poste garde.
+    lokalLang: lokal && lokal.lang != null ? lokal.lang : null,
+    sprachWahl: (document.querySelector("select.mbt-lang") || {}).value || null,
+    htmlLang: document.documentElement.lang || "",
     knoepfe: {
-      groesser: !!document.querySelector('.fs-grp button[title*="größer"], .fs-grp button[aria-label*="größer"]'),
-      kleiner: !!document.querySelector('.fs-grp button[title*="kleiner"], .fs-grp button[aria-label*="kleiner"]'),
+      groesser: !!document.querySelector(".fs-grp button:last-of-type"),
+      kleiner: !!document.querySelector(".fs-grp button:first-of-type"),
     },
   };
 });
@@ -78,8 +85,11 @@ const anzeigeLesen = (page) => page.evaluate(() => {
 /** Un cran de plus (ou de moins) sur la taille, par le bouton de la barre. */
 async function stufe(page, richtung) {
   const sel = richtung > 0
-    ? '.fs-grp button[title*="größer"], .fs-grp button[aria-label*="größer"]'
-    : '.fs-grp button[title*="kleiner"], .fs-grp button[aria-label*="kleiner"]';
+    // Les boutons portent leur titre TRADUIT : après un passage en français,
+    // « größer » n'existe plus. On vise donc la position dans le groupe, qui
+    // ne dépend d'aucune langue — le premier réduit, le dernier agrandit.
+    ? '.fs-grp button:last-of-type'
+    : '.fs-grp button:first-of-type';
   const ok = await page.evaluate((s) => {
     const b = document.querySelector(s);
     if (!b || b.disabled) return false;
@@ -117,6 +127,73 @@ export const probe = {
     o.ok(!!vorher && vorher.prozent != null,
       `la barre montre la taille d'écriture (lu : « ${vorher && vorher.prozentText} »)`);
 
+    // ---------- n°207 bis et n°208 : qui pose le standard ----------
+    // JOUÉ AVANT TOUT GESTE, ET C'EST LA LEÇON DU PREMIER PASSAGE : une fois la
+    // langue poussée en français, l'entrée de menu ne s'appelle plus « Mein
+    // Konto » mais « Mon compte », et la sonde ne la trouvait plus. Elle rendait
+    // alors SANS MESURE sur le contrôle du droit — un contrôle perdu parce que
+    // la sonde avait elle-même changé la langue de l'écran qu'elle allait lire.
+    const standardPruefen = async () => {
+    let nav = await naviZu(page, o, "TEAM", "Mein Konto").catch(() => ({ ok: false }));
+      // REPLI : sous le Master la barre latérale porte seize groupes, et l'entrée
+      // « Mein Konto » vit tout en bas. Le premier passage l'a manquée et la
+      // mesure du n°207 bis est restée SANS MESURE là où elle comptait le plus.
+      // On déroule donc le groupe et on amène l'entrée sous les yeux avant de
+      // cliquer, plutôt que de conclure de son absence.
+      if (!nav || !nav.ok) {
+        const geklickt = await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toUpperCase();
+          const gruppe = [...document.querySelectorAll(".side-nav *")]
+            .find((e) => n(e.innerText) === "TEAM" && e.children.length === 0);
+          if (gruppe) { gruppe.scrollIntoView({ block: "center" }); gruppe.click(); }
+          return true;
+        }).catch(() => false);
+        if (geklickt) {
+          await warten(900);
+          await page.evaluate(() => {
+            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const eintrag = [...document.querySelectorAll(".side-nav a, .side-nav button, .side-nav [role=button]")]
+              .find((e) => n(e.innerText).startsWith("Mein Konto"));
+            if (eintrag) { eintrag.scrollIntoView({ block: "center" }); eintrag.click(); return true; }
+            return false;
+          }).catch(() => false);
+          await warten(1800);
+          // LE CRITÈRE DE SUCCÈS NE PEUT PAS ÊTRE « Mein Konto » DANS LA PAGE :
+          // ces deux mots sont dans la BARRE DE MENU, donc présents même quand
+          // le clic a manqué. La sonde se croyait arrivée et lisait l'écran
+          // d'accueil. On exige donc un titre de SECTION du compte lui-même.
+          const daJetzt = await page.evaluate(() => [...document.querySelectorAll(".sec-t")]
+            .some((e) => /mein konto/i.test(String(e.innerText || ""))));
+          nav = { ok: !!daJetzt, ueberRueckfall: true };
+        }
+      }
+      o.mesure("navigation_mein_konto", nav);
+      if (!nav || !nav.ok) {
+        o.ohneMessung(`écran « Mein Konto » non atteint sous ${ROLLE} — le n°207 bis n'est pas mesuré ici`);
+          return;
+      }
+      await warten(1800);
+      const std = await standardAbschnitt(page);
+      o.mesure("standard_abschnitt", std);
+      if (ROLLE === "Administrator") {
+        o.ok(std.da, "le Master voit « Standard für alle » dans Mein Konto");
+        const sprachStandard = await page.evaluate(() => /Standard[- ]Sprache/i.test(document.body.innerText || ""));
+        o.mesure("standard_sprache", sprachStandard);
+        o.ok(sprachStandard, "le Master pose aussi la langue standard (« Standard-Sprache », n°208)");
+      } else {
+        o.ok(!std.da,
+          `« Standard für alle » n'est PAS offert à ${ROLLE} — seul le Master le pose (n°207 bis ; lu : ${JSON.stringify(std.umgebung).slice(0, 160)})`);
+        const sprachStandard = await page.evaluate(() => /Standard[- ]Sprache/i.test(document.body.innerText || ""));
+        o.mesure("standard_sprache", sprachStandard);
+        o.ok(!sprachStandard, `« Standard-Sprache » n'est pas offert à ${ROLLE} non plus (n°208)`);
+      }
+    };
+    // Le passage « zurueck » est un NETTOYAGE, pas une mesure : il part d'un
+    // écran déjà poussé (parfois dans une autre langue) et n'a rien à dire sur
+    // le droit. L'y faire juger rendait SANS MESURE pour rien.
+    if (MODUS !== "zurueck") await standardPruefen();
+
+
     if (MODUS === "setzen") {
       o.ok(vorher.knoepfe.groesser, "le bouton « Schrift größer » est dans la barre");
       let n = 0;
@@ -133,6 +210,23 @@ export const probe = {
         `le choix est écrit dans le POSTE et nulle part ailleurs (josan:anzeige.fsProzent = ${nach.lokalFsProzent})`);
       o.mesure("gesetzt_auf", nach.prozent);
 
+      // n°208 — LA LANGUE, poussée de la même façon et gardée elle aussi.
+      const sprachOk = await page.evaluate((ziel) => {
+        const sel = document.querySelector("select.mbt-lang");
+        if (!sel) return false;
+        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+        setter.call(sel, ziel);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }, SPRACHE).catch(() => false);
+      await warten(1500);
+      const nachSprache = await anzeigeLesen(page);
+      o.mesure("nach_sprache", { sprachWahl: nachSprache.sprachWahl, lokalLang: nachSprache.lokalLang, htmlLang: nachSprache.htmlLang });
+      o.ok(sprachOk && nachSprache.sprachWahl === SPRACHE,
+        `la langue passe à « ${SPRACHE} » chez ${ROLLE} (lu : ${nachSprache.sprachWahl})`);
+      o.ok(nachSprache.lokalLang === SPRACHE,
+        `la langue est écrite dans le POSTE et nulle part ailleurs (josan:anzeige.lang = ${nachSprache.lokalLang})`);
+
       // LA SONDE NE REND PAS ENCORE CE QU'ELLE A PRIS, ET C'EST VOULU.
       // Premier passage : elle remettait la taille AVANT que l'autre profil ne
       // regarde. Une fuite éventuelle était donc effacée par la sonde
@@ -145,8 +239,17 @@ export const probe = {
       for (let i = 0; i < 12 && (await anzeigeLesen(page)).prozent > 100; i += 1) {
         if (await stufe(page, -1)) zurueck += 1; else break;
       }
+      await page.evaluate(() => {
+        const sel = document.querySelector("select.mbt-lang");
+        if (!sel) return;
+        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+        setter.call(sel, "de");
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }).catch(() => {});
+      await warten(1500);
       const ende = await anzeigeLesen(page);
-      o.mesure("zurueckgestellt", { crans: zurueck, prozent: ende.prozent });
+      o.mesure("zurueckgestellt", { crans: zurueck, prozent: ende.prozent, sprache: ende.sprachWahl, lokalLang: ende.lokalLang });
+      o.ok(ende.sprachWahl === "de", `la langue est rendue à l'allemand (lu : ${ende.sprachWahl})`);
       o.ok(ende.prozent === 100,
         `la taille est rendue à celle de la maison (lu : ${ende.prozent} %)`);
       o.ok(ende.lokalFsProzent == null || ende.lokalFsProzent === 100,
@@ -157,51 +260,12 @@ export const probe = {
         `chez ${ROLLE}, la taille est celle de la maison — le réglage d'un AUTRE profil n'est pas descendu (lu : ${vorher.prozent} %)`);
       o.ok(vorher.lokalFsProzent == null || vorher.lokalFsProzent === 100,
         `le poste de ${ROLLE} ne porte pas le choix d'autrui (josan:anzeige.fsProzent = ${vorher.lokalFsProzent})`);
+      o.ok(vorher.lokalLang == null || vorher.lokalLang === "de",
+        `chez ${ROLLE}, la langue d'un AUTRE profil n'est pas descendue (josan:anzeige.lang = ${vorher.lokalLang})`);
+      o.ok(vorher.sprachWahl === "de" || vorher.sprachWahl == null,
+        `le sélecteur de langue est resté sur l'allemand (lu : ${vorher.sprachWahl})`);
       o.mesure("lokaler_schluessel", vorher.lokalerSchluessel);
     }
 
-    // ---------- n°207 bis : qui pose le standard ----------
-    let nav = await naviZu(page, o, "TEAM", "Mein Konto").catch(() => ({ ok: false }));
-    // REPLI : sous le Master la barre latérale porte seize groupes, et l'entrée
-    // « Mein Konto » vit tout en bas. Le premier passage l'a manquée et la
-    // mesure du n°207 bis est restée SANS MESURE là où elle comptait le plus.
-    // On déroule donc le groupe et on amène l'entrée sous les yeux avant de
-    // cliquer, plutôt que de conclure de son absence.
-    if (!nav || !nav.ok) {
-      const geklickt = await page.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toUpperCase();
-        const gruppe = [...document.querySelectorAll(".side-nav *")]
-          .find((e) => n(e.innerText) === "TEAM" && e.children.length === 0);
-        if (gruppe) { gruppe.scrollIntoView({ block: "center" }); gruppe.click(); }
-        return true;
-      }).catch(() => false);
-      if (geklickt) {
-        await warten(900);
-        await page.evaluate(() => {
-          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const eintrag = [...document.querySelectorAll(".side-nav a, .side-nav button, .side-nav [role=button]")]
-            .find((e) => n(e.innerText).startsWith("Mein Konto"));
-          if (eintrag) { eintrag.scrollIntoView({ block: "center" }); eintrag.click(); return true; }
-          return false;
-        }).catch(() => false);
-        await warten(1800);
-        const daJetzt = await page.evaluate(() => /Mein Konto/i.test(document.body.innerText || ""));
-        nav = { ok: !!daJetzt, ueberRueckfall: true };
-      }
-    }
-    o.mesure("navigation_mein_konto", nav);
-    if (!nav || !nav.ok) {
-      o.ohneMessung(`écran « Mein Konto » non atteint sous ${ROLLE} — le n°207 bis n'est pas mesuré ici`);
-      return;
-    }
-    await warten(1800);
-    const std = await standardAbschnitt(page);
-    o.mesure("standard_abschnitt", std);
-    if (ROLLE === "Administrator") {
-      o.ok(std.da, "le Master voit « Standard für alle » dans Mein Konto");
-    } else {
-      o.ok(!std.da,
-        `« Standard für alle » n'est PAS offert à ${ROLLE} — seul le Master le pose (n°207 bis ; lu : ${JSON.stringify(std.umgebung).slice(0, 160)})`);
-    }
   },
 };

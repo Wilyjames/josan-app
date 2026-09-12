@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T06:20:32.287Z",
+  "joue_le": "2026-09-12T07:00:27.602Z",
   "rapport": "RZ-ANZEIGE-setzen.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --profilname anzeige-setzen --filtre rz-anzeige-lokal",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -18,6 +18,14 @@
         {
           "ok": true,
           "phrase": "la barre montre la taille d'écriture (lu : « 100 % »)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Standard für alle » n'est PAS offert à Lohnbuchhaltung — seul le Master le pose (n°207 bis ; lu : \"\")"
+        },
+        {
+          "ok": true,
+          "phrase": "« Standard-Sprache » n'est pas offert à Lohnbuchhaltung non plus (n°208)"
         },
         {
           "ok": true,
@@ -41,13 +49,17 @@
         },
         {
           "ok": true,
-          "phrase": "« Standard für alle » n'est PAS offert à Lohnbuchhaltung — seul le Master le pose (n°207 bis ; lu : \"\")"
+          "phrase": "la langue passe à « fr » chez Lohnbuchhaltung (lu : fr)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue est écrite dans le POSTE et nulle part ailleurs (josan:anzeige.lang = fr)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Dg2Yo9uV",
-          "seite": "Dg2Yo9uV",
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
           "nachgeladen": 0
         },
         "anfang": {
@@ -94,34 +106,17 @@
           "datenProzent": "100",
           "datenSchrift": "standard",
           "schriftWurzel": "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
-          "lokalerSchluessel": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\"}",
+          "lokalerSchluessel": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"de\"}",
           "lokalFsProzent": 100,
           "lokalSchrift": "standard",
+          "lokalLang": "de",
+          "sprachWahl": "de",
+          "htmlLang": "de-DE",
           "knoepfe": {
             "groesser": true,
             "kleiner": true
           }
         },
-        "crans_pousses": 2,
-        "nachher": {
-          "prozentText": "125 %",
-          "prozent": 125,
-          "fsWurzel": "16px",
-          "fsMd": "16px",
-          "fsLg": "19px",
-          "datenProzent": "125",
-          "datenSchrift": "standard",
-          "schriftWurzel": "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
-          "lokalerSchluessel": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":125,\"schrift\":\"standard\"}",
-          "lokalFsProzent": 125,
-          "lokalSchrift": "standard",
-          "knoepfe": {
-            "groesser": true,
-            "kleiner": true
-          }
-        },
-        "gesetzt_auf": 125,
-        "gehalten": true,
         "navi_wahl_team_mein_konto": {
           "wo": "gruppe",
           "imGruppe": 2,
@@ -135,7 +130,36 @@
         "standard_abschnitt": {
           "da": false,
           "umgebung": ""
-        }
+        },
+        "standard_sprache": false,
+        "crans_pousses": 2,
+        "nachher": {
+          "prozentText": "125 %",
+          "prozent": 125,
+          "fsWurzel": "16px",
+          "fsMd": "16px",
+          "fsLg": "19px",
+          "datenProzent": "125",
+          "datenSchrift": "standard",
+          "schriftWurzel": "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
+          "lokalerSchluessel": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":125,\"schrift\":\"standard\",\"lang\":\"de\"}",
+          "lokalFsProzent": 125,
+          "lokalSchrift": "standard",
+          "lokalLang": "de",
+          "sprachWahl": "de",
+          "htmlLang": "de-DE",
+          "knoepfe": {
+            "groesser": true,
+            "kleiner": true
+          }
+        },
+        "gesetzt_auf": 125,
+        "nach_sprache": {
+          "sprachWahl": "fr",
+          "lokalLang": "fr",
+          "htmlLang": "fr-FR"
+        },
+        "gehalten": true
       },
       "console_erreurs": [],
       "ladungen": 2

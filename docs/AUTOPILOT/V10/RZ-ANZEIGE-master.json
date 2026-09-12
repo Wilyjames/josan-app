@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T06:27:24.459Z",
+  "joue_le": "2026-09-12T07:01:08.487Z",
   "rapport": "RZ-ANZEIGE-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --profilname anzeige-master --filtre rz-anzeige-lokal",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,6 +21,14 @@
         },
         {
           "ok": true,
+          "phrase": "le Master voit « Standard für alle » dans Mein Konto"
+        },
+        {
+          "ok": true,
+          "phrase": "le Master pose aussi la langue standard (« Standard-Sprache », n°208)"
+        },
+        {
+          "ok": true,
           "phrase": "chez Administrator, la taille est celle de la maison — le réglage d'un AUTRE profil n'est pas descendu (lu : 100 %)"
         },
         {
@@ -29,13 +37,17 @@
         },
         {
           "ok": true,
-          "phrase": "le Master voit « Standard für alle » dans Mein Konto"
+          "phrase": "chez Administrator, la langue d'un AUTRE profil n'est pas descendue (josan:anzeige.lang = null)"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur de langue est resté sur l'allemand (lu : de)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Dg2Yo9uV",
-          "seite": "Dg2Yo9uV",
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
           "nachgeladen": 0
         },
         "anfang": {
@@ -114,12 +126,14 @@
           "lokalerSchluessel": "",
           "lokalFsProzent": null,
           "lokalSchrift": null,
+          "lokalLang": null,
+          "sprachWahl": "de",
+          "htmlLang": "de-DE",
           "knoepfe": {
             "groesser": true,
             "kleiner": true
           }
         },
-        "lokaler_schluessel": "",
         "navi_wahl_team_mein_konto": {
           "wo": "gruppe",
           "imGruppe": 2,
@@ -132,8 +146,10 @@
         },
         "standard_abschnitt": {
           "da": true,
-          "umgebung": "TOR p-rolle-master@josan-test.invalid Speichern 🔑 Passwort ändern 🔤 ANZEIGE — STANDARD FÜR ALLE Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleib"
-        }
+          "umgebung": "TOR p-rolle-master@josan-test.invalid Speichern 🔑 Passwort ändern 🔤 ANZEIGE — STANDARD FÜR ALLE Sprache, Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person"
+        },
+        "standard_sprache": true,
+        "lokaler_schluessel": ""
       },
       "console_erreurs": [],
       "ladungen": 2
@@ -148,7 +164,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0,
+    "sekunden": 0.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
