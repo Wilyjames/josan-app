@@ -1135,17 +1135,50 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     if (!supabase) {
       await zweigFertig("tabellen", { uebersprungen: DEMO || istGlobalDemo() ? "demo" : "kein Server" });
     } else {
+      // 12.09.2026 — DEUX FAUTES DE MA MAIN, TROUVÉES AVANT TOUT USAGE RÉEL, et
+      //  qui auraient l'une comme l'autre rendu cette branche STÉRILE tout en
+      //  la faisant paraître vivante.
+      //
+      //  ① LE TYPE. Je passais `kaskade` en `p_lauf_id`. Or `kaskade` est
+      //  l'identifiant DÉTERMINISTE du journal, un texte de la forme
+      //  « baustelle_geloescht:koln-hbf », et le paramètre serveur est un
+      //  `uuid`. Un appel distant transtype ses arguments AVANT d'entrer dans
+      //  la fonction : l'appel mourait donc au transtypage, sans jamais
+      //  atteindre ni la garde des droits ni celle du nom. Zéro ligne
+      //  supprimée au second étage, à chaque suppression, depuis la première.
+      //
+      //  ② LA TRACE. Même si le type était passé, l'écriture de la trace exige
+      //  un PASSAGE dont aucune ligne n'était jamais écrite : la clef étrangère
+      //  aurait annulé la fonction entière APRÈS ses suppressions.
+      //
+      //  LE PASSAGE S'OUVRE DONC ICI, et les deux identités cohabitent au lieu
+      //  de se confondre : l'uuid du passage voyage dans `p_lauf_id`, et
+      //  l'identifiant déterministe du journal est rangé dans la colonne faite
+      //  pour lui. Si le passage ne s'ouvre pas, on le DIT et on ne supprime
+      //  rien : une suppression sans trace est indiscernable d'une donnée qui
+      //  n'a jamais existé.
+      const { data: laufId, error: laufFehler } = await supabase.rpc("baustellen_loeschlauf_oeffnen", {
+        p_wer: wer || "Kaskade", p_grund: grund || null, p_kaskade_key: kaskade, p_drole: drole || null,
+      });
+      if (laufFehler || !laufId) throw laufFehler || new Error("kein Loeschlauf");
       const noms = [...new Set([...(plan.baustellen || []), plan.baustelle].map(clean).filter(Boolean))];
       for (const nom of noms) {
         const { data, error } = await supabase.rpc("baustelle_tabellen_loeschen", {
-          p_baustelle: nom, p_lauf_id: kaskade, p_trocken: false,
+          p_baustelle: nom, p_lauf_id: laufId, p_trocken: false,
         });
         if (error) throw error;
         tabellenZeilen += (data && data.zeilen) || 0;
       }
+      await supabase.rpc("baustellen_loeschlauf_schliessen", {
+        p_lauf_id: laufId, p_kaesten: noms.length, p_vollstaendig: true, p_unvollstaendig: [],
+      }).catch(() => {});
       await zweigFertig("tabellen", tabellenZeilen);
     }
   } catch (e) {
+    // NULL et non zéro : zéro veut dire « rien à supprimer », null veut dire
+    //  « je n'ai pas pu regarder ». Confondre les deux est précisément la faute
+    //  qui a rendu cette branche invisible.
+    tabellenZeilen = null;
     await zweigFiel("tabellen", e);
     console.warn("[cascade] Tabellen (Baustelle entfallen)", e);
     try {
@@ -1234,7 +1267,14 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     await logEreignis({ domaene: "planung",
       // R08 (03.09.2026) : une suppression partielle n'est PAS une suppression.
       // Le journal ne peut pas dire « geloescht » d'un chantier encore debout.
-      aktion: gescheitert.length ? "baustelle_teilweise_geloescht" : "baustelle_geloescht",
+      // 12.09.2026 — `gescheitert` ne dit que les magasins que le LOT n'a pas
+      //  écrits, c'est-à-dire le PREMIER étage. La branche des tables pouvait
+      //  donc tomber entièrement pendant que ce mot restait « geloescht », le
+      //  mot plein, et l'écran affichait « vollständig gelöscht » à un homme
+      //  dont le chantier survivait dans quarante-quatre lignes. Le second
+      //  étage compte maintenant dans le mot.
+      aktion: (gescheitert.length || tabellenZeilen === null)
+        ? "baustelle_teilweise_geloescht" : "baustelle_geloescht",
       akteur: wer, rolle: drole || null, grund,
       details: { geloescht: [...new Set([...(plan.refs || []).map((r) => clean(r.titel)),
         ...((plan.baustellen || []).map(clean))])].filter(Boolean),
