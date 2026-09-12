@@ -49,8 +49,18 @@ describe("R26 · A7 — le toast du Werksreset nomme la photo, pas la clé", () 
     const r1 = await werksReset("Wilfrid", "master");
     await remplirAvec("Trier Hbf");
     const r2 = await werksReset("Wilfrid", "master");
-    expect(r1, "la première fois").toEqual({ backup: WERKSRESET_BACKUP_KEY });
-    expect(r2, "et la seconde, mot pour mot la même chose").toEqual(r1);
+    // 12.09.2026 — CE BANC GARDE LE NOM DE CLEF, PAS LA LISTE DES CHAMPS. Le
+    //  geste a gagné un champ ce jour-là, « tabellen », parce que la donnée
+    //  vit désormais aussi dans des tables et que la sortie d'usine doit dire
+    //  ce qu'elle y a fait, ou pourquoi elle n'y a rien fait. Ce que ce banc
+    //  existe pour tenir n'a pas bougé d'un pouce : `backup` est un NOM DE
+    //  CLEF, il est CONSTANT d'un geste à l'autre, et l'écran ne peut donc
+    //  rien en déduire sur ce qui vient d'être photographié. Comparer la liste
+    //  entière des champs aurait fait rougir ce banc à chaque enrichissement
+    //  légitime du retour, et un banc qui crie à tort finit désarmé.
+    expect(r1.backup, "la première fois").toBe(WERKSRESET_BACKUP_KEY);
+    expect(r2.backup, "et la seconde, mot pour mot la même chose").toBe(r1.backup);
+    expect(Object.keys(r1), "aucun champ ne disparaît").toEqual(expect.arrayContaining(["backup"]));
     // Ce que l'ancienne ligne affichait, deux fois de suite :
     expect("Werksreset ausgeführt ✓ — Backup: " + r2.backup)
       .toBe("Werksreset ausgeführt ✓ — Backup: backup:werksreset:latest");

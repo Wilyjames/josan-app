@@ -656,6 +656,88 @@ export function backupGewicht(bk) {
   return inhaltsGewicht(keys, 1);
 }
 
+// ============================================================
+//  LA PHOTOGRAPHIE DU SECOND ETAGE (12.09.2026).
+//
+//  CE QUI A CHANGE AUJOURD HUI. Jusqu a ce matin, « la donnee » et « les clefs
+//  du magasin » etaient la meme chose : photographier les clefs photographiait
+//  la maison. Vingt migrations ont deverse cette donnee dans deux cent
+//  vingt-cinq tables, et la photo, elle, n a pas bouge.
+//
+//  CE QUE CELA COUTERAIT SI ON N Y TOUCHAIT PAS. Une photo prise aujourd hui,
+//  restauree demain, rendrait un monde a DEUX ETAGES CONTRADICTOIRES : le
+//  magasin revenu a l instant de la photo, les tables restees a l instant
+//  d apres. Et la carte de l ecran promet l inverse, mot pour mot : « der Stand
+//  der Momentaufnahme kommt vollstaendig zurueck, ohne Ausnahme ». Une promesse
+//  qu on ne tient plus est pire qu une promesse qu on n a jamais faite.
+//
+//  POURQUOI UNE REFERENCE ET NON LES LIGNES. La photo automatique deposee avant
+//  une remise a zero n emporte pas les lignes des tables : elle emporte l ID de
+//  la sauvegarde serveur et le compte par table. Les lignes restent en base, ou
+//  elles sont deja durables. Emporter des milliers de lignes dans une clef du
+//  magasin ferait grossir sans fin une photo qui doit rester legere, et le
+//  magasin est precisement ce dont on cherche a sortir.
+//
+//  ET QUAND LE SERVEUR NE REPOND PAS. La fonction ne LEVE pas, elle REND son
+//  echec avec son motif. C est l appelant qui decide, et il n a pas le meme
+//  jugement selon le geste : une sauvegarde manuelle peut se contenter du
+//  premier etage en le DISANT, une sortie d usine ne le peut pas, parce qu elle
+//  detruit ensuite. Un echec avale ici rendrait les deux gestes menteurs.
+// ============================================================
+export async function tabellenFotografieren({ art = "manuell", wer = null, grund = null, quelle = null } = {}) {
+  // Le monde de demonstration n a pas de tables a lui : il s isole par un
+  // prefixe de clef, et un prefixe ne s applique pas a une table. Photographier
+  // les tables pendant une demonstration photographierait le REEL et le
+  // rangerait dans la photo de la demonstration.
+  if (DEMO || istGlobalDemo()) return { uebersprungen: "demo", tabellen: 0, zeilen: 0 };
+  try {
+    const { supabase } = await import("../supabase.js");
+    if (!supabase) return { fehler: "kein Server", tabellen: 0, zeilen: 0 };
+    const { data: id, error: e1 } = await supabase.rpc("sicherung_ablegen", {
+      p_art: art, p_inhalt: {}, p_welt: "real",
+      p_wer: wer || null, p_quelle: quelle || null, p_grund: grund || null,
+    });
+    if (e1 || !id) return { fehler: (e1 && e1.message) || "keine Sicherungs-Id", tabellen: 0, zeilen: 0 };
+    const { data, error: e2 } = await supabase.rpc("sicherung_tabellen_schreiben", { p_sicherung_id: id });
+    if (e2) return { fehler: e2.message, sicherungId: id, tabellen: 0, zeilen: 0 };
+    return { sicherungId: id, tabellen: (data && data.tabellen) || 0, zeilen: (data && data.zeilen) || 0 };
+  } catch (e) {
+    return { fehler: String((e && e.message) || e), tabellen: 0, zeilen: 0 };
+  }
+}
+
+/** Rendre les tables telles que la photo les portait. REMPLACE, n ajoute pas :
+ *  une restauration est un retour dans le temps, pas une fusion. Meme contrat
+ *  que ci-dessus, l echec se REND au lieu de lever. */
+export async function tabellenWiederherstellen(sicherungId) {
+  if (!sicherungId) return { fehler: "keine Sicherungs-Id", tabellen: 0, zeilen: 0 };
+  if (DEMO || istGlobalDemo()) return { uebersprungen: "demo", tabellen: 0, zeilen: 0 };
+  try {
+    const { supabase } = await import("../supabase.js");
+    if (!supabase) return { fehler: "kein Server", tabellen: 0, zeilen: 0 };
+    const { data, error } = await supabase.rpc("wiederherstellung_tabellen", { p_sicherung_id: sicherungId });
+    if (error) return { fehler: error.message, tabellen: 0, zeilen: 0 };
+    return { tabellen: (data && data.tabellen) || 0, zeilen: (data && data.zeilen) || 0 };
+  } catch (e) {
+    return { fehler: String((e && e.message) || e), tabellen: 0, zeilen: 0 };
+  }
+}
+
+/** Ce que les tables de saisie portent encore, mesure et non devinee. Sert a
+ *  ce que chaque geste DISE son second etage au lieu de le taire. */
+export async function betriebsdatenZaehlen() {
+  if (DEMO || istGlobalDemo()) return { uebersprungen: "demo", zeilen: 0 };
+  try {
+    const { supabase } = await import("../supabase.js");
+    if (!supabase) return { fehler: "kein Server", zeilen: 0 };
+    const { data, error } = await supabase.rpc("betriebsdaten_zaehlen");
+    if (error) return { fehler: error.message, zeilen: 0 };
+    return data || { zeilen: 0 };
+  } catch (e) {
+    return { fehler: String((e && e.message) || e), zeilen: 0 };
+  }
+}
+
 export async function sicherungAblegen(key, neu) {
   const alt = await sGet(key, null);
   const altG = backupGewicht(alt);
@@ -676,7 +758,15 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   // La photo automatique permet à l'admin de revenir exactement à l'état
   // précédent, même si aucun fichier n'a été téléchargé manuellement — et
   // depuis le 02.09, un second clic ne l'écrase plus avec une photo du vide.
-  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await sammleBackup());
+  // 12.09.2026 : les deux étages se photographient ensemble. Ce geste ne vide
+  //  pas les tables, mais sa photo doit pouvoir rendre le monde ENTIER, sinon
+  //  une annulation rendrait un magasin d'hier devant des tables d'aujourd'hui.
+  const tabellenFoto = await tabellenFotografieren({
+    art: "admin_reset", wer, grund: g, quelle: "dashboards_zuruecksetzen",
+  });
+  const kvFoto = await sammleBackup();
+  if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
+  const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, kvFoto);
   // Bloc 27b (audit P12) : l'HISTORIQUE des resets précédents doit survivre —
   // on le lit AVANT le vidage, sinon chaque reset effaçait la trace du
   // précédent et l'audit ne montrait jamais que le dernier acte.
@@ -1343,7 +1433,60 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
         : ""),
     prioritaet: "wichtig", typ: "backup_wiederhergestellt", wer,
   });
-  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length };
+  // ============================================================
+  //  LE SECOND ÉTAGE (12.09.2026).
+  //
+  //  CE QUE CE GESTE PROMETTAIT, et ne tenait plus. La carte de l'écran dit,
+  //  mot pour mot : « der Stand der Momentaufnahme kommt vollstaendig zurueck,
+  //  ohne Ausnahme ». Jusqu'à ce matin c'était vrai, parce que la maison tenait
+  //  dans des clefs. Depuis les migrations, la même donnée vit aussi dans deux
+  //  cent vingt-cinq tables, et tout ce qui précède n'en touche aucune.
+  //
+  //  CE QU'UNE RESTAURATION RENDAIT ALORS : un monde à DEUX ÉTAGES
+  //  CONTRADICTOIRES. Le magasin revenu à l'instant de la photo, les tables
+  //  restées à l'instant d'après. Pire, l'asymétrie est ACTIVE et non pas
+  //  seulement passive : le plan ci-dessus EFFACE du magasin les semaines, les
+  //  fichiers et les conversations nés après la photo, pendant que leur ligne
+  //  jumelle reste debout dans la table. Un patron qui restaure la veille parce
+  //  que quelqu'un a saccagé le planning aurait donc récupéré son planning et
+  //  gardé, invisible, tout le reste de la journée saccagée.
+  //
+  //  ET LE GESTE NE LE DISAIT NULLE PART : ni le journal, ni la cloche, ni le
+  //  message d'écran. Celui qui restaure repartait persuadé d'avoir rendu la
+  //  maison entière, parce que l'application le lui avait écrit.
+  //
+  //  CE QUI EST FAIT ICI. Si la photo porte une référence de tables, elles sont
+  //  rendues PAR REMPLACEMENT — vidées puis réinsérées, jamais fusionnées :
+  //  une restauration est un retour dans le temps, et un ajout laisserait
+  //  debout ce qui est né depuis. Si la photo n'en porte pas, parce qu'elle est
+  //  d'avant aujourd'hui, la restauration REFUSE de se dire complète : elle le
+  //  dit dans son retour, et la marque de divergence reste ouverte.
+  // ============================================================
+  let tabellen = { uebersprungen: "keine Tabellen in der Momentaufnahme" };
+  const sicherungId = obj && obj.tabellenSicherungId;
+  if (sicherungId) {
+    tabellen = await tabellenWiederherstellen(sicherungId);
+  } else if (!DEMO && !istGlobalDemo()) {
+    try {
+      const { supabase } = await import("../supabase.js");
+      await supabase.rpc("divergenz_setzen", {
+        p_geste: "wiederherstellung", p_wer: wer || "Wiederherstellung",
+        p_grund: "Momentaufnahme ohne Tabellen: le magasin est revenu a l instant de la photo, les tables sont restees a l instant d apres.",
+      });
+    } catch { /* la marque est un appui ; son échec ne change pas le constat */ }
+  }
+  if (tabellen && tabellen.fehler && !DEMO && !istGlobalDemo()) {
+    try {
+      const { supabase } = await import("../supabase.js");
+      await supabase.rpc("divergenz_setzen", {
+        p_geste: "wiederherstellung", p_wer: wer || "Wiederherstellung",
+        p_grund: "La restauration n a pas atteint les tables : " + tabellen.fehler,
+      });
+    } catch { /* idem */ }
+  }
+  // Le retour gagne un CHAMP, il n'en perd aucun : `geschrieben` est relu par
+  // l'écran et mesuré par un banc.
+  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen };
 }
 
 /** La coupure déposée par la dernière restauration interrompue — `null` quand

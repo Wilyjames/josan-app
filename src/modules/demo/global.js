@@ -14,11 +14,12 @@
 //     personnes connectées ». Sauvegarde COMPLÈTE d'abord, puis :
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
-import { sGet, sSet, setGlobalDemo, istGlobalDemo } from "../../lib/storage.js";
+import { sGet, sSet, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "../../lib/roles.js";
-import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY } from "../../lib/backup.js";
+import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY,
+         tabellenFotografieren } from "../../lib/backup.js";
 import { logEreignis } from "../../lib/verlauf.js";
 // 12.09.2026 : la forme de reference du tiroir des finances — `kostenmodell`
 // est une LISTE, `margeZiel` vaut 20. Les replis de la sortie d usine s y
@@ -455,7 +456,20 @@ export async function werksReset(akteur, rolle, grund) {
   // 1) La sauvegarde COMPLÈTE — l'acte est réversible.
   // R26 ⒜ (02.09) : un second clic photographiait l'app DÉJÀ VIDÉE par-dessus
   // la seule photo récupérable. La plus pleine reste (lib/backup.js).
-  const { backup, behalten: backupBehalten } = await sicherungAblegen(WERKSRESET_BACKUP_KEY, await sammleBackup());
+  // 12.09.2026 — LES DEUX ÉTAGES SE PHOTOGRAPHIENT ENSEMBLE, ET AVANT TOUT.
+  //  La photo des TABLES est prise ici, au même instant que celle du magasin,
+  //  et son identifiant voyage DANS la photo du magasin. C'est ce qui rend le
+  //  geste réversible aux deux étages : la restauration retrouve l'identifiant
+  //  et redemande au serveur de rendre les tables.
+  //  L'ORDRE N'EST PAS UNE PRÉFÉRENCE. Photographier après avoir détruit ne
+  //  photographierait rien ; et le vidage des tables, plus bas, ne part que si
+  //  cette photo-ci a réussi.
+  const tabellenFoto = await tabellenFotografieren({
+    art: "werksreset", wer: akteur, grund: grund || null, quelle: "werksreset",
+  });
+  const kvFoto = await sammleBackup();
+  if (tabellenFoto && tabellenFoto.sicherungId) kvFoto.tabellenSicherungId = tabellenFoto.sicherungId;
+  const { backup, behalten: backupBehalten } = await sicherungAblegen(WERKSRESET_BACKUP_KEY, kvFoto);
 
   // 1bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
   //  doit être effacé » (Wortlaut 41) — le monde démo part avec.
@@ -565,6 +579,59 @@ export async function werksReset(akteur, rolle, grund) {
   for (const tag of Array.isArray(idx) ? idx : []) await sSet("plan:week:" + tag, null);
   await sSet("plan:index", []);
 
+  // 4 bis) LE SECOND ÉTAGE. Ajouté le 12.09.2026, le jour où la donnée a cessé
+  //   de vivre au seul premier.
+  //
+  //   CE QUI ÉTAIT FAUX JUSQU'ICI. Tout ce qui précède vide des CLEFS. Jusqu'à
+  //   ce matin, vider les clefs vidait la maison ; depuis les migrations, la
+  //   même donnée vit aussi dans deux cent vingt-cinq tables, et pas une seule
+  //   n'était touchée. Mesuré avant ce correctif : mille cinq lignes de saisie
+  //   restaient debout. Le patron lisait un message de réussite, voyait ses
+  //   écrans vides parce que l'app lit encore le magasin, et croyait
+  //   l'entreprise neuve. Le jour de la bascule, elle se serait découverte
+  //   déjà pleine.
+  //
+  //   POURQUOI LA PHOTO PASSE AVANT, ET NON APRÈS. Sans elle, apprendre à ce
+  //   geste à vider les tables le rendrait IRRÉVERSIBLE, et la carte de l'écran
+  //   promet le contraire. L'ordre n'est donc pas une préférence : la photo,
+  //   puis la destruction, jamais l'inverse.
+  //
+  //   ET SI LE SERVEUR NE RÉPOND PAS. On ne journalise pas une réussite. Le
+  //   premier étage est déjà vidé et sa photo est prise (étape 1), donc rien
+  //   n'est perdu ; mais la maison DIT que le second étage n'a pas été atteint,
+  //   et la marque de divergence reste ouverte pour que personne ne bascule un
+  //   domaine sur des tables encore pleines. Un échec avalé ici ferait
+  //   exactement le mensonge qu'on vient de corriger.
+  let tabellen = { tabellen: 0, zeilen: 0 };
+  if (!DEMO && !istGlobalDemo()) {
+    const foto = tabellenFoto;   // prise plus haut, au même instant que celle du magasin
+    if (foto && foto.fehler) {
+      tabellen = { fehler: foto.fehler, phase: "photo" };
+    } else {
+      try {
+        const { supabase } = await import("../../supabase.js");
+        const { data, error } = await supabase.rpc("werksreset_tabellen", {
+          p_wer: akteur || "Werksreset", p_grund: g || "Werksreset", p_trocken: false,
+        });
+        tabellen = error
+          ? { fehler: error.message, phase: "leeren", sicherungId: foto.sicherungId }
+          : { sicherungId: foto.sicherungId, fotoZeilen: foto.zeilen,
+              vorher: data && data.vorher, nachher: data && data.nachher };
+      } catch (e) {
+        tabellen = { fehler: String((e && e.message) || e), phase: "leeren", sicherungId: foto.sicherungId };
+      }
+    }
+    if (tabellen.fehler) {
+      try {
+        const { supabase } = await import("../../supabase.js");
+        await supabase.rpc("divergenz_setzen", {
+          p_geste: "werksreset", p_wer: akteur || "Werksreset",
+          p_grund: "Le werksreset n'a pas atteint les tables : " + tabellen.fehler,
+        });
+      } catch { /* la marque est un appui, son échec ne défait pas le constat */ }
+    }
+  }
+
   // 5) L'acte fondateur du nouveau journal — la seule entrée qui reste.
   //    04.09.2026 : elle porte le MOTIF, et l'état d'avant/après en clair —
   //    n°158 (`vorher` / `nachher`), comme les deux gestes voisins.
@@ -587,5 +654,9 @@ export async function werksReset(akteur, rolle, grund) {
   // Le RETOUR ne change pas d'un iota : le banc R26 · A7 mesure exactement
   // cette forme (« un NOM DE CLÉ, constant »), et l'écran s'en sert pour
   // relire la photo. Le motif vit là où il sert — au journal et à la cloche.
-  return { backup: WERKSRESET_BACKUP_KEY };
+  // 12.09.2026 : le retour gagne un CHAMP, il n'en perd aucun. Le banc R26 · A7
+  //   mesure la forme « un NOM DE CLÉ, constant » et l'écran relit `backup` :
+  //   renommer aurait cassé les deux. `tabellen` dit ce que le second étage a
+  //   fait, ou pourquoi il ne l'a pas fait.
+  return { backup: WERKSRESET_BACKUP_KEY, tabellen };
 }

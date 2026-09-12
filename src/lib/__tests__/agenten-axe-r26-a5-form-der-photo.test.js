@@ -128,7 +128,13 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
     // ce qu'elle rend.
     const leer = gefaelschtePhoto({});
     expect(backupPruefen(leer)).toBe(null);
-    expect(await backupWiederherstellen(leer)).toEqual({ geschrieben: 1, wochen: 0, entfernteWochen: 1 });
+    // 12.09.2026 : le retour a gagné un champ « tabellen », qui dit ce que la
+    //  restauration a fait du SECOND étage. Ce que ce banc garde reste entier :
+    //  les trois comptes, au chiffre près. On les nomme donc un à un plutôt que
+    //  de figer la liste des champs, qui s'enrichira encore.
+    const rendu = await backupWiederherstellen(leer);
+    expect(rendu).toMatchObject({ geschrieben: 1, wochen: 0, entfernteWochen: 1 });
+    expect(rendu.tabellen, "et il DIT que la photo ne portait aucune table").toBeTruthy();
 
     // L'AUTRE VERSION : refusée, en clair, avec les deux numéros.
     const alt = { ...gefaelschtePhoto({}), version: 1 };
