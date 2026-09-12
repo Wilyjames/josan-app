@@ -5,6 +5,7 @@
 // ============================================================
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
+import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN } from "../lib/ui-schrift.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
@@ -498,7 +499,10 @@ function KeineWoche({go}){return(<Empty>
 </Empty>);}
 function applyUi(u){const r=document.documentElement;
   r.dataset.theme=(u&&u.theme==="dunkel")?"dark":"light";
-  r.dataset.fs=(u&&u.fs==="gross")?"big":"norm";}
+  // 12.09.2026 : la taille et la police se règlent à volonté (lib/ui-schrift.js).
+  // `data-fs` reste posé pour les anciennes règles qui le lisent encore.
+  r.dataset.fs=(u&&(u.fsProzent!=null?u.fsProzent>100:u.fs==="gross"))?"big":"norm";
+  schriftAnwenden(r,u);}
 const FOTO={};
 function Avatar({id,name,size=44}){
   const[src,setSrc]=useState(FOTO[id]??null);
@@ -652,7 +656,7 @@ export default function App({account,onSignOut}={}){
   const[dispoProfiles,setDispoProfilesS]=useState({}); // infos perso des accès Disposition (nom, tel, anniversaire) — partagé
   const[dispoMsgs,setDispoMsgsS]=useState([]);          // messages directs Dispo ↔ Dispo (avec copie/CC)
   const[showroom,setShowroomS]=useState([]);            // Showroom : fil d'échange commun de la Disposition
-  const[ui,setUiS]=useState({theme:"hell",fs:"normal",lang:"de"});
+  const[ui,setUiS]=useState(normUi({}));
   const[toasts,setToasts]=useState([]);
   const fileRef=useRef();const saveT=useRef({});
 
@@ -989,7 +993,7 @@ export default function App({account,onSignOut}={}){
     // la ligne de paie, elle, appliquait la case. On l'applique ici, à la
     // source — comme le constat de Durchführung juste au-dessus.
     setAusfallBezahltZuschlaege((await sGet(LOHN_KONFIG_KEY,{}))?.ausfallBezahltZuschlaege);
-    const u=await sGet("app:ui",{theme:"hell",fs:"normal"});setUiS(u);applyUi(u);
+    const u=normUi(await sGet("app:ui",null));setUiS(u);applyUi(u);
     setLoaded(true);
     // Hydratation PROGRESSIVE des semaines hors fenêtre (archives lointaines,
     // futur lointain) : par vagues, sans bloquer l'écran. La fusion garde la
@@ -1127,7 +1131,7 @@ export default function App({account,onSignOut}={}){
         // le reste, sinon un « nicht durchgeführt » saisi ailleurs resterait
         // invisible dans les calculs de ce navigateur.
         lade("state:durchfuehrung",dfGeladen,{}),
-        lade("app:ui",setUiS,{theme:"hell",fs:"normal",lang:"de"},x=>{applyUi(x);return x;}),
+        lade("app:ui",setUiS,normUi({}),x=>{const n=normUi(x);applyUi(n);return n;}),
       ]);
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
@@ -2968,8 +2972,17 @@ function Dispo(props){
       <div className="side-foot">
         <div className="ui-tgl no-print">
           <button title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
-          <button title={tt("Schriftgröße")} onClick={()=>setUi({...ui,fs:ui.fs==="gross"?"normal":"gross"})}>{ui.fs==="gross"?"🔡":"🔠"}</button>
+          <button title={tt("Schrift kleiner")} aria-label={tt("Schrift kleiner")}
+            disabled={(ui.fsProzent||100)<=SCHRIFT_STUFEN[0]}
+            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,-1)})}>🔡</button>
+          <span className="fs-wert" title={tt("Schriftgröße")}>{(ui.fsProzent||100)+" %"}</span>
+          <button title={tt("Schrift größer")} aria-label={tt("Schrift größer")}
+            disabled={(ui.fsProzent||100)>=SCHRIFT_STUFEN[SCHRIFT_STUFEN.length-1]}
+            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}>🔠</button>
           <button title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button></div>
+        <select className="lang-sel no-print" value={ui.schrift||"standard"} title={tt("Schriftart")}
+          onChange={e=>setUi({...ui,schrift:e.target.value})}>
+          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}</select>
         <select className="lang-sel no-print" value={ui.lang||"de"} title={tt("Sprache / Language")}
           onChange={e=>setUi({...ui,lang:e.target.value})}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>

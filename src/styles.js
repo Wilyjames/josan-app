@@ -1299,7 +1299,13 @@ html{scroll-behavior:smooth}
 .ui-tgl{display:flex;gap:6px}
 .ui-tgl button{flex:1;background:${C.shell2};border:1px solid rgba(255,255,255,.08);color:#9BA6B2;border-radius:9px;padding:6px 0;font-size:var(--fs-md)}
 .ui-tgl button:hover{color:#fff}
-[data-fs=big] .content,[data-fs=big] .macontent{zoom:1.15}
+.ui-tgl button[disabled]{opacity:.4;cursor:not-allowed}
+/* 12.09.2026 — la taille se règle à volonté : l'échelle --fs-* est recalculée
+   à la racine (lib/ui-schrift.js), donc TOUT suit, la barre latérale et les
+   fenêtres comprises. L'ancien zoom sur deux conteneurs ne grossissait que le
+   milieu de l'écran, et grossissait aussi les bordures et les images. */
+.fs-wert{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:46px;
+  color:#9BA6B2;font-size:var(--fs-xxs);font-weight:800;font-variant-numeric:tabular-nums}
 [data-theme=dark]{color-scheme:dark}
 [data-theme=dark] body,[data-theme=dark] .app-bg,[data-theme=dark] .main{background:#141922}
 [data-theme=dark] .content{color:#D8DFE9}
