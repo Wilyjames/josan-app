@@ -127,3 +127,37 @@ barre du haut, le rattrape-clic du panneau de la cloche. Il n'a pas de
 conséquence : la fermeture au clic extérieur passe par un écouteur au niveau du
 document, et le composant cite lui-même la cause. L'exception est donc inscrite
 dans la sonde avec sa raison, plafonnée, de sorte qu'un voile neuf rougira.
+
+## 5. Troisième passage, build CGclL3Mh (12.09.2026)
+
+Ce build porte cinq ordres de Wilfrid de la nuit, inscrits au Wortlaut sous les
+numéros 199 à 203 après avoir été réclamés mot pour mot. Le plus important est
+le n°200 : sur la question de savoir si une case vide de la colonne du salarié
+facturé signifie « pas facturé » ou « facturé comme déclaré », Wilfrid a
+tranché par « corrige ». L'argument est du pupitre, la décision est de lui, et
+la clause le dit ainsi plutôt que de lui prêter un raisonnement.
+
+| Mesure | Résultat |
+|---|---|
+| Réception Geschäftsführung | 23 sur 23 |
+| Réception Teamleiter | 24 sur 24 |
+| Réception Administrator | 23 sur 23 |
+| Voiles qui croient couvrir l'écran, sans exception | 4 sur 4 |
+| Livre de chantier de l'Einsatzleitung | 14 sur 14 |
+
+Le livre de chantier, vide avant cette correction, porte désormais sept
+chantiers, trente et un tableaux, trois cent soixante et une lignes et dix-neuf
+pages. Le silence exigé par le n°201 est vérifié sur la feuille et dans le
+fichier produit : ni le nom de la colonne, ni la citation de l'ordre, ni le
+vocabulaire qui les trahirait. La comparaison se fait aussi lettre à lettre,
+parce que le moteur de documents espace parfois les mots à l'intérieur d'une
+cellule, et qu'un mot interdit pourrait s'y déguiser.
+
+Trois fautes d'instrument ont été corrigées dans ce passage, et elles sont du
+même genre que les précédentes. Une sonde visait une classe d'affichage qui
+n'existe pas et lisait zéro chantier sur un livre qui en portait sept. Les
+navigateurs gardés ouverts servaient encore l'ancienne version après le
+déploiement, ce qui a produit une mesure blanche de cinq minutes. Et le
+rechargement qui suit un déploiement ramène l'application à son écran
+d'accueil, ce qui faisait refaire un choix sur le mauvais écran. Une mesure
+fausse accuse un correctif juste, ce qui coûte plus cher qu'un défaut.
