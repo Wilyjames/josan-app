@@ -347,6 +347,28 @@ export const probe = {
         gesteErgebnis(o, g, "PASS", { carte: apres.texte, montant_freigegeben: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom} · Baustelle=${bName}` });
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
+        // ============================================================
+        //  12.09.2026 — LA CONTAGION D'UN GESTE AU SUIVANT, MESUREE.
+        //  Rejeu des deux gestes du 24.09 : le premier a jete « Execution
+        //  context was destroyed » (la page avait navigue sous l'evaluation),
+        //  et le SECOND a mesure l'ecran laisse derriere — il a lu « aucune
+        //  carte, zero au total » et s'est inscrit BLOQUE. Joue seul, le meme
+        //  geste retrouve sa carte a l'instant. Le rouge n'etait donc pas le
+        //  sien : une faute d'instrument en avait fabrique un second.
+        //  Apres une exception, l'ecran se refait avant le geste suivant ; si
+        //  cela ne tient pas, on le DIT au lieu de mesurer un ecran inconnu.
+        // ============================================================
+        try {
+          await page.reload({ waitUntil: "networkidle2", timeout: 60000 });
+          await warten(1200);
+          const repris = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok
+            || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
+          o.mesure(`geste:${g.id}:ecran_repris`, repris);
+          if (!repris) o.ok(false, `${g.id} · l'ecran Kraftstoff n'a pas ete repris apres l'exception — les gestes suivants mesureraient un ecran inconnu`);
+          else await warten(1200);
+        } catch (e2) {
+          o.ok(false, `${g.id} · reprise de l'ecran impossible apres l'exception : ${String((e2 && e2.message) || e2).slice(0, 120)}`);
+        }
       }
     }
   },

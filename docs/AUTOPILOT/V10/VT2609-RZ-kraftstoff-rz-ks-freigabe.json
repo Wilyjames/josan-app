@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T08:12:52.307Z",
+  "joue_le": "2026-09-12T08:14:19.833Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-ks-freigabe.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-ks-freigabe",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,6 +20,10 @@
           "phrase": "écran Kraftstoff (Leitstand) atteint"
         },
         {
+          "ok": true,
+          "phrase": "2026-09-24|kraftstoff|2 · Anfrage nr 9 libérée : 300 € : PASS"
+        },
+        {
           "ok": false,
           "phrase": "2026-09-24|kraftstoff|3 · Anfrage nr 13 libérée : 300 € : BLOCKED — pas de bouton d'acceptation sur la carte « M13 Piotr Zieliński · VT2609-B04 Saarbrücken », et son texte ne relit pas 300,00 € avec le statut « angenommen » — l'Anfrage n'est peut-être plus « eingereicht » sans avoir le bon montant"
         }
@@ -34,6 +38,25 @@
           "wo": "gruppe",
           "imGruppe": 6,
           "imMenu": 23
+        },
+        "geste:2026-09-24|kraftstoff|2:carte_apres": {
+          "texte": "M11 Sarah Collins ANGENOMMEN 05.10.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+          "formOffen": false,
+          "offen": false,
+          "toasts": [
+            "✓ Angenommen — 300,00 €"
+          ],
+          "dauer_s": 13.1,
+          "neu_geladen_s": []
+        },
+        "geste:2026-09-24|kraftstoff|2": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "M11 Sarah Collins ANGENOMMEN 05.10.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+            "montant_freigegeben": "300,00 €",
+            "identifiant_ecran": "Mitarbeiter=M11 Sarah Collins · Baustelle=VT2609-B03 Karlsruhe"
+          },
+          "grund": ""
         },
         "geste:2026-09-24|kraftstoff|3": {
           "statut": "BLOCKED",
@@ -63,7 +86,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.5,
+    "sekunden": 0.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
