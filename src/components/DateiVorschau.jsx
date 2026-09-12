@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
 import { downloadDataUrl } from "../lib/files.js";
 
@@ -43,7 +44,29 @@ export default function DateiVorschau({ file, name, onClose }) {
   }, [onClose]);
 
   if (!file || !file.data) return null;
-  return (
+  // ============================================================
+  //  12.09.2026 — LE VOILE SORT DE LA VUE (famille du n°301).
+  //
+  //  MESURE À L'ÉCRAN (staging, fenêtre 1280×900, aperçu ouvert depuis la
+  //  cloche) : `.datei-vorschau` faisait 1008×820 avec `top = -376`, son
+  //  en-tête et le bouton « Herunterladen » entièrement au-dessus du bord.
+  //  Le destinataire voyait un fond assombri et ne pouvait ni lire le nom,
+  //  ni télécharger, ni fermer par la croix.
+  //
+  //  CAUSE : la cloche rend son panneau sous `HEADER.mainbar`, qui porte un
+  //  `backdrop-filter`. Un `backdrop-filter` fait de l'élément un BLOC
+  //  CONTENEUR pour ses descendants `position:fixed` : notre voile n'était
+  //  plus ancré à l'écran mais à la barre (68 px de haut), et centrer 820
+  //  dans 68 donne exactement -376. C'est le mécanisme du n°301, par une
+  //  autre propriété et un autre ancêtre.
+  //
+  //  REMÈDE : le voile se pose sur `document.body`, hors de tout ancêtre
+  //  filtré. Il répare TOUTES les cloches à pièce jointe et tous les
+  //  appelants de ce composant, pas le seul chemin mesuré. Le banc n°301
+  //  l'avait prévu : « si un jour un portail apparaît, ce banc doit être
+  //  relu » — il l'est, et il exige désormais que ce portail existe.
+  // ============================================================
+  const voile = (
     <div className="datei-vorschau-bg" role="dialog" aria-modal="true" aria-label={titel}
       onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
       <div className="datei-vorschau">
@@ -79,4 +102,5 @@ export default function DateiVorschau({ file, name, onClose }) {
       </div>
     </div>
   );
+  return typeof document !== "undefined" && document.body ? createPortal(voile, document.body) : voile;
 }

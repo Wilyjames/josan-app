@@ -251,19 +251,41 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     expect(vorschau).toMatch(/<button className="m-x"[\s\S]{0,120}onClick=\{onClose\}/);
   });
 
-  it("④ aucun portail nulle part : le voile RESTE descendant de la vue", () => {
-    const fautifs = [];
+  it("④ un seul portail, celui de l'aperçu, et il vise document.body", () => {
+    // ============================================================
+    //  RELECTURE DU 12.09.2026 — CE BANC L'AVAIT DEMANDÉE LUI-MÊME.
+    //
+    //  L'assertion disait « aucun portail nulle part », avec sa raison :
+    //  tant que le voile reste descendant de la vue, c'est la RÈGLE de la
+    //  feuille qui doit garantir l'ancrage, et l'assertion ① la garde.
+    //
+    //  Mesuré à l'écran le 12.09 (staging, 1280×900, aperçu ouvert depuis
+    //  la cloche) : `.datei-vorschau` à `top = -376`, son en-tête et son
+    //  bouton « Herunterladen » au-dessus du bord. La cloche rend son
+    //  panneau sous `HEADER.mainbar`, qui porte un `backdrop-filter` —
+    //  lequel crée lui aussi un bloc conteneur pour les `position:fixed`.
+    //  La feuille ne pouvait donc PAS garantir l'ancrage : la barre a
+    //  besoin de son filtre, c'est le dessin de la maison.
+    //
+    //  Le voile de l'aperçu se pose désormais sur `document.body`. Ce banc
+    //  ne compte plus zéro portail : il exige que CE portail existe, et
+    //  qu'il n'y en ait pas d'autre sans raison écrite. L'assertion ①
+    //  garde tout son sens pour les modales restées dans la vue
+    //  (`MaterialScan`, `.modal-bg`, et toutes les suivantes).
+    // ============================================================
+    const portails = [];
     (function marche(dir) {
       for (const nom of readdirSync(dir)) {
         const p = join(dir, nom);
         if (statSync(p).isDirectory()) { if (nom !== "__tests__") marche(p); continue; }
         if (!/\.(js|jsx)$/.test(nom)) continue;
-        if (readFileSync(p, "utf8").includes("createPortal")) fautifs.push(p.slice(RACINE.length + 1));
+        if (readFileSync(p, "utf8").includes("createPortal")) portails.push(p.slice(RACINE.length + 1).split("\\").join("/"));
       }
     })(RACINE);
-    // Si un jour un portail apparaît, ce banc doit être relu : l'ancrage
-    // ne dépendrait plus de la vue, et l'assertion ① perdrait son sens.
-    expect(fautifs).toEqual([]);
+    expect(portails, "un portail de plus se justifie par écrit, ici").toEqual(["components/DateiVorschau.jsx"]);
+    const quelle = readFileSync(join(RACINE, "components", "DateiVorschau.jsx"), "utf8");
+    expect(quelle, "le portail vise l'écran, pas un conteneur quelconque").toMatch(/createPortal\(\s*voile\s*,\s*document\.body\s*\)/);
+    expect(quelle, "et il dit pourquoi").toMatch(/backdrop-filter/);
   });
 });
 
