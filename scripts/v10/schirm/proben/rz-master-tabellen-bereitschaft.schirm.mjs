@@ -73,6 +73,42 @@ const cliquer = (page, mot) => page.evaluate(({ mot }) => {
   return { ok: true, texte: n(b.innerText) };
 }, { mot });
 
+/** Répond « oui » à la boîte de confirmation de la maison (Bestaetigen.jsx).
+ *  12.09.2026 — LE CLIC NE SUFFIT PAS, ET LE SILENCE L'A PROUVÉ. La première
+ *  passe a pressé « Tables aus KV befüllen », la recette a attendu deux
+ *  minutes, rien n'est venu, et la console a confirmé : un seul compte relié
+ *  sur quarante-cinq, tables inchangées. Le bouton n'exécute rien : il OUVRE
+ *  une boîte (`frage`) dont personne n'a répondu. Un geste qui s'arrête sur
+ *  une question ne rend ni erreur ni compte — il ne se voit qu'en mesurant son
+ *  EFFET, jamais son clic. */
+const confirmer = async (page, motOk) => {
+  // Certaines boîtes exigent qu'on TAPE un mot avant d'ouvrir leur bouton
+  // (Bestaetigen.jsx, champ `wort`) : c'est le cas de la bascule d'un domaine,
+  // qui vaut pour toute l'équipe. On le tape comme un humain — la valeur posée
+  // à la main ne déclencherait pas React et le bouton resterait fermé.
+  const mot = await page.evaluate(() => {
+    const b = document.querySelector(".modal.frage-box .frage-lbl b");
+    return b ? (b.textContent || "").trim() : "";
+  });
+  if (mot) {
+    const champ = await page.$(".modal.frage-box input.frage-voll");
+    if (!champ) return { ok: false, grund: `la boîte demande le mot « ${mot} » et n'offre aucun champ` };
+    await champ.click();
+    await champ.type(mot, { delay: 20 });
+  }
+  return page.evaluate(({ motOk }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const boite = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg");
+    if (!boite) return { ok: false, grund: "aucune boîte de confirmation ouverte" };
+    const b = [...boite.querySelectorAll("button")].find((x) => !x.disabled
+      && (n(x.innerText).includes(motOk) || x.className.includes("btn-prim")));
+    if (!b) return { ok: false, grund: "la boîte est là, sans bouton de validation actif",
+      vus: [...boite.querySelectorAll("button")].map((x) => ({ t: n(x.innerText), off: x.disabled })) };
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { ok: true, texte: n(b.innerText) };
+  }, { motOk });
+};
+
 /** Déplie toutes les cartes repliées : une carte fermée n'a pas de boutons. */
 const deplierTout = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -107,6 +143,13 @@ export const probe = {
       const bf = await cliquer(page, "Tables aus KV");
       o.mesure("clic_backfill", bf);
       o.ok(bf.ok, `le bouton « Tables aus KV befüllen » se clique${bf.ok ? "" : ` — boutons vus : ${JSON.stringify(bf.vus)}`}`);
+      if (bf.ok) {
+        await o.attendre(1200);
+        const oui = await confirmer(page, "Befüllen");
+        o.mesure("confirmation_backfill", oui);
+        o.ok(oui.ok, `la boîte « Tables aus dem KV befüllen ? » est répondue${oui.ok ? "" : ` — ${oui.grund}`}`);
+        if (!oui.ok) return;
+      }
       if (bf.ok) {
         // Le remplissage parle par une ligne « ✓ … » sous le bouton ; on lui
         // laisse le temps, puis on relit ce qu'il DIT avoir écrit.
@@ -171,8 +214,22 @@ export const probe = {
       b.scrollIntoView({ block: "center" }); b.click(); return true;
     }, { dom: DOMAENE, mot });
     o.ok(clique, `le bouton « ${mot} » de « ${DOMAENE} » se clique`);
-    await o.attendre(1500);
-    o.mesure("apres_clic", await page.evaluate(LIRE));
-    o.ok(true, "la confirmation de l'app reste à répondre à la main (mot à taper) — la recette ne la contourne pas");
+    if (!clique) return;
+    await o.attendre(1200);
+    // Deux boîtes peuvent s'enchaîner : l'avertissement « ce domaine n'est pas
+    // prêt », puis la confirmation d'équipe avec son mot à taper.
+    for (let i = 0; i < 2; i++) {
+      const rep = await confirmer(page, "Umstellen");
+      o.mesure(`confirmation_bascule_${i}`, rep);
+      if (!rep.ok) { if (i === 0) o.ok(false, `la boîte de bascule n'est pas répondue — ${rep.grund}`); break; }
+      await o.attendre(1500);
+    }
+    await o.attendre(3000);
+    const apres = await page.evaluate(LIRE);
+    o.mesure("apres_bascule", apres);
+    const ligneApres = apres.commutateurs.find((c) => c.nom === DOMAENE);
+    const attendu = BASCULE === "tables" ? "Tables" : "KV";
+    o.ok(!!ligneApres && ligneApres.aktiv.includes(attendu),
+      `l'écran relit « ${DOMAENE} » sur ${attendu}${ligneApres ? ` — lu : ${ligneApres.aktiv}` : " — ligne introuvable"}`);
   },
 };

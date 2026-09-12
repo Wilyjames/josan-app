@@ -2068,7 +2068,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
 .nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
-.nc-filter button{border:1.5px solid ${C.line};background:#fff;color:${C.slate};font-weight:800;font-size:var(--fs-xxs);padding:5px 10px;border-radius:999px;transition:all .13s}
+/* 12.09.2026 — MESURE D'ECRAN : le filtre « Alle » du panneau des cloches
+   faisait 41 px de large pour 44 de haut. La loi du pouce (L2) veut 44 dans
+   les DEUX sens ; la hauteur venait d'une regle globale, la largeur suivait
+   le mot. Un mot court fabriquait donc une cible trop petite, et seul le
+   plus court des quatre etait fautif — c'est pourquoi personne ne l'avait
+   vu a l'oeil. */
+.nc-filter button{border:1.5px solid ${C.line};background:#fff;color:${C.slate};font-weight:800;font-size:var(--fs-xxs);padding:5px 10px;min-width:44px;border-radius:999px;transition:all .13s}
 .nc-filter button:hover{border-color:${C.slate2}}
 .nc-filter button.on{background:${C.shell};border-color:${C.shell};color:#fff}
 .nc-body{max-height:min(58vh,480px);overflow-y:auto;padding:5px 8px 10px}
