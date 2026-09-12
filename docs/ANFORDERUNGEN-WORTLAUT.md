@@ -4734,3 +4734,26 @@ ouvertes, après ré-explication.)
    UN CAS DE BORD À PROUVER À L'ÉCRAN : si le stockage du poste est refusé
    (navigation privée, données de site bloquées), plus rien ne dit la langue ;
    le poste doit alors démarrer en allemand au lieu de casser.]
+
+« tout ce qui est nicht gespielt doit se jouer et tout ce qui est fail doit se corriger » (12.09.2026, Wilfrid, CEO)
+
+[→ (209) LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A
+   ÉCHOUÉ SE CORRIGE. Inventaire tiré des registres BEWEIS eux-mêmes, dernier
+   verdict retenu : 769 gestes distincts, 698 PASS, 71 restants — 6 FAIL,
+   4 sans verdict, 46 BLOCKED, 15 jamais joués.
+   TROIS NATURES, QU'IL NE FAUT PAS CONFONDRE. ① Les 6 FAIL et les 4 sans
+   verdict tiennent sur le sol actuel et se rejouent tout de suite ; parmi eux,
+   les « sans verdict » portent le motif « la recette n'a pas rendu de verdict »,
+   donc des fautes d'INSTRUMENT et non des défauts de l'app. ② Les 9 BLOCKED de
+   carburant et de Tankbeleg tiennent aussi sur ce sol. ③ Les 52 autres (gestes
+   libres bloqués ou jamais joués) butent sur « le monde contre la prose » —
+   Krankmeldungen sans AU, Ausfall M13, Rechnung storniert, Projekte absents :
+   les jouer demande de REFAIRE LE SOL du staging, donc un re-semis, donc un
+   mot de Wilfrid et une fenêtre où personne d'autre n'y écrit. Rien n'est semé
+   sans son ordre.
+   DEUX FENÊTRES ÉCRIVENT SUR LE MÊME STAGING, et le terrain se partage
+   explicitement : la fenêtre de vérification garde la main pour les preuves du
+   build neuf, la fenêtre de réalisation ne lance rien pendant ce temps et
+   travaille hors ligne, puis reprend la campagne quand le terrain lui est
+   rendu. Un geste de l'un qui efface la mesure de l'autre vaut une mesure
+   perdue et un faux verdict.]
