@@ -3,33 +3,73 @@
 > Ordre de Wilfrid : « il faut que chaque prossessus a sa propre table », « il ne
 > doit plus avoir de probleme de collision », « refait l attribution de tout les
 > chemin..il ya eu bcp d update entre temp », « recommence l attribution des
-> tables a zero..sans rien oublier ». Wortlaut n°211.
+> tables a zero..sans rien oublier », puis « reverifie profondement ton
+> attribution si tu n a pa oublier quelque chose ». Wortlaut n°211.
 >
-> Cette attribution n'est pas reprise d'un document ancien : elle est CALCULÉE
-> sur le code du 12.09.2026, en croisant trois sources pour n'en oublier aucune.
+> Cette attribution est CALCULÉE sur le code du 12.09.2026, puis confrontée à ce
+> que la base de production contient réellement.
 
-## 1. Comment cette liste a été établie
+## 0. Ce que la première version de ce document avait oublié
 
-Trois sources croisées, parce qu'aucune seule n'est complète.
+Il faut le dire avant tout le reste, parce que Wilfrid a eu raison de faire
+revérifier. Ma première passe ne cherchait qu'une seule famille de clefs, celle
+qui commence par `state:`. Or le magasin en porte SEPT. Les semaines du plan,
+les conversations, les fichiers, les photos, les réglages et le miroir de
+démonstration n'y figuraient pas. Le plan, qui est le cœur du métier, était
+absent d'un document censé n'oublier personne.
+
+La cause est la même que celle des fautes de sonde de la journée : j'ai cherché
+ce que je savais déjà, au lieu de demander au code ce qu'il contient. La
+recherche porte désormais sur toute clef de la forme `préfixe:suite`, sur les
+clefs CONSTRUITES à la volée (`chat:konv:${id}`), et sur les constantes passées
+au magasin dont la valeur est résolue une par une.
+
+## 1. Comment cette liste est établie
+
+Quatre sources croisées, parce qu'aucune seule n'est complète.
 
 1. L'inventaire que la maison tient elle-même, `src/lib/backup.js`, qui énumère
-   les clefs à sauvegarder. C'est la liste de référence, celle qu'un retour en
-   arrière emporte.
-2. Toutes les constantes déclarées dans le code, de la forme
-   `export const X_KEY = "state:…"`.
-3. Toutes les clefs écrites en clair dans un fichier de l'application, sans
-   passer par une constante. Ce sont les plus dangereuses : elles n'ont pas de
-   propriétaire déclaré, et un renommage les oublie.
+   les clefs à sauvegarder. C'est la liste qu'un retour en arrière emporte.
+2. Toutes les constantes déclarées, de la forme `export const X_KEY = "…:…"`,
+   fonctions fabricantes de clefs comprises.
+3. Toutes les clefs écrites en clair dans un fichier de l'application, quelle
+   que soit leur famille, y compris celles qui n'ont aucune constante.
+4. Ce que la base de production contient vraiment, lu en lecture seule.
 
-Les fixtures de test et les clefs qui n'existent que dans les outils sont
-écartées pour ne pas gonfler la liste avec ce qui n'est pas de l'application.
+## 2. Les sept familles du magasin, et ce qu'elles pèsent
 
-Résultat : quatre-vingt-dix clefs réelles, vingt-quatre processus, et aucune
-clef hors de l'inventaire de sauvegarde.
+Ce qui atteint réellement le magasin, mesuré sur le code puis compté dans la
+base de production.
 
-## 2. Ce que la forme actuelle provoque
+| Famille | Forme de la clef | Une ligne contient | Lignes en production |
+|---|---|---|---|
+| `state:` | une clef par domaine | TOUT un domaine | 12 |
+| `plan:` | `plan:week:<semaine>` et `plan:index` | une semaine entière | 18 |
+| `app:` | `app:ui`, `app:stammdaten`, `app:demoglobal` | les réglages, les données de base | 2 |
+| `backup:` | une par sauvegarde nommée | une sauvegarde entière | 1 |
+| `chat:` | `chat:konv:<conversation>` | une conversation | 0 |
+| `file:` | `file:<identifiant>` | un fichier | 0 |
+| `foto:` | `foto:<identifiant>` | une photo | 0 |
 
-Tout cela vit dans UNE table, `app_state`, où une clef est une LIGNE. Chaque
+Ce tableau change le diagnostic, et c'est pourquoi la revérification valait la
+peine. Quatre familles sont DÉJÀ granulaires : une conversation, un fichier,
+une photo et une sauvegarde ont chacun leur ligne. Elles ne produisent pas de
+collision entre gestes sans rapport.
+
+Deux familles la produisent, et ce sont elles que l'ordre vise.
+
+`state:` d'abord : quatre-vingt-dix clefs possibles, une par domaine, et une
+ligne contient tout le domaine. Tout le carburant, tout le matériel, tout le
+Fuhrpark tiennent chacun dans une seule valeur. Une demande de carburant et le
+justificatif d'un autre homme se disputent donc la même ligne.
+
+`plan:` ensuite, et c'est le point le plus chaud de la maison : une ligne par
+SEMAINE. Or c'est précisément là que plusieurs personnes travaillent en même
+temps, sur le même Wochenplan. Dix-huit semaines vivent en production.
+
+## 3. Ce que la forme actuelle provoque
+
+Toutes ces familles vivent dans UNE table, `app_state`, où une clef est une LIGNE. Chaque
 écriture compare la version de la ligne avant d'écrire. Deux personnes qui
 touchent le même domaine se heurtent donc, même si leurs gestes n'ont aucun
 rapport : une demande de carburant et le justificatif d'un autre homme sont
@@ -41,7 +81,7 @@ Cinq processus savent déjà vivre en tables, derrière le drapeau `v2:read_from
 le Fuhrpark, le Kraftstoff, la Verwaltung, les Notifications et la Planung.
 Soixante-cinq tables existent déjà dans les migrations. Le chemin est ouvert.
 
-## 3. Les vingt clefs sans propriétaire
+## 4. Les vingt clefs sans propriétaire
 
 Vingt clefs sont écrites en clair, sans constante, et dix-huit appartiennent au
 monolithe `App.jsx` : la clôture, la présence, le tableau d'affichage et son
@@ -52,7 +92,7 @@ quittances de vêtements et le WhatsApp. Deux autres vivent dans les
 bibliothèques. Ce sont elles qu'un déplacement oublie en premier, et elles
 doivent recevoir une constante avant toute migration.
 
-## 4. L'attribution, processus par processus
+## 5. L'attribution des clefs `state:`, processus par processus
 
 Les processus déjà en tables figurent en tête, puis ceux qui vivent encore dans
 une ligne partagée. La colonne « Table proposée » est un nom, pas un schéma :
@@ -151,7 +191,7 @@ le schéma se décide domaine par domaine, avec la règle du chapitre 5.
 | notation | `state:notation` | ligne partagée | `notation` | non |
 | antraege | `state:sonstige_antraege` | ligne partagée | `sonstige_antraege` | oui |
 
-## 5. La règle qui décide du résultat
+## 6. La règle qui décide du résultat
 
 Donner un nom de table à chaque clef ne suffit pas. Si la table reçoit une
 ligne unique contenant tout le domaine, la collision est simplement déménagée.
@@ -165,10 +205,15 @@ pas : une table par objet, une clef étrangère vers le chantier ou le salarié,
 le drapeau qui permet de revenir en arrière tant que la preuve d'écran n'est pas
 faite.
 
-## 6. L'ordre des travaux que je recommande
+## 7. L'ordre des travaux que je recommande
 
 D'abord les vingt clefs sans propriétaire, qui reçoivent une constante et un
 dépôt. Sans cela, chaque étape suivante risque d'en oublier une.
+
+Ensuite le PLAN, avant tout le reste, parce qu'une ligne y porte une semaine
+entière et que c'est là que plusieurs personnes écrivent en même temps. Une
+table dont la ligne est une Schicht, et non une semaine, supprime la collision
+la plus fréquente de la maison. Aucune clef `state:` ne vient avant celle-là.
 
 Ensuite les processus entiers, du plus exposé aux collisions au moins exposé.
 Le Material et la Durchführung viennent en tête, parce que plusieurs personnes
@@ -181,7 +226,7 @@ autour d'elles sont déjà en tables.
 Chaque domaine se prouve à l'écran avant le suivant. Une migration non vérifiée
 en base ne compte pas, et un correctif non déployé n'existe pas.
 
-## 7. Ce qui bloque aujourd'hui, et qu'il faut lever d'abord
+## 8. Ce qui bloque aujourd'hui, et qu'il faut lever d'abord
 
 La garde des migrations, lancée en lecture seule sur la base de production, est
 rouge. Deux migrations du dépôt n'ont jamais été appliquées, et l'empreinte des
