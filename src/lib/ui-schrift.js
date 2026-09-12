@@ -150,7 +150,7 @@ export function schriftAnwenden(wurzel, u) {
 //  contiendrait encore est IGNORÉ au profit du réglage local — sans quoi
 //  d'anciennes valeurs déjà écrites continueraient de s'imposer.
 //
-//  LA LANGUE A SUIVI, UN JOUR PLUS TARD. Elle était d'abord restée dans
+//  Wortlaut n°208 — LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Elle était d'abord restée dans
 //  `app:ui` : même fuite, mais elle sort aussi dans des libellés que d'autres
 //  bancs surveillent, et je ne voulais pas la déplacer sans décision. Wilfrid
 //  a tranché le 12.09.2026 : « la langue se change aussi localement. » Elle

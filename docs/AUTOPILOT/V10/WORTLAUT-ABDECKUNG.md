@@ -2,13 +2,13 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-12 08:05.
+Compile le 2026-09-12 09:28.
 
 ## Le compte
 
-197 entrees marquees dans le Wortlaut, dont 5 aux numeros
+198 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 186 portent au moins une preuve (citation au code
+autres, 187 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 6 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
@@ -232,3 +232,4 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | — | 1 | — |
 | 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | — | 1 | — |
 | 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | — | 1 | — |
+| 208 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 | — | 1 | — |
