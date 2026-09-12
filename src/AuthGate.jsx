@@ -79,7 +79,14 @@ const CSS = `
 /* 100svh = plus petite hauteur visible (barre d'URL affichée) : plein écran mobile
    SANS débordement/scroll. 100vh en repli pour les vieux navigateurs. */
 .jg-root{min-height:100vh;min-height:100svh}
-.jg-wrap{min-height:100vh;min-height:100svh}
+/* 13.09.2026 — LE REMBOURRAGE S AJOUTAIT A LA HAUTEUR AU LIEU D Y TENIR.
+   "min-height:100svh" sans "box-sizing:border-box" : la hauteur minimale vaut
+   100svh POUR LE CONTENU, et le rembourrage vertical s ajoute par-dessus. La
+   page debordait donc TOUJOURS d exactement ce rembourrage — et augmenter la
+   marge du bas pour degager la mention legale aggravait le debordement au lieu
+   de le reduire (mesure : 72 px a 800 px de fenetre). La regle mobile portait
+   deja le remede, plus bas ; la regle de base l ignorait. */
+.jg-wrap{box-sizing:border-box;min-height:100vh;min-height:100svh}
 /* Vidéo de fond : couvre tout l'écran (desktop + mobile), sans son, en boucle. */
 .jg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 /* Onglets Disposition / Mitarbeiter (choix cosmetique — les droits viennent du compte) */
