@@ -130,11 +130,69 @@ export function vergleicheListen(depot, basis) {
   };
 }
 
+// ============================================================
+//  12.09.2026 — LE REGISTRE DE MIGRATIONS N'EST PAS UNE PREUVE.
+//
+//  MESURÉ : la garde disait « 2 migrations du depot JAMAIS appliquees en
+//  base », et l'une des deux — 20260911100000, le Prüfungsschein par fonction
+//  — était en place EN PRODUCTION : ses cinq fonctions y répondent. La garde
+//  ne lisait que `supabase_migrations.schema_migrations`, or l'outil de la
+//  maison (`scripts/v10/tmp/_migration-anwenden.mjs`) exécute le SQL par la
+//  porte d'API SANS rien inscrire dans ce registre. Toute migration posée par
+//  lui y est invisible.
+//
+//  UN FAUX ROUGE COÛTE AUSSI CHER QU'UN FAUX VERT : il pousse à re-poser une
+//  migration déjà là, ou à douter d'une garde qui a raison le jour suivant.
+//
+//  CE QUE LA GARDE FAIT MAINTENANT : pour chaque migration absente du
+//  registre, elle lit le FICHIER, en extrait les objets qu'il pose (fonctions,
+//  tables, colonnes, RLS), et demande à la base s'ils existent. Trois états au
+//  lieu d'un : POSÉE HORS REGISTRE, JAMAIS POSÉE, PARTIELLE. Seules les deux
+//  dernières sont un manque ; la première est une dette de registre, qui se
+//  dit sans faire peur.
+// ============================================================
+/** Ce qu'un fichier de migration POSE, lu dans son texte. */
+export function wirkungenAusSql(text) {
+  const t = String(text || "").replace(new RegExp("--[^\n]*", "g"), " ");
+  const uniq = (l) => [...new Set(l.filter(Boolean))];
+  const prendre = (re, i = 1) => [...t.matchAll(re)].map((m) => (m[i] || "").replace(/^public\./i, "").replace(/"/g, "").toLowerCase());
+  return {
+    funktionen: uniq(prendre(/create\s+(?:or\s+replace\s+)?function\s+([\w."]+)\s*\(/gi)),
+    tabellen: uniq(prendre(/create\s+table\s+(?:if\s+not\s+exists\s+)?([\w."]+)/gi)),
+    rls: uniq(prendre(/alter\s+table\s+([\w."]+)\s+enable\s+row\s+level\s+security/gi)),
+  };
+}
+
+/** L'état RÉEL d'une migration absente du registre, jugé par ses objets. */
+export function wirkungStand(wirkungen, base) {
+  const attendus = [];
+  for (const f of wirkungen.funktionen) attendus.push({ art: "fonction", nom: f, da: base.funktionen.has(f) });
+  for (const tb of wirkungen.tabellen) attendus.push({ art: "table", nom: tb, da: base.tabellen.has(tb) });
+  for (const tb of wirkungen.rls) attendus.push({ art: "rls", nom: tb, da: base.rlsAn.has(tb) });
+  if (!attendus.length) return { stand: "UNBEKANNT", attendus, grund: "le fichier ne pose ni fonction, ni table, ni RLS : son effet ne se lit pas ainsi" };
+  const da = attendus.filter((x) => x.da).length;
+  if (da === attendus.length) return { stand: "AUSSERHALB_REGISTER", attendus, grund: `ses ${da} objet(s) sont en base : posée hors registre` };
+  if (da === 0) return { stand: "NIE_GESETZT", attendus, grund: `aucun de ses ${attendus.length} objet(s) n'est en base` };
+  return { stand: "TEILWEISE", attendus, grund: `${da} objet(s) sur ${attendus.length} en base : application PARTIELLE, à examiner` };
+}
+
 /** Le verdict de la garde : rien / évolution légitime / dérive. */
-export function wacheVerdikt({ referenz, listen, abdruck, depotListe }) {
+export function wacheVerdikt({ referenz, listen, abdruck, depotListe, staende = null }) {
   const gruende = [];
-  if (listen.fehltInBasis.length)
-    gruende.push(`${listen.fehltInBasis.length} migration(s) du depot JAMAIS appliquee(s) en base : ${listen.fehltInBasis.join(", ")}`);
+  if (listen.fehltInBasis.length) {
+    // 12.09.2026 : « absente du registre » n'est pas « absente de la base ».
+    // Quand l'effet a ete mesure, il tranche ; sinon on garde l'ancien mot,
+    // mais on dit qu'il porte sur le REGISTRE et non sur le schema.
+    const par = (art) => (staende ? listen.fehltInBasis.filter((v) => (staende[v] || {}).stand === art) : []);
+    const jamais = staende ? par("NIE_GESETZT") : listen.fehltInBasis;
+    const partielles = par("TEILWEISE");
+    const horsRegistre = par("AUSSERHALB_REGISTER");
+    const inconnues = par("UNBEKANNT");
+    if (jamais.length) gruende.push(`${jamais.length} migration(s) du depot JAMAIS posee(s) en base (mesure par leurs objets) : ${jamais.join(", ")}`);
+    if (partielles.length) gruende.push(`${partielles.length} migration(s) PARTIELLEMENT posee(s) : ${partielles.join(", ")}`);
+    if (inconnues.length) gruende.push(`${inconnues.length} migration(s) absente(s) du registre dont l'effet ne se lit pas (ni fonction, ni table, ni RLS) : ${inconnues.join(", ")}`);
+    if (horsRegistre.length) gruende.push(`DETTE DE REGISTRE (pas un manque) : ${horsRegistre.length} migration(s) POSEE(S) HORS REGISTRE, leurs objets repondent en base : ${horsRegistre.join(", ")}`);
+  }
   if (listen.fremdInBasis.length)
     gruende.push(`${listen.fremdInBasis.length} migration(s) en base INCONNUE(S) du depot : ${listen.fremdInBasis.join(", ")}`);
   if (!referenz) return { verdikt: "REFERENZ_NEU", gruende };
@@ -285,6 +343,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const stoff = JSON.stringify({ grants, rls, policies, funktionen });
   const abdruck = createHash("sha256").update(stoff).digest("hex");
   const listen = vergleicheListen(depotListe, basisListe);
+  // 12.09.2026 — L'EFFET, POUR CHAQUE MIGRATION ABSENTE DU REGISTRE.
+  const base = {
+    funktionen: new Set((funktionen || []).map((r) => String(r.proname).toLowerCase())),
+    tabellen: new Set((rls || []).map((r) => String(r.relname).toLowerCase())),
+    rlsAn: new Set((rls || []).filter((r) => r.relrowsecurity).map((r) => String(r.relname).toLowerCase())),
+  };
+  const staende = {};
+  for (const v of listen.fehltInBasis) {
+    const datei = dateien.find((f) => f.startsWith(v));
+    if (!datei) { staende[v] = { stand: "UNBEKANNT", grund: "aucun fichier du depot ne porte ce numero" }; continue; }
+    try {
+      staende[v] = wirkungStand(wirkungenAusSql(readFileSync(join(repo, "supabase", "migrations", datei), "utf8")), base);
+    } catch (e) {
+      staende[v] = { stand: "UNBEKANNT", grund: `fichier illisible : ${String(e.message).slice(0, 80)}` };
+    }
+  }
   // 03.09.2026 — un JSON.parse à nu sur la référence : un fichier tronqué par
   // une écriture coupée abattait la garde sur une pile. Une référence
   // impossible à relire est une référence ILLISIBLE (le verdict sait la
@@ -294,7 +368,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     try { referenz = JSON.parse(readFileSync(REFERENZ_DATEI, "utf8")); }
     catch (e) { console.log(`GARDE MIGRATIONS: reference illisible sur le disque — ${e.message}`); referenz = {}; }
   }
-  const v = wacheVerdikt({ referenz, listen, abdruck, depotListe });
+  const v = wacheVerdikt({ referenz, listen, abdruck, depotListe, staende });
 
   // Les motifs nés APRÈS le verdict (nom de fichier hors convention, rapport
   // non écrit) rougissent le tour, mais ne doivent PAS transformer une
