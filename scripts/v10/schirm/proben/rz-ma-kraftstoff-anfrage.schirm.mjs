@@ -115,7 +115,14 @@ export const probe = {
   joue: async (page, o) => {
     const v = await verbunden(page, o);
     o.ok(v.ok, `session Mitarbeiter connectée à l'écran${v.ok ? "" : " — " + v.grund}`);
-    if (!v.ok) return;
+    // 12.09.2026 — SORTIE MUETTE : le geste `2026-09-28|einsatzleiter|14` est
+    // resté SANS VERDICT parce que la recette sortait ici sans rien inscrire.
+    // Le motif est pourtant lu juste au-dessus.
+    if (!v.ok) {
+      for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null,
+        `session Mitarbeiter non atteinte : ${v.grund || "la porte d'entrée n'a pas rendu la main"}`);
+      return;
+    }
 
     for (const g of gestenLesen()) {
       const { nr, maId, baustelle, betrag, fall } = g.params || {};

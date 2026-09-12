@@ -53,7 +53,15 @@ export const probe = {
   braucht: "sitzung",
   origine: "VT2609 · famille mat-ausgabe (Drehbuch, profil material) — Ausgabe d'un article de l'inventaire à un Mitarbeiter pour une Baustelle",
   joue: async (page, o) => {
-    if (!(await anfang(page, o))) return;
+    // 12.09.2026 — SORTIR MUET LAISSAIT LE GESTE « SANS VERDICT ». Le joueur
+    // de campagne l'inscrivait alors « OHNE, la recette n'a pas rendu de
+    // verdict », ce qui est vrai mais ne dit pas POURQUOI. Le motif est
+    // pourtant connu ici : la porte d'entree n'a pas rendu la main.
+    if (!(await anfang(page, o))) {
+      for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null,
+        "session non atteinte : la porte d'entree n'a pas rendu la main");
+      return;
+    }
     const gestes = gestenLesen();
     const nav = await naviZu(page, o, "PLANUNG", "Material-QR");
     o.ok(nav.ok, `écran Material-QR atteint${nav.ok ? "" : " — " + nav.grund}`);

@@ -85,11 +85,25 @@ export const probe = {
   braucht: "sitzung",
   origine: "VT2609 · famille ks-freigabe (Drehbuch, profil kraftstoff) — LeitstandAnfragen.jsx",
   joue: async (page, o) => {
-    if (!(await connecte(page, o))) return;
+    // 12.09.2026 — DEUX SORTIES MUETTES. Les gestes `2026-09-24|kraftstoff|2`
+    // et `|3` sont restés SANS VERDICT tout au long de la campagne : la
+    // recette sortait ici sans rien inscrire, et le joueur ne pouvait dire que
+    // « la recette n'a pas rendu de verdict », sans le motif. Or le motif est
+    // connu des deux côtés. Une sortie muette est pire qu'un rouge : elle ne
+    // se compte nulle part et ne se corrige donc jamais.
+    if (!(await connecte(page, o))) {
+      for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null,
+        "session non atteinte : la porte d'entrée n'a pas rendu la main");
+      return;
+    }
     let surEcran = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok
       || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
     o.ok(surEcran, "écran Kraftstoff (Leitstand) atteint");
-    if (!surEcran) return;
+    if (!surEcran) {
+      for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null,
+        "écran Kraftstoff (Leitstand) hors d'atteinte, ni par PLANUNG ni par KRAFTSTOFF");
+      return;
+    }
     await warten(1500);
 
     for (const g of gestenLesen()) {

@@ -59,7 +59,13 @@ export async function anfang(page, o) {
   const profil = await page.evaluate(() => ({
     nav: !!document.querySelector(".side-nav"),
     protokoll: [...document.querySelectorAll(".side-grp-h")].some((b) => /PROTOKOLL/.test((b.innerText || "").trim())),
-    bascule: /Profil wechseln/.test(document.body.innerText || ""),
+    // 12.09.2026 — CETTE DETECTION VISAIT UN MOT ALLEMAND, et la langue est
+    // devenue propre a chaque POSTE le meme jour (Wortlaut n°208 : « la langue
+    // se change aussi localement », `josan:anzeige`). Un profil Chrome laisse
+    // en francais par une mesure precedente aurait lu « Changer de profil », la
+    // bascule serait passee pour absente, et la recette aurait cru tenir un
+    // compte a profil unique. On vise la CLASSE, qu'aucune langue ne traduit.
+    bascule: !!document.querySelector(".side-wechsel"),
   }));
   if (profil.nav && !profil.protokoll && !profil.bascule) {
     o.mesure("profil_einzig", true);

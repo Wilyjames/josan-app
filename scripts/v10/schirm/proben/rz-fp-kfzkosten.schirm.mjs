@@ -140,7 +140,15 @@ export const probe = {
   braucht: "sitzung",
   origine: "VT2609 · famille fp-kfzkosten (Drehbuch, profil fuhrpark) — écran Kfz-Kosten (FuhrparkBereich.jsx#KfzKostenTab)",
   joue: async (page, o) => {
-    if (!(await anfang(page, o))) return;
+    // 12.09.2026 — SORTIR MUET LAISSAIT LE GESTE « SANS VERDICT ». Le joueur
+    // de campagne l'inscrivait alors « OHNE, la recette n'a pas rendu de
+    // verdict », ce qui est vrai mais ne dit pas POURQUOI. Le motif est
+    // pourtant connu ici : la porte d'entree n'a pas rendu la main.
+    if (!(await anfang(page, o))) {
+      for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null,
+        "session non atteinte : la porte d'entree n'a pas rendu la main");
+      return;
+    }
     const nav = await naviZu(page, o, "FUHRPARK", "Kfz-Kosten");
     o.ok(nav.ok, `écran « Kfz-Kosten » atteint${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
     if (!nav.ok) {

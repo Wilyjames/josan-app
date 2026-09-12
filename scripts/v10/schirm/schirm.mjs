@@ -1063,6 +1063,45 @@ try {
       ligne.verdict = "ROUGE";
       ligne.assertions.push({ ok: false, phrase: `exception: ${String(e).slice(0, 200)}` });
     } finally {
+      // ============================================================
+      //  12.09.2026 — AUCUN GESTE NE SORT PLUS MUET.
+      //
+      //  MESURE : sur les 769 gestes de la campagne VT2609, quatre sont
+      //  restes SANS VERDICT. Le joueur (kampagne/spielen.mjs) les inscrivait
+      //  « OHNE — la recette n'a pas rendu de verdict », ce qui est vrai mais
+      //  ne dit pas POURQUOI, donc ne se corrige pas. La cause etait toujours
+      //  la meme : une recette qui sort tot (`if (!x.ok) return;`) sans passer
+      //  par `gesteErgebnis`. Vingt-sept recettes de campagne portaient encore
+      //  au moins une de ces sorties.
+      //
+      //  PLUTOT QUE DE REECRIRE VINGT-SEPT BRANCHES, le balayage se fait ici,
+      //  une fois, pour toutes les recettes presentes et a venir : tout geste
+      //  recu qui n'a pas son `geste:<id>` est inscrit BLOCKED, et son motif
+      //  est la DERNIERE assertion rouge de la recette — c'est-a-dire ce que
+      //  la recette a effectivement constate avant d'abandonner. Un trou
+      //  silencieux devient un fait nomme, et un fait nomme se repare.
+      //
+      //  Le balayage ne peut pas casser une volee : il est enferme dans son
+      //  propre try, et il n'ecrit jamais par-dessus un verdict existant.
+      // ============================================================
+      try {
+        const brut = (process.env.JOSAN_V10_GESTEN || "").trim();
+        const gestes = brut ? JSON.parse(brut) : [];
+        if (Array.isArray(gestes) && gestes.length) {
+          const derniereRouge = [...ligne.assertions].reverse().find((x) => x && x.ok === false);
+          const motif = (derniereRouge && derniereRouge.phrase)
+            ? `la recette s'est arretee avant de juger ce geste — dernier constat : ${String(derniereRouge.phrase).slice(0, 160)}`
+            : "la recette s'est terminee sans juger ce geste, et sans constat rouge a citer";
+          for (const g of gestes) {
+            if (!g || !g.id) continue;
+            const cle = `geste:${g.id}`;
+            if (Object.prototype.hasOwnProperty.call(ligne.mesures, cle)) continue;
+            ligne.mesures[cle] = { statut: "BLOCKED", lu: null, grund: motif };
+            ligne.assertions.push({ ok: false, phrase: `${g.id} · ${String(g.text || "").slice(0, 70)} : BLOCKED — ${motif}` });
+            ligne.verdict = "ROUGE";
+          }
+        }
+      } catch { /* un balayage ne fait jamais tomber une volee */ }
       // 03.09 — LE SOL SE REND TOUJOURS. La fermeture vivait APRES le catch :
       // il suffisait qu'elle-meme jette (une page deja detachee, un contexte
       // ferme par l'app) pour que la boucle meure en emportant les sondes
