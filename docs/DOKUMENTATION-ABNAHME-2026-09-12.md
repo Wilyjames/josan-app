@@ -43,3 +43,52 @@
 5. Écran, staging, sous chefin, teamleiter, master : la réception (197 bis), trois captures.
 6. Production : le même build, une lecture d'un livre vide ou d'un jour réel, aucune écriture de test.
 7. Rapport : chaque ligne verte ou rouge avec sa preuve, puis les rouges au registre.
+
+## 3. Ce qui a été mesuré le 12.09.2026 (premier passage)
+
+Build dzKAEamK, servi par le staging et par la production, commit 90e3213e.
+Recettes écrites pour la clause : `rz-dok-senden-drei` (l'envoi du Lohnbuch de
+septembre aux trois destinataires, sous le profil Lohnbuchhaltung) et
+`rz-dok-empfang` (la réception, sous chacun des trois profils). Rapports dans
+`docs/AUTOPILOT/V10/RZ-DOK-SENDEN-DREI.json` et
+`RZ-DOK-EMPFANG-{chefin,teamleiter,master}.json`, captures dans
+`docs/AUTOPILOT/V10/DOK-EMPFANG/`.
+
+| Mesure | Résultat |
+|---|---|
+| Envoi aux trois destinataires (profil Lohnbuchhaltung) | 34 assertions sur 35 |
+| Réception Geschäftsführung | 19 sur 19 |
+| Réception Administrator | 19 sur 19 |
+| Réception Teamleiter | 18 sur 19 |
+
+Vert et prouvé : la Woche est offerte comme période ; le nom du fichier annoncé
+à l'écran est celui qui part ; la documentation se lit avant de partir ; aucune
+colonne « Weitere Angaben » ; les indicateurs sont ceux du métier et non des
+comptes de journal ; le Stand est dit ; la chronique va homme par homme ; les
+trois toasts d'envoi ; chez chaque destinataire la cloche, la pièce jointe sous
+son nom, l'aperçu, le PDF téléchargé et relu. Le Teamleiter reçoit bien une
+pièce sans aucun montant, dix-sept pages au lieu de vingt, et elle le dit.
+La Geschäftsführung et l'Administrator reçoivent la pièce entière, numérotée
+DOK-2026-LO-0001, cent soixante-dix-sept montants.
+
+Deux défauts, transmis à la fenêtre qui réalise avant d'être inscrits ici.
+
+**La fenêtre d'aperçu ouverte depuis la cloche tombe hors de l'écran.** Dans
+une fenêtre de 1280 sur 900, la boîte mesure 1008 sur 820 et son sommet vaut
+moins 376 ; son en-tête et son bouton de téléchargement sont entièrement
+au-dessus du bord. Le destinataire ne peut ni lire le nom, ni télécharger, ni
+fermer. Cause mesurée : l'aperçu est rendu dans le panneau de la cloche, sous
+un en-tête qui porte un backdrop-filter ; cet ancêtre devient le bloc contenant
+du position fixed, le fond ne fait plus que la hauteur de la barre, et centrer
+une boîte de 820 dans 68 donne exactement moins 376. Remède proposé : rendre
+l'aperçu par un portail sur le corps du document.
+
+**La pièce reçue par le Teamleiter ne portait pas son numéro.** Le PDF était
+dessiné avant que la fassung sans montants soit archivée. Corrigé par la
+fenêtre qui réalise (commit 77948d48, l'archive redessine elle-même la pièce
+numérotée et rend ces octets), pas encore déployé au moment de ce passage.
+
+Leçon d'instrument, inscrite en mémoire : un clic automatique atteint un bouton
+hors écran, donc une recette peut être verte pendant qu'une porte est
+inatteignable à la main. Toute porte qu'un humain doit atteindre se mesure
+désormais par son rectangle face à la fenêtre.
