@@ -5034,3 +5034,42 @@ ouvertes, après ré-explication.)
    le nom. Voir aussi le n°214 sur le préfixe de démonstration : deux fois le
    même jour, ce qui garde la donnée ne regardait pas le bon endroit.]
 
+[→ (217) LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX
+   DÉCISIONS DE WILFRID DU 12.09.2026.
+   AVERTISSEMENT SUR LA FORME. Ces deux décisions ne sont pas une dictée. La
+   question a été posée par écrit, avec deux réponses possibles et leurs
+   conséquences, et Wilfrid a choisi. Les mots ci-dessous sont donc les miens ;
+   seul le CHOIX est de lui. C'est la seule entrée de ce registre dans ce cas,
+   et elle le dit pour qu'on ne la cite jamais comme une parole.
+   POURQUOI IL A FALLU DEMANDER. Le catalogue des tables classe chacune : ce
+   qui se paramètre reste, ce qui se saisit part. Quatre tables se défendaient
+   des deux côtés, et il fallait trancher AVANT d'écrire le vidage — une fois
+   ce vidage posé, un clic aurait tranché à sa place, et un effacement ne se
+   discute plus après coup.
+   ① LA GRILLE DES FORFAITS DE COÛTS RESTE. Les montants qu'on pose une fois
+   pour toutes, tant par mois et par salarié pour l'équipement, tant par an
+   pour une formation, tant par journée de véhicule. Ils ne disparaissaient
+   jusqu'ici que par accident de rangement : ils partagent un tiroir avec les
+   factures et les dépenses, qui, elles, partent. Ce qui a emporté la décision
+   n'est pas le temps de ressaisie, qui est court, c'est que ces montants ne se
+   relisent NULLE PART ailleurs dans l'application et que leur perte est
+   SILENCIEUSE — une grille vide se calcule très bien et rend zéro, donc la
+   rentabilité par chantier devient fausse sans que rien n'avertisse.
+   ② LE CARNET À SOUCHES DES DOCUMENTATIONS RESTE. C'est la seule des quatre
+   décisions dont les conséquences sortent des murs de la maison : un compteur
+   remis à zéro redistribue un numéro déjà parti sur du papier, et une
+   documentation remise à un client, à un assureur ou à une administration se
+   retrouve avec un second exemplaire portant le même numéro. Cela ne se
+   rattrape pas une fois la pièce sortie. Le conserver ne coûte rien : la ligne
+   ne porte ni nom, ni euro, ni chantier.
+   ③ CE QUI PART, ET QUE PERSONNE N'A CONTESTÉ : les dépenses, parce qu'une
+   dépense est un fait daté et non un réglage ; les chantiers, parce qu'un
+   chantier n'est pas paramétré mais naît du plan de la semaine, et qu'un
+   chantier dont le plan a disparu n'est plus un chantier mais un nom orphelin
+   auquel trente-trois tables continuent de se référer.
+   LA RÈGLE DE MÉTHODE QUI EN SORT, et qui vaut pour toute décision de ce
+   genre : les DEUX ÉTAGES doivent dire la même phrase. Reclasser une table
+   sans changer la doctrine du magasin aurait fabriqué la divergence suivante —
+   la grille aurait disparu de l'écran pendant que la table, elle, l'aurait
+   gardée. Les deux ont donc été changés dans le même geste.]
+
