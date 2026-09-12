@@ -79,6 +79,15 @@ _staging-prod-mirror-*.zip
 .codex_*/
 output/
 *.traineddata
+# 12.09.2026, audit de securite : EXCEPTION pour le dictionnaire allemand.
+# Depuis que le moteur OCR est servi par notre domaine (scripts/ocr-assets.mjs),
+# le build a BESOIN de ce fichier : sans lui il s interrompt, et c est voulu, un
+# OCR muet etant pire que pas d OCR. Or il etait ignore, donc absent de tout
+# arbre neuf : le premier build dans l arbre de deploiement a echoue pour cette
+# raison exacte. Deux mega-octets verses une fois valent mieux qu un build qui
+# depend de ce qui traine sur une machine. `eng.traineddata` (5 Mo) reste ignore,
+# l application ne lit que l allemand.
+!deu.traineddata
 
 # 10.09.2026 : les documents personnels poses a la racine (courriers, prises de position) ne vont pas au depot.
 /*.docx
