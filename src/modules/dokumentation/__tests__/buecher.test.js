@@ -71,7 +71,10 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(buch.objekte.map((o) => o.titel)).toEqual(["Kaiserslautern Hbf"]);
     const tab = buch.objekte[0].bloecke.find((b) => b.typ === "tabelle");
     expect(tab.kopf).toEqual(["Uhrzeit", "Funktion", "Mitarbeiter", "Fahrzeug", "Plan", "Zusage", "Durchführung", "Ist-Zeit", "LN", "RE", "Begleitend"]);
-    expect(tab.zeilen.length, "Teddy n'est que gemeldet : il n'entre pas (n°189)").toBe(1);
+    // 12.09.2026 : la case vide vaut « wie gemeldet » — Teddy entre, sous son
+    // propre nom ; seul le REMPLACÉ (Daniel, dont la Schicht porte Marek) ne
+    // paraît nulle part.
+    expect(tab.zeilen.length, "les deux Schichten du jour entrent").toBe(2);
     const z = tab.zeilen[0].join(" | ");
     expect(z).toContain("Marek Nowak");
     expect(z).toContain("bestätigt");
@@ -79,17 +82,18 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(z).toContain("nicht erfasst");        // Ist-Zeit : l'honnêteté du chiffre
     expect(z).toContain("fehlt");                // LN
     expect(z).toContain("Chat 3 Nachrichten (1 angepinnt)");
-    expect(maskieren).toEqual(["Daniel Hebinger", "Teddy Noumsi"]);
-    expect(ohneAbrechnung).toBe(1);
+    expect(tab.zeilen[1].join(" | "), "Teddy paraît sous son nom").toContain("Teddy Noumsi");
+    expect(maskieren, "le remplacé, et lui seul").toEqual(["Daniel Hebinger"]);
+    expect(ohneAbrechnung, "plus rien n'est écarté").toBe(0);
   });
 
   it("les Kennzahlen sont celles du métier, sans un euro (⑪), et disent l'écart", () => {
     const { buch } = bautagebuch(welt(), { spanne: TAG, jetzt: JETZT, schwellen: schwellen() });
     const k = Object.fromEntries(buch.kennzahlen.map((x) => [x.label, String(x.wert)]));
-    expect(k["Schichten geplant"]).toBe("1");
+    expect(k["Schichten geplant"], "les deux Schichten du jour").toBe("2");
     expect(k["Nicht durchgeführt"]).toBe("1");
-    expect(k["Stunden geplant"], "8 h moins la pause de la maison").toBe("7:30 h");
-    expect(k["Leistungsnachweise fehlen"]).toBe("1");
+    expect(k["Stunden geplant"], "deux fois 8 h moins la pause de la maison").toBe("15:00 h");
+    expect(k["Leistungsnachweise fehlen"]).toBe("2");
     const dok = buchZuDokument(buch, { abteilung: EL, spanne: TAG });
     expect(euroZellen(dok)).toEqual([]);
     expect(dok.bloecke.find((b) => b.typ === "kpis").kpis.map((x) => x.label)).not.toContain("Vorgänge im Verlauf");
@@ -100,7 +104,8 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     const regeln = buch.auffaelligkeiten.map((a) => a.regel);
     expect(regeln).toContain("Ausfall ohne Grund");
     expect(regeln).toContain("Leistungsnachweis fehlt");
-    expect(regeln).toContain("Schicht ohne „Abgerechnet als“");
+    expect(regeln, "plus de règle sur une case vide : vide vaut „wie gemeldet“").not.toContain("Schicht ohne „Abgerechnet als“");
+    expect(buch.hinweise.join(" "), "le remplacement, lui, est dit").toMatch(/anderen Namen abgerechnet/);
     const ln = buch.auffaelligkeiten.find((a) => a.regel === "Leistungsnachweis fehlt");
     expect(ln.text).toContain("14 Tage");
     // avec un seuil de 30 jours, plus de Leistungsnachweis à signaler
@@ -109,13 +114,13 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(buch.offen.map((o) => o.was)).toContain("Leistungsnachweis fehlt");
   });
 
-  it("le nom seulement gemeldet ne revient ni dans les Umplanungen ni dans le protocole ; l'acteur reste lisible", () => {
+  it("le nom du REMPLACÉ ne revient ni dans les Umplanungen ni dans le protocole ; l'acteur reste lisible", () => {
     const { buch } = bautagebuch(welt(), { spanne: TAG, jetzt: JETZT, schwellen: schwellen() });
     buch.verlauf = { eintraege: welt().verlauf, ausArchiv: 0 };
     const mit = buchZuDokument(buch, { abteilung: EL, spanne: TAG, optionen: { mitVerlauf: true } });
     const t = texte(mit);
-    expect(t).not.toContain("Daniel Hebinger");
-    expect(t).not.toContain("Teddy Noumsi");
+    expect(t, "le remplacé n'est nommé nulle part, pas même dans le journal").not.toContain("Daniel Hebinger");
+    expect(t, "celui dont la case est vide est facturé comme déclaré : il paraît").toContain("Teddy Noumsi");
     expect(t).toContain("Nina Kessler");
     expect(t).toContain(MASKE_TEXT);
     expect(t).toContain("Umplanung: ");

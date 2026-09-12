@@ -608,13 +608,17 @@ describe("⑪ chaque recette est de la forme du contrat (REZEPTE §4)", () => {
 describe("⑫ la colonne « Abgerechnet als », son geste et sa règle", () => {
   const EL = REZEPTE.einsatzleiter;
 
-  it("le tableau du document ne liste QUE les Schichten qui portent un « ab », et il jette le « gm »", () => {
-    expect(REGEL).toContain("const mit = alle.filter((e) => clean(e.ab));");
+  it("le nom cité vient de « ab », le déclaré quand la case est vide, et le « gm » est jeté", () => {
+    // 12.09.2026, sur reprise de Wilfrid : la case vide vaut « wie gemeldet »
+    // (c'est le mot que l'écran y écrit). Plus aucune Schicht n'est écartée ;
+    // seul le REMPLACÉ reste hors du document.
+    expect(REGEL, "le nom retenu : la case, sinon le déclaré").toContain("const nameVon = (e) => clean(e.ab) || clean(e.gm);");
+    expect(REGEL, "plus de filtre qui retranche").not.toContain("const mit = alle.filter((e) => clean(e.ab));");
     //  « Ce que l'ordre exclut ne voyage pas avec le document » : le gemeldet
     //  est retiré de la ligne AVANT la projection — c'est ce qui rend vraie
     //  l'assertion « le PDF ne nomme nulle part le remplacé ».
     expect(REGEL).toContain("delete rest.gm;");
-    expect(REGEL).toContain("name: clean(e.ab)");
+    expect(REGEL).toContain("name: nameVon(e)");
   });
 
   it("le paragraphe de la règle ne recopie jamais les noms qu'il écarte", () => {

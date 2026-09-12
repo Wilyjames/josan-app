@@ -140,11 +140,11 @@ describe("① Fachdaten — lues là où le module les range, bornées à la pé
 });
 
 describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als“", () => {
-  it("Marek (abgerechnet) paraît ; Teddy (seulement gemeldet) NON", async () => {
+  it("Marek (abgerechnet) paraît ; Teddy (case vide = wie gemeldet) aussi ; Daniel (remplacé) NON", async () => {
     const abs = await faktenFuer("einsatzleitung", SPANNE);
-    const noms = abs[0].objekte.map((o) => o.name);
-    expect(noms).toEqual(["Marek Nowak"]);
-    expect(JSON.stringify(abs[0].objekte)).not.toContain("Teddy Noumsi");
+    const noms = abs[0].objekte.map((o) => o.name).sort();
+    expect(noms).toEqual(["Marek Nowak", "Teddy Noumsi"]);
+    expect(JSON.stringify(abs[0].objekte), "le remplacé ne voyage pas").not.toContain("Daniel Hebinger");
   });
 
   it("le nom du „gemeldet“ remplacé n'apparaît nulle part dans le document", async () => {
@@ -156,10 +156,11 @@ describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als�
       .not.toContain("Daniel Hebinger");
   });
 
-  it("ce qui est écarté est DIT, avec son compte", async () => {
+  it("la règle est DITE, et le remplacement compté", async () => {
     const abs = await faktenFuer("einsatzleitung", SPANNE);
     expect(abs[0].hinweis).toContain("Abgerechnet als");
-    expect(abs[0].hinweis).toMatch(/nicht aufgeführt: 1/);
+    expect(abs[0].hinweis, "toutes les Schichten sont là").toMatch(/alle aufgeführt/);
+    expect(abs[0].hinweis, "et le remplacement est nommé").toMatch(/anderen Namen abgerechnet: 1/);
   });
 
   it("le jour voisin (jeudi) reste dehors — la période borne le plan aussi", async () => {
@@ -167,7 +168,7 @@ describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als�
     expect(JSON.stringify(abs[0].objekte)).not.toContain("Osman");
     // …et il entre bien quand on demande le mois.
     const mois = await faktenFuer("einsatzleitung", periodeSpanne({ art: "monat", datum: "2026-09" }));
-    expect(mois[0].objekte.map((o) => o.name).sort()).toEqual(["Marek Nowak", "Osman Yilmaz"]);
+    expect(mois[0].objekte.map((o) => o.name).sort()).toEqual(["Marek Nowak", "Osman Yilmaz", "Teddy Noumsi"]);
   });
 });
 

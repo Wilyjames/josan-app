@@ -170,11 +170,13 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   let alle = schichtenDerPeriode(welt, spanne);
   let maskieren = [];
   let ohneAbrechnung = 0;
+  let abweichend = 0;
   if (strengAbgerechnet) {
     const r = einsatzZeilen(alle);
     alle = r.zeilen;
     maskieren = r.nurGemeldet;
     ohneAbrechnung = r.ohneAbrechnung;
+    abweichend = r.abweichend;
   }
   const m = (t) => (maskieren.length ? namenMaskieren(t, maskieren) : t);
   const gefiltert = alle.filter((e) => fokusPasst(fokus, e.baustelle, e.name, e.kunde, e.anr));
@@ -200,6 +202,19 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     b.tage.add(e.datum);
     b.weekTags.add(e.weekTag);
     b.blocks.add(`${e.weekTag}|${e.block}`);
+  }
+
+  // Les chantiers que les FAITS nomment, en plus de ceux que le plan nomme.
+  const ausFakten = new Set();
+  for (const x of mat) if (imZeitraum(x && x.ts, spanne) && clean(x.baustelle)) ausFakten.add(clean(x.baustelle));
+  for (const a of fuel) if (imZeitraum(a && (a.ts || a.createdAt), spanne) && a.schichtInfo && clean(a.schichtInfo.baustelle)) ausFakten.add(clean(a.schichtInfo.baustelle));
+  for (const f of fahrten) if (imZeitraum(f && f.datum, spanne) && clean(f.baustelle)) ausFakten.add(clean(f.baustelle));
+  for (const st of stellungnahmen) if (imZeitraum(st && (st.erstellt || st.ts || st.datum), spanne) && clean(st.baustelle)) ausFakten.add(clean(st.baustelle));
+  for (const name of ausFakten) {
+    if (!name || jeBaustelle.has(name)) continue;
+    if (!fokusPasst(fokus, name)) continue;
+    // Un chantier sans Schicht : il n'a ni jour ni bloc, mais ses faits sont là.
+    jeBaustelle.set(name, { titel: name, kunde: "", anr: "", schichten: [], tage: new Set(), weekTags: new Set(), blocks: new Set(), ohnePlan: true });
   }
 
   const zaehler = { geplant: 0, storniert: 0, durchgefuehrt: 0, nichtDurch: 0, offen: 0, stdSoll: 0, stdIst: 0, istErfasst: 0, istFaellig: 0,
@@ -275,6 +290,8 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     const tauschB = tausch.filter((t) => t && t.typ === "tausch" && imZeitraum(t.ts || t.createdAt, spanne)
       && b.schichten.some((e) => gleich(e.name, t.name) || (t.schichtRef && String(t.schichtRef).includes(e.weekTag))));
     const zaehlerB = { geplant: 0, durch: 0, nicht: 0, offen: 0, soll: 0, ist: 0, istN: 0, lnFehlt: 0, umpl: 0 };
+    if (b.ohnePlan)
+      bloecke.push(absatz("Für diese Baustelle ist im Zeitraum keine Schicht geplant; die folgenden Vorgänge sind trotzdem auf sie gebucht."));
 
     const tagZeile = (e) => {
       const chat = e.chat ? `Chat ${e.chat.anzahl} Nachrichten${e.chat.angepinnt ? " (" + e.chat.angepinnt + " angepinnt)" : ""}` : "";
@@ -370,7 +387,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     }
 
     // Les faits qui accompagnent le chantier, par chantier (jamais pour le client).
-    if (!kunde && !eigen && detail === false) {
+    if (!kunde && !eigen) {
       if (matB.length) bloecke.push(tabelle(buch, { titel: "Material auf dieser Baustelle", spalten: [["Datum", "ts", "datum"], ["Art", "typ"], ["Artikel", "artikelName"], ["Menge", "menge", "zahl"], ["An / von", "_wer"], ["Zustand", "zustand"]],
         objekte: matB.map((x) => ({ ...x, _wer: x.empfaenger || x.wer || "" })) }));
       if (fuelB.length) bloecke.push(tabelle(buch, { titel: "Kraftstoff-Vorgänge dieser Baustelle", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Status", "status"]],
@@ -452,12 +469,13 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     ...(kunde ? [] : [{ label: "Zusagen offen", wert: zaehler.zusageOffen }]),
   ];
   if (strengAbgerechnet) {
-    buch.hinweise.push("Regel dieser Abteilung (Anordnung vom 11.09.2026): es zählt ausschließlich der Mitarbeiter, "
-      + `der in der Spalte „Abgerechnet als“ steht. Erfasste Schichten im Zeitraum: ${zaehler.geplant + zaehler.storniert + ohneAbrechnung} — davon ohne Eintrag `
-      + `in „Abgerechnet als“ und daher nicht aufgeführt: ${ohneAbrechnung}.`);
-    if (ohneAbrechnung > 0 && !kunde)
-      auff.push(auffaelligkeit({ regel: "Schicht ohne „Abgerechnet als“", objekt: "Wochenplan", tag: spanne.von, seit: spanne.von,
-        text: `${ohneAbrechnung} Schicht(en) im Zeitraum tragen keinen Eintrag in „Abgerechnet als“ und fehlen deshalb in diesem Buch.` }));
+    buch.hinweise.push("Regel dieser Abteilung (Anordnung vom 11.09.2026): genannt wird der Mitarbeiter, der in der Spalte "
+      + "„Abgerechnet als“ steht; ist die Spalte leer, gilt der gemeldete Mitarbeiter — der Bildschirm schreibt dort „wie gemeldet“. "
+      + `Schichten im Zeitraum: ${zaehler.geplant + zaehler.storniert}, alle aufgeführt`
+      + (abweichend ? ` — davon unter einem anderen Namen abgerechnet: ${abweichend}.` : "."));
+    if (abweichend > 0 && !kunde)
+      buch.hinweise.push(`Bei ${abweichend} Schicht(en) wurde jemand anderes abgerechnet als gemeldet. Genannt ist, wie die Anordnung es verlangt, `
+        + "nur der abgerechnete Mitarbeiter; der ersetzte erscheint nirgends.");
   }
   if (!kunde && zaehler.istFaellig && zaehler.istErfasst < zaehler.istFaellig)
     offen.push({ was: "Ist-Zeit nicht erfasst", objekt: `${zaehler.istFaellig - zaehler.istErfasst} durchgeführte Schicht(en)`, seit: spanne.von, wer: "Mitarbeiter / Einsatzleitung" });

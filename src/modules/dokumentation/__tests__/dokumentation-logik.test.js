@@ -144,7 +144,25 @@ describe("② Rechte — chacun SON Abteilung, la direction toutes", () => {
 // ------------------------------------------------------------
 //  ③ EINSATZLEITUNG — « abgerechnet als » SEULEMENT
 // ------------------------------------------------------------
-describe("③ Einsatzleitung — nur „Abgerechnet als“", () => {
+// ------------------------------------------------------------
+//  12.09.2026 — LA RÈGLE RELUE, SUR REPRISE DE WILFRID.
+//
+//  L'ordre du 11.09 dit : « La documentation dans l'Abteilung Einsatzleitung
+//  ne doit prendre en compte que le Mitarbeiter qui est sur "abgerechnet
+//  als". » Ce banc tenait la lecture ÉTROITE : n'entraient que les Schichten
+//  dont la case portait un texte.
+//
+//  Mesuré sur la démo le 12.09 : le Bautagebuch rendait ZÉRO chantier, quand
+//  les vues voisines en montraient treize sur les mêmes données. Wilfrid a
+//  tranché : l'écran écrit « wie gemeldet » DANS cette case quand elle est
+//  vide — vide ne dit pas « pas facturé », vide dit « facturé comme déclaré ».
+//
+//  La règle tenue est donc : le nom cité est celui de la case quand elle
+//  porte un nom, celui du déclaré quand elle est vide ; AUCUNE Schicht n'est
+//  écartée ; et le REMPLACÉ n'est nommé nulle part — c'est cela, « ne prendre
+//  en compte que le Mitarbeiter qui est sur abgerechnet als ».
+// ------------------------------------------------------------
+describe("③ Einsatzleitung — le nom de „Abgerechnet als“, le déclaré quand la case est vide", () => {
   const EINS = [
     { id: "a", ab: "Marek Nowak", gm: "Daniel Hebinger", baustelle: "KL Hbf" },
     { id: "b", ab: "", gm: "Teddy Noumsi", baustelle: "KL Hbf" },
@@ -152,11 +170,16 @@ describe("③ Einsatzleitung — nur „Abgerechnet als“", () => {
     { id: "d", ab: "   ", gm: "Mesut Akbas", baustelle: "Mainz" },
   ];
 
-  it("seules les Schichten qui portent un „abgerechnet als“ entrent", () => {
+  it("toutes les Schichten entrent — une case vide vaut „wie gemeldet“", () => {
     const r = einsatzZeilen(EINS);
-    expect(r.zeilen.map((z) => z.id)).toEqual(["a", "c"]);
+    expect(r.zeilen.map((z) => z.id), "aucune Schicht n'est écartée").toEqual(["a", "b", "c", "d"]);
     expect(r.gesamt).toBe(4);
-    expect(r.ohneAbrechnung).toBe(2);
+    expect(r.ohneAbrechnung, "plus rien n'est retranché").toBe(0);
+    // Le nom retenu, cas par cas.
+    expect(r.zeilen.map((z) => z.name)).toEqual(["Marek Nowak", "Teddy Noumsi", "Osman Yilmaz", "Mesut Akbas"]);
+    // Un seul remplacement dans ce lot : Marek pour Daniel.
+    expect(r.abweichend).toBe(1);
+    expect(r.ersetzt).toEqual(["Daniel Hebinger"]);
   });
 
   it("le nom retenu est celui de „abgerechnet als“, JAMAIS celui de „gemeldet“", () => {
@@ -174,8 +197,15 @@ describe("③ Einsatzleitung — nur „Abgerechnet als“", () => {
     expect(JSON.stringify(dok)).toContain("Marek Nowak");
   });
 
-  it("ce qui est écarté est COMPTÉ — un filtre muet serait un mensonge", () => {
-    expect(einsatzZeilen(EINS).ohneAbrechnung).toBe(2);
+  it("le remplacement est COMPTÉ et le remplacé nommé nulle part", () => {
+    const r = einsatzZeilen(EINS);
+    expect(r.abweichend, "une Schicht facturée sous un autre nom").toBe(1);
+    expect(r.nurGemeldet, "le remplacé, qu'aucune cellule ne doit porter").toEqual(["Daniel Hebinger"]);
+    expect(JSON.stringify(r.zeilen), "son nom ne voyage pas avec le document").not.toContain("Daniel Hebinger");
+    // Celui qui est remplacé ici mais abgerechnet ailleurs dans la période
+    // reste lisible : il compte, c'est écrit.
+    const r2 = einsatzZeilen([...EINS, { id: "e", ab: "Daniel Hebinger", gm: "Daniel Hebinger", baustelle: "Mainz" }]);
+    expect(r2.nurGemeldet).toEqual([]);
     expect(einsatzZeilen([]).gesamt).toBe(0);
     expect(einsatzZeilen(null).zeilen).toEqual([]);
   });
@@ -342,10 +372,12 @@ describe("⑦ Einsatzleitung — le nom écarté ne revient pas par le Verlauf",
       { gm: "Teddy Noumsi", ab: "" },                 // seulement gemeldet
       { gm: "Osman Yilmaz", ab: "Osman Yilmaz" },     // gemeldet ET abgerechnet
     ]);
-    expect(r.zeilen.map((z) => z.name)).toEqual(["Marek Nowak", "Osman Yilmaz"]);
-    // Osman N'EST PAS masqué : il compte, puisqu'il est abgerechnet.
-    expect(r.nurGemeldet.sort()).toEqual(["Daniel Hebinger", "Teddy Noumsi"]);
-    expect(r.ohneAbrechnung).toBe(1);
+    // 12.09.2026 : la case vide vaut « wie gemeldet » — Teddy entre sous son
+    // nom. Seul le REMPLACÉ est écarté du document.
+    expect(r.zeilen.map((z) => z.name)).toEqual(["Marek Nowak", "Teddy Noumsi", "Osman Yilmaz"]);
+    expect(r.nurGemeldet, "le remplacé, et lui seul").toEqual(["Daniel Hebinger"]);
+    expect(r.ohneAbrechnung).toBe(0);
+    expect(r.abweichend, "une Schicht facturée sous un autre nom").toBe(1);
   });
 
   it("la ligne ne transporte plus `gm` : ce que l'ordre exclut ne voyage pas", () => {

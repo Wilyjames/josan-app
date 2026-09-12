@@ -124,10 +124,10 @@ const SAMMLER = {
     alle.sort((a, b) => String(a.datum).localeCompare(String(b.datum))
       || String(a.baustelle).localeCompare(String(b.baustelle)));
     const gefiltert = einsatzZeilen(alle);
-    const hinweis = "Regel dieser Abteilung (Anordnung vom 11.09.2026): "
-      + "es zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht. "
-      + `Erfasste Schichten im Zeitraum: ${gefiltert.gesamt} — davon ohne Eintrag `
-      + `in „Abgerechnet als“ und daher nicht aufgeführt: ${gefiltert.ohneAbrechnung}.`;
+    const hinweis = "Regel dieser Abteilung (Anordnung vom 11.09.2026): genannt wird der Mitarbeiter, der in der Spalte "
+      + "„Abgerechnet als“ steht; ist die Spalte leer, gilt der gemeldete Mitarbeiter. "
+      + `Schichten im Zeitraum: ${gefiltert.gesamt}, alle aufgeführt`
+      + (gefiltert.abweichend ? ` — davon unter einem anderen Namen abgerechnet: ${gefiltert.abweichend}.` : ".");
     return [{
       titel: "Schichten je Tag — Mitarbeiter laut „Abgerechnet als“",
       hinweis,

@@ -539,46 +539,58 @@ export function verlaufZusammenfassung(eintraege = [], { aktionName = (c) => c }
 //  sur „abgerechnet als" ».
 //
 //  `weekEinsaetze` (lib/woche.js) rend pour chaque Schicht `gm` (gemeldet) et
-//  `ab` (abgerechnet), et son champ `name` vaut `ab || gm` : la colonne
-//  « Abgerechnet als » vide y signifie « comme déclaré ». Cette convention-là
-//  vaut pour la Wochenbilanz ; l'ordre du 11.09 en pose une AUTRE, plus
-//  étroite, pour la documentation : seules les Schichten qui portent
-//  réellement un « abgerechnet als » entrent, et le nom retenu est CELUI-LÀ.
+//  `ab` (abgerechnet), et son champ `name` vaut `ab || gm`.
 //
-//  CE QUI SORT NE DISPARAÎT PAS : `ohneAbrechnung` compte les Schichten
-//  écartées, et le document le DIT sous le tableau. Un filtre qui retranche
-//  en silence est un mensonge d'écran ; celui-ci se relit.
-// ------------------------------------------------------------
-//  11.09.2026, REPRISE — LA RÈGLE NE S'ARRÊTAIT PAS AU TABLEAU DES FAITS.
+//  L'ORDRE, MOT POUR MOT (11.09.2026, Wilfrid) : « La documentation dans
+//  l'Abteilung Einsatzleitung ne doit prendre en compte que le Mitarbeiter qui
+//  est sur "abgerechnet als". »
 //
-//  La ligne du plan était bien filtrée ; le JOURNAL de la même Abteilung, non.
-//  `schicht_zugewiesen` (legacy/App.jsx l.5473) écrit `vorher: zelle.gemeldet`
-//  — le nom de celui qu'on a REMPLACÉ. Le document de l'Einsatzleitung sortait
-//  donc avec ce nom en clair dans la colonne « Vorher », tandis que le tableau
-//  du dessus l'avait écarté : deux vérités sur la même page, et la seconde
-//  contredisait l'ordre.
+//  CE QU'IL VEUT DIRE, ET CE QU'IL NE VEUT PAS DIRE (corrigé le 12.09.2026
+//  sur reprise de Wilfrid). La première lecture était étroite : n'entraient
+//  que les Schichten dont la case portait un texte. Or l'écran écrit
+//  « wie gemeldet » DANS cette case quand elle est vide : une case vide ne dit
+//  pas « pas facturé », elle dit « facturé comme déclaré ». La lecture étroite
+//  vidait donc le livre — mesuré sur la démo : zéro chantier, quand les vues
+//  voisines en montraient treize sur les mêmes données.
 //
-//  `nurGemeldet` nomme exactement ceux que le document ne doit pas prendre en
-//  compte : les noms qui, sur la période, apparaissent en « gemeldet » et
-//  JAMAIS en « abgerechnet als ». Celui qui est abgerechnet ailleurs dans la
-//  période reste lisible partout — il compte, c'est écrit.
+//  LA RÈGLE TENUE : le nom cité est celui de « Abgerechnet als » quand la case
+//  porte un nom, celui du déclaré quand elle est vide. Aucune Schicht n'est
+//  écartée. Le REMPLACÉ, lui, n'est jamais nommé : c'est cela, « ne prendre en
+//  compte que le Mitarbeiter qui est sur abgerechnet als ».
+//
+//  `nurGemeldet` nomme donc exactement ceux qui ont été remplacés sur la
+//  période et ne sont abgerechnet nulle part ailleurs.
 export function einsatzZeilen(einsaetze = []) {
   const alle = Array.isArray(einsaetze) ? einsaetze.filter(Boolean) : [];
-  const mit = alle.filter((e) => clean(e.ab));
-  const abgerechnet = new Set(mit.map((e) => clean(e.ab)));
-  const nurGemeldet = [...new Set(alle.map((e) => clean(e.gm))
-    .filter((n) => n && !abgerechnet.has(n)))];
+  // Le nom qui compte : celui de « Abgerechnet als » quand la case porte un
+  // nom, celui du « Gemeldet als » quand elle est vide — car l'écran lui-même
+  // écrit « wie gemeldet » dans cette case vide.
+  const nameVon = (e) => clean(e.ab) || clean(e.gm);
+  // Les REMPLACÉS : ceux dont la case porte un AUTRE nom que le leur. Ce sont
+  // eux, et eux seuls, que la documentation ne doit pas nommer.
+  const ersetzt = new Set();
+  for (const e of alle) {
+    const ab = clean(e.ab), gm = clean(e.gm);
+    if (ab && gm && ab !== gm) ersetzt.add(gm);
+  }
+  // Celui qui est remplacé sur une Schicht mais abgerechnet sur une autre de
+  // la même période reste lisible partout : il compte, c'est écrit.
+  const abgerechnet = new Set(alle.map(nameVon).filter(Boolean));
+  const nurGemeldet = [...ersetzt].filter((n) => !abgerechnet.has(n));
   return {
-    // `gm` SORT de la ligne : une donnée qu'on garde « au cas où » finit dans
-    // une colonne, un export ou un JSON de mise au point. Ce que l'ordre exclut
-    // ne voyage pas avec le document.
-    zeilen: mit.map((e) => {
+    // `gm` SORT de la ligne : quand un remplacement a eu lieu, le remplacé ne
+    // voyage pas avec le document, ni dans une colonne, ni dans un JSON.
+    zeilen: alle.map((e) => {
       const rest = { ...e };
       delete rest.gm;
-      return { ...rest, name: clean(e.ab) };
+      return { ...rest, name: nameVon(e) };
     }),
     nurGemeldet,
-    ohneAbrechnung: alle.length - mit.length,
+    ersetzt: [...ersetzt],
+    // Combien de Schichten sont facturées sous un AUTRE nom que le déclaré.
+    abweichend: alle.filter((e) => clean(e.ab) && clean(e.gm) && clean(e.ab) !== clean(e.gm)).length,
+    // Plus rien n'est écarté : une case vide veut dire « comme déclaré ».
+    ohneAbrechnung: 0,
     gesamt: alle.length,
   };
 }
