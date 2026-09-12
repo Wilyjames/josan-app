@@ -44,17 +44,44 @@ forme. Les trois autres portent autre chose :
 | `w3a8s42` | mitarbeiter | aucune |
 
 Les deux derniers sont de l'ancien format aléatoire, celui d'avant la
-convention du slug. Ce sont des comptes d'un monde antérieur dont la fiche
-n'existe plus sous cet identifiant. Les trois sont marqués actifs mais n'ont
-jamais été vus, et ne portent aucun nom.
+convention du slug. Les trois sont marqués actifs, n'ont jamais été vus, et ne
+portent aucun nom dans cette base.
+
+[MA PREMIÈRE LECTURE ÉTAIT INCOMPLÈTE, et la section suivante la corrige : j'en
+avais conclu que c'étaient des restes d'un monde antérieur. Ce sont en réalité
+des comptes RÉELS, que l'autre fenêtre a identifiés par leur adresse
+électronique. La nuance change le remède.]
 
 Le remplissage ne peut pas les relier, et il ne doit pas : on ne rattache pas
 quelqu'un à une fiche qu'on ne trouve pas. Ce serait irrattrapable le jour où la
 paie s'en sert.
 
+## Ce que l'autre fenêtre a ajouté, et qui change la lecture
+
+Elle a identifié les trois comptes par leur adresse électronique. Ils ne
+pointent pas dans le vide au hasard : ils pointent vers des fiches de la VRAIE
+entreprise, absentes du monde de test. Ce ne sont donc pas des restes d'un monde
+antérieur, ce sont des comptes réels qu'un monde de test ne peut pas satisfaire.
+
+La conséquence est importante et elle m'avait échappé. Tant qu'ils pointent dans
+le vide, la préparation refuse le chat, la planification et le carburant, et
+elle a raison de refuser. Effacer leur identifiant rendrait la garde verte sans
+rendre leurs écrans pleins : un faux vert de plus, et l'autre fenêtre a eu
+raison de ne pas y toucher.
+
 ## Ce qui reste à trancher, et par qui
 
-Trois comptes actifs, jamais vus, sans nom, avec un identifiant mort. Les
-laisser ainsi ne casse rien aujourd'hui. Les supprimer est une décision qui
-appartient au patron de l'entreprise, pas à un informaticien : un compte
-supprimé emporte son historique.
+Trois comptes réels, actifs, dont la fiche de salarié n'existe pas dans le monde
+de TEST. Les laisser ainsi ne casse rien : ils ne peuvent simplement pas s'y
+servir du chat, de la planification ni du carburant, et le refus est juste.
+
+Ce qu'il ne faut PAS faire, et le dire vaut mieux que de le supposer : effacer
+leur identifiant pour faire taire la garde. Cela rendrait le contrôle vert sans
+rendre un seul écran plein. Le refus n'est pas le problème, il est le symptôme
+exact d'un monde de test qui ne porte pas ces personnes.
+
+Deux voies restent ouvertes, et le choix appartient au patron de l'entreprise.
+Soit ces trois personnes entrent dans le monde de test avec leur fiche, et les
+écrans se remplissent. Soit on accepte qu'elles n'y travaillent pas, et l'on
+note que trois comptes y resteront muets. Aucune des deux n'est une décision
+d'informaticien.
