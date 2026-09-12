@@ -129,7 +129,11 @@ Cloudflare Access, ce qui prend dix minutes et ne change rien au code. Ou
 remplacer les mots de passe par des mots de passe forts. Ou, mieux encore,
 purger les données réelles du staging et n'y travailler que sur des témoins.
 
-### 4.2 L'OCR charge du code exécutable depuis un CDN tiers
+### 4.2 L'OCR chargeait du code exécutable depuis un CDN tiers (FERMÉ le 12.09)
+
+Ce constat est clos depuis les commits `1f147ba9` et `7e0e29e1`. Le texte
+d'origine est conservé ci-dessous parce qu'il dit le défaut ; la façon dont il a
+été fermé, et surtout comment il a été prouvé, est en section 8.
 
 Mesure : la chaîne `https://cdn.jsdelivr.net/npm/tesseract.js@v${r}/dist/worker.min.js`
 est dans le bundle livré. Quand un Mitarbeiter photographie un Tankbeleg, la
@@ -146,7 +150,13 @@ sans compte, et un scan de ticket qui casse en silence est pire que le trou
 lui-même. Les deux hôtes sont donc autorisés dans la CSP, explicitement et à un
 seul endroit, pour que ce reste soit visible plutôt qu'oublié.
 
-### 4.3 L'import Excel est réellement exposé
+### 4.3 L'import Excel était réellement exposé (FERMÉ le 12.09)
+
+Clos : `xlsx` est passé de 0.18.5 à 0.20.3, la version corrigée que l'éditeur
+publie sur son propre domaine, `cdn.sheetjs.com`. L'API est identique, aucun
+appelant n'a bougé. Une conséquence à connaître : `package.json` pointe désormais
+sur une archive de ce domaine, donc une installation propre (`npm ci`) a besoin
+d'y accéder. Le texte d'origine reste ci-dessous.
 
 `src/lib/excel.js:12` appelle `XLSX.read` sur un fichier fourni par
 l'utilisateur, depuis deux endroits de l'application. La bibliothèque `xlsx`
@@ -169,12 +179,17 @@ avis ne sont donc pas atteignables ici. La mise à jour reste de l'hygiène, ell
 n'est pas une urgence. Il fallait le mesurer pour le dire, plutôt que de courir
 après un mot.
 
-### 4.5 Les autres dépendances
+### 4.5 Les autres dépendances (FERMÉ le 12.09, sauf trois majeures)
 
-`react-router` porte un contournement CSRF en mode RSC, que l'application
-n'utilise pas. `@xmldom/xmldom` et `dompurify` arrivent par la chaîne des
-exports. Correctifs disponibles pour les trois. À faire dans une passe dédiée où
-les exports peuvent être rejoués, pas au milieu d'un audit.
+`npm audit fix` a été passé : vingt-trois paquets mis à jour, dont
+`react-router` en 7.18.3, `dompurify` en 3.4.15 et `@xmldom/xmldom` en 0.9.12.
+Le compte est passé de seize vulnérabilités à cinq.
+
+Les cinq restantes demandent toutes un changement de version MAJEURE, et aucune
+n'est atteignable dans l'usage que l'application fait de ces paquets.
+`@capacitor/cli` et `xcode` ne servent qu'à empaqueter l'application mobile et ne
+partent jamais chez un utilisateur. `exceljs` et `uuid` produisent des classeurs,
+ils n'en lisent pas d'inconnus. `jspdf` est traité au 4.4.
 
 ### 4.6 Trois services publics utilisés en production
 
@@ -242,19 +257,33 @@ colonne du rôle, l'escalade de privilège est possible.
 
 | Constat | Correctif | Où il en est |
 | --- | --- | --- |
-| 3.1 Deux tables sans RLS | Migration écrite | Attend l'application par Wilfrid |
-| 3.2 Privilèges par défaut | Même migration | Attend l'application par Wilfrid |
-| 3.3 En-têtes absents | `public/_headers` | Déployé et vérifié sur staging |
-| 3.4 Police chez Google | Hébergement local | Déployé et vérifié sur staging |
-| 3.5 Mot de passe à six | Plancher à dix | Écrit, déployé sur staging |
-| 4.1 Staging exposé | Décision à prendre | Ouvert, le plus urgent |
-| 4.2 OCR sur CDN tiers | Rapatriement | Ouvert, non testable sans compte |
-| 4.3 Import Excel | Remplacer le lecteur | Ouvert, non testable sans fichier |
-| 4.4 jsPDF | Hygiène seulement | Non atteignable, mesuré |
-| 4.6 Services publics | Contrat ou instance | Ouvert, décision |
-| 4.7 Second facteur | Décision | Ouvert |
+| 3.1 Deux tables sans RLS | Migration écrite | **Attend l'application par Wilfrid** |
+| 3.2 Privilèges par défaut | Même migration | **Attend l'application par Wilfrid** |
+| 3.3 En-têtes absents | `public/_headers` | En production, huit en-têtes vérifiées |
+| 3.4 Police chez Google | Hébergement local | En production, zéro requête tierce |
+| 3.5 Mot de passe à six | Plancher à dix | En production côté écran |
+| 4.1 Staging exposé | Décision à prendre | **Ouvert, le plus urgent** |
+| 4.2 OCR sur CDN tiers | Moteur rapatrié | En production, prouvé sous CSP stricte |
+| 4.3 Import Excel | `xlsx` 0.20.3 corrigé | Corrigé |
+| 4.4 jsPDF | Aucun, et c'est motivé | Non atteignable, mesuré |
+| 4.5 Autres dépendances | `npm audit fix` | 16 vulnérabilités ramenées à 5 |
+| 4.6 Services publics | Contrat ou instance | **Ouvert, décision** |
+| 4.7 Second facteur | Décision | **Ouvert** |
 
-Rien de ce qui touche à la CSP n'est encore en production. La raison est écrite
-au clair : la fenêtre qui réalise a commité un correctif qui dépend de cette
-même CSP, et les deux doivent partir ensemble, depuis un arbre qui les porte
-toutes les deux.
+## 8. Comment l'OCR a été prouvé local
+
+La méthode mérite d'être gardée, parce que la mesure évidente aurait menti.
+
+Compter les requêtes réseau de la page ne prouve rien : tesseract travaille dans
+un worker, et le trafic d'un worker échappe au compteur de la page. Un journal
+vide aurait donc été un faux vert de plus.
+
+La preuve a été prise dans l'autre sens. Une sonde dessine « 123,45 EUR » sur un
+canvas, appelle le moteur par les chemins locaux, et applique dans la page une
+politique de sécurité qui **interdit** jsdelivr et tessdata. Elle a lu
+« 123,45 EUR ». Une lecture qui réussit alors que les CDN sont refusés ne peut
+pas les avoir appelés.
+
+Contrôle de la sonde elle-même, au passage : sa première version avait son script
+en ligne, et la politique l'a bloquée. C'est la preuve que la politique était bien
+appliquée, et non ignorée.
