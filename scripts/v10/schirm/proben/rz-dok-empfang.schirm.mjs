@@ -224,6 +224,13 @@ export const probe = {
     const anhang = (karte.anhaenge || [])[0] || "";
     o.mesure("anhang", anhang);
     o.ok(/Josan_Dokumentation_.*\.pdf/.test(anhang), `le bouton porte le NOM du fichier (lu : « ${anhang} »)`);
+    // 12.09.2026, après le premier lauf : les deux fassungen portaient le MÊME
+    // nom, et celui qui reçoit les deux en écrase une. La fassung sans montants
+    // dit désormais son nom dans le fichier ; on le mesure là où on la reçoit.
+    if (OHNE_BETRAEGE) {
+      o.ok(/ohne[-_]?betr/i.test(anhang),
+        `la fassung sans montants se distingue par son NOM de fichier (lu : « ${anhang} ») — sinon elle écrase la fassung complète chez qui reçoit les deux`);
+    }
     o.mesure("beweis_glocke", await beweis(page, `${KURZ}-glocke`));
 
     // ---------- ② l'aperçu ----------
