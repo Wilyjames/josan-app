@@ -1,0 +1,328 @@
+{
+  "joue_le": "2026-09-12T04:41:15.949Z",
+  "rapport": "RZ-DOK-BAUTAGEBUCH.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --profilname dok-bautagebuch --filtre rz-dok-bautagebuch",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-bautagebuch",
+      "origine": "Wortlaut 200 et 201 (12.09.2026) · le livre de chantier après le « corrige », et son silence sur la colonne",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Abteilung Einsatzleitung et le mois 2026-09 sont choisis"
+        },
+        {
+          "ok": true,
+          "phrase": "la documentation se lit à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "la feuille du livre est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "le livre porte au moins un chantier — il était VIDE avant le « corrige » du 12.09 (lu : 11 titre(s) : [\"Auffälligkeiten\",\"VT2609-B01 Frankfurt\",\"VT2609-B02 Mannheim\",\"VT2609-B03 Karlsruhe\",\"VT2609-B04 Saarbrücken\",\"VT2609-B05 Darmstadt\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le livre porte des lignes (lu : 361 ligne(s) dans 31 tableau(x))"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune colonne « Weitere Angaben »"
+        },
+        {
+          "ok": true,
+          "phrase": "la feuille ne dit pas d'où vient le nom (mots interdits trouvés : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne des hommes s'appelle « Mitarbeiter » (en-têtes lus : [\"POSTEN\",\"AM ANFANG\",\"AM ENDE\",\"DATUM\",\"REGEL\",\"OBJEKT\",\"SEIT\",\"HINWEIS\",\"SCHICHTEN\",\"DURCHGEFÜHRT\",\"NICHT DURCHGEFÜHRT\",\"OFFEN\",\"STD. GEPLANT\",\"STD. IST\",\"LN FEHLT\",\"UMPLANUNGEN\",\"MITARBEITER\",\"ART\",\"ARTIKEL\",\"MENGE\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF du livre se télécharge"
+        },
+        {
+          "ok": true,
+          "phrase": "le fichier est un PDF (en-tête « %PDF- »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF ne dit pas d'où vient le nom, même lettre à lettre (mots interdits trouvés : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF est bien le livre de l'Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant dans le Bautagebuch (décision ⑪ ; « € » lus : 0)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CGclL3Mh",
+          "seite": "CGclL3Mh",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 8",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "PROTOKOLL",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 6",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_protokoll_dokumentation": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 31
+        },
+        "dateiname": "Josan_Dokumentation_Einsatzleitung_Monat_2026-09.pdf",
+        "vorschau": {
+          "kopfTitel": "📘 Einsatzleitung · September 2026",
+          "kopfChips": [
+            {
+              "text": "ENDGÜLTIG",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "text": "85 AUFFÄLLIGKEITEN",
+              "klasse": "kf-chip orange"
+            },
+            {
+              "text": "87 OFFENE POSTEN",
+              "klasse": "kf-chip blau"
+            }
+          ],
+          "abschnitte": [
+            {
+              "titel": "VT2609-B01 Frankfurt",
+              "chip": "29",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "VT2609-B02 Mannheim",
+              "chip": "27",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "VT2609-B03 Karlsruhe",
+              "chip": "29",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "VT2609-B04 Saarbrücken",
+              "chip": "26",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "VT2609-B05 Darmstadt",
+              "chip": "25",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "VT2609-B06 Nürnberg",
+              "chip": "26",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "VT2609-B07 Kaiserslautern",
+              "chip": "24",
+              "klasse": "kf-chip gruen"
+            }
+          ],
+          "leerHinweis": ""
+        },
+        "blatt": {
+          "h1": [
+            "Auffälligkeiten",
+            "VT2609-B01 Frankfurt",
+            "VT2609-B02 Mannheim",
+            "VT2609-B03 Karlsruhe",
+            "VT2609-B04 Saarbrücken",
+            "VT2609-B05 Darmstadt",
+            "VT2609-B06 Nürnberg",
+            "VT2609-B07 Kaiserslautern",
+            "Offene Posten am Ende des Zeitraums",
+            "Korrekturen und Rücknahmen im Zeitraum",
+            "Anlagen"
+          ],
+          "h2": [],
+          "kpis": [
+            "BAUSTELLEN 7",
+            "SCHICHTEN GEPLANT 85",
+            "DURCHGEFÜHRT 84",
+            "NICHT DURCHGEFÜHRT 0",
+            "DURCHFÜHRUNG OFFEN 1",
+            "STUNDEN GEPLANT 824:29 h",
+            "STUNDEN IST (ERFASST) 0:00 h erfasst bei 68 von 84 durchgeführten Schichten",
+            "MITARBEITER 15",
+            "LEISTUNGSNACHWEISE FEHLEN 85",
+            "ZUSAGEN OFFEN 0"
+          ],
+          "tabellen": 31,
+          "zeilen": 361,
+          "kopfzeilen": [
+            "POSTEN",
+            "AM ANFANG",
+            "AM ENDE",
+            "DATUM",
+            "REGEL",
+            "OBJEKT",
+            "SEIT",
+            "HINWEIS",
+            "SCHICHTEN",
+            "DURCHGEFÜHRT",
+            "NICHT DURCHGEFÜHRT",
+            "OFFEN",
+            "STD. GEPLANT",
+            "STD. IST",
+            "LN FEHLT",
+            "UMPLANUNGEN",
+            "MITARBEITER",
+            "ART",
+            "ARTIKEL",
+            "MENGE",
+            "AN / VON",
+            "ZUSTAND",
+            "STATUS",
+            "WERT",
+            "WAS",
+            "WER"
+          ]
+        },
+        "verbotene_woerter_schirm": [],
+        "download": {
+          "ok": true,
+          "dateien": [
+            {
+              "name": "Josan_Dokumentation_Einsatzleitung_Monat_2026-09.pdf",
+              "groesse": 584102
+            }
+          ],
+          "grund": "",
+          "dauer_s": 1.4
+        },
+        "pdf": {
+          "name": "Josan_Dokumentation_Einsatzleitung_Monat_2026-09.pdf",
+          "groesse": 584102,
+          "kopf": "%PDF-",
+          "seiten": 19,
+          "fehler": ""
+        },
+        "verbotene_woerter_pdf": [],
+        "pdf_anfang": "BAUSTELLEN 7 SCHICHTEN GEPLANT 85 DURCHGEFÜH RT 84 NICHT DURCH GEFÜHRT 0 DURCHFÜHRU NG OFFEN 1 STUNDEN GEPLANT 824:29 h STUNDEN IST (ERFASST) 0:00 h erfasst bei 68 von 84 durchgeführten Schichten MITARBEITER 15 LEISTUNGSNA CHWEISE FEHLEN 85 ZUSAGEN OFFEN 0 Eröffnung und Schluss Posten Am Anfang Am Ende Durchführungen ohne Konstat (Rückstand) 0 1 Leistungsnachweise fehlend (Rückstand) 0 85 Zusagen offen (Rückstand) 0 0 Auffälligkeiten Was eine Handlung verlangt — nach den Regeln und Schwellen der",
+        "euro_zeichen": 0
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T05:34:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "dok-bautagebuch",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}
