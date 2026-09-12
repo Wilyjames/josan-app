@@ -4502,3 +4502,102 @@ ouvertes, après ré-explication.)
    destinataires (Geschäftsführung, Teamleiter, Administrator) en parallèle,
    un Chrome chacun. Le premier qui relance le démon le lance avec ce
    plafond.]
+
+« la demo doit simuler une documentation complette de chaque abteilung..est ce deja n production? » (12.09.2026, 02 h 57, Wilfrid, CEO)
+
+[→ (199) LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant
+   correction : quinze livres pleins, un vide — le Bautagebuch de
+   l'Einsatzleitung, zéro chantier. La démo remplit désormais « Abgerechnet
+   als » comme l'entreprise le fait : la semaine passée facturée en entier, la
+   semaine en cours en partie, dont une Schicht sous un AUTRE nom (le
+   remplacement), et la semaine à venir laissée non facturée pour que le
+   masquage et le compte des écartées vivent. Le livre du mois passe de 0 à 12
+   chantiers, 37 tableaux, 285 lignes. À la question « est-ce déjà en
+   production ? » : oui, le même build sert les deux mondes.]
+
+« [le pupitre expose que le Bautagebuch est vide, la cause étant la règle stricte du n°189] qui a ecrit cette regle? tu prend cette regle d ou? u es fouß » (12.09.2026, 03 h 06, Wilfrid, CEO)
+
+« corrige...ds la documentation je dois avoir tt les infos de tt les baustelle de la periode concerner..mm le materiel etc etc » (12.09.2026, 03 h 08, Wilfrid, CEO)
+
+[→ (200) LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE
+   LA PÉRIODE.
+
+   D'OÙ VIENT QUOI — dit franchement, parce que la clause modifie une phrase
+   verbatim de Wilfrid. L'ARGUMENT est du pupitre : la réalisation avait pris
+   du n°189 (« ne doit prendre en compte que le Mitarbeiter qui est sur
+   abgerechnet als ») sa lecture la plus étroite, n'admettant que les Schichten
+   dont la case porte un texte ; or l'écran écrit lui-même « wie gemeldet »
+   dans cette case quand elle est vide, donc vide ne dit pas « pas facturé »,
+   vide dit « facturé comme déclaré ». Mesure à l'appui : zéro chantier au
+   Bautagebuch de la démo quand les vues Bestätigungen et Durchführung en
+   montraient treize sur les mêmes données. Deux lectures ont été soumises à
+   Wilfrid, l'étroite et celle du métier, avec la recommandation de basculer.
+   LA DÉCISION est de lui, et son mot est « corrige ». Il n'a jamais formulé le
+   raisonnement : il a tranché sur une question posée.
+
+   CE QUI EST TENU DE SA PHRASE DU 11.09. Le nom cité est celui de
+   « Abgerechnet als » quand la case porte un nom, celui du déclaré quand elle
+   est vide. Aucune Schicht n'est écartée. Le REMPLACÉ n'est nommé nulle part :
+   ni dans une colonne, ni dans le journal de la même page, ni dans un JSON de
+   mise au point. C'est cela, ne prendre en compte que le Mitarbeiter qui est
+   sur abgerechnet als.
+
+   TOUTES LES INFOS DE TOUTES LES BAUSTELLEN DE LA PÉRIODE — la seconde moitié
+   de la même phrase, celle-là entièrement de lui. Les tableaux d'un chantier
+   (matériel sorti et rendu, Vorgänge de carburant, trajets de la
+   Fahrgemeinschaft, photos, Stellungnahmen) n'étaient rendus qu'au mois et à
+   l'année ; ils y sont désormais quelle que soit la période, jour et semaine
+   compris. Et un chantier où du matériel est sorti, où quelqu'un a tanké, où
+   une voiture a roulé ou une photo a été prise entre dans le livre même si
+   aucune Schicht n'y était planifiée : il porte ses faits et dit qu'aucune
+   Schicht n'y était prévue. Quinze bancs qui figeaient l'ancienne lecture sont
+   relus, chacun avec sa raison écrite dedans.]
+
+« surla documentation tu einsatzleitung ( ca ne doit pas sortir sur le document pdf ou sur un commentaire que tu as pris le nom dans la colonne abgerechnet als) » (12.09.2026, 03 h 23, Wilfrid, CEO ; « tu » corrigé par lui en « du » dans le message suivant)
+
+[→ (201) LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les
+   hommes, un point. Sortent donc du document : le paragraphe qui citait
+   l'ordre du 11.09 et la colonne, la phrase qui comptait les Schichten
+   facturées sous un autre nom que le déclaré, le titre de section
+   « Schichten je Tag — Mitarbeiter laut „Abgerechnet als“ » devenu
+   « Schichten je Tag », l'en-tête de colonne du même nom devenu
+   « Mitarbeiter », et le paragraphe qui expliquait le masquage du journal. Le
+   mot qui couvre un nom retiré ne raconte plus la règle non plus : il passe de
+   « [nur gemeldet — nicht abgerechnet] » à « [Name entfernt] », qui dit qu'il
+   y avait là un nom sans dire lequel ni pourquoi. LA RÈGLE, ELLE, NE BOUGE
+   PAS : elle vit dans le code et dans les commentaires, qui ne voyagent pas
+   avec la pièce. Six bancs qui exigeaient que le document DISE la règle
+   exigent désormais son silence, et vérifient les trois formes du bavardage :
+   la citation de l'ordre, le nom de la colonne, et le vocabulaire qui la
+   trahirait.]
+
+« on doit pouvoir agrandir et bausser la taille a volonter de la police a et changer egalement la police d ecriture. a volonte.. » (12.09.2026, Wilfrid, CEO ; ordre arrivé après le déploiement du build DOAs_6Uw, heure non retrouvée dans la transcription et donc non inventée)
+
+[→ (202) LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de
+   80 à 200 % et six polices. L'échelle est recalculée À LA RACINE : la barre
+   latérale, les fenêtres et les voiles suivent enfin, là où l'ancien zoom ne
+   portait que sur deux conteneurs et laissait le reste à sa taille. L'ancien
+   mécanisme est retiré, pour qu'il n'y ait pas deux vérités sur la taille du
+   texte.]
+
+« le chat des mitarbeiter doit pouvoir etre modernise et ecrire a tout les abteilung.. et il doit avoir un ecrande reception au niveau de la disposition » (12.09.2026, Wilfrid, CEO, heure non retrouvée)
+
+« attention ce n est pas toutles profil que les mitarbeiter doivent pouvoir ecrir..statistique , teamleiter , projektmanager n ont par xemple pas de lien directe avec les mitarbeiter » (12.09.2026, Wilfrid, CEO, pendant la réalisation)
+
+« bref ce n est que les abteilung ayant un ien direct avec les mitarbeiter qui doivent pouvoir contacter les profil et vice versa » (12.09.2026, Wilfrid, CEO)
+
+« un systeme d archivage d avanciene conversatioon doit egalement etre mise sur pied » (12.09.2026, Wilfrid, CEO)
+
+[→ (203) LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES
+   CONVERSATIONS S'ARCHIVENT. Trois ordres qui se suivent et se corrigent, pris
+   ensemble.
+   QUI PEUT ÉCRIRE À QUI. Sa règle générale tranche : seules les Abteilungen
+   AYANT UN LIEN DIRECT avec les Mitarbeiter, et dans les deux sens. Il nomme
+   lui-même trois exclus — Statistiker, Teamleiter, Projektmanager. La liste
+   n'est donc pas « tous les profils » et ne se devine pas : elle se lit dans
+   une table unique, et un profil qui n'y est pas ne reçoit rien et n'écrit
+   rien.
+   L'ÉCRAN DE RÉCEPTION. La Disposition a son écran où les messages des
+   Mitarbeiter arrivent, se lisent et se répondent.
+   L'ARCHIVAGE. Une conversation ancienne s'archive et se retrouve ; elle se
+   rouvre d'elle-même quand quelqu'un y réécrit.]
