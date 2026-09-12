@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T02:59:16.132Z",
+  "joue_le": "2026-09-12T03:02:11.232Z",
   "rapport": "RZ-FIXED-IM-RAHMEN.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname fixed-rahmen --filtre rz-fixed-im-rahmen",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -17,7 +17,7 @@
         },
         {
           "ok": true,
-          "phrase": "au moins un relevé a pu être fait (relevés : 4)"
+          "phrase": "au moins un relevé a pu être fait (relevés : 7)"
         },
         {
           "ok": true,
@@ -108,7 +108,9 @@
             "ahne": null,
             "grund": null,
             "deckend": false,
-            "willDecken": false
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
           }
         ],
         "fixed_glocke_offen": [
@@ -123,7 +125,9 @@
             "ahne": "HEADER.mainbar.no-print",
             "grund": "backdrop-filter",
             "deckend": false,
-            "willDecken": true
+            "willDecken": true,
+            "durchsichtig": true,
+            "obenAn": 9
           },
           {
             "wer": "DIV.",
@@ -136,7 +140,9 @@
             "ahne": null,
             "grund": null,
             "deckend": false,
-            "willDecken": false
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
           }
         ],
         "anhang_geoeffnet": true,
@@ -152,7 +158,9 @@
             "ahne": "HEADER.mainbar.no-print",
             "grund": "backdrop-filter",
             "deckend": false,
-            "willDecken": true
+            "willDecken": true,
+            "durchsichtig": true,
+            "obenAn": 0
           },
           {
             "wer": "DIV.",
@@ -165,7 +173,9 @@
             "ahne": null,
             "grund": null,
             "deckend": false,
-            "willDecken": false
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
           },
           {
             "wer": "DIV.datei-vorschau-bg",
@@ -178,7 +188,42 @@
             "ahne": null,
             "grund": null,
             "deckend": true,
-            "willDecken": true
+            "willDecken": true,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "passwort_knopf_geklickt": true,
+        "fixed_passwort_modal": [
+          {
+            "wer": "DIV.modal-bg",
+            "rect": {
+              "top": 0,
+              "left": 0,
+              "w": 1280,
+              "h": 900
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": true,
+            "willDecken": true,
+            "durchsichtig": false,
+            "obenAn": 8
+          },
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 870,
+              "left": 1164,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
           }
         ],
         "navi_wahl_protokoll_dokumentation": {
@@ -198,7 +243,118 @@
             "ahne": null,
             "grund": null,
             "deckend": false,
-            "willDecken": false
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "fixed_telefon": [
+          {
+            "wer": "ASIDE.side.no-print",
+            "rect": {
+              "top": 0,
+              "left": -339,
+              "w": 320,
+              "h": 844
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          },
+          {
+            "wer": "DIV.toasts",
+            "rect": {
+              "top": 834,
+              "left": 10,
+              "w": 370,
+              "h": 0
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": true,
+            "obenAn": 0
+          },
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 814,
+              "left": 274,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "fixed_telefon_seitenleiste": [
+          {
+            "wer": "ASIDE.side.no-print",
+            "rect": {
+              "top": 0,
+              "left": 0,
+              "w": 320,
+              "h": 844
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          },
+          {
+            "wer": "DIV.side-ov.side-schleier",
+            "rect": {
+              "top": 0,
+              "left": 0,
+              "w": 390,
+              "h": 844
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": true,
+            "willDecken": true,
+            "durchsichtig": false,
+            "obenAn": 3
+          },
+          {
+            "wer": "DIV.toasts",
+            "rect": {
+              "top": 834,
+              "left": 10,
+              "w": 370,
+              "h": 0
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": true,
+            "obenAn": 0
+          },
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 814,
+              "left": 274,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
           }
         ],
         "uebersicht": [
@@ -236,12 +392,45 @@
             "kopfDraussen": 0
           },
           {
+            "was": "passwort_modal",
+            "fenster": {
+              "w": 1280,
+              "h": 900
+            },
+            "fixed": 2,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
             "was": "dokumentation",
             "fenster": {
               "w": 1280,
               "h": 900
             },
             "fixed": 1,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "telefon",
+            "fenster": {
+              "w": 390,
+              "h": 844
+            },
+            "fixed": 3,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "telefon_seitenleiste",
+            "fenster": {
+              "w": 390,
+              "h": 844
+            },
+            "fixed": 4,
             "mitAhne": 0,
             "verdaechtig": 0,
             "kopfDraussen": 0
@@ -276,6 +465,34 @@
             "wer": "DIV.nbell-ov",
             "grund": "rattrape-clic redondant : la fermeture au clic extérieur passe par un écouteur `pointerdown` au niveau du document (NotificationBell.jsx l.42-53), qui nomme lui-même le backdrop-filter du header. Le voile ne couvre que la barre, et personne ne compte sur lui."
           }
+        ],
+        "klick_diebe": [
+          {
+            "was": "glocke_offen",
+            "wer": "DIV.nbell-ov",
+            "rect": {
+              "top": 0,
+              "left": 236,
+              "w": 1044,
+              "h": 68
+            },
+            "obenAn": 9,
+            "punkte": [
+              [
+                393,
+                10
+              ],
+              [
+                393,
+                34
+              ],
+              [
+                393,
+                58
+              ]
+            ],
+            "ahne": "HEADER.mainbar.no-print"
+          }
         ]
       },
       "console_erreurs": [],
@@ -291,7 +508,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
