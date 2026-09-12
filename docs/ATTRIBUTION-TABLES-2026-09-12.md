@@ -1,0 +1,190 @@
+# Attribution des tables, reprise à zéro (12.09.2026)
+
+> Ordre de Wilfrid : « il faut que chaque prossessus a sa propre table », « il ne
+> doit plus avoir de probleme de collision », « refait l attribution de tout les
+> chemin..il ya eu bcp d update entre temp », « recommence l attribution des
+> tables a zero..sans rien oublier ». Wortlaut n°211.
+>
+> Cette attribution n'est pas reprise d'un document ancien : elle est CALCULÉE
+> sur le code du 12.09.2026, en croisant trois sources pour n'en oublier aucune.
+
+## 1. Comment cette liste a été établie
+
+Trois sources croisées, parce qu'aucune seule n'est complète.
+
+1. L'inventaire que la maison tient elle-même, `src/lib/backup.js`, qui énumère
+   les clefs à sauvegarder. C'est la liste de référence, celle qu'un retour en
+   arrière emporte.
+2. Toutes les constantes déclarées dans le code, de la forme
+   `export const X_KEY = "state:…"`.
+3. Toutes les clefs écrites en clair dans un fichier de l'application, sans
+   passer par une constante. Ce sont les plus dangereuses : elles n'ont pas de
+   propriétaire déclaré, et un renommage les oublie.
+
+Les fixtures de test et les clefs qui n'existent que dans les outils sont
+écartées pour ne pas gonfler la liste avec ce qui n'est pas de l'application.
+
+Résultat : quatre-vingt-dix clefs réelles, vingt-quatre processus, et aucune
+clef hors de l'inventaire de sauvegarde.
+
+## 2. Ce que la forme actuelle provoque
+
+Tout cela vit dans UNE table, `app_state`, où une clef est une LIGNE. Chaque
+écriture compare la version de la ligne avant d'écrire. Deux personnes qui
+touchent le même domaine se heurtent donc, même si leurs gestes n'ont aucun
+rapport : une demande de carburant et le justificatif d'un autre homme sont
+dans la même ligne, parce que tout le carburant tient dans une seule valeur.
+C'est exactement la collision que l'ordre veut supprimer, et elle est dans la
+forme, pas dans un accident.
+
+Cinq processus savent déjà vivre en tables, derrière le drapeau `v2:read_from` :
+le Fuhrpark, le Kraftstoff, la Verwaltung, les Notifications et la Planung.
+Soixante-cinq tables existent déjà dans les migrations. Le chemin est ouvert.
+
+## 3. Les vingt clefs sans propriétaire
+
+Vingt clefs sont écrites en clair, sans constante, et dix-huit appartiennent au
+monolithe `App.jsx` : la clôture, la présence, le tableau d'affichage et son
+accusé de lecture, les messages de la Disposition, les profils, les finances,
+la semaine de carburant, les avis, les heures réelles, la paie et sa clôture,
+les messages, le registre des factures, le showroom, les disponibilités, les
+quittances de vêtements et le WhatsApp. Deux autres vivent dans les
+bibliothèques. Ce sont elles qu'un déplacement oublie en premier, et elles
+doivent recevoir une constante avant toute migration.
+
+## 4. L'attribution, processus par processus
+
+Les processus déjà en tables figurent en tête, puis ceux qui vivent encore dans
+une ligne partagée. La colonne « Table proposée » est un nom, pas un schéma :
+le schéma se décide domaine par domaine, avec la règle du chapitre 5.
+
+| Processus | Clef d'aujourd'hui | Mode | Table proposée | Existe déjà |
+|---|---|---|---|---|
+| lib | `state:admin_reset_audit` | tables | `admin_reset_audit` | non |
+|  | `state:baustelle_delete_audit` | tables | `baustelle_delete_audit` | non |
+|  | `state:chatindex` | tables | `chatindex` | non |
+|  | `state:eventlog` | tables | `eventlog` | non |
+|  | `state:eventlog_archiv` | tables | `eventlog_archiv` | non |
+|  | `state:fileindex` | tables | `fileindex` | non |
+|  | `state:kaskade_journal` | tables | `kaskade_journal` | non |
+|  | `state:lohnsaetze` | tables | `lohnsaetze` | non |
+|  | `state:nachweis` | tables | `nachweis` | non |
+|  | `state:sentinelle` | tables | `sentinelle` | non |
+| verwaltung | `state:antraege` | tables | `antraege` | non |
+|  | `state:personalakte` | tables | `personalakte` | non |
+|  | `state:qualis` | tables | `qualis` | non |
+|  | `state:verwaltung` | tables | `verwaltung` | non |
+| notifications | `state:notifstatus` | tables | `notifstatus` | non |
+|  | `state:notifv2` | tables | `notifv2` | non |
+| kraftstoff | `state:fuelreq` | tables | `fuelreq` | non |
+| fuhrpark | `state:fuhrpark` | tables | `fuhrpark` | non |
+| App.jsx (monolithe) | `state:abschluss` | ligne partagée | `abschluss` | non |
+|  | `state:anwesen` | ligne partagée | `anwesen` | non |
+|  | `state:brett` | ligne partagée | `brett` | non |
+|  | `state:brettack` | ligne partagée | `brettack` | non |
+|  | `state:dispomsgs` | ligne partagée | `dispomsgs` | non |
+|  | `state:dispoprofiles` | ligne partagée | `dispoprofiles` | non |
+|  | `state:finanzen` | ligne partagée | `finanzen` | non |
+|  | `state:fuelwk` | ligne partagée | `fuelwk` | non |
+|  | `state:hinweise` | ligne partagée | `hinweise` | non |
+|  | `state:ist` | ligne partagée | `ist` | non |
+|  | `state:lohn` | ligne partagée | `lohn` | non |
+|  | `state:lohnabschluss` | ligne partagée | `lohnabschluss` | non |
+|  | `state:msgs` | ligne partagée | `msgs` | non |
+|  | `state:psaq` | ligne partagée | `psaq` | non |
+|  | `state:rechnreg` | ligne partagée | `rechnreg` | non |
+|  | `state:showroom` | ligne partagée | `showroom` | non |
+|  | `state:verf` | ligne partagée | `verf` | non |
+|  | `state:wa` | ligne partagée | `wa` | non |
+| lohn | `state:buero` | ligne partagée | `buero` | non |
+|  | `state:bueroabschluss` | ligne partagée | `bueroabschluss` | non |
+|  | `state:buerokonfig` | ligne partagée | `buerokonfig` | non |
+|  | `state:lohnfreigabe` | ligne partagée | `lohnfreigabe` | non |
+|  | `state:lohnklaerung` | ligne partagée | `lohnklaerung` | non |
+|  | `state:lohnkonfig` | ligne partagée | `lohnkonfig` | non |
+| fahrgemeinschaft | `state:fahrgemeinschaft` | ligne partagée | `fahrgemeinschaft` | non |
+|  | `state:fahrgemeinschaft_papierkorb` | ligne partagée | `fahrgemeinschaft_papierkorb` | non |
+|  | `state:fahrgemeinschaft_probleme` | ligne partagée | `fahrgemeinschaft_probleme` | non |
+|  | `state:fahrgemeinschaft_regeln` | ligne partagée | `fahrgemeinschaft_regeln` | non |
+|  | `state:fahrgemeinschaft_vorschlaege` | ligne partagée | `fahrgemeinschaft_vorschlaege` | non |
+|  | `state:fahrgemeinschaften` | ligne partagée | `fahrgemeinschaften` | non |
+| ln | `state:ln` | ligne partagée | `ln` | non |
+|  | `state:lnanfragen` | ligne partagée | `lnanfragen` | non |
+|  | `state:lnklaerung` | ligne partagée | `lnklaerung` | non |
+|  | `state:rechnungzuordnung` | ligne partagée | `rechnungzuordnung` | non |
+|  | `state:sakrakanal` | ligne partagée | `sakrakanal` | non |
+|  | `state:tankbelegzuordnung` | ligne partagée | `tankbelegzuordnung` | non |
+| dateien | `state:baustellenfotos` | ligne partagée | `baustellenfotos` | non |
+|  | `state:baustellenfotos_papierkorb` | ligne partagée | `baustellenfotos_papierkorb` | non |
+|  | `state:dateien_archiv` | ligne partagée | `dateien_archiv` | non |
+|  | `state:dateien_status` | ligne partagée | `dateien_status` | non |
+|  | `state:lohnexporte` | ligne partagée | `lohnexporte` | non |
+| bestaetigung | `state:conf` | ligne partagée | `conf` | non |
+|  | `state:conf2` | ligne partagée | `conf2` | non |
+|  | `state:erinner` | ligne partagée | `erinner` | non |
+|  | `state:planungsfaelle` | ligne partagée | `planungsfaelle` | non |
+|  | `state:warueck` | ligne partagée | `warueck` | non |
+| unterkunft | `state:unterkunft` | ligne partagée | `unterkunft` | non |
+|  | `state:unterkunft_regeln` | ligne partagée | `unterkunft_regeln` | non |
+|  | `state:unterkunft_vertraege` | ligne partagée | `unterkunft_vertraege` | non |
+|  | `state:unterkunft_zahlungen` | ligne partagée | `unterkunft_zahlungen` | non |
+|  | `state:unterkunft_zuordnungen` | ligne partagée | `unterkunft_zuordnungen` | non |
+| einsatzsteuerung | `state:bareme` | ligne partagée | `bareme` | non |
+|  | `state:distanzmatrix` | ligne partagée | `distanzmatrix` | non |
+|  | `state:steuerfaelle` | ligne partagée | `steuerfaelle` | non |
+| projekte | `state:kundenkataloge` | ligne partagée | `kundenkataloge` | non |
+|  | `state:nachtraege` | ligne partagée | `nachtraege` | non |
+|  | `state:projekte` | ligne partagée | `projekte` | non |
+| statistik | `state:statistik` | ligne partagée | `statistik` | non |
+|  | `state:statistik_entscheidungen` | ligne partagée | `statistik_entscheidungen` | non |
+|  | `state:statistik_wirtschaftregeln` | ligne partagée | `statistik_wirtschaftregeln` | non |
+| anschlaege | `state:anschlaege` | ligne partagée | `anschlaege` | non |
+|  | `state:anschlag_lesungen` | ligne partagée | `anschlag_lesungen` | non |
+| dokumentation | `state:dokumentation_regeln` | ligne partagée | `dokumentation_regeln` | non |
+|  | `state:dokumentationen` | ligne partagée | `dokumentationen` | non |
+| durchfuehrung | `state:durchfuehrung` | ligne partagée | `durchfuehrung` | non |
+|  | `state:elkontrolle` | ligne partagée | `elkontrolle` | non |
+| datencenter | `state:datencenter` | ligne partagée | `datencenter` | non |
+| koordination | `state:koordination` | ligne partagée | `koordination` | non |
+| material | `state:material` | ligne partagée | `material` | non |
+| abschluss | `state:monatsabschluss` | ligne partagée | `monatsabschluss` | non |
+| notation | `state:notation` | ligne partagée | `notation` | non |
+| antraege | `state:sonstige_antraege` | ligne partagée | `sonstige_antraege` | oui |
+
+## 5. La règle qui décide du résultat
+
+Donner un nom de table à chaque clef ne suffit pas. Si la table reçoit une
+ligne unique contenant tout le domaine, la collision est simplement déménagée.
+Une table par processus n'a de sens que si la LIGNE est l'unité du métier : une
+demande de carburant, un justificatif, un mouvement de matériel, une occupation
+de chambre. C'est cela qui fait que deux gestes sans rapport n'écrivent plus au
+même endroit.
+
+Le mode de conversion se lit déjà chez les cinq processus qui ont franchi le
+pas : une table par objet, une clef étrangère vers le chantier ou le salarié, et
+le drapeau qui permet de revenir en arrière tant que la preuve d'écran n'est pas
+faite.
+
+## 6. L'ordre des travaux que je recommande
+
+D'abord les vingt clefs sans propriétaire, qui reçoivent une constante et un
+dépôt. Sans cela, chaque étape suivante risque d'en oublier une.
+
+Ensuite les processus entiers, du plus exposé aux collisions au moins exposé.
+Le Material et la Durchführung viennent en tête, parce que plusieurs personnes
+y écrivent le même jour. Puis le LN et ses six clefs, la Bestätigung et ses
+cinq, l'Unterkunft et ses cinq, la Fahrgemeinschaft et ses six, la paie et ses
+six. Le monolithe vient en dernier, non parce qu'il compte moins, mais parce
+que ses dix-huit clefs se déplacent plus sûrement une fois que les modules
+autour d'elles sont déjà en tables.
+
+Chaque domaine se prouve à l'écran avant le suivant. Une migration non vérifiée
+en base ne compte pas, et un correctif non déployé n'existe pas.
+
+## 7. Ce qui bloque aujourd'hui, et qu'il faut lever d'abord
+
+La garde des migrations, lancée en lecture seule sur la base de production, est
+rouge. Deux migrations du dépôt n'ont jamais été appliquées, et l'empreinte des
+droits a changé sans qu'aucune migration ne l'explique, ce qui signale un
+réglage fait à la main dans la console. Poser de nouvelles tables sur une base
+dont les droits ont dérivé reviendrait à bâtir sans savoir sur quoi.
