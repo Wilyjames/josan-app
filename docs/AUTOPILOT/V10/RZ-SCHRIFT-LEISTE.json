@@ -1,0 +1,441 @@
+{
+  "joue_le": "2026-09-12T08:02:21.307Z",
+  "rapport": "RZ-SCHRIFT-LEISTE.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname schrift-leiste --filtre rz-schrift-und-leiste",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-schrift-und-leiste",
+      "origine": "Wortlaut 202, 205 et 206 (12.09.2026) · les vingt-quatre polices, leur visibilité, le thème de la nav, et le pied de la barre",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung"
+        },
+        {
+          "ok": true,
+          "phrase": "le choix de la police est dans la barre du haut (« on ne peut plus choisir les font de police? »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le choix est VISIBLE — peint, dans l'écran, non neutralisé (rect {\"top\":798,\"left\":16,\"w\":204,\"h\":37})"
+        },
+        {
+          "ok": true,
+          "phrase": "il offre les 24 polices (lu : 24)"
+        },
+        {
+          "ok": true,
+          "phrase": "et l'entrée « Wie im Haus » qui rend la main au standard du master (n°207 ; lu : {\"value\":\"\",\"text\":\"Wie im Haus\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "le texte du choix est dans l'or de la maison (lu : rgb(231, 220, 194))"
+        },
+        {
+          "ok": true,
+          "phrase": "sa bordure porte l'or, pas une bordure neutre (lu : rgba(194, 154, 75, 0.38))"
+        },
+        {
+          "ok": true,
+          "phrase": "la police « serif » se choisit (lu : serif)"
+        },
+        {
+          "ok": true,
+          "phrase": "la racine du document APPLIQUE la nouvelle pile (« 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif » → « Georgia,'Times New Roman','Liberation Serif',serif »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la police est rendue à « standard » (lu : standard)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px le pied tient en trois rangées au plus — « ca doit etre juste 3 ligne », « pas 4 » (lu : 3)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px la barre est bien OUVERTE quand on la mesure (bord gauche : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px rien ne déborde de la barre (débordements : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px les mots retirés ne sont plus là (trouvés : [] ; lu : « 🌙 100 % 🔑 Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geo »)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px le pied tient en trois rangées au plus — « ca doit etre juste 3 ligne », « pas 4 » (lu : 3)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px la barre est bien OUVERTE quand on la mesure (bord gauche : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px rien ne déborde de la barre (débordements : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px les mots retirés ne sont plus là (trouvés : [] ; lu : « 🌙 100 % 🔑 Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geo »)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px le pied tient en trois rangées au plus — « ca doit etre juste 3 ligne », « pas 4 » (lu : 3)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px la barre est bien OUVERTE quand on la mesure (bord gauche : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px rien ne déborde de la barre (débordements : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px les mots retirés ne sont plus là (trouvés : [] ; lu : « 🌙 100 % 🔑 Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geo »)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "GESCHÄFTSFÜHRUNG",
+            "KOORDINATION",
+            "STEUERUNG",
+            "STATISTIK",
+            "PLANUNG 26",
+            "KOMMUNIKATION 11",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PERSONAL & KOSTEN",
+            "VERWALTUNG",
+            "PROJEKTMANAGEMENT",
+            "PROTOKOLL",
+            "TEAM",
+            "MITARBEITER-ANSICHT ›"
+          ],
+          "eintraege": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung",
+            "Cockpit",
+            "Monat & Statistik",
+            "Kosten & Erlöse",
+            "Rentabilität je Baustelle",
+            "Kosten-Zuordnung",
+            "Kostenmodell",
+            "Defizit-Analyse",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 2",
+            "Material",
+            "Material-QR",
+            "Leistungsnachweise 24",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 9",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse"
+          ]
+        },
+        "schriftwahl": {
+          "optionen": [
+            {
+              "value": "",
+              "text": "Wie im Haus"
+            },
+            {
+              "value": "standard",
+              "text": "Standard"
+            },
+            {
+              "value": "system",
+              "text": "System"
+            },
+            {
+              "value": "humanist",
+              "text": "Gut lesbar"
+            },
+            {
+              "value": "serif",
+              "text": "Serif"
+            },
+            {
+              "value": "schmal",
+              "text": "Schmal"
+            },
+            {
+              "value": "mono",
+              "text": "Feste Breite"
+            },
+            {
+              "value": "technisch",
+              "text": "Technisch"
+            },
+            {
+              "value": "geometrisch",
+              "text": "Geometrisch"
+            },
+            {
+              "value": "elegant",
+              "text": "Elegant"
+            },
+            {
+              "value": "klassisch",
+              "text": "Klassisch"
+            },
+            {
+              "value": "buch",
+              "text": "Buchschrift"
+            },
+            {
+              "value": "zeitung",
+              "text": "Zeitung"
+            },
+            {
+              "value": "englisch",
+              "text": "Englische Antiqua"
+            },
+            {
+              "value": "kraeftig",
+              "text": "Kräftig"
+            },
+            {
+              "value": "weich",
+              "text": "Weich"
+            },
+            {
+              "value": "ruhig",
+              "text": "Ruhig"
+            },
+            {
+              "value": "kompakt",
+              "text": "Kompakt"
+            },
+            {
+              "value": "freundlich",
+              "text": "Freundlich"
+            },
+            {
+              "value": "schreibmaschine",
+              "text": "Schreibmaschine"
+            },
+            {
+              "value": "konsole",
+              "text": "Konsole"
+            },
+            {
+              "value": "plakat",
+              "text": "Plakat"
+            },
+            {
+              "value": "graviert",
+              "text": "Graviert"
+            },
+            {
+              "value": "handschrift",
+              "text": "Handschrift"
+            },
+            {
+              "value": "notiz",
+              "text": "Notizzettel"
+            }
+          ],
+          "gewaehlt": "standard",
+          "rect": {
+            "top": 798,
+            "left": 16,
+            "w": 204,
+            "h": 37
+          },
+          "sichtbar": true,
+          "farbe": "rgb(231, 220, 194)",
+          "hintergrund": "rgba(0, 0, 0, 0)",
+          "rand": "rgba(194, 154, 75, 0.38)",
+          "schriftFamilie": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-se",
+          "wurzelPile": "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"
+        },
+        "peinture": {
+          "farbe": "rgb(231, 220, 194)",
+          "hintergrund": "rgba(0, 0, 0, 0)",
+          "rand": "rgba(194, 154, 75, 0.38)"
+        },
+        "nach_wahl": {
+          "gewaehlt": "serif",
+          "wurzelPile": "Georgia,'Times New Roman','Liberation Serif',serif"
+        },
+        "fuss_1440": {
+          "hoehe": 142,
+          "reihen": 3,
+          "ueberlauf": [],
+          "leiste": {
+            "left": 0,
+            "right": 236,
+            "w": 236
+          },
+          "kinder": [
+            {
+              "klasse": "ui-tgl no-print",
+              "top": 753,
+              "w": 204
+            },
+            {
+              "klasse": "lang-sel schrift-sel no-print",
+              "top": 798,
+              "w": 204
+            },
+            {
+              "klasse": "side-out",
+              "top": 842,
+              "w": 204
+            }
+          ]
+        },
+        "fuss_375": {
+          "hoehe": 175,
+          "reihen": 3,
+          "ueberlauf": [],
+          "leiste": {
+            "left": 0,
+            "right": 320,
+            "w": 320
+          },
+          "kinder": [
+            {
+              "klasse": "ui-tgl no-print",
+              "top": 648,
+              "w": 296
+            },
+            {
+              "klasse": "lang-sel schrift-sel no-print",
+              "top": 704,
+              "w": 296
+            },
+            {
+              "klasse": "side-out",
+              "top": 756,
+              "w": 296
+            }
+          ]
+        },
+        "fuss_320": {
+          "hoehe": 175,
+          "reihen": 3,
+          "ueberlauf": [],
+          "leiste": {
+            "left": 0,
+            "right": 275,
+            "w": 275
+          },
+          "kinder": [
+            {
+              "klasse": "ui-tgl no-print",
+              "top": 556,
+              "w": 251
+            },
+            {
+              "klasse": "lang-sel schrift-sel no-print",
+              "top": 612,
+              "w": 251
+            },
+            {
+              "klasse": "side-out",
+              "top": 664,
+              "w": 251
+            }
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T09:01:40.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "schrift-leiste",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}
