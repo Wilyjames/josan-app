@@ -4638,3 +4638,63 @@ ouvertes, après ré-explication.)
 
    LA LEÇON, ÉCRITE POUR LA SUITE : une erreur de console est une MESURE. Les
    deux défauts vivaient derrière une suite entièrement verte.]
+
+« la fenetre des choix du fond doit etre plus premium » · « ou est la pastille qui permet la bascul vers un autre profil? » · « non enleve le lokal » · « ou team modus » · « profil wechsel a cote de anmelden » · « non remet comme c etait il ya un instant » · « c etait beau...ca doit etre juste 3 ligne » · « pas 4 » · « enleve le Aa.. » · « et le josan a cote » · « pourkoi est tu tetu » · « je t ai dit de revenir a ce que tu m a proposer avant qui etait sur 3 ligne » · « super la c est top » (12.09.2026, entre 6 h 30 et 8 h, Wilfrid, CEO, en regardant l'app avec le pupitre)
+
+[→ (205) LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite
+   d'ordres courts, donnés en regardant l'écran, et qui se corrigent les uns les
+   autres. Ce qui en sort : la fenêtre des choix se veut PREMIUM ; la pastille
+   qui bascule vers un autre profil doit être visible et se tenir À CÔTÉ
+   d'« Anmelden » ; « lokal » et « Team-Modus » sortent de l'écran ; le « Aa »
+   et le « Josan » qui l'accompagnait sortent aussi ; et la disposition tient
+   sur TROIS lignes, pas quatre.
+   LA RÉPRIMANDE EST GARDÉE TELLE QUELLE — « pourkoi est tu tetu » — parce
+   qu'elle dit ce qui s'est passé : une proposition lui avait plu, elle a été
+   défaite, et il a fallu qu'il redemande deux fois pour y revenir (« je t ai
+   dit de revenir a ce que tu m a proposer avant qui etait sur 3 ligne »). La
+   leçon tient en une phrase : quand il dit qu'une chose était belle, on y
+   revient à l'identique avant de proposer autre chose. Sa validation clôt la
+   série : « super la c est top ».]
+
+« on ne peut plus choisir les font de police? » · « rend le choix des fond plus visible » · « la selection doit etre dans le meme theme de la nav..bleu nuit or » (12.09.2026, Wilfrid, CEO)
+
+[→ (206) LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON.
+   Complète le n°202. Le réglage avait été rendu discret au point qu'il se
+   demandait s'il avait disparu : il redevient visible. Et il n'a pas le droit
+   d'être un élément neutre au milieu d'un écran habillé — il prend le thème de
+   la navigation, bleu nuit et or.
+   NOTE DE LECTURE, POUR QUI RELIRA CES CLAUSES : « le fond » et « les fond »
+   sont son orthographe de « la font », la police de caractères. Il ne s'agit
+   NULLE PART d'un fond d'écran ; l'app n'offre aucun choix de papier peint
+   (vérifié, aucune occurrence). Confondre les deux ferait programmer une
+   fonction qu'il n'a jamais demandée.]
+
+« ce n est que l admin qui a le droit de selectionner le fond » — PUIS, immédiatement : « non » · « je me corrige » (12.09.2026, Wilfrid, CEO)
+
+« la selection de la taille ou du fond ne doit agir que sur la session locale et pas influencer tout le monde qui se connecte... » · « chacun doit etre libre de selectionner le fond ou l taille pour sa propre session..ca ne serait que valable pour sa propre session » · « mais l admin de son profil peut setzen le fond standart qui simpose a tout le monde..ainsi que la taille standart qui s impose a tout le monde dans ses reglages » (12.09.2026, Wilfrid, CEO)
+
+[→ (207) LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE.
+
+   LA RÉTRACTATION FAIT PARTIE DE L'ORDRE. Il a d'abord réservé le choix de la
+   police à l'administrateur, puis s'est repris de lui-même, en deux mots :
+   « non », « je me corrige ». C'est donc la suite qui vaut, et la restriction
+   posée entre les deux a été défaite. Une clause qui ne garderait que le
+   premier ordre ferait programmer l'inverse de ce qu'il veut.
+
+   SA PHRASE A MIS AU JOUR UN VRAI DÉFAUT, et pas un goût. Les réglages
+   d'affichage partaient dans le magasin PARTAGÉ (`app:ui` écrit par `sSet`, au
+   même titre qu'une semaine de plan) : le thème, la taille et la police
+   choisis par un profil DESCENDAIENT chez tous les autres à leur prochaine
+   lecture. Personne ne l'avait vu.
+
+   LES TROIS ÉTAGES, dans cet ordre : les valeurs de la maison ; puis le
+   STANDARD que l'administrateur pose dans Mein Konto (`app:ui.standard`, le
+   seul réglage d'affichage qui voyage encore, et c'est lui que sa dernière
+   phrase autorise) ; puis le CHOIX PERSONNEL, gardé dans le poste de celui qui
+   le fait (`josan:anzeige`), qui l'emporte et ne descend chez personne. Une
+   entrée « Wie im Haus » rend la main au standard.
+
+   UNE QUESTION RESTE OUVERTE POUR WILFRID, et elle est posée ici plutôt que
+   tranchée : LA LANGUE reste partagée. Elle fuit exactement de la même façon,
+   mais elle sort dans des documents et des libellés que d'autres bancs
+   surveillent ; la déplacer dans le poste demande une décision à part.]
