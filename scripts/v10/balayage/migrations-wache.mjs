@@ -316,7 +316,26 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const depotListe = dateien.map((f) => f.match(/^\d+/)?.[0] ?? f.replace(/\.sql$/, "")).sort();
 
   const { jeton, grund: jetonGrund } = jetonLesen();
-  const { ref, grund: refGrund } = refLesen();
+  // 12.09.2026 — LA GARDE PEUT VISER L'AUTRE MONDE. Elle ne lisait que la base
+  // de `.env`, c'est-a-dire la PRODUCTION. Or le chemin convenu est « staging
+  // d'abord, production ensuite » : sans pouvoir interroger le staging, on ne
+  // sait jamais ou en est la premiere moitie du chemin.
+  const zielArg = process.argv.indexOf("--ziel");
+  const ZIEL = zielArg >= 0 ? process.argv[zielArg + 1] : null;
+  const { ref: refEnv, grund: refGrund } = refLesen();
+  let ref = refEnv;
+  // ET UNE SECONDE LEÇON, PAYÉE SUR-LE-CHAMP : viser un autre monde a REPOSÉ la
+  // référence versionnée, qui suit la PRODUCTION. Une garde qui écrit sa
+  // référence depuis une base qu'elle ne garde pas perd sa mémoire, et le
+  // prochain tour trouverait « normale » une dérive de la production. Viser un
+  // autre monde est donc une LECTURE : la référence n'est ni lue ni réécrite.
+  if (ZIEL) {
+    try {
+      const { refs } = await import(new URL("../../../.codex_staging_sync/_verif/sql.mjs", import.meta.url).href);
+      ref = refs[ZIEL] || null;
+      if (!ref) { console.log(`GARDE MIGRATIONS: monde « ${ZIEL} » inconnu.`); process.exit(1); }
+    } catch (e) { console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`); process.exit(1); }
+  }
   if (!jeton || !ref) {
     console.log(`GARDE MIGRATIONS: ACCES PERDU — ${jetonGrund || refGrund}.`);
     console.log("La garde ne garde RIEN tant que l'acces manque : c'est un fait a juger, pas un saut silencieux.");
@@ -364,7 +383,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // impossible à relire est une référence ILLISIBLE (le verdict sait la
   // traiter), pas un plantage.
   let referenz = null;
-  if (existsSync(REFERENZ_DATEI)) {
+  if (ZIEL) referenz = { abdruck, migrationen: depotListe, nurLesen: true };
+  else if (existsSync(REFERENZ_DATEI)) {
     try { referenz = JSON.parse(readFileSync(REFERENZ_DATEI, "utf8")); }
     catch (e) { console.log(`GARDE MIGRATIONS: reference illisible sur le disque — ${e.message}`); referenz = {}; }
   }
@@ -404,7 +424,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // 03.09.2026 — REFERENZ_NACHTRAG rejoint les deux motifs qui RE-POSENT la
   // référence : sans cette ligne, le rattrapage se serait annoncé à chaque
   // tour sans jamais s'écrire (la liste périmée le rejouant sans fin).
-  if (v.verdikt === "REFERENZ_NEU" || v.verdikt === "REFERENZ_EVOLUTION" || v.verdikt === "REFERENZ_NACHTRAG") {
+  if (!ZIEL && (v.verdikt === "REFERENZ_NEU" || v.verdikt === "REFERENZ_EVOLUTION" || v.verdikt === "REFERENZ_NACHTRAG")) {
     // Une re-pose qui échoue et se tait ferait revivre la MÊME « évolution
     // légitime » à chaque tour, sans que rien ne bouge : rouge, et nommé.
     try {
