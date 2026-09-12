@@ -92,3 +92,38 @@ Leçon d'instrument, inscrite en mémoire : un clic automatique atteint un bouto
 hors écran, donc une recette peut être verte pendant qu'une porte est
 inatteignable à la main. Toute porte qu'un humain doit atteindre se mesure
 désormais par son rectangle face à la fenêtre.
+
+## 4. Second passage, après les deux correctifs (12.09.2026)
+
+Build DOAs_6Uw, commit 3199dc1c, servi par le staging et par la production.
+Les pièces mesurées ont été renvoyées par ce build, pas relues depuis l'envoi
+précédent.
+
+| Mesure | Résultat |
+|---|---|
+| Envoi aux trois destinataires | 35 sur 35 |
+| Réception Geschäftsführung | 23 sur 23 |
+| Réception Teamleiter | 23 sur 23 |
+| Réception Administrator | 23 sur 23 |
+| Voiles qui croient couvrir l'écran | 4 sur 4 |
+
+Les deux défauts du premier passage sont refermés, mesurés et non déduits. La
+fenêtre d'aperçu couvre désormais l'écran entier, son en-tête et son bouton de
+téléchargement tiennent dans la fenêtre. La pièce reçue par le Teamleiter porte
+son numéro, ne contient aucun montant, et son nom de fichier la distingue de la
+version complète.
+
+Deux fautes de mesure ont été corrigées en chemin, et elles valent d'être
+dites, parce qu'un correctif juste peut être accusé par une mesure fausse.
+La sonde lisait le premier avis de la cloche, alors que l'écran les range du
+plus ancien au plus récent : elle relisait donc l'envoi d'avant le correctif.
+Puis, chez l'Administrator, qui voit aussi les avis des autres, elle attrapait
+un envoi d'un autre jour et jusqu'à la version sans montants destinée au
+Teamleiter. Elle vise maintenant le titre exact de la période et la version qui
+revient au profil mesuré.
+
+La sonde générale née de ce chantier a trouvé un second voile cadré sur la
+barre du haut, le rattrape-clic du panneau de la cloche. Il n'a pas de
+conséquence : la fermeture au clic extérieur passe par un écouteur au niveau du
+document, et le composant cite lui-même la cause. L'exception est donc inscrite
+dans la sonde avec sa raison, plafonnée, de sorte qu'un voile neuf rougira.

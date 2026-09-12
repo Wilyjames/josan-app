@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-12T02:08:18.879Z",
+  "joue_le": "2026-09-12T02:48:59.238Z",
   "rapport": "RZ-DOK-SENDEN-DREI.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --profilname dok-senden-lohn --filtre rz-dok-senden-drei",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-dok-senden-drei",
       "origine": "Wortlaut 197 bis (12.09.2026) · l'envoi du Lohnbuch aux trois destinataires, avant la lecture de leurs cloches",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -148,22 +148,22 @@
           "phrase": "les écritures de l'envoi à « Administrator » sont parties (0s, en vol : 0)"
         },
         {
-          "ok": false,
-          "phrase": "l'archive de la Lohnbuchhaltung porte une pièce numérotée DOK-<Jahr>-LO-nnnn (décision ⑮ ; lu : 🗂 Archiv der Dokumentationen 2)"
+          "ok": true,
+          "phrase": "l'archive de la Lohnbuchhaltung porte une pièce numérotée DOK-<Jahr>-LO-nnnn (décision ⑮ ; lu : 🗂 Archiv der Dokumentationen 3 NUMMER VERSION ZEITRAUM FASSUNG ERSTELLT AM ERSTELLT VON STAND GEÄNDERT DOK-2026-LO-0002 1 Monat 2026-09 Fassung ohne Beträge 08.10.2026 — vorläufig Version 1 📄 Öffnen)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "dzKAEamK",
-          "seite": "dzKAEamK",
+          "serviert": "DOAs_6Uw",
+          "seite": "DOAs_6Uw",
           "nachgeladen": 0
         },
         "anfang": {
           "ok": true,
           "gruppen": [
             "STEUERUNG",
-            "PLANUNG 2",
-            "KOMMUNIKATION",
+            "PLANUNG",
+            "KOMMUNIKATION 14",
             "MEINE AUFGABEN",
             "VERWALTUNG",
             "PROTOKOLL",
@@ -176,8 +176,8 @@
             "Wochenbilanz",
             "Baustellen-Postfach",
             "Datencenter",
-            "Kraftstoff 2",
-            "Bestätigungen",
+            "Kraftstoff",
+            "Bestätigungen 14",
             "Durchführung",
             "Mitteilungen",
             "Anträge",
@@ -266,7 +266,7 @@
               "aus": true
             }
           },
-          "volltext": "📘 DOKUMENTATION DER ABTEILUNG LOHNBUCHHALTUNG Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege. 1 Auswahl: Abteilung · Zeitraum · Datum · Fokus 2 Vorschau: Inhalt anzeigen 3 Als PDF herunterladen · Senden ABTEILUNG 🏗 Durchführung 💶 Lohnbuchhaltung ZEITRAUM Tag Woche Monat Jahr DATUM Do., 08.10.2026 📅 FOKUS MIT VORGANGSPROTOKOLL (ANHANG) MIT BELEGEN (ZIP) Erfasster Zeitraum: 08.10.2026 – 08.10.2026 Datei: Josan_Dokumentation_Durchf-hrung_Tag_2026-10-08.pdf 👁 Inhalt anzeigen Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen. 📄 Als PDF herunterladen SENDEN AN Geschäftsführung Teamleiter Administrator 📨 Senden 🗂 Archiv der Dokumentationen Nummer und Version werden beim Herunterladen oder Senden vergeben."
+          "volltext": "📘 DOKUMENTATION DER ABTEILUNG LOHNBUCHHALTUNG Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege. 1 Auswahl: Abteilung · Zeitraum · Datum · Fokus 2 Vorschau: Inhalt anzeigen 3 Als PDF herunterladen · Senden ABTEILUNG 🏗 Durchführung 💶 Lohnbuchhaltung ZEITRAUM Tag Woche Monat Jahr DATUM Do., 08.10.2026 📅 FOKUS MIT VORGANGSPROTOKOLL (ANHANG) MIT BELEGEN (ZIP) KLEINE BILDER IM PDF Erfasster Zeitraum: 08.10.2026 – 08.10.2026 Datei: Josan_Dokumentation_Durchf-hrung_Tag_2026-10-08.pdf 👁 Inhalt anzeigen Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen. 📄 Als PDF herunterladen SENDEN AN Geschäftsführung Teamleiter Administrator 📨 Senden 🗂 Archiv der Dokumentationen Nummer und Version werden beim Herunterladen oder Senden vergeben."
         },
         "perioden": [
           "Tag",
@@ -292,11 +292,6 @@
             }
           ],
           "abschnitte": [
-            {
-              "titel": "Inhalt",
-              "chip": "",
-              "klasse": ""
-            },
             {
               "titel": "M01 Jonas Weber",
               "chip": "20",
@@ -696,7 +691,7 @@
             "text": "✓ Dokumentation an Geschäftsführung gesendet"
           }
         ],
-        "senden_dauer_s_Geschäftsführung": 18.4,
+        "senden_dauer_s_Geschäftsführung": 9.9,
         "schreibungen_Geschäftsführung": {
           "ok": true,
           "sekunden": 0,
@@ -708,7 +703,7 @@
             "text": "✓ Dokumentation an Teamleiter gesendet"
           }
         ],
-        "senden_dauer_s_Teamleiter": 23.4,
+        "senden_dauer_s_Teamleiter": 19.8,
         "schreibungen_Teamleiter": {
           "ok": true,
           "sekunden": 0,
@@ -720,36 +715,47 @@
             "text": "✓ Dokumentation an Administrator gesendet"
           }
         ],
-        "senden_dauer_s_Administrator": 19.2,
+        "senden_dauer_s_Administrator": 9,
         "schreibungen_Administrator": {
           "ok": true,
           "sekunden": 0,
           "inFlight": 0
         },
         "archiv": {
-          "text": "🗂 Archiv der Dokumentationen 2",
+          "text": "🗂 Archiv der Dokumentationen 3 NUMMER VERSION ZEITRAUM FASSUNG ERSTELLT AM ERSTELLT VON STAND GEÄNDERT DOK-2026-LO-0002 1 Monat 2026-09 Fassung ohne Beträge 08.10.2026 — vorläufig Version 1 📄 Öffnen DOK-2026-LO-0002 2 Monat 2026-09 Fassung ohne Beträge 08.10.2026 — vorläufig 📄 Öffnen DOK-2026-LO-0001 1 Monat 2026-09 — 08.10.2026 — endgültig Version 1 📄 Öffnen",
           "zeilen": [
             [
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              ""
+              "DOK-2026-LO-0002",
+              "1",
+              "Monat 2026-09",
+              "Fassung ohne Beträge",
+              "08.10.2026",
+              "—",
+              "vorläufig",
+              "Version 1",
+              "📄 Öffnen"
             ],
             [
+              "DOK-2026-LO-0002",
+              "2",
+              "Monat 2026-09",
+              "Fassung ohne Beträge",
+              "08.10.2026",
+              "—",
+              "vorläufig",
               "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "",
-              ""
+              "📄 Öffnen"
+            ],
+            [
+              "DOK-2026-LO-0001",
+              "1",
+              "Monat 2026-09",
+              "—",
+              "08.10.2026",
+              "—",
+              "endgültig",
+              "Version 1",
+              "📄 Öffnen"
             ]
           ]
         }
@@ -758,7 +764,7 @@
       "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
@@ -767,7 +773,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,

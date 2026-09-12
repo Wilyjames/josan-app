@@ -45,6 +45,10 @@ const ROLLE = process.env.JOSAN_V10_DOK_ROLLE || "Geschäftsführung";
 const ABTEILUNG = process.env.JOSAN_V10_DOK_ABTEILUNG || "Lohnbuchhaltung";
 const ABK = process.env.JOSAN_V10_DOK_ABK || "LO";
 const TITEL_ANFANG = `Dokumentation ${ABTEILUNG}`;
+/** La période exacte de la pièce attendue : le titre de l'avis la porte
+ *  (« Dokumentation Lohnbuchhaltung — September 2026 »). Sans elle, la sonde
+ *  attrape aussi les envois d'un autre jour restés dans la cloche. */
+const ZEITRAUM = process.env.JOSAN_V10_DOK_ZEITRAUM || "September 2026";
 const OHNE_BETRAEGE = ROLLE === "Teamleiter";
 const KURZ = ROLLE.toLowerCase().replace(/[^a-z]+/g, "");
 
@@ -70,6 +74,7 @@ const glockeLesen = (page) => page.evaluate(() => {
     eintraege: [...panel.querySelectorAll(".nc-item")].map((it, i) => ({
       index: i,
       titel: n((it.querySelector(".nc-t") || {}).innerText),
+      zeit: n((it.querySelector(".nc-zeit") || {}).innerText),
       text: n((it.querySelector(".nc-x") || {}).innerText),
       anhaenge: [...it.querySelectorAll("button.nc-akt")].map((b) => n(b.innerText)),
       fehlend: [...it.querySelectorAll("span.nc-x")].map((s) => n(s.innerText)).filter((t) => t.startsWith("📎")),
@@ -215,7 +220,31 @@ export const probe = {
     o.ok(!!panel, "le panneau `.nbell-panel` est monté");
     if (!panel) return;
 
-    const karte = (panel.eintraege || []).find((e) => enthaelt(e.titel, TITEL_ANFANG));
+    // 12.09.2026, second passage — LA SONDE LISAIT LA PLUS VIEILLE CLOCHE.
+    // NotificationCenter.jsx l.339 trie les avis d'un groupe par `created_at`
+    // CROISSANT : le premier de la liste est le plus ANCIEN. En prenant
+    // `find`, la sonde relisait l'envoi d'avant le correctif et le déclarait
+    // rouge — un vrai correctif accusé par une mesure fausse. On prend donc le
+    // DERNIER avis qui porte le titre, et on consigne son heure relative.
+    //
+    // 12.09.2026, troisième passage — L'ADMINISTRATEUR VOIT AUSSI LES AVIS DES
+    // AUTRES. Sa cloche portait huit avis de documentation : ceux de plusieurs
+    // envois, d'autres périodes, et jusqu'à la fassung SANS MONTANTS destinée
+    // au Teamleiter. Prendre le dernier avis dont le titre commence par
+    // « Dokumentation Lohnbuchhaltung » attrapait un envoi du 24.09 : la pièce
+    // était juste, la sonde regardait ailleurs. On vise donc le titre EXACT de
+    // la période, puis la fassung qui revient à CE profil — la pièce sans
+    // montants pour le Teamleiter, la pièce entière pour les deux autres.
+    const ohneBetr = (name) => /ohne[-_]?betr/i.test(String(name || ""));
+    const mitTitel = (panel.eintraege || []).filter((e) => enthaelt(e.titel, `${TITEL_ANFANG} — ${ZEITRAUM}`));
+    const treffer = mitTitel.filter((e) => {
+      const a = (e.anhaenge || []).find((x) => /📎/.test(x)) || "";
+      return OHNE_BETRAEGE ? ohneBetr(a) : !ohneBetr(a);
+    });
+    const karte = treffer.length ? treffer[treffer.length - 1] : null;
+    o.mesure("karten_mit_diesem_titel", mitTitel.map((e) => ({ index: e.index, zeit: e.zeit, anhaenge: e.anhaenge })));
+    o.mesure("karten_fuer_dieses_profil", treffer.map((e) => e.index));
+    o.ok(mitTitel.length > 0, `la cloche porte au moins un avis « ${TITEL_ANFANG} — ${ZEITRAUM} » (titres lus : ${JSON.stringify((panel.eintraege || []).map((e) => e.titel).slice(0, 10))})`);
     o.mesure("karte", karte || null);
     o.ok(!!karte, `la cloche de « ${ROLLE} » porte l'avis « ${TITEL_ANFANG} — … » (titres lus : ${JSON.stringify((panel.eintraege || []).map((e) => e.titel).slice(0, 12))})`);
     if (!karte) return;

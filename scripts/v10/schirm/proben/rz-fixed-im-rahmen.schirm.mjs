@@ -96,10 +96,38 @@ const rahmenLesen = (page) => page.evaluate(() => {
   return { fenster: { w: vw, h: vh }, gefunden: out };
 });
 
+// ------------------------------------------------------------
+//  LES EXCEPTIONS, NOMMÉES ET JUSTIFIÉES (12.09.2026, premier lauf).
+//
+//  Un voile cadré sur la barre n'est un défaut que si quelqu'un COMPTE sur
+//  lui. `.nbell-ov` est le rattrape-clic du panneau de la cloche : il déclare
+//  `inset: 0` et ne couvre que les 68 px de la barre — mais la fermeture au
+//  clic extérieur ne passe PAS par lui. NotificationBell.jsx l.42-53 écoute
+//  `pointerdown` au niveau du document, et son commentaire cite lui-même
+//  « l'empilement du header (backdrop-filter) ». Le voile est donc un RÉSIDU,
+//  pas une porte morte : le panneau se ferme.
+//
+//  La liste est PLAFONNÉE et chaque ligne porte sa raison : un voile neuf,
+//  lui, rougit. Le jour où `.nbell-ov` disparaît ou reprend un rôle, cette
+//  ligne saute, et c'est la recette qui le dira.
+// ------------------------------------------------------------
+const AUSNAHMEN = [
+  { wer: "DIV.nbell-ov",
+    grund: "rattrape-clic redondant : la fermeture au clic extérieur passe par un écouteur `pointerdown` "
+      + "au niveau du document (NotificationBell.jsx l.42-53), qui nomme lui-même le backdrop-filter du header. "
+      + "Le voile ne couvre que la barre, et personne ne compte sur lui." },
+];
+const istAusnahme = (x) => AUSNAHMEN.some((a) => a.wer === x.wer);
+
 /** Les éléments qui trahissent la règle : un `fixed` sous un ancêtre cadrant,
- *  qui voulait couvrir l'écran et ne le couvre pas. */
+ *  qui voulait couvrir l'écran et ne le couvre pas — exceptions écartées. */
 const verdaechtig = (lesung) => (lesung && lesung.gefunden ? lesung.gefunden : [])
-  .filter((x) => x.ahne && x.willDecken && !x.deckend);
+  .filter((x) => x.ahne && x.willDecken && !x.deckend && !istAusnahme(x));
+
+/** Les exceptions RENCONTRÉES, rendues au rapport : une exception qu'on ne
+ *  voit plus est une ligne à retirer. */
+const ausnahmenGesehen = (lesung) => (lesung && lesung.gefunden ? lesung.gefunden : [])
+  .filter((x) => x.ahne && x.willDecken && !x.deckend && istAusnahme(x));
 
 /** Une fenêtre intérieure dont l'en-tête est hors de l'écran (le défaut n°422). */
 const kopfDraussen = (lesung) => (lesung && lesung.gefunden ? lesung.gefunden : [])
@@ -118,6 +146,7 @@ export const probe = {
 
     const alleVerdaechtig = [];
     const alleKopfDraussen = [];
+    const alleAusnahmen = [];
     const gesehen = [];
 
     /** Un relevé, après un geste nommé. */
@@ -126,6 +155,7 @@ export const probe = {
       let l = null;
       try { l = await rahmenLesen(page); } catch (e) { o.mesure(`lesung_fehler_${was}`, String((e && e.message) || e).slice(0, 120)); return; }
       const v = verdaechtig(l), k = kopfDraussen(l);
+      for (const x of ausnahmenGesehen(l)) alleAusnahmen.push({ was, wer: x.wer, rect: x.rect });
       gesehen.push({ was, fenster: l.fenster, fixed: l.gefunden.length,
         mitAhne: l.gefunden.filter((x) => x.ahne).length, verdaechtig: v.length, kopfDraussen: k.length });
       for (const x of v) alleVerdaechtig.push({ was, ...x });
@@ -167,6 +197,8 @@ export const probe = {
     o.mesure("uebersicht", gesehen);
     o.mesure("verdaechtig", alleVerdaechtig.slice(0, 12));
     o.mesure("kopf_draussen", alleKopfDraussen.slice(0, 12));
+    o.mesure("ausnahmen_gesehen", alleAusnahmen.slice(0, 8));
+    o.mesure("ausnahmen_liste", AUSNAHMEN);
 
     o.ok(gesehen.length > 0, `au moins un relevé a pu être fait (relevés : ${gesehen.length})`);
     o.ok(alleVerdaechtig.length === 0,
