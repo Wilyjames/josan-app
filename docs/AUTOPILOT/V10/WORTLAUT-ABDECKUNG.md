@@ -2,24 +2,19 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-12 09:28.
+Compile le 2026-09-12 14:04.
 
 ## Le compte
 
-198 entrees marquees dans le Wortlaut, dont 5 aux numeros
+207 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 187 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 6 n'en portent AUCUNE : la
+autres, 201 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 1 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
 
-192 : DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le
-193 : LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le
-194 : LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à
-198 : TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de
 199 : LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant
-204 : LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -216,20 +211,29 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 189 | LA DOCUMENTATION D'UNE ABTEILUNG. | — | 7 | — |
 | 190 | LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié | — | 1 | — |
 | 191 | LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Wilfrid, le | — | 3 | — |
-| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | — | 0 | — |
-| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | — | 0 | — |
-| 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à | — | 0 | — |
+| 192 | DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le | — | 1 | — |
+| 193 | LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le | — | 1 | — |
+| 194 | LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à | — | 1 | — |
 | 195 | LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette | — | 12 | — |
 | 196 | LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — | — | 1 | — |
 | 197 | LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS | — | 3 | — |
-| 198 | TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de | — | 0 | — |
+| 198 | TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de | METHODE-v10 | 0 | — |
 | 199 | LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant | — | 0 | — |
 | 200 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE | — | 1 | — |
 | 201 | LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les | — | 1 | — |
 | 202 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de | — | 1 | — |
 | 203 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES | — | 1 | — |
-| 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | — | 0 | — |
+| 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | — | 1 | — |
 | 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | — | 1 | — |
 | 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | — | 1 | — |
 | 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | — | 1 | — |
 | 208 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 | — | 1 | — |
+| 209 | LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A | METHODE-v10 | 0 | — |
+| 210 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le | METHODE-v10 | 0 | — |
+| 211 | CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. Trois phrases | — | 1 | MIGRATIONS-UN-PROCESSUS-UNE-TABLE-2026-09-12 |
+| 212 | LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS | METHODE-v10 | 0 | — |
+| 213 | SEMER TOUT CE QUI EST VIDE, PUIS TOUT RENDRE. Deux exigences en une | METHODE-v10 | 0 | — |
+| 214 | LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA | METHODE-v10 | 0 | — |
+| 215 | CHAQUE PROCESSUS A SA MIGRATION, ET AUCUN COULOIR N'EST OUBLIÉ. | — | 0 | MIGRATIONS-UN-PROCESSUS-UNE-TABLE-2026-09-12 |
+| 216 | UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA | METHODE-v10 | 0 | — |
+| 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | — | 2 | — |

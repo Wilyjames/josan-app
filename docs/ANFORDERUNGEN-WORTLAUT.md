@@ -5055,13 +5055,31 @@ ouvertes, après ré-explication.)
    relisent NULLE PART ailleurs dans l'application et que leur perte est
    SILENCIEUSE — une grille vide se calcule très bien et rend zéro, donc la
    rentabilité par chantier devient fausse sans que rien n'avertisse.
-   ② LE CARNET À SOUCHES DES DOCUMENTATIONS RESTE. C'est la seule des quatre
-   décisions dont les conséquences sortent des murs de la maison : un compteur
-   remis à zéro redistribue un numéro déjà parti sur du papier, et une
-   documentation remise à un client, à un assureur ou à une administration se
-   retrouve avec un second exemplaire portant le même numéro. Cela ne se
-   rattrape pas une fois la pièce sortie. Le conserver ne coûte rien : la ligne
-   ne porte ni nom, ni euro, ni chantier.
+   ② LE COMPTEUR DES DOCUMENTATIONS RESTE, SES LIGNES PARTENT.
+   [CORRIGÉ LE 12.09.2026, SUR UNE ERREUR DE FAIT QUE J'AVAIS ÉCRITE ICI. La
+   première rédaction disait « le conserver ne coûte rien : la ligne ne porte
+   ni nom, ni euro, ni chantier ». C'était vrai de la TABLE des compteurs, qui
+   ne porte qu'une année, un service et un dernier numéro. C'était FAUX du
+   registre du magasin, où le compteur et les lignes vivent dans le même
+   tiroir : une ligne y porte le NOM de celui qui a archivé, le foyer du
+   document, souvent un chantier ou un homme, son titre et son sommaire.
+   Appliquer ma phrase à la lettre aurait fait survivre des noms et du contenu
+   d'exploitation à une sortie d'usine, l'inverse exact de la doctrine de la
+   maison. L'autre fenêtre l'a relevé et a posé la correction. La phrase
+   fautive est retirée d'ici pour qu'aucun lecteur futur ne rouvre la fuite en
+   appliquant la lettre.]
+   CE QUI RESTE ET CE QUI PART, aux deux étages. Le COMPTEUR reste, service par
+   service et année par année. Les LIGNES partent, comme toute saisie.
+   POURQUOI LE COMPTEUR, ET LUI SEUL. C'est la seule des quatre décisions dont
+   les conséquences sortent des murs de la maison. Un compteur remis à zéro
+   redistribue un numéro déjà parti sur du papier : une documentation remise à
+   un client, à un assureur ou à une administration se retrouve avec un second
+   exemplaire portant le même numéro, et cela ne se rattrape pas une fois la
+   pièce sortie. Les lignes, elles, ne portent aucune conséquence hors des
+   murs : elles ne font que raconter ce qui a été documenté pendant la recette.
+   CE QUE CELA DONNE, et c'est exactement ce qui a été voulu : une maison neuve
+   ne peut citer aucune documentation ancienne, et le prochain numéro qu'elle
+   émettra sera le suivant, jamais un déjà sorti.
    ③ CE QUI PART, ET QUE PERSONNE N'A CONTESTÉ : les dépenses, parce qu'une
    dépense est un fait daté et non un réglage ; les chantiers, parce qu'un
    chantier n'est pas paramétré mais naît du plan de la semaine, et qu'un
