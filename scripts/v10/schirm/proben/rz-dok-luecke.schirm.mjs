@@ -147,17 +147,27 @@ function beurteilen({ abteilung, art, schirm, lu }) {
     kpis.map((k) => `${k.label}=${k.wert}`).join(" · "));
   push("K03", "Datenstand vorläufig / endgültig genannt", /vorläufig|endgültig/i.test(ganz), (ganz.match(/[^.]*(vorläufig|endgültig)[^.]*/i) || [""])[0].slice(0, 160));
   push("K04", "Teil « Auffälligkeiten » vorhanden", /Auffälligkeit/i.test(ganz), titel.filter((t) => /Auffälligkeit/i.test(t)).join(" · "));
-  push("K05", "Chronik Objekt für Objekt (Objekt-Titel)", objektTitel.length > 0 && objektTitel.some(kennt),
+  const leeresBuch = kpis.some((k) => /Baustellen|Schichten geplant|Artikel|Fahrzeuge|Vorgänge/i.test(k.label))
+    && kpis.filter((k) => /Baustellen|Schichten geplant|Artikel|Fahrzeuge|Vorgänge/i.test(k.label)).every((k) => /^0([.,]0+)?$/.test(String(k.wert).trim()));
+  if (leeresBuch)
+    push("K05", "Chronik Objekt für Objekt (Objekt-Titel)", true,
+      `OHNE GEGENSTAND : das Buch ist leer in diesem Zeitraum (${kpis.slice(0, 3).map((k) => `${k.label}=${k.wert}`).join(" · ")})`);
+  else push("K05", "Chronik Objekt für Objekt (Objekt-Titel)", objektTitel.length > 0 && objektTitel.some(kennt),
     objektTitel.slice(0, 12).join(" · "));
   let sollIst = false;
-  if (istEL) sollIst = tabellen.some((t) => t.kopf.some((h) => /Uhrzeit|Funktion|Geplant/i.test(h)) && t.kopf.some((h) => /Durchführung|Durchgeführt/i.test(h)) && t.kopf.some((h) => /Zusage|Bestätig/i.test(h)));
+  if (istEL) sollIst = tabellen.some((t) => t.kopf.some((h) => /Uhrzeit|Funktion|Geplant/i.test(h)) && t.kopf.some((h) => /Durchführung|Durchgeführt/i.test(h)) && t.kopf.some((h) => /Zusage|Bestätig/i.test(h)))
+    // la vue condensée du mois et de l'année : le Soll et l'Ist en heures, sur la même ligne
+    || tabellen.some((t) => t.kopf.some((h) => /Std\.? ?geplant|Stunden geplant/i.test(h)) && t.kopf.some((h) => /Std\.? ?Ist|Stunden Ist/i.test(h)));
   else if (/Kraftstoff/.test(abteilung)) sollIst = tabellen.some((t) => t.kopf.some((h) => /Beantragt|Freigegeben/i.test(h)) && t.kopf.some((h) => /Beleg/i.test(h)));
   else if (/Material/.test(abteilung)) sollIst = tabellen.some((t) => t.kopf.some((h) => /Anfang|Bestand/i.test(h)) && t.kopf.some((h) => /Ende|Ausgab|draußen/i.test(h))) || /Am Anfang.*Am Ende/s.test(ganz);
   else sollIst = tabellen.some((t) => t.kopf.some((h) => /km/i.test(h)) && t.kopf.some((h) => /Protokoll|Übergabe|Abgabe|Art/i.test(h)));
-  push("K06", "Soll und Ist in einer Zeile", sollIst, tabellen.slice(0, 6).map((t) => t.kopf.join("|")).join(" ‖ ").slice(0, 400));
-  push("K07", "Teil « Offene Posten » vorhanden", /Offene Posten/i.test(ganz), titel.filter((t) => /Offene Posten/i.test(t)).join(" · "));
-  push("K08", "Teil « Korrekturen und Rücknahmen » vorhanden", /Korrekturen/i.test(ganz), titel.filter((t) => /Korrektur/i.test(t)).join(" · "));
-  push("K09", "Teil « Anlagen » gesehen (Information)", /Anlagen/i.test(ganz), titel.filter((t) => /Anlagen/i.test(t)).join(" · "));
+  push("K06", "Soll und Ist in einer Zeile", sollIst || leeresBuch,
+    (leeresBuch ? "OHNE GEGENSTAND (leeres Buch) ‖ " : "") + tabellen.slice(0, 6).map((t) => t.kopf.join("|")).join(" ‖ ").slice(0, 400));
+  // Le titre lu au DOM fait foi ; le texte, tronqué, ne sert que de secours.
+  const teilDa = (re) => titel.some((t) => re.test(t)) || re.test(ganz);
+  push("K07", "Teil « Offene Posten » vorhanden", teilDa(/Offene Posten/i), titel.filter((t) => /Offene Posten/i.test(t)).join(" · "));
+  push("K08", "Teil « Korrekturen und Rücknahmen » vorhanden", teilDa(/Korrektur/i), titel.filter((t) => /Korrektur/i.test(t)).join(" · "));
+  push("K09", "Teil « Anlagen » gesehen (Information)", teilDa(/Anlagen/i), titel.filter((t) => /Anlagen/i.test(t)).join(" · "));
   const verlaufImKorpus = tabellen.some((t) => t.kopf.includes("Aktion") && t.kopf.includes("Wer") && t.kopf.includes("Vorher"))
     || titel.some((t) => /^Verlauf —/.test(t));
   const protokollOption = kom.checkboxen.some((c) => /Vorgangsprotokoll|Verlauf/i.test(c)) || kom.labels.some((l) => /Vorgangsprotokoll/i.test(l));

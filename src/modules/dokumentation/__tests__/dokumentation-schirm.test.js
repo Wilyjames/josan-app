@@ -186,15 +186,16 @@ describe("Wortlaut 191 · voir d'abord, télécharger ou envoyer ensuite", () =>
 
 // ---- 12.09.2026 : le livre de bord à l'écran (Wortlaut 195, décisions 197) ----
 describe("Le livre de bord à l'écran : Woche, Fokus, annexes, Auftraggeber, Schwellen", () => {
-  it("la Woche est offerte (⑦), le Fokus aussi (§5), et les deux cases sont décochées à l'ouverture (⑨)", () => {
+  it("la Woche est offerte (⑦), le Fokus aussi (§5), et les trois cases sont décochées à l'ouverture (⑨, ⑭)", () => {
     const html = rendre({ drole: "kraftstoff", akteur: "Rita" });
     for (const p of ["Tag", "Woche", "Monat", "Jahr"]) expect(html, p).toContain(">" + p + "<");
     expect(sansBalise(html)).toMatch(/Fokus/);
     const kaestchen = html.match(/<input type="checkbox"[^>]*>/g) || [];
-    expect(kaestchen.length).toBe(2);
+    expect(kaestchen.length, "Vorgangsprotokoll, Belege (ZIP), kleine Bilder").toBe(3);
     for (const k of kaestchen) expect(k, "décochée à l'ouverture").not.toContain("checked");
     expect(sansBalise(html)).toMatch(/mit Vorgangsprotokoll/);
     expect(sansBalise(html)).toMatch(/mit Belegen/);
+    expect(sansBalise(html), "⑭ : les petites images dans le PDF, sur option").toMatch(/kleine Bilder im PDF/);
   });
 
   it("la quatrième sortie « für den Auftraggeber » (④) n'existe que sous l'Einsatzleitung", () => {

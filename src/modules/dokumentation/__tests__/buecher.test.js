@@ -352,7 +352,9 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     const datum = isoDay(heute);
     for (const abteilungId of Object.keys(BUECHER)) {
       for (const art of ["tag", "woche", "monat", "jahr"]) {
-        const r = await dokumentationRepository.zusammenstellen({ abteilungId, art, datum, drole: "master", akteur: "Admin", jetzt: heute });
+        // ⑩ : la chronique d'un homme ne se tire qu'avec son nom.
+        const fokus = BUECHER[abteilungId].brauchtFokus ? "Daniel Hebinger" : "";
+        const r = await dokumentationRepository.zusammenstellen({ abteilungId, art, datum, drole: "master", akteur: "Admin", jetzt: heute, fokus });
         expect(r.hatBuch, abteilungId).toBe(true);
         expect(r.dok.titel, abteilungId).toContain(r.abteilung.label);
         expect(r.dok.bloecke.some((b) => b.typ === "abschnitt"), `${abteilungId} ${art} : aucun titre d'objet`).toBe(true);
@@ -372,10 +374,12 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     expect((await dokumentationRepository.regelnLesen()).schwellen.lnTage).toBe(7);
   }, 120000);
 
-  it("les quatorze Abteilungen ont leur livre (phase B), et le quinzième est celui de la maison (⑫)", async () => {
+  it("les quatorze Abteilungen ont leur livre (phase B), puis celui de la maison (⑫) et la chronique d'un homme (⑩)", async () => {
     const { ABTEILUNGEN, abteilungenFuer } = await import("../logic.js");
     for (const a of ABTEILUNGEN) expect(BUECHER[a.id], a.id).toBeTruthy();
-    expect(Object.keys(BUECHER).length).toBe(15);
+    expect(Object.keys(BUECHER).length, "quatorze livres, l'Unternehmensbuch et la Mitarbeiter-Chronik").toBe(16);
+    expect(abteilungenFuer("chefin").map((a) => a.id)).toContain("mitarbeiter");
+    expect(abteilungenFuer("einsatzleiter").map((a) => a.id)).not.toContain("mitarbeiter");
     expect(abteilungenFuer("chefin").map((a) => a.id)).toContain("unternehmen");
     expect(abteilungenFuer("einsatzleiter").map((a) => a.id)).not.toContain("unternehmen");
   });
@@ -456,6 +460,58 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: monat + "-01", drole: "kraftstoff", akteur: "Rita" });
     expect(st.stand, "le mois clos rend une pièce endgültig").toBe("endgueltig");
   }, 300000);
+
+  it("la Mitarbeiter-Chronik (10) : la direction seule, le nom obligatoire, rien de retire", async () => {
+    const datum = isoDay(new Date());
+    // Sans nom, elle refuse — et le refus se lit.
+    await expect(dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "chefin", akteur: "Sabine" }))
+      .rejects.toThrow(/Fokus|Name/i);
+    // Un profil qui n'est pas la direction n'y a pas droit du tout.
+    await expect(dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "kraftstoff", akteur: "Rita", fokus: "Daniel Hebinger" }))
+      .rejects.toThrow();
+    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "chefin", akteur: "Sabine", fokus: "Daniel Hebinger" });
+    expect(r.dok.titel).toContain("Mitarbeiter-Chronik");
+    expect(r.dok.dateiname).toContain("Fokus-Daniel-Hebinger");
+    expect(r.buch.kennzahlen.map((k) => k.label)).toContain("Schichten geplant");
+    // Elle porte l'avertissement du dossier du personnel.
+    expect(r.buch.hinweise.join(" ")).toMatch(/Personalakte/);
+    // Elle ne se produit pas au Monatsabschluss (elle exige un nom).
+    const { BUECHER } = await import("../repository.js");
+    expect(BUECHER.mitarbeiter.zusammengesetzt).toBe(true);
+  }, 240000);
+
+  it("les petites images entrent dans la pièce, les grosses restent au ZIP (⑭)", async () => {
+    const { saveFile } = await import("../../../lib/files.js");
+    const { BILD_MAX_BYTES } = await import("../repository.js");
+    // Un PNG minuscule, un « gros » PNG au-dessus du seuil, et un PDF : trois
+    // Anlagen, une seule doit paraître dans la pièce.
+    const klein = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    const gross = "data:image/png;base64," + "A".repeat(Math.ceil(BILD_MAX_BYTES * 4 / 3) + 400);
+    await saveFile("probe-bild-klein", { name: "Tankbeleg.png", data: klein, typ: "image/png" });
+    await saveFile("probe-bild-gross", { name: "Panorama.png", data: gross, typ: "image/png" });
+    await saveFile("probe-bild-pdf", { name: "Vertrag.pdf", data: "data:application/pdf;base64,JVBERi0=", typ: "application/pdf" });
+    const { bilderBlock } = await import("../../../lib/export/dokument.js");
+    expect(bilderBlock({ bilder: [{ datenUrl: klein, name: "x" }, { name: "ohne Bild" }] }).bilder.length, "un bloc ne garde que ce qui a une image").toBe(1);
+
+    // La porte, sur un livre dont les Anlagen portent ces trois fichiers.
+    const datum = isoDay(new Date());
+    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum, drole: "kraftstoff", akteur: "Rita", mitBildern: true });
+    r.buch.anlagen = [
+      { name: "Tankbeleg.png", art: "Tankbeleg", datum, wer: "Rita", dateiId: "probe-bild-klein", objekt: "Rita" },
+      { name: "Panorama.png", art: "Foto", datum, wer: "Rita", dateiId: "probe-bild-gross", objekt: "Rita" },
+      { name: "Vertrag.pdf", art: "Vertrag", datum, wer: "Rita", dateiId: "probe-bild-pdf", objekt: "Rita" },
+    ];
+    const { bilderBlockFuerTest } = await import("../repository.js");
+    const bloc = await bilderBlockFuerTest(r.buch.anlagen);
+    expect(bloc, "les Anlagen portent une petite image : le bloc existe").toBeTruthy();
+    expect(bloc.typ).toBe("bilder");
+    expect(bloc.bilder.map((b) => b.name), "seule la petite image entre dans la pièce").toEqual(["Tankbeleg.png"]);
+    expect(bloc.bilder[0].untertitel).toContain("Tankbeleg");
+    // Sans l'option, la pièce ne porte aucun bloc d'images.
+    const ohne = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum, drole: "kraftstoff", akteur: "Rita" });
+    expect(ohne.dok.bloecke.some((b) => b.typ === "bilder"), "décoché : aucune image dans la pièce").toBe(false);
+    expect(ohne.bilder).toBe(0);
+  }, 120000);
 
   it("le Lohnbuch pour le Teamleiter est sans montants (③) ; celui de la Geschäftsführung en a", async () => {
     const datum = isoDay(new Date());

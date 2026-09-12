@@ -77,6 +77,18 @@ export function absatzBlock(text) {
   return { typ: "absatz", text: String(text || "") };
 }
 
+/** 12.09.2026, décision ⑭ — LES PETITES IMAGES DANS LE PDF, SUR OPTION.
+ *  Un Tankbeleg photographié, une photo de remise : le lecteur les voit dans
+ *  la pièce même, sous la table des Anlagen, chacune nommée et datée. Les
+ *  grosses images restent dans le ZIP : une documentation n'est pas un album.
+ *  @param bilder [{ datenUrl, name, untertitel }]
+ */
+export function bilderBlock({ titel = "", bilder = [], spalten = 3 } = {}) {
+  const liste = (bilder || []).filter((b) => b && b.datenUrl);
+  return { typ: "bilder", titel: String(titel || ""), spalten: [2, 3, 4].includes(spalten) ? spalten : 3,
+    bilder: liste.map((b) => ({ datenUrl: String(b.datenUrl), name: String(b.name || ""), untertitel: String(b.untertitel || "") })) };
+}
+
 /** Les titres de section d'un document, dans l'ordre — le sommaire de la feuille. */
 export function dokumentAbschnitte(dok) {
   return ((dok && dok.bloecke) || []).filter((b) => b && b.typ === "abschnitt")

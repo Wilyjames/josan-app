@@ -61,6 +61,9 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const [fokus, setFokus] = useState("");
   const [mitVerlauf, setMitVerlauf] = useState(false);
   const [mitBelegen, setMitBelegen] = useState(false);
+  // Décision ⑭ : les petites images dans le PDF — décoché à l'ouverture,
+  // comme le Vorgangsprotokoll : une pièce est sobre par défaut.
+  const [mitBildern, setMitBildern] = useState(false);
   const [an, setAn] = useState("chefin");
   const [busy, setBusy] = useState("");
   const [vorschau, setVorschau] = useState(null);
@@ -83,11 +86,11 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     return () => { lebt = false; };
   }, [darfRegeln]);
 
-  const wahl = () => ({ abteilungId, art, datum, fokus: clean(fokus), mitProtokoll: mitVerlauf, mitBelegen });
+  const wahl = () => ({ abteilungId, art, datum, fokus: clean(fokus), mitProtokoll: mitVerlauf, mitBelegen, mitBildern });
   const gemeinsam = () => ({
     abteilungId, art, datum, drole, akteur,
     schreibRechte: schreibRechte || null,
-    fokus: clean(fokus), mitVerlauf,
+    fokus: clean(fokus), mitVerlauf, mitBildern,
   });
   const zuruecksetzen = () => setVorschau(null);
 
@@ -248,7 +251,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         <label className="lbl">{tt("Datum")}
           <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); zuruecksetzen(); }} /></label>
         <label className="lbl">{tt("Fokus")}
-          <input className="inp" value={fokus} placeholder={tt("Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles")}
+          <input className="inp" value={fokus}
+            placeholder={abteilungId === "mitarbeiter"
+              ? tt("Der Name des Mitarbeiters — für die Chronik erforderlich")
+              : tt("Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles")}
             onChange={(e) => { setFokus(e.target.value); zuruecksetzen(); }} /></label>
         <label className="lbl dok-check">
           <input type="checkbox" checked={mitVerlauf} onChange={(e) => { setMitVerlauf(e.target.checked); zuruecksetzen(); }} />
@@ -256,6 +262,9 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         <label className="lbl dok-check">
           <input type="checkbox" checked={mitBelegen} onChange={(e) => { setMitBelegen(e.target.checked); zuruecksetzen(); }} />
           <span>{tt("mit Belegen (ZIP)")}</span></label>
+        <label className="lbl dok-check">
+          <input type="checkbox" checked={mitBildern} onChange={(e) => { setMitBildern(e.target.checked); zuruecksetzen(); }} />
+          <span>{tt("kleine Bilder im PDF")}</span></label>
       </div>
 
       <div className="dok-meta">
@@ -290,6 +299,8 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           </div>
         </details>)}
 
+      {abteilungId === "mitarbeiter" && !clean(fokus) &&
+        <div className="dok-hinweis">{tt("Die Mitarbeiter-Chronik gehört zur Personalakte: bitte den Namen im Feld „Fokus“ eintragen.")}</div>}
       <div className="dok-aktion no-print">
         <button className="btn-dark" disabled={!!busy} onClick={anzeigen}>
           👁 {busy === "vorschau" ? tt("…") : tt("Inhalt anzeigen")}</button>
@@ -478,6 +489,24 @@ export function DokumentAnsicht({ dok }) {
           }
           if (b.typ === "text") {
             return <div key={i} className={b.stil === "hinweis" ? "dok-hinweis" : "dok-text"}>{b.text}</div>;
+          }
+          if (b.typ === "bilder") {
+            // Décision ⑭ : ce que l'aperçu montre est ce que le PDF portera.
+            return (
+              <div key={i} className="dok-abschnitt">
+                {b.titel ? (
+                  <div className="dok-abschnitt-h">
+                    <h4>{tt(b.titel)}</h4>
+                    <span className={"dok-zahl" + (b.bilder.length ? " voll" : "")}>{b.bilder.length}</span>
+                  </div>) : null}
+                <div className="dok-bilder">
+                  {(b.bilder || []).map((bi, j) => (
+                    <figure key={j} className="dok-bild">
+                      <img src={bi.datenUrl} alt={bi.name} loading="lazy" />
+                      <figcaption><b>{bi.name}</b>{bi.untertitel ? <span>{bi.untertitel}</span> : null}</figcaption>
+                    </figure>))}
+                </div>
+              </div>);
           }
           if (b.typ === "tabelle") {
             const kopf = b.kopf || [];

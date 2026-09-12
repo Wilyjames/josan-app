@@ -211,6 +211,12 @@ export const ABTEILUNGEN = [
   // documente ; Master et Geschäftsführung, qui ont toutes les Abteilungen,
   // l'ont par `abteilungenFuer`. Il se compose des quatorze autres.
   { id: "unternehmen", label: "Unternehmen", ikone: "🏢", domaenen: [], profile: [] },
+  // 12.09.2026, décision ⑩ — la chronique transversale d'un homme, pour la
+  // direction : tout ce qu'il a vécu dans toutes les Abteilungen sur la
+  // période, pour une Notation, une Stellungnahme ou un litige. Elle se tire
+  // avec le Fokus (le NOM) ; sans nom, elle refuse — une chronique d'homme
+  // sans homme n'existe pas.
+  { id: "mitarbeiter", label: "Mitarbeiter-Chronik", ikone: "👤", domaenen: [], profile: [] },
 ];
 
 export const abteilungVon = (id) => ABTEILUNGEN.find((a) => a.id === id) || null;
@@ -791,8 +797,8 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
 //  même Abteilung, même période, même date, n'a pas été montrée.
 // ============================================================
 /** La clé de ce que l'écran a montré : Abteilung, période et date du choix. */
-export const vorschauSchluessel = ({ abteilungId, art, datum, fokus = "", mitProtokoll = false, mitBelegen = false } = {}) =>
-  `${clean(abteilungId)}|${clean(art) || "tag"}|${clean(datum)}|${clean(fokus).toLowerCase()}|${mitProtokoll ? "p" : ""}|${mitBelegen ? "b" : ""}`;
+export const vorschauSchluessel = ({ abteilungId, art, datum, fokus = "", mitProtokoll = false, mitBelegen = false, mitBildern = false } = {}) =>
+  `${clean(abteilungId)}|${clean(art) || "tag"}|${clean(datum)}|${clean(fokus).toLowerCase()}|${mitProtokoll ? "p" : ""}|${mitBelegen ? "b" : ""}|${mitBildern ? "i" : ""}`;
 
 /** Télécharger ou envoyer n'est permis qu'après avoir VU cette documentation-là. */
 export function ausgabeFreigegeben(vorschau, auswahl) {

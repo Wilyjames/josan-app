@@ -466,7 +466,9 @@ export const vorschauLesen = (page) => page.evaluate(() => {
   if (!sek) return null;
   const liste = sek.querySelector(".kf-liste");
   if (!liste) return null;
-  const items = [...liste.querySelectorAll(".kf-item")];
+  // 12.09.2026 — le sommaire (« Inhalt », classe `dok-nav`) est une tuile de
+  // NAVIGATION, pas une section de la piece : il ne se compte pas parmi elles.
+  const items = [...liste.querySelectorAll(".kf-item")].filter((x) => !x.classList.contains("dok-nav"));
   if (!items.length) return null;
   const lireChips = (it) => [...it.querySelectorAll(".kf-chip")]
     .map((c) => ({ text: n(c.innerText), klasse: n(c.className) }));

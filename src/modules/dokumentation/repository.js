@@ -31,6 +31,7 @@ import {
 } from "./logic.js";
 // 12.09.2026 — LE LIVRE DE BORD (Wortlaut 195, décisions 197 ① à ⑮).
 import { buchZuDokument, neuesBuch, objekt, tabelle as buchTabelle } from "./buch.js";
+import { bilderBlock } from "../../lib/export/dokument.js";
 import { schwellen, schwellenFehler, SCHWELLEN } from "./regeln.js";
 import { bautagebuch, EL_DOMAENEN } from "./buecher/einsatzleitung.js";
 import { tankbuch, KS_DOMAENEN } from "./buecher/kraftstoff.js";
@@ -52,7 +53,7 @@ import { buildGeld, normFin } from "../../lib/geld.js";
 // Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
 import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, mitNummer, archivFuer } from "./archiv.js";
 import { unternehmensbuch } from "./buecher/unternehmen.js";
-import { meinBuch as meinBuchBauen, MEIN_BUCH_REIHENFOLGE } from "./buecher/mitarbeiter.js";
+import { meinBuch as meinBuchBauen, MEIN_BUCH_REIHENFOLGE, mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL } from "../../lib/roles.js";
@@ -764,6 +765,9 @@ export const BUECHER = {
   koordination: { bauen: (welt, o) => fuehrungsbuch(welt, o), domaenen: KO_DOMAENEN, varianten: [] },
   // Phase C, décision ⑫ : le livre de la maison — composé des quatorze autres (zusammenstellen).
   unternehmen: { bauen: (welt, o) => unternehmensbuch(welt, o), domaenen: [], varianten: [], zusammengesetzt: true },
+  // Décision ⑩ : la chronique d'un homme — composée comme l'Unternehmensbuch,
+  // mais sur les livres d'UNE personne : sans nom au Fokus, elle refuse.
+  mitarbeiter: { bauen: (welt, o) => mitarbeiterChronik(welt, o), domaenen: [], varianten: [], zusammengesetzt: true, brauchtFokus: true, teile: CHRONIK_REIHENFOLGE },
 };
 export const hatBuch = (abteilungId) => !!BUECHER[abteilungId];
 
@@ -804,6 +808,50 @@ function fachdatenBuch(abschnitte, spanne, abteilungId) {
 // ============================================================
 //  LA PORTE
 // ============================================================
+// ------------------------------------------------------------
+//  12.09.2026, DÉCISION ⑭ — LES PETITES IMAGES DANS LE PDF, SUR OPTION.
+//
+//  « Les pièces partent en ZIP à côté du PDF, les petites images dans le PDF
+//  sur option. » Une image n'entre dans la pièce que si elle est PETITE : le
+//  PDF se lit, s'envoie et s'archive, ce n'est pas un album. Les autres
+//  restent dans le ZIP, où elles n'ont jamais cessé d'être.
+//
+//  Le seuil vit ici, en clair : 900 Ko par image (une photo de téléphone
+//  recompressée par l'app en fait 150 à 400), 24 images au plus par pièce.
+// ------------------------------------------------------------
+export const BILD_MAX_BYTES = 900 * 1024;
+export const BILD_MAX_ANZAHL = 24;
+
+/** Les Anlagen qui PEUVENT porter une image (elles ont un fichier au magasin). */
+export function bildbareAnlagen(anlagen) {
+  return leer(anlagen).filter((a) => a && a.dateiId);
+}
+
+/** Relit les fichiers des Anlagen et rend le bloc d'images — ou null.
+ *  Exportée sous les deux noms : la porte l'appelle, le banc la mesure. */
+export async function bilderBlockFuer(anlagen) {
+  const kandidaten = bildbareAnlagen(anlagen);
+  if (!kandidaten.length) return null;
+  const { getFile } = await import("../../lib/files.js");
+  const bilder = [];
+  for (const a of kandidaten) {
+    if (bilder.length >= BILD_MAX_ANZAHL) break;
+    try {
+      const f = await getFile(a.dateiId);
+      const daten = f && f.data ? String(f.data) : "";
+      // Seules les images, et seulement les petites (la taille se lit sur le
+      // data-URL : 4 caractères de base64 pour 3 octets).
+      if (!/^data:image\/(png|jpe?g|webp);base64,/i.test(daten)) continue;
+      const bytes = Math.floor((daten.length - daten.indexOf(",") - 1) * 3 / 4);
+      if (bytes > BILD_MAX_BYTES) continue;
+      bilder.push({ datenUrl: daten, name: clean(a.name) || clean(f.name) || "Beleg",
+        untertitel: [a.art, a.datum, a.objekt].map(clean).filter(Boolean).join(" · ") });
+    } catch (e) { console.warn("[dokumentation] Bild", e); }
+  }
+  if (!bilder.length) return null;
+  return bilderBlock({ titel: "Belege als Bild", bilder });
+}
+
 export const dokumentationRepository = {
   /** Les seuils des Auffälligkeiten (décision ⑥) : le standard, recouvert par
    *  ce que la Geschäftsführung a réglé. */
@@ -841,7 +889,7 @@ export const dokumentationRepository = {
    *  annexe, sur demande (`mitVerlauf`, décision ⑨) ; `variante: "kunde"`
    *  rend AUSSI le Bautagebuch pour l'Auftraggeber (décision ④, Einsatzleitung). */
   async zusammenstellen({ abteilungId, art = "tag", datum = null, drole = null, akteur = null, schreibRechte = null,
-    jetzt = new Date(), fokus = "", mitVerlauf = false, variante = null } = {}) {
+    jetzt = new Date(), fokus = "", mitVerlauf = false, mitBildern = false, variante = null } = {}) {
     const fehler = dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
     const abteilung = abteilungVon(abteilungId);
@@ -860,9 +908,14 @@ export const dokumentationRepository = {
     const varianten = {};
     if (buchDef && buchDef.zusammengesetzt) {
       // Décision ⑫ : une page par Abteilung, relue de son livre (même période, même Fokus).
+      // Décision ⑩ : la chronique d'un homme exige son NOM — un refus qui se lit.
+      if (buchDef.brauchtFokus && !clean(fokus))
+        throw new Error("Für die Mitarbeiter-Chronik fehlt der Name: bitte im Feld „Fokus“ den Mitarbeiter eintragen.");
+      const teile = buchDef.teile || null;
       const buecher = {}; const labels = {};
       for (const a of ABTEILUNGEN) {
         if (a.id === abteilungId || (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt)) continue;
+        if (teile && !teile.includes(a.id)) continue;
         try {
           const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus });
           buecher[a.id] = r.buch; labels[a.id] = a.label;
@@ -898,7 +951,16 @@ export const dokumentationRepository = {
       abschnitte = roh.map((a) => ({ titel: a.titel, anzahl: (a.objekte || []).length }));
     }
     const dok = buchZuDokument(buch, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: null, fokus: fokus ? { label: fokus } : null } });
+    // Décision ⑭ : les petites images DANS la pièce, sur option. La variante
+    // client les reçoit aussi (ce sont ses propres Belege) ; la fassung sans
+    // montants aussi : une image n'est pas un montant.
+    const bilder = mitBildern ? await bilderBlockFuer(buch.anlagen) : null;
+    if (bilder) {
+      dok.bloecke.push(bilder);
+      for (const v of Object.values(varianten)) if (v && Array.isArray(v.bloecke)) v.bloecke.push(bilder);
+    }
     return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, varianten, stand, datenstand,
+      bilder: bilder ? bilder.bilder.length : 0, bildQuellen: bildbareAnlagen(buch.anlagen).length,
       schwellen: regeln.schwellen, hatBuch: !!buchDef, hatKundenVariante: !!(buchDef && buchDef.varianten.includes("kunde")) };
   },
 
@@ -1211,3 +1273,6 @@ export const dokumentationRepository = {
     return { daten, name, motor, anzahl: Object.keys(dateien).length, fehlend, verzeichnis };
   },
 };
+
+/** Alias de banc (décision ⑭) : mesurer la règle sans passer par l'écran. */
+export const bilderBlockFuerTest = bilderBlockFuer;

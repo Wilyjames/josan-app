@@ -696,9 +696,38 @@ try {
       try {
         const hashVon = (h) => (String(h || "").match(/assets\/index-([A-Za-z0-9_-]+)\.js/) || [])[1] || null;
         const serviert = /^https?:/.test(BASE) ? await fetch(BASE, { signal: AbortSignal.timeout(15000) }).then((r) => r.text()).then(hashVon).catch(() => null) : null;
-        for (let i = 0; i < 3 && serviert; i++) {
+        let congedie = false;
+        for (let i = 0; i < 4 && serviert; i++) {
           const seite = await sonde.evaluate(() => { const s = document.querySelector('script[src*="assets/index-"]'); return s ? s.getAttribute("src") : null; }).then(hashVon).catch(() => null);
-          if (seite === serviert) { if (i) console.log(`  profil : page de garde rechargée ${i} fois pour le build ${serviert}`); break; }
+          if (seite === serviert) { if (i) console.log(`  profil : page de garde rechargée ${i} fois${congedie ? " (Service Worker congédié)" : ""} pour le build ${serviert}`); break; }
+          // ============================================================
+          //  12.09.2026, 02 h 50 — LE SERVICE WORKER DU BUILD MORT. Un simple
+          //  rechargement ne suffit pas : c'est l'ANCIEN Service Worker qui
+          //  sert l'ancien `index.html` depuis son cache, et cet index demande
+          //  des morceaux que le nouveau build ne sert plus. La page reste sur
+          //  « JOSAN · COCKPIT · WIRD GELADEN » jusqu'à ce que le nouveau
+          //  `sw.js` s'active et renavigue ses clients — bien après les 150 s
+          //  de patience du lecteur d'écran, qui rendait « unentschieden »,
+          //  puis SANS MESURE (mesure : DOK-LUECKE, deux tours perdus).
+          //
+          //  Au deuxième tour, on congédie donc le Service Worker et on vide
+          //  le Cache Storage de CE profil de mesure, puis on recharge. Cela
+          //  ne touche AUCUNE donnée de l'app (ni KV, ni base, ni session) :
+          //  seulement l'étagère où le navigateur garde les fichiers du build.
+          // ============================================================
+          if (i >= 1 && !congedie) {
+            congedie = true;
+            await sonde.evaluate(async () => {
+              if (navigator.serviceWorker) {
+                const regs = await navigator.serviceWorker.getRegistrations().catch(() => []);
+                await Promise.all(regs.map((r) => r.unregister().catch(() => null)));
+              }
+              if (window.caches) {
+                const kl = await caches.keys().catch(() => []);
+                await Promise.all(kl.map((k) => caches.delete(k).catch(() => null)));
+              }
+            }).catch(() => null);
+          }
           await sonde.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 8000 }).catch(() => null);
           await sonde.reload({ waitUntil: "domcontentloaded" }).catch(() => null);
           await new Promise((r) => setTimeout(r, 1500));

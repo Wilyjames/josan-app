@@ -203,6 +203,70 @@ export async function baueDokument(dok) {
       doc.setTextColor(...rgb(FARBEN.body));
       doc.text(zeilen, M + 14, y + 9);
       y += bh;
+    } else if (block.typ === "bilder") {
+      // ============================================================
+      //  12.09.2026, décision ⑭ — LES PETITES IMAGES DANS LA PIÈCE.
+      //  Une grille : trois par ligne, chacune sous son nom et sa date.
+      //  Une image qui ne tient pas sur la page en cours passe à la
+      //  suivante ENTIÈRE — jamais coupée en deux par un saut de page.
+      // ============================================================
+      const bilder = (block.bilder || []).filter((b) => b && b.datenUrl);
+      if (bilder.length) {
+        if (block.titel) {
+          if (y + 24 > pageBottom) { doc.addPage(); y = marginTopCont; }
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9.5);
+          doc.setTextColor(...rgb(FARBEN.navy3));
+          doc.text(block.titel, M, y + 10);
+          y += 18;
+        }
+        const spalten = block.spalten || 3;
+        const abstand = 10;
+        const zellW = (contentW - abstand * (spalten - 1)) / spalten;
+        const maxBildH = zellW * 0.78;
+        let i = 0;
+        while (i < bilder.length) {
+          const reihe = bilder.slice(i, i + spalten);
+          // La hauteur de la ligne : la plus haute image, plus sa légende.
+          const masse = reihe.map((b) => {
+            try {
+              const p = doc.getImageProperties(b.datenUrl);
+              const skala = Math.min(zellW / p.width, maxBildH / p.height);
+              return { w: p.width * skala, h: p.height * skala, ok: true };
+            } catch { return { w: 0, h: 0, ok: false }; }
+          });
+          const reihenH = Math.max(...masse.map((m) => m.h), 0) + 24;
+          if (y + reihenH > pageBottom) { doc.addPage(); y = marginTopCont; }
+          reihe.forEach((b, k) => {
+            const x = M + k * (zellW + abstand);
+            const m = masse[k];
+            if (m.ok && m.w > 0) {
+              try { doc.addImage(b.datenUrl, x, y, m.w, m.h); } catch { m.ok = false; }
+            }
+            if (!m.ok) {
+              doc.setDrawColor(...rgb(FARBEN.lineSoft));
+              doc.setLineWidth(0.5);
+              doc.rect(x, y, zellW, 40);
+              doc.setFont("helvetica", "italic");
+              doc.setFontSize(7);
+              doc.setTextColor(...rgb(FARBEN.slate));
+              doc.text("Bild nicht lesbar", x + 6, y + 22);
+            }
+            const unten = y + (m.ok ? m.h : 40) + 9;
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(7);
+            doc.setTextColor(...rgb(FARBEN.navy3));
+            doc.text(doc.splitTextToSize(b.name || "", zellW).slice(0, 1), x, unten);
+            if (b.untertitel) {
+              doc.setFont("helvetica", "italic");
+              doc.setTextColor(...rgb(FARBEN.slate));
+              doc.text(doc.splitTextToSize(b.untertitel, zellW).slice(0, 1), x, unten + 8);
+            }
+          });
+          y += reihenH;
+          i += spalten;
+        }
+      }
     } else if (block.typ === "tabelle") {
       if (block.titel) {
         if (y + 24 > pageBottom) { doc.addPage(); y = marginTopCont; }

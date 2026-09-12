@@ -7587,6 +7587,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dok-objekt-unter{color:${C.slate};font-size:var(--fs-sm);font-style:italic;margin-top:2px}
 .dok-absatz{margin:6px 0 6px 14px;color:${C.body};font-size:var(--fs-sm);border-left:2px solid ${C.lineSoft};padding-left:10px}
 .dok-kpi small{display:block;font-size:var(--fs-xs);color:${C.slate};margin-top:2px}
+.dok-bilder{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.dok-bild{margin:0;border:1px solid ${C.lineSoft};border-radius:8px;overflow:hidden;background:${C.card}}
+.dok-bild img{display:block;width:100%;height:120px;object-fit:cover}
+.dok-bild figcaption{padding:6px 8px;font-size:var(--fs-xs);color:${C.body};line-height:1.35}
+.dok-bild figcaption span{display:block;color:${C.slate}}
+@media print{.dok-bild img{height:auto}}
 [data-theme=dark] .dok-regeln{background:${C.shell2};border-color:${C.shell3};color:#D8DEE6}
 [data-theme=dark] .dok-objekt.e1 h3{color:${C.primSoft}}
 [data-theme=dark] .dok-nav-links a{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
