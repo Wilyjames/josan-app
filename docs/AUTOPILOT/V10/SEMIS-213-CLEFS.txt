@@ -1,0 +1,111 @@
+# LES CLEFS QUE LE SEMIS DU 12.09.2026 A POSÉES SUR LE STAGING (Wortlaut 213).
+#
+# CE FICHIER EXISTE POUR UNE RAISON PRÉCISE : l'autre session a demandé
+# « dis-moi les clefs que tu poses, je les écarterai de mes registres au lieu
+# de les prendre pour des résidus ». Les voici, toutes.
+#
+# CE NE SONT PAS DES RÉSIDUS DE CAMPAGNE. Elles s'effacent par le manifeste
+# docs/AUTOPILOT/V10/SEMIS-213-MANIFESTE.json :
+#     node scripts/v10/tmp/rz-semis.mjs effacer staging
+# et le sol se recompte après, l'empreinte devant revenir à l'identique.
+#
+# Sol AVANT le semis : 86 lignes, empreinte ade2f14f4572f99b2d6d59fd7e56917a
+# Clefs posées      : 90  backup:2 chat:7 file:4 foto:1 plan:2 state:74
+# Sol APRÈS         : 176 lignes
+#
+# NOTE DE MÉTHODE. Quatre de ces clefs ont failli sortir du manifeste : posées
+# au premier semis des conversations, elles ont été retrouvées au sol par le
+# second semis, qui les a reclassées « déjà là », donc hors de ma propriété.
+# L'effacement les aurait laissées derrière sur un sol déclaré rendu. L'outil
+# ne déclasse plus ce qu'il a posé.
+
+backup:vor_monat_oeffnen:latest
+backup:wiederherstellung_abbruch
+chat:konv:a_einsatzleitung_m01-jonas-weber
+chat:konv:a_einsatzleitung_m02-emre-kaya
+chat:konv:a_kraftstoff_m03-camille-perrin
+chat:konv:a_lohn_m01-jonas-weber
+chat:konv:a_lohn_m02-emre-kaya
+chat:konv:a_verwaltung_m03-camille-perrin
+chat:konv:b_21-09-27-09-26_b0
+file:s213f01
+file:s213f02
+file:s213p01
+file:s213p02
+foto:m01
+plan:week:05.10-11.10.26
+plan:week:28.09-04.10.26
+state:abschluss
+state:admin_reset_audit
+state:anschlaege
+state:anschlag_lesungen
+state:antraege
+state:anwesen
+state:bareme
+state:baustelle_delete_audit
+state:baustellenfotos
+state:baustellenfotos_papierkorb
+state:brett
+state:brettack
+state:buero
+state:bueroabschluss
+state:buerokonfig
+state:chatindex
+state:conf
+state:conf2
+state:dateien_archiv
+state:dateien_status
+state:datencenter
+state:dispomsgs
+state:distanzmatrix
+state:dokumentation_regeln
+state:dokumentationen
+state:durchfuehrung
+state:elkontrolle
+state:erinner
+state:eventlog_archiv
+state:fahrgemeinschaft
+state:fahrgemeinschaft_papierkorb
+state:fahrgemeinschaft_probleme
+state:fahrgemeinschaft_regeln
+state:fahrgemeinschaft_vorschlaege
+state:fahrgemeinschaften
+state:fileindex
+state:fuelreq
+state:fuelwk
+state:hinweise
+state:ist
+state:kaskade_journal
+state:koordination
+state:kundenkataloge
+state:ln
+state:lnanfragen
+state:lnklaerung
+state:lohn
+state:lohnabschluss
+state:lohnexporte
+state:lohnfreigabe
+state:lohnklaerung
+state:monatsabschluss
+state:msgs
+state:nachtraege
+state:notation
+state:notifstatus
+state:planungsfaelle
+state:projekte
+state:psaq
+state:qualis
+state:rechnungzuordnung
+state:sakrakanal
+state:showroom
+state:sonstige_antraege
+state:statistik_entscheidungen
+state:statistik_wirtschaftregeln
+state:steuerfaelle
+state:tankbelegzuordnung
+state:unterkunft_regeln
+state:unterkunft_vertraege
+state:unterkunft_zahlungen
+state:verf
+state:wa
+state:warueck
