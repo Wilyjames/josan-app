@@ -116,9 +116,22 @@ function posterQrPourArticle(o, artikelName) {
  *  seule ; l'oublier laisse la fiche affichée sans qu'aucune image ne soit
  *  jamais lue, et une attente qui n'aboutit jamais). */
 async function scannerOuvrir(page) {
-  if (!(await klick(page, "Scannen"))) return { ok: false, grund: "bouton « 📷 Scannen » introuvable" };
+  // 12.09.2026 — CES DEUX BOUTONS SE VISAIENT PAR LEUR MOT ALLEMAND, et la
+  // langue est devenue propre a chaque POSTE le matin meme (Wortlaut n°208,
+  // `josan:anzeige`). Un profil Chrome laisse en francais par une mesure
+  // precedente rendait « 📷 Numériser » : trois BLOCKED « bouton introuvable »
+  // le 28.09, pour un bouton rendu SANS CONDITION (MaterialVerfolgung.jsx:755).
+  // L'app n'y etait pour rien. On vise donc l'emoji, qui est ECRIT HORS du
+  // `tt()` dans les deux cas (`📷 {tt("Scannen")}` et `📸 {tt("Kamera-Scanner
+  // öffnen")}`) : aucune langue ne le traduit. `tag: "button"` ecarte le titre
+  // de la modale (`<b>📷 …</b>`, MaterialScan.jsx:83) et la tuile du profil
+  // Mitarbeiter (`<span>📷</span>`, MaterialMaBereich.jsx:181), qui portent le
+  // meme emoji sans etre ce bouton-ci. La langue est en outre fixee a
+  // l'ouverture de la session (schirm/sprache-festlegen.mjs) : c'est la
+  // ceinture, ceci est la bretelle.
+  if (!(await klick(page, "📷", { tag: "button" }))) return { ok: false, grund: "bouton « 📷 Scannen » introuvable" };
   await warten(500);
-  if (!(await klick(page, "Kamera-Scanner öffnen"))) {
+  if (!(await klick(page, "📸", { tag: "button" }))) {
     return { ok: false, grund: "bouton « 📸 Kamera-Scanner öffnen » introuvable — caméra absente (hatDetector faux ?) ou fiche non ouverte" };
   }
   return { ok: true };
@@ -174,11 +187,70 @@ async function gesteCameraCheck(page, o, g) {
   await warten(300);
 }
 
+/** 12.09.2026 — LE JOURNAL SE LIT AVEC SES LIGNES STORNEES A PART.
+ *  `tabelleLesen` ne rend que du TEXTE ; une ligne stornee y ressemble a une
+ *  ligne vivante, et la pastille « storniert » est TRADUITE (`tt`). On lit donc
+ *  la classe `.mv-storno` (MaterialVerfolgung.jsx:1207), qu'aucune langue ne
+ *  traduit : une Ausgabe annulee ne compte ni comme un mouvement, ni comme un
+ *  doublon. */
+const journalZeilen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const t = [...document.querySelectorAll("table")].find((x) => /Wann|Aktion|Material/i.test((x.querySelector("thead") || {}).innerText || ""));
+  if (!t) return null;
+  return [...t.querySelectorAll("tbody tr")].map((tr) => ({
+    cells: [...tr.querySelectorAll("td,th")].map((td) => n(td.innerText)),
+    storniert: !!tr.querySelector(".mv-storno"),
+  }));
+});
+
 async function gesteAusgabe(page, o, g) {
   const { menge, artikel, baustelle, maId } = g.params || {};
   if (!menge || !artikel || !baustelle || !maId) throw new Error(`params incomplets : ${JSON.stringify(g.params)}`);
   const bsName = baustelleName(baustelle);
   const maNameStr = maName(maId);
+
+  // ============================================================
+  //  12.09.2026 — UNE RECETTE QUI NE SE RELIT PAS SE REJOUE EN DOUBLE.
+  //
+  //  MESURE, ET C'EST MOI QUI L'AI FAITE : rejouant le 28.09 une seconde fois
+  //  pour verifier un correctif, cette recette a RESCANNE et pose une SECONDE
+  //  Ausgabe identique (1 × Verbrauchsmaterial → B03, 8 × → B07). Elle a
+  //  ensuite accuse l'app : « 2 lignes identiques pour ce SEUL scan —
+  //  anti-double-scan en defaut ». Il n'y avait pas eu un seul scan, il y en
+  //  avait eu deux, a vingt minutes d'intervalle. Et les neuf unites de trop
+  //  ont vide le magasin : la troisieme Ausgabe du jour (2 × → B06) n'avait
+  //  plus de stock, son bouton restait desactive, troisieme rouge.
+  //
+  //  Un rejeu est le mode NORMAL de cette campagne — on rejoue un jour des
+  //  qu'un correctif tombe. Une recette qui ecrit doit donc d'abord REGARDER
+  //  si son fait est deja pose. On lit le Journal avant de toucher a la
+  //  camera : une Ausgabe vivante (non stornee) qui porte l'article, le
+  //  chantier, la quantite, l'homme et le jour EST ce geste, deja joue.
+  // ============================================================
+  const wannAvant = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
+  const passtAvant = (z) => z.some((c) => /Ausgabe/.test(c)) && z.some((c) => c.includes(artikel))
+    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))) && z.some((c) => c.includes(maNameStr))
+    && (!wannAvant || z.some((c) => c.includes(wannAvant)));
+  await tabKlick(page, "Journal").catch(() => {});
+  await warten(800);
+  const dejaZeilen = await journalZeilen(page);
+  const dejaVivantes = (dejaZeilen || []).filter((z) => !z.storniert && passtAvant(z.cells));
+  o.mesure(`camera:${g.id}:deja_au_journal`, dejaVivantes.length);
+  if (dejaVivantes.length === 1) {
+    gesteErgebnis(o, g, "PASS", dejaVivantes[0].cells.join(" · "), "");
+    await tabKlick(page, "Artikel").catch(() => {});
+    await warten(400);
+    return;
+  }
+  if (dejaVivantes.length > 1) {
+    gesteErgebnis(o, g, "FAIL", dejaVivantes.map((z) => z.cells.join(" · ")).slice(0, 3),
+      `${dejaVivantes.length} Ausgaben vivantes identiques étaient DÉJÀ au Journal avant ce geste — rien n'a été scanné ; il faut en storner ${dejaVivantes.length - 1} (↩ Storno sur la ligne, la quantité revient au magasin)`);
+    await tabKlick(page, "Artikel").catch(() => {});
+    await warten(400);
+    return;
+  }
+  await tabKlick(page, "Artikel").catch(() => {});
+  await warten(600);
 
   const scan = await attendreArticleOuvertParCamera(page, o, artikel);
   if (!scan.ok) { gesteErgebnis(o, g, "BLOCKED", scan.lu, `caméra : ${scan.grund}`); return; }
@@ -251,13 +323,19 @@ async function gesteAusgabe(page, o, g) {
   // parfois quelques secondes après le clic). Une lecture unique à 2,4 s rendait FAIL
   // pour une Ausgabe qui existait (26.09|material|1, relue à l'écran à 12:01).
   let { t, zeilen: lignes, gewartet_s } = await tabelleAbwarten(page, "Wann|Aktion|Material", tuple, { sekunden: 15 });
+  // Une Ausgabe stornée n'est plus un mouvement : elle ne compte pas comme doublon.
+  const vivantes = async (brut) => {
+    const z = await journalZeilen(page);
+    return z ? z.filter((x) => !x.storniert && tuple(x.cells)).map((x) => x.cells) : brut;
+  };
+  lignes = await vivantes(lignes);
   // Anti-double-scan : la ligne vue, on laisse passer encore un cycle de détection
   // (350 ms côté app) et on RECOMPTE — un second mouvement né du même scan ne
   // naîtrait qu'après la première ligne, jamais avant.
   if (lignes.length) {
     await warten(1500);
     const nochmal = await tabelleLesen(page, "Wann|Aktion|Material");
-    if (nochmal) { t = nochmal; lignes = nochmal.zeilen.filter(tuple); }
+    if (nochmal) { t = nochmal; lignes = await vivantes(nochmal.zeilen.filter(tuple)); }
   }
   const lu = lignes[0] ? lignes[0].join(" · ") : (t ? `table lue en ${gewartet_s} s, aucune ligne ${artikel}/${bsName}/${maNameStr}${wann ? " du " + wann : ""}` : "table « Journal » introuvable");
   o.mesure(`camera:${g.id}:mouvements`, lignes.length);
@@ -414,9 +492,32 @@ export const probe = {
         else throw new Error(`fall inconnu : « ${fall} »`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
-        await modalFermer(page);
+        // 12.09.2026 — UNE REPRISE NE DOIT RIEN SUPPOSER.
+        // MESURE (28.09) : le geste 0 est mort sur « Execution context was
+        // destroyed » — la page avait navigué. Cette reprise-ci fermait une
+        // modale et cliquait un onglet SUR L'ÉCRAN QU'ELLE CROYAIT ENCORE
+        // AVOIR ; les deux gestes tombaient dans le vide, l'écran restait
+        // ailleurs, et les TROIS gestes suivants ont rendu « caméra : bouton
+        // « 📷 Scannen » introuvable » — un bouton pourtant rendu sans
+        // condition (MaterialVerfolgung.jsx:755). Un rouge a donc accusé la
+        // caméra pour une page qui n'était plus là. On vérifie désormais que
+        // l'écran est bien celui-ci ; sinon on le RETROUVE.
+        await modalFermer(page).catch(() => {});
         await tabKlick(page, "Artikel").catch(() => {});
         await warten(500);
+        const surEcran = await page.evaluate(() =>
+          [...document.querySelectorAll("button")].some((b) => (b.innerText || "").includes("📷"))).catch(() => false);
+        if (!surEcran) {
+          const retour = await naviZu(page, o, "PLANUNG", "Material-QR").catch(() => ({ ok: false, grund: "exception" }));
+          if (!retour.ok) {
+            await page.goto(o.base, { waitUntil: "networkidle2" }).catch(() => {});
+            await warten(1500);
+            await naviZu(page, o, "PLANUNG", "Material-QR").catch(() => {});
+          }
+          await warten(1200);
+          o.mesure(`geste:${g.id}:ecran_retrouve`, await page.evaluate(() =>
+            [...document.querySelectorAll("button")].some((b) => (b.innerText || "").includes("📷"))).catch(() => false));
+        }
       }
     }
   },

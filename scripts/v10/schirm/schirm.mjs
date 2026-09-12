@@ -100,6 +100,8 @@ import { anmeldenImFenster, coffreVorhanden } from "../oeil/anmeldung-im-fenster
 // K-1761 §3 : le verdict d'un lauf qui n'a pas tout mesure — fonction pure,
 // donc JOUABLE par un banc (schirm.mjs, lui, ouvre Chrome a l'import).
 import { laufVerdikt, messungVerdikt, daumenVerdikt } from "./verdikt.mjs";
+import { kontextUeberleben } from "./kontext-ueberleben.mjs";
+import { spracheFestlegen } from "./sprache-festlegen.mjs";
 // K-1948 (04.09.2026) — une SECONDE ligne, deliberement : la ligne
 // ci-dessus est relue mot pour mot par le banc de K-1928
 // (agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js, ⑦ « la loi est
@@ -263,6 +265,9 @@ if (UHR) console.log(`  horloge : la page croira être le ${UHR} (le serveur res
 //  branchement qui EST le scénario.
 // ============================================================
 const KAMERA = (process.env.JOSAN_V10_KAMERA || "").trim();
+/** La langue dans laquelle les recettes lisent l'ecran. Allemand par defaut :
+ *  c'est la langue des libelles qu'elles visent. `JOSAN_V10_SPRACHE=""` desarme. */
+const SPRACHE = process.env.JOSAN_V10_SPRACHE === undefined ? "de" : process.env.JOSAN_V10_SPRACHE.trim();
 if (KAMERA && !isAbsolute(KAMERA)) {
   console.error(`SCHIRM: JOSAN_V10_KAMERA REFUSE (« ${KAMERA} ») — un chemin ABSOLU est attendu (même exigence que --profil, K-0997) :`
     + " un chemin relatif ne rate pas forcément, mais il ne désigne pas le même fichier selon le cwd du lanceur.");
@@ -944,6 +949,9 @@ try {
     // les attentes de chaque sonde restent les siennes (rendre une sonde
     // patiente peut la rendre aveugle : ce n'est pas le meme geste).
     page.setDefaultNavigationTimeout(NAVIGATION_PLAFOND_MS);
+    // Une navigation ne tue plus la recette : deux reprises au plus, comptees
+    // sur la ligne (`kontext_zerstoert`). Le pourquoi est dans le module.
+    kontextUeberleben(page, ligne);
     // 03.09 — le cout de CETTE sonde, sur SA ligne : un tour cher se lit
     // alors par sonde, et non comme un total qu'on ne sait pas repartir.
     ladungenZaehlen(page, ligne);
@@ -986,6 +994,10 @@ try {
         ligne.mesures.build_beim_start = { serviert, seite, nachgeladen: versuche };
       } catch (e) { ligne.mesures.build_beim_start = { fehler: String((e && e.message) || e).slice(0, 120) }; }
     }
+    // La langue du poste se fixe UNE FOIS, ici, avant que la recette ne joue :
+    // un profil Chrome laissé en français par une mesure d'hier rendait « 📷
+    // Scannen » introuvable ce soir. Le pourquoi est dans le module.
+    ligne.mesures.sprache = await spracheFestlegen(page, SPRACHE);
     // ============================================================
     //  04.09.2026 — K-1883 · LES CAPTURES DES SONDES NE TOMBENT PLUS A LA
     //  RACINE DU DEPOT, ET AUCUNE SONDE N'A ETE TOUCHEE POUR CELA.

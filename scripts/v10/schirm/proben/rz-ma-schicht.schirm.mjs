@@ -116,10 +116,24 @@ function lireCarte(page, baustelle, von, tag) {
     // qui porte le quantième : on s'y enferme d'abord.
     const quantieme = String(tag || "").slice(8, 10).replace(/^0/, "");
     const jours = [...document.querySelectorAll(".mday")];
-    const jour = jours.find((j) => {
+    // 12.09.2026 — LE REPLI RENDAIT LE DEFAUT QU'IL AVAIT CORRIGE.
+    // Le garde ci-dessus s'enferme dans le « .mday » du quantieme ; mais quand
+    // cette colonne n'est PAS a l'ecran, il repliait sur `.today`, puis sur la
+    // page ENTIERE — et la recherche par Baustelle + heure attrapait de nouveau
+    // la carte d'un autre jour, exactement ce qu'il venait d'interdire. M06 a
+    // sept cartes « B02 · 06:00-18:00 » dans la fenetre ; celle du 29.09 a ete
+    // lue pour le geste du 02.10, et comme la zone de presence n'existe que le
+    // jour meme (`isToday`, App.jsx:14197), le verdict a rendu « zone anw
+    // absente de la carte » — sur une carte qui n'etait pas celle du geste.
+    // Le repli reste (une semaine peut se rendre sans colonne nommee), mais il
+    // se NOMME : l'appelant sait desormais sur quoi il a lu.
+    const parQuantieme = jours.find((j) => {
       const b = j.querySelector(".mday-date b");
       return b && String(b.textContent || "").trim().replace(/^0/, "") === quantieme;
-    }) || jours.find((j) => j.classList.contains("today")) || document;
+    }) || null;
+    const parToday = parQuantieme ? null : (jours.find((j) => j.classList.contains("today")) || null);
+    const jourQuelle = parQuantieme ? "quantieme" : parToday ? "today" : "page entiere";
+    const jour = parQuantieme || parToday || document;
     const cartes = [...jour.querySelectorAll(".mcard")];
     const vues = cartes.map((k) => {
       const b = k.querySelector(".mc-t b"); const t = k.querySelector(".mc-time");
@@ -129,12 +143,14 @@ function lireCarte(page, baustelle, von, tag) {
       const b = k.querySelector(".mc-t b"); const t = k.querySelector(".mc-time");
       return b && t && n(b.textContent).includes(baustelle) && n(t.textContent).includes(von);
     });
-    if (!cible) return { gefunden: false, cartes_vues: vues };
+    if (!cible) return { gefunden: false, cartes_vues: vues, jour_quelle: jourQuelle, jours_a_l_ecran: jours.length };
     const pill = cible.querySelector(".bst-pill");
     const bstBoutons = [...cible.querySelectorAll(".bst-row button")].map((b) => n(b.innerText));
     const anwBoutons = [...cible.querySelectorAll(".anw-btns button.anw")].map((b) => ({ texte: n(b.innerText), on: b.classList.contains("on") }));
     return {
       gefunden: true,
+      jour_quelle: jourQuelle,
+      jours_a_l_ecran: jours.length,
       baustelle_lu: n((cible.querySelector(".mc-t b") || {}).innerText),
       horaire_lu: n((cible.querySelector(".mc-time") || {}).innerText),
       bst_pill: pill ? n(pill.textContent) : null,
@@ -158,18 +174,24 @@ function cliquerDansCarte(page, baustelle, von, zone, pictogramme, tag) {
     // et rendait « bouton ✓ absent » alors que la bonne carte l'offrait.
     const quantieme = String(tag || "").slice(8, 10).replace(/^0/, "");
     const jours = [...document.querySelectorAll(".mday")];
-    const jour = jours.find((j) => {
+    const jourExact = jours.find((j) => {
       const q = j.querySelector(".mday-date b");
       return q && String(q.textContent || "").trim().replace(/^0/, "") === quantieme;
-    }) || jours.find((j) => j.classList.contains("today")) || document;
+    }) || null;
+    // Meme repli qu'au lecteur, et meme regle : il se NOMME. Lire la carte d'un
+    // autre jour et conclure « zone anw absente » est le defaut que le garde du
+    // 11.09 avait corrige, et que ce repli silencieux reintroduisait.
+    const parToday2 = jourExact ? null : (jours.find((j) => j.classList.contains("today")) || null);
+    const quelle = jourExact ? "quantieme" : parToday2 ? "today" : "page entiere";
+    const jour = jourExact || parToday2 || document;
     const cartes = [...jour.querySelectorAll(".mcard")];
     const cible = cartes.find((k) => {
       const b = k.querySelector(".mc-t b"); const t = k.querySelector(".mc-time");
       return b && t && n(b.textContent).includes(baustelle) && n(t.textContent).includes(von);
     });
-    if (!cible) return { ok: false, grund: "carte introuvable" };
+    if (!cible) return { ok: false, grund: `carte introuvable (colonne du jour : ${quelle}, ${jours.length} jour(s) à l'écran)` };
     const zoneEl = zone === "bst" ? cible.querySelector(".bst-row") : cible.querySelector(".anw-btns");
-    if (!zoneEl) return { ok: false, grund: `zone « ${zone} » absente de la carte` };
+    if (!zoneEl) return { ok: false, grund: `zone « ${zone} » absente de la carte lue${quelle === "quantieme" ? "" : ` — ATTENTION : la colonne du ${quantieme} n'était PAS à l'écran, la carte lue vient de « ${quelle} » et n'est donc peut-être pas celle du geste ; la zone de présence n'existe que le jour même (isToday, App.jsx:14197)`}` };
     const boutons = [...zoneEl.querySelectorAll("button")];
     const bouton = boutons.find((b) => n(b.innerText).startsWith(pictogramme));
     if (!bouton) return { ok: false, grund: `bouton « ${pictogramme} » absent (boutons vus : ${boutons.map((b) => n(b.innerText)).join(" | ") || "aucun"})` };

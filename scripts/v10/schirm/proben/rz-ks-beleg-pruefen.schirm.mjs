@@ -15,6 +15,41 @@ async function connecte(page, o) {
   return m.ok;
 }
 
+/** 12.09.2026 — UN ROUGE QUI NE DIT PAS POURQUOI NE SE CORRIGE PAS.
+ *  Le rejeu du 28.09 a rendu deux FAIL « la carte ne relit pas « geprüft »
+ *  (.kf-belegok), ni en 45 s ni après rechargement » — avec, pour toute preuve,
+ *  `{"texte":null}`. Or `texte: null` ne veut PAS dire « la carte est là sans sa
+ *  pastille » : il veut dire qu'aucune carte de cet homme sur ce chantier n'est
+ *  à l'écran. Les quatre phases (⏳ 🧾 🔍 ✓) se rendent pourtant sur la MÊME
+ *  page (LeitstandBelege.jsx:351, `PHASEN_UI.map`) : une carte qui passe en
+ *  « abgeschlossen » ne quitte pas l'écran. Donc ce n'est pas la carte qui a
+ *  bougé, c'est l'ÉCRAN qui n'était plus le bon — et le verdict ne le disait
+ *  pas, parce que le lecteur ne rapportait que ce qu'il cherchait.
+ *  Il rapporte désormais ce qu'il VOIT : combien de cartes, quel onglet est
+ *  actif, quelles sections sont rendues, et le titre de l'écran. Le prochain
+ *  rouge nommera sa cause au lieu de la laisser deviner. */
+const karteLesen = (page, { nom, baustelle, tagLabels, betrag }) => page.evaluate(({ nom, baustelle, tagLabels, formes }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const cartes = [...document.querySelectorAll(".kf-item")];
+  const alle = cartes.filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
+  const parTag = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
+  const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
+  const c = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
+  if (c) return { texte: n(c.innerText).slice(0, 500), abgeschlossen: !!c.querySelector(".kf-belegok"), pruefungEncore: !!c.querySelector(".kf-pruef") };
+  // L'écran, tel qu'il est, pour que l'absence se raconte.
+  return {
+    texte: null, abgeschlossen: false, pruefungEncore: false,
+    ecran: {
+      kf_item_total: cartes.length,
+      cet_homme_ce_chantier: alle.length,
+      onglet_actif: n((document.querySelector(".seg2.wide button.on") || {}).innerText) || null,
+      onglets: [...document.querySelectorAll(".seg2.wide button")].map((b) => n(b.innerText)).slice(0, 8),
+      sections: [...document.querySelectorAll(".sec .sec-t")].map((x) => n(x.innerText)).slice(0, 8),
+      titre: n((document.querySelector("h1, h2, .page-h, .sec-t") || {}).innerText).slice(0, 80) || null,
+    },
+  };
+}, { nom, baustelle, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+
 const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
   const b = [...document.querySelectorAll(".seg2.wide button")].find((x) => (x.innerText || "").trim().startsWith(e));
   if (!b) return false;
@@ -25,6 +60,30 @@ const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
  *  (Intl.NumberFormat vs. une composition manuelle) ; jamais un chiffre en dur. */
 const hatBetragNegatif = (txt, n) => new RegExp("[-−]\\s*" + Math.abs(Number(n)).toFixed(2).replace(".", ",")
   + "[" + String.fromCharCode(32, 160, 8239) + "]*€").test(String(txt || ""));
+
+/** 12.09.2026 — UNE DIFFERENCE SE LIT AUSSI COMME UN ECART.
+ *  MESURE (rejeu du 28.09, nr 10, M11) : la recette rendait « déjà géprüft, mais
+ *  la différence 35,00 € ne se relit nulle part », et la carte disait pourtant
+ *  « Freigegeben: 335,00 € … 🧾 Beleg: 300,00 € ✓ geprüft ». L'écart EST la
+ *  différence ; l'app ne l'écrit simplement jamais sous la forme « −35,00 € »
+ *  sur cet écran. Et le lendemain, le Lohn ayant confirmé la retenue, le montant
+ *  négatif qui existait le jour même avait disparu au profit d'une ligne
+ *  « ✓ ABGEZOGEN » : un fait qui a suivi son cours ne se relit plus dans la
+ *  forme qu'il avait au premier jour. On accepte donc les DEUX formes, et on
+ *  mesure laquelle a porté la preuve.
+ *  Rend l'écart lu sur la carte, ou null si la carte ne porte pas les deux
+ *  montants. */
+export function differenzAusKarte(texte) {
+  const t = String(texte || "");
+  const lis = (etikett) => {
+    const m = t.match(new RegExp(etikett + "[^0-9-]{0,12}([0-9][0-9. ]*,[0-9]{2})"));
+    return m ? Number(m[1].replace(/[. ]/g, "").replace(",", ".")) : null;
+  };
+  const frei = lis("Freigegeben:");
+  const beleg = lis("Beleg:");
+  if (frei == null || beleg == null) return null;
+  return Math.round((frei - beleg) * 100) / 100;
+}
 
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
 
@@ -100,8 +159,11 @@ export const probe = {
             continue;
           }
           if (dejaFait && dejaFait.abgeschlossen) {
-            const okDiff = differenz === 0 || hatBetragNegatif(await page.evaluate(() => document.body.innerText), differenz);
-            gesteErgebnis(o, g, okDiff ? "PASS" : "BLOCKED", dejaFait, okDiff ? undefined : `déjà géprüft, mais la différence ${eur(differenz)} ne se relit nulle part`);
+            const ecartDeja = differenzAusKarte(dejaFait.texte);
+            const okDiff = differenz === 0
+              || hatBetragNegatif(await page.evaluate(() => document.body.innerText), differenz)
+              || (ecartDeja != null && Math.abs(Math.abs(ecartDeja) - Math.abs(differenz)) < 0.005);
+            gesteErgebnis(o, g, okDiff ? "PASS" : "BLOCKED", { ...dejaFait, ecart_de_la_carte: ecartDeja }, okDiff ? undefined : `déjà géprüft, mais la différence ${eur(differenz)} ne se relit nulle part — ni montant négatif, ni écart sur la carte${ecartDeja != null ? ` (la carte donne ${eur(ecartDeja)})` : ""}`);
           } else {
             gesteErgebnis(o, g, "BLOCKED", dejaFait, `aucune carte « ${nom} · ${bName} » avec une Prüfung ouverte (.kf-pruef) — le Beleg n'est peut-être pas encore déposé`);
           }
@@ -123,14 +185,7 @@ export const probe = {
         let carteApres = null, geprueft = false;
         for (let i = 0; i < 90; i++) {
           await warten(500);
-          carteApres = await page.evaluate(({ nom, baustelle, tagLabels, formes }) => {
-            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
-            const parTag = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
-            const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
-            const c = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
-            return c ? { texte: n(c.innerText).slice(0, 500), abgeschlossen: !!c.querySelector(".kf-belegok"), pruefungEncore: !!c.querySelector(".kf-pruef") } : { texte: null, abgeschlossen: false, pruefungEncore: false };
-          }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+          carteApres = await karteLesen(page, { nom, baustelle: bName, tagLabels, betrag });
           geprueft = carteApres.abgeschlossen && !carteApres.pruefungEncore;
           if (geprueft) break;
         }
@@ -141,28 +196,39 @@ export const probe = {
           // la preuve reste celle de l'écran (après rechargement, il relit le dépôt), et le
           // rafraîchissement manqué est mesuré à part, jamais tu.
           await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" }); await warten(1500);
+          // Le retour de ces deux gestes se PERDAIT : un onglet non cliqué laissait
+          // la recette lire un écran qui n'était pas celui des Belege, et rendre
+          // « la carte ne relit pas geprüft » pour un écran qui ne portait aucune carte.
           const nav2 = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
-          if (nav2) { await warten(1200); await ongletParEmoji(page, "🧾"); await warten(1500); }
-          carteApres = await page.evaluate(({ nom, baustelle, tagLabels, formes }) => {
-            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
-            const parTag = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
-            const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
-            const c = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
-            return c ? { texte: n(c.innerText).slice(0, 500), abgeschlossen: !!c.querySelector(".kf-belegok"), pruefungEncore: !!c.querySelector(".kf-pruef") } : { texte: null, abgeschlossen: false, pruefungEncore: false };
-          }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+          let onglet2 = false;
+          if (nav2) { await warten(1200); onglet2 = await ongletParEmoji(page, "🧾"); await warten(1500); }
+          o.mesure(`geste:${g.id}:retour_ecran`, { navigation: nav2, onglet: onglet2 });
+          carteApres = await karteLesen(page, { nom, baustelle: bName, tagLabels, betrag });
           geprueft = carteApres.abgeschlossen && !carteApres.pruefungEncore;
           o.mesure(`geste:${g.id}:nach_reload`, { geprueft, carte: carteApres });
-          if (!geprueft) { gesteErgebnis(o, g, "FAIL", carteApres, "la carte ne relit pas « geprüft » (.kf-belegok), ni en 45 s ni après rechargement de l'écran"); continue; }
+          if (!geprueft) {
+            // La phrase dit ce qui manque ET ce qu'on avait sous les yeux : une carte
+            // sans pastille et un écran sans carte sont deux défauts différents.
+            const e = carteApres && carteApres.ecran;
+            const pourquoi = carteApres && carteApres.texte === null
+              ? (!nav2 ? "l'écran Kraftstoff n'a pas été retrouvé après rechargement"
+                : !onglet2 ? "l'onglet 🧾 n'a pas été cliqué après rechargement"
+                : `aucune carte « ${nom} · ${bName} » n'est à l'écran (${e ? e.kf_item_total : "?"} carte(s) en tout, onglet « ${e ? e.onglet_actif : "?"} »)`)
+              : "la carte est là mais ne relit pas « geprüft » (.kf-belegok), ni en 45 s ni après rechargement de l'écran";
+            gesteErgebnis(o, g, "FAIL", carteApres, pourquoi);
+            continue;
+          }
           o.mesure(`geste:${g.id}:befund_rafraichissement`, "« geprüft » relu seulement après rechargement : l'écran ne s'est pas rafraîchi seul en 10 s (défaut d'écran à consigner)");
         }
 
         if (differenz && Math.abs(differenz) > 0.004) {
           const pageTexte = await page.evaluate(() => document.body.innerText);
-          const differenceVue = hatBetragNegatif(pageTexte, differenz);
-          o.mesure(`geste:${g.id}:differenz_vue`, { attendu: eur(-Math.abs(differenz)), vue: differenceVue });
-          if (!differenceVue) {
-            gesteErgebnis(o, g, "FAIL", { carteApres }, `Beleg inférieur (différence ${eur(differenz)}) mais aucun montant négatif de ce montant ne se lit sur l'écran (compte du Mitarbeiter)`);
+          const negatifVu = hatBetragNegatif(pageTexte, differenz);
+          const ecartCarte = differenzAusKarte(carteApres && carteApres.texte);
+          const ecartVu = ecartCarte != null && Math.abs(Math.abs(ecartCarte) - Math.abs(differenz)) < 0.005;
+          o.mesure(`geste:${g.id}:differenz_vue`, { attendu: eur(Math.abs(differenz)), montant_negatif: negatifVu, ecart_de_la_carte: ecartCarte, par: negatifVu ? "montant négatif" : ecartVu ? "écart Freigegeben − Beleg" : null });
+          if (!negatifVu && !ecartVu) {
+            gesteErgebnis(o, g, "FAIL", { carteApres, ecartCarte }, `Beleg inférieur (différence ${eur(differenz)}) : ni montant négatif à l'écran, ni écart « Freigegeben − Beleg » sur la carte${ecartCarte != null ? ` (la carte donne ${eur(ecartCarte)})` : " (la carte ne porte pas les deux montants)"}`);
             continue;
           }
         }

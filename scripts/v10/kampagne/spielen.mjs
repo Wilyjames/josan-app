@@ -13,7 +13,7 @@
 //
 //  Registre : docs/AUTOPILOT/VT2609/BEWEIS-<tag>.jsonl, une ligne par pas.
 // ============================================================
-import { readFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, appendFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { homedir } from "node:os";
@@ -125,6 +125,26 @@ export const FAMILIEN = [
       { profil: "lohn", rezept: "rz-lohn-vorschuss-abziehen", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]), monat: m[3] } },
       { profil: "lohn", rezept: "rz-lohn-vorschuss", params: { maId: m[1].toLowerCase(), betrag: zahl(m[2]), monat: m[3] } },
     ] },
+  // ------------------------------------------------------------------
+  //  12.09.2026 — TROIS GESTES QUI N'AVAIENT AUCUNE RECETTE.
+  //  Ordre de Wilfrid : « sme les recette ». Les trois recettes sont ecrites ;
+  //  deux d'entre elles rendront BLOCKED tant qu'un fait AMONT manque dans le
+  //  monde, et c'est voulu : un BLOCKED qui nomme son manque vaut infiniment
+  //  mieux qu'un FREI que personne ne regarde. Le detail de chaque manque est
+  //  dans l'en-tete de sa recette et dans proben/TROIS-RECETTES.REGLE.md.
+  // ------------------------------------------------------------------
+  { profil: "teamleiter", re: /^Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben$/, familie: "tl-aufgabe-blockiert",
+    pas: () => [{ profil: "teamleiter", rezept: "rz-tl-aufgabe-blockiert", params: {} }] },
+  // La panne ne peut porter son `panneStatus` que par `panneMelden`, qui vit
+  // dans le panneau du MITARBEITER (App.jsx:13721) — hors d'atteinte du profil
+  // fuhrpark, et aucun geste mitarbeiter des 14 jours ne l'appelle.
+  { profil: "fuhrpark", re: /^Panne (B\d\d) \(([^)]+)\) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung$/, familie: "fp-panne",
+    pas: (g, m) => [{ profil: "fuhrpark", rezept: "rz-fp-panne", params: { baustelle: m[1], fahrzeug: m[2].trim(), betrag: 2200 } }] },
+  // Le radar M06 et la cloche automatique passent seuls ; « AU J+3 relancée
+  // (M02) » attend une Krankmeldung de M02 vieille de trois jours au 29.09,
+  // que personne n'a encore posée.
+  { profil: "verwaltung", re: /^Dokument (M\d\d) à J-7 → nicht planbar → Dokument anfordern ; AU J\+3 relancée \((M\d\d)\)$/, familie: "vw-dokument-anfordern",
+    pas: (g, m) => [{ profil: "verwaltung", rezept: "rz-vw-dokument-anfordern", params: { maId: m[1], auMaId: m[2] } }] },
   { profil: "verwaltung", re: /^Schulung de (M\d\d) enregistrée \(([\d,]+) h\)/, familie: "vw-schulung",
     pas: (g, m) => [{ profil: "verwaltung", rezept: "rz-vw-schulung", params: { maId: m[1].toLowerCase(), stunden: Number(m[2].replace(",", ".")) } }] },
   { profil: "material", re: /^Ausgabe par QR : (\d+) × (VT2609 .+?) → (VT2609-B\d\d) [^,]+, destinataire (M\d\d)/, familie: "mat-ausgabe",
@@ -304,6 +324,11 @@ export function kameraFuerGesten(gesten, { profil = "kamera", sekundenProFolie =
   return schreibeY4M(chemin, folien);
 }
 
+/** Le rapport lu appartient-il AU TOUR qui vient de se jouer ? Une seconde de
+ *  marge : certains systemes de fichiers arrondissent la date de modification.
+ *  Pur, donc au banc : v10.ein-bericht-von-gestern-ist-kein-bericht.test.js */
+export const rapportIstFrisch = (mtimeMs, t0) => Number(mtimeMs) >= Number(t0) - 1000;
+
 /** Joue une recette pour une liste de gestes (même profil joueur, même recette). */
 export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
   // 11.09.2026 — LAUF 2, jour 1 : deux recettes jouées sous le MÊME profil (m09 : sa
@@ -320,10 +345,31 @@ export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
   const t0 = Date.now();
   const r = spawnSync(process.execPath, [REPO + "/scripts/v10/schirm/schirm.mjs", "--url", URL, "--profil", profilPfad(profil), "--filtre", rezept], { env, encoding: "utf8", cwd: REPO, maxBuffer: 64 * 1024 * 1024 });
   const dauer = Math.round((Date.now() - t0) / 1000);
-  let sonde = null;
+  // ============================================================
+  //  12.09.2026 — UN RAPPORT D'HIER N'EST PAS LE RAPPORT DE CE TOUR.
+  //
+  //  MESURE (01.10, M13, nr 29) : le coureur n'a écrit AUCUN rapport pour ce
+  //  tour, et on relisait celui du même profil et de la même recette, daté de
+  //  16 h 56, joué sur le 25.09. `sonde` n'étant pas nul, le verdict devenait
+  //  OHNE « la recette n'a pas rendu de verdict » — ce qui accuse la recette de
+  //  silence alors que le lanceur n'a rien joué du tout. Deux faits très
+  //  différents, et seul le second se corrige.
+  //
+  //  ET LE DANGER EST PIRE QUE CE ROUGE. Le fichier est nommé par le profil et
+  //  la recette, jamais par le JOUR : en rejouant un jour déjà joué, le vieux
+  //  rapport porte les MÊMES identifiants de geste. Une `geste:<id>` en PASS y
+  //  aurait été relue comme le verdict de ce tour-ci, et la campagne aurait
+  //  inscrit un vert pour une mesure qui n'a pas eu lieu. Le rapport doit donc
+  //  être POSTÉRIEUR au lancement, sans quoi il n'existe pas.
+  // ============================================================
+  let sonde = null, rapportZuAlt = false;
   try {
-    const j = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/V10/" + rapport, "utf8"));
-    sonde = (j.sondes || []).find((s) => s.nom === rezept) || null;
+    const chemin = REPO + "/docs/AUTOPILOT/V10/" + rapport;
+    if (!rapportIstFrisch(statSync(chemin).mtimeMs, t0)) { rapportZuAlt = true; }
+    else {
+      const j = JSON.parse(readFileSync(chemin, "utf8"));
+      sonde = (j.sondes || []).find((s) => s.nom === rezept) || null;
+    }
   } catch { sonde = null; }
   const lanceur = (r.stdout || "").split("\n").filter((l) => /SCHIRM:|profil :/.test(l)).slice(-2).join(" | ").slice(0, 300);
   const lignes = [];
@@ -331,9 +377,12 @@ export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
     const m = sonde && sonde.mesures && sonde.mesures[`geste:${g.id}`];
     const asserts = sonde ? (sonde.assertions || []).filter((a) => String(a.phrase || "").startsWith(g.id + " ")) : [];
     const statut = m ? m.statut : (sonde ? "OHNE" : "BLOCKED");
+    const sansRapport = rapportZuAlt
+      ? `le lanceur n'a écrit aucun rapport pour ce tour (exit ${r.status}) — celui qui porte ce nom date d'un tour précédent et n'a pas été lu : ${lanceur}`
+      : `le lanceur n'a pas joué la recette (exit ${r.status}) : ${lanceur}`;
     lignes.push({
       id: g.id, tag: g.tag, profil_geste: g.profil, spieler: profil, rezept, familie: g.familie, text: g.text, ref: g.ref, params: g.params,
-      statut, grund: m ? m.grund : (sonde ? "la recette n'a pas rendu de verdict pour ce geste" : `le lanceur n'a pas joué la recette (exit ${r.status}) : ${lanceur}`),
+      statut, grund: m ? m.grund : (sonde ? "la recette n'a pas rendu de verdict pour ce geste" : sansRapport),
       lu: m ? m.lu : null, assertions: asserts.map((a) => ({ ok: a.ok, phrase: a.phrase })),
       exit: r.status, dauer_s: dauer, zeit: new Date().toISOString(),
     });

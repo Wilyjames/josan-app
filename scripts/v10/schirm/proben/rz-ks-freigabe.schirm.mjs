@@ -133,15 +133,48 @@ export const probe = {
         // score de plausibilité. Libérer l'ouverte doublerait l'argent. On cherche
         // donc D'ABORD la carte REFERMÉE qui porte déjà le montant du monde : elle
         // est la preuve que le geste est fait, et on ne touche plus à rien.
-        const schonFrei = await page.evaluate(({ nom, baustelle, tagLabels, betragTxt }) => {
+        // 12.09.2026 — LE MONTANT SE COMPARE PAR `hatBetrag`, JAMAIS PAR `includes`.
+        // MESURE : `eur(250)` rend « 250,00 » + U+00A0 + « € » (l'espace insecable
+        // d'Intl, que le `.replace()` d'eur ne vise pas), tandis que le texte de
+        // l'ecran passe par `\s+` qui, LUI, ecrase U+00A0 en espace ordinaire. Les
+        // deux chaines se ressemblent a l'oeil et ne s'egalent jamais. La carte de
+        // M07 portait « FREIGEGEBEN 250,00 € » et la recette rendait BLOCKED
+        // « l'Anfrage n'a pas ete deposee ». On rapporte donc les candidates, et on
+        // compare en Node avec le comparateur de la maison, qui accepte les trois
+        // espaces (32, 160, 8239). Voir la memoire « Sondes : montants et casse ».
+        const kandidaten = await page.evaluate(({ nom, baustelle, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const nbsp = (s) => String(s || "").replace(/ /g, " ");
-          const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)
-            && (tagLabels || []).some((t) => n(x.innerText).includes(t))
-            && !x.querySelector(".bst-ok") && !x.querySelector(".kf-lt-form")
-            && nbsp(n(x.innerText)).includes(betragTxt));
-          return c ? n(c.innerText).slice(0, 600) : null;
-        }, { nom, baustelle: bName, tagLabels, betragTxt: eur(betrag).replace(/ /g, " ") });
+          return [...document.querySelectorAll(".kf-item")]
+            .filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle))
+            .map((x) => ({
+              texte: n(x.innerText).slice(0, 600),
+              amTag: (tagLabels || []).some((t) => n(x.innerText).includes(t)),
+              offen: !!x.querySelector(".bst-ok") || !!x.querySelector(".kf-lt-form"),
+            }));
+        }, { nom, baustelle: bName, tagLabels });
+        const geschlossenMitBetrag = kandidaten.filter((k) => !k.offen && hatBetrag(k.texte, betrag));
+        const amTagGeschlossen = geschlossenMitBetrag.find((k) => k.amTag) || null;
+        const schonFrei = amTagGeschlossen ? amTagGeschlossen.texte : null;
+        // La regle `einzige` (plus haut) dit qu'une SEULE carte de cet homme sur ce
+        // chantier, quand aucune ne porte la date du monde, EST l'Anfrage du geste
+        // (nr 22, M07 : malade le 29.09, Anfrage posee sur sa Schicht du 24.09).
+        // Elle exigeait la carte OUVERTE. Une fois le geste joue, la carte se
+        // referme, et le rejeu du meme jour rendait BLOCKED pour une Anfrage liberee
+        // quelques minutes plus tot (12.09 : PASS a 17h45, BLOCKED a 18h14, rien
+        // n'ayant change que le geste lui-meme). Une recette qui ne sait pas relire
+        // son propre travail ne se rejoue pas. La symetrie est stricte : une seule
+        // carte candidate, refermee, portant le montant exact du monde.
+        const schonFreiOhneTag = (!schonFrei && kandidaten.length === 1 && !av.amTag && geschlossenMitBetrag.length === 1)
+          ? geschlossenMitBetrag[0].texte : null;
+        if (!schonFrei && !schonFreiOhneTag && av.idx < 0) {
+          // Le rouge dira ce que les cartes PORTENT, pas seulement ce qu'on n'y a pas trouve.
+          o.mesure(`geste:${g.id}:cartes_de_cet_homme`, kandidaten);
+        }
+        if (schonFreiOhneTag) {
+          o.mesure(`geste:${g.id}:deja_traitee_sans_date`, "la seule carte de cet homme sur ce chantier est refermée et porte le montant du monde, mais ne porte pas la date du geste (Anfrage posée sur une autre Schicht — voir la règle `einzige`)");
+          gesteErgebnis(o, g, "PASS", { carte: schonFreiOhneTag, montant_freigegeben: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom} · Baustelle=${bName}`, deja_traitee: true, sans_date_du_geste: true });
+          continue;
+        }
         if (schonFrei) {
           gesteErgebnis(o, g, "PASS", { carte: schonFrei, montant_freigegeben: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom} · Baustelle=${bName} · Schicht ${tagLabels[0]}`, deja_traitee: true });
           continue;
@@ -281,7 +314,7 @@ export const probe = {
               neuGeladen.push(Math.round((Date.now() - t0) / 100) / 10);
             } catch { /* la relecture dira ce qu'il en est */ }
           }
-          apres = await page.evaluate(({ nom, baustelle, betragTxt, tagLabels }) => {
+          apres = await page.evaluate(({ nom, baustelle, betragRe, tagLabels }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
           // première trouvée était celle d'une Anfrage déjà close, et la recette
@@ -301,13 +334,12 @@ export const probe = {
             // visée est REFERMÉE comme celle de nr 13 (même homme, même chantier) ; le repli
             // « première carte » relisait 300 € et rendait FAIL. Le fait qui distingue les
             // deux est le MONTANT libéré : on cherche d'abord la carte refermée qui le porte.
-            const nbsp = (s) => String(s || "").replace(/ /g, " ");
             const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle)
               && (tagLabels || []).some((t) => n(x.innerText).includes(t)));
-            const refermeeMitBetrag = alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && nbsp(n(x.innerText)).includes(betragTxt));
+            const refermeeMitBetrag = alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && new RegExp(betragRe).test(n(x.innerText)));
             const cc = refermeeMitBetrag || c;
             return cc ? { texte: n(cc.innerText).slice(0, 600), formOffen: !!cc.querySelector(".kf-lt-form"), offen: !!cc.querySelector(".bst-ok"), toasts } : { texte: null, formOffen: false, offen: false, toasts };
-          }, { nom, baustelle: bName, betragTxt: eur(betrag).replace(/ /g, " "), tagLabels });
+          }, { nom, baustelle: bName, betragRe: Number(betrag).toFixed(2).replace(".", ",") + "[" + String.fromCharCode(32, 160, 8239) + "]*€", tagLabels });
           if (apres && apres.toasts.length) toastsVus.push(...apres.toasts.filter((t) => !toastsVus.includes(t)));
           if (apres && apres.texte && !apres.formOffen && !apres.offen && hatBetrag(apres.texte, betrag)) break;
         }
@@ -325,15 +357,14 @@ export const probe = {
           const nav2 = (await naviZu(page, o, "PLANUNG", "Kraftstoff")).ok || (await naviZu(page, o, "KRAFTSTOFF", "Kraftstoff")).ok;
           if (nav2) {
             await warten(1000); await ongletParEmoji(page, "⛽"); await warten(1500);
-            const nach = await page.evaluate(({ nom, baustelle, betragTxt, tagLabels }) => {
+            const nach = await page.evaluate(({ nom, baustelle, betragRe, tagLabels }) => {
               const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-              const nbsp = (s) => String(s || "").replace(/ /g, " ");
               const alle = [...document.querySelectorAll(".kf-item")].filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
               const tagPasst = (x) => (tagLabels || []).some((t) => n(x.innerText).includes(t));
-              const c = alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && nbsp(n(x.innerText)).includes(betragTxt) && tagPasst(x))
-                || alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && nbsp(n(x.innerText)).includes(betragTxt));
+              const c = alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && new RegExp(betragRe).test(n(x.innerText)) && tagPasst(x))
+                || alle.find((x) => !x.querySelector(".kf-lt-form") && !x.querySelector(".bst-ok") && new RegExp(betragRe).test(n(x.innerText)));
               return c ? { texte: n(c.innerText).slice(0, 600), formOffen: false, offen: false, toasts: [] } : null;
-            }, { nom, baustelle: bName, betragTxt: eur(betrag).replace(/ /g, " "), tagLabels });
+            }, { nom, baustelle: bName, betragRe: Number(betrag).toFixed(2).replace(".", ",") + "[" + String.fromCharCode(32, 160, 8239) + "]*€", tagLabels });
             if (nach) { apres = nach; relu = true; o.mesure(`geste:${g.id}:nach_reload`, nach.texte.slice(0, 200)); }
           }
         }

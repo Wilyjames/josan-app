@@ -19,7 +19,7 @@
 //  Lecture seule.
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
-import { DATENSATZ, BAUSTELLE, KEYS, eur, norm, zahl, anfang, seitenText, tabelleLesen } from "./_vt2609-gemeinsam.mjs";
+import { DATENSATZ, BAUSTELLE, KEYS, eur, norm, zahl, anfang, seitenText, tabelleLesen, hatBetrag } from "./_vt2609-gemeinsam.mjs";
 
 /** Même tolérance que vt10f-material-oracle (« au moins un des deux chantiers
  *  encore chargés »), mais le ratio (50 %) suit la taille RÉELLE du monde
@@ -44,7 +44,7 @@ export const probe = {
     o.mesure("texte_material", txt.slice(0, 1200));
     for (const a of DATENSATZ.material.artikel) {
       o.ok(txt.includes(a.name), `article « ${a.name} » à l'écran`);
-      o.ok(txt.includes(eur(a.preis)) || txt.includes(String(a.preis)), `« ${a.name} » porte son prix ${eur(a.preis)}`);
+      o.ok(hatBetrag(txt, a.preis) || txt.includes(String(a.preis)), `« ${a.name} » porte son prix ${eur(a.preis)}`);
     }
     // Le stock de CHAQUE article : bestand − sorties + retours intacts (une
     // casse ou une perte ne revient jamais en stock disponible).

@@ -573,10 +573,30 @@ export const probe = {
           // planbar » à partir du 01.10 (chaîne C2, Klärung AH), et la Verwaltung doit
           // le renouveler (geste libre du 30.09). Le refus de l'app est alors le fait
           // attendu : BLOCKED qui nomme le préalable, jamais un FAIL contre l'app.
+          // ============================================================
+          //  12.09.2026 — UN VERDICT NE DIT PAS « L'APP REFUSE » SANS AVOIR VU LE REFUS.
+          //
+          //  Cette branche lisait l'expiration dans le FICHIER DU MONDE
+          //  (`DATENSATZ.dokumente.ablaufend`) et en concluait, pour l'écran,
+          //  « l'app refuse M06 : son document est expiré ». MESURE DU 12.09,
+          //  à l'écran, sous le profil Verwaltung : les TREIZE documents de M06
+          //  sont valides jusqu'au 31.12.27 et tous « ✓ GEPRÜFT ». Rien n'expire.
+          //  La phrase a fait chercher pendant une heure un renouvellement à
+          //  jouer, et écrire une recette pour le jouer, pour un document qui
+          //  n'a jamais été périmé sur ce sol. Le monde DÉCRIT une intention
+          //  (`ablaufend` est indexé par le RANG du type dans un catalogue qui a
+          //  été refondu depuis, REZEPTE §22) ; le sol, lui, porte ce qu'il porte.
+          //  Un faux diagnostic coûte plus cher qu'un rouge nu : il envoie
+          //  chercher ailleurs, et avec confiance.
+          //
+          //  La branche subsiste — le scénario reste prévu — mais elle ne parle
+          //  plus au nom de l'app. Elle dit ce qu'elle A VU (aucune ligne au nom
+          //  de cet homme) et ce que le monde ATTENDAIT, en distinguant les deux.
+          // ============================================================
           const abgelaufen = ((DATENSATZ.dokumente || {}).ablaufend || []).find((a) => a.maId === p.maId && String(a.ablaufAm || "") < String(g.tag || ""));
           if (!zeile && abgelaufen) {
-            gesteErgebnis(o, g, "BLOCKED", { ...gemeinsam, zeile, dokument_abgelaufen: abgelaufen },
-              `l'app refuse ${nom} : son document (type ${abgelaufen.typIndex}) est expiré depuis le ${abgelaufen.ablaufAm} — refus attendu par le monde ; préalable : renouvellement du document par la Verwaltung (geste libre)`);
+            gesteErgebnis(o, g, "BLOCKED", { ...gemeinsam, zeile, dokument_abgelaufen_selon_le_monde: abgelaufen },
+              `aucune ligne au nom de ${nom} dans le Kasten rouvert — MESURÉ À L'ÉCRAN. Le fichier du monde prévoit, pour ce jour, que son document obligatoire n°${Number(abgelaufen.typIndex) + 1} soit expiré depuis le ${abgelaufen.ablaufAm} (« ${abgelaufen.warum || "sans motif inscrit"} ») : si c'est le cas, ce refus est ATTENDU et le préalable est le renouvellement par la Verwaltung (geste libre du jour de l'expiration, REZEPTE §7.21(1)). CE VERDICT NE L'A PAS VÉRIFIÉ : l'état réel des documents de ${nom} se lit sous le profil Verwaltung, écran « Dokumente & Scheine ». Mesuré le 12.09 sur ce sol, les documents de M06 étaient TOUS valides — l'absence de sa ligne avait alors une autre cause, qui reste à trouver.`);
             continue;
           }
           if (!zeile) fehler.push(`le Kasten rouvert ne porte aucune ligne au nom de « ${nom} »`);

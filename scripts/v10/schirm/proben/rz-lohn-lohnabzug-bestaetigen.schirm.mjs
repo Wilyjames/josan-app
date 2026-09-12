@@ -42,6 +42,16 @@ async function anfangLohn(page, o) {
   return true;
 }
 
+/** 12.09.2026 — LA PASTILLE EST EN CAPITALES, ET ON LA COMPARAIT EN MINUSCULES.
+ *  L'ecran rendait « ✓ ABGEZOGEN » (`.kf-chip` est mis en capitales par CSS) et
+ *  `/Abgezogen/.test(chip)` rendait faux : la recette declarait FAIL une ligne
+ *  qu'elle venait de lire confirmee, apres avoir attendu 12 s puis recharge pour
+ *  rien. Le meme fichier connaissait deja le piege vingt lignes plus haut, en
+ *  `/abgezogen|abgerechnet/i`. Une seule porte desormais, insensible a la casse
+ *  et au prefixe « ✓ », pour que l'oubli ne puisse plus se reintroduire.
+ *  Voir la memoire « Sondes : montants et casse a l'ecran ». */
+const istAbgezogen = (chip) => /abgezogen|abgerechnet/i.test(String(chip || ""));
+
 /** Les lignes `.kf-saldozeile` (section KRAFTSTOFF-ABZÜGE, AbzugZeile) qui
  *  nomment ce Mitarbeiter : leur montant, leur chip de statut, et si le
  *  bouton « Abzug bestätigen » (statut vorgeschlagen) s'y offre encore. */
@@ -110,7 +120,7 @@ export const probe = {
           // demande que le Lohn confirme la retenue ; une ligne du bon montant qui porte
           // deja « ✓ ABGEZOGEN » EST cette confirmation, relue a l'ecran. La bloquer
           // faisait passer pour rouge une chaine Kraftstoff entierement close.
-          if (memeMontant && /abgezogen|abgerechnet/i.test(String(memeMontant.chip || ""))) {
+          if (memeMontant && istAbgezogen(memeMontant.chip)) {
             gesteErgebnis(o, g, "PASS", { ligne: memeMontant, deja_abgezogen: true }, "");
             continue;
           }
@@ -146,7 +156,7 @@ export const probe = {
         for (let i = 0; i < 24 && !ligneConfirmee; i++) {
           await o.attendre(500);
           apres = await ksZeilesLire(page, nom);
-          ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && /Abgezogen/.test(z.chip)) || null;
+          ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && istAbgezogen(z.chip)) || null;
         }
         if (!ligneConfirmee) {
           await schreibungenAbwarten(page, 90); await page.reload({ waitUntil: "networkidle2" }); await o.attendre(1500);
@@ -157,7 +167,7 @@ export const probe = {
           for (let i = 0; i < 20 && !ligneConfirmee; i++) {
             await o.attendre(500);
             apres = await ksZeilesLire(page, nom);
-            ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && /Abgezogen/.test(z.chip)) || null;
+            ligneConfirmee = apres.find((z) => hatBetrag(z.betrag, betrag) && istAbgezogen(z.chip)) || null;
           }
           o.mesure(`nach_reload_${g.id}`, { relu: !!ligneConfirmee, apres });
           if (ligneConfirmee) o.mesure(`befund_rafraichissement_${g.id}`, "« Abgezogen » relu seulement après rechargement : l'écran ne s'est pas rafraîchi seul en 12 s (défaut d'écran à consigner)");

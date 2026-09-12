@@ -10,7 +10,7 @@
 //  encore figurer. Lecture seule.
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
-import { DATENSATZ, BAUSTELLE, eur, norm, zahl, anfang, seitenText, tabelleLesen } from "./_vt10f-gemeinsam.mjs";
+import { DATENSATZ, BAUSTELLE, eur, norm, zahl, anfang, seitenText, tabelleLesen, hatBetrag } from "./_vt10f-gemeinsam.mjs";
 
 export const probe = {
   nom: "vt10f-material-oracle",
@@ -30,7 +30,7 @@ export const probe = {
     o.mesure("texte_material", txt.slice(0, 1200));
     for (const a of DATENSATZ.material.artikel) {
       o.ok(txt.includes(a.name), `article « ${a.name} » à l'écran`);
-      o.ok(txt.includes(eur(a.preis)) || txt.includes(String(a.preis)), `« ${a.name} » porte son prix ${eur(a.preis)}`);
+      o.ok(hatBetrag(txt, a.preis) || txt.includes(String(a.preis)), `« ${a.name} » porte son prix ${eur(a.preis)}`);
     }
     // Le stock de la Bake : 40 sorties − 11 dehors + 1 revenue einsatzbereit = 30
     // (la defekt ne revient pas en stock disponible).
