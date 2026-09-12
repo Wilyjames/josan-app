@@ -12263,7 +12263,11 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         au lieu de l'imposer a l'aveugle — a moins qu'il n'ait lui-meme un
         choix personnel, qui reste le sien, comme pour tout le monde.
         ============================================================ */}
-    {isAdmin&&<Sec n="🔤" t="ANZEIGE — STANDARD FÜR ALLE"
+    {/* 12.09.2026 : « seul l'admin master ». Pas `isAdmin`, qui vaut aussi
+        pour la Geschaeftsfuehrerin et sert ailleurs aux roles et aux acces :
+        Wilfrid a nomme le profil, et lui seul pose ce que tout le monde
+        recevra. */}
+    {drole==="master"&&<Sec n="🔤" t="ANZEIGE — STANDARD FÜR ALLE"
       sub="Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
       <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
         <label className="lbl" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}

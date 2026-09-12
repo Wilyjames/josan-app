@@ -347,7 +347,14 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     const corps = APP.slice(i, i + 320);
     expect(corps, "le standard part dans le partagé").toContain('spiegelSchreiben("app:ui",ohneAnzeige(v))');
     expect(corps, "il ne touche pas l'appareil").not.toContain("lokaleAnzeigeSchreiben");
-    expect(APP, "la section est réservée à l'administration").toContain('t="ANZEIGE — STANDARD FÜR ALLE"');
+    // 12.09.2026, ordre de Wilfrid : « seul à l'admin master ». Pas `isAdmin`,
+    // qui vaut aussi pour la Geschäftsführerin et sert ailleurs aux rôles et
+    // aux accès : il a nommé le profil, et lui seul pose ce que tout le monde
+    // recevra.
+    const j = APP.indexOf('t="ANZEIGE — STANDARD FÜR ALLE"');
+    expect(j, "la section existe").toBeGreaterThan(0);
+    expect(APP.slice(Math.max(0, j - 120), j), "elle est réservée au master")
+      .toMatch(/drole==="master"&&<Sec /);
     expect(APP, "les deux réglages écrivent le standard")
       .toContain("setUiStandard({...((ui&&ui.standard)||{}),schrift:");
     expect(APP).toContain("setUiStandard({...((ui&&ui.standard)||{}),fsProzent:");
