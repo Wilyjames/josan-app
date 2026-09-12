@@ -4907,3 +4907,23 @@ ouvertes, après ré-explication.)
    POURQUOI WILFRID LE DEMANDE : « pour ne pas changer les test qui
    continueront apres ». La campagne des quatorze jours reprendra sur ce sol ;
    une clef semée oubliée y deviendrait une donnée du monde.]
+
+« tout ce que u as semé dois aussi etre semer dans l app..on va verifier les migration a travers les consoles du browser..mais tout ce que tu semes dans le cadres des migrations doivent etre effacer a la fin » (12.09.2026, Wilfrid, CEO)
+
+[→ (213 bis) LE SEMIS DOIT SE VOIR DANS L'APP, ET LA MIGRATION SE PROUVE DEPUIS
+   LE NAVIGATEUR. Complète le n°213.
+   ① SEMÉ DANS LE MAGASIN VEUT DIRE SEMÉ DANS L'APP, à une condition : que la
+   forme écrite soit celle que le module attend. Une clef posée avec une forme
+   approximative se lit comme vide à l'écran, et la sonde dirait « rien à
+   voir » là où il y a une donnée. Chaque semence est donc écrite d'après le
+   dépôt du module qui la lit, et sa présence se vérifie À L'ÉCRAN, pas
+   seulement en base.
+   ② LA MIGRATION SE VÉRIFIE DEPUIS LA CONSOLE DU NAVIGATEUR, et c'est la
+   meilleure preuve qui soit pour celle-ci : une lecture SQL par le poste de
+   commande passe par une clef de service qui ignore les droits, donc elle ne
+   dit rien de ce qu'un utilisateur peut faire. Depuis l'app, connecté comme
+   un profil ordinaire, on demande les deux tables verrouillées : avant la
+   migration la demande aboutit, après elle est refusée. C'est cela qui prouve
+   que la porte est fermée pour de vrai.
+   ③ TOUT CE QUI A ÉTÉ SEMÉ POUR LES MIGRATIONS S'EFFACE À LA FIN, par le
+   manifeste du n°213, et le sol se recompte après.]
