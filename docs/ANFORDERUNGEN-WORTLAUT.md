@@ -4757,3 +4757,35 @@ ouvertes, après ré-explication.)
    travaille hors ligne, puis reprend la campagne quand le terrain lui est
    rendu. Un geste de l'un qui efface la mesure de l'autre vaut une mesure
    perdue et un faux verdict.]
+
+« quel est ta recommendation » puis « ok faitselon ta recommendation » (12.09.2026, Wilfrid, CEO, sur la question de remettre le sol du staging à zéro)
+
+[→ (210) LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le
+   « mot » que le n°209 exigeait. Comme son accord porte sur une
+   RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas
+   ce à quoi il a dit oui.
+   LA RECOMMANDATION, telle qu'elle lui a été posée. Semer, pour trois raisons.
+   ① Le sol est prouvé faux, et par l'instrument lui-même : la demande nr 13
+   (M13, B04, 24.09) vaut 300 € au cahier et le sol la porte ABGESCHLOSSEN à
+   350 €, le montant du geste joué juste avant — une exception d'un geste
+   faisait mesurer au suivant l'écran laissé derrière. Combien d'autres données
+   lui ressemblent, personne ne le sait. Un vert obtenu contre une règle
+   faussée est pire qu'un rouge. ② L'ordre du n°209 (« tout ce qui est nicht
+   gespielt doit se jouer ») ne peut pas être tenu autrement : les 52 gestes
+   bloqués le sont parce que le sol ne porte pas ce que le cahier décrit.
+   ③ Le risque est borné : le staging seul, la production intacte, une
+   sauvegarde horodatée prise avant écriture, et surtout la CAUSE de la dérive
+   est corrigée — rejouer produit donc un sol propre au lieu de répéter la
+   corruption.
+   LES QUATRE CONDITIONS, qui font partie de l'accord. ① La sauvegarde se RELIT
+   avant d'écrire : une sauvegarde que personne n'a ouverte est un espoir, pas
+   un filet. ② L'impossibilité d'atteindre la production se VÉRIFIE, elle ne
+   s'affirme pas. ③ Personne d'autre n'écrit pendant la fenêtre du semis, la
+   fenêtre de vérification comprise. ④ À la fin, l'oracle est rejoué et le
+   bilan chiffré, sinon le semis ne prouve rien non plus.
+   CE QUE LE SEMIS EFFACE, dit d'avance : la clôture de septembre et tous les
+   résidus de la campagne précédente. Les preuves déjà mesurées ne se perdent
+   pas, elles vivent dans les rapports et les commits — mais celles qui
+   portaient sur CE sol (le Bautagebuch et les trois réceptions) seront
+   REJOUÉES sur le sol neuf, pour qu'un vert reste attaché à quelque chose de
+   réel.]
