@@ -88,6 +88,12 @@ const CSS = `
 .jg-tab.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;box-shadow:0 6px 16px rgba(185,154,86,.3)}
 .jg-link{display:block;width:100%;min-height:44px;padding:8px 0;background:none;border:none;color:#AEB9C6;font-size:var(--fs-sm);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:4px}
 .jg-link:hover{color:#fff}
+/* 12.09.2026 — mention legale obligatoire (par. 5 DDG). Le lien doit rester
+   atteignable AVANT toute connexion : c est une page statique servie par
+   Cloudflare (public/impressum.html), donc une vraie navigation, pas une
+   route React. Cible tapable 44 px comme tout ce qui se touche ici. */
+.jg-recht{display:inline-block;min-height:44px;line-height:44px;padding:0 10px;color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jg-recht:hover{color:#fff}
 .jg-mobile-credit{display:none}
 .jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
   border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
@@ -515,7 +521,14 @@ export default function AuthGate() {
   };
   const setNewPassword = async (e) => {
     e.preventDefault();
-    if (np.length < 6) { setErr(tt("Passwort: mindestens 6 Zeichen.")); return; }
+    // 12.09.2026, audit de securite — le plancher etait a 6 caracteres, sur une
+    // application qui porte des salaires, des titres de sejour et des arrets
+    // maladie, et qui n a pas de second facteur. Six caracteres se cassent hors
+    // ligne en quelques minutes. Dix est le plancher retenu.
+    // ATTENTION : ce controle est celui de l ECRAN. Le vrai plancher est celui
+    // du serveur (Supabase, Auth > Password minimum length). Tant qu il reste a
+    // 6, un client forge contourne cette ligne. Les deux doivent bouger.
+    if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; }
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
     if (error) { setBusy(false); setErr(anmeldeFehlerText(error)); return; }
@@ -708,10 +721,11 @@ export default function AuthGate() {
           <div style={{ color: "#C7D0DB", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
             {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
-          <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b></div>
+          <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b><br /><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
         </form>
         <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
           © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
+          <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
         </div>
       </div>
     </div>

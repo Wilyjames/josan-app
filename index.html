@@ -21,8 +21,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Josan Cockpit">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- 12.09.2026, audit de securite — la police etait chargee chez Google. A chaque
+     ouverture, l adresse IP du salarie partait donc aux Etats-Unis, sans
+     consentement (LG Muenchen I, 20.01.2022, 3 O 17493/20). Elle est desormais
+     servie par notre propre domaine : voir public/fonts/inter.css. Aucune
+     requete ne sort, et la CSP n a plus besoin d ouvrir un tiers. -->
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
 <style>
 /* UNE SEULE POLICE POUR TOUTE L'APP (08.08.2026). Avant, quatre piles
    Inter légèrement différentes cohabitaient (index.html, .app-bg, .boot,
