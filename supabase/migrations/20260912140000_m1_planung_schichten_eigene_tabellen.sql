@@ -996,9 +996,16 @@ begin
       and nullif(btrim(t.value::jsonb #>> '{}'), '') is not null
     limit 1;
 
-    v_bstkey := 'bst:' || coalesce(
-      nullif(public.plan_slug(coalesce(nullif(btrim(coalesce(v_blk ->> 'a', '')), ''), v_titel)), ''),
-      'woche-' || p_tag || '-b' || v_bi);
+    -- 12.09.2026 — UN CHANTIER EST SON NOM, PAS SON ADRESSE (migration
+    --  20260912300000). Cette ligne prenait l'adresse d'abord ; or l'adresse
+    --  est facultative dans le plan. Le meme chantier planifie deux fois, une
+    --  avec adresse et une sans, devenait DEUX chantiers, et les trente-trois
+    --  tables qui pointent ici se partageaient entre les deux. Mesure faite
+    --  avant correction : cinq lignes pour quatre chantiers.
+    v_bstkey := public.baustelle_schluessel(v_titel, v_blk ->> 'a');
+    if v_bstkey = 'bst:ohne-namen' then
+      v_bstkey := 'bst:woche-' || p_tag || '-b' || v_bi;
+    end if;
 
     insert into public.baustellen as b (source_key, name, adresse, auftrag_nr)
     values (v_bstkey,
