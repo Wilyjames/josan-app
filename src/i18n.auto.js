@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Standard-Sprache": "Langue par défaut",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
   // langue du lecteur comme tout le reste.
@@ -7186,6 +7187,7 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+    "Standard-Sprache": "Default language",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
   // langue du lecteur comme tout le reste.
@@ -14366,6 +14368,7 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+    "Standard-Sprache": "Varsayılan dil",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
   // langue du lecteur comme tout le reste.
@@ -21546,6 +21549,7 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+    "Standard-Sprache": "Domyślny język",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
   // langue du lecteur comme tout le reste.
@@ -28727,6 +28731,7 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+    "Standard-Sprache": "Limbă implicită",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
   // langue du lecteur comme tout le reste.

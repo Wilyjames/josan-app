@@ -12270,13 +12270,18 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         Wilfrid a nomme le profil, et lui seul pose ce que tout le monde
         recevra. */}
     {drole==="master"&&<Sec n="🔤" t="ANZEIGE — STANDARD FÜR ALLE"
-      sub="Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
+      sub="Sprache, Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
       <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
         <label className="lbl" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
           <select className="inp" value={(ui&&ui.standard&&ui.standard.schrift)||"standard"}
             style={{fontFamily:(SCHRIFTEN.find(x=>x.id===((ui&&ui.standard&&ui.standard.schrift)||"standard"))||SCHRIFTEN[0]).stack}}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),schrift:e.target.value})}>
             {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}
+          </select></label>
+        <label className="lbl" style={{flex:"0 1 180px",margin:0}}>{tt("Standard-Sprache")}
+          <select className="inp" value={(ui&&ui.standard&&ui.standard.lang)||"de"}
+            onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),lang:e.target.value})}>
+            {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}
           </select></label>
         <label className="lbl" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
           <select className="inp" value={String((ui&&ui.standard&&ui.standard.fsProzent)||100)}

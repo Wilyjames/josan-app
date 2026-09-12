@@ -30,7 +30,7 @@ import {
   SCHRIFT_STUFEN, SCHRIFT_STANDARD, SCHRIFTEN, schriftVon,
   naechsteStufe, stufeVerschieben, fsVariablen, normUi, schriftAnwenden,
   UI_LOKAL_KEY, UI_LOKALE_FELDER, lokaleAnzeige, lokaleAnzeigeSchreiben,
-  lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige,
+  lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, UI_STANDARD_FELDER,
 } from "../ui-schrift.js";
 import { FS_SKALA, css } from "../../styles.js";
 
@@ -244,15 +244,17 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
       setItem: (k, v) => { boite[k] = String(v); },
     };
     try {
-      // ① Rien ne part dans le partage : les trois champs sont retirés.
-      const geteilt = ohneAnzeige({ lang: "fr", theme: "dunkel", fsProzent: 160, schrift: "elegant", fs: "gross" });
-      expect(geteilt, "la langue reste partagée").toEqual({ lang: "fr" });
+      // ① Rien de l'affichage ne part dans le partage. 12.09.2026, second
+      //   ordre de Wilfrid : « la langue se change aussi localement » — elle a
+      //   rejoint l'appareil, et le partage ne garde plus que le standard.
+      const geteilt = ohneAnzeige({ lang: "fr", theme: "dunkel", fsProzent: 160, schrift: "elegant", fs: "gross",
+        standard: { schrift: "zeitung" } });
+      expect(geteilt, "seul le standard de la maison voyage").toEqual({ standard: { schrift: "zeitung" } });
       for (const k of UI_LOKALE_FELDER) expect(geteilt, k).not.toHaveProperty(k);
 
       // ② Ce que je choisis se range sur MON appareil, et se relit.
       expect(lokaleAnzeigeSchreiben({ lang: "fr", theme: "dunkel", fsProzent: 160, schrift: "elegant" })).toBe(true);
-      expect(boite[UI_LOKAL_KEY], "la langue ne descend pas dans le local").not.toContain('"lang"');
-      expect(lokaleAnzeige()).toMatchObject({ theme: "dunkel", fsProzent: 160, schrift: "elegant" });
+      expect(lokaleAnzeige()).toMatchObject({ lang: "fr", theme: "dunkel", fsProzent: 160, schrift: "elegant" });
 
       // ③ L'appareil L'EMPORTE sur le standard de la maison ET sur ce que le
       //    magasin partagé garderait d'un autre profil.
@@ -261,7 +263,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
       expect(pose.schrift, "ma police gagne").toBe("elegant");
       expect(pose.fsProzent, "ma taille gagne").toBe(160);
       expect(pose.theme, "mon thème gagne").toBe("dunkel");
-      expect(pose.lang, "la langue vient toujours du partagé").toBe("de");
+      expect(pose.lang, "et ma langue aussi, depuis le 12.09").toBe("fr");
     } finally {
       if (avant === undefined) delete globalThis.localStorage; else globalThis.localStorage = avant;
     }
@@ -280,7 +282,9 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
       expect(lokaleAnzeige()).toEqual({});
       expect(lokaleAnzeigeSchreiben({ schrift: "elegant" })).toBe(false);
       expect(lokaleAnzeigeLoeschen("schrift")).toBe(false);
-      expect(mitLokalerAnzeige({ lang: "pl" })).toMatchObject({ lang: "pl", schrift: "standard" });
+      // Sans stockage, plus rien ne dit la langue : le poste démarre dans
+      // celle de la maison, l'allemand, au lieu de casser.
+      expect(mitLokalerAnzeige({ lang: "pl" })).toMatchObject({ lang: "de", schrift: "standard" });
     } finally {
       if (avant === undefined) delete globalThis.localStorage; else globalThis.localStorage = avant;
     }
@@ -315,14 +319,14 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
       setItem: (k, v) => { boite[k] = String(v); },
     };
     try {
-      const geteilt = { lang: "de", standard: { fsProzent: 125, schrift: "zeitung" } };
+      const geteilt = { standard: { fsProzent: 125, schrift: "zeitung" } };
       // ① Qui n'a rien choisi reçoit le standard de la maison.
       const sans = mitLokalerAnzeige(geteilt);
       expect(sans.schrift, "le standard s'impose").toBe("zeitung");
       expect(sans.fsProzent, "la taille du standard s'impose").toBe(125);
       // ② Le standard, LUI, voyage : il reste dans ce qui part en partagé.
       expect(ohneAnzeige(geteilt), "le standard est le seul affichage qui voyage")
-        .toEqual({ lang: "de", standard: { fsProzent: 125, schrift: "zeitung" } });
+        .toEqual({ standard: { fsProzent: 125, schrift: "zeitung" } });
       // ③ Et il revient lisible pour l'écran de l'administrateur.
       expect(sans.standard).toEqual({ fsProzent: 125, schrift: "zeitung" });
       // ④ Qui a choisi garde son choix, standard ou pas.
@@ -358,6 +362,13 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     expect(APP, "les deux réglages écrivent le standard")
       .toContain("setUiStandard({...((ui&&ui.standard)||{}),schrift:");
     expect(APP).toContain("setUiStandard({...((ui&&ui.standard)||{}),fsProzent:");
+    // 12.09.2026, second ordre : « seul le master peut changer ces détails pour
+    // toute l'app ». La LANGUE fait donc partie du standard, à côté de la
+    // police et de la taille.
+    expect(APP, "le master pose aussi la langue de la maison")
+      .toContain("setUiStandard({...((ui&&ui.standard)||{}),lang:");
+    expect(UI_STANDARD_FELDER, "la langue voyage avec le standard").toContain("lang");
+    expect(UI_STANDARD_FELDER, "le thème ne se décide pas pour autrui").not.toContain("theme");
     // Et chacun peut revenir au standard depuis la barre.
     expect(APP, "le retour au standard est offert").toContain('lokaleAnzeigeLoeschen("schrift")');
   });

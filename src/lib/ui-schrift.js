@@ -150,16 +150,24 @@ export function schriftAnwenden(wurzel, u) {
 //  contiendrait encore est IGNORÉ au profit du réglage local — sans quoi
 //  d'anciennes valeurs déjà écrites continueraient de s'imposer.
 //
-//  CE QUI NE CHANGE PAS : la LANGUE (`lang`) reste dans `app:ui`. Elle a la
-//  même fuite, mais elle sort aussi dans des documents et des libellés que
-//  d'autres bancs surveillent : elle se décide à part.
+//  LA LANGUE A SUIVI, UN JOUR PLUS TARD. Elle était d'abord restée dans
+//  `app:ui` : même fuite, mais elle sort aussi dans des libellés que d'autres
+//  bancs surveillent, et je ne voulais pas la déplacer sans décision. Wilfrid
+//  a tranché le 12.09.2026 : « la langue se change aussi localement. » Elle
+//  rejoint donc l'appareil. Celui qui lit en polonais ne met plus toute
+//  l'entreprise en polonais, et un poste neuf démarre dans la langue de la
+//  maison, l'allemand.
+//
+//  CE QUI NE CHANGE PAS : la langue d'un SALARIÉ reste celle de son dossier
+//  (`stammdaten.sprache`), qui l'emporte sur ce réglage dans son portail — un
+//  homme ne dépend pas du navigateur sur lequel il tombe.
 //
 //  Chaque accès est protégé : en navigation privée, avec les données de site
 //  bloquées, ou dans un banc sans `localStorage`, la lecture rend {} et
 //  l'écriture ne jette pas — l'app affiche alors les valeurs de la maison.
 // ============================================================
 export const UI_LOKAL_KEY = "josan:anzeige";
-export const UI_LOKALE_FELDER = ["theme", "fs", "fsProzent", "schrift"];
+export const UI_LOKALE_FELDER = ["theme", "fs", "fsProzent", "schrift", "lang"];
 
 /** Le réglage d'affichage de CET appareil. {} si rien, ou si le navigateur refuse. */
 export function lokaleAnzeige() {
@@ -203,9 +211,13 @@ export function ohneAnzeige(u) {
 //      monde », et il est le seul réglage d'affichage qui voyage ;
 //    ③ le choix PERSONNEL, sur l'appareil, qui l'emporte sur les deux autres
 //      pour celui qui l'a fait, et pour lui seul.
-//  Le thème n'a pas de standard : il reste entièrement personnel.
+//  12.09.2026, ordre de Wilfrid : « seul le master peut changer ces détails
+//  pour toute l'app ». La LANGUE fait donc partie du standard, au même titre
+//  que la police et la taille : un poste qui n'a rien choisi démarre dans la
+//  langue que le master a posée. Le THÈME, lui, n'a pas de standard : clair
+//  ou sombre ne se décide pas pour autrui.
 // ------------------------------------------------------------
-export const UI_STANDARD_FELDER = ["fsProzent", "schrift"];
+export const UI_STANDARD_FELDER = ["fsProzent", "schrift", "lang"];
 
 /** Le standard posé par l'administrateur, lu dans l'objet partagé. */
 export function hausStandard(u) {
