@@ -1,3 +1,5 @@
+// Wortlaut n°192 : dans Mitteilungen, les chats ARCHIVÉS vont tout en bas —
+// `archivierteNachUnten` les repousse après les vivants, quel que soit le tri.
 // Wortlaut n°203 : le salarié écrit à un service, le service lui répond, et
 // les anciennes conversations s'archivent. Seuls les services qui ont un lien
 // direct avec les salariés s'écrivent avec eux (CHAT_ABTEILUNGEN).

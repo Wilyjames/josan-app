@@ -1,3 +1,8 @@
+// Wortlaut n°217 : ce que la sortie d'usine emporte et ce qu'elle laisse. La
+// grille des forfaits de coûts RESTE (elle ne se relit nulle part ailleurs et
+// sa perte est silencieuse) ; le carnet à souches des documentations garde son
+// COMPTEUR et perd ses lignes, pour qu'un numéro déjà parti sur du papier ne
+// soit jamais réémis.
 // ============================================================
 //  LES DEUX INTERRUPTEURS DU MASTER — Wortlaut 41/41bis/42 (Bloc 6).
 //
@@ -330,9 +335,9 @@ export const KOMPLETT_LEEREN = [
   //  avait tort.
   //  ELLE SURVIT ENTIÈRE, sans traitement mixte, et ce n'est pas une paresse :
   //  elle ne porte QUE des seuils, plus l'auteur et la date du dernier réglage.
-  //  Ce qui a été DOCUMENTÉ vit dans « state:dokumentationen », qui reste, lui,
-  //  dans la liste juste en dessous et part comme avant.
-  "state:dokumentationen",
+  //  Ce qui a été DOCUMENTÉ vit dans « state:dokumentationen », qui reçoit
+  //  désormais un traitement MIXTE (voir plus bas) : ses lignes partent, son
+  //  COMPTEUR reste.
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
@@ -550,6 +555,31 @@ export async function werksReset(akteur, rolle, grund) {
     urlaubKonto });                                               // Dokumente/Typen/Anspruch RESTENT
   const statistik = await sGet("state:statistik", {});
   await sSet("state:statistik", { ...statistik, eigeneKosten: [], zuordnungen: {} }); // le Kostenmodell RESTE
+  // ============================================================
+  //  12.09.2026 — LE CARNET À SOUCHES DES DOCUMENTATIONS : SES LIGNES PARTENT,
+  //  SON COMPTEUR RESTE (Wortlaut n°217 ②).
+  //
+  //  LA DÉCISION DE WILFRID, et sa raison : « un compteur remis à zéro
+  //  redistribue un numéro déjà parti sur du papier, et une documentation
+  //  remise à un client, à un assureur ou à une administration se retrouve
+  //  avec un second exemplaire portant le même numéro. Cela ne se rattrape pas
+  //  une fois la pièce sortie. »
+  //
+  //  POURQUOI PAS « ELLE RESTE ENTIÈRE », comme la clause le suppose. La
+  //  clause dit « la ligne ne porte ni nom, ni euro, ni chantier » : c'est
+  //  FAUX de la structure réelle. Une ligne du registre (archiv.js) porte
+  //  `von` — le nom de celui qui a archivé —, `fokus` — souvent un chantier ou
+  //  un homme —, un `titel` et le sommaire du document. La garder entière
+  //  ferait survivre des noms et du contenu d'exploitation à une sortie
+  //  d'usine, exactement ce que la doctrine refuse.
+  //
+  //  CE QUI EST FAIT, et qui sert l'intention sans trahir la doctrine : les
+  //  ENTRÉES partent, le COMPTEUR par service et par année reste. La maison
+  //  neuve ne peut donc citer aucune documentation ancienne, et le prochain
+  //  numéro qu'elle émettra sera le suivant, jamais un déjà sorti.
+  // ============================================================
+  const dok = await sGet("state:dokumentationen", {});
+  await sSet("state:dokumentationen", { eintraege: [], zaehler: (dok && dok.zaehler) || {} });
   // 12.09.2026 — DECISION DE WILFRID : « les forfaits de couts restent, les
   //  factures et les depenses partent ». Le tiroir des finances etait jusqu'ici
   //  vide EN ENTIER, et la grille des forfaits partait avec le reste — non

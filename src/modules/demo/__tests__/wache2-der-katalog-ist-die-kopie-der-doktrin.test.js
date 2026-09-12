@@ -121,6 +121,15 @@ const SEMIS = {
     urlaubFreigaben: { a1: { status: "freigegeben" } },
   },
   "state:statistik": { kostenmodell: [{ id: "km1" }], eigeneKosten: [{ id: "ek1" }], zuordnungen: { b1: "p1" } },
+  // 12.09.2026 (Wortlaut n°217 ②) — LE CARNET À SOUCHES DES DOCUMENTATIONS
+  // devient MIXTE : ses lignes partent, son COMPTEUR reste. Un numéro déjà
+  // parti sur du papier ne doit jamais être réémis. Le semis porte donc les
+  // DEUX faces, sinon la garde ne mesurerait que celle qui l'arrange :
+  // `eintraege` doit disparaître, `zaehler` doit survivre.
+  "state:dokumentationen": {
+    eintraege: [{ id: "DOK-2026-VW-0002-v1", nummer: "DOK-2026-VW-0002", von: "Anna Müller" }],
+    zaehler: { "verwaltung|2026": 2 },
+  },
   "state:finanzen": {
     kostenmodell: [{ id: "km-1", kat: "PSA/Kleidung", betrag: 35, einheit: "monat_ma" }],
     margeZiel: 20, matpreise: { schotter: 42 }, reglinks: { "R-2026-001": "VT2609-B01" },

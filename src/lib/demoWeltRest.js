@@ -1,3 +1,6 @@
+// Wortlaut n°194 : les données de démo couvrent TOUTE l'app. Ce module est
+// joué après les vingt semis et remplit ce que les semis laissaient vide ; le
+// banc `demo-welt-deckung` exige quinze clefs pleines, démo jouée hors ligne.
 // ============================================================
 //  LA DÉMO COUVRE TOUTE L'APP — le semis du reste (11.09.2026, 23 h 50).
 //

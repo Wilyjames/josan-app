@@ -1,3 +1,6 @@
+// Wortlaut n°193 : la documentation se lit sur UNE feuille et dit tout — trois
+// pas à l'écran, une seule feuille rendue, et la colonne « Weitere Angaben »
+// exhaustive plutôt qu'un résumé.
 // ============================================================
 //  DOKUMENTATION — l'écran d'UNE Abteilung.
 //

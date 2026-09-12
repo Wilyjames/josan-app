@@ -1,3 +1,9 @@
+// Wortlaut n°211 : « chaque processus a sa propre table, il ne doit plus y
+// avoir de problème de collision ». Ce fichier EST le chemin de cette clause :
+// il porte le drapeau `read_from` qui bascule un domaine du magasin unique
+// (une ligne par domaine, donc une collision par geste concurrent) vers ses
+// tables (une ligne par unité de métier). La bascule se fait domaine par
+// domaine, et chaque domaine se prouve à l'écran avant le suivant.
 // ============================================================
 //  Levier central de bascule LECTURE (24.07) — qui lit quoi :
 //    1. localStorage `v2:read_from` — surcharge LOCALE de recette

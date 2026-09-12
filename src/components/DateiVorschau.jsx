@@ -1,3 +1,6 @@
+// Wortlaut n°204 : les deux défauts trouvés par la console sont corrigés. Le
+// second était ici — l'aperçu demandait au réseau une pièce qu'il avait déjà
+// en main (« Fetch API cannot load data:application/pdf… »).
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
