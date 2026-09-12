@@ -172,9 +172,26 @@ describe("MIGRATIONEN · Q15 — les taux horaires ont leur propre serrure", () 
     expect(rechteAus(Q15).map(([r]) => r)).not.toContain("einsatzleiter");
   });
 
-  it("la dernière définition d'`app_state_lesbar` est bien celle de Q15", () => {
+  it("la dernière définition d'`app_state_lesbar` est bien celle qu'on croit", () => {
+    // 12.09.2026 — ELLE A CHANGÉ, et il fallait qu'elle change. Le verrou de la
+    // paie reconnaît sa donnée au TEXTE de son nom de clef ; le monde de
+    // démonstration écrit les mêmes données sous un nom préfixé « demo: », qui
+    // ne ressemblait plus au motif et tombait dans le « sinon, lisible par
+    // tous ». Mesuré en base avant correction :
+    //   app_state_lesbar('demo:state:lohnsaetze')   -> true
+    //   app_state_lesbar('demo:state:personalakte') -> true
+    // Et l'ouverture de la démonstration recopie le réel clef par clef.
+    // Ce banc suit donc la dernière définition, qui normalise le nom avant de
+    // le juger. Ce qu'il garde n'a pas bougé d'un pouce : l'ORDRE des branches
+    // du test suivant s'y applique tel quel.
     const { datei } = letzteDefinition("app_state_lesbar");
-    expect(datei).toBe("20260903091000_q15_lohnsatz_select.sql");
+    expect(datei).toBe("20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql");
+  });
+
+  it("12.09 — et cette dernière définition normalise le nom avant de le juger", () => {
+    const { korpus } = letzteDefinition("app_state_lesbar");
+    // Sans cette normalisation, tout préfixe futur rouvrirait la même porte.
+    expect(korpus).toContain("app_state_grundschluessel(p_key)");
   });
 
   it("l'ORDRE des branches EST la règle : les taux passent AVANT le LIKE de la paie", () => {

@@ -4982,3 +4982,55 @@ ouvertes, après ré-explication.)
    filtre qui ne filtre rien ne se voit pas dans son résultat : il gonfle la
    liste au lieu de la vider, et donne l'apparence d'un travail plus large. Le
    filtre se vérifie sur un cas connu avant qu'on croie ce qu'il rend.]
+
+[→ (215 bis) LES TROIS FAMILLES QUE TOUS LES INVENTAIRES OUBLIAIENT.
+   Précision du n°215, née de son application le 12.09.2026.
+   LE FAIT. Les quatre-vingt-dix clefs « state: » ont toutes reçu leur table.
+   Mais le recoupement par FAMILLE, et non par clef, a montré que trois
+   familles n'étaient réclamées par aucune migration : le cache de géocodage,
+   le cache d'itinéraires et le standard d'affichage. Soixante-cinq lignes sur
+   cent soixante-seize, soit plus du tiers du magasin, dont aucun document ne
+   parlait.
+   POURQUOI PERSONNE NE LES VOYAIT. Tous les inventaires de la maison partent
+   des clefs « state: », parce que c'est là que vivent les processus. Or ces
+   clefs sont MINORITAIRES dans le magasin réel : sur le sol de test, seize
+   lignes « state: » contre quarante-trois « geo: » et vingt-deux « route: ».
+   Une liste qui décrit moins d'un cinquième de ce qu'elle inventorie ne se
+   dénonce pas elle-même : elle a l'air complète, parce qu'elle est complète
+   SUR SON PÉRIMÈTRE.
+   CE QUE CES FAMILLES SUBISSAIENT. Orphelines de tout : ni la sauvegarde, ni
+   la sortie d'usine, ni la purge du monde de démonstration, ni l'écran de
+   diagnostic ne les connaissaient. Elles grossissaient sans fin et survivaient
+   à une remise à zéro qu'on croyait totale. Pire, le filtre d'isolement de la
+   démonstration ne les nomme pas : une adresse géocodée pendant une
+   démonstration s'écrivait dans le monde RÉEL.
+   LA RÈGLE QUI EN SORT. Un inventaire de couloirs se fait par FAMILLE avant de
+   se faire par clef. Compter les clefs d'une seule famille et conclure sur le
+   magasin entier est la faute que le n°216 décrit déjà pour les attributions,
+   sous une autre forme.]
+
+[→ (216 bis) LE NOM D'UNE LIGNE EST UNE DONNÉE, ET IL SE LIT SANS DROIT.
+   Défaut n°443, trouvé et corrigé le 12.09.2026, à la suite du n°215 bis.
+   CE QUI ÉTAIT OUVERT. Le cache de géocodage nommait ses lignes d'après
+   l'adresse : quarante-trois adresses de domicile, en clair, dans le NOM de la
+   ligne. Le cache d'itinéraires faisait de même avec les coordonnées, qu'un
+   géocodage inverse rend à l'adresse. Or le verrou du magasin ne reconnaît que
+   la paie et le dossier du personnel ; tout le reste est lisible par tout
+   compte connecté. Les mêmes adresses, dans le dossier du personnel,
+   demandaient une permission, et sortaient par cette porte-ci sans en demander
+   aucune. Le recoupement a été fait nommément : chaque adresse des données de
+   base se retrouvait dans un nom de clef du cache.
+   POURQUOI LE DROIT N'ÉTAIT PAS LA RÉPONSE. Le salarié a BESOIN de ce cache :
+   sa demande de carburant estime son trajet. Fermer la lecture aurait cassé
+   son écran. Ce n'était pas le droit qui était mal réglé, c'était le nom qui
+   parlait.
+   LE REMÈDE. Le nom devient une empreinte. Le cache garde exactement sa vertu,
+   la même adresse rendant la même clef, et ne porte plus rien de lisible. Les
+   coordonnées restent dans la valeur, qui ne dit pas à qui elles sont.
+   LA RÈGLE QUI EN SORT, et qui vaut au-delà de ce cas : dans un magasin
+   clef-valeur, le NOM voyage sans protection. On protège la valeur et l'on
+   oublie que la clef se lit. Avant de nommer une ligne d'après une donnée, se
+   demander si cette donnée aurait le droit d'être lue par celui qui peut lire
+   le nom. Voir aussi le n°214 sur le préfixe de démonstration : deux fois le
+   même jour, ce qui garde la donnée ne regardait pas le bon endroit.]
+
