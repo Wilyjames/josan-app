@@ -13,9 +13,10 @@
 //  Ce banc n'ouvre aucun navigateur (un banc n'est pas un navigateur : la
 //  preuve d'écran est à part, sur le staging).
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
-import { packWeek, emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
+import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
+import { isoDay } from "../../../lib/dates.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { periodeSpanne, MASKE_TEXT } from "../logic.js";
 import { buchZuDokument, chronikZeilen } from "../buch.js";
@@ -348,7 +349,7 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
 
   it("six livres × quatre périodes sous master, et la Geschäftsführung règle les seuils", async () => {
     const heute = new Date();
-    const datum = heute.toISOString().slice(0, 10);
+    const datum = isoDay(heute);
     for (const abteilungId of Object.keys(BUECHER)) {
       for (const art of ["tag", "woche", "monat", "jahr"]) {
         const r = await dokumentationRepository.zusammenstellen({ abteilungId, art, datum, drole: "master", akteur: "Admin", jetzt: heute });
@@ -371,14 +372,93 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     expect((await dokumentationRepository.regelnLesen()).schwellen.lnTage).toBe(7);
   }, 120000);
 
-  it("les quatorze Abteilungen ont leur livre (phase B) — plus aucune ne rend ses Fachdaten à nu", async () => {
-    const { ABTEILUNGEN } = await import("../logic.js");
+  it("les quatorze Abteilungen ont leur livre (phase B), et le quinzième est celui de la maison (⑫)", async () => {
+    const { ABTEILUNGEN, abteilungenFuer } = await import("../logic.js");
     for (const a of ABTEILUNGEN) expect(BUECHER[a.id], a.id).toBeTruthy();
-    expect(Object.keys(BUECHER).length).toBe(14);
+    expect(Object.keys(BUECHER).length).toBe(15);
+    expect(abteilungenFuer("chefin").map((a) => a.id)).toContain("unternehmen");
+    expect(abteilungenFuer("einsatzleiter").map((a) => a.id)).not.toContain("unternehmen");
   });
 
+  it("l'Unternehmensbuch (⑫) : les chiffres de tête tranchés, une page par Abteilung", async () => {
+    const datum = isoDay(new Date());
+    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "unternehmen", art: "monat", datum, drole: "chefin", akteur: "Sabine" });
+    const labels = r.buch.kennzahlen.map((k) => k.label);
+    for (const l of ["Schichten durchgeführt", "Schichten nicht durchgeführt", "Stunden geplant", "Kraftstoff freigegeben", "Material draußen (Wert)", "Leistungsnachweise fehlend", "Lohn-Freigaben", "Erlös", "Kosten", "Gewinn", "Offene Posten (alle Abteilungen)"])
+      expect(labels, l).toContain(l);
+    expect(r.buch.objekte.map((o) => o.titel)).toContain("Einsatzleitung");
+    expect(r.buch.objekte.length).toBeGreaterThanOrEqual(10);
+    await expect(dokumentationRepository.zusammenstellen({ abteilungId: "unternehmen", art: "monat", datum, drole: "kraftstoff", akteur: "Rita" })).rejects.toThrow();
+  }, 240000);
+
+  it("« Mein Buch » (⑬) : la porte est le nom, et le livre ne parle que de lui", async () => {
+    const datum = isoDay(new Date());
+    await expect(dokumentationRepository.meinBuch({ name: "", art: "monat", datum })).rejects.toThrow(/Mitarbeiter/);
+    const r = await dokumentationRepository.meinBuch({ name: "Daniel Hebinger", art: "monat", datum });
+    expect(r.dok.titel).toContain("Daniel Hebinger");
+    expect(r.dok.dateiname).toMatch(/^Josan_MeinBuch_Daniel-Hebinger_Monat_/);
+    // « ne parle que de lui » : chaque ligne de ses Schichten le nomme, et aucun autre homme n'y a de ligne
+    const schichten = r.buch.objekte.find((o) => o.titel === "Meine Schichten");
+    if (schichten) for (const t of schichten.bloecke.filter((b) => b.typ === "tabelle" && b.kopf.includes("Mitarbeiter")))
+      for (const z of t.zeilen) expect(z[t.kopf.indexOf("Mitarbeiter")]).toBe("Daniel Hebinger");
+    expect(r.buch.kennzahlen.map((k) => k.label)).toContain("Schichten geplant");
+  }, 120000);
+
+  it("l'archive (⑮) : une pièce figée, numérotée, versionnée ; le même contenu ne fait pas deux versions", async () => {
+    const { DOKUMENTATIONEN_KEY } = await import("../archiv.js");
+    const datum = isoDay(new Date());
+    const args = { abteilungId: "kraftstoff", art: "tag", datum, drole: "kraftstoff", akteur: "Rita Sommer" };
+    const r1 = await dokumentationRepository.erstellen(args);
+    expect(r1.archiv, "l'entrée d'archive").toBeTruthy();
+    expect(r1.archiv.nummer).toMatch(/^DOK-\d{4}-KS-0001$/);
+    expect(r1.archiv.version).toBe(1);
+    expect(r1.archivNeu).toBe(true);
+    expect(r1.archiv.dateiId, "la pièce est déposée").toBeTruthy();
+    expect(Object.fromEntries(r1.dok.meta).Nummer).toBe(r1.archiv.nummer);
+    const { getFile } = await import("../../../lib/files.js");
+    const f = await getFile(r1.archiv.dateiId);
+    expect(f && f.data && f.data.startsWith("data:application/pdf"), "un PDF ouvrable au magasin").toBe(true);
+    // le même contenu, une seconde fois : même numéro, même version, rien de nouveau
+    const r2 = await dokumentationRepository.erstellen(args);
+    expect(r2.archiv.nummer).toBe(r1.archiv.nummer);
+    expect(r2.archiv.version).toBe(1);
+    expect(r2.archivNeu).toBe(false);
+    // un contenu changé (une nouvelle Anfrage semée) : version 2, et la différence nommée
+    const { FUELREQ_KEY, kraftstoffRepository } = await import("../../kraftstoff/repository.js");
+    const S = await sGet(FUELREQ_KEY, {});
+    await sSet(FUELREQ_KEY, { ...S, anfragen: [...(S.anfragen || []), { id: "probe-archiv", name: "Daniel Hebinger", maId: "daniel-hebinger", betrag: 12, status: "eingereicht", createdAt: new Date().toISOString() }] });
+    void kraftstoffRepository;
+    const r3 = await dokumentationRepository.erstellen(args);
+    expect(r3.archiv.nummer).toBe(r1.archiv.nummer);
+    expect(r3.archiv.version).toBe(2);
+    expect(r3.archiv.unterschied.join(" ")).toMatch(/Zeilen|Neu:/);
+    const reg = await sGet(DOKUMENTATIONEN_KEY, null);
+    expect(reg.eintraege.filter((e) => e.nummer === r1.archiv.nummer).length).toBe(2);
+    const liste = await dokumentationRepository.archivListe({ abteilungIds: ["kraftstoff"] });
+    expect(liste[0].version).toBe(2);
+    // …et le Datencenter les voit sous « Dokumentationen »
+    const { sammleDokumente } = await import("../../datencenter/logic.js");
+    const dc = sammleDokumente({ dokumentationen: reg.eintraege });
+    expect(dc.filter((d) => d.kategorie === "dokumentation").length).toBe(2);
+  }, 240000);
+
+  it("le Monatsabschluss archive le livre du mois de chaque Abteilung (⑤), et nomme ce qui échoue", async () => {
+    const { DOKUMENTATIONEN_KEY } = await import("../archiv.js");
+    const vorher = ((await sGet(DOKUMENTATIONEN_KEY, null)) || { eintraege: [] }).eintraege.length;
+    const monat = new Date(Date.now() - 45 * 86400000).toISOString().slice(0, 7);   // le mois dernier, clôturable
+    const { abschlussRepository } = await import("../../abschluss/repository.js");
+    const neu = await abschlussRepository.schliessen({ monat, akteur: "Bea Lohn", rolle: "lohn", erzwungen: true, notiz: "Probe" });
+    expect(neu.dokumentationen, "la clôture rend ce qu'elle a archivé").toBeTruthy();
+    expect(neu.dokumentationen.archiviert.length + neu.dokumentationen.fehler.length).toBe(14);
+    expect(neu.dokumentationen.fehler, "aucune Abteilung ne doit échouer sur la démo").toEqual([]);
+    const nachher = (await sGet(DOKUMENTATIONEN_KEY, null)).eintraege.length;
+    expect(nachher - vorher).toBe(14);
+    const st = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: monat + "-01", drole: "kraftstoff", akteur: "Rita" });
+    expect(st.stand, "le mois clos rend une pièce endgültig").toBe("endgueltig");
+  }, 300000);
+
   it("le Lohnbuch pour le Teamleiter est sans montants (③) ; celui de la Geschäftsführung en a", async () => {
-    const datum = new Date().toISOString().slice(0, 10);
+    const datum = isoDay(new Date());
     const r = await dokumentationRepository.zusammenstellen({ abteilungId: "lohn", art: "monat", datum, drole: "lohn", akteur: "Bea" });
     expect(r.varianten.ohneBetraege, "la fassung sans montants est toujours construite").toBeTruthy();
     expect(euroZellen(r.varianten.ohneBetraege), "aucune cellule au format euro pour le Teamleiter").toEqual([]);
@@ -410,11 +490,11 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     // Ce que le plan porte en octobre, lu à la source (weekEinsaetze), Stornos exclus.
     const { isoDay } = await import("../../../lib/dates.js");
     const { dayDate } = await import("../../../lib/dates.js");
-    let erwartet = 0, storniert = 0;
+    let erwartet = 0;
     for (const w of W.weeks) for (const e of weekEinsaetze(w)) {
       const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : "";
       if (iso < spanne.von || iso > spanne.bis) continue;
-      if (/storniert/i.test(String(e.status || ""))) storniert += 1; else erwartet += 1;
+      if (!/storniert/i.test(String(e.status || ""))) erwartet += 1;
     }
     expect(erwartet).toBeGreaterThan(20);
     const d = await dokumentationRepository.zusammenstellen({ abteilungId: "durchfuehrung", art: "monat", datum: "2026-10-05", drole: "lohn", akteur: "Bea", jetzt: new Date() });

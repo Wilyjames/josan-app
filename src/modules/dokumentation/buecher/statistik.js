@@ -54,7 +54,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     if (meineE.length) bloecke.push(tabelle(buch, { titel: "Entscheidungen", spalten: [["Datum", "_datum", "datum"], ["Maßnahme", "_text"], ["Ziel", "_ziel"], ["Erreicht", "erreicht", "euro"], ["Status", "status"], ["Von", "_von"]],
       objekte: meineE.map((e) => ({ ...e, _datum: dat(e, "ts", "datum", "getroffenAm"), _text: clean(e.text || e.massnahme || e.titel), _ziel: e.ziel != null ? euro(e.ziel) : clean(e.zielText), _von: e.akteur || e.von || "" })) }));
     if ((Number(z.gewinn) || 0) < 0 || (zielMarge != null && marge != null && marge < (zielMarge > 1 ? zielMarge / 100 : zielMarge))) {
-      let analyse = null;
+      let analyse;
       try { analyse = defizitAnalyse(z, zeilen); } catch { analyse = null; }
       if (analyse && Array.isArray(analyse.massnahmen) && analyse.massnahmen.length)
         bloecke.push(tabelle(buch, { titel: "Defizit-Analyse: Hebel", spalten: [["Hebel", "hebel"], ["Maßnahme", "text"], ["Betrag", "betrag", "euro"]], objekte: analyse.massnahmen }));

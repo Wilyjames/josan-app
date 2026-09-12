@@ -14,7 +14,7 @@
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, fmtH, clean, rund2, summe,
-  korrekturenAus, monateDer, monatLabelDe, personName,
+  korrekturenAus, monateDer, monatLabelDe,
 } from "./_gemeinsam.js";
 
 export const LOHN_DOMAENEN = ["lohn", "abschluss", "buero"];
@@ -38,7 +38,6 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   const abschluss = welt.abschluss || {};
   const bueroAbschluss = welt.bueroAbschluss || {};
   const buero = (welt.buero || []).filter(Boolean);
-  const maNameVonId = (id) => { const m = (welt.mitarbeiter || []).find((x) => x && x.id === id); return m ? clean(m.name) : ""; };
 
   // ---- par homme, à travers les mois de la période ----
   const jeMa = new Map();

@@ -76,6 +76,8 @@ export const KATEGORIEN = [
   //  l'Abteilung qui l'a envoyée la retrouve en décochant, comme toute pièce
   //  d'un autre service. Rien ici ne touche la santé ni la paie.
   { id: "bericht",     label: "Berichte",               ic: "📥", ord: 88, rollen: ["teamleiter"] },
+  // 12.09.2026, décision ⑮ : les pièces archivées de la Dokumentation (livres de bord).
+  { id: "dokumentation", label: "Dokumentationen",      ic: "📘", ord: 90, rollen: [] },
   { id: "sonstiges",   label: "Sonstiges",              ic: "📎", ord: 99, rollen: [] },
 ];
 
@@ -246,7 +248,8 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   lohnExporte = [],
   // 05.09.2026 · S77 — `state:dateien_archiv` : les pièces d'un chantier
   // SUPPRIMÉ, que plus aucune source ne porte (§ 14).
-  archivierte = [] } = {}) {
+  archivierte = [],
+  dokumentationen = [] } = {}) {
   const out = [];
   const wochenTitel = (tag, bi) => {
     const w = (weeks || []).find((x) => x && x.tag === tag);
@@ -579,6 +582,19 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   //  traité n'arrive pas « neu » dans la corbeille du centre — même règle
   //  qu'un Leistungsnachweis déjà contrôlé (§1).
   // ------------------------------------------------------------
+  // 12.09.2026 (⑮) — les livres de bord archivés (state:dokumentationen) : une
+  // pièce par version, sous son numéro.
+  for (const d of Array.isArray(dokumentationen) ? dokumentationen : []) {
+    if (!d || !d.id || !d.dateiId) continue;
+    out.push(dok({
+      id: "dokumentation:" + d.id, dateiId: d.dateiId,
+      name: d.dateiName || d.titel || d.nummer,
+      kategorie: "dokumentation", bezug: `${d.nummer} · Version ${d.version}${d.titel ? " · " + d.titel : ""}`,
+      datum: d.erstelltAm || null, wer: d.von || "",
+      herkunft: { view: "dokumentation", id: d.id },
+      startStatus: d.stand === "endgueltig" ? "bearbeitet" : "neu",
+    }));
+  }
   for (const b of Array.isArray(berichte) ? berichte : []) {
     if (!b || !b.id) continue;
     const roh = Array.isArray(b.anlagen) ? b.anlagen : [];

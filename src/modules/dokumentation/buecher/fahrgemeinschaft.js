@@ -9,8 +9,8 @@
 // ============================================================
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
-  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean, rund2, summe,
-  korrekturenAus, monatLabelDe, nachMonat, personName, tagMitWochentag, istDetail,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean, summe,
+  korrekturenAus, monatLabelDe, tagMitWochentag, istDetail,
 } from "./_gemeinsam.js";
 
 export const FG_DOMAENEN = ["fahrgemeinschaft"];
@@ -26,8 +26,8 @@ export function fahrtenbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
   const buch = neuesBuch({ abteilungId: "fahrgemeinschaft", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
   const problemTage = Number(schwellen.problemTage) || 7;
-  const fahrten = (welt.fahrten || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f), f.kennzeichen));
-  const fgs = (welt.fahrgemeinschaften || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f)));
+  const fahrten = (welt.fahrten || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f), f.kennzeichen, ...mitfahrerNamen(f)));
+  const fgs = (welt.fahrgemeinschaften || []).filter((f) => f && imZeitraum(f.datum, spanne) && fokusPasst(fokus, f.baustelle, fahrerName(f), ...mitfahrerNamen(f)));
   const vorschlaege = (welt.vorschlaege || []).filter((v) => v && imZeitraum(v.datum, spanne) && fokusPasst(fokus, v.baustelle, fahrerName(v)));
   const probleme = (welt.probleme || []).filter((p) => p && imZeitraum(dat(p, "ts", "datum"), spanne) && fokusPasst(fokus, p.baustelle, p.von));
   const detail = istDetail(spanne);

@@ -16,7 +16,7 @@ import { belegDifferenz, istGenehmigt } from "../../kraftstoff/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, monatVon,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName,
 } from "./_gemeinsam.js";
 
 export const KS_DOMAENEN = ["kraftstoff"];

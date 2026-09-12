@@ -5,11 +5,11 @@
 //  mit Betrag und Grund), changements de statut, Kataloge. Soll commandé
 //  contre Ist exécuté : `projekte/logic.js#projektIst` et `budgetStand`.
 // ============================================================
-import { projektIst, budgetStand, NACHTRAG_STATUS } from "../../projekte/logic.js";
+import { projektIst, budgetStand } from "../../projekte/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
-  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, fmtH, clean, rund2, summe,
-  korrekturenAus, personName,
+  stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
+  korrekturenAus,
 } from "./_gemeinsam.js";
 
 export const PJ_DOMAENEN = ["projekte"];
@@ -36,7 +36,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     if (!fokusPasst(fokus, p.name, p.nummer, p.kunde)) continue;
     const meineNt = nachtraege.filter((n) => n.projektId === p.id);
     const ntImZ = meineNt.filter((n) => imZeitraum(dat(n, "ts", "createdAt", "datum"), spanne));
-    let ist = null;
+    let ist;
     try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} }); } catch { ist = null; }
     const budget = budgetStand(p, ist, meineNt);
     const aktivImZ = ntImZ.length || imZeitraum(dat(p, "ts", "createdAt"), spanne) || (ist && Array.isArray(ist.schichten) && ist.schichten.some((s) => imZeitraum(s.datum || (s.date && s.date.toISOString ? s.date.toISOString() : ""), spanne)));

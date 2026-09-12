@@ -147,7 +147,7 @@ const _datencenterRepositoryRoh = {
     // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
     // de l'app en supprimant cet écran.
     const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm,
-      anschlaege, koordination, lohnExporte, dateiArchiv] =
+      anschlaege, koordination, lohnExporte, dateiArchiv, dokumentationen] =
       await Promise.all([
         sGet(LN_KEY, {}).catch(() => ({})),
         sGet(FUELREQ_KEY, null).catch(() => null),
@@ -198,6 +198,7 @@ const _datencenterRepositoryRoh = {
         //  voisines — une archive illisible fournit zéro pièce, elle ne vide
         //  pas le centre.
         dateienRepository.archivList().catch(() => ({})),
+        sGet("state:dokumentationen", null).catch(() => null),
       ]);
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
@@ -209,7 +210,8 @@ const _datencenterRepositoryRoh = {
       lohnExporte: Array.isArray(lohnExporte) ? lohnExporte : [],
       // S77 : le magasin est une MAP {id → pièce} ; le centre travaille en
       // listes. On la déroule ici, une seule fois, plutôt qu'à chaque rendu.
-      archivierte: Object.values(dateiArchiv || {}) };
+      archivierte: Object.values(dateiArchiv || {}),
+      dokumentationen: (dokumentationen && Array.isArray(dokumentationen.eintraege) ? dokumentationen.eintraege : []) };
   },
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).

@@ -314,6 +314,7 @@ export const KOMPLETT_LEEREN = [
   // ============================================================
   "state:lnanfragen", "state:monatsabschluss", "state:bueroabschluss",
   "state:dokumentation_regeln",
+  "state:dokumentationen",
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",

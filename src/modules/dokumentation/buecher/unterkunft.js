@@ -9,11 +9,11 @@
 //  RIEN NE SE RECALCULE : `unterkunft/logic.js` (`koepfeAm`, `auslastungAm`,
 //  `monatsKostenAm`, `kostenJeKopf`, `vertragsEndeAm`).
 // ============================================================
-import { koepfeAm, auslastungAm, monatsKostenAm, kostenJeKopf, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AUSLASTUNG } from "../../unterkunft/logic.js";
+import { koepfeAm, monatsKostenAm, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AUSLASTUNG } from "../../unterkunft/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen, tagPlus,
-  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
-  korrekturenAus, anlage, anlagenSammeln, monateDer, monatLabelDe, personName,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
+  korrekturenAus, anlage, anlagenSammeln, monateDer, personName,
 } from "./_gemeinsam.js";
 
 export const UK_DOMAENEN = ["unterkunft"];
@@ -48,9 +48,9 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
   let plaetzeGesamt = 0, koepfeEnde = 0, naechte = 0, kostenSoll = 0, bezahlt = 0, ueberfaellig = 0, endend = 0;
 
   for (const u of haeuser.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)))) {
-    if (!fokusPasst(fokus, u.name, u.adresse)) continue;
     const zuU = zuordnungen.filter((z) => z.unterkunftId === u.id);
     const bel = (u.belegungen || []).filter((b) => b && ueberlappt(b.von, b.bis, spanne));
+    if (!fokusPasst(fokus, u.name, u.adresse, ...bel.map((b) => personName(b)))) continue;
     const zuo = zuU.filter((z) => ueberlappt(z.von, z.bis, spanne));
     const ver = vertraege.filter((v) => v.unterkunftId === u.id && ueberlappt(v.von, v.bis, spanne));
     const plan = geplant.filter((z) => z.unterkunftId === u.id && (imZeitraum(dat(z, "faelligAm", "datum"), spanne) || (z.monat && monateDer(spanne).includes(String(z.monat)))));
@@ -78,7 +78,7 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     if (plan.length) bloecke.push(tabelle(buch, { titel: "Zahlungen: geplant und bezahlt", spalten: [["Fällig am", "faelligAm", "datum"], ["Monat", "monat"], ["Soll", "betragSoll", "euro"], ["Ist", "betragIst", "euro"], ["Bezahlt am", "bezahltAm", "datum"], ["Status", "_status"], ["Notiz", "notiz"]],
       objekte: plan.map((z) => ({ ...z, _status: z.status || (z.betragIst >= z.betragSoll && z.betragSoll > 0 ? "bezahlt" : dat(z, "faelligAm") < stichtag ? "überfällig" : "geplant") })) }));
     if (zahl.length) bloecke.push(tabelle(buch, { titel: "Zahlungen am Haus (erfasst)", spalten: [["Datum", "bezahltAm", "datum"], ["Monat", "monat"], ["Betrag", "betrag", "euro"], ["Notiz", "notiz"]], objekte: zahl }));
-    let ende = null;
+    let ende;
     try { ende = vertragsEndeAm(u, vertraege, new Date(stichtag + "T12:00:00")); } catch { ende = null; }
     const endeIso = ende ? tagVon(ende) : "";
     const restTage = endeIso ? tageZwischen(stichtag, endeIso) : null;

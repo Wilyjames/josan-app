@@ -303,6 +303,8 @@ const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/So
 const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx"));
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
+// 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
+const MaMeinBuch=faul(()=>import("../modules/dokumentation/components/MeinBuch.jsx"));
 const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
@@ -13220,7 +13222,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           return <button className="iconbtn" title={tt(a.titel)} onClick={onHome}>{I[a.ikone]}</button>;})()}
         </div></header>
     <nav className="tabbar">
-      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
+      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["buch",tt("Mein Buch"),I.doc],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
@@ -13241,6 +13243,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name}/>}
+      {tab==="buch"&&<MaMeinBuch name={name} toast={toast}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen}
         /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne

@@ -111,7 +111,7 @@ export function periodeSpanne({ art = "tag", datum = null } = {}, jetzt = new Da
     // Une clé `2026-W37` est acceptée telle quelle (l'écran garde un jour ; une
     // recette ou une archive peut porter la clé) : on retombe sur son lundi.
     const mW = /^(\d{4})-W(\d{1,2})$/.exec(roh);
-    let montag = "";
+    let montag;
     if (mW) {
       const jan4 = new Date(Number(mW[1]), 0, 4);
       jan4.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (Number(mW[2]) - 1) * 7);
@@ -207,6 +207,10 @@ export const ABTEILUNGEN = [
     domaenen: ["projekte"], profile: ["projektmanager"] },
   { id: "koordination", label: "Koordination", ikone: "🎯",
     domaenen: ["koordination", "anschlaege", "chat", "notifications"], profile: ["teamleiter"] },
+  // 12.09.2026, décision ⑫ — le livre de la maison : aucune Abteilung ne le
+  // documente ; Master et Geschäftsführung, qui ont toutes les Abteilungen,
+  // l'ont par `abteilungenFuer`. Il se compose des quatorze autres.
+  { id: "unternehmen", label: "Unternehmen", ikone: "🏢", domaenen: [], profile: [] },
 ];
 
 export const abteilungVon = (id) => ABTEILUNGEN.find((a) => a.id === id) || null;

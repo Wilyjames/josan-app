@@ -171,7 +171,7 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   }
 
   // ---- le plan du Wochenplan, et ce qu'il en est advenu ----
-  let plan = [];
+  let plan;
   try { plan = materialVerlauf(welt.weeks || [], { inventar, bewegungen, rueckgaben }).filter((v) => v.dateIso && imZeitraum(v.dateIso, spanne) && fokusPasst(fokus, v.name, v.baustelle)); } catch { plan = []; }
   if (plan.length && spanne.art !== "jahr")
     objekte.push(objekt({ art: "plan", id: "wochenplan", titel: "Geplant im Wochenplan, und was daraus wurde",

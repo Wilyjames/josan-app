@@ -163,18 +163,38 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     setBusy("senden");
     try {
       const r = await dokumentationRepository.erstellen(gemeinsam());
+      // Décision ③ : le Teamleiter reçoit la fassung sans montants quand elle existe.
+      const dokFuer = dokumentationRepository.fuerEmpfaenger(r, an);
       // La MÊME pièce que le téléchargement, en data-URL : elle est déposée au
       // magasin (`file:<id>`) puis voyage avec la cloche. Deux moteurs pour la
       // même pièce, ce serait deux gabarits qui divergent.
       const { pdfDatenUrl } = await import("../../../lib/export/pdf.js");
-      const datei = await pdfDatenUrl(r.dok);
+      const datei = await pdfDatenUrl(dokFuer);
       const res = await dokumentationRepository.senden({
-        abteilungId, spanne: r.spanne, an, datei,
+        abteilungId, spanne: r.spanne, an, datei, dok: dokFuer, fokus: clean(fokus),
+        variante: dokFuer !== r.dok ? "ohneBetraege" : "",
         akteur, drole, schreibRechte: schreibRechte || null,
       });
       sagen(`Dokumentation an ${res.an.label} gesendet`);
+      ladeArchiv();
     } catch (e) { sagen(e.message, "err"); }
     setBusy("");
+  };
+
+  // 12.09.2026 (⑮) — l'archive de cette Abteilung : numéro, version, ce qui a changé.
+  const [archiv, setArchiv] = useState([]);
+  const ladeArchiv = () => {
+    if (!abteilungId) return;
+    dokumentationRepository.archivListe({ abteilungIds: [abteilungId] }).then((l) => setArchiv(l || [])).catch(() => setArchiv([]));
+  };
+  useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const archivOeffnen = async (e) => {
+    try {
+      const { getFile, downloadDataUrl } = await import("../../../lib/files.js");
+      const f = e.dateiId ? await getFile(e.dateiId) : null;
+      if (!f || !f.data) throw new Error("Datei nicht mehr im Speicher");
+      downloadDataUrl(f.name || e.dateiName || e.nummer + ".pdf", f.data);
+    } catch (err) { sagen(err.message, "err"); }
   };
 
   const regelnSpeichern = async () => {
@@ -336,6 +356,28 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           onClick={senden}>
           📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
       </div>
+
+      {/* 12.09.2026, décision ⑮ — chaque pièce produite est figée, numérotée,
+          versionnée : l'archive de l'Abteilung se relit ici, et chaque pièce
+          se rouvre telle qu'elle est partie. */}
+      <details className="dok-regeln no-print dok-archiv">
+        <summary>🗂 {tt("Archiv der Dokumentationen")} <span className="fns">{archiv.length ? archiv.length : tt("Nummer und Version werden beim Herunterladen oder Senden vergeben.")}</span></summary>
+        {archiv.length === 0
+          ? <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>
+          : <div className="tbl-wrap"><table className="tbl">
+            <thead><tr><th>{tt("Nummer")}</th><th>{tt("Version")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fassung")}</th><th>{tt("Erstellt am")}</th><th>{tt("Erstellt von")}</th><th>{tt("Stand")}</th><th>{tt("Geändert")}</th><th></th></tr></thead>
+            <tbody>{archiv.slice(0, 40).map((e) => (
+              <tr key={e.id}>
+                <td className="tnum">{e.nummer}</td><td className="tnum">{e.version}</td>
+                <td>{tt(PERIODE_LABEL[e.art] || e.art)} {e.schluessel}{e.fokus ? " · " + e.fokus : ""}</td>
+                <td>{e.variante === "kunde" ? tt("für den Auftraggeber") : e.variante === "ohneBetraege" ? tt("Fassung ohne Beträge") : "—"}</td>
+                <td>{tagLabel(String(e.erstelltAm || "").slice(0, 10))}</td><td>{e.von || "—"}</td>
+                <td>{e.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</td>
+                <td className="fns">{(e.unterschied || []).join(" · ")}</td>
+                <td>{e.dateiId ? <button className="btn-ghost sm" onClick={() => archivOeffnen(e)}>📄 {tt("Öffnen")}</button> : <span className="fns">{tt("Datei nicht mehr im Speicher")}</span>}</td>
+              </tr>))}</tbody>
+          </table></div>}
+      </details>
     </Sec>
   );
 }
@@ -427,7 +469,7 @@ export function DokumentAnsicht({ dok }) {
             const H = b.ebene === 1 ? "h3" : b.ebene === 2 ? "h4" : "h5";
             return (
               <div key={i} id={anker} className={"dok-objekt e" + (b.ebene || 1)}>
-                <H>{b.titel}</H>
+                <H>{tt(b.titel)}</H>
                 {b.untertitel ? <div className="dok-objekt-unter">{b.untertitel}</div> : null}
               </div>);
           }

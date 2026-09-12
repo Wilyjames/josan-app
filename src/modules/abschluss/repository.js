@@ -280,7 +280,16 @@ const kv = {
       } catch (e) { console.warn("[abschluss] Meldung", e); }
     }
     try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
-    return neu;
+    // 12.09.2026, DÉCISION ⑤ (Wortlaut 197) : au Monatsabschluss, le livre du
+    // mois de CHAQUE Abteilung se produit et s'archive de lui-même. Import
+    // dynamique (dokumentation lit abschluss : pas de cycle au chargement) ;
+    // une Abteilung qui échoue est nommée dans la trace, la clôture tient.
+    let dokumentationen;
+    try {
+      const { dokumentationRepository } = await import("../dokumentation/repository.js");
+      dokumentationen = await dokumentationRepository.monatArchivieren({ monat, akteur, drole: rolle || "master" });
+    } catch (e) { console.warn("[abschluss] Dokumentationen des Monats", e); dokumentationen = { archiviert: [], fehler: [{ abteilung: "alle", fehler: String((e && e.message) || e).slice(0, 160) }] }; }
+    return { ...neu, dokumentationen };
   },
 
   /** ROUVRIR — jamais en silence : un motif est exigé. Rouvrir un mois

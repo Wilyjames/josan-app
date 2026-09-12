@@ -139,6 +139,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   "state:monatsabschluss", "state:datencenter", "state:durchfuehrung",
   // 12.09.2026 — les seuils des Auffälligkeiten de la Dokumentation (décision ⑥) : réglés par la GF, ils se sauvegardent.
   "state:dokumentation_regeln",
+  "state:dokumentationen",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",

@@ -9,11 +9,11 @@
 //  `dateien/logic.js#postfachLn` (le même que le Baustellen-Postfach).
 // ============================================================
 import { postfachLn } from "../../dateien/logic.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { isoDay } from "../../../lib/dates.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
-  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe, jaNein,
-  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, monatVon,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, jaNein,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat,
 } from "./_gemeinsam.js";
 
 export const LN_DOMAENEN = ["ln", "lnanfrage", "lnklaerung", "sakra", "rechnung"];

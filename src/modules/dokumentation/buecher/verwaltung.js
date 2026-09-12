@@ -14,7 +14,7 @@
 import { abwesenheitsListe, krankOhneAU } from "../../abwesenheit/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
-  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe, jaNein,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
   korrekturenAus, anlage, anlagenSammeln, personName,
 } from "./_gemeinsam.js";
 
@@ -36,7 +36,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const kosten = (V.kostenPositionen || []).filter(Boolean);
   const psa = (V.psaBestellungen || []).filter(Boolean);
   const zugriffe = (V.medizinischZugriffe || []).filter(Boolean);
-  const typen = (V.dokumenttypen || []).filter(Boolean);
+  const typen = (V.dokumentTypen || []).filter(Boolean);
   const pflichtTypen = typen.filter((t) => t && t.pflicht && !/^Prüfungsschein/.test(String(t.name))).map((t) => clean(t.name));
   const antraege = (welt.antraege || []).filter(Boolean);
   const sonstige = (welt.sonstige || []).filter(Boolean);
@@ -85,7 +85,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     if (fehlend.length && ma) { pflichtFehltN += fehlend.length; for (const t of fehlend) { auff.push(auffaelligkeit({ regel: "Pflichtdokument fehlt", objekt: `${name} · ${t}`, tag: stichtag, seit: stichtag, text: "Pflichtdokument nicht hinterlegt oder abgelaufen." })); } }
     const meineSchulungen = schulungen.filter((s) => nameVon(s).toLowerCase() === name.toLowerCase() && imZeitraum(dat(s, "datum", "ts"), spanne));
     if (meineSchulungen.length) bloecke.push(tabelle(buch, { titel: "Schulungen", spalten: [["Datum", "datum", "datum"], ["Thema", "thema"], ["Anbieter", "anbieter"], ["Gültig bis", "gueltigBis", "datum"], ["Kosten", "kosten", "euro"], ["Bezahlt", "bezahlt", "jaNein"]], objekte: meineSchulungen }));
-    const meineAbw = [...(abw.urlaub || []), ...(abw.krank || []), ...(abw.verfall || abw.verfallen || [])].filter((a) => clean(a.name).toLowerCase() === name.toLowerCase() && ueberlappt(a.von, a.bis, spanne));
+    const meineAbw = [...(abw.urlaub || []), ...(abw.krank || []), ...(abw.nichtVerfuegbar || [])].filter((a) => clean(a.name).toLowerCase() === name.toLowerCase() && ueberlappt(a.von, a.bis, spanne));
     if (meineAbw.length) {
       const zeilen = meineAbw.map((a) => { const au = ohneAU.find((x) => x.id === a.id); return { ...a, _au: a.art === "Krank" ? (au ? `AU fehlt (${au.stufe ? "Mahnstufe " + (au.stufe.stufe || au.stufe.label || "") : au.tage + " Tage"})` : "AU vorhanden") : "" }; });
       bloecke.push(tabelle(buch, { titel: "Abwesenheiten", spalten: [["Art", "art"], ["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Tage", "tage", "zahl"], ["Status", "status"], ["AU", "_au"]], objekte: zeilen }));

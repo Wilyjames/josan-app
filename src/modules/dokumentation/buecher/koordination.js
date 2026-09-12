@@ -9,8 +9,8 @@
 // ============================================================
 import { istUeberfaellig } from "../../koordination/logic.js";
 import {
-  neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
-  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean, summe,
+  neuesBuch, objekt, tabelle, auffaelligkeit, tageZwischen,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean,
   korrekturenAus, anlage, anlagenSammeln, personName,
 } from "./_gemeinsam.js";
 

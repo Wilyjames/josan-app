@@ -35,8 +35,8 @@ import { einsatzZeilen } from "../logic.js";
 import {
   neuesBuch, objekt, tabelle, absatz, untertitel, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, zeitVon, fokusPasst, tagVon, tagLabel, imZeitraum, fmtH, clean, namenMaskieren,
-  korrekturenAus, anlage, anlagenSammeln, monateDer, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
-  vonN, jaNein, monatVon,
+  korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
+  vonN, jaNein,
 } from "./_gemeinsam.js";
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
@@ -95,7 +95,7 @@ export function schichtenDerPeriode(welt, spanne) {
   const chats = welt.chats || {};
   for (const week of welt.weeks || []) {
     if (!week) continue;
-    let einsaetze = [];
+    let einsaetze;
     try { einsaetze = weekEinsaetze(week); } catch { continue; }
     for (const e of einsaetze) {
       const d = dayDate(week.monday, e.tag);
@@ -158,8 +158,11 @@ function umplanungen(verlauf, spanne, aktionName) {
  */
 export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = "einsatzleitung", jetzt = new Date(), aktionName = (c) => c } = {}) {
   const kunde = sicht === "kunde";
+  // « Mein Buch » (décision ⑬) : la vue d'un homme sur ses propres Schichten —
+  // sans les faits du chantier qui nomment d'autres hommes.
+  const eigen = sicht === "mitarbeiter";
   const strengAbgerechnet = sicht === "einsatzleitung" || kunde;   // n°189 : seule l'Abteilung Einsatzleitung (et sa variante client)
-  const buch = neuesBuch({ abteilungId: sicht === "bestaetigung" ? "bestaetigung" : sicht === "durchfuehrung" ? "durchfuehrung" : "einsatzleitung", spanne });
+  const buch = neuesBuch({ abteilungId: sicht === "bestaetigung" ? "bestaetigung" : sicht === "durchfuehrung" || eigen ? "durchfuehrung" : "einsatzleitung", spanne });
   const stichtag = stichtagVon(spanne, jetzt);
   const detail = istDetail(spanne);
   const lnTage = Number(schwellen.lnTage) || 7;
@@ -312,7 +315,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       if (detail) {
         bloecke.push(untertitel(tagMitWochentag(t), `${aktiv.length} Schichten${desTages.length > aktiv.length ? " (" + (desTages.length - aktiv.length) + " storniert)" : ""} · geplant ${fmtH(soll)} h · durchgeführt ${durchN} · nicht durchgeführt ${nichtN}${offenN ? " · offen " + offenN : ""}${istN.length ? " · Ist erfasst " + vonN(istN.length, desTages.length) : ""}`));
         bloecke.push(tabelle(buch, { titel: "", spalten: spaltenTag, objekte: desTages.map(tagZeile) }));
-        if (!kunde) {
+        if (!kunde && !eigen) {
           for (const s of saetze) bloecke.push(absatz(`Umplanung: ${s}`));
           const matT = matB.filter((x) => tagVon(x.ts) === t);
           const fuelT = fuelB.filter((a) => tagVon(a.ts || a.createdAt) === t || desTages.some((e) => a.schichtId === e.id));
@@ -367,7 +370,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     }
 
     // Les faits qui accompagnent le chantier, par chantier (jamais pour le client).
-    if (!kunde && detail === false) {
+    if (!kunde && !eigen && detail === false) {
       if (matB.length) bloecke.push(tabelle(buch, { titel: "Material auf dieser Baustelle", spalten: [["Datum", "ts", "datum"], ["Art", "typ"], ["Artikel", "artikelName"], ["Menge", "menge", "zahl"], ["An / von", "_wer"], ["Zustand", "zustand"]],
         objekte: matB.map((x) => ({ ...x, _wer: x.empfaenger || x.wer || "" })) }));
       if (fuelB.length) bloecke.push(tabelle(buch, { titel: "Kraftstoff-Vorgänge dieser Baustelle", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Status", "status"]],
@@ -375,11 +378,11 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       if (fahrtenB.length) bloecke.push(tabelle(buch, { titel: "Fahrten der Fahrgemeinschaft", spalten: [["Datum", "datum", "datum"], ["Fahrer", "fahrerName"], ["Mitfahrer", "_n", "zahl"], ["Status", "status"]],
         objekte: fahrtenB.map((f) => ({ ...f, _n: (f.mitfahrer || []).length })) }));
     }
-    if (!kunde && fotosB.length) {
+    if (!kunde && !eigen && fotosB.length) {
       bloecke.push(tabelle(buch, { titel: "Fotos der Baustelle", spalten: [["Datum", "ts", "datum"], ["Datei", "name"], ["Von", "von"], ["Bemerkung", "note"]], objekte: fotosB }));
       for (const f of fotosB) anlagen.push(anlage({ name: f.name || "Foto", art: "Baustellen-Foto", datum: f.ts, wer: f.von, dateiId: f.fileId, objekt: b.titel }));
     }
-    if (!kunde && stellB.length)
+    if (!kunde && !eigen && stellB.length)
       bloecke.push(tabelle(buch, { titel: "Stellungnahmen", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Text", "_text"], ["Status", "status"]],
         objekte: stellB.map((s) => ({ _datum: s.erstellt || s.ts || s.datum, _name: m(clean(s.name || s.mitarbeiterName)), _text: m(clean(s.text || s.beschreibung).slice(0, 200)), status: s.status || "" })) }));
 

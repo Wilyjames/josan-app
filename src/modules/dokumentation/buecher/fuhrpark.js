@@ -15,7 +15,7 @@ import { tuevInfo, ereignisTypLabel, kfzKostenArtLabel } from "../../fuhrpark/lo
 import { istGenehmigt } from "../../kraftstoff/logic.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
-  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe, jaNein,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, monatVon,
 } from "./_gemeinsam.js";
 
@@ -54,8 +54,8 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   let kmGesamt = 0, kfzSumme = 0, ereignisSumme = 0, kraftstoffSumme = 0, ereignisseN = 0, protokolleN = 0, termineN = 0, aktiv = 0;
 
   for (const fz of fahrzeuge.slice().sort((a, b) => String(a.kennzeichen).localeCompare(String(b.kennzeichen)))) {
-    if (!fokusPasst(fokus, fz.kennzeichen, fz.name)) continue;
     const zu = zuordnungen.filter((z) => z.fahrzeugId === fz.id && ueberlappt(z.von, z.bis, spanne));
+    if (!fokusPasst(fokus, fz.kennzeichen, fz.name, ...zu.map((z) => personName(z)))) continue;
     const pr = protokolle.filter((p) => p.fahrzeugId === fz.id && imZeitraum(dat(p, "ts", "datum", "createdAt"), spanne)).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
     const er = ereignisse.filter((e) => e.fahrzeugId === fz.id && imZeitraum(dat(e, "datum", "ts", "createdAt"), spanne));
     const ko = kosten.filter((k) => k.fahrzeugId === fz.id && imZeitraum(dat(k, "datum", "ts", "createdAt"), spanne));

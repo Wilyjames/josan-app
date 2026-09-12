@@ -194,6 +194,8 @@ export const AKTION_LABEL = {
   // 12.09.2026 — le livre de bord : les seuils réglés (décision ⑥) et l'archive « mit Belegen » (décision ⑭).
   dokumentation_regeln_geaendert: "Schwellen der Dokumentation geändert",
   dokumentation_mit_belegen: "Dokumentation mit Belegen heruntergeladen",
+  dokumentation_archiviert: "Dokumentation archiviert",
+  dokumentation_monat_archiviert: "Dokumentationen des Monats archiviert",
   postfach_heruntergeladen: "Postfach heruntergeladen",
   dokumenttyp_pflicht_geaendert: "Pflicht der Dokumentart geändert",
   // 10.09.2026 — fusion des doublons du catalogue (repository.dokumentTypenDublettenZusammenfuehren).

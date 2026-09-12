@@ -49,6 +49,11 @@ import { fuehrungsbuch, KO_DOMAENEN } from "./buecher/koordination.js";
 import { allEinsaetze } from "../../lib/woche.js";
 import { normSd } from "../../lib/lohn.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
+// Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
+import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, mitNummer, archivFuer } from "./archiv.js";
+import { unternehmensbuch } from "./buecher/unternehmen.js";
+import { meinBuch as meinBuchBauen, MEIN_BUCH_REIHENFOLGE } from "./buecher/mitarbeiter.js";
+import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL } from "../../lib/roles.js";
 
@@ -544,6 +549,7 @@ async function dateiNamenFuer(eintraege) {
 //  (`buecher/<abteilung>.js`) reçoit ce `welt` et rend le livre.
 // ============================================================
 export const DOKU_REGELN_KEY = "state:dokumentation_regeln";
+const PERIODE_LABEL_SICHER = (art) => ({ tag: "Tag", woche: "Woche", monat: "Monat", jahr: "Jahr" }[art] || "Tag");
 
 /** Les semaines du plan dont le lundi tombe dans [von − rueckstandTage − 7, bis]. */
 async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
@@ -576,7 +582,7 @@ async function chatsZaehlen(weeks) {
       for (let d = 0; d < 7; d++) {
         const id = schichtKonvId(w.tag, bi, d);
         if (index.size && !index.has(id)) continue;
-        let store = null;
+        let store;
         try { store = await sGet(CHAT_KONV_KEY(id), null); } catch { store = null; }
         const msgs = store && Array.isArray(store.messages) ? store.messages : [];
         if (!msgs.length) continue;
@@ -696,7 +702,7 @@ LESER.unterkunft = async () => {
 LESER.fahrgemeinschaft = async () => {
   const { FAHRG_KEY, FAHRGN_KEY, FAHRG_VORSCHLAG_KEY, FAHRG_PROBLEM_KEY } = await import("../fahrgemeinschaft/repository.js");
   const [f, g, v, p] = await Promise.all([sGet(FAHRG_KEY, {}), sGet(FAHRGN_KEY, {}), sGet(FAHRG_VORSCHLAG_KEY, {}), sGet(FAHRG_PROBLEM_KEY, {})]);
-  return { fahrten: leer(f && f.fahrten), fahrgemeinschaften: leer(g && g.fahrgemeinschaften), vorschlaege: leer(v && (v.vorschlaege || v.fahrgemeinschaften)), probleme: leer(p && p.probleme) };
+  return { fahrten: leer(f && f.fahrten), fahrgemeinschaften: leer(g && g.fahrgemeinschaften), vorschlaege: leer(v && v.vorschlaege), probleme: leer(p && p.probleme) };
 };
 LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
   // L'assemblage de l'écran Kosten & Erlöse, à l'identique (StatistikBereich.jsx l.222, messung.js#mondeJusqua).
@@ -717,9 +723,9 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
     ...kostenAusFuhrpark(fp || {}), ...leer(u && u.kostenPositionen), ...leer(stat && stat.eigeneKosten)];
   const rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: {}, erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,
     kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, periode: spanne.art === "woche" ? "woche" : spanne.art, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
-  let kostenListe = [];
+  let kostenListe;
   try { kostenListe = kostenZuordnungListe({ kostenPositionen, decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (rent.zeilen || []).map((z) => z.baustelle) }); } catch { kostenListe = []; }
-  let entscheidungen = [], regeln = {};
+  let entscheidungen, regeln;
   try { const e = await entscheidungRepository.liste(); entscheidungen = leer(Array.isArray(e) ? e : (e && e.entscheidungen)); } catch { entscheidungen = []; }
   try { regeln = await wirtschaftRegelnRepository.lesen(); } catch { regeln = {}; }
   return { rent, kostenListe, eigeneKosten: leer(stat && stat.eigeneKosten), entscheidungen, regeln, rechnungen: leer(rechnreg && rechnreg.rows) };
@@ -732,7 +738,7 @@ LESER.projekte = async (spanne) => {
 LESER.koordination = async () => {
   const [{ KOORD_KEY }, { ANSCHLAEGE_KEY, LESUNGEN_KEY }, { NOTATION_KEY }] = await Promise.all([import("../koordination/repository.js"), import("../anschlaege/repository.js"), import("../notation/repository.js")]);
   const [k, a, l, n, m] = await Promise.all([sGet(KOORD_KEY, {}), sGet(ANSCHLAEGE_KEY, { items: [] }), sGet(LESUNGEN_KEY, {}), sGet(NOTATION_KEY, {}), sGet("state:dispomsgs", [])]);
-  return { koordination: k || {}, anschlaege: a || { items: [] }, lesungen: l || {}, notation: n || {}, mitteilungen: Array.isArray(m) ? m : leer(m && m.messages) };
+  return { koordination: k || {}, anschlaege: a || { items: [] }, lesungen: l || {}, notation: n || {}, mitteilungen: leer(m) };
 };
 
 LESER.bestaetigung = LESER.einsatzleitung;
@@ -756,6 +762,8 @@ export const BUECHER = {
   statistik: { bauen: (welt, o) => wirtschaftsbuch(welt, o), domaenen: ST_DOMAENEN, varianten: [] },
   projekte: { bauen: (welt, o) => projektbuch(welt, o), domaenen: PJ_DOMAENEN, varianten: [] },
   koordination: { bauen: (welt, o) => fuehrungsbuch(welt, o), domaenen: KO_DOMAENEN, varianten: [] },
+  // Phase C, décision ⑫ : le livre de la maison — composé des quatorze autres (zusammenstellen).
+  unternehmen: { bauen: (welt, o) => unternehmensbuch(welt, o), domaenen: [], varianten: [], zusammengesetzt: true },
 };
 export const hatBuch = (abteilungId) => !!BUECHER[abteilungId];
 
@@ -848,9 +856,22 @@ export const dokumentationRepository = {
     const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
     const gemeinsam = { abteilung, spanne, erstelltVon, stand, datenstand, aktionName, dateiNamen };
 
-    let buch, maskieren = [], abschnitte = [];
+    let buch, maskieren = [], abschnitte;
     const varianten = {};
-    if (buchDef) {
+    if (buchDef && buchDef.zusammengesetzt) {
+      // Décision ⑫ : une page par Abteilung, relue de son livre (même période, même Fokus).
+      const buecher = {}; const labels = {};
+      for (const a of ABTEILUNGEN) {
+        if (a.id === abteilungId || (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt)) continue;
+        try {
+          const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus });
+          buecher[a.id] = r.buch; labels[a.id] = a.label;
+        } catch (e) { console.warn("[dokumentation] Unternehmensbuch", a.id, e); }
+      }
+      buch = buchDef.bauen({ buecher, labels }, { spanne }).buch;
+      buch.verlauf = { eintraege: [], ausArchiv: 0 };
+      abschnitte = buch.objekte.map((o) => ({ titel: o.titel, anzahl: o.bloecke.filter((b) => b.typ === "tabelle").reduce((s, b) => s + (b.zeilen || []).length, 0) }));
+    } else if (buchDef) {
       const welt = await LESER[abteilungId](spanne, { jetzt });
       welt.verlauf = eintraege;
       const r = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName });
@@ -890,9 +911,119 @@ export const dokumentationRepository = {
     return r.dok;
   },
 
-  /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit. */
+  // ------------------------------------------------------------
+  //  12.09.2026, DÉCISION ⑮ — UNE DOCUMENTATION PRODUITE EST UNE PIÈCE FIGÉE,
+  //  NUMÉROTÉE ET VERSIONNÉE. Le registre `state:dokumentationen` (archiv.js)
+  //  reconnaît un contenu déjà produit par son empreinte ; sinon il ouvre la
+  //  version suivante, nomme ce qui a changé, et dépose le PDF au magasin des
+  //  fichiers (la pièce voyage, s'ouvre, se retrouve au Datencenter sous
+  //  « Dokumentationen »).
+  // ------------------------------------------------------------
+  async archivieren({ abteilungId, spanne, dok, fokus = "", variante = "", akteur = null, drole = null, stand = "vorlaeufig", datei = null, jetzt = new Date() } = {}) {
+    if (!dok || !dok.titel) throw new Error("Kein Dokument zum Archivieren");
+    const abteilung = abteilungVon(abteilungId);
+    const alt = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
+    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
+    const { neu, eintrag, archiv } = archivEintragBauen(alt, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt });
+    const dokMitNummer = mitNummer(dok, eintrag);
+    if (!neu) return { neu: false, eintrag, dok: dokMitNummer };
+    // La pièce : le PDF, déposé AVANT que le registre ne le nomme (une entrée
+    // qui pointe sur un fichier absent serait pire que pas d'entrée).
+    let dateiId, dateiName = eintrag.dateiName || dokMitNummer.dateiname || "Josan_Dokumentation.pdf";
+    try {
+      const { saveFile } = await import("../../lib/files.js");
+      let stueck = datei;
+      if (!stueck || !stueck.data) {
+        const { pdfDatenUrl } = await import("../../lib/export/pdf.js");
+        stueck = await pdfDatenUrl(dokMitNummer);
+      }
+      dateiId = "doku-" + uid();
+      await saveFile(dateiId, { name: stueck.name || dateiName, type: stueck.type || "application/pdf", data: stueck.data });
+      dateiName = stueck.name || dateiName;
+    } catch (e) {
+      console.warn("[dokumentation] Pièce nicht abgelegt", e);
+      dateiId = null;
+    }
+    const fertig = { ...eintrag, dateiId, dateiName, dateiFehler: dateiId ? null : "Datei nicht abgelegt" };
+    await sSet(DOKUMENTATIONEN_KEY, { ...archiv, eintraege: archiv.eintraege.map((e) => (e.id === eintrag.id ? fertig : e)) });
+    await spure({ aktion: "dokumentation_archiviert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
+      ref: fertig.nummer, dateien: dateiId ? [dateiId] : [],
+      details: { abteilung: abteilung ? abteilung.label : abteilungId, zeitraum: spanne.label, nummer: fertig.nummer, version: fertig.version,
+        unterschied: fertig.unterschied, stand, datei: dateiName, dateiFehler: fertig.dateiFehler } });
+    return { neu: true, eintrag: fertig, dok: dokMitNummer };
+  },
+
+  /** Les pièces archivées d'une ou plusieurs Abteilungen, les plus récentes d'abord. */
+  async archivListe({ abteilungIds = null } = {}) {
+    return archivFuer(await sGet(DOKUMENTATIONEN_KEY, null), abteilungIds);
+  },
+
+  /** Décision ⑤ : au Monatsabschluss, le livre du mois de CHAQUE Abteilung se
+   *  produit et s'archive de lui-même. Une Abteilung qui échoue est NOMMÉE,
+   *  jamais tue ; la clôture n'en dépend pas. */
+  async monatArchivieren({ monat, akteur = null, drole = "master", jetzt = new Date() } = {}) {
+    const datum = `${String(monat).slice(0, 7)}-01`;
+    const archiviert = [], fehler = [];
+    for (const a of ABTEILUNGEN) {
+      if (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt) continue;
+      try {
+        const r = await this.zusammenstellen({ abteilungId: a.id, art: "monat", datum, drole: "master", akteur, jetzt });
+        const e = await this.archivieren({ abteilungId: a.id, spanne: r.spanne, dok: r.dok, akteur, drole, stand: "endgueltig", jetzt });
+        archiviert.push({ abteilung: a.label, nummer: e.eintrag.nummer, version: e.eintrag.version, neu: e.neu });
+      } catch (e) { fehler.push({ abteilung: a.label, fehler: String((e && e.message) || e).slice(0, 160) }); }
+    }
+    await spure({ aktion: "dokumentation_monat_archiviert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
+      ref: String(monat).slice(0, 7), details: { archiviert: archiviert.length, fehler, nummern: archiviert.map((x) => x.nummer) } });
+    return { archiviert, fehler };
+  },
+
+  /** Décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
+   *  Pas de porte de profil (le Mitarbeiter n'en a pas) : la porte est son
+   *  NOM, et chaque partie est le livre de l'Abteilung avec le Fokus sur lui. */
+  async meinBuch({ name, art = "monat", datum = null, jetzt = new Date() } = {}) {
+    const wer = clean(name);
+    if (!wer) throw new Error("Mitarbeiter fehlt");
+    const spanne = periodeSpanne({ art, datum }, jetzt);
+    const regeln = await this.regelnLesen();
+    const aktionen = await import("../verlauf/aktionen.js");
+    const { tt } = await import("../../i18n.js");
+    const aktionName = (c) => aktionen.aktionLabel(c, tt);
+    const buecher = {};
+    for (const id of MEIN_BUCH_REIHENFOLGE) {
+      const def = BUECHER[id];
+      if (!def || !LESER[id]) continue;
+      try {
+        const welt = await LESER[id](spanne, { jetzt });
+        welt.verlauf = [];
+        const r = id === "durchfuehrung"
+          ? bautagebuch(welt, { spanne, schwellen: regeln.schwellen, fokus: wer, jetzt, aktionName, sicht: "mitarbeiter" })
+          : def.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus: wer, jetzt, aktionName, mitBetraegen: true });
+        buecher[id] = r.buch;
+      } catch (e) { console.warn("[dokumentation] Mein Buch", id, e); }
+    }
+    const { buch } = meinBuchBauen({ name: wer, buecher }, { spanne });
+    buch.verlauf = { eintraege: [], ausArchiv: 0 };
+    const abteilung = { id: "mitarbeiter", label: `Mein Buch — ${wer}` };
+    const dok = buchZuDokument(buch, { abteilung, spanne, erstelltVon: { name: wer, rolle: "Mitarbeiter" }, stand: "vorlaeufig", datenstand: "", aktionName, dateiNamen: {},
+      optionen: { mitVerlauf: false, variante: null, fokus: null } });
+    dok.dateiname = `Josan_MeinBuch_${wer.replace(/[^\w.-]+/g, "-")}_${PERIODE_LABEL_SICHER(spanne.art)}_${spanne.schluessel}.pdf`;
+    return { dok, buch, spanne, name: wer };
+  },
+
+  /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit.
+   *  12.09.2026 (⑮) : et il ARCHIVE — le numéro et la version entrent dans le Kopf de la pièce. */
   async erstellen(args) {
     const r = await this.zusammenstellen(args);
+    try {
+      const a = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.dok, fokus: clean(args && args.fokus), variante: "",
+        akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
+      r.dok = a.dok; r.archiv = a.eintrag; r.archivNeu = a.neu;
+      if (r.varianten && r.varianten.kunde) {
+        const k = await this.archivieren({ abteilungId: r.abteilung.id, spanne: r.spanne, dok: r.varianten.kunde, fokus: clean(args && args.fokus), variante: "kunde",
+          akteur: args && args.akteur, drole: args && args.drole, stand: r.stand, jetzt: (args && args.jetzt) || new Date() });
+        r.varianten.kunde = k.dok; r.archivKunde = k.eintrag;
+      }
+    } catch (e) { console.warn("[dokumentation] Archiv", e); r.archivFehler = String((e && e.message) || e); }
     await spure({
       aktion: "dokumentation_erstellt",
       akteur: clean(args && args.akteur) || null,
@@ -922,7 +1053,7 @@ export const dokumentationRepository = {
    *  où `data` est une data-URL.
    */
   async senden({ abteilungId, spanne, an, datei, akteur = null, drole = null,
-    schreibRechte = null, hinweis = "" } = {}) {
+    schreibRechte = null, hinweis = "", dok = null, fokus = "", variante = "" } = {}) {
     const fehler = dokuFehler(drole, abteilungId, schreibRechte);
     if (fehler) throw new Error(fehler);
     const ziel = empfaengerVon(an);
@@ -930,6 +1061,13 @@ export const dokumentationRepository = {
     if (!datei || !datei.data) throw new Error("Kein Dokument zum Senden");
     const abteilung = abteilungVon(abteilungId);
     const sp = spanne || periodeSpanne({});
+    // 12.09.2026 (⑮) : la pièce envoyée est archivée sous son numéro — avec la
+    // fassung reçue (le Teamleiter reçoit celle sans montants, décision ③).
+    let archivEintrag = null;
+    if (dok && dok.titel) {
+      try { archivEintrag = (await this.archivieren({ abteilungId, spanne: sp, dok, fokus, variante: variante || (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""), akteur, drole, datei })).eintrag; }
+      catch (e) { console.warn("[dokumentation] Archiv beim Senden", e); }
+    }
 
     const { saveFile } = await import("../../lib/files.js");
     const dateiId = "doku-" + uid();
@@ -965,7 +1103,7 @@ export const dokumentationRepository = {
         datei: datei.name || null, meldung: (meldung && meldung.id) || null,
       },
     });
-    return { dateiId, an: ziel, meldung, titel };
+    return { dateiId, an: ziel, meldung, titel, archiv: archivEintrag };
   },
 
   // ------------------------------------------------------------
