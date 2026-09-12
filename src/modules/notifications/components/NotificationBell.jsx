@@ -131,7 +131,18 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       </button>
       {open && (
         <>
-          <div className="nbell-ov" onClick={() => setOpen(false)} />
+          {/* 12.09.2026 — LE RATTRAPE-CLIC EST PARTI, ET C'EST LUI QUI MENTAIT.
+              `.nbell-ov` était un voile `position:fixed; inset:0` censé
+              fermer le panneau au clic hors de lui. Mesuré à l'écran ce
+              jour-là : il ne couvrait PAS l'écran mais la barre seule
+              ({top:0, left:236, w:1044, h:68}) — `HEADER.mainbar` porte un
+              `backdrop-filter`, qui fait de lui le cadre de ses descendants
+              fixed. Le commentaire du `useEffect` ci-dessus le savait déjà :
+              c'est le `pointerdown` écouté sur le document qui ferme, et lui
+              seul. Le voile ne fermait donc rien qui ne fût déjà fermé, et il
+              recouvrait la barre d'un calque z-index 40 : un clic sur un autre
+              outil de la barre lui était pris. Retiré ; la fermeture reste où
+              elle a toujours été, au-dessus. */}
           <div className="nbell-panel">
             <NotificationCenter
               list={list} laedt={laedt}

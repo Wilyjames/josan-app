@@ -180,6 +180,36 @@ export function demoData(){
     {id:"sr-demo1",from:"annie@josan.app",fromName:"Annie",drole:"chefin",text:"Willkommen im neuen Showroom! Hier tauschen wir uns als ganzes Dispo-Team aus. 👋",ts:iso2(new Date(heute.getTime()-5400000)),pinned:true,replies:[]},
     {id:"sr-demo2",from:"thierry@josan.app",fromName:"Thierry",drole:"einsatzleiter",text:"Wer kann Freitag früh die Baustelle Kaiserslautern übernehmen?",ts:iso2(new Date(heute.getTime()-1800000)),pinned:false,replies:[{id:"sr-r1",from:"medard@josan.app",fromName:"Medard",text:"Ich frage nach — melde mich gleich.",ts:iso2(new Date(heute.getTime()-900000))}]}]
   };
+  // ------------------------------------------------------------
+  //  12.09.2026 — « LA DÉMO DOIT SIMULER UNE DOCUMENTATION COMPLÈTE DE CHAQUE
+  //  ABTEILUNG » (Wilfrid). Recensé ce jour-là : quinze livres sur seize se
+  //  remplissaient sur la démo ; le Bautagebuch de l'Einsatzleitung rendait
+  //  ZÉRO chantier, quand les vues Bestätigungen et Durchführung en montraient
+  //  treize sur les MÊMES données.
+  //
+  //  La cause n'était pas ce livre : c'est l'ordre du 11.09 (n°189), plus
+  //  étroit que la Wochenbilanz — seules les Schichten qui portent réellement
+  //  un « Abgerechnet als » entrent dans la documentation de l'Einsatzleitung,
+  //  sans repli sur « gemeldet », et les écartées sont COMPTÉES sous le
+  //  tableau. Une démo qui ne remplit jamais cette colonne rend donc un livre
+  //  vide, et c'est la démo qu'il faut corriger, pas la règle.
+  //
+  //  On remplit donc la colonne comme l'entreprise le fait vraiment :
+  //    · la semaine PASSÉE est abgerechnet en entier (elle est facturée) ;
+  //    · la semaine EN COURS l'est en partie (les premiers chantiers), et une
+  //      Schicht y est abgerechnet sous un AUTRE nom — le remplacement, ce
+  //      pour quoi la colonne existe et ce que le document doit savoir dire ;
+  //    · la semaine À VENIR ne l'est pas : le livre compte les écartées et le
+  //      dit, et masque les noms qui ne sont QUE gemeldet.
+  // ------------------------------------------------------------
+  const abrechnen=(week,regel)=>{(week.blocks||[]).forEach((b,bi)=>(b.pers||[]).forEach((pz,pi)=>{
+    (pz.perDay||[]).forEach((pd,tag)=>{if(!pd||!pd.gemeldet)return;
+      const wer=regel({bi,pi,tag,gemeldet:pd.gemeldet});
+      if(wer)pd.abgerechnet=wer;});}));};
+  abrechnen(w0,({gemeldet})=>gemeldet);
+  abrechnen(w1,({gemeldet,bi,tag})=>bi===1&&tag===1?"Mesut Akbas":bi<=4?gemeldet:"");
+  // w2 : rien — la semaine n'est pas encore facturée.
+
   return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
     social:{facebook:"https://facebook.com/josanbahnbetrieb",instagram:"https://instagram.com/josanbahnbetrieb",tiktok:"https://tiktok.com/@josanbahnbetrieb"},
     imports:[{name:"Einsatzplanung_2026_Q3_JulSep.xlsx",ts:iso2(heute),n:3}],

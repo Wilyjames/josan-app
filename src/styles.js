@@ -546,6 +546,14 @@ td.r,th.r{white-space:nowrap}
    fait deja plus bas dans ce fichier ; les lignes qui n'ont que la croix ne
    changent pas. Jamais d'abreviation : le libelle reste entier. */
 .k2-team td.c{text-align:center;min-width:46px}
+/* 12.09.2026 — LA PASTILLE DE COVOITURAGE SE CASSAIT EN DEUX. Dans la colonne
+   « 🚗 » du plan (46 px), .wchip porte overflow-wrap:anywhere — utile pour
+   les longues pastilles de la colonne Unterkunft, fatal pour celle-ci : le
+   pictogramme restait en haut et la lettre (F, M, !, V) tombait dessous, hors
+   de la ligne. Un pictogramme et sa lettre sont UN mot : ils ne se coupent
+   pas, et leur colonne prend la largeur qu'il leur faut. */
+.k2-team td.k2-auto{white-space:nowrap}
+.wchip.fg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;overflow-wrap:normal;padding:3px 6px;vertical-align:middle}
 .k2-in.cell{width:100%}
 .k2-team td .wchip{margin-left:6px}
 .k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800}
@@ -1961,7 +1969,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nbell:active{transform:scale(.94)}
 .nbell.has{color:${C.primDeep};border-color:${C.primSoft};background:${C.primPale}}
 .nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-3xs);font-weight:900;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
-.nbell-ov{position:fixed;inset:0;z-index:40}
+/* .nbell-ov retiré le 12.09.2026 : voile cadré sur la barre, il ne fermait rien (NotificationBell.jsx) */
 .nbell-panel{position:absolute;top:calc(100% + 9px);right:0;width:384px;max-width:calc(100vw - 24px);background:${C.card};border:1px solid ${C.line};border-radius:16px;box-shadow:var(--sh2);z-index:45;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes ncIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 /* n°93/94 : le CONTENEUR du centre de notifications + l'horodatage — ils
