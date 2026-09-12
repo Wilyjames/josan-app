@@ -3,7 +3,7 @@
 // ses occurrences hebdomadaires. Les index de Kasten restants sont reindexes,
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
-import { sGet, sSet, sSeriell } from "./storage.js";
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js";
 import { FILEINDEX_KEY } from "./fileindex.js";
 import { logEreignis } from "./verlauf.js";
 import { clean, slug } from "./format.js";
@@ -48,7 +48,18 @@ export const BAUSTELLE_DELETE_AUDIT_KEY = "state:baustelle_delete_audit";
 //   · glocke     — la cloche `material` (S77), APRES la purge de notifv2
 // ============================================================
 export const KASKADE_ART_BAUSTELLE = "baustelle_geloescht";
-export const KASKADE_ZWEIGE = ["chat", "dateien", "dateiindex", "speicher", "glocke"];
+// 12.09.2026 — LA SIXIÈME BRANCHE, « tabellen ». Les cinq premières vivent
+//  entièrement dans le magasin. Depuis les migrations du jour, la même donnée
+//  vit aussi dans deux cent vingt-cinq tables : trente-trois colonnes y
+//  pointent vers un chantier par son identifiant, et vingt-six le portent par
+//  son NOM en texte libre. Un chantier supprimé y survivait donc
+//  nominativement, et le jour de la bascule le statisticien aurait retrouvé
+//  des coûts imputés à un chantier effacé six mois plus tôt.
+//  POURQUOI UNE BRANCHE ET NON UN APPEL DE PLUS. Le journal d'intention de ce
+//  fichier rend la cascade rejouable, et sa loi est qu'au retour elle est soit
+//  entière soit nulle. Nommer la branche fait profiter le second étage de cette
+//  loi, au lieu d'inventer une seconde atomicité à côté.
+export const KASKADE_ZWEIGE = ["chat", "dateien", "dateiindex", "speicher", "glocke", "tabellen"];
 
 // ============================================================
 //  04.09.2026, ronde ABC — LA PLUS GROSSE SUPPRESSION DE LA MAISON N'AVAIT
@@ -1090,6 +1101,60 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   } catch (e) {
     await zweigFiel("glocke", e);
     console.warn("[cascade] Glocke Material (Baustelle entfallen)", e);
+  }
+
+  // ------------------------------------------------------------
+  //  12.09.2026 — LA BRANCHE « tabellen » : LE SECOND ÉTAGE.
+  //
+  //  ELLE PASSE EN DERNIER, et pour la même raison que les pièces juste en
+  //  dessous : tout ce qui précède réécrit le magasin, et une suppression au
+  //  second étage posée avant serait sans effet sur ce que le magasin va
+  //  réécrire. Ici, plus rien ne repasse derrière.
+  //
+  //  CE QU'ELLE NE FAIT PAS, et c'est délibéré. Elle ne devine pas : le serveur
+  //  résout le nom en identifiant, refuse si le nom désigne zéro ou plusieurs
+  //  chantiers vivants, travaille par clef partout où une clef existe, et ne
+  //  touche que les tables de saisie. Une suppression par libellé attraperait
+  //  les homonymes, et un chantier effacé par erreur ne revient que par une
+  //  photographie.
+  //
+  //  SON ÉCHEC NE SE TAIT PAS. La branche reste ouverte au journal, donc la
+  //  cascade se rejouera ; et la marque de divergence s'ouvre, pour que
+  //  personne ne bascule un domaine sur des tables qui gardent un chantier que
+  //  l'écran dit supprimé.
+  let tabellenZeilen = 0;
+  try {
+    // PAS DE SERVEUR N'EST PAS UN SERVEUR QUI REFUSE, et confondre les deux
+    //  coûte cher dans les deux sens. Sans second étage — le monde de
+    //  démonstration, un banc, un poste hors ligne — la branche est SAUTÉE et
+    //  se ferme : la laisser ouverte rendrait toute cascade éternellement
+    //  inachevée, et la loi « entière ou nulle » ne voudrait plus rien dire.
+    //  Un serveur présent qui REFUSE, lui, laisse la branche ouverte : là il y
+    //  a vraiment quelque chose à rejouer.
+    const { supabase } = DEMO || istGlobalDemo() ? {} : await import("../supabase.js").catch(() => ({}));
+    if (!supabase) {
+      await zweigFertig("tabellen", { uebersprungen: DEMO || istGlobalDemo() ? "demo" : "kein Server" });
+    } else {
+      const noms = [...new Set([...(plan.baustellen || []), plan.baustelle].map(clean).filter(Boolean))];
+      for (const nom of noms) {
+        const { data, error } = await supabase.rpc("baustelle_tabellen_loeschen", {
+          p_baustelle: nom, p_lauf_id: kaskade, p_trocken: false,
+        });
+        if (error) throw error;
+        tabellenZeilen += (data && data.zeilen) || 0;
+      }
+      await zweigFertig("tabellen", tabellenZeilen);
+    }
+  } catch (e) {
+    await zweigFiel("tabellen", e);
+    console.warn("[cascade] Tabellen (Baustelle entfallen)", e);
+    try {
+      const { supabase: sb } = await import("../supabase.js").catch(() => ({}));
+      if (sb) await sb.rpc("divergenz_setzen", {
+        p_geste: "baustelle_kaskade", p_wer: wer || "Kaskade",
+        p_grund: "La cascade n a pas atteint les tables : " + String((e && e.message) || e),
+      });
+    } catch { /* la marque est un appui ; son échec ne change pas le constat */ }
   }
   // ------------------------------------------------------------
   //  S77 — LES PIECES PASSENT `archiviert`, ET ELLES PASSENT APRES LE LOT.
