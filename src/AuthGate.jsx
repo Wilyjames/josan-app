@@ -590,11 +590,11 @@ export default function AuthGate() {
 
   // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
   if (recovery && session) return (
-    <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "var(--jf)" }}>
+    <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
       <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true"><source src="/rail-bg.mp4" type="video/mp4" /></video>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
-      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px,4vh,40px) 20px", textAlign: "center" }}>
+      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
           <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>{tt("Neues Passwort")}</div>
           <div style={{ position: "relative" }}>
@@ -654,7 +654,7 @@ export default function AuthGate() {
   }
 
   return (
-    <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "var(--jf)" }}>
+    <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
       {/* S85 — la porte aussi : sans réseau, aucun mot de passe ne passera.
           Le dire évite trois essais et l'accusation d'un compte innocent. */}
@@ -679,7 +679,7 @@ export default function AuthGate() {
       </select>
 
       {/* Contenu */}
-      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px, 4vh, 40px) 20px", textAlign: "center" }}>
+      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
         <img className="jg-in" src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{ width: "min(250px, 62vw)", height: "auto", display: "block", margin: "0 auto 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
         <h1 className="jg-in" style={{ margin: 0, lineHeight: .92, fontWeight: 900, letterSpacing: -2, color: "#fff", fontSize: "clamp(40px, 10.5vw, 84px)" }}>
           <span style={{ color: "#B99A56" }}>Josan</span> Cockpit
@@ -723,7 +723,7 @@ export default function AuthGate() {
           </div>
           <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b><br /><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
         </form>
-        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
+        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 10, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
           © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
           <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
         </div>

@@ -426,7 +426,33 @@ export const probe = {
         const gemeldet = await zeileSetzen(page, ab.index, "gemeldet", l.nom);
         await zeileVerlassen(page, ab.index);
         await o.attendre(SCHREIBEN_MS);
-        schritte.zeilen.push({ nom: l.nom, code: l.code, funktion, gemeldet });
+        // ============================================================
+        //  12.09.2026 — L'APP DISAIT POURQUOI, ET PERSONNE N'ECOUTAIT.
+        //
+        //  MESURE : dix rouges en chaine autour de M06 et M12. Le Kasten se
+        //  cree, la ligne se cree, la fonction se pose — et la case du nom
+        //  revient VIDE (`gemeldet: ""`, equipe « (offen) »). Le commentaire
+        //  de `zeileVerlassen` le savait deja : « un nom REFUSE par la porte
+        //  disparait ici ». Mais il ajoutait « c'est ce silence-la qui se lit
+        //  ensuite » — or l'app ne se tait PAS : `nameEntgangen` (App.jsx:5706)
+        //  emet un toast qui NOMME le refus. La recette ne le ramassait pas,
+        //  et le verdict partait chercher la cause ailleurs — jusqu'a
+        //  l'attribuer a une expiration de document qui n'existait pas.
+        //
+        //  On releve donc les toasts juste apres le blur. Ce qu'ils disent
+        //  entre au registre : le prochain rouge nommera la porte qui a parle.
+        // ============================================================
+        const toasts = await page.evaluate(() => [...document.querySelectorAll(".toasts .toast, .toast")]
+          .map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 4));
+        const posee = await page.evaluate(({ abschnitt }) => {
+          const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+          const zeilen = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")] : [];
+          const tr = zeilen[zeilen.length - 1];
+          const el = tr ? [...tr.querySelectorAll("input.k2-in.cell")][0] : null;
+          return el ? String(el.value || "") : null;
+        }, { abschnitt: ab.index });
+        if (toasts.length) o.mesure(`schicht:${l.nom}:toasts`, toasts);
+        schritte.zeilen.push({ nom: l.nom, code: l.code, funktion, gemeldet, relu_apres_blur: posee, toasts });
       }
 
       schritte.gelesen = await kastenLesen(page, ab.index);
@@ -574,29 +600,39 @@ export const probe = {
           // le renouveler (geste libre du 30.09). Le refus de l'app est alors le fait
           // attendu : BLOCKED qui nomme le préalable, jamais un FAIL contre l'app.
           // ============================================================
-          //  12.09.2026 — UN VERDICT NE DIT PAS « L'APP REFUSE » SANS AVOIR VU LE REFUS.
+          //  13.09.2026 — LE VERDICT CITE DESORMAIS LA PORTE, PAS LE FICHIER.
           //
-          //  Cette branche lisait l'expiration dans le FICHIER DU MONDE
-          //  (`DATENSATZ.dokumente.ablaufend`) et en concluait, pour l'écran,
-          //  « l'app refuse M06 : son document est expiré ». MESURE DU 12.09,
-          //  à l'écran, sous le profil Verwaltung : les TREIZE documents de M06
-          //  sont valides jusqu'au 31.12.27 et tous « ✓ GEPRÜFT ». Rien n'expire.
-          //  La phrase a fait chercher pendant une heure un renouvellement à
-          //  jouer, et écrire une recette pour le jouer, pour un document qui
-          //  n'a jamais été périmé sur ce sol. Le monde DÉCRIT une intention
-          //  (`ablaufend` est indexé par le RANG du type dans un catalogue qui a
-          //  été refondu depuis, REZEPTE §22) ; le sol, lui, porte ce qu'il porte.
-          //  Un faux diagnostic coûte plus cher qu'un rouge nu : il envoie
-          //  chercher ailleurs, et avec confiance.
+          //  HISTOIRE DE CE COMMENTAIRE, EN DEUX TEMPS, PARCE QUE LA PREMIERE
+          //  CORRECTION ETAIT FAUSSE.
           //
-          //  La branche subsiste — le scénario reste prévu — mais elle ne parle
-          //  plus au nom de l'app. Elle dit ce qu'elle A VU (aucune ligne au nom
-          //  de cet homme) et ce que le monde ATTENDAIT, en distinguant les deux.
+          //  ① Cette branche lisait l'expiration dans le FICHIER DU MONDE et
+          //     en concluait, pour l'ecran, « l'app refuse M06 ». J'ai cru la
+          //     prendre en defaut : sous le profil Verwaltung, ecran
+          //     « Dokumente & Scheine », les TREIZE documents de M06 sont
+          //     valides jusqu'au 31.12.27. J'ai donc reecrit le verdict pour
+          //     qu'il n'affirme plus rien de l'app.
+          //
+          //  ② Je regardais le MAUVAIS ECRAN. Les documents medicaux vivent
+          //     dans une section separee et protegee (« MEDIZINISCHE
+          //     UNTERLAGEN », article 9 RGPD, dont le contenu « n'apparait
+          //     nulle part ailleurs dans l'app »). En faisant enfin ecouter le
+          //     toast que l'app emet au blur du nom (nameEntgangen,
+          //     App.jsx:5706), on lit :
+          //       « ⛔ M06 Andrei Popescu kann nicht eingeplant werden —
+          //         Psychologische Untersuchung (abgelaufen · 30.09.26) »
+          //     Le monde avait raison, la recette avait raison, et ma mesure
+          //     etait incomplete.
+          //
+          //  LA LECON TIENT QUAND MEME, retournee : un verdict ne doit pas
+          //  parler au nom de l'app depuis un fichier — mais la reponse n'est
+          //  pas de se taire, c'est d'aller CHERCHER ce que l'app dit. Elle le
+          //  disait depuis le debut, dans un toast que personne ne ramassait.
           // ============================================================
           const abgelaufen = ((DATENSATZ.dokumente || {}).ablaufend || []).find((a) => a.maId === p.maId && String(a.ablaufAm || "") < String(g.tag || ""));
           if (!zeile && abgelaufen) {
-            gesteErgebnis(o, g, "BLOCKED", { ...gemeinsam, zeile, dokument_abgelaufen_selon_le_monde: abgelaufen },
-              `aucune ligne au nom de ${nom} dans le Kasten rouvert — MESURÉ À L'ÉCRAN. Le fichier du monde prévoit, pour ce jour, que son document obligatoire n°${Number(abgelaufen.typIndex) + 1} soit expiré depuis le ${abgelaufen.ablaufAm} (« ${abgelaufen.warum || "sans motif inscrit"} ») : si c'est le cas, ce refus est ATTENDU et le préalable est le renouvellement par la Verwaltung (geste libre du jour de l'expiration, REZEPTE §7.21(1)). CE VERDICT NE L'A PAS VÉRIFIÉ : l'état réel des documents de ${nom} se lit sous le profil Verwaltung, écran « Dokumente & Scheine ». Mesuré le 12.09 sur ce sol, les documents de M06 étaient TOUS valides — l'absence de sa ligne avait alors une autre cause, qui reste à trouver.`);
+            const dits = ((pose.schritte && pose.schritte.zeilen) || []).flatMap((z) => (z.toasts || []).filter((t) => t.includes(nom)));
+            gesteErgebnis(o, g, "BLOCKED", { ...gemeinsam, zeile, refus_de_l_app: dits, dokument_abgelaufen_selon_le_monde: abgelaufen },
+              `l'app REFUSE ${nom}, et elle dit pourquoi : ${dits.length ? `« ${dits.join(" | ")} »` : `(aucun toast relevé ; le monde, lui, prévoit que son document obligatoire n°${Number(abgelaufen.typIndex) + 1} soit expiré depuis le ${abgelaufen.ablaufAm})`}. Refus ATTENDU par le monde (« ${abgelaufen.warum || "sans motif inscrit"} ») ; le préalable est le renouvellement par la Verwaltung, le jour de l'expiration (REZEPTE §7.21(1)) — et ce document-là vit dans « MEDIZINISCHE UNTERLAGEN », pas dans « Dokumente & Scheine ».`);
             continue;
           }
           if (!zeile) fehler.push(`le Kasten rouvert ne porte aucune ligne au nom de « ${nom} »`);
