@@ -370,6 +370,9 @@ export const AKTION_LABEL = {
   mitarbeiter_entfernt: "Mitarbeiter entfernt",
   mitarbeiter_geaendert: "Mitarbeiter geändert",
   nachricht_gesendet: "Nachricht gesendet",
+  // 12.09.2026 — l'archivage des anciennes conversations (ordre de Wilfrid).
+  faden_archiviert: "Unterhaltung archiviert",
+  faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst",
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",

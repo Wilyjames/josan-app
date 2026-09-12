@@ -386,7 +386,103 @@ export function dispoChatRollen(schreibRechte, ohne = null) {
  *  sonner chez la Disposition transformerait une messagerie privée en écoute. */
 export function istBaustellenFaden(konvId) {
   const s = String(konvId || "");
-  return !!s && !s.startsWith("d_");
+  // `a_` : le fil d'un homme avec une Abteilung (12.09.2026). Ce n'est pas un
+  // fil de chantier : il ne sonne pas chez les profils du plan, il sonne chez
+  // l'Abteilung à qui il est adressé.
+  return !!s && !s.startsWith("d_") && !s.startsWith("a_");
+}
+
+// ------------------------------------------------------------
+//  12.09.2026 — LE MITARBEITER ÉCRIT À TOUTES LES ABTEILUNGEN.
+//
+//  ORDRE DE WILFRID : « le chat des Mitarbeiter doit pouvoir être modernisé et
+//  écrire à toutes les Abteilungen, et il doit avoir un écran de réception au
+//  niveau de la Disposition. »
+//
+//  CE QUI EXISTAIT : un homme ne pouvait écrire QUE sur le fil de son chantier
+//  (et en privé à un collègue du même chantier). Sa question de paie, son
+//  problème de logement, son reçu de carburant : il fallait qu'il les pose
+//  devant toute l'équipe du chantier, et ils sonnaient chez les profils du
+//  plan — pas chez celui qui peut répondre.
+//
+//  CE QUI EST POSÉ : un fil par homme et par Abteilung, `a_<abteilung>_<nom>`.
+//  Il sonne chez les profils de CETTE Abteilung, et la réponse sonne chez lui.
+//  La Geschäftsführung et l'Administrator lisent tout : ils portent déjà tous
+//  les droits, et un homme qui écrit « à la direction » doit être lu.
+// ------------------------------------------------------------
+//  QUI FIGURE DANS CETTE LISTE, ET QUI N'Y FIGURE PAS (correction de Wilfrid,
+//  12.09.2026) : « attention, ce n'est pas tous les profils que les
+//  Mitarbeiter doivent pouvoir écrire ; statistique, Teamleiter,
+//  Projektmanager n'ont par exemple pas de lien direct avec les Mitarbeiter. »
+//  Sont donc ABSENTS, et doivent le rester : `statistiker`, `teamleiter`,
+//  `projektmanager`, `koordination`. On n'ouvre une adresse que là où quelqu'un
+//  répond à un homme sur SA situation : son plan, sa paie, son carburant, son
+//  matériel, son véhicule, son dossier, ses Leistungsnachweise, son logement,
+//  son covoiturage — et la direction.
+export const CHAT_ABTEILUNGEN = [
+  { id: "einsatzleitung", label: "Einsatzleitung", ikone: "🏗", rollen: ["einsatzleiter"] },
+  { id: "lohn", label: "Lohnbuchhaltung", ikone: "💶", rollen: ["lohn"] },
+  { id: "kraftstoff", label: "Kraftstoff", ikone: "⛽", rollen: ["kraftstoff"] },
+  { id: "material", label: "Materialwirtschaft", ikone: "📦", rollen: ["material"] },
+  { id: "fuhrpark", label: "Fuhrpark", ikone: "🚐", rollen: ["fuhrpark"] },
+  { id: "verwaltung", label: "Verwaltung", ikone: "🗂", rollen: ["verwaltung"] },
+  { id: "ln", label: "LN-Management", ikone: "📑", rollen: ["lnb"] },
+  { id: "unterkunft", label: "Unterkunft", ikone: "🏠", rollen: ["unterkunft"] },
+  { id: "fahrgemeinschaft", label: "Fahrgemeinschaft", ikone: "🚗", rollen: ["fahrgemeinschaft"] },
+  { id: "chefin", label: "Geschäftsführung", ikone: "👔", rollen: ["chefin"] },
+];
+
+/** Les profils qui LISENT tout courrier adressé à une Abteilung : ils portent
+ *  déjà tous les droits. Lire n'est pas être prévenu — la cloche, elle, ne va
+ *  qu'à l'Abteilung concernée, sinon la direction sonnerait à chaque mot. */
+export const CHAT_ALLES_LESER = ["master", "chefin"];
+
+export const chatAbteilungVon = (id) => CHAT_ABTEILUNGEN.find((a) => a.id === clean(id)) || null;
+
+/** Le fil d'un homme avec une Abteilung. Stable : les deux bouts le calculent. */
+export const abteilungKonvId = (abteilungId, wer) => `a_${slug(abteilungId)}_${slug(wer)}`;
+
+export const istAbteilungFaden = (konvId) => String(konvId || "").startsWith("a_");
+
+/** Rend `{ abteilungId, abteilung }` d'un fil — ou null si ce n'en est pas un.
+ *  Le NOM ne se relit pas d'un id : un slug perd les accents et la casse, et
+ *  deux hommes peuvent en partager un. Le nom voyage donc à part (index). */
+export function abteilungAusKonvId(konvId) {
+  const s = String(konvId || "");
+  if (!s.startsWith("a_")) return null;
+  const rest = s.slice(2);
+  for (const a of CHAT_ABTEILUNGEN) {
+    const praefix = `${slug(a.id)}_`;
+    if (rest.startsWith(praefix)) return { abteilungId: a.id, abteilung: a, werSlug: rest.slice(praefix.length) };
+  }
+  return null;
+}
+
+/** Les Abteilungen dont CE profil reçoit le courrier. */
+export function chatAbteilungenFuer(drole) {
+  const r = clean(drole);
+  if (!r) return [];
+  if (CHAT_ALLES_LESER.includes(r)) return [...CHAT_ABTEILUNGEN];
+  return CHAT_ABTEILUNGEN.filter((a) => a.rollen.includes(r));
+}
+
+/** CE profil peut-il écrire sur le fil de CETTE Abteilung ? « Vice versa »
+ *  (Wilfrid, 12.09.2026) : celui qui reçoit le courrier d'un homme peut lui
+ *  répondre et lui écrire le premier — et personne d'autre. La matrice des
+ *  droits ne tranche pas cela : elle dit qui documente et qui planifie, pas
+ *  qui a un lien direct avec les hommes. */
+export function darfAbteilungChat(drole, abteilungId) {
+  return chatAbteilungenFuer(drole).some((a) => a.id === clean(abteilungId));
+}
+
+/** Les rôles à qui sonne un message posé sur ce fil — moins l'émetteur. */
+export function abteilungEmpfaenger(konvId, vonRolle = null) {
+  const t = abteilungAusKonvId(konvId);
+  if (!t) return [];
+  const von = clean(vonRolle);
+  // La cloche va à CEUX QUI RÉPONDENT, pas à ceux qui peuvent lire : un
+  // message adressé au Kraftstoff ne sonne pas chez la Geschäftsführung.
+  return [...new Set(t.abteilung.rollen)].filter((r) => r && r !== von);
 }
 
 // ------------------------------------------------------------

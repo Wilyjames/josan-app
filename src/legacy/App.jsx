@@ -283,6 +283,8 @@ const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementVie
 const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx"));
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
 const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaeden.jsx"));
+// 12.09.2026 — l'écran de réception du courrier des Mitarbeiter (ordre de Wilfrid).
+const DispoPosteingang=faul(()=>import("../modules/chat/components/DispoPosteingang.jsx"));
 const BaustellenPostfach=faul(()=>import("../modules/dateien/components/BaustellenPostfach.jsx"));
 const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));
 const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
@@ -3139,6 +3141,16 @@ function Dispo(props){
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           me={dispoIch(props.account?.email,props.dispoProfiles)} tt={tt} toast={props.toast}
           fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}/>}
+        {/* 12.09.2026 — LE COURRIER DES MITARBEITER, à la même place que les
+            fils de chantier : « il doit avoir un écran de réception au niveau
+            de la Disposition » (Wilfrid). Seules les Abteilungen qui ont un
+            lien direct avec les hommes y paraissent ; la Geschäftsführung et
+            l'Administrator les voient toutes. */}
+        {view==="msgs"&&<DispoPosteingang data={data} drole={drole}
+          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+          michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null}
+          michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}
+          toast={props.toast}/>}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen

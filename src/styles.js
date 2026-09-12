@@ -824,6 +824,31 @@ td.r,th.r{white-space:nowrap}
 .chat-schichtliste{display:flex;flex-direction:column;gap:10px}
 .chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s}
 .chat-schicht-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
+/* 12.09.2026 — LE COURRIER DES MITARBEITER (ordre de Wilfrid : écrire à une
+   Abteilung, et un écran de réception côté Disposition). */
+.chat-abt{margin-bottom:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:16px;background:${C.card}}
+.chat-abt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
+.chat-abt-h b{font-size:var(--fs-lg);color:${C.ink}}
+.chat-abt-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.chat-abt-karte{display:flex;align-items:center;gap:9px;text-align:left;width:100%;background:#fff;
+  border:1px solid ${C.line};border-radius:12px;padding:9px 11px;cursor:pointer;position:relative}
+.chat-abt-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
+.chat-abt-karte.neu{border-color:${C.prim};background:${C.skyPale}}
+.chat-abt-karte.archiv{opacity:.72}
+.cak-ic{font-size:var(--fs-2xl);line-height:1}
+.cak-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cak-txt b{font-size:var(--fs-md);color:${C.ink}}
+.cak-txt small{font-size:var(--fs-xxs);color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}
+.chat-abt-archiv{margin-top:10px}
+.chat-abt-archiv summary{cursor:pointer;font-size:var(--fs-sm);font-weight:800;color:${C.slate};padding:4px 0}
+.chat-post-zeile{display:flex;align-items:stretch;gap:8px}
+.chat-post-zeile .chat-schicht-karte{flex:1;min-width:0}
+.chat-post-zeile>.btn-ghost{flex:0 0 auto;align-self:center;white-space:nowrap}
+.chat-schicht-karte.neu{border-color:${C.prim}}
+.chat-schicht-karte.archiv{opacity:.72;background:${C.paper}}
+[data-theme=dark] .chat-abt{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .chat-abt-karte{background:#151B24;border-color:#28323F}
+[data-theme=dark] .cak-txt b{color:#D8DFE9}
 .csk-head{display:flex;align-items:center;gap:8px}
 .csk-bst{font-weight:900;font-size:var(--fs-lg);color:${C.primDeep};flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .csk-tag{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:999px}

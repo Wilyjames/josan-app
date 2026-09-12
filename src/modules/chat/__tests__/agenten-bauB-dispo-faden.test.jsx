@@ -272,6 +272,11 @@ vi.mock("../hooks.js", async () => {
     useSchichtUnread: () => ({}),
     useMaBaustellen: (data, name) => echt.maBaustellen(data, name),
     useMaSchichten: (...a) => maSchichtenSpion(...a),
+    // 12.09.2026 : l'écran lit aussi les fils d'Abteilung (n°440). Ce banc-ci
+    // mesure les JOURS du fil de chantier : il rend une liste vide, et dit
+    // pourquoi plutôt que de laisser le mock diverger en silence.
+    useMeineAbteilungsFaeden: () => [],
+    useAbteilungPosteingang: () => [],
     chatBilanz: echt.chatBilanz,
   };
 });

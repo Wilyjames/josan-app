@@ -90,4 +90,26 @@ export function useSchichtUnread(konvIds, michId) {
   return q.data || {};
 }
 
+/** 12.09.2026 — les fils qu'un homme entretient avec les Abteilungen, et le
+ *  courrier qu'une Abteilung reçoit. Deux lectures, un seul chemin : celui de
+ *  la maison (react-query), pour que le rafraîchissement, le cache et
+ *  l'invalidation se comportent comme partout ailleurs. */
+export function useMeineAbteilungsFaeden(name, michId, marke = 0) {
+  const q = useQuery({
+    queryKey: ["chat-abt-ma", name || "?", michId || "?", marke],
+    queryFn: () => chatRepository.meineAbteilungsFaeden({ name, michId }),
+    enabled: !!name,
+  });
+  return q.data || [];
+}
+
+export function useAbteilungPosteingang(drole, michId, marke = 0) {
+  const q = useQuery({
+    queryKey: ["chat-abt-buero", drole || "?", michId || "?", marke],
+    queryFn: () => chatRepository.abteilungPosteingang({ drole, michId }),
+    enabled: !!drole,
+  });
+  return q.data || [];
+}
+
 export { chatBilanz };

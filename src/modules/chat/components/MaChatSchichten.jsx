@@ -8,7 +8,7 @@
 //  clôturé (passé) est archivé → lecture seule.
 // ============================================================
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { useMaBaustellen, useMaSchichten, useKonversation, useSchichtUnread } from "../hooks.js";
+import { useMaBaustellen, useMaSchichten, useKonversation, useSchichtUnread, useMeineAbteilungsFaeden } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 // 03.09.2026 — R16, vague de rejeu : la clé d'envoi (garde morte de Q31) et
 // la lecture du verdict rendu par le repository (Q30) vivent en PUR, l.264 sq.
@@ -76,8 +76,19 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
   const konvIds = useMemo(() => schichten.map((s) => s.id), [schichten]);
   const unread = useSchichtUnread(konvIds, michId);
 
-  // Vue active : la liste, ou un fil (groupe de Schicht / privé).
+  // Vue active : la liste, ou un fil (groupe de Schicht / privé / Abteilung).
   const [aktiv, setAktiv] = useState(null); // { art, konvId, schicht, partner?, archiviert }
+
+  // ============================================================
+  //  12.09.2026 — ÉCRIRE À UNE ABTEILUNG (ordre de Wilfrid).
+  //  Un fil par Abteilung, toujours ouvert : l'homme n'a rien à créer, il
+  //  choisit à qui il parle. Le fil vide se montre quand même — c'est
+  //  l'adresse qui compte, pas l'historique.
+  // ============================================================
+  // `aktiv` sert de marque : en refermant un fil, la liste se relit (les non
+  // lus viennent de tomber à zéro). Le chemin est celui de la maison, pas un
+  // `setState` dans un effet.
+  const abtFaeden = useMeineAbteilungsFaeden(name, michId, aktiv ? 1 : 0);
 
   // ============================================================
   //  04.09.2026 — R7 · LA PORTE MORTE `schichtKonvId` EST BRANCHÉE.
@@ -141,8 +152,55 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
     );
   }
 
+  const abtOffen = abtFaeden.filter((f) => f.anzahl > 0);
+  // Un fil classé par le bureau se relit, replié. S'il y réécrit, il rouvre.
+  const abtAktiv = abtFaeden.filter((f) => !f.archiviert);
+  const abtArchiv = abtFaeden.filter((f) => f.archiviert);
   return (
     <div className="chatwrap">
+      {/* ⬇ 12.09.2026 — le courrier aux Abteilungen, en tête : c'est la porte
+          qu'un homme cherche quand sa question ne regarde pas son chantier. */}
+      <div className="chat-abt">
+        <div className="chat-abt-h">
+          <b>{tt("An eine Abteilung schreiben")}</b>
+          <span className="fns">{tt("Deine Frage geht direkt an die zuständigen Kolleg:innen im Büro.")}</span>
+        </div>
+        <div className="chat-abt-gitter">
+          {abtAktiv.map((f) => (
+            <button key={f.konvId} className={"chat-abt-karte" + (f.ungelesen ? " neu" : "")}
+              onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
+              <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
+              <span className="cak-txt">
+                <b>{tt(f.abteilung.label)}</b>
+                <small>{f.anzahl
+                  ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei"))
+                  : tt("Noch keine Nachricht")}</small>
+              </span>
+              {f.ungelesen > 0 && <span className="csk-badge">{f.ungelesen}</span>}
+            </button>
+          ))}
+        </div>
+        {abtOffen.length === 0 &&
+          <div className="fns" style={{ marginTop: 6 }}>{tt("Schreib einfach los — du musst nichts eröffnen.")}</div>}
+        {abtArchiv.length > 0 && (
+          <details className="chat-abt-archiv">
+            <summary>🗃 {tt("Frühere Unterhaltungen")} <span className="fns">{abtArchiv.length}</span></summary>
+            <div className="chat-abt-gitter">
+              {abtArchiv.map((f) => (
+                <button key={f.konvId} className="chat-abt-karte archiv"
+                  onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
+                  <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
+                  <span className="cak-txt">
+                    <b>{tt(f.abteilung.label)}</b>
+                    <small>{f.letzterText || tt("Datei")}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="fns">{tt("Schreibst du wieder, öffnet sich die Unterhaltung von selbst.")}</div>
+          </details>
+        )}
+      </div>
       {schichten.length === 0 ? (
         <div className="hint" style={{ marginTop: 12 }}>
           {tt("Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Chat deines Schichts.")}
@@ -197,7 +255,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
 function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
-  const { schicht, art, partner, archiviert } = aktiv;
+  const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const [txt, setTxt] = useState("");
   const [anhang, setAnhang] = useState(null);   // File en attente d'envoi
@@ -294,7 +352,10 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
       // devrait ouvrir pour savoir de quel chantier on lui parle. Le champ
       // n'entre PAS dans le message stocké (`baueChatNachricht` ne le connaît
       // pas) : le fil reste ce qu'il était.
-      const r = await konv.senden({ text: t, dateiId, dateiName, baustelle: schicht.baustelle,
+      const r = await konv.senden({ text: t, dateiId, dateiName,
+        // Un fil d'Abteilung n'a pas de chantier : le titre de la cloche porte
+        // le nom de l'Abteilung, pour que le bureau sache de quoi on lui parle.
+        baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
         sendeSchluessel: schluesselRef.current }, { nurLesen });
       // 03.09.2026 — R16 ② : ce retour n'était lu par PERSONNE. Un envoi REFUSÉ
       // par le repository (`{ verboten }`) ou jugé vide effaçait quand même le
@@ -313,12 +374,16 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
     setBusy(false);
   };
 
-  const titel = art === "direkt"
-    ? (partner && partner.name) || tt("Privat")
-    : schicht.baustelle;
-  const untertitel = art === "direkt"
-    ? tt("Privatnachricht") + (schicht ? " · " + schicht.baustelle : "")
-    : `${schicht.zeitraumLabel || ""}${schicht.anzahlTage > 1 ? " · " + schicht.anzahlTage + " " + tt("Tage") : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
+  const titel = art === "abteilung"
+    ? `${(abteilung && abteilung.ikone) || "✉"} ${tt((abteilung && abteilung.label) || "Abteilung")}`
+    : art === "direkt"
+      ? (partner && partner.name) || tt("Privat")
+      : schicht.baustelle;
+  const untertitel = art === "abteilung"
+    ? tt("Direkt an die Abteilung — nur sie und die Geschäftsführung lesen mit.")
+    : art === "direkt"
+      ? tt("Privatnachricht") + (schicht ? " · " + schicht.baustelle : "")
+      : `${schicht.zeitraumLabel || ""}${schicht.anzahlTage > 1 ? " · " + schicht.anzahlTage + " " + tt("Tage") : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
 
   return (
     <div className="chatwrap">

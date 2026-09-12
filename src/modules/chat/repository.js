@@ -25,6 +25,7 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   // 04.09.2026 (20 h 05) — la cloche centrale du fil : QUI est prévenu, et
   // sur QUEL genre de fil (jamais le privé).
   dispoChatRollen, istBaustellenFaden } from "./logic.js";
+import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId } from "./logic.js";
 // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
@@ -53,6 +54,12 @@ function invalidate(konvId) {
     // Les badges non-lus (useSchichtUnread, queryKey ["chat-unread", …]) doivent
     // suivre CHAQUE senden/alsGelesen — sinon ils restent figés après lecture.
     queryClient.invalidateQueries({ queryKey: ["chat-unread"] });
+    // 12.09.2026 — le courrier des Abteilungen : la boîte de la Disposition et
+    // la liste de l'homme se relisent au même instant que le fil. Sans cela,
+    // elles attendraient le balayage global et l'écran mentirait quinze
+    // secondes (n°39).
+    queryClient.invalidateQueries({ queryKey: ["chat-abt-ma"] });
+    queryClient.invalidateQueries({ queryKey: ["chat-abt-buero"] });
   } catch { /* hors React */ }
 }
 
@@ -524,6 +531,35 @@ const _chatRepositoryRoh = {
   async senden(konvId, msg, optionen) {
     const r = await fassadeSenden(konvId, msg, optionen);
     if (!r || r.verboten || r.leer) return r;
+    // 12.09.2026 — LE FIL D'UNE ABTEILUNG SONNE CHEZ ELLE, ET NULLE PART AILLEURS.
+    if (istAbteilungFaden(konvId)) {
+      const t = abteilungAusKonvId(konvId);
+      const mm = msg || {};
+      // Un homme qui réécrit ROUVRE le fil : le bureau avait classé l'affaire,
+      // elle revient d'elle-même en haut de la boîte. Sans cela, sa question
+      // tomberait dans une conversation que plus personne ne regarde.
+      try {
+        const st = await sGet(CHAT_KONV_KEY(konvId), null);
+        if (st && st.archiviertAm) await _chatRepositoryRoh.reaktivieren(konvId, { akteur: mm.vonName || null, automatisch: true });
+      } catch (e) { console.warn("[chat] reaktivieren", e); }
+      await laeuteAlle(chatNachrichtNotifs({
+        konvId,
+        baustelle: (t && t.abteilung.label) || "Abteilung",
+        vonRolle: mm.vonRolle || null,
+        vonMaId: mm.vonId || null,
+        vonName: mm.vonName || "",
+        text: mm.text || "",
+        datei: !!(mm.dateiId || mm.dateiName),
+        msgId: nachrichtSchluessel(r, mm),
+        ts: (r && r.msg && r.msg.ts) || new Date().toISOString(),
+        // Un message de l'homme sonne dans l'Abteilung ; une réponse du bureau
+        // sonne chez l'homme (l'écran passe son id dans `empfaengerMaIds`).
+        // Ce chemin est celui de l'HOMME : sa question sonne dans l'Abteilung.
+        // La réponse du bureau passe par `dispoSenden`, plus haut.
+        empfaengerRollen: abteilungEmpfaenger(konvId, null),
+      }));
+      return r;
+    }
     if (!istBaustellenFaden(konvId)) return r; // un fil privé ne sonne pas au bureau
     const o = optionen || {};
     const m = msg || {};
@@ -572,6 +608,35 @@ const _chatRepositoryRoh = {
   //  Une seconde ligne ici donnerait deux entrées pour un seul fait.
   // ------------------------------------------------------------
   async dispoSenden(konvId, msg, { drole, schreibRechte, nurLesen, empfaenger } = {}) {
+    // ------------------------------------------------------------
+    //  12.09.2026 — LE BUREAU RÉPOND À UN HOMME (ordre de Wilfrid, « et vice
+    //  versa »). Le droit ne se lit pas dans la matrice du plan : c'est le
+    //  LIEN DIRECT avec les hommes qui tranche. Un profil Lohn n'a aucun droit
+    //  sur le plan et doit pourtant pouvoir répondre à une question de paie.
+    //  La cloche, elle, ne va qu'à l'homme : son Abteilung n'a pas à être
+    //  prévenue de sa propre réponse.
+    // ------------------------------------------------------------
+    if (istAbteilungFaden(konvId)) {
+      const t = abteilungAusKonvId(konvId);
+      if (!t || !darfAbteilungChat(drole, t.abteilungId)) return { verboten: "keinRecht" };
+      const r0 = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null }, { nurLesen });
+      if (!r0 || r0.verboten || r0.leer) return r0;
+      const m0 = msg || {};
+      await laeuteAlle(chatNachrichtNotifs({
+        konvId,
+        baustelle: t.abteilung.label,
+        vonRolle: drole || null,
+        vonMaId: null,
+        vonName: m0.vonName || "",
+        text: m0.text || "",
+        datei: !!(m0.dateiId || m0.dateiName),
+        msgId: nachrichtSchluessel(r0, m0),
+        ts: (r0 && r0.msg && r0.msg.ts) || new Date().toISOString(),
+        empfaengerRollen: [],
+        empfaengerMaIds: (empfaenger || []).map((pp) => pp && pp.id).filter(Boolean),
+      }));
+      return r0;
+    }
     if (!darfDispoChatSchreiben(drole, schreibRechte)) return { verboten: "keinRecht" };
     const r = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null },
       { nurLesen: !!nurLesen });
@@ -628,6 +693,125 @@ const _chatRepositoryRoh = {
   },
   async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
+
+  // ------------------------------------------------------------
+  //  12.09.2026 — L'ÉCRAN DE RÉCEPTION DE LA DISPOSITION.
+  //
+  //  « Il doit avoir un écran de réception au niveau de la Disposition »
+  //  (Wilfrid). Un profil y voit les fils que les hommes ont adressés à SON
+  //  Abteilung : qui a écrit, quand, le dernier mot, combien de non lus.
+  //
+  //  D'OÙ VIENNENT LES FILS : `state:chatindex`, l'index que `senden` tient
+  //  déjà pour la sauvegarde. Aucune autre liste à maintenir, donc aucune
+  //  seconde vérité à faire diverger de la première.
+  // ------------------------------------------------------------
+  // ------------------------------------------------------------
+  //  12.09.2026 — L'ARCHIVAGE DES ANCIENNES CONVERSATIONS (ordre de Wilfrid :
+  //  « un système d'archivage d'ancienne conversation doit également être mis
+  //  sur pied »).
+  //
+  //  UNE CONVERSATION ARCHIVÉE N'EST PAS UNE CONVERSATION EFFACÉE. Elle sort
+  //  de la boîte de réception, elle se relit en entier, et elle revient d'elle
+  //  même dès qu'un homme réécrit : sa question ne doit pas se perdre parce
+  //  que le bureau avait classé l'affaire. Le classement se trace (qui, quand,
+  //  pourquoi) : il change ce qu'un écran montre, donc il se rend des comptes.
+  // ------------------------------------------------------------
+  async archivieren(konvId, { akteur = null, drole = null, grund = "" } = {}) {
+    if (!konvId) return { fehler: "keinFaden" };
+    const store = (await sGet(CHAT_KONV_KEY(konvId), null)) || { messages: [] };
+    if (store.archiviertAm) return { schon: true, archiviertAm: store.archiviertAm };
+    const am = new Date().toISOString();
+    await sSet(CHAT_KONV_KEY(konvId), { ...store, archiviertAm: am, archiviertVon: clean(akteur) || null, archivGrund: clean(grund) || null });
+    await logEreignis({ domaene: "chat", aktion: "faden_archiviert", akteur: clean(akteur) || null,
+      rolle: drole || null, ref: konvId, nachher: am, grund: clean(grund) || null,
+      details: { konvId, nachrichten: ((store.messages || []).length) } });
+    invalidate(konvId);
+    return { archiviertAm: am };
+  },
+
+  /** Rouvrir : le bureau y revient, ou un homme réécrit (voir `senden`). */
+  async reaktivieren(konvId, { akteur = null, drole = null, automatisch = false } = {}) {
+    if (!konvId) return { fehler: "keinFaden" };
+    const store = await sGet(CHAT_KONV_KEY(konvId), null);
+    if (!store || !store.archiviertAm) return { schon: true };
+    const rest = { ...store };
+    delete rest.archiviertAm; delete rest.archiviertVon; delete rest.archivGrund;
+    await sSet(CHAT_KONV_KEY(konvId), rest);
+    await logEreignis({ domaene: "chat", aktion: "faden_wieder_geoeffnet", akteur: clean(akteur) || null,
+      rolle: drole || null, ref: konvId, vorher: store.archiviertAm,
+      grund: automatisch ? "neue Nachricht" : null, details: { konvId, automatisch: !!automatisch } });
+    invalidate(konvId);
+    return { wiederGeoeffnet: true };
+  },
+
+  async abteilungPosteingang({ drole = null, michId = null, abteilungIds = null } = {}) {
+    const erlaubt = abteilungIds
+      ? CHAT_ABTEILUNGEN.filter((a) => abteilungIds.includes(a.id))
+      : chatAbteilungenFuer(drole);
+    if (!erlaubt.length) return [];
+    const ids = new Set(erlaubt.map((a) => a.id));
+    let index;
+    try { index = await sGet("state:chatindex", []); } catch { index = []; }
+    const out = [];
+    for (const konvId of (Array.isArray(index) ? index : [])) {
+      const t = abteilungAusKonvId(konvId);
+      if (!t || !ids.has(t.abteilungId)) continue;
+      let store;
+      try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
+      const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
+      if (!messages.length) continue;
+      const letzte = messages[messages.length - 1];
+      const bilanz = chatBilanz({ messages }, michId);
+      // Le NOM de l'homme se lit sur SES messages (ceux sans rôle) : un slug
+      // d'id ne rend ni les accents ni la casse, et deux hommes peuvent le
+      // partager. Le fil lui-même porte la vérité.
+      const vonMa = [...messages].reverse().find((m) => m && !m.vonRolle && clean(m.vonName) && m.vonName !== "—");
+      out.push({
+        konvId,
+        abteilungId: t.abteilungId,
+        abteilung: t.abteilung,
+        wer: clean(vonMa && vonMa.vonName) || t.werSlug,
+        maId: (vonMa && vonMa.vonId) || null,
+        anzahl: messages.length,
+        ungelesen: (bilanz && bilanz.ungelesen) || 0,
+        letzteTs: letzte.ts || null,
+        letzterText: clean(letzte.text).slice(0, 160),
+        letzterVon: clean(letzte.vonName) || clean(letzte.vonRolle) || "",
+        vomBuero: !!letzte.vonRolle,
+        archiviert: !!store.archiviertAm,
+        archiviertAm: store.archiviertAm || null,
+        archiviertVon: store.archiviertVon || null,
+      });
+    }
+    out.sort((a, b) => String(b.letzteTs || "").localeCompare(String(a.letzteTs || "")));
+    return out;
+  },
+
+  /** Les fils d'UN homme, un par Abteilung — pour son écran à lui. */
+  async meineAbteilungsFaeden({ name, michId = null } = {}) {
+    const wer = clean(name);
+    if (!wer) return [];
+    const out = [];
+    for (const a of CHAT_ABTEILUNGEN) {
+      const konvId = abteilungKonvId(a.id, wer);
+      let store;
+      try { store = await sGet(CHAT_KONV_KEY(konvId), null); } catch { store = null; }
+      const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
+      const letzte = messages.length ? messages[messages.length - 1] : null;
+      const bilanz = messages.length ? chatBilanz({ messages }, michId) : null;
+      out.push({
+        konvId, abteilungId: a.id, abteilung: a, anzahl: messages.length,
+        ungelesen: (bilanz && bilanz.ungelesen) || 0,
+        letzteTs: letzte ? letzte.ts || null : null,
+        letzterText: letzte ? clean(letzte.text).slice(0, 160) : "",
+        letzterVon: letzte ? (clean(letzte.vonName) || clean(letzte.vonRolle) || "") : "",
+        vomBuero: !!(letzte && letzte.vonRolle),
+        archiviert: !!(store && store.archiviertAm),
+        archiviertAm: (store && store.archiviertAm) || null,
+      });
+    }
+    return out;
+  },
   async schichtKonvId(schicht) { return backends[chatBackend()].schichtKonvId(schicht); },
   async direktOeffnen(args) { return backends[chatBackend()].direktOeffnen(args); },
 

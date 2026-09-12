@@ -175,15 +175,17 @@ export const WORTE = Object.freeze({
 
   // --- le document (logic.js) ---
   leerAnfang: "In diesem Zeitraum wurde in dieser Abteilung nichts erfasst.",
-  maske: "[nur gemeldet — nicht abgerechnet]",
+  maske: "[Name entfernt]",
   spalteAbgerechnet: "Abgerechnet als",
-  abschnittEinsatz: "Schichten je Tag — Mitarbeiter laut „Abgerechnet als“",
+  abschnittEinsatz: "Schichten je Tag",
   abschnittVerlauf: "Verlauf — jeder Vorgang mit Person, Zeit, Grund und Belegen",
-  regelEinsatzDokument: "Regel dieser Abteilung (Anordnung vom 11.09.2026)",
+  // 12.09.2026 — la pièce ne dit plus d'où vient le nom (ordre de Wilfrid) :
+  // ce que la recette attend, c'est le COMPTE des Schichten, pas la règle.
+  regelEinsatzDokument: "Schichten im Zeitraum:",
   kpiVorgaenge: "Vorgänge im Verlauf",
   kpiArchiv: "Davon aus dem Archiv",
   kpiDatensaetze: "Erfasste Datensätze",
-  anordnungAnfang: "Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der",
+  anordnungAnfang: "Schichten im Zeitraum:",
   verzeichnisTitel: "Inhalt des Postfachs",
 
   // --- les Abteilungen (logic.js#ABTEILUNGEN : `{ikone} {label}` à l'écran) ---

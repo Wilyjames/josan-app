@@ -131,8 +131,12 @@ describe("② chaque libellé de document attendu par les recettes existe dans l
     // L'assemblage vit dans logic.js, les titres de section dans le collecteur
     // (repository.js) : le mot doit être dans l'un des deux, jamais inventé.
     const codeDerPiece = REGEL + "\n" + PORTE;
+    // 12.09.2026 — « spalteAbgerechnet » SORT de cette liste : la pièce ne
+    // nomme plus la colonne (ordre de Wilfrid). Le mot vit toujours, mais sur
+    // l'ÉCRAN de saisie — c'est là qu'on remplit la case, et le banc le vérifie
+    // plus bas, au ⑫.
     for (const k of ["abschnittEinsatz", "abschnittVerlauf", "kpiVorgaenge", "kpiArchiv",
-      "kpiDatensaetze", "anordnungAnfang", "verzeichnisTitel", "spalteAbgerechnet",
+      "kpiDatensaetze", "anordnungAnfang", "verzeichnisTitel",
       "regelEinsatzDokument"]) {
       expect(porte(codeDerPiece, WORTE[k]), `WORTE.${k} n'est plus dans logic.js ni repository.js`).toBe(true);
     }
@@ -148,10 +152,17 @@ describe("② chaque libellé de document attendu par les recettes existe dans l
     expect(ECRAN).toContain("{vorschau.ausArchiv > 0 &&");
   });
 
-  it("DEUX TYPOGRAPHIES POUR UNE SEULE RÈGLE — constat consigné, et neutralisé par les recettes", () => {
-    // L'écran ferme par un guillemet DROIT, la pièce par un guillemet COURBE.
-    expect(ECRAN).toContain("„Abgerechnet als\\\"");
-    expect(REGEL).toContain("„Abgerechnet als“");
+  it("LA COLONNE SE NOMME SUR L'ÉCRAN, JAMAIS DANS LA PIÈCE", () => {
+    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document
+    // PDF ou sur un commentaire que tu as pris le nom dans la colonne
+    // "abgerechnet als" ». L'écran de saisie, lui, doit la nommer : c'est la
+    // case qu'on remplit.
+    expect(ECRAN, "l'écran de saisie nomme la colonne").toContain("„Abgerechnet als\\\"");
+    // La PIÈCE se tait — dans le corps du code qui la fabrique, pas dans les
+    // commentaires, qui ne voyagent pas.
+    const ohneKommentar = REGEL.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    expect(ohneKommentar, "la pièce ne cite pas la colonne").not.toContain("„Abgerechnet als“");
+    expect(ohneKommentar, "ni l'ordre qui la fonde").not.toContain("Anordnung vom 11.09.2026:");
     // Les recettes comparent sans guillemets : les deux formes se valent.
     expect(enthaelt("der Spalte „Abgerechnet als\" steht", "„Abgerechnet als“ steht")).toBe(true);
   });
@@ -621,8 +632,11 @@ describe("⑫ la colonne « Abgerechnet als », son geste et sa règle", () => {
     expect(REGEL).toContain("name: nameVon(e)");
   });
 
-  it("le paragraphe de la règle ne recopie jamais les noms qu'il écarte", () => {
-    expect(REGEL).toContain("Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden");
+  it("aucun nom écarté ne se recopie — et plus aucun paragraphe ne les compte", () => {
+    // Le paragraphe qui annonçait « N Name(n) … » a disparu avec la règle : la
+    // pièce ne dit plus rien de ce mécanisme. Ce qui reste vrai, et que ce banc
+    // garde, c'est qu'aucun nom écarté ne voyage.
+    expect(REGEL, "le paragraphe est parti avec la règle").not.toContain("Name(n), die im Zeitraum nur gemeldet");
     expect(REGEL).not.toContain("namen.join(");
   });
 
