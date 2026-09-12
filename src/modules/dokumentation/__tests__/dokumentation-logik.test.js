@@ -411,9 +411,12 @@ describe("⑦ Einsatzleitung — le nom écarté ne revient pas par le Verlauf",
     expect(texte, "l'acteur du geste reste lisible : sans lui, plus de « qui a fait quoi »")
       .toContain("Nina Kessler");
     expect(texte).toContain("Marek Nowak");
-    // …et la pièce DIT qu'elle a couvert un nom, avec sa règle et son compte.
-    expect(texte).toContain("Anordnung vom 11.09.2026");
-    expect(texte).toContain("1 Name(n)");
+    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
+    // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
+    expect(texte, "la pièce ne cite pas la règle").not.toContain("Anordnung vom 11.09.2026");
+    expect(texte, "ni la colonne").not.toContain("Abgerechnet als");
+    expect(texte, "ni un compte des noms couverts").not.toMatch(/Name\(n\)/);
   });
 
   it("sans `maskieren`, rien n'est couvert — la règle n'est pas contagieuse", () => {
@@ -619,11 +622,11 @@ describe("⑨ Jahr — der Verlauf als Zusammenfassung je Aktion und Person", ()
       .not.toContain("Daniel Hebinger");
     expect(texte, "l'acteur du geste reste lisible : sans lui, plus de « qui a fait quoi »")
       .toContain("Nina Kessler");
-    // La pièce dit sa règle, et elle dit ce qui s'est VRAIMENT passé : le
-    // résumé ne remplace aucun nom, il n'en porte simplement aucun.
-    expect(texte).toContain("Anordnung vom 11.09.2026");
-    expect(texte).toContain("1 Name(n)");
-    expect(texte).toContain("nur den Handelnden");
+    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
+    // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
+    expect(texte, "la pièce ne cite pas la règle").not.toContain("Anordnung vom 11.09.2026");
+    expect(texte, "ni la colonne").not.toContain("Abgerechnet als");
     expect(texte, "rien n'a été remplacé : la maske n'a pas à paraître").not.toContain(MASKE_TEXT);
   });
 

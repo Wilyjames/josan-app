@@ -124,12 +124,10 @@ const SAMMLER = {
     alle.sort((a, b) => String(a.datum).localeCompare(String(b.datum))
       || String(a.baustelle).localeCompare(String(b.baustelle)));
     const gefiltert = einsatzZeilen(alle);
-    const hinweis = "Regel dieser Abteilung (Anordnung vom 11.09.2026): genannt wird der Mitarbeiter, der in der Spalte "
-      + "„Abgerechnet als“ steht; ist die Spalte leer, gilt der gemeldete Mitarbeiter. "
-      + `Schichten im Zeitraum: ${gefiltert.gesamt}, alle aufgeführt`
-      + (gefiltert.abweichend ? ` — davon unter einem anderen Namen abgerechnet: ${gefiltert.abweichend}.` : ".");
+    // 12.09.2026 : la pièce ne dit pas d'où vient le nom (ordre de Wilfrid).
+    const hinweis = `Schichten im Zeitraum: ${gefiltert.gesamt}, alle aufgeführt.`;
     return [{
-      titel: "Schichten je Tag — Mitarbeiter laut „Abgerechnet als“",
+      titel: "Schichten je Tag",
       hinweis,
       // 11.09.2026, REPRISE — la règle suit la matière jusque dans le JOURNAL.
       // Le tableau ci-dessous écartait déjà les Schichten sans « abgerechnet
@@ -139,7 +137,7 @@ const SAMMLER = {
       maskieren: gefiltert.nurGemeldet,
       spalten: [["Datum", "datum", "datum"], ["KW", "woche"], ["Baustelle", "baustelle"],
         ["Kunde", "kunde"], ["ANR", "anr"], ["Uhrzeit", "uhrzeit"],
-        ["Abgerechnet als", "name"], ["Funktion", "funktion"],
+        ["Mitarbeiter", "name"], ["Funktion", "funktion"],
         ["Status", "status"], ["LN", "ln", "jaNein"], ["RE", "re", "jaNein"]],
       objekte: gefiltert.zeilen,
     }];

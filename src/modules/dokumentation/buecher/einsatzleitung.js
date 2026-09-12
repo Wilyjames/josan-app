@@ -468,15 +468,16 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     { label: "Leistungsnachweise fehlen", wert: zaehler.lnFehlt },
     ...(kunde ? [] : [{ label: "Zusagen offen", wert: zaehler.zusageOffen }]),
   ];
-  if (strengAbgerechnet) {
-    buch.hinweise.push("Regel dieser Abteilung (Anordnung vom 11.09.2026): genannt wird der Mitarbeiter, der in der Spalte "
-      + "„Abgerechnet als“ steht; ist die Spalte leer, gilt der gemeldete Mitarbeiter — der Bildschirm schreibt dort „wie gemeldet“. "
-      + `Schichten im Zeitraum: ${zaehler.geplant + zaehler.storniert}, alle aufgeführt`
-      + (abweichend ? ` — davon unter einem anderen Namen abgerechnet: ${abweichend}.` : "."));
-    if (abweichend > 0 && !kunde)
-      buch.hinweise.push(`Bei ${abweichend} Schicht(en) wurde jemand anderes abgerechnet als gemeldet. Genannt ist, wie die Anordnung es verlangt, `
-        + "nur der abgerechnete Mitarbeiter; der ersetzte erscheint nirgends.");
-  }
+  // ============================================================
+  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
+  //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
+  //  "abgerechnet als". » Le document nomme les hommes, un point ; il
+  //  n'explique pas d'où vient le nom, ne cite pas la colonne, ne compte pas
+  //  les remplacements. La règle reste entière dans le code et dans ce
+  //  commentaire, qui ne voyage pas.
+  // ============================================================
+  void abweichend;
   if (!kunde && zaehler.istFaellig && zaehler.istErfasst < zaehler.istFaellig)
     offen.push({ was: "Ist-Zeit nicht erfasst", objekt: `${zaehler.istFaellig - zaehler.istErfasst} durchgeführte Schicht(en)`, seit: spanne.von, wer: "Mitarbeiter / Einsatzleitung" });
 

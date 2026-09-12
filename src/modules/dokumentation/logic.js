@@ -595,10 +595,11 @@ export function einsatzZeilen(einsaetze = []) {
   };
 }
 
-/** Le mot qui remplace un nom écarté. Il DIT pourquoi il est là : un « ••• »
- *  ferait croire à une donnée perdue, et un trou ferait croire qu'il n'y avait
- *  rien. */
-export const MASKE_TEXT = "[nur gemeldet — nicht abgerechnet]";
+/** Le mot qui remplace un nom écarté. Il dit qu'il y avait là un nom, sans
+ *  dire lequel NI POURQUOI : l'ordre du 12.09.2026 interdit que la pièce
+ *  révèle d'où vient le nom retenu. Un trou ferait croire qu'il n'y avait
+ *  rien ; « [Name entfernt] » ne raconte que le fait. */
+export const MASKE_TEXT = "[Name entfernt]";
 
 /** Remplace chaque nom de `namen` dans un texte. Jamais de RegExp : un nom
  *  porte des points, des tirets, parfois une parenthèse — une expression
@@ -721,18 +722,15 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
   // La règle propre à l'Einsatzleitung, DANS la pièce : un filtre qui retranche
   // en silence est un mensonge. On dit la règle, on dit combien de noms elle
   // couvre — et on ne recopie surtout pas les noms qu'elle exclut.
-  if (namen.length)
-    kopf.push(textBlock("Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der "
-      + "Mitarbeiter, der in „Abgerechnet als“ steht. "
-      + `${namen.length} Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, `
-      // La phrase doit dire ce qui S'EST PASSÉ, pas ce qui se passe d'habitude :
-      // le résumé annuel ne remplace aucun nom, il n'en porte simplement aucun.
-      // Annoncer un remplacement qui n'a pas eu lieu serait le même mensonge,
-      // d'un cran plus petit, que le filtre muet que cette phrase dénonce.
-      + (istJahr
-        ? "erscheinen in diesem Dokument nicht: die Jahres-Zusammenfassung nennt je Vorgang "
-          + "nur den Handelnden, keinen Betroffenen."
-        : `sind im Verlauf durch „${MASKE_TEXT}“ ersetzt.`), "hinweis"));
+  // ============================================================
+  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
+  //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
+  //  "abgerechnet als". » Le document nomme les hommes, un point ; il
+  //  n'explique pas d'où vient le nom, ne cite pas la colonne, ne compte pas
+  //  les remplacements. La règle reste entière dans le code et dans ce
+  //  commentaire, qui ne voyage pas.
+  // ============================================================
   if (warnungen.length)
     kopf.push(textBlock("Spalten ohne jeden Inhalt in diesem Zeitraum — "
       + warnungen.join(" | "), "hinweis"));

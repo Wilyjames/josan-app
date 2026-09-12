@@ -37,7 +37,6 @@ import { neuesDokument, kpiBlock, textBlock, abschnittBlock, tabelleBlock } from
 import {
   tabelleAus, tagLabel, tagVon, PERIODE_LABEL, dokuDateiname, LEER_TEXT,
   VERLAUF_SPALTEN, VERLAUF_JAHR_SPALTEN, verlaufZeile, verlaufZusammenfassung, JAHR_HINWEIS,
-  MASKE_TEXT,
 } from "./logic.js";
 
 /** Un livre vide, à remplir par le constructeur d'une Abteilung. */
@@ -140,11 +139,15 @@ export function buchZuDokument(buch, { abteilung, spanne, erstelltVon = null, nu
   if (kpis.length) bloecke.push(kpiBlock(kpis));
   if (buch.leer) bloecke.push(textBlock(LEER_TEXT, "hinweis"));
   for (const h of (buch.hinweise || []).filter(Boolean)) bloecke.push(textBlock(h, "hinweis"));
-  if (namen.length && !kunde)
-    bloecke.push(textBlock("Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der "
-      + "Mitarbeiter, der in „Abgerechnet als“ steht. "
-      + `${namen.length} Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, `
-      + `sind im Vorgangsprotokoll durch „${MASKE_TEXT}“ ersetzt und erscheinen in der Chronik nicht.`, "hinweis"));
+  // ============================================================
+  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
+  //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
+  //  "abgerechnet als". » Le document nomme les hommes, un point ; il
+  //  n'explique pas d'où vient le nom, ne cite pas la colonne, ne compte pas
+  //  les remplacements. La règle reste entière dans le code et dans ce
+  //  commentaire, qui ne voyage pas.
+  // ============================================================
   if (buch.eroeffnung && buch.eroeffnung.length) {
     const t = tabelleAus({ titel: "Eröffnung und Schluss", spalten: EROEFFNUNG_SPALTEN, objekte: buch.eroeffnung });
     bloecke.push(t.block);

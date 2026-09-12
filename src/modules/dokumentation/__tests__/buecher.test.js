@@ -105,7 +105,10 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(regeln).toContain("Ausfall ohne Grund");
     expect(regeln).toContain("Leistungsnachweis fehlt");
     expect(regeln, "plus de règle sur une case vide : vide vaut „wie gemeldet“").not.toContain("Schicht ohne „Abgerechnet als“");
-    expect(buch.hinweise.join(" "), "le remplacement, lui, est dit").toMatch(/anderen Namen abgerechnet/);
+    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
+    // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
+    expect(buch.hinweise.join(" "), "aucun mot de la règle dans la pièce").not.toMatch(/Abgerechnet als|abgerechnet|gemeldet/i);
     const ln = buch.auffaelligkeiten.find((a) => a.regel === "Leistungsnachweis fehlt");
     expect(ln.text).toContain("14 Tage");
     // avec un seuil de 30 jours, plus de Leistungsnachweis à signaler
@@ -564,9 +567,17 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     expect(d.buch.objekte.length, "un objet par chantier, plus la vue").toBeGreaterThan(2);
     const el = await dokumentationRepository.zusammenstellen({ abteilungId: "einsatzleitung", art: "monat", datum: "2026-10-05", drole: "einsatzleiter", akteur: "Nina", jetzt: new Date() });
     const ke = Object.fromEntries(el.buch.kennzahlen.map((x) => [x.label, Number(x.wert)]));
-    // le monde ne remplit « Abgerechnet als » nulle part (kalender.js) : la règle 189 écarte tout, et le livre le DIT
-    expect(ke["Schichten geplant"] + Number((texte(el.dok).match(/nicht aufgeführt: (\d+)/) || [0, 0])[1])).toBe(erwartet);
-    expect(texte(el.dok)).toContain("Anordnung vom 11.09.2026");
+    // le monde ne remplit « Abgerechnet als » nulle part (kalender.js) : depuis
+    // la reprise du 12.09, une case vide vaut « wie gemeldet » — toutes les
+    // Schichten entrent, sous le nom déclaré.
+    expect(ke["Schichten geplant"]).toBe(erwartet);
+    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
+    // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
+    const t = texte(el.dok);
+    expect(t, "la pièce ne cite pas la règle").not.toContain("Anordnung vom 11.09.2026");
+    expect(t, "ni la colonne").not.toContain("Abgerechnet als");
+    expect(t, "ni le vocabulaire de la règle").not.toMatch(/nur gemeldet|nicht abgerechnet/);
     expect(euroZellen(el.dok)).toEqual([]);
   }, 120000);
 

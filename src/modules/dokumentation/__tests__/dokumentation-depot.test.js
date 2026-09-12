@@ -156,11 +156,16 @@ describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als�
       .not.toContain("Daniel Hebinger");
   });
 
-  it("la règle est DITE, et le remplacement compté", async () => {
+  it("la pièce dit ce qu'elle contient, jamais d'où vient le nom", async () => {
     const abs = await faktenFuer("einsatzleitung", SPANNE);
-    expect(abs[0].hinweis).toContain("Abgerechnet als");
+    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
+    // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
     expect(abs[0].hinweis, "toutes les Schichten sont là").toMatch(/alle aufgeführt/);
-    expect(abs[0].hinweis, "et le remplacement est nommé").toMatch(/anderen Namen abgerechnet: 1/);
+    expect(abs[0].hinweis, "la colonne n'est pas citée").not.toContain("Abgerechnet als");
+    expect(abs[0].titel, "ni dans le titre de la section").not.toContain("Abgerechnet als");
+    expect(abs[0].spalten.map((c) => c[0]), "ni en tête de colonne").toContain("Mitarbeiter");
+    expect(JSON.stringify(abs[0].spalten)).not.toContain("Abgerechnet als");
   });
 
   it("le jour voisin (jeudi) reste dehors — la période borne le plan aussi", async () => {
@@ -447,7 +452,11 @@ describe("⑦ Reprise — la règle de l'Einsatzleitung tient aussi dans le Verl
       .not.toContain("Daniel Hebinger");
     expect(texte, "celui qui compte reste là").toContain("Marek Nowak");
     expect(texte, "et l'acteur du geste aussi").toContain("Nina Kessler");
-    expect(texte).toContain("Anordnung vom 11.09.2026");
+    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
+    // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
+    expect(texte, "la pièce ne cite pas la règle").not.toContain("Anordnung vom 11.09.2026");
+    expect(texte, "ni la colonne").not.toContain("Abgerechnet als");
   });
 
   it("la même entrée, chez une AUTRE Abteilung, n'est pas censurée", async () => {
