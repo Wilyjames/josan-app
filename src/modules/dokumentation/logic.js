@@ -287,6 +287,9 @@ export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = 
   // 12.09.2026, décision 4 : la variante pour le client dit son nom dans le
   // fichier ; le Fokus (un seul objet, concept §5) aussi.
   if (variante === "auftraggeber" || variante === "kunde") teile.push("fuer-den-Auftraggeber");
+  // 12.09.2026 : deux fassungen d'une même période ne portent pas le même nom
+  // de fichier — celui qui reçoit les deux en écraserait une (mesure 197 bis).
+  else if (variante === "ohneBetraege") teile.push("ohne-Betraege");
   else if (variante) teile.push(String(variante));
   if (fokus) teile.push("Fokus-" + String(fokus).slice(0, 40));
   return teile.filter(Boolean).join("_").replace(/[^\w.-]+/g, "-") + "." + endung;

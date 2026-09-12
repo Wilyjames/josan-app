@@ -822,6 +822,9 @@ function fachdatenBuch(abschnitte, spanne, abteilungId) {
 export const BILD_MAX_BYTES = 900 * 1024;
 export const BILD_MAX_ANZAHL = 24;
 
+/** Le numéro qu'une pièce porte SUR elle (méta « Nummer »), ou null. */
+export const nummerVon = (d) => Object.fromEntries(((d && d.meta) || []).filter((m) => Array.isArray(m))).Nummer || null;
+
 /** Les Anlagen qui PEUVENT porter une image (elles ont un fichier au magasin). */
 export function bildbareAnlagen(anlagen) {
   return leer(anlagen).filter((a) => a && a.dateiId);
@@ -936,7 +939,7 @@ export const dokumentationRepository = {
         // construit, pour que l'envoi choisisse la bonne fassung (fuerEmpfaenger).
         const o = buchDef.bauen(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, mitBetraegen: false });
         o.buch.verlauf = { eintraege, ausArchiv };
-        varianten.ohneBetraege = buchZuDokument(o.buch, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: null, fokus: fokus ? { label: fokus } : null } });
+        varianten.ohneBetraege = buchZuDokument(o.buch, { ...gemeinsam, optionen: { mitVerlauf: !!mitVerlauf, variante: "ohneBetraege", fokus: fokus ? { label: fokus } : null } });
       }
       if (variante === "kunde" && buchDef.varianten.includes("kunde")) {
         const k = bautagebuch(welt, { spanne, schwellen: regeln.schwellen, fokus, jetzt, aktionName, sicht: "kunde" });
@@ -992,16 +995,23 @@ export const dokumentationRepository = {
     // La pièce : le PDF, déposé AVANT que le registre ne le nomme (une entrée
     // qui pointe sur un fichier absent serait pire que pas d'entrée).
     let dateiId, dateiName = eintrag.dateiName || dokMitNummer.dateiname || "Josan_Dokumentation.pdf";
+    let stueckAbgelegt = null;
     try {
       const { saveFile } = await import("../../lib/files.js");
-      let stueck = datei;
-      if (!stueck || !stueck.data) {
+      // ⑮ : la pièce déposée porte SON numéro. Les octets qu'on nous tend ne
+      // valent que si la pièce dessinée le portait déjà ; sinon on redessine
+      // depuis la pièce numérotée. (Mesure 197 bis du 12.09 : le Teamleiter
+      // recevait et l'archive gardait un PDF sans numéro, pendant que le
+      // registre annonçait DOK-2026-LO-0001.)
+      let stueck = datei && datei.data && nummerVon(dok) ? datei : null;
+      if (!stueck) {
         const { pdfDatenUrl } = await import("../../lib/export/pdf.js");
         stueck = await pdfDatenUrl(dokMitNummer);
       }
       dateiId = "doku-" + uid();
       await saveFile(dateiId, { name: stueck.name || dateiName, type: stueck.type || "application/pdf", data: stueck.data });
       dateiName = stueck.name || dateiName;
+      stueckAbgelegt = stueck;
     } catch (e) {
       console.warn("[dokumentation] Pièce nicht abgelegt", e);
       dateiId = null;
@@ -1012,7 +1022,7 @@ export const dokumentationRepository = {
       ref: fertig.nummer, dateien: dateiId ? [dateiId] : [],
       details: { abteilung: abteilung ? abteilung.label : abteilungId, zeitraum: spanne.label, nummer: fertig.nummer, version: fertig.version,
         unterschied: fertig.unterschied, stand, datei: dateiName, dateiFehler: fertig.dateiFehler } });
-    return { neu: true, eintrag: fertig, dok: dokMitNummer };
+    return { neu: true, datei: stueckAbgelegt, eintrag: fertig, dok: dokMitNummer };
   },
 
   /** Les pièces archivées d'une ou plusieurs Abteilungen, les plus récentes d'abord. */
@@ -1127,8 +1137,29 @@ export const dokumentationRepository = {
     // fassung reçue (le Teamleiter reçoit celle sans montants, décision ③).
     let archivEintrag = null;
     if (dok && dok.titel) {
-      try { archivEintrag = (await this.archivieren({ abteilungId, spanne: sp, dok, fokus, variante: variante || (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""), akteur, drole, datei })).eintrag; }
-      catch (e) { console.warn("[dokumentation] Archiv beim Senden", e); }
+      try {
+        const a = await this.archivieren({ abteilungId, spanne: sp, dok, fokus,
+          variante: variante || (clean(an) === "teamleiter" && /ohne Beträge|Fassung ohne/i.test(JSON.stringify(dok.bloecke && dok.bloecke.slice(0, 3))) ? "ohneBetraege" : ""),
+          akteur, drole, stand: "vorlaeufig", datei, jetzt: new Date() });
+        archivEintrag = a.eintrag;
+        // ⑮ : le PDF tendu par l'appelant a pu être dessiné AVANT que l'archive
+        // ne donne son numéro (c'est le cas de la fassung sans montants,
+        // décision ③, que l'écran dessine après `erstellen`). On le redessine
+        // alors depuis la pièce numérotée : un numéro qui n'existe que dans le
+        // registre ne prouve rien sur la pièce que le destinataire ouvre.
+        if (a.dok && !nummerVon(dok) && nummerVon(a.dok)) {
+          // L'archive vient de dessiner la pièce numérotée : on envoie CES
+          // octets-là, pour que la pièce reçue et la pièce archivée soient la
+          // même. Si elle n'en avait pas à rendre (contenu déjà connu), on la
+          // redessine ici.
+          if (a.datei && a.datei.data) datei = a.datei;
+          else {
+            const { pdfDatenUrl } = await import("../../lib/export/pdf.js");
+            const neuGezeichnet = await pdfDatenUrl(a.dok);
+            if (neuGezeichnet && neuGezeichnet.data) datei = neuGezeichnet;
+          }
+        }
+      } catch (e) { console.warn("[dokumentation] Archiv beim Senden", e); }
     }
 
     const { saveFile } = await import("../../lib/files.js");

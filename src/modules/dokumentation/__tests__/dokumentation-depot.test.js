@@ -241,6 +241,45 @@ describe("⑤ Senden — la pièce, la cloche, la trace", () => {
   const DATEI = { name: "Josan_Dokumentation_Material_Tag_2026-09-11.pdf",
     type: "application/pdf", data: "data:application/pdf;base64,JVBERi0=" };
 
+  it("la pièce que le Teamleiter reçoit PORTE son numéro (⑮ + ③), et son nom la distingue", async () => {
+    // Le défaut du 12.09, mesuré à l'écran : l'écran dessine le PDF de la
+    // fassung sans montants AVANT que l'archive ne lui donne son numéro. Le
+    // registre annonçait DOK-…-LO-0001, la pièce reçue ne portait rien.
+    const { isoDay } = await import("../../../lib/dates.js");
+    const datum = isoDay(new Date());
+    const r = await dokumentationRepository.erstellen({ abteilungId: "lohn", art: "monat", datum, drole: "lohn", akteur: "Bea Lohn" });
+    const nummerAuf = (d) => Object.fromEntries((d.meta || []).filter(Array.isArray)).Nummer || null;
+    expect(nummerAuf(r.dok), "la fassung entière porte son numéro").toMatch(/^DOK-\d{4}-LO-\d{4}$/);
+    const fuerTl = dokumentationRepository.fuerEmpfaenger(r, "teamleiter");
+    // La fassung sans montants est TOUJOURS construite pour le Lohnbuch
+    // (décision ③) : si elle manque, c'est un défaut, pas une dispense.
+    expect(fuerTl, "③ : le Teamleiter doit recevoir la fassung sans montants").not.toBe(r.dok);
+    expect(nummerAuf(fuerTl), "avant l'envoi, la variante n'est pas encore numérotée").toBeNull();
+    expect(fuerTl.dateiname, "deux fassungen, deux noms de fichier").not.toBe(r.dok.dateiname);
+    expect(fuerTl.dateiname).toContain("ohne-Betraege");
+
+    // L'envoi : l'écran tend le PDF de la variante NON numérotée…
+    const { pdfDatenUrl } = await import("../../../lib/export/pdf.js");
+    const gezeichnet = await pdfDatenUrl(fuerTl);
+    const res = await dokumentationRepository.senden({
+      abteilungId: "lohn", spanne: r.spanne, an: "teamleiter", datei: gezeichnet, dok: fuerTl,
+      variante: "ohneBetraege", akteur: "Bea Lohn", drole: "lohn" });
+    expect(res.archiv, "la fassung envoyée est archivée").toBeTruthy();
+    expect(res.archiv.nummer).toMatch(/^DOK-\d{4}-LO-\d{4}$/);
+    // …et ce que le Teamleiter ouvre porte bien ce numéro-là.
+    const abgelegt = await sGet("file:" + res.dateiId, null);
+    expect(abgelegt && abgelegt.data, "la pièce est au magasin").toBeTruthy();
+    expect(abgelegt.data).not.toBe(gezeichnet.data);
+    const { pdfTextFuerTest } = await import("../../../lib/export/pdf.js").catch(() => ({}));
+    void pdfTextFuerTest;
+    // La preuve qui ne dépend d'aucun lecteur de PDF : la porte a redessiné
+    // depuis la pièce numérotée, donc les octets ont changé et l'archive et
+    // l'envoi portent le MÊME fichier.
+    const eintragDatei = await sGet("file:" + res.archiv.dateiId, null);
+    expect(eintragDatei && eintragDatei.data, "l'archive garde elle aussi une pièce").toBeTruthy();
+    expect(eintragDatei.data).toBe(abgelegt.data);
+  }, 180000);
+
   it("le fichier est DÉPOSÉ, la cloche le porte, et le bon profil la reçoit", async () => {
     const r = await dokumentationRepository.senden({
       abteilungId: "material", spanne: SPANNE, an: "chefin", datei: DATEI,
