@@ -318,7 +318,20 @@ export const KOMPLETT_LEEREN = [
   //  clés) et `src/lib/__tests__/agenten-axe-r26-a1a15-*` ㉗.
   // ============================================================
   "state:lnanfragen", "state:monatsabschluss", "state:bueroabschluss",
-  "state:dokumentation_regeln",
+  // 12.09.2026 — RETIRÉ DU VIDAGE TOTAL, et une garde neuve a montré pourquoi.
+  //  Cette clef ne porte QUE des seuils : le justificatif sous trois jours, le
+  //  ticket de carburant sous dix, le contrôle technique sous quarante-cinq,
+  //  l'écart d'euros toléré. Ce sont des RÉGLAGES, posés une fois, qui
+  //  gouvernent ensuite toute la documentation. Les effacer rendait une maison
+  //  neuve incapable de dire ce qu'elle attend de qui, et il fallait les
+  //  retrouver ailleurs, c'est-à-dire nulle part.
+  //  Le second étage le disait déjà : la table des seuils est classée « du
+  //  paramétrage ». Les deux étages se contredisaient, et c'est le premier qui
+  //  avait tort.
+  //  ELLE SURVIT ENTIÈRE, sans traitement mixte, et ce n'est pas une paresse :
+  //  elle ne porte QUE des seuils, plus l'auteur et la date du dernier réglage.
+  //  Ce qui a été DOCUMENTÉ vit dans « state:dokumentationen », qui reste, lui,
+  //  dans la liste juste en dessous et part comme avant.
   "state:dokumentationen",
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
@@ -572,7 +585,14 @@ export async function werksReset(akteur, rolle, grund) {
   await sSet("state:unterkunft", { unterkuenfte: ((unterkunft.unterkuenfte) || [])
     .map((u) => ({ ...u, belegungen: [], zahlungen: [] })) });    // les logements RESTENT
   const koord = await sGet("state:koordination", {});
-  await sSet("state:koordination", { ...koord, todos: [], ziele: [] });
+  // 12.09.2026 — `berichte` MANQUAIT, et une garde neuve l'a trouvé. Les tâches
+  //  et les objectifs partaient, les RAPPORTS restaient. Or un rapport est une
+  //  pièce PRODUITE pendant l'activité, au même titre qu'une tâche : le garder
+  //  laissait dans une maison neuve les comptes rendus de la recette.
+  //  Le second étage le disait déjà, lui : la table des rapports est classée
+  //  « de la saisie » depuis le catalogue. Les deux étages se contredisaient,
+  //  et c'est le premier qui avait tort.
+  await sSet("state:koordination", { ...koord, todos: [], ziele: [], berichte: [] });
 
   // 4) Le PLAN : toutes les semaines de test partent.
   const idx = await sGet("plan:index", []);
