@@ -91,3 +91,10 @@ output/
 
 # 10.09.2026 : les documents personnels poses a la racine (courriers, prises de position) ne vont pas au depot.
 /*.docx
+
+# 12.09.2026 : l archive des Unterweisungen se reconstruit en une commande
+# (`Compress-Archive` sur docs/handbuch/pdf/unterweisung*.pdf). Elle pesait
+# 14 Mo et repartait entiere a chaque regeneration : l historique portait
+# deja deux versions completes pour un fichier que personne ne relit.
+# Les PDF eux-memes restent suivis, ce sont eux qu on envoie.
+docs/handbuch/pdf/*.zip
