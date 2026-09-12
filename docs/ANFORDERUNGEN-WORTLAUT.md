@@ -4884,3 +4884,26 @@ ouvertes, après ré-explication.)
    `authenticated` y possède SELECT, INSERT, UPDATE, DELETE et TRUNCATE. Les
    deux tables sont VIDES ce jour-là, donc rien n'a fuité — la porte est
    ouverte, la pièce est vide.]
+
+« tout les chemin qui n ont pas de werte ou qui sont vide doivent etre semer..mais u devrais les effacer apres pour ne pas changer les test qui continueront apres » (12.09.2026, Wilfrid, CEO)
+
+[→ (213) SEMER TOUT CE QUI EST VIDE, PUIS TOUT RENDRE. Deux exigences en une
+   phrase, et la seconde est celle qu'on oublie.
+   L'ÉTAT MESURÉ le 12.09 sur le staging : quatre-vingt-dix clefs `state:` sont
+   attendues par le code, SEIZE portent un contenu, SOIXANTE-QUATORZE sont
+   totalement absentes. Un écran dont la clef est absente ne se distingue pas
+   d'un écran dont la fonction est cassée : voilà pourquoi le semis est
+   nécessaire avant d'éprouver quoi que ce soit.
+   LA RÈGLE DU SEMIS. On ne sème QUE ce qui est absent ou vide ; les seize
+   clefs vivantes ne sont pas touchées. Ainsi le retour en arrière est exact :
+   effacer précisément ce qu'on a posé rend le sol tel qu'il était, sans avoir
+   à restaurer quoi que ce soit.
+   LA RÈGLE DU RETOUR. Le semis tient un MANIFESTE de ce qu'il écrit, clef par
+   clef, et l'effacement ne retire que les clefs de ce manifeste. Après
+   l'effacement, le sol se recompte et doit rendre exactement l'état d'avant —
+   la preuve du retour fait partie du geste, elle ne se présume pas. Un semis
+   qu'on croit effacé et qui laisse une clef derrière lui fausse tous les
+   verdicts qui suivent, et personne ne saura pourquoi.
+   POURQUOI WILFRID LE DEMANDE : « pour ne pas changer les test qui
+   continueront apres ». La campagne des quatorze jours reprendra sur ce sol ;
+   une clef semée oubliée y deviendrait une donnée du monde.]
