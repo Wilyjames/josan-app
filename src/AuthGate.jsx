@@ -93,6 +93,12 @@ const CSS = `
    Cloudflare (public/impressum.html), donc une vraie navigation, pas une
    route React. Cible tapable 44 px comme tout ce qui se touche ici. */
 .jg-recht{display:inline-block;min-height:44px;line-height:44px;padding:0 10px;color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 13.09.2026 — 44 px est une cible TACTILE, pas une hauteur de ligne.
+   Sur un ecran a souris, ces deux liens coutaient 44 px de hauteur pour rien,
+   et poussaient la mention legale sous le bord de la fenetre (mesure : bas de
+   ligne a -9 px sur une fenetre de 800 px). Le doigt garde ses 44 px ; la
+   souris, qui vise au pixel, n'en a pas besoin. */
+@media (pointer:fine){.jg-recht{min-height:30px;line-height:30px}}
 .jg-recht:hover{color:#fff}
 .jg-mobile-credit{display:none}
 .jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
@@ -723,7 +729,7 @@ export default function AuthGate() {
           </div>
           <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b><br /><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
         </form>
-        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 10, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
+        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
           © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
           <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
         </div>

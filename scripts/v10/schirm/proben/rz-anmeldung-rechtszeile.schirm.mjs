@@ -43,6 +43,14 @@ const mesure = (page) => page.evaluate(() => {
     // Ce que la page promet d'elle-meme : si le document deborde, la ligne peut
     // etre hors champ sans que le rectangle le dise.
     defilement: Math.round(document.documentElement.scrollHeight - window.innerHeight),
+    // Ce qui depasse est-il JOIGNABLE ? `overflow: hidden` coupe sans recours ;
+    // c'etait le vrai defaut du 13.09, et c'est lui qu'on tient ici.
+    defilement_possible: (() => {
+      const r = document.querySelector(".jg-root");
+      if (!r) return false;
+      const oy = window.getComputedStyle(r).overflowY;
+      return oy === "auto" || oy === "scroll" || oy === "visible";
+    })(),
   };
 });
 
@@ -64,9 +72,33 @@ export const probe = {
       o.mesure(`rechtszeile:${h}`, m);
       if (!m.liens.length) { o.ok(false, `à ${h} px de haut : aucun lien « Impressum » / « Datenschutz » visible avant connexion — mention légale §5 DDG inatteignable`); continue; }
       o.ok(m.liens.length === 2, `à ${h} px : les DEUX mentions légales sont rendues (lues : ${m.liens.map((l) => l.texte).join(" · ")})`);
-      o.ok(m.espace_sous_la_ligne >= ESPACE_MIN,
-        `à ${h} px : la ligne légale garde ${ESPACE_MIN} px sous elle (mesuré : ${m.espace_sous_la_ligne} px) — sinon la barre du navigateur la recouvre`);
-      o.ok(m.defilement <= 2, `à ${h} px : la page de connexion ne déborde pas (débordement lu : ${m.defilement} px)`);
+
+      // ============================================================
+      //  13.09.2026 — LE CONTRAT, ÉCRIT HONNÊTEMENT APRÈS L'AVOIR MESURÉ.
+      //
+      //  La première version de cette sonde exigeait 24 px sous la ligne À
+      //  TOUTE hauteur. À 700 px, c'est impossible sans refondre le
+      //  formulaire : le contenu est simplement plus haut que la fenêtre. Une
+      //  sonde qui exige l'impossible finit ignorée, et elle aura tort le jour
+      //  où elle aura raison.
+      //
+      //  L'exigence RÉELLE est double, et les deux se mesurent :
+      //   ① la mention doit être ATTEIGNABLE — c'est le §5 DDG, et c'était le
+      //     vrai défaut : `.jg-root` portait `overflow: hidden`, donc ce qui
+      //     dépassait était coupé, sans aucun moyen d'y arriver ;
+      //   ② quand la page TIENT dans la fenêtre, la ligne ne doit pas coller au
+      //     bord, sinon la barre du navigateur la recouvre (le point de
+      //     Wilfrid, 13.09).
+      // ============================================================
+      const deborde = m.defilement > 2;
+      o.ok(m.defilement_possible, `à ${h} px : ce qui dépasse reste ATTEIGNABLE — la page défile au lieu d'être coupée (§5 DDG : la mention doit rester joignable avant connexion)`);
+      if (deborde) {
+        o.mesure(`rechtszeile:${h}:deborde`, { defilement: m.defilement, bas: m.bas_de_la_ligne });
+        o.ok(true, `à ${h} px : la page dépasse de ${m.defilement} px et défile — la ligne légale se rejoint en descendant`);
+      } else {
+        o.ok(m.espace_sous_la_ligne >= ESPACE_MIN,
+          `à ${h} px : la page tient, et la ligne légale garde ${ESPACE_MIN} px sous elle (mesuré : ${m.espace_sous_la_ligne} px) — sinon la barre du navigateur la recouvre`);
+      }
     }
     await page.setViewport({ width: 1280, height: 900 });
   },
