@@ -12,7 +12,10 @@
 
 export const HAUS = {
   firma: "Josan GmbH, Josan-Bahnbetrieb",
-  unterweiser: "Geschäftsführung",
+  // 11.09.2026, Wilfrid : l'Unterweisung est menee par l'Administrator,
+  // pas par la Geschaftsfuhrung. Ce champ nourrit la derniere page des
+  // quinze documents, ligne « Unterweisung durchgefuhrt von ».
+  unterweiser: "Administrator",
 };
 
 // Delais de la MAISON, pas de l'application. L'app relance, elle ne bloque
@@ -43,7 +46,11 @@ export function GEMEINSAM(P, F, H) {
       ["**Für wen**", P.gilt],
       ["**Ab wann**", "ab dem Tag der Unterschrift, für jede Arbeit, die danach in der App entsteht."],
       ["**Wie oft**", "einmal im Jahr, und zusätzlich, wenn sich die App wesentlich ändert."],
-      ["**Nachweis**", "die Unterschriftenliste am Ende dieses Hefts, dazu die Bestätigung „gelesen & verstanden“ am Schwarzen Brett der App."],
+      // Une Fern-Unterweisung ne se signe pas : la preuve est la liste des
+      // participants, plus la confirmation dans l'app.
+      ["**Nachweis**", P.fernUnterweisung
+        ? "die Teilnehmerliste am Ende dieses Hefts, dazu die Bestätigung „gelesen & verstanden“ am Schwarzen Brett der App."
+        : "die Unterschriftenliste am Ende dieses Hefts, dazu die Bestätigung „gelesen & verstanden“ am Schwarzen Brett der App."],
       ["**Was sie nicht ersetzt**", "den Arbeitsvertrag, die Sicherheitsunterweisung der Baustelle und die Regeln des Auftraggebers."],
       ["**Zugehöriges Handbuch**", "das ausführliche Handbuch deines Profils erklärt jeden Bildschirm. Dieses Heft nennt nur die Pflichten."],
     ]) +

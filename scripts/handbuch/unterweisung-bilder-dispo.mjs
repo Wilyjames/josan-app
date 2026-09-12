@@ -46,6 +46,12 @@ const CAMPAGNE = [
   ["lohn", [["lohnauto", "Lohn (automatisch)"], ["lohnmonat", "Lohn-Monat"], ["loehne", "Stundenlöhne"]]],
   ["statistiker", [["rentab", "Rentabilität je Baustelle"], ["defizit", "Defizit-Analyse"], ["statzuord", "Kosten-Zuordnung"]]],
   ["projektmanager", [["projekte", "Projekte & Nachträge"]]],
+  // 11.09.2026 : Unterkunft et Fahrgemeinschaft sont des PROFILS a part
+  // entiere (decision du 08.08), pas seulement des modules. Les avoir pris
+  // pour des sujets transversaux, comme dans la collection des notices,
+  // avait laisse deux comptes sans consigne ecrite.
+  ["unterkunft", [["unterkunft", "Unterkunft"], ["abwesenheiten", "Abwesenheiten"]]],
+  ["fahrgemeinschaft", [["fahrgemeinschaft", "Fahrgemeinschaft"], ["fzzuord", "Auto ↔ Mitarbeiter"]]],
 ];
 
 const SHOT_CSS = `
@@ -59,6 +65,9 @@ body.shot .bday-banner{display:none!important}
 ${MASK_CSS}
 `;
 
+// La machine porte la campagne V10 (des dizaines de Chrome) : une
+// navigation peut demander plusieurs minutes. Le delai est donc reglable.
+const TO = +process.env.JOSAN_TIMEOUT || 180000;
 const H_HERO = 1000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const faits = [];
@@ -116,11 +125,11 @@ async function main() {
   page.on("filechooser", (fc) => fc.cancel().catch(() => {}));
 
   console.log("-> " + BASE + " (mode demo, aucune ecriture vers la base)");
-  await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: TO });
   await page.evaluate(() => sessionStorage.setItem("josan_demo", "1"));
-  await page.goto(BASE + "/?dev=dispo", { waitUntil: "domcontentloaded", timeout: 60000 });
-  await page.waitForSelector(".side-nav", { timeout: 40000 });
-  await page.waitForSelector(".drp-btn", { timeout: 40000 });
+  await page.goto(BASE + "/?dev=dispo", { waitUntil: "domcontentloaded", timeout: TO });
+  await page.waitForSelector(".side-nav", { timeout: TO });
+  await page.waitForSelector(".drp-btn", { timeout: TO });
   await sleep(2500);
 
   for (const [role, vues] of CAMPAGNE) {

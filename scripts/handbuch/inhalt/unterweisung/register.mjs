@@ -16,9 +16,13 @@ import U_VERWALTUNG from "./u-verwaltung.mjs";
 import U_LOHN from "./u-lohn.mjs";
 import U_STATISTIKER from "./u-statistiker.mjs";
 import U_PROJEKTMANAGER from "./u-projektmanager.mjs";
+// 11.09.2026 : deux profils a part entiere oublies au premier jet, parce que
+// la collection des notices les traite en modules transversaux.
+import U_UNTERKUNFT from "./u-unterkunft.mjs";
+import U_FAHRGEMEINSCHAFT from "./u-fahrgemeinschaft.mjs";
 
 export const PROFILE_UNTERWEISUNG = [
   U_MITARBEITER, U_SAKRA, U_EINSATZLEITER, U_TEAMLEITER, U_CHEFIN, U_MASTER,
   U_KRAFTSTOFF, U_FUHRPARK, U_MATERIAL, U_LNB, U_VERWALTUNG, U_LOHN,
-  U_STATISTIKER, U_PROJEKTMANAGER,
+  U_STATISTIKER, U_PROJEKTMANAGER, U_UNTERKUNFT, U_FAHRGEMEINSCHAFT,
 ];

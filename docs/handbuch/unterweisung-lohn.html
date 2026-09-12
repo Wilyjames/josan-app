@@ -62,6 +62,17 @@
 .uw-linie + .uw-linie{margin-top:4px}
 .uw-nachweis table{width:100%}
 .uw-nachweis td{height:34px}
+.uw-teil-kopf{display:flex;justify-content:space-between;align-items:baseline;
+  margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+.uw-teil-kopf span{font-size:13px;color:var(--muted)}
+.uw-teil{list-style:none;margin:0 0 16px;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0}
+.uw-teil li{display:flex;align-items:center;gap:10px;padding:6px 8px;
+  border-bottom:1px solid var(--line);break-inside:avoid;font-size:14.5px}
+.uw-teil .nr{font-family:var(--jf-mono);font-size:12px;color:var(--muted);min-width:22px}
+.uw-teil .nm{flex:1}
+.uw-teil .hak{color:#3E7A4C;font-weight:800}
+@media (min-width:700px){.uw-teil{grid-template-columns:1fr 1fr;column-gap:18px}}
 .uw-kopf{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:0 0 14px;
   border-bottom:2px solid var(--acc)}
 .uw-kopf img{height:46px;width:auto}
@@ -73,6 +84,8 @@
    limite elle chasse le pied de couverture sur une deuxieme page. */
 .cover-shot img{max-height:430px;width:auto;margin:0 auto;display:block}
 @media print{
+  .uw-teil{grid-template-columns:1fr 1fr;column-gap:16px}
+  .uw-teil li{font-size:10pt;padding:4px 6px}
   .cover-shot img{max-height:105mm}
   .uw-tel img{max-height:118mm;width:auto;max-width:100%}
   .uw-tel figure{padding:6px}
@@ -159,7 +172,7 @@
       <th style="width:28%">Unterschrift</th><th>Sprache der Erklärung</th></tr></thead>
     <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table></div>
   <div class="tw"><table><thead><tr><th>Unterweisung durchgeführt von</th><th>Funktion</th><th>Ort und Datum</th><th>Unterschrift</th></tr></thead>
-<tbody><tr><td>Geschäftsführung</td><td></td><td></td><td></td></tr></tbody></table></div>
+<tbody><tr><td>Administrator</td><td></td><td></td><td></td></tr></tbody></table></div>
 </div>
 </section>
 <footer class="pied">

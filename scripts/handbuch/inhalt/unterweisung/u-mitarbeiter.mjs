@@ -5,6 +5,8 @@
 //  qui aiguille vers la Klarung, difference de Tankbeleg reportee sur la
 //  demande suivante, Ubertrag d'Urlaub qui meurt le 30.03.
 // ============================================================
+import { FERN_DATUM, FERN_TEILNEHMER } from "./teilnehmer.mjs";
+
 export default {
   rolle: "mitarbeiter",
   titel: "Mitarbeiter",
@@ -17,6 +19,19 @@ export default {
   sous: "Was du in der App melden musst, bis wann, und was passiert, wenn eine Meldung ausbleibt.",
   coverBild: "uw__plan",
   coverLegende: "Der Startbildschirm auf deinem Telefon: Reiter Plan.",
+
+  // ------------------------------------------------------------
+  //  11.09.2026 — LA PREUVE N'EST PAS UNE SIGNATURE, C'EST UNE LISTE.
+  //  Wilfrid : « ils ont eu une Fern-Unterweisung, ici les Mitarbeiter ne
+  //  peuvent pas signer, il y a juste une Bestätigung comme quoi ils ont
+  //  suivi la Fern-Unterweisung. » La derniere page de CE document ne porte
+  //  donc pas douze lignes vides, mais les quarante-quatre noms de ceux qui
+  //  y ont participe, et une attestation datee signee par l'Unterweiser.
+  //  La liste est celle qu'il a dictee, orthographe comprise.
+  // ------------------------------------------------------------
+  fernUnterweisung: true,
+  unterweisungDatum: FERN_DATUM,
+  teilnehmer: FERN_TEILNEHMER,
 
   daten: [
     ["Material, das du in der Hand hast", "Bestand, Rückgabe, Ersatz."],

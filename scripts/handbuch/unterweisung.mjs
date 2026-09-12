@@ -1,11 +1,11 @@
 // ============================================================
 //  Unterweisungen Josan Cockpit — construction.
-//    node scripts/handbuch/unterweisung.mjs            (les quatorze)
+//    node scripts/handbuch/unterweisung.mjs            (les seize)
 //    node scripts/handbuch/unterweisung.mjs mitarbeiter (un seul)
 //
-//  Une Unterweisung par profil, en allemand. Sortie :
+//  Une Unterweisung par profil (seize), en allemand. Sortie :
 //    docs/handbuch/unterweisung-<profil>.html
-//    docs/handbuch/unterweisungen.html  (le sommaire des quatorze)
+//    docs/handbuch/unterweisungen.html  (le sommaire des seize)
 //
 //  POURQUOI UN BATIMENT A PART, ET PAS UNE NOTICE DE PLUS. La notice
 //  explique tout ce que l'application sait faire ; l'Unterweisung dit ce
@@ -16,7 +16,7 @@
 //
 //  La structure est IMPOSEE par ce fichier, jamais par la discipline de
 //  celui qui redige : chaque profil fournit des donnees, le rendu est le
-//  meme pour les quatorze. C'est ce qui garantit qu'aucun document n'oublie
+//  meme pour les seize. C'est ce qui garantit qu'aucun document n'oublie
 //  ses delais ni son Nachweis.
 // ============================================================
 import { writeFileSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
@@ -86,6 +86,17 @@ const STIL = `<style>
 .uw-linie + .uw-linie{margin-top:4px}
 .uw-nachweis table{width:100%}
 .uw-nachweis td{height:34px}
+.uw-teil-kopf{display:flex;justify-content:space-between;align-items:baseline;
+  margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+.uw-teil-kopf span{font-size:13px;color:var(--muted)}
+.uw-teil{list-style:none;margin:0 0 16px;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0}
+.uw-teil li{display:flex;align-items:center;gap:10px;padding:6px 8px;
+  border-bottom:1px solid var(--line);break-inside:avoid;font-size:14.5px}
+.uw-teil .nr{font-family:var(--jf-mono);font-size:12px;color:var(--muted);min-width:22px}
+.uw-teil .nm{flex:1}
+.uw-teil .hak{color:#3E7A4C;font-weight:800}
+@media (min-width:700px){.uw-teil{grid-template-columns:1fr 1fr;column-gap:18px}}
 .uw-kopf{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:0 0 14px;
   border-bottom:2px solid var(--acc)}
 .uw-kopf img{height:46px;width:auto}
@@ -97,6 +108,8 @@ const STIL = `<style>
    limite elle chasse le pied de couverture sur une deuxieme page. */
 .cover-shot img{max-height:430px;width:auto;margin:0 auto;display:block}
 @media print{
+  .uw-teil{grid-template-columns:1fr 1fr;column-gap:16px}
+  .uw-teil li{font-size:10pt;padding:4px 6px}
   .cover-shot img{max-height:105mm}
   .uw-tel img{max-height:118mm;width:auto;max-width:100%}
   .uw-tel figure{padding:6px}
@@ -133,6 +146,23 @@ const nachweisBogen = (zeilen = 12) => {
     <thead><tr><th style="width:34%">Name in Druckbuchstaben</th><th style="width:16%">Datum</th>
       <th style="width:28%">Unterschrift</th><th>Sprache der Erklärung</th></tr></thead>
     <tbody>${rangs}</tbody></table></div>
+  ${tableau(["Unterweisung durchgeführt von", "Funktion", "Ort und Datum", "Unterschrift"],
+    [[HAUS.unterweiser, "", "", ""]])}
+</div>`;
+};
+
+/** Preuve d'une Fern-Unterweisung : la liste de ceux qui l'ont suivie.
+ *  Personne ne signe ici. Ce qui fait foi, c'est le nom, la date, et
+ *  l'attestation de celui qui a mene la seance. */
+const fernBogen = (P) => {
+  const N = P.teilnehmer.length;
+  const zeilen = P.teilnehmer.map((nom, i) =>
+    `<li><span class="nr">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(nom)}</span><span class="hak">✓</span></li>`).join("");
+  return `<div class="uw-nachweis">
+  ${p(`Diese Unterweisung wurde am **${esc(P.unterweisungDatum)}** als **Fern-Unterweisung** durchgeführt. Die Teilnehmer haben ihre Teilnahme bestätigt; eine handschriftliche Unterschrift wird dabei nicht erhoben. Die nachstehende Liste ist der Nachweis der Teilnahme.`)}
+  <div class="uw-teil-kopf"><b>Teilnehmerliste</b><span>${N} Teilnehmer · Stand ${esc(P.unterweisungDatum)}</span></div>
+  <ol class="uw-teil">${zeilen}</ol>
+  ${ok("Bestätigung", p(`Hiermit wird bestätigt, dass die vorstehend genannten **${N}** Mitarbeiter am **${esc(P.unterweisungDatum)}** an der Fern-Unterweisung zu Josan Cockpit teilgenommen und deren Inhalt zur Kenntnis genommen haben.`))}
   ${tableau(["Unterweisung durchgeführt von", "Funktion", "Ort und Datum", "Unterschrift"],
     [[HAUS.unterweiser, "", "", ""]])}
 </div>`;
@@ -184,9 +214,13 @@ function unterweisung(P) {
   ajouter("Verständnisfragen", "bitte vor der Unterschrift beantworten",
     p("Zehn kurze Fragen. Sie werden nicht benotet, sie zeigen nur, ob etwas unklar geblieben ist. Wer eine Frage nicht beantworten kann, fragt nach, dafür ist die Unterweisung da.") +
     frageBogen(P.fragen));
-  ajouter("Unterweisungsnachweis", "Kenntnisnahme und Unterschrift",
-    p("Mit meiner Unterschrift bestätige ich, dass ich diese Unterweisung erhalten habe, dass sie mir in einer Sprache erklärt wurde, die ich verstehe, dass ich Gelegenheit hatte, Fragen zu stellen, und dass ich die genannten Pflichten und Fristen einhalte.") +
-    nachweisBogen(P.zeilen || 12));
+  if (P.fernUnterweisung && P.teilnehmer && P.teilnehmer.length) {
+    ajouter("Unterweisungsnachweis", "Fern-Unterweisung, Teilnehmer und Bestätigung", fernBogen(P));
+  } else {
+    ajouter("Unterweisungsnachweis", "Kenntnisnahme und Unterschrift",
+      p("Mit meiner Unterschrift bestätige ich, dass ich diese Unterweisung erhalten habe, dass sie mir in einer Sprache erklärt wurde, die ich verstehe, dass ich Gelegenheit hatte, Fragen zu stellen, und dass ich die genannten Pflichten und Fristen einhalte.") +
+      nachweisBogen(P.zeilen || 12));
+  }
 
   return page({
     titre: "Unterweisung " + P.titel + " · Josan Cockpit",
@@ -218,14 +252,14 @@ function portail(liste) {
   </div>`).join("");
   return page({
     titre: "Unterweisungen · Josan Cockpit",
-    description: "Vierzehn Unterweisungen, eine je Profil, mit Fristen, Verständnisfragen und Unterschriftenliste.",
+    description: "Sechzehn Unterweisungen, eine je Profil, mit Fristen, Verständnisfragen und Unterschriftenliste.",
     cover: cover({
       kicker: "Unterweisungen",
       h1: `Unterweisungen <em>je Profil</em>`,
       claim: "Josan Cockpit",
-      sous: "Vierzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis.",
+      sous: "Sechzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis.",
       bild: "uw__login",
-      legende: "Ein Zugang, vierzehn Verantwortungen.",
+      legende: "Ein Zugang, sechzehn Verantwortungen.",
     }),
     corps: STIL + [
       sec(1, "Wozu diese Hefte", "und wie sie sich von den Handbüchern unterscheiden",
@@ -242,7 +276,7 @@ function portail(liste) {
           ["**Verständnisfragen**", "zehn Fragen vor der Unterschrift."],
           ["**Unterweisungsnachweis**", "die Unterschriftenliste."],
         ])),
-      sec(2, "Die vierzehn Hefte", "ein Heft je Profil", `<div class="portail">${cartes}</div>`),
+      sec(2, "Die sechzehn Hefte", "ein Heft je Profil", `<div class="portail">${cartes}</div>`),
     ].join("\n"),
     pied: "Unterweisungen",
     actif: "unterweisungen",

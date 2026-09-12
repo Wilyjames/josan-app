@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F4">
-<meta name="description" content="Vierzehn Unterweisungen, eine je Profil, mit Fristen, Verständnisfragen und Unterschriftenliste.">
+<meta name="description" content="Sechzehn Unterweisungen, eine je Profil, mit Fristen, Verständnisfragen und Unterschriftenliste.">
 <title>Unterweisungen · Josan Cockpit</title>
 <link rel="icon" href="bilder/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,14 +27,14 @@
   <h1>Unterweisungen <em>je Profil</em></h1>
   <div class="cover-rule"></div>
   <p class="claim">Josan Cockpit</p>
-  <p class="sous">Vierzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis.</p>
+  <p class="sous">Sechzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis.</p>
   <div class="cover-meta">
     <div><span>Unterweisung</span><b>Version 1.0</b></div>
     <div><span>Anwendung</span><b>Version 2.0</b></div>
     <div><span>Stand</span><b>10. September 2026</b></div>
     <div><span>Referenz</span><b>v2-socle · 4a65a72a</b></div>
   </div>
-  <figure class="cover-shot"><img src="bilder/uw__login.webp" alt="Vierzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis."><figcaption>Ein Zugang, vierzehn Verantwortungen.</figcaption></figure>
+  <figure class="cover-shot"><img src="bilder/uw__login.webp" alt="Sechzehn Hefte. Jedes nennt die Pflichten eines Profils, seine Fristen und seinen Nachweis."><figcaption>Ein Zugang, sechzehn Verantwortungen.</figcaption></figure>
 </div></header>
 <main class="page">
 <style>
@@ -62,6 +62,17 @@
 .uw-linie + .uw-linie{margin-top:4px}
 .uw-nachweis table{width:100%}
 .uw-nachweis td{height:34px}
+.uw-teil-kopf{display:flex;justify-content:space-between;align-items:baseline;
+  margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+.uw-teil-kopf span{font-size:13px;color:var(--muted)}
+.uw-teil{list-style:none;margin:0 0 16px;padding:0;
+  display:grid;grid-template-columns:1fr;gap:0}
+.uw-teil li{display:flex;align-items:center;gap:10px;padding:6px 8px;
+  border-bottom:1px solid var(--line);break-inside:avoid;font-size:14.5px}
+.uw-teil .nr{font-family:var(--jf-mono);font-size:12px;color:var(--muted);min-width:22px}
+.uw-teil .nm{flex:1}
+.uw-teil .hak{color:#3E7A4C;font-weight:800}
+@media (min-width:700px){.uw-teil{grid-template-columns:1fr 1fr;column-gap:18px}}
 .uw-kopf{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:0 0 14px;
   border-bottom:2px solid var(--acc)}
 .uw-kopf img{height:46px;width:auto}
@@ -73,6 +84,8 @@
    limite elle chasse le pied de couverture sur une deuxieme page. */
 .cover-shot img{max-height:430px;width:auto;margin:0 auto;display:block}
 @media print{
+  .uw-teil{grid-template-columns:1fr 1fr;column-gap:16px}
+  .uw-teil li{font-size:10pt;padding:4px 6px}
   .cover-shot img{max-height:105mm}
   .uw-tel img{max-height:118mm;width:auto;max-width:100%}
   .uw-tel figure{padding:6px}
@@ -86,7 +99,7 @@
 <tbody><tr><td><b>Zweck und Geltungsbereich</b></td><td>für wen das Heft gilt, ab wann, wie oft es wiederholt wird.</td></tr><tr><td><b>Zugang und Gerät</b></td><td>Anmeldung, Passwort, Verlust des Geräts.</td></tr><tr><td><b>Daten</b></td><td>was die App speichert, was damit nicht getan werden darf.</td></tr><tr><td><b>Pflichten des Profils</b></td><td>die Handgriffe, die dieses Profil schuldet, mit Bildschirmen und Fristen.</td></tr><tr><td><b>Grenzen</b></td><td>was einem anderen Profil gehört.</td></tr><tr><td><b>Meldewege</b></td><td>wohin ein Anliegen geht, und wann telefoniert wird.</td></tr><tr><td><b>Verantwortung</b></td><td>die Zuverlässigkeit, offen erklärt, mit dem Barem des Betriebs.</td></tr><tr><td><b>Fristen</b></td><td>eine Seite, zum Aufhängen.</td></tr><tr><td><b>Verständnisfragen</b></td><td>zehn Fragen vor der Unterschrift.</td></tr><tr><td><b>Unterweisungsnachweis</b></td><td>die Unterschriftenliste.</td></tr></tbody></table></div>
 </section>
 <section class="sec">
-  <div class="sec-h"><span class="n">02</span><h2>Die vierzehn Hefte</h2><span class="sub">ein Heft je Profil</span></div>
+  <div class="sec-h"><span class="n">02</span><h2>Die sechzehn Hefte</h2><span class="sub">ein Heft je Profil</span></div>
   <div class="portail"><div class="tuile-g" style="--acc:#3C6598">
     <span class="ic">👷</span>
     <a href="unterweisung-mitarbeiter.html" class="titre"><b>Mitarbeiter</b></a>
@@ -157,6 +170,16 @@
     <a href="unterweisung-projektmanager.html" class="titre"><b>Projektmanager</b></a>
     <p>Der Projektmanager führt die Aufträge und ihre Nachträge. Eine zusätzliche Leistung, die nur mündlich vereinbart wurde, wird nicht bezahlt. Dieses Heft nennt die Pflichten, die daran hängen.</p>
     <span class="liens"><a href="unterweisung-projektmanager.html">Unterweisung</a><a href="pdf/unterweisung-projektmanager.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#7A6A2E">
+    <span class="ic">🏠</span>
+    <a href="unterweisung-unterkunft.html" class="titre"><b>Unterkunft</b></a>
+    <p>Die Unterkunft sorgt dafür, dass jeder, der weit von zu Hause arbeitet, ein Bett hat, und dafür, dass der Betrieb kein Haus bezahlt, in dem niemand schläft. Beides hängt an denselben Eintragungen.</p>
+    <span class="liens"><a href="unterweisung-unterkunft.html">Unterweisung</a><a href="pdf/unterweisung-unterkunft.pdf">PDF</a></span>
+  </div><div class="tuile-g" style="--acc:#5A4A8C">
+    <span class="ic">🚗</span>
+    <a href="unterweisung-fahrgemeinschaft.html" class="titre"><b>Fahrgemeinschaft</b></a>
+    <p>Die Fahrgemeinschaft fasst Fahrten zur selben Baustelle zusammen: weniger Autos, weniger Kraftstoff. Sie tut das mit Vorschlägen, niemals mit Anordnungen, und sie arbeitet mit Startpunkten, die zum Privatleben von Menschen gehören.</p>
+    <span class="liens"><a href="unterweisung-fahrgemeinschaft.html">Unterweisung</a><a href="pdf/unterweisung-fahrgemeinschaft.pdf">PDF</a></span>
   </div></div>
 </section>
 <footer class="pied">

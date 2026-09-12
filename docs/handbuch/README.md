@@ -126,14 +126,14 @@ reconstructibles en une commande, `docs/handbuch/pdf/` peut être ajouté à
 
 ## Unterweisungen (allemand, une par profil)
 
-Quatorze consignes qui se signent, à côté des seize notices. Point d'entrée :
+Seize consignes qui se signent, à côté des seize notices. Point d'entrée :
 **`unterweisungen.html`**. Une notice explique ce que l'application sait faire ;
 une Unterweisung dit ce qu'un homme doit faire, dans quel délai, et ce qu'un
 manquement coûte. Elle se date, elle se signe, elle se répète une fois par an.
 
 | | |
 |---|---|
-| `unterweisungen.html` | sommaire des quatorze |
+| `unterweisungen.html` | sommaire des seize |
 | `unterweisung-<profil>.html` | la consigne d'un profil, treize à quatorze sections |
 | `bilder/uw__*.webp` | captures téléphone du Mitarbeiter (430 x 900, densité 2,5) |
 | `bilder/uwd__<profil>__<vue>.webp` | captures allemandes des écrans de la Disposition |
