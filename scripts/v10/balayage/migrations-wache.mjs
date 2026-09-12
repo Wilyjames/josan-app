@@ -151,15 +151,88 @@ export function vergleicheListen(depot, basis) {
 //  dernières sont un manque ; la première est une dette de registre, qui se
 //  dit sans faire peur.
 // ============================================================
+//  12.09.2026 (suite). QUATRE MIGRATIONS REELLES RENDAIENT UNBEKANNT :
+//  20260912250000, 310000, 340000, 350000. Lues une par une :
+//   · 350000 pose SEPT `create policy` (le verrou des clotures de paie,
+//     « le verrou suit la matiere qu'il ferme »). Aucune des trois formes
+//     d'avant ne les voit.
+//   · 250000 ferme cinq tables par une BOUCLE PL/pgSQL : `foreach t in
+//     array array['agg_kosten_baustelle', ...] loop ... execute format(
+//     'alter table public.%I enable row level security', t) ... end loop`.
+//     Le nom de table y est un espace reserve (%I), jamais une chaine en
+//     clair : le regex RLS de la ligne `rls` ci-dessous ne matche qu'un nom
+//     litteral, donc ne voit RIEN ici alors que la migration ferme reellement
+//     cinq tables. On lit la liste litterale de la boucle, et seulement si
+//     son corps parle bien de RLS. Sinon une boucle sur un tout autre sujet
+//     se ferait lire comme de la RLS.
+//   · 310000 et 340000 ne posent ni fonction, ni table, ni RLS, ni policy,
+//     ni index, ni colonne, ni trigger, ni type : ce sont des UPDATE/INSERT
+//     de lignes dans le catalogue `tabellen_klassen` (classement pour la
+//     sortie d'usine), pas une migration de schema. Rester UNBEKANNT pour
+//     elles est la mesure JUSTE, pas un manque de cette fonction : un
+//     contenu de ligne n'est pas un objet du catalogue systeme, et
+//     l'inventer ici serait affirmer une mesure jamais faite.
+//  Le catalogue demande en plus, au minimum : create policy, create index
+//  (ou unique index), alter table ... add column, create trigger, create
+//  type. Cinq formes que ce depot utilise ailleurs, et qu'aucune des trois
+//  premieres ne couvre.
+// ============================================================
 /** Ce qu'un fichier de migration POSE, lu dans son texte. */
+/** Une chaine passee a `execute` est remplie a l execution : ce qu elle cree
+ *  ne se lit pas dans le texte, et l exiger produit des manques fantomes. */
+const EXECUTE_DYNAMIQUE = /\bexecute\s+(?:format\s*\()?\s*'(?:[^']|'')*'/gi;
+
 export function wirkungenAusSql(text) {
-  const t = String(text || "").replace(new RegExp("--[^\n]*", "g"), " ");
+  const brut = String(text || "").replace(new RegExp("--[^\n]*", "g"), " ");
+  // ============================================================
+  //  12.09.2026 — MA GARDE CRIAIT AU LOUP SUR ONZE MIGRATIONS SAINES.
+  //
+  //  Elle rendait « PARTIELLEMENT posee » pour onze fichiers dont le schema
+  //  etait complet, sur trois motifs, tous des erreurs de LECTURE :
+  //
+  //  ① `alter table x add constraint y ...` etait lu comme l ajout d une
+  //     COLONNE nommee « constraint ». D ou « manque : colonne
+  //     nachrichten.constraint », un objet qui n a jamais existe.
+  //
+  //  ② Un objet cree DANS une chaine `execute ...` n est pas lisible
+  //     statiquement : le nom de la table y est un %I rempli a l execution,
+  //     et la garde relevait « trigger .trg_90_updated_at », sans table.
+  //
+  //  ③ Et une alternative « if ... then create index A else create index B »
+  //     ne pose JAMAIS les deux : en exiger les deux, c est exiger
+  //     l impossible. Les deux vivent dans un `execute`, donc la meme regle
+  //     les couvre.
+  //
+  //  Un faux rouge coute aussi cher qu un faux vert : il apprend a ne plus
+  //  croire une garde qui aura raison le lendemain.
+  // ============================================================
+  const t = brut.replace(EXECUTE_DYNAMIQUE, " execute <dynamique> ");
   const uniq = (l) => [...new Set(l.filter(Boolean))];
-  const prendre = (re, i = 1) => [...t.matchAll(re)].map((m) => (m[i] || "").replace(/^public\./i, "").replace(/"/g, "").toLowerCase());
+  const nettoyer = (s) => String(s || "").replace(/^public\./i, "").replace(/"/g, "").toLowerCase();
+  const prendre = (re, i = 1) => [...t.matchAll(re)].map((m) => nettoyer(m[i]));
+  // Deux noms a la fois (table + objet qui lui appartient), joints par un
+  // point : une policy ou une colonne ne se juge que rattachee a sa table,
+  // sinon deux tables qui partagent un nom de colonne se confondraient.
+  const paire = (re, iTab, iNom) => [...t.matchAll(re)].map((m) => `${nettoyer(m[iTab])}.${nettoyer(m[iNom])}`);
+
+  const rlsBoucle = [];
+  for (const b of t.matchAll(/foreach\s+\w+\s+in\s+array\s+array\s*\[([^\]]+)\][\s\S]*?loop([\s\S]*?)end\s+loop/gi)) {
+    if (/enable\s+row\s+level\s+security/i.test(b[2])) {
+      for (const m of b[1].matchAll(/'([^']+)'/g)) rlsBoucle.push(nettoyer(m[1]));
+    }
+  }
+
   return {
     funktionen: uniq(prendre(/create\s+(?:or\s+replace\s+)?function\s+([\w."]+)\s*\(/gi)),
     tabellen: uniq(prendre(/create\s+table\s+(?:if\s+not\s+exists\s+)?([\w."]+)/gi)),
-    rls: uniq(prendre(/alter\s+table\s+([\w."]+)\s+enable\s+row\s+level\s+security/gi)),
+    rls: uniq([...prendre(/alter\s+table\s+([\w."]+)\s+enable\s+row\s+level\s+security/gi), ...rlsBoucle]),
+    policies: uniq(paire(/create\s+policy\s+([\w."]+)\s+on\s+([\w."]+)/gi, 2, 1)),
+    indexe: uniq(prendre(/create\s+(?:unique\s+)?index\s+(?:concurrently\s+)?(?:if\s+not\s+exists\s+)?([\w."]+)\s+on\s+/gi)),
+    // `add constraint|primary key|foreign key|unique|check|exclude` n ajoute pas
+    // une colonne : ces mots ne sont pas des noms, ce sont des genres d objet.
+    spalten: uniq(paire(/alter\s+table\s+(?:if\s+exists\s+)?([\w."]+)\s+add\s+(?:column\s+)?(?:if\s+not\s+exists\s+)?(?!constraint\b|primary\b|foreign\b|unique\b|check\b|exclude\b)([\w."]+)\s+/gi, 1, 2)),
+    trigger: uniq(paire(/create\s+(?:or\s+replace\s+)?(?:constraint\s+)?trigger\s+([\w."]+)\s+[\s\S]*?\bon\s+([\w."]+)/gi, 2, 1)),
+    typen: uniq(prendre(/create\s+type\s+([\w."]+)/gi)),
   };
 }
 
@@ -169,7 +242,18 @@ export function wirkungStand(wirkungen, base) {
   for (const f of wirkungen.funktionen) attendus.push({ art: "fonction", nom: f, da: base.funktionen.has(f) });
   for (const tb of wirkungen.tabellen) attendus.push({ art: "table", nom: tb, da: base.tabellen.has(tb) });
   for (const tb of wirkungen.rls) attendus.push({ art: "rls", nom: tb, da: base.rlsAn.has(tb) });
-  if (!attendus.length) return { stand: "UNBEKANNT", attendus, grund: "le fichier ne pose ni fonction, ni table, ni RLS : son effet ne se lit pas ainsi" };
+  // 12.09.2026. CINQ FORMES DE PLUS (voir wirkungenAusSql pour le besoin
+  // reel constate sur 20260912250000 et 350000). `wirkungen.xxx || []` et
+  // `base.xxx || new Set()` gardent le comportement d'avant pour un appelant
+  // qui ne les fournit pas (les huit controles deja ecrits du banc
+  // v10.das-register-ist-kein-beweis.test.js, entre autres) : une garde ne
+  // doit jamais devenir muette parce qu'une information lui manque.
+  for (const p of wirkungen.policies || []) attendus.push({ art: "policy", nom: p, da: (base.policies || new Set()).has(p) });
+  for (const i of wirkungen.indexe || []) attendus.push({ art: "index", nom: i, da: (base.indexe || new Set()).has(i) });
+  for (const c of wirkungen.spalten || []) attendus.push({ art: "colonne", nom: c, da: (base.spalten || new Set()).has(c) });
+  for (const tr of wirkungen.trigger || []) attendus.push({ art: "trigger", nom: tr, da: (base.trigger || new Set()).has(tr) });
+  for (const ty of wirkungen.typen || []) attendus.push({ art: "type", nom: ty, da: (base.typen || new Set()).has(ty) });
+  if (!attendus.length) return { stand: "UNBEKANNT", attendus, grund: "le fichier ne pose ni fonction, ni table, ni RLS, ni policy, ni index, ni colonne, ni trigger, ni type : son effet ne se lit pas ainsi" };
   const da = attendus.filter((x) => x.da).length;
   if (da === attendus.length) return { stand: "AUSSERHALB_REGISTER", attendus, grund: `ses ${da} objet(s) sont en base : posée hors registre` };
   if (da === 0) return { stand: "NIE_GESETZT", attendus, grund: `aucun de ses ${attendus.length} objet(s) n'est en base` };
@@ -342,7 +426,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
 
-  let basisListe, grants, rls, policies, funktionen;
+  let basisListe, grants, rls, policies, funktionen, indexe, spalten, trigger, typen;
   try {
     basisListe = (await sql(jeton, ref, "select version from supabase_migrations.schema_migrations order by version"))
       .map((r) => String(r.version)).sort();
@@ -354,6 +438,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       "select tablename, policyname, cmd, roles::text as rollen, coalesce(qual,'') as qual, coalesce(with_check,'') as check_ from pg_policies where schemaname='public' order by 1,2");
     funktionen = await sql(jeton, ref,
       "select p.proname, r.rolname, has_function_privilege(r.rolname, p.oid, 'execute') as darf from pg_proc p join pg_namespace n on n.oid=p.pronamespace cross join pg_roles r where n.nspname='public' and r.rolname in ('anon','authenticated') order by 1,2");
+    // 12.09.2026. QUATRE REQUETES DE PLUS, pour que wirkungStand puisse
+    // juger les cinq formes ajoutees a wirkungenAusSql (create policy, create
+    // index, alter table add column, create trigger, create type). Lecture
+    // seule, meme catalogue systeme que les quatre requetes ci-dessus.
+    // Deliberement ABSENTES de `stoff`/`abdruck` plus bas : ces quatre
+    // requetes servent SEULEMENT a juger l'effet des migrations absentes du
+    // registre, pas a mesurer l'empreinte des droits qui detecte la derive.
+    // Les y ajouter aurait fait de toute creation d'index ou de colonne une
+    // fausse derive.
+    indexe = await sql(jeton, ref, "select indexname from pg_indexes where schemaname='public' order by 1");
+    spalten = await sql(jeton, ref,
+      "select table_name, column_name from information_schema.columns where table_schema='public' order by 1,2");
+    trigger = await sql(jeton, ref,
+      "select c.relname as tabelle, t.tgname as trigger from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and not t.tgisinternal order by 1,2");
+    typen = await sql(jeton, ref,
+      "select typname from pg_type t join pg_namespace n on n.oid=t.typnamespace where n.nspname='public' order by 1");
   } catch (e) {
     console.log(`GARDE MIGRATIONS: la base ne repond pas — ${e.message}`);
     process.exit(1);
@@ -367,6 +467,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     funktionen: new Set((funktionen || []).map((r) => String(r.proname).toLowerCase())),
     tabellen: new Set((rls || []).map((r) => String(r.relname).toLowerCase())),
     rlsAn: new Set((rls || []).filter((r) => r.relrowsecurity).map((r) => String(r.relname).toLowerCase())),
+    // Cinq jeux de plus, un par forme ajoutee a wirkungenAusSql. policy et
+    // colonne se composent "tabelle.objet" (le meme nom de colonne existe
+    // sur plusieurs tables ; une policy de meme nom aussi) ; index et type
+    // sont uniques dans tout le schema public, un seul nom suffit.
+    policies: new Set((policies || []).map((r) => `${String(r.tablename).toLowerCase()}.${String(r.policyname).toLowerCase()}`)),
+    indexe: new Set((indexe || []).map((r) => String(r.indexname).toLowerCase())),
+    spalten: new Set((spalten || []).map((r) => `${String(r.table_name).toLowerCase()}.${String(r.column_name).toLowerCase()}`)),
+    trigger: new Set((trigger || []).map((r) => `${String(r.tabelle).toLowerCase()}.${String(r.trigger).toLowerCase()}`)),
+    typen: new Set((typen || []).map((r) => String(r.typname).toLowerCase())),
   };
   const staende = {};
   for (const v of listen.fehltInBasis) {
@@ -390,6 +499,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const v = wacheVerdikt({ referenz, listen, abdruck, depotListe, staende });
 
+  // 12.09.2026 — « PARTIELLEMENT POSEE » NE SE CORRIGE PAS TANT QU'ON NE SAIT
+  //  PAS CE QUI MANQUE. La garde calculait deja l'objet manquant, un par un
+  //  (`wirkungStand` rend `attendus`, chacun avec son `da`), et n'imprimait que
+  //  le compte. On demandait donc a quelqu'un de reparer un etat qu'on refusait
+  //  de nommer — et cet etat-la est le plus dangereux des trois : un schema a
+  //  moitie pose se lit comme un schema pose. `--detail` le dit.
+  if (process.argv.includes("--detail")) {
+    for (const [num, st] of Object.entries(staende)) {
+      if (st.stand !== "TEILWEISE" || !st.attendus) continue;
+      const manque = st.attendus.filter((x) => !x.da);
+      console.log(`  ${num} — ${st.attendus.length - manque.length}/${st.attendus.length} en base, manque : ${manque.map((x) => `${x.art} ${x.nom}`).join(", ") || "(rien ?)"}`);
+    }
+  }
+
   // Les motifs nés APRÈS le verdict (nom de fichier hors convention, rapport
   // non écrit) rougissent le tour, mais ne doivent PAS transformer une
   // « évolution légitime » — dont le motif est bénin par construction — en
@@ -406,6 +529,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     migrationen_depot: depotListe.length, migrationen_basis: basisListe.length,
     dateien_missgestaltet: missgestaltet,
     abdruck, grants: grants.length, rls: rls.length, policies: policies.length,
+    indexe: indexe.length, spalten: spalten.length, trigger: trigger.length, typen: typen.length,
   };
   // 03.09.2026 — le rapport s'écrivait à nu : un docs/ absent ou en lecture
   // seule tuait la garde AVANT qu'elle ait dit son verdict, et le tour se
