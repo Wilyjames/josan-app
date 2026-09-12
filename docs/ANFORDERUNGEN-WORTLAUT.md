@@ -4854,3 +4854,33 @@ ouvertes, après ré-explication.)
    domaine par domaine, avec le drapeau, et chaque domaine se prouve à l'écran
    avant le suivant — un correctif non déployé n'existe pas, et une migration
    non vérifiée en base non plus.]
+
+« seme des conversation dans le stagin pour que tout puisse etre tester..apres avoir migrer on doit tester dans l app et sur la console..tu fait la migration dans le stagging apres on deplace dans la production..est ce possible? » (12.09.2026, Wilfrid, CEO)
+
+[→ (212) LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS
+   PORTER EN PRODUCTION. La question « est-ce possible ? » se répond oui, et
+   c'est déjà la manière dont la maison est bâtie : deux mondes séparés qui ne
+   se touchent jamais, le même build servant les deux, et une migration qui
+   s'applique à UNE base à la fois (l'outil prend `staging` ou `production` en
+   premier argument).
+   L'ORDRE DES QUATRE GESTES, et aucun ne se saute. ① SEMER des conversations
+   dans le staging, pour qu'il y ait quelque chose à éprouver : une
+   conversation qui n'existe qu'à un bout ne prouve rien, il faut donc semer
+   aussi ce qui la fait exister pour l'autre (index, participants, non-lus,
+   archivage). ② MIGRER LE STAGING, et vérifier PAR L'EFFET, jamais par le
+   registre : `supabase_migrations.schema_migrations` ne dit pas la vérité,
+   parce que l'outil de la maison exécute le SQL par la porte d'API sans s'y
+   inscrire — une migration posée y est invisible, et le registre la dirait
+   manquante. ③ ÉPROUVER DES DEUX CÔTÉS : dans l'app, sous un vrai profil, à
+   l'écran ; et sur la console, par une lecture SQL qui montre l'effet. Les
+   deux, parce qu'un banc n'est pas un navigateur et qu'un navigateur ne montre
+   pas les droits. ④ PORTER EN PRODUCTION, et refaire la même double épreuve
+   là-bas.
+   CE QUI ATTEND DÉJÀ CE CHEMIN : la migration 20260912070000, qui ferme deux
+   tables ouvertes en lecture et en écriture à tout compte connecté (les
+   propositions de note et les dépositions écrites des salariés). Elle est
+   posée et vérifiée par l'effet sur le staging ; elle manque en production,
+   mesuré le 12.09 : `relrowsecurity` faux sur les deux tables, et
+   `authenticated` y possède SELECT, INSERT, UPDATE, DELETE et TRUNCATE. Les
+   deux tables sont VIDES ce jour-là, donc rien n'a fuité — la porte est
+   ouverte, la pièce est vide.]
