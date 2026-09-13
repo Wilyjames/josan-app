@@ -1,4 +1,7 @@
-import I18N_AUTO from "./i18n.auto.js";
+// Le tableau des 7 051 chaînes traduites n'est PLUS importé ici : il est
+// demandé à l'exécution par `uebersetzungenLaden()`, plus bas, et seulement
+// pour une langue qui n'est pas l'allemand. Le pourquoi est écrit au-dessus
+// de `nachtraege()`, avec la mesure qui l'a décidé.
 
 // Traductions 6 langues (DE·FR·EN·TR·PL·RO) + traducteur tt() — extrait tel quel.
 // setActiveLang() change la langue globale ; LANG est lisible en direct (live binding ES).
@@ -2114,7 +2117,36 @@ Object.assign(I18N.ro, {
   "Zahlen-Cockpit":"Tablou cifre","Berichte":"Rapoarte","Koordination":"Coordonare","Alle Aufgaben":"Toate sarcinile","Ziele":"Obiective","Überwachung":"Monitorizare","Cockpit":"Tablou de bord","Monat & Statistik":"Lună & statistici","Kosten & Erlöse":"Costuri & venituri","Rentabilität je Baustelle":"Rentabilitate șantier","Kosten-Zuordnung":"Alocare costuri","Kostenmodell":"Model de cost","Defizit-Analyse":"Analiză deficit","Wochenplan":"Plan săptămânal","Wochen-Übersicht":"Privire săptămâni","Wochenbilanz":"Bilanț săptămânal","Baustellen-Postfach":"Căsuță șantiere","Kraftstoff":"Combustibil","Material":"Materiale","Material-QR":"Materiale QR","Leistungsnachweise":"Foi de lucru","Notation & Stellungnahme":"Notă & răspuns","Bestätigungen":"Confirmări","Mitteilungen":"Mesaje","Anträge":"Cereri","Eingang":"Intrare","Meine Aufgaben":"Sarcinile mele","Fahrzeugliste":"Lista vehiculelor","Auto ↔ Mitarbeiter":"Vehicul ↔ angajat","TÜV & Wartung":"ITP & întreținere","Ereignisse":"Evenimente","Fahrten je Fahrzeug":"Curse pe vehicul","Kfz-Kosten":"Costuri auto","Dokumente & Scheine":"Documente & permise","Schulungen":"Instruiri","Urlaub":"Concediu","Kosten":"Costuri","PSA & Kleidung":"EIP & îmbrăcăminte","Medizin. Unterlagen":"Documente medicale","Lohn (automatisch)":"Salarizare automată","Lohnabrechnungen":"Fluturași salariu","Lohn-Monat":"Salarizare lunară","Stundenlöhne":"Salarii orare","Speicher":"Stocare","Stammdaten":"Date de bază","System-Health":"Starea sistemului","Mein Konto":"Contul meu","Showroom":"Prezentare","Mitarbeiter-Ansicht":"Vizualizare angajat","Abmelden":"Deconectare","Team-Modus":"Mod echipă","Lokal":"Local","Disposition":"Dispecerat","Mitarbeiter":"Angajați"
 });
 
-for (const lang of ["fr","en","tr","pl","ro"]) Object.assign(I18N[lang],I18N_AUTO[lang]||{});
+// ============================================================
+//  LES 7 051 CHAÎNES TRADUITES NE PARTENT PLUS AU DÉMARRAGE (13.09.2026).
+//
+//  CE QUI A ÉTÉ MESURÉ. Le premier chargement de l'app tenait 3,7 s, et le
+//  paquet servi pesait 7,9 Mo en 95 morceaux. Les deux plus lourds :
+//  `index` (2 952 ko) et `i18n` (2 843 ko, 841 ko sur le fil) — le fichier
+//  de traductions coûtait donc PLUS CHER que l'application elle-même.
+//
+//  Il porte cinq langues, 7 051 chaînes chacune, et personne n'en lit plus
+//  d'une. Un lecteur ALLEMAND n'en lit aucune : les clés SONT l'allemand,
+//  `ttFor` rend la clé telle quelle dès que la langue vaut « de ». La maison
+//  téléchargeait donc 841 ko, à chaque première visite, pour ne rien en
+//  faire — et les analysait, ce qui coûte encore plus que de les recevoir.
+//
+//  CE QUI CHANGE : `i18n.auto.js` n'est plus importé au sommet de ce module.
+//  Il est demandé à l'exécution, par `uebersetzungenLaden(langue)`, et
+//  seulement quand la langue n'est pas l'allemand. Le reste de ce fichier —
+//  les tables curées à la main — ne bouge pas d'une ligne.
+//
+//  L'ORDRE DE PRÉSÉANCE EST CONSERVÉ À L'IDENTIQUE, et ce n'est pas un
+//  détail : 113 clés de ce fichier sont aujourd'hui ÉCRASÉES par le tableau
+//  auto (mesuré), et le bloc curé qui suivait la fusion les reprenait
+//  ensuite. Trois étages, dans cet ordre : tables manuelles du haut, puis
+//  auto, puis le bloc curé. C'est pourquoi ce bloc vit désormais dans
+//  `nachtraege()` : il s'applique au démarrage, ET de nouveau après la
+//  fusion tardive. Le fusionner sans le rejouer rendrait « Missions » à
+//  « Services » et « Justificatif de prestation » à ce que la machine
+//  avait traduit — sans qu'aucun banc ne s'en aperçoive.
+// ============================================================
+function nachtraege(){
 Object.assign(I18N.fr,{"KW":"Sem."});
 Object.assign(I18N.en,{"KW":"Week"});
 Object.assign(I18N.tr,{"KW":"Hafta"});
@@ -2700,6 +2732,74 @@ Object.assign(I18N.pl,{
   "Fällt aus":"Odwołane","Bitte nicht anreisen.":"Prosimy nie przyjeżdżać.","Ausfall":"Odwołanie"});
 Object.assign(I18N.ro,{
   "Fällt aus":"Anulat","Bitte nicht anreisen.":"Te rugăm să nu te deplasezi.","Ausfall":"Anulare"});
+}
+
+// Les corrections curées s'appliquent TOUT DE SUITE : un poste allemand ne
+// chargera jamais le tableau auto, et il doit quand même lire un écran juste.
+nachtraege();
+
+let autoEingemischt = false;
+let autoLaufend = null;
+
+/** Le tableau auto est-il déjà entré ? (lecture, pour un banc ou une sonde) */
+export function uebersetzungenDa(){ return autoEingemischt; }
+
+/**
+ * Fusionne le tableau auto, puis rejoue le bloc curé — dans cet ordre, qui
+ * est celui d'avant le 13.09. Idempotent : un second appel ne fait rien.
+ * Exposé parce que les bancs, eux, le veulent tout de suite et en clair.
+ */
+export function uebersetzungenEinmischen(auto){
+  if (autoEingemischt || !auto) return false;
+  // Le tableau est retenu à l'échelle du REALM, pas seulement de ce module.
+  // Un module peut être instancié DEUX FOIS dans la même page : le HMR le
+  // refait à chaque sauvegarde en développement, et `vi.resetModules()` le
+  // refait dans les bancs. Avec l'import statique d'avant, la fusion se
+  // rejouait alors toute seule et personne n'avait à y penser ; sans ce
+  // relais, l'instance neuve naîtrait vide et l'écran repasserait en
+  // allemand sans un mot. Deux bancs l'ont dit dès le premier essai.
+  try { if (typeof globalThis !== "undefined") globalThis.__josanUebersetzungen = auto; }
+  catch { /* realm verrouillé : tant pis, la fusion reste locale */ }
+  for (const lang of ["fr","en","tr","pl","ro"]) Object.assign(I18N[lang], auto[lang] || {});
+  nachtraege();
+  autoEingemischt = true;
+  // Le premier rendu a pu avoir lieu sans ces chaînes — le dossier d'un
+  // salarié dit « pl » alors que l'appareil démarrait en allemand. Rien ne
+  // redemanderait à React de redessiner : on le lui dit.
+  try { if (typeof window !== "undefined") window.dispatchEvent(new Event("josan:sprache-bereit")); }
+  catch { /* hors DOM : un banc n'a rien à redessiner */ }
+  return true;
+}
+
+/**
+ * Demande les traductions de cette langue. Rend une promesse :
+ *   · « de » ou langue absente → rien à charger, la clé EST le texte ;
+ *   · déjà chargé → immédiat ;
+ *   · sinon → le morceau part maintenant, une seule fois pour toutes.
+ * Un échec réseau ne jette pas : l'écran reste en allemand, ce qui est
+ * lisible, au lieu de ne pas s'afficher du tout.
+ */
+// Une instance NEUVE de ce module, dans un realm qui porte déjà le tableau,
+// le reprend tout de suite et sans réseau : c'est le pendant du relais
+// ci-dessus, et c'est ce qui rend la propriété vraie pour les bancs qui
+// n'existent pas encore autant que pour le HMR.
+try {
+  if (typeof globalThis !== "undefined" && globalThis.__josanUebersetzungen) {
+    uebersetzungenEinmischen(globalThis.__josanUebersetzungen);
+  }
+} catch { /* rien à reprendre */ }
+
+export function uebersetzungenLaden(lang){
+  if (autoEingemischt) return Promise.resolve(true);
+  if (!lang || lang === "de") return Promise.resolve(false);
+  if (!autoLaufend) {
+    autoLaufend = import("./i18n.auto.js")
+      .then((m) => uebersetzungenEinmischen(m && m.default))
+      .catch(() => false);
+  }
+  return autoLaufend;
+}
+
 
 // n°273 — les deux phrases neuves de la trace de Zuordnung (Statistik) vivent
 // dans `i18n.auto.js`, PAS ici : le banc `i18n.coverage` exige que toute chaîne
@@ -2742,6 +2842,9 @@ export { LANG, LANGS, tt, ttFor, activeLocale };
 // ------------------------------------------------------------
 export function setActiveLang(l){
   LANG = l || "de";
+  // 13.09.2026 : la langue décide de ce qu'il faut télécharger. Pour l'allemand,
+  // rien — la clé EST le texte. Pour les autres, le morceau part, une seule fois.
+  uebersetzungenLaden(LANG);
   try { if (typeof document !== "undefined" && document.documentElement)
     document.documentElement.lang = LOCALES[LANG] || LOCALES.de; } catch { /* hors DOM */ }
 }

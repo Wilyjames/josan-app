@@ -86,6 +86,13 @@ export default defineConfig({
     testTimeout: 20000,
     hookTimeout: 20000,
     maxWorkers: 4,
+    // 13.09.2026 — les traductions ne partent plus au démarrage de l'app (841 ko
+    // sur le fil, cinq langues dont chacun n'en lit qu'une, et zéro pour un
+    // lecteur allemand). Dans un navigateur elles arrivent par
+    // `uebersetzungenLaden(langue)` ; ici elles sont posées d'avance, par la
+    // MÊME fonction et dans le MÊME ordre, pour que les quarante-huit bancs qui
+    // appellent `ttFor("fr", …)` mesurent ce que l'écran affiche vraiment.
+    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs"],
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).

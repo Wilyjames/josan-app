@@ -188,6 +188,22 @@ export default function AuthGate() {
   const [langue, setLangue] = useState(langueInitiale);
   setActiveLang(langue);                                 // avant le rendu, comme dans App
 
+  // 13.09.2026 — LES TRADUCTIONS ARRIVENT MAINTENANT APRÈS LE PREMIER RENDU.
+  //  Le tableau des 7 051 chaînes (841 ko sur le fil) ne part plus au
+  //  démarrage : il est demandé quand la langue n'est pas l'allemand. Quand
+  //  la demande vient d'APRÈS le premier rendu — le dossier d'un salarié dit
+  //  « pl » alors que l'appareil est en allemand —, rien ne redemanderait à
+  //  React de redessiner, et l'écran resterait en allemand jusqu'au prochain
+  //  clic. Ce compteur n'existe que pour ça : il ne porte aucune donnée.
+  const [sprachStand, setSprachStand] = useState(0);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const bereit = () => setSprachStand((n) => n + 1);
+    window.addEventListener("josan:sprache-bereit", bereit);
+    return () => window.removeEventListener("josan:sprache-bereit", bereit);
+  }, []);
+  void sprachStand;                                      // lu par React, pas par nous
+
   // ============================================================
   //  n°338 — LE DÉPART VOULU ET LE DÉPART SUBI NE SE RESSEMBLENT PAS.
   //
