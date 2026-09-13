@@ -103,7 +103,11 @@ async function ecranMitarbeiterBereit(page, nomMitarbeiter, sekunden = 30) {
  *  la pastille de Bestätigung, ses boutons, et les trois boutons de
  *  présence avec leur classe "on". Rend gefunden:false si la Schicht du
  *  jour n'est pas encore sur l'écran (dépendance à la voie 1). */
-function lireCarte(page, baustelle, von, tag) {
+// Meme attente que pour le clic : une lecture faite pendant le rechargement
+// rend « carte introuvable » sur un plan parfaitement rempli une seconde plus
+// tard. La lecture et le clic doivent attendre la MEME chose.
+async function lireCarte(page, baustelle, von, tag) {
+  await planAbwarten(page);
   return page.evaluate(({ baustelle, von, tag }) => {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
     // 11.09.2026 (campagne, dès le jour 2) — LA CARTE DU BON JOUR. La semaine
@@ -165,7 +169,37 @@ function lireCarte(page, baustelle, von, tag) {
  *  (« ✓ », « 🚗 », « 🟢 », « 🏁 » — jamais un mot, traduit selon la langue
  *  du Mitarbeiter) et clique dessus. Rend { ok:false, grund } si la
  *  carte, la zone ou le bouton manquent, ou si le bouton est désactivé. */
-function cliquerDansCarte(page, baustelle, von, zone, pictogramme, tag) {
+// ============================================================
+//  13.09.2026 — LE CLIC PARTAIT PENDANT QUE LA PAGE SE RECHARGEAIT.
+//
+//  Cinq pas de la famille `ma-tag` rendaient « état Feierabend non relu (clic
+//  impossible : carte introuvable) », et le diagnostic que la recette joint
+//  disait tout : « 0 colonne(s) .mday, 0 carte(s) dans TOUT le document ;
+//  onglet actif « ? » ; écran : JOSAN COCKPIT WIRD GELADEN ». Le plan n'était
+//  pas absent, il n'était pas ENCORE LÀ. Et la mesure prise juste avant, dans
+//  le même rapport, montre la carte trouvée avec ses trois boutons de présence
+//  dont « 🏁 feierabend » : l'écran avait tout ce qu'il fallait une seconde
+//  plus tôt.
+//
+//  La cause est le rechargement du service worker après un déploiement — il y
+//  en a eu deux cet après-midi — et `cliquerDansCarte` ne faisait qu'UNE
+//  tentative, sans jamais regarder si la page avait fini de se charger.
+//
+//  On attend donc le PLAN, pas un délai : au moins une colonne de jour à
+//  l'écran, jusqu'à 30 s. C'est la même règle que partout ailleurs dans cette
+//  maison, et c'est la douzième fois qu'elle se paie.
+// ============================================================
+async function planAbwarten(page, sekunden = 30) {
+  for (let i = 0; i < sekunden * 2; i++) {
+    const pret = await page.evaluate(() => document.querySelectorAll(".mday").length > 0);
+    if (pret) return true;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return false;
+}
+
+async function cliquerDansCarte(page, baustelle, von, zone, pictogramme, tag) {
+  await planAbwarten(page);
   return page.evaluate(({ baustelle, von, zone, pictogramme, tag }) => {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
     // 11.09.2026 — MÊME RÈGLE QUE LA LECTURE : le clic se fait DANS LE JOUR du
@@ -189,7 +223,20 @@ function cliquerDansCarte(page, baustelle, von, zone, pictogramme, tag) {
       const b = k.querySelector(".mc-t b"); const t = k.querySelector(".mc-time");
       return b && t && n(b.textContent).includes(baustelle) && n(t.textContent).includes(von);
     });
-    if (!cible) return { ok: false, grund: `carte introuvable (colonne du jour : ${quelle}, ${jours.length} jour(s) à l'écran)` };
+    if (!cible) {
+      // 13.09.2026 — « 0 JOUR A L'ECRAN » NE DIT PAS LEQUEL DES DEUX.
+      //  Une semaine rendue mais VIDE et un ecran qui n'est pas la semaine
+      //  donnent le meme chiffre : zero. Or la Schicht de M01 au 06.10 EXISTE
+      //  (deux pas independants la confirment, la pose et la Durchfuehrung),
+      //  et son propre ecran ne montrait rien. Le verdict doit donc dire ce
+      //  qu'il VOIT a la place : l'onglet actif, l'en-tete de semaine, et le
+      //  nombre total de cartes du document. Sans quoi on cherche un defaut
+      //  d'application la ou il n'y a peut-etre qu'un ecran pas encore rendu.
+      const onglet = n((document.querySelector(".mtabs .on, .seg2 button.on, .mtab.on") || {}).innerText) || null;
+      const entete = n((document.querySelector(".mwk-h, .mplan-h, .mday-h") || {}).innerText).slice(0, 80) || null;
+      const corps = n((document.querySelector(".content") || document.body || {}).innerText).slice(0, 160);
+      return { ok: false, grund: `carte introuvable — colonne du jour : ${quelle} ; ${jours.length} colonne(s) « .mday », ${document.querySelectorAll(".mcard").length} carte(s) dans TOUT le document ; onglet actif « ${onglet || "?"} » ; en-tête « ${entete || "?"} » ; écran : « ${corps} »` };
+    }
     const zoneEl = zone === "bst" ? cible.querySelector(".bst-row") : cible.querySelector(".anw-btns");
     if (!zoneEl) return { ok: false, grund: `zone « ${zone} » absente de la carte lue${quelle === "quantieme" ? "" : ` — ATTENTION : la colonne du ${quantieme} n'était PAS à l'écran, la carte lue vient de « ${quelle} » et n'est donc peut-être pas celle du geste ; la zone de présence n'existe que le jour même (isToday, App.jsx:14197)`}` };
     const boutons = [...zoneEl.querySelectorAll("button")];

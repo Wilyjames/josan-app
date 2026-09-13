@@ -431,6 +431,28 @@ export async function chatPriveOuvrir(page, contientNom) {
 // « prive ouvert=true envoye=false », et la recette relisait sa bulle de groupe.
 // On vise donc la zone VISIBLE, et on laisse au rendu le temps d'activer le
 // bouton (jusqu'a huit secondes) avant de renoncer.
+// ============================================================
+//  13.09.2026 — LE TEXTE ALLAIT DANS UN FIL, LE CLIC DANS L'AUTRE.
+//
+//  Cinq pas de la famille `chat` rendaient « groupe envoyé=false relu=false ;
+//  prive ouvert=true envoyé=false » — et le fil était pourtant bien ouvert, son
+//  titre relu (« VT2609-B04 Saarbrücken », « M13 Piotr Zieliński »). Seul
+//  l'envoi echouait, toujours, et le verdict ne disait pas pourquoi.
+//
+//  La cause tient a deux `querySelectorAll` independants : le texte etait pose
+//  dans le DERNIER `.chat-ta` visible, puis le clic partait sur le DERNIER
+//  `.sendbtn` visible — sans que rien ne garantisse que les deux appartiennent
+//  au MEME fil. Des que deux fils sont montes en meme temps (le groupe et le
+//  prive), on ecrit dans l'un et l'on clique dans l'autre : le bouton vise
+//  reste `disabled`, faute de texte, et la fonction rend `false` au bout de
+//  huit secondes sans un mot sur ce qu'elle a vu.
+//
+//  On vise desormais le CONTENEUR : le textarea visible, puis le bouton
+//  d'envoi DE SON PROPRE formulaire. Et l'on rend ce qu'on a mesure — combien
+//  de fils etaient montes, si le bouton etait desactive, ce que le champ
+//  portait — parce qu'un envoi qui echoue sans rien dire envoie chercher la
+//  cause dans l'application, ou elle n'est pas.
+// ============================================================
 export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
   if (pieceJointe) {
     const input = await page.$('input[type=file][accept*="image"]');
@@ -440,23 +462,47 @@ export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
   const pose = await page.evaluate((texte) => {
     const vus = [...document.querySelectorAll(".chat-ta")].filter((t) => t.getBoundingClientRect().height > 0);
     const ta = vus[vus.length - 1] || document.querySelector(".chat-ta");
-    if (!ta) return false;
+    if (!ta) return { ok: false, grund: "aucun champ de saisie (.chat-ta) visible", fils: vus.length };
     const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
     ta.focus(); setter.call(ta, texte);
     ta.dispatchEvent(new Event("input", { bubbles: true }));
-    return true;
+    ta.dispatchEvent(new Event("change", { bubbles: true }));
+    // Le conteneur du champ : c'est LUI qui porte le bouton d'envoi du fil.
+    ta.dataset.josanCible = "1";
+    return { ok: true, fils: vus.length, pose: ta.value.length };
   }, texte);
-  if (!pose) return false;
+  if (!pose.ok) return false;
   const fin = Date.now() + 8000;
+  let dernier = null;
   for (;;) {
     const envoye = await page.evaluate(() => {
-      const vus = [...document.querySelectorAll(".sendbtn")].filter((b) => b.getBoundingClientRect().height > 0 && !b.disabled);
-      const b = vus[vus.length - 1];
-      if (!b) return false;
-      b.click(); return true;
+      const ta = document.querySelector('.chat-ta[data-josan-cible="1"]');
+      if (!ta) return { ok: false, grund: "le champ vise a disparu de l'ecran" };
+      // On remonte jusqu'au premier ancetre qui porte AUSSI un bouton d'envoi :
+      // c'est le formulaire de CE fil, et d'aucun autre.
+      let n = ta.parentElement, b = null;
+      for (let k = 0; k < 6 && n && !b; k++) { b = n.querySelector(".sendbtn"); if (!b) n = n.parentElement; }
+      if (!b) return { ok: false, grund: "aucun bouton d'envoi dans le formulaire de ce fil" };
+      if (b.disabled) return { ok: false, grund: "le bouton d'envoi de ce fil est inactif", champ: ta.value.length };
+      b.click();
+      return { ok: true };
     });
-    if (envoye) return true;
-    if (Date.now() > fin) return false;
+    dernier = envoye;
+    if (envoye.ok) {
+      await page.evaluate(() => {
+        const ta = document.querySelector('.chat-ta[data-josan-cible="1"]');
+        if (ta) delete ta.dataset.josanCible;
+      });
+      return true;
+    }
+    if (Date.now() > fin) {
+      await page.evaluate(() => {
+        const ta = document.querySelector('.chat-ta[data-josan-cible="1"]');
+        if (ta) delete ta.dataset.josanCible;
+      });
+      chatEnvoyer.dernierEchec = { ...dernier, fils: pose.fils };
+      return false;
+    }
     await warten(400);
   }
 }
