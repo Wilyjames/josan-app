@@ -472,6 +472,31 @@ export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
     return { ok: true, fils: vus.length, pose: ta.value.length };
   }, texte);
   if (!pose.ok) return false;
+  // ============================================================
+  //  13.09.2026 — LE CHAMP ETAIT VIDE AU MOMENT DU CLIC.
+  //  Mesure : `{poste:false, grund:"le bouton d'envoi de ce fil est inactif",
+  //  champ:0}` — la valeur avait bien ete posee, et React l'avait REECRASEE
+  //  avant le clic (re-rendu apres l'envoi precedent, qui vide le champ). Le
+  //  bouton restait donc `disabled`, faute de texte, et la bulle n'existait
+  //  jamais. `frageValider` connait ce mal depuis le 11.09 et le traite de la
+  //  meme facon : laisser la boucle d'evenements tourner POUR DE BON, puis
+  //  reposer la valeur si elle n'a pas tenu. Un `await` entre les deux coute
+  //  250 ms et leve le doute.
+  // ============================================================
+  await warten(250);
+  await page.evaluate((texte) => {
+    // La marque ne survit pas a un remontage de React : on reprend le champ
+    // VISIBLE, comme a la pose, et on le remarque.
+    const vus = [...document.querySelectorAll(".chat-ta")].filter((t) => t.getBoundingClientRect().height > 0);
+    const ta = document.querySelector('.chat-ta[data-josan-cible="1"]') || vus[vus.length - 1];
+    if (!ta) return;
+    ta.dataset.josanCible = "1";
+    if (ta.value === texte) return;
+    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+    ta.focus(); setter.call(ta, texte);
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    ta.dispatchEvent(new Event("change", { bubbles: true }));
+  }, texte);
   const fin = Date.now() + 8000;
   let dernier = null;
   for (;;) {

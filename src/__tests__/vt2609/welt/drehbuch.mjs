@@ -82,7 +82,27 @@ const LEBENDIG = {
   "2026-09-29": [
     ["mitarbeiter", "Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible"],
     ["fuhrpark", "Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung"],
-    ["verwaltung", "Dokument M06 à J-7 → nicht planbar → Dokument anfordern ; AU J+3 relancée (M02)"],
+    // ⚠ CORRECTION POSEE, REGENERATION DIFFEREE — NE PAS RELANCER drehbuch.mjs
+    // TANT QUE LA CAMPAGNE MESURE. Essayee le 13.09 a 16 h 17 : la regeneration
+    // a fait tomber les pas joues de 1011 a 938 et cree 86 « non joues ». La
+    // cause n'est pas ce texte-ci, c'est que les verdicts sont indexes par
+    // `tag|profil|index` ou `index` est la POSITION du geste dans la liste du
+    // profil : les sept dates de carburant corrigees le matin meme deplacent des
+    // gestes d'un jour a l'autre, et tous les index qui suivent se decalent. Les
+    // verdicts existent toujours, mais sous des identifiants devenus faux. Le
+    // gain (un pas reparable) ne valait pas la perte (86 verdicts desindexes) :
+    // JSON restaure, correction conservee ici pour la prochaine generation propre.
+    //
+    // 13.09.2026 — LE DREHBUCH NOMMAIT UN HOMME DONT LE FAIT N'EXISTE PAS ENCORE.
+    // Ce geste est joué le 29.09 et exige le palier « ERINNERT · 3 TAGE » sur la
+    // ligne de l'homme nommé. Or la Krankmeldung de M02 est datée du 30.09 —
+    // LE LENDEMAIN. Zéro jour sans AU, donc aucun palier, et le pas ne pouvait pas
+    // devenir vert. Compté sur le calendrier du monde au 29.09 : le SEUL homme qui
+    // porte un arrêt antérieur est M10 (25.09, J+4) ; les quatorze autres sont soit
+    // le jour même, soit après. Même forme que les sept dépenses de carburant
+    // corrigées le même jour : le monde demandait un fait qu'il ne rendait pas
+    // possible. On nomme donc l'homme que le sol porte vraiment.
+    ["verwaltung", "Dokument M06 à J-7 → nicht planbar → Dokument anfordern ; AU J+3 relancée (M10)"],
     ["gf", "Droit kraftstoff retiré en session vivante : Annehmen refusé sans reload ; droit restauré, la même action passe (AQ)"],
     ["teamleiter", "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben"],
   ],

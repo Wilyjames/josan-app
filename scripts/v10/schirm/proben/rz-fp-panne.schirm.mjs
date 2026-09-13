@@ -208,14 +208,14 @@ export const probe = {
 
         // ---------- acte 2 : « Kosten schätzen » ----------
         const idKosten = `${g.id}-kosten-schaetzen`;
-        if (/geschaetzt|an_leitung|erledigt|bei der leitung|rechnung/.test(etat.panneStatusLabel)) {
+        if (/gesch(ä|ae)tzt|an_leitung|erledigt|bei der leitung|rechnung/.test(etat.panneStatusLabel)) {
           o.mesure(`geste:${idKosten}`, { deja: true, pastille: etat.panneStatusLabel });
           o.ok(true, `${idKosten} · Kosten schätzen : PASS (déjà franchi — pastille « ${etat.panneStatusLabel} »)`);
         } else {
           const pose = await kostenPoser(page, VEHICULE_MOTIFS, betrag);
           const clic = pose && await carteKlick(page, VEHICULE_MOTIFS, "Kosten schätzen");
-          etat = await attendrePastille(page, VEHICULE_MOTIFS, /geschaetzt/i, 40);
-          const pass = clic && /geschaetzt/i.test(etat.panneStatusLabel || "");
+          etat = await attendrePastille(page, VEHICULE_MOTIFS, /gesch(ä|ae)tzt/i, 40);
+          const pass = clic && /gesch(ä|ae)tzt/i.test(etat.panneStatusLabel || "");
           o.mesure(`geste:${idKosten}`, { pose, clic, etat });
           o.ok(pass, `${idKosten} · Kosten schätzen : ${pass ? "PASS" : "FAIL"}${pass ? "" : ` — pose=${pose} clic=${clic} pastille=${etat.panneStatusLabel || etat.trouve}`}`);
           if (!pass) {

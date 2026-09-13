@@ -11,16 +11,6 @@
  },
  {
   "tag": "2026-09-29",
-  "profil": "fuhrpark",
-  "index": 2,
-  "id": "2026-09-29|fuhrpark|2",
-  "rezept": "rz-fp-panne",
-  "spieler": "fuhrpark",
-  "statut": "BLOCKED",
-  "grund": "aucune Ereignis « panne » de N-VT 2606/Sprinter Nürnberg ne porte de panneStatus : le seul déclencheur du cycle (panneMelden) vit "
- },
- {
-  "tag": "2026-09-29",
   "profil": "verwaltung",
   "index": 3,
   "id": "2026-09-29|verwaltung|3",

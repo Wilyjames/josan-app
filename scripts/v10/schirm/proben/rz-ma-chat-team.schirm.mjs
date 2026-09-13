@@ -149,15 +149,55 @@ async function pilleCollegue(page, kollegeId) {
  *  conclusion (boîte fermée = accepté ; `.chat-note[role=alert]` = refusé).
  *  Ne referme JAMAIS la boîte elle-même si elle reste ouverte sans refus —
  *  l'appelant décide (le cas « au-delà de 30 min » veut lire l'état exact). */
-async function editer(page, texte, { sekundenAttente = 20 } = {}) {
-  const ouvert = await page.evaluate(() => {
+// ============================================================
+//  13.09.2026 — « LA DERNIERE BULLE » N'EST PAS LA BULLE DU GESTE.
+//
+//  L'envoi, la relecture et la piece jointe sont verts depuis la correction de
+//  `chatEnvoyer` du meme jour. Restait « bouton ✎ absent sur la derniere bulle
+//  mienne » — et la bulle visee n'etait pas celle qu'on venait d'ecrire : c'etait
+//  celle qu'un tour PRECEDENT avait SUPPRIMEE. Une bulle retiree porte
+//  `zurueckgezogen`, donc `korrigierbar` faux (MaChatSchichten.jsx), donc ni ✎
+//  ni 🗑. La recette se condamnait elle-meme d'un tour sur l'autre.
+//
+//  Les bulles sont d'ailleurs triees par `ts` (chat/logic.js) alors que
+//  l'horloge de test repart a la meme heure a chaque lauf : un message d'hier
+//  peut donc se ranger APRES celui d'aujourd'hui. « La derniere » ne veut rien
+//  dire ici.
+//
+//  On vise donc la bulle PAR SON TEXTE, celui qu'on vient d'ecrire. Et si elle
+//  n'est pas trouvee, on le dit — au lieu d'agir sur une voisine.
+// ============================================================
+/** La bulle a moi qui porte ce texte — jamais « la derniere ». */
+function bulleParTexte(page, contient, picto) {
+  return page.evaluate(({ contient, picto }) => {
+    const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
     const bulles = [...document.querySelectorAll(".bubbles .bub.me")];
-    const derniere = bulles[bulles.length - 1];
-    const btn = derniere && [...derniere.querySelectorAll(".bub-akt button")].find((b) => (b.innerText || "").includes("✎"));
-    if (!btn) return false;
-    btn.click(); return true;
-  });
-  if (!ouvert) return { ok: false, ouvert: false, grund: "bouton ✎ absent sur la dernière bulle mienne" };
+    // 13.09.2026, second essai — ON NE NORMALISAIT QU'UN COTE. `n()` reduisait
+    // les blancs du TEXTE DE L'ECRAN, mais pas ceux du texte cherche : un seul
+    // espace de trop dans la chaine envoyee, et la comparaison ne pouvait plus
+    // aboutir alors que la bulle etait bien la (mesure : « aucune bulle ne
+    // porte … » avec 16 bulles miennes a l'ecran, juste apres un envoi reussi).
+    const cherche = n(contient);
+    const mienne = bulles.filter((b) => n(b.innerText).includes(cherche));
+    const cible = mienne[mienne.length - 1];
+    if (!cible) return { ok: false,
+      grund: `aucune bulle a moi ne porte « ${String(contient).slice(0, 40)} » (${bulles.length} bulle(s) mienne(s) a l'ecran)`,
+      // 13.09 — sans cette liste on devine. Les trois dernieres bulles miennes,
+      // telles que l'ecran les peint : si le texte cherche y figure sous une
+      // autre forme, il se verra ici.
+      dernieres: bulles.slice(-3).map((b) => n(b.innerText).slice(0, 120)),
+      fil: n((document.querySelector(".chat-kopf, .chat-titel, .mchat-h") || {}).innerText).slice(0, 80) || null };
+    const btn = [...cible.querySelectorAll(".bub-akt button")].find((b) => (b.innerText || "").includes(picto));
+    if (!btn) return { ok: false, grund: `la bulle visee n'offre pas « ${picto} » (retiree, ou fenetre de correction fermee)`,
+      boutons: [...cible.querySelectorAll(".bub-akt button")].map((b) => n(b.innerText)) };
+    btn.click();
+    return { ok: true };
+  }, { contient, picto });
+}
+
+async function editer(page, texte, cible, { sekundenAttente = 20 } = {}) {
+  const ouvert = await bulleParTexte(page, cible, "✎");
+  if (!ouvert.ok) return { ok: false, ouvert: false, grund: ouvert.grund, boutons: ouvert.boutons };
   await warten(500);
   const saisi = await page.evaluate((texte) => {
     const ta = document.querySelector(".bub-edit textarea.chat-ta-ed");
@@ -207,15 +247,9 @@ async function editionConclusion(page, { sekunden = 15 } = {}) {
  *  n'accomplit pas encore (elle s'arrête au clic 🗑, la boîte reste ouverte
  *  sans confirmation ; ce fichier partagé n'est pas modifié ici, seulement
  *  contourné). */
-async function supprimer(page, { sekunden = 20 } = {}) {
-  const ouvert = await page.evaluate(() => {
-    const bulles = [...document.querySelectorAll(".bubbles .bub.me")];
-    const derniere = bulles[bulles.length - 1];
-    const btn = derniere && [...derniere.querySelectorAll(".bub-akt button")].find((b) => (b.innerText || "").includes("🗑"));
-    if (!btn) return false;
-    btn.click(); return true;
-  });
-  if (!ouvert) return { ok: false, grund: "bouton 🗑 absent sur la dernière bulle mienne" };
+async function supprimer(page, cible, { sekunden = 20 } = {}) {
+  const ouvert = await bulleParTexte(page, cible, "🗑");
+  if (!ouvert.ok) return { ok: false, grund: ouvert.grund, boutons: ouvert.boutons };
   await warten(500);
   const confirme = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .frage-box .m-actions button.btn-prim");
@@ -348,12 +382,19 @@ export const probe = {
         const texteAvant = `${marque(g)} Test correction : rendez-vous a 6h30`;
         const texteApres = `${marque(g)} Correction : rendez-vous a 6h00 (pas 6h30)`;
         const posteCorrigible = await chatEnvoyer(page, texteAvant);
+        // 13.09.2026 — CE RESULTAT ETAIT CALCULE PUIS JETE. Quand l'envoi de la
+        // bulle a corriger echoue, tout l'acte 4 s'effondre derriere lui et le
+        // verdict accuse l'EDITION d'etre impossible, alors que c'est l'ENVOI qui
+        // n'a pas eu lieu. On le mesure et on l'asserte, pour que le rouge nomme
+        // le bon pas.
+        o.mesure(`geste:${g.id}:envoi_bulle_a_corriger`, { poste: posteCorrigible, echec: chatEnvoyer.dernierEchec || null });
+        o.ok(!!posteCorrigible, `${g.id} · la bulle a corriger est envoyee${posteCorrigible ? "" : " — non : " + JSON.stringify(chatEnvoyer.dernierEchec || {})}`);
         const luAvant = await attendreBulle(page, texteAvant, { mine: true, sekunden: 15 });
         const avantBoutons = luAvant.ok ? luAvant.bulle : null;
         o.mesure(`geste:${g.id}:avant_edition`, avantBoutons);
         o.ok(!!(luAvant.ok && avantBoutons && avantBoutons.editer && avantBoutons.supprimer), `${g.id} · la bulle fraîche offre ✎ et 🗑 (moins de 30 minutes)`);
 
-        const ed = await editer(page, texteApres);
+        const ed = await editer(page, texteApres, texteAvant);   // la bulle A EDITER porte le texte AVANT correction
         let editOk = false, apresEdit = null;
         if (ed.ok) {
           await speichern(page);
@@ -366,7 +407,7 @@ export const probe = {
         o.ok(editOk, `${g.id} · l'édition se relit (texte corrigé + marque « bearbeitet »)${ed.ok ? "" : " — " + ed.grund}`);
         await capture(page, `${g.id}-edite`);
 
-        const supp = editOk ? await supprimer(page) : { ok: false, grund: "édition non conclue, suppression non tentée" };
+        const supp = editOk ? await supprimer(page, texteApres) : { ok: false, grund: "édition non conclue, suppression non tentée" };   // apres edition, la bulle porte le texte APRES
         // 11.09.2026 (LAUF 2) — DIX SECONDES NE SUFFISENT PAS AU RETRAIT. La
         // suppression écrit la conversation PUIS state:eventlog (250 Ko) et son
         // archive ; la bulle ne porte « Gelöscht » qu'après. On attend le fait
@@ -394,7 +435,7 @@ export const probe = {
 
         let refusTexte = null, refusTimeout = false;
         if (luChrono.ok && avant30 && avant30.editer) {
-          const edChrono = await editer(page, texteChrono + " (tentative tardive)");
+          const edChrono = await editer(page, texteChrono + " (tentative tardive)", texteChrono);
           if (edChrono.ok) {
             await avancerDe(page, 35);
             await speichern(page);
