@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-13T13:26:07.863Z",
+  "joue_le": "2026-09-13T13:48:22.574Z",
   "rapport": "CACHE-LEEREN-13-09.json",
   "aufruf": "--produktion --filtre cache-leeren --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
   "base": "https://josan-cockpit.de",
@@ -54,14 +54,15 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "lWSInyDZ",
-          "seite": "lWSInyDZ",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
         },
         "sprache": {
-          "gesetzt": true,
-          "vorher": "fr",
-          "nachher": "de"
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "navi_wahl_verwaltung_speicher": {
           "wo": "gruppe",
@@ -102,18 +103,18 @@
   "sitzung_schirm": {
     "gesetzt": true,
     "lebt": true,
-    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
-    "zustand": "profilwahl",
-    "sekunden": 2.5,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.9,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
-      "profilwahl": true,
+      "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "JOSAN COCKPIT · Sélectionnez un profil · SÉLECTIONNEZ VOTRE PROFIL POUR CONTINUER."
+      "titel": "✕ · GESCHÄFTSFÜHRUNG · Zahlen-Cockpit"
     },
     "profilwahlDurchschritten": true,
     "lesefehler": null,
@@ -125,7 +126,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-09-13T13:32:39.000Z",
+    "echeance": "2026-09-13T14:47:55.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -133,13 +134,13 @@
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_formular",
-    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « profilwahl ») : il n'y a rien a connecter",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
     "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)"
   },
   "profilwahl": {
     "name": "Administrator",
     "angetroffen": true,
-    "durchschritten": false,
+    "durchschritten": true,
     "durch_die_garde": true
   },
   "takt_couloir_a_min": 180,

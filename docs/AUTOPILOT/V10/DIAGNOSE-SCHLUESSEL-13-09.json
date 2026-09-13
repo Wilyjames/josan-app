@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-13T13:27:04.920Z",
+  "joue_le": "2026-09-13T13:47:51.424Z",
   "rapport": "DIAGNOSE-SCHLUESSEL-13-09.json",
   "aufruf": "--produktion --filtre diagnose-schluessel --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
   "base": "https://josan-cockpit.de",
@@ -54,8 +54,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "lWSInyDZ",
-          "seite": "lWSInyDZ",
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
           "nachgeladen": 0
         },
         "sprache": {
@@ -142,7 +142,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.4,
+    "sekunden": 4.7,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -163,7 +163,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
-    "echeance": "2026-09-13T13:32:39.000Z",
+    "echeance": "2026-09-13T14:47:55.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
