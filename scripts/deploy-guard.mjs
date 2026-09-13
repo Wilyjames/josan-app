@@ -84,6 +84,75 @@ if (!code.includes("josan-cockpit.de") || !code.includes(".workers.dev"))
   stop("L'aiguillage par nom d'hôte (src/lib/umgebung.js) est INTROUVABLE dans le bundle —\n"
     + "sans lui, un hôte staging parlerait à la production. Recompiler.");
 
+// ------------------------------------------------------------
+//  13.09.2026 · UNE ADRESSE SANS CLEF NE JOINT RIEN, ET LE GARDE DISAIT « BON ».
+//
+//  CE QUI L'A FAIT NAITRE. Le 13.09 au soir, deux fenetres ont cru la
+//  production a terre apres une bascule : leur sonde cherchait la clef dans
+//  `index-*.js` seulement, et sous la forme d'un JWT `eyJ…`. Les deux mesures
+//  etaient fausses deux fois — la clef vit dans le morceau `supabase-*.js`, et
+//  cette maison est passee aux clefs `sb_publishable_*`. Le paquet etait sain.
+//
+//  MAIS LA PEUR ETAIT LEGITIME, ET LE TROU EXISTE. Ce garde verifiait les deux
+//  ADRESSES et l'aiguillage, jamais les CLEFS. Un `.env` sans
+//  VITE_SUPABASE_KEY_* compile un paquet qui porte les deux mondes, passe ce
+//  garde en annoncant « verifie », et livre une application incapable d'ouvrir
+//  une session : l'ecran reste sur son attente, sans un mot, pour tout le monde.
+//  C'est la panne que les deux fenetres ont cru voir ; elle etait possible.
+//
+//  ON NE SUPPOSE PAS LA FORME DE LA CLEF. Les deux formes vivantes sont
+//  acceptees — `sb_publishable_…` (la forme actuelle) et `eyJ…` (l'ancien JWT) —
+//  parce qu'un garde qui n'en connait qu'une rouge a tort le jour ou la maison
+//  change de forme, et c'est exactement l'erreur qu'on vient de payer.
+//  On exige DEUX clefs DISTINCTES : une par monde. Une seule clef pour deux
+//  adresses veut dire qu'un monde parle avec la clef de l'autre.
+//
+//  RIEN N'EST IMPRIME DE LA CLEF : ni sa valeur, ni un fragment. Seulement
+//  combien il y en a, et dans quel fichier — de quoi diagnostiquer sans livrer.
+// ------------------------------------------------------------
+//  ET ON NE JUGE PAS SUR LA FORME QUAND ON PEUT JUGER SUR LA VALEUR. Un motif
+//  dit « il y a quelque chose qui ressemble a une clef » ; la valeur du `.env`
+//  dit « c'est LA clef de cette maison ». Quand `.env` est lisible, c'est lui
+//  qui fait foi, et le motif ne sert plus que de repli (integration continue,
+//  poste sans `.env`). Aucune valeur n'est imprimee, ni entiere ni tronquee.
+const envText = (() => { try { return fs.readFileSync(path.resolve(process.cwd(), ".env"), "utf8"); } catch { return ""; } })();
+const envWert = (nom) => {
+  const m = envText.match(new RegExp("^" + nom + String.raw`\s*=\s*"?([^"\r\n]+)`, "m"));
+  return m ? m[1].trim() : "";
+};
+const ATTENDUE = [["produktion", envWert("VITE_SUPABASE_KEY_PRODUKTION")], ["staging", envWert("VITE_SUPABASE_KEY_STAGING")]]
+  .filter(([, v]) => v.length >= 20);
+
+const CLEF = /(?:sb_publishable_[A-Za-z0-9_-]{10,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,})/g;
+const clefs = new Set();
+const porteurs = new Set();
+const trouvees = new Map();
+for (const f of fichiers) {
+  const t = fs.readFileSync(f, "utf8");
+  for (const m of t.matchAll(CLEF)) { clefs.add(m[0]); porteurs.add(path.basename(f)); }
+  for (const [monde, v] of ATTENDUE) if (t.includes(v)) trouvees.set(monde, path.basename(f));
+}
+const manque = ATTENDUE.filter(([m]) => !trouvees.has(m)).map(([m]) => m);
+if (ATTENDUE.length === 2 && manque.length)
+  stop(`Le build porte les deux ADRESSES mais PAS la clef de : ${manque.join(", ")} —
+une adresse sans sa clef ne joint rien : l'application resterait sur son ecran
+d'attente, sans un mot, pour tout le monde.
+La clef attendue est celle de .env (VITE_SUPABASE_KEY_PRODUKTION / _STAGING) et
+elle n'est pas dans dist/. Compiler depuis un arbre qui porte .env :
+  npm run build
+(les valeurs ne sont jamais imprimees ici)`);
+// Le repli, et lui seul : quand `.env` n'est pas lisible (integration continue,
+// poste sans secrets), on retombe sur la FORME, qui vaut moins mais vaut mieux
+// que rien. Jamais les deux a la fois : la valeur a deja tranche plus haut.
+if (ATTENDUE.length !== 2 && clefs.size < 2)
+  stop(`Le build porte les deux ADRESSES mais ${clefs.size === 0 ? "AUCUNE CLEF" : "UNE SEULE CLEF"} —
+une adresse sans sa clef ne joint rien : l'application resterait sur son ecran
+d'attente, sans un mot, pour tout le monde.
+Il en faut DEUX, une par monde. Verifier que .env porte VITE_SUPABASE_KEY_PRODUKTION
+ET VITE_SUPABASE_KEY_STAGING, puis recompiler : npm run build
+(formes acceptees : sb_publishable_… ou eyJ….…. — jamais imprimees ici)`);
+
 const attendu = ATTENDU[CIBLE];
 console.log(`✓ Build unique vérifié : il porte les deux mondes (${hotes.join(", ")}) et choisit par l'hôte`
   + ` — publication « ${CIBLE} » (${attendu.worker}).`);
+console.log(`✓ Deux clefs distinctes présentes (${[...porteurs].join(", ")}) — jamais imprimées.`);
