@@ -385,12 +385,80 @@ export const probe = {
         else {
           await tab(page, "Lohn-Monat");
           await warten(1500);
-          const pageTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 600));
-          const a110 = /110,00\s*€/.test(pageTexte);
-          const a1300 = /1[ .]?300,00\s*€/.test(pageTexte);
+          // ============================================================
+          //  13.09.2026 — LE CORRECTIF ETAIT ECRIT AU REGISTRE, PAS DANS LE CODE.
+          //
+          //  Ce geste concluait « Kraftstoff-Abzüge 110,00 € lu=false ;
+          //  Vorschüsse 1 300,00 € lu=false » a partir de
+          //  `document.body.innerText…slice(0, 600)`. Or `document.body`
+          //  COMMENCE par la barre laterale : les six cents premiers caracteres
+          //  de cet ecran sont « STEUERUNG Monat & Statistik PLANUNG 5
+          //  Wochenplan … », le menu et rien d'autre. AUCUN montant de la page
+          //  ne pouvait s'y trouver — la mesure ne pouvait que rendre faux, quel
+          //  que soit l'etat de l'application. Le defaut avait ete diagnostique
+          //  et sa correction ECRITE dans BEFUNDE.jsonl, mais jamais posee ici :
+          //  le geste a donc ete contourne au lieu d'etre repare, et le premier
+          //  rejeu venu a reinscrit le faux rouge par-dessus le contournement.
+          //
+          //  Trois regles, celles-la memes que le registre demandait :
+          //   · lire `.content`, jamais `document.body` ;
+          //   · ne borner aucun texte d'ecran avant d'y chercher un montant ;
+          //   · attendre le FAIT (jusqu'a 45 s, REZEPTE §7.14) au lieu d'un
+          //     delai fixe — la relecture du Lohn met plus de dix secondes sur
+          //     le staging.
+          //  Et chercher la ou les montants vivent : les retenues sont sur
+          //  l'onglet « Abzüge », pas sur « Lohn-Monat ».
+          // ============================================================
+          const inhalt = () => page.evaluate(() => {
+            const el = document.querySelector(".content") || document.body;
+            return (el.innerText || "").replace(/\s+/g, " ");
+          });
+          // ============================================================
+          //  CE QU'ON ATTEND VIENT DU SOL, PAS DE LA PROSE DU CAHIER.
+          //
+          //  Le texte de ce geste annonce « Kraftstoff-Abzüge (110 €) », repris
+          //  du cahier l.357 (« Differenzen 290 €, dont 180 € remboursés et
+          //  110 € proposés au Lohn »). Mais la DECISION n°7 de Wilfrid du
+          //  05.09 (ENTSCHEIDUNGEN-26 A) a tranche l'inverse : une Rückzahlung
+          //  ecrite n'existe que pour une Schicht storniert/Ausfall ou un homme
+          //  retire du plan, et les trois cas deviennent des Lohnabzüge. Le
+          //  monde porte donc SIX retenues pour 290 € (50+100+35+50+30+25) et
+          //  AUCUNE Rückzahlung, oracle redérive. C'est le sol qui fait foi
+          //  (REZEPTE §7.10) : on attend 290, et le 110 du cahier est perime.
+          //
+          //  ET L'ON COMPARE DES NOMBRES, PAS DES CHAINES. `euro()` ecrit
+          //  « 1.300,00 € » avec un point de milliers et un espace insecable :
+          //  trois occasions de faux rouge pour un montant parfaitement juste,
+          //  et cette maison les a deja toutes payees.
+          // ============================================================
+          const nombre = (t) => {
+            const m = String(t || "").match(/(-?[\d.  ]*\d),(\d{2})/);
+            if (!m) return null;
+            return Number(m[1].replace(/[.  ]/g, "") + "." + m[2]);
+          };
+          const summeLesen = (testid) => page.evaluate((id) => {
+            const el = document.querySelector(`[data-testid="${id}"]`);
+            return el ? String(el.innerText || "").replace(/\s+/g, " ").trim() : null;
+          }, testid);
+
+          await tab(page, "Abzüge"); await warten(1200);
+          let pageTexte = "", sVor = null, sKs = null;
+          for (let i = 0; i < 90; i++) {                 // attendre le FAIT, 45 s
+            pageTexte = await inhalt();
+            sVor = nombre(await summeLesen("vorschuss-summe-abgezogen"));
+            sKs = nombre(await summeLesen("kraftstoff-summe-abgezogen"));
+            if (sVor != null && sKs != null) break;
+            await warten(500);
+          }
+          o.mesure(`geste:${g6.id}:summen`, { vorschuesse: sVor, kraftstoff_abzuege: sKs,
+            erwartet: { vorschuesse: 1300, kraftstoff_abzuege: 290 } });
+          const a1300 = sVor === 1300;
+          const a110 = sKs === 290;
           await tab(page, "Nachweis");
           await warten(1200);
-          const nachweisTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 600));
+          // Meme correction : `.content` en entier. Compter les « Nachweis »
+          // dans les 600 premiers caracteres du MENU revenait a compter zero.
+          const nachweisTexte = await inhalt();
           const nb30 = (nachweisTexte.match(/Nachweis/gi) || []).length;
           const fuellgradMatch = nachweisTexte.match(/(\d{1,3})\s?%/g) || [];
           o.mesure(`geste:${g6.id}:lu`, { pageTexte, a110, a1300, nachweisTexte, fuellgradMatch });
@@ -399,7 +467,7 @@ export const probe = {
           if (a110 && a1300) {
             gesteErgebnis(o, g6, "PASS", lu, "30 Nachweise / Füllgrad ≥ 85% / DATEV non recomptés précisément un par un (lecture globale de l'écran Nachweis) — hors budget de vérification exhaustive dans ce lauf");
           } else {
-            gesteErgebnis(o, g6, "BLOCKED", lu, `Kraftstoff-Abzüge 110,00 € lu=${a110} ; Vorschüsse 1 300,00 € lu=${a1300}`);
+            gesteErgebnis(o, g6, "BLOCKED", lu, `Kraftstoff-Abzüge : attendu 290,00 € (sol, décision n°7), lu ${sKs == null ? "aucun total à l'écran" : sKs + ",00 €"} ; Vorschüsse : attendu 1 300,00 €, lu ${sVor == null ? "aucun total à l'écran" : sVor + ",00 €"}`);
           }
         }
       } catch (e) { gesteErgebnis(o, g6, "FAIL", null, String((e && e.message) || e).slice(0, 300)); }

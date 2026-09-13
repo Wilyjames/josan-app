@@ -52,7 +52,16 @@ import { AMBER_LESBAR, FOND_JETON } from "../farben.js";
 
 // Meme idiome que le banc konf2 voisin : chemin relatif a la racine du depot,
 // sans `process` (que la regle `no-undef` du depot refuse dans un banc).
-const lies = (p) => readFileSync(p, "utf8");
+// 13.09.2026 — UN TEST QUI LIT DU CODE NE DOIT PAS DEPENDRE DU STYLE DE FIN
+// DE LIGNE DU DISQUE. Ce fichier compare des extraits de source contenant un
+// saut de ligne ecrit « \n » dans l'attente. Or src/legacy/App.jsx est sur ce
+// poste en CRLF de bout en bout (15 258 CRLF, zero LF seul, mesure du 13.09) :
+// la chaine attendue etait introuvable alors que le code recherche etait bien
+// la, intact, a la ligne 13169. Le rouge accusait une porte d'avoir disparu
+// quand seul l'octet \r s'etait invite. On normalise a la LECTURE — c'est le
+// test qui doit s'adapter au disque, jamais 15 000 lignes de code qui doivent
+// changer de forme pour qu'un test retombe vert.
+const lies = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const APP = lies("src/legacy/App.jsx");
 const PANEL = lies("src/modules/lohn/components/PruefassistentPanel.jsx");
 const BEREICH = lies("src/modules/lohn/components/LohnBereich.jsx");

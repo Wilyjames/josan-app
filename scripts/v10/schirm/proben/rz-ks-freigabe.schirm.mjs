@@ -65,8 +65,30 @@ const carteAnfrage = (page, nom, baustelle, tagLabels = []) => page.evaluate(({ 
   // ambiguïté : on la prend et on le DIT (`andererTag`). Deux cartes ouvertes sans
   // la date restent BLOCKED — la règle ci-dessus n'a pas changé.
   const ouvertes = candidates.filter(({ c }) => c.querySelector(".bst-ok"));
-  const einzige = (!duTages.length && ouvertes.length === 1) ? ouvertes[0] : null;
-  const idx = ouverte ? ouverte.i : (duTages.length ? duTages[0].i : (einzige ? einzige.i : -1));
+  // ============================================================
+  //  13.09.2026 — UNE CARTE REFUSEE DU BON JOUR PASSAIT DEVANT LA SEULE
+  //  CARTE OUVERTE.
+  //
+  //  `einzige` ne se calculait que si AUCUNE carte ne portait le jour du
+  //  geste. Mesure du 13.09 sur nr 12 (M11/B03) : apres le nettoyage des deux
+  //  depots mal rattaches, DEUX cartes portaient encore le 05.10 — toutes deux
+  //  ABGELEHNT — et la vraie Anfrage, redeposee sur la Schicht du 04.10, etait
+  //  la SEULE ouverte. `duTages.length` valant 2, le repli ne s'armait pas et
+  //  `idx` retombait sur `duTages[0]`, c'est a dire une carte refusee : la
+  //  recette a rendu BLOCKED « pas de bouton d'acceptation », en montrant le
+  //  motif de refus que je venais d'ecrire.
+  //
+  //  La regle de securite du 11.09 ne change pas d'un pouce — on ne libere
+  //  jamais la VOISINE quand deux Anfragen sont ouvertes sans date pour les
+  //  departager. Ce qui change, c'est qu'une carte DEJA TRANCHEE ne compte
+  //  plus comme une candidate a la liberation : s'il n'existe qu'une seule
+  //  carte ouverte, elle est l'Anfrage du geste, que d'autres cartes portent
+  //  ou non la date. Et si elle avait deja ete liberee, les gardes `schonFrei`
+  //  et `schonFreiOhneTag` — qui passent AVANT ce choix — auraient deja rendu
+  //  PASS.
+  // ============================================================
+  const einzige = (!ouverte && ouvertes.length === 1) ? ouvertes[0] : null;
+  const idx = ouverte ? ouverte.i : (einzige ? einzige.i : (duTages.length ? duTages[0].i : -1));
   return { idx, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 600) : null, total: cartes.length, anzahl: candidates.length, amTag: duTages.length, offen: !!(ouverte || einzige), andererTag: !!einzige, offene: ouvertes.length };
 }, { nom, baustelle, tagLabels });
 

@@ -212,6 +212,12 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const rechtText = rechtEntzogenText("lohn_abzuege", schreibRechte);
   const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
+  // Voir le commentaire du total des Vorschüsse, plus bas : « abgezogen » est
+  // ici le statut `bestaetigt` (STATUS_CHIP l.43), le seul qui coupe vraiment
+  // la paie — un `storniert` est revenu en arriere, un `abgelehnt` n'a jamais
+  // coupe. Les additionner aurait donne un total que personne ne doit au mois.
+  const azAbgezogen = (az.liste || []).filter((l) => l.status === "bestaetigt");
+  const summeAbgezogen = azAbgezogen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
   // La racine de clé est celle du DOMAINE (« sonstige_antraege »), pas un mot
   // choisi ici : TanStack invalide par PRÉFIXE. Avec « sonstige », l'écriture
@@ -235,6 +241,29 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     }), [vq.data, suche]);
   const vGenehmigt = vorschuesse.filter((a) => a.status === "genehmigt");
   const vSummeGenehmigt = vGenehmigt.reduce((s, a) => s + (+a.betrag || 0), 0);
+  // ============================================================
+  //  13.09.2026 — LE TOTAL DISPARAISSAIT DES QU'IL N'Y AVAIT PLUS RIEN A FAIRE.
+  //
+  //  Les deux sections ne portaient qu'un total de CE QUI RESTE : « abzuziehen »
+  //  pour les Vorschüsse encore genehmigt, « offen » pour les Kraftstoff-Abzüge
+  //  encore vorgeschlagen. Une fois le mois traite — tout passe en `abgezogen` /
+  //  `bestaetigt` — les deux puces s'effacent, et l'ecran n'indique plus NULLE
+  //  PART combien a ete retenu. Or c'est exactement la question de la
+  //  Lohnbuchhaltung quand elle relit un mois clos : « combien ai-je coupe ce
+  //  mois-ci ? ». La reponse existait ligne par ligne, dans dix-huit cellules
+  //  qu'il fallait additionner de tete.
+  //
+  //  Mesure du 13.09 sur le staging, Lohn d'octobre : cinq Vorschüsse
+  //  (150 + 200 + 250 + 300 + 400) et six Kraftstoff-Abzüge
+  //  (50 + 100 + 35 + 50 + 30 + 25), tous traites — donc aucune des deux puces
+  //  a l'ecran, et aucun total de 1 300,00 € ni de 290,00 € nulle part.
+  //
+  //  Le total de ce qui est RETENU se dit donc maintenant a cote de celui de ce
+  //  qui RESTE. Les deux coexistent : un mois a moitie traite les montre tous
+  //  les deux, et c'est bien ainsi — ce sont deux questions differentes.
+  // ============================================================
+  const vAbgezogen = vorschuesse.filter((a) => a.status === "abgezogen");
+  const vSummeAbgezogen = vAbgezogen.reduce((s, a) => s + (+a.betrag || 0), 0);
   const vUeberfaellig = vorschuesse.filter((a) => a.stand?.stufe === "ueberfaellig");
   const [busyId, setBusyId] = useState(null);
   // §7 — la coupe partielle : montant + motif, jamais l'un sans l'autre.
@@ -404,6 +433,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
           <span className="kf-chip rot">{vUeberfaellig.length} {tt("überfällig")}</span>}
         {vGenehmigt.length > 0 &&
           <span className="kf-chip gruen" style={{ marginLeft: 6 }}>{tt("abzuziehen")}: {euro(vSummeGenehmigt)}</span>}
+        {vAbgezogen.length > 0 &&
+          <span className="kf-chip blau" style={{ marginLeft: 6 }} data-testid="vorschuss-summe-abgezogen">
+            ✂ {tt("abgezogen")}: {euro(vSummeAbgezogen)}</span>}
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter.")}</div>
@@ -561,6 +593,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         <span className="grow" />
         {az.offen.length > 0 &&
           <span className="kf-chip amber" style={{ color: AMBER_LESBAR }}>{az.offen.length} {tt("offen")} · {euro(summeOffen)}</span>}
+        {azAbgezogen.length > 0 &&
+          <span className="kf-chip blau" style={{ marginLeft: 6 }} data-testid="kraftstoff-summe-abgezogen">
+            ✓ {tt("abgezogen")}: {euro(summeAbgezogen)}</span>}
       </div>
       <div className="sec-b">
         <div className="hint">

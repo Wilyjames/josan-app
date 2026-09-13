@@ -60,6 +60,24 @@ const OHNE = (arg("--ohne", "") || "").split(",").map((s) => s.trim()).filter(Bo
 const parJour = {};
 for (const [cle, m] of Object.entries(mesures)) {
   if (!cle.startsWith("geste:")) continue;
+  // ============================================================
+  //  13.09.2026 — TOUTE CLE « geste: » N'EST PAS UN VERDICT.
+  //
+  //  Une recette pose son verdict sous `geste:<id>`, mais aussi ses PREUVES
+  //  sous `geste:<id>:<quoi>` — `:sum_row`, `:periode_boutons`,
+  //  `:finance_gate`… Ce filtre les prenait toutes pour des verdicts. Mesure
+  //  du 13.09 sur rz-frei-statistiker-erloes : `finance_gate` valait `null`
+  //  et l'outil est mort dessus (« Cannot read properties of null »), si bien
+  //  que le geste rejoue n'a PAS ete inscrit et que le FAUX ROUGE du tour
+  //  precedent est reste au registre — un rejeu qui ne remplace rien est pire
+  //  qu'un rejeu qui n'a pas eu lieu. Et sans le plantage c'etait pire encore :
+  //  `sum_row`, qui est un tableau, serait passe au travers et aurait inscrit
+  //  une ligne au statut `undefined`.
+  //
+  //  Un verdict se reconnait a ce qu'il PORTE UN STATUT. Le reste est une
+  //  mesure, et une mesure ne s'inscrit pas au registre.
+  // ============================================================
+  if (!m || typeof m !== "object" || Array.isArray(m) || !m.statut) continue;
   const id = cle.slice(6);
   if (NUR.length && !NUR.includes(id)) continue;
   if (OHNE.includes(id)) continue;

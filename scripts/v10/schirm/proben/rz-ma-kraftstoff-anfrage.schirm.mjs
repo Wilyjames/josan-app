@@ -190,7 +190,13 @@ export const probe = {
         // le chantier ET la date du geste (dd.mm.yy ou dd/mm/yy selon la langue de
         // l'homme), et seulement à défaut la première du chantier.
         const tagLabels = (() => { const [y, m, d] = String(g.tag || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; })();
-        const schichtEtat = await page.evaluate(({ cible, tagLabels }) => {
+        // 13.09.2026 — `tag` etait PASSE (l. plus bas, `{ cible, tagLabels, tag: g.tag }`)
+        // mais pas DESTRUCTURE ici : le correctif de la veille, qui date le choix de
+        // la Schicht, tombait donc sur « tag is not defined » des sa premiere ligne
+        // utile et n'a jamais pu s'executer une seule fois. Le geste rendait FAIL sans
+        // que personne relise la cause, et la regle datee restait lettre morte pendant
+        // qu'on croyait le rattachement repare.
+        const schichtEtat = await page.evaluate(({ cible, tagLabels, tag }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const cartes = [...document.querySelectorAll(".kfs-schicht")];
           // ============================================================
