@@ -29,6 +29,22 @@ import { clean } from "../../lib/format.js";
 //
 //  La liste couvre donc les DEUX mondes, puisque la source change selon
 //  le mode : `MEM` (clés du KV) en démo, `localStorage` sinon.
+//
+//  RÉCIDIVE 13.09, vue en production : « 🟠 1 Schlüssel außerhalb des
+//  Schemas — josan:anzeige ». Même forme, clé neuve. Elle est née le
+//  12.09 avec le réglage d'affichage par appareil (`UI_LOKAL_KEY`,
+//  lib/ui-schrift.js) ; cette liste, elle, était restée celle du 08.08.
+//  L'app dénonçait donc de nouveau l'app, et l'action proposée par le
+//  contrôle — « prüfen und umbenennen » — aurait coûté à chacun son
+//  thème, sa taille, sa police et sa LANGUE : renommer cette clé, c'est
+//  jeter ce qu'elle garde.
+//
+//  La leçon n'est pas la clé, c'est la liste : écrite à la main, elle
+//  prend du retard sur le code à chaque magasin nouveau, et le retard se
+//  voit des semaines plus tard, sur l'écran de quelqu'un. Un banc lit
+//  désormais le code pour elle — praefixliste-faellt-nicht-hinter-dem-
+//  code-zurueck.test.js — et tombe en rouge le jour où une clé s'ajoute
+//  sans passer ici.
 // ============================================================
 export const ERLAUBTE_PREFIXE = [
   // — le KV (démo : la diagnose tourne sur MEM) —
@@ -42,6 +58,7 @@ export const ERLAUBTE_PREFIXE = [
   "sb-",         // session Supabase — écrite par la librairie, pas par nous
   "josan_login_lang",     // langue choisie sur l'écran de connexion
   "josan_profil_offline", // profil minimal mémorisé pour un démarrage hors ligne
+  "josan:anzeige",        // affichage de CET appareil : thème, taille, police, langue
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
