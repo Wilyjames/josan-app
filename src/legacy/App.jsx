@@ -995,7 +995,15 @@ export default function App({account,onSignOut}={}){
     // la ligne de paie, elle, appliquait la case. On l'applique ici, à la
     // source — comme le constat de Durchführung juste au-dessus.
     setAusfallBezahltZuschlaege((await sGet(LOHN_KONFIG_KEY,{}))?.ausfallBezahltZuschlaege);
-    const u=mitLokalerAnzeige(normUi(await sGet("app:ui",null)));setUiS(u);applyUi(u);
+    // 13.09.2026 — `normUi` INTERPOSE ICI DETRUISAIT LE STANDARD DE LA MAISON.
+    // Il reconstruit un objet de CINQ champs (theme, lang, fs, fsProzent,
+    // schrift) et laisse tomber `standard` ; `hausStandard` cherchait ensuite
+    // `u.standard` dans un objet qui ne l'avait plus. Le master posait police,
+    // taille et langue, l'ecran se recalculait aussitot — et au rechargement
+    // suivant c'etait efface de son propre ecran, sans avoir jamais atteint
+    // personne. `mitLokalerAnzeige` appelle deja `normUi` a l'interieur
+    // (ui-schrift.js l.235) : le lui passer brut est la seule facon correcte.
+    const u=mitLokalerAnzeige(await sGet("app:ui",null));setUiS(u);applyUi(u);
     setLoaded(true);
     // Hydratation PROGRESSIVE des semaines hors fenêtre (archives lointaines,
     // futur lointain) : par vagues, sans bloquer l'écran. La fusion garde la
@@ -1133,7 +1141,9 @@ export default function App({account,onSignOut}={}){
         // le reste, sinon un « nicht durchgeführt » saisi ailleurs resterait
         // invisible dans les calculs de ce navigateur.
         lade("state:durchfuehrung",dfGeladen,{}),
-        lade("app:ui",setUiS,mitLokalerAnzeige(normUi({})),x=>{const n=mitLokalerAnzeige(normUi(x));applyUi(n);return n;}),
+        // Meme correction qu'a l'autre lecture (l.998) : `normUi` interpose
+        // detruisait `standard` avant que `hausStandard` ne le lise.
+        lade("app:ui",setUiS,mitLokalerAnzeige({}),x=>{const n=mitLokalerAnzeige(x);applyUi(n);return n;}),
       ]);
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
@@ -1269,8 +1279,31 @@ export default function App({account,onSignOut}={}){
   // le theme, la taille et la police d'un profil descendaient chez tous les
   // autres. Ces trois-la restent desormais sur l'appareil (localStorage) et
   // sont RETIRES de l'ecriture partagee ; la langue, elle, ne bouge pas.
-  const setUi=(v)=>{setUiS(v);applyUi(v);lokaleAnzeigeSchreiben(v);
-    spiegelSchreiben("app:ui",ohneAnzeige(v));};
+  // ============================================================
+  //  13.09.2026 — UN CHOIX PERSONNEL N'ECRIT PLUS DANS LE MAGASIN PARTAGE.
+  //
+  //  Cette ligne ecrivait `app:ui` a CHAQUE geste d'affichage, de n'importe
+  //  quel compte : une bascule clair/sombre, un « − », un « + ». Le filtre
+  //  `ohneAnzeige` faisait son travail — il retirait les cinq champs
+  //  d'affichage — mais ce qui restait etait `{ standard }`, et `standard`
+  //  valait {} tant que la lecture le detruisait. Chaque clic sur le theme
+  //  reecrivait donc la cle partagee avec un standard VIDE : le reglage du
+  //  master disparaissait pour toute la maison, du fait de quelqu'un qui
+  //  n'avait rien demande.
+  //
+  //  Le choix personnel n'a aucune raison de voyager : il vit dans
+  //  `josan:anzeige`, sur l'appareil. Seul `setUiStandard` — reserve au
+  //  master — a affaire au magasin partage.
+  // ============================================================
+  const setUi=(v)=>{setUiS(v);applyUi(v);lokaleAnzeigeSchreiben(v);};
+  /** « Wie im Haus » pour UN champ : on efface le choix personnel, puis on
+   *  repose l'affichage SANS le réécrire en local — passer par `setUi`
+   *  remettrait aussitôt ce qu'on vient d'effacer. Un seul geste nommé, pour
+   *  les deux écrans qui l'offrent (barre de la Disposition, en-tête du
+   *  Mitarbeiter) : deux copies divergeraient. */
+  const setUiWieImHaus=(feld)=>{lokaleAnzeigeLoeschen(feld);
+    const std=(ui.standard&&ui.standard[feld]!=null)?ui.standard[feld]:normUi({})[feld];
+    const n={...ui,[feld]:std};setUiS(n);applyUi(n);};
   // 12.09.2026, ordre de Wilfrid : « mais l'admin, de son profil, peut setzen
   // la fonte standard qui s'impose a tout le monde, ainsi que la taille
   // standard, dans ses reglages ». Ce chemin-ci est le SEUL reglage d'affichage
@@ -1709,7 +1742,7 @@ export default function App({account,onSignOut}={}){
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
-    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
+    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
 
   setActiveLang((screen==="ma"&&session?.name)
     // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
@@ -3108,9 +3141,7 @@ function Dispo(props){
           title={tt("Schriftart")} aria-label={tt("Schriftart")}
           style={{fontFamily:(SCHRIFTEN.find(x=>x.id===(ui.schrift||"standard"))||SCHRIFTEN[0]).stack}}
           onChange={e=>{const v=e.target.value;
-            if(v===""){lokaleAnzeigeLoeschen("schrift");
-              const n={...ui,schrift:(ui.standard&&ui.standard.schrift)||"standard"};setUiS(n);applyUi(n);}
-            else setUi({...ui,schrift:v});}}>
+            if(v==="")setUiWieImHaus("schrift"); else setUi({...ui,schrift:v});}}>
           <option value="">{tt("Wie im Haus")}</option>
           {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</select>
         {/* 12.09.2026, ordre de Wilfrid : « non, enleve le Lokal » puis « ou
@@ -13191,7 +13222,7 @@ function MaGrosseWarnung({data,name,me}){
   </div>);
 }
 
-function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,viewAs}){
+function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs}){
   const[tab,setTab]=useState("plan");
   // n°303 · Wortlaut 162 — LA VUE EMPRUNTÉE REGARDE, ELLE N'AGIT PAS.
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
@@ -13365,6 +13396,38 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</select>
         <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
         <button className="iconbtn" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
+        {/* ============================================================
+            13.09.2026, question de Wilfrid : « les autres utilisateurs
+            peuvent-ils changer la taille et la police localement ? ils doivent
+            pouvoir le faire uniquement localement ».
+            LE PROFIL LE PLUS NOMBREUX DE LA MAISON EN ETAIT PRIVE. Ces deux
+            reglages ne vivaient que dans la barre laterale de la coquille
+            Disposition ; le Mitarbeiter, qui n'a pas cette barre, n'avait que
+            le theme. Ce n'etait pas une garde de role — c'etait une absence,
+            et elle frappait precisement ceux qui lisent l'app sur un telephone,
+            au bord d'une voie.
+            Memes contrôles, memes classes, meme chemin : `setUi` n'ecrit plus
+            que `josan:anzeige`, le stockage de l'appareil. Rien ne descend chez
+            personne. La LANGUE, elle, n'est volontairement PAS ici : celle d'un
+            salarie vient de son dossier (ui-schrift.js l.160-163), pour qu'un
+            homme ne depende pas du navigateur sur lequel il tombe.
+            ============================================================ */}
+        <div className="fs-grp ma-fs" role="group" aria-label={tt("Schriftgröße")}>
+          <button className="fs-btn" title={tt("Schrift kleiner")} aria-label={tt("Schrift kleiner")}
+            disabled={(ui.fsProzent||100)<=SCHRIFT_STUFEN[0]}
+            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,-1)})}><span className="fs-zeichen moins" aria-hidden="true" /></button>
+          <span className="fs-wert" title={tt("Schriftgröße")}>{(ui.fsProzent||100)+" %"}</span>
+          <button className="fs-btn" title={tt("Schrift größer")} aria-label={tt("Schrift größer")}
+            disabled={(ui.fsProzent||100)>=SCHRIFT_STUFEN[SCHRIFT_STUFEN.length-1]}
+            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}><span className="fs-zeichen plus" aria-hidden="true" /></button>
+        </div>
+        <select className="lang-sel schrift-sel ma-schrift" value={ui.schrift||"standard"}
+          title={tt("Schriftart")} aria-label={tt("Schriftart")}
+          style={{fontFamily:(SCHRIFTEN.find(x=>x.id===(ui.schrift||"standard"))||SCHRIFTEN[0]).stack}}
+          onChange={e=>{const v=e.target.value;
+            if(v==="")setUiWieImHaus("schrift"); else setUi({...ui,schrift:v});}}>
+          <option value="">{tt("Wie im Haus")}</option>
+          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</select>
         {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
         {/* n°302 : la cloche n'accuse une lecture que si c'est LUI qui lit
             (`roles.js#maAnsichtLesequittung`). Les actes de la cloche —
