@@ -183,7 +183,22 @@ describe("S02 ③ — `naviZu` ne balaie plus tout le menu", () => {
   it("les trois repères que le banc S37 épingle sur cet outil sont intacts", () => {
     expect(NAVI).toContain(".filter((x) => nu(x.innerText) === nu(e))");
     expect(NAVI).toContain('document.querySelector(".side-grp-items button.on")');
-    expect(NAVI).toContain("return { ok: sansBadge(aktiv) === sansBadge(eintrag), aktiv, gewollt: eintrag };");
+    // 14.09.2026 — CE BANC EPINGLAIT UNE LIGNE, PAS UNE PROPRIETE.
+    // Il exigeait le texte exact `return { ok: sansBadge(aktiv) === ... };`.
+    // Le 13.09 au soir, naviZu a cesse de lire l'entree active UNE fois apres
+    // un delai fixe de 2 500 ms — un pari, perdu des que la machine peine :
+    // trois profils ont rendu « aucune entree n'est active », et le MEME ecran
+    // du MEME profil avait REUSSI trois heures plus tot. Il attend desormais le
+    // FAIT, en relisant jusqu'a vingt secondes.
+    // Ce que ce banc garde vraiment est INTACT : le verdict se lit sur `.on` et
+    // se compare badge retire. On epingle donc les DEUX FAITS, plus l'attente
+    // neuve — une propriete se garde par ce qu'elle affirme, jamais par
+    // l'orthographe d'une ligne.
+    expect(NAVI).toContain("sansBadge(aktiv) === sansBadge(eintrag)");
+    expect(NAVI, "le verdict se lit sur l entree active du menu")
+      .toContain('document.querySelector(".side-grp-items button.on")');
+    expect(NAVI, "on attend le FAIT, jamais un delai devine")
+      .toMatch(/finAktiv|for \(;;\) \{[\s\S]{0,400}lireAktiv\(\)/);
   });
 });
 

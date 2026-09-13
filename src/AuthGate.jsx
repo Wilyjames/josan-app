@@ -2,7 +2,7 @@
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
 import { useState, useEffect, useRef } from "react";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
-import App from "./legacy/App.jsx";
+import { faul } from "./components/FaulerBildschirm.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
@@ -22,6 +22,35 @@ import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
 // module, sans import, pour la meme raison que ses soeurs : un banc doit la
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
+
+// ============================================================
+//  14.09.2026 — LA PAGE DE CONNEXION CHARGEAIT TOUTE L'ENTREPRISE.
+//
+//  MESURE AU NAVIGATEUR, production, build D7oI3j0T : la page declare
+//  QUATRE-VINGT-QUATORZE balises `<link rel="modulepreload">` et le navigateur
+//  reclame 95 morceaux de JavaScript AVANT le premier ecran, soit 5 405 ko a
+//  analyser. Pour afficher un champ de mot de passe, il chargeait la
+//  facturation, la gestion, les rapports, une vingtaine de magasins de modules
+//  que personne n'avait ouverts.
+//
+//  POURQUOI LE CHARGEMENT PARESSEUX NE SUFFISAIT PAS. App.jsx charge deja ses
+//  ECRANS a la demande (React.lazy, App.jsx l.271) — mais il importe
+//  STATIQUEMENT 56 fichiers de modules : les `repository.js`, `logic.js` et
+//  `hooks.js` d'une vingtaine de metiers. Ces imports-la entrent dans le graphe
+//  de demarrage, et Vite emet un `modulepreload` pour chacun. La paresse des
+//  ecrans etait mise en echec par la gourmandise des couches de donnees.
+//
+//  CE QU'ON CHANGE, ET RIEN DE PLUS : `App` n'est plus importe statiquement, il
+//  se charge A LA DEMANDE. Personne n'en a besoin avant d'etre connecte —
+//  AuthGate ne le rend qu'a la l.687, une fois le profil obtenu. La page de
+//  connexion n'emporte donc plus que ce dont elle se sert.
+//
+//  ON PASSE PAR `faul()` ET NON PAR `React.lazy` NU : l'aide de la maison pose
+//  deja la barriere d'erreur et le repli. Sans barriere, un morceau perime
+//  (build remplace pendant qu'un onglet dort) fait remonter l'echec jusqu'a la
+//  racine et l'ecran devient blanc, sans un mot.
+// ============================================================
+const App = faul(() => import("./legacy/App.jsx"));
 
 // La langue de l'application est rangée dans l'état applicatif, qui n'existe
 // pas encore avant la connexion : cet écran garde donc la sienne à part.
