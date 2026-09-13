@@ -67,10 +67,26 @@ describe("11.09 — la colonne d'action du Material grandit au lieu de replier u
     expect(styles).toMatch(/\.absenz-tbl td\.c,\.absenz-tbl th\.c\{min-width:52px\}/);
   });
 
-  it("la regle .wchip garde son overflow-wrap:anywhere general (aucune regression sur les AUTRES jetons de l'app)", () => {
-    // Le trou n'etait PAS le jeton lui-meme (necessaire ailleurs pour ne
-    // jamais tronquer un statut) mais la colonne trop etroite qui l'hebergeait.
-    expect(styles).toMatch(/\.wchip\{font-size:var\(--fs-xxs\);font-weight:900;padding:3px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:\.3px;max-width:100%;overflow-wrap:anywhere\}/);
+  // ============================================================
+  //  13.09.2026 — CE CONTROLE DISAIT « le trou n'etait PAS le jeton lui-meme
+  //  mais la colonne trop etroite ». C'ETAIT LA MAUVAISE MOITIE DE LA CAUSE,
+  //  et la maison l'a repaye deux fois depuis.
+  //
+  //  Le 11.09 on a elargi la colonne du Material. Le meme jour on a force
+  //  white-space:nowrap sur la pastille de covoiturage. Le 13.09, Wilfrid
+  //  envoie une capture de la matrice des documents : « GESPERR / T FUR /
+  //  BUP ». Trois colonnes etroites differentes, un seul coupable commun.
+  //
+  //  Ce coupable est overflow-wrap:anywhere sur le jeton. Il ne se contente
+  //  pas d'autoriser la coupure de secours : il rend la largeur MINIMALE de la
+  //  pastille egale a UN CARACTERE, donc n'importe quelle colonne etroite peut
+  //  l'ecraser a une lettre par ligne. break-word autorise la meme coupure de
+  //  secours mais garde la largeur du PLUS LONG MOT : la colonne doit lui
+  //  laisser cette place. Le statut n'est toujours jamais tronque — c'etait le
+  //  vrai souci de ce banc — et il n'est plus emiette.
+  // ============================================================
+  it("la regle .wchip coupe en SECOURS sans jamais emietter un mot (aucune regression sur les AUTRES jetons de l'app)", () => {
+    expect(styles).toMatch(/\.wchip\{font-size:var\(--fs-xxs\);font-weight:900;padding:3px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:\.3px;max-width:100%;overflow-wrap:break-word\}/);
   });
 
   it("le tableau du Material porte bien les DEUX classes visees par le correctif (k2-team ET k2-mat)", () => {

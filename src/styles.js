@@ -245,7 +245,20 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    deux lignes reste un jeton ; un jeton illisible n'est plus rien.
    Attention : PAS de backtick dans ce fichier — le CSS vit dans un template
    literal, et un backtick de commentaire ferme la chaine. Fait deux fois. */
-.wchip{font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:.3px;max-width:100%;overflow-wrap:anywhere}
+/* 13.09.2026 — UN MOT NE SE COUPE PAS EN DEUX, ET LA MAISON L AVAIT DEJA
+   PAYE DEUX FOIS. « NI / CHT / IM / BEST / AN / D » a l ecran de Wilfrid, puis
+   la pastille de covoiturage cassee entre son pictogramme et sa lettre. Les
+   deux fois, une rustine LOCALE : elargir une colonne, forcer nowrap sur une
+   classe. La racine restait ici. Troisieme fois le 13.09 : « GESPERR / T FUR /
+   BUP » dans la matrice des documents.
+   overflow-wrap:anywhere ne se contente pas d autoriser la coupure : il rend
+   la largeur MINIMALE de la boite egale a UN CARACTERE. N importe quelle
+   colonne etroite peut donc l ecraser a une lettre par ligne, meme quand la
+   place existait. break-word autorise la meme coupure de secours, mais garde
+   la largeur minimale du PLUS LONG MOT : la colonne doit lui laisser cette
+   place, et le mot reste entier. C est exactement ce que les deux rustines
+   d avant cherchaient a obtenir, une par une. */
+.wchip{font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:.3px;max-width:100%;overflow-wrap:break-word}
 /* ---------- LE FAIT : un libelle et un nombre ----------
    .wchip est un JETON DE STATUT — uppercase, 900, nowrap, minuscule. Il est
    fait pour « KEIN SAKRA », « MIT AUTO » : trois mots qu'on lit d'un coup.
@@ -356,7 +369,7 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0;overflow-wrap:anywhere}.grow{flex:1}.drow .grow{min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne — scope .drow (16 h 10, Porte #3 a9-r18 : un .grow libre se comprimait a 29 px) */
+.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}.drow .grow{min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne — scope .drow (16 h 10, Porte #3 a9-r18 : un .grow libre se comprimait a 29 px) */
 
 /* ---------- Plan Edit ---------- */
 .plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -905,7 +918,7 @@ td.r,th.r{white-space:nowrap}
    sans césure explicite elle sort de son cadre et pousse tout le reste, sur
    les six écrans qui l'affichent. Le lien est désormais réduit à un mot
    (voir lib/treffpunkt.js) ; ceci reste le filet pour un texte libre long. */
-.tp-zeile{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.tp-zeile{overflow-wrap:break-word;word-break:break-word;min-width:0}
 .tp-link{margin-left:6px;white-space:nowrap;text-decoration:underline;font-weight:700}
 .mc-sakra{margin-top:6px;background:#FFF3CF;color:#7a5f12;font-size:var(--fs-sm);font-weight:700;padding:6px 10px;border-radius:9px}
 .mc-sakra.self{background:linear-gradient(135deg,${C.primDeep},${C.prim});color:#fff}
@@ -1069,7 +1082,7 @@ html{scroll-behavior:smooth}
 .modal-h{background:var(--navy);color:#fff;padding:20px 22px;border-bottom:none;position:relative;overflow:hidden;font-size:var(--fs-xl)}
 .modal-h:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-110px;background:radial-gradient(circle,rgba(194,154,75,.30),transparent 70%)}
 .modal-h:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--gold)}
-.modal-h b{letter-spacing:.2px;position:relative;flex:1 1 auto;min-width:0;overflow-wrap:anywhere} /* F5 */
+.modal-h b{letter-spacing:.2px;position:relative;flex:1 1 auto;min-width:0;overflow-wrap:break-word} /* F5 */
 .modal-h .antrag-ic{width:44px;height:44px;border-radius:14px;font-size:var(--fs-3xl);box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.18);position:relative}
 .modal-h .m-x{color:rgba(255,255,255,.75);position:relative;font-size:var(--fs-3xl)}
 .modal-h .m-x:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -2182,7 +2195,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
    (SchichtBestaetigung le remplace par son etiquette), mais une valeur longue
    sans espace — adresse, nom de Baustelle — sortirait encore du cadre sur
    telephone. Ce qui deborde doit revenir a la ligne, jamais etre coupe. */
-.bst-diff{font-size:var(--fs-xs);overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.bst-diff{font-size:var(--fs-xs);overflow-wrap:break-word;word-break:break-word;min-width:0}
 .bst-band{min-width:0}
 .bst-diff s{opacity:.55;font-weight:600}
 .bst-diff b{color:#7C4713}
@@ -2364,7 +2377,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-item.rot{border-left-color:${C.red}}
 .kf-item.blau{border-left-color:${C.blue}}
 .kf-item-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.kf-item-t{font-size:var(--fs-md);min-width:0;overflow-wrap:anywhere} /* F2 */
+.kf-item-t{font-size:var(--fs-md);min-width:0;overflow-wrap:break-word} /* F2 */
 /* 05.09 (20 h 30) — URGENCE DE WILFRID : « Eskalation et Radar, les Öffnen ne sont pas alignes ». La liste
    partage .kf-item-h (flex-wrap:wrap) : un titre long renvoyait le bouton a la ligne, tantot a droite, tantot
    dessous. Sous .esk-liste l en-tete ne se plie plus : le titre se plie DANS sa colonne, le bouton reste dans
@@ -2390,7 +2403,8 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-frei{color:${C.green};font-weight:700}
 .kf-chip{font-size:var(--fs-xxs);font-weight:900;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
-.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+/* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
+.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
 .sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
 .kf-chip.orange{background:${C.amberSoft};color:${C.amber}}
 .kf-chip.gruen{background:${C.greenSoft};color:${C.green}}
@@ -2761,7 +2775,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-detail{margin-top:var(--sp-2);border-top:1px solid ${C.lineSoft};padding-top:var(--sp-2);display:flex;flex-direction:column;gap:var(--sp-2)}
 .td-detail-dl{display:grid;grid-template-columns:max-content 1fr;gap:3px var(--sp-3);margin:0;font-size:var(--fs-sm)}
 .td-detail-dl dt{color:${C.slate};font-size:var(--fs-xs);font-weight:800;padding-top:1px}
-.td-detail-dl dd{margin:0;color:${C.body};min-width:0;overflow-wrap:anywhere}
+.td-detail-dl dd{margin:0;color:${C.body};min-width:0;overflow-wrap:break-word}
 .td-detail-text{white-space:pre-wrap}
 .td-detail-sub ul{margin:3px 0 0;padding-left:18px;font-size:var(--fs-sm);color:${C.body}}
 .td-detail-sub li{margin:2px 0}
@@ -3074,7 +3088,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* -- 1. KPI : les valeurs longues (€ / h) ne se coupent plus sur téléphone -- */
 @media(max-width:540px){
- .kv{white-space:normal;overflow-wrap:anywhere;font-size:clamp(15px,4.6vw,22px);line-height:1.12}
+ .kv{white-space:normal;overflow-wrap:break-word;font-size:clamp(15px,4.6vw,22px);line-height:1.12}
  .kv.long{font-size:clamp(13px,4vw,16.5px)}
 }
 /* 04.09.2026 (ronde RESPONSIVE, coquille) : 360 -> 420 px. Une tuile KPI a
@@ -3188,7 +3202,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   box-shadow:none;border-radius:0;flex:0 0 auto;line-height:1}
 .sec-t{color:${C.ink};font-weight:600;font-size:var(--fs-lg);
   letter-spacing:.15px;text-transform:none;text-shadow:none;line-height:1.28;
-  padding:12px 14px 12px 9px;white-space:normal;overflow-wrap:anywhere;
+  padding:12px 14px 12px 9px;white-space:normal;overflow-wrap:break-word;
   flex:1 1 auto;min-width:0}
 .sec-h .wchip,.sec-h .conf-pill{flex:0 0 auto}
 [data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom-color:#2A3543}
@@ -3561,7 +3575,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .chat-anhang-chip .linkbtn{font-size:var(--fs-xl);line-height:1}
 [data-theme=dark] .chat-anhang-chip{border-color:#3A4656;color:#C7D0DB}
 .mat-pruef-label{padding:8px 10px;border-radius:10px;background:#FFF3D6;color:#7A4B00;font-size:var(--fs-xs);font-weight:850}
-.mat-pruef-details,.ma-mat-handover-info{display:grid;gap:5px;padding:10px 11px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft};font-size:var(--fs-xs);overflow-wrap:anywhere}
+.mat-pruef-details,.ma-mat-handover-info{display:grid;gap:5px;padding:10px 11px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft};font-size:var(--fs-xs);overflow-wrap:break-word}
 .ma-mat-handover-info>b{color:${C.ink}}.ma-mat-depot-photo{display:grid;gap:5px;color:${C.blue};font-size:var(--fs-xs);font-weight:800;text-decoration:none}.ma-mat-depot-photo .mat-pruef-foto{height:180px}
 .antrag-upload-pruefung{display:grid;gap:7px;margin:8px 0;padding:9px 10px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft}}.antrag-upload-pruefung .mat-pruef-foto{max-width:420px}
 /* §7 — la timeline d'un Antrag : où en est la demande, sans appeler personne. */
@@ -3611,11 +3625,11 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .mat-vorschlag-card .mv-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 14px;margin:2px 0 0}
 .mat-vorschlag-card .mv-fakt{min-width:0}
 .mat-vorschlag-card .mv-fakt dt{font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase}
-.mat-vorschlag-card .mv-fakt dd{margin:0;font-size:var(--fs-md);font-weight:700;color:${C.ink};overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mat-vorschlag-card .mv-fakt dd{margin:0;font-size:var(--fs-md);font-weight:700;color:${C.ink};overflow-wrap:break-word;font-variant-numeric:tabular-nums}
 .mat-vorschlag-card .mv-detail{font-size:var(--fs-sm);color:${C.body};margin-top:2px;font-style:normal}
 [data-theme=dark] .mat-vorschlag-card .mv-fakt dd{color:#E4EAF2}
 [data-theme=dark] .mat-vorschlag-card .mv-fakt dt{color:#9AA6B4}
-.mat-vorschlag-card>*{min-width:0;max-width:100%}.mat-vorschlag-card .kf-item-g{overflow-wrap:anywhere}
+.mat-vorschlag-card>*{min-width:0;max-width:100%}.mat-vorschlag-card .kf-item-g{overflow-wrap:break-word}
 .mat-vorschlag-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
 .mat-vorschlag-actions>*{max-width:100%}.mat-vorschlag-reject{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:7px;align-items:center;flex:1 1 520px;min-width:0;max-width:100%}
 .mat-vorschlag-reject .inp{width:100%;min-width:0;box-sizing:border-box}
@@ -3901,7 +3915,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    fuhrpark s en servent — ils n en changent pas la definition. */
 .uk-fakten{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:7px}
 .uk-fakten>span{font-size:var(--fs-sm);color:${C.body};background:${C.paper};border:1px solid ${C.lineSoft};
-  border-radius:999px;padding:3px 10px;max-width:100%;overflow-wrap:anywhere}
+  border-radius:999px;padding:3px 10px;max-width:100%;overflow-wrap:break-word}
 .uk-zahlungen{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .uk-akt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 [data-theme=dark] .uk-karte{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
@@ -3910,7 +3924,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* -- LOHN-KLÄRUNG (Bloc 13) : le dialogue vit AU cas — trois voix. -- */
 .klr-zeit{font-size:var(--fs-xs);font-weight:700;color:${C.slate2};font-variant-numeric:tabular-nums}
-.klr-dialog{margin-top:7px;font-size:var(--fs-md);line-height:1.5;padding:8px 12px;border-radius:10px;overflow-wrap:anywhere}
+.klr-dialog{margin-top:7px;font-size:var(--fs-md);line-height:1.5;padding:8px 12px;border-radius:10px;overflow-wrap:break-word}
 .klr-dialog i{color:${C.slate};font-size:var(--fs-xs)}
 .klr-dialog.frage{background:${C.amberSoft};border-left:3px solid ${C.amber}}
 .klr-dialog.antwort{background:${C.skyPale};border-left:3px solid ${C.blue}}
@@ -3953,10 +3967,10 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .warn-gross{background:linear-gradient(135deg,rgba(162,51,47,.22),rgba(162,51,47,.08));color:#F0A9A5}
 [data-theme=dark] .warn-gross-sub{color:#B6C0CC}
 .mat-storno-warn{margin-top:12px}
-.mat-storno-warn-kopf{overflow-wrap:anywhere}
+.mat-storno-warn-kopf{overflow-wrap:break-word}
 .mat-storno-row{display:grid;grid-template-columns:minmax(140px,1fr) max-content minmax(180px,1.35fr) max-content max-content;
   align-items:center;gap:8px 12px;padding:9px 0;border-top:1px solid rgba(162,51,47,.18)}
-.mat-storno-name,.mat-storno-meta{min-width:0;overflow-wrap:anywhere}
+.mat-storno-name,.mat-storno-meta{min-width:0;overflow-wrap:break-word}
 .mat-storno-menge{white-space:nowrap;text-align:right}
 .mat-storno-row>.wchip{justify-self:start}
 .mat-storno-row>.linkbtn{justify-self:end}
@@ -4317,7 +4331,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .dist-korr{margin:4px 0 8px}
 .dist-korr-b{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid ${C.line};border-radius:8px;max-height:340px;overflow-y:auto}
 .dist-korr-z{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid ${C.line}}
-.dist-korr-s{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.dist-korr-s{flex:1 1 220px;min-width:0;overflow-wrap:break-word}
 .dist-korr-km{width:80px;text-align:right}
 .dist-korr-g{flex:1;min-width:150px}
 .off-fremd{margin-left:8px;opacity:.9}
@@ -4331,8 +4345,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    largeur de colonne et étirait le fond du menu jusque sur la page. Chaque
    avis occupe sa propre ligne et se replie dans la largeur réelle du tiroir. */
 .side-foot>.fuss-warte,.side-foot>.fuss-halt,.side-foot>.fuss-korb,.side-foot>.fuss-fremd{
-  grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal}
-.side-foot .fuss-warte-halt,.side-foot .fuss-grund{white-space:normal;overflow-wrap:anywhere}
+  grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:break-word;white-space:normal}
+.side-foot .fuss-warte-halt,.side-foot .fuss-grund{white-space:normal;overflow-wrap:break-word}
 .vw-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}
 .vw-archiv summary{cursor:pointer;color:${C.slate};font-size:var(--fs-sm);font-weight:800}
 .vw-archiv .kf-liste{margin-top:9px}
@@ -4452,17 +4466,17 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .tbl td.tnum,.tbl th.tnum{text-align:right}
 /* Unterkunft Übersicht : jetons sous le grand chiffre, sous-ligne, lignes d alerte a trois colonnes */
 .kpi-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.kpi-sub{display:block;margin-top:7px;font-size:var(--fs-xs);line-height:1.45;overflow-wrap:anywhere}
-.drow .grow{overflow-wrap:anywhere}
+.kpi-sub{display:block;margin-top:7px;font-size:var(--fs-xs);line-height:1.45;overflow-wrap:break-word}
+.drow .grow{overflow-wrap:break-word}
 .drow .mono{flex:0 0 auto;text-align:right}
 [data-theme=dark] .wchip.slate{background:#1B222D;color:#93A0AF}
 /* Verwaltung KOSTEN : recap a trois etages, table avec pied, ligne Verpflegung en flex */
 .kos-akt{margin:0 12px}
 .kos-summen .lbl{margin:0}
 .kos-vpf-z{display:flex;align-items:center;gap:8px;min-width:0}
-.kos-vpf-n{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}
+.kos-vpf-n{flex:1;min-width:0;font-weight:800;overflow-wrap:break-word}
 .kos-betrag,.kos-vpf-z .inp.w-betrag{text-align:right;font-variant-numeric:tabular-nums}
-.kos-zuord{overflow-wrap:anywhere;min-width:14ch}
+.kos-zuord{overflow-wrap:break-word;min-width:14ch}
 .kos-datum{white-space:nowrap;font-variant-numeric:tabular-nums}
 .kos-tab-akt{display:flex;gap:6px;justify-content:flex-end}
 .kos-bereich>.sec-b>.kf-liste{max-height:none;overflow:visible;padding-right:0}
@@ -4495,7 +4509,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .vlf-e-h .grow{min-width:0}
 .vlf-e-m{align-items:center}
 .vlf-e-m .kf-chip{text-transform:none;letter-spacing:0}
-.vlf-grund{overflow-wrap:anywhere}
+.vlf-grund{overflow-wrap:break-word}
 .vlf-zahl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px;font-size:var(--fs-sm)}
 .vlf-mehr{display:flex;justify-content:center;margin-top:12px}
 .vlf .dayname{display:flex;align-items:center;gap:6px;color:${C.slate};border-bottom-color:${C.line}}
@@ -4503,7 +4517,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 @media(max-width:760px){.vlf-filter .vlf-f,.vlf-filter .vlf-f.wide{flex:1 1 100%}}
 /* Fahrgemeinschaft : KPI a trois etages, jeton d etat en colonne fixe, valeur a droite, sous-ligne */
 .fg-kpi .kl{margin:0 0 6px}
-.fg-kpi-sub{display:block;margin-top:6px;font-size:var(--fs-sm);line-height:1.35;color:${C.slate};font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fg-kpi-sub{display:block;margin-top:6px;font-size:var(--fs-sm);line-height:1.35;color:${C.slate};font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 [data-theme=dark] .fg-kpi-sub{color:#8D99A8}
 .kpi .ka.blau{background:${C.blue}}
 .kpi .ka.gruen{background:${C.green}}
@@ -4512,7 +4526,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .drow>.w150.dchip>.wchip{width:100%;min-height:22px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .drow>.mono.dwert{margin-left:auto;flex:0 0 auto;font-size:var(--fs-sm);font-weight:800;white-space:nowrap;color:${C.ink}}
 [data-theme=dark] .drow>.mono.dwert{color:#E7EDF5}
-.drow .fns.drow-sub{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
+.drow .fns.drow-sub{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:1.35;overflow-wrap:break-word}
 @media(max-width:540px){.drow>.w150.dchip{width:100%}.drow>.mono.dwert{margin-left:0}}
 /* Projekte & Nachträge : cartes structurees, chiffres a droite, alertes de budget en classes */
 .pj-abstand{margin-top:10px}
@@ -4523,7 +4537,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .pj-mz{display:flex;flex-direction:column;gap:1px;min-width:9ch}
 .pj-mz>b{font-size:var(--fs-md);color:${C.ink};white-space:nowrap}
 [data-theme=dark] .pj-mz>b{color:#E7EDF5}
-.pj-warn{margin-top:6px;padding:6px 10px;border-radius:9px;font-size:var(--fs-sm);font-weight:700;background:${C.amberSoft};color:${C.amber};overflow-wrap:anywhere}
+.pj-warn{margin-top:6px;padding:6px 10px;border-radius:9px;font-size:var(--fs-sm);font-weight:700;background:${C.amberSoft};color:${C.amber};overflow-wrap:break-word}
 .pj-warn.ueber{background:${C.redSoft};color:${C.red}}
 .pj-weg{margin-left:4px}
 .pj-zelle-chip{margin-right:3px}
@@ -4568,7 +4582,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .taa-gruppe .taa-zeile{box-shadow:none;border-radius:10px;padding:8px 10px;gap:5px;background:transparent}
 [data-theme=dark] .taa-gruppe .taa-zeile{background:transparent}
 .drow.taa-row{gap:10px;padding:0;align-items:flex-start;flex-wrap:wrap}
-.taa-t{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};overflow-wrap:anywhere}
+.taa-t{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};overflow-wrap:break-word}
 [data-theme=dark] .taa-t{color:#E7EDF5}
 .taa-marken{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:0 0 auto}
 .taa-akt{justify-content:flex-end;gap:6px;margin-top:2px}
@@ -4667,7 +4681,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .tbl.tbl-karten tbody{display:block}
  .tbl.tbl-karten tbody tr{display:block;border:1px solid ${C.line};border-radius:12px;padding:9px 11px;margin-bottom:8px;background:${C.paper}}
  .tbl.tbl-karten tbody tr:hover td{background:transparent}
- .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:anywhere}
+ .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
  .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:${C.slate}}
  .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0}
  .tbl.tbl-karten tbody td:first-child{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};padding:0 0 6px;margin-bottom:5px;border-bottom:1px solid ${C.lineSoft}}
@@ -4684,12 +4698,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
 @media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
 .fgrid>.lbl:has(textarea.inp.ta){grid-column:1/-1}
-.ub-meta>.fns{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+.ub-meta>.fns{flex:1 1 100%;min-width:0;overflow-wrap:break-word}
 @media(max-width:820px){.ub-btns .btn-wa{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
 @media(max-width:560px){.ub-erf-q{flex-direction:column;align-items:stretch;width:100%}.ub-erf-q .inp{width:100%;min-width:0}.ub-erf-row>.bst-ok,.ub-erf-row>.bst-nein{flex:1 1 100%;justify-content:center}}
 .bst-row,.bst-form{gap:10px}
 @media(max-width:390px){.bst-row>.bst-ok,.bst-row>.bst-nein,.bst-form>.bst-nein,.bst-form>.bst-later,.kf-lt-akt>.bst-ok,.kf-lt-akt>.bst-nein{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center}}
-.kf-item-h>.kf-item-g{margin:0;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.kf-item-h>.kf-item-g{margin:0;min-width:0;flex:1 1 auto;overflow-wrap:break-word}
 @media(max-width:820px){.antrag-dispo-split{grid-template-columns:1fr}.antrag-dispo-split>.sec:last-child{grid-column:auto}}
 .fp-form>.lbl.fbreit{grid-column:1/-1}
 .sa-typ{flex-wrap:wrap;max-width:100%}
@@ -4697,7 +4711,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:560px){.an-form-row>.inp.an-grund{flex:1 1 100%}.ma-an-f>.linkbtn{min-height:44px;min-width:44px;padding:0 12px;border:1px solid ${C.line};border-radius:11px;display:inline-flex;align-items:center;justify-content:center}}
 .adr-liste{flex-basis:100%;min-width:0}
 /* PLANUNG (dateien, datencenter, kraftstoff, material, ln, notation) : cartes par ENVELOPPE .table-scroll.tbl-karten (etiquette data-l), rangees de champs, modales nommees, vignettes photo */
-@media(max-width:620px){.table-scroll.tbl-karten{overflow:visible;max-height:none}.tbl-karten .tbl,.tbl-karten .tbl tbody,.tbl-karten .tbl tr,.tbl-karten .tbl td{display:block;width:auto;min-width:0}.tbl-karten .tbl thead{display:none}.tbl-karten .tbl tr{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:10px 12px;margin-bottom:9px;box-shadow:var(--sh)}.tbl-karten .tbl td{border:none;padding:3px 0;display:flex;gap:11px;align-items:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:var(--fs-md)}.tbl-karten .tbl td:before{content:attr(data-l);flex:0 0 38%;max-width:150px;padding-top:3px;color:${C.slate};font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase}.tbl-karten .tbl td[colspan]:before{content:none}.tbl-karten .tbl td>*{min-width:0}.tbl-karten .tbl td.b{font-size:var(--fs-lg)}.tbl-karten .tbl td .kf-lt-akt,.tbl-karten .tbl td .inp{flex:1 1 auto;min-width:0}.tbl-karten .tbl td.b:first-child,.tbl-karten .tbl th:first-child{position:static;background:transparent}[data-theme=dark] .tbl-karten .tbl tr{background:#151B24;border-color:#232C39}}
+@media(max-width:620px){.table-scroll.tbl-karten{overflow:visible;max-height:none}.tbl-karten .tbl,.tbl-karten .tbl tbody,.tbl-karten .tbl tr,.tbl-karten .tbl td{display:block;width:auto;min-width:0}.tbl-karten .tbl thead{display:none}.tbl-karten .tbl tr{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:10px 12px;margin-bottom:9px;box-shadow:var(--sh)}.tbl-karten .tbl td{border:none;padding:3px 0;display:flex;gap:11px;align-items:flex-start;text-align:left;white-space:normal;overflow-wrap:break-word;font-size:var(--fs-md)}.tbl-karten .tbl td:before{content:attr(data-l);flex:0 0 38%;max-width:150px;padding-top:3px;color:${C.slate};font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase}.tbl-karten .tbl td[colspan]:before{content:none}.tbl-karten .tbl td>*{min-width:0}.tbl-karten .tbl td.b{font-size:var(--fs-lg)}.tbl-karten .tbl td .kf-lt-akt,.tbl-karten .tbl td .inp{flex:1 1 auto;min-width:0}.tbl-karten .tbl td.b:first-child,.tbl-karten .tbl th:first-child{position:static;background:transparent}[data-theme=dark] .tbl-karten .tbl tr{background:#151B24;border-color:#232C39}}
 .feld-reihe{align-items:flex-end}
 .feld-reihe>.lbl{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0}
 @media(max-width:560px){.feld-reihe>.lbl{flex:1 1 100%}.feld-reihe>.lbl .inp{width:100%;max-width:100%}}
@@ -5073,7 +5087,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .next-card{border-radius:var(--r-l);box-shadow:0 2px 6px rgba(26,39,56,.10),0 20px 44px rgba(26,39,56,.20)}
 .next-top{flex-wrap:wrap;row-gap:4px}
 .next-kick{line-height:1.3}
-.next-main b{line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.next-main b{line-height:1.25;min-width:0;overflow-wrap:break-word}
 .next-psa{border-radius:var(--r-s);line-height:1.55;box-shadow:none}
 /* 4 · LE JOUR, SA CARTE, SES BANDEAUX. Une carte porte UN rayon ; ce qui
    est pose sur elle en porte un plus petit. Un bandeau est DANS la carte,
@@ -5089,8 +5103,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .mcard{border-radius:var(--r-m);transition:box-shadow var(--tr),border-color var(--tr),transform var(--tr)}
 .mcard:hover{box-shadow:0 2px 6px rgba(26,39,56,.06),0 16px 38px rgba(26,39,56,.12)}
 .mc-t{flex-wrap:wrap;row-gap:4px}
-.mc-t b{font-weight:700;line-height:1.25;min-width:0;overflow-wrap:anywhere}
-.mc-line,.mc-kollegen,.mc-k{line-height:1.5;overflow-wrap:anywhere}
+.mc-t b{font-weight:700;line-height:1.25;min-width:0;overflow-wrap:break-word}
+.mc-line,.mc-kollegen,.mc-k{line-height:1.5;overflow-wrap:break-word}
 .mc-hinweis,.mc-sakra,.mc-ln{box-shadow:none;border-radius:var(--r-s);line-height:1.5}
 .mc-hinweis{line-height:1.55}
 .frei-strip,.autochip,.notfall{box-shadow:none;line-height:1.5}
@@ -5102,7 +5116,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .mc-team-meldung{margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);
  border-radius:var(--r-s);background:${C.lineSoft};border-left:3px solid ${C.prim};box-shadow:none}
 .mc-team-meldung>.fns{line-height:1.55;margin-bottom:var(--sp-1)}
-.mc-team-row{overflow-wrap:anywhere}
+.mc-team-row{overflow-wrap:break-word}
 [data-theme=dark] .mc-team-meldung{background:#161C26;border-left-color:${C.primSoft}}
 [data-theme=dark] .mc-team-row{border-bottom-color:#242E3B}
 [data-theme=dark] .mc-sakra{background:#28220F;color:#E4C98D}
@@ -5139,12 +5153,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .antr-btns button:hover:not(:disabled){box-shadow:var(--sh-2)}
 .antr-btns button:active:not(:disabled){transform:translateY(0) scale(.985)}
 .antr-btns button:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
-.antr-btns span{line-height:1.3;overflow-wrap:anywhere}
+.antr-btns span{line-height:1.3;overflow-wrap:break-word}
 .antr-separated button small{line-height:1.4}
 .antr-list{border:var(--bd);border-radius:var(--r-l);box-shadow:var(--sh-2)}
 .antr-item{border-bottom:var(--bd-soft)}
 .antr-item b{font-weight:700}
-.antr-detail{line-height:1.5;overflow-wrap:anywhere}
+.antr-detail{line-height:1.5;overflow-wrap:break-word}
 .st-chip{border-radius:999px;line-height:1.4}
 [data-theme=dark] .antr-btns>button{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .antr-btns span{color:#D8DFE9}
@@ -5158,7 +5172,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .prof-photo{flex-wrap:wrap;gap:var(--sp-4)}
 .prof-row{border-bottom:var(--bd-soft)}
 .prof-row span{}
-.prof-row b{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.prof-row b{font-weight:700;min-width:0;overflow-wrap:break-word}
 .verf-day{border-width:1px;border-radius:var(--r-s);
  transition:background var(--tr),border-color var(--tr),transform var(--tr)}
 .verf-day:active:not(:disabled){transform:scale(.97)}
@@ -5175,7 +5189,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .chat-note{line-height:1.5}
 /* 9 · LES FICHES DU PROFIL (vehicule, logement, covoiturage) : les faits
    se lisent, ils ne se serrent pas. */
-.uk-fakten>span{border:var(--bd-soft);line-height:1.5;overflow-wrap:anywhere}
+.uk-fakten>span{border:var(--bd-soft);line-height:1.5;overflow-wrap:break-word}
 /* 10 · LA COLONNE DU TELEPHONE SUR UN GRAND ECRAN. Entre 621 et 899 px
    l app tient dans 520 px au milieu d une page vide : on lui donne son
    bord, comme a un appareil pose sur la table. */
@@ -5226,7 +5240,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .uk-bereich .uk-karte,[data-theme=dark] .fg-bereich .uk-karte{background:linear-gradient(180deg,#1B222D,#171E28);border-color:#28323F;border-left-color:${C.prim}}
 [data-theme=dark] .uk-bereich .uk-karte:hover,[data-theme=dark] .fg-bereich .uk-karte:hover{box-shadow:var(--sh-2)}
 .uk-bereich .uk-karte.uk-karte-dim{opacity:.65;border-left-color:${C.slate2}}
-.uk-bereich .uk-name,.fg-bereich .uk-name{font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.uk-bereich .uk-name,.fg-bereich .uk-name{font-weight:700;line-height:1.25;overflow-wrap:break-word}
 .uk-bereich .uk-kopf,.fg-bereich .uk-kopf{gap:var(--sp-2)}
 .uk-bereich .uk-kopf .wchip,.fg-bereich .uk-kopf .wchip{font-variant-numeric:tabular-nums;min-height:22px;display:inline-flex;align-items:center}
 .uk-bereich .uk-fakten,.fg-bereich .uk-fakten{gap:var(--sp-1) var(--sp-2);margin-top:var(--sp-2)}
@@ -5294,9 +5308,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* La date est un TITRE : serree, chiffres a chasse fixe (deux dates l une
    sous l autre s alignent), et elle revient a la ligne plutot que de pousser
    l anneau hors de l ecran. */
-.cock-date{line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cock-date{line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 .cock-sub{line-height:1.55;font-variant-numeric:tabular-nums;
- margin-top:var(--sp-1);overflow-wrap:anywhere}
+ margin-top:var(--sp-1);overflow-wrap:break-word}
 /* L anneau de confirmation : son etiquette est une ETIQUETTE (800, capitales
    larges), pas un titre en gras. */
 .ring-wrap{gap:var(--sp-1);flex:0 0 auto}
@@ -5342,13 +5356,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       surtout : un avertissement nomme un chantier, une personne, une heure —
       il doit pouvoir revenir a la ligne au lieu d elargir la page. -- */
 .warnrow{border-radius:var(--r-s);padding:var(--sp-3);margin-bottom:var(--sp-2);
- line-height:1.5;overflow-wrap:anywhere;min-width:0}
+ line-height:1.5;overflow-wrap:break-word;min-width:0}
 /* « Keine Konflikte — sauber geplant. » etait une phrase verte posee sur le
    blanc, sans forme : elle ne se lisait pas comme un ETAT. C est le pendant
    exact de .warnrow — meme rayon, meme padding, meme liseré — en vert. */
 .okrow{background:${C.greenSoft};border-left:3px solid ${C.green};
  border-radius:var(--r-s);padding:var(--sp-3);gap:var(--sp-2);
- line-height:1.5;overflow-wrap:anywhere;min-width:0;box-shadow:none}
+ line-height:1.5;overflow-wrap:break-word;min-width:0;box-shadow:none}
 .okrow>span{min-width:0}
 .okrow>svg{flex:0 0 auto}
 /* .okrow.warte est le meme bandeau en ambre : son liseré suit sa couleur. */
@@ -5362,7 +5376,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .befund-sek{border-radius:0 var(--r-s) var(--r-s) 0;padding:var(--sp-2) var(--sp-3)}
 .befund-kopf{gap:var(--sp-2);line-height:1.3}
 .befund-kopf .n{font-weight:800;line-height:1.6}
-.befund-zeile{margin-top:var(--sp-1);line-height:1.55;overflow-wrap:anywhere}
+.befund-zeile{margin-top:var(--sp-1);line-height:1.55;overflow-wrap:break-word}
 
 /* -- LE TREND. Les deux titres des courbes vivaient en styles EN LIGNE
       (fontWeight:900, px) : un poids de chiffre sur une
@@ -5970,7 +5984,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .nc-naechste:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
 .nc-naechste:active{transform:translateY(0) scale(.995);box-shadow:var(--sh-1)}
 .nc-naechste b{}
-.nc-naechste span{font-weight:700;overflow-wrap:anywhere}
+.nc-naechste span{font-weight:700;overflow-wrap:break-word}
 .nc-naechste i{line-height:1.55}
 
 /* Une ligne de notification : lisere d etat 4 px, rayon de l objet
@@ -5980,15 +5994,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .nc-item:hover{box-shadow:var(--sh-1)}
 .nc-item.erledigt{opacity:.55}
 .nc-main{min-width:0}
-.nc-t{font-weight:700;min-width:0;overflow-wrap:anywhere}
-.nc-x{line-height:1.55;overflow-wrap:anywhere}
+.nc-t{font-weight:700;min-width:0;overflow-wrap:break-word}
+.nc-x{line-height:1.55;overflow-wrap:break-word}
 .nc-meta{font-variant-numeric:tabular-nums}
 .nc-frist{border-radius:999px}
 .nc-neu{box-shadow:0 0 0 3px ${C.primPale}}
 .nc-gruppe{border-bottom:var(--bd-soft)}
 .nc-gruppe-h{border-radius:var(--r-s);transition:background var(--tr)}
 .nc-gruppe-h:hover{background:${C.lineSoft}}
-.nc-gruppe-h b{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.nc-gruppe-h b{font-weight:700;min-width:0;overflow-wrap:break-word}
 .nc-gruppe-h .fns{line-height:1.55}
 .nc-akt{border-radius:var(--r-s);
  transition:transform var(--tr),background var(--tr),border-color var(--tr),box-shadow var(--tr)}
@@ -6006,14 +6020,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .nc-skel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3) var(--sp-2)}
 .an-item,.ma-an-item{border-radius:var(--r-m);box-shadow:var(--sh-2);
  transition:box-shadow var(--tr),border-color var(--tr)}
-.an-item-titel,.ma-an-titel{font-weight:700;overflow-wrap:anywhere}
+.an-item-titel,.ma-an-titel{font-weight:700;overflow-wrap:break-word}
 .an-item-text,.ma-an-text{line-height:1.55}
 .an-item-f,.ma-an-f{border-top-color:${C.lineSoft}}
 .an-form{border-radius:var(--r-m);border:var(--bd);box-shadow:var(--sh-1)}
 .an-bearb{border-radius:var(--r-s);box-shadow:none}
 .an-lbl{}
 .an-liste{gap:var(--sp-3)}
-.an-offene-namen{line-height:1.55;overflow-wrap:anywhere}
+.an-offene-namen{line-height:1.55;overflow-wrap:break-word}
 .ma-an-head{font-weight:800}
 .ma-anschlaege{gap:var(--sp-2)}
 /* — BESTAETIGUNG · un bandeau est DANS la carte : lisere d etat a
@@ -6021,10 +6035,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .bst-woche,.bst-band{border:var(--bd-soft);border-left:4px solid ${C.amber};
  border-radius:var(--r-s);box-shadow:none}
 .bst-woche span,.bst-band b{line-height:1.55}
-.bst-neu{line-height:1.55;overflow-wrap:anywhere}
+.bst-neu{line-height:1.55;overflow-wrap:break-word}
 .bst-storno{line-height:1.55}
 .bst-pill{border-radius:999px}
-.bst-grund{line-height:1.55;overflow-wrap:anywhere}
+.bst-grund{line-height:1.55;overflow-wrap:break-word}
 .bst-hint{line-height:1.55}
 .bst-ok,.bst-nein,.bst-later,.bst-wbtn{border-radius:var(--r-m);
  transition:transform var(--tr),box-shadow var(--tr),background var(--tr),border-color var(--tr)}
@@ -6036,7 +6050,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .bst-ok:disabled,.bst-nein:disabled,.bst-later:disabled,.bst-wbtn:disabled{
  opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
 .ub-row,.ub-rk,.ub-fall{border-radius:var(--r-m);box-shadow:var(--sh-2)}
-.ub-name{min-width:0;overflow-wrap:anywhere;font-weight:700}
+.ub-name{min-width:0;overflow-wrap:break-word;font-weight:700}
 .ub-meta{line-height:1.55;font-variant-numeric:tabular-nums}
 .ub-chip,.ub-stufe{border-radius:999px}
 .ub-fall-b{line-height:1.55}
@@ -6054,10 +6068,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .pkx-row{border-top-color:${C.lineSoft}}
 .pkx-actions{border-top:var(--bd-soft)}
 .pkx-unbesetzt{padding:0;overflow:hidden}
-.pkx-unbesetzt>summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.pkx-unbesetzt>summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);font-weight:700;line-height:1.45;overflow-wrap:break-word}
 .pkx-unbesetzt>summary:focus-visible{outline:2px solid ${C.prim};outline-offset:-2px}
 .pkx-unbesetzt-liste{display:grid;gap:var(--sp-1);max-height:280px;overflow:auto;padding:var(--sp-2) var(--sp-3) var(--sp-3);border-top:var(--bd-soft)}
-.pkx-unbesetzt-z{padding:var(--sp-2);border:var(--bd-soft);border-radius:var(--r-s);background:${C.card};line-height:1.45;overflow-wrap:anywhere}
+.pkx-unbesetzt-z{padding:var(--sp-2);border:var(--bd-soft);border-radius:var(--r-s);background:${C.card};line-height:1.45;overflow-wrap:break-word}
 [data-theme=dark] .pkx-unbesetzt-z{background:#1B222D;border-color:#2A3442}
 .anw{border-width:1px;transition:background var(--tr),border-color var(--tr),color var(--tr),transform var(--tr)}
 .anw:active{transform:scale(.97)}
@@ -6099,7 +6113,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .bub{box-shadow:var(--sh-1)}
 .bub-t{line-height:1.55}
 .bub-m{font-variant-numeric:tabular-nums}
-.bub-n{overflow-wrap:anywhere}
+.bub-n{overflow-wrap:break-word}
 .bubbles .dayname{font-weight:800}
 .chat-datei{overflow-wrap:anywhere}
 .chat-note{line-height:1.55}
@@ -6525,7 +6539,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .signatur-wrap{border-radius:var(--r-m)}
 .signatur-pad{border-radius:var(--r-s)}
 .signatur-fuss{gap:var(--sp-2);padding:var(--sp-1) var(--sp-2)}
-.signatur-fuss .fns{line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.signatur-fuss .fns{line-height:1.55;min-width:0;overflow-wrap:break-word}
 .signatur-fuss .linkbtn{min-height:var(--tap);display:inline-flex;align-items:center;flex:0 0 auto}
 [data-theme=dark] .signatur-fuss .fns{color:#9AA6B4}
 
@@ -7151,7 +7165,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   border:var(--bd);border-left:4px solid ${C.prim};border-radius:var(--r-m);
   padding:var(--sp-3);margin-bottom:var(--sp-3);box-shadow:var(--sh-2)}
  .stk table.st-rent td{display:flex;align-items:baseline;justify-content:space-between;
-  gap:var(--sp-3);border:0;padding:var(--sp-1) 0;text-align:right;overflow-wrap:anywhere}
+  gap:var(--sp-3);border:0;padding:var(--sp-1) 0;text-align:right;overflow-wrap:break-word}
  .stk table.st-rent td[data-lbl]:before{content:attr(data-lbl);flex:0 0 44%;text-align:left;
   font-size:var(--fs-xxs);font-weight:800;text-transform:uppercase;color:${C.slate}}
  .stk table.st-rent td:first-child{display:block;text-align:left;font-size:var(--fs-md);
@@ -7231,7 +7245,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
 /* — 12 · AUCUN DEFILEMENT HORIZONTAL DE LA PAGE (langue §9.1). Ce qui est
      large defile DANS son cadre ; les longs libelles se coupent au mot. — */
-.stk .sec-t,.stk .kf-item-t,.stk .drow .grow{overflow-wrap:anywhere;min-width:0}
+.stk .sec-t,.stk .kf-item-t,.stk .drow .grow{overflow-wrap:break-word;min-width:0}
 @media(max-width:620px){
  .stk .table-scroll,.stk .tbl-wrap{max-width:100%}
  .stk .kf-lt-akt>.btn{flex:1 1 auto;justify-content:center}
@@ -7397,7 +7411,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .lohn-klr .mv-fakt{min-width:0}
 .lohn-klr .mv-fakt dt{font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase}
 .lohn-klr .mv-fakt dd{margin:0;font-size:var(--fs-md);font-weight:700;color:${C.ink};
- overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ overflow-wrap:break-word;font-variant-numeric:tabular-nums}
 /* Le motif est une PHRASE, pas une valeur : toute la largeur, poids de lecture. */
 .lohn-klr .klr-fakt-breit{grid-column:1/-1}
 .lohn-klr .klr-fakt-breit dd{font-weight:600;line-height:1.5;font-variant-numeric:normal}
@@ -7411,7 +7425,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .lohn-klr .klr-msg-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2)}
 .lohn-klr .klr-msg-k b{font-size:var(--fs-sm)}
 .lohn-klr .klr-msg-t{margin-top:2px;font-size:var(--fs-md);line-height:1.55;
- color:${C.body};overflow-wrap:anywhere}
+ color:${C.body};overflow-wrap:break-word}
 /* LA VOIX QUI ANNULE — un cas ecarte, une decision reprise. Meme idee que la
    ligne stornee du journal du Material : gris, pas rouge ; ce n est pas une
    alerte, c est un fait reste au dossier. */
@@ -7644,7 +7658,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
     la valeur hors de l ecran. */
  .vlf-liste .vlf-e [data-l]:before{content:attr(data-l);flex:0 0 88px;
   color:${C.slate};font-size:var(--fs-xxs);font-weight:700;
-  text-transform:uppercase;line-height:1.4;overflow-wrap:anywhere}
+  text-transform:uppercase;line-height:1.4;overflow-wrap:break-word}
  /* Ce qui n a pas d etiquette s aligne sur la colonne des valeurs. */
  .vlf-liste .vlf-e-h>.vlf-dom,.vlf-liste .vlf-e-h>.wchip,
  .vlf-liste .vlf-e-m>*:not([data-l]){margin-left:calc(88px + var(--sp-2))}
@@ -7692,7 +7706,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .pk-status-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 /* Le motif ne court pas sur trois lignes : deux au plus, la suite en infobulle. */
 .pk-grund{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
- overflow:hidden;line-height:1.35;max-width:100%;overflow-wrap:anywhere;color:${C.slate}}
+ overflow:hidden;line-height:1.35;max-width:100%;overflow-wrap:break-word;color:${C.slate}}
 .pk-geste{justify-content:flex-end}
 /* LA MARQUE DE L ABSENT — bande a gauche et retrait, le geste exact de la
    ligne annulee du journal du material. */

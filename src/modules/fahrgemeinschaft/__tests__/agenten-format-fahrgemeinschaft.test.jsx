@@ -270,7 +270,10 @@ describe("⑤ src/styles.js porte les règles que ces écrans appellent", () => 
     expect(r, "règle .fg-kpi-sub{…} absente de src/styles.js").toBeTruthy();
     expect(r[0]).toContain("var(--fs-sm)");
     expect(r[0]).toContain("tabular-nums");
-    expect(r[0]).toContain("overflow-wrap:anywhere");
+    // 13.09.2026 : la sous-ligne porte des mots et des chiffres, pas un jeton
+    // insécable. « break-word » la fait toujours revenir à la ligne, sans
+    // permettre à une tuile étroite de l'émietter lettre par lettre.
+    expect(r[0]).toContain("overflow-wrap:break-word");
   });
 
   it("le trait de la tuile a ses trois variantes nommées — donc le thème sombre", () => {

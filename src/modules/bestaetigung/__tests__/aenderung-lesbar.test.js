@@ -75,9 +75,28 @@ describe("n°68 · le bandeau se lit sur un téléphone", () => {
       .not.toMatch(/\{a\.alt \|\| "—"\}/);
   });
 
-  it("⑧ ceinture et bretelles : ce qui dépasse revient à la ligne", () => {
+  // ============================================================
+  //  13.09.2026 — CE CONTRÔLE EXIGEAIT « anywhere ». IL AVAIT RAISON SUR LE
+  //  BUT, TORT SUR LE MOYEN.
+  //
+  //  Le but est juste et reste tenu : une valeur longue sans espace — une
+  //  adresse, un nom de Baustelle — doit revenir à la ligne au lieu de sortir
+  //  du cadre sur téléphone. C'est ce que fait « break-word » : un mot qui ne
+  //  tient pas sur sa propre ligne est coupé, exactement comme avant.
+  //
+  //  CE QUE « anywhere » AJOUTAIT EN PLUS, ET QUI ÉTAIT LE DÉFAUT : il rend la
+  //  largeur MINIMALE de la boîte égale à UN CARACTÈRE. La boîte pouvait donc
+  //  être écrasée à une lettre par ligne même quand la place existait — c'est
+  //  ce qui a donné « GESPERR / T FÜR / BÜP » à l'écran de Wilfrid le 13.09,
+  //  et « NI / CHT / IM / BEST / AN / D » avant lui. « break-word » garde la
+  //  largeur du plus long mot : le cadre doit lui laisser cette place.
+  //
+  //  On exige donc la césure de SECOURS, sans la permission de couper partout.
+  // ============================================================
+  it("⑧ ceinture et bretelles : ce qui dépasse revient à la ligne, sans couper un mot en deux", () => {
     const regel = (CSS.match(/\.bst-diff\{([^}]*)\}/) || [])[1] || "";
-    expect(regel).toMatch(/overflow-wrap:\s*anywhere/);
+    expect(regel).toMatch(/overflow-wrap:\s*break-word/);
     expect(regel).toMatch(/word-break:\s*break-word/);
+    expect(regel, "« anywhere » écrase la boîte à un caractère de large").not.toMatch(/anywhere/);
   });
 });

@@ -102,8 +102,10 @@ describe("④ chaque entrée est une LIGNE structurée, pas une phrase-fleuve", 
   it("l'acteur et son rôle vivent dans une puce `.kf-chip.grau`", () => {
     expect(RENDU).toMatch(/<span className="kf-chip grau">👤 \{personText\(e\.akteur\)/);
     expect(css).toContain(".kf-chip.grau{");
-    // la puce replie plutôt que de déborder (loi L1)
-    expect(css).toMatch(/\.kf-chip,[^{]*\{max-width:100%;overflow-wrap:anywhere;white-space:normal\}/);
+    // la puce replie plutôt que de déborder (loi L1) — et depuis le 13.09 elle
+    // replie AU MOT : « anywhere » lui permettait d'être écrasée à un caractère
+    // de large, ce qui a donné « GESPERR / T FÜR / BÜP » ailleurs dans l'app.
+    expect(css).toMatch(/\.kf-chip,[^{]*\{max-width:100%;overflow-wrap:break-word;white-space:normal\}/);
   });
 
   it("vorher → nachher se dit avec une flèche, en `.fns`", () => {

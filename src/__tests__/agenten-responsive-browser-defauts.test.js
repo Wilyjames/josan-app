@@ -38,7 +38,11 @@ describe("responsive browser defects", () => {
     expect(verwaltung).toContain('className="kf-liste"');
     expect(verwaltung).toContain('className="kf-liste kos-vpf-liste"');
     expect(styles).toContain(".kos-bereich>.sec-b>.kf-liste{max-height:none;overflow:visible;padding-right:0}");
-    expect(styles).toContain(".kos-vpf-n{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}");
+    // 13.09.2026 : « anywhere » est devenu « break-word » ici comme partout où
+    // la règle porte des MOTS. Le but de ce contrôle — un nom de chantier long
+    // revient à la ligne au lieu de déborder — est tenu à l'identique ; ce qui
+    // disparaît, c'est la permission d'écraser la boîte à un caractère de large.
+    expect(styles).toContain(".kos-vpf-n{flex:1;min-width:0;font-weight:800;overflow-wrap:break-word}");
     expect(styles).toContain(".kos-vpf-z{display:grid;grid-template-columns:minmax(0,1fr)");
   });
 
