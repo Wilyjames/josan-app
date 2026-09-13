@@ -89,9 +89,20 @@ Anmelden Passwort vergessen? ». Quatre secondes plus tard, **rigoureusement
 identique, caractère pour caractère**.
 
 Les libellés allemands sont présents dès le premier instant. L'hypothèse est
-réfutée pour l'écran de connexion. Elle reste concevable, non testée, pour un
-libellé qui n'existerait que dans l'application connectée : la barre latérale
-est derrière la connexion et n'a pas pu être lue.
+réfutée pour l'écran de connexion.
+
+**Et elle est ÉTEINTE, pas seulement affaiblie**, par une lecture du code que
+josan-app-6e a fournie ensuite, et qui vaut aussi derrière la connexion, là où
+la mesure ci-dessus ne pouvait pas aller. `ttFor(lang, str)` dans `i18n.js` :
+si la langue est « de », il rend `str` tel quel sans même regarder une table ;
+pour toute autre langue, `(d && d[str] != null) ? d[str] : str`. Les deux
+seules sorties possibles sont **la traduction ou la clé**. Aucun chemin ne rend
+une chaîne vide ni `undefined`, table chargée ou non, avant ou après la fusion.
+Et les entrées de la barre latérale s'écrivent `<span>{tt(lbl)}</span>`
+(App.jsx l.3073) avec des libellés allemands en dur.
+
+Un libellé vide n'est donc pas improbable : il est **impossible**. Ne pas
+reposer cette hypothèse.
 
 ### Les deux pistes qui restent, et la plus probable est côté instrument
 
@@ -110,6 +121,25 @@ Compter les lignes rendues dans le DOM **et** ce que la requête a rendu.
 Quinze à l'écran et dix lues, c'est la recette (défilement, virtualisation, ou
 un sélecteur qui s'arrête à la première table). Dix à l'écran, c'est
 l'application ou la porte.
+
+### Un avertissement qui change la lecture de toute la soirée : la contention
+
+Le 13.09 vers 18 h 30, une sonde de josan-app-6e a rendu ROUGE sur
+`TimeoutError: Navigation timeout of 90000 ms exceeded` : la page n'a pas
+atteint `networkidle2` en **quatre-vingt-dix secondes**, alors que la même
+sonde passait en quelques secondes le même après-midi sur trois builds
+différents. Le lauf des gestes libres tournait en même temps sur la même
+machine.
+
+Conséquence, et elle vaut pour tous les verdicts pris ce soir : **deux fenêtres
+qui mesurent ensemble se ralentissent l'une l'autre**, et un chrono comme un
+« écran non atteint » peuvent n'être que de la contention. Cela renforce encore
+la piste de la lecture trop précoce : une page ralentie par la charge rend ses
+lignes encore plus tard, et une recette qui lit à heure fixe voit quinze, puis
+dix, puis zéro.
+
+Avant de conclure quoi que ce soit d'un rouge de ce soir, vérifier ce qui
+tournait en même temps, et rejouer seul.
 
 ## Ce qu'il faut retenir de la soirée
 
