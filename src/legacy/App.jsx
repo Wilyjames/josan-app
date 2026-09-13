@@ -12,6 +12,7 @@ import { LOGO } from "../lib/logo.js";
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
+import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
@@ -14764,6 +14765,14 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
   if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
   const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
+  // 13.09.2026 — SES PROPRES UNTERWEISUNGEN, LUES A LA TABLE (ArbSchG par. 12).
+  //  Elles ne vivent pas dans `qualis` (ce que l'homme saisit lui-meme) mais
+  //  dans le dossier tenu par la Verwaltung. On ne charge PAS ce magasin ici —
+  //  il porte les dossiers du personnel, medical compris : c'est la base qui
+  //  refuse, par la politique `schulungen_eigene_select`, et elle ne rend que
+  //  les lignes de l'appelant.
+  const[meineUw,setMeineUw]=useState(null);
+  useEffect(()=>{let vivant=true;eigeneUnterweisungen().then(r=>{if(vivant)setMeineUw(r);});return()=>{vivant=false;};},[]);
   const addQuali=async()=>{if(nurLesen)return sperrHinweis();
     const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
     try{let fileId,fname;
@@ -14900,6 +14909,25 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.doc}<span>{qf?.name||tt("Datei (optional)")}</span>
           <input type="file" accept="image/*,application/pdf" style={{display:"none"}} disabled={nurLesen} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setQf(null)}>✕</button>}
         <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
+    {/* 13.09.2026 — CE QUI LUI A ETE ENSEIGNE, IL PEUT ENFIN LE VOIR.
+        Une Unterweisung est un registre legal : l'interesse doit pouvoir
+        constater qu'il a ete instruit, et quand. Lecture seule — c'est la
+        Verwaltung qui inscrit, lui qui relit. */}
+    <Sec n="🛡" t="MEINE UNTERWEISUNGEN & SCHULUNGEN"
+      sub="Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).">
+      {meineUw===null?<div className="hint">{tt("wird geladen …")}</div>
+        :!meineUw.ok?<div className="hint">{tt("Zurzeit nicht abrufbar")} — {meineUw.grund}</div>
+        :!meineUw.zeilen.length?<Empty>{tt("Noch keine Unterweisung eingetragen.")}</Empty>
+        :meineUw.zeilen.map(z=>(
+          <div key={z.id} className="drow">
+            <span className="b w150">{z.thema||tt("Unterweisung")}</span>
+            <span className="mono">{z.datum||"—"}</span>
+            {z.ablaufAm&&<span className="mono">{tt("bis")} {z.ablaufAm}</span>}
+            {z.stand==="abgelaufen"&&<span className="wchip red">{tt("abgelaufen")}</span>}
+            {z.stand==="laeuft_ab"&&<span className="wchip amber">{tt("noch")} {z.tage} {tt("Tage")}</span>}
+            {z.notiz&&<span className="fns">{z.notiz}</span>}
+          </div>))}
+    </Sec>
     <Sec n="🌐" t="SPRACHE, GEBURTSTAG & NOTFALLKONTAKT">
       <label className="lbl">{tt("Sprache der App (Mitarbeiter-Ansicht)")}
         <select className="inp" value={me.sprache||"de"} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>{if(nurLesen)return sperrHinweis();updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>

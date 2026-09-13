@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
+    // enseigne a l homme se lit dans SA langue, comme tout le reste.
+    "wird geladen …": "chargement …",
+    "Zurzeit nicht abrufbar": "Momentanément indisponible",
+    "Noch keine Unterweisung eingetragen.": "Aucune instruction enregistrée pour le moment.",
+    "Unterweisung": "Instruction",
     "Standard-Sprache": "Langue par défaut",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
@@ -7187,6 +7193,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+    // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
+    // enseigne a l homme se lit dans SA langue, comme tout le reste.
+    "wird geladen …": "loading …",
+    "Zurzeit nicht abrufbar": "Currently unavailable",
+    "Noch keine Unterweisung eingetragen.": "No instruction recorded yet.",
+    "Unterweisung": "Instruction",
     "Standard-Sprache": "Default language",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
@@ -14368,6 +14380,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+    // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
+    // enseigne a l homme se lit dans SA langue, comme tout le reste.
+    "wird geladen …": "yükleniyor …",
+    "Zurzeit nicht abrufbar": "Şu anda erişilemiyor",
+    "Noch keine Unterweisung eingetragen.": "Henüz kayıtlı eğitim yok.",
+    "Unterweisung": "Eğitim",
     "Standard-Sprache": "Varsayılan dil",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
@@ -21549,6 +21567,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+    // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
+    // enseigne a l homme se lit dans SA langue, comme tout le reste.
+    "wird geladen …": "wczytywanie …",
+    "Zurzeit nicht abrufbar": "Obecnie niedostępne",
+    "Noch keine Unterweisung eingetragen.": "Brak zarejestrowanego instruktażu.",
+    "Unterweisung": "Instruktaż",
     "Standard-Sprache": "Domyślny język",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la
@@ -28731,6 +28755,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+    // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
+    // enseigne a l homme se lit dans SA langue, comme tout le reste.
+    "wird geladen …": "se încarcă …",
+    "Zurzeit nicht abrufbar": "Momentan indisponibil",
+    "Noch keine Unterweisung eingetragen.": "Încă nicio instruire înregistrată.",
+    "Unterweisung": "Instruire",
     "Standard-Sprache": "Limbă implicită",
   // 12.09.2026 — les familles de la fenetre « Profil wahlen » : quatorze
   // profils se rangent par famille, et le titre de famille se lit dans la

@@ -37,7 +37,15 @@ import { SCHREIB_BEREICHE, DROLE_LABEL, STATS_BASE, DISPO_ALLOW, unentziehbar } 
 import { AKTION_LABEL } from "../modules/verlauf/aktionen.js";
 import auto from "../i18n.auto.js";
 
-const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
+const CR = String.fromCharCode(13), LF = String.fromCharCode(10);
+// 13.09.2026 — CE BANC NE PASSAIT QUE DANS UN SEUL MODE DE CHECKOUT.
+//  Il compare des morceaux de source contenant un saut de ligne. Sous
+//  `core.autocrlf=true` (le reglage de ce poste Windows), l arbre de travail
+//  porte des CRLF et la comparaison echoue ; dans l arbre propre du
+//  deploiement, sorti avec `core.autocrlf=false`, elle passe. Un banc vert
+//  ici et rouge la-bas n apprend rien a personne : on normalise a la lecture,
+//  et il juge la meme chose partout.
+const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8").split(CR+LF).join(LF);
 const ECRAN = src("../modules/dokumentation/components/DokumentationBereich.jsx");
 const REGEL = src("../modules/dokumentation/logic.js");
 const PORTE = src("../modules/dokumentation/repository.js");
