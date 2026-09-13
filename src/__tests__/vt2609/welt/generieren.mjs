@@ -724,6 +724,74 @@ const datensatz = {
   schaetzung: { _: "Ce que le générateur ATTEND (règles de la maison rejouées à blanc) — pas l'oracle. Sert à lire vite quel homme ou quel jeton ajuster.", zuweisungen: welt.zuweisungen, bericht },
 };
 
+// ============================================================
+//  LE CONTROLE QUI MANQUAIT : UNE DEPENSE SE POSE UN JOUR TRAVAILLE.
+//
+//  13.09.2026. Trois fois, ce generateur a place une demande de carburant un
+//  jour ou l'homme n'etait pas au travail, et trois fois le defaut n'a ete vu
+//  que des jours plus tard, a l'ecran, sous une forme meconnaissable :
+//    . nr 16 - M10 sur un chantier ou il n'a jamais de Schicht ;
+//    . nr 22 - M07 le jour meme de sa Krankmeldung ;
+//    . nr 12 - M11 le 05.10, jour de son Urlaub.
+//  En cherchant la troisieme, le 13.09, on a compte les autres : HUIT des
+//  trente-deux Anfragen du monde tombent un jour d'absence, ou sur un chantier
+//  ou l'homme ne travaille pas ce jour-la. Le quart.
+//
+//  POURQUOI C'EST COUTEUX, ET PAS SEULEMENT FAUX. L'application a RAISON de
+//  refuser : son ecran de depot n'offre que les journees reellement
+//  travaillees. La recette, ne trouvant rien, se rabat sur une autre date, et
+//  l'argent part sur la mauvaise Schicht - une fois sur une journee DEJA
+//  payee, a deux doigts d'un double paiement. Puis la liberation du jour ne
+//  trouve plus l'Anfrage, ni le depot du Beleg, ni le controle : un pas vert
+//  ouvre une chaine de trois rouges sur trois jours, qui accusent tous
+//  l'application. Le monde se contredisait, et c'est l'app qui portait le
+//  chapeau.
+//
+//  CE CONTROLE REND LE DEFAUT BRUYANT ET IMMEDIAT. Il refuse de produire un
+//  monde qui se contredit, ici, au moment de la generation, en nommant chaque
+//  cas et sa raison. Il ne corrige rien tout seul : la date d'une depense est
+//  une decision du cahier, et elle appartient au pupitre.
+//
+//  IL NE JUGE QUE CE QU'IL SAIT PROUVER. Une Anfrage marquee `refus` ou
+//  `entwurf` n'est deposee par personne : elle ne demande aucune Schicht et
+//  n'est pas controlee ici.
+//
+//  TANT QUE LES HUIT NE SONT PAS TRANCHEES, il NOMME sans arreter la
+//  generation (JOSAN_WELT_STRENG=1 le rend bloquant) : arreter aujourd'hui
+//  empecherait de regenerer le monde d'une campagne en cours, et le remede
+//  serait pire que le mal.
+// ============================================================
+const jourValide = (maId, datum, baustelle) => {
+  const k = welt.kalender[maId];
+  if (!k) return { ok: false, grund: "aucun calendrier pour cet homme" };
+  const abs = (k.abwesenheit || []).find((a) => datum >= a.von && datum <= a.bis);
+  if (abs) return { ok: false, grund: "absent ce jour-la (" + abs.typ + ")" };
+  const duJour = (k.sonder || []).filter((x) => x.datum === datum);
+  if (!duJour.length) return { ok: false, grund: "aucune Schicht ce jour-la" };
+  if (!duJour.some((x) => x.baustelle === baustelle))
+    return { ok: false, grund: "ce jour-la il est sur " + duJour.map((x) => x.baustelle).join(", ") + ", pas sur " + baustelle };
+  return { ok: true };
+};
+const incoherentes = KRAFTSTOFF
+  .filter((k) => !k.refus && !k.entwurf)
+  .map((k) => ({ k, v: jourValide(k.maId, k.datum, k.baustelle) }))
+  .filter((x) => !x.v.ok);
+if (incoherentes.length) {
+  console.error("");
+  console.error("VT2609 - MONDE INCOHERENT : " + incoherentes.length + " depense(s) de carburant posee(s) un jour non travaille.");
+  for (const { k, v } of incoherentes) {
+    const jours = [...new Set(((welt.kalender[k.maId] || {}).sonder || [])
+      .filter((x) => x.baustelle === k.baustelle).map((x) => x.datum))].sort();
+    console.error("  nr " + String(k.nr).padEnd(3) + " " + k.maId + " . " + k.baustelle + " . " + k.datum + " - " + v.grund);
+    console.error("         jours travailles sur " + k.baustelle + " : " + (jours.join(", ") || "aucun"));
+  }
+  console.error("");
+  console.error("Une depense se pose un jour travaille : l'ecran de depot n'offre que ceux-la.");
+  console.error("Corriger la date (ou le chantier) dans la table KRAFTSTOFF, puis regenerer.");
+  console.error("");
+  if (process.env.JOSAN_WELT_STRENG === "1") process.exit(1);
+}
+
 writeFileSync(ZIEL_PFAD, JSON.stringify(datensatz, null, 2) + "\n");
 console.log(`VT2609 · datensatz.json écrit — ${geloest} cellules avec solution dérivée — ${welt.zuweisungen} Zuweisungen, ${MITARBEITER.length} MA, ${BAUSTELLEN.length} Baustellen, ${KRAFTSTOFF.length} Kraftstoff-Anfragen, ${MATERIAL.ausgaben.length} Ausgaben`);
 for (const r of bericht) console.log(`${r.ma} G=${r.G.toFixed(2)}${r.nacht != null ? " nuit " + FUNKTIONEN[r.nacht] : ""}${r.hors ? " ⚠ HORS BORNES" : ""} · ` + r.zellen.map((z) => `${z.bs} cible ${z.ziel} fixe ${z.fest.toFixed(2)} écart ${z.luecke.toFixed(2)}`).join(" | "));

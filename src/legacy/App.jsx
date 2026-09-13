@@ -14839,16 +14839,31 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const[bump,setBump]=useState(0);
   const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);
   const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
-  if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
-  const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
   // 13.09.2026 — SES PROPRES UNTERWEISUNGEN, LUES A LA TABLE (ArbSchG par. 12).
   //  Elles ne vivent pas dans `qualis` (ce que l'homme saisit lui-meme) mais
   //  dans le dossier tenu par la Verwaltung. On ne charge PAS ce magasin ici —
   //  il porte les dossiers du personnel, medical compris : c'est la base qui
   //  refuse, par la politique `schulungen_eigene_select`, et elle ne rend que
   //  les lignes de l'appelant.
+  //
+  //  13.09.2026, SECOND PASSAGE — CES DEUX HOOKS ETAIENT SOUS LE `if(!me)`.
+  //  React compte ses hooks dans l'ordre d'appel : le rendu SANS profil en
+  //  declarait six, celui AVEC profil huit. Or `me` vient de
+  //  `maByName(data.stammdaten,name)` (l.13251) — il est absent tant que les
+  //  Stammdaten ne sont pas la, puis il apparait. Ce jour-la React jette
+  //  « Rendered more hooks than during the previous render » et l'ecran du
+  //  Mitarbeiter casse au lieu de s'afficher. Ce n'etait pas une remarque de
+  //  linter : c'etait une panne qui attendait son moment.
+  //  Les deux hooks remontent donc AVANT la sortie anticipee, et l'appel ne
+  //  part que lorsqu'un dossier existe — la requete ne depend pas de `me`
+  //  (la base repond a la SESSION), mais la declencher sur un ecran
+  //  « Profil nicht gefunden » ne servirait personne.
+  const meId=me?me.id:null;
   const[meineUw,setMeineUw]=useState(null);
-  useEffect(()=>{let vivant=true;eigeneUnterweisungen().then(r=>{if(vivant)setMeineUw(r);});return()=>{vivant=false;};},[]);
+  useEffect(()=>{if(!meId)return undefined;
+    let vivant=true;eigeneUnterweisungen().then(r=>{if(vivant)setMeineUw(r);});return()=>{vivant=false;};},[meId]);
+  if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
+  const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
   const addQuali=async()=>{if(nurLesen)return sperrHinweis();
     const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
     try{let fileId,fname;
