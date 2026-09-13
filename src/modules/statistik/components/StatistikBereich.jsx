@@ -272,7 +272,22 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
     //  ouvrir les fiches de paie individuelles. Tant que ce n'est pas tranche,
     //  la colonne se tait au lieu de mentir.
     // ============================================================
-    const lohnDatenFehlen = !data || !data.loehne || Object.keys(data.loehne).length === 0;
+    //  13.09.2026, second essai — ON MESURE L'EFFET, PAS LA CAUSE PRESUMEE.
+    //  La premiere version regardait `data.loehne` et concluait « le bareme
+    //  manque ». Mesure a l'ecran juste apres le deploiement : le MASTER, dont
+    //  la paie se calcule parfaitement (Kosten 131 181,80 €, Lohn 88 131,80 €),
+    //  se voyait lui aussi repondre « ? ». Le bareme ne vit donc pas ou je le
+    //  cherchais — `rateFor` le lit a travers `lohnStamm`, qui recompose son
+    //  propre `sd`. J'avais devine un chemin au lieu de regarder le resultat,
+    //  et l'ecran s'est mis a se taire pour tout le monde : un garde-fou qui
+    //  cache, a son tour, ce qu'il etait cense reveler.
+    //  Le fait qui compte est simple et se lit sans rien supposer : des
+    //  Einsätze sont comptes, et pourtant la paie totale est nulle. Aucun
+    //  monde ou des gens travaillent ne produit cela ; c'est le signe sur.
+    const lohnWerte = Object.values(geld && geld.lohnBy ? geld.lohnBy : {});
+    const lohnDatenFehlen = lohnWerte.length > 0
+      && lohnWerte.every((v) => !(+v > 0))
+      && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
   }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
 }
