@@ -28,6 +28,7 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 import process from "node:process";
 import { chromePfad } from "../gemeinsam.mjs";
+import { mitSchleuse } from "../moteur/schleuse.mjs";
 import { css, FONT_STACK } from "../../../src/styles.js";
 
 /** Le mot de la capture de Wilfrid. Sans accent : ce fichier mesure des
@@ -73,8 +74,22 @@ async function navigateur() {
   return { b: await puppeteer.launch({ executablePath: chromePfad(), headless: "new", args: ["--no-sandbox"] }), pool: false };
 }
 
-const { b, pool } = await navigateur();
+// ============================================================
+//  L ECLUSE, ET POURQUOI ELLE N EST PAS UNE FORMALITE ICI.
+//
+//  Decision de Wilfrid du 29.08 : les mesureurs restent, mais un seul Chrome
+//  vit a la fois. La machine a 7,2 Go ; pool plein, il en reste 0,17 de libres,
+//  et le worker qui manque de memoire RENONCE A L ECRAN pour lire le code —
+//  neuf rubriques ont ainsi ete rendues vertes sans avoir jamais ete jouees.
+//  Ce fichier ouvre un navigateur : il passe donc par l ecluse comme les
+//  autres. Le banc v10.ecluse-navigateur l a rappele, et il avait raison.
+// ============================================================
+// Le porteur se nomme par son PID : deux mesureurs homonymes se rendraient
+// le jeton l un de l autre, et l ecluse ne garderait plus rien.
+const MOI = `wortbruch-beweis-${process.pid}`;
 let code = 0;
+const prise = await mitSchleuse("CHROME", MOI, async () => {
+const { b, pool } = await navigateur();
 try {
   const page = await b.newPage();
   await page.setViewport({ width: 900, height: 600, deviceScaleFactor: 1 });
@@ -122,5 +137,10 @@ try {
   }
 } finally {
   if (pool) await b.disconnect(); else await b.close();
+}
+});
+if (!prise.genommen) {
+  console.log("BEWEIS: SANS MESURE — l ecluse CHROME n est pas venue (" + (prise.grund || "occupee") + "). Rien n a ete ouvert, rien n est prouve.");
+  code = 2;
 }
 process.exit(code);
