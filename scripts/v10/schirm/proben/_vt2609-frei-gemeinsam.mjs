@@ -454,6 +454,34 @@ export async function chatPriveOuvrir(page, contientNom) {
 //  cause dans l'application, ou elle n'est pas.
 // ============================================================
 export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
+  // ============================================================
+  //  13.09.2026 — ON TAPAIT DANS UN COMPOSEUR ENCORE OCCUPE.
+  //
+  //  Le quatrieme envoi du geste `2026-09-24|mitarbeiter|18` rendait toujours
+  //  `{poste:false, grund:"le bouton d'envoi de ce fil est inactif", champ:0}`.
+  //  Preuve du depot (BEWEIS-2026-09-24.jsonl, cinq rejeux) : les bulles du fil
+  //  montent de DEUX par tour, et le cinquieme acte passe par CE MEME appel
+  //  dans le MEME tour, quelques secondes plus tard. La pose entre donc bien
+  //  dans l'etat React : l'hypothese « le setter natif n'atteint pas React »
+  //  est refutee par les chiffres du depot.
+  //
+  //  Ce qui restait : une COURSE, et elle vient de l'instrument. Le seul envoi
+  //  assez long pour recouvrir le suivant est celui qui porte une piece jointe
+  //  (prepFile puis saveFile AVANT senden). Quand il se conclut, le composeur
+  //  se vide — et nous avions pose notre texte entre-temps.
+  //
+  //  Le temoin d'ecran de cet etat existe et n'etait jamais lu : le bouton
+  //  d'envoi porte « … » pendant le vol, « ➤ » au repos. On l'attend.
+  // ============================================================
+  const finLibre = Date.now() + 30000;
+  for (;;) {
+    const occupe = await page.evaluate(() =>
+      [...document.querySelectorAll(".sendbtn")]
+        .filter((b) => b.getBoundingClientRect().height > 0)
+        .some((b) => String(b.innerText || "").trim() === "…"));
+    if (!occupe || Date.now() > finLibre) { chatEnvoyer.attenduLibre = !occupe; break; }
+    await warten(300);
+  }
   if (pieceJointe) {
     const input = await page.$('input[type=file][accept*="image"]');
     if (input) await input.uploadFile(pieceJointe);
@@ -500,7 +528,7 @@ export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
   const fin = Date.now() + 8000;
   let dernier = null;
   for (;;) {
-    const envoye = await page.evaluate(() => {
+    const envoye = await page.evaluate((texte) => {
       const ta = document.querySelector('.chat-ta[data-josan-cible="1"]');
       if (!ta) return { ok: false, grund: "le champ vise a disparu de l'ecran" };
       // On remonte jusqu'au premier ancetre qui porte AUSSI un bouton d'envoi :
@@ -508,10 +536,27 @@ export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
       let n = ta.parentElement, b = null;
       for (let k = 0; k < 6 && n && !b; k++) { b = n.querySelector(".sendbtn"); if (!b) n = n.parentElement; }
       if (!b) return { ok: false, grund: "aucun bouton d'envoi dans le formulaire de ce fil" };
-      if (b.disabled) return { ok: false, grund: "le bouton d'envoi de ce fil est inactif", champ: ta.value.length };
+      // 13.09.2026 — CETTE BOUCLE REGARDAIT LE CHAMP SE VIDER SANS RIEN FAIRE.
+      // La repose etait UNIQUE, a +250 ms, HORS de la boucle : un effacement
+      // survenu a n'importe quel instant des huit secondes figeait `champ:0`
+      // jusqu'au bout. Elle repose desormais a chaque tour, et le rapport
+      // DISTINGUE les deux causes d'un bouton inactif : un envoi encore en vol
+      // (« … », notre texte tient) ou un champ reellement vide.
+      const enVol = String(b.innerText || "").trim() === "…";
+      if (ta.value !== texte && !enVol) {
+        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+        ta.focus(); setter.call(ta, texte);
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        ta.dispatchEvent(new Event("change", { bubbles: true }));
+        return { ok: false, grund: "le champ avait ete vide, valeur reposee", champ: ta.value.length, repose: true };
+      }
+      if (b.disabled) {
+        return { ok: false, champ: ta.value.length, enVol,
+          grund: enVol ? "un envoi de ce fil est encore en vol" : "le bouton d'envoi de ce fil est inactif" };
+      }
       b.click();
       return { ok: true };
-    });
+    }, texte);
     dernier = envoye;
     if (envoye.ok) {
       await page.evaluate(() => {

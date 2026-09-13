@@ -644,6 +644,30 @@ export function sendeGelungen(r) {
   return { gesendet: false, grund: "ohneAntwort" };
 }
 
+/** ============================================================
+ *  CE QU'IL RESTE DU BROUILLON APRÈS UN ENVOI RÉELLEMENT POSÉ.
+ *
+ *  13.09.2026 — SUITE DE R16 ②, ET LE MÊME MAL PAR L'AUTRE BORD. R16 ② a
+ *  fermé la perte sur un envoi REFUSÉ. Restait la perte sur un envoi RÉUSSI :
+ *  `setTxt("")` s'exécute à la RÉSOLUTION de l'envoi, et efface la valeur
+ *  d'ALORS. Le champ n'est pas désactivé pendant le vol, et c'est voulu — un
+ *  homme sur un chantier ne doit pas attendre que sa photo monte pour taper la
+ *  phrase suivante. Mais tout ce qu'il tapait pendant ce vol partait sans un
+ *  mot. Seul le chemin avec pièce jointe est assez long pour que cela se voie
+ *  (`prepFile` puis `saveFile` AVANT `senden`), et c'est exactement là que ce
+ *  fut mesuré, le 13.09, sur le fil privé de M01.
+ *
+ *  La règle, en pur : on ne vide QUE ce que l'on a réellement envoyé. Si le
+ *  brouillon a changé entre-temps, il reste, et devient le message suivant.
+ *  La comparaison se fait sur le texte AJUSTÉ des deux côtés, parce que c'est
+ *  la forme ajustée qui a été envoyée : un espace de fin tapé pendant le vol
+ *  n'est pas une phrase neuve à sauver.
+ *  ============================================================ */
+export function brouillonNachSenden(gesendet, jetzt) {
+  const j = String(jetzt == null ? "" : jetzt);
+  return j.trim() === String(gesendet == null ? "" : gesendet).trim() ? "" : j;
+}
+
 // ------------------------------------------------------------
 //  Résolution d'un partenaire de conversation privée
 // ------------------------------------------------------------

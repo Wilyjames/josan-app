@@ -121,14 +121,32 @@ async function bullesLire(page) {
 }
 const derniereMienne = (bulles) => { const m = bulles.filter((b) => b.mine); return m[m.length - 1] || null; };
 
-/** Attend qu'une bulle contenant `contient` apparaisse (mienne par défaut). */
-async function attendreBulle(page, contient, { mine = true, sekunden = 12 } = {}) {
+/** Combien de bulles portent déjà ce texte, à cet instant. */
+const compteBulles = (bulles, contient, mine = true) =>
+  (bulles || []).filter((b) => (!mine || b.mine) && b.texte.includes(contient)).length;
+
+/** ============================================================
+ *  Attend qu'une bulle contenant `contient` apparaisse (mienne par défaut).
+ *
+ *  13.09.2026 — CETTE BARRIÈRE ÉTAIT VERTE À 0 ms SUR LA BULLE DE LA VEILLE.
+ *  Elle sonde AVANT de regarder l'horloge et accepte n'importe quelle bulle
+ *  contenant la sous-chaîne. Or `marque(g)` est identique d'un tour à l'autre :
+ *  sur un fil qui porte déjà la bulle du tour précédent, elle rendait `ok` sans
+ *  rien avoir attendu, et l'acte suivant partait pendant que l'envoi en cours
+ *  était encore en vol. C'est l'origine mesurée du rouge du quatrième envoi de
+ *  `2026-09-24|mitarbeiter|18`.
+ *
+ *  `mindestens` ferme ce trou : l'appelant compte les bulles AVANT son geste et
+ *  exige d'en voir une de plus. Sans lui, le comportement ne change pas — une
+ *  seule bulle suffit, comme avant.
+ *  ============================================================ */
+async function attendreBulle(page, contient, { mine = true, sekunden = 12, mindestens = 1 } = {}) {
   const fin = Date.now() + sekunden * 1000;
   for (;;) {
     const bulles = await bullesLire(page);
-    const trouve = [...bulles].reverse().find((b) => (!mine || b.mine) && b.texte.includes(contient));
-    if (trouve) return { ok: true, bulle: trouve, bulles };
-    if (Date.now() > fin) return { ok: false, bulle: null, bulles };
+    const miennes = (bulles || []).filter((b) => (!mine || b.mine) && b.texte.includes(contient));
+    if (miennes.length >= mindestens) return { ok: true, bulle: miennes[miennes.length - 1], bulles };
+    if (Date.now() > fin) return { ok: false, bulle: null, bulles, vues: miennes.length, mindestens };
     await warten(500);
   }
 }
@@ -369,10 +387,25 @@ export const probe = {
         if (!ouvreDirect) { gesteErgebnis(o, g, "FAIL", { titreGroupe, titrePrive, pills }, "le fil privé ne s'ouvre pas depuis la pastille du coéquipier"); continue; }
 
         // ---------- 3. PIÈCE JOINTE ----------
-        const png = pngEcrire(g);
-        const texteAnnexe = `${marque(g)} Photo pour ce chantier.`;
-        const posteAnnexe = await chatEnvoyer(page, texteAnnexe, { pieceJointe: png });
-        const luAnnexe = await attendreBulle(page, marque(g) + " Photo", { mine: true, sekunden: 15 });
+        // 13.09.2026 — SEUL ACTE DE CETTE RECETTE SANS GARDE D'IDEMPOTENCE.
+        // Les actes 1 et 2 sautent leur envoi quand la bulle du tour précédent
+        // est là (`groupe_deja_poste`, `prive_deja_poste`) ; celui-ci renvoyait
+        // la pièce jointe à CHAQUE rejeu, pendant que sa barrière relisait
+        // l'ancienne bulle et rendait la main aussitôt. C'est ce vol non attendu
+        // qui vidait le composeur sous l'acte 4. Il reçoit la même garde que ses
+        // voisins, et sa barrière exige désormais une bulle DE PLUS.
+        const marqueAnnexe = `${marque(g)} Photo`;
+        const texteAnnexe = `${marqueAnnexe} pour ce chantier.`;
+        const dejaAnnexe = await attendreBulle(page, marqueAnnexe, { mine: true, sekunden: 2 });
+        const annexeDeja = !!(dejaAnnexe.ok && dejaAnnexe.bulle && dejaAnnexe.bulle.aPieceJointe);
+        if (annexeDeja) o.mesure(`geste:${g.id}:annexe_deja_postee`, true);
+        const avantAnnexe = compteBulles(dejaAnnexe.bulles, marqueAnnexe);
+        const posteAnnexe = annexeDeja
+          ? true
+          : await chatEnvoyer(page, texteAnnexe, { pieceJointe: pngEcrire(g) });
+        const luAnnexe = annexeDeja
+          ? dejaAnnexe
+          : await attendreBulle(page, marqueAnnexe, { mine: true, sekunden: 15, mindestens: avantAnnexe + 1 });
         const annexeVisible = !!(luAnnexe.ok && luAnnexe.bulle && luAnnexe.bulle.aPieceJointe);
         notes.push(`piece_jointe envoyee=${posteAnnexe} relue=${luAnnexe.ok} visible=${annexeVisible}`);
         o.ok(annexeVisible, `${g.id} · la pièce jointe se relit sur la bulle (« ${texteAnnexe} »)${luAnnexe.ok ? "" : " — bulle non relue"}${luAnnexe.ok && !annexeVisible ? " — bulle relue SANS marque de pièce jointe (.chat-anhang/.chat-datei)" : ""}`);

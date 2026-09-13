@@ -14,7 +14,9 @@ import { chatRepository } from "../repository.js";
 // la lecture du verdict rendu par le repository (Q30) vivent en PUR, l.264 sq.
 import { partnerAus, neuerSendeSchluessel, sendeGelungen,
   // 04.09.2026 — R6 : la fenetre des 30 minutes que l ecran PROMET.
-  darfBearbeiten } from "../logic.js";
+  darfBearbeiten,
+  // 13.09.2026 — ce qui reste du brouillon quand l envoi aboutit (l.366).
+  brouillonNachSenden } from "../logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -364,7 +366,20 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
       // le mot que l'écran porte déjà pour ce motif.
       const verdikt = sendeGelungen(r);
       if (verdikt.gesendet) {
-        setTxt(""); setAnhang(null); setHinweis(null);
+        // 13.09.2026 — CE VIDAGE EMPORTAIT CE QUE L'ON VENAIT D'ECRIRE.
+        // Le champ n'est pas desactive pendant l'envoi, et c'est voulu : un
+        // homme sur un chantier ne doit pas attendre que sa photo monte pour
+        // taper la phrase suivante. Mais `setTxt("")` s'executait A LA
+        // RESOLUTION de l'envoi, avec la valeur d'alors : tout ce qui avait ete
+        // tape pendant le vol partait sans un mot. Le chemin avec piece jointe
+        // est le seul assez long pour que cela arrive (prepFile puis saveFile
+        // AVANT senden), et c'est exactement la qu'on l'a mesure.
+        // On ne vide donc plus que ce que l'on a REELLEMENT envoye : la forme
+        // fonctionnelle lit la valeur au moment ou React l'applique, et laisse
+        // intact un brouillon qui a change entre-temps.
+        setTxt((jetzt) => brouillonNachSenden(t, jetzt));
+        setAnhang((jetzt) => (jetzt === anhang ? null : jetzt));
+        setHinweis(null);
         schluesselRef.current = null; anhangRef.current = null;
       } else {
         setHinweis(verdikt.grund === "archiviert" ? "archiviert" : "nurLesen");
