@@ -91,6 +91,24 @@ export const FAMILIEN = [
     ] },
   { profil: "mitarbeiter", re: /^(M\d\d) dépose le Tankbeleg de l'Anfrage nr (\d+) : ([\d ]+) €/, familie: "ma-tankbeleg",
     pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-tankbeleg", params: { maId: m[1].toLowerCase(), nr: Number(m[2]), betrag: zahl(m[3]) } }] },
+  // ============================================================
+  //  13.09.2026 — QUATORZE FOIS LE MEME GESTE, ET SA RECETTE ATTENDAIT DEPUIS
+  //  LE 12.09 QU'ON LUI ENVOIE QUELQU'UN.
+  //
+  //  « MNN : Sicherheitsunterweisung (UP) du JJ.MM. » revient quatorze fois
+  //  dans le Drehbuch, pour quatorze hommes et cinq jours. `rz-ma-unterweisung`
+  //  a ete ecrite pour cette ligne exacte, et son en-tete porte deja la
+  //  conclusion, verifiee par quatre lectures du code avant d'ecrire : AUCUNE
+  //  porte cote Mitarbeiter ne joue ce geste — ni pour le deposer, ni pour le
+  //  voir. Elle rend donc un refus MOTIVE, ce qui est un resultat et non un
+  //  echec, la ou « frei » ne disait rien du tout.
+  //
+  //  Quatorze lignes muettes deviennent quatorze verdicts nommes, tous
+  //  identiques, tous explicables par la meme phrase. C'est exactement ce que
+  //  la campagne doit rendre lisible.
+  // ============================================================
+  { profil: "mitarbeiter", re: /^(M\d\d) : Sicherheitsunterweisung \(UP\) du (\d\d\.\d\d\.)/, familie: "ma-unterweisung",
+    pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-unterweisung", params: { maId: m[1].toLowerCase(), datum: m[2] } }] },
   { profil: "mitarbeiter", re: /^(M\d\d) : Krankmeldung \(AU\) du (\d\d\.\d\d\.)/, familie: "ma-antrag",
     pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-antrag", params: { maId: m[1].toLowerCase(), art: "krank", datum: m[2] } }] },
   { profil: "mitarbeiter", re: /^(M\d\d) : Urlaubsantrag du (\d\d\.\d\d\.)/, familie: "ma-antrag",
@@ -262,7 +280,75 @@ export const FAMILIEN = [
       { profil: "unterkunft", rezept: "rz-uk-leerstand", params: {} },
       { profil: "unterkunft", rezept: "rz-uk-monatssperre", params: {} },
     ] },
+  // ============================================================
+  //  13.09.2026 — LES TROIS GESTES DU STATISTIKER AVAIENT DEJA LEUR RECETTE,
+  //  ET PERSONNE NE LES Y CONDUISAIT. Les trois sondes existent depuis le
+  //  11.09 (rz-frei-statistiker-umlage / -defizit / -erloes), ecrites
+  //  exactement pour ces trois lignes, et jouees a la main par rz-direkt.
+  //  Faute de motif ici, le joueur les rangeait en « frei » et le tableau les
+  //  comptait comme non couvertes. Un geste qui a sa recette et ne la trouve
+  //  pas se lit comme un geste sans recette : c'est la meme forme que la dette
+  //  de registre des migrations, et elle se corrige au meme endroit.
+  //  Les motifs visent le DEBUT de la ligne, jamais son entier : le Drehbuch
+  //  reecrit sa prose plus souvent que ses actes.
+  // ============================================================
+  { profil: "statistiker", re: /^Umlage du Statistiker saisie en « aufteilen »/, familie: "stat-umlage-frei",
+    pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-umlage", params: {} }] },
+  { profil: "statistiker", re: /^Defizit-Analyse B04/, familie: "stat-defizit-frei",
+    pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-defizit", params: {} }] },
+  { profil: "statistiker", re: /^Erlös 189 300 € reconstruit par la chaîne/, familie: "stat-erloes-frei",
+    pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-erloes", params: {} }] },
 ];
+
+// ============================================================
+//  13.09.2026 — LE RECOURS PAR PROFIL : DOUZE RECETTES EXISTAIENT, AUCUNE
+//  N'ETAIT APPELEE.
+//
+//  CE QUI A ETE MESURE. Quatre-vingts gestes du Drehbuch etaient classes
+//  « frei », donc « sans recette ». Le depot en portait pourtant douze, une par
+//  profil, ecrites POUR EUX (rz-frei-<profil>, plus rz-fp-frei pour le
+//  Fuhrpark), toutes capables de lire les gestes qu'on leur passe par
+//  `gestenLesen()` et d'inscrire leur verdict par `gesteErgebnis`. Elles
+//  etaient jouees a la main, par rz-direkt et un script de coquille, et leur
+//  resultat n'atteignait le registre que si quelqu'un lancait
+//  `beweis-frei.mjs` derriere. Le joueur, lui, ne les appelait jamais.
+//
+//  CE QUE CE RECOURS CHANGE, ET RIEN DE PLUS. Il ne devine aucun geste : il
+//  dit seulement « ce profil a une recette pour ce qu'aucun motif n'a reconnu,
+//  conduis-y le geste ». Le tri fin reste dans la recette, qui connait ses
+//  jours et refuse en le NOMMANT ceux qu'elle ne couvre pas — un BLOCKED qui
+//  dit pourquoi vaut mieux qu'un « frei » qui ne dit rien.
+//
+//  LE PROFIL MITARBEITER N'EST PAS ICI, ET C'EST VOULU. Ses vingt-quatre
+//  gestes libres ne designent pas UN homme mais souvent les quinze : il n'y a
+//  pas de profil Chrome « mitarbeiter », seulement m01 a m15. Les y conduire
+//  sans choisir l'homme serait un faux vert de plus. Ils restent « frei » tant
+//  que leur recette n'existe pas.
+//
+//  CE QUI EST RESERVE AU PUPITRE LE RESTE. Le geste du 07.10 du master porte
+//  le nettoyage par le manifeste VT2609 ; `rz-frei-master` rend BLOCKED pour
+//  lui sans toucher a la page (verifie avant ce cablage). Wilfrid a demande
+//  que les donnees de test ne soient pas effacees : ce recours ne le permet
+//  pas davantage qu'avant.
+// ============================================================
+export const FREI_REZEPTE = {
+  master: { profil: "master", rezept: "rz-frei-master" },
+  // Le Drehbuch dit « gf » ; le compte s'appelle « chefin », comme dans les
+  // familles gf-antrag et gf-vorschuss ci-dessus.
+  gf: { profil: "chefin", rezept: "rz-frei-gf" },
+  teamleiter: { profil: "teamleiter", rezept: "rz-frei-teamleiter" },
+  einsatzleiter: { profil: "einsatzleiter", rezept: "rz-frei-einsatzleiter" },
+  verwaltung: { profil: "verwaltung", rezept: "rz-frei-verwaltung" },
+  lnb: { profil: "lnb", rezept: "rz-frei-lnb" },
+  kraftstoff: { profil: "kraftstoff", rezept: "rz-frei-kraftstoff" },
+  material: { profil: "material", rezept: "rz-frei-material" },
+  lohn: { profil: "lohn", rezept: "rz-frei-lohn" },
+  // Le Fuhrpark a nomme la sienne autrement : rz-fp-frei, et non rz-frei-fuhrpark.
+  fuhrpark: { profil: "fuhrpark", rezept: "rz-fp-frei" },
+  projektmanager: { profil: "projektmanager", rezept: "rz-frei-projektmanager" },
+  unterkunft: { profil: "unterkunft", rezept: "rz-frei-unterkunft" },
+  fahrgemeinschaft: { profil: "fahrgemeinschaft", rezept: "rz-frei-fahrgemeinschaft" },
+};
 
 /** Classe un geste ; rend { familie, pas[] } ou { familie: "frei", pas: [] }. */
 export function klassifizieren(profil, g) {
@@ -271,6 +357,8 @@ export function klassifizieren(profil, g) {
     const m = String(g.text).match(f.re);
     if (m) return { familie: f.familie, pas: f.pas(g, m) };
   }
+  const recours = FREI_REZEPTE[profil];
+  if (recours) return { familie: `frei-${profil}`, pas: [{ ...recours, params: {} }] };
   return { familie: "frei", pas: [] };
 }
 
