@@ -85,8 +85,45 @@ retenir, pour chaque jour, les familles nées de ce câblage
   porte le nettoyage par le manifeste, et Wilfrid a demandé que les données de
   test ne soient pas effacées.
 
+## La césure, et contre quel paquet on mesure
+
+Le lauf a été coupé une seconde fois à **18 h 58 Z** pour laisser passer le
+correctif de lenteur de josan-app-6e, puis relancé **entier** sur le paquet
+neuf. Tout ce qui sera mesuré à partir de là l'est contre un seul build.
+
+| fait | valeur |
+|---|---|
+| bascule staging | `2026-09-13T18:06:02Z` |
+| bascule production | `2026-09-13T18:06:37Z` |
+| build | `index-D7oI3j0T.js`, commit `73ba7519` |
+| version staging | `1127b04b-3f9e-4377-ba44-cb69a1b10e5e` |
+| version production | `e0b822db-4516-4463-907a-68a12b2f8316` |
+
+Vérifié **par le contenu** avant de relancer, et non par le nom : le staging
+sert bien `index-D7oI3j0T.js`, en `text/javascript`, 2 990 976 octets, donc pas
+le repli SPA. Les deux garde-fous ont parlé avant le départ : les deux mondes,
+et les deux clefs distinctes.
+
+Les sept verdicts d'avant la césure ont été pris sur le paquet précédent
+(`2Z_L8094`). Ils restent valides — aucun ne touche à l'affichage ni aux
+traductions — mais s'ils devaient être comparés à du neuf, c'est ici qu'il faut
+le lire.
+
 ## Avant de reprendre
 
 Vérifier contre quel build on mesure. Le lauf doit être **entier sur un seul
 paquet** : comparer le build servi au commit avant de lancer, et ne pas
-redéployer pendant.
+redéployer pendant. Le bord met **plus de quatre minutes** à servir un paquet
+neuf : relancer trop tôt mesure l'ancien.
+
+## Le seul constat qui pourrait viser l'application
+
+`2026-09-24|verwaltung|0` : « la matrice des dossiers ne relit que 10 des 15
+Mitarbeiter ». Ne pas trancher au jugé. La question se règle en **une** mesure :
+compter les lignes rendues dans le DOM **et** ce que la requête a rendu.
+
+- l'écran porte 15 lignes et la recette n'en lit que 10 → c'est la recette
+  (défilement, virtualisation, ou un sélecteur qui s'arrête à la première table) ;
+- l'écran n'en porte que 10 → c'est l'application ou la porte.
+
+Le BLOCKED motivé est la bonne réponse en attendant.
