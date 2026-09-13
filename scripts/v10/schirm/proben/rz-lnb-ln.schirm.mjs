@@ -212,14 +212,42 @@ export async function unGeste(page, o, g) {
     const texteQuestion = `Sonde VT2609 (mise au point) — ${baustelleTxt} ${tagLabel} : présence de ${nom} confirmée ?`;
     const pose = await feld(page, "Frage an die Einsatzleitung", texteQuestion);
     if (!pose) return gesteErgebnis(o, g, "FAIL", null, "le champ « Frage an die Einsatzleitung » ne s'est pas rempli");
+    // ============================================================
+    //  13.09.2026 — CE ROUGE NE DISAIT PAS SA CAUSE, ET ON NE POUVAIT QUE
+    //  DEVINER. Il rendait « la Klärung posée ne se relit pas » apres 1 200 ms
+    //  fixes, sans jamais dire ce que la porte avait REPONDU. Or `fragen`
+    //  (klaerung.js l.54) refuse net une question vide (« Die Frage ist
+    //  Pflicht ») et l'ecran rend ce refus en toast : si le champ n'avait pas
+    //  atteint React, le rouge accusait la RELECTURE d'un echec d'ECRITURE.
+    //  On releve donc ce que le textarea porte VRAIMENT au moment du clic, le
+    //  toast qui revient, et l'on attend le fait jusqu'a 25 s (REZEPTE §7.14)
+    //  au lieu d'un delai fixe — la file d'ecriture met plus d'une seconde a
+    //  rendre la main sur le staging.
+    // ============================================================
+    const avantClic = await page.evaluate(() => {
+      const t = [...document.querySelectorAll("textarea")]
+        .find((x) => /Frage an die Einsatzleitung/i.test(x.placeholder || ""));
+      return t ? { trouve: true, longueur: (t.value || "").length, debut: (t.value || "").slice(0, 60) } : { trouve: false };
+    });
+    o.mesure(`geste:${g.id}:textarea_avant_clic`, avantClic);
     const envoi = await karteKlick(page, baustelleTxt, tagLabel, "Fragen");
     if (!envoi) return gesteErgebnis(o, g, "FAIL", null, "bouton « Fragen » introuvable après la saisie");
-    await warten(1200);
-    const apres = await karteLire(page, baustelleTxt, tagLabel);
-    const apresBas = (apres || "").toLowerCase();
-    const ok = !!apres && (apresBas.includes("wartet auf die einsatzleitung") || apresBas.includes(texteQuestion.slice(0, 40).toLowerCase()));
+
+    let apres = null, apresBas = "", ok = false;
+    for (let i = 0; i < 50; i++) {                    // jusqu'a 25 s
+      await warten(500);
+      apres = await karteLire(page, baustelleTxt, tagLabel);
+      apresBas = (apres || "").toLowerCase();
+      ok = !!apres && (apresBas.includes("wartet auf die einsatzleitung") || apresBas.includes(texteQuestion.slice(0, 40).toLowerCase()));
+      if (ok) break;
+    }
+    const toasts = await page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')]
+      .map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()));
+    o.mesure(`geste:${g.id}:toasts_apres_fragen`, toasts);
     return gesteErgebnis(o, g, ok ? "PASS" : "FAIL", apres ? apres.slice(0, 260) : null,
-      ok ? "" : "la Klärung posée ne se relit pas sur la carte (ni la question, ni « wartet auf die Einsatzleitung »)");
+      ok ? "" : "la Klärung posée ne se relit pas sur la carte (ni la question, ni « wartet auf die Einsatzleitung »)"
+        + (toasts.length ? ` — la porte a répondu : « ${toasts.join(" · ")} »` : " — et la porte n'a rien répondu du tout")
+        + (avantClic.trouve ? ` ; le champ portait ${avantClic.longueur} caractère(s) au moment du clic` : " ; le champ n'était même pas à l'écran"));
   }
 
   if (p.zustand === "sakra") {
