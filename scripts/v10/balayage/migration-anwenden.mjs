@@ -120,12 +120,30 @@ function jetonLesen() {
   if (!j.startsWith("sbp_")) throw new Error("jeton sbp_ absent du coffre Windows (npx supabase login)");
   return j;
 }
+/** ============================================================
+ *  13.09.2026 — CE LECTEUR CHERCHAIT L'ADRESSE DU STAGING LA OU ELLE N'EST PAS.
+ *
+ *  Il lisait `VITE_SUPABASE_URL` dans `.env.staging`. Or ce fichier ne porte
+ *  qu'une ligne, `VITE_UMGEBUNG` : les DEUX adresses vivent dans `.env`, sous
+ *  `VITE_SUPABASE_URL_STAGING` et `VITE_SUPABASE_URL_PRODUKTION`. La commande
+ *  echouait donc sur « reference du projet introuvable », sans dire ou elle
+ *  avait cherche ni ce qu'elle attendait.
+ *
+ *  On essaie les deux formes, dans l'ordre, et le rouge NOMME ce qu'il a
+ *  cherche : un outil qui dit « introuvable » sans dire ou envoie chercher.
+ *  ============================================================ */
 function refLesen() {
-  const envDatei = IST_STAGING ? ".env.staging" : ".env";
-  const m = readFileSync(join(repo, envDatei), "utf8")
-    .match(/VITE_SUPABASE_URL\s*=\s*"?https:\/\/([a-z0-9]+)\.supabase\.co/);
-  if (!m) throw new Error(`reference du projet introuvable dans ${envDatei}`);
-  return m[1];
+  const RE = (nom) => new RegExp(nom + "\\s*=\\s*\"?https:\\/\\/([a-z0-9]+)\\.supabase\\.co");
+  const lire = (datei) => { try { return readFileSync(join(repo, datei), "utf8"); } catch { return ""; } };
+  const essais = IST_STAGING
+    ? [[".env.staging", "VITE_SUPABASE_URL"], [".env", "VITE_SUPABASE_URL_STAGING"]]
+    : [[".env", "VITE_SUPABASE_URL"], [".env", "VITE_SUPABASE_URL_PRODUKTION"]];
+  for (const [datei, nom] of essais) {
+    const m = lire(datei).match(RE(nom));
+    if (m) return m[1];
+  }
+  throw new Error("reference du projet introuvable — cherche "
+    + essais.map(([d, n]) => `${n} dans ${d}`).join(", puis "));
 }
 async function sql(jeton, ref, query) {
   // 03.09.2026 — fetch sans borne : une API muette (réseau coupé au milieu de

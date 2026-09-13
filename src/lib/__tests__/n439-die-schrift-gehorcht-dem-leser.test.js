@@ -123,15 +123,37 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
 
   it("⑦ l'app pose bien le réglage, et l'écran l'offre dans les deux sens", () => {
     expect(APP, "la racine reçoit le réglage").toContain("schriftAnwenden(r,u)");
-    expect(APP, "le magasin est normalisé au chargement").toContain("normUi(await sGet(\"app:ui\",null))");
-    expect(APP, "et l'appareil a le dernier mot").toContain("mitLokalerAnzeige(normUi(await sGet");
+    // ============================================================
+    //  13.09.2026 — CE CONTRÔLE EXIGEAIT `mitLokalerAnzeige(normUi(await sGet
+    //  …))`, ET C'ÉTAIT PRÉCISÉMENT LE DÉFAUT.
+    //
+    //  `normUi` reconstruit un objet de CINQ champs (theme, lang, fs,
+    //  fsProzent, schrift) et laisse tomber `standard`. Interposé AVANT
+    //  `mitLokalerAnzeige`, il détruisait donc le standard de la maison avant
+    //  que `hausStandard` ne le lise : le réglage du master n'atteignait
+    //  personne, et disparaissait de son propre écran au rechargement suivant.
+    //  Mesuré : un standard { elegant, 125 %, tr } ressortait { standard,
+    //  100 %, de }.
+    //
+    //  `normUi` vit DÉJÀ à l'intérieur de `mitLokalerAnzeige` (ui-schrift.js) :
+    //  la normalisation au chargement n'est pas perdue, elle se fait au bon
+    //  moment. Le but de ce contrôle — « le magasin est normalisé, et
+    //  l'appareil a le dernier mot » — est tenu plus complètement qu'avant.
+    // ============================================================
+    expect(APP, "le magasin passe brut : mitLokalerAnzeige normalise lui-même")
+      .toContain('mitLokalerAnzeige(await sGet("app:ui",null))');
+    expect(APP, "aucune lecture n'interpose normUi, qui détruirait le standard")
+      .not.toMatch(/mitLokalerAnzeige\(\s*normUi\(/);
     expect(APP, "on peut réduire").toContain("stufeVerschieben(ui.fsProzent,-1)");
     expect(APP, "on peut agrandir").toContain("stufeVerschieben(ui.fsProzent,1)");
     // 12.09.2026 : le choix de la police passe désormais par un aiguillage —
     // la première ligne (« Wie im Haus ») EFFACE le choix personnel au lieu
     // d'en poser un, pour rendre la main au standard de l'administrateur.
     expect(APP, "et choisir la police").toContain("else setUi({...ui,schrift:v});");
-    expect(APP, "et revenir au standard de la maison").toContain('lokaleAnzeigeLoeschen("schrift")');
+    // 13.09.2026 : l'aiguillage inline est devenu un geste NOMMÉ, partagé par
+    // les deux écrans qui l'offrent (voir ⑮). La première ligne efface toujours
+    // le choix personnel au lieu d'en poser un.
+    expect(APP, "et revenir au standard de la maison").toContain('setUiWieImHaus("schrift")');
     // Un bouton qui ne peut plus rien faire le DIT (n°… « un refus exige son motif »).
     expect(APP).toMatch(/disabled=\{\(ui\.fsProzent\|\|100\)<=SCHRIFT_STUFEN\[0\]\}/);
   });
@@ -291,13 +313,35 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
   });
 
   it("⑬ l'app est câblée sur l'appareil : elle n'écrit plus l'affichage dans le partage", () => {
-    expect(APP, "le partage ne reçoit plus l'affichage")
-      .toContain('spiegelSchreiben("app:ui",ohneAnzeige(v))');
-    expect(APP, "l'appareil garde le choix").toContain("lokaleAnzeigeSchreiben(v)");
-    expect(APP, "le magasin est normalisé au chargement")
-      .toContain('mitLokalerAnzeige(normUi(await sGet("app:ui",null)))');
+    // ============================================================
+    //  13.09.2026 — CE CONTRÔLE VISAIT JUSTE ET S'ARRÊTAIT À MI-CHEMIN.
+    //
+    //  Son titre dit « elle n'écrit plus l'affichage dans le partage », et il
+    //  le prouvait par le FILTRE : `spiegelSchreiben("app:ui",ohneAnzeige(v))`.
+    //  Le filtre faisait bien son travail — il retirait les cinq champs
+    //  d'affichage — mais ce qui restait était `{ standard }`, et `standard`
+    //  valait {} tant que la lecture le détruisait. Chaque bascule
+    //  clair/sombre, de n'importe quel compte, réécrivait donc la clé partagée
+    //  avec un standard VIDE : le réglage du master disparaissait pour toute
+    //  la maison, du fait de quelqu'un qui n'avait rien demandé.
+    //
+    //  Un choix personnel n'a aucune raison de voyager. `setUi` n'écrit plus
+    //  que l'appareil ; le magasin partagé n'est touché que par
+    //  `setUiStandard`, réservé au master. Le but de ce contrôle est donc
+    //  atteint pleinement, et non plus à moitié.
+    // ============================================================
+    const iSetUi = APP.indexOf("const setUi=(v)=>{");
+    expect(iSetUi, "la fonction setUi doit exister").toBeGreaterThan(0);
+    const corpsSetUi = APP.slice(iSetUi, iSetUi + 200);
+    expect(corpsSetUi, "l'appareil garde le choix").toContain("lokaleAnzeigeSchreiben(v)");
+    expect(corpsSetUi, "un geste d'affichage personnel ne touche plus le partage")
+      .not.toContain('spiegelSchreiben("app:ui"');
+    expect([...APP.matchAll(/spiegelSchreiben\("app:ui"/g)].length,
+      "une seule écriture du partage dans tout le fichier : celle du master").toBe(1);
+    expect(APP, "le magasin passe brut aux deux lectures")
+      .toContain('mitLokalerAnzeige(await sGet("app:ui",null))');
     expect(APP, "la relecture par requête pose elle aussi le local")
-      .toContain("mitLokalerAnzeige(normUi(x))");
+      .toContain("mitLokalerAnzeige(x)");
     expect(APP, "plus d'écriture nue").not.toMatch(/spiegelSchreiben\("app:ui",v\)/);
   });
 
@@ -370,6 +414,14 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     expect(UI_STANDARD_FELDER, "la langue voyage avec le standard").toContain("lang");
     expect(UI_STANDARD_FELDER, "le thème ne se décide pas pour autrui").not.toContain("theme");
     // Et chacun peut revenir au standard depuis la barre.
-    expect(APP, "le retour au standard est offert").toContain('lokaleAnzeigeLoeschen("schrift")');
+    // 13.09.2026 : « Wie im Haus » est devenu UN geste nommé, `setUiWieImHaus`,
+    // partagé par les deux écrans qui l'offrent — la barre de la Disposition et
+    // l'en-tête du Mitarbeiter, qui vient de recevoir ces réglages. Les deux
+    // copies inline divergeaient déjà, et l'une appelait `setUiS`, que le
+    // composant du Mitarbeiter ne reçoit même pas.
+    expect(APP, "le retour au standard est offert")
+      .toContain("const setUiWieImHaus=(feld)=>{lokaleAnzeigeLoeschen(feld);");
+    expect([...APP.matchAll(/setUiWieImHaus\("schrift"\)/g)].length,
+      "les deux écrans appellent le même geste").toBe(2);
   });
 });
