@@ -1,0 +1,170 @@
+{
+  "joue_le": "2026-09-13T12:32:13.381Z",
+  "rapport": "DIAGNOSE-SCHLUESSEL-13-09.json",
+  "aufruf": "--produktion --filtre diagnose-schluessel --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "diagnose-schluessel-folgt-dem-code",
+      "origine": "Konzept Optimierung §13.2 · audit 08.08 et sa récidive du 13.09 — une clé de l'app n'est pas une intruse",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "l'app garde « josan:anzeige » sur le poste : {\"lang\":\"de\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "écran System-Health ouvert"
+        },
+        {
+          "ok": true,
+          "phrase": "la carte du contrôle des clés est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "la clé de l'app ne se fait plus dénoncer — la carte dit « 🟢 alle Schlüssel folgen dem Schema »"
+        },
+        {
+          "ok": true,
+          "phrase": "et la clé était bien sur le poste pendant la mesure"
+        },
+        {
+          "ok": true,
+          "phrase": "le contrôle crie encore pour une vraie intruse — « 🟠 1 Schlüssel außerhalb des Schemas » (zzz-fremder-schluessel-probe)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'intruse retirée, la carte redevient verte — « 🟢 alle Schlüssel folgen dem Schema »"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune trace laissée sur le poste par la sonde"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C051cQ7K",
+          "seite": "C051cQ7K",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": true,
+          "vorher": null,
+          "nachher": "de"
+        },
+        "anzeige_vorher": "{\"lang\":\"de\"}",
+        "anzeige_nachher": "{\"lang\":\"de\"}",
+        "navi_wahl_system_system_health": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "karte_mit_anzeige": {
+          "da": true,
+          "titel": "🟢 alle Schlüssel folgen dem Schema",
+          "klasse": "gruen",
+          "aktion": "",
+          "detailKnopf": null,
+          "betroffen": []
+        },
+        "karte_mit_intruse": {
+          "da": true,
+          "titel": "🟠 1 Schlüssel außerhalb des Schemas",
+          "klasse": "orange",
+          "aktion": "→ prüfen und umbenennen",
+          "detailKnopf": "weniger (1)",
+          "betroffen": [
+            "zzz-fremder-schluessel-probe"
+          ]
+        },
+        "karte_nach_aufraeumen": {
+          "da": true,
+          "titel": "🟢 alle Schlüssel folgen dem Schema",
+          "klasse": "gruen",
+          "aktion": "",
+          "detailKnopf": null,
+          "betroffen": []
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "✕ · GESCHÄFTSFÜHRUNG · Zahlen-Cockpit"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100k2-voie1 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)",
+    "versucht": true,
+    "geste": "schon_offen",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+      "sekunden": 14
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}
