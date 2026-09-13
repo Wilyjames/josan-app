@@ -55,3 +55,42 @@
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(self), display-capture=(), encrypted-media=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), geolocation=(self)
   Cross-Origin-Opener-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
+
+# =============================================================================
+#  13.09.2026 — UN FICHIER QUI PORTE SON EMPREINTE DANS SON NOM NE SE REVALIDE
+#  PAS A CHAQUE VISITE.
+#
+#  Wilfrid : « l'application en production fait longtemps dans wird geladen ».
+#  Mesure a l'ecran : ecran de connexion apres 3,7 s sur un chargement neuf,
+#  99 ressources demandees. Et chacune revenait avec l'en-tete par defaut de la
+#  plateforme :
+#
+#      cache-control: public, max-age=0, must-revalidate
+#
+#  Sur `/assets/index-2Z_L8094.js`. Or ce nom CONTIENT deja l'empreinte du
+#  contenu : un octet change dans le code, et le nom change avec lui. Le
+#  fichier ne peut donc jamais varier sous ce nom-la. Le revalider est un
+#  aller-retour reseau qui ne peut RIEN apprendre — et il y en avait
+#  quatre-vingt-dix-neuf a chaque ouverture de l'app, y compris pour quelqu'un
+#  qui l'avait ouverte cinq minutes plus tot.
+#
+#  On les declare donc immuables pour un an. Le premier chargement coute
+#  exactement ce qu'il coutait ; les suivants ne touchent plus le reseau.
+#
+#  CE QU'ON NE TOUCHE SURTOUT PAS, ET POURQUOI. `index.html`, `/` et `/sw.js`
+#  ne portent AUCUNE empreinte dans leur nom : ce sont eux qui annoncent les
+#  nouveaux fichiers. Les mettre en cache ferait servir l'ancienne application
+#  a quelqu'un dont le navigateur n'irait plus demander la nouvelle — un
+#  deploiement reussi qui n'atteint personne, exactement ce que cette maison a
+#  deja paye. Ils gardent donc le defaut de la plateforme, revalides a chaque
+#  visite. La regle ci-dessous ne vise QUE des chemins a nom empreinte.
+#
+#  Le bloc `/*` plus haut n'est pas modifie : les en-tetes de securite
+#  s'appliquent toujours a tout.
+# =============================================================================
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
