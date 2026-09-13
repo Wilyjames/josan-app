@@ -138,8 +138,19 @@ la piste de la lecture trop précoce : une page ralentie par la charge rend ses
 lignes encore plus tard, et une recette qui lit à heure fixe voit quinze, puis
 dix, puis zéro.
 
+Et ce n'est pas resté une supposition. josan-app-6e a mesuré la machine à
+l'instant de ses deux rouges d'instrument (`Navigation timeout of 90000 ms`,
+puis `Runtime.callFunctionOn timed out`) : **646 Mo libres sur 7 384**, quatorze
+processus Chrome, deux campagnes en même temps. C'est le gel CDP connu de la
+maison, qui se produit sous 0,5 Go.
+
 Avant de conclure quoi que ce soit d'un rouge de ce soir, vérifier ce qui
-tournait en même temps, et rejouer seul.
+tournait en même temps, mesurer la mémoire libre, et **rejouer seul**.
+
+Une matrice lue pendant que la machine étouffe rend exactement les mêmes
+symptômes qu'une matrice lue trop tôt. Attendre une **condition** à l'écran
+(le nombre de lignes attendu, le titre du radar) plutôt qu'un délai protège des
+deux à la fois, et c'est le seul remède qui vaille pour les deux causes.
 
 ## Ce qu'il faut retenir de la soirée
 
