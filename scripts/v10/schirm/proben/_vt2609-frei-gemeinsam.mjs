@@ -163,6 +163,15 @@ export async function planCarteLesen(page, { tag, baustelle, von }) {
       return b && t && (!baustelle || n(b.textContent).includes(baustelle)) && (!von || n(t.textContent).includes(von));
     });
     if (!cible) return { gefunden: false, cartes_vues: vues };
+    // 13.09.2026 — QUAND ON NE DIT NI LE CHANTIER NI L'HEURE, ON PREND LA
+    // PREMIERE CARTE DU JOUR. C'est ce qu'il faut : l'homme n'a qu'une Schicht
+    // par jour, et son ecran sait deja laquelle — lui redire ce qu'il affiche
+    // obligerait a deriver le calendrier du monde, ecrit en SERIES et non jour
+    // par jour. Mais le jour ou il en porte DEUX, ce choix devient un tirage,
+    // et un tirage silencieux est la forme exacte du « clic sur l'emballage ».
+    // On ne refuse rien ici — on NOMME l'ambiguite, et c'est a l'appelant de
+    // decider s'il a le droit de choisir.
+    const ambigu = !baustelle && !von && cartes.length > 1;
     const pill = cible.querySelector(".bst-pill");
     const psaAcc = [...cible.querySelectorAll(".mc-acc button.acc")].find((b) => (b.innerText || "").includes("🦺"));
     const psaOffen = !!(psaAcc && psaAcc.classList.contains("open"));
@@ -170,6 +179,7 @@ export async function planCarteLesen(page, { tag, baustelle, von }) {
     const btnProblem = [...cible.querySelectorAll("button.btn-problem")];
     return {
       gefunden: true,
+      cartes_du_jour: cartes.length, cartes_vues: vues, choix_ambigu: ambigu,
       baustelle_lu: n((cible.querySelector(".mc-t b") || {}).innerText),
       horaire_lu: n((cible.querySelector(".mc-time") || {}).innerText),
       bst_pill: pill ? n(pill.textContent) : null,

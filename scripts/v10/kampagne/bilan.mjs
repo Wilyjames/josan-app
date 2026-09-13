@@ -16,7 +16,7 @@
 //    node scripts/v10/kampagne/bilan.mjs --md docs/AUTOPILOT/VT2609/BILAN.md
 // ============================================================
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
-import { gestenDesTages } from "./spielen.mjs";
+import { gestenDesTages, pasId } from "./spielen.mjs";
 
 const REPO = "C:/Users/wilfr/josan-app";
 const DOSSIER = REPO + "/docs/AUTOPILOT/VT2609";
@@ -59,7 +59,7 @@ for (const tag of JOURS) {
   for (const g of attendus) {
     const pas = g.familie === "frei" ? [{ rezept: "" }] : g.pas;
     for (const p of pas) {
-      const l = reg.get(`${g.id}|${p.rezept || ""}|${p.profil || ""}`);
+      const l = reg.get(`${pasId(g.id, p)}|${p.rezept || ""}|${p.profil || ""}`);
       const statut = l ? l.statut : "NICHT_GESPIELT";
       compte[statut] = (compte[statut] || 0) + 1;
       total[statut] = (total[statut] || 0) + 1;

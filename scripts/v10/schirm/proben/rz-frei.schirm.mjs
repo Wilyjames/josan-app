@@ -30,6 +30,27 @@ async function attendreFait(fn, maxMs = 15000, pasMs = 500) {
   return v;
 }
 
+// ============================================================
+//  13.09.2026 — ON NE CHOISIT PAS UNE CARTE A LA PLACE DE L'HOMME.
+//
+//  Ces gestes composites nomment l'homme et le jour, jamais le chantier ni
+//  l'heure : le monde range son calendrier en SERIES, pas jour par jour, et
+//  les redire ici demanderait de refaire la derivation du generateur. On
+//  laisse donc l'ecran designer la carte — il n'y en a qu'une le plus souvent,
+//  et c'est SA journee.
+//
+//  Mais le jour ou il en porte deux, « la premiere » est un tirage au sort, et
+//  un tirage silencieux est exactement la forme du clic qui tombait sur
+//  l'emballage : vert, et faux. On refuse alors de choisir, et le refus NOMME
+//  les cartes vues pour que le pupitre tranche en une ligne de parametres.
+// ============================================================
+function ambigu(carte) {
+  if (!carte || !carte.choix_ambigu) return null;
+  return `deux cartes ou plus ce jour-la (${carte.cartes_du_jour}) et le geste ne dit ni le chantier ni l'heure : `
+    + `choisir serait un tirage. Cartes vues : ${JSON.stringify(carte.cartes_vues)}. `
+    + `Ajouter « baustelle » et « von » aux parametres de ce sous-geste tranche sans deviner.`;
+}
+
 async function capture(page, nom) {
   try { await page.screenshot({ path: `v10-rz-frei-${nom}.jpeg`, type: "jpeg", quality: 65 }); } catch { /* confort seulement */ }
 }
@@ -67,6 +88,8 @@ const AKTIONEN = {
     await warten(400);
     const avant = await F.planCarteLesen(page, p);
     if (!avant.gefunden) return { statut: "BLOCKED", lu: { avant }, grund: `carte du ${p.tag} (${p.baustelle} ${p.von}) introuvable — cartes vues : ${JSON.stringify(avant.cartes_vues)}` };
+    const flou = ambigu(avant);
+    if (flou) return { statut: "BLOCKED", lu: { avant }, grund: flou };
     const ouv = await F.planPsaOuvrir(page, p);
     if (!ouv.ok) return { statut: "BLOCKED", lu: { avant }, grund: ouv.grund };
     await warten(300);
@@ -233,6 +256,8 @@ const AKTIONEN = {
     await F.maTab(page, F.MA_TAB.plan);
     await warten(400);
     const carte = await F.planCarteLesen(page, { tag: p.tag, baustelle: p.baustelle, von: p.von });
+    const flou = ambigu(carte);
+    if (flou) return { statut: "BLOCKED", lu: { antrage, krankLigne, carte }, grund: flou };
     const ok = !!krankLigne && carte.gefunden;
     return { statut: ok ? "PASS" : "BLOCKED", lu: { antrage, krankLigne, carte },
       grund: ok ? "" : `${!krankLigne ? "aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; " : ""}${!carte.gefunden ? "la carte de la Schicht de ce jour n'apparaît pas" : ""}` };
@@ -309,6 +334,8 @@ const AKTIONEN = {
     await warten(400);
     const avant = await F.planCarteLesen(page, p);
     if (!avant.gefunden) return { statut: "BLOCKED", lu: { avant }, grund: `carte du ${p.tag} (${p.baustelle} ${p.von}) introuvable` };
+    const flou = ambigu(avant);
+    if (flou) return { statut: "BLOCKED", lu: { avant }, grund: flou };
     const ouvert = await F.planBaustelleProblemOeffnen(page, p);
     if (!ouvert.ok) return { statut: "BLOCKED", lu: { avant, ouvert }, grund: ouvert.grund };
     await warten(500);

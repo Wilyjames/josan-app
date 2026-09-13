@@ -92,6 +92,102 @@ export const FAMILIEN = [
   { profil: "mitarbeiter", re: /^(M\d\d) dépose le Tankbeleg de l'Anfrage nr (\d+) : ([\d ]+) €/, familie: "ma-tankbeleg",
     pas: (g, m) => [{ profil: m[1].toLowerCase(), rezept: "rz-ma-tankbeleg", params: { maId: m[1].toLowerCase(), nr: Number(m[2]), betrag: zahl(m[3]) } }] },
   // ============================================================
+  //  13.09.2026 — LES NEUF GESTES COMPOSITES DU MITARBEITER.
+  //
+  //  CE QU'ILS SONT. Ces lignes du Drehbuch ne nomment pas un clic mais une
+  //  SECTION : « Krankmeldung sans AU (M02) ; ganze Woche bestaetigen ; PSA ;
+  //  premiers Antraege : Urlaub, Fortbildung, Gespraech » en est une seule. Le
+  //  repartiteur rz-frei.schirm.mjs a ete ecrit pour cela des le 11.09 : il
+  //  porte vingt-deux sous-faits, chacun avec sa preuve et son verdict. Il ne
+  //  lui manquait que la DECOMPOSITION — personne ne lui disait quels
+  //  sous-faits jouer pour quelle ligne. Elle est ici.
+  //
+  //  CHAQUE SOUS-FAIT PORTE SON `teil`, donc son propre identifiant
+  //  `<geste>#<teil>` : sans lui, cinq sous-faits du meme homme sous la meme
+  //  recette rendaient cinq lignes de meme clef et la derniere effacait les
+  //  quatre autres.
+  //
+  //  L'HOMME, QUAND LE CAHIER NE LE NOMME PAS. « premiers Antraege », « PSA
+  //  vollstaendig », « ganze Woche bestaetigen » ne designent personne : le
+  //  cahier decrit ce que font les quinze. On les joue sous m01, le premier des
+  //  quinze, et cette convention est ECRITE ICI plutot que devinee a la lecture
+  //  du code. Quand le cahier nomme un homme (M02, M05, M06, M09, M11, M12,
+  //  M14), c'est LUI qui joue, jamais un autre.
+  //
+  //  LE CHANTIER ET L'HEURE NE SONT PAS DITS, ET C'EST VOULU. Le monde range
+  //  son calendrier en SERIES, pas jour par jour : les redire ici obligerait a
+  //  refaire la derivation du generateur. On ne passe donc que le JOUR, et
+  //  l'ecran de l'homme designe sa carte — il n'en a qu'une, et c'est sa
+  //  journee. Le jour ou il en porte deux, `planCarteLesen` le dit et le
+  //  sous-fait rend BLOCKED en nommant les cartes vues, au lieu de tirer au
+  //  sort (13.09, meme famille que le clic qui tombait sur l'emballage).
+  //
+  //  CE QU'ON NE REJOUE PAS. Les faits que d'autres familles couvrent deja ne
+  //  sont pas redits ici, sous peine de les ecrire deux fois : le check-in et
+  //  la confirmation de Schicht sont « ma-tag » (rz-ma-schicht), le Vorschuss
+  //  est « ma-vorschuss », le chat de groupe et prive est « chat-team »
+  //  (rz-ma-chat-team), la Krankmeldung AVEC AU est « ma-antrag ». Ne restent
+  //  ici que les faits qu'aucune famille ne portait.
+  // ============================================================
+  { profil: "mitarbeiter", re: /^Check-in unterwegs \/ vor Ort \/ Feierabend/, familie: "ma-frei-tag1",
+    pas: (g) => [
+      // Le cahier nomme M02 pour la premiere Krankmeldung SANS AU : c'est lui.
+      { profil: "m02", rezept: "rz-frei", teil: "krank-sans-au-m02", params: { aktion: "krankmeldung_sans_au", datumIso: g.tag } },
+      { profil: "m01", rezept: "rz-frei", teil: "woche-bestaetigen", params: { aktion: "woche_bestaetigen" } },
+      { profil: "m01", rezept: "rz-frei", teil: "psa", params: { aktion: "psa_vollstaendig", tag: g.tag } },
+      { profil: "m01", rezept: "rz-frei", teil: "psa-persistance", params: { aktion: "psa_persistance", tag: g.tag } },
+      { profil: "m01", rezept: "rz-frei", teil: "antrag-urlaub", params: { aktion: "antrag_urlaub" } },
+      { profil: "m01", rezept: "rz-frei", teil: "antrag-fortbildung", params: { aktion: "antrag_fortbildung" } },
+      { profil: "m01", rezept: "rz-frei", teil: "antrag-gespraech", params: { aktion: "antrag_gespraech" } },
+    ] },
+  { profil: "mitarbeiter", re: /^Deuxième Krankmeldung sans AU \(M06\)/, familie: "ma-frei-tag2",
+    pas: (g) => [
+      { profil: "m06", rezept: "rz-frei", teil: "krank-sans-au-m06", params: { aktion: "krankmeldung_sans_au", datumIso: g.tag } },
+      { profil: "m01", rezept: "rz-frei", teil: "antrag-sonstige", params: { aktion: "antrag_sonstige" } },
+      // « Tausch demande (premier anneau ouvert) » : le collegue n'est pas
+      // nomme, le select prend alors sa premiere option reelle.
+      { profil: "m01", rezept: "rz-frei", teil: "tausch-anfrage", params: { aktion: "tausch_anfrage" } },
+    ] },
+  { profil: "mitarbeiter", re: /^Troisième Krankmeldung sans AU \(M11\)/, familie: "ma-frei-tag3",
+    pas: (g) => [
+      { profil: "m11", rezept: "rz-frei", teil: "krank-sans-au-m11", params: { aktion: "krankmeldung_sans_au", datumIso: g.tag } },
+    ] },
+  { profil: "mitarbeiter", re: /^Premier anneau de Tausch accepté/, familie: "ma-frei-tausch-ring",
+    pas: () => [
+      { profil: "m01", rezept: "rz-frei", teil: "tausch-akzeptieren", params: { aktion: "tausch_akzeptieren" } },
+    ] },
+  { profil: "mitarbeiter", re: /^Krank \+ Arbeit \(M02, Klärung AH\)/, familie: "ma-frei-perturbe",
+    pas: (g) => [
+      { profil: "m02", rezept: "rz-frei", teil: "krank-arbeit", params: { aktion: "krank_arbeit_beobachtung", tag: g.tag } },
+      { profil: "m03", rezept: "rz-frei", teil: "up-schicht", params: { aktion: "up_schicht_beobachtung", tag: g.tag } },
+      { profil: "m09", rezept: "rz-frei", teil: "tausch-m09", params: { aktion: "tausch_anfrage" } },
+      { profil: "m01", rezept: "rz-frei", teil: "unterkunft-problem", params: { aktion: "unterkunft_problem" } },
+      { profil: "m01", rezept: "rz-frei", teil: "baustelle-problem", params: { aktion: "baustelle_problem", tag: g.tag } },
+      // « Notfall 112 teste, Standort senden, GPS indisponible » : les trois
+      // tiennent dans un seul sous-fait, qui les mesure sans appeler personne.
+      { profil: "m01", rezept: "rz-frei", teil: "notfall", params: { aktion: "notfall_complet" } },
+    ] },
+  { profil: "mitarbeiter", re: /^Startpunkt change/, familie: "ma-frei-offline",
+    pas: (g) => [
+      { profil: "m01", rezept: "rz-frei", teil: "startpunkt", params: { aktion: "startpunkt_change", valeur: "Bahnhofstrasse 1, 68159 Mannheim" } },
+      { profil: "m12", rezept: "rz-frei", teil: "krank-offline-logout", params: { aktion: "krank_offline_logout", datumIso: g.tag } },
+      { profil: "m01", rezept: "rz-frei", teil: "f5", params: { aktion: "f5_reload" } },
+      { profil: "m01", rezept: "rz-frei", teil: "double-clic", params: { aktion: "double_clic" } },
+    ] },
+  { profil: "mitarbeiter", re: /^05:30, M05 \(Fahrer/, familie: "ma-frei-bd-t5",
+    pas: (g) => [
+      // L'evenement T5 du bloc BD : c'est M05 qui envoie, et lui seul.
+      { profil: "m05", rezept: "rz-frei", teil: "krank-m05-t5", params: { aktion: "krankmeldung_sans_au", datumIso: g.tag } },
+    ] },
+  { profil: "mitarbeiter", re: /^Sakra change \(Stammdaten\)/, familie: "ma-frei-nachweise",
+    pas: () => [
+      { profil: "m01", rezept: "rz-frei", teil: "nachweise", params: { aktion: "nachweise_observation" } },
+    ] },
+  { profil: "mitarbeiter", re: /^M14 : Kraftstoff-Anfrage nr 32 en BROUILLON/, familie: "ma-frei-entwurf",
+    pas: () => [
+      { profil: "m14", rezept: "rz-frei", teil: "kraftstoff-brouillon", params: { aktion: "kraftstoff_brouillon", maId: "m14", zielAdresse: "Total, Mannheimer Strasse 12, 67657 Kaiserslautern" } },
+    ] },
+  // ============================================================
   //  13.09.2026 — QUATORZE FOIS LE MEME GESTE, ET SA RECETTE ATTENDAIT DEPUIS
   //  LE 12.09 QU'ON LUI ENVOIE QUELQU'UN.
   //
@@ -350,6 +446,25 @@ export const FREI_REZEPTE = {
   fahrgemeinschaft: { profil: "fahrgemeinschaft", rezept: "rz-frei-fahrgemeinschaft" },
 };
 
+// ============================================================
+//  13.09.2026 — UN GESTE COMPOSITE PORTE PLUSIEURS FAITS, ET UN SEUL
+//  IDENTIFIANT LES ECRASAIT TOUS.
+//
+//  Les gestes libres du Mitarbeiter ne nomment pas un clic mais une section :
+//  « Krankmeldung sans AU (M02) ; ganze Woche bestaetigen ; PSA ; Antraege
+//  Urlaub, Fortbildung, Gespraech ». Les jouer veut dire jouer CINQ sous-faits.
+//  Or le registre se classe par `id|recette|joueur` : cinq sous-faits du meme
+//  homme sous la meme recette rendaient cinq lignes de MEME clef, et la
+//  derniere effacait les quatre autres. Quatre verdicts perdus en silence,
+//  et un seul lu — c'est la forme exacte du rejeu qui ecrase.
+//
+//  Un pas peut donc porter un `teil` : le sous-fait qu'il joue. L'identifiant
+//  devient `<geste>#<teil>`, comme rz-frei.schirm.mjs le demande depuis son
+//  en-tete du 11.09. Sans `teil`, rien ne change : l'identifiant reste celui
+//  du geste, et les centaines de pas deja en place gardent leur clef.
+// ============================================================
+export const pasId = (gesteId, p) => (p && p.teil ? `${gesteId}#${p.teil}` : gesteId);
+
 /** Classe un geste ; rend { familie, pas[] } ou { familie: "frei", pas: [] }. */
 export function klassifizieren(profil, g) {
   for (const f of FAMILIEN) {
@@ -368,7 +483,14 @@ export function gestenDesTages(tag, profil = null) {
   const out = [];
   for (const [prof, gs] of Object.entries(t.profile)) {
     if (profil && prof !== profil) continue;
-    gs.forEach((g, i) => out.push({ id: `${tag}|${prof}|${i}`, tag, profil: prof, index: i, text: g.text, ref: g.ref, ...klassifizieren(prof, g) }));
+    // 13.09.2026 — LE CLASSEUR NE CONNAISSAIT PAS LE JOUR DU GESTE. Il ne
+    // recevait que la ligne brute du Drehbuch (`text`, `ref`) : toute regle
+    // voulant passer la date a sa recette rendait `undefined` en silence, et le
+    // sous-fait partait sans son parametre. Mesure du 13.09, geste
+    // `2026-09-24|mitarbeiter|17` : `{"aktion":"krankmeldung_sans_au"}`, sans
+    // `datumIso`. On lui donne le jour ; aucune regle existante ne lisait
+    // `g.tag`, l'ajout est purement additif.
+    gs.forEach((g, i) => out.push({ id: `${tag}|${prof}|${i}`, tag, profil: prof, index: i, text: g.text, ref: g.ref, ...klassifizieren(prof, { ...g, tag }) }));
   }
   return out;
 }
@@ -525,7 +647,7 @@ if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
   let alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index));
   if (ROUGES) {
     const v = verdikte(TAG);
-    alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${g.id}|${p.rezept || ""}|${p.profil || ""}`) !== "PASS"));
+    alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${pasId(g.id, p)}|${p.rezept || ""}|${p.profil || ""}`) !== "PASS"));
   }
   if (LISTE || !PROFIL) {
     const parFam = {};
@@ -548,7 +670,7 @@ if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
       continue;
     }
     g.pas.forEach((p, i) => {
-      (phases[i] ||= []).push({ profil: p.profil, rezept: p.rezept, geste: { id: g.id, tag: TAG, profil: g.profil, text: g.text, ref: g.ref, familie: g.familie, params: p.params } });
+      (phases[i] ||= []).push({ profil: p.profil, rezept: p.rezept, geste: { id: pasId(g.id, p), tag: TAG, profil: g.profil, text: g.text, ref: g.ref, familie: g.familie, params: p.params } });
     });
   }
   for (const phase of phases) for (const p of phase) {
