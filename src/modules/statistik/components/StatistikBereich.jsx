@@ -239,7 +239,41 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
       echterKraftstoff: st.echterKraftstoff,
       besondereKosten, periode, ankerIso: anker, sortBy,
     });
-    return { geld, res };
+    // ============================================================
+    //  13.09.2026 · CLASSE A — UNE MARGE CALCULEE SANS LA MAIN D'OEUVRE
+    //  S'AFFICHAIT COMME UN FAIT.
+    //
+    //  `rateFor` (lib/lohn.js l.725) commence par `const l = sd.loehne?.[maId];
+    //  if (!l) return 0;` : quand le barème des salaires n'est pas dans les
+    //  données, le taux vaut zero et TOUTE la paie d'un chantier vaut zero,
+    //  sans un mot. Or la vue « loehne » n'est accordee qu'a master, chefin et
+    //  lohn (roles.js l.151-152 et 266) : le STATISTIKER, dont le metier est
+    //  precisement de lire la rentabilite, ne l'a pas.
+    //
+    //  Mesure du 13.09 sur le staging, meme ecran, meme jour, meme monde,
+    //  ligne « Summe » de « Rentabilität je Baustelle » :
+    //      master       Lohn 88 131,80 €   Kosten 131 181,80 €
+    //      statistiker  Lohn      0,00 €   Kosten  43 050,00 €
+    //  Le cahier attend 130 830 € de couts et 30,89 % de marge. Le statistiker
+    //  lisait donc 77 % de marge sur les memes chantiers — un chiffre faux
+    //  presente comme un fait, et le genre de chiffre sur lequel une direction
+    //  decide d'ouvrir ou de fermer un chantier. La paie existe pourtant : le
+    //  Lohn-Monat porte 15 paies chiffrees, 52 348,74 € en septembre et
+    //  52 631,06 € en octobre.
+    //
+    //  Qu'un controleur de gestion ne voie pas le salaire de chacun est une
+    //  regle saine. Qu'on lui reponde « 0,00 € » quand la vraie reponse est
+    //  « je n'ai pas de quoi le calculer » ne l'est pas : zero est un montant,
+    //  pas une absence. L'ecran dit desormais ce qu'il ne sait pas — c'est la
+    //  meme loi que « un refus exige son motif ».
+    //
+    //  Ce qui reste au pupitre, et qui n'est pas un correctif d'ecran : donner
+    //  au statistiker le COUT AGREGE de la main d'oeuvre par chantier sans lui
+    //  ouvrir les fiches de paie individuelles. Tant que ce n'est pas tranche,
+    //  la colonne se tait au lieu de mentir.
+    // ============================================================
+    const lohnDatenFehlen = !data || !data.loehne || Object.keys(data.loehne).length === 0;
+    return { geld, res, lohnDatenFehlen };
   }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
 }
 
@@ -771,7 +805,7 @@ function NachtragErloesStreifen() {
 // à condition que l'onglet soit atteignable. Aucun appelant de production ne
 // change — `StatistikBereich` continue de le router par sa prop `view`.
 export function RentabilitaetTab({ ctx, goto }) {
-  const { res, geld } = ctx.rentab;
+  const { res, geld, lohnDatenFehlen } = ctx.rentab;
   const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
   // 03.09.2026 · K-1677 — la colonne Kraftstoff dit désormais SOUS QUELLE
   // RÈGLE ses euros ont été datés (voir l'en-tête de `kraftstoffModusInfo`).
@@ -1018,6 +1052,17 @@ export function RentabilitaetTab({ ctx, goto }) {
             <KraftstoffModusPastille fuelModus={geld && geld.fuelModus} wochen={fuelWochen} />
           </div>
 
+          {/* 13.09.2026 · CLASSE A — voir le commentaire de `lohnDatenFehlen`
+              dans `useRentabilitaet`. Zero est un montant, pas une absence :
+              tant que ce profil n'a pas de quoi chiffrer la main d'oeuvre, la
+              colonne se tait et l'ecran dit pourquoi, au lieu de laisser lire
+              une marge calculee sans le premier des couts. */}
+          {lohnDatenFehlen && !!res.zeilen.length &&
+            <div className="warn-gross" role="alert" data-testid="renta-ohne-lohn">
+              ⚠ <b>{tt("Ohne Lohnkosten — die Marge ist unvollständig.")}</b>{" "}
+              {tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.")}
+            </div>}
+
           {!res.zeilen.length && <div className="empty">
             <span className="empty-ic" aria-hidden="true">📈</span>
             {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
@@ -1046,12 +1091,12 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
-                      <td className="r tnum" data-lbl={tt("Lohn")}>{eur(r.lohn)}</td>
+                      <td className="r tnum" data-lbl={tt("Lohn")} title={lohnDatenFehlen ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnDatenFehlen ? "?" : eur(r.lohn)}</td>
                       <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(r.kraftstoff)}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(r.sonstige)}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
-                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}</td>
+                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnDatenFehlen ? " *" : ""}</td>
                       <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
                       <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
@@ -1066,7 +1111,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 <tfoot><tr className="st-sum">
                   <td data-lbl={tt("Summe")}><b>{tt("Summe")}</b></td><td />
                   <td className="r tnum" data-lbl={tt("Erlös")}><b>{eur(res.summe.erloes)}</b></td>
-                  <td className="r tnum" data-lbl={tt("Lohn")}>{eur(res.summe.lohn)}</td>
+                  <td className="r tnum" data-lbl={tt("Lohn")} title={lohnDatenFehlen ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnDatenFehlen ? "?" : eur(res.summe.lohn)}</td>
                   <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(res.summe.kraftstoff)}</td>
                   {/* n°77 : la ligne Summe suit l'en-tête — une colonne ajoutée
                       au corps sans l'être au pied décale tout le bas du
@@ -1075,7 +1120,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                   <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
                   <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
-                  <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}</b></td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnDatenFehlen ? " *" : ""}</b></td>
                   <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
                     <b>{eur(res.summe.gewinn)}</b></td>
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}</td>

@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
+  // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
+  // pas », jamais un montant faux (befund de classe A du meme jour).
+    "Ohne Lohnkosten — die Marge ist unvollständig.": "Sans les coûts de personnel — la marge est incomplète.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.": "Les données de paie ne sont pas accessibles à ce profil : la colonne « Lohn » affiche « ? » et les coûts, bénéfices et marges marqués d'une * laissent le temps de travail de côté. Pour le calcul complet, demander à la comptabilité de paie ou à la direction.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.": "Les données de paie ne sont pas accessibles à ce profil — la valeur est inconnue, pas nulle.",
     // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
     // enseigne a l homme se lit dans SA langue, comme tout le reste.
     "wird geladen …": "chargement …",
@@ -7193,6 +7199,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+  // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
+  // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
+  // pas », jamais un montant faux (befund de classe A du meme jour).
+    "Ohne Lohnkosten — die Marge ist unvollständig.": "Without labour costs — the margin is incomplete.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.": "Payroll data is not available to this profile: the “Lohn” column shows “?” and the costs, profits and margins marked with * leave working time out. For the full calculation, ask payroll or management.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.": "Payroll data is not available to this profile — the value is unknown, not zero.",
     // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
     // enseigne a l homme se lit dans SA langue, comme tout le reste.
     "wird geladen …": "loading …",
@@ -14380,6 +14392,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+  // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
+  // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
+  // pas », jamais un montant faux (befund de classe A du meme jour).
+    "Ohne Lohnkosten — die Marge ist unvollständig.": "İşçilik maliyetleri olmadan — marj eksiktir.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.": "Bordro verileri bu profile açık değil: „Lohn“ sütunu „?“ gösterir ve * ile işaretli maliyetler, kârlar ve marjlar çalışma süresini dışarıda bırakır. Tam hesap için bordro servisine veya yönetime sorun.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.": "Bordro verileri bu profile açık değil — değer bilinmiyor, sıfır değil.",
     // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
     // enseigne a l homme se lit dans SA langue, comme tout le reste.
     "wird geladen …": "yükleniyor …",
@@ -21567,6 +21585,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+  // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
+  // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
+  // pas », jamais un montant faux (befund de classe A du meme jour).
+    "Ohne Lohnkosten — die Marge ist unvollständig.": "Bez kosztów wynagrodzeń — marża jest niepełna.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.": "Dane płacowe nie są dostępne dla tego profilu: kolumna „Lohn” pokazuje „?”, a koszty, zyski i marże oznaczone * pomijają czas pracy. Po pełne wyliczenie zwróć się do działu płac lub do zarządu.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.": "Dane płacowe nie są dostępne dla tego profilu — wartość jest nieznana, nie zerowa.",
     // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
     // enseigne a l homme se lit dans SA langue, comme tout le reste.
     "wird geladen …": "wczytywanie …",
@@ -28755,6 +28779,12 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+  // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
+  // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
+  // pas », jamais un montant faux (befund de classe A du meme jour).
+    "Ohne Lohnkosten — die Marge ist unvollständig.": "Fără costurile de personal — marja este incompletă.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.": "Datele de salarizare nu sunt disponibile pentru acest profil: coloana „Lohn” arată „?”, iar costurile, profiturile și marjele marcate cu * lasă deoparte timpul de lucru. Pentru calculul complet, întreabă salarizarea sau conducerea.",
+    "Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.": "Datele de salarizare nu sunt disponibile pentru acest profil — valoarea este necunoscută, nu zero.",
     // 13.09.2026 — « Meine Unterweisungen », ArbSchG par. 12 : ce qui a ete
     // enseigne a l homme se lit dans SA langue, comme tout le reste.
     "wird geladen …": "se încarcă …",
