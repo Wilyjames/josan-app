@@ -74,7 +74,7 @@ export const probe = {
           ok = /teilbezahlt/i.test(t) && /300,00/.test(t) && /500,00/.test(t);
           if (!ok) await warten(600);
         }
-        if (!ok) { gesteErgebnis(o, g, "FAIL", apres, `après rechargement, l'échéance ${UK_MOIS_TEIL} ne relit pas « Teilbezahlt » avec Ist 300,00 € et un Restbetrag (Differenz) de 500,00 €`); continue; }
+        if (!ok) { gesteErgebnis(o, g, "FAIL", apres, `après rechargement, l'échéance ${UK_MOIS_TEIL} ne relit pas « Teilbezahlt » avec Ist 300,00 € et un Restbetrag (Differenz) de 500,00 €` + (q && q.toasts && q.toasts.length ? ` — la porte a répondu : « ${q.toasts.join(" · ")} »` : " — et la porte n'a rien répondu du tout")); continue; }
         gesteErgebnis(o, g, "PASS", apres);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));

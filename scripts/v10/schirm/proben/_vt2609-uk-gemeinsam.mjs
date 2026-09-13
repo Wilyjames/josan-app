@@ -266,7 +266,30 @@ export async function frageValider(page, valeur, { secondes = 8, fermetureSecond
       if (!boite) return false;
       return n((boite.querySelector(".modal-h b") || {}).innerText) === titel;
     }, clique.titel);
-    if (!memeLa) return clique;
+    if (!memeLa) {
+      // ============================================================
+      //  13.09.2026 — LA BOITE SE FERME, L'ECRITURE ECHOUE, ET PERSONNE NE
+      //  LIT LE REFUS.
+      //
+      //  Trois pas de la famille `unterkunft` du 06.10 rendaient « apres
+      //  rechargement, l'echeance ne relit pas Bezahlt » — et l'echeance etait
+      //  restee « ÜBERFÄLLIG » avec Ist « — », son bouton « 💶 erfassen »
+      //  toujours la. Rien n'avait donc ete ecrit. Mais `frageValider` ne
+      //  regardait QUE la fermeture de la boite : or `frage.js` resout des
+      //  `onOk`, AVANT que le depot ait rendu la main. Une boite qui se ferme
+      //  ne prouve aucune ecriture, et le refus partait en toast que nul ne
+      //  relevait. Le verdict accusait alors la RELECTURE d'un echec
+      //  d'ECRITURE, sans permettre de distinguer les deux — la meme forme que
+      //  la Klärung du lnb le matin meme.
+      //
+      //  On releve donc ce que la porte a REPONDU. On ne juge pas ici : un
+      //  toast peut etre un accuse de reception comme un refus. On le rapporte,
+      //  et l'appelant en fait ce qu'il veut.
+      // ============================================================
+      const toasts = await page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')]
+        .map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean)).catch(() => []);
+      return toasts.length ? { ...clique, toasts } : clique;
+    }
     if (Date.now() > finFermeture) return { ...clique, ok: false, grund: `la boîte « ${clique.titel} » est restée ouverte plus de ${fermetureSecondes} s après validation — l'écriture n'a peut-être pas abouti (charge)` };
     await warten(400);
   }

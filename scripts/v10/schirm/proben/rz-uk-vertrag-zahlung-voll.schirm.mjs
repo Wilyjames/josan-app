@@ -69,7 +69,7 @@ export const probe = {
           ok = apres.gefunden && /bezahlt/i.test(apres.cellules.join(" "));
           if (!ok) await warten(600);
         }
-        if (!ok) { gesteErgebnis(o, g, "FAIL", apres, `après rechargement, l'échéance ${UK_MOIS_VOLL} ne relit pas le statut « Bezahlt »`); continue; }
+        if (!ok) { gesteErgebnis(o, g, "FAIL", apres, `après rechargement, l'échéance ${UK_MOIS_VOLL} ne relit pas le statut « Bezahlt »` + (q && q.toasts && q.toasts.length ? ` — la porte a répondu : « ${q.toasts.join(" · ")} »` : " — et la porte n'a rien répondu du tout")); continue; }
         gesteErgebnis(o, g, "PASS", apres);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
