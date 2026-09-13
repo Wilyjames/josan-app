@@ -12,7 +12,7 @@
 //  processus Chrome séparé.
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
-import { connecte, zuUnterkunft, klickEnLigne, zeilenInHaus, frageValider, toastsAttendre, einquartierenEssai } from "./_vt2609-uk-gemeinsam.mjs";
+import { connecte, zuUnterkunft, klickEnLigne, zeilenInHaus, frageValider, toastsAttendre, toastsAttendreComplet, einquartierenEssai } from "./_vt2609-uk-gemeinsam.mjs";
 
 const HAUS = "VT2609-U01";
 const MOTIF = "VT2609 · campagne : l'Auszug était un essai, la Belegung continue (rz-uk-auszug-ruecknahme).";
@@ -36,13 +36,13 @@ export const probe = {
         // ① pose, ouverte.
         const pose = await einquartierenEssai(page, HAUS, { nom: NOM, von: g.tag, bis: "" });
         if (!pose.ok) { gesteErgebnis(o, g, "BLOCKED", pose, `séjour d'essai non posé : ${pose.grund || "cause inconnue"}`); continue; }
-        await toastsAttendre(page, 6);
+        await toastsAttendreComplet(page, 8)  /* 13.09 : `toastsAttendre` rend des le PREMIER instantane non vide, donc des qu'un toast RESIDUEL traine — mesure : tous les tours relevaient « Belegt ✓ » ou « Freigegeben ✓ », jamais « Auszug zurueckgenommen ». La page repartait avant la porte. */;
         await warten(1000);
 
         // ② ferme aujourd'hui — précondition du geste à prouver.
         const fermer = await klickEnLigne(page, HAUS, NOM, "auszieht heute");
         if (!fermer.ok) { gesteErgebnis(o, g, "BLOCKED", { pose, fermer }, `le séjour vient d'être posé (ouvert), mais « auszieht heute » : ${fermer.grund}`); continue; }
-        await toastsAttendre(page, 6);
+        await toastsAttendreComplet(page, 8);
         await warten(1000);
 
         // Constat AVANT le geste — la ligne doit bien montrer « ↺ » à cet
@@ -59,7 +59,7 @@ export const probe = {
         // (ou une boîte laissée par un tout autre geste est encore là).
         o.mesure(`geste:${g.id}:frage`, q);
         if (!q.ok) { gesteErgebnis(o, g, "FAIL", { q, avantReprise }, `boîte « Auszug zurücknehmen » : ${q.grund || "validation refusée"}`); continue; }
-        const toasts = await toastsAttendre(page, 6);
+        const toasts = await toastsAttendreComplet(page, 8);
 
         await page.reload({ waitUntil: "networkidle2" });
         await warten(1200);

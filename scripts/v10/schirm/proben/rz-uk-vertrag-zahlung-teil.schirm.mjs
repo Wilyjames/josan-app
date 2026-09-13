@@ -11,7 +11,7 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
 import { connecte, zuVertraege, vertragSicherstellen, planSicherstellen,
-  echeanceLire, echeanceKlick, frageValider,
+  echeanceLire, echeanceKlick, frageValider, toastsAttendreComplet,
   UK_ZAHLUNG_HAUS, UK_ZAHLUNG_PARTNER, UK_ZAHLUNG_VON, UK_ZAHLUNG_MIETE,
   UK_MOIS_VOLL, UK_MOIS_TEIL, UK_MOIS_SEPTEMBRE, UK_MOIS_LOESCHEN } from "./_vt2609-uk-gemeinsam.mjs";
 
@@ -56,6 +56,27 @@ export const probe = {
         const q = await frageValider(page, VERSEMENT);
         o.mesure(`geste:${g.id}:frage`, q);
         if (!q.ok) { gesteErgebnis(o, g, "FAIL", q, `boîte « erfassen » : ${q.grund || "validation refusée"}`); continue; }
+
+        // ============================================================
+        //  13.09.2026 — LE RECHARGEMENT TUAIT L'ECRITURE EN VOL.
+        //
+        //  L'echeance restait ÜBERFÄLLIG avec Ist « — » : rien n'etait ecrit.
+        //  La cause n'est pas la porte, c'est ce `reload()`. `frage.js` resout
+        //  des `onOk` (FrageHost.jsx:30-33), et `UnterkunftVertraege.jsx:87-88`
+        //  n'affiche son toast qu'APRES le `await erfassen(...)` : la page
+        //  repartait donc ~400 ms apres le clic et annulait la requete en vol.
+        //  D'ou « la porte n'a rien repondu du tout » — ce n'etait pas un
+        //  silence de la porte, c'etait la preuve que la page etait partie
+        //  avant elle.
+        //
+        //  L'EXPERIENCE TEMOIN est dans la meme famille : `korrektur` (l.67) et
+        //  `loeschen` (l.62) attendent `toastsAttendreComplet(page, 8)` avant de
+        //  recharger, et leur ecriture passe ; `voll` et `teil` rechargeaient
+        //  sec, et la leur ne passait jamais. Quatre recettes, un seul geste,
+        //  deux comportements : la difference tenait a ces huit secondes.
+        // ============================================================
+        const toasts = await toastsAttendreComplet(page, 8);
+        o.mesure(`geste:${g.id}:toasts_apres_erfassen`, toasts);
 
         await page.reload({ waitUntil: "networkidle2" });
         await warten(1200);
