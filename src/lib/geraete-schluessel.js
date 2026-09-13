@@ -1,0 +1,71 @@
+// ============================================================
+//  LES CLÉS DE L'APPAREIL — ET CE QU'ELLES SONT.
+//
+//  Trois clés vivent dans le `localStorage` du poste sans appartenir au
+//  magasin de l'entreprise. Elles se ressemblent toutes les trois ; elles ne
+//  sont pas de la même nature, et c'est cette différence qui compte :
+//
+//    · `josan:anzeige` et `josan_login_lang` sont des DÉCISIONS. Personne
+//      d'autre ne les garde : le serveur ne sait rien du thème, de la taille,
+//      de la police ni de la langue choisis sur ce poste depuis le 12.09
+//      (Wortlaut 207 et 208). Les effacer, ce n'est pas vider un cache, c'est
+//      perdre le choix de quelqu'un — et pour la langue, c'est le lui
+//      reprendre sans le lui dire.
+//    · `josan_profil_offline` est une COPIE. Un rôle déjà lu, gardé pour un
+//      démarrage dans le tunnel ; le serveur en garde l'original. L'effacer
+//      ne coûte qu'un aller-retour de plus.
+//
+//  POURQUOI CE MODULE, ET POURQUOI SANS AUCUN IMPORT. Ces noms s'écrivaient
+//  à trois endroits (AuthGate.jsx, ui-schrift.js, la liste des préfixes de la
+//  diagnose) : trois autorités pour un seul fait, et le 13.09 en a montré le
+//  prix — la liste de la diagnose ignorait `josan:anzeige` et l'a dénoncée
+//  comme une intruse pendant cinq semaines. Le nom se dit ici, une fois. Sans
+//  import, pour qu'un banc lise la règle sans DOM, sans React et sans styles.
+// ============================================================
+
+/** Le réglage d'affichage de CET appareil : thème, taille, police, langue. */
+export const UI_LOKAL_KEY = "josan:anzeige";
+/** La langue de l'écran de connexion — choisie avant qu'un compte existe.
+ *  Une exception assumée : `index.html` la relit AUSSI, en toutes lettres,
+ *  dans le petit script de démarrage qui pose la langue avant que le premier
+ *  module ne soit chargé. Ce script ne peut rien importer ; le banc
+ *  agenten-axe-r24-a7 garde ce morceau là, à sa place. */
+export const LOGIN_SPRACHE_KEY = "josan_login_lang";
+/** Le rôle déjà lu, gardé pour un démarrage hors ligne. Une copie. */
+export const PROFIL_OFFLINE_KEY = "josan_profil_offline";
+
+/** Ce que le poste a DÉCIDÉ — rien d'autre ne le garde. */
+export const EINSTELLUNGEN_DES_GERAETS = [UI_LOKAL_KEY, LOGIN_SPRACHE_KEY];
+
+/** Les magasins recopiés du serveur : le cache, au sens propre. */
+export const CACHE_PREFIXE = /^(app:|state:|plan:|file:)/i;
+/** Et la seule clé isolée qui soit une copie, elle aussi. */
+export const CACHE_SCHLUESSEL = [PROFIL_OFFLINE_KEY];
+
+/**
+ * Cette clé part-elle quand on vide le cache de l'app ?
+ *
+ * « App-Cache leeren » promet à l'écran que les données de la base restent :
+ * un cache est une copie de ce qui existe ailleurs. Un réglage d'affichage
+ * n'existe nulle part ailleurs — il ne peut donc pas être du cache, et le
+ * balayage s'arrête devant lui. Sinon, vider le cache remettrait la langue
+ * de tout le monde à l'allemand sans l'avoir annoncé.
+ *
+ * LA RÈGLE EST ÉCRITE À L'ENDROIT : on nomme ce qui PART, jamais ce qui
+ * reste. Le balayage d'origine disait l'inverse — il visait `josan` en
+ * préfixe, c'est-à-dire tout ce qui porterait ce nom un jour, y compris ce
+ * qui n'existait pas encore quand il a été écrit. C'est exactement ainsi
+ * qu'il a fini par emporter `josan:anzeige`, née cinq semaines plus tard.
+ * Devant une clé inconnue, la bonne réponse d'un effaceur est « non ».
+ *
+ * NE SONT PAS DU CACHE NON PLUS, et n'ont jamais été visés : `ausstand:*`
+ * (des écritures qui n'ont pas encore atteint le serveur — les balayer
+ * perdrait du travail saisi), `spiegel:*` et `spiegelstand:*` (le miroir se
+ * reconstruit seul), `diag:*` (la seule mémoire des pannes), `v2:*` (dont
+ * les brouillons de saisie) et le jeton de session `sb-*`.
+ */
+export function wirdVomCacheGeleert(schluessel) {
+  const k = String(schluessel || "");
+  if (EINSTELLUNGEN_DES_GERAETS.includes(k)) return false;
+  return CACHE_SCHLUESSEL.includes(k) || CACHE_PREFIXE.test(k);
+}

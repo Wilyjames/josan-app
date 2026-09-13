@@ -6,6 +6,7 @@
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige } from "../lib/ui-schrift.js";
+import { wirdVomCacheGeleert } from "../lib/geraete-schluessel.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
@@ -2525,7 +2526,12 @@ function WarteschlangeFuss({onHome,toast}){
 }
 
 function Dispo(props){
-  const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
+  // 13.09.2026 — `setUiWieImHaus` ARRIVAIT dans les props (il est dans `shared`)
+  // mais n'était pas ouvert ici : l'option « Wie im Haus » du sélecteur de police
+  // appelait un nom qui n'existe pas dans cette portée, et rendre sa police au
+  // standard de la maison jetait une ReferenceError au lieu de la rendre. Trouvé
+  // par le linter en réparant la clé d'affichage, dans la même poignée d'écrans.
+  const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,setUiWieImHaus,onViewAsMa}=props;
   const[pwModal,setPwModal]=useState(false);
   const[sucheOpen,setSucheOpen]=useState(false);
   // Raccourci Ctrl+K / ⌘K → recherche globale (comme le bouton 🔎).
@@ -9572,7 +9578,14 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
   // Vider le cache local + recharger (les données de la base restent intactes)
   const clearCache=async()=>{if(!await frage({titel:tt("App-Cache leeren und neu laden?"),gefahr:false,
     text:tt("Deine Daten in der Datenbank bleiben erhalten."),okLabel:tt("Leeren & neu laden")}))return;
-    try{Object.keys(localStorage).forEach(k=>{if(/^(app:|state:|plan:|file:|josan)/i.test(k))localStorage.removeItem(k);});}catch{}
+    // 13.09.2026 — CE BALAYAGE EMPORTAIT DES DÉCISIONS AVEC LES COPIES. Son
+    // motif `josan` attrapait `josan:anzeige`, née le 12.09 : vider le cache
+    // remettait le thème, la taille, la police et surtout la LANGUE de la
+    // personne au standard de la maison, alors que la boîte de dialogue ne
+    // promet que de vider un cache. Un cache est une copie de ce qui existe
+    // ailleurs ; ces réglages là n'existent nulle part ailleurs. La règle, et
+    // la raison, vivent dans `lib/geraete-schluessel.js`, où un banc les lit.
+    try{Object.keys(localStorage).forEach(k=>{if(wirdVomCacheGeleert(k))localStorage.removeItem(k);});}catch{}
     location.reload();};
   return(<div>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."

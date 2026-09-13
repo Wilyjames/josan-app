@@ -56,18 +56,44 @@ function konstante(text, name) {
   return m ? m[1] : null;
 }
 
+/** ============================================================
+ *  UN SEUL SAUT D'IMPORT — et pourquoi il a fallu l'écrire.
+ *
+ *  13.09.2026 : les trois clés de l'appareil ont été rassemblées dans
+ *  `lib/geraete-schluessel.js`, pour qu'un seul fichier les nomme. Ce banc,
+ *  qui ne savait lire qu'un `const` du MÊME fichier, a aussitôt rendu trois
+ *  clés « illisibles » — c'est-à-dire qu'il a cessé de les contrôler, en
+ *  silence, au moment précis où elles bougeaient. Les inscrire parmi les
+ *  accès dynamiques aurait éteint la lampe au lieu de la réparer.
+ *  ============================================================ */
+function konstanteAusImport(text, name, datei) {
+  const re = /import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const genannt = m[1].split(",").map((s) => s.trim().split(/\s+as\s+/)[0].trim());
+    if (!genannt.includes(name)) continue;
+    if (!m[2].startsWith(".")) continue;           // un paquet externe, pas notre code
+    const ziel = path.resolve(path.dirname(datei), m[2]);
+    let quelle;
+    try { quelle = readFileSync(ziel, "utf8"); } catch { continue; }
+    const wert = konstante(quelle, name);
+    if (wert) return wert;
+  }
+  return null;
+}
+
 /**
  * Rend la clé — ou le début de clé — qu'un accès écrit vraiment.
  * `null` quand elle ne se lit pas d'ici : c'est une réponse, pas un trou.
  */
-function loeseAuf(ausdruck, text) {
+function loeseAuf(ausdruck, text, datei) {
   let a = String(ausdruck).trim();
   for (let runde = 0; runde < 4; runde++) {
     const lit = a.match(LITERAL);
     if (lit) return lit[1] ?? lit[2] ?? lit[3];
     const id = a.match(BEZEICHNER);
     if (!id) return null;
-    const wert = konstante(text, id[1]);
+    const wert = konstante(text, id[1]) || konstanteAusImport(text, id[1], datei);
     if (!wert) return null;
     const pfeil = wert.match(/=>\s*(.+)$/);   // `const f = (x) => "praefix:" + x`
     a = (pfeil ? pfeil[1] : wert).trim();
@@ -85,7 +111,7 @@ function selbstGeschriebeneSchluessel() {
     let m;
     ZUGRIFF.lastIndex = 0;
     while ((m = ZUGRIFF.exec(text))) {
-      const schluessel = loeseAuf(m[1], text);
+      const schluessel = loeseAuf(m[1], text, datei);
       if (schluessel == null) dynamisch.add(`${wo}  ${m[1].trim()}`);
       else if (!gefunden.has(schluessel)) gefunden.set(schluessel, wo);
     }

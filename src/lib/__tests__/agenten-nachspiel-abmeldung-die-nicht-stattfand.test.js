@@ -163,8 +163,22 @@ describe("REJEU · R23 — « un Abmelden qui échoue désarme le n°338 »", ()
 describe("REJEU · la langue de l'écran de connexion", () => {
   it("MESURÉ — `josan_login_lang` n'est écrite ni lue nulle part ailleurs : les deux langues sont deux magasins", () => {
     const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
-    expect(GATE, "la clé vit dans l'écran d'accueil").toContain("josan_login_lang");
-    expect(APP, "et l'application ne la connaît pas").not.toContain("josan_login_lang");
+    const GERAET = readFileSync(path.join(process.cwd(), "src", "lib", "geraete-schluessel.js"), "utf8");
+    // 13.09.2026 — LE NOM A DÉMÉNAGÉ, L'USAGE N'A PAS BOUGÉ. Les trois clés de
+    // l'appareil se nommaient chacune à deux ou trois endroits ; la liste des
+    // préfixes de la diagnose en a ignoré une (`josan:anzeige`) pendant cinq
+    // semaines et l'a dénoncée comme une intruse à l'écran. Le nom se dit donc
+    // une seule fois désormais, dans `lib/geraete-schluessel.js`.
+    // CE QUE CE BANC GARDE N'A PAS CHANGÉ : l'app ne connaît toujours pas cette
+    // clé — ni écrite en toutes lettres, ni sous le nom de la constante. Sans
+    // cette seconde ligne, le contrôle serait devenu aveugle au lendemain du
+    // déménagement. (L'app appelle bien `wirdVomCacheGeleert`, qui NOMME cette
+    // clé pour l'ÉPARGNER au vidage du cache : épargner n'est pas lire.)
+    expect(GERAET, "le nom se dit une fois, dans le module des clés de l'appareil")
+      .toContain("josan_login_lang");
+    expect(GATE, "et l'écran d'accueil reste le seul à s'en servir").toMatch(/LOGIN_SPRACHE_KEY/);
+    expect(APP, "l'application ne la connaît pas").not.toContain("josan_login_lang");
+    expect(APP, "pas davantage sous le nom de la constante").not.toMatch(/LOGIN_SPRACHE_KEY/);
     // Symétriquement : l'écran d'accueil ne lit aucune langue de l'app.
     const langue = GATE.slice(GATE.indexOf("function langueInitiale()"), GATE.indexOf("const CSS ="));
     expect(langue, "il ne lit que son propre magasin et le navigateur").toMatch(/localStorage\.getItem\(CLE_LANGUE\)/);

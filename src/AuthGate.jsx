@@ -14,6 +14,7 @@ import { tt, LANGS, setActiveLang } from "./i18n.js";
 import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
   merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang } from "./lib/profil-laden.js";
 import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
+import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY } from "./lib/geraete-schluessel.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
@@ -27,7 +28,11 @@ import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./
 // Ordre : ce que la personne a choisi ici, sinon la langue du navigateur,
 // sinon l'allemand. Le choix survit à la fermeture de l'onglet.
 const LANGUES = LANGS.map(([k]) => k);
-const CLE_LANGUE = "josan_login_lang";
+// 13.09.2026 — le NOM de la clé se dit dans `lib/geraete-schluessel.js`, avec
+// celui des deux autres clés de l'appareil et, surtout, avec ce qu'elles sont :
+// une décision ne se balaie pas comme une copie (le vidage du cache la gardait
+// pourtant dans son filet). Le nom local ne change pas.
+const CLE_LANGUE = LOGIN_SPRACHE_KEY;
 function langueInitiale() {
   try {
     const gardee = localStorage.getItem(CLE_LANGUE);
@@ -47,7 +52,7 @@ function langueInitiale() {
 //  Ce qui est gardé : un rôle DÉJÀ lu, et le `user.id` qui l'a lu. Rien
 //  d'autre — aucun jeton n'a jamais transité par ici.
 // ============================================================
-const CLE_PROFIL = "josan_profil_offline";
+const CLE_PROFIL = PROFIL_OFFLINE_KEY;
 function profilMerken(benutzerId, profil) {
   try {
     const w = merkbaresProfil(benutzerId, profil);

@@ -27,6 +27,7 @@
 //  lecteur ne doit pas déplacer le texte d'une pièce qui part chez un client.
 // ============================================================
 import { FS_SKALA, FONT_STACK, FONT_MONO } from "../styles.js";
+import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 
 /** Les crans, en pour cent. Du plus petit lisible au très grand. */
 export const SCHRIFT_STUFEN = [80, 90, 100, 110, 125, 140, 160, 180, 200];
@@ -166,7 +167,11 @@ export function schriftAnwenden(wurzel, u) {
 //  bloquées, ou dans un banc sans `localStorage`, la lecture rend {} et
 //  l'écriture ne jette pas — l'app affiche alors les valeurs de la maison.
 // ============================================================
-export const UI_LOKAL_KEY = "josan:anzeige";
+// 13.09.2026 — LE NOM DE LA CLÉ A QUITTÉ CE FICHIER pour `geraete-schluessel.js`,
+// où il se dit une seule fois : la liste des préfixes de la diagnose l'ignorait
+// et dénonçait ce réglage comme une clé étrangère. Il se relit ici sous le même
+// nom qu'avant — aucun appelant ne change.
+export { UI_LOKAL_KEY };
 export const UI_LOKALE_FELDER = ["theme", "fs", "fsProzent", "schrift", "lang"];
 
 /** Le réglage d'affichage de CET appareil. {} si rien, ou si le navigateur refuse. */
