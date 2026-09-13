@@ -166,37 +166,39 @@ export const probe = {
         const schonFreiOhneTag = (!schonFrei && kandidaten.length === 1 && !av.amTag && geschlossenMitBetrag.length === 1)
           ? geschlossenMitBetrag[0].texte : null;
         // ============================================================
-        //  13.09.2026 — QUAND LA DATE NE DIT RIEN, LE MONTANT DIT TOUT.
+        //  13.09.2026 — J'AI ESSAYE DE RECONNAITRE L'ANFRAGE A SON MONTANT, ET
+        //  C'ETAIT FAUX PAR CONSTRUCTION. Je le laisse ecrit pour que personne
+        //  ne le retente.
         //
-        //  L'Anfrage nr 12 (M11, B03 Karlsruhe, 500 €) a ete deposee le 05.10
-        //  sur une Schicht du 24.09 : la recette amont, faute de Schicht ce
-        //  jour-la, prenait « la premiere carte du chantier dans l'ordre du
-        //  DOM ». Le pas est PASS, mais la carte porte une date que plus
-        //  personne ne cherche. Trois rouges en ont suivi, sur trois jours.
+        //  L'idee : quand aucune carte ne porte le jour du monde, prendre la
+        //  seule carte OUVERTE qui porte le montant exact. Mesure a l'ecran :
+        //  une carte encore ouverte ne porte PAS le montant du Drehbuch, elle
+        //  porte la PROPOSITION calculee par l'app d'apres les kilometres
+        //  (« VORSCHLAG 0,00 € »). Le montant du monde, c'est ce que le
+        //  Kraftstoff POSERA en liberant — la carte nr 10, refermee, le montre :
+        //  « VORSCHLAG 0,00 € FREIGEGEBEN 335,00 € ». Chercher 500 € parmi des
+        //  cartes a 0 € ne pouvait rien trouver, et si cela avait trouve, c'eut
+        //  ete par coincidence.
         //
-        //  La regle `einzige` ci-dessus aurait rattrape le cas, mais elle exige
-        //  UNE seule carte candidate : M11 en a quatre sur ce chantier, donc
-        //  elle se tait. Or un montant EXACT, chez un homme donne, sur un
-        //  chantier donne, parmi les cartes encore OUVERTES, est une identite
-        //  bien plus sure qu'une date que l'instrument lui-meme a mal posee.
-        //
-        //  On ne devine jamais : il faut EXACTEMENT une candidate ouverte au
-        //  bon montant. Zero ou plusieurs, on laisse le rouge se dire.
+        //  CE QUI RESTE VRAI, ET QUI EST LE VRAI DEFAUT : deux cartes OUVERTES
+        //  de M11 sur B03 sont rigoureusement identiques — meme Schicht du
+        //  24.09, meme 0 km, meme « UNGEWÖHNLICH ». Chaque rejeu de la recette
+        //  de depot en a cree une de plus. Aucune identite ne peut les
+        //  departager, et en liberer une au hasard paierait peut-etre deux fois.
+        //  Le verdict doit donc le DIRE, et laisser le menage au pupitre.
         // ============================================================
         if (!schonFrei && !schonFreiOhneTag && av.idx < 0) {
-          const offenMitBetrag = kandidaten.filter((k) => k.offen && hatBetrag(k.texte, betrag));
-          if (offenMitBetrag.length === 1) {
-            const m = String(offenMitBetrag[0].texte || "").match(/(\d\d)[./](\d\d)[./](\d\d)(?!\d)/);
-            if (m) {
-              const adopte = [`${m[1]}.${m[2]}.${m[3]}`, `${m[1]}/${m[2]}/${m[3]}`];
-              o.mesure(`geste:${g.id}:erkannt_am_betrag`, {
-                erwartete_tage: tagLabelsVon(monde.datum), tag_der_karte: adopte[0],
-                betrag: eur(betrag), kandidaten_offen: kandidaten.filter((k) => k.offen).length,
-                warum: "aucune carte ne porte le jour du monde ; une seule carte OUVERTE de cet homme sur ce chantier porte le montant exact — c'est elle",
-              });
-              tagLabels = adopte;
-              av = await carteAnfrage(page, nom, bName, tagLabels);
-            }
+          const offene = kandidaten.filter((k) => k.offen);
+          if (offene.length > 1) {
+            o.mesure(`geste:${g.id}:doublons_ouverts`, {
+              combien: offene.length, betrag_erwartet: eur(betrag),
+              textes: offene.map((k) => String(k.texte || "").slice(0, 160)),
+              warum: "plusieurs cartes ouvertes du meme homme sur le meme chantier, indiscernables : rejeux successifs de la recette de depot",
+            });
+            gesteErgebnis(o, g, "BLOCKED", { ...av, offene_doublons: offene.length },
+              `${offene.length} Anfragen OUVERTES de « ${nom} · ${bName} » sont indiscernables (meme Schicht, meme 0 km) et aucune ne porte le ${tagLabelsVon(monde.datum)[0]} : `
+              + `liberer au hasard paierait peut-etre deux fois. Le doublon se retire au pupitre (✕ Ablehnen), et la recette de depot doit devenir idempotente.`);
+            continue;
           }
         }
         if (!schonFrei && !schonFreiOhneTag && av.idx < 0) {
