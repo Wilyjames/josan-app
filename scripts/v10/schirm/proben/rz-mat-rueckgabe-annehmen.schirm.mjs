@@ -182,15 +182,37 @@ export const probe = {
         // Relecture PAR CHIP ATTENDU, jamais « le premier item de la liste »
         // (voir le trouvé en tête de fichier) — et en scrutant, la même
         // doctrine que rz-ma-rueckgabe pour la même famille de lenteur.
+        // ============================================================
+        //  13.09.2026 — CINQ SECONDES, ET UN VERDICT QUI NE DIT RIEN.
+        //  Deux pas du 06.10 rendaient « ne relit pas la freigabe attendue »
+        //  avec `lu: null` : ni ce que la section portait, ni si la carte
+        //  etait restee en attente. Or le clic avait REUSSI (une exception
+        //  serait partie sinon) : seule la migration vers « Zuletzt
+        //  entschieden » n'etait pas encore faite. La meme famille de lenteur
+        //  que partout ailleurs ce jour-la — et la meme correction : attendre
+        //  le FAIT jusqu'a 30 s, puis RAPPORTER l'ecran tel qu'il est.
+        // ============================================================
         let decide = null;
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < 60; i++) {
           decide = await decisionLire(page, { artikel, maNameStr, bsName, chip: "freigegeben" });
           if (decide) break;
           await warten(500);
         }
         const passe = !!decide;
-        gesteErgebnis(o, g, passe ? "PASS" : "FAIL", decide,
-          passe ? "" : `« Zuletzt entschieden » ne relit pas la freigabe attendue pour ${artikel} · ${maNameStr} · ${bsName}`);
+        let ecran = null;
+        if (!passe) {
+          ecran = await page.evaluate(() => {
+            const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+            const sections = [...document.querySelectorAll("section.sec")].map((x) => ({
+              titre: n((x.querySelector(".sec-t") || {}).innerText),
+              cartes: [...x.querySelectorAll(".kf-item")].map((c) => n(c.innerText).slice(0, 120)),
+            }));
+            return { sections, onglet: n((document.querySelector(".seg2 button.on") || {}).innerText) || null };
+          }).catch(() => null);
+        }
+        gesteErgebnis(o, g, passe ? "PASS" : "FAIL", decide || { ecran },
+          passe ? "" : `« Zuletzt entschieden » ne relit pas la freigabe attendue pour ${artikel} · ${maNameStr} · ${bsName}`
+            + (ecran ? ` — onglet « ${ecran.onglet || "?"} », sections lues : ${ecran.sections.map((x) => x.titre + " (" + x.cartes.length + ")").join(" | ") || "aucune"}` : ""));
 
         if (ESSAI_ANNULER && passe) {
           const okAendern = await entscheidungAendernKlick(page, { artikel, maNameStr, bsName, chip: "freigegeben" });
