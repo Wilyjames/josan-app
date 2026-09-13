@@ -101,6 +101,7 @@ async function wiederAktivieren(page, bName, treffpunkt) {
     grund: "la puce n'est pas redevenue verte 15 s apres la remise en service — les regles 9/10 refusent encore" };
 }
 
+
 /** Session du compte dédié (coquille side-nav) — sans forcer un rôle
  *  « Administrator » que ce compte ne porte pas. */
 async function connecte(page, o) {
@@ -220,9 +221,31 @@ export const probe = {
         if (wiederAktiviert.versucht) {
           o.mesure(`geste:${g.id}:wieder_aktiviert`, wiederAktiviert);
           decidees = await kartenDerSektion(page, "✓");
-          const neu = decideeAvec(decidees, bName, p.treffpunkt);
-          if (neu) { zwischen.set(g.id, { ...etat, wo: "remise en service apres « Änderung erforderlich »", karte: neu }); continue; }
         }
+
+        // ============================================================
+        //  13.09.2026 — IL N'Y A AUCUNE PORTE POUR COMPLETER UN EQUIPAGE, ET
+        //  C'EST UN MANQUE DE L'APPLICATION, PAS DE CETTE RECETTE.
+        //
+        //  Cherche dans cet ordre, et mesure a l'ecran :
+        //   · « ✏ ändern » (FgVorschlaege.jsx l.482-497) ne change QUE le
+        //     Treffpunkt et l'heure de depart — ni conducteur ni passagers ;
+        //   · « 🔁 Fahrer wechseln » remplace le conducteur, n'ajoute personne ;
+        //   · l'analyse ne reprend pas un chantier deja decide ;
+        //   · « + Mitfahrer » / « Einsteigen » existe bien, mais sur le segment
+        //     « 🚗 Fahrten » et sur l'AUTRE registre. Le depot le dit dans ses
+        //     propres termes (repository.js l.1236 : « Le module tient deux
+        //     registres ») : `einsteigen` ecrit dans state:fahrgemeinschaft,
+        //     tandis qu'un equipage forme par l'analyse vit dans FAHRGN_KEY.
+        //     Essaye le 13.09 : le segment Fahrten ne portait qu'une carte,
+        //     « + Neue Fahrt · 2026-10-07 ». Les deux listes ne se croisent pas.
+        //
+        //  Conclusion : quand l'analyse a forme un equipage AVANT qu'un homme
+        //  soit planifie, plus rien ne l'y fait entrer. Le geste reste au
+        //  pupitre, et le verdict le dit franchement plutot que de bricoler.
+        // ============================================================
+        const nachAllem = decideeAvec(decidees, bName, p.treffpunkt);
+        if (nachAllem) { zwischen.set(g.id, { ...etat, wo: wiederAktiviert.versucht ? "remise en service, puis equipage complete" : "déjà décidée avant ce lauf", karte: nachAllem }); continue; }
         if (deja) { zwischen.set(g.id, { ...etat, wo: "déjà décidée avant ce lauf", karte: deja }); continue; }
 
         // (b) l'analyse du jour sur CE chantier
