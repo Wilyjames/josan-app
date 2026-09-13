@@ -1,0 +1,172 @@
+[
+ {
+  "tag": "2026-09-24",
+  "profil": "mitarbeiter",
+  "index": 18,
+  "id": "2026-09-24|mitarbeiter|18",
+  "rezept": "rz-ma-chat-team",
+  "spieler": "m01",
+  "statut": "FAIL",
+  "grund": "groupe envoyé=true relu=true ; prive ouvert=true envoyé=true relu=true ; piece_jointe envoyee=true relue=true visible=true ; editi"
+ },
+ {
+  "tag": "2026-09-29",
+  "profil": "fuhrpark",
+  "index": 2,
+  "id": "2026-09-29|fuhrpark|2",
+  "rezept": "rz-fp-panne",
+  "spieler": "fuhrpark",
+  "statut": "BLOCKED",
+  "grund": "aucune Ereignis « panne » de N-VT 2606/Sprinter Nürnberg ne porte de panneStatus : le seul déclencheur du cycle (panneMelden) vit "
+ },
+ {
+  "tag": "2026-09-29",
+  "profil": "verwaltung",
+  "index": 3,
+  "id": "2026-09-29|verwaltung|3",
+  "rezept": "rz-vw-dokument-anfordern",
+  "spieler": "verwaltung",
+  "statut": "BLOCKED",
+  "grund": "Dokument M06 à J-7 et Dokument anfordern posés et relus ; « AU J+3 relancée (M02) » sans objet à ce jour (voir l'acte, motif détai"
+ },
+ {
+  "tag": "2026-09-30",
+  "profil": "unterkunft",
+  "index": 0,
+  "id": "2026-09-30|unterkunft|0",
+  "rezept": "rz-uk-auszug-ruecknahme",
+  "spieler": "unterkunft",
+  "statut": "FAIL",
+  "grund": "après rechargement, la ligne « VT2609-TEST Auszug Ruecknahme 1789313382481 » ne relit pas une Belegung rouverte (bis vide)"
+ },
+ {
+  "tag": "2026-09-30",
+  "profil": "unterkunft",
+  "index": 0,
+  "id": "2026-09-30|unterkunft|0",
+  "rezept": "rz-uk-problem-gelesen",
+  "spieler": "unterkunft",
+  "statut": "FAIL",
+  "grund": "aucune notification de la cloche ne porte « VT2609-UK-PROBLEM-TEST » (17 notification(s) visible(s))"
+ },
+ {
+  "tag": "2026-10-02",
+  "profil": "mitarbeiter",
+  "index": 13,
+  "id": "2026-10-02|mitarbeiter|13",
+  "rezept": "rz-ma-tankbeleg",
+  "spieler": "m01",
+  "statut": "BLOCKED",
+  "grund": "aucune carte « VT2609-B05 Darmstadt » avec un formulaire de Tankbeleg (« Beleg fehlt ») pour M01 Jonas Weber, et aucune carte du 0"
+ },
+ {
+  "tag": "2026-10-03",
+  "profil": "kraftstoff",
+  "index": 1,
+  "id": "2026-10-03|kraftstoff|1",
+  "rezept": "rz-ks-beleg-pruefen",
+  "spieler": "kraftstoff",
+  "statut": "BLOCKED",
+  "grund": "le Beleg nr 19 n'est pas à l'écran : 1 carte(s) « M01 Jonas Weber · VT2609-B05 Darmstadt » pour 2 attendue(s) au 2026-10-03 — l'An"
+ },
+ {
+  "tag": "2026-10-04",
+  "profil": "fahrgemeinschaft",
+  "index": 0,
+  "id": "2026-10-04|fahrgemeinschaft|0",
+  "rezept": "rz-fg-team",
+  "spieler": "fahrgemeinschaft",
+  "statut": "FAIL",
+  "grund": "la Fahrgemeinschaft relue ne porte que 2 personne(s) sur les 3 du Drehbuch — absent(s) : M06 Andrei Popescu (lu : Fahrer: M09 Mehm"
+ },
+ {
+  "tag": "2026-10-04",
+  "profil": "fahrgemeinschaft",
+  "index": 0,
+  "id": "2026-10-04|fahrgemeinschaft|0",
+  "rezept": "rz-ma-fahrgemeinschaft",
+  "spieler": "m06",
+  "statut": "BLOCKED",
+  "grund": "l'écran de M06 ne porte aucune Fahrgemeinschaft « VT2609-B02 Mannheim · 2026-10-04 » — elle n'a pas été confirmée par le profil fa"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "mitarbeiter",
+  "index": 11,
+  "id": "2026-10-06|mitarbeiter|11",
+  "rezept": "rz-ma-rueckgabe",
+  "spieler": "m09",
+  "statut": "BLOCKED",
+  "grund": "carte « VT2609 Funkgerät · VT2609-B02 Mannheim » absente de « Noch bei mir » (l'Ausgabe a-t-elle été jouée avant ce geste ?)"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "mitarbeiter",
+  "index": 11,
+  "id": "2026-10-06|mitarbeiter|11",
+  "rezept": "rz-mat-rueckgabe-annehmen",
+  "spieler": "material",
+  "statut": "BLOCKED",
+  "grund": "aucune Rückgabe en Prüfung pour VT2609 Funkgerät · M09 Mehmet Yıldız · VT2609-B02 Mannheim · einsatzbereit (rz-ma-rueckgabe a-t-il"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "mitarbeiter",
+  "index": 12,
+  "id": "2026-10-06|mitarbeiter|12",
+  "rezept": "rz-ma-rueckgabe",
+  "spieler": "m14",
+  "statut": "BLOCKED",
+  "grund": "carte « VT2609 Warnmittel · VT2609-B06 Nürnberg » absente de « Noch bei mir » (l'Ausgabe a-t-elle été jouée avant ce geste ?)"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "mitarbeiter",
+  "index": 12,
+  "id": "2026-10-06|mitarbeiter|12",
+  "rezept": "rz-mat-rueckgabe-annehmen",
+  "spieler": "material",
+  "statut": "BLOCKED",
+  "grund": "aucune Rückgabe en Prüfung pour VT2609 Warnmittel · M14 Stefan Huber · VT2609-B06 Nürnberg · einsatzbereit (rz-ma-rueckgabe a-t-il"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "unterkunft",
+  "index": 0,
+  "id": "2026-10-06|unterkunft|0",
+  "rezept": "rz-uk-vertrag-zahlung-voll",
+  "spieler": "unterkunft",
+  "statut": "FAIL",
+  "grund": "après rechargement, l'échéance 2026-07 ne relit pas le statut « Bezahlt »"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "unterkunft",
+  "index": 0,
+  "id": "2026-10-06|unterkunft|0",
+  "rezept": "rz-uk-vertrag-zahlung-teil",
+  "spieler": "unterkunft",
+  "statut": "FAIL",
+  "grund": "après rechargement, l'échéance 2026-08 ne relit pas « Teilbezahlt » avec Ist 300,00 € et un Restbetrag (Differenz) de 500,00 €"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "unterkunft",
+  "index": 0,
+  "id": "2026-10-06|unterkunft|0",
+  "rezept": "rz-uk-vertrag-zahlung-korrektur",
+  "spieler": "unterkunft",
+  "statut": "BLOCKED",
+  "grund": "l'échéance 2026-08 ne porte encore aucun versement (Ist = —) — jouer rz-uk-vertrag-zahlung-teil (fragment 2/6) avant"
+ },
+ {
+  "tag": "2026-10-06",
+  "profil": "unterkunft",
+  "index": 0,
+  "id": "2026-10-06|unterkunft|0",
+  "rezept": "rz-uk-monatssperre",
+  "spieler": "unterkunft",
+  "statut": "BLOCKED",
+  "grund": "septembre n'est pas encore clôturé à l'instant du jeu (Monatsabschluss ouvert) : la suppression a été acceptée sans refus — le ver"
+ }
+]
