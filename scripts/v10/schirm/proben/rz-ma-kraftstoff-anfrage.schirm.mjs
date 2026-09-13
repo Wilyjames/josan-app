@@ -193,11 +193,45 @@ export const probe = {
         const schichtEtat = await page.evaluate(({ cible, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const cartes = [...document.querySelectorAll(".kfs-schicht")];
-          const duJour = cartes.find((c) => n(c.innerText).includes(cible) && tagLabels.some((t) => n(c.innerText).includes(t)));
-          const carte = duJour || cartes.find((c) => n(c.innerText).includes(cible));
-          if (!carte) return { trouve: false, cartes: cartes.map((c) => n(c.innerText).slice(0, 80)) };
-          return { trouve: true, duJour: !!duJour, bestaetigt: !carte.innerText.includes("⛔"), texte: n(carte.innerText).slice(0, 120) };
-        }, { cible: bName, tagLabels });
+          // ============================================================
+          //  13.09.2026 — LE REPLI PRENAIT « LA PREMIERE CARTE DU CHANTIER »,
+          //  C'EST A DIRE UNE DATE AU HASARD.
+          //
+          //  Quand le jour du geste ne porte pas de Schicht, cette recette
+          //  rattachait l'Anfrage a la premiere carte du chantier dans l'ordre
+          //  du DOM. Pour l'Anfrage nr 12 (M11, B03 Karlsruhe, 05.10) elle a
+          //  ainsi vise une Schicht du 24.09. L'Anfrage est bien partie — le
+          //  pas est PASS — mais elle porte une date que plus personne ne
+          //  cherche : la liberation du meme jour ne la trouve pas, le depot du
+          //  Tankbeleg du 06.10 non plus, et le controle du 07.10 non plus.
+          //  Un pas vert a ouvert une chaine de trois rouges sur trois jours.
+          //
+          //  La regle est desormais datee : la Schicht du jour si elle existe,
+          //  sinon la PLUS RECENTE de ce chantier a la date du geste ou avant.
+          //  Et l'on rend l'INDICE de la carte retenue, pour que le clic vise
+          //  exactement celle qu'on vient de lire — les deux etapes choisissaient
+          //  jusqu'ici chacune la leur.
+          // ============================================================
+          const isoDe = (t) => {
+            const m = String(t).match(/(\d{2})[./](\d{2})[./](\d{2}(?:\d{2})?)/);
+            if (!m) return null;
+            return (m[3].length === 2 ? "20" + m[3] : m[3]) + "-" + m[2] + "-" + m[1];
+          };
+          const duChantier = cartes.map((c, i) => ({ c, i, t: n(c.innerText) })).filter((x) => x.t.includes(cible));
+          if (!duChantier.length) return { trouve: false, cartes: cartes.map((c) => n(c.innerText).slice(0, 80)) };
+          const duJour = duChantier.find((x) => tagLabels.some((t) => x.t.includes(t)));
+          const passees = duChantier.map((x) => ({ ...x, d: isoDe(x.t) })).filter((x) => x.d && x.d <= tag)
+            .sort((a, b) => String(b.d).localeCompare(String(a.d)));
+          const choix = duJour || passees[0] || null;
+          if (!choix) {
+            return { trouve: false, ohneDatum: true,
+              cartes: duChantier.map((x) => x.t.slice(0, 80)) };
+          }
+          return { trouve: true, duJour: !!duJour, idx: choix.i,
+            wie: duJour ? "la Schicht du jour du geste" : "la plus recente de ce chantier au jour du geste ou avant",
+            datum_gewaehlt: isoDe(choix.t), tag_des_gestes: tag,
+            bestaetigt: !choix.t.includes("⛔"), texte: choix.t.slice(0, 120) };
+        }, { cible: bName, tagLabels, tag: g.tag });
         o.mesure(`geste:${g.id}:schicht_etat`, schichtEtat);
         if (!schichtEtat.trouve) {
           gesteErgebnis(o, g, "BLOCKED", { cartes: schichtEtat.cartes }, `aucune Schicht « ${bName} » dans l'étape ① — elle n'existe pas encore à l'écran (famille schicht, rz-el-schicht)`);
@@ -207,14 +241,13 @@ export const probe = {
           gesteErgebnis(o, g, "BLOCKED", schichtEtat, `la Schicht « ${bName} » existe mais n'est PAS confirmée (Bloc 17, chip ⛔) — geste de la famille ma-tag (rz-ma-schicht), préalable à celui-ci`);
           continue;
         }
-        const choisie = await page.evaluate(({ cible, tagLabels }) => {
-          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const cartes = [...document.querySelectorAll(".kfs-schicht")];
-          const c = cartes.find((x) => n(x.innerText).includes(cible) && tagLabels.some((t) => n(x.innerText).includes(t)))
-            || cartes.find((x) => n(x.innerText).includes(cible));
+        // On clique EXACTEMENT la carte qu'on vient de lire, par son indice :
+        // relancer la recherche ici laissait les deux etapes diverger.
+        const choisie = await page.evaluate((idx) => {
+          const c = [...document.querySelectorAll(".kfs-schicht")][idx];
           if (!c) return false;
           c.scrollIntoView({ block: "center" }); c.click(); return true;
-        }, { cible: bName, tagLabels });
+        }, schichtEtat.idx);
         if (!choisie) { gesteErgebnis(o, g, "FAIL", schichtEtat, "la carte Schicht trouvée n'a pas pu être cliquée"); continue; }
         await warten(500);
         const e1 = await errbox(page);

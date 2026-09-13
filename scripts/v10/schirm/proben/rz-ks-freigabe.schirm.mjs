@@ -114,7 +114,7 @@ export const probe = {
       try {
         await ongletParEmoji(page, "⛽");
         await warten(1000);
-        const av = await carteAnfrage(page, nom, bName, tagLabels);
+        let av = await carteAnfrage(page, nom, bName, tagLabels);
         // La seule carte ouverte porte un AUTRE jour (voir carteAnfrage) : tous les
         // chercheurs qui suivent visent la carte par sa date — on prend donc la date
         // que la carte porte elle-même (« 24.09.26 », jamais « 24.09.2026 »), et on
@@ -165,6 +165,40 @@ export const probe = {
         // carte candidate, refermee, portant le montant exact du monde.
         const schonFreiOhneTag = (!schonFrei && kandidaten.length === 1 && !av.amTag && geschlossenMitBetrag.length === 1)
           ? geschlossenMitBetrag[0].texte : null;
+        // ============================================================
+        //  13.09.2026 — QUAND LA DATE NE DIT RIEN, LE MONTANT DIT TOUT.
+        //
+        //  L'Anfrage nr 12 (M11, B03 Karlsruhe, 500 €) a ete deposee le 05.10
+        //  sur une Schicht du 24.09 : la recette amont, faute de Schicht ce
+        //  jour-la, prenait « la premiere carte du chantier dans l'ordre du
+        //  DOM ». Le pas est PASS, mais la carte porte une date que plus
+        //  personne ne cherche. Trois rouges en ont suivi, sur trois jours.
+        //
+        //  La regle `einzige` ci-dessus aurait rattrape le cas, mais elle exige
+        //  UNE seule carte candidate : M11 en a quatre sur ce chantier, donc
+        //  elle se tait. Or un montant EXACT, chez un homme donne, sur un
+        //  chantier donne, parmi les cartes encore OUVERTES, est une identite
+        //  bien plus sure qu'une date que l'instrument lui-meme a mal posee.
+        //
+        //  On ne devine jamais : il faut EXACTEMENT une candidate ouverte au
+        //  bon montant. Zero ou plusieurs, on laisse le rouge se dire.
+        // ============================================================
+        if (!schonFrei && !schonFreiOhneTag && av.idx < 0) {
+          const offenMitBetrag = kandidaten.filter((k) => k.offen && hatBetrag(k.texte, betrag));
+          if (offenMitBetrag.length === 1) {
+            const m = String(offenMitBetrag[0].texte || "").match(/(\d\d)[./](\d\d)[./](\d\d)(?!\d)/);
+            if (m) {
+              const adopte = [`${m[1]}.${m[2]}.${m[3]}`, `${m[1]}/${m[2]}/${m[3]}`];
+              o.mesure(`geste:${g.id}:erkannt_am_betrag`, {
+                erwartete_tage: tagLabelsVon(monde.datum), tag_der_karte: adopte[0],
+                betrag: eur(betrag), kandidaten_offen: kandidaten.filter((k) => k.offen).length,
+                warum: "aucune carte ne porte le jour du monde ; une seule carte OUVERTE de cet homme sur ce chantier porte le montant exact — c'est elle",
+              });
+              tagLabels = adopte;
+              av = await carteAnfrage(page, nom, bName, tagLabels);
+            }
+          }
+        }
         if (!schonFrei && !schonFreiOhneTag && av.idx < 0) {
           // Le rouge dira ce que les cartes PORTENT, pas seulement ce qu'on n'y a pas trouve.
           o.mesure(`geste:${g.id}:cartes_de_cet_homme`, kandidaten);

@@ -29,9 +29,77 @@
 //  un écran qui garde son état en mémoire n'a rien prouvé du magasin.
 // ============================================================
 import { gestenLesen, gesteErgebnis, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
+import { frageMitGrund } from "./rz-frei-f1-gemeinsam.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { tagSetzen, segmentZu, baustellenAngeboten, analysieren, kartenDerSektion,
   warumNichts, bestaetigen, toasts, KOLLISION } from "./_rz-fg-gemeinsam.mjs";
+
+
+/** ============================================================
+ *  REMETTRE EN SERVICE UNE FAHRGEMEINSCHAFT LAISSEE EN « ANDERUNG ERFORDERLICH ».
+ *
+ *  13.09.2026. L'app leve ce statut quand le plan a bouge sous une
+ *  Fahrgemeinschaft deja confirmee (fgAktualitaet, logic.js:1045) — un homme
+ *  qui n'est plus planifie, un vehicule immobilise, un permis perime. Dans cet
+ *  etat la carte n'est plus verte, et l'ecran des Mitarbeiter ne la montre
+ *  plus : les pas aval deviennent rouges sans qu'aucun d'eux soit en cause.
+ *
+ *  L'app offre sa propre porte : « ↺ wieder aktivieren » (« die Regeln 9/10
+ *  werden neu geprueft »). On l'emprunte, et on juge sur l'EFFET — la puce
+ *  est-elle redevenue verte — jamais sur le clic. Si la reactivation echoue,
+ *  c'est que les regles 9/10 refusent encore : le rouge qui suit dira quoi.
+ *
+ *  Rend { versucht:false } quand il n'y a rien a reactiver : ce geste ne doit
+ *  jamais s'inventer une raison d'ecrire.
+ *  ============================================================ */
+async function wiederAktivieren(page, bName, treffpunkt) {
+  const etat = await page.evaluate(({ bName, treffpunkt }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "✓");
+    if (!sec) return { versucht: false, grund: "aucune section decidee a l'ecran" };
+    const c = [...sec.querySelectorAll(".uk-karte")]
+      .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(bName) && n(x.innerText).includes(treffpunkt));
+    if (!c) return { versucht: false, grund: "aucune carte de ce chantier avec ce Treffpunkt" };
+    const chips = [...c.querySelectorAll(".uk-kopf .wchip")].map((x) => ({ klasse: String(x.className || ""), text: n(x.innerText) }));
+    if (chips.some((x) => /\bgreen\b/.test(x.klasse))) return { versucht: false, grund: "la carte est deja verte", chips };
+    const b = [...c.querySelectorAll(".uk-akt button")].find((x) => /^↺/.test(n(x.innerText)) && !x.disabled);
+    if (!b) return { versucht: false, grund: "la carte n'offre pas de remise en service", chips,
+      boutons: [...c.querySelectorAll(".uk-akt button")].map((x) => n(x.innerText)) };
+    const choisi = { text: n(b.innerText), title: n(b.getAttribute("title")) };
+    b.click();
+    return { versucht: true, avant: chips, choisi };
+  }, { bName, treffpunkt });
+  if (!etat.versucht) return etat;
+
+  // ============================================================
+  //  CE BOUTON OUVRE UNE QUESTION, IL N'AGIT PAS.
+  //
+  //  `↺ wieder aktivieren` appelle mitGrund("Wieder aktivieren — warum?
+  //  (Pflicht)") : une boite a motif OBLIGATOIRE (FgVorschlaege.jsx l.444-451).
+  //  La premiere version de ce helper cliquait et s'arretait la. La boite
+  //  restait ouverte, rien ne partait, la puce restait ambre — et le verdict
+  //  accusait « les regles 9/10 refusent encore », c'est a dire l'application,
+  //  pour une question que personne n'avait fermee. C'est la forme de faux
+  //  rouge que cette maison a deja nommee : un geste arrete sur une boite de
+  //  dialogue ne rend ni erreur ni compte.
+  // ============================================================
+  const motif = await frageMitGrund(page,
+    "Remise en service apres verification du plan : les Schichten de ce jour sont posees, l'equipage peut rouler.");
+  if (!motif.ok) return { ...etat, ok: false, grund: `la boite de motif de la remise en service n'a pas ete remplie — ${motif.grund}` };
+
+  // L'EFFET : la puce redevient-elle verte ?
+  for (let essai = 0; essai < 30; essai++) {
+    await warten(500);
+    const cartes = await kartenDerSektion(page, "✓");
+    const c = decideeAvec(cartes, bName, treffpunkt);
+    if (c && (c.chips || []).some((x) => /\bgreen\b/.test(x.klasse))) return { ...etat, ok: true, essais: essai + 1, apres: c.chips };
+  }
+  const cartes = await kartenDerSektion(page, "✓");
+  const c = decideeAvec(cartes, bName, treffpunkt);
+  return { ...etat, ok: false, apres: c ? c.chips : null,
+    grund: "la puce n'est pas redevenue verte 15 s apres la remise en service — les regles 9/10 refusent encore" };
+}
 
 /** Session du compte dédié (coquille side-nav) — sans forcer un rôle
  *  « Administrator » que ce compte ne porte pas. */
@@ -103,7 +171,58 @@ export const probe = {
         await segmentZu(page, "🎯");
         // (a) déjà décidée ? (rejeu, ou la campagne est repassée par là)
         let decidees = await kartenDerSektion(page, "✓");
+        // ============================================================
+        //  13.09.2026 — « DÉJÀ DÉCIDÉE » NE VEUT PAS DIRE « BIEN DÉCIDÉE ».
+        //
+        //  Ce court-circuit acceptait n'importe quelle carte confirmée portant
+        //  le bon chantier et le bon Treffpunkt, sans jamais regarder QUI est
+        //  dedans. Le 07.10, l'équipage de Mannheim avait été formé le 11.09 à
+        //  14 h 42, dix minutes après que l'app eut refusé la Schicht de M06 :
+        //  il s'est donc formé À DEUX. Chaque rejeu retombait sur cette carte,
+        //  la déclarait déjà faite, et le trou se reconduisait tout seul.
+        //
+        //  L'équipage incomplet est désormais MESURÉ ici, et rendu ROUGE à la
+        //  relecture plus bas. On ne tente plus de le réparer tout seul : voir
+        //  juste en dessous ce que cette tentative a coûté.
+        // ============================================================
         const deja = decideeAvec(decidees, bName, p.treffpunkt);
+        const erwarteteZahl = 1 + (p.mitfahrer || []).length;
+        const dejaZahl = deja ? Number(((deja.chips || []).map((c) => c.text).find((t) => /👥/.test(t)) || "").match(/(\d+)/)?.[1] || 0) : 0;
+        if (deja && dejaZahl >= erwarteteZahl) { zwischen.set(g.id, { ...etat, wo: "déjà décidée avant ce lauf", karte: deja }); continue; }
+        // ============================================================
+        //  13.09.2026 — CE QUE J'AI ESSAYE ICI, ET POURQUOI JE L'AI RETIRE.
+        //
+        //  Premiere idee : quand l'equipage decide est incomplet, reprendre la
+        //  confirmation (« ↩ Bestatigung zurucknehmen ») et laisser l'analyse
+        //  du jour le reformer. La reprise a parfaitement fonctionne — la carte
+        //  porte encore le motif ecrit ce jour-la. Mais l'app fait alors passer
+        //  la Fahrgemeinschaft en « Anderung erforderlich », un etat ou elle
+        //  n'offre plus que « ↺ wieder aktivieren » et « 🔁 Fahrer wechseln » :
+        //  l'analyse ne reprend pas un chantier deja decide, et la recette n'a
+        //  aucune porte pour AJOUTER un homme. Resultat : un covoiturage sans
+        //  confirmation, que plus personne ne voyait. M09 et M10, verts avant,
+        //  sont devenus rouges. Une reparation qu'on ne sait pas mener jusqu'au
+        //  bout fait plus de mal qu'un rouge honnete.
+        //
+        //  Ce qui reste, et qui est l'essentiel : l'equipage incomplet est
+        //  MESURE et rendu ROUGE plus bas, au lieu de passer pour vert. Le
+        //  monde se repare au pupitre, par les portes de l'app, pas ici.
+        //
+        //  On garde en revanche la REMISE EN SERVICE : une carte laissee en
+        //  « Anderung erforderlich » (par ce lauf-ci, ou par un changement de
+        //  plan) se reactive par sa propre porte, sinon plus personne ne la
+        //  voit et trois pas sains restent rouges pour rien.
+        // ============================================================
+        if (deja && dejaZahl < erwarteteZahl) {
+          o.mesure(`geste:${g.id}:unvollstaendig`, { gelesen: dejaZahl, erwartet: erwarteteZahl, karte: deja });
+        }
+        const wiederAktiviert = await wiederAktivieren(page, bName, p.treffpunkt);
+        if (wiederAktiviert.versucht) {
+          o.mesure(`geste:${g.id}:wieder_aktiviert`, wiederAktiviert);
+          decidees = await kartenDerSektion(page, "✓");
+          const neu = decideeAvec(decidees, bName, p.treffpunkt);
+          if (neu) { zwischen.set(g.id, { ...etat, wo: "remise en service apres « Änderung erforderlich »", karte: neu }); continue; }
+        }
         if (deja) { zwischen.set(g.id, { ...etat, wo: "déjà décidée avant ce lauf", karte: deja }); continue; }
 
         // (b) l'analyse du jour sur CE chantier
@@ -262,7 +381,36 @@ export const probe = {
       if (problemErwartet) lu.problem_erwartet = `${String(p.melder).toUpperCase()} s'est décommandé : la puce rouge est l'état voulu par le Drehbuch (§13)`;
       if (!grune && !problemErwartet) { gesteErgebnis(o, g, "FAIL", lu, `la Fahrgemeinschaft est relue mais sa puce de statut n'est pas verte (« ${(karte.chips[0] || {}).text || "?"} »)`); continue; }
       if (!treffpunktGelesen) { gesteErgebnis(o, g, "FAIL", lu, `la carte ne relit pas « 📍 Treffpunkt: ${p.treffpunkt} »`); continue; }
-      if (anzahl < 2) { gesteErgebnis(o, g, "FAIL", lu, `la Fahrgemeinschaft relue ne porte que ${anzahl} personne(s)`); continue; }
+      // ============================================================
+      //  13.09.2026 — CETTE LIGNE CALCULAIT `erwartet`, L'INSCRIVAIT AU
+      //  REGISTRE, ET NE S'EN SERVAIT JAMAIS.
+      //
+      //  Le seuil était « au moins deux », c'est-à-dire « un équipage, même
+      //  amputé ». Mesure sur les quatorze registres : 41 cartes relues, 39
+      //  portent exactement l'équipage attendu, 2 sont incomplètes — et ces
+      //  deux-là étaient VERTES. Les deux fois, l'homme manquant est M06, que
+      //  l'app refusait d'inscrire au plan faute d'un document valide : le
+      //  covoiturage s'est donc formé sans lui, et la recette a déclaré la
+      //  journée bonne. Un faux vert est pire qu'un rouge : il éteint la
+      //  question au lieu de la poser.
+      //
+      //  On exige désormais l'équipage NOMMÉ par le Drehbuch, et le verdict
+      //  dit qui manque — pas seulement combien.
+      // ============================================================
+      if (anzahl < erwartet) {
+        const lus = (karte.fakten || []).filter((f) => /👤|👷/.test(f)).map((f) => f.replace(/^[^A-Za-zÀ-ÿ]*/, "").trim());
+        // `namen` vit dans la boucle de POSE ; ici on est dans celle de la
+        // RELECTURE, qui ne la voit pas. On la recalcule depuis les memes
+        // parametres plutot que de la faire remonter : deux boucles, deux
+        // portees, et une variable qui traverse les deux serait un piege de plus.
+        const attendus = [p.fahrer, ...(p.mitfahrer || [])].map(maName);
+        const manquants = attendus.filter((x) => !(karte.fakten || []).some((f) => f.includes(x)));
+        gesteErgebnis(o, g, "FAIL", { ...lu, equipage_lu: lus, manquants },
+          `la Fahrgemeinschaft relue ne porte que ${anzahl} personne(s) sur les ${erwartet} du Drehbuch`
+          + (manquants.length ? ` — absent(s) : ${manquants.join(", ")}` : "")
+          + ` (lu : ${lus.join(" · ") || "rien"})`);
+        continue;
+      }
       gesteErgebnis(o, g, "PASS", lu);
     }
   },
