@@ -136,8 +136,16 @@ export const FAMILIEN = [
       { profil: "m01", rezept: "rz-frei", teil: "woche-bestaetigen", params: { aktion: "woche_bestaetigen" } },
       { profil: "m01", rezept: "rz-frei", teil: "psa", params: { aktion: "psa_vollstaendig", tag: g.tag } },
       { profil: "m01", rezept: "rz-frei", teil: "psa-persistance", params: { aktion: "psa_persistance", tag: g.tag } },
-      { profil: "m01", rezept: "rz-frei", teil: "antrag-urlaub", params: { aktion: "antrag_urlaub" } },
-      { profil: "m01", rezept: "rz-frei", teil: "antrag-fortbildung", params: { aktion: "antrag_fortbildung" } },
+      // 13.09.2026 — CES DEUX-LA PARTAIENT SANS DATE, ET L'ECRAN CHERCHAIT
+      // « undefined ». Le releve des parametres avait ete fait sur le corps des
+      // actions ; or `antrag_urlaub` et `antrag_fortbildung` delèguent a
+      // `antragUrlaubArt`, qui lit `p.datumIso` — le releve ne l'a pas vu parce
+      // qu'il ne regardait pas la fonction appelee. Mesure : deux FAIL,
+      // « l'ecran Antraege ne relit pas la demande (Urlaub, undefined) ».
+      // Lecon : relever les parametres d'une action, c'est aussi relever ceux
+      // de ce qu'elle appelle.
+      { profil: "m01", rezept: "rz-frei", teil: "antrag-urlaub", params: { aktion: "antrag_urlaub", datumIso: g.tag } },
+      { profil: "m01", rezept: "rz-frei", teil: "antrag-fortbildung", params: { aktion: "antrag_fortbildung", datumIso: g.tag } },
       { profil: "m01", rezept: "rz-frei", teil: "antrag-gespraech", params: { aktion: "antrag_gespraech" } },
     ] },
   { profil: "mitarbeiter", re: /^Deuxième Krankmeldung sans AU \(M06\)/, familie: "ma-frei-tag2",
