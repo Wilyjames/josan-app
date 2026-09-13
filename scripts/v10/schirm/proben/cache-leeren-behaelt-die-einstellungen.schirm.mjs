@@ -71,8 +71,13 @@ export const probe = {
     await page.setViewport({ width: 1400, height: 1000 });
     if (!(await anfang(page, o))) return;
 
-    const nav = await naviZu(page, o, "SYSTEM", "System-Health");
-    o.ok(nav.ok, `écran System-Health ouvert${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
+    // Le bouton vit sur l'écran SPEICHER (VERWALTUNG › Speicher, App.jsx
+    // l.2052 et SpeicherView l.9499), PAS sur System-Health : au premier
+    // lauf, la sonde a cherché un bouton là où il n'est pas et rendu deux
+    // rouges d'INSTRUMENT sur une app parfaitement saine. Mesuré, corrigé,
+    // écrit ici pour que personne ne le recherche.
+    const nav = await naviZu(page, o, "VERWALTUNG", "Speicher");
+    o.ok(nav.ok, `écran Speicher ouvert${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
     if (!nav.ok) return;
 
     // ① la langue, posée comme une personne la poserait.

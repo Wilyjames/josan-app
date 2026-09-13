@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-13T12:38:05.093Z",
+  "joue_le": "2026-09-13T13:27:04.920Z",
   "rapport": "DIAGNOSE-SCHLUESSEL-13-09.json",
   "aufruf": "--produktion --filtre diagnose-schluessel --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
   "base": "https://josan-cockpit.de",
@@ -21,7 +21,7 @@
         },
         {
           "ok": true,
-          "phrase": "l'app garde « josan:anzeige » sur le poste : {\"lang\":\"de\"}"
+          "phrase": "l'app garde « josan:anzeige » sur le poste : {\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"de\"}"
         },
         {
           "ok": true,
@@ -54,8 +54,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "C051cQ7K",
-          "seite": "C051cQ7K",
+          "serviert": "lWSInyDZ",
+          "seite": "lWSInyDZ",
           "nachgeladen": 0
         },
         "sprache": {
@@ -64,8 +64,8 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
-        "anzeige_vorher": "{\"lang\":\"de\"}",
-        "anzeige_nachher": "{\"lang\":\"de\"}",
+        "anzeige_vorher": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"de\"}",
+        "anzeige_nachher": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"de\"}",
         "navi_wahl_system_system_health": {
           "wo": "gruppe",
           "imGruppe": 1,
@@ -81,7 +81,7 @@
         },
         "abschnitt_vor_der_intruse": {
           "da": true,
-          "chip": "🟢 NICHTS GEFUNDEN — ABER 6 PRÜFUNG(EN) KONNTEN NICHT LAUFEN",
+          "chip": "🟢 NICHTS GEFUNDEN — ABER 5 PRÜFUNG(EN) KONNTEN NICHT LAUFEN",
           "karten": [
             {
               "titel": "🟢 keine Doppelerfassung",
@@ -96,6 +96,10 @@
               "klasse": "gruen"
             },
             {
+              "titel": "🟢 Synchronisation sauber",
+              "klasse": "gruen"
+            },
+            {
               "titel": "🟢 alle Schlüssel folgen dem Schema",
               "klasse": "gruen"
             },
@@ -104,7 +108,7 @@
               "klasse": "gruen"
             }
           ],
-          "nichtGeprueft": "ⓘ Nicht geprüft (keine Daten geladen): Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen"
+          "nichtGeprueft": "ⓘ Nicht geprüft (keine Daten geladen): Referenzen, Kosten, Meldungen, Aktionen, Rollen"
         },
         "karte_mit_intruse": {
           "da": true,
@@ -138,7 +142,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.6,
+    "sekunden": 4.4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
