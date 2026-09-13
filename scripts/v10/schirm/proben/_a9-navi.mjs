@@ -138,7 +138,29 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
     return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;
   });
   const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
-  return { ok: sansBadge(aktiv) === sansBadge(eintrag), aktiv, gewollt: eintrag };
+  const ok = sansBadge(aktiv) === sansBadge(eintrag);
+  // ============================================================
+  //  13.09.2026 — CE REFUS N'AVAIT PAS DE MOTIF, ET SES APPELANTS ECRIVAIENT
+  //  « undefined » DANS LE REGISTRE.
+  //
+  //  Les deux sorties d'echec plus haut portent un `grund` ; celle-ci, la plus
+  //  frequente, n'en avait aucun. Mesure du 13.09, geste
+  //  `2026-09-24|einsatzleiter|21` : « le plan se relit (Kasten 06:00-18:00)
+  //  mais l'ecran Bestaetigungen n'est pas atteint : undefined ». Le lecteur
+  //  apprend qu'un ecran manque et RIEN sur la raison — il va donc chercher
+  //  dans l'application une cause qui n'y est peut-etre pas.
+  //
+  //  « Un refus exige son motif » est la regle de cette maison depuis le 09.08.
+  //  Elle vaut aussi pour les outils qui la mesurent. On nomme donc les deux
+  //  faits qui tranchent : ce qu'on voulait, et ce qui est actif a la place —
+  //  `aktiv: null` disant « aucune entree n'est active », ce qui n'est pas le
+  //  meme defaut qu'une entree active qui n'est pas la bonne.
+  // ============================================================
+  const grund = ok ? undefined
+    : aktiv === null
+      ? `aucune entree n'est active dans la barre laterale apres le clic (attendu « ${eintrag} »)`
+      : `l'entree active est « ${aktiv} », pas « ${eintrag} »`;
+  return { ok, aktiv, gewollt: eintrag, ...(grund ? { grund } : {}) };
 }
 
 export const groupes = (page) => page.evaluate(() => [...document.querySelectorAll(".side-grp-h")]
