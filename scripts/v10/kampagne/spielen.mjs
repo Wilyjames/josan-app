@@ -376,13 +376,27 @@ export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
   for (const g of gesten) {
     const m = sonde && sonde.mesures && sonde.mesures[`geste:${g.id}`];
     const asserts = sonde ? (sonde.assertions || []).filter((a) => String(a.phrase || "").startsWith(g.id + " ")) : [];
-    const statut = m ? m.statut : (sonde ? "OHNE" : "BLOCKED");
+    // ============================================================
+    //  13.09.2026 — « SANS VERDICT » CACHAIT « SAUTEE ».
+    //
+    //  MESURE : quatorze gestes du 01.10 sont sortis OHNE, « la recette n'a
+    //  pas rendu de verdict pour ce geste ». Le rapport, lui, disait
+    //  `verdict: "UEBERSPRUNGEN"` avec son motif : la session du profil
+    //  n'etait pas vivante, et la recette n'a JAMAIS ete jouee. Deux faits
+    //  tres differents — une recette muette se corrige dans la recette, une
+    //  recette sautee se corrige dans la SESSION — et un seul mot pour les
+    //  deux. On avait meme le motif sous la main, ecrit par le coureur.
+    // ============================================================
+    const saute = sonde && sonde.verdict === "UEBERSPRUNGEN";
+    const statut = m ? m.statut : (sonde ? (saute ? "BLOCKED" : "OHNE") : "BLOCKED");
     const sansRapport = rapportZuAlt
       ? `le lanceur n'a écrit aucun rapport pour ce tour (exit ${r.status}) — celui qui porte ce nom date d'un tour précédent et n'a pas été lu : ${lanceur}`
       : `le lanceur n'a pas joué la recette (exit ${r.status}) : ${lanceur}`;
     lignes.push({
       id: g.id, tag: g.tag, profil_geste: g.profil, spieler: profil, rezept, familie: g.familie, text: g.text, ref: g.ref, params: g.params,
-      statut, grund: m ? m.grund : (sonde ? "la recette n'a pas rendu de verdict pour ce geste" : sansRapport),
+      statut, grund: m ? m.grund
+        : (saute ? `la recette n'a pas ete JOUEE — le coureur l'a sautee : ${sonde.motif || "sans motif inscrit"}`
+          : (sonde ? "la recette n'a pas rendu de verdict pour ce geste" : sansRapport)),
       lu: m ? m.lu : null, assertions: asserts.map((a) => ({ ok: a.ok, phrase: a.phrase })),
       exit: r.status, dauer_s: dauer, zeit: new Date().toISOString(),
     });
