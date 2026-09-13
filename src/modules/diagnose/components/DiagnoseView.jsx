@@ -69,7 +69,7 @@ import {
 // Konzept Optimierung 08.08 §13.2 — les onze contrôles + le partage
 // technique / métier.
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
-import { diagnoseDaten } from "../sammler.js";
+import { diagnoseDaten, syncFehlerAusJournal } from "../sammler.js";
 // 04.09.2026, ronde ABC — les trois lectures qui n'avaient pas d'écran :
 // Sentinelle (les constats, dont le centime de la paie), Datei-Integrität
 // (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
@@ -323,9 +323,11 @@ export default function DiagnoseView(props) {
       weeks: props.data && props.data.weeks,
       meldungen: null,      // la cloche est par profil : pas de vue globale ici
       kosten: null,
-      syncFehler: fehler.filter((e) => /sync|409|conflict/i.test(e.text || "")).length
-        ? fehler.filter((e) => /sync|409|conflict/i.test(e.text || ""))
-          .map((e) => ({ schluessel: e.quelle || "—", grund: e.text })) : null,
+      // 13.09.2026 — ce champ ne partait QUE s'il portait au moins une erreur,
+      // et le contrôle ⑧ se disait « nicht geprüft » sur un journal pourtant
+      // lu, qui répondait zéro. Zéro est une mesure : la règle (et la nuance
+      // du journal illisible, qui rend `null`) vit dans le sammler.
+      syncFehler: syncFehlerAusJournal(fehler),
     });
     return diagnose(daten);
     // eslint-disable-next-line react-hooks/exhaustive-deps

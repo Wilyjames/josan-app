@@ -7,6 +7,7 @@
 //  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY } from "../../lib/geraete-schluessel.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -56,13 +57,13 @@ export const ERLAUBTE_PREFIXE = [
   "diag:",       // journal d'erreurs de l'écran Diagnose
   "v2:",         // drapeaux et brouillons du palier v2
   "sb-",         // session Supabase — écrite par la librairie, pas par nous
-  "josan_login_lang",     // langue choisie sur l'écran de connexion
-  "josan_profil_offline", // profil minimal mémorisé pour un démarrage hors ligne
-  "josan:anzeige",        // affichage de CET appareil : thème, taille, police, langue
+  LOGIN_SPRACHE_KEY,      // langue choisie sur l'écran de connexion
+  PROFIL_OFFLINE_KEY,     // profil minimal mémorisé pour un démarrage hors ligne
+  UI_LOKAL_KEY,           // affichage de CET appareil : thème, taille, police, langue
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
-const AKTIVE_JOSAN_SCHLUESSEL = new Set(["josan_login_lang", "josan_profil_offline"]);
+const AKTIVE_JOSAN_SCHLUESSEL = new Set([LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY]);
 
 /**
  * @param {object} q les sources déjà chargées par l'écran
@@ -118,3 +119,23 @@ export function diagnoseDaten(q = {}) {
 /** Toutes les clés attendues par le schéma — sert à repérer ce qui manque
  *  autant que ce qui est en trop. */
 export const BEKANNTE_SCHLUESSEL = BACKUP_KEYS;
+
+/** ============================================================
+ *  LE JOURNAL D'ERREURS, LU COMME UNE MESURE DE LA SYNCHRO.
+ *
+ *  13.09.2026 — l'écran ne transmettait le contrôle ⑧ que s'il avait trouvé
+ *  au moins une erreur de synchro ; sinon il passait `null`, et la diagnose
+ *  répondait « Sync : nicht geprüft ». Or le journal ÉTAIT lu, et il disait
+ *  quelque chose : zéro. Zéro est une mesure, pas une absence — le même
+ *  raccourci qu'un total de paie qui disparaît quand il vaut 0 €.
+ *
+ *  La distinction qui reste, elle, est réelle : un journal qu'on n'a PAS pu
+ *  lire rend `null`, et le contrôle se dit alors non exécuté. C'est tout
+ *  l'intérêt du module — on sait ce qu'on ne sait pas.
+ *  ============================================================ */
+export function syncFehlerAusJournal(fehler) {
+  if (!Array.isArray(fehler)) return null;
+  return fehler
+    .filter((e) => e && /sync|409|conflict/i.test(e.text || ""))
+    .map((e) => ({ schluessel: e.quelle || "—", grund: e.text }));
+}
