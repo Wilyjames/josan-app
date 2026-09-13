@@ -2,7 +2,7 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-09-11",
+  "erzeugt": "2026-09-13",
   "periode": {
     "von": "2026-09-24",
     "bis": "2026-10-07",
@@ -1912,7 +1912,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m01",
-      "datum": "2026-10-01",
+      "datum": "2026-09-25",
       "fall": "Beleg multiple",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1964,7 +1964,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m10",
-      "datum": "2026-10-02",
+      "datum": "2026-09-24",
       "fall": "FG",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2016,7 +2016,7 @@
       "betrag": 500,
       "beleg": 500,
       "maId": "m11",
-      "datum": "2026-10-05",
+      "datum": "2026-10-04",
       "fall": "Umweg",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2055,7 +2055,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m12",
-      "datum": "2026-09-30",
+      "datum": "2026-10-02",
       "fall": "véhicule changé",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2146,7 +2146,7 @@
       "betrag": 250,
       "beleg": 250,
       "maId": "m07",
-      "datum": "2026-09-29",
+      "datum": "2026-10-01",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2172,7 +2172,7 @@
       "betrag": 500,
       "beleg": 500,
       "maId": "m15",
-      "datum": "2026-10-02",
+      "datum": "2026-10-03",
       "fall": "OCR correct",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2211,7 +2211,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m07",
-      "datum": "2026-10-05",
+      "datum": "2026-09-28",
       "fall": "Umweg",
       "rueckzahlung": 0,
       "lohnabzug": 0
