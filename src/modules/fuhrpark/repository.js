@@ -559,9 +559,35 @@ const kv = {
       fname: ereignis.fname || null,
     };
     const alt = ereignis.id && S.ereignisse.find((e) => e.id === ereignis.id);
+    // ============================================================
+    //  13.09.2026 — UNE PANNE EST UNE PANNE, QUI QUE SOIT CELUI QUI L'ECRIT.
+    //
+    //  DEUX PORTES creaient un evenement `typ: "panne"`, et UNE SEULE ouvrait
+    //  son cycle. `panneMelden` (le panneau du Mitarbeiter) posait
+    //  `panneStatus: "gemeldet"` ; celle-ci, par laquelle le Fuhrpark note les
+    //  evenements d'un vehicule, recopie ses champs un par un et n'en posait
+    //  aucun. Un meme fait se comportait donc differemment selon la main qui
+    //  l'avait saisi, sans que rien ne le dise : le Fuhrpark voyait son
+    //  evenement enregistre, et le cycle (estimation, atelier, facture a la
+    //  Leitung) ne s'ouvrait jamais.
+    //
+    //  DANS LA VRAIE VIE, le conducteur telephone et le gestionnaire note. Le
+    //  Fuhrpark inscrit deja des evenements de vehicule AVEC leur montant :
+    //  ce n'est pas un pouvoir neuf, c'est la fin d'une incoherence.
+    //
+    //  ON N'ECRASE JAMAIS UN CYCLE EN COURS : seul un evenement NEUF, ou un
+    //  ancien qui n'en portait aucun, recoit « gemeldet ». Corriger la
+    //  description d'une panne deja estimee ne la ramene pas au depart.
+    // ============================================================
+    const oeffnetZyklus = String(ereignis.typ || "") === "panne" && !(alt && alt.panneStatus);
+    const zyklus = oeffnetZyklus
+      ? { panneStatus: "gemeldet",
+        meldungVon: clean(ereignis.meldungVon) || clean(ereignis.wer) || null,
+        meldungMaId: ereignis.meldungMaId || null }
+      : {};
     const neu = alt
-      ? { ...alt, ...felder }
-      : { id: ereignis.id || uid(), ...felder, createdAt: new Date().toISOString() };
+      ? { ...alt, ...felder, ...zyklus }
+      : { id: ereignis.id || uid(), ...felder, ...zyklus, createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {
       ...S,
       ereignisse: alt ? S.ereignisse.map((e) => e.id === neu.id ? neu : e) : [...S.ereignisse, neu],
