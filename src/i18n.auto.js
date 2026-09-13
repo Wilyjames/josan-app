@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
+  // d'ou vient le chiffre et ce que le depot ne couvre pas.
+    "Lohnkosten aus der hinterlegten Summe je Baustelle": "Coûts de personnel d'après la somme déposée par chantier",
+    "Baustelle(n) ohne hinterlegte Lohnkosten": "chantier(s) sans coûts de personnel déposés",
   // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
   // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
   // pas », jamais un montant faux (befund de classe A du meme jour).
@@ -7199,6 +7203,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+  // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
+  // d'ou vient le chiffre et ce que le depot ne couvre pas.
+    "Lohnkosten aus der hinterlegten Summe je Baustelle": "Labour costs from the stored total per site",
+    "Baustelle(n) ohne hinterlegte Lohnkosten": "site(s) without stored labour costs",
   // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
   // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
   // pas », jamais un montant faux (befund de classe A du meme jour).
@@ -14392,6 +14400,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+  // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
+  // d'ou vient le chiffre et ce que le depot ne couvre pas.
+    "Lohnkosten aus der hinterlegten Summe je Baustelle": "Şantiye başına kaydedilen toplamdan işçilik maliyetleri",
+    "Baustelle(n) ohne hinterlegte Lohnkosten": "kaydedilmiş işçilik maliyeti olmayan şantiye",
   // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
   // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
   // pas », jamais un montant faux (befund de classe A du meme jour).
@@ -21585,6 +21597,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+  // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
+  // d'ou vient le chiffre et ce que le depot ne couvre pas.
+    "Lohnkosten aus der hinterlegten Summe je Baustelle": "Koszty wynagrodzeń z zapisanej sumy na budowę",
+    "Baustelle(n) ohne hinterlegte Lohnkosten": "budowa(y) bez zapisanych kosztów wynagrodzeń",
   // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
   // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
   // pas », jamais un montant faux (befund de classe A du meme jour).
@@ -28779,6 +28795,10 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+  // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
+  // d'ou vient le chiffre et ce que le depot ne couvre pas.
+    "Lohnkosten aus der hinterlegten Summe je Baustelle": "Costuri de personal din suma depusă pe șantier",
+    "Baustelle(n) ohne hinterlegte Lohnkosten": "șantier(e) fără costuri de personal depuse",
   // 13.09.2026 — la rentabilite lue sans la main d'oeuvre le DIT, au lieu
   // d'ecrire zero : un profil sans acces aux salaires doit lire « je ne sais
   // pas », jamais un montant faux (befund de classe A du meme jour).

@@ -1,0 +1,175 @@
+// ============================================================
+//  LE COÛT DU TRAVAIL, PAR CHANTIER, SANS UNE SEULE FICHE DE PAIE.
+//
+//  13.09.2026. Défaut de CLASSE A mesuré le même jour : sur le MÊME écran, le
+//  MÊME jour et le MÊME monde, la ligne « Summe » de « Rentabilität je
+//  Baustelle » rendait deux vérités.
+//      master        Lohn  88 131,80 €   Kosten  131 181,80 €
+//      statistiker   Lohn       0,00 €   Kosten   43 050,00 €
+//  Le cahier attend 130 830 € et 30,89 % de marge : le master tombe juste, le
+//  statistiker lisait 77 % de marge sur les mêmes chantiers. Une marge fausse
+//  des deux tiers, et c'est le chiffre sur lequel une direction décide
+//  d'ouvrir ou de fermer un chantier.
+//
+//  IL N'Y AVAIT PAS D'IMPORT À RÉPARER : IL N'Y EN AVAIT AUCUN. Le coût du
+//  travail n'est transporté nulle part. Il est RECALCULÉ à chaque ouverture
+//  d'écran, dans le navigateur de celui qui regarde, depuis les taux bruts
+//  (`rateFor` → `sd.loehne[maId]`, lib/lohn.js l.725, qui rend 0 sans un mot
+//  quand le barème manque). Vérifié le même jour : même la Freigabe d'un mois
+//  n'enregistre aucun montant — `state:lohnfreigabe` ne garde que qui a libéré
+//  et quand. Le Lohn-Monat affiche 52 631,06 € pour octobre, et ce nombre
+//  n'existe plus dès que l'écran se ferme. Deux écrans refaisaient le même
+//  calcul depuis la même source brute, et l'un des deux n'avait pas le droit
+//  de lire cette source. Il manquait un TRANSPORT.
+//
+//  POURQUOI PAS SIMPLEMENT OUVRIR LES SALAIRES AU STATISTIKER. Les deux voies
+//  directes ont été essayées le 13.09, et chacune ouvre une porte qu'il ne
+//  faut pas ouvrir :
+//   · lui donner la VUE `loehne` lui donnerait aussi le droit de MODIFIER les
+//     salaires — `darfLohnsaetze` (lib/lohnsaetze.js l.128) est la garde
+//     d'écriture des taux (l.240) et n'est rien d'autre que cette vue. Il n'y
+//     a pas de lecture seule par ce chemin ;
+//   · lui donner `lohnsatz.select` ferait arriver TOUS les barèmes dans son
+//     navigateur. L'écran ne les montrerait pas, mais le réseau les livrerait,
+//     et cela casse l'invariante que la maison tient depuis Q15 (03.09) :
+//     « ce que l'écran cache, le réseau le cache aussi ».
+//
+//  CE QUE CE FICHIER TRANSPORTE, ET CE QU'IL NE TRANSPORTE JAMAIS.
+//  Uniquement des sommes par chantier et par période :
+//      { "2026-10": { "VT2609-B02 Mannheim": 1072020 } }   (centimes)
+//  Jamais un nom, jamais un taux, jamais une heure, jamais un homme. On ne
+//  remonte pas d'une somme de chantier à ce que gagne quelqu'un. C'est
+//  exactement la frontière tracée par Q15 : « ce que coûte un chantier ce
+//  mois-ci » d'un côté, « ce que gagne chaque personne à l'heure » de l'autre.
+//  La clé s'appelle donc `state:lohnkosten` À DESSEIN : elle tombe sous le
+//  `like 'state:lohn%'` de `app_state_ist_lohn`, donc sous `lohn.select` — la
+//  permission du SUIVI, celle que l'Einsatzleitung porte déjà pour piloter.
+//  Elle n'est pas nommée au hasard et ne doit pas être renommée sans relire
+//  cette phrase : un nom qui échapperait au LIKE la rendrait lisible par tout
+//  compte connecté.
+//
+//  QUI DÉPOSE, QUI LIT. Celui qui a les taux calcule déjà le vrai chiffre :
+//  quand il ouvre la rentabilité, il dépose l'agrégat de la période regardée.
+//  Celui qui ne les a pas le LIT au lieu de rendre zéro. Aucun geste nouveau
+//  pour personne, et le dépôt est idempotent : il n'écrit que si le contenu a
+//  bougé, sinon il se tait.
+//
+//  CE QU'IL NE PRÉTEND PAS ÊTRE. Un agrégat déposé est une PHOTO, pas la
+//  vérité vivante : il porte sa date de dépôt. Si personne d'habilité n'a
+//  jamais ouvert la période, il n'y a rien — et l'écran doit le dire, car se
+//  taire reste préférable à afficher zéro.
+// ============================================================
+import { sGet, sSet } from "../../lib/storage.js";
+
+export const LOHNKOSTEN_KEY = "state:lohnkosten";
+export const LOHNKOSTEN_QK = ["lohnkosten"];
+
+const clean = (x) => String(x ?? "").replace(/\s+/g, " ").trim();
+const ct = (euros) => Math.round((+euros || 0) * 100);
+const eur2 = (c) => Math.round(c) / 100;
+
+/** La forme attendue, sans rien inventer : un objet de périodes, chacune un
+ *  objet de chantiers, chacun un entier de centimes. Tout le reste est jeté. */
+export function normLohnkosten(roh) {
+  const out = {};
+  if (!roh || typeof roh !== "object") return out;
+  for (const [periode, chantiers] of Object.entries(roh)) {
+    if (!chantiers || typeof chantiers !== "object") continue;
+    const p = {};
+    for (const [b, v] of Object.entries(chantiers)) {
+      if (b === "_ts") continue;
+      const n = Number(v);
+      if (Number.isFinite(n)) p[clean(b)] = Math.round(n);
+    }
+    if (typeof chantiers._ts === "string") p._ts = chantiers._ts;
+    out[clean(periode)] = p;
+  }
+  return out;
+}
+
+/** L'agrégat d'une période, tel que la rentabilité vient de le calculer.
+ *  `zeilen` sont les lignes de `rentabilitaetJeBaustelle` (en euros). */
+export function agregatVon(zeilen) {
+  const out = {};
+  for (const z of zeilen || []) {
+    const b = clean(z && z.baustelle);
+    if (!b) continue;
+    out[b] = (out[b] || 0) + ct(z.lohn);
+  }
+  return out;
+}
+
+/** Deux agrégats disent-ils la même chose ? (le `_ts` ne compte pas) */
+export function gleich(a, b) {
+  const sec = (o) => Object.entries(o || {}).filter(([k]) => k !== "_ts")
+    .sort(([x], [y]) => x.localeCompare(y));
+  const A = sec(a), B = sec(b);
+  if (A.length !== B.length) return false;
+  return A.every(([k, v], i) => B[i][0] === k && B[i][1] === v);
+}
+
+export const lohnkostenRepository = {
+  async liste() {
+    return normLohnkosten(await sGet(LOHNKOSTEN_KEY, null));
+  },
+
+  /** Dépose l'agrégat d'UNE période. N'écrit que si le contenu a changé : un
+   *  écran qui s'ouvre dix fois ne doit pas écrire dix fois. Rend ce qui s'est
+   *  passé, pour que l'appelant puisse le mesurer au lieu de le croire. */
+  async hinterlegen(periodeKey, agregat) {
+    const p = clean(periodeKey);
+    if (!p) return { geschrieben: false, grund: "keine Periode" };
+    const alt = await this.liste();
+    if (gleich(alt[p], agregat)) return { geschrieben: false, grund: "unverändert" };
+    await sSet(LOHNKOSTEN_KEY, { ...alt, [p]: { ...agregat, _ts: new Date().toISOString() } });
+    return { geschrieben: true, periode: p, baustellen: Object.keys(agregat).length };
+  },
+};
+
+// ------------------------------------------------------------
+//  COMPLÉTER UN RÉSULTAT DE RENTABILITÉ AVEC L'AGRÉGAT DÉPOSÉ.
+//
+//  Appelé UNIQUEMENT quand le lecteur n'a pas les taux : ses lignes portent
+//  alors un coût salarial nul, et tout ce qui en dérive (coûts, bénéfice,
+//  marge, « déficitaire ») est faux du même montant. On réinjecte la somme du
+//  chantier et l'on refait descendre le calcul comme
+//  `rentabilitaetJeBaustelle` le fait lui-même : les euros se dérivent des
+//  centimes, jamais l'inverse, sinon deux arrondis finissent par se
+//  contredire.
+//
+//  Une ligne dont le chantier n'est PAS dans l'agrégat n'est pas touchée et
+//  reste comptée comme manquante : un agrégat partiel ne doit pas pouvoir se
+//  faire passer pour un agrégat complet.
+// ------------------------------------------------------------
+export function mitLohnkosten(res, agregat) {
+  if (!res || !agregat) return { res, ergaenzt: 0, fehlend: 0 };
+  let ergaenzt = 0, fehlend = 0;
+  const zeilen = (res.zeilen || []).map((z) => {
+    const lohnCt = agregat[clean(z.baustelle)];
+    if (!Number.isFinite(lohnCt)) { fehlend++; return z; }
+    ergaenzt++;
+    const c = z._ct || {};
+    const deltaCt = lohnCt - (c.lohn || 0);
+    if (deltaCt === 0) return z;
+    const kostenCt = (c.kosten || 0) + deltaCt;
+    const gewinnCt = (c.erloes || 0) - kostenCt;
+    return { ...z,
+      lohn: eur2(lohnCt), kosten: eur2(kostenCt), gewinn: eur2(gewinnCt),
+      marge: c.erloes > 0 ? Math.round((gewinnCt / c.erloes) * 1000) / 10 : null,
+      defizit: c.erloes > 0 && gewinnCt < 0,
+      _ct: { ...c, lohn: lohnCt, kosten: kostenCt, gewinn: gewinnCt } };
+  });
+  const s = zeilen.reduce((a, z) => {
+    const c = z._ct || {};
+    return { lohn: a.lohn + (c.lohn || 0), kosten: a.kosten + (c.kosten || 0),
+      erloes: a.erloes + (c.erloes || 0), gewinn: a.gewinn + (c.gewinn || 0) };
+  }, { lohn: 0, kosten: 0, erloes: 0, gewinn: 0 });
+  return {
+    res: { ...res, zeilen,
+      summe: { ...res.summe,
+        lohn: eur2(s.lohn), kosten: eur2(s.kosten), gewinn: eur2(s.gewinn),
+        marge: s.erloes > 0 ? Math.round((s.gewinn / s.erloes) * 1000) / 10 : null,
+        defizitaer: zeilen.filter((z) => z.defizit).length } },
+    ergaenzt, fehlend,
+  };
+}

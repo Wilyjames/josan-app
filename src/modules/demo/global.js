@@ -244,7 +244,7 @@ export const KOMPLETT_LEEREN = [
   "state:conf", "state:conf2", "state:warueck", "state:erinner", "state:wa",
   "state:ln", "state:ist", "state:anwesen", "state:psaq", "state:hinweise",
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
-  "state:lohnabschluss", "state:abschluss", "state:fuelwk",
+  "state:lohnabschluss", "state:lohnkosten", "state:abschluss", "state:fuelwk",
   "state:rechnreg", "state:brett", "state:brettack", "state:showroom",
   // AUDIT 06.08 (JOSAN-P1-020) — `state:brett` est le magasin LEGACY des
   // annonces ; App.jsx:500 le migre vers `state:anschlaege` à CHAQUE boot.

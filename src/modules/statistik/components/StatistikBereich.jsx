@@ -10,8 +10,9 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js";
@@ -19,12 +20,13 @@ import { buildGeld } from "../../../lib/geld.js";
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
-import { isoDay, dateLabel } from "../../../lib/dates.js";
+import { isoDay, dateLabel, BERLIN_TZ } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, mitLohnkosten } from "../lohnkosten.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -218,7 +220,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy }) {
-  return useMemo(() => {
+  const roh = useMemo(() => {
     const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
     // Kraftstoff Besondere Fahrten genehmigt de la période → pauschalisés.
     const besondereKosten = (ksAnfragen || [])
@@ -290,6 +292,38 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
       && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
   }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
+
+  // ============================================================
+  //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).
+  //  Celui qui a les taux DEPOSE l'agregat de la periode qu'il regarde ; celui
+  //  qui ne les a pas le LIT et complete ses lignes, au lieu de rendre zero.
+  //  Un chantier absent de l'agregat reste compte comme manquant : un agregat
+  //  partiel ne se fait pas passer pour un agregat complet.
+  // ============================================================
+  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });
+
+  const fertig = useMemo(() => {
+    if (!roh.lohnDatenFehlen) return { ...roh, ausAgregat: false, fehlend: 0, agregatTs: null };
+    const ag = (lkQ.data || {})[roh.res && roh.res.ankerKey];
+    if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
+    const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
+    return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
+  }, [roh, lkQ.data]);
+
+  //  LE DEPOT. Il n'a lieu que chez qui CALCULE vraiment (taux en main), et
+  //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
+  //  qu'on ouvre dix fois n'ecrit pas dix fois.
+  const ankerKey = roh.res && roh.res.ankerKey;
+  useEffect(() => {
+    if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length) return;
+    let vivant = true;
+    lohnkostenRepository.hinterlegen(ankerKey, agregatVon(roh.res.zeilen))
+      .then((r) => { if (vivant && r && r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); })
+      .catch(() => {});   // un depot qui echoue ne casse pas une lecture
+    return () => { vivant = false; };
+  }, [ankerKey, roh.lohnDatenFehlen, roh.res]);
+
+  return fertig;
 }
 
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
@@ -820,7 +854,11 @@ function NachtragErloesStreifen() {
 // à condition que l'onglet soit atteignable. Aucun appelant de production ne
 // change — `StatistikBereich` continue de le router par sa prop `view`.
 export function RentabilitaetTab({ ctx, goto }) {
-  const { res, geld, lohnDatenFehlen } = ctx.rentab;
+  const { res, geld, lohnDatenFehlen, ausAgregat, fehlend, agregatTs } = ctx.rentab;
+  // Trois etats, pas deux : on calcule soi-meme (rien a dire) ; on lit un
+  // agregat depose par qui a les taux (on le dit, avec sa date) ; on n'a ni
+  // l'un ni l'autre, et alors seulement la colonne se tait.
+  const lohnUnbekannt = lohnDatenFehlen && !ausAgregat;
   const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
   // 03.09.2026 · K-1677 — la colonne Kraftstoff dit désormais SOUS QUELLE
   // RÈGLE ses euros ont été datés (voir l'en-tête de `kraftstoffModusInfo`).
@@ -1072,10 +1110,27 @@ export function RentabilitaetTab({ ctx, goto }) {
               tant que ce profil n'a pas de quoi chiffrer la main d'oeuvre, la
               colonne se tait et l'ecran dit pourquoi, au lieu de laisser lire
               une marge calculee sans le premier des couts. */}
-          {lohnDatenFehlen && !!res.zeilen.length &&
+          {lohnUnbekannt && !!res.zeilen.length &&
             <div className="warn-gross" role="alert" data-testid="renta-ohne-lohn">
               ⚠ <b>{tt("Ohne Lohnkosten — die Marge ist unvollständig.")}</b>{" "}
               {tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.")}
+            </div>}
+
+          {/* L'autre cas : les chiffres VIENNENT d'un dépôt. Un agrégat est une
+              photo, pas la vérité vivante — on donne sa date, et l'on nomme les
+              chantiers qu'il ne couvre pas plutôt que de les laisser à zéro. */}
+          {ausAgregat && !!res.zeilen.length &&
+            <div className="hint" data-testid="renta-aus-agregat">
+              ℹ {tt("Lohnkosten aus der hinterlegten Summe je Baustelle")}
+              {/* 13.09.2026 — PAS `tsLabel` ICI, et c'est delibere : il omet la
+                  date quand le depot est du jour meme, et un libelle qui promet
+                  une date ne se formate jamais avec un formateur qui peut
+                  l'omettre (defaut releve le matin meme sur « Erzeugt am 10:29 »,
+                  que Wilfrid a lu comme un 29 octobre). */}
+              {agregatTs ? " (" + new Date(agregatTs).toLocaleString("de-DE",
+                { timeZone: BERLIN_TZ, day: "2-digit", month: "2-digit", year: "numeric",
+                  hour: "2-digit", minute: "2-digit" }) + ")" : ""}
+              {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}
             </div>}
 
           {!res.zeilen.length && <div className="empty">
@@ -1106,12 +1161,12 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
-                      <td className="r tnum" data-lbl={tt("Lohn")} title={lohnDatenFehlen ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnDatenFehlen ? "?" : eur(r.lohn)}</td>
+                      <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? "?" : eur(r.lohn)}</td>
                       <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(r.kraftstoff)}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(r.sonstige)}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
-                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnDatenFehlen ? " *" : ""}</td>
+                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
                       <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
                       <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
@@ -1126,7 +1181,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 <tfoot><tr className="st-sum">
                   <td data-lbl={tt("Summe")}><b>{tt("Summe")}</b></td><td />
                   <td className="r tnum" data-lbl={tt("Erlös")}><b>{eur(res.summe.erloes)}</b></td>
-                  <td className="r tnum" data-lbl={tt("Lohn")} title={lohnDatenFehlen ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnDatenFehlen ? "?" : eur(res.summe.lohn)}</td>
+                  <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? "?" : eur(res.summe.lohn)}</td>
                   <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(res.summe.kraftstoff)}</td>
                   {/* n°77 : la ligne Summe suit l'en-tête — une colonne ajoutée
                       au corps sans l'être au pied décale tout le bas du
@@ -1135,7 +1190,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                   <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
                   <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
-                  <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnDatenFehlen ? " *" : ""}</b></td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
                   <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
                     <b>{eur(res.summe.gewinn)}</b></td>
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}</td>

@@ -96,7 +96,12 @@ export const STATE_KEYS = [
   "state:dispomsgs", "state:dispoprofiles",
   "state:elkontrolle", "state:erinner", "state:eventlog", "state:eventlog_archiv", "state:finanzen", "state:fuelreq", "state:fuelwk",
   "state:fuhrpark", "state:hinweise", "state:ist", "state:koordination", "state:ln",
-  "state:lohn", "state:lohnabschluss", "state:lohnkonfig", "state:material", "state:msgs",
+  "state:lohn", "state:lohnabschluss", "state:lohnkonfig",
+  // 13.09.2026 — le cout du travail par chantier, depose pour les profils de
+  // pilotage (modules/statistik/lohnkosten.js). Une photo qu'on ne sauvegarde
+  // pas se perd sans bruit : la restauration n'ecrase pas ce qu'elle ne
+  // contient pas, elle laisse l'ancien.
+  "state:lohnkosten", "state:material", "state:msgs",
   "state:notation", "state:notifstatus", "state:notifv2", "state:planungsfaelle", "state:psaq",
   "state:qualis", "state:rechnreg", "state:rechnungzuordnung", "state:sakrakanal",
   "state:showroom", "state:sonstige_antraege", "state:statistik",
