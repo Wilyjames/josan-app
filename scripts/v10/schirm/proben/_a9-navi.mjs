@@ -132,13 +132,44 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
   //  rendent le meme « ok » et personne ne sait laquelle a ete ouverte.
   if (o && typeof o.mesure === "function")
     o.mesure(`navi_wahl_${String(gruppe)}_${String(eintrag)}`.toLowerCase().replace(/[^a-z0-9]+/g, "_"), clique);
-  await o.attendre(2500);
-  const aktiv = await page.evaluate(() => {
+  // ============================================================
+  //  13.09.2026 — DEUX SECONDES ET DEMIE N'ETAIT PAS UNE CONDITION, C'ETAIT UN
+  //  PARI, ET IL A COUTE UNE CASCADE.
+  //
+  //  MESURE DU SOIR. Trois profils ont rendu « aucune entree n'est active apres
+  //  le clic » : teamleiter, einsatzleiter, projektmanager. Or le MEME ecran du
+  //  MEME profil (projektmanager) avait REUSSI trois heures plus tot. Ce n'est
+  //  donc pas un ecran casse, c'est une course — et la correlation avec la
+  //  duree est franche : 72 s quand le lancement passe, 323 a 336 s quand il
+  //  echoue. La barre laterale n'est pas absente, elle n'est PAS ENCORE PRETE.
+  //  Le meme soir, la machine est descendue a 369 Mo libres sur 7 384 : sous
+  //  cette barre, tout ralentit et le pari de 2 500 ms devient perdant.
+  //
+  //  ET LE PRIX N'EST PAS QUE LE ROUGE LUI-MEME. Le geste
+  //  `2026-10-06|gf|3` a echoue parce qu'aucun Nachtrag n'avait ete depose :
+  //  c'est le geste du projektmanager, perdu sur ce clic trop tot, qui aurait
+  //  du les deposer. Un clic premature peint en rouge des gestes sains.
+  //
+  //  ON ATTEND DONC LE FAIT. L'entree visee devient-elle active ? Jusqu'a
+  //  vingt secondes, en relisant, au lieu de regarder une fois apres un delai
+  //  devine. Quand elle devient active en 300 ms, on repart en 300 ms : cette
+  //  attente ne coute rien au cas qui va bien, elle ne paie que pour le cas
+  //  qui peine. C'est la regle de la maison — attendre le FAIT, jamais une
+  //  duree (REZEPTE §7.7).
+  // ============================================================
+  const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
+  const lireAktiv = () => page.evaluate(() => {
     const b = document.querySelector(".side-grp-items button.on");
     return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;
   });
-  const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s+\d+$/, "");
-  const ok = sansBadge(aktiv) === sansBadge(eintrag);
+  let aktiv = null, ok = false;
+  const finAktiv = Date.now() + 20000;
+  for (;;) {
+    aktiv = await lireAktiv();
+    ok = sansBadge(aktiv) === sansBadge(eintrag);
+    if (ok || Date.now() > finAktiv) break;
+    await o.attendre(400);
+  }
   // ============================================================
   //  13.09.2026 — CE REFUS N'AVAIT PAS DE MOTIF, ET SES APPELANTS ECRIVAIENT
   //  « undefined » DANS LE REGISTRE.

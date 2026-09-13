@@ -402,6 +402,28 @@ export const FAMILIEN = [
     pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-defizit", params: {} }] },
   { profil: "statistiker", re: /^Erlös 189 300 € reconstruit par la chaîne/, familie: "stat-erloes-frei",
     pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-erloes", params: {} }] },
+  // ============================================================
+  //  13.09.2026 (soir) — LE FUHRPARK N'A JAMAIS RECU SA CLEF.
+  //
+  //  Mesure du lauf : ses trois gestes ont rendu « geste undefined inconnu de
+  //  cette recette ». `rz-fp-frei` ne se repere pas au jour comme ses voisines :
+  //  elle s'aiguille sur un parametre `was` (panne, tuev-sb, ereignis-tuev,
+  //  nachuntersuchung, l.517-522), et le recours par profil lui passait un sac
+  //  vide.
+  //
+  //  LA LECON, PAYEE PAR TROIS GESTES PERDUS : un recours generique ne vaut que
+  //  pour les recettes qui reconnaissent leurs jours SEULES. Des qu'une recette
+  //  s'aiguille sur un parametre, il lui faut un motif par geste. Les trois du
+  //  statistiker, ecrits ainsi le matin meme, ont tous atteint leur recette ;
+  //  les trois du Fuhrpark, branches sur le recours, ont tous echoue. Le
+  //  contraste est la demonstration.
+  // ============================================================
+  { profil: "fuhrpark", re: /^TÜV du Kombi Saarbrücken expiré/, familie: "fp-frei-tuev-sb",
+    pas: () => [{ profil: "fuhrpark", rezept: "rz-fp-frei", params: { was: "tuev-sb" } }] },
+  { profil: "fuhrpark", re: /^Ereignis tuev/, familie: "fp-frei-ereignis-tuev",
+    pas: () => [{ profil: "fuhrpark", rezept: "rz-fp-frei", params: { was: "ereignis-tuev" } }] },
+  { profil: "fuhrpark", re: /^TÜV-Nachuntersuchung du Kombi Kaiserslautern/, familie: "fp-frei-nachuntersuchung",
+    pas: () => [{ profil: "fuhrpark", rezept: "rz-fp-frei", params: { was: "nachuntersuchung" } }] },
 ];
 
 // ============================================================
