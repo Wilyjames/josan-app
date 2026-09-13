@@ -1,4 +1,92 @@
-# VT2609 : reprendre le lauf des gestes libres
+# VT2609 : le lauf des gestes libres, joué et clos
+
+## Résultat, mesuré au registre le 13.09 à 20 h 45
+
+Le lauf est **allé au bout**. 63 lancements joués, 4 sautés parce que déjà
+verts, et surtout : **plus aucun pas sans verdict**.
+
+| état | pas |
+|---|---|
+| PASS | **36** |
+| BLOCKED | 52 |
+| FAIL | 8 |
+| sans verdict | **0** |
+
+Ce matin, ces 80 gestes étaient comptés « frei », donc hors du compte, et
+personne ne pouvait dire ce qu'ils valaient. Ce soir, chacun porte un verdict
+et un motif.
+
+**Les 52 BLOCKED ne sont pas 52 défauts**, et c'est le point le plus important
+de ce registre. Ils se rangent en quatre familles, détaillées plus bas : le
+geste n'a pas d'objet au moment où on le joue, le cahier l'attribue à un profil
+qui n'en a pas la porte, la chaîne traverse un mur de droits volontaire, ou la
+recette refuse de conclure sur une couverture partielle. Les lire comme des
+défauts de l'application serait une erreur de lecture.
+
+## Ce qu'il faut regarder en premier, dans cet ordre
+
+1. **Le mois clos qui accepte une correction.** `2026-10-04|lohn|0` : septembre
+   est fermé, et une correction sur le Büro a été **acceptée sans message
+   « geschlossen »**. Deux lectures, toutes deux fautives : soit l'écriture est
+   passée et un mois payé peut encore bouger, soit elle a été refusée sans le
+   dire. Une mesure tranche : fermer septembre, corriger le Büro, regarder si
+   la valeur bouge en base.
+2. **La matrice des dossiers, 10 des 15.** Cinq mesures identiques, cinq jours
+   différents, machine chargée et machine reposée. Et ce contrôle est le
+   **préalable des six gestes de la Verwaltung** : le corriger en débloque six.
+3. **La révocation de droit en session vivante.** `2026-09-29|gf|5` : le
+   contrôle ne conclut pas, son motif est une disjonction. C'est une propriété
+   de sécurité, elle mérite un contrôle qui tranche.
+4. **Les coûts à +5 010 €.** `2026-10-07|statistiker|0` : le produit tombe au
+   centime (189 300,00 €), les coûts dépassent (135 840 contre 130 830).
+   Vérifier d'abord l'oracle contre les sept dates de carburant déplacées le
+   13.09 : l'écart vient peut-être de cette correction.
+
+## Les défauts d'instrument connus, à corriger avant de rejouer
+
+- **La barre latérale cliquée trop tôt.** Trois profils ont rendu « aucune
+  entrée n'est active après le clic », et le projektmanager a réussi puis
+  échoué **le même soir**. La corrélation avec la durée est franche : 72 s
+  quand ça passe, 323 à 336 s quand ça échoue. Attendre une **condition**, pas
+  un délai. Ce défaut a produit au moins une cascade (`2026-10-06|gf|3` échoue
+  parce que le geste du projektmanager n'a rien déposé).
+- **Le Fuhrpark n'a jamais reçu sa clé.** `rz-fp-frei` s'aiguille sur un
+  paramètre `was` (`panne`, `tuev-sb`, `ereignis-tuev`, `nachuntersuchung`) que
+  le recours par profil ne transmet pas : ses trois gestes rendent « geste
+  undefined inconnu ». Leçon : le recours générique ne vaut que pour les
+  recettes qui reconnaissent leurs jours seules. Écrire trois motifs, comme
+  pour le statistiker, dont les trois gestes ont atteint leur recette.
+- **Tausch accepté par le mauvais homme.** `tausch_akzeptieren` est joué sous
+  M01, qui est celui qui a **demandé** l'échange. Personne n'accepte sa propre
+  demande. La décomposition doit retenir le collègue désigné à l'aller pour le
+  faire agir au retour. La convention « quand le cahier ne nomme personne, c'est
+  M01 » est juste pour un geste solitaire, fausse dès que deux personnes sont en
+  relation.
+- **Des motifs qui ne tranchent pas.** Plusieurs refus composites disent « un
+  des trois volets ne se relit pas » sans dire lequel, ou énumèrent deux causes
+  possibles sans choisir. Le modèle à suivre est `rz-frei-lnb` du 03.10, qui
+  rend un statut par volet : « abgelehnt BLOCKED · deuxième refus BLOCKED ·
+  reopen PASS · Sakra PASS ».
+
+## Ce que le cahier demande et que l'application ne donne pas
+
+Six lignes du Drehbuch attribuent un geste à un profil qui n'en a pas la porte,
+et ce ne sont pas des défauts : l'Aushang demandé au Material, la Klärung LN
+demandée au LNB, le renouvellement de document demandé au Mitarbeiter, la
+suppression de rapports demandée au Teamleiter (réservée à la direction, et
+c'est une garde voulue), et deux chaînes qui traversent le mur entre celui qui
+facture et celui qui mesure la rentabilité.
+
+**Une chaîne qui traverse plusieurs métiers ne se vérifie pas sous un seul
+profil.** Ces gestes demandent deux comptes, ou deux recettes.
+
+Et deux lignes divergent du sol : l'Ausfall de M13 le 03.10 alors qu'il
+travaille, et une Rechnung storniert que le monde ne porte pas. « Le sol fait
+foi » : c'est le cahier, ou le générateur, qui s'aligne.
+
+---
+
+# Reprendre le lauf
 
 Écrit le 13.09.2026 à 17 h 45. Ce fichier existe parce que le lauf a été
 interrompu volontairement, et qu'un travail arrêté sans note se perd.
