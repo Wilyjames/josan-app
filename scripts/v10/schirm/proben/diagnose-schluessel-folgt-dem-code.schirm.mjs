@@ -94,6 +94,27 @@ const schluesselKarte = (page) => page.evaluate(() => {
   };
 });
 
+/** TOUTE la section « Automatische Prüfungen », telle qu'elle se lit.
+ *  Consignée en MESURE, jamais en assertion : cette recette répond de la
+ *  carte des clés, pas de la santé des dix autres contrôles. Un rouge pris
+ *  ici pour un défaut d'ailleurs enverrait chercher la cause au mauvais
+ *  endroit — mais un lecteur du rapport veut voir l'état complet du bandeau. */
+const abschnittLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")]
+    .find((s) => /Automatische Pr(ü|ue)fungen/i.test(n((s.querySelector(".sec-t") || {}).innerText || "")));
+  if (!sek) return { da: false };
+  return {
+    da: true,
+    chip: n((sek.querySelector(".sec-act .kf-chip") || {}).innerText || ""),
+    karten: [...sek.querySelectorAll(".dg-liste .kf-item")].map((k) => ({
+      titel: n((k.querySelector(".kf-item-t") || {}).innerText || ""),
+      klasse: [...k.classList].filter((c) => c === "rot" || c === "orange" || c === "gruen").join("") || "—",
+    })),
+    nichtGeprueft: n((sek.querySelector(".dg-teil") || {}).innerText || ""),
+  };
+});
+
 /** Ouvre le détail de la carte des clés, si elle en a un. */
 async function detailOeffnen(page, o) {
   const ok = await page.evaluate(() => {
@@ -152,6 +173,8 @@ export const probe = {
     // Un vert lu sans la clé ne prouverait rien : elle doit être là PENDANT.
     const waehrend = await lokalerSchluessel(page);
     o.ok(!!waehrend, "et la clé était bien sur le poste pendant la mesure");
+    // L'état COMPLET du bandeau, pour qui lit le rapport (mesure, pas verdict).
+    o.mesure("abschnitt_vor_der_intruse", await abschnittLesen(page));
 
     // ③ TÉMOIN POSITIF — une vraie intruse doit encore faire crier l'écran.
     await page.evaluate((k) => { try { localStorage.setItem(k, "1"); } catch { /* refusé */ } }, INTRUSE);

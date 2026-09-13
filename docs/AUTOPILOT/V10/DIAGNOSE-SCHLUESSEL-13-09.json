@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-13T12:32:13.381Z",
+  "joue_le": "2026-09-13T12:38:05.093Z",
   "rapport": "DIAGNOSE-SCHLUESSEL-13-09.json",
   "aufruf": "--produktion --filtre diagnose-schluessel --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
   "base": "https://josan-cockpit.de",
@@ -59,9 +59,10 @@
           "nachgeladen": 0
         },
         "sprache": {
-          "gesetzt": true,
-          "vorher": null,
-          "nachher": "de"
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
         },
         "anzeige_vorher": "{\"lang\":\"de\"}",
         "anzeige_nachher": "{\"lang\":\"de\"}",
@@ -77,6 +78,33 @@
           "aktion": "",
           "detailKnopf": null,
           "betroffen": []
+        },
+        "abschnitt_vor_der_intruse": {
+          "da": true,
+          "chip": "🟢 NICHTS GEFUNDEN — ABER 6 PRÜFUNG(EN) KONNTEN NICHT LAUFEN",
+          "karten": [
+            {
+              "titel": "🟢 keine Doppelerfassung",
+              "klasse": "gruen"
+            },
+            {
+              "titel": "🟢 keine Zeitkonflikte",
+              "klasse": "gruen"
+            },
+            {
+              "titel": "🟢 keine Demo-Spuren in den Echtdaten",
+              "klasse": "gruen"
+            },
+            {
+              "titel": "🟢 alle Schlüssel folgen dem Schema",
+              "klasse": "gruen"
+            },
+            {
+              "titel": "🟢 kein Altformat mehr im Bestand",
+              "klasse": "gruen"
+            }
+          ],
+          "nichtGeprueft": "ⓘ Nicht geprüft (keine Daten geladen): Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen"
         },
         "karte_mit_intruse": {
           "da": true,
@@ -110,7 +138,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0,
+    "sekunden": 3.6,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -121,7 +149,7 @@
       "keinNetz": false,
       "titel": "✕ · GESCHÄFTSFÜHRUNG · Zahlen-Cockpit"
     },
-    "profilwahlDurchschritten": false,
+    "profilwahlDurchschritten": true,
     "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
@@ -129,32 +157,24 @@
     "sprungGrund": null
   },
   "sitzung_befund": {
-    "lebt": false,
-    "cle": null,
-    "echeance": null,
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-13T13:32:39.000Z",
     "perime": false,
-    "relevable": false,
-    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+    "relevable": true,
+    "motif": "jeton encore valide"
   },
   "anmeldung_im_fenster": {
-    "ja": true,
-    "code": "ja",
-    "grund": "couloir « s100k2-voie1 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
-    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)",
-    "versucht": true,
-    "geste": "schon_offen",
-    "ergebnis": {
-      "lebt": true,
-      "zustand": "angemeldet",
-      "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-      "sekunden": 14
-    }
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)"
   },
   "profilwahl": {
     "name": "Administrator",
     "angetroffen": true,
     "durchschritten": true,
-    "durch_die_garde": false
+    "durch_die_garde": true
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
