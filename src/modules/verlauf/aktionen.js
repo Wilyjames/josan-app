@@ -70,6 +70,16 @@ export const AKTION_LABEL = {
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
   // 16.09.2026 — le catalogue des fonctions se règle dans les Stammdaten ;
   // une fonction qui entre ou sort du catalogue est un acte d'exploitation.
+  // 16.09.2026 — UN IMPORT REECRIVAIT LES SALAIRES SANS LAISSER UNE LIGNE.
+  // Mesure sur la PRODUCTION : l'import Excel du 16.09 a 20:26 UTC a reecrit
+  // vingt et une clefs, dont `app:stammdaten` et `state:lohnsaetze` — les
+  // baremes — et le journal d'activite n'en portait AUCUNE trace (54 entrees,
+  // la plus recente du 14.09). Il n'existait par ailleurs aucune photo
+  // anterieure de ces baremes ni dans le magasin ni dans le stockage : la
+  // question « ont-ils change ? » etait sans reponse possible.
+  // L'import trace desormais son passage comme tout autre acte. Il ne dit
+  // aucun montant : le fichier, le nombre de semaines, le total apres coup.
+  excel_importiert: "Excel importiert",
   funktion_angelegt: "Funktion angelegt",
   funktion_entfernt: "Funktion entfernt",
   notification_status_korrigiert: "Status der Benachrichtigung korrigiert",
