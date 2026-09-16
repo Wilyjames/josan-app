@@ -20,15 +20,23 @@ export function pickVal(ws,b,r,label){
   return "";}
 export function parseWorkbook(wb){
   const weeks=[];let stammdaten={mitarbeiter:[],verbrauch:8,preis:2,dispoPin:"2026",loehne:{},psa:{},rollen:{...ROLLEN_DEF}};
+  // 16.09.2026 : ce que le classeur a VRAIMENT fourni, distinct des défauts
+  // ci-dessus — la fusion (stammdatenZusammenfuehren) ne remplace un réglage
+  // de la maison que par une valeur lue dans une cellule.
+  const blatt={stammdaten:false,verbrauch:null,preis:null};
   const sd=wb.Sheets["Stammdaten"];
   if(sd){for(let r=4;r<=220;r++){const name=clean(cellV(sd,`H${r}`));
     if(name){const tel=normTel(cellV(sd,`J${r}`));
       const gebRaw=cellV(sd,`T${r}`);
       const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw));
       stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||"0000",
-        geburtstag:geb||"",sprache:clean(cellV(sd,`U${r}`)).toLowerCase()||"de",
+        // 16.09.2026 : la langue reste VIDE quand la cellule l'est. Le « de » par
+        // défaut se pose à la fusion, et seulement pour une fiche NOUVELLE —
+        // sinon un classeur sans colonne U remettait chaque Mitarbeiter en allemand.
+        geburtstag:geb||"",sprache:clean(cellV(sd,`U${r}`)).toLowerCase(),
         notfallName:clean(cellV(sd,`V${r}`)),notfallTel:normTel(cellV(sd,`W${r}`))});}}
-    const v=Number(cellV(sd,"S7")),p=Number(cellV(sd,"S8"));if(v)stammdaten.verbrauch=v;if(p)stammdaten.preis=p;}
+    const v=Number(cellV(sd,"S7")),p=Number(cellV(sd,"S8"));if(v)stammdaten.verbrauch=v;if(p)stammdaten.preis=p;
+    blatt.stammdaten=true;blatt.verbrauch=v||null;blatt.preis=p||null;}
   const names=wb.SheetNames.filter(n=>/^\d\d\.\d\d-\d\d\.\d\d\.\d\d$/.test(n));
   for(const wn of names){const ws=wb.Sheets[wn];
     let monday=cellV(ws,"C4");if(typeof monday==="number")monday=excelDate(monday);
@@ -56,7 +64,71 @@ export function parseWorkbook(wb){
     if(cur)blocks.push(cur);
     weeks.push({tag:wn,monday:monday?monday.toISOString():null,blocks});}
   weeks.sort((a,b)=>String(a.monday||"").localeCompare(String(b.monday||"")));
-  return{weeks,stammdaten};}
+  return{weeks,stammdaten,blatt};}
+
+// ============================================================
+//  16.09.2026 — LA FUSION D'UN IMPORT AVEC CE QUE LA MAISON A DÉJÀ.
+//
+//  Mesuré en production le 16.09 après l'import de « Josan-Baukasten-
+//  KW37-KW38.xlsx » : `loadFile` (App.jsx) partait du blob DU FICHIER et n'y
+//  recopiait que neuf champs nommés un par un (dispoPin, loehne, psa,
+//  baustellenAdr, rollen, zuschlaege, chefTel, fuelBudget, zielStunden). Tout
+//  le reste du blob de la maison partait à chaque import : le catalogue des
+//  clients (`kunden`), celui des fonctions (`funktionen`, commit 70de0d33 du
+//  jour même), le régime des documents (`dokumentRegel`), `istToleranz`,
+//  `urlaubTage`, `pausenregel` — et `verbrauch`/`preis` revenaient à 8/2 dès
+//  que le classeur n'avait pas de feuille Stammdaten. Pour un Mitarbeiter
+//  déjà connu, la fiche du fichier REMPLAÇAIT la sienne en entier (seul le
+//  PIN survivait) : email, contrat (`vertrag`), `setupOk`, tout ce que
+//  l'écran avait posé et que le classeur ignore, effacé en silence.
+//
+//  LA RÈGLE, écrite : la maison est la base, le classeur y DÉPOSE.
+//    · un réglage que le classeur ne connaît pas n'est jamais touché ;
+//    · `verbrauch`/`preis` ne changent que si une cellule les porte (S7/S8) ;
+//    · un Mitarbeiter connu garde sa fiche ; les cellules NON VIDES du
+//      classeur la mettent à jour ; son PIN reste le sien ;
+//    · un Mitarbeiter nouveau entre tel quel, langue « de » à défaut ;
+//    · le journal `imports` s'allonge (même nom de fichier → remplacé).
+//  Le premier import (aucun blob en place) garde le comportement d'origine :
+//  le fichier fait tout, avec les défauts de parseWorkbook.
+//
+//  Ces deux fonctions sont PURES et bancées
+//  (src/__tests__/excel-import-zusammenfuehren.test.js) ; loadFile ne fait
+//  plus que les appeler.
+// ============================================================
+/** La clé sous laquelle loadFile photographie ce qu'il va remplacer, AVANT
+ *  de le remplacer — les semaines écrasées (forme packée) et le blob. Même
+ *  convention que backup.js (`backup:<geste>:latest`). Sans elle, le 16.09,
+ *  la semaine 07.09 n'avait aucune voie de retour. */
+export const EXCEL_IMPORT_BACKUP_KEY="backup:excel-import:latest";
+const ohneLeere=(o)=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!==""&&v!==null&&v!==undefined));
+export function stammdatenZusammenfuehren(alt,neu,{blatt={},dateiName="Import",wochen=0,jetzt=new Date()}={}){
+  const n=neu&&typeof neu==="object"?neu:{mitarbeiter:[]};
+  const eintrag={name:dateiName,ts:jetzt.toISOString(),n:wochen};
+  const neueFiche=(m)=>({...m,sprache:clean(m&&m.sprache)||"de"});
+  if(!alt||typeof alt!=="object")return{...n,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};
+  const byId=new Map((alt.mitarbeiter||[]).map(m=>[m.id,m]));
+  (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id);
+    byId.set(m.id,o?{...o,...ohneLeere(m),pin:o.pin||m.pin}:neueFiche(m));});
+  const prevImp=Array.isArray(alt.imports)?alt.imports:[];
+  const b=blatt||{};
+  return{...alt,
+    mitarbeiter:[...byId.values()],
+    verbrauch:b.verbrauch!=null?b.verbrauch:(alt.verbrauch!=null?alt.verbrauch:n.verbrauch),
+    preis:b.preis!=null?b.preis:(alt.preis!=null?alt.preis:n.preis),
+    dispoPin:alt.dispoPin||n.dispoPin||"2026",
+    rollen:{...ROLLEN_DEF,...(alt.rollen||{})},
+    imports:[...prevImp.filter(x=>!x||x.name!==dateiName),eintrag]};}
+/** Les SEMAINES : on accumule (continuité annuelle). Une semaine ré-importée
+ *  (même tag) est remplacée, les autres restent ; le tout trié par lundi.
+ *  Rend aussi QUELS tags ont été remplacés et lesquels sont nouveaux — c'est
+ *  ce que la photo et le Verlauf doivent nommer. */
+export function wochenZusammenfuehren(alte,neue){
+  const impTags=new Set((neue||[]).map(w=>w.tag));
+  const alteTags=new Set((alte||[]).map(w=>w.tag));
+  const kept=(alte||[]).filter(w=>!impTags.has(w.tag));
+  const weeks=[...kept,...(neue||[])].sort((a,b)=>String(a.monday||"").localeCompare(String(b.monday||"")));
+  return{weeks,ersetzt:[...impTags].filter(t=>alteTags.has(t)),neu:[...impTags].filter(t=>!alteTags.has(t))};}
 
 // ---------- Excel Export (mit A/R-Zeilen, roundtrip-fähig) ----------
 export function exportWorkbook(data){

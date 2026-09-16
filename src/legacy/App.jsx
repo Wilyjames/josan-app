@@ -1628,32 +1628,57 @@ export default function App({account,onSignOut}={}){
   const loadFile=(f)=>{const rd=new FileReader();
     rd.onload=async(e)=>{try{
       // Bloc 27b : xlsx + parseur chargés à la demande (hors chunk principal).
-      const {leseWorkbook,parseWorkbook}=await import("../lib/excel.js");
+      const {leseWorkbook,parseWorkbook,stammdatenZusammenfuehren,wochenZusammenfuehren,EXCEL_IMPORT_BACKUP_KEY}=await import("../lib/excel.js");
       const wb=leseWorkbook(e.target.result);
       const p=parseWorkbook(wb);if(!p.weeks.length)throw new Error("Keine Wochenblätter gefunden");
-      const oldSd=data?.stammdaten;const merged=p.stammdaten;
-      if(oldSd){merged.dispoPin=oldSd.dispoPin||"2026";merged.loehne=oldSd.loehne||{};merged.psa=oldSd.psa||{};
-        merged.baustellenAdr=oldSd.baustellenAdr||{};
-        merged.rollen={...ROLLEN_DEF,...(oldSd.rollen||{})};
-        if(oldSd.zuschlaege)merged.zuschlaege=oldSd.zuschlaege;
-        merged.chefTel=oldSd.chefTel||"";merged.fuelBudget=oldSd.fuelBudget||0;merged.zielStunden=oldSd.zielStunden||40;
-        // Union des Mitarbeiter : aucun perdu entre les imports (le fichier gagne, PIN existant conservé).
-        const byId=new Map((oldSd.mitarbeiter||[]).map(m=>[m.id,m]));
-        merged.mitarbeiter.forEach(m=>{const o=byId.get(m.id);byId.set(m.id,o?{...m,pin:o.pin||m.pin}:m);});
-        merged.mitarbeiter=[...byId.values()];}
-      // Journal des fichiers importés (nom + nb de semaines + date) — pour savoir quels trimestres sont déjà là.
       const fname=(f&&f.name)||"Import";
-      const prevImp=(oldSd&&oldSd.imports)||[];
-      merged.imports=[...prevImp.filter(x=>x.name!==fname),{name:fname,ts:new Date().toISOString(),n:p.weeks.length}];
-      // Fusion des SEMAINES : on ACCUMULE les trimestres (continuité annuelle des calculs).
-      // Une semaine ré-importée (même tag) est remplacée ; les autres semaines déjà chargées sont conservées.
-      const impTags=new Set(p.weeks.map(w=>w.tag));
-      const kept=(data?.weeks||[]).filter(w=>!impTags.has(w.tag));
-      const allWeeks=[...kept,...p.weeks].sort((a,b)=>String(a.monday||"").localeCompare(String(b.monday||"")));
+      // ============================================================
+      //  16.09.2026 — L'IMPORT DÉPOSE, IL NE REMPLACE PLUS.
+      //
+      //  Mesuré en production ce soir (import de « Josan-Baukasten-KW37-
+      //  KW38.xlsx », 20:26 UTC) : la semaine 07.09 (24 Kasten d'histoire
+      //  réelle) écrasée sans photo, et la fusion des Stammdaten partait du
+      //  blob DU FICHIER — kunden, funktionen, dokumentRegel, istToleranz,
+      //  urlaubTage, pausenregel perdus, verbrauch/preis remis à 8/2, la
+      //  fiche d'un Mitarbeiter connu remplacée en entier (email, vertrag,
+      //  setupOk effacés). La règle vit désormais dans lib/excel.js
+      //  (stammdatenZusammenfuehren / wochenZusammenfuehren, pures et
+      //  bancées) : la maison est la base, le classeur y dépose.
+      //  Et la PHOTO de ce qui va être remplacé part AVANT la première
+      //  écriture, sous `backup:excel-import:latest` — c'est la voie de
+      //  retour qui manquait ce soir.
+      // ============================================================
+      const oldSd=data?.stammdaten;
+      const merged=stammdatenZusammenfuehren(oldSd,p.stammdaten,{blatt:p.blatt,dateiName:fname,wochen:p.weeks.length});
+      const {weeks:allWeeks,ersetzt,neu}=wochenZusammenfuehren(data?.weeks||[],p.weeks);
+      const photo=!!(oldSd||ersetzt.length);
+      if(photo){await sSet(EXCEL_IMPORT_BACKUP_KEY,{am:new Date().toISOString(),datei:fname,ersetzt,
+        wochen:(data?.weeks||[]).filter(w=>ersetzt.includes(w.tag)).map(packWeek),stammdaten:oldSd||null});}
       const nd={weeks:allWeeks.map(u=>unpackWeek(packWeek(u))),stammdaten:normSd(merged)};
       setData(nd);const t=weekIndexForDate(nd,today0());setWi(t>=0?t:0);
       await persistAll(nd);
-      toast(`Import: ${p.weeks.length} Wochen geladen · insgesamt ${nd.weeks.length} Wochen · ${merged.mitarbeiter.length} MA`);}
+      // 16.09.2026 — L'IMPORT NE LAISSAIT AUCUNE TRACE, ET IL REECRIT LES SALAIRES.
+      // Mesure sur la PRODUCTION : l'import du 16.09 a 20:26 UTC a reecrit vingt et
+      // une clefs, dont `app:stammdaten` et `state:lohnsaetze` — les baremes, que
+      // `stammdatenSchreiben` separe du blob depuis le n°370 et repose a CHAQUE
+      // sauvegarde des Stammdaten. Le journal d'activite n'en portait AUCUNE ligne :
+      // 54 entrees, la plus recente datant de deux jours plus tot. Et il n'existait
+      // aucune photo anterieure de ces baremes, ni dans le magasin ni dans le
+      // stockage : la question « ont-ils change ? » n'avait aucune reponse possible.
+      // Un acte qui touche la paie doit se voir. On le trace ici, APRES l'ecriture :
+      // une ligne posee avant aurait annonce un import qui peut encore echouer.
+      // AUCUN MONTANT N'ENTRE DANS CETTE LIGNE — le fichier, le compte des semaines
+      // importees, le total apres coup, le nombre de personnes. Les taux n'y sont
+      // pas, et le Verlauf se lit par des profils qui n'ont pas droit a la paie.
+      // (Complément du même soir : la ligne nomme aussi les semaines REMPLACÉES,
+      // les nouvelles, et la clé de la photo — ce qu'il faut pour revenir.)
+      logEreignis({domaene:"stammdaten",aktion:"excel_importiert",ref:fname,
+        vorher:String((data?.weeks||[]).length),nachher:String(nd.weeks.length),
+        details:{datei:fname,wochen_importiert:p.weeks.length,
+          wochen_gesamt:nd.weeks.length,mitarbeiter:merged.mitarbeiter.length,
+          wochen:p.weeks.map(w=>w.tag),ersetzt,neu,backup:photo?EXCEL_IMPORT_BACKUP_KEY:null}}).catch(()=>{});
+      toast(`Import: ${p.weeks.length} Wochen geladen · insgesamt ${nd.weeks.length} Wochen · ${merged.mitarbeiter.length} MA`
+        +(ersetzt.length?` · ${ersetzt.length} ${tt("ersetzt")}: ${ersetzt.join(", ")}`:""));}
       catch(err){toast("Import-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);};
   const importSharePoint=async()=>{try{
