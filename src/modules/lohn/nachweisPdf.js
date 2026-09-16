@@ -84,7 +84,26 @@ const OFFEN = "(offen)";
  *  Vorlage ne l'a pas produite (donc quand elle vaudrait zéro). */
 export function damierGitter(damier) {
   const produziert = new Set((damier || []).map((c) => c && c.label));
-  return GRID.map((row) => row.map((l) => (l === OFFEN && !produziert.has(OFFEN) ? "" : l)));
+  const gitter = GRID.map((row) => row.map((l) => (l === OFFEN && !produziert.has(OFFEN) ? "" : l)));
+  // 16.09.2026 — UNE FONCTION DE LA MAISON A SA CASE, ELLE AUSSI.
+  //  Le catalogue se règle désormais dans les Stammdaten (funktionen.js,
+  //  `setEigeneFunktionen`). Ses codes sont comptés (`zaehler.funktionen`),
+  //  affichés à l'écran (NachweisTab) et produits par la Vorlage — mais GRID
+  //  est écrit à la main et ne les connaît pas : le papier les aurait perdus,
+  //  exactement comme la case Büro le 09.08 et « (offen) » le 03.09. Même
+  //  règle que « (offen) » : une case seulement quand elle porte des heures,
+  //  posée dans une case libre du gabarit, et une ligne de plus quand les
+  //  cases libres manquent. Sans fonction maison, la grille est celle de
+  //  Wilfrid, à la cellule près.
+  const bekannt = new Set(GRID.flat());
+  const eigene = (damier || [])
+    .filter((c) => c && /^\d{3}$/.test(String(c.label)) && !bekannt.has(String(c.label)) && Number(c.wert) > 0)
+    .map((c) => String(c.label));
+  for (let r = 0; r < gitter.length && eigene.length; r++)
+    for (let i = 0; i < gitter[r].length && eigene.length; i++)
+      if (gitter[r][i] === "") gitter[r][i] = eigene.shift();
+  while (eigene.length) gitter.push(GRID[0].map(() => eigene.shift() || ""));
+  return gitter;
 }
 
 /** Dessine UN mois sur le gabarit — la page courante du document. */

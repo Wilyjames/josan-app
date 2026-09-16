@@ -154,7 +154,10 @@ export function bestaetigungsStand(e){
 // officiel (code + kürzel) et la reconnaissance des anciennes orthographes —
 // deux fonctions n'avaient aucun code, et c'est le code qui portera le
 // Funktionszusatz du calcul de paie.
-export { FUNKTIONEN } from "./funktionen.js";
+// 14.09.2026 : l'écran des Stammdaten règle le catalogue ; il passe par ici,
+// comme tout ce que `legacy/App.jsx` lit du domaine « semaine ».
+export { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES,
+  eigeneFunktionPruefen, eigeneFunktionen, setEigeneFunktionen } from "./funktionen.js";
 import { normFunktion } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 // ------------------------------------------------------------

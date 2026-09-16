@@ -68,6 +68,10 @@ export const AKTION_LABEL = {
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
   aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
+  // 16.09.2026 — le catalogue des fonctions se règle dans les Stammdaten ;
+  // une fonction qui entre ou sort du catalogue est un acte d'exploitation.
+  funktion_angelegt: "Funktion angelegt",
+  funktion_entfernt: "Funktion entfernt",
   notification_status_korrigiert: "Status der Benachrichtigung korrigiert",
   vorschuss_abzug_storniert: "Vorschuss-Abzug storniert",
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme

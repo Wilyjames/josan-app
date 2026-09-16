@@ -26,8 +26,38 @@ import { clean } from "./format.js";
 
 const gross = (s) => clean(s).toUpperCase().replace(/\s+/g, " ");
 
-/** Le catalogue officiel, dans l'ordre du Nachweis. */
-export const FUNKTIONS_KATALOG = [
+// ============================================================
+//  14.09.2026 — LE CATALOGUE S'ÉTEND DEPUIS LA MAISON, SANS DÉPLOIEMENT.
+//
+//  Ordre de Wilfrid, mot pour mot : « tu dois permettre qu on einstellen les
+//  fonction dans l app ». Le motif est venu d'un fait : la Dispo de KW 37 et
+//  KW 38 porte « FLAPO », que ce fichier ne connaissait pas, et une fonction
+//  sans code est EFFACÉE (Wortlaut 04.08). Trois Schichten réelles auraient
+//  donc disparu du plan — et chaque nouvelle écriture aurait exigé un build.
+//
+//  CE QUI NE CHANGE PAS : les treize lignes officielles du Nachweis restent
+//  ici, dans le code, et ne se suppriment pas depuis l'écran. Le Wortlaut
+//  25.07 (« toutes les fonctions doivent avoir les numéros comme dans ce
+//  pdf ») vaut toujours : une fonction maison EXIGE elle aussi son code à
+//  trois chiffres, sinon elle n'entre pas.
+//
+//  COMMENT. `FUNKTIONS_KATALOG` et `FUNKTIONEN` gardent leur IDENTITÉ : les
+//  quinze écrans qui les importent tiennent la même référence depuis le
+//  premier rendu, et un `export const` réassigné ne les atteindrait jamais.
+//  `setEigeneFunktionen` remplace donc le CONTENU des deux tableaux, jamais
+//  le tableau. Même geste que `setPausenregel` pour la règle de pause :
+//  `normSd` l'appelle à chaque lecture des Stammdaten, et c'est le seul
+//  endroit d'où le réglage entre.
+//
+//  CE QUE ÇA COÛTE, ET IL FAUT LE SAVOIR : le Nachweis du Lohn porte UNE
+//  COLONNE PAR CODE (`NachweisTab`, `nachweis.js`, `nachweisVorlage.js`).
+//  Une fonction ajoutée ajoute donc une colonne au Nachweis, pour tous les
+//  mois. La décision du 08.08 « le Nachweis garde son gabarit » visait sa
+//  mise en page, pas l'interdiction d'une fonction nouvelle ; l'écran le dit
+//  à celui qui ajoute, pour que personne ne le découvre sur un bulletin.
+// ============================================================
+/** Les treize lignes officielles du Nachweis. Elles ne se suppriment pas. */
+const EINGEBAUT = Object.freeze([
   { code: "100", kuerzel: "SI",      name: "Sicherungsposten" },
   { code: "150", kuerzel: "SA",      name: "Sakra" },
   { code: "175", kuerzel: "SA W",    name: "Sakra Weiche" },
@@ -41,7 +71,50 @@ export const FUNKTIONS_KATALOG = [
   { code: "375", kuerzel: "HIB",     name: "Hilfsbediener" },
   { code: "400", kuerzel: "ATWS B",  name: "ATWS-Bediener" },
   { code: "425", kuerzel: "WS HFE",  name: "Weichenschließer / HFE" },
-];
+].map((f) => Object.freeze(f)));
+
+/** Les codes qu'on ne peut ni renommer ni retirer depuis l'écran. */
+export const EINGEBAUTE_CODES = Object.freeze(EINGEBAUT.map((f) => f.code));
+
+/** Le catalogue officiel, dans l'ordre du Nachweis, PLUS les fonctions
+ *  réglées dans la maison. Son identité ne change jamais. */
+export const FUNKTIONS_KATALOG = EINGEBAUT.map((f) => ({ ...f }));
+
+/** Les sigles des fonctions maison, pour que `funktionsCode` les relise.
+ *  Vidé et refait à chaque réglage : une fonction retirée cesse de compter. */
+const EIGENE_SCHREIBWEISEN = {};
+
+/** Une ligne de catalogue valable, ou `null`. Le code à trois chiffres est la
+ *  condition (Wortlaut 04.08) ; un code officiel ne se redéfinit pas. */
+export function eigeneFunktionPruefen(f) {
+  const code = clean(f && f.code);
+  const kuerzel = clean(f && f.kuerzel);
+  if (!/^\d{3}$/.test(code)) return null;
+  if (EINGEBAUTE_CODES.includes(code)) return null;
+  if (!kuerzel) return null;
+  return { code, kuerzel, name: clean(f && f.name) || kuerzel };
+}
+
+/** Pose les fonctions de la maison. Appelé par `normSd`, et par personne
+ *  d'autre : deux entrées auraient donné deux catalogues. */
+export function setEigeneFunktionen(liste) {
+  const parCode = new Map();
+  for (const f of Array.isArray(liste) ? liste : []) {
+    const ok = eigeneFunktionPruefen(f);
+    if (ok) parCode.set(ok.code, ok);
+  }
+  const alle = [...EINGEBAUT.map((f) => ({ ...f })), ...parCode.values()]
+    .sort((a, b) => a.code.localeCompare(b.code));
+  FUNKTIONS_KATALOG.splice(0, FUNKTIONS_KATALOG.length, ...alle);
+  FUNKTIONEN.splice(0, FUNKTIONEN.length, ...alle.map((f) => `${f.code} ${f.kuerzel}`));
+  for (const k of Object.keys(EIGENE_SCHREIBWEISEN)) delete EIGENE_SCHREIBWEISEN[k];
+  for (const f of parCode.values()) EIGENE_SCHREIBWEISEN[gross(f.kuerzel)] = f.code;
+  return FUNKTIONS_KATALOG.length;
+}
+
+/** Ce que l'écran des Stammdaten montre et modifie. */
+export const eigeneFunktionen = () =>
+  FUNKTIONS_KATALOG.filter((f) => !EINGEBAUTE_CODES.includes(f.code)).map((f) => ({ ...f }));
 
 // ------------------------------------------------------------
 //  LA SECONDE FAMILLE : les catégories SANS code
@@ -117,7 +190,9 @@ export const funktionsName = (code) => {
   return f ? f.name : "";
 };
 
-/** La liste telle que les menus déroulants la présentent. */
+/** La liste telle que les menus déroulants la présentent. Son CONTENU suit le
+ *  catalogue (`setEigeneFunktionen` la réécrit sur place) ; son identité, elle,
+ *  ne bouge jamais — quinze écrans la tiennent depuis leur premier rendu. */
 export const FUNKTIONEN = FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`);
 
 // ------------------------------------------------------------
@@ -128,6 +203,9 @@ export const FUNKTIONEN = FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`)
 //  quelle fonction elle portait.
 const ALTE_SCHREIBWEISEN = {
   "SIPO": "100", "SI": "100", "SICHERUNGSPOSTEN": "100",
+  // 16.09.2026, Wilfrid : « ASP c'est SIPO ». 81 lignes de la Dispo 2026
+  // portent cette écriture ; sans cette ligne elles perdraient leur fonction.
+  "ASP": "100",
   "SA": "150", "SAKRA": "150",
   "SA W": "175", "SAW": "175",
   "ARB": "200", "ARBEITER": "200",
@@ -158,9 +236,13 @@ export function funktionsCode(fn) {
   if (m && FUNKTIONS_KATALOG.some((f) => f.code === m[1])) return m[1];
   // Sinon on lit le libellé, ancien ou nouveau.
   if (ALTE_SCHREIBWEISEN[s]) return ALTE_SCHREIBWEISEN[s];
+  // 14.09.2026 : le sigle d'une fonction réglée dans la maison se relit comme
+  // un ancien libellé — sans quoi « FLAPO » écrit seul dans un plan importé
+  // serait effacé alors même que la maison vient de créer la fonction.
+  if (EIGENE_SCHREIBWEISEN[s]) return EIGENE_SCHREIBWEISEN[s];
   // Dernier recours : le texte APRÈS un éventuel code inconnu.
   const ohneZahl = s.replace(/^\d+\s*/, "");
-  return ALTE_SCHREIBWEISEN[ohneZahl] || null;
+  return ALTE_SCHREIBWEISEN[ohneZahl] || EIGENE_SCHREIBWEISEN[ohneZahl] || null;
 }
 
 /** L'écriture officielle d'une fonction quelconque. Une chaîne sans code est

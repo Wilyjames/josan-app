@@ -2,7 +2,7 @@ import { clean, gleicherName, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
-import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie } from "./funktionen.js";
+import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen } from "./funktionen.js";
 import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
 // BEFUND LNS-005 : le numéro de la Lohnart VMA vit dans la table des Lohnarten
 // de la maison (lib/lohnarten.js), jamais dans la porte qui l'écrit — n°292.
@@ -634,7 +634,17 @@ const normFnSchluessel=(obj)=>{const out={};for(const[k,v]of Object.entries(obj|
 const normMaFunktionen=(m)=>Array.isArray(m&&m.funktionen)
   ?{...m,funktionen:[...new Set(m.funktionen.map(normFunktion).filter(Boolean))]}:m;
 export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
+  // 14.09.2026 — LE CATALOGUE DES FONCTIONS ENTRE ICI, ET NULLE PART AILLEURS.
+  // Même geste que la règle de pause juste au-dessus : le réglage de la maison
+  // est posé AVANT `normMaFunktionen` et `normFnSchluessel` ci-dessous, sinon
+  // `normFunktion` effacerait la fonction que la maison vient de créer.
+  const eigene=((sd&&sd.funktionen)||[]);setEigeneFunktionen(eigene);
   return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
+  // On garde une ligne DÈS qu'elle porte quelque chose : celui qui tape le
+  // code avant le sigle ne doit pas voir sa ligne disparaître au rechargement.
+  // Seul `setEigeneFunktionen` est strict — une ligne incomplète n'agit pas.
+  funktionen:eigene.map(f=>({code:String(f&&f.code||""),kuerzel:String(f&&f.kuerzel||""),name:String(f&&f.name||"")}))
+    .filter(f=>f.code||f.kuerzel),
   kunden:(sd&&sd.kunden)||[],mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
   psa:normFnSchluessel(sd&&sd.psa),
   loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),

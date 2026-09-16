@@ -1,6 +1,18 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Funktion angelegt": "Fonction créée",
+    "Funktion entfernt": "Fonction retirée",
+  // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
+    "Code ist schon vergeben": "Ce code est déjà attribué",
+    "FUNKTIONEN — EIGENE ERGÄNZEN": "FONCTIONS — AJOUTER LES VÔTRES",
+    "Funktion entfernen": "Retirer la fonction",
+    "Funktion hinzufügen": "Ajouter une fonction",
+    "Kürzel": "Sigle",
+    "Nachweis (fest)": "Nachweis (fixe)",
+    "unvollständig — wirkt noch nicht": "incomplet — sans effet pour l'instant",
+    "Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.": "Les treize fonctions du Nachweis sont fixes. Si le plan a besoin d'une fonction supplémentaire, elle se crée ici, avec son propre code à trois chiffres, car sans code aucune fonction ne remonte au salaire. Attention : chaque fonction supplémentaire reçoit sa propre colonne dans le Nachweis de paie.",
+    "Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.": "Un code a trois chiffres et ne doit correspondre à aucun des treize codes du Nachweis. Une ligne n'agit que lorsque le code et le sigle sont renseignés ; ensuite, le sigle est aussi reconnu dans les plans importés.",
   // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
   // d'ou vient le chiffre et ce que le depot ne couvre pas.
     "Lohnkosten aus der hinterlegten Summe je Baustelle": "Coûts de personnel d'après la somme déposée par chantier",
@@ -7203,6 +7215,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
   },
   "en": {
+    "Funktion angelegt": "Function created",
+    "Funktion entfernt": "Function removed",
+  // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
+    "Code ist schon vergeben": "This code is already taken",
+    "FUNKTIONEN — EIGENE ERGÄNZEN": "FUNCTIONS — ADD YOUR OWN",
+    "Funktion entfernen": "Remove function",
+    "Funktion hinzufügen": "Add function",
+    "Kürzel": "Abbreviation",
+    "Nachweis (fest)": "Nachweis (fixed)",
+    "unvollständig — wirkt noch nicht": "incomplete — not in effect yet",
+    "Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.": "The thirteen functions of the Nachweis are fixed. If the plan needs a further function, it is created here, with its own three-digit code, because no function without a code reaches payroll. Note: every additional function gets its own column in the payroll Nachweis.",
+    "Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.": "A code has three digits and must not match any of the thirteen Nachweis codes. A row only takes effect once code and abbreviation are set; after that, the abbreviation is also recognised in imported plans.",
   // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
   // d'ou vient le chiffre et ce que le depot ne couvre pas.
     "Lohnkosten aus der hinterlegten Summe je Baustelle": "Labour costs from the stored total per site",
@@ -14400,6 +14424,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
   },
   "tr": {
+    "Funktion angelegt": "Görev oluşturuldu",
+    "Funktion entfernt": "Görev kaldırıldı",
+  // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
+    "Code ist schon vergeben": "Bu kod zaten kullanılıyor",
+    "FUNKTIONEN — EIGENE ERGÄNZEN": "GÖREVLER — KENDİ GÖREVLERİNİZİ EKLEYİN",
+    "Funktion entfernen": "Görevi kaldır",
+    "Funktion hinzufügen": "Görev ekle",
+    "Kürzel": "Kısaltma",
+    "Nachweis (fest)": "Nachweis (sabit)",
+    "unvollständig — wirkt noch nicht": "eksik — henüz etkin değil",
+    "Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.": "Nachweis'in on üç görevi sabittir. Plan başka bir görev gerektiriyorsa burada, kendi üç haneli koduyla oluşturulur; kodsuz hiçbir görev maaşa yansımaz. Dikkat: eklenen her görev, maaş Nachweis'inde kendi sütununu alır.",
+    "Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.": "Bir kod üç hanelidir ve on üç Nachweis kodundan hiçbiriyle aynı olamaz. Bir satır ancak kod ve kısaltma girildiğinde etkin olur; sonrasında kısaltma içe aktarılan planlarda da tanınır.",
   // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
   // d'ou vient le chiffre et ce que le depot ne couvre pas.
     "Lohnkosten aus der hinterlegten Summe je Baustelle": "Şantiye başına kaydedilen toplamdan işçilik maliyetleri",
@@ -21597,6 +21633,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
   },
   "pl": {
+    "Funktion angelegt": "Funkcja utworzona",
+    "Funktion entfernt": "Funkcja usunięta",
+  // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
+    "Code ist schon vergeben": "Ten kod jest już zajęty",
+    "FUNKTIONEN — EIGENE ERGÄNZEN": "FUNKCJE — DODAJ WŁASNE",
+    "Funktion entfernen": "Usuń funkcję",
+    "Funktion hinzufügen": "Dodaj funkcję",
+    "Kürzel": "Skrót",
+    "Nachweis (fest)": "Nachweis (stały)",
+    "unvollständig — wirkt noch nicht": "niekompletne — jeszcze nie działa",
+    "Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.": "Trzynaście funkcji Nachweis jest stałych. Jeśli plan wymaga kolejnej funkcji, tworzy się ją tutaj, z własnym trzycyfrowym kodem, bo bez kodu żadna funkcja nie trafia do płac. Uwaga: każda dodatkowa funkcja otrzymuje własną kolumnę w Nachweis płacowym.",
+    "Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.": "Kod ma trzy cyfry i nie może pokrywać się z żadnym z trzynastu kodów Nachweis. Wiersz działa dopiero, gdy kod i skrót są wpisane; potem skrót jest rozpoznawany także w importowanych planach.",
   // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
   // d'ou vient le chiffre et ce que le depot ne couvre pas.
     "Lohnkosten aus der hinterlegten Summe je Baustelle": "Koszty wynagrodzeń z zapisanej sumy na budowę",
@@ -28795,6 +28843,18 @@ export default {
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
   },
   "ro": {
+    "Funktion angelegt": "Funcție creată",
+    "Funktion entfernt": "Funcție eliminată",
+  // 14.09.2026 — le catalogue des fonctions se regle dans les Stammdaten.
+    "Code ist schon vergeben": "Acest cod este deja folosit",
+    "FUNKTIONEN — EIGENE ERGÄNZEN": "FUNCȚII — ADAUGĂ PROPRIILE",
+    "Funktion entfernen": "Elimină funcția",
+    "Funktion hinzufügen": "Adaugă funcție",
+    "Kürzel": "Abreviere",
+    "Nachweis (fest)": "Nachweis (fix)",
+    "unvollständig — wirkt noch nicht": "incomplet — încă fără efect",
+    "Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.": "Cele treisprezece funcții din Nachweis sunt fixe. Dacă planul are nevoie de o funcție suplimentară, ea se creează aici, cu propriul cod din trei cifre, pentru că fără cod nicio funcție nu ajunge în salariu. Atenție: fiecare funcție suplimentară primește propria coloană în Nachweis-ul de salarizare.",
+    "Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.": "Un cod are trei cifre și nu poate coincide cu niciunul dintre cele treisprezece coduri Nachweis. Un rând are efect doar după ce codul și abrevierea sunt completate; apoi abrevierea este recunoscută și în planurile importate.",
   // 13.09.2026 — le cout du travail transporte par chantier : l'ecran dit
   // d'ou vient le chiffre et ce que le depot ne couvre pas.
     "Lohnkosten aus der hinterlegten Summe je Baustelle": "Costuri de personal din suma depusă pe șantier",

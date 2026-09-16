@@ -134,7 +134,7 @@ import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -13011,6 +13011,55 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);pauseJournal("pausenregel_stufe_hinzugefuegt",{stufe:String(cur.length+1)},"—","0h → 0min");const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
         <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[]);pauseJournal("pausenregel_standard",{},cur.map(p=>`${p.h}h→${p.min}`).join(" · ")||"—","5h→30 · 9h→45 · 10h→60");const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
       <div className="hint" style={{marginTop:6}}>{tt("Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort.")}</div></Sec>
+    {/* ============================================================
+        14.09.2026 — LE CATALOGUE DES FONCTIONS SE RÈGLE ICI.
+
+        Ordre de Wilfrid : « tu dois permettre qu on einstellen les fonction
+        dans l app ». Le motif est venu du plan réel : la Dispo de KW 37 et
+        KW 38 porte « FLAPO », absent du catalogue, et une fonction sans code
+        est effacée (Wortlaut 04.08). Trois Schichten auraient disparu.
+
+        Les treize lignes officielles du Nachweis restent au code et ne se
+        touchent pas d'ici. Ce qui s'ajoute exige SON CODE à trois chiffres,
+        comme les autres, et l'écran dit tout de suite ce que cela coûte :
+        une colonne de plus au Nachweis du Lohn.
+        ============================================================ */}
+    {darfRegelnAendern&&<Sec n="🧩" t="FUNKTIONEN — EIGENE ERGÄNZEN"
+      sub="Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.">
+      <div className="table-scroll"><table className="tbl">
+        <thead><tr><th>{tt("Code")}</th><th>{tt("Kürzel")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Herkunft")}</th><th/></tr></thead>
+        <tbody>
+          {FUNKTIONS_KATALOG.filter(f=>EINGEBAUTE_CODES.includes(f.code)).map(f=>(
+            <tr key={f.code}><td><b>{f.code}</b></td><td>{f.kuerzel}</td><td>{f.name}</td>
+              <td><span className="fns">{tt("Nachweis (fest)")}</span></td><td/></tr>))}
+          {((sd.funktionen)||[]).map((f,i,arr)=>{
+            const gueltig=!!eigeneFunktionPruefen(f);
+            const kollision=EINGEBAUTE_CODES.includes(String(f.code||"").trim());
+            const schreib=(nf)=>{const nr=arr.map((x,j)=>j===i?nf:x);
+              setStammdaten({...sd,funktionen:nr});setEigeneFunktionen(nr);
+              // La trace part UNE fois : quand la ligne devient effective, pas à
+              // chaque lettre tapée. Une ligne qui redevient incomplète ne trace
+              // rien — elle n'agit plus, et son retrait a sa propre ligne.
+              const vorher=eigeneFunktionPruefen(f),nachher=eigeneFunktionPruefen(nf);
+              if(!vorher&&nachher)logEreignis({domaene:"stammdaten",aktion:"funktion_angelegt",
+                ref:nachher.code,vorher:"—",nachher:`${nachher.code} ${nachher.kuerzel}`}).catch(()=>{});};
+            return(<tr key={"eigen"+i}>
+              <td><input className="inp cell w-menge" value={f.code||""} placeholder="450"
+                onChange={e=>schreib({...f,code:e.target.value.replace(/\D/g,"").slice(0,3)})}/></td>
+              <td><input className="inp cell w-kurz" value={f.kuerzel||""} placeholder="FLAPO"
+                onChange={e=>schreib({...f,kuerzel:e.target.value})}/></td>
+              <td><input className="inp cell" value={f.name||""} placeholder={tt("Bezeichnung")}
+                onChange={e=>schreib({...f,name:e.target.value})}/></td>
+              <td><span className="fns">{kollision?tt("Code ist schon vergeben"):gueltig?tt("aktiv"):tt("unvollständig — wirkt noch nicht")}</span></td>
+              <td><button className="edp-del" title={tt("Funktion entfernen")} onClick={()=>{
+                const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,funktionen:nr});setEigeneFunktionen(nr);
+                logEreignis({domaene:"stammdaten",aktion:"funktion_entfernt",ref:String(f.code||""),
+                  vorher:`${f.code||""} ${f.kuerzel||""}`,nachher:"—"}).catch(()=>{});}}>{tt("×")}</button></td></tr>);})}
+        </tbody></table></div>
+      <div className="rowbtns" style={{marginTop:8}}>
+        <button className="btn-ghost" onClick={()=>{const nr=[...((sd.funktionen)||[]),{code:"",kuerzel:"",name:""}];
+          setStammdaten({...sd,funktionen:nr});}}>＋ {tt("Funktion hinzufügen")}</button></div>
+      <div className="hint" style={{marginTop:6}}>{tt("Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.")}</div></Sec>}
     {/* Décision 24.07 (Wortlaut) : « on doit pouvoir einstellen la regle par
         rapport au document .. dans les reglages ». Le régime strict bloque
         d'un coup tout dossier incomplet — c'est pourquoi il se choisit
