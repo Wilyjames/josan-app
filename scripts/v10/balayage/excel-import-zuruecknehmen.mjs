@@ -1,12 +1,11 @@
 // ============================================================
-//  V10 · BALAYAGE — REPRENDRE UN IMPORT EXCEL DE DEUX SEMAINES
-//  EN PRODUCTION (16.09.2026).
+//  V10 · BALAYAGE — SUPPRIMER LES DEUX SEMAINES IMPORTÉES PAR EXCEL
+//  EN PRODUCTION LE 16.09.2026.
 //
 //  Le 16.09 à 22 h 26 (20:26:04 UTC), Wilfrid a importé dans la production
 //  le classeur « Josan-Baukasten-KW37-KW38.xlsx » : deux feuilles, KW37
-//  (07.09-13.09.26) et KW38 (14.09-20.09.26). Il demande de retirer ces
-//  informations, d'effacer les deux semaines, et de corriger tout ce qui a
-//  été cassé.
+//  (07.09-13.09.26) et KW38 (14.09-20.09.26). Son ordre, répété le 17.09 :
+//  « supprimer les deux semaines à la production ».
 //
 //  CE QUE L'IMPORT A ÉCRIT (src/legacy/App.jsx `loadFile`, LU en base) :
 //    · plan:week:07.09-13.09.26  REMPLACÉE  (39 Kasten, 113 lignes, 174 cellules)
@@ -21,33 +20,32 @@
 //  Stammdaten : les 77 Mitarbeiter sont intacts (aucun doublon de nom, aucun
 //  identifiant nouveau — mesuré avant d'écrire cet outil).
 //
-//  CE QUI A ÉTÉ CASSÉ, ET CE QUI REVIENT :
-//    · 07.09-13.09.26 portait, AVANT ce soir, les 24 Kasten (88 lignes) du
-//      classeur du 14.09 — tmp/artifact_work/output/JOSAN_Einsatzplanung_
-//      DB_Import.xlsx, bâti depuis le vrai « Einsatzplanung Dispo 2026 » de
-//      Wilfrid pour le dossier DB. C'est de l'histoire réelle. Elle REVIENT :
-//      l'outil relit la feuille avec le parseur de l'app (src/lib/excel.js
-//      parseWorkbook, puis packWeek(unpackWeek(packWeek)) comme loadFile et
-//      writeWeek) et repose la semaine telle qu'elle était.
-//    · LE TÉMOIN : la feuille 31.08-06.09.26 du même classeur est en base
-//      depuis le 14.09 et personne n'y a touché. L'outil la relit de la même
-//      façon et EXIGE l'égalité au caractère près avec la base — sinon le
-//      parseur ne rend plus ce qu'il rendait le 14.09, et l'outil REFUSE.
-//    · 14.09-20.09.26 n'avait rien avant ce soir (aucune ligne du Verlauf,
-//      aucun rattachement, aucune écriture depuis le 14.09 hors persistAll) :
-//      elle redevient VIDE — `{tag, monday, blocks: []}`, la forme exacte des
-//      seize autres semaines vides. Son tag RESTE dans plan:index, comme
-//      après « Gesamte Einsatzplanung entfernen » (App.jsx `clearWeeks`).
-//    · l'entrée du classeur sort de app:stammdaten.imports.
+//  CE QUE L'OUTIL FAIT (le défaut, l'ordre de Wilfrid) :
+//    · les deux semaines redeviennent VIDES — `{tag, monday, blocks: []}`,
+//      la forme exacte des seize autres semaines vides de l'index. Les tags
+//      RESTENT dans plan:index, comme après « Gesamte Einsatzplanung
+//      entfernen » (App.jsx `clearWeeks` écrit lui aussi blocks:[]) ;
+//    · l'entrée du classeur sort de app:stammdaten.imports ;
 //    · les rattachements d'une semaine VIDÉE partent avec elle, comme la
 //      cascade de la maison le ferait avec ses Kasten (src/lib/
 //      baustelleCascade.js l.820-829) : state:erinner / state:wa (clés
 //      « <tag>_… ») et state:warueck (par `tag` SEULEMENT — jamais par nom de
-//      Baustelle, « Lohr Am Main » vit aussi dans 31.08). Le 16.09 il n'y en
-//      a aucun pour 14.09 ; ceux de 07.09 (cinq retours WhatsApp d'essai et
-//      deux rappels du 14.09) RESTENT : la semaine qu'ils visent revient.
+//      Baustelle, « Lohr Am Main » vit aussi dans 31.08-06.09.26). Le 16.09 :
+//      cinq retours WhatsApp d'essai et un rappel du 14.09, tous sur 07.09.
 //  Il ne touche NI state:eventlog (la chronique reste, l'acte y est AJOUTÉ),
-//  NI state:material, NI la semaine 31.08-06.09.26 (relue, jamais écrite).
+//  NI state:material, NI la semaine 31.08-06.09.26.
+//
+//  CE QUE 07.09 PORTAIT AVANT L'IMPORT, ET L'OPTION QUI LE REND :
+//  24 Kasten (88 lignes) du classeur du 14.09 — tmp/artifact_work/output/
+//  JOSAN_Einsatzplanung_DB_Import.xlsx, bâti depuis le vrai « Einsatzplanung
+//  Dispo 2026 » pour le dossier DB. L'import l'a remplacé ; aucune photo
+//  n'existait. Sous `--wiederaufbau`, l'outil RECONSTRUIT 07.09 depuis cette
+//  feuille avec le parseur de l'app (parseWorkbook, puis
+//  packWeek(unpackWeek(packWeek)) comme loadFile et writeWeek), et n'y touche
+//  qu'après avoir relu de la même façon le TÉMOIN 31.08-06.09.26, en base
+//  depuis le 14.09 et jamais touché, ÉGAL au caractère près à la base — sinon
+//  le parseur ne rend plus ce qu'il rendait le 14.09, et l'outil REFUSE. Une
+//  semaine reconstruite garde ses rattachements.
 //
 //  LES GARDES :
 //    · deux temps : sans --anwenden, rien n'est écrit ;
@@ -66,6 +64,7 @@
 //    node scripts/v10/balayage/excel-import-zuruecknehmen.mjs                       (lecture, prod)
 //    node scripts/v10/balayage/excel-import-zuruecknehmen.mjs --welt=staging          (lecture, staging)
 //    node scripts/v10/balayage/excel-import-zuruecknehmen.mjs --welt=prod --anwenden
+//    node scripts/v10/balayage/excel-import-zuruecknehmen.mjs --welt=prod --anwenden --wiederaufbau
 //    node scripts/v10/balayage/excel-import-zuruecknehmen.mjs --welt=prod --wiederherstellen=<ts>
 //
 //  Même chemin d'accès que produktion-putzen.mjs : jeton sbp_ du coffre
@@ -88,15 +87,14 @@ const repo = join(ici, "..", "..", "..");
 // ------------------------------------------------------------
 export const IMPORT_NAME = "Josan-Baukasten-KW37-KW38.xlsx";
 export const IMPORT_TS = "2026-09-16T20:26:04.389Z";
+/** Les deux semaines de l'import — vidées par défaut. */
+export const TAGS = ["07.09-13.09.26", "14.09-20.09.26"];
+/** Sous --wiederaufbau : la semaine qui revient depuis le classeur du 14.09. */
+export const WIEDERAUFBAU_OPTION = ["07.09-13.09.26"];
 /** Le classeur du 14.09, resté dans le dépôt : d'où 07.09 revient et où le témoin se relit. */
 export const QUELLE_DATEI = join(repo, "tmp", "artifact_work", "output", "JOSAN_Einsatzplanung_DB_Import.xlsx");
-/** Les semaines qui REVIENNENT depuis le classeur du 14.09. */
-export const WIEDERAUFBAU = ["07.09-13.09.26"];
-/** Les semaines qui redeviennent VIDES. */
-export const LEEREN = ["14.09-20.09.26"];
 /** Le témoin : même classeur, même parseur, en base depuis le 14.09, jamais touché. */
 export const ZEUGE = "31.08-06.09.26";
-export const TAGS = [...WIEDERAUFBAU, ...LEEREN];
 
 const APP_STATE = "public.app_state";
 export const PLAN_INDEX = "plan:index";
@@ -143,27 +141,35 @@ export function wochenSignatur(rohwert) {
 }
 
 /** Le plan du retrait, à partir de ce qui a été LU.
- *  `index`       : le tableau de plan:index ;
- *  `wochen`      : objet tag → valeur brute de plan:week:<tag> (undefined = absente) ;
- *  `stammdaten`  : app:stammdaten déjà parsé ;
- *  `sidecars`    : objet clé → valeur parsée (null = clé absente) pour SIDECAR_MAP_KEYS ;
- *  `warueck`     : state:warueck parsé (null = absente) ;
- *  `ausDatei`    : objet tag → semaine PACKÉE (objet JS) relue du classeur du 14.09,
- *                  pour les tags de `wiederaufbau` ET pour le témoin `zeuge`.
+ *  `index`        : le tableau de plan:index ;
+ *  `wochen`       : objet tag → valeur brute de plan:week:<tag> (undefined = absente) ;
+ *  `stammdaten`   : app:stammdaten déjà parsé ;
+ *  `sidecars`     : objet clé → valeur parsée (null = clé absente) pour SIDECAR_MAP_KEYS ;
+ *  `warueck`      : state:warueck parsé (null = absente) ;
+ *  `leeren`       : les tags à VIDER (défaut : les deux semaines de l'import) ;
+ *  `wiederaufbau` : les tags à RECONSTRUIRE depuis `ausDatei` (défaut : aucun) ;
+ *  `ausDatei`     : objet tag → semaine PACKÉE (objet JS) relue du classeur du 14.09,
+ *                   pour les tags de `wiederaufbau` ET pour le témoin `zeuge`.
  *  Rend { verweigert: [motifs], schreiben: { clé → nouvelle valeur JS }, bericht }.
  *  Un seul refus et `schreiben` est VIDE : on ne répare pas la moitié. */
 export function rueckbauPlan({ index, wochen = {}, stammdaten, sidecars = {}, warueck = null, ausDatei = {},
-  wiederaufbau = WIEDERAUFBAU, leeren = LEEREN, zeuge = ZEUGE,
+  leeren = TAGS, wiederaufbau = [], zeuge = ZEUGE,
   importName = IMPORT_NAME, importTs = IMPORT_TS } = {}) {
   const verweigert = [];
   const schreiben = {};
   const tags = [...wiederaufbau, ...leeren];
-  const bericht = { wochen: [], imports: null, sidecars: {}, warueck: 0, zeuge: null };
+  // 17.09.2026 : le premier passage (23 h 47 la veille, lancé par Wilfrid) a
+  // reconstruit 07.09 et vidé 14.09 ; son ordre du matin — « supprime
+  // définitivement ces deux semaines » — demande un SECOND passage. Ce qui est
+  // déjà fait n'est donc plus un refus mais une NOTE (`hinweise`) ; l'outil ne
+  // refuse que s'il ne reste RIEN à écrire.
+  const bericht = { wochen: [], imports: null, sidecars: {}, warueck: 0, zeuge: null, hinweise: [] };
 
   if (!Array.isArray(index)) verweigert.push(`${PLAN_INDEX} n'est pas une liste de tags`);
 
-  // ⓪ le témoin : le parseur rend-il encore, au caractère près, ce qu'il a rendu le 14.09 ?
-  if (zeuge) {
+  // ⓪ le témoin — seulement quand on reconstruit : le parseur rend-il encore,
+  //    au caractère près, ce qu'il a rendu le 14.09 ?
+  if (zeuge && wiederaufbau.length) {
     const inBasis = wochen[zeuge];
     const relu = ausDatei[zeuge];
     if (inBasis === undefined || inBasis === null) verweigert.push(`témoin plan:week:${zeuge} absent de la base`);
@@ -183,7 +189,7 @@ export function rueckbauPlan({ index, wochen = {}, stammdaten, sidecars = {}, wa
     const s = wochenSignatur(roh);
     if (!s.lesbar) { verweigert.push(`plan:week:${tag} n'est pas une semaine packWeek lisible`); continue; }
     if (s.tag !== tag) verweigert.push(`plan:week:${tag} porte le tag « ${s.tag} » au lieu de « ${tag} »`);
-    if (!s.kaesten) verweigert.push(`plan:week:${tag} est déjà vide — rien à retirer (l'import a-t-il déjà été repris ?)`);
+    if (!s.kaesten && !wiederaufbau.includes(tag)) { bericht.hinweise.push(`plan:week:${tag} est déjà vide — rien à y retirer`); continue; }
     if (s.mitId) verweigert.push(`plan:week:${tag} : ${s.mitId} cellule(s) portent un identifiant Mitarbeiter — quelqu'un a travaillé dans l'app depuis l'import ; cet outil ne retire QUE des semaines venues d'Excel`);
     const eintrag = { tag, ...s, geste: wiederaufbau.includes(tag) ? "wiederaufbau" : "leeren", neu: null };
     if (wiederaufbau.includes(tag)) {
@@ -205,7 +211,8 @@ export function rueckbauPlan({ index, wochen = {}, stammdaten, sidecars = {}, wa
   else {
     const imports = Array.isArray(stammdaten.imports) ? stammdaten.imports : [];
     const treffer = imports.filter((x) => x && x.name === importName && x.ts === importTs);
-    if (treffer.length !== 1) verweigert.push(`${STAMMDATEN_KEY}.imports ne porte pas exactement une entrée « ${importName} » du ${importTs} (trouvé : ${treffer.length})`);
+    if (treffer.length === 0) bericht.hinweise.push(`${STAMMDATEN_KEY}.imports ne porte plus « ${importName} » — déjà retirée`);
+    else if (treffer.length > 1) verweigert.push(`${STAMMDATEN_KEY}.imports porte ${treffer.length} entrées « ${importName} » du ${importTs} — une seule attendue`);
     else {
       bericht.imports = treffer[0];
       schreiben[STAMMDATEN_KEY] = { ...stammdaten, imports: imports.filter((x) => x !== treffer[0]) };
@@ -233,6 +240,8 @@ export function rueckbauPlan({ index, wochen = {}, stammdaten, sidecars = {}, wa
     }
   }
 
+  if (!verweigert.length && !Object.keys(schreiben).length)
+    verweigert.push("rien à écrire : les deux semaines sont déjà vides et l'entrée d'import déjà retirée");
   return { verweigert, schreiben: verweigert.length ? {} : schreiben, bericht };
 }
 
@@ -276,6 +285,7 @@ export function eventlogAnhaengen(log, eintrag, max = EVENTLOG_MAX) {
 export function drapeauLesen(argv) {
   const a = argv.slice(2);
   const anwenden = a.includes("--anwenden");
+  const wiederaufbau = a.includes("--wiederaufbau");
   const weltArg = a.find((x) => x.startsWith("--welt="));
   const welt = weltArg ? weltArg.slice("--welt=".length) : null;
   const wArg = a.find((x) => x.startsWith("--wiederherstellen="));
@@ -283,7 +293,7 @@ export function drapeauLesen(argv) {
   if (welt != null && !["prod", "staging"].includes(welt)) throw new Error(`--welt= accepte « prod » ou « staging » (lu : « ${welt} »)`);
   if ((anwenden || wiederherstellen) && !welt) throw new Error("--anwenden et --wiederherstellen exigent --welt=prod ou --welt=staging — aucun monde par défaut");
   if (anwenden && wiederherstellen) throw new Error("--anwenden et --wiederherstellen ne se cumulent pas");
-  return { anwenden, welt: welt || "prod", wiederherstellen };
+  return { anwenden, welt: welt || "prod", wiederherstellen, wiederaufbau };
 }
 
 // ------------------------------------------------------------
@@ -377,11 +387,11 @@ async function ausDateiLesen(datei, tags) {
 // ------------------------------------------------------------
 //  LE COURS DE L'OUTIL
 // ------------------------------------------------------------
-async function lesen(jeton, ref) {
+async function lesen(jeton, ref, { wiederaufbau }) {
   const gelesen = {};
   const merken = (key, z) => { gelesen[key] = z; return z; };
   const idx = merken(PLAN_INDEX, await schluesselLesen(jeton, ref, PLAN_INDEX));
-  const alleTags = [...TAGS, ZEUGE];
+  const alleTags = wiederaufbau.length ? [...TAGS, ZEUGE] : TAGS;
   const liste = alleTags.map((t) => sqlText("plan:week:" + t)).join(", ");
   const zeilen = await sql(jeton, ref, `select key, value, version from ${APP_STATE} where key in (${liste})`);
   const wochen = {};
@@ -390,8 +400,12 @@ async function lesen(jeton, ref) {
   const sidecars = {};
   for (const k of SIDECAR_MAP_KEYS) { const z = merken(k, await schluesselLesen(jeton, ref, k)); sidecars[k] = z ? jsonOderNull(z.value) : null; }
   const wr = merken(WARUECK_KEY, await schluesselLesen(jeton, ref, WARUECK_KEY));
-  const { ausDatei, blaetter } = await ausDateiLesen(QUELLE_DATEI, [...WIEDERAUFBAU, ZEUGE]);
-  console.log(`classeur du 14.09 relu : feuilles ${blaetter.join(" · ")}`);
+  let ausDatei = {};
+  if (wiederaufbau.length) {
+    const r = await ausDateiLesen(QUELLE_DATEI, [...wiederaufbau, ZEUGE]);
+    ausDatei = r.ausDatei;
+    console.log(`classeur du 14.09 relu : feuilles ${r.blaetter.join(" · ")}`);
+  }
   return {
     gelesen,
     index: idx ? jsonOderNull(idx.value) : null,
@@ -415,6 +429,7 @@ function berichtDrucken(plan) {
   for (const [k, weg] of Object.entries(plan.bericht.sidecars))
     console.log(`  ${k}  →  ${weg.length ? weg.length + " clé(s) retirée(s) : " + weg.join(" · ") : "rien à retirer"}`);
   console.log(`  ${WARUECK_KEY}  →  ${plan.bericht.warueck} retour(s) WhatsApp retiré(s)`);
+  for (const h of plan.bericht.hinweise) console.log(`  NOTE : ${h}`);
   if (plan.verweigert.length) {
     console.log(NL + "REFUS — le monde n'est plus celui mesuré, RIEN ne sera écrit :");
     for (const v of plan.verweigert) console.log("  ✗ " + v);
@@ -441,9 +456,11 @@ async function anwendenLauf(jeton, ref, welt, gelesen, plan) {
     await schluesselSchreiben(jeton, ref, key, JSON.stringify(plan.schreiben[key]), g.version);
     console.log(`  ÉCRIT  ${key}  (version ${g.version} → ${g.version + 1})`);
   }
+  const rekonstruiert = plan.bericht.wochen.filter((w) => w.geste === "wiederaufbau").map((w) => w.tag);
   await spurLegen(jeton, ref, verlaufEintrag({
     aktion: "excel_import_zurueckgenommen", ref: IMPORT_NAME, jetzt,
-    grund: "Ordre de Wilfrid, 16.09.2026 : les deux semaines importées par Excel sont retirées, 07.09 revient du classeur du 14.09",
+    grund: "Ordre de Wilfrid, 16./17.09.2026 : les deux semaines importées par Excel sont supprimées"
+      + (rekonstruiert.length ? ` ; ${rekonstruiert.join(", ")} revient du classeur du 14.09` : ""),
     vorher: plan.bericht.wochen.reduce((n, w) => n + w.kaesten, 0),
     nachher: plan.bericht.wochen.reduce((n, w) => n + (w.neu ? w.neu.kaesten : 0), 0),
     details: { tags: TAGS, wochen: plan.bericht.wochen.map((w) => ({ tag: w.tag, geste: w.geste, vorher: { kaesten: w.kaesten, zeilen: w.zeilen }, nachher: w.neu ? { kaesten: w.neu.kaesten, zeilen: w.neu.zeilen } : { kaesten: 0, zeilen: 0 } })),
@@ -475,13 +492,15 @@ async function wiederherstellenLauf(jeton, ref, welt, stempel) {
 }
 
 const main = async () => {
-  const { anwenden, welt, wiederherstellen } = drapeauLesen(process.argv);
+  const { anwenden, welt, wiederherstellen, wiederaufbau } = drapeauLesen(process.argv);
   const jeton = jetonLesen();
   const ref = refLesen(welt);
-  console.log(`monde ${welt} · projet ${ref.slice(0, 4)}… · mode ${wiederherstellen ? "--WIEDERHERSTELLEN" : anwenden ? "--ANWENDEN (la base sera ÉCRITE)" : "lecture (aucune écriture)"}`);
+  const aufbauTags = wiederaufbau ? WIEDERAUFBAU_OPTION : [];
+  const leerTags = TAGS.filter((t) => !aufbauTags.includes(t));
+  console.log(`monde ${welt} · projet ${ref.slice(0, 4)}… · mode ${wiederherstellen ? "--WIEDERHERSTELLEN" : anwenden ? "--ANWENDEN (la base sera ÉCRITE)" : "lecture (aucune écriture)"} · geste : ${leerTags.join(" + ")} vidée(s)${aufbauTags.length ? ", " + aufbauTags.join(" + ") + " reconstruite(s) depuis le classeur du 14.09" : ""}`);
   if (wiederherstellen) { await wiederherstellenLauf(jeton, ref, welt, wiederherstellen); return 0; }
-  const gemessen = await lesen(jeton, ref);
-  const plan = rueckbauPlan(gemessen);
+  const gemessen = await lesen(jeton, ref, { wiederaufbau: aufbauTags });
+  const plan = rueckbauPlan({ ...gemessen, leeren: leerTags, wiederaufbau: aufbauTags });
   berichtDrucken(plan);
   if (plan.verweigert.length) return 1;
   if (!anwenden) { console.log(NL + "Lecture seule : RIEN n'a été écrit. Relancer avec --welt=" + welt + " --anwenden pour écrire."); return 0; }
