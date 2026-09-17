@@ -123,6 +123,25 @@ function gedientesBuild({ lesungen = 3, pauseMs = 1500 } = {}) {
   return gesehen[0];
 }
 
+/** Ce que le registre d un profil retient VRAIMENT, dernier verdict par ancre.
+ *  Le registre est append-only et s ecrit au fil du jeu : il est la seule
+ *  source honnete quand la sortie du lauf manque (profil coupe au cap). */
+function ausRegister(profil) {
+  const datei = join(REPO, "docs", "AUTOPILOT", "VT2609", "PROBE", `BEWEIS-BE-${profil}.jsonl`);
+  if (!existsSync(datei)) return { pass: 0, total: 0 };
+  const letzte = new Map();
+  for (const zeile of readFileSync(datei, "utf8").split("\n")) {
+    if (!zeile.trim()) continue;
+    let o = null;
+    try { o = JSON.parse(zeile); } catch { continue; }
+    const anker = (o && o.ref && o.ref.anker) || (o && o.be && o.be[0]) || (o && o.id);
+    if (anker) letzte.set(anker, o.statut);
+  }
+  let pass = 0;
+  for (const s of letzte.values()) if (s === "PASS") pass++;
+  return { pass, total: letzte.size };
+}
+
 const BUILD_DATEI = join(REPO, "docs", "AUTOPILOT", "VT2609", "BE-BUILD.txt");
 const erwartet = existsSync(BUILD_DATEI) ? readFileSync(BUILD_DATEI, "utf8").trim() : null;
 const gedient = gedientesBuild();
@@ -165,12 +184,35 @@ for (const profil of PROFILE) {
     console.log(`   session : ${ligne.trim() || "(sans reponse)"}`);
   }
 
-  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", profil, "--nur-offen"], 3600);
+  // 17.09.2026 — UN PROFIL COUPE NE S INSCRIT PLUS « 0/0 » EN SILENCE.
+  //  Le cap etait de 3600 s. `spawnSync` TUE le profil a l echeance, la ligne
+  //  de bilan « n/m PASS » n est jamais imprimee, la regexp ci-dessous ne
+  //  trouve rien, et le profil entrait au bilan comme 0 joue sur 0 : une
+  //  coupure se lisait exactement comme un profil vide. C est la forme que ce
+  //  depot s interdit (« ne pas rendre moitie d une verite »), et elle devient
+  //  probable depuis que les attentes d apres-ecriture valent 240 s : un gros
+  //  profil dont dix gestes echouent y passe quarante minutes de plus.
+  //  Deux corrections : le cap passe a trois heures, et la coupure SE DIT,
+  //  avec ce que le registre a reellement retenu — il s ecrit au fil du jeu,
+  //  donc les gestes joues avant la coupure sont comptes.
+  const CAP_S = 3 * 3600;
+  const t0 = Date.now();
+  const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-lauf.mjs"), "--profil", profil, "--nur-offen"], CAP_S);
+  const dauerMin = Math.round((Date.now() - t0) / 60000);
   const sortie = String(r.stdout || "");
   process.stdout.write(sortie.split("\n").map((l) => "   " + l).join("\n") + "\n");
   if (r.stderr && r.stderr.trim()) console.log("   [stderr] " + String(r.stderr).slice(0, 400).replace(/\n/g, "\n   "));
+  const abgeschnitten = !!(r.error && (r.error.code === "ETIMEDOUT" || /timed? ?out/i.test(String(r.error.message || "")))) || r.signal === "SIGTERM";
   const m = /(\d+)\/(\d+) PASS/.exec(sortie);
-  bilan.push({ profil, pass: m ? Number(m[1]) : 0, gespielt: m ? Number(m[2]) : 0, exit: r.status });
+  if (abgeschnitten || !m) {
+    const z = ausRegister(profil);
+    console.error(`   ${abgeschnitten ? `PROFIL COUPE au cap de ${Math.round(CAP_S / 60)} min` : "PAS DE LIGNE DE BILAN dans la sortie"} apres ${dauerMin} min`
+      + ` — compte pris dans le registre : ${z.pass}/${z.total} PASS sur les ancres deja ecrites`
+      + `${abgeschnitten ? ". Les ancres qui suivaient n ont PAS ete jouees : le prochain tour les reprendra (--nur-offen)." : "."}`);
+    bilan.push({ profil, pass: z.pass, gespielt: z.total, exit: r.status, abgeschnitten, dauerMin });
+  } else {
+    bilan.push({ profil, pass: Number(m[1]), gespielt: Number(m[2]), exit: r.status, abgeschnitten: false, dauerMin });
+  }
 
   // Un deploiement qui traverse un lauf le coupe : mieux vaut s arreter avec ce
   // qu on a mesure que rendre moitie d une verite et moitie d une autre.
@@ -184,6 +226,14 @@ LE BUILD A CHANGE PENDANT LE TOUR : ${gedient} devient ${jetzt}. On s'arrete ici
 }
 
 console.log("\n══ BILAN DU TOUR ══");
-for (const b of bilan) console.log(`   ${b.profil.padEnd(18)} ${String(b.pass).padStart(3)}/${String(b.gespielt).padStart(3)} PASS`);
+// Un profil coupe porte sa marque DANS le bilan : sans elle, « 12/40 » se lit
+// comme quarante fonctions jugees, alors que la moitie n a pas ete jouee.
+for (const b of bilan) {
+  console.log(`   ${b.profil.padEnd(18)} ${String(b.pass).padStart(3)}/${String(b.gespielt).padStart(3)} PASS`
+    + (b.dauerMin != null ? `   ${String(b.dauerMin).padStart(3)} min` : "")
+    + (b.abgeschnitten ? "   COUPE AU CAP — les ancres suivantes n ont pas ete jouees" : ""));
+}
+const coupes = bilan.filter((b) => b.abgeschnitten);
+if (coupes.length) console.error(`\n${coupes.length} profil(s) coupe(s) au cap : ${coupes.map((b) => b.profil).join(", ")}. Le tour n est PAS complet.`);
 const r = lauf([join(REPO, "scripts", "v10", "kampagne", "be-bilan.mjs")], 120);
 process.stdout.write(String(r.stdout || ""));
