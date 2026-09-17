@@ -197,6 +197,14 @@ const ZUSTAND = {
 // ------------------------------------------------------------
 const STANDARD_TAG = "2026-10-07";
 const tagVon = (g) => (g && g.tag) || STANDARD_TAG;
+/** Le meme jour, sept jours plus tard, en date locale « YYYY-MM-DD » (midi
+ *  pour qu aucun fuseau ne fasse basculer le jour). */
+const tagPlus7 = (t) => {
+  const d = new Date(`${t}T12:00:00`);
+  d.setDate(d.getDate() + 7);
+  const p = (x) => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
 const titelVon = (g) => `BE-EL2 Probekasten ${tagVon(g)}`;
 /** L horaire du Kasten du lot : `weekEinsaetze` (woche.js:385) ne fait un
  *  Einsatz d une cellule que si le jour porte un horaire, un client, une
@@ -510,7 +518,7 @@ const kopierKnopf = (page) => page.evaluate(() => {
 
 /** Joue la copie et rend TOUT ce que l ecran en dit. Ne rend aucun verdict :
  *  c est l ancre qui juge. */
-async function wocheKopieren(page, o) {
+async function wocheKopieren(page, o, g) {
   const schritte = {};
   const nav = await zumPlan(page, o);
   schritte.navigation = nav;
@@ -521,11 +529,41 @@ async function wocheKopieren(page, o) {
   schritte.wochen_vorher = ueb.liste;
   if (!ueb.anzahl) return { ok: false, schritte, grund: "le selecteur de semaine est vide : aucun plan a copier" };
 
+  // IDEMPOTENCE (17.09). La source est la semaine DU GESTE (05.10-11.10) et
+  // la cible la suivante (12.10-18.10). Avant : la derniere semaine a cartes
+  // servait de source, et « existe deja » renvoyait sur la derniere option du
+  // selecteur — chaque tour fabriquait donc une semaine de plus (12.10, puis
+  // 19.10…), que le monde perdait ensuite sans un mot. Desormais, si la cible
+  // existe deja avec des cartes, c est la copie d un tour precedent : on la
+  // RELIT, on ne copie rien, et on le dit (ausTourVorher).
+  const sollTage = wochenTage(tagVon(g));
+  const zielTage = wochenTage(tagPlus7(tagVon(g)));
   const mitKarten = ueb.liste.filter((w) => w.karten > 0);
-  const kandidaten = [];
-  if (mitKarten.length) kandidaten.push(mitKarten[mitKarten.length - 1]);
-  const letzte = ueb.liste[ueb.liste.length - 1];
-  if (!kandidaten.length || kandidaten[0].index !== letzte.index) kandidaten.push(letzte);
+  const gesteWoche = ueb.liste.find((w) => gleicheTage(w.tage, sollTage) && w.karten > 0) || null;
+  const kandidaten = gesteWoche ? [gesteWoche] : (mitKarten.length ? [mitKarten[mitKarten.length - 1]] : []);
+  if (!kandidaten.length) return { ok: false, schritte, grund: "aucune semaine a cartes dans le selecteur : rien a copier" };
+
+  const relireZiel = async (quelle, wie) => {
+    const wq = await wocheWaehlen(page, o, quelle.index);
+    const vorher = { index: quelle.index, tage: quelle.tage, kw: wq.kopf.kw, karten: await kartenZahl(page), spalten: [], posten: await offenePosten(page) };
+    for (let d = 0; d < 7; d++) vorher.spalten.push(await kartenLesen(page, d));
+    const ueb2 = await wochenUebersicht(page, o);
+    const ziel = (ueb2.liste || []).find((w) => gleicheTage(w.tage, zielTage)) || null;
+    if (!ziel) return { ok: false, schritte, grund: `la cible ${JSON.stringify(zielTage)} devait exister (${wie}) mais le selecteur ne l offre pas` };
+    const wz = await wocheWaehlen(page, o, ziel.index);
+    if (!gleicheTage(wz.kopf.tage, zielTage)) return { ok: false, schritte, grund: `la cible n° ${ziel.index} ne s affiche pas (lu ${JSON.stringify(wz.kopf.tage)} au lieu de ${JSON.stringify(zielTage)})` };
+    const zielSpalten = [];
+    for (let d = 0; d < 7; d++) zielSpalten.push(await kartenLesen(page, d));
+    return {
+      ok: true, schritte, ausTourVorher: true, wie,
+      quelle: vorher,
+      ziel: { index: ziel.index, tage: wz.kopf.tage, kw: wz.kopf.kw, karten: await kartenZahl(page), spalten: zielSpalten, posten: await offenePosten(page) },
+      toasts: [], alleTexte: "",
+      wochen_vorher: (ueb.liste || []).length, wochen_nachher: (ueb2.liste || []).length,
+    };
+  };
+  const zielVorhanden = ueb.liste.find((w) => gleicheTage(w.tage, zielTage) && w.karten > 0) || null;
+  if (zielVorhanden) return relireZiel(kandidaten[0], "copie d un tour precedent, deja dans le selecteur");
 
   let letzterGrund = "aucune tentative";
   for (const quelle of kandidaten) {
@@ -556,8 +594,10 @@ async function wocheKopieren(page, o) {
     schritte.versuch = { quelle: vorher.index, toasts, nachher_tage: nachher.tage, wochen: (nachher.wochen || []).length };
 
     if (schonDa && !kopiert) {
-      letzterGrund = `la semaine cible existe deja : « ${alleTexte.slice(0, 160)} »`;
-      continue;                                    // on tente la derniere option du selecteur
+      // La porte dit que la cible existe : c est la copie d un tour precedent
+      // que le selecteur n avait pas encore relue. On la relit ; on ne cherche
+      // plus une autre semaine a fabriquer.
+      return relireZiel(quelle, `la porte dit « ${alleTexte.slice(0, 120)} »`);
     }
     if (gleicheTage(nachher.tage, vorher.tage)) {
       letzterGrund = `apres le clic, le plan affiche encore la semaine source (${JSON.stringify(nachher.tage)}) : la copie n a pas bascule sur la cible. Toasts : « ${alleTexte.slice(0, 160) || "aucun"} »`;
@@ -1271,9 +1311,9 @@ export const GESTE = {
   //  roles.js:191). On le DIT dans `lu` au lieu de le taire, et le verdict
   //  ne s appuie que sur ce que CET ecran rend.
   // ----------------------------------------------------------
-  "einsatzleiter-plan-semaine-copier": async (page, o) => {
+  "einsatzleiter-plan-semaine-copier": async (page, o, g) => {
     await toastsHorchen(page);
-    const kop = await wocheKopieren(page, o);
+    const kop = await wocheKopieren(page, o, g);
     if (!kop.ok) {
       return { statut: "BLOCKED", lu: kop.schritte, grund: kop.grund };
     }
@@ -1304,6 +1344,8 @@ export const GESTE = {
       quelle: { tage: kop.quelle.tage, kw: kop.quelle.kw, karten: kop.quelle.karten, posten: offeneQuelle },
       ziel: { tage: kop.ziel.tage, kw: kop.ziel.kw, karten: kop.ziel.karten, posten: offeneZiel },
       poste_neu_offen: neuOffen,
+      aus_tour_vorher: !!kop.ausTourVorher,
+      wie: kop.wie || "copie jouee ce tour",
       wochen_im_waehler: kop.wochen_nachher,
       toasts: kop.toasts,
       abgewiesene_im_toast: abgewiesene.slice(0, 8),
