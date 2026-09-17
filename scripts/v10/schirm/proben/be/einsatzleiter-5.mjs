@@ -37,6 +37,14 @@
 //  4. ON MESURE L EFFET APRES UN AUTRE APPEL. Armer et lire dans le meme bloc
 //     synchrone mesure l etat d AVANT : chaque clic est suivi d une relecture
 //     separee, en boucle, jusqu a ce que l ecran ait fini d ecrire.
+//
+//  5. LE MOT DE L APP SE RAMASSE PENDANT L ATTENTE, JAMAIS APRES (second
+//     tour, 17.09). Un toast « ok » vit 2,6 s (TOAST_MS, App.jsx:2292) : le
+//     lire une fois l effet manque, 30 s plus tard, c est lire un ecran muet.
+//     Quand une ecriture ne se relit pas, ce mot-la est le seul qui separe
+//     « la porte a refuse » (le message de l erreur, `wrap` TodoEcke.jsx:510-
+//     513) de « la porte a ecrit et l ecran n a pas relu » (« ✓ … »). On le
+//     ramasse donc a chaque tour de la boucle qui attend l effet.
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -187,6 +195,47 @@ const heuteDerSeite = (page) => evaluateGeduldig(page, () => {
   const p = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 });
+
+/** Les toasts a l ecran, tels que l App les rend (App.jsx:1920 :
+ *  `<div class="toast <typ>" data-testid="toast" data-typ="ok|warn|err">`).
+ *  Le pictogramme « ✓ » de `wrap` n est pas traduit ; le TYPE non plus. */
+const toastsLesen = (page) => evaluateGeduldig(page, () =>
+  [...document.querySelectorAll('[data-testid="toasts"] .toast, .toasts .toast')].map((t) => ({
+    typ: t.getAttribute("data-typ") || [...t.classList].find((c) => c !== "toast") || null,
+    text: (t.innerText || "").replace(/\s+/g, " ").trim().slice(0, 160),
+  })).filter((t) => t.text));
+
+/** Le magasin `state:koordination`, LU par le client de l app elle-meme —
+ *  `window.storage.get` (supabase.js:171-183), une lecture, la MEME instance
+ *  que l ecran ; jamais un import('/src/…'), qui monterait une seconde app et
+ *  ecrirait dans le vrai KV. On y compte les taches qui portent le titre de la
+ *  sonde, et on releve si une ecriture de cette cle attend dans la file locale
+ *  (`ausstand:schreiben`, storage.js:528) — `sGet` sert cette file AVANT le
+ *  serveur (storage.js:279-280), l ecran devrait donc la relire.
+ *  `key_da` distingue « cle absente » (mode demo : la cle porte un prefixe,
+ *  echteKey storage.js:177) de « cle lue et tache absente » : sans lui, un
+ *  magasin qu on ne lit pas au bon endroit passerait pour un magasin vide. */
+const koordSpeicherLesen = (page, titel) => evaluateGeduldig(page, async ({ titel: tl, key }) => {
+  const out = { erreichbar: false, key, key_da: null, version: null, todos_gesamt: null, mit_titel: null, warteschlange: null };
+  try {
+    const q = JSON.parse(localStorage.getItem("ausstand:schreiben") || "{}")[key];
+    out.warteschlange = q ? { da: true, grund: q.grund || null } : { da: false };
+  } catch { out.warteschlange = null; }
+  try {
+    const st = window.storage;
+    if (!st || typeof st.get !== "function") return out;
+    const r = await st.get(key);
+    out.erreichbar = true;
+    out.key_da = !!(r && r.da);
+    if (!r || r.value == null) return out;
+    const S = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
+    out.version = r.version == null ? null : r.version;
+    const todos = Array.isArray(S && S.todos) ? S.todos : [];
+    out.todos_gesamt = todos.length;
+    out.mit_titel = todos.filter((t) => t && t.titel === tl).map((t) => ({ id: t.id, status: t.status, quelle: t.quelle }));
+    return out;
+  } catch (e) { out.fehler = String((e && e.message) || e).slice(0, 120); return out; }
+}, { titel, key: "state:koordination" });
 
 /** L ecran « Meine Aufgaben » — la seule vue que les quatorze profils ont tous
  *  (TodoEcke.jsx:19-22). Deux ancres de ce lot y vivent. */
@@ -850,14 +899,73 @@ export const GESTE = {
     }
 
     // ---- ⑤ La corbeille, gardee par sa question — et l ecran rendu propre.
+    //
+    //  SECOND TOUR (17.09) : ce pas rendait « la carte est toujours a l ecran :
+    //  la suppression n a pas pris » sans dire POURQUOI. Or le OUI etait vrai
+    //  — la boite ne part que par `antworten` (FrageHost.jsx:30-33) et le
+    //  bouton clique etait « OK, löschen », le `.btn-prim` de Bestaetigen.jsx:
+    //  143-151 — et la porte ne DEPLACE rien : `todoLoeschen` retire la tache
+    //  du magasin (koordination/repository.js:565), sans corbeille ni etat
+    //  « archiv » a relire. Apres un OUI vrai, trois chemins de l app peuvent
+    //  laisser la carte, et deux temoins de plus les separent :
+    //   · LE MOT DE L APP. `wrap` (TodoEcke.jsx:510-513) dit « ✓ Aufgabe
+    //     gelöscht » quand la porte a rendu, et le message de l erreur quand
+    //     elle a jete — et sur une erreur, `aktion` (todo/hooks.js:24-28)
+    //     n appelle PAS `refresh()`, la carte reste. Ramasse dans la boucle,
+    //     a 500 ms (lecon 5 en tete de fichier).
+    //   · LE MAGASIN, lu par le client de l app (`koordSpeicherLesen`). Tache
+    //     absente + carte presente = l ecran n a pas relu ; tache presente =
+    //     l ecriture n est jamais arrivee au serveur.
+    //  Le verdict garde sa nature : seule la carte PARTIE fait un PASS. Ce
+    //  qui change, c est que le FAIL nomme le chemin et sa ligne.
     const k3 = await karteKlick("🗑");
     if (!k3.ok) return { statut: "FAIL", lu: { schritte }, grund: `la carte « selbst » ne porte aucune corbeille : ${k3.grund}` };
     const frage = await frageJa(page);
     if (!frage.ok) return { statut: "FAIL", lu: { schritte, frage }, grund: `la corbeille n'a pas posé sa question, ou la question n'a pas abouti : ${frage.grund}` };
-    const weg = await bisWahr(async () => { const l = await lesen(); return l.karte ? null : l; }, 30, 1000);
-    await schreibungenAbwarten(page);
-    if (!weg) return { statut: "FAIL", lu: { schritte, frage, nachher: await lesen() }, grund: "30 s après le OUI de la boîte, la carte est toujours à l'écran : la suppression n'a pas pris" };
-    schritte.korb = { frage_titel: frage.boite && frage.boite.titel, bouton: frage.bouton, karte_weg: true };
+
+    const gesehen = new Map();
+    const toastsSammeln = async () => {
+      let jetzt = [];
+      try { jetzt = (await toastsLesen(page)) || []; } catch { jetzt = []; }
+      for (const t of jetzt) { const k = `${t.typ}|${t.text}`; if (!gesehen.has(k)) gesehen.set(k, t); }
+    };
+    const weg = await bisWahr(async () => { await toastsSammeln(); const l = await lesen(); return l.karte ? null : l; }, 30, 500);
+    const inFlight = await schreibungenAbwarten(page);
+    await toastsSammeln();
+    const toasts = [...gesehen.values()];
+
+    if (!weg) {
+      const speicher = await koordSpeicherLesen(page, TITEL);
+      const nachher = await lesen();
+      // Le chemin de l app, nomme par ce que les deux temoins disent.
+      const okWort = toasts.find((t) => t.typ === "ok" || t.text.startsWith("✓"));
+      const errWort = toasts.find((t) => t.typ === "err" || t.typ === "warn");
+      const sp = speicher || {};
+      const gelesen = !!sp.erreichbar && sp.key_da === true && Array.isArray(sp.mit_titel);
+      const nochDa = gelesen ? sp.mit_titel.length > 0 : null;
+      const vol = inFlight && !inFlight.ok ? ` ; ${inFlight.inFlight} écriture(s) encore en vol après ${inFlight.sekunden} s` : "";
+      const kopf = "30 s après le OUI de la boîte « Wirklich löschen? » (bouton « OK, löschen », le .btn-prim de Bestaetigen.jsx:143-151 — la boîte ne part que par `antworten`, FrageHost.jsx:30-33), la carte est toujours à l'écran";
+      let grund;
+      if (errWort) {
+        grund = `${kopf} et l'app a REFUSÉ en le disant : « ${errWort.text} » — sur une erreur, \`wrap\` (TodoEcke.jsx:510-513) n'appelle pas \`refresh()\` (todo/hooks.js:24-28) et la carte reste ; la phrase désigne la porte : « Aufgabe nicht gefunden » = koordination/repository.js:553, « Kollision » = storage.js:417 / 1220-1231, un refus du serveur = storage.js:495`
+          + (nochDa === false ? " — et pourtant le magasin ne porte plus la tâche" : "") + vol;
+      } else if (okWort && nochDa === false) {
+        grund = `${kopf} alors que l'app a dit « ${okWort.text} » et que le magasin \`state:koordination\` ne porte plus la tâche : l'écriture a eu lieu (koordination/repository.js:565) et l'ÉCRAN N'A PAS RELU — \`aktion\` (todo/hooks.js:24-28) invalide ["koordination"], la liste vient de \`useQuery(["koordination","uebersicht"])\` (hooks.js:16-19) puis de \`td.meine\` (TodoEcke.jsx:649-674)${vol}`;
+      } else if (okWort && nochDa === true) {
+        grund = `${kopf} alors que l'app a dit « ${okWort.text} » : \`sSet\` (storage.js:398-504) a rendu sans erreur, mais le magasin \`state:koordination\` porte ENCORE la tâche (${sp.mit_titel.length}, statut ${JSON.stringify(sp.mit_titel.map((t) => t.status))})`
+          + (sp.warteschlange && sp.warteschlange.da
+            ? ` — l'écriture attend dans la file locale \`ausstand:schreiben\` (grund « ${sp.warteschlange.grund} », storage.js:485), que \`sGet\` sert pourtant avant le serveur (storage.js:279-280)`
+            : " — sans entrée dans la file locale") + vol;
+      } else if (!okWort && nochDa === true) {
+        grund = `${kopf}, l'app n'a rien dit en 30 s (ni « ✓ … » ni erreur) et le magasin porte encore la tâche : le OUI a dénoué \`frage()\` (lib/frage.js:54-74) mais \`td.todoLoeschen\` n'a pas atteint \`sSet\` — la file sérielle de \`state:koordination\` (\`sSeriell\`, storage.js:1233-1241) retient une mutation précédente qui ne rend pas la main, ou \`wrap\` (TodoEcke.jsx:510-513) attend encore${vol}`;
+      } else if (!okWort && nochDa === false) {
+        grund = `${kopf}, l'app n'a rien dit et le magasin ne porte plus la tâche : l'écriture est passée (koordination/repository.js:565) sans que \`wrap\` (TodoEcke.jsx:510-513) rende la main ni que \`refresh()\` (todo/hooks.js:24-28) fasse relire l'écran${vol}`;
+      } else {
+        grund = `${kopf} ; l'app ${okWort ? `a dit « ${okWort.text} »` : "n'a rien dit en 30 s"} et le magasin \`state:koordination\` n'a pas pu être lu depuis la page (${sp.fehler || (sp.erreichbar ? "clé absente à cet endroit" : "window.storage absent")}) : la suppression n'a pas pris, et ce lancement ne peut pas dire si l'écriture a eu lieu${vol}`;
+      }
+      return { statut: "FAIL", lu: { schritte, frage, toasts, speicher, in_flight: inFlight, nachher }, grund };
+    }
+    schritte.korb = { frage_titel: frage.boite && frage.boite.titel, bouton: frage.bouton, karte_weg: true, toasts, in_flight: inFlight };
 
     // ---- LE VERDICT. La fiche porte QUATRE Etapes, et la marche de la tache
     //      assignee en est une. Le cycle « selbst » joue et relu ne suffit pas
