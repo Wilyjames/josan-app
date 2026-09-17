@@ -437,7 +437,7 @@ async function frageBestaetigen(page, { grund = null } = {}) {
     const k = b && b.querySelector(".m-actions button.btn-prim");
     if (!k) return { ok: false, grund: "le bouton de confirmation (.btn-prim) est absent de la boite" };
     if (k.disabled) return { ok: false, grund: `le bouton de confirmation reste ferme : « ${k.title || "sans motif donne"} »` };
-    k.scrollIntoView({ block: "center" }); k.click();
+    k.scrollIntoView({ block: "center", behavior: "instant" }); k.click();
     return { ok: true };
   });
   if (!klick.ok) return { ...klick, frage: f };
@@ -512,7 +512,7 @@ const sektionAktion = (page, sigel, nth = 0) => page.evaluate(({ sigel, nth }) =
   const b = [...s.querySelectorAll(".sec-act button")][nth];
   if (!b) return { ok: false, grund: `la section « ${sigel} » ne porte aucun bouton d action de rang ${nth}` };
   if (b.disabled) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » est ferme` };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: nu(b.innerText), klassen: b.className };
 }, { sigel, nth });
 
@@ -556,7 +556,7 @@ const schalterKlicken = (page, sigel) => page.evaluate((sigel) => {
   const b = r.querySelector("button");
   if (!b) return { ok: false, grund: `la ligne « ${sigel} » ne porte aucun bouton` };
   if (b.disabled) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » est ferme : « ${nu(b.title) || "sans motif affiche"} »`, titel: nu(b.title) || null };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const vor = b.getBoundingClientRect();
   b.click();
   return { ok: true, text: nu(b.innerText), klassen: b.className,
@@ -654,7 +654,7 @@ const werkzeugKlicken = (page, sigel) => page.evaluate((sigel) => {
   if (!b) return { ok: false, grund: `aucun outil « ${sigel} » dans la carte 🔄`,
     da: [...karte.querySelectorAll(".dg-tools button")].map((x) => nu(x.innerText)) };
   if (b.disabled) return { ok: false, grund: `l outil « ${nu(b.innerText)} » est ferme (un autre geste de la carte est en cours)` };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: nu(b.innerText) };
 }, sigel);
 
@@ -669,7 +669,7 @@ const umschalterKlicken = (page, domain, nth) => page.evaluate(({ domain, nth })
   const b = [...r.querySelectorAll("button")][nth];
   if (!b) return { ok: false, grund: `la ligne « ${domain} » ne porte pas de bouton de rang ${nth}` };
   if (b.disabled) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » de « ${domain} » est ferme` };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: nu(b.innerText), schon_an: b.classList.contains("dg-an") };
 }, { domain, nth });
 
@@ -1194,7 +1194,7 @@ export const GESTE = {
         const it = s && [...s.querySelectorAll(".kf-liste .kf-item")][i];
         const b = it && it.querySelector(".kf-item-h button.linkbtn");
         if (!b) return false;
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return true;
       }, mitDetail);
       if (auf) {

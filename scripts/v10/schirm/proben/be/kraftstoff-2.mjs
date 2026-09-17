@@ -209,7 +209,7 @@ const zurueckZumLeitstandKnopf = (page) => page.evaluate(() => {
   for (const s of barres) {
     const b = [...s.querySelectorAll("button")]
       .find((x) => String(x.innerText || "").trim().startsWith("⛽"));
-    if (b) { b.scrollIntoView({ block: "center" }); b.click(); return true; }
+    if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true; }
   }
   return false;
 });
@@ -254,7 +254,7 @@ async function volet(page, zeichen, sekunden = 12) {
     const b = [...document.querySelectorAll(".seg2.wide[role=tablist] button[role=tab]")]
       .find((x) => String(x.innerText || "").trim().startsWith(z));
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, zeichen);
 
   let etat = await lire();
@@ -453,7 +453,7 @@ const saldoKlick = (page, name, selektor, { text = null } = {}) =>
     const el = (feuilles.length ? feuilles : els)[0];
     if (!el) return { ok: false, grund: `aucun « ${selektor} »${text ? ` commencant par « ${text} »` : ""} ouvert sur la ligne de « ${name} »`,
       gesehen: [...z.querySelectorAll("button, input")].map((e) => ({ t: n(e.innerText).slice(0, 40), typ: e.type || e.tagName, zu: !!e.disabled })).slice(0, 8) };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     el.click();
     return { ok: true, libelle: n(el.innerText).slice(0, 60),
@@ -506,7 +506,7 @@ const papierkorbKlick = (page, schluessel, selektor, { text = null } = {}) =>
     const el = (feuilles.length ? feuilles : els)[0];
     if (!el) return { ok: false, grund: `aucun « ${selektor} »${text ? ` commencant par « ${text} »` : ""} ouvert dans la piece`,
       gesehen: [...c.querySelectorAll("button")].map((e) => ({ t: n(e.innerText).slice(0, 50), zu: !!e.disabled })) };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return { ok: true, libelle: n(el.innerText).slice(0, 60) };
   }, { schluessel, selektor, text });
@@ -521,7 +521,7 @@ const papierkorbSchreiben = (page, schluessel, wert) =>
     if (!c) return { ok: false, grund: "la piece n est plus dans la corbeille" };
     const el = c.querySelector(".kf-revision textarea");
     if (!el) return { ok: false, grund: "le champ « Grund (Pflicht) » du RevisionKnopf ne s est pas ouvert" };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -632,7 +632,7 @@ const rueckKlick = (page, zeichen, name, betrag, knopfZeichen) =>
     const b = bs.find((x) => n(x.innerText).startsWith(k));
     if (!b) return { ok: false, grund: `aucun bouton ouvert commencant par « ${k} » sur cette carte`,
       gesehen: [...c.querySelectorAll(".kf-lt-akt button")].map((x) => ({ t: n(x.innerText).slice(0, 60), zu: !!x.disabled })) };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     b.click();
     return { ok: true, libelle: n(b.innerText).slice(0, 70),
@@ -661,7 +661,7 @@ const rueckSchreiben = (page, name, betrag, wert) =>
     if (!c) return { ok: false, grund: `aucune creance soldee « ${name} » a ${betrag}` };
     const el = c.querySelector(".kf-revision textarea");
     if (!el) return { ok: false, grund: "le champ « Grund (Pflicht) » du RevisionKnopf ne s est pas ouvert" };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -903,7 +903,7 @@ const zuordKlick = (page, schluessel, selektor, { text = null } = {}) =>
     const el = (feuilles.length ? feuilles : els)[0];
     if (!el) return { ok: false, grund: `aucun « ${selektor} »${text ? ` commencant par « ${text} »` : ""} ouvert dans la carte`,
       gesehen: [...c.querySelectorAll("button")].map((e) => ({ t: n(e.innerText).slice(0, 50), zu: !!e.disabled })) };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     el.click();
     return { ok: true, libelle: n(el.innerText).slice(0, 70),

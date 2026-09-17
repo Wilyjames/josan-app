@@ -100,7 +100,7 @@ async function warteAuf(page, fn, arg = null, sekunden = 12) {
 const setzeFeld = (page, selektor, wert, idx = 0) => page.evaluate(({ selektor, wert, idx }) => {
   const el = document.querySelectorAll(selektor)[idx];
   if (!el) return false;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -129,7 +129,7 @@ const klickSel = (page, selektor, idx = 0) => page.evaluate(({ selektor, idx }) 
   if (!el || el.disabled || el.getAttribute("aria-disabled") === "true") return false;
   const r = el.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return false;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.click();
   return true;
 }, { selektor, idx });
@@ -225,7 +225,7 @@ export const GESTE = {
           const b = [...document.querySelectorAll("button")]
             .find((x) => n(x.innerText).startsWith("☎") && !x.closest(".tel-form"));
           if (!b) return false;
-          b.scrollIntoView({ block: "center" }); b.click(); return true;
+          b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
         });
         if (!ouvert) {
           return { statut: "BLOCKED", lu: { essais, sektion_tel: await sektion(page, "☎") },
@@ -463,7 +463,7 @@ export const GESTE = {
         .find((x) => n(x.innerText).includes(nom) && x.querySelector(".bst-ok"));
       const b = k && k.querySelector(".bst-ok");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, cas.nom);
     if (!clique) return { statut: "FAIL", lu: { etat, cas, pose }, grund: "le bouton « ✓ Freigeben » (.bst-ok) du cas ouvert est introuvable ou desactive" };
 
@@ -606,7 +606,7 @@ export const GESTE = {
           && n(x.innerText).includes(marke) && x.querySelector("button"));
       const b = d && d.querySelector("button");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, { lignePrise: etat.choix.texte, marke: MARKE });
     if (!clique) return { statut: "FAIL", lu: etat, grund: `le bouton « ↩ » de la ligne marquee de « ${nom} » est introuvable ou desactive (la ligne lue a l instant d avant n est plus la meme a l ecran)` };
 
@@ -716,7 +716,7 @@ export const GESTE = {
       const c = [...document.querySelectorAll(".uk-karte")].find((x) => x.querySelector(".uk-akt"));
       const b = c && [...c.querySelectorAll(".uk-akt button")].find((x) => n(x.innerText).startsWith("+"));
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!ouvre) {
       const rangee = await page.evaluate(() => {
@@ -766,7 +766,7 @@ export const GESTE = {
       const c = [...document.querySelectorAll(".uk-karte")].find((x) => x.querySelector(".fgrid input[list=uk-manames]"));
       const b = c && c.querySelector(".fgrid .fakt .btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!valide) return { statut: "FAIL", lu: { maison, champs }, grund: "le bouton « Einquartieren » (.fgrid .fakt .btn-prim) est absent ou desactive" };
     await warten(1500);
@@ -993,7 +993,7 @@ export const GESTE = {
           .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
         const b = sec && [...sec.querySelectorAll(".sec-h button")].find((x) => !x.disabled);
         if (!b) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!clic) {
         return { statut: "BLOCKED", lu: { jour, essais },
@@ -1056,7 +1056,7 @@ export const GESTE = {
       const c = sec && [...sec.querySelectorAll(".uk-karte")][idx];
       const b = c && c.querySelector(".uk-akt .btn-dark");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, carte.idx);
     if (!ouvre) return { statut: "FAIL", lu: { jour, etat, carte }, grund: "le bouton « ✓ Bestätigen » de la carte choisie est introuvable ou desactive au moment du clic" };
     await warten(900);
@@ -1109,7 +1109,7 @@ export const GESTE = {
       const c = sec && [...sec.querySelectorAll(".uk-karte")][idx];
       const b = c && c.querySelector(".uk-akt .btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, carte.idx);
     if (!valide) return { statut: "FAIL", lu: { jour, carte, pose: marque }, grund: "le bouton « ✓ Bestätigen » du formulaire (.uk-akt .btn-prim) est introuvable ou desactive" };
     await warten(2000);
@@ -1277,7 +1277,7 @@ export const GESTE = {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const b = [...document.querySelectorAll(".msgs-item")].find((x) => n(x.innerText).includes(nom));
       if (!b) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, cible);
     if (!choisi) return { statut: "BLOCKED", lu: cadre, grund: `aucune entree de la liste ne porte « ${cible} »` };
     await warten(1200);

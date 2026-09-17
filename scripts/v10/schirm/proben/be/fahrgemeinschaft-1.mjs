@@ -352,7 +352,7 @@ const karteKnopf = (page, marke, picto, nth = 0) => page.evaluate(({ marke, pict
     return { ok: false, grund: `le bouton « ${n(b.innerText)} » est desactive (${n(b.getAttribute("title")) || "sans titre"})`,
       knoepfe: beschreibung, gleiche: passend.length };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const sichtbar = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
   b.click();
@@ -393,7 +393,7 @@ const karteKnopfNachSignatur = (page, signatur, picto, nth = 0) => page.evaluate
   const b = passend[nth];
   if (!b) return { ok: false, grund: `la carte n offre pas de bouton « ${picto} » n° ${nth + 1}`, knoepfe: beschreibung, gleiche: passend.length };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est desactive`, knoepfe: beschreibung, gleiche: passend.length };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const sichtbar = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
   b.click();
@@ -446,7 +446,7 @@ async function boxAntworten(page, wert, { sekunden = 12 } = {}) {
       const el = m && m.querySelector("input.frage-voll, textarea.frage-voll");
       if (!el) return false;
       const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       el.focus();
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));
       el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -464,7 +464,7 @@ async function boxAntworten(page, wert, { sekunden = 12 } = {}) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".frage-box .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -553,7 +553,7 @@ async function problemKlaeren(page, marke, loesung) {
     if (!r) return { ok: false, grund: `aucun cas OUVERT ne porte « ${m} »` };
     const b = r.querySelector(".linkbtn");
     if (!b) return { ok: false, grund: "le cas n offre pas de bouton « ✓ klären » (droit d ecriture ?)" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, text: n(r.innerText).slice(0, 200) };
   }, marke);
@@ -759,7 +759,7 @@ const ablehnenKlick = (page, i) => page.evaluate((idx) => {
   const alle = [...c.querySelectorAll(".uk-akt button")].map((x) => ({ text: n(x.innerText), klasse: String(x.className || ""), aus: !!x.disabled }));
   if (!b) return { ok: false, grund: "la proposition n offre pas de bouton de refus (`.uk-akt button.btn-ghost`)", knoepfe: alle };
   if (b.disabled) return { ok: false, grund: `le bouton de refus est desactive (${n(b.getAttribute("title")) || "sans titre"})`, knoepfe: alle };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, gewaehlt: n(b.innerText), knoepfe: alle,
@@ -1895,7 +1895,7 @@ const anlegenKlick = (page) => page.evaluate(() => {
   const b = c && c.querySelector(".fakt button.btn-prim");
   if (!b) return { ok: false, grund: "le bouton « Anlegen » n est pas rendu" };
   if (b.disabled) return { ok: false, grund: "le bouton « Anlegen » est desactive" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, text: n(b.innerText), sichtbar: r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0) };
@@ -2052,7 +2052,7 @@ async function meineFahrtenLoeschen(page, bs, tag) {
       const t = [...c.querySelectorAll(".uk-akt button")].find((x) => n(x.innerText) === "🗑");
       if (!t) return { ok: false, grund: "la carte n offre pas le bouton « 🗑 » (droit d ecriture du domaine ?)" };
       if (t.disabled) return { ok: false, grund: "le bouton « 🗑 » est desactive" };
-      t.scrollIntoView({ block: "center" });
+      t.scrollIntoView({ block: "center", behavior: "instant" });
       t.click();
       return { ok: true, karte: n((c.querySelector(".uk-name") || {}).innerText) };
     }, { b: bs, idx: 0 });
@@ -2267,7 +2267,7 @@ const fahrtFeldSetzen = (page, was, wert, idx = 0) => page.evaluate(({ was, wert
   const c = sec && [...sec.querySelectorAll(".uk-karte")].find((x) => n((x.querySelector(".uk-name") || {}).innerText).startsWith("+"));
   if (!c) return { ok: false, grund: "la carte « + Neue Fahrt » n est pas rendue" };
   const poser = (el, v) => {
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
     Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));

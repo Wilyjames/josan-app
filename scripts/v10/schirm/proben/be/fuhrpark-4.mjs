@@ -385,7 +385,7 @@ async function frageBestaetigen(page) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .frage-box .m-actions button.btn-prim");
     if (!b || b.disabled) return null;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     b.click();
     return { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) };
@@ -585,7 +585,7 @@ const zeileKnopf = (page, marke, pikto) => page.evaluate(({ marke, pikto }) => {
     return { ok: false, grund: `aucun bouton « ${pikto} » sur la ligne « ${marke} »`,
       knoepfe: [...tr.querySelectorAll("button")].map((x) => n(x.innerText)) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const drin = r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0;
   b.click();
@@ -650,7 +650,7 @@ async function plusOeffnen(page, o) {
     const b = [...kopf.querySelectorAll("button")]
       .find((el) => n(el.innerText).startsWith("＋") && !el.disabled && el.getBoundingClientRect().width > 0);
     if (!b) return { ok: false, grund: "aucun bouton « ＋ » dans l en-tete de la section Kfz-Kosten" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   });
@@ -765,7 +765,7 @@ const formularSpeichern = (page) => page.evaluate(() => {
   const b = document.querySelector(".kf-item.blau .kf-lt-akt button.btn-prim")
     || document.querySelector(".kf-item.blau button.btn-prim.fp-einst-btn");
   if (!b || b.disabled) return { ok: false, grund: "bouton d enregistrement absent ou ferme dans le formulaire" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, text: n(b.innerText),
@@ -794,7 +794,7 @@ async function maReiter(page, i) {
   const r = await page.evaluate((i) => {
     const b = [...document.querySelectorAll("nav.tabbar button")][i];
     if (!b) return { ok: false, grund: `aucun onglet n° ${i} dans \`nav.tabbar\`` };
-    if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center" }); b.click(); }
+    if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     return { ok: true };
   }, i);
   if (!r.ok) return r;
@@ -886,7 +886,7 @@ const maFahrzeugKnopf = (page, pikto) => page.evaluate((pikto) => {
       grund: `le bouton « ${pikto} » est present mais FERME : ${n(kandidaten[0].title) || "sans motif affiche"}`,
       titel: n(kandidaten[0].title) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const drin = r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0;
   b.click();
@@ -949,7 +949,7 @@ const anfrageSenden = (page) => page.evaluate(() => {
   const b = box ? box.querySelector(".m-actions button.btn-prim") : null;
   if (!b) return { ok: false, grund: "la boite n offre pas son bouton d envoi" };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est ferme : ${n(b.title) || "sans motif affiche"}` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, text: n(b.innerText),
@@ -1117,7 +1117,7 @@ async function unterschreiben(page) {
   const b = await page.evaluate(() => {
     const c = document.querySelector(".signatur-pad");
     if (!c) return null;
-    c.scrollIntoView({ block: "center" });
+    c.scrollIntoView({ block: "center", behavior: "instant" });
     return true;
   });
   if (!b) return { ok: false, grund: "le canvas `.signatur-pad` est absent de la fiche" };
@@ -1208,7 +1208,7 @@ async function protokollSchreiben(page, { art, notiz, kmPlus = 7 }) {
     const m = document.querySelector(".modal.ma-mat-sheet");
     const b = m ? [...m.querySelectorAll(".kf-lt-akt button.btn-prim")][0] : null;
     if (!b) return { ok: false };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     const drin = r.top >= 0 && r.bottom <= window.innerHeight;
     b.click();

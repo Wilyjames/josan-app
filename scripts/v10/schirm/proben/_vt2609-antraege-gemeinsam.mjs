@@ -57,7 +57,7 @@ export async function maTabZu(page, idx = MA_TAB_ANTRAEGE) {
   const ok = await page.evaluate((idx) => {
     const b = document.querySelectorAll("nav.tabbar button")[idx];
     if (!b) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }, idx);
@@ -74,7 +74,7 @@ export async function klickIcone(page, scopeSel, icone) {
     if (!scope) return false;
     const el = [...scope.querySelectorAll("button")].find((b) => (b.innerText || "").includes(icone));
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return true;
   }, { scopeSel, icone });
@@ -166,7 +166,7 @@ export async function antragBueroEntscheiden(page, { nom, typLabel, aktionTxt })
     const btns = [...row.querySelectorAll("button")];
     const btn = btns.find((b) => nb(b.innerText).includes(nb(aktionTxt)));
     if (!btn) return { ok: false, grund: "bouton absent de la ligne", boutons: btns.map((b) => n(b.innerText)) };
-    btn.scrollIntoView({ block: "center" });
+    btn.scrollIntoView({ block: "center", behavior: "instant" });
     btn.click();
     return { ok: true };
   }, { nom, typLabel, aktionTxt });
@@ -218,7 +218,7 @@ export async function vorschussKarteEntscheiden(page, { nom, betragTxt, aktionTx
     const btns = [...carte.querySelectorAll("button")];
     const btn = btns.find((b) => nb(b.innerText).includes(nb(aktionTxt)));
     if (!btn) return { ok: false, grund: "bouton absent de la carte", boutons: btns.map((b) => n(b.innerText)) };
-    btn.scrollIntoView({ block: "center" });
+    btn.scrollIntoView({ block: "center", behavior: "instant" });
     btn.click();
     return { ok: true };
   }, { nom, betragTxt, aktionTxt });

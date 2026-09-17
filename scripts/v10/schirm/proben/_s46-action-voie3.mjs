@@ -96,7 +96,7 @@ export const probe = {
       if (!carte) return "carte_absente";
       const btn = [...carte.querySelectorAll("button")].find((b) => /L.schen|löschen/i.test(b.innerText || ""));
       if (!btn) return "bouton_absent";
-      btn.scrollIntoView({ block: "center" });
+      btn.scrollIntoView({ block: "center", behavior: "instant" });
       btn.click();
       return "clique";
     });

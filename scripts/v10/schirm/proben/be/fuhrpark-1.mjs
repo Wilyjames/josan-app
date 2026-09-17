@@ -425,7 +425,7 @@ async function formularOeffnen(page) {
     if (!s) return { ok: false, grund: "section 🚙 (FUHRPARK — FAHRZEUGE) absente de l ecran" };
     const b = s.querySelector(".sec-h button");
     if (!b) return { ok: false, grund: "aucun bouton dans l en-tete de la section 🚙 : « ＋ Fahrzeug hinzufügen » absent (droit d ecriture refuse ?)" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, label: nu(b.innerText) };
   });
@@ -458,7 +458,7 @@ const formularFuellen = (page, d) => page.evaluate((d) => {
     const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((x) => x.value === String(wert) || nu(x.textContent) === String(wert));
@@ -508,7 +508,7 @@ const formularSpeichern = (page) => page.evaluate(() => {
   const b = box.querySelector(".kf-lt-akt button.btn-prim");
   if (!b) return { ok: false, grund: "bouton d enregistrement absent du formulaire" };
   if (b.disabled) return { ok: false, grund: "le bouton d enregistrement est ferme (envoi en cours ?)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 });
@@ -684,7 +684,7 @@ async function fahrzeugEntfernen(page, kz) {
     const knoepfe = [...c.querySelectorAll(".kf-lt-akt button")];
     const b = knoepfe[1];
     if (!b) return { ok: false, grund: `la carte ne porte que ${knoepfe.length} bouton(s) d action : le 🗑 Löschen manque (droit d ecriture refuse ?)` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, label: nu(b.innerText) };
   }, kz);
@@ -788,7 +788,7 @@ const fahrerSetzen = (page, kz, name) => page.evaluate(({ kz, name }) => {
   const opt = name ? opts.find((x) => nu(x.textContent).includes(name)) : opts.find((x) => x.value === "");
   if (!opt) return { ok: false, grund: `aucune option du select ne porte « ${name} »`, optionen: opts.map((x) => nu(x.textContent)).slice(0, 20) };
   const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  sel.scrollIntoView({ block: "center" });
+  sel.scrollIntoView({ block: "center", behavior: "instant" });
   setter.call(sel, opt.value);
   sel.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, option: nu(opt.textContent), wert: opt.value, vorher: nu((opts.find((x) => x.selected) || {}).textContent || "") };
@@ -898,7 +898,7 @@ const historieAktion = (page, { kz, index, was }) => page.evaluate(({ kz, index,
   const knoepfe = [...z.querySelectorAll("button.linkbtn")];
   const b = was === "loeschen" ? (z.querySelector("button.linkbtn.del") || knoepfe[1]) : knoepfe[0];
   if (!b) return { ok: false, grund: `bouton « ${was} » absent de la ligne d Historie` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText), zeile: nu(z.innerText) };
 }, { kz, index, was });
@@ -1025,7 +1025,7 @@ const fuehrerscheinEditOeffnen = (page, name) => page.evaluate((name) => {
   if (!tr) return { ok: false, grund: `aucune ligne au nom de « ${name} » dans la FÜHRERSCHEIN-DATENBANK` };
   const b = tr.querySelector("button.linkbtn");
   if (!b) return { ok: false, grund: "le bouton ✎ est absent de la ligne (droit d ecriture refuse ?)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, name);
@@ -1239,7 +1239,7 @@ export const GESTE = {
       if (!k) return { ok: false, grund: "carte introuvable au moment de l edition" };
       const b = [...k.querySelectorAll(".kf-lt-akt button")][0];
       if (!b) return { ok: false, grund: "le bouton ✎ Bearbeiten est absent de la carte (droit d ecriture refuse ?)" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, label: nu(b.innerText) };
     }, KZ_NEU);
@@ -1366,7 +1366,7 @@ export const GESTE = {
       const knoepfe = [...k.querySelectorAll(".kf-lt-akt button")];
       const b = knoepfe[1];
       if (!b) return { ok: false, grund: `la carte ne porte que ${knoepfe.length} bouton(s) d action : le 🗑 Löschen manque (droit d ecriture refuse ?)` };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, label: nu(b.innerText) };
     }, KZ_WEG);

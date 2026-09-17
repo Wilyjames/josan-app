@@ -85,7 +85,7 @@ const klickSel = (page, sel, nth = 0) => evaluateGeduldig(page, ({ sel, nth }) =
   const feuilles = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));
   const el = (feuilles.length ? feuilles : els)[nth];
   if (!el) return null;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const r = el.getBoundingClientRect();
   el.click();
   return {
@@ -120,7 +120,7 @@ const klickInSektion = (page, ic, sel, { txt = null, enthaelt = null, nth = 0 } 
     const feuilles = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));
     const el = (feuilles.length ? feuilles : els)[nth];
     if (!el) return { ok: false, grund: `aucun « ${sel} »${txt ? ` portant « ${txt} »` : ""} dans la section « ${ic} »` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return { ok: true, tag: el.tagName, text: n(el.innerText).slice(0, 90) };
   }, { ic, sel, txt, enthaelt, nth });
@@ -131,7 +131,7 @@ const wertSetzen = (page, sel, wert, nth = 0) => evaluateGeduldig(page, ({ sel, 
   const el = [...document.querySelectorAll(sel)]
     .filter((e) => e.getBoundingClientRect().height > 0 || e.type === "file")[nth];
   if (!el) return false;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -437,7 +437,7 @@ export const GESTE = {
         .find((s) => n2((s.querySelector(".sec-n") || {}).innerText) === "➕");
       const el = sec && sec.querySelector('input.inp.w-text:not([type="file"])');
       if (!el) return false;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
       el.focus(); setter.call(el, wert);
       el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -530,7 +530,7 @@ export const GESTE = {
       const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
       const sel = tr && tr.querySelector("select.inp.sm");
       if (!sel) return false;
-      sel.scrollIntoView({ block: "center" });
+      sel.scrollIntoView({ block: "center", behavior: "instant" });
       const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
       setter.call(sel, wert);
       sel.dispatchEvent(new Event("change", { bubbles: true }));
@@ -697,7 +697,7 @@ export const GESTE = {
         .filter((x) => !x.disabled && x.getBoundingClientRect().height > 0)
         .find((x) => n2(x.innerText).startsWith(m));
       if (!b) return { ok: false, grund: `aucun bouton « ${m}… » sur la carte`, knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((x) => n2(x.innerText)) };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, text: n2(b.innerText), im_bild: r.top >= 0 && r.bottom <= window.innerHeight };
@@ -748,7 +748,7 @@ export const GESTE = {
         if (!f) return null;
         const pose = (el, v, proto) => {
           const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-          el.scrollIntoView({ block: "center" }); el.focus(); setter.call(el, v);
+          el.scrollIntoView({ block: "center", behavior: "instant" }); el.focus(); setter.call(el, v);
           el.dispatchEvent(new Event("input", { bubbles: true }));
           el.dispatchEvent(new Event("change", { bubbles: true }));
         };
@@ -847,7 +847,7 @@ export const GESTE = {
           const i = k && k.querySelector(".td-org .datum-feld input[type=date]");
           if (!i) return false;
           const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-          i.scrollIntoView({ block: "center" }); i.focus(); setter.call(i, fr);
+          i.scrollIntoView({ block: "center", behavior: "instant" }); i.focus(); setter.call(i, fr);
           i.dispatchEvent(new Event("input", { bubbles: true }));
           i.dispatchEvent(new Event("change", { bubbles: true }));
           return true;
@@ -865,7 +865,7 @@ export const GESTE = {
             const b = k && [...k.querySelectorAll(".td-org button")]
               .find((x) => !x.disabled && x.getBoundingClientRect().height > 0);
             if (!b) return { ok: false };
-            b.scrollIntoView({ block: "center" });
+            b.scrollIntoView({ block: "center", behavior: "instant" });
             const r = b.getBoundingClientRect();
             b.click();
             return { ok: true, text: n2(b.innerText), im_bild: r.top >= 0 && r.bottom <= window.innerHeight };
@@ -1106,7 +1106,7 @@ export const GESTE = {
         if (!f) return null;
         const pose = (el, v, proto) => {
           const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-          el.scrollIntoView({ block: "center" }); el.focus(); setter.call(el, v);
+          el.scrollIntoView({ block: "center", behavior: "instant" }); el.focus(); setter.call(el, v);
           el.dispatchEvent(new Event("input", { bubbles: true }));
           el.dispatchEvent(new Event("change", { bubbles: true }));
         };
@@ -1158,7 +1158,7 @@ export const GESTE = {
             .find((x) => !x.disabled && x.getBoundingClientRect().height > 0);
           if (!b) continue;
           const titel = n2((k.querySelector(".kf-item-t") || {}).innerText).slice(0, 80);
-          b.scrollIntoView({ block: "center" });
+          b.scrollIntoView({ block: "center", behavior: "instant" });
           const r = b.getBoundingClientRect();
           b.click();
           return { ok: true, ziel: titel, bouton: n2(b.innerText),

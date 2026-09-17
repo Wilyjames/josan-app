@@ -118,7 +118,7 @@ const s71 = {
     // d'ecriture « kraftstoff » (VERWALTUNG > Stammdaten > SCHREIBRECHTE).
     const stamm = await atteindre(page, o, "s71_stammdaten", "VERWALTUNG", "Stammdaten", "Administrator");
     if (stamm.ok) {
-      await page.evaluate(() => { const h = [...document.querySelectorAll("*")].find((e) => /SCHREIBRECHTE/i.test(e.textContent || "") && e.children.length < 5); if (h) h.scrollIntoView({ block: "center" }); });
+      await page.evaluate(() => { const h = [...document.querySelectorAll("*")].find((e) => /SCHREIBRECHTE/i.test(e.textContent || "") && e.children.length < 5); if (h) h.scrollIntoView({ block: "center", behavior: "instant" }); });
       await o.attendre(500);
       const ligneAvant = await page.evaluate(() => {
         const rows = [...document.querySelectorAll("table.tbl tbody tr")];
@@ -247,7 +247,7 @@ const s71 = {
             const el = [...document.querySelectorAll("*")].find((e) => e.children.length === 0 && (e.textContent || "").includes("P-KETTE-S71-BAU"));
             const carte = el && el.closest(".k2-kasten, .kasten, [class*=kasten]");
             const cible = carte || el;
-            if (cible) { cible.scrollIntoView({ block: "center" }); cible.click(); return true; }
+            if (cible) { cible.scrollIntoView({ block: "center", behavior: "instant" }); cible.click(); return true; }
             return false;
           });
           o.mesure("s71_kasten_ouvert_pour_equipe", ouvertKasten);
@@ -306,7 +306,7 @@ const s71 = {
     if (temoinCree) {
       const surAnsicht = await page.evaluate(() => {
         const h = [...document.querySelectorAll("*")].find((e) => /MITARBEITER-ANSICHT/i.test(e.textContent || "") && e.children.length < 4);
-        if (h) h.scrollIntoView({ block: "center" });
+        if (h) h.scrollIntoView({ block: "center", behavior: "instant" });
         return !!h;
       });
       o.mesure("s71_mitarbeiter_ansicht_section_trouvee", surAnsicht);
@@ -452,7 +452,7 @@ const s71 = {
       const ouvert = await page.evaluate(() => {
         const el = [...document.querySelectorAll("*")].find((e) => e.children.length === 0 && (e.textContent || "").includes("P-KETTE-S71-BAU"));
         const carte = el && el.closest(".k2-kasten, .kasten, [class*=kasten]");
-        if (carte) { carte.scrollIntoView({ block: "center" }); carte.click(); return true; }
+        if (carte) { carte.scrollIntoView({ block: "center", behavior: "instant" }); carte.click(); return true; }
         return false;
       });
       await o.attendre(900);
@@ -561,7 +561,7 @@ const s73 = {
             if (!item) return false;
             const b = [...item.querySelectorAll("button")].find((x) => /speichern/i.test(x.innerText || ""));
             if (!b) return false;
-            b.scrollIntoView({ block: "center" }); b.click(); return true;
+            b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
           });
           if (!sauve) sauve = await klickText(page, "Fahrzeug speichern");
           o.mesure("s73_vehicule_speichern_clic", sauve);

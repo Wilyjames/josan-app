@@ -184,7 +184,7 @@ const s62 = {
         for (let i = 0; i < 10 && carte; i++) {
           const boutons = [...carte.querySelectorAll("button")];
           const b = boutons.find((x) => /ohne Lesebest/i.test(x.textContent || ""));
-          if (b) { b.scrollIntoView({ block: "center" }); b.click(); return { trouveCarte: true, boutonTrouve: true, texte: (b.textContent || "").trim() }; }
+          if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { trouveCarte: true, boutonTrouve: true, texte: (b.textContent || "").trim() }; }
           carte = carte.parentElement;
         }
         return { trouveCarte: true, boutonTrouve: false };
@@ -203,7 +203,7 @@ const s62 = {
         let carte = titreEl;
         for (let i = 0; i < 10 && carte; i++) {
           const b = carte.querySelector && [...carte.querySelectorAll("button")].find((x) => /Erinnern/i.test(x.textContent || ""));
-          if (b) { b.scrollIntoView({ block: "center" }); b.click(); return true; }
+          if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true; }
           carte = carte.parentElement;
         }
         return false;

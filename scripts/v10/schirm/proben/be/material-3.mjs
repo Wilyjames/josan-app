@@ -221,7 +221,7 @@ async function reiterSetzen(page, idx) {
     const w = document.querySelector(".ln-mgmt.mat-verf .plan-toolbar");
     const b = w ? [...w.querySelectorAll(".seg2 button")][i] : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }, idx);
@@ -466,7 +466,7 @@ const journalKnopfKlick = (page, i, k) => page.evaluate(({ i, k }) => {
   const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
   const b = tr ? [...tr.querySelectorAll(".kf-lt-akt button")][k] : null;
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return true;
 }, { i, k });
@@ -563,7 +563,7 @@ const vorschlagKnopf = (page, i, klasse) => page.evaluate(({ i, klasse }) => {
   const k = [...document.querySelectorAll(".kf-item.mat-vorschlag-card")][i];
   const b = k ? k.querySelector(klasse) : null;
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return true;
 }, { i, klasse });
@@ -663,7 +663,7 @@ async function transferBuchen(page, o, { grundText, menge = 2 }) {
     const it = sec ? [...sec.querySelectorAll(".kf-liste > .kf-item")][i] : null;
     const b = it ? [...it.querySelectorAll("button")].find((x) => n(x.innerText).startsWith("⇄")) : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }, quelle.i);
@@ -773,7 +773,7 @@ async function transferBuchen(page, o, { grundText, menge = 2 }) {
     const root = inp && inp.closest(".kf-lt-akt");
     const b = root && root.querySelector("button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -1118,7 +1118,7 @@ export const GESTE = {
       const p = document.querySelector(".kf-item.blau");
       const b = p && p.querySelector("button.btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     });
@@ -1191,7 +1191,7 @@ export const GESTE = {
       const k = [...document.querySelectorAll(".mat-pruef-grid article")][i];
       const b = k && k.querySelector("button.btn-mini.green");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, karte.i);
@@ -1291,7 +1291,7 @@ export const GESTE = {
       const k = [...document.querySelectorAll(".mat-pruef-grid article")][i];
       const b = k && k.querySelector("button.btn-mini.red");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, karte.i);
@@ -1334,7 +1334,7 @@ export const GESTE = {
       const form = k && [...k.querySelectorAll(".kf-lt-akt")].find((x) => x.querySelector("input.inp"));
       const b = form && form.querySelector("button.btn-mini.red");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, karte.i);
@@ -1439,7 +1439,7 @@ export const GESTE = {
         .filter((x) => x.classList.contains("gruen") || x.classList.contains("rot"))[i];
       const b = it && it.querySelector("button.btn-ghost.sm");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, liste.indexOf(ziel));
@@ -1479,7 +1479,7 @@ export const GESTE = {
         .filter((x) => x.classList.contains("gruen") || x.classList.contains("rot"))[i];
       const b = it && it.querySelector("button.btn-ghost.sm");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, liste.indexOf(nachher));

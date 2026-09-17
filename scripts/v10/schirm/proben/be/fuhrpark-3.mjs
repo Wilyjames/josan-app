@@ -173,7 +173,7 @@ async function frageBestaetigen(page) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .frage-box .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -236,7 +236,7 @@ async function plusOeffnen(page, o, eintrag) {
       .find((el) => !el.closest(".side-nav") && n(el.innerText).startsWith("＋")
         && !el.disabled && el.getBoundingClientRect().width > 0);
     if (!b) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -310,7 +310,7 @@ const ereignisFormularFuellen = (page, { typWert, datum, kosten, beschreibung })
 const formularSpeichern = (page) => page.evaluate(() => {
   const b = document.querySelector(".kf-item.blau .kf-lt-akt button.btn-prim");
   if (!b || b.disabled) return { ok: false, grund: "bouton d enregistrement absent ou ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim(),
@@ -356,7 +356,7 @@ const karteKnopf = (page, marke, pikto, { imZyklus = true } = {}) => page.evalua
         .filter((x) => n(x.innerText).includes(pikto) && !x.disabled && x.getBoundingClientRect().width > 0)
         .sort((a, b2) => n(a.innerText).length - n(b2.innerText).length)[0];
       if (!b) continue;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, text: n(b.innerText),
@@ -585,7 +585,7 @@ const versZeileKnopf = (page, nummer, pikto) => page.evaluate(({ nummer, pikto }
     .sort((a, b2) => n(a.innerText).length - n(b2.innerText).length)[0];
   if (!b) return { ok: false, grund: `aucun bouton « ${pikto} » sur la ligne « ${nummer} »`,
     knoepfe: [...tr.querySelectorAll("button")].map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
@@ -714,7 +714,7 @@ export const GESTE = {
         const s = W.querySelectorAll("section.sec")[0];
         const k = s && s.querySelector(".kf-liste .kf-item.klickbar");
         if (!k) return { ok: false, grund: "la premiere tuile du radar ne porte pas la classe « klickbar »" };
-        k.scrollIntoView({ block: "center" });
+        k.scrollIntoView({ block: "center", behavior: "instant" });
         const r = k.getBoundingClientRect();
         k.click();
         return { ok: true, text: (k.innerText || "").replace(/\s+/g, " ").trim(),
@@ -758,7 +758,7 @@ export const GESTE = {
         const s = W.querySelectorAll("section.sec")[2];
         const k = s && s.querySelector(".kf-liste .kf-item.klickbar");
         if (!k) return { ok: false };
-        k.scrollIntoView({ block: "center" });
+        k.scrollIntoView({ block: "center", behavior: "instant" });
         k.click();
         return { ok: true, text: (k.innerText || "").replace(/\s+/g, " ").trim() };
       });
@@ -839,7 +839,7 @@ export const GESTE = {
     const glocke = await page.evaluate(() => {
       const b = document.querySelector("button.nbell");
       if (!b) return { ok: false };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, badge: (b.innerText || "").replace(/\s+/g, " ").trim() };
     });
@@ -887,7 +887,7 @@ export const GESTE = {
     // L effet du clic : la cloche referme et ouvre l ecran vise ({view:"fzwartung"}).
     await page.evaluate((idx) => {
       const e = document.querySelectorAll(".nbell-panel .nc-item")[idx];
-      if (e) { e.scrollIntoView({ block: "center" }); e.click(); }
+      if (e) { e.scrollIntoView({ block: "center", behavior: "instant" }); e.click(); }
     }, treffer.idx);
     // On attend le FAIT (l entree du TÜV redevient active), pas une duree.
     let nachher = null;
@@ -1347,7 +1347,7 @@ export const GESTE = {
       await page.evaluate((idx) => {
         const W = document.querySelector(".content") || document;
         const b = W.querySelectorAll("section.sec .seg2 button")[idx];
-        if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
+        if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
       }, i);
       // On attend le FAIT : l onglet visé devient actif.
       let etat = null;

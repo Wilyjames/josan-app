@@ -260,7 +260,7 @@ async function aufgabeZuweisen(page, o, titel, { rolle = "chefin", prio = "wicht
     if (sek.querySelector(".fp-form")) return { ok: true, schon: true };
     const b = sek.querySelector(".sec-h button");
     if (!b) return { ok: false, grund: "le bouton « ＋ Neue Aufgabe » de la section « 📌 » est absent" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, schon: false };
   });
   if (!geoeffnet.ok) return { ok: false, grund: geoeffnet.grund };
@@ -307,7 +307,7 @@ async function aufgabeZuweisen(page, o, titel, { rolle = "chefin", prio = "wicht
     });
     const b = sek && sek.querySelector(".kf-lt-akt .btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!abgeschickt) return { ok: false, grund: "le bouton « Zuweisen » (.kf-lt-akt .btn-prim) est absent ou desactive" };
 
@@ -396,7 +396,7 @@ const aufgabeKnopf = (page, titel, marke, { imOffenen = false } = {}) => page.ev
     return { ok: false, grund: `aucun bouton actif portant « ${m} » dans la ligne`,
       knoepfe: [...akt.querySelectorAll("button")].map((x) => n(x.innerText) + (x.disabled ? " [zu]" : "")) };
   }
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true };
 }, { t: titel, m: marke, imOffenen });
 
@@ -445,7 +445,7 @@ async function berichtSchreiben(page, o, titel, text) {
     if (sek.querySelector(".fp-form")) return { ok: true };
     const b = sek.querySelector(".sec-h button");
     if (!b) return { ok: false, grund: "le bouton « ＋ Bericht » de la section « 📤 » est absent" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true };
   });
   if (!auf.ok) return { ok: false, grund: auf.grund };
@@ -489,7 +489,7 @@ async function berichtSchreiben(page, o, titel, text) {
     });
     const b = sek && sek.querySelector(".kf-lt-akt .btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!gesendet) return { ok: false, grund: "le bouton « Senden » du Bericht est absent ou desactive" };
 
@@ -545,7 +545,7 @@ const archivAufklappen = (page) => page.evaluate(() => {
   const m = /\((\d+)\)/.exec(kopf);
   if (!s.querySelector(".sec-b")) {
     const b = s.querySelector(".sec-h button");
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, geoeffnet: true, anzahl: m ? +m[1] : null, kopf };
   }
   return { ok: true, geoeffnet: false, anzahl: m ? +m[1] : null, kopf };
@@ -598,7 +598,7 @@ const berichtKnopf = (page, titel, marke, wo) => page.evaluate(({ t, m, wo }) =>
     return { ok: false, grund: `aucun bouton « ${m} » actif sur la carte`,
       knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((x) => n(x.innerText)) };
   }
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true };
 }, { t: titel, m: marke, wo });
 
@@ -723,7 +723,7 @@ export const GESTE = {
       const z = sek && sek.querySelector(".warnrow.koo-warnzeile");
       const b = z && z.querySelector("button");
       if (!b) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!geklickt) return { statut: "FAIL", lu: d, grund: "la ligne du digest ne porte pas de bouton « Öffnen »" };
 
@@ -808,7 +808,7 @@ export const GESTE = {
       const geklickt = await page.evaluate((i) => {
         const k = [...document.querySelectorAll(".gf-kacheln .kf-item")][i];
         if (!k) return false;
-        k.scrollIntoView({ block: "center" }); k.click(); return true;
+        k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); return true;
       }, t.i);
       if (!geklickt) return { statut: "FAIL", lu: { kacheln, tuile: t, gefahren }, grund: `la tuile « ${t.titel} » a disparu de la grille avant le clic` };
       // On attend le NOM de la vue, pas « quelque chose a bouge ».
@@ -848,7 +848,7 @@ export const GESTE = {
       }
       await page.evaluate((i) => {
         const k = [...document.querySelectorAll(".gf-kacheln .kf-item")][i];
-        if (k) { k.scrollIntoView({ block: "center" }); k.click(); }
+        if (k) { k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); }
       }, stumme[0].i);
       await warten(1500);
       const n2 = await aktivesMenue(page);
@@ -929,7 +929,7 @@ export const GESTE = {
     const vorher = await aktivesMenue(page);
     await page.evaluate((i) => {
       const r = [...document.querySelectorAll("section.sec table.tbl tbody tr")][i];
-      if (r) { r.scrollIntoView({ block: "center" }); r.click(); }
+      if (r) { r.scrollIntoView({ block: "center", behavior: "instant" }); r.click(); }
     }, offene[0].i);
     const gewechselt = await bisWahr(() => aktivesMenue(page), (a) => a.text && a.text !== vorher.text, 20);
     const geoeffnet = gewechselt.wert;
@@ -1379,7 +1379,7 @@ export const GESTE = {
       }
       const b = org.querySelector("button");
       if (!b || b.disabled) return { ok: false, grund: "le bouton « 📤 An Auftraggeber:in melden » est absent ou desactive" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
     }, { t: NOM_ORG, d: "2026-10-09" });
     if (!vorschlag.ok) return { statut: "BLOCKED", lu: { sicher, vorschlag }, grund: vorschlag.grund };
@@ -1420,7 +1420,7 @@ export const GESTE = {
         .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText).includes(t));
       const b = k && k.querySelector(".kf-lt-akt .btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, NOM_ORG);
     if (!akzeptiert) {
       return { statut: "BLOCKED", lu: { karte: vorgeschlagen.wert },
@@ -1443,7 +1443,7 @@ export const GESTE = {
         .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText).includes(t));
       const b = k && [...k.querySelectorAll(".kf-lt-akt button")].find((x) => n(x.innerText).includes("↺") && !x.disabled);
       if (!b) return { ok: false, grund: "aucun bouton « ↺ Organisation » sur la carte acceptee (la garde refuse-t-elle la GF ?)" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
     }, NOM_ORG);
     if (!auf.ok) return { statut: "BLOCKED", lu: { vorZustand, auf }, grund: auf.grund };
@@ -1472,7 +1472,7 @@ export const GESTE = {
       const b = k && [...k.querySelectorAll(".kf-lt-akt button")]
         .find((x) => n(x.innerText).includes("↺") && !x.disabled);
       if (!b) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, NOM_ORG);
     if (!ausgeloest) return { statut: "FAIL", lu: { vorZustand, motiv }, grund: "le bouton « ↺ Zurücknehmen » reste ferme alors que le motif est saisi" };
 

@@ -163,7 +163,7 @@ const frageFeldSetzen = (page, i, text) => page.evaluate(({ i, text }) => {
   if (!el) return false;
   const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-  el.scrollIntoView({ block: "center" }); el.focus();
+  el.scrollIntoView({ block: "center", behavior: "instant" }); el.focus();
   setter.call(el, String(text));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -218,7 +218,7 @@ async function frageJa(page, { eingabe = null, wortAusPlatzhalter = false, sekun
     if (b.disabled || b.getAttribute("aria-disabled") === "true") {
       return { ok: false, grund: `le bouton « ${lbl} » reste ferme : ${b.title || "sans motif affiche"}` };
     }
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: lbl };
   });
   if (!clic.ok) return { ok: false, frage: box, felder, grund: clic.grund };
@@ -275,7 +275,7 @@ const monatSchritt = (page, vor) => page.evaluate((v) => {
   const bs = [...mp.querySelectorAll("button")];
   const b = v ? bs[1] : bs[0];
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return true;
 }, !!vor);
 
@@ -311,7 +311,7 @@ async function lohnReiter(page, index) {
     if (!bs.length) return { ok: false, grund: "aucune barre d onglets .lohn-bar .seg2" };
     const b = bs[i];
     if (!b) return { ok: false, grund: `l onglet d index ${i} n existe pas`, reiter: bs.map((x) => String(x.innerText || "").trim()) };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: String(b.innerText || "").trim(), reiter: bs.map((x) => String(x.innerText || "").trim()) };
   }, index);
   if (r.ok) await warten(1600);
@@ -360,7 +360,7 @@ const abschlussKlick = (page, rolle) => page.evaluate((rolle) => {
   if (rolle === "oeffnen") b = [...sec.querySelectorAll("button.linkbtn")].find((x) => !x.disabled);
   if (rolle === "oeffnenAb") b = [...sec.querySelectorAll(".kf-beleg-row button")].find((x) => !x.disabled && !x.classList.contains("linkbtn"));
   if (!b) return { ok: false, grund: `aucun bouton actif « ${rolle} » dans la section Monatsabschluss`, gesehen: [...sec.querySelectorAll("button")].map((x) => n(x.innerText)).slice(0, 12) };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, label: n(b.innerText) };
 }, rolle);
 
@@ -375,7 +375,7 @@ const abschlussGrundSetzen = (page, grund) => page.evaluate((g) => {
   const el = sec && sec.querySelector(".kf-beleg-row textarea");
   if (!el) return false;
   const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center" }); el.focus();
+  el.scrollIntoView({ block: "center", behavior: "instant" }); el.focus();
   setter.call(el, String(g));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -432,7 +432,7 @@ const lohnZeileKlick = (page, name, rolle) => page.evaluate(({ name, rolle }) =>
   const akt = trs[0].querySelector("td.lohn-zeile-akt");
   const b = akt ? akt.querySelector(rolle === "frei" ? "button.btn-prim.sm" : "button.btn-ghost.sm") : null;
   if (!b || b.disabled) return { ok: false, grund: `la ligne « ${name} » n offre pas le bouton « ${rolle} »` };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, label: n(b.innerText) };
 }, { name, rolle });
 
@@ -561,7 +561,7 @@ async function verlaufZaehlen(page, o, schluessel) {
       const i = document.querySelector("input.vlf-such");
       if (!i) return false;
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-      i.scrollIntoView({ block: "center" }); i.focus();
+      i.scrollIntoView({ block: "center", behavior: "instant" }); i.focus();
       setter.call(i, String(v));
       i.dispatchEvent(new Event("input", { bubbles: true }));
       i.dispatchEvent(new Event("change", { bubbles: true }));
@@ -654,7 +654,7 @@ export const GESTE = {
           return bs.length === 2 && bs.filter((b) => b.classList.contains("on")).length === 1;
         });
         const bs = act ? [...act.querySelectorAll("button.btn-ghost.sm")] : [];
-        if (bs[1]) { bs[1].scrollIntoView({ block: "center" }); bs[1].click(); }
+        if (bs[1]) { bs[1].scrollIntoView({ block: "center", behavior: "instant" }); bs[1].click(); }
       });
       const um = await aufFaktWarten(page, async (p) => {
         const l = await p.evaluate(() => {
@@ -737,7 +737,7 @@ export const GESTE = {
       const bs = [...wurzel.querySelectorAll("button")].filter((x) => !x.disabled);
       const b = prefixe ? bs.find((x) => n(x.innerText).startsWith(prefixe)) : bs.find((x) => x.classList.contains("bst-ok"));
       if (!b) return { ok: false, grund: `la carte « ${sig} » n offre aucun bouton actif ${prefixe ? `commencant par « ${prefixe} »` : "« bst-ok »"} dans ${wo === "form" ? "son formulaire" : "sa rangee d actions"}`, gesehen: bs.map((x) => n(x.innerText)) };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText) };
     }, { sig, wo, prefixe });
 
@@ -797,7 +797,7 @@ export const GESTE = {
             const t = el && el.querySelector(".kf-lt-form textarea");
             if (!t) return false;
             const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-            t.scrollIntoView({ block: "center" }); t.focus();
+            t.scrollIntoView({ block: "center", behavior: "instant" }); t.focus();
             setter.call(t, String(g));
             t.dispatchEvent(new Event("input", { bubbles: true }));
             t.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1055,7 +1055,7 @@ export const GESTE = {
         const b = document.querySelector(".sec-act.kf-lt-akt");
         const x = b ? [...b.querySelectorAll("button.btn")][i] : null;
         if (!x || x.disabled) return false;
-        x.scrollIntoView({ block: "center" }); x.click();
+        x.scrollIntoView({ block: "center", behavior: "instant" }); x.click();
         return true;
       }, i);
       if (!clic) { gemacht.push({ art, knopf: barre.knoepfe[i].label, statut: "introuvable" }); continue; }
@@ -1198,7 +1198,7 @@ export const GESTE = {
         return { ok: false, grund: `la ligne n offre aucun bouton actif « ${rolle} »`,
           gesehen: [...el.querySelectorAll("button")].map((x) => `${n(x.innerText)}${x.disabled ? " (eteint)" : ""}`) };
       }
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText) };
     }, { sig, rolle });
 
@@ -1268,7 +1268,7 @@ export const GESTE = {
         const t = el ? el.querySelector(".kf-beleg-row textarea") : null;
         if (!t) return false;
         const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-        t.scrollIntoView({ block: "center" }); t.focus();
+        t.scrollIntoView({ block: "center", behavior: "instant" }); t.focus();
         setter.call(t, String(g));
         t.dispatchEvent(new Event("input", { bubbles: true }));
         t.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1592,7 +1592,7 @@ export const GESTE = {
       const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
       const c = tr ? [...tr.querySelectorAll('input[type="checkbox"]')][j] : null;
       if (!c || c.disabled) return false;
-      c.scrollIntoView({ block: "center" }); c.click();
+      c.scrollIntoView({ block: "center", behavior: "instant" }); c.click();
       return true;
     }, { i, j });
 
@@ -1633,7 +1633,7 @@ export const GESTE = {
       const tds = tr ? [...tr.querySelectorAll("td")] : [];
       const b = tds[2] ? tds[2].querySelector("button.linkbtn") : null;
       if (!b) return false;
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return true;
     }, ziel.i);
     let zurueck = { ok: false, grund: "le bouton « Standard » n a pas ete trouve apres l ajout" };
@@ -1705,7 +1705,7 @@ export const GESTE = {
       const bs = [...document.querySelectorAll(".plan-toolbar .seg2 button")];
       const b = bs.find((x) => n(x.innerText).startsWith("🕓"));
       if (!b) return { ok: false, reiter: bs.map((x) => n(x.innerText)) };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText), reiter: bs.map((x) => n(x.innerText)) };
     });
     if (!reiter.ok) {
@@ -1782,7 +1782,7 @@ export const GESTE = {
       const akt = tds[tds.length - 1];
       const b = akt ? [...akt.querySelectorAll("button.linkbtn")].find((x) => !x.disabled && n(x.innerText).startsWith(prefixe)) : null;
       if (!b) return { ok: false, grund: `la ligne ne porte aucun bouton actif commencant par « ${prefixe} »`, gesehen: akt ? [...akt.querySelectorAll("button")].map((x) => n(x.innerText)) : [] };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText) };
     }, { sig, prefixe });
 
@@ -1853,7 +1853,7 @@ export const GESTE = {
       if (!d) return null;
       d.open = true;
       const s = d.querySelector("summary");
-      if (s) s.scrollIntoView({ block: "center" });
+      if (s) s.scrollIntoView({ block: "center", behavior: "instant" });
       return { summary: n(s ? s.innerText : ""), zeilen: [...d.querySelectorAll(".fns")].map((x) => n(x.innerText)).slice(0, 8) };
     });
 
@@ -1952,7 +1952,7 @@ export const GESTE = {
       const el = [...document.querySelectorAll(".ub-row")][i];
       const b = el ? el.querySelector(".ub-btns button.btn-ghost.sm") : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return true;
     }, ziel.i);
     if (!ouvre) return { statut: "BLOCKED", lu: { ziel }, grund: "le bouton « 💬 Rückmeldung erfassen » a disparu entre la lecture et le clic" };
@@ -2009,7 +2009,7 @@ export const GESTE = {
             : "aucune ligne .ub-erf-s du panneau ne correspond a une Schicht que la carte annonce en attente",
           gelesen: reihen.map((x) => x.text), erwartet: offene };
       }
-      gut.knopf.scrollIntoView({ block: "center" }); gut.knopf.click();
+      gut.knopf.scrollIntoView({ block: "center", behavior: "instant" }); gut.knopf.click();
       return { ok: true, umfang: "schicht", schicht: gut.text, label: n(gut.knopf.innerText),
         gelesen: reihen.map((x) => x.text) };
     }, { i: ziel.i, offene: ziel.offene_schichten });

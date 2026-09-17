@@ -567,7 +567,7 @@ const keineSchreibZeile = (pilot) =>
 const pilotZeileKlicken = (page, name) => page.evaluate((n) => {
   const tr = [...document.querySelectorAll("tr[data-baustelle]")].find((x) => x.getAttribute("data-baustelle") === n);
   if (!tr) return { ok: false, grund: `aucune ligne « ${n} » dans le tableau de pilotage` };
-  tr.scrollIntoView({ block: "center" });
+  tr.scrollIntoView({ block: "center", behavior: "instant" });
   const r = tr.getBoundingClientRect();
   tr.click();
   return { ok: true, rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
@@ -692,7 +692,7 @@ const alarmKlicken = (page, i) => page.evaluate((n) => {
   const d = s && [...s.querySelectorAll(".sec-b .drow")][n];
   if (!d) return { ok: false, grund: `la ligne d alarme n° ${n} n est plus a l ecran` };
   if (d.getAttribute("role") !== "button") return { ok: false, grund: `la ligne d alarme n° ${n} n est pas ouvrable (aucun role=button : elle ne nomme aucune Baustelle du tableau)` };
-  d.scrollIntoView({ block: "center" });
+  d.scrollIntoView({ block: "center", behavior: "instant" });
   const r = d.getBoundingClientRect();
   d.click();
   return { ok: true, libelle: nu(d.innerText).slice(0, 160),
@@ -771,7 +771,7 @@ const vorschlagFormOeffnen = (page) => page.evaluate(() => {
   const b = s.querySelector(".sec-h button");
   if (!b) return { ok: false, grund: "le bouton « + Entscheidung vorschlagen » est absent de l en-tete de la section ✅" };
   if (b.disabled) return { ok: false, grund: "le bouton « + Entscheidung vorschlagen » est ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, libelle: nu(b.innerText) };
 });
@@ -796,7 +796,7 @@ const vorschlagFuellen = (page, d) => page.evaluate((v) => {
   // justement celui qui passait inapercu.
   const setzen = (el, wert) => {
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
     if (el.tagName === "SELECT" && ![...el.options].some((x) => x.value === String(wert))) return false;
     el.focus();
@@ -838,7 +838,7 @@ const vorschlagAbsenden = (page) => page.evaluate(() => {
   const b = f && f.querySelector(".fakt button.btn-prim");
   if (!b) return { ok: false, grund: "le bouton d envoi du formulaire de proposition est absent" };
   if (b.disabled) return { ok: false, grund: "le bouton d envoi du formulaire de proposition est ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, libelle: nu(b.innerText) };
 });
@@ -898,7 +898,7 @@ const regelKnopf = (page, zeichen) => page.evaluate((z) => {
       hinweis: nu((fakten.querySelector("span.fns") || {}).innerText) || null };
   }
   if (b.disabled) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » est ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, libelle: nu(b.innerText) };
 }, zeichen);
@@ -919,7 +919,7 @@ const regelFormFuellen = (page, w) => page.evaluate((v) => {
   // visible et non un vert.
   const setzen = (el, wert) => {
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
     if (el.tagName === "SELECT" && ![...el.options].some((x) => x.value === String(wert))) return false;
     el.focus();
@@ -950,7 +950,7 @@ const regelFormSpeichern = (page) => page.evaluate(() => {
   const b = f && f.querySelector(".fakt button.btn-prim");
   if (!b) return { ok: false, grund: "le bouton « Speichern » du formulaire des Regeln est absent" };
   if (b.disabled) return { ok: false, grund: "le bouton « Speichern » du formulaire des Regeln est ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, libelle: nu(b.innerText) };
 });
@@ -1134,7 +1134,7 @@ const simFuellen = (page, d) => page.evaluate((v) => {
   if (!akt) return { ok: false, grund: "la barre de saisie de la simulation (.uk-akt) n est pas rendue" };
   const setzen = (el, wert) => {
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
     if (el.tagName === "SELECT" && ![...el.options].some((x) => x.value === String(wert))) return false;
     el.focus();
@@ -1167,7 +1167,7 @@ const simKnopf = (page, nth) => page.evaluate((n) => {
   const b = akt && [...akt.querySelectorAll("button")][n];
   if (!b) return { ok: false, grund: `le bouton n° ${n} de la barre de la simulation est absent` };
   if (b.disabled) return { ok: false, grund: `le bouton n° ${n} de la barre de la simulation est ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, libelle: nu(b.innerText) };
 }, nth);
@@ -1221,7 +1221,7 @@ const rentabAnalyse = (page, name) => page.evaluate((n) => {
   const b = tr.querySelector("td:last-child button");
   if (!b) return { ok: false, grund: `la ligne « ${n} » ne porte aucun bouton de bout de ligne` };
   if (b.disabled) return { ok: false, grund: `le bouton de la ligne « ${n} » est ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, libelle: nu(b.innerText),
@@ -1325,7 +1325,7 @@ const formVerlassen = (page) => page.evaluate(() => {
   if (!f) return { ok: false, grund: "le formulaire ➕ EIGENE KOSTEN ERFASSEN n est pas rendu (.st-form absent)" };
   const b = f.querySelector("button.btn.ghost:not(.sm)");
   if (!b) return { ok: true, schon: true };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, schon: false };
 });
@@ -1354,7 +1354,7 @@ const formFuellen = (page, d) => page.evaluate((v) => {
   if (!f) return { ok: false, grund: "le formulaire ➕ EIGENE KOSTEN ERFASSEN n est pas rendu (.st-form absent)" };
   const setzen = (el, wert, wahl = false) => {
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     if (wahl) {
       const opt = [...el.options].find((x) => x.value === String(wert))
         || [...el.options].find((x) => nu(x.text) === String(wert));
@@ -1399,7 +1399,7 @@ const formSpeichern = (page) => page.evaluate(() => {
       hinweis: nu((f.querySelector(".hint") || {}).innerText) || null };
   }
   if (b.disabled) return { ok: false, grund: "le bouton d enregistrement est ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, libelle: nu(b.innerText) };
 });
@@ -1420,7 +1420,7 @@ const eigeneBearbeiten = (page, teil) => page.evaluate((t) => {
     return { ok: false, grund: `le bouton « ✏ Bearbeiten » est absent de la carte « ${t} » : domaine « kosten » refuse a ce profil`,
       gesehen: [...k.querySelectorAll(".st-actions button")].map((x) => ({ text: nu(x.innerText), klassen: String(x.className) })) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, libelle: nu(b.innerText) };
 }, teil);
@@ -1472,7 +1472,7 @@ async function zumCockpit(page, o) {
     const seg = document.querySelector(".st-period .seg");
     const b = seg && [...seg.querySelectorAll("button")][3];   // PERIODEN[3] = « jahr »
     if (!b) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }).catch(() => false);
@@ -2159,7 +2159,7 @@ export const GESTE = {
       const b = [...k.querySelectorAll(".uk-akt button")].find((x) => nu(x.innerText).startsWith("✏"));
       if (!b) return { ok: false, grund: "le bouton « ✏ Vorschlag korrigieren » a disparu de la carte" };
       if (b.disabled) return { ok: false, grund: "le bouton « ✏ Vorschlag korrigieren » est ferme" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, libelle: nu(b.innerText) };
     }, karte.massnahme);
@@ -2185,7 +2185,7 @@ export const GESTE = {
       const el = texte[1];
       if (!el) return { ok: false, grund: "le champ « Entscheidung / Maßnahme » est absent du formulaire de correction" };
       const vorher = el.value;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       el.focus();
       Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(el, t);
       el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -2210,7 +2210,7 @@ export const GESTE = {
       const b = k && k.querySelector(".fgrid .fakt button.btn-prim");
       if (!b) return { ok: false, grund: "le bouton de confirmation du formulaire de correction est absent" };
       if (b.disabled) return { ok: false, grund: "le bouton de confirmation du formulaire de correction est ferme" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, libelle: nu(b.innerText) };
     }, karte.massnahme);

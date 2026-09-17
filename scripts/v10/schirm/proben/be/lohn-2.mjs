@@ -217,7 +217,7 @@ async function ongletOeffnen(page, o, { rang, wurzel, nom }) {
   const klick = (i) => page.evaluate((k) => {
     const b = [...document.querySelectorAll(".plan-toolbar.lohn-bar .seg2 button")][k];
     if (!b) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return String(b.innerText || "").replace(/\s+/g, " ").trim();
   }, i);
@@ -371,7 +371,7 @@ const meineKarte = (liste, marke) => ((liste && liste.karten) || [])
 const erledigteZeigen = (page, an) => page.evaluate((an) => {
   const el = document.querySelector(".kf-lt.lohn-klr .klr-leiste label.chk input[type=\"checkbox\"]");
   if (!el) return { ok: false, grund: "la case « auch freigegebene und verworfene zeigen » est absente de la barre (.klr-leiste label.chk)" };
-  if (!!el.checked !== !!an) { el.scrollIntoView({ block: "center" }); el.click(); }
+  if (!!el.checked !== !!an) { el.scrollIntoView({ block: "center", behavior: "instant" }); el.click(); }
   return { ok: true, checked: !!el.checked };
 }, an);
 
@@ -419,7 +419,7 @@ async function fallAnlegen(page, o, marke) {
     if (!b) return { ok: false, grund: "le bouton « Fall anlegen » (.klr-neu .fakt button) est absent" };
     if (b.disabled) return { ok: false, grund: "le bouton « Fall anlegen » est desactive" };
     const r = b.getBoundingClientRect();
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, gewaehlt: opt.value, knopf: n(b.innerText), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
   }, { nom: MA_NOM, grundText });
@@ -454,7 +454,7 @@ const karteKlick = (page, marke, ikone) => page.evaluate(({ marke, ikone }) => {
       knoepfe: alle.map((x) => ({ text: n(x.innerText), aus: !!x.disabled })),
     };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const sicht = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 0);
   if (!sicht) return { ok: false, grund: `le bouton « ${n(b.innerText)} » n est pas a l ecran (rect ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)})` };
@@ -515,7 +515,7 @@ const karteFormularSendenRoh = (page, marke) => page.evaluate(({ marke }) => {
   const b = karte.querySelector(".klr-akt label.klr-form + button.btn-mini");
   if (!b) return { ok: false, grund: "le bouton d envoi du formulaire (label.klr-form + button.btn-mini) est absent" };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » reste ferme — le motif obligatoire n est pas pris en compte` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, label: n(b.innerText), rechteck: { x: Math.round(r.x), y: Math.round(r.y), b: Math.round(r.width), h: Math.round(r.height) } };
@@ -543,7 +543,7 @@ const boxOk = (page) => page.evaluate(() => {
   const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
   if (!b) return { ok: false, grund: "la boite de confirmation n a pas de bouton primaire" };
   if (b.disabled) return { ok: false, grund: "le bouton de confirmation est ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 });
@@ -845,7 +845,7 @@ const feldSetzen = (page, ziel, wert) => page.evaluate(({ ziel, wert }) => {
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const set = Object.getOwnPropertyDescriptor(proto, "value").set;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const r = el.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le champ n a aucune surface a l ecran" };
   const vorher = el.type === "checkbox" ? !!el.checked : el.value;
@@ -1674,7 +1674,7 @@ export const GESTE = {
         .find((s) => s.querySelector("table.tbl.schmal"));
       const b = sek && sek.querySelector(".sec-b > button.btn");
       if (!b) return { ok: false };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton n a aucune surface a l ecran" };
       b.click();
@@ -1733,7 +1733,7 @@ export const GESTE = {
       if (Number(h) !== 23) return { ok: false, grund: `la ligne du rang ${rang + 1} ne porte pas le palier d essai mais « ${h} » h : on ne retire rien` };
       const b = tr.querySelector("td.r button.btn.ghost.sm");
       if (!b) return { ok: false, grund: "la ligne n offre pas son bouton de retrait" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton de retrait n a aucune surface a l ecran" };
       b.click();
@@ -1867,7 +1867,7 @@ export const GESTE = {
       if (!tr) return { ok: false, grund: "ligne absente" };
       const b = tr.querySelector("td.no-print button.linkbtn");
       if (!b) return { ok: false, grund: "le bouton « Standard » n est pas offert sur cette ligne" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, label: n(b.innerText) };
     }, VERTRAG_PROBE);

@@ -281,7 +281,7 @@ async function reiterSetzen(page, idx, erwartet) {
     const tb = document.querySelector(".plan-toolbar");
     const b = tb ? [...tb.querySelectorAll(".seg2 button")][i] : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }, idx);
@@ -451,7 +451,7 @@ async function modalJa(page, { erwartet = null, freitext = null, sekunden = 12 }
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -474,7 +474,7 @@ async function modalNein(page) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .m-actions button.btn-ghost") || document.querySelector(".modal-bg .m-x");
     if (!b) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -598,7 +598,7 @@ async function journalAktion(page, ident, bild) {
         angeboten: akt ? [...akt.querySelectorAll("button.linkbtn")].map((x) => (x.innerText || "").replace(/\s+/g, " ").trim()) : [] };
     }
     if (b.disabled || b.getAttribute("aria-disabled") === "true") return { ok: false, grund: `le bouton « ${bild} » est desactive` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${bild} » n a aucune surface a l ecran` };
     b.click();
@@ -713,7 +713,7 @@ async function artikelFormOeffnen(page) {
     if (sec.querySelector(".fp-form")) return { ok: true, wie: "deja ouvert" };
     const b = sec.querySelector("button.btn-addp");
     if (!b || b.disabled) return { ok: false, grund: "le bouton « + Artikel » n est pas offert (droit `material` refuse ?)" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, wie: "clic" };
   });
@@ -741,7 +741,7 @@ async function artikelFeld(page, index, wert) {
     const l = [...form.querySelectorAll(":scope > label.lbl")][index];
     const el = l ? l.querySelector("input, select") : null;
     if (!el) return { ok: false, grund: `le champ n° ${index} du formulaire d article manque` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par le selecteur n° ${index}` };
@@ -776,7 +776,7 @@ async function artikelSpeichern(page) {
     const sec = [...document.querySelectorAll("section.sec")].find((s) => n(s.querySelector(".sec-n")) === "📦");
     const b = sec ? [...sec.querySelectorAll("button.btn-prim.fp-einst-btn")].find((x) => !x.disabled && x.getClientRects().length > 0) : null;
     if (!b) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -883,7 +883,7 @@ async function sheetOeffnen(page, name) {
     if (!k) return { ok: false, grund: `aucune carte « ${name} » dans l onglet Artikel` };
     const b = k.querySelector("button.btn-ghost.sm");
     if (!b || b.disabled) return { ok: false, grund: "la carte ne porte pas le bouton « Ausgeben / Zurücknehmen »" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, name);
@@ -1519,7 +1519,7 @@ export const GESTE = {
       const karte = [...document.querySelectorAll(".mat-qr-karte")].find((x) => n(x.querySelector("b")) === nom);
       const b = karte ? karte.querySelector("button.linkbtn") : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, name);
@@ -1619,7 +1619,7 @@ export const GESTE = {
       const el = l ? l.querySelector("input[type=checkbox]") : null;
       if (!el) return false;
       if (!!el.checked === !!an) return true;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       el.click();
       return true;
     }, { i: ziel, an });
@@ -1939,7 +1939,7 @@ export const GESTE = {
       const b = k ? k.querySelector("button.ma-mat-return") : null;
       if (!b) return { ok: false, grund: "la carte ne porte pas « ↩ Ins Lager zurückbringen »" };
       if (b.disabled) return { ok: false, grund: `« ↩ » est desactive : ${b.title || "sans motif affiche"}` };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true };
     }, karte.name);
@@ -2169,7 +2169,7 @@ export const GESTE = {
       const k = [...sec.querySelectorAll(".ma-mat-card")].find((x) => n(x.querySelector("b")) === nom);
       const b = k ? k.querySelector("button.ma-mat-return") : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, u2.name);
@@ -2460,7 +2460,7 @@ async function maReiter(page, i) {
   const r = await page.evaluate((i) => {
     const b = [...document.querySelectorAll("nav.tabbar button")][i];
     if (!b) return { ok: false, grund: `aucun onglet n° ${i} dans \`nav.tabbar\`` };
-    if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center" }); b.click(); }
+    if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     return { ok: true };
   }, i);
   if (!r.ok) return r;
@@ -2881,7 +2881,7 @@ async function brettAktion(page, titel, was) {
     const b = was === "bearbeiten" ? h.querySelector("button.btn-ghost.sm") : h.querySelector("button.edp-del");
     if (!b) return { ok: false, grund: `l annonce ne porte pas le bouton « ${was === "bearbeiten" ? "✎" : "×"} »` };
     if (b.disabled) return { ok: false, grund: `le bouton « ${was} » est desactive` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, { titel, was });

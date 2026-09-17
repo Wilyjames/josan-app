@@ -26,7 +26,7 @@ export async function maTab(page, idx) {
   const ok = await page.evaluate((idx) => {
     const b = document.querySelectorAll("nav.tabbar button")[idx];
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, idx);
   await warten(900);
   return ok;
@@ -89,7 +89,7 @@ export async function klickTestId(page, testid) {
   return page.evaluate((testid) => {
     const b = document.querySelector(`[data-testid="${testid}"]`);
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, testid);
 }
 
@@ -204,7 +204,7 @@ export async function planPsaOuvrir(page, { tag, baustelle, von }) {
     if (!cible) return { ok: false, grund: "carte introuvable" };
     const psaAcc = [...cible.querySelectorAll(".mc-acc button.acc")].find((b) => (b.innerText || "").includes("🦺"));
     if (!psaAcc) return { ok: false, grund: "accordéon PSA (🦺) absent de la carte" };
-    if (!psaAcc.classList.contains("open")) { psaAcc.scrollIntoView({ block: "center" }); psaAcc.click(); }
+    if (!psaAcc.classList.contains("open")) { psaAcc.scrollIntoView({ block: "center", behavior: "instant" }); psaAcc.click(); }
     return { ok: true };
   }, { tag, baustelle, von });
 }
@@ -224,7 +224,7 @@ export async function planPsaCocher(page, { tag, baustelle, von }, coche = true)
     if (!cible) return { ok: false, grund: "carte introuvable" };
     const box = cible.querySelector(".mc-acc input[type=checkbox]");
     if (!box) return { ok: false, grund: "case PSA absente (accordéon fermé ?)" };
-    if (!!box.checked !== !!coche) { box.scrollIntoView({ block: "center" }); box.click(); }
+    if (!!box.checked !== !!coche) { box.scrollIntoView({ block: "center", behavior: "instant" }); box.click(); }
     return { ok: true };
   }, { tag, baustelle, von, coche });
 }
@@ -246,7 +246,7 @@ export async function planBaustelleProblemOeffnen(page, { tag, baustelle, von })
     const btns = [...cible.querySelectorAll("button.btn-problem")];
     const btn = btns.find((b) => !b.getAttribute("style")); // le second porte un style inline ambré
     if (!btn) return { ok: false, grund: "bouton Problem absent", boutons: btns.map((b) => n(b.innerText)) };
-    btn.scrollIntoView({ block: "center" }); btn.click();
+    btn.scrollIntoView({ block: "center", behavior: "instant" }); btn.click();
     return { ok: true };
   }, { tag, baustelle, von });
 }
@@ -272,7 +272,7 @@ export async function wocheBestaetigenKlicken(page) {
   return page.evaluate(() => {
     const b = document.querySelector("button.cbtn:not([disabled])");
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
 }
 
@@ -296,7 +296,7 @@ export async function notfallStandortCliquer(page) {
     const bloc = document.querySelector(".notfall");
     const b = bloc && bloc.querySelector("button");
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
 }
 
@@ -393,7 +393,7 @@ export async function tauschAnMichAccepter(page) {
   return page.evaluate(() => {
     const b = document.querySelector(".kf-item.orange .bst-ok");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
 }
 
@@ -419,7 +419,7 @@ export async function chatSchichtOuvrir(page, contientBaustelle) {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
     const c = [...document.querySelectorAll(".chat-schicht-karte")].find((k) => !contient || n(k.innerText).includes(contient));
     if (!c) return false;
-    c.scrollIntoView({ block: "center" }); c.click(); return true;
+    c.scrollIntoView({ block: "center", behavior: "instant" }); c.click(); return true;
   }, contientBaustelle || null);
 }
 
@@ -430,7 +430,7 @@ export async function chatPriveOuvrir(page, contientNom) {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
     const p = [...document.querySelectorAll(".chat-team-pill")].find((b) => !contient || n(b.innerText).includes(contient));
     if (!p) return false;
-    p.scrollIntoView({ block: "center" }); p.click(); return true;
+    p.scrollIntoView({ block: "center", behavior: "instant" }); p.click(); return true;
   }, contientNom || null);
 }
 
@@ -679,7 +679,7 @@ export async function unterkunftProblemOuvrir(page) {
     if (!sec) return false;
     const btn = [...sec.querySelectorAll("button")].find((b) => (b.innerText || "").includes("⚠"));
     if (!btn) return false;
-    btn.scrollIntoView({ block: "center" }); btn.click(); return true;
+    btn.scrollIntoView({ block: "center", behavior: "instant" }); btn.click(); return true;
   });
 }
 

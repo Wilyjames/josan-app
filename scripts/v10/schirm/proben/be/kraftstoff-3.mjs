@@ -224,7 +224,7 @@ const boxAbwarten = (page, sekunden = 10) => bisWahr(() => boxOffen(page), (x) =
 const boxOk = (page) => ev(page, () => {
   const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
 });
 
 /** Le texte d une `section.sec` designee par le caractere de son `.sec-n`.
@@ -283,7 +283,7 @@ async function ausserOnglet(page, emoji) {
     if (!aussen) return { ok: false, grund: "aucune barre .seg2.wide hors de .kf-lt" };
     const b = [...aussen.querySelectorAll("button")].find((x) => n(x.innerText).startsWith(e));
     if (!b) return { ok: false, grund: `aucun onglet ne commence par « ${e} »`, labels: [...aussen.querySelectorAll("button")].map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: n(b.innerText) };
   }, emoji);
 }
@@ -296,7 +296,7 @@ async function innenOnglet(page, emoji) {
     if (!innen) return { ok: false, grund: "aucune barre .seg2.wide dans .kf-lt (le Leitstand n est pas monte)" };
     const b = [...innen.querySelectorAll("button")].find((x) => n(x.innerText).startsWith(e));
     if (!b) return { ok: false, grund: `aucun onglet du Leitstand ne commence par « ${e} »`, labels: [...innen.querySelectorAll("button")].map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: n(b.innerText) };
   }, emoji);
 }
@@ -327,7 +327,7 @@ async function v1Onglet(page, rang) {
     if (!leiste) return { ok: false, grund: "aucune barre .plan-toolbar .seg2 ne porte l onglet « 📍 » de l Auswertung v1" };
     const b = [...leiste.querySelectorAll("button")][r];
     if (!b) return { ok: false, grund: `aucun onglet au rang ${r}`, labels: [...leiste.querySelectorAll("button")].map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: n(b.innerText), anzahl: leiste.querySelectorAll("button").length };
   }, rang);
 }
@@ -585,7 +585,7 @@ const wochenKnopf = (page, i, rang) => ev(page, ({ k, r }) => {
   const b = [...tr.querySelectorAll("button.linkbtn")][r];
   if (!b) return { ok: false, grund: `la ligne ${k} ne porte pas de bouton au rang ${r}` };
   if (b.disabled || b.matches(":disabled")) return { ok: false, grund: `le bouton « ${n(b.innerText)} » de la ligne ${k} est inerte` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r1 = b.getBoundingClientRect();
   b.click();
   return { ok: true, label: n(b.innerText), sichtbar: r1.width > 0 && r1.height > 0 && r1.top < (window.innerHeight + r1.height) };
@@ -638,7 +638,7 @@ async function adresseSchreiben(page, i, wert) {
     const inp = tr && tr.querySelector("input.inp.cell");
     if (!inp) return { ok: false, grund: `la ligne ${k} ne porte pas de champ d adresse` };
     if (inp.matches(":disabled")) return { ok: false, grund: "le champ d adresse est inerte (droit canParam refuse)" };
-    inp.scrollIntoView({ block: "center" });
+    inp.scrollIntoView({ block: "center", behavior: "instant" });
     inp.focus();
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
     setter.call(inp, String(w));
@@ -676,7 +676,7 @@ const budgetSchreiben = (page, wert) => ev(page, (w) => {
     .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "M");
   const inp = sek ? [...sek.querySelectorAll("input")].find((x) => x.type === "number") : null;
   if (!inp) return { ok: false, grund: "champ du budget introuvable" };
-  inp.scrollIntoView({ block: "center" });
+  inp.scrollIntoView({ block: "center", behavior: "instant" });
   inp.focus();
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
   setter.call(inp, String(w));
@@ -839,7 +839,7 @@ const tankbelegLoeschenKlick = (page, i) => ev(page, (k) => {
   if (!d) return { ok: false, grund: `aucune ligne de Tankbeleg au rang ${k}` };
   const b = [...d.querySelectorAll("button.linkbtn")].find((x) => n(x.innerText).includes("🗑"));
   if (!b) return { ok: false, grund: "la ligne ne porte pas de bouton 🗑 (DARF_TANK ou le droit dateien manque)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton 🗑 n a aucune surface a l ecran" };
   b.click();
@@ -935,7 +935,7 @@ async function parameterSpielen(page, o, stand) {
     const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
     const b = tr ? [...tr.querySelectorAll("button.linkbtn")][0] : null;
     if (!b) return { ok: false, grund: "aucun bouton de verification sur cette ligne" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: n(b.innerText) };
   }, ziel.i);
   let pruefung = { versucht: pruefKlick, ergebnis: null };
@@ -1072,7 +1072,7 @@ export const GESTE = {
           .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "Σ");
         const b = sek ? [...sek.querySelectorAll('.seg2[role="tablist"] button')][rang] : null;
         if (!b) return { ok: false };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, label: n(b.innerText) };
       }, r);
       if (!clique.ok) { perioden.push({ rang: r, ok: false, grund: "aucun bouton de periode a ce rang" }); continue; }
@@ -1128,7 +1128,7 @@ export const GESTE = {
         .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "Σ");
       const tr = sek ? sek.querySelector("tr.kf-ber-z") : null;
       if (!tr) return { ok: false };
-      tr.scrollIntoView({ block: "center" }); tr.click();
+      tr.scrollIntoView({ block: "center", behavior: "instant" }); tr.click();
       return { ok: true, label: n((tr.querySelector("td") || {}).innerText) };
     });
     const nachMaus = await bisWahr(() => berichtLesen(page), (x) => !!x && !!x.detail, 15);
@@ -1167,7 +1167,7 @@ export const GESTE = {
         .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "Σ");
       const tr = sek ? sek.querySelector("tr.kf-ber-z") : null;
       if (!tr) return { ok: false };
-      tr.scrollIntoView({ block: "center" });
+      tr.scrollIntoView({ block: "center", behavior: "instant" });
       tr.focus();
       return { ok: document.activeElement === tr, tabIndex: tr.tabIndex };
     });
@@ -1523,7 +1523,7 @@ export const GESTE = {
         const b = sek.querySelector("button.btn-wa");
         if (!b || b.matches(":disabled")) return { ok: false, grund: "le bouton « WhatsApp Monats-Bericht » (button.btn-wa) est absent ou inerte" };
         const sel = sek.querySelector("select.inp");
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, monat: sel ? n((sel.options[sel.selectedIndex] || {}).text) : "", monate: sel ? sel.options.length : 0 };
       });
       let monat = { versucht: klickM };
@@ -1554,7 +1554,7 @@ export const GESTE = {
           .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "M");
         const b = sek ? [...sek.querySelectorAll(".fin-form button.btn-ghost")][0] : null;
         if (!b || b.matches(":disabled")) return { ok: false, grund: "le bouton de repli « Kopieren » est absent ou inerte" };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, label: n(b.innerText) };
       });
       const toastsK = klickK.ok ? await toastsSammeln(page, 6) : { alle: [], warnungen: [], fehler: [] };
@@ -2119,7 +2119,7 @@ export const GESTE = {
       const sek = [...document.querySelectorAll("section.sec")]
         .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "💶");
       const b = sek ? [...sek.querySelectorAll(".sec-h button")].find((x) => n(x.innerText).startsWith("＋")) : null;
-      if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
+      if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     });
     await warten(1800);
     const nachKlick = await ev(page, () => {

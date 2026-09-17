@@ -279,7 +279,7 @@ export const GESTE = {
     const klickCta = () => page.evaluate(() => {
       const b = document.querySelector(".fl-card .fl-nav .fl-cta");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     });

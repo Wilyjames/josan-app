@@ -213,7 +213,7 @@ async function zurAnsicht(page, o, vue, gruppe, eintrag) {
   const clic = await page.evaluate((v) => {
     const b = document.querySelector(`.side-grp-items button[data-view="${v}"]`);
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, vue);
   if (!clic) return { ok: false, grund: `aucune entree de menu ne porte data-view="${vue}"` };
   const r = await bis(page, (v) => {
@@ -345,7 +345,7 @@ async function modalJa(page, { freitext = null, erwartet = null, sekunden = 12 }
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!geklickt) return { ok: false, grund: "le bouton primaire de la boite n est pas cliquable", gelesen, vorEingabe };
   for (let i = 0; i < 60; i++) {
@@ -474,7 +474,7 @@ async function brettAktion(page, marke, was) {
     if (b.disabled) return { ok: false, grund: `le bouton « ${was} » est desactive` };
     const r = b.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${was} » est rendu hors ecran (${Math.round(r.width)}x${Math.round(r.height)})` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, { marke, was });
@@ -500,7 +500,7 @@ async function brettFussAktion(page, marke, was) {
     if (b.disabled) return { ok: false, grund: `le bouton « ${was} » est desactive` };
     const r = b.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${was} » est rendu hors ecran` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, text: n(b) };
   }, { marke, was });
@@ -771,7 +771,7 @@ async function periodeWaehlen(page, index) {
   return page.evaluate((i) => {
     const b = [...document.querySelectorAll(".st-period .seg button")][i];
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, index);
 }
 

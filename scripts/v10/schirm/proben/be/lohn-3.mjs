@@ -230,7 +230,7 @@ const tabKlicken = (page, label) => page.evaluate((label) => {
   const knoepfe = [...document.querySelectorAll(".seg2 button")];
   const b = knoepfe.find((x) => n(x.innerText) === label);
   if (!b) return { ok: false, gesehen: knoepfe.map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, label);
@@ -340,7 +340,7 @@ const erfassenFeld = (page, welches, wert) => page.evaluate(new Function("welche
   else if (welches === "notiz") el = [...k.querySelectorAll('input:not([type="date"]):not([type="number"])')]
     .filter((x) => x.placeholder !== "09:00" && x.placeholder !== "17:00").pop();
   if (!el) return { ok: false, grund: "le champ « " + welches + " » est absent de la carte de saisie" };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((o) => o.value === wert);
     if (!opt) return { ok: false, grund: "le Mitarbeiter « " + wert + " » est absent du sélecteur",
@@ -363,7 +363,7 @@ const erfassenKlick = (page) => page.evaluate(new Function(`${BUERO_DOM}
   if (!k) return { ok: false, grund: "la carte de saisie du Büro-Tag est absente" };
   const b = k.querySelector("button.btn-prim");
   if (!b || b.disabled) return { ok: false, grund: "le bouton de saisie est absent ou fermé" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 `));
@@ -386,7 +386,7 @@ const zeileKlick = (page, { datum, marke, was }) => page.evaluate(new Function("
   else if (was === "loeschen") el = tr.querySelector("button.edp-del");
   if (!el || el.disabled) return { ok: false, grund: "le bouton « " + was + " » est absent ou fermé sur cette ligne",
     zeile: zeileLesen(tr) };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.click();
   return { ok: true, text: n(el.innerText) };
 `), datum, marke, was);
@@ -417,7 +417,7 @@ const korrFeld = (page, welches, wert) => page.evaluate(new Function("welches", 
   if (!el) return { ok: false, grund: "le champ « " + welches + " » est absent de la carte de correction" };
   const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   setter.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -431,7 +431,7 @@ const korrSpeichern = (page) => page.evaluate(new Function(`${BUERO_DOM}
   const b = [...k.querySelectorAll("button.btn-mini")][0];
   if (!b) return { ok: false, grund: "la carte de correction n'offre pas de bouton d'enregistrement" };
   if (b.disabled) return { ok: false, grund: "le bouton d'enregistrement de la correction reste fermé — le motif est obligatoire (Grund ist Pflicht)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 `));
@@ -449,7 +449,7 @@ const monatPruefenKlick = (page) => page.evaluate(() => {
   if (!b || b.disabled) return { ok: false, grund: "le bouton de validation du mois est absent ou fermé",
     knoepfe: [...barre.querySelectorAll("button")].map((x) => n(x.innerText)) };
   if (/\u{1F512}/u.test(n(b.innerText))) return { ok: false, grund: `le premier bouton de la barre est celui qui FERME le mois (« ${n(b.innerText)} ») : on ne le touche pas` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 });
@@ -523,7 +523,7 @@ const kondiFeld = (page, welches, wert) => page.evaluate(new Function("welches",
   else if (welches === "sollWoche") el = zahlen[2];
   else if (welches === "sollMonat") el = zahlen[3];
   if (!el) return { ok: false, grund: "le champ « " + welches + " » est absent de la carte des Konditionen (" + zahlen.length + " champ(s) numérique(s), " + labels.length + " label(s))" };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((o) => o.value === wert);
     if (!opt) return { ok: false, grund: "la valeur « " + wert + " » est absente du sélecteur",
@@ -558,7 +558,7 @@ const kondiSpeichern = (page) => page.evaluate(new Function(`${BUERO_DOM}
   if (!k) return { ok: false, grund: "la carte des Büro-Konditionen est absente" };
   const b = k.querySelector(".fakt button.btn-mini") || k.querySelector("button.btn-mini");
   if (!b || b.disabled) return { ok: false, grund: "le bouton d'enregistrement des Konditionen est absent ou fermé" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 `));
@@ -577,7 +577,7 @@ const nachweisWahl = (page, welches, wert) => page.evaluate(({ welches, wert }) 
   if (!opt) return { ok: false, grund: `« ${wert} » est absent du sélecteur « ${welches} »`,
     optionen: [...el.options].map((o) => o.value).filter(Boolean).slice(0, 30) };
   const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   setter.call(el, opt.value);
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, gewaehlt: n(opt.text) };
@@ -633,7 +633,7 @@ const nachweisPdfKlick = (page) => page.evaluate(() => {
   if (!h) return { ok: false, grund: "aucun en-tête ne porte le bouton de téléchargement (⬇) : le document n'est pas rendu pour ce couple Mitarbeiter/mois" };
   const b = [...h.querySelectorAll("button")].find((x) => /⬇/.test(n(x.innerText)));
   if (!b || b.disabled) return { ok: false, grund: "le bouton « ⬇ PDF (Vorlage) » est absent ou fermé" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 });
@@ -649,7 +649,7 @@ const azkFeldTippen = (page, wert) => page.evaluate((wert) => {
   const el = lab.querySelector('input[type="number"]');
   if (el.disabled) return { ok: false, grund: "le champ « AZK Vormonat (h) » est fermé : aucun Mitarbeiter n'est choisi" };
   const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   setter.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -704,7 +704,7 @@ const bereichKlick = (page, index) => page.evaluate((index) => {
   if (!bs.length) return { ok: false, grund: "la bascule Baustelle/Büro n'est pas rendue : cet homme ne fait pas RÉELLEMENT les deux ce mois-ci (hatBeides faux)" };
   const b = bs[index];
   if (!b) return { ok: false, grund: `la bascule ne porte que ${bs.length} bouton(s)`, gesehen: bs.map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 }, index);
@@ -737,7 +737,7 @@ const verlaufExportKlick = (page, index) => page.evaluate((index) => {
   const b = bs[index];
   if (!b || b.disabled) return { ok: false, grund: `le bouton d'export #${index} est absent ou fermé`,
     gesehen: bs.map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 }, index);
@@ -749,7 +749,7 @@ const periodeKlick = (page, index) => page.evaluate((index) => {
   const bs = [...document.querySelectorAll(".st-period .seg button")];
   const b = bs[index];
   if (!b) return { ok: false, grund: `le sélecteur de période ne porte que ${bs.length} bouton(s)`, gesehen: bs.map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText), aktiv: bs.map((x) => /\bon\b/.test(x.className)) };
 }, index);
@@ -898,7 +898,7 @@ const korbZurueckholen = (page, marke) => page.evaluate(new Function("marke", `$
     gesehen: [...k.querySelectorAll(".rowbtns")].map((r) => n(r.innerText)).slice(0, 8) };
   const b = zeile.querySelector("button.btn-mini");
   if (!b || b.disabled) return { ok: false, grund: "la corbeille n'offre aucun bouton de restauration sur cette écriture" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 `), marke);

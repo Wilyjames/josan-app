@@ -485,7 +485,7 @@ async function modalBestaetigen(page, { erwartet = null, freitext = null, sekund
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -556,7 +556,7 @@ async function archivEntfalten(page) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".vlf-filter button");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -752,7 +752,7 @@ const kontoKnopf = (page, mail, art) => page.evaluate(({ mail, art }) => {
   else if (art === "rollen") b = tds[1].querySelector("button.linkbtn");
   if (!b) return { ok: false, grund: `le bouton « ${art} » n est pas offert sur cette ligne (compte courant ?)`, knoepfe: akt.map((x) => nu(x.innerText)) };
   if (b.disabled) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » est ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: nu(b.innerText) };
 }, { mail, art });
@@ -765,7 +765,7 @@ const rollenKasten = (page, i) => page.evaluate((i) => {
   if (!l) return { ok: false, grund: `l editeur n a pas de case n° ${i}` };
   const c = l.querySelector("input[type=checkbox]");
   const vorher = !!c.checked;
-  l.scrollIntoView({ block: "center" });
+  l.scrollIntoView({ block: "center", behavior: "instant" });
   c.click();
   return { ok: true, vorher, text: (l.innerText || "").replace(/\s+/g, " ").trim() };
 }, i);
@@ -774,7 +774,7 @@ const rollenSpeichern = (page) => page.evaluate(() => {
   const box = [...document.querySelectorAll(".kf-item")].find((d) => d.querySelector("input[type=checkbox]") && d.querySelector(".kf-lt-akt"));
   const b = box ? box.querySelector(".kf-lt-akt button.btn-prim") : null;
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return true;
 });
@@ -832,7 +832,7 @@ async function eigenerZugangSichern(page, o, g) {
     const sek = tbl ? tbl.closest("section.sec") : null;
     const b = sek ? [...sek.querySelectorAll("button.btn-prim")].find((x) => !x.closest(".kf-item")) : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -896,7 +896,7 @@ const maAnlegen = (page) => page.evaluate(() => {
   const sek = tbl ? tbl.closest("section.sec") : null;
   const b = sek ? sek.querySelector("button.btn-addp") : null;
   if (!b || b.disabled) return { ok: false, grund: "le bouton « + Mitarbeiter » n est pas offert sous ce profil" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 });
@@ -922,7 +922,7 @@ const maFeldSetzen = (page, zeileName, feld, wert, index = null) => page.evaluat
     ? tr.querySelector("input.inp.cell[type=email]")
     : [...tr.querySelectorAll("input.inp.cell")][0];
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la ligne` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -948,7 +948,7 @@ const maKnopf = (page, zeileName, art) => page.evaluate(({ zeileName, art }) => 
   else if (art === "entfernen") b = tr.querySelector("button.edp-del");
   if (!b) return { ok: false, grund: `le bouton « ${art} » n est pas offert sur la ligne « ${zeileName} »` };
   if (b.disabled) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » est ferme (title: « ${b.getAttribute("title") || ""} »)` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: nu(b.innerText) };
 }, { zeileName, art });
@@ -1091,7 +1091,7 @@ const matrixKasten = (page, zeile, rollenName) => page.evaluate(({ zeile, rollen
   if (!c) return { ok: false, grund: "la case a cocher manque au profil" };
   if (c.disabled) return { ok: false, grund: `la case « ${rollenName} » est fermee (unentziehbar) sur ce domaine` };
   const vorher = !!c.checked;
-  lab.scrollIntoView({ block: "center" });
+  lab.scrollIntoView({ block: "center", behavior: "instant" });
   c.click();
   return { ok: true, vorher };
 }, { zeile, rollenName });
@@ -1106,7 +1106,7 @@ const matrixStandard = (page, zeile) => page.evaluate((zeile) => {
   const b = [...tr.querySelectorAll("td")][2];
   const k = b ? b.querySelector("button.linkbtn") : null;
   if (!k) return { ok: false, grund: "le bouton « Standard » n est pas rendu : aucune surcharge sur ce domaine" };
-  k.scrollIntoView({ block: "center" });
+  k.scrollIntoView({ block: "center", behavior: "instant" });
   k.click();
   return { ok: true, text: nu(k.innerText) };
 }, zeile);
@@ -1178,7 +1178,7 @@ const sperrregelKlicken = (page, i) => page.evaluate((i) => {
   const l = sek ? [...sek.querySelectorAll("label.lbl")][i] : null;
   const r = l ? l.querySelector("input[type=radio]") : null;
   if (!r) return { ok: false, grund: `la Sperrregel n a pas de choix n° ${i}` };
-  l.scrollIntoView({ block: "center" });
+  l.scrollIntoView({ block: "center", behavior: "instant" });
   r.click();
   return { ok: true };
 }, i);
@@ -1224,7 +1224,7 @@ const speicherMessen = (page) => page.evaluate(() => {
     .find((s) => nu((s.querySelector(".sec-n") || {}).innerText) === "💾");
   const b = sek ? sek.querySelector(".sec-act button.linkbtn") : null;
   if (!b || b.disabled) return { ok: false, grund: "le bouton de mesure de la carte 💾 n est pas offert" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: nu(b.innerText) };
 });
@@ -1238,7 +1238,7 @@ const speicherZeileKnopf = (page, nth) => page.evaluate((nth) => {
   const d = sek ? [...sek.querySelectorAll(".drow")].filter((x) => x.querySelector("button.linkbtn"))[nth] : null;
   const b = d ? d.querySelector("button.linkbtn") : null;
   if (!b) return { ok: false, grund: "aucune ligne de la carte 💾 ne porte de bouton de liberation" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, zeile: nu(d.innerText).slice(0, 120), text: nu(b.innerText) };
 }, nth);

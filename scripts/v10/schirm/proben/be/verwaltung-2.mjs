@@ -478,7 +478,7 @@ const pruefKlick = (page, marke, zeichen) => page.evaluate(({ marke, zeichen }) 
   const b = [...pz.querySelectorAll("span.no-print button.linkbtn")].find((x) => n(x.innerText).startsWith(zeichen));
   if (!b) return { ok: false, grund: `aucun bouton « ${zeichen} » sur la ligne`,
     angeboten: [...pz.querySelectorAll("span.no-print button.linkbtn")].map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const sichtbar = r.width > 0 && r.height > 0 && r.top > -1 && r.bottom < (window.innerHeight + 1);
   b.click();
@@ -498,7 +498,7 @@ const dokEntfernenKlick = (page, marke) => page.evaluate((marke) => {
   const b = [...it.querySelectorAll(".kf-item-h button.linkbtn")].find((x) => n(x.innerText) === "🗑");
   if (!b) return { ok: false, grund: "aucun bouton 🗑 dans l en-tete de la ligne",
     angeboten: [...it.querySelectorAll(".kf-item-h button")].map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, marke);
@@ -511,7 +511,7 @@ const archivKnopfKlick = (page, testId) => page.evaluate((testId) => {
   const b = document.querySelector(`[data-testid="${testId}"]`);
   if (!b) return { ok: false, grund: `aucun bouton [data-testid="${testId}"] — le RueckwegKnopf ne se rend pas sans le droit (VERWALTUNG_RUECKWEG_ROLLEN)` };
   if (b.disabled) return { ok: false, grund: `bouton [data-testid="${testId}"] ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, testId);
@@ -577,7 +577,7 @@ async function dokumentSicherstellen(page, o) {
       .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
     const b = sec && [...sec.querySelectorAll("button")].find((x) => n(x.innerText).startsWith("＋"));
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!auf) return { ok: false, grund: "le bouton « ＋ Dokument hinzufügen » est absent de la section 🗄️" };
   await warten(600);
@@ -621,7 +621,7 @@ async function dokumentSicherstellen(page, o) {
     const b = sec && sec.querySelector(".kf-item.blau .kf-lt-akt button.btn-prim");
     if (!b) return { ok: false, grund: "aucun bouton « Speichern » dans le formulaire de la section 🗄️" };
     if (b.disabled) return { ok: false, grund: "le bouton « Speichern » est ferme (garde dokBusy)" };
-    b.scrollIntoView({ block: "center" }); b.click(); return { ok: true };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
   });
   if (!gespeichert.ok) return { ok: false, grund: gespeichert.grund };
 
@@ -795,7 +795,7 @@ const schulungAktion = (page, thema, zeichen) => page.evaluate(({ thema, zeichen
   const b = [...tr.querySelectorAll("td:last-child button")].find((x) => n(x.innerText) === zeichen);
   if (!b) return { ok: false, grund: `aucun bouton « ${zeichen} » sur la ligne`,
     angeboten: [...tr.querySelectorAll("td:last-child button")].map((x) => n(x.innerText)) };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true };
 }, { thema, zeichen });
 
@@ -847,7 +847,7 @@ async function schulungSicherstellen(page, o) {
       .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎓");
     const b = sec && [...sec.querySelectorAll(".sec-h button")].find((x) => n(x.innerText).startsWith("＋"));
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!auf) return { ok: false, grund: "le bouton « ＋ Schulung » est absent de l en-tete de la section 🎓" };
   await warten(600);
@@ -901,7 +901,7 @@ async function schulungSicherstellen(page, o) {
     const b = sec && sec.querySelector(".kf-item.blau .kf-lt-akt button.btn-prim");
     if (!b) return { ok: false, grund: "aucun bouton « Speichern » dans le formulaire de la section 🎓" };
     if (b.disabled) return { ok: false, grund: "le bouton « Speichern » est ferme" };
-    b.scrollIntoView({ block: "center" }); b.click(); return { ok: true };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
   });
   if (!gespeichert.ok) return { ok: false, grund: gespeichert.grund };
 
@@ -1067,7 +1067,7 @@ export const GESTE = {
       for (const p of ["🚫", "⏳"]) {
         const s = sec(p);
         const it = s && [...s.querySelectorAll(".kf-liste .kf-item.klickbar")].find((x) => nom(x) === person);
-        if (it) { it.scrollIntoView({ block: "center" }); it.click(); return { ok: true, radar: p, person, text: n(it.innerText).slice(0, 160) }; }
+        if (it) { it.scrollIntoView({ block: "center", behavior: "instant" }); it.click(); return { ok: true, radar: p, person, text: n(it.innerText).slice(0, 160) }; }
       }
       return { ok: false, grund: `la ligne de « ${person} » n est plus cliquable au moment du clic` };
     }, cible.person);
@@ -1597,7 +1597,7 @@ export const GESTE = {
       if (!tr) return { ok: false, grund: `aucune ligne « ${thema} »` };
       const b = tr.children[5] && tr.children[5].querySelector("button");
       if (!b) return { ok: false, grund: "la cellule « Bezahlt » n offre aucun bouton (deja regle ?)" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, libelle: n(b.innerText), sichtbar: r.width > 0 && r.height > 0 };
@@ -1703,7 +1703,7 @@ export const GESTE = {
       const b = document.querySelector(`[data-testid="${testId}"]`);
       if (!b) return { ok: false, grund: `aucun bouton [data-testid="${testId}"]` };
       if (b.disabled) return { ok: false, grund: "bouton ferme" };
-      b.scrollIntoView({ block: "center" }); b.click(); return { ok: true };
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
     }, `schulung-zurueck-${papierkorb.id}`);
     if (!kz.ok) return { statut: "BLOCKED", lu: { papierkorb }, grund: kz.grund };
     const boite2 = await frageBestaetigen(page, `${GRUND} · Rueckweg Schulung`);
@@ -1878,7 +1878,7 @@ export const GESTE = {
         if (!tr) return { ok: false, grund: "ligne introuvable" };
         const b = tr.children[6] && tr.children[6].querySelector("button.linkbtn");
         if (!b) return { ok: false, grund: "aucun bouton d edition sur la ligne" };
-        b.scrollIntoView({ block: "center" }); b.click(); return { ok: true };
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
       }, wer);
       if (!auf.ok) return { ok: false, grund: auf.grund };
       await warten(500);
@@ -1913,7 +1913,7 @@ export const GESTE = {
           .find((x) => n(x.children[0] ? x.children[0].innerText : "") === name);
         const b = tr && tr.children[6] && tr.children[6].querySelector("button.linkbtn");
         if (!b) return { ok: false, grund: "aucun bouton « ✓ Speichern » sur la ligne en edition" };
-        b.scrollIntoView({ block: "center" }); b.click(); return { ok: true, libelle: n(b.innerText) };
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true, libelle: n(b.innerText) };
       }, wer);
       if (!gespeichert.ok) return { ok: false, grund: gespeichert.grund };
       const relu = await abwartenMitToast(page, ({ name, wert }) => {
@@ -2021,7 +2021,7 @@ export const GESTE = {
       const b = document.querySelector(`[data-testid="${testId}"]`);
       if (!b) return { ok: false, grund: "bouton disparu entre la lecture et le clic" };
       if (b.disabled) return { ok: false, grund: "bouton ferme" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, sichtbar: r.width > 0 && r.height > 0 };

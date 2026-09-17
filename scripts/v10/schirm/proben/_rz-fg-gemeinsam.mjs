@@ -65,7 +65,7 @@ export async function segmentZu(page, picto) {
     const b = [...document.querySelectorAll(".fg-bereich .seg2.wide button, .seg2.wide button")]
       .find((x) => n(x.innerText).startsWith(p));
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, picto);
   await warten(1200);
   return ok;
@@ -130,7 +130,7 @@ export async function analysieren(page, name, { sekunden = 150 } = {}) {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const b = [...document.querySelectorAll(".sec-h button")].find((x) => /🔄/.test(n(x.innerText)));
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!lauf) return { gewaehlt, lauf: false, grund: "le bouton d'analyse a refusé le clic" };
   // ③ attendre la FIN (le bouton revient de « … » à « 🔄 »). Une analyse
@@ -247,7 +247,7 @@ export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null, beweis 
     const b = c && c.querySelector(".uk-akt button.btn-dark");
     if (!b) return { ok: false, grund: "aucun bouton de confirmation sur la carte" };
     if (b.disabled) return { ok: false, grund: "bouton de confirmation DÉSACTIVÉ : " + (b.getAttribute("title") || "sans titre") };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true };
   }, i);
   if (!geoeffnet.ok) return { ...geoeffnet, felder: false, bestaetigt: false };
@@ -373,7 +373,7 @@ export async function bestaetigen(page, i, { treffpunkt, uhrzeit = null, beweis 
         } catch (err) { window.__diagKlick.push("react:threw:" + String((err && err.message) || err).slice(0, 160)); throw err; }
       };
     } else window.__diagKlick.push("react:onClick ABSENT");
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, vorher };
   });
   if (!klick.ok) return { ok: true, felder, bestaetigt: false, klick, toasts: [], bewiesen: false, grund: klick.grund };
@@ -465,7 +465,7 @@ export async function maFgKnopf(page, { baustelle, datum }, picto) {
     const b2 = btns.find((x) => n(x.innerText).startsWith(p));
     if (!b2) return { ok: false, grund: `aucun bouton « ${p} »`, knoepfe: btns.map((x) => n(x.innerText).slice(0, 1)) };
     if (b2.disabled) return { ok: false, grund: `bouton « ${p} » désactivé` };
-    b2.scrollIntoView({ block: "center" }); b2.click();
+    b2.scrollIntoView({ block: "center", behavior: "instant" }); b2.click();
     return { ok: true };
   }, { b: baustelle, d: datum, p: picto });
   await warten(900);

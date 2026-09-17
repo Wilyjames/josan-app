@@ -264,7 +264,7 @@ function op(page, b) {
       const el = (feuilles.length ? feuilles : kandidaten)
         .sort((a, c) => N(a.innerText).length - N(c.innerText).length)[0];
       if (!el) return null;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       const r = el.getBoundingClientRect();
       // Un element hors de la fenetre reste « clique » sans effet : on mesure
       // ou tombe le clic avant de conclure quoi que ce soit.
@@ -276,7 +276,7 @@ function op(page, b) {
       .filter((e) => sichtbar(e) && !(e.disabled || e.getAttribute("aria-disabled") === "true"));
 
     const setzeWert = (el, wert) => {
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       if (el.tagName === "SELECT") {
         const opts = [...el.options];
         const o = opts.find((x) => N(x.text) === N(wert))
@@ -450,7 +450,7 @@ function op(page, b) {
         const btn = f.querySelector(".m-actions button.btn-prim");
         if (!btn) return { ok: false, grund: "la boîte n offre pas de bouton de validation" };
         if (btn.disabled) return { ok: false, grund: `le bouton de validation reste fermé : ${N(btn.getAttribute("title")) || "sans motif affiché"}`, text: N(f.innerText).slice(0, 300) };
-        btn.scrollIntoView({ block: "center" });
+        btn.scrollIntoView({ block: "center", behavior: "instant" });
         btn.click();
         return { ok: true, label: N(btn.innerText) };
       }

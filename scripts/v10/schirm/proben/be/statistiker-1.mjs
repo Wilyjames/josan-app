@@ -410,7 +410,7 @@ const wirkungWaehlen = (page, i, wirkung) => page.evaluate(({ i, wirkung }) => {
     return { ok: false, grund: `la Wirkung « ${wirkung} » n est pas dans la liste (${[...sel.options].map((x) => x.value).join(", ")})` };
   }
   const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  sel.scrollIntoView({ block: "center" });
+  sel.scrollIntoView({ block: "center", behavior: "instant" });
   setter.call(sel, wirkung);
   sel.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, vorher: null };
@@ -424,7 +424,7 @@ const standardKlicken = (page, i) => page.evaluate((i) => {
   const b = z.querySelector(".ki-status button.ki-reset");
   if (!b) return { ok: false, grund: "le bouton « ↺ Standard » est absent de la ligne : elle est deja au standard, ou le droit d ecriture est refuse" };
   if (b.disabled) return { ok: false, grund: "le bouton « ↺ Standard » est ferme (envoi en cours ?)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, i);
@@ -585,7 +585,7 @@ const karteGeste = (page, sigel, teil, selektor, { manuellModus = false } = {}) 
       vorhanden: [...actions.querySelectorAll("button")].map((x) => ({ text: nu(x.innerText), klassen: String(x.className) })) };
   }
   if (b.disabled) return { ok: false, grund: `le bouton « ${selektor} » de la carte « ${teil} » est ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 }, { sigel, teil, selektor, manuellModus });
@@ -657,7 +657,7 @@ const karteWaehlen = (page, teil, an = true) => page.evaluate(({ teil, an }) => 
   if (!k) return { ok: false, grund: `aucune carte ouverte « ${teil} »` };
   const c = k.querySelector(".st-wahl input[type=checkbox]");
   if (!c) return { ok: false, grund: `la carte « ${teil} » n offre pas de case a cocher (droit « kosten » refuse ?)` };
-  if (!!c.checked !== !!an) { c.scrollIntoView({ block: "center" }); c.click(); }
+  if (!!c.checked !== !!an) { c.scrollIntoView({ block: "center", behavior: "instant" }); c.click(); }
   return { ok: true, gewaehlt: !!c.checked };
 }, { teil, an });
 
@@ -689,7 +689,7 @@ const massenKlick = (page, art, nth) => page.evaluate(({ art, nth }) => {
   const b = [...leiste.querySelectorAll(`button.btn.${art}`)][nth];
   if (!b) return { ok: false, grund: `le bouton de masse « ${art} » n° ${nth} est absent de la barre` };
   if (b.disabled) return { ok: false, grund: `le bouton de masse « ${art} » n° ${nth} est ferme (un geste de masse est deja en cours)` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 }, { art, nth });
@@ -704,7 +704,7 @@ const alleZuruecksetzenKlick = (page) => page.evaluate(() => {
   const b = s.querySelector(".sec-b > button.btn.ghost");
   if (!b) return { ok: false, grund: "le bouton « ↩ Alle Zuordnungen zurücksetzen » est absent : aucune decision prise, ou domaine « kosten » refuse" };
   if (b.disabled) return { ok: false, grund: "le bouton « ↩ Alle Zuordnungen zurücksetzen » est ferme (geste en cours)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 });
@@ -746,7 +746,7 @@ const formularFuellen = (page, d) => page.evaluate((d) => {
       return true;
     }
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     setter.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -779,7 +779,7 @@ const formularSpeichern = (page) => page.evaluate(() => {
   if (!b) return { ok: false, grund: "le bouton « Speichern » est absent du formulaire : domaine « kosten » refuse a ce profil",
     hinweis: nu((f.querySelector(".hint") || {}).innerText) || null };
   if (b.disabled) return { ok: false, grund: "le bouton « Speichern » est ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 });
@@ -827,7 +827,7 @@ async function positionEntfernen(page, o, bezeichnung) {
     const k = s && [...s.querySelectorAll(".kf-liste .kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(teil));
     const b = k && k.querySelector(".st-actions button.btn.ghost");
     if (!b) return { ok: false, grund: `le bouton « Löschen » est absent de la carte « ${teil} »` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, bezeichnung);
@@ -853,7 +853,7 @@ const rechnungPanelOeffnen = (page) => page.evaluate(() => {
   if (s.querySelector(".sec-b")) return { ok: true, schon: true };
   const b = s.querySelector(".sec-h button");
   if (!b) return { ok: false, grund: "aucun bouton « anzeigen ▾ » dans l en-tete de la section 🗓" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 });
@@ -910,7 +910,7 @@ const rechnungDatum = (page, i, welche, iso) => page.evaluate(({ i, welche, iso 
   if (!el) return { ok: false, grund: `le champ de date n° ${welche} est absent de la ligne` };
   if (el.disabled) return { ok: false, grund: "le champ de date est ferme : domaine « kosten » refuse a ce profil" };
   const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   setter.call(el, iso);
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -933,7 +933,7 @@ const rechnungKnopf = (page, i, art) => page.evaluate(({ i, art }) => {
       hinweis: nu((tr.querySelector(".fns") || {}).innerText) || null };
   }
   if (b.disabled) return { ok: false, grund: `le bouton « ${art} » de la ligne n° ${i} est ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 }, { i, art });
@@ -1017,7 +1017,7 @@ const periodeKlick = (page, i) => page.evaluate((i) => {
   if (!p) return { ok: false, grund: "la barre de periode (.st-period) n est pas rendue sur cet ecran" };
   const b = [...p.querySelectorAll(".seg button")][i];
   if (!b) return { ok: false, grund: `le bouton de periode n° ${i} est absent (la barre en porte ${p.querySelectorAll(".seg button").length})` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: (b.innerText || "").trim() };
 }, i);
@@ -1032,7 +1032,7 @@ const periodeNavi = (page, was) => page.evaluate((was) => {
   const heute = nav.querySelector(".st-heute");
   const b = was === "heute" ? heute : alle.filter((x) => x !== heute)[was === "zurueck" ? 0 : 1];
   if (!b) return { ok: false, grund: `le bouton de navigation « ${was} » est absent` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: (b.innerText || "").trim() };
 }, was);
@@ -1094,7 +1094,7 @@ const exportKlick = (page, i) => page.evaluate((i) => {
   const b = akt && [...akt.querySelectorAll("button.btn")][i];
   if (!b) return { ok: false, grund: `le bouton d export n° ${i} est absent de l en-tete 📈` };
   if (b.disabled) return { ok: false, grund: `le bouton d export n° ${i} est ferme` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 }, i);

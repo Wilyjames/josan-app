@@ -143,7 +143,7 @@ async function jouerS62(page, o) {
       let carte = titreEl;
       for (let i = 0; i < 12 && carte; i++) {
         const b = carte.querySelector && [...carte.querySelectorAll("button")].find((x) => /gelesen.*verstanden|verstanden/i.test(x.textContent || ""));
-        if (b) { b.scrollIntoView({ block: "center" }); b.click(); return true; }
+        if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true; }
         carte = carte.parentElement;
       }
       return false;

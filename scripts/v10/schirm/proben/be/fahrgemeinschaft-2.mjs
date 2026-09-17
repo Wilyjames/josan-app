@@ -255,7 +255,7 @@ async function volet(page, zeichen, sektionZeichen, sekunden = 15) {
     const b = [...document.querySelectorAll(".fg-bereich > .seg2.wide button")]
       .find((x) => String(x.innerText || "").trim().startsWith(z));
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, zeichen);
 
   let etat = await voletsLesen(page);
@@ -322,7 +322,7 @@ async function tagSetzen(page, iso) {
     const el = document.querySelector(".fg-bereich > .kf-lt-akt input[type=date]");
     if (!el) return { ok: false, grund: "le champ du jour (.fg-bereich > .kf-lt-akt input[type=date]) est absent de la rangee d actions" };
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus(); setter.call(el, v);
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -417,7 +417,7 @@ const papierkorbOeffnen = (page) => page.evaluate(() => {
     .find((d) => n((d.querySelector("summary") || {}).innerText).startsWith("🗑"));
   if (!det) return { da: false, grund: "aucun pli « 🗑 » : l ecran ne rend la corbeille que si elle contient quelque chose" };
   if (!det.open) det.open = true;
-  det.scrollIntoView({ block: "center" });
+  det.scrollIntoView({ block: "center", behavior: "instant" });
   return { da: true };
 });
 
@@ -592,7 +592,7 @@ const karteKlick = (page, marke, selektor, { zeichen = null, nth = 0 } = {}) =>
     if (!el) return { ok: false,
       grund: `aucun « ${selektor} »${zeichen ? ` commencant par « ${zeichen} »` : ""} ouvert dans la carte « ${marke} »`,
       gesehen: [...c.querySelectorAll(selektor)].map((e) => ({ t: n(e.innerText).slice(0, 50), zu: !!e.disabled })).slice(0, 10) };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     el.click();
     return { ok: true, libelle: n(el.innerText).slice(0, 80),
@@ -611,7 +611,7 @@ const karteSchreiben = (page, marke, selektor, wert) =>
     if (!c) return { ok: false, grund: `aucune carte de Fahrt dont le titre porte « ${marke} »` };
     const el = [...c.querySelectorAll(selektor)].filter((e) => e.getClientRects().length > 0)[0];
     if (!el) return { ok: false, grund: `champ « ${selektor} » absent ou invisible dans la carte` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -690,7 +690,7 @@ async function frageBestaetigen(page, { text = null, sekunden = 20 } = {}) {
   const clique = await page.evaluate(() => {
     const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!clique) return { ok: false, boite: dernier, grund: "le bouton d action de la boite n a pas pu etre clique" };
   for (let i = 0; i < 60; i++) {
@@ -807,7 +807,7 @@ const neueFahrtFuellen = (page, daten) => page.evaluate((d) => {
   const setV = (el, v) => {
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus(); setter.call(el, String(v));
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -851,7 +851,7 @@ const mehrfahrzeugFuellen = (page, text) => page.evaluate((t) => {
   const el = frei[3];
   if (!el) return { da: false, freieFelder: frei.length };
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus(); setter.call(el, String(t));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -890,7 +890,7 @@ async function fahrtAnlegen(page, { marke, plaetze, abfahrt, ort, kandidaten, me
     const clic = await page.evaluate(() => {
       const b = document.querySelector(".uk-karte.no-print .fakt button.btn-prim");
       if (!b || b.disabled) return { ok: false, grund: "le bouton « Anlegen » est absent ou ferme" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
@@ -951,7 +951,7 @@ async function wiederherstellenTun(page, marke, grundText) {
     if (!z) return { ok: false, grund: "ligne absente du pli" };
     const b = z.querySelector("button.linkbtn");
     if (!b || b.disabled) return { ok: false, grund: "bouton « ↩ » absent ou ferme sur la ligne" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     b.click();
     return { ok: true, libelle: n(b.innerText).slice(0, 60),
@@ -1118,7 +1118,7 @@ const problemKlick = (page, ziel, dim) => page.evaluate(({ ziel, dim }) => {
     grund: dim
       ? "la ligne clarifiee ne porte aucun bouton « ↺ wieder öffnen » : il n est rendu qu a un compte qui a le droit d ecrire dans le domaine fahrgemeinschaft (FgProbleme.jsx l.96)"
       : "la ligne ouverte ne porte aucun bouton « ✓ klären » ouvert" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   b.click();
   return { ok: true, libelle: n(b.innerText).slice(0, 60),
@@ -2056,7 +2056,7 @@ export const GESTE = {
           const b = [...sek.querySelectorAll(".kf-lt-akt button")]
             .find((x) => n(x.innerText).startsWith("✏") && !x.disabled && x.getClientRects().length > 0);
           if (!b) return { ok: false, grund: "aucun bouton « ✏ Regeln ändern » ouvert dans la rangee d actions de la section ⚙" };
-          b.scrollIntoView({ block: "center" });
+          b.scrollIntoView({ block: "center", behavior: "instant" });
           const r = b.getBoundingClientRect();
           b.click();
           return { ok: true, rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
@@ -2075,7 +2075,7 @@ export const GESTE = {
         const el = sek ? sek.querySelector(".fgrid input.inp[type=number]") : null;
         if (!el) return { ok: false, grund: "le premier champ numerique du formulaire des Regeln est absent" };
         const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-        el.scrollIntoView({ block: "center" });
+        el.scrollIntoView({ block: "center", behavior: "instant" });
         el.focus(); setter.call(el, String(w));
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -2089,7 +2089,7 @@ export const GESTE = {
           .find((s) => n((s.querySelector(".sec-h .sec-n") || {}).innerText) === "⚙");
         const b = sek ? sek.querySelector(".fgrid .fakt button.btn-prim") : null;
         if (!b || b.disabled) return { ok: false, grund: "le bouton « Speichern » du formulaire des Regeln est absent ou ferme" };
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         const r = b.getBoundingClientRect();
         b.click();
         return { ok: true, rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
@@ -2143,7 +2143,7 @@ export const GESTE = {
         .find((s) => n((s.querySelector(".sec-h .sec-n") || {}).innerText) === "⚙");
       const b = sek ? sek.querySelector(".fgrid .fakt button.btn-ghost") : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
 
     let retour = null, endlich = null, zurueck = false;

@@ -348,7 +348,7 @@ async function segWaehlen(page, i) {
   const da = await page.evaluate((k) => {
     const b = [...document.querySelectorAll(".plan-toolbar.lohn-bar .seg2 button")][k];
     if (!b) return false;
-    if (!/\bon\b/.test(b.className)) { b.scrollIntoView({ block: "center" }); b.click(); }
+    if (!/\bon\b/.test(b.className)) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     return true;
   }, i);
   if (!da) return { ok: false, grund: `aucun onglet a la place ${i} dans .plan-toolbar.lohn-bar .seg2` };
@@ -392,7 +392,7 @@ const einenMonat = (page, vor) => page.evaluate((v) => {
   if (!mp) return false;
   const b = [...mp.querySelectorAll("button")][v ? 1 : 0];
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
 }, !!vor);
 
 /** Amener la barre sur le mois `ziel`. Les clefs « AAAA-MM » se comparent
@@ -507,7 +507,7 @@ const abschlussKlick = (page, wahl) => page.evaluate((w) => {
     : w === "oeffnen-ok" ? sec.querySelector(".kf-beleg-row button.btn-ghost.sm")
     : null;
   if (!el || el.disabled) return false;
-  el.scrollIntoView({ block: "center" }); el.click(); return true;
+  el.scrollIntoView({ block: "center", behavior: "instant" }); el.click(); return true;
 }, wahl);
 
 /** Le motif de reouverture : un vrai champ de la page (pas la boite frage). */
@@ -843,7 +843,7 @@ const zeilenKlick = (page, { sektion, key, wahl }) => page.evaluate(({ sektion, 
   }
   if (!el) return { ok: false, grund: `aucun bouton « ${wahl} » dans la ligne « ${key} » de ${sektion}` };
   if (el.disabled) return { ok: false, grund: `bouton « ${wahl} » ferme : ${el.getAttribute("title") || "sans motif"}` };
-  el.scrollIntoView({ block: "center" }); el.click();
+  el.scrollIntoView({ block: "center", behavior: "instant" }); el.click();
   return { ok: true };
 }, { sektion, key, wahl });
 
@@ -1052,7 +1052,7 @@ export const GESTE = {
           .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏢");
         const b = [...sec.querySelectorAll("button.btn-mini")].find((x) => n(x.innerText).includes("🔒"));
         if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!geklickt) return { ok: false, grund: "le bouton « 🔒 Monat schließen » etait relu et n a pas pu etre clique" };
       const boite = await frageBestaetigen(page);
@@ -1089,7 +1089,7 @@ export const GESTE = {
           .find((k) => n((k.querySelector(".uk-name") || {}).innerText).startsWith("🔒"));
         const b = karte && karte.querySelector("button.linkbtn");
         if (!b) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!auf) {
         return { ok: false, grund: "la carte « 🔒 Monat geschlossen » ne porte aucun lien « Monat wieder öffnen » (BueroTab.jsx l.682) : darfSchliessen est faux pour ce compte" };
@@ -1117,7 +1117,7 @@ export const GESTE = {
         const b = karte && karte.querySelector("button.btn-mini");
         if (!b) return { ok: false, grund: "aucun bouton « Öffnen » (.btn-mini) dans la carte" };
         if (b.disabled) return { ok: false, grund: `bouton « Öffnen » ferme : ${b.getAttribute("title") || "motif vide ?"}` };
-        b.scrollIntoView({ block: "center" }); b.click(); return { ok: true };
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
       });
       if (!ok.ok) return { ok: false, grund: ok.grund };
       const offen = await abwartenOderRefus(page, () => {
@@ -1156,7 +1156,7 @@ export const GESTE = {
           .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🏢");
         const b = sec && sec.querySelector(".sec-h button.btn-ghost.sm");
         if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!geklickt) return { ok: false, grund: "aucun bouton « ⬇ DATEV (Büro) » dans l en-tete de la section" };
       const neu = await neuerToast(page, marke, 20);

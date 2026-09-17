@@ -227,7 +227,7 @@ async function reiter(page, rang) {
     const b = bs[i];
     if (!b) return { ok: false, grund: `aucun onglet de rang ${i}` };
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    if (!/\bon\b/.test(b.className)) { b.scrollIntoView({ block: "center" }); b.click(); }
+    if (!/\bon\b/.test(b.className)) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     return { ok: true, beschriftung: n(b.innerText).slice(0, 40) };
   }, rang);
   if (!k.ok) return k;
@@ -384,7 +384,7 @@ async function karteKlick(page, name, ic) {
         vorhanden: alle.map((b) => ({ text: n(b.innerText).slice(0, 40), zu: !!b.disabled })) };
     }
     const b = kand[0];
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const q = b.getBoundingClientRect();
     b.click();
     return { ok: true, geklickt: n(b.innerText), kandidaten: kand.map((x) => n(x.innerText)),
@@ -434,7 +434,7 @@ const feldSetzen = (page, { haus = "", form, feld, index = 0, wert, blur = false
   const els = [...wurzel.querySelectorAll(a.feld)].filter((e) => e.getClientRects().length > 0);
   const el = els[a.index];
   if (!el) return { ok: false, grund: `aucun champ « ${a.feld} » de rang ${a.index} dans le formulaire « ${a.form} » (${els.length} vu(s))` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -514,7 +514,7 @@ const formKlickPrim = async (page, { haus = "", form }) => {
     const b = wurzel.querySelector(".fakt button.btn-prim");
     if (!b) return { ok: false, grund: `aucun bouton .btn-prim dans le formulaire « ${a.form} »` };
     if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const q = b.getBoundingClientRect();
     b.click();
     return { ok: true, geklickt: n(b.innerText),
@@ -581,7 +581,7 @@ async function frageBestaetigen(page, grund, sekunden = 10) {
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim") || document.querySelector(".frage-box .m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans la boite" };
     if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
   });
   await warten(1000);
@@ -796,7 +796,7 @@ async function zeileKlick(page, haus, belegungId, ic) {
         vorhanden: alle.map((b) => ({ text: n(b.innerText).slice(0, 40), zu: !!b.disabled })) };
     }
     const b = kand[0];
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const q = b.getBoundingClientRect();
     b.click();
     return { ok: true, geklickt: n(b.innerText),
@@ -825,7 +825,7 @@ async function zeileDatumSetzen(page, haus, belegungId, feld, wert) {
       return { ok: false, grund: `la ligne ne porte pas deux champs de date editables (${daten.length} vu(s)) : sans le droit d ecrire, les dates restent du TEXTE (UnterkunftHaeuser.jsx l.505-513)` };
     }
     const el = daten[rang];
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const vorher = el.value;
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
     el.focus(); setter.call(el, String(v));
@@ -1470,7 +1470,7 @@ export const GESTE = {
       const b = chip.querySelector("button.edp-del");
       if (!b) return { ok: false, grund: "la puce ne porte aucun bouton .edp-del" };
       if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const q = b.getBoundingClientRect();
       b.click();
       return { ok: true, puce: n(chip.innerText).slice(0, 80), geklickt: n(b.innerText),

@@ -231,7 +231,7 @@ const zurueckZumLeitstandKnopf = (page) => page.evaluate(() => {
   for (const s of barres) {
     const b = [...s.querySelectorAll("button")]
       .find((x) => String(x.innerText || "").trim().startsWith("⛽"));
-    if (b) { b.scrollIntoView({ block: "center" }); b.click(); return true; }
+    if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true; }
   }
   return false;
 });
@@ -284,7 +284,7 @@ async function volet(page, zeichen, sekunden = 12) {
     const b = [...document.querySelectorAll(".seg2.wide[role=tablist] button[role=tab]")]
       .find((x) => String(x.innerText || "").trim().startsWith(z));
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, zeichen);
 
   let etat = await lire();
@@ -529,7 +529,7 @@ const karteKlick = (page, art, schluessel, selektor, { text = null, nth = 0, blo
       const tous = [...wurzel.querySelectorAll(selektor)].map((e) => ({ t: n(e.innerText).slice(0, 60), zu: !!e.disabled }));
       return { ok: false, grund: `aucun « ${selektor} »${text ? ` portant « ${text} »` : ""} ouvert dans la carte`, gesehen: tous.slice(0, 8) };
     }
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     el.click();
     return { ok: true, libelle: n(el.innerText).slice(0, 80),
@@ -553,7 +553,7 @@ const karteSchreiben = (page, art, schluessel, selektor, wert, { nth = 0, block 
     }
     const el = [...wurzel.querySelectorAll(selektor)].filter((e) => e.getClientRects().length > 0)[nth];
     if (!el) return { ok: false, grund: `champ « ${selektor} » absent ou invisible dans la carte` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
     el.focus();
@@ -692,7 +692,7 @@ async function dokumenteOeffnen(page, schluessel) {
       .find((x) => [q(x, ".kf-item-t"), q(x, ".kf-item-g"), q(x, ".kf-item-d")].join(" ¦ ") === k);
     if (!c) return -1;
     const bs = [...c.querySelectorAll(".kf-datei button.linkbtn")];
-    bs.forEach((b) => { b.scrollIntoView({ block: "center" }); b.click(); });
+    bs.forEach((b) => { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); });
     return bs.length;
   }, schluessel);
   if (combien <= 0) return { geoeffnet: Math.max(0, combien), knoepfeOffen: null };

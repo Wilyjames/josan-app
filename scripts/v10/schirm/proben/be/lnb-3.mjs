@@ -243,7 +243,7 @@ async function frageBestaetigen(page, sekunden = 10) {
   }
   await page.evaluate(() => {
     const b = document.querySelector(".modal.frage-box .m-actions button.btn-prim");
-    if (b && !b.disabled) { b.scrollIntoView({ block: "center" }); b.click(); }
+    if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
   });
   const zu = await abwarten(() => frageLesen(page), (f) => !f, 10, 300);
   return { ok: true, frage: w.wert, geschlossen: zu.ok };
@@ -287,7 +287,7 @@ async function reiter(page, cle) {
     const bs = [...document.querySelectorAll(".plan-toolbar .seg2.wrap button")];
     const b = bs[i];
     if (!b) return { ok: false, anzahl: bs.length, texte: bs.map((x) => String(x.innerText || "").replace(/\s+/g, " ").trim()) };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, anzahl: bs.length, text: String(b.innerText || "").replace(/\s+/g, " ").trim() };
   }, r.i);
@@ -458,7 +458,7 @@ const karteKnopf = (page, klasse, titel, zeichen) => page.evaluate(({ klasse, ti
   if (b.disabled || b.getAttribute("aria-disabled") === "true") return { ok: false, grund: `le bouton « ${n(b.innerText)} » est desactive`, knopfe: knopfe.map((x) => n(x.innerText)) };
   const r = b.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${n(b.innerText)} » n a aucune surface (${Math.round(r.width)}x${Math.round(r.height)})` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 }, { klasse, titel, zeichen });
@@ -476,7 +476,7 @@ const zugeordnetAufhebenKlick = (page, titel) => page.evaluate((titel) => {
   if (!d) return { ok: false, grund: `aucune ligne ZUGEORDNET ne porte « ${titel} »` };
   const b = d.querySelector("button.linkbtn.del");
   if (!b || b.disabled) return { ok: false, grund: `la ligne « ${titel} » n offre pas son bouton de retrait` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 }, titel);
@@ -508,7 +508,7 @@ const pickSenden = (page, titel) => page.evaluate((titel) => {
   if (!panel) return { ok: false, grund: "le panneau de choix s est referme avant l envoi" };
   const b = panel.querySelector(".rg-pick button.btn-mini");
   if (!b || b.disabled) return { ok: false, grund: "le bouton « Zuordnen & RE setzen » du panneau est absent ou desactive" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 }, titel);
@@ -563,7 +563,7 @@ async function wiederZuordnen(page, titel, nr) {
       if (!d) return { ok: false, grund: `« ${titel} » n est pas non plus dans OHNE RECHNUNG` };
       const b = [...d.querySelectorAll("button")].find((x) => n(x.innerText).startsWith("€"));
       if (!b) return { ok: false, grund: "la ligne OHNE RECHNUNG n offre pas « € manuell zuordnen … »" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
     }, titel);
     if (!k.ok) return { ok: false, grund: `impossible de rouvrir un panneau de choix pour « ${titel} » : ${k.grund}` };
@@ -645,7 +645,7 @@ const panelModus = (page, zeichen) => page.evaluate((z) => {
   if (!p) return { ok: false, grund: "le panneau 🎯 n est pas rendu" };
   const b = [...p.querySelectorAll("button.btn-mini")].find((x) => n(x.innerText).startsWith(z));
   if (!b) return { ok: false, grund: `aucun bouton de mode « ${z} » dans le panneau 🎯` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 }, zeichen);
@@ -717,7 +717,7 @@ const panelAktion = (page) => page.evaluate(() => {
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est DESACTIVE : ${n(b.getAttribute("title")) || "sans motif affiche"}` };
   const r = b.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${n(b.innerText)} » n a aucune surface` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 });
@@ -785,7 +785,7 @@ const tbKarteKnopf = (page, such, zeichen) => page.evaluate(({ such, zeichen }) 
   const b = knopfe.find((x) => n(x.innerText).startsWith(zeichen));
   if (!b) return { ok: false, grund: `la carte ne porte aucun bouton « ${zeichen} … »`, knopfe: knopfe.map((x) => n(x.innerText)) };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est desactive` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText), karte: n(c.innerText).slice(0, 200) };
 }, { such, zeichen });
@@ -807,7 +807,7 @@ const tbZeileKnopf = (page, such, zeichen) => page.evaluate(({ such, zeichen }) 
   const b = [...d.querySelectorAll("button")].find((x) => n(x.innerText).startsWith(zeichen));
   if (!b) return { ok: false, grund: `la ligne ne porte aucun bouton « ${zeichen} … »`, knopfe: [...d.querySelectorAll("button")].map((x) => n(x.innerText)) };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est desactive` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText), zeile: n(d.innerText).slice(0, 200) };
 }, { such, zeichen });
@@ -843,7 +843,7 @@ const tbFicheGeste = (page, was, arg) => page.evaluate(({ was, arg }) => {
   if (was === "modus") {
     const b = alle.find((x) => n(x.innerText).startsWith(arg));
     if (!b) return { ok: false, grund: `la fiche n offre pas le mode « ${arg} »`, modi: alle.map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: n(b.innerText) };
   }
   if (was === "notiz") {
@@ -870,7 +870,7 @@ const tbFicheGeste = (page, was, arg) => page.evaluate(({ was, arg }) => {
   const b = alle.find((x) => !/^[🛠🗓🔑]/.test(n(x.innerText)));
   if (!b) return { ok: false, grund: "la fiche n offre pas son bouton « Zuordnen »" };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » de la fiche est desactive` };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: n(b.innerText) };
 }, { was, arg });
 
@@ -985,7 +985,7 @@ const postfachTyp = (page, zeichen) => page.evaluate((z) => {
   const b = [...sec.querySelectorAll(".seg button")].find((x) => n(x.innerText).startsWith(z));
   if (!b) return { ok: false, grund: `le panneau ➕ n offre pas l onglet « ${z} »`, onglets: [...sec.querySelectorAll(".seg button")].map((x) => n(x.innerText)) };
   if (b.disabled) return { ok: false, grund: `l onglet « ${n(b.innerText)} » est desactive` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText) };
 }, zeichen);
@@ -1084,7 +1084,7 @@ const postfachTankbelegLoeschen = (page, such) => page.evaluate(({ such }) => {
   }
   const b = [...treffer[0].querySelectorAll("button")].find((x) => n(x.innerText).startsWith("🗑"));
   if (!b) return { ok: false, grund: "la ligne n offre pas son 🗑 (droit d ecriture absent ?)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, zeile: n(treffer[0].innerText).slice(0, 200) };
 }, { such });
@@ -2211,7 +2211,7 @@ export const GESTE = {
       const b = [...sec.querySelectorAll("button.btn-dark")].find((x) => n(x.innerText).startsWith("🧾"));
       if (!b) return { ok: false, grund: "le bouton « 🧾 Rechnung zuordnen » est absent", knopfe: [...sec.querySelectorAll("button")].map((x) => n(x.innerText)) };
       if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » est DESACTIVE : ${n(b.getAttribute("title")) || "sans motif affiche"}` };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, text: n(b.innerText) };
     });
     if (!reKlick.ok) return { statut: "BLOCKED", lu: { ...protokoll, schritte, panel: panelRe }, grund: `onglet 🧾 : ${reKlick.grund}` };

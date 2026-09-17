@@ -48,7 +48,7 @@ export async function segment(page, label) {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const btn = [...document.querySelectorAll(".plan-toolbar .seg2 button")].find((b) => n(b.innerText) === n(label));
     if (!btn) return false;
-    btn.scrollIntoView({ block: "center" }); btn.click(); return true;
+    btn.scrollIntoView({ block: "center", behavior: "instant" }); btn.click(); return true;
   }, label);
   await warten(1200);
   return ok;
@@ -255,7 +255,7 @@ export async function sektionKlick(page, titelMuster, buttonMuster) {
     const b = [...s.querySelectorAll("button")].find((x) => reB.test(n(x.innerText)) && x.getBoundingClientRect().width > 0);
     if (!b) return { ok: false, grund: `bouton /${buttonQuelle}/ absent de la section`, boutons: [...s.querySelectorAll("button")].map((x) => n(x.innerText)).slice(0, 30) };
     if (b.disabled) return { ok: false, grund: `bouton « ${n(b.innerText)} » désactivé` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: n(b.innerText) };
   }, { titelQuelle: titelMuster.source, buttonQuelle: buttonMuster.source, buttonFlags: buttonMuster.flags });
 }

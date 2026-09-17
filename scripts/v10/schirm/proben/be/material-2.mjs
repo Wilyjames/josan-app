@@ -247,7 +247,7 @@ async function reiterSetzen(page, idx) {
       .find((t) => t.querySelectorAll(".seg2 button").length >= 5 && !t.closest(".mat-verf"));
     const b = tb ? [...tb.querySelectorAll(".seg2 button")][i] : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, idx);
   if (!geklickt) return { ok: false, grund: `le bouton d onglet n° ${idx} de l ecran Material n est pas cliquable` };
   for (let i = 0; i < 30; i++) {
@@ -292,7 +292,7 @@ async function positionAnlegen(page, bi) {
     const s = [...document.querySelectorAll("section.sec")][i];
     const b = s ? s.querySelector("button.btn-addp") : null;
     if (!b || b.disabled || !b.getClientRects().length) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, bi);
   if (!geklickt) return { ok: false, grund: "le bouton « + Material » n est pas offert par ce bloc" };
   for (let i = 0; i < 24; i++) {
@@ -315,7 +315,7 @@ async function positionSetzen(page, bi, zi, feld, wert) {
     const td = tr ? [...tr.querySelectorAll("td")][spalte] : null;
     const el = td ? td.querySelector("input, select") : null;
     if (!el) return { ok: false, grund: "le champ n est pas dans la cellule" };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((x) => x.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par le selecteur`,
@@ -368,7 +368,7 @@ async function positionLoeschen(page, bi, zi, erwartet = null) {
     const tr = s ? [...s.querySelectorAll("table.tbl tbody tr")][zi] : null;
     const b = tr ? tr.querySelector("button.edp-del") : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, { bi, zi });
   if (!geklickt) return { ok: false, grund: "le « × » de la position n est pas cliquable" };
   const gelesen = await modalAbwarten(page, 12);
@@ -638,7 +638,7 @@ async function modalBestaetigen(page, { freitext = null, sekunden = 10 } = {}) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!geklickt) return { ok: false, grund: "le bouton primaire de la boite n est pas cliquable", gelesen };
   for (let i = 0; i < 60; i++) {
@@ -758,7 +758,7 @@ async function sucheSetzen(page, wert) {
       .find((s) => ((s.querySelector(".sec-n") || {}).innerText || "").trim() === "♻");
     const el = sec ? sec.querySelector("input.inp.search") : null;
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -782,7 +782,7 @@ async function kostenKarteOeffnen(page, gi, ki) {
     }
     const el = (listen[gi] || [])[ki];
     if (!el) return false;
-    el.scrollIntoView({ block: "center" }); el.click(); return true;
+    el.scrollIntoView({ block: "center", behavior: "instant" }); el.click(); return true;
   }, { gi, ki });
 }
 
@@ -819,7 +819,7 @@ async function qrReiter(page, idx) {
     const w = document.querySelector(".mat-verf");
     const b = w ? [...w.querySelectorAll(".plan-toolbar .seg2 button")][i] : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, idx);
   if (!geklickt) return { ok: false, grund: `le bouton d onglet n° ${idx} de Material-QR n est pas cliquable` };
   for (let i = 0; i < 30; i++) {
@@ -986,7 +986,7 @@ async function sheetOeffnen(page, name) {
       .find((x) => n(x.querySelector("b")) === nm);
     const b = k ? k.querySelector("button.btn-ghost.sm") : null;
     if (!b || b.disabled) return null;
-    b.scrollIntoView({ block: "center" }); b.click(); return { ok: true };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true };
   }, name, 12);
   if (!geklickt) return { ok: false, grund: `aucune carte « ${name} » avec son bouton d ouverture dans l onglet Artikel apres le filtre` };
   const sheet = await abwarten(page, () => (document.querySelector(".modal.mat-aktion-sheet") ? { ok: true } : null), null, 12);
@@ -1012,7 +1012,7 @@ async function sheetModus(page, pikto) {
     const b = [...akt.querySelectorAll("button")].find((x) => n(x).startsWith(p));
     if (!b) return { ok: false, grund: `aucun bouton « ${p} » parmi ${[...akt.querySelectorAll("button")].map(n).join(" | ")}` };
     if (b.disabled) return { ok: false, grund: `le bouton « ${n(b)} » est ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" }); b.click(); return { ok: true, text: n(b) };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true, text: n(b) };
   }, pikto);
   if (!r.ok) return r;
   const form = await abwarten(page, () => (document.querySelector(".modal.mat-aktion-sheet .fp-form") ? { ok: true } : null), null, 10);
@@ -1034,7 +1034,7 @@ async function sheetFeld(page, was, wert, idx = 0) {
     else if (was === "menge") el = form.querySelector("input[type=number]");
     else if (was === "notiz") el = [...form.querySelectorAll("input.inp")].filter((x) => x.type === "text").pop();
     if (!el) return { ok: false, grund: `le champ « ${was} » (n° ${idx}) n est pas dans le formulaire` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte`,
@@ -1077,7 +1077,7 @@ async function empfaengerSetzen(page, wert) {
       return { ok: false, grund: `le destinataire « ${w} » n est pas offert par son selecteur`,
         offen: [...el.options].map((o) => o.value).slice(0, 30) };
     }
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
     el.dispatchEvent(new Event("change", { bubbles: true }));
     return { ok: true };
@@ -1119,7 +1119,7 @@ async function sheetBuchen(page) {
     if (!b) return { ok: false, grund: "le bouton de validation du formulaire n est pas rendu" };
     if (b.disabled) return { ok: false, gesperrt: true, text: n(b),
       grund: `le bouton « ${n(b)} » est ferme : ${b.getAttribute("title") || "SANS MOTIF"}` };
-    b.scrollIntoView({ block: "center" }); b.click(); return { ok: true, text: n(b) };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true, text: n(b) };
   });
   if (!r.ok) return r;
   // La fiche SE FERME quand la porte a ecrit (Wortlaut 23.07). Si elle
@@ -1206,7 +1206,7 @@ async function journalKnopf(page, i, pikto, marke) {
     const b = alle.find((x) => n(x).startsWith(pikto));
     if (!b) return { ok: false, grund: `aucun bouton « ${pikto}… » sur cette ligne ; elle offre : ${alle.map(n).join(" | ") || "rien"}` };
     if (b.disabled) return { ok: false, grund: `le bouton « ${n(b)} » est ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: n(b) };
   }, { i, pikto, marke });
 }
@@ -1263,7 +1263,7 @@ async function positionKnopf(page, i, pikto) {
     const b = alle.find((x) => n(x).startsWith(pikto));
     if (!b) return { ok: false, grund: `aucun bouton « ${pikto}… » sur la carte ; elle offre : ${alle.map(n).join(" | ") || "rien"}` };
     if (b.disabled) return { ok: false, grund: `le bouton « ${n(b)} » est ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: n(b) };
   }, { i, pikto });
 }
@@ -1564,7 +1564,7 @@ async function scanOeffnen(page) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".mat-verf .plan-toolbar button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!geklickt) return { ok: false, grund: "le bouton « 📷 Scannen » (`.mat-verf .plan-toolbar button.btn-prim`) n est pas cliquable" };
   const da = await abwarten(page, () => (document.querySelector(".modal-bg .modal.schmal") ? { ok: true } : null), null, 10);

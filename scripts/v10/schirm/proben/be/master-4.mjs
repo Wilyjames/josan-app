@@ -361,7 +361,7 @@ async function frageNein(page, { runden = 3 } = {}) {
         const b = document.querySelector(".modal.frage-box") || document.querySelector(".frage-box");
         const k = b && (b.querySelector(".m-actions button.btn-ghost") || b.querySelector(".m-x"));
         if (!k) return false;
-        k.scrollIntoView({ block: "center" }); k.click();
+        k.scrollIntoView({ block: "center", behavior: "instant" }); k.click();
         return true;
       }).catch(() => false);
       versuche.push(clic ? "clic sur Abbrechen (.m-actions .btn-ghost / .m-x)" : "aucun bouton d annulation a cliquer");
@@ -414,7 +414,7 @@ async function lohnReiter(page, index) {
     if (!bs.length) return { ok: false, grund: "l ecran ne rend aucune barre d onglets .lohn-bar .seg2" };
     const b = bs[i];
     if (!b) return { ok: false, grund: `l onglet d index ${i} n existe pas`, reiter: bs.map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: n(b.innerText), reiter: bs.map((x) => n(x.innerText)) };
   }, index);
   if (r.ok) await warten(1500);
@@ -458,7 +458,7 @@ async function monatWaehlen(page, cle, { max = 36, pas = 700 } = {}) {
     const bs = [...mp.querySelectorAll("button")];
     const b = v ? bs[1] : bs[0];
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return true;
   }, !!vor);
 
@@ -545,7 +545,7 @@ const abschlussKlick = (page, rolle) => page.evaluate((rolle) => {
     return { ok: false, grund: `aucun bouton actif « ${rolle} » dans le panneau MonatsAbschluss`,
       gesehen: [...sec.querySelectorAll("button")].map((x) => ({ text: n(x.innerText).slice(0, 40), aus: !!x.disabled })).slice(0, 12) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   if (r.width === 0 || r.height === 0) return { ok: false, grund: `le bouton « ${n(b.innerText)} » n a aucune surface a l ecran` };
   b.click();
@@ -563,7 +563,7 @@ const abschlussGrundSetzen = (page, grund) => page.evaluate((g) => {
   const el = sec && sec.querySelector(".kf-beleg-row textarea");
   if (!el) return false;
   const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center" }); el.focus();
+  el.scrollIntoView({ block: "center", behavior: "instant" }); el.focus();
   setter.call(el, String(g));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -966,7 +966,7 @@ export const GESTE = {
     const gewaehlt = await page.evaluate(() => {
       const tr = document.querySelector("tr.vw-ma-zeile");
       if (!tr) return null;
-      tr.scrollIntoView({ block: "center" });
+      tr.scrollIntoView({ block: "center", behavior: "instant" });
       const r = tr.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return { ok: false, grund: "la premiere ligne de la table n a aucune surface a l ecran" };
       tr.click();

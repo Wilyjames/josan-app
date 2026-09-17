@@ -478,7 +478,7 @@ async function frageBestaetigen(page, { grund = null } = {}) {
     const k = b && b.querySelector(".m-actions button.btn-prim");
     if (!k) return { ok: false, grund: "le bouton de confirmation (.btn-prim) est absent de la boite" };
     if (k.disabled) return { ok: false, grund: `le bouton de confirmation reste ferme : « ${k.title || "sans motif donne"} »` };
-    k.scrollIntoView({ block: "center" }); k.click();
+    k.scrollIntoView({ block: "center", behavior: "instant" }); k.click();
     return { ok: true };
   });
   if (!klick.ok) return { ...klick, frage: f };
@@ -557,7 +557,7 @@ const werkzeugKlicken = (page, sigel, rang) => page.evaluate(({ sigel, rang }) =
   if (b.disabled || /(^|\s)disabled(\s|$)/.test(b.className)) {
     return { ok: false, grund: `l outil « ${nu(b.innerText)} » est ferme : « ${nu(b.title) || "sans motif affiche"} »` };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   // 5e faux vert : un element hors cadre reste « clique » sans effet. On
   // mesure ou tombe le clic, et on refuse un rectangle vide.
   const r = b.getBoundingClientRect();
@@ -606,7 +606,7 @@ const adminKnopfKlicken = (page, rang) => page.evaluate((rang) => {
   const b = liste[rang];
   if (!b) return { ok: false, grund: `la carte 🔐 ne porte aucun bouton de rang ${rang} (elle en porte ${liste.length})`, da: liste.map((x) => nu(x.innerText)) };
   if (b.disabled) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » est ferme (un autre geste d administration est en cours)` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `le bouton « ${nu(b.innerText)} » n a aucun rectangle a l ecran` };
   b.click();
@@ -767,7 +767,7 @@ async function demoAus(page) {
     const r = s && [...s.querySelectorAll(".drow")].find((x) => nu((x.querySelector(".b") || {}).innerText).indexOf("🧪") >= 0);
     const b = r && r.querySelector("button");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }).catch(() => false);
   if (!k) return { noetig: true, ok: false, grund: "la demo globale est allumee et son bouton ne peut pas etre clique" };
   const aus = await warteBis(() => demoZustand(page), (x) => x && x.da && x.an === false, { sekunden: 180, pas: 1000 });
@@ -2512,7 +2512,7 @@ export const GESTE = {
       const b = s && [...s.querySelectorAll("button.btn-prim")][0];
       if (!b) return { ok: false, grund: "le bouton « Einladen » est absent" };
       if (b.disabled) return { ok: false, grund: "le bouton « Einladen » est ferme (un autre geste sur les comptes est en cours)" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton « Einladen » n a aucun rectangle a l ecran" };
       b.click();

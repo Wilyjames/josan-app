@@ -195,7 +195,7 @@ const knopfInKarte = (page, { karteSel, marke, wort, btnSel = "button" }) => pag
       .filter((b) => b.getBoundingClientRect().width > 0 && !b.disabled && b.getAttribute("aria-disabled") !== "true");
     const el = btns.find((b) => nb(b.innerText).includes(nb(wort)));
     if (!el) return { ok: false, grund: "bouton absent ou desactive", boutons: btns.map((b) => n(b.innerText)).slice(0, 14) };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return { ok: true };
   }, { karteSel, marke, wort, btnSel });
@@ -213,7 +213,7 @@ const feldInKarte = (page, { karteSel, marke, feldSel, wert, nth = 0 }) => page.
     const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype
       : el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus(); setter.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -855,7 +855,7 @@ export const GESTE = {
         const b = [...el.querySelectorAll("button")].find((x) => /zur[üu]cknehmen/i.test(n(x.innerText)));
         if (!b) return { ok: false, grund: "la ligne ne porte aucun bouton « ↺ Zurücknehmen »" };
         if (b.disabled) return { ok: false, grund: "le bouton « ↺ Zurücknehmen » reste ferme alors que le motif vient d'etre saisi (le champ n'a pas ete pris ?)" };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, wort: n(b.innerText) };
       }, { marke, zeile });
       if (!klick2.ok) return { ok: false, grund: klick2.grund, zeile, lu: jetzt };
@@ -891,7 +891,7 @@ export const GESTE = {
       const b = k && [...k.querySelectorAll(".kf-lt-akt.st-akt button")].filter((x) => !x.disabled && x.getBoundingClientRect().width > 0)[0];
       if (!b) return { ok: false, grund: "aucun bouton de notation (objektivAktionen) sur la carte" };
       const wort = n(b.innerText);
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, wort };
     }, marke);
     if (!setzen.ok) return { statut: "BLOCKED", lu: { marke, avant, setzen }, grund: `le point a reprendre ne peut pas etre pose : ${setzen.grund}` };
@@ -1039,7 +1039,7 @@ export const GESTE = {
         const c = [...document.querySelectorAll(".kf-item")].find((x) => m2.every((t) => n(x.innerText).includes(t)));
         const b = c && c.querySelector(".antrag-upload-pruefung .linkbtn");
         if (!b) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       }, m);
       if (!clic) continue;
       await warten(1200);
@@ -1177,7 +1177,7 @@ export const GESTE = {
         const k = [...document.querySelectorAll(".kf-item")].find((x) => marke.every((t) => n(x.innerText).includes(t)));
         const b = k && [...k.querySelectorAll(".kf-datei button.linkbtn")][d];
         if (!b) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       }, { marke, d });
       if (!clic) break;
       await warten(1200);
@@ -1355,7 +1355,7 @@ export const GESTE = {
         const k = [...document.querySelectorAll(".kf-item")].find((x) => marke.every((t) => n(x.innerText).includes(t)));
         const b = k && [...k.querySelectorAll(".kf-datei button.linkbtn")][d];
         if (!b) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       }, { marke, d });
       if (!clic) break;
       await warten(1200);
@@ -1487,7 +1487,7 @@ export const GESTE = {
       const z = [...document.querySelectorAll(".abw-fg-entschieden")].find((x) => n(x.innerText).startsWith(marke));
       const b = z && [...z.querySelectorAll("button")].find((x) => /zur[üu]cknehmen/i.test(n(x.innerText)) && !x.disabled);
       if (!b) return { ok: false, grund: "le bouton « ↩ Entscheidung zurücknehmen » est absent ou ferme sur la ligne" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
     }, marke);
     if (!r.ok) return { statut: "BLOCKED", lu: { vorher, clic: r }, grund: r.grund };
@@ -1552,7 +1552,7 @@ export const GESTE = {
       const k = [...document.querySelectorAll(".kf-item.klickbar")][0];
       if (!k) return { ok: false, grund: "aucune carte de projet a l'ecran (« Noch kein Projekt »)" };
       const titel = n((k.querySelector(".kf-item-t") || {}).innerText || "");
-      k.scrollIntoView({ block: "center" }); k.click();
+      k.scrollIntoView({ block: "center", behavior: "instant" }); k.click();
       return { ok: true, titel };
     });
     if (!projekt.ok) {
@@ -1793,7 +1793,7 @@ export const GESTE = {
         await page.evaluate(() => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const b = [...document.querySelectorAll(".sec-act button")].find((x) => n(x.innerText).startsWith("←"));
-          if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
+          if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
         });
         let da = await bis(listeDa, (x) => x === true, 15, 400);
         if (!da.ok) {
@@ -1820,7 +1820,7 @@ export const GESTE = {
           const k = [...document.querySelectorAll(".kf-item.klickbar")]
             .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText) === t);
           if (!k) return false;
-          k.scrollIntoView({ block: "center" }); k.click(); return true;
+          k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); return true;
         }, titel);
         if (!ok) return { ok: false, grund: `aucune carte ne porte le titre « ${titel} »` };
         const auf = await bis(nachtraegeAlle, (x) => Array.isArray(x), 20, 400);

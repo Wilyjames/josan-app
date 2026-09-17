@@ -345,7 +345,7 @@ async function standardWiederherstellen(page, i) {
     const z = document.querySelectorAll(".ki-zeile")[k];
     const b = z && z.querySelector("button.ki-reset");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, i);
   if (!geklickt) return { noetig: true, ok: false, grund: "le bouton ↺ Standard n a pas pu etre clique" };
   const boite = await frageBestaetigen(page);
@@ -379,7 +379,7 @@ export const GESTE = {
       if (!grp) return { da: false };
       const h = grp.querySelector(".side-grp-h");
       const sichtbar = () => [...grp.querySelectorAll(".side-grp-items button")].some((b) => b.getClientRects().length > 0);
-      if (!sichtbar() && h) { h.scrollIntoView({ block: "center" }); h.click(); }
+      if (!sichtbar() && h) { h.scrollIntoView({ block: "center", behavior: "instant" }); h.click(); }
       return { da: true, kopf: String((h && h.innerText) || "").replace(/\s+/g, " ").trim() };
     });
     if (!gruppe || !gruppe.da) {
@@ -408,7 +408,7 @@ export const GESTE = {
       const b = [...document.querySelectorAll(".side-grp.mvs-grp .side-grp-items button")]
         .find((x) => String(x.innerText || "").replace(/\s+/g, " ").trim() === z);
       if (!b) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, ziel);
     if (!geklickt) return { statut: "FAIL", lu: { namen, ziel }, grund: `le nom « ${ziel} » etait dans la liste et n a plus ete trouve au clic` };
 
@@ -490,7 +490,7 @@ export const GESTE = {
     // 6. LA SORTIE (n°297) : « Zurück zur Disposition », pas une deconnexion.
     const raus = await page.evaluate(() => {
       const b = [...document.querySelectorAll(".mahead-r button.iconbtn")].pop();
-      if (!b) return false; b.scrollIntoView({ block: "center" }); b.click(); return true;
+      if (!b) return false; b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     const zurueck = await abwarten(page, () => {
       const nav = !!document.querySelector(".side-nav");
@@ -606,7 +606,7 @@ export const GESTE = {
         const z = document.querySelectorAll(".ki-zeile")[i];
         const sel = z && z.querySelector("select.ki-wahl");
         if (!sel || sel.disabled) return false;
-        sel.scrollIntoView({ block: "center" });
+        sel.scrollIntoView({ block: "center", behavior: "instant" });
         const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
         setter.call(sel, w);
         sel.dispatchEvent(new Event("change", { bubbles: true }));
@@ -662,7 +662,7 @@ export const GESTE = {
           const z = document.querySelectorAll(".ki-zeile")[i];
           const b = z && z.querySelector("button.ki-reset");
           if (!b || b.disabled) return false;
-          b.scrollIntoView({ block: "center" }); b.click(); return true;
+          b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
         }, { i: zeile.i });
         if (!resetGeklickt) {
           verdikt = { statut: "FAIL", grund: "le bouton « ↺ Standard » (.ki-reset) etait relu et n a pas pu etre clique" };
@@ -785,7 +785,7 @@ export const GESTE = {
       if (!b || b.disabled) return null;
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const td = [...tr.querySelectorAll("td")].map((x) => n(x.innerText));
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { baustelle: td[0], erloes: td[2], kosten: td[8], defizit: /st-neg/.test(String(tr.className)) };
     }, zeile);
     if (!geoeffnet) {

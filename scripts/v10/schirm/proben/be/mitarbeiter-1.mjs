@@ -325,7 +325,7 @@ const karteKlick = (page, sel, nth = 0) => page.evaluate(({ sel, nth }) => {
   const el = els[nth];
   if (!el) return { ok: false, grund: `aucun « ${sel} » de rang ${nth} dans la carte du jour (${els.length} trouve(s) : ${els.map((x) => n(x.innerText)).join(" | ") || "aucun"})` };
   if (el.disabled || el.getAttribute("aria-disabled") === "true") return { ok: false, grund: `« ${sel} » de rang ${nth} est desactive (« ${n(el.innerText)} »)` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const r = el.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `« ${sel} » n a aucune surface a l ecran (l=${Math.round(r.width)} h=${Math.round(r.height)})` };
   const oben = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
@@ -341,7 +341,7 @@ const seiteKlick = (page, sel, nth = 0) => page.evaluate(({ sel, nth }) => {
   const el = els[nth];
   if (!el) return { ok: false, grund: `aucun « ${sel} » de rang ${nth} a l ecran` };
   if (el.disabled || el.getAttribute("aria-disabled") === "true") return { ok: false, grund: `« ${sel} » est desactive (« ${n(el.innerText)} »)` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const r = el.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: `« ${sel} » n a aucune surface a l ecran` };
   el.click();
@@ -1327,7 +1327,7 @@ export const GESTE = {
       const z = [...k.querySelectorAll(".mc-ln")].find((x) => /🕒/.test(x.innerText || ""));
       const b = z && z.querySelector("button.linkbtn");
       if (!b) return { ok: false, grund: "aucun bouton « Zeiten erfassen » dans la ligne Ist" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, text: (b.innerText || "").trim() };
     });
     if (!oeffnen2.ok) return { statut: "BLOCKED", lu, grund: `le formulaire des heures ne s ouvre pas : ${oeffnen2.grund}` };
@@ -1367,7 +1367,7 @@ export const GESTE = {
       const z = [...k.querySelectorAll(".mc-ln")].find((x) => /🕒/.test(x.innerText || ""));
       const b = z && z.querySelector(".ist-form button.linkbtn");
       if (!b) return { ok: false, grund: "aucun bouton « speichern » dans le formulaire des heures" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, text: (b.innerText || "").trim() };
     });
     if (!speichern.ok) return { statut: "FAIL", lu, grund: speichern.grund };
@@ -1563,7 +1563,7 @@ export const GESTE = {
       const z = [...k.querySelectorAll(".mc-ln")].find((x) => /📄/.test(x.innerText || ""));
       const b = z ? [...z.querySelectorAll("button")] : [];
       if (b.length < 2) return { ok: false, grund: `la ligne LN porte ${b.length} bouton(s) au lieu de deux (hochladen, digital erfasst)` };
-      b[1].scrollIntoView({ block: "center" }); b[1].click();
+      b[1].scrollIntoView({ block: "center", behavior: "instant" }); b[1].click();
       return { ok: true, text: (b[1].innerText || "").trim() };
     });
     etappen.push({ etappe: "digital erfasst", ...digital });
@@ -1583,7 +1583,7 @@ export const GESTE = {
       const z = [...k.querySelectorAll(".mc-ln")].find((x) => /📄/.test(x.innerText || ""));
       const b = z ? [...z.querySelectorAll("button")] : [];
       if (!b.length) return { ok: false, grund: "aucun bouton « entfernen » dans la ligne LN" };
-      b[0].scrollIntoView({ block: "center" }); b[0].click();
+      b[0].scrollIntoView({ block: "center", behavior: "instant" }); b[0].click();
       return { ok: true, text: (b[0].innerText || "").trim() };
     });
     etappen.push({ etappe: "entfernen", ...entf });
@@ -1606,7 +1606,7 @@ export const GESTE = {
       const z = [...k.querySelectorAll(".mc-ln")].find((x) => /📄/.test(x.innerText || ""));
       const b = z ? [...z.querySelectorAll("button")] : [];
       if (b.length < 2) return { ok: false, grund: `la ligne LN porte ${b.length} bouton(s) au lieu de deux` };
-      b[0].scrollIntoView({ block: "center" }); b[0].click();
+      b[0].scrollIntoView({ block: "center", behavior: "instant" }); b[0].click();
       return { ok: true, text: (b[0].innerText || "").trim() };
     });
     etappen.push({ etappe: "hochladen", ...hoch });
@@ -1781,7 +1781,7 @@ export const GESTE = {
         const b = r ? [...r.querySelectorAll("button.anw")][rang] : null;
         if (!b) return { ok: false, grund: `aucun bouton de rang ${rang} dans la premiere ligne d equipe` };
         if (b.disabled) return { ok: false, grund: `le bouton de rang ${rang} est desactive` };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, text: n(b.innerText) };
       }, { i: ziel.i, rang });
       if (!clic.ok) return { statut: "FAIL", lu: { lage, etappen }, grund: clic.grund };
@@ -1959,7 +1959,7 @@ export const GESTE = {
         const k = document.querySelector(".mday.today .mcard");
         const b = k && k.querySelector(".mc-acc button.acc");
         if (!b) return { ok: false, grund: "aucun volet PSA" };
-        if (!b.classList.contains("open")) { b.scrollIntoView({ block: "center" }); b.click(); }
+        if (!b.classList.contains("open")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
         return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
       });
       await warten(600);

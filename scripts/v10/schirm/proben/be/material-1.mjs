@@ -230,7 +230,7 @@ async function reiterSetzen(page, idx) {
     const tb = document.querySelector(".plan-toolbar");
     const b = tb ? [...tb.querySelectorAll(".seg2 button")][i] : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }, idx);
@@ -365,7 +365,7 @@ async function positionAnlegen(page, bi) {
     const s = [...document.querySelectorAll("section.sec")][i];
     const b = s ? s.querySelector("button.btn-addp") : null;
     if (!b || b.disabled || !b.getClientRects().length) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }, bi);
@@ -390,7 +390,7 @@ async function positionSetzen(page, bi, zi, feld, wert) {
     const td = tr ? [...tr.querySelectorAll("td")][spalte] : null;
     const el = td ? td.querySelector("input, select") : null;
     if (!el) return { ok: false, grund: "le champ n est pas dans la cellule" };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par le selecteur` };
@@ -478,7 +478,7 @@ async function positionLoeschen(page, bi, zi, sollName = null) {
     const tr = s ? [...s.querySelectorAll("table.tbl tbody tr")][zi] : null;
     const b = tr ? tr.querySelector("button.edp-del") : null;
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   }, { bi, zi });
@@ -586,7 +586,7 @@ async function modalBestaetigen(page, { freitext = null, sekunden = 10 } = {}) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -674,7 +674,7 @@ async function artikelFormOeffnen(page, { name = null } = {}) {
     if (!name) {
       const b = sec.querySelector("button.btn-addp");
       if (!b || b.disabled) return { ok: false, grund: "le bouton « + Artikel » n est pas offert (droit material ?)" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, wie: "+ Artikel" };
     }
@@ -684,7 +684,7 @@ async function artikelFormOeffnen(page, { name = null } = {}) {
     const tds = [...tr.querySelectorAll("td")];
     const b = tds[tds.length - 1].querySelectorAll("button.linkbtn")[0];
     if (!b) return { ok: false, grund: "la ligne ne porte pas le bouton ✎" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true, wie: "✎" };
   }, name);
@@ -716,7 +716,7 @@ async function artikelFormSetzen(page, feldIndex, wert) {
     const l = [...document.querySelectorAll(".fp-form > label.lbl")][feldIndex];
     const el = l ? l.querySelector("input, select") : null;
     if (!el) return { ok: false, grund: `le champ n° ${feldIndex} du formulaire d article manque` };
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par le selecteur n° ${feldIndex}` };
@@ -772,7 +772,7 @@ async function artikelLoeschen(page, name) {
     const tds = [...tr.querySelectorAll("td")];
     const b = tds[tds.length - 1].querySelectorAll("button.linkbtn")[1];
     if (!b) return { ok: false, grund: "la ligne ne porte pas le bouton 🗑" };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, name);
@@ -1088,7 +1088,7 @@ export const GESTE = {
       const s = [...document.querySelectorAll("section.sec")][i];
       const b = s ? [...s.querySelectorAll(".kf-lt-akt button")][1] : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, index);
@@ -1228,7 +1228,7 @@ export const GESTE = {
       const z = s ? [...s.querySelectorAll(".kf-item.blau .kf-item-z")][j] : null;
       const b = z ? z.querySelector("button.linkbtn") : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, { i: biJetzt, j: wahlIndex });
@@ -1351,7 +1351,7 @@ export const GESTE = {
       const s = [...document.querySelectorAll("section.sec")][i];
       const b = s ? s.querySelector(".mat-msg button.sendbtn") : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, bi);
@@ -1413,7 +1413,7 @@ export const GESTE = {
       for (const x of [...ausTeam, ...ausVorschau, ...liste]) if (!reihe.some((y) => y.i === x.i)) reihe.push(x);
       const besucht = [];
       for (const kand of reihe.slice(0, 12)) {
-        await page.evaluate((i) => { const b = [...document.querySelectorAll(".msgs-item")][i]; if (b) { b.scrollIntoView({ block: "center" }); b.click(); } }, kand.i);
+        await page.evaluate((i) => { const b = [...document.querySelectorAll(".msgs-item")][i]; if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); } }, kand.i);
         await warten(1200);
         const blasen = await page.evaluate(() => [...document.querySelectorAll(".bubbles .bub")].slice(-16).map((b) => ({
           wer: ((b.querySelector(".bub-who") || {}).innerText || "").replace(/\s+/g, " ").trim(),
@@ -1674,7 +1674,7 @@ export const GESTE = {
       const geklickt = await page.evaluate(() => {
         const b = [...document.querySelectorAll("section.sec table.tbl tbody tr td:last-child button.linkbtn")][0];
         if (!b) return false;
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         b.click();
         return true;
       });
@@ -1966,7 +1966,7 @@ export const GESTE = {
       const tds = [...tr.querySelectorAll("td")];
       const b = tds[tds.length - 1].querySelectorAll("button.linkbtn")[1];
       if (!b) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, name);
@@ -2415,7 +2415,7 @@ export const GESTE = {
           .find((x) => n(x.querySelector(".mat-storno-name")) === name);
         const b2 = r ? r.querySelector("button.linkbtn") : null;
         if (!b2 || b2.disabled) return false;
-        b2.scrollIntoView({ block: "center" });
+        b2.scrollIntoView({ block: "center", behavior: "instant" });
         b2.click();
         return true;
       }, meine.name);

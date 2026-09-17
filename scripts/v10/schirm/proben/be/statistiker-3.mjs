@@ -420,7 +420,7 @@ const karteGeste = (page, sigel, teil, selektor) => page.evaluate(({ sigel, teil
   if (b.disabled) return { ok: false, grund: `le bouton « ${selektor} » de la carte « ${teil} » est ferme` };
   // LE CLIC TOMBE SUR LA FEUILLE : `b` est le BUTTON lui-meme, jamais son
   // emballage — un `div.st-actions` au meme texte ne recoit rien.
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText), klassen: String(b.className) };
 }, { sigel, teil, selektor });
@@ -471,7 +471,7 @@ const formularFuellen = (page, d) => page.evaluate((d) => {
       return true;
     }
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     setter.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -503,7 +503,7 @@ const formularSpeichern = (page) => page.evaluate(() => {
   if (!b) return { ok: false, grund: "le bouton « Speichern » est absent du formulaire : domaine « kosten » refuse a ce profil",
     hinweis: nu((f.querySelector(".hint") || {}).innerText) || null };
   if (b.disabled) return { ok: false, grund: "le bouton « Speichern » est ferme" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: nu(b.innerText) };
 });
@@ -1296,7 +1296,7 @@ export const GESTE = {
         const b = s && [...s.querySelectorAll(".kf-liste .kf-item")][i];
         if (!b) return { ok: false, grund: `la carte n° ${i} de la liste 🚨 n existe plus` };
         if (b.disabled) return { ok: false, grund: `la carte n° ${i} est fermee` };
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         b.click();
         return { ok: true, titel: nu((b.querySelector(".kf-item-t") || {}).innerText) };
       }, karteZiel.i);
@@ -1472,7 +1472,7 @@ export const GESTE = {
       const b = [...seg.querySelectorAll("button")];
       if (!b.length) return { ok: false, grund: "la barre d onglets de Kosten & Erlöse ne porte aucun bouton" };
       const alle = b.map((x) => ({ text: nu(x.innerText), on: x.classList.contains("on") }));
-      if (!b[0].classList.contains("on")) { b[0].scrollIntoView({ block: "center" }); b[0].click(); }
+      if (!b[0].classList.contains("on")) { b[0].scrollIntoView({ block: "center", behavior: "instant" }); b[0].click(); }
       return { ok: true, reiter: alle };
     });
     if (!reiter.ok) return { statut: "BLOCKED", grund: reiter.grund };
@@ -1527,7 +1527,7 @@ export const GESTE = {
       const manuell = reihen.find((r) => r.querySelector("button.linkbtn") && !r.querySelector("input.inp.cell"));
       const b = manuell && manuell.querySelector("button.linkbtn");
       if (!b) return { ok: false, grund: "la ligne « 2 · Manuell » ne porte aucun lien pour deplier le formulaire" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, label: nu(b.innerText) };
     });
@@ -1575,7 +1575,7 @@ export const GESTE = {
           return { ok: false, geklickt: false, knoepfe: beschreibung,
             grund: "le dernier lien du formulaire ne porte pas la marque d annulation (`style` avec une couleur) : la recette ne clique rien" };
         }
-        letzter.scrollIntoView({ block: "center" });
+        letzter.scrollIntoView({ block: "center", behavior: "instant" });
         letzter.click();
         return { ok: true, geklickt: true, knoepfe: beschreibung, label: nu(letzter.innerText) };
       }).catch((e) => ({ ok: false, geklickt: false, grund: String((e && e.message) || e) }));
@@ -1810,7 +1810,7 @@ export const GESTE = {
         // (le bloc du montant, un jeton) ouvrirait autre chose, ou rien.
         const ziel = (k.matches("button, a") || k.getAttribute("role") === "button" || k.classList.contains("klickbar"))
           ? k : (k.querySelector("button, a") || k);
-        ziel.scrollIntoView({ block: "center" });
+        ziel.scrollIntoView({ block: "center", behavior: "instant" });
         ziel.click();
         return { ok: true, auf: String(ziel.className || ziel.tagName) };
       }, 0);

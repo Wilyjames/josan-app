@@ -80,7 +80,7 @@ async function choisirTuileParIcone(page, icone) {
     const tuiles = [...document.querySelectorAll(".pw-tile")];
     const t = tuiles.find((b) => (b.querySelector(".pw-ic")?.textContent || "").includes(ic));
     if (!t) return false;
-    t.scrollIntoView({ block: "center" });
+    t.scrollIntoView({ block: "center", behavior: "instant" });
     t.click();
     return true;
   }, icone);

@@ -325,7 +325,7 @@ const filterLage = (page) => page.evaluate(() => {
 const filterLoeschen = (page) => page.evaluate(() => {
   const b = document.querySelector(".fsearch button.fsearch-x");
   if (!b || !b.getClientRects().length) return false;
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return true;
 });
@@ -408,7 +408,7 @@ const tagFeldSetzen = (page, abschnitt, was, wert) => page.evaluate(({ abschnitt
   if (el.readOnly || el.disabled) {
     return { ok: false, grund: `le champ « ${was} » est en lecture seule (le plan refuse l'écriture à ce profil)` };
   }
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -440,7 +440,7 @@ const zeileAnlegen = (page, abschnitt) => page.evaluate((abschnitt) => {
   if (!b || b.disabled || !b.getClientRects().length) {
     return { ok: false, grund: "le bouton « + Mitarbeiter » n'est pas offert (droit d'écriture du plan ?)" };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, abschnitt);
@@ -457,7 +457,7 @@ const zeileSetzen = (page, abschnitt, feld, wert) => page.evaluate(({ abschnitt,
   if (!tr) return { ok: false, grund: "aucune ligne de Mitarbeiter dans le Kasten" };
   const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell") : [...tr.querySelectorAll("input.k2-in.cell")][0];
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque à la ligne` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((x) => x.value === String(wert) || (x.text || "").trim() === String(wert));
     if (!opt) return { ok: false, grund: `la fonction « ${wert} » n'est pas offerte par le sélecteur` };
@@ -565,7 +565,7 @@ const brettFeld = (page, was, wert) => page.evaluate(({ was, wert }) => {
       : was === "gueltig" ? f.querySelector(".datum-feld input[type=date]")
         : f.querySelector("select.inp");
   if (!el) return { ok: false, grund: `le champ « ${was} » manque au formulaire` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -602,7 +602,7 @@ const brettVeroeffentlichen = (page) => page.evaluate(() => {
   if (b.disabled) return { ok: false, grund: "le bouton de publication est désactivé (busy)" };
   const r = b.getBoundingClientRect();
   if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton de publication n'a aucune surface à l'écran" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, auf: b.tagName + ":" + String(b.innerText || "").replace(/\s+/g, " ").trim().slice(0, 40) };
 });

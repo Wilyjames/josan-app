@@ -232,7 +232,7 @@ async function zuVue(page, o, vue, { gruppe = "", label = "" } = {}) {
     const grp = b.closest(".side-grp");
     const h = grp ? grp.querySelector(".side-grp-h") : null;
     if (h && !b.getClientRects().length) h.click();
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return "data-view";
   }, vue);
@@ -345,7 +345,7 @@ const frageEingeben = (page, text) => page.evaluate((t) => {
 const frageOk = (page) => page.evaluate(() => {
   const b = document.querySelector(".frage-box .m-actions button.btn-prim");
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return true;
 });
@@ -503,7 +503,7 @@ const kopierKnopf = (page) => page.evaluate(() => {
     };
   }
   if (istDruck(b)) return { ok: false, grund: "le seul candidat trouve est le bouton « Drucken » (icone I.print) : on ne le clique pas", angeboten: btns.map(n).slice(0, 8) };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, wie: parIkone ? "icone I.copy" : "libelle (hors bouton d impression)", label: n(b), angeboten: btns.map(n).slice(0, 8) };
 });
@@ -694,7 +694,7 @@ const zeileAnlegen = (page, ab) => page.evaluate((ab) => {
   const wrap = tbl ? tbl.closest(".k2-teamwrap") : null;
   const b = (wrap || tg).querySelector("button.btn-addp");
   if (!b || b.disabled || !b.getClientRects().length) return { ok: false, grund: "le bouton « + Mitarbeiter » n est pas offert (droit d ecriture du plan ?)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, ab);
@@ -718,7 +718,7 @@ const letzteZeileSetzen = (page, ab, feld, wert) => page.evaluate(({ ab, feld, w
   if (!tr) return { ok: false, grund: "aucune ligne de Mitarbeiter dans la section du jour" };
   const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell") : [...tr.querySelectorAll("input.k2-in.cell")][0];
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la ligne` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((x) => x.value === String(wert) || (x.text || "").trim() === String(wert));
     if (!opt) return { ok: false, grund: `la fonction « ${wert} » n est pas offerte par le selecteur` };
@@ -928,7 +928,7 @@ const autoSetzen = (page, ab, zeile, wert) => page.evaluate(({ ab, zeile, wert }
   if (!chk) return { ok: false, grund: "la colonne « mit Auto » (td.k2-auto) manque a la ligne" };
   if (chk.disabled) return { ok: false, grund: "la case « mit Auto » est fermee (disabled) : ce profil n ecrit pas le plan" };
   if (!!chk.checked === !!wert) return { ok: true, schon: true };
-  chk.scrollIntoView({ block: "center" });
+  chk.scrollIntoView({ block: "center", behavior: "instant" });
   const r = chk.getBoundingClientRect();
   chk.click();
   return { ok: true, schon: false, rechteck: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
@@ -962,7 +962,7 @@ const matAnlegen = (page, ab) => page.evaluate((ab) => {
   const b = [...tg.querySelectorAll("button.btn-addp")].find((x) => !x.closest(".k2-teamwrap"));
   if (!b) return { ok: false, grund: "le bouton « + Material » n est pas offert (droit d ecriture du domaine material ?)" };
   if (b.disabled) return { ok: false, grund: "le bouton « + Material » est ferme (disabled)" };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: (b.innerText || "").replace(/\s+/g, " ").trim() };
 }, ab);
@@ -978,7 +978,7 @@ const matSetzen = (page, ab, zeile, feld, wert) => page.evaluate(({ ab, zeile, f
     : [...tr.querySelectorAll("input.mat-mg")][feld === "menge" ? 0 : 1];
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la position` };
   if (el.readOnly) return { ok: false, grund: `le champ « ${feld} » est en lecture seule : ce profil n ecrit pas le Material` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1120,7 +1120,7 @@ const erfassenOeffnen = (page, name) => page.evaluate((name) => {
   const b = r.querySelector(".ub-btns button");
   if (!b) return { ok: false, grund: "la ligne ne porte aucun bouton « Rückmeldung erfassen »" };
   if (b.disabled) return { ok: false, grund: `le bouton « Rückmeldung erfassen » est ferme : « ${b.getAttribute("title") || "sans motif"} »` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, schon: false };
 }, name);
@@ -1193,7 +1193,7 @@ const schichtBestaetigen = (page, name, titel) => page.evaluate(({ name, titel }
   const b = meine[0].querySelector("button.bst-ok.mini");
   if (!b) return { ok: false, grund: "la ligne de la Schicht ne porte pas de « ✓ » (button.bst-ok.mini)" };
   if (b.disabled) return { ok: false, grund: `le « ✓ » de la Schicht est ferme : « ${b.getAttribute("title") || "sans motif"} »` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, schicht: n(meine[0].innerText).replace(/[✓✕]/g, "").trim(), mehrere: meine.length };
 }, { name, titel });
@@ -1207,7 +1207,7 @@ const rueckKnopf = (page, name, klasse) => page.evaluate(({ name, klasse }) => {
   const b = r.querySelector(`.ub-btns button.${klasse}`);
   if (!b) return { ok: false, grund: `la ligne de « ${name} » ne porte pas de bouton .${klasse} (droit d ecriture du domaine bestaetigung ?)` };
   if (b.disabled) return { ok: false, grund: `le bouton .${klasse} est ferme (disabled)` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, label: n(b.innerText) };
 }, { name, klasse });
@@ -1642,7 +1642,7 @@ export const GESTE = {
         const b = [...document.querySelectorAll(".sec-h button.btn-ghost")].find((x) => (x.innerText || "").includes("＋"))
           || [...document.querySelectorAll("button.koo-sec-btn")][0];
         if (!b) return { ok: false, grund: "l ecran Notation ne porte pas le bouton « ＋ Erfassen »" };
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         b.click();
         return { ok: true, label: (b.innerText || "").replace(/\s+/g, " ").trim() };
       });
@@ -1682,7 +1682,7 @@ export const GESTE = {
       const gespeichert = await page.evaluate(() => {
         const b = document.querySelector(".st-formular button.btn-prim");
         if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         b.click();
         return true;
       });
@@ -2048,7 +2048,7 @@ export const GESTE = {
       const b = document.querySelector(".ub .sec-h .sec-act button.btn-dark");
       if (!b) return { ok: false, grund: "le bouton « ⏰ Alle erinnern » n est pas offert (personne a relancer, ou domaine bestaetigung refuse)" };
       if (b.disabled) return { ok: false, grund: "le bouton « ⏰ Alle erinnern » est ferme (disabled)" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, label: (b.innerText || "").replace(/\s+/g, " ").trim(),

@@ -222,7 +222,7 @@ const boxEingabe = (page, wert) => page.evaluate((w) => {
 const boxOk = (page) => page.evaluate(() => {
   const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
 });
 
 /** Referme la boite sans rien decider (le bouton gris). */
@@ -332,7 +332,7 @@ const zielKnopf = (page, titel, zeichen) => page.evaluate(({ t, z }) => {
     return { ok: false, grund: `aucun bouton actif commencant par « ${z} » dans la carte`,
       knoepfe: [...akt.querySelectorAll("button")].map((x) => n(x.innerText) + (x.disabled ? " [zu]" : "")) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   // Un clic hors ecran reste « clique » sans effet : on mesure ou il tombe.
   const sichtbar = r.top >= 0 && r.left >= 0 && r.bottom <= (window.innerHeight || 0) + 1;
@@ -363,7 +363,7 @@ async function zielAnlegen(page, o, titel, { periode = "tag", datum = null, roll
     if (sek.querySelector(".koo-form")) return { ok: true, schon: true };
     const b = sek.querySelector(".sec-h button.koo-sec-btn") || sek.querySelector(".sec-h button");
     if (!b) return { ok: false, grund: "le bouton « ＋ Ziel anlegen » est absent de l en-tete de section" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, schon: false };
   });
   if (!geoeffnet.ok) return { ok: false, grund: geoeffnet.grund };
@@ -402,7 +402,7 @@ async function zielAnlegen(page, o, titel, { periode = "tag", datum = null, roll
   const abgeschickt = await page.evaluate(() => {
     const b = document.querySelector(".koo-form .kf-lt-akt .btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!abgeschickt) return { ok: false, grund: "le bouton « Speichern » (.koo-form .kf-lt-akt .btn-prim) est absent ou desactive" };
 
@@ -505,7 +505,7 @@ async function berichtSenden(page, o, titel, text) {
     if (sek.querySelector(".fp-form")) return { ok: true, schon: true };
     const b = sek.querySelector(".sec-h button");
     if (!b) return { ok: false, grund: "le bouton « ＋ Bericht » est absent de l en-tete de section" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, schon: false };
   });
   if (!geoeffnet.ok) return { ok: false, grund: geoeffnet.grund };
@@ -544,7 +544,7 @@ async function berichtSenden(page, o, titel, text) {
     });
     const b = sek && sek.querySelector(".kf-lt-akt .btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!abgeschickt) return { ok: false, grund: "le bouton « Senden » du Bericht est absent ou desactive" };
 
@@ -674,7 +674,7 @@ const berichtKnopf = (page, titel, sektionZeichen, zeichen) => page.evaluate(({ 
     return { ok: false, grund: `aucun bouton actif commencant par « ${z} » dans la carte`,
       knoepfe: [...akt.querySelectorAll("button")].map((x) => n(x.innerText)) };
   }
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: n(b.innerText) };
 }, { t: titel, s: sektionZeichen, z: zeichen });
 
@@ -745,7 +745,7 @@ const schichtKnopf = (page, name, wo, zeichen) => page.evaluate(({ na, wo, z }) 
     return { ok: false, grund: `aucun bouton actif commencant par « ${z} » dans la ligne`,
       knoepfe: [...k.querySelectorAll(".kf-lt-akt button")].map((x) => n(x.innerText) + (x.disabled ? " [zu]" : "")) };
   }
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: n(b.innerText) };
 }, { na: name, wo, z: zeichen });
 
@@ -1256,7 +1256,7 @@ export const GESTE = {
       const tr = sek && [...sek.querySelectorAll(".koo-tbl table tbody tr")]
         .find((r) => n((r.querySelector("td") || {}).innerText) === lbl);
       if (!tr) return false;
-      tr.scrollIntoView({ block: "center" }); tr.click();
+      tr.scrollIntoView({ block: "center", behavior: "instant" }); tr.click();
       return true;
     }, ziel.abteilung);
     if (!geklickt) return { statut: "FAIL", lu: { t0, ziel }, grund: "la ligne du tableau n a pas pu etre cliquee" };

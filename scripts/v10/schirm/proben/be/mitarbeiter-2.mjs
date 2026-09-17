@@ -179,7 +179,7 @@ const segment = (page, idx) => page.evaluate((i) => {
   if (!s) return false;
   const b = [...s.querySelectorAll(":scope > button")][i];
   if (!b) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
 }, idx);
 
 // ------------------------------------------------------------
@@ -359,7 +359,7 @@ async function antraegeGrundriss(page, sekunden = 20) {
       if (grille) return { ok: true, liste: !!document.querySelector(".antr-list .antr-item"), leer: !!document.querySelector(".empty") };
       const zurueck = [...document.querySelectorAll(".kf-bereich .kf-head .linkbtn, .kf-head .linkbtn")]
         .find((b) => String(b.innerText || "").trim().startsWith("‹"));
-      if (zurueck && !zurueck.disabled) { zurueck.scrollIntoView({ block: "center" }); zurueck.click(); return { ok: false, zurueck: true }; }
+      if (zurueck && !zurueck.disabled) { zurueck.scrollIntoView({ block: "center", behavior: "instant" }); zurueck.click(); return { ok: false, zurueck: true }; }
       return { ok: false, zurueck: false, unterschirm: !!document.querySelector(".kf-bereich") };
     }).catch(() => null);
     if (etat && etat.ok) return etat;
@@ -385,7 +385,7 @@ async function kraftstoffBereich(page, o, seg) {
     clique = await page.evaluate(() => {
       const b = [...document.querySelectorAll(".kf-entry")].find((x) => String(x.innerText || "").trim().startsWith("⛽"));
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!clique) await warten(500);
   }
@@ -402,7 +402,7 @@ async function kraftstoffBereich(page, o, seg) {
     if (!s) return false;
     const b = [...s.querySelectorAll(":scope > button")][i];
     if (!b) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, seg);
   if (!segOk) return { ok: false, grund: `le sous-onglet ${seg === 0 ? "« Meine Anfragen »" : "« Neue Anfrage »"} (bouton ${seg + 1} de .kf-bereich .seg2.wide) est introuvable` };
   await warten(900);
@@ -653,7 +653,7 @@ export const GESTE = {
       const clique = await page.evaluate(() => {
         const b = document.querySelector(".wecker-row .btn-ics");
         if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!clique) return { statut: "FAIL", lu: rang, grund: "le bouton .btn-ics n a pas pu etre clique" };
       ics = await bis(page, () => {
@@ -750,7 +750,7 @@ export const GESTE = {
     if (rang.notif && !rang.notif_aus && (rang.erlaubnis === "granted" || rang.erlaubnis === "denied")) {
       await page.evaluate(() => {
         const b = document.querySelector(".wecker-row .btn-notif");
-        if (b && !b.disabled) { b.scrollIntoView({ block: "center" }); b.click(); }
+        if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
       });
       await warten(1200);
       const apres = await page.evaluate(() => {
@@ -938,7 +938,7 @@ export const GESTE = {
       const b = [...it.querySelectorAll(".ma-an-f .linkbtn")]
         .find((x) => (String(x.innerText || "").includes("↩")) === avecFleche);
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, { idx, avecFleche });
 
     const etapes = [];
@@ -1029,7 +1029,7 @@ export const GESTE = {
     const ouvert = await page.evaluate((i) => {
       const c = [...document.querySelectorAll(".chat-schicht-karte")][i];
       if (!c) return false;
-      c.scrollIntoView({ block: "center" }); c.click(); return true;
+      c.scrollIntoView({ block: "center", behavior: "instant" }); c.click(); return true;
     }, choix.i);
     if (!ouvert) return { statut: "FAIL", lu: cartes, grund: "la carte du fil de groupe n a pas pu etre cliquee" };
     const filLa = await bis(page, () => {
@@ -1107,7 +1107,7 @@ export const GESTE = {
       const ok = await page.evaluate((i) => {
         const b = [...document.querySelectorAll(".chat-team-pill")][i];
         if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       }, p0.i);
       if (!ok) prive = { grund: "la pastille du coequipier n a pas pu etre cliquee" };
       else {
@@ -1419,7 +1419,7 @@ export const GESTE = {
       const ok = await page.evaluate((i) => {
         const c = [...document.querySelectorAll(".kfs-list .kfs-schicht")][i];
         if (!c || c.disabled) return false;
-        c.scrollIntoView({ block: "center" }); c.click(); return true;
+        c.scrollIntoView({ block: "center", behavior: "instant" }); c.click(); return true;
       }, bonne.i);
       if (!ok) return { statut: "FAIL", lu: { schichten }, grund: "la carte de Schicht confirmee n a pas pu etre cliquee a l etape ①" };
       weg.etape1 = { art: "Schicht", karte: bonne.texte };
@@ -1428,7 +1428,7 @@ export const GESTE = {
       const opt = await page.evaluate(() => {
         const b = [...document.querySelectorAll(".kfs-opts .kfs-opt")].find((x) => String(x.innerText || "").includes("📦"));
         if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!opt) {
         return { statut: "BLOCKED", lu: { schichten, listeLa },
@@ -1467,7 +1467,7 @@ export const GESTE = {
     const ajout = await page.evaluate(() => {
       const b = [...document.querySelectorAll(".kfs-body button.btn-ghost.sm")].find((x) => String(x.innerText || "").includes("+"));
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (ajout) {
       await warten(400);
@@ -1508,7 +1508,7 @@ export const GESTE = {
       if (libre) {
         await page.evaluate((i) => {
           const b = [...document.querySelectorAll(".kfs-body .kfs-schicht")][i];
-          if (b && !b.disabled) { b.scrollIntoView({ block: "center" }); b.click(); }
+          if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
         }, libre.i);
         await warten(600);
         fz = await page.evaluate(() => {
@@ -1534,7 +1534,7 @@ export const GESTE = {
     const envoye = await page.evaluate(() => {
       const b = document.querySelector(".kfs-body .btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!envoye) return { statut: "FAIL", lu: { weg, recap: recap.texte }, grund: "le bouton « ⛽ Anfrage senden » (.kfs-body .btn-prim) est absent ou desactive a l etape ⑤" };
 
@@ -1658,7 +1658,7 @@ export const GESTE = {
         const c = document.querySelectorAll(".kf-item")[i];
         const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
         if (!bt || bt.disabled) return false;
-        bt.scrollIntoView({ block: "center" }); bt.click(); return true;
+        bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
       }, zuBeleg.i);
       if (!envoye) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le bouton « Beleg senden » (.kf-beleg-send) est absent ou desactive" };
 
@@ -1696,7 +1696,7 @@ export const GESTE = {
         const c = document.querySelectorAll(".kf-item")[i];
         const bt = c && [...c.querySelectorAll(".kf-belegok .linkbtn")].find((x) => String(x.innerText || "").includes("➕"));
         if (!bt || bt.disabled) return false;
-        bt.scrollIntoView({ block: "center" }); bt.click(); return true;
+        bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
       }, zuNach.i);
       if (!ouvert) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « ➕ Beleg nachreichen » n a pas pu etre clique" };
       await warten(700);
@@ -1721,7 +1721,7 @@ export const GESTE = {
         const c = document.querySelectorAll(".kf-item")[i];
         const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
         if (!bt || bt.disabled) return false;
-        bt.scrollIntoView({ block: "center" }); bt.click(); return true;
+        bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
       }, zuNach.i);
       if (!envoye) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « Nachreichen » est absent ou desactive (piece jointe ou montant manquant)" };
 

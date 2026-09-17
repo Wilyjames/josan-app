@@ -273,7 +273,7 @@ async function frageJa(page, { eingabe = null, sekunden = 15 } = {}) {
     const lbl = n(b.innerText);
     if (b.disabled || b.getAttribute("aria-disabled") === "true")
       return { ok: false, grund: `le bouton « ${lbl} » reste ferme : ${b.title || "sans motif affiche"}` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: lbl };
   });
   if (!clic.ok) return { ok: false, frage: box, grund: clic.grund };
@@ -334,7 +334,7 @@ const feldSetzen = (page, wo, was, nth, wert, sek = null) => page.evaluate(({ wo
   if (!el) return { ok: false, grund: `champ « ${was} » #${nth} absent (${els.length} vu(s)) dans « ${wo} »` };
   const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-  el.scrollIntoView({ block: "center" }); el.focus();
+  el.scrollIntoView({ block: "center", behavior: "instant" }); el.focus();
   setter.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -384,7 +384,7 @@ const selectSetzen = (page, wo, nth, { wert = null, text = null, genau = false, 
   }
   if (!opt) return { ok: false, grund: `aucune option ${wert != null ? `de valeur « ${wert} »` : ""}${wert != null && text != null ? " ni " : ""}${text != null ? `nommee exactement « ${text} »` : ""}`, optionen };
   const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   setter.call(el, opt.value);
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, gewaehlt: String(opt.text || "").trim(), gelesen: el.value, optionen };
@@ -508,7 +508,7 @@ export const GESTE = {
         if (!b || b.disabled) return { ok: false, grund: "le bouton ↩ de cette fiche est absent ou ferme : VERWALTUNG_RUECKWEG_ROLLEN (master, chefin, verwaltung) ne reconnait pas le role de cette session" };
         const r = b.getBoundingClientRect();
         if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton ↩ n a aucune surface a l ecran (corbeille repliee)" };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, label: n(b.innerText), testid: b.getAttribute("data-testid") };
       }, txt);
       if (!clic.ok) return { ok: false, grund: clic.grund };
@@ -598,7 +598,7 @@ export const GESTE = {
       const b = [...tr.querySelectorAll("button")].find((x) => n(x.innerText) === "🗑" && !x.disabled);
       if (!b) return { ok: false, grund: "la ligne n offre aucun bouton « 🗑 » actif",
         gesehen: [...tr.querySelectorAll("button")].map((x) => n(x.innerText)) };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true };
     }, SCHLUESSEL);
     if (!klickWeg.ok) return { statut: "BLOCKED", lu: { meine, herkunft, gesehen: klickWeg.gesehen }, grund: klickWeg.grund };
@@ -781,7 +781,7 @@ export const GESTE = {
     const clic = await page.evaluate(() => {
       const b = document.querySelector('[data-testid="pruef-speichern"]');
       if (!b || b.disabled) return { ok: false, grund: "le bouton [data-testid=\"pruef-speichern\"] est absent ou ferme" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: String(b.innerText || "").trim() };
     });
     if (!clic.ok) {
@@ -903,7 +903,7 @@ export const GESTE = {
     const clic = await page.evaluate(() => {
       const b = document.querySelector('[data-testid^="pruef-anfordern-"]');
       if (!b || b.disabled) return { ok: false, grund: "le bouton [data-testid^=\"pruef-anfordern-\"] est absent ou ferme" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: String(b.innerText || "").replace(/\s+/g, " ").trim(), testid: b.getAttribute("data-testid") };
     });
     if (!clic.ok) {
@@ -1160,7 +1160,7 @@ export const GESTE = {
       const bs = [...document.querySelectorAll(".uk-bereich .seg2 button")];
       const b = bs[3];
       if (!b) return { ok: false, grund: "l onglet d index 3 (Verträge & Zahlungen) n existe pas", reiter: bs.map((x) => n(x.innerText)) };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText), reiter: bs.map((x) => n(x.innerText)) };
     });
     if (!reiter.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv, reiter: reiter.reiter }, grund: reiter.grund };
@@ -1294,7 +1294,7 @@ export const GESTE = {
       const k = [...document.querySelectorAll(".uk-karte")].find((x) => x.querySelector(".fgrid"));
       const b = k && k.querySelector("button.btn-prim");
       if (!b || b.disabled) return { ok: false, grund: "le bouton « Anlegen » de la carte « + Neuer Vertrag » est absent ou ferme" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText) };
     });
     if (!anlegen.ok) return { statut: "BLOCKED", lu: { posen }, grund: anlegen.grund };
@@ -1346,7 +1346,7 @@ export const GESTE = {
         const b = bs.find((x) => n(x.innerText).startsWith("⏹"));
         if (!b) return { ok: false, grund: "la carte n offre aucun bouton de clotûre (⏹ Vertrag beenden)",
           gesehen: bs.map((x) => n(x.innerText)) };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, label: n(b.innerText), gesehen: bs.map((x) => n(x.innerText)) };
       }, partner);
       if (!klickEnde.ok) { endeVersuche.push({ i, grund: klickEnde.grund, gesehen: klickEnde.gesehen }); await warten(2500); continue; }
@@ -1456,7 +1456,7 @@ async function bestellungAnlegen(page, { lesen, bezeichnung, lieferant, heute })
       });
       const b = sec && [...sec.querySelectorAll(".sec-h button")].find((x) => !x.disabled);
       if (!b) return { ok: false, grund: "aucun bouton actif dans l en-tete de la section 🛒 (« ＋ Bestellung »)" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, label: n(b.innerText) };
     });
     if (!auf.ok) return raus("BLOCKED", { vorher }, auf.grund);
@@ -1506,7 +1506,7 @@ async function bestellungAnlegen(page, { lesen, bezeichnung, lieferant, heute })
     if (!sec) return { ok: false, grund: "la section 🛒 a disparu avant l enregistrement" };
     const b = sec.querySelector(".kf-item.blau button.btn-prim");
     if (!b || b.disabled) return { ok: false, grund: "le bouton « Speichern » du formulaire des Bestellungen est absent ou ferme" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, label: n(b.innerText) };
   });
   if (!speichern.ok) return raus("BLOCKED", { vorher, posen }, speichern.grund);
@@ -1642,7 +1642,7 @@ async function pruefDialogOeffnen(page, dokId) {
   const clic = await page.evaluate((id) => {
     const b = document.querySelector(`button[data-testid="pruefen-${CSS.escape(id)}"]`);
     if (!b || b.disabled) return { ok: false, grund: `aucun bouton actif [data-testid="pruefen-${id}"] sur la ligne` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true };
   }, dokId);
   if (!clic.ok) return { ok: false, grund: clic.grund };
@@ -1701,7 +1701,7 @@ async function standZuruecklegen(page, dokId, vorher, versuche = 2) {
     const clic = await page.evaluate(() => {
       const b = document.querySelector('[data-testid="pruef-speichern"]');
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return true;
     });
     if (!clic) {

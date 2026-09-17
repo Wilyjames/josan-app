@@ -186,7 +186,7 @@ async function zurAnsicht(page, o, vue, gruppe, eintrag) {
   const clic = await page.evaluate((v) => {
     const b = document.querySelector(`.side-grp-items button[data-view="${v}"]`);
     if (!b) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     // Un element hors ecran reste « clique » sans rien produire : on mesure sa
     // surface APRES le defilement, comme partout ailleurs dans ce fichier.
     const r = b.getBoundingClientRect();
@@ -271,7 +271,7 @@ async function frageBeantworten(page, { grund = "" } = {}) {
     if (!b) return { ok: false, grund: "la boite n a pas de bouton principal (.m-actions .btn-prim)" };
     if (b.disabled || b.getAttribute("aria-disabled") === "true")
       return { ok: false, grund: `le bouton de la boite reste ferme : « ${(b.title || "").replace(/\s+/g, " ").trim()} »` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton de la boite n a aucune surface a l ecran" };
     b.click();
@@ -462,7 +462,7 @@ async function probeMitarbeiterAnlegen(page) {
     const sec = t && t.closest("section.sec");
     const b = sec && sec.querySelector("button.btn-addp");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     if (!(r.width > 0 && r.height > 0)) return false;
     b.click(); return true;
@@ -493,7 +493,7 @@ async function probeMitarbeiterAnlegen(page) {
     const tr = anonym[anonym.length - 1];
     const feld = tr && tr.querySelector("input.inp");
     if (!feld) return { ok: false, grund: "kein_namensfeld" };
-    feld.scrollIntoView({ block: "center" });
+    feld.scrollIntoView({ block: "center", behavior: "instant" });
     // Pas de focus : un StammTextFeld focalise n enregistre qu au blur, une
     // valeur posee sans focus part d elle-meme apres 120 ms (App.jsx:469-472).
     setze(feld, nom);
@@ -545,7 +545,7 @@ async function probeTypAnlegen(page, basis, warnung) {
     const sec = z ? z.closest("section.sec") : null;
     const b = sec && sec.querySelector(".sec-h button.btn-ghost");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!ouvert) return { ok: false, grund: "le bouton « ＋ Typ » n a pas pu etre clique" };
   const form = await bis(page, () => ({ offen: !!document.querySelector(".kf-item.blau [data-testid=dokumenttyp-warnstufen]") }), null, (x) => x.offen, 12);
@@ -579,7 +579,7 @@ async function probeTypAnlegen(page, basis, warnung) {
   const speichern = await page.evaluate(() => {
     const b = document.querySelector(".kf-item.blau .kf-lt-akt .btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!speichern) return { ok: false, grund: "le bouton « Speichern » du formulaire (.kf-item.blau .kf-lt-akt .btn-prim) est absent ou desactive" };
 
@@ -652,7 +652,7 @@ async function kastenOeffnen(page, o, name) {
     if (!sel) return false;
     const leer = [...sel.options].find((oo) => oo.value === "");
     if (!leer) return false;
-    sel.scrollIntoView({ block: "center" });
+    sel.scrollIntoView({ block: "center", behavior: "instant" });
     setze(sel, "");
     return true;
   });
@@ -678,7 +678,7 @@ async function kastenOeffnen(page, o, name) {
     if (!sel) return { ok: false, grund: "l Unterlagenkasten n a pas de selecteur de Mitarbeiter" };
     const opt = [...sel.options].find((oo) => n(oo.text) === nom);
     if (!opt) return { ok: false, grund: `« ${nom} » n est pas dans la liste du selecteur`, optionen: [...sel.options].map((oo) => n(oo.text)).slice(0, 25) };
-    sel.scrollIntoView({ block: "center" });
+    sel.scrollIntoView({ block: "center", behavior: "instant" });
     setze(sel, opt.value);
     return { ok: true, wert: opt.value };
   }, name);
@@ -748,7 +748,7 @@ const zeileKnopfKlicken = (page, nom, was) => page.evaluate(({ n0, w }) => {
       : w === "stift" ? (letzte && letzte.querySelector("button.linkbtn:not(.del)"))
         : (letzte && letzte.querySelector("button.linkbtn.del"));
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     // Un element hors ecran reste « clique » sans rien produire : on mesure
     // sa surface AVANT de cliquer, jamais apres avoir cherche l effet ailleurs.
@@ -803,7 +803,7 @@ export const GESTE = {
       if (!tr) return { ok: false, grund: "zeile_weg" };
       const feld = tr.querySelector('input[type="number"]');
       if (!feld) return { ok: false, grund: "kein_urlaubsfeld" };
-      feld.scrollIntoView({ block: "center" });
+      feld.scrollIntoView({ block: "center", behavior: "instant" });
       const r = feld.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "ohne_flaeche" };
       setze(feld, wert);
@@ -890,7 +890,7 @@ export const GESTE = {
       const tr = [...document.querySelectorAll("table.stamm-mitarbeiter tbody tr")].find((x) => (x.getAttribute("data-ma") || "") === nom);
       const b = tr && tr.querySelector("button.edp-del");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return false;
       b.click(); return true;
@@ -1263,7 +1263,7 @@ export const GESTE = {
       };
       const f = document.querySelector(".kf-item.blau [data-testid=dokumenttyp-warnstufen]");
       if (!f) return false;
-      f.scrollIntoView({ block: "center" });
+      f.scrollIntoView({ block: "center", behavior: "instant" });
       setze(f, wert);
       return true;
     }, SAISIE);
@@ -1279,7 +1279,7 @@ export const GESTE = {
     const speichern = await page.evaluate(() => {
       const b = document.querySelector(".kf-item.blau .kf-lt-akt .btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!speichern) return { statut: "FAIL", lu: { vorschau: vorschau.lu }, grund: "le bouton « Speichern » du formulaire est absent ou desactive" };
 
@@ -1392,7 +1392,7 @@ export const GESTE = {
       if (korb && !korb.open) korb.open = true;
       const b = document.querySelector(`[data-testid="dokumenttyp-zurueck-${id}"]`);
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return false;
       b.click(); return true;
@@ -1467,7 +1467,7 @@ export const GESTE = {
       const zeile = sec && sec.querySelector(".sec-b .kf-item-z");
       const b = zeile && zeile.querySelector("button.linkbtn");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return false;
       b.click(); return true;
@@ -1503,7 +1503,7 @@ export const GESTE = {
       };
       const f = document.querySelector(".kf-lt-form input.inp");
       if (!f) return false;
-      f.scrollIntoView({ block: "center" });
+      f.scrollIntoView({ block: "center", behavior: "instant" });
       setze(f, wert);
       return true;
     }, LISTE);
@@ -1513,7 +1513,7 @@ export const GESTE = {
     const speichern = await page.evaluate(() => {
       const b = document.querySelector(".kf-lt-form .kf-lt-akt .btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!speichern) return { statut: "FAIL", lu: avant, grund: "le bouton « Speichern » des Funktionen est absent ou desactive" };
 
@@ -1645,7 +1645,7 @@ export const GESTE = {
       const akt = [...sec.querySelectorAll(".sec-b .kf-lt-akt")].find((a) => !a.closest(".kf-lt-form") && !a.closest(".kf-item"));
       const b = akt && akt.querySelector("button.btn-ghost.sm");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return false;
       b.click(); return true;
@@ -1665,7 +1665,7 @@ export const GESTE = {
       const sec = sel && sel.closest("section.sec");
       const b = sec && sec.querySelector(".sec-b .kf-item.blau .kf-lt-akt .btn-prim");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return false;
       b.click(); return true;
@@ -1727,7 +1727,7 @@ export const GESTE = {
       const b = sec && sec.querySelector(".sec-b .kf-item.blau .kf-lt-akt .btn-prim");
       if (!b) return { ok: false, grund: "le bouton « Speichern » du formulaire de depot est absent" };
       if (b.disabled) return { ok: false, grund: "le bouton « Speichern » est desactive (la garde dokBusy est encore levee)" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       if (!(r.width > 0 && r.height > 0)) return { ok: false, grund: "le bouton « Speichern » n a aucune surface a l ecran" };
       b.click(); return { ok: true };

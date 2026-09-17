@@ -103,7 +103,7 @@ export function klickInHaus(page, marker, textTeil, { tagSel = "button", genau =
     cibles.sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
     const b = cibles[0];
     if (!b) return { ok: false, grund: `bouton « ${textTeil} » absent dans la carte « ${marker} » (vus : ${tous.map((x) => n(x.innerText)).filter(Boolean).slice(0, 20).join(" | ") || "aucun"})` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, { marker, textTeil, tagSel, genau });
@@ -157,7 +157,7 @@ export function klickEnLigne(page, marker, personMarker, textTeil) {
     // vient d'écrire, jamais la première trouvée (qui daterait d'un essai
     // précédent resté dans le monde).
     const choisi = candidats[candidats.length - 1];
-    choisi.btn.scrollIntoView({ block: "center" });
+    choisi.btn.scrollIntoView({ block: "center", behavior: "instant" });
     choisi.btn.click();
     return { ok: true, lignes_candidates: rows.length };
   }, { marker, personMarker, textTeil });
@@ -242,7 +242,7 @@ export async function frageValider(page, valeur, { secondes = 8, fermetureSecond
       const bouton = boite.querySelector(".m-actions button.btn-prim");
       if (!bouton) return { da: true, ok: false, titel, grund: "aucun bouton de validation dans la boîte" };
       if (bouton.disabled) return { da: true, ok: false, titel, grund: "validation désactivée (champ obligatoire encore vide ?)" };
-      bouton.scrollIntoView({ block: "center" });
+      bouton.scrollIntoView({ block: "center", behavior: "instant" });
       bouton.click();
       return { da: true, ok: true, titel, valeurFinale: champ ? champ.value : null };
     }, valeur);
@@ -382,7 +382,7 @@ export function echeanceKlick(page, monat, textTeil) {
     const boutons = [...row.querySelectorAll("button")];
     const b = boutons.find((x) => n(x.innerText).includes(textTeil) && !x.disabled);
     if (!b) return { ok: false, grund: `bouton « ${textTeil} » absent ou désactivé sur « ${monat} » (vus : ${boutons.map((x) => n(x.innerText)).join(" | ") || "aucun"})` };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, { monat, textTeil });

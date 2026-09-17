@@ -146,7 +146,7 @@ const am = (page, b) => page.evaluate((b) => {
     const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype
       : el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.focus();
     setter.call(el, String(b.wert));
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -175,7 +175,7 @@ const am = (page, b) => page.evaluate((b) => {
     }
     //  4e forme du faux vert : un élément hors écran reste « cliqué ». On
     //  mesure le rectangle APRÈS l'avoir amené au centre, et on le rend.
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
     const sichtbar = r.width > 0 && r.height > 0
       && r.top >= 0 && r.left >= 0
@@ -417,7 +417,7 @@ const fgKlick = (page, karteIndex, picto) => page.evaluate(({ i, p }) => {
   if (!b) return { ok: false, grund: `aucun bouton « ${p} » sur cette carte`,
     angeboten: [...c.querySelectorAll(".kf-lt-akt button")].map((x) => [...n(x.innerText)][0] || "") };
   if (b.disabled) return { ok: false, grund: `le bouton « ${p} » est désactivé` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: n(b.innerText).slice(0, 40) };
 }, { i: karteIndex, p: picto });
@@ -497,7 +497,7 @@ const pictosWort = (p) => `${(p || []).join(" ") || "aucun"} (⚠ = le bouton «
 const glockeOeffnen = (page) => page.evaluate(() => {
   const b = document.querySelector("button.nbell");
   if (!b) return { ok: false, grund: "aucun bouton `button.nbell` dans l'en-tête du Mitarbeiter" };
-  if (!document.querySelector(".nbell-panel")) { b.scrollIntoView({ block: "center" }); b.click(); }
+  if (!document.querySelector(".nbell-panel")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
   return { ok: true, badge: String(((b.querySelector(".nbell-badge") || {}).innerText) || "0").trim() };
 });
 
@@ -603,7 +603,7 @@ const glockeKlick = (page, i, kind) => page.evaluate(({ i, kind }) => {
   const b = it.querySelector(`button.nc-akt-${kind}`);
   if (!b) return { ok: false, grund: `cette notification ne porte pas de bouton « ${kind} »` };
   if (b.disabled) return { ok: false, grund: `le bouton « ${kind} » est désactivé` };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: String(b.innerText || "").replace(/\s+/g, " ").trim().slice(0, 40) };
 }, { i, kind });

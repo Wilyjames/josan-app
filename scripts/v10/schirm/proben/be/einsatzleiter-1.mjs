@@ -233,7 +233,7 @@ const adresseSetzen = (page, wert) => page.evaluate((wert) => {
   const s = strips.find((x) => ((x.querySelector(".k2-ic") || {}).innerText || "").includes("📍"));
   const el = s ? s.querySelector("input.k2-in.flat") : null;
   if (!el) return { ok: false, grund: "la bande « Baustellen-Adresse » (pictogramme 📍) n est pas rendue" };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -260,7 +260,7 @@ const tagChipKlicken = (page, d) => page.evaluate((d) => {
   if (chips.length !== 7) return { ok: false, grund: `le Kasten rend ${chips.length} puce(s) de jour au lieu de sept` };
   const c = chips[d];
   const vorher = c.classList.contains("on");
-  c.scrollIntoView({ block: "center" });
+  c.scrollIntoView({ block: "center", behavior: "instant" });
   c.click();
   return { ok: true, vorher };
 }, d);
@@ -359,7 +359,7 @@ async function modalBestaetigen(page, { freitext = null, sekunden = 10 } = {}) {
   const geklickt = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
   });
@@ -394,7 +394,7 @@ const zeileAnlegen = (page, abschnitt) => page.evaluate((abschnitt) => {
   if (!b || b.disabled || !b.getClientRects().length) {
     return { ok: false, grund: "le bouton « + Mitarbeiter » n est pas offert (droit d ecriture du plan ?)" };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true };
 }, abschnitt);
@@ -430,7 +430,7 @@ const zeileSetzen = (page, abschnitt, feld, wert) => page.evaluate(({ abschnitt,
   if (!tr) return { ok: false, grund: "aucune ligne de Mitarbeiter dans la section du jour" };
   const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell") : [...tr.querySelectorAll("input.k2-in.cell")][0];
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la ligne` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((o) => o.value === String(wert) || (o.text || "").trim() === String(wert));
     if (!opt) return { ok: false, grund: `la fonction « ${wert} » n est pas offerte par le selecteur` };
@@ -809,7 +809,7 @@ export const GESTE = {
       const r = s && s.querySelector(".sec-b .drow");
       const b = r && r.querySelector("button.linkbtn:not(.gefahr)");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     });
@@ -1245,7 +1245,7 @@ export const GESTE = {
       const c = col ? [...col.querySelectorAll(".wm-card")][i] : null;
       const b = c ? c.querySelector("button.wm-del") : null;
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, { d, i: ziel.i });
@@ -1305,7 +1305,7 @@ export const GESTE = {
         return { ok: false, grund: "aucun bouton de duplication dans l en tete du Kasten (profil en lecture seule sur le domaine plan ?)",
           knoepfe: alle.map((x) => ({ klasse: x.className, text: (x.innerText || "").trim(), titel: x.getAttribute("title") || "" })) };
       }
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, titel: b.getAttribute("title") || "" };
     });
@@ -1399,7 +1399,7 @@ export const GESTE = {
       const b = k.querySelector(".k2-hbtns button.k2-mini.danger");
       if (!b) return { ok: false, grund: "l en tete du Kasten ne porte pas le bouton « × » (`.k2-mini.danger`) : profil en lecture seule sur le domaine plan ?" };
       if (b.disabled) return { ok: false, grund: "le bouton « × » est desactive : une cascade est deja en cours sur ce Kasten (verrou S77)" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true };
     });

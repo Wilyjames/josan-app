@@ -164,7 +164,7 @@ const setzeWert = (page, selektor, wert, nth = 0) => page.evaluate(({ s, w, n })
   const els = [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length > 0);
   const el = els[n];
   if (!el) return null;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -201,7 +201,7 @@ const klickSel = (page, selektor, { enthaelt = null, nth = 0 } = {}) => page.eva
   const feuilles = els.filter((e) => !els.some((x) => x !== e && e.contains(x)));
   const el = (feuilles.length ? feuilles : els)[n];
   if (!el) return { ok: false, kandidaten: els.length };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const r = el.getBoundingClientRect();
   const imBild = r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0;
   el.click();
@@ -259,7 +259,7 @@ async function segmentOeffnen(page, segSelektor, probeSelektor, { sekunden = 6 }
     if (deja) return { ok: true, index: i === 0 ? "deja ouvert" : i };
     await page.evaluate(({ s, i2 }) => {
       const b = [...document.querySelectorAll(s)][i2];
-      if (b) { b.scrollIntoView({ block: "center" }); b.click(); }
+      if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     }, { s: segSelektor, i2: i });
     const la = await abwarten(page, (p) => (document.querySelector(p) ? { da: true } : null), probeSelektor, sekunden);
     if (la) return { ok: true, index: i };
@@ -428,7 +428,7 @@ export const GESTE = {
       const b = [...document.querySelectorAll(".kanal-msgs .kanal-b")].filter((x) => n(x.innerText).includes(m)).pop();
       const bt = b && b.querySelector(".kanal-pinbtn");
       if (!bt) return { ok: false, grund: "aucun bouton .kanal-pinbtn sur la bulle : darfPinnen est faux pour ce profil" };
-      bt.scrollIntoView({ block: "center" });
+      bt.scrollIntoView({ block: "center", behavior: "instant" });
       const r = bt.getBoundingClientRect();
       bt.click();
       return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
@@ -641,7 +641,7 @@ export const GESTE = {
         [...r.querySelectorAll("button.btn-mini")].some((b) => n(b.innerText).startsWith("🗄")));
       const bt = rb && [...rb.querySelectorAll("button.btn-mini")].find((b) => n(b.innerText).startsWith("📨"));
       if (!bt) return { ok: false };
-      bt.scrollIntoView({ block: "center" });
+      bt.scrollIntoView({ block: "center", behavior: "instant" });
       const r = bt.getBoundingClientRect();
       const vor = n(bt.innerText);
       bt.click();
@@ -796,7 +796,7 @@ export const GESTE = {
       const r = [...document.querySelectorAll(".antrag-row")][i];
       const b = r && r.querySelector(".antrag-btns button.ok");
       if (!b || b.disabled) return { ok: false, grund: b ? `bouton ferme : ${b.getAttribute("title") || "sans motif"}` : "aucun bouton .ok sur la ligne" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const rc = b.getBoundingClientRect();
       b.click();
       return { ok: true, im_bild: rc.top < innerHeight && rc.bottom > 0 };
@@ -980,7 +980,7 @@ export const GESTE = {
         const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "⚖");
         const b = sec && [...sec.querySelectorAll(".sec-b > .no-print button.btn-ghost.sm")].find((x) => n(x.innerText).startsWith("➕"));
         if (!b) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       });
       if (!auf) {
         return { statut: "BLOCKED", lu: { liste, fiche },
@@ -1007,7 +1007,7 @@ export const GESTE = {
         const pose = (el, v) => {
           if (!el) return false;
           const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-          el.scrollIntoView({ block: "center" });
+          el.scrollIntoView({ block: "center", behavior: "instant" });
           el.focus(); setter.call(el, String(v));
           el.dispatchEvent(new Event("input", { bubbles: true }));
           el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1032,7 +1032,7 @@ export const GESTE = {
         const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelector('input.w-betrag[step="0.01"]'));
         const b = g && g.querySelector(".fakt button.btn-dark");
         if (!b || b.disabled) return { ok: false, grund: b ? "bouton ferme" : "bouton absent" };
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         const r = b.getBoundingClientRect();
         b.click();
         return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
@@ -1086,7 +1086,7 @@ export const GESTE = {
         const it = sec && [...sec.querySelectorAll(".kf-liste .kf-item")].find((x) => n(x.innerText).includes(b));
         const bt = it && [...it.querySelectorAll(".kf-lt-akt button.btn-ghost")].find((x) => n(x.innerText).startsWith("→"));
         if (!bt) return { ok: false };
-        bt.scrollIntoView({ block: "center" });
+        bt.scrollIntoView({ block: "center", behavior: "instant" });
         const r = bt.getBoundingClientRect();
         const text = n(bt.innerText);
         bt.click();
@@ -1262,7 +1262,7 @@ export const GESTE = {
       const tr = sec && [...sec.querySelectorAll("tbody tr")][i];
       const box = tr && [...tr.querySelectorAll("label.lbl input[type=checkbox]")][j];
       if (!box || box.disabled) return { ok: false, grund: box ? "case fermee (unentziehbar)" : "case introuvable" };
-      box.scrollIntoView({ block: "center" });
+      box.scrollIntoView({ block: "center", behavior: "instant" });
       const r = box.getBoundingClientRect();
       box.click();
       return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
@@ -1304,7 +1304,7 @@ export const GESTE = {
       const tr = sec && [...sec.querySelectorAll("tbody tr")][i];
       const b = tr && tr.querySelector("td:last-child button.linkbtn");
       if (!b) return { gefunden: false, geklickt: false };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { gefunden: true, geklickt: true, im_bild: r.top < innerHeight && r.bottom > 0 };
@@ -1571,7 +1571,7 @@ export const GESTE = {
         && n((e.querySelector(".vlf-akt") || {}).innerText) === s.aktion);
       const b = z && z.querySelector(".vlf-korr-akt button.linkbtn");
       if (!b) return { ok: false };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, im_bild: r.top < innerHeight && r.bottom > 0 };
@@ -1620,7 +1620,7 @@ export const GESTE = {
       const b = z.querySelector(".vlf-korr-akt button.btn-ghost");
       if (!b) return { ok: false, grund: "aucun bouton de validation (.vlf-korr-akt button.btn-ghost)" };
       if (b.disabled) return { ok: false, grund: "bouton de validation ferme : le motif obligatoire n est pas pris" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true };
     }, SIG);

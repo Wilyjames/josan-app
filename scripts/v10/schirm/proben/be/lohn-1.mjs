@@ -250,7 +250,7 @@ const boxEingabe = (page, wert) => ev(page, (w) => {
 const boxOk = (page) => ev(page, () => {
   const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
 });
 
 /** Referme la boite sans rien decider (le bouton gris). */
@@ -334,7 +334,7 @@ async function segmentWaehlen(page, o, { rang, label, marke }) {
     const parLabel = b.find((x) => n(x.innerText) === n(label));
     const el = parLabel || b[rang];
     if (!el) return { ok: false, grund: `aucun onglet au rang ${rang} (la barre en porte ${b.length})`, labels: b.map((x) => n(x.innerText)) };
-    el.scrollIntoView({ block: "center" }); el.click();
+    el.scrollIntoView({ block: "center", behavior: "instant" }); el.click();
     return { ok: true, wo: parLabel ? "libelle" : "rang", label: n(el.innerText), anzahl: b.length };
   }, { rang, label });
   if (!clique.ok) return { ok: false, grund: clique.grund, lu: clique };
@@ -428,7 +428,7 @@ const monatSchritt = (page, vor) => ev(page, (v) => {
   const mp = leiste && leiste.querySelector(".mp");
   const b = mp ? [...mp.querySelectorAll("button")][v ? 1 : 0] : null;
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
 }, !!vor);
 
 /** Les lignes du mois, avec ce que porte leur cellule d action. Le statut se
@@ -483,7 +483,7 @@ const zeileKlappen = (page, i) => ev(page, (k) => {
   if (!tr) return { ok: false, grund: `aucune ligne au rang ${k}` };
   const zelle = tr.querySelector("td");
   if (!zelle) return { ok: false, grund: "la ligne n a pas de cellule de nom" };
-  zelle.scrollIntoView({ block: "center" }); zelle.click();
+  zelle.scrollIntoView({ block: "center", behavior: "instant" }); zelle.click();
   return { ok: true };
 }, i);
 
@@ -592,7 +592,7 @@ const exportKlick = (page, rang) => ev(page, (r) => {
       knoepfe: b.map((x) => ({ text: n(x.innerText), zu: !!x.disabled })) };
   }
   const r2 = el.getBoundingClientRect();
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.click();
   return { ok: true, label: n(el.innerText), rechteck: { b: Math.round(r2.width), h: Math.round(r2.height) } };
 }, rang);
@@ -719,7 +719,7 @@ async function freigabePosieren(page, i) {
     const b = tr && tr.querySelector("td.lohn-zeile-akt button.btn-prim");
     if (!b) return { ok: false, grund: "le bouton « 💶 Lohn freigeben » est absent de la ligne" };
     if (b.disabled) return { ok: false, grund: "le bouton « 💶 Lohn freigeben » est eteint" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
   }, i);
   if (!clic.ok) return { ok: false, grund: clic.grund, name: ligne.name };
@@ -784,7 +784,7 @@ async function freigabeRuecknahme(page, i, motiv) {
     if (!akt.querySelector(".wchip.green")) return { ok: false, grund: "la ligne ne porte pas (ou plus) la pastille verte : il n y a rien a reprendre" };
     const b = akt.querySelector("button.btn-ghost");
     if (!b || b.disabled) return { ok: false, grund: "le bouton « ↩ Freigabe zuruecknehmen » est absent ou eteint sur la ligne liberee" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true };
   }, i);
   if (!clic.ok) return { ok: false, grund: clic.grund };
@@ -962,7 +962,7 @@ const formularAbschicken = (page) => ev(page, () => {
   const b = karte && karte.querySelector(".fakt button");
   if (!b) return { ok: false, grund: "le bouton « ⚖ Fall anlegen » de la carte est absent" };
   if (b.disabled) return { ok: false, grund: "le bouton « ⚖ Fall anlegen » est eteint" };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
 });
 
@@ -980,7 +980,7 @@ const fallKnopfPost = (page, i) => ev(page, (k) => {
     return { ok: false, grund: "aucun bouton « 📨 » actif dans la barre du cas",
       knoepfe: [...akt.querySelectorAll("button")].map((x) => n(x.innerText) + (x.disabled ? " [zu]" : "")) };
   }
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: n(b.innerText) };
 }, i);
 
@@ -1432,7 +1432,7 @@ export const GESTE = {
       const b = tr && tr.querySelector("td.lohn-zeile-akt button.btn-ghost");
       if (!b) return { ok: false, grund: "le bouton « ↩ Freigabe zuruecknehmen » est absent de la ligne liberee" };
       if (b.disabled) return { ok: false, grund: "le bouton « ↩ Freigabe zuruecknehmen » est eteint" };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
     }, rang);
     if (!clic.ok) {
@@ -1598,7 +1598,7 @@ export const GESTE = {
         const b = document.querySelector("section.sec.lohn-pruef .kf-item-z-klick");
         if (!b || b.disabled) return { ok: false, grund: "l aiguillage annonce n est ni present ni actif au moment du clic" };
         const t = (b.innerText || "").replace(/\s+/g, " ").trim();
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, text: t.slice(0, 160) };
       });
       sprung.vorher = vorher;

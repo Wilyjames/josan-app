@@ -54,7 +54,7 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
     if (!h) return false;
     const deja = h.nextElementSibling && h.nextElementSibling.querySelector("button")
       && h.nextElementSibling.querySelector("button").getClientRects().length > 0;
-    if (!deja) { h.scrollIntoView({ block: "center" }); h.click(); }
+    if (!deja) { h.scrollIntoView({ block: "center", behavior: "instant" }); h.click(); }
     return true;
   }, gruppe);
 
@@ -128,7 +128,7 @@ export async function naviZu(page, o, gruppe, eintrag, opts = {}) {
     const b = parVue[0] || waehle(dansGruppe) || waehle(ueberall);
     if (!b) return false;
     const wo = parVue[0] ? "data-view" : (grpEl && dansGruppe.includes(b) ? "gruppe" : "menu-global");
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { wo, imGruppe: dansGruppe.length, imMenu: ueberall.length };
   }, eintrag, gruppe, opts.vue || null);

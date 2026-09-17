@@ -128,7 +128,7 @@ export async function ablehnenPruefen(page, o, motifSource, i) {
     if (!b) return null;
     const texte = (b.innerText || "").replace(/\s+/g, " ").trim().slice(0, 30);
     if (b.disabled) return { texte, disabled: true, geklickt: false };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { texte, disabled: false, geklickt: true };
   }, motifSource, i);

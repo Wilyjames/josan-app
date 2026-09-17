@@ -311,7 +311,7 @@ async function zurListe(page, o) {
       });
       const b = sek && [...sek.querySelectorAll(".sec-act button")].find((x) => n(x.innerText).startsWith(E.zurueck));
       if (!b) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, IC);
     if (zurueck) {
       const zu = await bisWahr(() => wo(page), (x) => x.stufe === "liste", 15);
@@ -351,7 +351,7 @@ async function karteOeffnen(page, titel) {
     const k = [...document.querySelectorAll(".kf-item.klickbar")]
       .find((x) => n((x.querySelector(".kf-item-t") || {}).innerText) === n(t));
     if (!k) return false;
-    k.scrollIntoView({ block: "center" }); k.click(); return true;
+    k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); return true;
   }, titel);
   if (!ok) return { ok: false, grund: `aucune carte de projet ne porte le titre « ${titel} »` };
   const auf = await bisWahr(() => wo(page), (x) => x.stufe === "projekt", 20);
@@ -401,7 +401,7 @@ const formFeldSetzen = (page, art, index, wert) => page.evaluate(({ a, i, w }) =
       : alle.filter((x) => x.type !== "date" && x.type !== "number");
   const el = liste[i];
   if (!el) return { ok: false, grund: `le ${i + 1}e champ « ${a} » du formulaire est absent (${liste.length} presents)` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -422,7 +422,7 @@ const freiFeldSetzen = (page, art, wert) => page.evaluate(({ E, a, w }) => {
     : a === "betrag" ? f.querySelector("input.w-betrag")
       : a === "betreff" ? breit[0] : breit[1];
   if (!el) return { ok: false, grund: `le champ « ${a} » du formulaire libre est absent` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -440,7 +440,7 @@ async function formularOeffnen(page) {
     if (sek.querySelector(".sec-b > .fgrid.no-print.pj-abstand")) return { ok: true, schon: true };
     const b = sek.querySelector(".sec-act button");
     if (!b) return { ok: false, grund: "le bouton « ➕ Neues Projekt » de l en-tete est absent : le droit d ecriture (domaine nachtrag) manque a ce profil" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, schon: false };
   }, IC);
   if (!auf.ok) return auf;
@@ -503,7 +503,7 @@ async function projektAnlegen(page, felder) {
     const f = document.querySelector(".sec-b > .fgrid.no-print.pj-abstand");
     const b = f && f.querySelector(".fakt .btn-dark");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });
   if (!geklickt) return { ok: false, grund: "le bouton « Anlegen » (.fakt .btn-dark) du formulaire est absent ou desactive", gesetzt };
   const toasts = await toaster(page, { sekunden: 20, vorher: vorherToasts });
@@ -555,7 +555,7 @@ const sollFeldSetzen = (page, zeile, spalte, wert) => page.evaluate(({ E, z, s, 
   const el = tr && [...tr.querySelectorAll("td input")][s];
   if (!el) return { ok: false, grund: "la case visee n existe pas dans la table du Soll" };
   if (el.disabled) return { ok: false, grund: "la case du Soll est desactivee : le droit d ecriture manque a ce profil" };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   const hatte = document.activeElement === el;
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
@@ -574,7 +574,7 @@ const sollBudgetSetzen = (page, wert) => page.evaluate(({ E, w }) => {
   const el = sek && sek.querySelector('.fgrid.no-print input[type="number"]');
   if (!el) return { ok: false, grund: "le champ « Budget (€, vom Kunden) » de la section SOLL est absent" };
   if (el.disabled) return { ok: false, grund: "le champ Budget est desactive : le droit d ecriture manque" };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   const hatte = document.activeElement === el;
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
@@ -674,7 +674,7 @@ const uebergangKlicken = (page, nr, index) => page.evaluate(({ E, nr, index }) =
   const b = knoepfe[index];
   if (!b) return { ok: false, grund: `la ligne ${nr} n offre pas de ${index + 1}e bouton de transition (elle en porte ${knoepfe.length})`, angeboten: knoepfe.map((x) => n(x.innerText)) };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » de la ligne ${nr} est desactive` };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: n(b.innerText), angeboten: knoepfe.map((x) => n(x.innerText)) };
 }, { E: IC, nr, index });
 
@@ -898,7 +898,7 @@ export const GESTE = {
       const f = document.querySelector(".sec-b > .fgrid.no-print.pj-abstand");
       const b = f && f.querySelector(".fakt .btn-dark");
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!leerGeklickt) {
       return { statut: "BLOCKED", lu: { leer_vorher: leerVorher, karten_vorher: kartenVorher.length },
@@ -1052,7 +1052,7 @@ export const GESTE = {
       });
       const b = sek && [...sek.querySelectorAll(".kf-lt-akt button")].find((x) => n(x.innerText) === n(t));
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, { E: IC, t: ziel });
     if (!geklickt) return { statut: "FAIL", lu: { vorher }, grund: `la vignette « ${ziel} » ne se laisse pas cliquer` };
 
@@ -1278,7 +1278,7 @@ export const GESTE = {
       });
       const el = kf && kf.querySelector(".kf-item-h input.inp");
       if (!el) return false;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1294,7 +1294,7 @@ export const GESTE = {
       const el = t && [...t.querySelectorAll("tbody td input")][s];
       if (!el) return { ok: false, grund: "la case du catalogue visee n existe pas" };
       if (el.disabled) return { ok: false, grund: "la case du catalogue est desactivee : le droit d ecriture manque a ce profil" };
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1420,7 +1420,7 @@ export const GESTE = {
       });
       const b = sek && [...sek.querySelectorAll(".sec-act button.danger")][0];
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, IC);
     if (!geklickt) {
       return { statut: "BLOCKED", lu: { nachtraege },
@@ -1578,7 +1578,7 @@ export const GESTE = {
         .find((z) => n((z.querySelector(".kf-item-t") || {}).innerText) === n(b));
       const el = k && k.querySelector(".fgrid input.inp");
       if (!el) return false;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(g));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1600,7 +1600,7 @@ export const GESTE = {
         .find((z) => n((z.querySelector(".kf-item-t") || {}).innerText) === n(b));
       const knopf = k && k.querySelector(".fgrid .fakt .btn-dark");
       if (!knopf || knopf.disabled) return false;
-      knopf.scrollIntoView({ block: "center" }); knopf.click(); return true;
+      knopf.scrollIntoView({ block: "center", behavior: "instant" }); knopf.click(); return true;
     }, { E: IC, b: ziel.betreff });
     if (!geklickt) {
       return { statut: "FAIL", lu: { ziel, gesetzt },
@@ -2045,7 +2045,7 @@ export const GESTE = {
       });
       const b = sek && [...sek.querySelectorAll(".sec-act button")].find((x) => n(x.innerText).includes(E.pdf));
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" }); b.click(); return true;
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     }, IC);
     if (!k1) return { statut: "BLOCKED", lu: { ablage }, grund: "le bouton « 📄 PDF » de l en-tete du projet est absent" };
     // Fenetre PLEINE, sans sortie au premier toast : la composition d un
@@ -2096,7 +2096,7 @@ export const GESTE = {
         });
         const b = k && [...k.querySelectorAll(".kf-lt-akt button")].find((x) => n(x.innerText).includes(E.pdf));
         if (!b || b.disabled) return false;
-        b.scrollIntoView({ block: "center" }); b.click(); return true;
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
       }, { E: IC, nr: zeile.nr });
       if (!k2) {
         nachtragPdf = { gespielt: false, grund: `le bouton PDF de la ligne ${zeile.nr} ne se laisse pas cliquer` };
@@ -2155,7 +2155,7 @@ async function freierNachtrag(page, betreff, menge, betrag) {
     if (sek.querySelector(".sec-b > .no-print .fgrid")) return { ok: true };
     const b = sek.querySelector(".sec-b > .no-print > button");
     if (!b) return { ok: false, grund: "le bouton « ➕ Nachtrag frei erfassen » est absent : le droit d ecriture manque" };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true };
   }, IC);
   if (!auf.ok) return auf;
@@ -2183,7 +2183,7 @@ async function freierNachtrag(page, betreff, menge, betrag) {
     });
     const b = sek && sek.querySelector(".sec-b > .no-print .fgrid .fakt .btn-dark");
     if (!b || b.disabled) return false;
-    b.scrollIntoView({ block: "center" }); b.click(); return true;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   }, IC);
   if (!geklickt) return { ok: false, grund: "le bouton « ⚖ Erfassen » du formulaire libre est absent ou desactive" };
 

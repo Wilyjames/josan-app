@@ -343,7 +343,7 @@ const FN_KARTE_KNOPF = new Function("a", `${KARTE_SUCHE}
     const b = (feuilles.length ? feuilles : cands)[0];
     if (!b) return { ok: false, grund: "la carte « " + k + " » n offre aucun bouton « " + m + " » actif",
       angeboten: alle.map((x) => ({ text: nn(x.innerText), aus: !!x.disabled })) };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const r = b.getBoundingClientRect();
     b.click();
     return { ok: true, text: nn(b.innerText), tag: b.tagName.toLowerCase(),
@@ -363,7 +363,7 @@ const FN_KARTE_MASSE = new Function("a", `${KARTE_SUCHE}
   const feuilles = cands.filter((b) => !cands.some((x) => x !== b && b.contains(x)));
   const b = (feuilles.length ? feuilles : cands)[0];
   if (!b) return null;
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   return { text: nn(b.innerText), x: r.x, y: r.y, b: r.width, h: r.height,
     fw: window.innerWidth, fh: window.innerHeight };
@@ -505,7 +505,7 @@ async function frageAntworten(page, { text = "", sekunden = 12 } = {}) {
     const b = document.querySelector(".modal.frage-box");
     const ok = b && b.querySelector(".m-actions .btn-prim");
     if (!ok || ok.disabled) return null;
-    ok.scrollIntoView({ block: "center" });
+    ok.scrollIntoView({ block: "center", behavior: "instant" });
     ok.click();
     return nn(ok.innerText);
   });
@@ -697,7 +697,7 @@ const sheetFahrerSetzen = (page, wert) => page.evaluate((w) => {
   const el = m.querySelector('input[list="fz-prot-ma"]');
   if (!el) return { ok: false, grund: "la fiche ne porte aucun `input[list=\"fz-prot-ma\"]`",
     eingaben: [...m.querySelectorAll("input")].map((e) => e.type) };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(w));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1138,7 +1138,7 @@ export const GESTE = {
       if (!it) return { ok: false, grund: `aucune carte dont le motif porte « ${marke} »` };
       const b = [...it.querySelectorAll("button")].find((x) => nn(x.innerText).includes("✓") && !x.disabled);
       if (!b) return { ok: false, grund: "la carte du lot n offre aucun « ✓ Beantworten » actif" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, titel: nn((it.querySelector(".kf-item-t") || {}).innerText),
         grund_der_karte: nn((it.querySelector(".kf-item-g") || {}).innerText).slice(0, 120) };
@@ -1366,7 +1366,7 @@ export const GESTE = {
       const b = [...it.querySelectorAll("button, [role=button]")].find((x) => nn(x.innerText).includes("👁"));
       if (!b) return { ok: false, grund: "la piece n offre aucun « 👁 Öffnen »",
         angeboten: [...it.querySelectorAll("button, [role=button]")].map((x) => nn(x.innerText)) };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const r = b.getBoundingClientRect();
       b.click();
       return { ok: true, text: nn(b.innerText), tag: b.tagName.toLowerCase(),
@@ -1473,7 +1473,7 @@ export const GESTE = {
         grund: `refus de surete : « ${titel} » ne porte pas le prefixe « ${praefix} » de ce lot` };
       const b = [...it.querySelectorAll("button")].find((x) => nn(x.innerText).includes("🗑") && !x.disabled);
       if (!b) return { ok: false, grund: "la piece n offre aucune corbeille active" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, titel };
     }, { name: TEMOIN.postfach, praefix: PRAEFIX });
@@ -1622,7 +1622,7 @@ export const GESTE = {
       const it = [...document.querySelectorAll(".kf-liste .kf-item")].find((x) => (x.innerText || "").includes(k));
       const b = it && [...it.querySelectorAll(".fp-form button.btn-prim")][0];
       if (!b || b.disabled) return false;
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return true;
     }, kennzeichen);

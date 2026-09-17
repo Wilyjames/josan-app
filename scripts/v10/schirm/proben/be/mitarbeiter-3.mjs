@@ -120,7 +120,7 @@ async function tabOeffnen(page, index, { erzwingen = false } = {}) {
   const etat = await page.evaluate((i) => {
     const b = [...document.querySelectorAll("nav.tabbar button")];
     if (!b[i]) return { ok: false, grund: "barre du bas absente ou trop courte", n: b.length };
-    if (!String(b[i].className || "").split(/\s+/).includes("on")) { b[i].scrollIntoView({ block: "center" }); b[i].click(); }
+    if (!String(b[i].className || "").split(/\s+/).includes("on")) { b[i].scrollIntoView({ block: "center", behavior: "instant" }); b[i].click(); }
     return { ok: true, n: b.length };
   }, index);
   if (!etat.ok) return etat;
@@ -197,7 +197,7 @@ async function frageBestaetigen(page, { text = null, sekunden = 12 } = {}) {
     const b = document.querySelector(".modal.frage-box .m-actions button.btn-prim");
     if (!b) return "bouton_absent";
     if (b.disabled) return "bouton_desactive";
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return "ok";
   });
   if (clique !== "ok") return { ok: false, grund: `boite maison : ${clique}`, boite: boite.texte };
@@ -471,7 +471,7 @@ export const GESTE = {
       const b = document.querySelector('[data-testid="antrag-sonstige"]');
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (ouvert !== "ok") return { statut: "BLOCKED", lu: null, grund: `bouton « 📝 Sonstiger Antrag » ([data-testid=antrag-sonstige]) : ${ouvert}` };
@@ -489,7 +489,7 @@ export const GESTE = {
       const b = document.querySelector('.modal-bg .modal:not(.frage-box) .m-actions button.btn-prim');
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (envoye !== "ok") return { statut: "BLOCKED", lu: null, grund: `bouton « Senden » du modal : ${envoye}` };
@@ -543,7 +543,7 @@ export const GESTE = {
     const entre = await page.evaluate(() => {
       const b = document.querySelector("button.kf-entry.antr-tausch");
       if (!b) return "bouton_absent";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente de la grille" };
@@ -635,7 +635,7 @@ export const GESTE = {
       const b = document.querySelector('[data-testid="antrag-senden"]');
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (envoye === "bouton_desactive") {
@@ -728,7 +728,7 @@ export const GESTE = {
     const entre = await page.evaluate(() => {
       const b = document.querySelector("button.kf-entry.antr-tausch");
       if (!b) return "bouton_absent";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente de la grille" };
@@ -773,7 +773,7 @@ export const GESTE = {
       if (!k) return "carte_absente";
       const b = k.querySelector("button.bst-ok");
       if (!b || b.disabled) return "bouton_ferme";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     }, cible.titre);
     if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« ✓ Ich tausche mit dir » : ${clique}` };
@@ -817,7 +817,7 @@ export const GESTE = {
     const entre = await page.evaluate(() => {
       const b = document.querySelector("button.kf-entry.antr-vorschuss");
       if (!b) return "bouton_absent";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 💶 Vorschuss » (button.kf-entry.antr-vorschuss) absente de la grille" };
@@ -872,7 +872,7 @@ export const GESTE = {
       const b = document.querySelector('[data-testid="antrag-senden"]');
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (envoye === "bouton_desactive") {
@@ -945,7 +945,7 @@ export const GESTE = {
     const entre = await page.evaluate(() => {
       const b = document.querySelector("button.kf-entry.antr-checkin");
       if (!b) return "bouton_absent";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 📍 Check-in » (button.kf-entry.antr-checkin) absente de la grille" };
@@ -987,7 +987,7 @@ export const GESTE = {
       if (!k) return "carte_absente";
       const b = k.querySelector("button.checkin-btn");
       if (!b || b.disabled) return "bouton_ferme";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     }, cible.titre);
     if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« 📍 Ich bin vor Ort » sur « ${cible.titre} » : ${clique}` };
@@ -1087,7 +1087,7 @@ export const GESTE = {
         const b = document.querySelector(".modal.ma-mat-sheet .fp-form button.btn-prim");
         if (!b) return "bouton_absent";
         if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return "ok";
       });
       if (envoi !== "ok") { essais.push({ artikel: art.name, etat: `« ✓ Mitnehmen » : ${envoi}` }); await sheetSchliessen(page); continue; }
@@ -1170,7 +1170,7 @@ export const GESTE = {
       const b = k.querySelector("button.ma-mat-return");
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive:" + n(b.innerText);
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     }, { sig: signature, bs: cible.baustelle });
     if (ouvrir !== "ok") return { statut: "BLOCKED", lu: cible, grund: `carte de « NOCH BEI MIR » : ${ouvrir}` };
@@ -1198,7 +1198,7 @@ export const GESTE = {
           const feuille = n((m.querySelector(".mat-sheet-kompakt") || {}).innerText || "");
           return { pret: false, grund: "bouton « ↩ Zurückbringen » ferme : " + (n(b.getAttribute("title")) || "sans motif ecrit") + (feuille ? " · la feuille dit : " + feuille : "") };
         }
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { pret: true };
       });
       return r;
@@ -1276,7 +1276,7 @@ export const GESTE = {
       const b = document.querySelector(".modal.ma-mat-sheet .fp-form button.btn-prim");
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (envoi !== "ok") { await sheetSchliessen(page); return { statut: "BLOCKED", lu: { cible, fermeSansFoto }, grund: `« ✓ Zur Prüfung senden » : ${envoi}` }; }
@@ -1433,7 +1433,7 @@ export const GESTE = {
       const b = k.querySelector("button.ma-mat-return");
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "la photo du lieu de depose n a pas fini de se charger (fotoGeprueft encore faux)");
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     }, carte.i);
     if (clique !== "ok") return { statut: "BLOCKED", lu: { carte, vorschau }, grund: `« ✓ Alles annehmen » : ${clique}` };
@@ -1554,7 +1554,7 @@ export const GESTE = {
       const b = document.querySelector(".prof-photo button.btn-ghost");
       if (!b) return "bouton_absent";
       if (b.disabled) return "bouton_desactive:" + (b.getAttribute("title") || "");
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     });
     if (clique !== "ok") return { statut: "FAIL", lu: etapes, grund: `« 🗑 Foto entfernen » : ${clique}` };
@@ -1642,7 +1642,7 @@ export const GESTE = {
       if (!d) return "ligne_absente";
       const b = d.querySelector("button.linkbtn");
       if (!b || b.disabled) return "bouton_ferme";
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return "ok";
     }, cible.texte.slice(0, 60));
     if (clique !== "ok") return { statut: "BLOCKED", lu: cible, grund: `« Herunterladen » : ${clique}` };

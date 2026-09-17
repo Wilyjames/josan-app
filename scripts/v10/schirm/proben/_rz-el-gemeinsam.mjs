@@ -151,7 +151,7 @@ export async function feldSetzen(page, selektor, wert, { wurzel = null, nth = 0 
     if (!w) return false;
     const el = [...w.querySelectorAll(selektor)][nth];
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -194,7 +194,7 @@ export async function klickSelektor(page, selektor, { wurzel = null, nth = 0, te
     if (text) els = els.filter((e) => (genau ? n(e.innerText) === n(text) : n(e.innerText).includes(n(text))));
     const el = els[nth];
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return true;
   }, { selektor, wurzel, nth, text, genau });
@@ -327,7 +327,7 @@ export const karteOeffnen = (page, d, i) => page.evaluate(({ d, i }) => {
   const c = col ? [...col.querySelectorAll(".wm-card")][i] : null;
   if (!c) return false;
   const ziel = c.querySelector(".wm-name") || c.querySelector(".wm-meta") || c;
-  ziel.scrollIntoView({ block: "center" });
+  ziel.scrollIntoView({ block: "center", behavior: "instant" });
   ziel.click();
   return true;
 }, { d, i });
@@ -341,7 +341,7 @@ export const kastenAnlegen = (page, d) => page.evaluate((d) => {
   const add = [...col.querySelectorAll("button.wm-add")].find((b) => !b.disabled && b.getClientRects().length > 0);
   const b = slot || add;
   if (!b) return { ok: false, grund: "ni tuile « ＋ Baustelle » ni bouton « + Schicht » dans la colonne", karten: col.querySelectorAll(".wm-card").length };
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, wie: slot ? "tuile ＋ Baustelle" : "bouton + Schicht" };
 }, d);
@@ -428,7 +428,7 @@ export const anrSetzen = (page, wert) => page.evaluate((wert) => {
   if (!k) return false;
   const el = [...k.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
   if (!el) return false;
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
   el.focus();
   setter.call(el, String(wert));

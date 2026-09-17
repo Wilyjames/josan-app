@@ -119,7 +119,7 @@ export async function klick(page, txt, { tag = "button, a, [role=button], [role=
     const feuilles = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));
     const el = (feuilles.length ? feuilles : els)[nth];
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return true;
   }, { txt, tag, genau, nth });
@@ -179,7 +179,7 @@ export async function feld(page, marque, wert, { nth = 0 } = {}) {
     });
     const el = champs[nth];
     if (!el) return false;
-    el.scrollIntoView({ block: "center" });
+    el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
     if (el.type === "checkbox" || el.type === "radio") { if (!!el.checked !== !!wert) el.click(); return true; }
@@ -211,7 +211,7 @@ export async function menue(page, eintrag) {
     const els = [...nav.querySelectorAll("a, button, li, div, span")].filter((e) => n(e.innerText) === n(eintrag) && e.getBoundingClientRect().height > 0);
     els.sort((a, b) => (a.innerText || "").length - (b.innerText || "").length);
     const el = els[0]; if (!el) return false;
-    el.scrollIntoView({ block: "center" }); el.click(); return true;
+    el.scrollIntoView({ block: "center", behavior: "instant" }); el.click(); return true;
   }, eintrag);
   await warten(1200);
   return ok;

@@ -104,7 +104,7 @@ async function assurerAdministratorRobuste(page, o) {
     const tuile = [...document.querySelectorAll("button, [role=button], .pw-tile")]
       .find((e) => (e.innerText || "").includes("👑"));
     if (!tuile) return false;
-    tuile.scrollIntoView({ block: "center" });
+    tuile.scrollIntoView({ block: "center", behavior: "instant" });
     tuile.click();
     return true;
   });

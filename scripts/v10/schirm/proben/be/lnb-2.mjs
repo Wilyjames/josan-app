@@ -304,7 +304,7 @@ async function reiter(page, label) {
     if (!b) {
       return { ok: false, angeboten: [...document.querySelectorAll(".seg2 button")].map((x) => nn(x.innerText)) };
     }
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { ok: true };
   }, label);
@@ -549,7 +549,7 @@ const karteKnopf = (page, titel, muster, idx = null) => page.evaluate((a) => {
       grund: `la carte « ${a.titel} » n offre aucun bouton actif contenant « ${a.muster} »`,
       angeboten: alle.map((x) => ({ text: nn(x.innerText), aus: !!x.disabled })) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const imBild = r.x + r.width / 2 > 0 && r.y + r.height / 2 > 0
     && r.x + r.width / 2 < window.innerWidth && r.y + r.height / 2 < window.innerHeight;
@@ -575,7 +575,7 @@ const karteFeld = (page, titel, selektor, wert, idx = null) => page.evaluate((a)
   if (!c) return { ok: false, grund: `aucune carte « ${a.titel} »` };
   const el = c.querySelector(a.selektor);
   if (!el) return { ok: false, grund: `la carte « ${a.titel} » ne porte aucun « ${a.selektor} »` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -765,7 +765,7 @@ const dateiZeileKnopf = (page, stueck, muster) => page.evaluate((a) => {
     return { ok: false, grund: `la ligne « ${a.stueck} » n offre aucun bouton « ${a.muster} »`,
       angeboten: [...zeile.querySelectorAll("button")].map((x) => nn(x.innerText)) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
   return { ok: true, text: nn(b.innerText), zeile: nn(zeile.innerText).slice(0, 200) };
 }, { stueck, muster });
@@ -843,7 +843,7 @@ const klaerungFeld = (page, titel, faden, wert, idx = null) => page.evaluate((a)
   if (!f) return { ok: false, grund: `le fil n° ${a.faden} n est plus rendu sur la carte` };
   const el = f.querySelector("input.w-text");
   if (!el) return { ok: false, grund: `le fil n° ${a.faden} n offre pas le champ « Finale Entscheidung … »` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   el.focus();
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(a.wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -877,7 +877,7 @@ const klaerungKnopf = (page, titel, faden, muster, idx = null) => page.evaluate(
       grund: `le fil vise n offre aucun bouton actif contenant « ${a.muster} »`,
       angeboten: alle.map((x) => nn(x.innerText)) };
   }
-  b.scrollIntoView({ block: "center" });
+  b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
   const mx = r.x + r.width / 2, my = r.y + r.height / 2;
   if (!(mx > 0 && my > 0 && mx < window.innerWidth && my < window.innerHeight)) {
@@ -1579,7 +1579,7 @@ export const GESTE = {
           grund: "toutes les Baustellenboxen proposees comme cible portent deja leur Leistungszeitraum "
             + "(suffixe « ✓ » = !needsLn, l.903) : aucune ne peut etre ecrasee sans detruire un rec" };
       }
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
       Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
       el.dispatchEvent(new Event("change", { bubbles: true }));
       return { ok: true, gewaehlt: opt.text, wert: opt.value,
@@ -1761,7 +1761,7 @@ export const GESTE = {
       const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const b = [...document.querySelectorAll(".plan-toolbar button")].find((x) => nn(x.innerText).includes("Fehlende anmahnen"));
       if (!b || b.disabled) return { ok: false, grund: "le bouton « ⏰ Fehlende anmahnen » de la barre d outils est absent ou ferme" };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, text: nn(b.innerText) };
     });
@@ -2602,7 +2602,7 @@ export const GESTE = {
             angeboten: [...document.querySelectorAll(".kanal-compose button")]
               .map((x) => ({ text: nn(x.innerText), aus: !!x.disabled })) };
         }
-        b.scrollIntoView({ block: "center" });
+        b.scrollIntoView({ block: "center", behavior: "instant" });
         b.click();
         return { ok: true, text: nn(b.innerText) };
       }, text);
@@ -2635,7 +2635,7 @@ export const GESTE = {
       if (!b) return { ok: false, grund: "la bulle du message n est plus dans le fil au moment de l epinglage" };
       const k = b.querySelector("button.kanal-pinbtn");
       if (!k) return { ok: false, grund: "la bulle n offre aucun bouton « 📌 » : le role n a pas le droit d epingler (darfPinnen)" };
-      k.scrollIntoView({ block: "center" });
+      k.scrollIntoView({ block: "center", behavior: "instant" });
       k.click();
       return { ok: true, text: nn(k.innerText) };
     }, text);

@@ -268,7 +268,7 @@ async function boxSchliessen(page) {
     if (!b) return { ok: true, wie: "aucune boite" };
     const aus = b.querySelector(".m-actions button.btn-ghost") || b.querySelector(".modal-h button.m-x");
     if (!aus) return { ok: false, grund: "la boite n offre ni « Abbrechen » ni croix (boite a secret ?)" };
-    aus.scrollIntoView({ block: "center" }); aus.click();
+    aus.scrollIntoView({ block: "center", behavior: "instant" }); aus.click();
     return { ok: true, wie: (aus.className || "").includes("m-x") ? "croix" : "Abbrechen" };
   });
   await warten(700);
@@ -348,7 +348,7 @@ async function frageBestaetigen(page, { grund = null, erwarteterTitel = null, se
     const b = document.querySelector(".modal-bg .m-actions button.btn-prim") || document.querySelector(".frage-box .m-actions button.btn-prim");
     if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans la boite" };
     if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" }); b.click(); return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
   });
   await warten(900);
   // UNE BOITE QU ON N A PAS PU CONFIRMER NE RESTE PAS OUVERTE. Elle serait
@@ -366,7 +366,7 @@ const wertSetzen = (page, selektor, wert, index = 0) => page.evaluate(({ s, w, i
   const els = [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length > 0);
   const el = els[i];
   if (!el) return { ok: false, grund: `aucun champ « ${s} » d index ${i} (${els.length} vus)` };
-  el.scrollIntoView({ block: "center" });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
   const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
     : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -400,7 +400,7 @@ async function icKlick(page, selektor, ic, { index = 0 } = {}) {
     }
     const b = i < 0 ? kand[kand.length - 1] : kand[i];
     if (!b) return { ok: false, grund: `le bouton d index ${i} n existe pas`, kandidaten: kand.map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const q = b.getBoundingClientRect();
     b.click();
     return { ok: true, geklickt: n(b.innerText),
@@ -478,7 +478,7 @@ async function zeileKlick(page, titel, ic, { index = 0 } = {}) {
     }
     const b = i < 0 ? kand[kand.length - 1] : kand[i];
     if (!b) return { ok: false, grund: `le bouton d index ${i} n existe pas`, kandidaten: kand.map((x) => n(x.innerText)) };
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const q = b.getBoundingClientRect();
     b.click();
     return { ok: true, geklickt: n(b.innerText), kandidaten: kand.map((x) => n(x.innerText)),
@@ -620,7 +620,7 @@ async function aufgabeAnlegen(page, o, { marke, tag, beschreibung, prioritaet = 
     const b = document.querySelector(".taa-form .taa-form-akt button.btn-prim");
     if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans .taa-form-akt" };
     if (b.disabled) return { ok: false, grund: `bouton « Zuweisen » ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
   });
   if (!speichern.ok) return { ok: false, titel, nav, auf, felder, speichern, grund: speichern.grund };
@@ -721,7 +721,7 @@ async function organisationVorschlagen(page, o, titel, datum) {
     const k = [...document.querySelectorAll(".kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText).endsWith(t));
     const f = k && k.querySelector(".td-org input[type=date]");
     if (!f) return { ok: false, grund: "aucun champ de date dans le bloc .td-org" };
-    f.scrollIntoView({ block: "center" });
+    f.scrollIntoView({ block: "center", behavior: "instant" });
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
     f.focus(); setter.call(f, String(d));
     f.dispatchEvent(new Event("input", { bubbles: true }));
@@ -737,7 +737,7 @@ async function organisationVorschlagen(page, o, titel, datum) {
     const b = k && k.querySelector(".td-org button");
     if (!b) return { ok: false, grund: "aucun bouton dans le bloc .td-org" };
     if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
-    b.scrollIntoView({ block: "center" }); b.click();
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: n(b.innerText) };
   }, titel);
   if (!melden.ok) return { ok: false, nav, gesetzt, grund: melden.grund };
@@ -806,7 +806,7 @@ async function ueberwachungKlick(page, titel, ic, { index = 0 } = {}) {
         vorhanden: alle.map((b) => ({ text: n(b.innerText).slice(0, 40), zu: !!b.disabled })) };
     }
     const b = i < 0 ? kand[kand.length - 1] : kand[i];
-    b.scrollIntoView({ block: "center" });
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     const q = b.getBoundingClientRect();
     b.click();
     return { ok: true, geklickt: n(b.innerText), kandidaten: kand.map((x) => n(x.innerText)),
@@ -1012,7 +1012,7 @@ export const GESTE = {
         if (!it) return { ok: false, verschwunden: true, grund: "la ligne d escalade relevee n est plus a l ecran (le radar s est retrie entre la lecture et le clic)" };
         const b = it.querySelector("button");
         if (!b) return { ok: false, grund: "la ligne d escalade retrouvee ne porte plus de bouton « Öffnen »" };
-        b.scrollIntoView({ block: "center" }); b.click();
+        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
         return { ok: true, text: n(b.innerText) };
       }, zielZeile);
       if (!k.ok) {
@@ -1349,7 +1349,7 @@ export const GESTE = {
       const z = [...document.querySelectorAll(".taa-zeile")].find((x) => n((x.querySelector(".taa-t") || {}).innerText).endsWith(t));
       const f = z && z.querySelector(".taa-akt input.w-text");
       if (!f) return { ok: false, grund: "aucun champ .w-text sur la ligne" };
-      f.scrollIntoView({ block: "center" });
+      f.scrollIntoView({ block: "center", behavior: "instant" });
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
       f.focus(); setter.call(f, m);
       f.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1543,7 +1543,7 @@ export const GESTE = {
       const kk = [...document.querySelectorAll("section.sec .kf-liste .kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText).endsWith(t));
       const f = kk && kk.querySelector(".kf-lt-akt input.w-text");
       if (!f) return { ok: false, grund: "aucun champ .w-text sur la carte" };
-      f.scrollIntoView({ block: "center" });
+      f.scrollIntoView({ block: "center", behavior: "instant" });
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
       f.focus(); setter.call(f, m);
       f.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1692,7 +1692,7 @@ export const GESTE = {
       const z = [...document.querySelectorAll(".taa-zeile")].find((x) => n((x.querySelector(".taa-t") || {}).innerText).endsWith(t));
       const f = z && z.querySelector(".td-thread .td-msg-in input");
       if (!f) return { ok: false, grund: "aucun champ de saisie dans le fil" };
-      f.scrollIntoView({ block: "center" });
+      f.scrollIntoView({ block: "center", behavior: "instant" });
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
       f.focus(); setter.call(f, m);
       f.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1756,7 +1756,7 @@ export const GESTE = {
       if (b.disabled) return { ok: false, grund: `bouton ferme : ${b.getAttribute("title") || "sans motif"}` };
       const t = (b.innerText || "").replace(/\s+/g, " ").trim();
       if (!t.startsWith(ic)) return { ok: false, grund: `le bouton .koo-sec-btn porte « ${t} » et non un « ＋ »`, text: t };
-      b.scrollIntoView({ block: "center" });
+      b.scrollIntoView({ block: "center", behavior: "instant" });
       const q = b.getBoundingClientRect();
       b.click();
       return { ok: true, geklickt: t, rechteck: { x: Math.round(q.x), y: Math.round(q.y), b: Math.round(q.width), h: Math.round(q.height) } };
@@ -1805,7 +1805,7 @@ export const GESTE = {
       const b = document.querySelector(".koo-form .koo-akt button.btn-prim") || document.querySelector(".koo-form button.btn-prim");
       if (!b) return { ok: false, grund: "aucun bouton .btn-prim dans le formulaire du Ziel" };
       if (b.disabled) return { ok: false, grund: `bouton « Speichern » ferme : ${b.getAttribute("title") || "sans motif"}` };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, text: (b.innerText || "").replace(/\s+/g, " ").trim() };
     });
     if (!speichern.ok) {

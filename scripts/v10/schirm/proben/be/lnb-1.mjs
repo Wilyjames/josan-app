@@ -284,7 +284,7 @@ const dialogEingabe = (page, wert) => ev(page, (w) => {
 const dialogOk = (page) => ev(page, () => {
   const b = document.querySelector(".modal-bg .modal.frage-box .m-actions .btn-prim");
   if (!b || b.disabled) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
 });
 
 const dialogAbbrechen = (page) => ev(page, () => {
@@ -341,7 +341,7 @@ async function segWaehlen(page, o, rang, secN) {
     const b = [...document.querySelectorAll(".ln-mgmt .plan-toolbar .seg2 button")];
     const el = b[r];
     if (!el) return { ok: false, grund: `aucun onglet au rang ${r} (la barre en porte ${b.length})`, labels: b.map((x) => n(x.innerText)) };
-    el.scrollIntoView({ block: "center" }); el.click();
+    el.scrollIntoView({ block: "center", behavior: "instant" }); el.click();
     return { ok: true, label: n(el.innerText), anzahl: b.length };
   }, rang);
   if (!clic.ok) return { ok: false, grund: clic.grund, lu: clic };
@@ -524,7 +524,7 @@ const karteKlick = (page, { i, muster, klasse = null, pi = null, rang = null }) 
   const b = kand[0];
   if (!b) return { ok: false, grund: `aucun bouton « ${muster || klasse || rang} » dans ce territoire`, knoepfe: alle };
   if (b.disabled) return { ok: false, zu: true, grund: `le bouton « ${n(b.innerText)} » est eteint`, titel: n(b.getAttribute("title")), knoepfe: alle };
-  b.scrollIntoView({ block: "center" }); b.click();
+  b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: n(b.innerText), knoepfe: alle };
 }, { i, muster, klasse, pi, rang });
 
@@ -740,7 +740,7 @@ async function dateienOeffnen(page, karteIdx) {
         .find((z) => [...z.querySelectorAll("button.linkbtn")].some((b) => /^(📎|✓)/.test(n(b.innerText))));
       const b = zeile ? [...zeile.querySelectorAll("button.linkbtn")][j] : null;
       if (!b) return { ok: false, grund: `aucun bouton de fichier au rang ${j}` };
-      b.scrollIntoView({ block: "center" }); b.click();
+      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
       return { ok: true, text: n(b.innerText) };
     }, { i: karteIdx, j });
     if (!clic.ok) return { ok: false, karte: k, grund: clic.grund };
