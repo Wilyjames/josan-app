@@ -17,7 +17,7 @@
 | Le monde exécutable et son oracle | `src/__tests__/vt2609/welt/` | banc maître 22 sur 22 |
 | Le Drehbuch, 714 gestes, jour par jour, profil par profil | `DREHBUCH-14-TAGE.md` et `.json` | généré depuis le sol et le cahier |
 | La photographie du J0 et celle du monde complet | `WELT-D0-DUMP.json`, `WELT-VOLL-DUMP.json` | générées |
-| Le semis du staging | `.codex_staging_sync/_verif/vt10f/semis-staging.mjs --dump <chemin>` | joué le 10.09 avec le monde complet, pour la répétition |
+| Le semis du staging | `scripts/v10/balayage/semis-staging.mjs --dump <chemin>` | joué le 10.09 avec le monde complet, pour la répétition |
 | Les comptes de test sur le staging | 14 profils `p-rolle-*`, le témoin, 15 Mitarbeiter `p-vt2609-m01…m15` | créés, même coffre de mot de passe |
 | Les sondes d'écran contre l'oracle | `scripts/v10/schirm/proben/vt2609-*.schirm.mjs` | neuf sondes, répétition du 10.09 verte sur le monde complet (rapport `docs/AUTOPILOT/V10/VT2609-SCHIRM-STAGING-PROBE.json`) |
 

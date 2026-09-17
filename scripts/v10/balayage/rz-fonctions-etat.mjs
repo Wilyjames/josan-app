@@ -1,5 +1,5 @@
 // Quelles fonctions de bord le serveur porte, et depuis quand. Lecture seule.
-import { refs, token } from "../../../.codex_staging_sync/_verif/sql.mjs";
+import { refs, token } from "./sql-mondes.mjs";
 const env = process.argv[2] || "staging";
 const r = await fetch(`https://api.supabase.com/v1/projects/${refs[env]}/functions`, {
   headers: { Authorization: `Bearer ${token}` } });

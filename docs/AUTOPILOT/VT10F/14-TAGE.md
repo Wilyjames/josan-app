@@ -134,6 +134,6 @@ Ordre de Wilfrid : après la fin du test qui tourne, puis déployer sur le stagi
 
 1. Fondre la branche `vt10f-14-tage` dans `v2-socle` quand la session qui rejoue les sondes sur le staging a rendu son bilan.
 2. `npx vitest run src/__tests__/vt10f/welt/_semis-export.test.js` : photographie le monde des 14 jours dans `docs/AUTOPILOT/VT10F/WELT-DUMP.json`.
-3. `node .codex_staging_sync/_verif/vt10f/semis-staging.mjs` : verse le monde dans le staging (jamais la production).
+3. `node scripts/v10/balayage/semis-staging.mjs` : verse le monde dans le staging (jamais la production).
 4. Rejouer les neuf sondes VT10F : `node scripts/v10/schirm/schirm.mjs --url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\Users\wilfr\JosanV10\profil-staging --filtre vt10f`.
 5. Lire le rapport et trier ce qui serait rouge.

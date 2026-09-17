@@ -51,7 +51,7 @@ async function refLesen(ziel) {
   // une option, pas une dependance du fichier.
   if (ziel) {
     try {
-      const { refs } = await import(new URL("../../../.codex_staging_sync/_verif/sql.mjs", import.meta.url).href);
+      const { refs } = await import(new URL("./sql-mondes.mjs", import.meta.url).href);
       return refs[ziel] || null;
     } catch { return null; }
   }

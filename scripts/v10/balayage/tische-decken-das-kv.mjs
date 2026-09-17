@@ -82,7 +82,7 @@ export function verdikt({ kvEinheiten, tabellenVorhanden, zeilen }) {
 }
 
 if (process.argv[1] && process.argv[1].replace(/\\/g, "/").endsWith("tische-decken-das-kv.mjs")) {
-  const { sql } = await import(new URL("../../../.codex_staging_sync/_verif/sql.mjs", import.meta.url).href);
+  const { sql } = await import(new URL("./sql-mondes.mjs", import.meta.url).href);
   const clefs = [...new Set(DOMAENEN.flatMap((d) => d.kv))];
   const liste = clefs.map((k) => `'${k}'`).join(",");
   const kv = await sql(MONDE, `select key, value from public.app_state where key in (${liste})`);

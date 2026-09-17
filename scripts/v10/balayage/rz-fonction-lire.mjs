@@ -1,6 +1,6 @@
 // Relire le corps d'une fonction de bord TEL QUE LE SERVEUR LE PORTE.
 // Un numéro de version qui monte ne prouve pas que le bon code est parti.
-import { refs, token } from "../../../.codex_staging_sync/_verif/sql.mjs";
+import { refs, token } from "./sql-mondes.mjs";
 const [, , env, slug, motif] = process.argv;
 const r = await fetch(`https://api.supabase.com/v1/projects/${refs[env]}/functions/${slug}/body`,
   { headers: { Authorization: `Bearer ${token}` } });

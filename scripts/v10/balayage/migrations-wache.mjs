@@ -423,7 +423,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // autre monde est donc une LECTURE : la référence n'est ni lue ni réécrite.
   if (ZIEL) {
     try {
-      const { refs } = await import(new URL("../../../.codex_staging_sync/_verif/sql.mjs", import.meta.url).href);
+      const { refs } = await import(new URL("./sql-mondes.mjs", import.meta.url).href);
       ref = refs[ZIEL] || null;
       if (!ref) { console.log(`GARDE MIGRATIONS: monde « ${ZIEL} » inconnu.`); process.exit(1); }
     } catch (e) { console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`); process.exit(1); }

@@ -5,7 +5,7 @@
 //  Un correctif non déployé n'existe pas.
 //    node scripts/v10/tmp/rz-fonction-deployer.mjs <staging|production> <slug>
 // ============================================================
-import { refs, token } from "../../../.codex_staging_sync/_verif/sql.mjs";
+import { refs, token } from "./sql-mondes.mjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 

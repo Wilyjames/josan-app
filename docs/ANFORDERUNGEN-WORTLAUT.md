@@ -4813,7 +4813,7 @@ ouvertes, après ré-explication.)
    (leçon déjà apprise le 20.08).
    LA CONDITION ① DU n°210 EST SATISFAITE APRÈS COUP : la sauvegarde horodatée
    est intacte et relue (211 clefs), et l'outil de retour
-   `.codex_staging_sync/_verif/sol-zurueck.mjs` compte 139 clefs à remettre et
+   `scripts/v10/balayage/sol-zurueck.mjs` compte 139 clefs à remettre et
    0 à supprimer sans rien écrire tant qu'on ne lui passe pas `--anwenden`.]
 
 « ok avant ca je voudrais dabord faire toutes les migrations des tables » · « il faut que chaque prossessus a sa propre table » · « il ne doit plus avoir de probleme de collision » (12.09.2026, Wilfrid, CEO)
